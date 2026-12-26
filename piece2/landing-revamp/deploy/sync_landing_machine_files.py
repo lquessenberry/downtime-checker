@@ -122,6 +122,22 @@ def fetch(url):
         return "ERR:%s" % e.__class__.__name__, "-"
 
 
+MEDIA_GUEST_PREFIX = "/usr/share/nginx/html/landing-media/"
+MEDIA_VIDEO_BASE = "https://globalstatus.app/data/landing-media"
+
+
+def local_media_files(source_dir, domain):
+    """Return list of (guest_path, local_path) for any .webp files under landings/<domain>/landing-media/."""
+    mdir = os.path.join(source_dir, domain, "landing-media")
+    if not os.path.isdir(mdir):
+        return []
+    out = []
+    for fn in sorted(os.listdir(mdir)):
+        if fn.endswith(".webp"):
+            out.append((MEDIA_GUEST_PREFIX + fn, os.path.join(mdir, fn)))
+    return out
+
+
 def local_files(source_dir, domain):
     bh = os.path.join(source_dir, domain, "brand-home.html")
     me = os.path.join(source_dir, domain, "methodology", "index.html")
@@ -140,6 +156,8 @@ def inspect(fly_cmd, app, source_dir, machine_id=None):
         raise RuntimeError("%s: no matching machine" % app)
     bh, me = local_files(source_dir, domain)
     want = {GUEST_BRAND: md5_file(bh), GUEST_METH: md5_file(me)}
+    for gpath, lpath in local_media_files(source_dir, domain):
+        want[gpath] = md5_file(lpath)
     rows = []
     for m in machines:
         emb = embedded(m)
@@ -163,7 +181,11 @@ def print_audit(app, domain, want, rows):
         print("%s (%s) machine %s version %s state %s" % (app, domain, m["id"], m.get("instance_id"), m.get("state")))
         for g, label in ((GUEST_BRAND, "brand-home.html"), (GUEST_METH, "methodology/index.html")):
             print("   embedded %-24s %-8s embedded=%s local=%s" % (label, r["status"][g], r["embedded"].get(g, "-")[:12], want[g][:12]))
-        others = [p for p in r["embedded"] if p not in (GUEST_BRAND, GUEST_METH)]
+        media_keys = [g for g in want if g.startswith(MEDIA_GUEST_PREFIX)]
+        if media_keys:
+            matched_m = sum(1 for g in media_keys if r["status"].get(g) == "match")
+            print("   embedded %-24s %d/%d match" % ("landing-media/*.webp", matched_m, len(media_keys)))
+        others = [p for p in r["embedded"] if p not in want]
         print("   other embedded files: %s" % (", ".join(others) if others else "none"))
         print("   live / %s %s (%s)   live /methodology/ %s %s (%s)" % (
             live_b[0], live_b[1][:12], "matches local" if live_b[1] == want[GUEST_BRAND] else "differs from local",
@@ -444,6 +466,26 @@ def health_checks(fly_cmd, app, domain, want, mid, machine, idx_expected=None, v
             problems.append("live %s md5 does not match local methodology/index.html" % path)
     if idx_expected and info["routes"]["/index.html"][1] != idx_expected:
         problems.append("/index.html md5 %s != expected %s" % (info["routes"]["/index.html"][1], idx_expected))
+    for gpath, wmd5 in sorted(want.items()):
+        if not gpath.startswith(MEDIA_GUEST_PREFIX):
+            continue
+        rel = "/" + gpath.replace("/usr/share/nginx/html/", "")
+        st, h, _ = fetch_full("https://%s%s" % (domain, rel))
+        info["routes"][rel] = (st, h)
+        if st != 200 or h != wmd5:
+            problems.append("live %s HTTP %s md5=%s want=%s" % (rel, st, h[:12], wmd5[:12]))
+    if any(g.startswith(MEDIA_GUEST_PREFIX) for g in want):
+        vurl = "%s/%s/demo.mp4" % (MEDIA_VIDEO_BASE, domain)
+        try:
+            vreq = urllib.request.Request(vurl, headers={"Range": "bytes=0-1023", "User-Agent": "gs-landing-sync/1.0"})
+            with urllib.request.urlopen(vreq, timeout=20) as vr:
+                vst = vr.status
+                vrng = vr.headers.get("Content-Range", "")
+            info["video_range"] = (vst, vrng)
+            if vst != 206 or not vrng.startswith("bytes 0-1023/"):
+                problems.append("video %s range status=%s Content-Range=%s" % (vurl, vst, vrng))
+        except Exception as e:
+            problems.append("video %s range check error: %s" % (vurl, e))
     if app == "gsapp-sdrmesh":
         pages = [bodies["/"], bodies["/methodology/"], bodies["/methodology/index.html"]]
         osint = sum(b.count(b"OSINT") for b in pages)
@@ -529,9 +571,13 @@ def update_app(fly_cmd, app, source_dir, machine_id=None):
                before_md5(rows[0], GUEST_BRAND), rows[0]["status"][GUEST_BRAND],
                before_md5(rows[0], GUEST_METH), rows[0]["status"][GUEST_METH],
                backup, snap, idx_before_md5, snap_src, mid, app))
+        media_pairs = local_media_files(source_dir, domain)
         args = ["machine", "update", mid, "-a", app,
                 "--file-local", "%s=%s" % (GUEST_BRAND, bh),
-                "--file-local", "%s=%s" % (GUEST_METH, me), "--yes"]
+                "--file-local", "%s=%s" % (GUEST_METH, me)]
+        for gpath, lpath in media_pairs:
+            args += ["--file-local", "%s=%s" % (gpath, lpath)]
+        args.append("--yes")
         r = fly(fly_cmd, args, check=False)
         print((r.stdout + r.stderr).strip()[-1500:])
         if r.returncode != 0:
@@ -545,15 +591,14 @@ def update_app(fly_cmd, app, source_dir, machine_id=None):
                 problems.append("config.%s changed" % k)
         eb, ea = embedded(before), embedded(after)
         for p, v in eb.items():
-            if p not in (GUEST_BRAND, GUEST_METH) and ea.get(p) != v:
+            if p not in want and ea.get(p) != v:
                 problems.append("embedded file %s changed or removed" % p)
         for p in ea:
-            if p not in eb and p not in (GUEST_BRAND, GUEST_METH):
+            if p not in eb and p not in want:
                 problems.append("unexpected embedded file %s added" % p)
-        if ea.get(GUEST_BRAND) != want[GUEST_BRAND]:
-            problems.append("embedded brand-home.html md5 mismatch")
-        if ea.get(GUEST_METH) != want[GUEST_METH]:
-            problems.append("embedded methodology/index.html md5 mismatch")
+        for gpath, wmd5 in want.items():
+            if ea.get(gpath) != wmd5:
+                problems.append("embedded %s md5 mismatch" % gpath)
         time.sleep(5)
         # index.html: compare with the pre-relaunch snapshot and restore if reverted.
         idx_post = fetch("https://%s/index.html" % domain)
@@ -572,8 +617,8 @@ def update_app(fly_cmd, app, source_dir, machine_id=None):
                 problems.append("index.html restore failed")
         man_after = rootfs_manifest(fly_cmd, app, mid, ts, "post")
         changed, removed, added = diff_manifests(man_before, man_after) if man_before and man_after else ([], [], [])
-        other_changed = [c for c in changed if c not in ("./index.html", "./brand-home.html", "./methodology/index.html")]
-        other_removed = [c for c in removed if c not in ("./brand-home.html", "./methodology/index.html")]
+        other_changed = [c for c in changed if c not in ("./index.html", "./brand-home.html", "./methodology/index.html") and not c.startswith("./landing-media/")]
+        other_removed = [c for c in removed if c not in ("./brand-home.html", "./methodology/index.html") and not c.startswith("./landing-media/")]
         rootfs_note = "no other rootfs changes"
         to_restore = [c for c in other_changed + other_removed if c not in LANDING_PATHS]
         if to_restore:
