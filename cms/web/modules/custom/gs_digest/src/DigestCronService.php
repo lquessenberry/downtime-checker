@@ -223,7 +223,7 @@ final class DigestCronService {
     $layersAdded = is_array($payload['layers']['added'] ?? NULL) ? $payload['layers']['added'] : [];
 
     // Filter only pure chores/CI/layout fixes; keep meaningful content updates even if kind === 'ui_ux'!
-    if (!$layersAdded && (preg_match(self::PURE_CHORE_RE, $subject) || preg_match(self::PURE_LAYOUT_RE, $title))) {
+    if (!$layersAdded && (preg_match(self::PURE_CHORE_RE, $title . ' ' . $subject) || preg_match(self::PURE_LAYOUT_RE, $title . ' ' . $subject))) {
       return 'skipped_chore';
     }
     if (!$layersAdded && $kind === 'ui_ux' && !preg_match(self::MEANINGFUL_RE, $title . ' ' . $subject)) {

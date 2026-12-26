@@ -156,7 +156,9 @@ final class DigestStore {
     $digestResults = [];
     $contentItemNids = $this->findContentItemsForSignal($sha, $pr);
     foreach ($domains as $domain) {
-      [$dRes, $dNode] = $this->upsertDailyDigest($domain, $digestDate, $entryNode, $contentItemNids);
+      $customHeadline = is_string($item['digest_headline'] ?? NULL) ? trim((string) $item['digest_headline']) : '';
+      $customDeck = is_string($item['digest_deck'] ?? NULL) ? trim((string) $item['digest_deck']) : '';
+      [$dRes, $dNode] = $this->upsertDailyDigest($domain, $digestDate, $entryNode, $contentItemNids, $customHeadline, $customDeck);
       $digestResults[$domain] = ['result' => $dRes, 'nid' => (int) $dNode->id(), 'slug' => (string) $dNode->get('field_machine_name')->value];
       // Cross-link every referenced wiki entry back to this digest.
       $this->linkWikiToDigest($wikiNids, (int) $dNode->id());
@@ -235,7 +237,7 @@ odeNodeInterface|null $node */
    * @return array{0: string, 1: Drupal
 odeNodeInterface}
    */
-  private function upsertDailyDigest(string $domain, string $digestDate, NodeInterface $entryNode, array $contentItemNids): array {
+  private function upsertDailyDigest(string $domain, string $digestDate, NodeInterface $entryNode, array $contentItemNids, string $customHeadline = '', string $customDeck = ''): array {
     $slug = DomainRegistry::domainSlug($domain) . '-' . $digestDate;
     $storage = $this->entityTypeManager->getStorage('node');
     $existing = $storage->loadByProperties([
@@ -333,8 +335,8 @@ odeNodeInterface|null $node */
       $meta = DomainRegistry::info($domain);
       $label = $meta['label'] ?? $domain;
       $dateLabel = DomainRegistry::formatDateLabel($digestDate);
-      $headline = self::composeHeadline($label, $entryTitles);
-      $deck = self::composeDeck($label, $dateLabel, $entryTitles, count($wikiIds), (bool) $notes);
+      $headline = $customHeadline !== '' ? Guardrails::scrub($customHeadline) : self::composeHeadline($label, $entryTitles);
+      $deck = $customDeck !== '' ? Guardrails::scrub($customDeck) : self::composeDeck($label, $dateLabel, $entryTitles, count($wikiIds), (bool) $notes);
       $node->setTitle(mb_substr($headline, 0, 250));
       $node->set('field_headline', mb_substr($headline, 0, 250));
       $node->set('field_deck', ['value' => $deck, 'format' => 'plain_text']);
@@ -440,7 +442,7 @@ odeNodeInterface|null $node */
       $node->setTitle($label);
       // Prefer richer auto-generated body, or replace bare legacy boilerplate when a new body is meaningfully better.
       $oldBody = (string) $node->get('field_body_md')->value;
-      $oldIsStub = $oldBody === '' || strlen($oldBody) < 120 || preg_match('/^Map layer added in |is referenced in "|pin added or updated in "/', $oldBody);
+      $oldIsStub = $oldBody === '' || strlen($oldBody) < 200 || preg_match('/^Map layer added in |is referenced in "|pin added or updated in "|Update context:|Describes what the app displays rather than asserting|appears in (?:Global|No Globe|Quiet|SDR)|is a mapped (?:location|reference) pin on |shared registry map layer added in |Toggle key:/', $oldBody);
       if ($isNew || strlen($body) >= strlen($oldBody) || ($oldIsStub && strlen($body) >= 80)) {
         $node->set('field_body_md', $body);
       }
@@ -900,27 +902,24 @@ odeNodeInterface|null $node */
         break;
       }
     }
-    $lead = sprintf('In this %s edition for %s (%s, CT): ', $n === 1 ? 'single-update' : 'daily', $brand, $dateLabel);
     if ($themes) {
       if (count($themes) === 1) {
-        $lead .= $themes[0] . '.';
+        $lead = $themes[0] . '.';
       }
       elseif (count($themes) === 2) {
-        $lead .= $themes[0] . ' and ' . $themes[1] . '.';
+        $lead = $themes[0] . ' and ' . $themes[1] . ($n > 2 ? sprintf(' (%d updates).', $n) : '.');
       }
       else {
-        $lead .= $themes[0] . ', ' . $themes[1] . ', and ' . $themes[2] . ($n > 3 ? ' (among ' . $n . ' updates)' : '') . '.';
+        $lead = $themes[0] . ', ' . $themes[1] . ', and ' . $themes[2] . ($n > 3 ? sprintf(' (%d updates total).', $n) : '.');
       }
     }
     else {
-      $lead .= sprintf('%d update%s.', $n, $n === 1 ? '' : 's');
+      $lead = sprintf('%d update%s published for %s on %s.', $n, $n === 1 ? '' : 's', $brand, $dateLabel);
     }
     if ($wikiCount > 0) {
-      $lead .= sprintf(' Cross-linked to %d wiki reference %s with direct /globe map links.', $wikiCount, $wikiCount === 1 ? 'entry' : 'entries');
+      $lead .= sprintf(' Includes %d reference %s linked to the map.', $wikiCount, $wikiCount === 1 ? 'entry' : 'entries');
     }
-    if ($hasFraming) {
-      $lead .= ' Interpretive or contested details are described as what the app displays.';
-    }
+    // Attribution of interpretive readings lives naturally inside each entry's prose.
     return $lead;
   }
 
