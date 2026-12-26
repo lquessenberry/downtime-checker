@@ -316,6 +316,7 @@ def build_layers(site, layers):
         add_bible_greece_rome_context(site, dest)
         add_bible_church_history(site, dest)
         add_bible_revelation_context(site, dest)
+        add_bible_american_missions(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -987,6 +988,25 @@ def add_bible_revelation_context(site, dest):
          '  <script src="/bible-revelation-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible revelation context script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-revelation-context.css?v=%s" />\n</head>' % v, "bible revelation context css"),
+    ])
+
+
+BIBLE_AMERICAN_MISSIONS_DIR = os.path.join(OUT, "bible-american-missions")
+
+
+def add_bible_american_missions(site, dest):
+    """Bruce Gore Item 5 (GS-291), globalbiblehistory only: American & Frontier Missions (1607-1900)
+    under AD 100 - Present Church History (bible-era-7), 16 dated pins and the Oregon Trail / Whitman &
+    Spalding Frontier Mission Route (1836). Loads after bible-revelation-context and before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-american-missions.js", "bible-american-missions.css"):
+        shutil.copyfile(os.path.join(BIBLE_AMERICAN_MISSIONS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-american-missions.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible american missions script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-american-missions.css?v=%s" />\n</head>' % v, "bible american missions css"),
     ])
 
 
