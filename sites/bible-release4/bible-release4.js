@@ -138,6 +138,9 @@
     jsonCache[url] = fetch(url).then(function (r) {
       if (!r.ok) throw new Error("Failed to load " + url + " (" + r.status + ")");
       return r.json();
+    }).catch(function (err) {
+      delete jsonCache[url];
+      throw err;
     });
     return jsonCache[url];
   }
@@ -265,7 +268,7 @@
           '<button type="button" class="br4-icon-btn br4-close" title="Close" aria-label="Close">&times;</button>' +
         '</div>' +
       '</header>' +
-      '<div class="br4-body"></div>';
+      '<div class="br4-body"><div class="br4-note br4-loading">Loading…</div></div>';
     document.body.appendChild(el);
     var head = el.querySelector(".br4-head");
     var body = el.querySelector(".br4-body");
@@ -1406,6 +1409,13 @@
     else if (key === "btl-geo-quiz") prom = openGeoQuiz();
     else prom = Promise.resolve({ count: 0 });
 
+    prom = Promise.resolve(prom).catch(function (err) {
+      var pnl = panels[key];
+      if (pnl && pnl.body && pnl.body.querySelector(".br4-loading")) {
+        pnl.body.innerHTML = '<div class="br4-note br4-load-error">Could not load the data for this panel. Switch the layer off and on to try again.</div>';
+      }
+      throw err;
+    });
     return prom.then(function (res) {
       layerMeta[key] = res;
       return { toolKey: key, count: (res && res.count) || 1 };

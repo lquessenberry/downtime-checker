@@ -80,6 +80,9 @@
     jsonCache[url] = fetch(url).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status + " for " + url);
       return r.json();
+    }).catch(function (err) {
+      delete jsonCache[url];
+      throw err;
     });
     return jsonCache[url];
   }
@@ -293,7 +296,7 @@
           '<button type="button" class="br5-icon-btn br5-close" title="Close" aria-label="Close">&times;</button>' +
         '</div>' +
       '</header>' +
-      '<div class="br5-body"></div>';
+      '<div class="br5-body"><div class="br5-note br5-loading">Loading…</div></div>';
     document.body.appendChild(el);
     var head = el.querySelector(".br5-head");
     var body = el.querySelector(".br5-body");
@@ -1900,6 +1903,13 @@
       prom = Promise.resolve({ count: 0 });
     }
 
+    prom = Promise.resolve(prom).catch(function (err) {
+      var pnl = panels[key];
+      if (pnl && pnl.body && pnl.body.querySelector(".br5-loading")) {
+        pnl.body.innerHTML = '<div class="br5-note br5-load-error">Could not load the data for this panel. Switch the layer off and on to try again.</div>';
+      }
+      throw err;
+    });
     return prom.then(function (res) {
       return { toolKey: key, count: (res && res.count) || 1 };
     });
