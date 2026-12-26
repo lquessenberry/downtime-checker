@@ -1,0 +1,637 @@
+/* globalbiblehistory.app only — Tribe Migrations & Heraldry layer.
+ * Maps the Twelve Tribes (all 13 tribal houses including Ephraim & Manasseh) along historical
+ * Assyrian exile overland corridors (c. 740-722 BC -> Caucasus -> Europe) and Mediterranean
+ * sea trade routes, with side-by-side Tribal Heraldry and Country/Regional Coats of Arms.
+ * All artwork is hosted locally under /bible-migrations/img/. Zero outbound links.
+ */
+(function (root) {
+  "use strict";
+  var REG = root.GSX_REGISTRY;
+  if (!REG || !REG.layers) return;
+
+  var KIND = "bible-migrations";
+  var IMG_BASE = "/bible-migrations/img/";
+
+  // Shared corridor waypoints [lat, lon]
+  var WP = {
+    samaria:    [32.276, 35.195],
+    tyre:       [33.270, 35.203],
+    nineveh:    [36.360, 43.153],
+    caucasus:   [42.740, 44.620],
+    blackSeaN:  [46.800, 35.500],
+    danube:     [45.800, 24.500],
+    centralEu:  [50.200, 14.500],
+    crete:      [35.200, 24.800],
+    sicily:     [37.500, 14.000],
+    gibraltar:  [36.140, -5.350],
+    biscay:     [45.500, -5.200]
+  };
+
+  var TRIBES = [
+    {
+      id: "reuben",
+      tribe: "Reuben",
+      country: "France",
+      name: "Reuben → France",
+      lat: 48.8566, lon: 2.3522,
+      originLat: 31.78, originLon: 35.78,
+      region: "Ancient Gilead (East of Jordan) → France (Frankish & Capetian Heraldry)",
+      dateLabel: "c. 740–722 BC (Assyrian Exile) → c. AD 700+ Frankish Heraldry",
+      yearStart: -740, yearEnd: 800,
+      corridor: "overland",
+      color: "#e65c5c",
+      symbols: ["Mandrake / Fleur-de-lis", "Water Waves", "Primal Man (Southern Camp)"],
+      tribalImg: "tribe-reuben.svg",
+      tribalCap: "Tribe of Reuben",
+      tribalSub: "Mandrake flower & wavy waters",
+      countryImg: "country-france.png",
+      countryCap: "Kingdom of France (Ancient)",
+      countrySub: "Azure field with golden fleurs-de-lis",
+      blessing: "Reuben was Jacob's firstborn, 'the beginning of my strength,' yet told 'unstable as water, thou shalt not excel' after forfeiting the birthright to Joseph's house. In Genesis 30:14 Reuben brought mandrake blossoms from the wheat harvest, and his tribe headed Israel's southern camp banner.",
+      scripture: "Genesis 30:14; Genesis 49:3–4; 1 Chronicles 5:1; Deuteronomy 33:6",
+      migration: "Deported early in the Assyrian campaigns east of the Jordan (c. 740–732 BC; 1 Chronicles 5:26), the traditional migration corridor traces Reubenite exiles north through Assyria and the Caucasus into Western Europe and Gaul (modern France).",
+      heraldryNote: "Traditional tribal charts pair Reuben with the mandrake flower and blue-and-white wavy waters. In European heraldry, the stylized three-petaled flower appears across early Frankish and French royal arms (the fleur-de-lis) from Charlemagne onward, while wavy bars and human supporters appear on historic regional arms.",
+      path: [ [31.78, 35.78], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [48.2, 11.5], [48.8566, 2.3522] ]
+    },
+    {
+      id: "simeon",
+      tribe: "Simeon",
+      country: "Spain & Portugal",
+      name: "Simeon → Spain & Portugal",
+      lat: 40.4168, lon: -3.7038,
+      originLat: 31.25, originLon: 34.79,
+      region: "Southern Canaan (Negev / within Judah) → Iberia (Spain & Portugal)",
+      dateLabel: "c. 740–722 BC (Dispersion) → Medieval Iberian Heraldry",
+      yearStart: -740, yearEnd: 1200,
+      corridor: "sea",
+      color: "#43b581",
+      symbols: ["Sword", "Walls & Towers of Shechem", "Castle / Gate"],
+      tribalImg: "tribe-simeon.svg",
+      tribalCap: "Tribe of Simeon",
+      tribalSub: "Sword & crenellated towers of Shechem",
+      countryImg: "country-iberia-castile.svg",
+      countryCap: "Castile & Iberian Heraldry",
+      countrySub: "Golden three-towered castle on crimson",
+      blessing: "Jacob's words to Simeon and Levi recalled their sword at Shechem and foretold that both tribes would be divided and scattered among Israel. Simeon received walled cities within Judah's southern allotment.",
+      scripture: "Genesis 34:25–30; Genesis 49:5–7; Joshua 19:1–9",
+      migration: "Dispersed both via Mediterranean maritime trade routes and alongside neighboring tribes after the 8th-century BC upheavals, Simeon is traditionally linked with Iberian settlements in Spain, Portugal, and Gibraltar, as well as pockets scattered across Western Europe.",
+      heraldryNote: "Simeon's traditional emblems are the sword and the walled city gate or towers of Shechem. The triple-towered castle became the defining heraldic charge of Castile, Spain, Portugal, and Gibraltar, while swords appear combined with lions and eagles across scattered European shields.",
+      path: [ [31.25, 34.79], WP.crete, WP.sicily, [39.5, 3.0], [40.4168, -3.7038] ]
+    },
+    {
+      id: "levi",
+      tribe: "Levi",
+      country: "Western Europe & Ancient Britain",
+      name: "Levi → Western Europe & Britain",
+      lat: 52.1307, lon: -3.7837,
+      originLat: 31.77, originLon: 35.23,
+      region: "48 Levitical Cities across Israel → Western Europe & Ancient Britain",
+      dateLabel: "c. 740–586 BC (Dispersion) → Ancient Celtic Era",
+      yearStart: -740, yearEnd: 100,
+      corridor: "overland",
+      color: "#8c7ae6",
+      symbols: ["Priestly Breastplate (Hoshen)", "12 Tribal Gemstones", "Urim & Thummim"],
+      tribalImg: "tribe-levi.svg",
+      tribalCap: "Tribe of Levi",
+      tribalSub: "High Priest's breastplate of 12 stones",
+      countryImg: "country-celtic-britain.svg",
+      countryCap: "Celtic & British Heritage",
+      countrySub: "Priestly & ecclesiastical stone motif",
+      blessing: "Set apart for the priesthood and teaching of the Law rather than a single territorial province, Levi was stationed in forty-eight cities distributed throughout all twelve tribes.",
+      scripture: "Exodus 28:15–21; Numbers 35:1–8; Deuteronomy 33:8–11",
+      migration: "Because Levites lived among every tribe, migration traditions place Levitical priestly families traveling alongside the northern and maritime migrations across Western Europe, with Britain serving as a later western refuge before the Christian era.",
+      heraldryNote: "Levi's emblem is the High Priest's golden breastplate set with twelve gemstones representing the twelve tribes. Rather than a single royal state shield, Levitical symbolism appears in ecclesiastical, monastic, and Celtic heritage traditions across Britain and Western Europe.",
+      path: [ [31.77, 35.23], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [49.0, 4.0], [52.1307, -3.7837] ]
+    },
+    {
+      id: "judah",
+      tribe: "Judah",
+      country: "Royal Houses of Europe (Britain & Ireland)",
+      name: "Judah → Royal Houses (Britain & Ireland)",
+      lat: 53.3498, lon: -6.2603,
+      originLat: 31.53, originLon: 35.10,
+      region: "Judea & Jerusalem → Ireland, Scotland, England & European Monarchies",
+      dateLabel: "c. 700–586 BC (Sea & Exile Routes) → Medieval Royal Heraldry",
+      yearStart: -700, yearEnd: 1300,
+      corridor: "sea",
+      color: "#3b82f6",
+      symbols: ["Lion of Judah (Azure / Red)", "Royal Scepter", "David's Harp", "Scarlet Thread / Red Hand"],
+      tribalImg: "tribe-judah.svg",
+      tribalCap: "Tribe of Judah",
+      tribalSub: "Crowned Lion of Judah on azure field",
+      countryImg: "country-uk-royal.png",
+      countryCap: "Royal Arms (UK & Ireland)",
+      countrySub: "Lions of England, Red Lion & Irish Harp",
+      blessing: "Jacob blessed Judah as 'a lion's whelp' whose scepter and lawgiver would endure, heading the eastern camp of Israel. Judah's twin lines of Zerah (marked by the scarlet thread on his hand) and Perez (line of King David) gave rise to royal lion, red-hand, and harp emblems.",
+      scripture: "Genesis 38:27–30; Genesis 49:8–10; 1 Samuel 16:23; Deuteronomy 33:7",
+      migration: "Historical migration traditions trace early Zerah-Judah maritime voyages through the Mediterranean to Iberia and Ireland, alongside later post-586 BC royal traditions connecting Ireland, Scotland (Stone of Destiny), and England.",
+      heraldryNote: "Traditional tribal color charts show Judah's Lion on azure blue, while royal European heraldry pairs the golden and red lions rampant with King David's golden harp (Ireland) and the Red Hand of Ulster—united together on the Royal Coat of Arms of the United Kingdom.",
+      path: [ [31.53, 35.10], WP.crete, WP.sicily, WP.gibraltar, WP.biscay, [53.3498, -6.2603] ]
+    },
+    {
+      id: "dan",
+      tribe: "Dan",
+      country: "Denmark",
+      name: "Dan → Denmark",
+      lat: 55.6761, lon: 12.5683,
+      originLat: 33.25, originLon: 35.65,
+      region: "Northern Israel (Laish/Dan) & Joppa → Danube Corridor & Denmark",
+      dateLabel: "c. 740–722 BC (Assyrian Exile & Sea Routes) → Nordic Heraldry",
+      yearStart: -740, yearEnd: 1190,
+      corridor: "overland",
+      color: "#22d3ee",
+      symbols: ["Serpent / Viper", "Scales of Justice", "Eagle (Northern Camp)", "Lion's Whelp"],
+      tribalImg: "tribe-dan.svg",
+      tribalCap: "Tribe of Dan",
+      tribalSub: "Serpent, scales of justice & eagle",
+      countryImg: "country-denmark.png",
+      countryCap: "Coat of Arms of Denmark",
+      countrySub: "Royal arms of the Danes (Danmark)",
+      blessing: "Dan ('to judge') was foretold to judge his people, to be 'a serpent by the way' biting the horse's heel, and by Moses to be 'a lion's whelp' leaping from Bashan. Dan also led Israel's northern camp under the eagle banner.",
+      scripture: "Genesis 49:16–18; Judges 5:17; Judges 18:29; Deuteronomy 33:22",
+      migration: "Known as seafarers ('why did Dan remain in ships?') and for naming settlements after their ancestor Dan, migration traditions trace Danite routes both along Black Sea rivers (Don, Dnieper, Danube) and by sea to Denmark ('Dan's March') and Scandinavia.",
+      heraldryNote: "Dan's tribal emblems include the serpent, the scales of justice, the eagle, and the lion's whelp. The historic Coat of Arms of Denmark features three blue lions passant with hearts, while eagles and dragon-serpent motifs (such as the wyvern) spread widely across northern European heraldry.",
+      path: [ [33.25, 35.65], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [52.0, 14.0], [55.6761, 12.5683] ]
+    },
+    {
+      id: "naphtali",
+      tribe: "Naphtali",
+      country: "Northern & Western Europe",
+      name: "Naphtali → Northern & Western Europe",
+      lat: 48.7758, lon: 9.1829,
+      originLat: 33.00, originLon: 35.50,
+      region: "Upper Galilee → Northern & Western Europe (Stag Heraldry)",
+      dateLabel: "c. 732–722 BC (Assyrian Exile) → Medieval European Heraldry",
+      yearStart: -732, yearEnd: 1250,
+      corridor: "overland",
+      color: "#ec4899",
+      symbols: ["Hind / Gazelle", "Leaping Stag", "Antlers"],
+      tribalImg: "tribe-naphtali.svg",
+      tribalCap: "Tribe of Naphtali",
+      tribalSub: "Leaping hind / stag let loose",
+      countryImg: "country-europe-stag.svg",
+      countryCap: "European Stag Heraldry",
+      countrySub: "Classic three stag antlers (Württemberg / Europe)",
+      blessing: "Jacob described Naphtali as 'a hind let loose: he giveth goodly words,' while Moses blessed Naphtali as 'satisfied with favour, and full with the blessing of the LORD.'",
+      scripture: "Genesis 49:21; Deuteronomy 33:23; 2 Kings 15:29",
+      migration: "Taken captive early during Tiglath-Pileser III's 732 BC Galilee campaign, Naphtali's migration path follows the overland Assyrian-to-Caucasus corridor into Central, Western, and Northern Europe.",
+      heraldryNote: "The hind, gazelle, or leaping stag is Naphtali's signature emblem. Across Europe, stags and stag antlers became one of the most recognizable charges and shield supporters in regional heraldry—exemplified by historic Swabian/Württemberg arms and countless European family crests.",
+      path: [ [33.00, 35.50], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [48.7758, 9.1829] ]
+    },
+    {
+      id: "gad",
+      tribe: "Gad",
+      country: "Russia & Lithuania",
+      name: "Gad → Russia & Lithuania",
+      lat: 54.6872, lon: 25.2797,
+      originLat: 32.15, originLon: 35.75,
+      region: "Gilead (East of Jordan) → Lithuania & Russia (Eastern Europe)",
+      dateLabel: "c. 740–732 BC (Assyrian Exile) → Medieval Eastern European Heraldry",
+      yearStart: -740, yearEnd: 1350,
+      corridor: "overland",
+      color: "#ef4444",
+      symbols: ["Armed Rider / Troop", "Encampment Tent", "Military Banner"],
+      tribalImg: "tribe-gad.svg",
+      tribalCap: "Tribe of Gad",
+      tribalSub: "Mounted troop rider & camp tent",
+      countryImg: "country-lithuania.png",
+      countryCap: "Coat of Arms of Lithuania",
+      countrySub: "Vytis — armored mounted rider with sword",
+      blessing: "Jacob declared, 'Gad, a troop shall overcome him: but he shall overcome at the last,' and Moses praised Gad for enlarging his borders and executing justice at the head of Israel's forces.",
+      scripture: "Genesis 49:19; Deuteronomy 33:20–21; 1 Chronicles 5:26",
+      migration: "Deported from Gilead east of the Jordan in the initial 740–732 BC Assyrian campaigns, Gad's overland trail leads north through the Caucasus passes onto the Eastern European steppe toward Lithuania and western Russia.",
+      heraldryNote: "Gad's name means 'troop,' traditionally represented by an encampment tent or an armed horseman. The charging armored rider is the centerpiece of the national Coat of Arms of Lithuania (the Vytis) as well as the historic mounted rider emblem of Moscow and Russia.",
+      path: [ [32.15, 35.75], WP.nineveh, WP.caucasus, WP.blackSeaN, [50.45, 30.52], [54.6872, 25.2797] ]
+    },
+    {
+      id: "asher",
+      tribe: "Asher",
+      country: "Phoenician Ports, Iberia & Nordic Coast",
+      name: "Asher → Maritime Ports & Nordic Coast",
+      lat: 59.3293, lon: 18.0686,
+      originLat: 33.10, originLon: 35.15,
+      region: "Galilee Coast (near Tyre & Sidon) → Maritime Europe, Iberia & Sweden",
+      dateLabel: "c. 1000–722 BC (Maritime Trade & Exile) → European Heraldry",
+      yearStart: -1000, yearEnd: 1300,
+      corridor: "sea",
+      color: "#10b981",
+      symbols: ["Olive Tree", "Royal Goblet / Cup", "Bread & Royal Dainties"],
+      tribalImg: "tribe-asher.svg",
+      tribalCap: "Tribe of Asher",
+      tribalSub: "Fruitful olive tree & golden royal goblet",
+      countryImg: "country-sweden.png",
+      countryCap: "Nordic & Maritime Royal Arms",
+      countrySub: "Great Coat of Arms of Sweden",
+      blessing: "Jacob promised that 'out of Asher his bread shall be fat, and he shall yield royal dainties,' and Moses added, 'let him dip his foot in oil. Thy shoes shall be iron and brass.'",
+      scripture: "Genesis 49:20; Deuteronomy 33:24–25; Joshua 19:24–31",
+      migration: "Bordering the ancient Phoenician ports of Tyre and Sidon, Asherite sea-traders are linked in migration traditions with Mediterranean maritime voyages to Carthage, the mineral ports of Iberia, Britain/Ireland, and onward to northern European and Nordic coasts.",
+      heraldryNote: "Asher's symbols are the abundant olive tree and the royal golden goblet or bread of kings. Royal crowns, goblets, and maritime abundance motifs recur across Iberian, British, and Nordic coats of arms.",
+      path: [ [33.10, 35.15], WP.tyre, WP.crete, WP.sicily, WP.gibraltar, WP.biscay, [52.2, -7.1], [59.3293, 18.0686] ]
+    },
+    {
+      id: "issachar",
+      tribe: "Issachar",
+      country: "Germany & Central/Eastern Europe",
+      name: "Issachar → Germany & Central Europe",
+      lat: 52.5200, lon: 13.4050,
+      originLat: 32.55, originLon: 35.35,
+      region: "Jezreel Valley → Germany & Central / Eastern Europe",
+      dateLabel: "c. 722 BC (Assyrian Exile) → Medieval Central European Heraldry",
+      yearStart: -722, yearEnd: 1200,
+      corridor: "overland",
+      color: "#f59e0b",
+      symbols: ["Burdened Donkey / Ass", "Sun & Crescent Moon", "Understanding of the Times"],
+      tribalImg: "tribe-issachar.svg",
+      tribalCap: "Tribe of Issachar",
+      tribalSub: "Sun, crescent moon & burdened donkey",
+      countryImg: "country-germany.png",
+      countryCap: "Coat of Arms of Germany",
+      countrySub: "Central European imperial heraldry",
+      blessing: "Jacob pictured Issachar as 'a strong ass couching down between two burdens' who saw that 'the land was pleasant,' while 1 Chronicles 12:32 notes Issachar's men 'had understanding of the times.'",
+      scripture: "Genesis 49:14–15; Deuteronomy 33:18; 1 Chronicles 12:32",
+      migration: "Carried into Assyrian exile with the fall of Samaria (722 BC), Issachar's overland migration path crosses the Caucasus and Black Sea steppe into the fertile heartland of Central Europe between Western Europe and the East.",
+      heraldryNote: "Traditional charts assign Issachar the donkey (patient strength between two burdens) alongside the sun and moon (reckoning of the times). Donkey crests appear in historic German and Polish family heraldry, while the central European heartland sits squarely between western and eastern powers.",
+      path: [ [32.55, 35.35], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.danube, [52.5200, 13.4050] ]
+    },
+    {
+      id: "zebulun",
+      tribe: "Zebulun",
+      country: "Netherlands (Holland)",
+      name: "Zebulun → Netherlands (Holland)",
+      lat: 52.3676, lon: 4.9041,
+      originLat: 32.72, originLon: 35.22,
+      region: "Lower Galilee → Netherlands (Holland & North Sea Harbors)",
+      dateLabel: "c. 722 BC (Assyrian Exile) → Dutch Maritime Republic",
+      yearStart: -722, yearEnd: 1600,
+      corridor: "overland",
+      color: "#38bdf8",
+      symbols: ["Sailing Ship", "Haven of the Sea", "Harbor Waves"],
+      tribalImg: "tribe-zebulun.svg",
+      tribalCap: "Tribe of Zebulun",
+      tribalSub: "Ancient sailing ship at harbor waves",
+      countryImg: "country-holland.png",
+      countryCap: "Coat of Arms of Holland",
+      countrySub: "Historic Dutch & Frisian maritime heraldry",
+      blessing: "Jacob foretold that 'Zebulun shall dwell at the haven of the sea; and he shall be for an haven of ships,' and Moses added that they would draw upon 'the abundance of the seas, and of treasures hid in the sand.'",
+      scripture: "Genesis 49:13; Deuteronomy 33:18–19",
+      migration: "Following the 722 BC Assyrian exile, migration traditions trace Zebulun's overland route through the Caucasus and northern European river basins to the low-lying North Sea coast of the Netherlands (Holland & Friesland).",
+      heraldryNote: "Zebulun's hallmark emblem is the sailing ship and safe harbor. Holland's historic maritime cities, reclaimed coastal lands, and Rotterdam—one of the world's great harbors—pair directly with historic Dutch ship crests and the Coat of Arms of Holland.",
+      path: [ [32.72, 35.22], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [52.3676, 4.9041] ]
+    },
+    {
+      id: "ephraim",
+      tribe: "Ephraim",
+      country: "Great Britain",
+      name: "Ephraim → Great Britain",
+      lat: 51.5074, lon: -0.1278,
+      originLat: 32.22, originLon: 35.26,
+      region: "Central Hill Country (Samaria) → Great Britain",
+      dateLabel: "c. 722 BC (Fall of Samaria) → British Royal Heraldry",
+      yearStart: -722, yearEnd: 1707,
+      corridor: "overland",
+      color: "#a855f7",
+      symbols: ["Wild Bull / Ox (Western Camp)", "Unicorn", "Pushing Horns"],
+      tribalImg: "tribe-ephraim.svg",
+      tribalCap: "Tribe of Ephraim",
+      tribalSub: "Wild bull / ox & unicorn horns",
+      countryImg: "country-scotland-unicorn.png",
+      countryCap: "British Royal Arms (Unicorn)",
+      countrySub: "Crowned Unicorn & Lion royal supporters",
+      blessing: "Receiving Jacob's crossed-hand firstborn blessing over Joseph's house, Ephraim was promised to become 'a multitude of nations,' and Moses declared 'his glory is like the firstling of his bullock, and his horns are like the horns of unicorns.'",
+      scripture: "Genesis 48:14–20; Deuteronomy 33:13–17",
+      migration: "As the leading tribe of the northern Kingdom of Israel (Samaria, fell 722 BC), Ephraim's traditional migration path moves from Assyria over the Caucasus and across northern Europe to the British Isles.",
+      heraldryNote: "Ephraim led Israel's western camp under the bull banner and carries the horn/unicorn motif from Deuteronomy 33:17. In British heraldry, the crowned Unicorn stands opposite the Lion of Judah as royal supporter of the United Kingdom, alongside Britain's traditional John Bull emblem.",
+      path: [ [32.22, 35.26], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5074, -0.1278] ]
+    },
+    {
+      id: "manasseh",
+      tribe: "Manasseh",
+      country: "United States",
+      name: "Manasseh → United States",
+      lat: 38.9072, lon: -77.0369,
+      originLat: 32.60, originLon: 35.80,
+      region: "Bashan & Central Canaan → Britain → United States",
+      dateLabel: "c. 740–722 BC (Assyrian Exile) → AD 1776–1782 Great Seal",
+      yearStart: -740, yearEnd: 1782,
+      corridor: "overland",
+      color: "#60a5fa",
+      symbols: ["Bundle of Arrows & Bow", "Diagonal Saltire Cross (Crossed Arms)", "Olive Branch"],
+      tribalImg: "tribe-manasseh.svg",
+      tribalCap: "Tribe of Manasseh",
+      tribalSub: "Bundle of arrows & diagonal cross",
+      countryImg: "country-usa.png",
+      countryCap: "Great Seal of the United States",
+      countrySub: "Bald Eagle clutching 13 arrows & olive branch",
+      blessing: "Jacob crossed his arms to bless Joseph's sons—promising Manasseh, 'he also shall become a people, and he also shall be great'—while Joseph's bow 'abode in strength.'",
+      scripture: "Genesis 48:14–19; Genesis 49:22–26; Deuteronomy 33:17",
+      migration: "Deported from Bashan and Samaria (740–722 BC), migration traditions trace Manasseh alongside Ephraim across Europe to the British Isles and onward across the Atlantic to North America.",
+      heraldryNote: "Manasseh's traditional symbols are the bundle of arrows/bow (Joseph's strength) and the diagonal cross (Jacob's crossed arms). Adopted in 1782, the Great Seal of the United States prominently features an eagle clutching a bundle of thirteen arrows in one talon and an olive branch in the other.",
+      path: [ [32.60, 35.80], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5, -0.1], [46.0, -35.0], [38.9072, -77.0369] ]
+    },
+    {
+      id: "benjamin",
+      tribe: "Benjamin",
+      country: "Norway",
+      name: "Benjamin → Norway",
+      lat: 59.9139, lon: 10.7522,
+      originLat: 31.86, originLon: 35.22,
+      region: "Benjamin Plateau (north of Jerusalem) → Norway (Oslo)",
+      dateLabel: "c. 722–586 BC (Dispersion) → Nordic Heraldry",
+      yearStart: -722, yearEnd: 1280,
+      corridor: "overland",
+      color: "#fb923c",
+      symbols: ["Wolf of Benjamin", "Light-Bearer / Torch"],
+      tribalImg: "tribe-benjamin.svg",
+      tribalCap: "Tribe of Benjamin",
+      tribalSub: "Prowling wolf of Benjamin",
+      countryImg: "country-norway.png",
+      countryCap: "Coat of Arms of Norway",
+      countrySub: "Norwegian royal heraldry (Oslo wolf motif)",
+      blessing: "Jacob's final tribal blessing declared, 'Benjamin shall ravin as a wolf: in the morning he shall devour the prey, and at night he shall divide the spoil,' while Moses called Benjamin 'the beloved of the LORD.'",
+      scripture: "Genesis 49:27; Deuteronomy 33:12; 1 Kings 11:36",
+      migration: "Remaining with Judah as a 'light' in Jerusalem before later dispersions, migration traditions trace Benjaminite branches northward through Europe into Scandinavia and Norway.",
+      heraldryNote: "The wolf is Benjamin's traditional heraldic charge. Alongside Norway's historic royal coat of arms, wolf motifs appear prominently in Norwegian regional and family heraldry and historic Nordic emblems.",
+      path: [ [31.86, 35.22], WP.nineveh, WP.caucasus, WP.blackSeaN, [53.5, 19.0], [59.9139, 10.7522] ]
+    }
+  ];
+
+  var byId = {};
+  TRIBES.forEach(function (t) { byId[t.id] = t; });
+
+  // Register dedicated category AND also add layer in the proper time-period category (bible-era-4: 930-586 BC)
+  var CAT_ID = "bible-migrations";
+  if (!REG.newGroups.some(function (g) { return g.id === CAT_ID; })) {
+    REG.newGroups.push({ id: CAT_ID, label: "Tribe Migrations & Heraldry" });
+  }
+
+  var LAYER_DEFS = [
+    {
+      key: "bm-tribes-heraldry",
+      name: "12 Tribes Migrations & Heraldry",
+      group: CAT_ID,
+      sub: "Migrations & Heraldry",
+      color: "#f3c969",
+      desc: "Traces the historical Assyrian exile (c. 740–722 BC) overland and Mediterranean sea migration traditions for all 13 tribal houses, with clickable dated pins and side-by-side Tribal Heraldry and Country Coats of Arms.",
+      credit: "Scripture blessings from Genesis 49 & Deuteronomy 33. Local heraldry artwork; zero outbound links."
+    },
+    {
+      key: "bm-era4-tribe-migrations",
+      name: "Tribe Migrations & Heraldry (740–722 BC Exile)",
+      group: "bible-era-4",
+      sub: "Divided Kingdom & Exile",
+      color: "#f3c969",
+      desc: "Assyrian Exile (740–722 BC) overland and Mediterranean migration corridors for all 13 tribal houses, with dated pins and side-by-side Tribal & Country Heraldry cards.",
+      credit: "Scripture blessings from Genesis 49 & Deuteronomy 33. Local heraldry artwork; zero outbound links."
+    }
+  ];
+
+  LAYER_DEFS.forEach(function (def) {
+    if (REG.layers.some(function (x) { return x.key === def.key; })) return;
+    REG.layers.push({
+      key: def.key,
+      name: def.name,
+      group: def.group,
+      sub: def.sub,
+      kind: KIND,
+      color: def.color,
+      count: TRIBES.length,
+      desc: def.desc,
+      credit: def.credit
+    });
+  });
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var routeHandles = {};
+  var activeItemsByKey = {};
+  var viewerRef = null;
+  var clickHandlerBound = false;
+
+  function drawMigrationRoutes(layerKey) {
+    if (!viewerRef || viewerRef.isDestroyed() || !root.Cesium) return;
+    removeMigrationRoutes(layerKey);
+    var Cesium = root.Cesium;
+    var entities = [];
+
+    TRIBES.forEach(function (t) {
+      var flat = [];
+      t.path.forEach(function (pt) { flat.push(pt[1], pt[0]); });
+      var col = Cesium.Color.fromCssColorString(t.color).withAlpha(0.86);
+      var mat = t.corridor === "sea"
+        ? new Cesium.PolylineDashMaterialProperty({ color: col, dashLength: 14 })
+        : new Cesium.PolylineArrowMaterialProperty(col);
+      var ent = viewerRef.entities.add({
+        name: t.name,
+        polyline: {
+          positions: Cesium.Cartesian3.fromDegreesArray(flat),
+          width: t.corridor === "sea" ? 3.5 : 4.5,
+          clampToGround: true,
+          material: mat
+        }
+      });
+      ent._bmTribeId = t.id;
+      ent._bmLayerKey = layerKey;
+      entities.push(ent);
+    });
+
+    routeHandles[layerKey] = entities;
+    if (viewerRef.scene && viewerRef.scene.requestRender) viewerRef.scene.requestRender();
+  }
+
+  function removeMigrationRoutes(layerKey) {
+    var list = routeHandles[layerKey];
+    if (!list) return;
+    delete routeHandles[layerKey];
+    if (!viewerRef || viewerRef.isDestroyed()) return;
+    list.forEach(function (e) {
+      try { viewerRef.entities.remove(e); } catch (err) {}
+    });
+    if (viewerRef.scene && viewerRef.scene.requestRender) viewerRef.scene.requestRender();
+  }
+
+  function flyToOverview(viewer) {
+    if (!viewer || viewer.isDestroyed() || !root.Cesium) return;
+    if (root.__gsaTimelineStepping) return;
+    try {
+      var Cesium = root.Cesium;
+      viewer.camera.cancelFlight();
+      viewer.camera.flyTo({
+        destination: Cesium.Cartesian3.fromDegrees(14.5, 45.0, 6200000),
+        orientation: { heading: 0, pitch: Cesium.Math.toRadians(-86), roll: 0 },
+        duration: 1.25
+      });
+      if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
+    } catch (e) {}
+  }
+
+  function openTribeById(tribeId, layerKey) {
+    var key = layerKey || "bm-tribes-heraldry";
+    var items = activeItemsByKey[key] || activeItemsByKey["bm-tribes-heraldry"] || activeItemsByKey["bm-era4-tribe-migrations"];
+    if (!items) return;
+    var match = null;
+    for (var i = 0; i < items.length; i += 1) {
+      if (items[i].bmId === tribeId) { match = items[i]; break; }
+    }
+    if (!match) return;
+    if (viewerRef && !viewerRef.isDestroyed() && root.Cesium) {
+      var Cesium = root.Cesium;
+      viewerRef.camera.flyTo({
+        destination: Cesium.Cartesian3.fromDegrees(match.lon, match.lat, 2400000),
+        orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 },
+        duration: 0.9
+      });
+    }
+    // Use GsaExtraLayers / cesium card if available
+    if (root.GsaExtraLayers && typeof root.GsaExtraLayers.popupHtml === "function") {
+      var card = document.getElementById("selected-card");
+      var body = document.getElementById("selected-body") || (card && card.querySelector(".pin-card-body, .card-body"));
+      var titleEl = document.getElementById("selected-title") || (card && card.querySelector("h2, h3, strong"));
+      if (card && body) {
+        if (titleEl) titleEl.textContent = match.name;
+        body.innerHTML = loader.popupHtml(match);
+        card.hidden = false;
+        card.classList.add("is-open");
+      }
+    }
+  }
+
+  function bindGlobalClicks() {
+    if (clickHandlerBound) return;
+    clickHandlerBound = true;
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-bm-jump]") : null;
+      if (!btn) return;
+      ev.preventDefault();
+      var tid = btn.getAttribute("data-bm-jump");
+      var lk = btn.getAttribute("data-bm-layer") || "";
+      openTribeById(tid, lk);
+    });
+  }
+
+  var loader = {
+    add: function (Lr, s, api) {
+      viewerRef = api.viewer();
+      bindGlobalClicks();
+      var items = TRIBES.map(function (t) {
+        return {
+          lat: t.lat,
+          lon: t.lon,
+          name: t.name,
+          region: t.region,
+          dateLabel: t.dateLabel,
+          yearStart: t.yearStart,
+          yearEnd: t.yearEnd,
+          bmId: t.id,
+          bmLayer: Lr.key,
+          xlKey: Lr.key,
+          size: 13,
+          color: t.color
+        };
+      });
+      activeItemsByKey[Lr.key] = items;
+      var h = api.drawPins(Lr, s, items);
+      drawMigrationRoutes(Lr.key);
+      flyToOverview(viewerRef);
+      return h;
+    },
+    remove: function (Lr, s, api) {
+      removeMigrationRoutes(Lr.key);
+      delete activeItemsByKey[Lr.key];
+      api.removePins(Lr);
+    },
+    popupHtml: function (item) {
+      var t = byId[item.bmId] || TRIBES[0];
+      var lk = item.bmLayer || item.xlKey || "bm-tribes-heraldry";
+      var out = [];
+      out.push('<span class="bm-kicker">TRIBE MIGRATIONS &amp; HERALDRY · ' + esc(t.tribe.toUpperCase()) + ' → ' + esc(t.country.toUpperCase()) + '</span>');
+      out.push('<span class="gsx-card-region">' + esc(t.region) + '</span>');
+      out.push('<span class="bm-date-badge">' + esc(t.dateLabel) + '</span>');
+
+      // Side-by-side Tribal Heraldry + Country Coat of Arms
+      out.push(
+        '<div class="bm-heraldry-grid">' +
+          '<div class="bm-heraldry-card">' +
+            '<span class="bm-heraldry-role">Tribal Heraldry</span>' +
+            '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(t.tribalImg) + '" alt="' + esc(t.tribalCap) + '" loading="eager" /></div>' +
+            '<span class="bm-heraldry-cap">' + esc(t.tribalCap) + '</span>' +
+            '<span class="bm-heraldry-sub">' + esc(t.tribalSub) + '</span>' +
+          '</div>' +
+          '<div class="bm-heraldry-card">' +
+            '<span class="bm-heraldry-role">Country / Regional</span>' +
+            '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(t.countryImg) + '" alt="' + esc(t.countryCap) + '" loading="eager" /></div>' +
+            '<span class="bm-heraldry-cap">' + esc(t.countryCap) + '</span>' +
+            '<span class="bm-heraldry-sub">' + esc(t.countrySub) + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+
+      // Symbol pills
+      out.push('<div class="bm-symbols-row">' + t.symbols.map(function (sym) {
+        return '<span class="bm-sym-pill">' + esc(sym) + '</span>';
+      }).join("") + '</div>');
+
+      // Migration corridor
+      out.push(
+        '<div class="bm-section">' +
+          '<span class="bm-section-title">Migration Corridor</span>' +
+          esc(t.migration) +
+        '</div>'
+      );
+
+      // Heraldry comparison
+      out.push(
+        '<div class="bm-section">' +
+          '<span class="bm-section-title">Heraldry Comparison</span>' +
+          esc(t.heraldryNote) +
+        '</div>'
+      );
+
+      // Biblical blessing & Scripture
+      out.push(
+        '<div class="bm-section">' +
+          '<span class="bm-section-title">Biblical Blessing &amp; Allotment</span>' +
+          esc(t.blessing) +
+          '<span class="bm-scripture">Scripture: ' + esc(t.scripture) + '</span>' +
+        '</div>'
+      );
+
+      // Route legend
+      out.push(
+        '<div class="bm-legend">' +
+          '<span class="bm-legend-item"><i style="background:#f3c969"></i>Overland Exile Corridor (Assyria → Caucasus → Europe)</span>' +
+          '<span class="bm-legend-item"><i style="background:#43b581;border-top:2px dashed #43b581;height:0"></i>Mediterranean Sea Trade Corridor</span>' +
+        '</div>'
+      );
+
+      // Quick tribe switcher bar
+      out.push(
+        '<div class="bm-nav-bar" aria-label="Jump to another tribe">' +
+          TRIBES.map(function (tr) {
+            var cls = tr.id === t.id ? "bm-nav-btn is-current" : "bm-nav-btn";
+            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(tr.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(tr.tribe) + '</button>';
+          }).join("") +
+        '</div>'
+      );
+
+      out.push('<span class="gsx-card-credit">Traditional migration &amp; heraldry overview. Dates approximate; local artwork, zero outbound links.</span>');
+      return out.join("");
+    }
+  };
+
+  function register() {
+    if (root.GsaExtraLayers && root.GsaExtraLayers.register) root.GsaExtraLayers.register(KIND, loader);
+  }
+  register();
+  document.addEventListener("DOMContentLoaded", register);
+
+  root.GsaBibleMigrations = {
+    tribes: TRIBES,
+    byId: byId,
+    openTribe: openTribeById,
+    popupHtml: loader.popupHtml
+  };
+})(window);

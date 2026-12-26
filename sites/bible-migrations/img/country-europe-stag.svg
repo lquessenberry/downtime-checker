@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="European Stag Heraldry — Classic Stag Antlers & Escutcheon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6b830"/>
+      <stop offset="100%" stop-color="#c29218"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Classic Württemberg-style 3 Black Stag Antlers on Gold -->
+      
+        <g transform="translate(120,78)" fill="#141820">
+          <path d="M-64,8 C-30,-8 20,-10 64,6 C52,16 18,4 -16,6 C-38,8 -54,14 -64,8 Z"/>
+          <path d="M-38,2 L-46,-14 L-32,-2 Z"/>
+          <path d="M-12,0 L-16,-18 L-4,-2 Z"/>
+          <path d="M16,-1 L18,-18 L26,0 Z"/>
+          <path d="M42,2 L48,-14 L50,4 Z"/>
+        </g>
+      
+        <g transform="translate(120,128)" fill="#141820">
+          <path d="M-64,8 C-30,-8 20,-10 64,6 C52,16 18,4 -16,6 C-38,8 -54,14 -64,8 Z"/>
+          <path d="M-38,2 L-46,-14 L-32,-2 Z"/>
+          <path d="M-12,0 L-16,-18 L-4,-2 Z"/>
+          <path d="M16,-1 L18,-18 L26,0 Z"/>
+          <path d="M42,2 L48,-14 L50,4 Z"/>
+        </g>
+      
+        <g transform="translate(120,178)" fill="#141820">
+          <path d="M-64,8 C-30,-8 20,-10 64,6 C52,16 18,4 -16,6 C-38,8 -54,14 -64,8 Z"/>
+          <path d="M-38,2 L-46,-14 L-32,-2 Z"/>
+          <path d="M-12,0 L-16,-18 L-4,-2 Z"/>
+          <path d="M16,-1 L18,-18 L26,0 Z"/>
+          <path d="M42,2 L48,-14 L50,4 Z"/>
+        </g>
+      
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">EUROPEAN STAG</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">NORTHERN & WESTERN EUROPE</text>
+</svg>

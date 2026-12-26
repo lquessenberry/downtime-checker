@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Tribe of Gad Heraldry — Mounted Troop & Camp Tent">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a1f1f"/>
+      <stop offset="100%" stop-color="#3d0e0e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Encampment Tent in background -->
+      <polygon points="120,50 64,132 176,132" fill="#e6dcc3" stroke="#5c4210" stroke-width="2"/>
+      <polygon points="120,50 104,132 136,132" fill="#3a2818"/>
+      <line x1="120" y1="38" x2="120" y2="52" stroke="url(#gold)" stroke-width="3"/>
+      <polygon points="120,38 144,44 120,50" fill="url(#gold)"/>
+      <!-- Armored Rider / Knight Silhouette in foreground -->
+      <g transform="translate(120,174)" fill="url(#gold)" stroke="#5c4210" stroke-width="2" stroke-linejoin="round">
+        <!-- Horse body -->
+        <path d="M-34,6 C-16,-10 18,-10 34,2 C44,10 42,26 28,30 L-28,30 C-42,26 -42,14 -34,6 Z"/>
+        <!-- Horse neck & head -->
+        <path d="M22,0 L42,-28 L56,-20 L48,-10 L36,12 Z"/>
+        <!-- Horse legs -->
+        <path d="M-28,28 L-44,56 L-34,58 L-18,30 Z"/>
+        <path d="M-12,28 L-16,58 L-6,58 L-2,30 Z"/>
+        <path d="M16,28 L26,56 L36,52 L26,26 Z"/>
+        <path d="M28,24 L48,44 L54,36 L34,16 Z"/>
+        <!-- Rider torso, helmet & raised sword -->
+        <rect x="-10" y="-32" width="18" height="32" rx="4"/>
+        <circle cx="-1" cy="-42" r="9"/>
+        <path d="M6,-26 L30,-48 L36,-42 L12,-18 Z"/>
+        <line x1="-14" y1="-20" x2="-46" y2="-48" stroke="#e8f0f8" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">GAD</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">TROOP · RIDER & CAMP TENT</text>
+</svg>
