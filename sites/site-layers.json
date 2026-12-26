@@ -32,6 +32,11 @@
     },
     {
       "group": "bible-timeline",
+      "name": "Play Timeline: Tribe Migrations & Heraldry",
+      "attrs": "data-xl-toggle=bt-play-tribe-migrations data-xl-sub=Tribe Migrations & Heraldry"
+    },
+    {
+      "group": "bible-timeline",
       "name": "Play Timeline: Return, Empires & Maccabees",
       "attrs": "data-xl-toggle=bt-era-5 data-xl-sub=Return, Empires & Maccabees"
     },
@@ -429,6 +434,11 @@
       "group": "bible-migrations",
       "name": "12 Tribes Migrations & Heraldry",
       "attrs": "data-xl-toggle=bm-tribes-heraldry data-xl-sub=Migrations & Heraldry"
+    },
+    {
+      "group": "bible-migrations",
+      "name": "Play Tribe Migrations Timeline",
+      "attrs": "data-xl-toggle=bm-play-tribe-migrations data-xl-sub=Migrations & Heraldry"
     },
     {
       "group": "bible-prophecy",

@@ -823,7 +823,7 @@ def add_bible_migrations(site, dest):
     & Country Coats of Arms, plus placement in 930-586 BC Divided Kingdom & Exile) — globalbiblehistory only.
     Loads after bible-release5.js and before extra-layers.js. All images hosted locally; zero outbound links."""
     v = site["v"]
-    for name in ("bible-migrations.js", "bible-migrations.css"):
+    for name in ("bible-migrations.js", "bible-migrations.css", "bible-migrations-timeline.js", "bible-migrations-timeline.css"):
         shutil.copyfile(os.path.join(BIBLE_MIGRATIONS_DIR, name), os.path.join(dest, name))
     img_src = os.path.join(BIBLE_MIGRATIONS_DIR, "img")
     img_dst = os.path.join(dest, "bible-migrations", "img")
@@ -832,9 +832,9 @@ def add_bible_migrations(site, dest):
     shutil.copytree(img_src, img_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-migrations.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         '  <script src="/bible-migrations.js?v=%s"></script>\n  <script src="/bible-migrations-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
          "bible migrations script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-migrations.css?v=%s" />\n</head>' % v, "bible migrations css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-migrations.css?v=%s" />\n  <link rel="stylesheet" href="/bible-migrations-timeline.css?v=%s" />\n</head>' % (v, v), "bible migrations css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-prophecy", group: "group-bible-prophecy",',
