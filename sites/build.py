@@ -325,6 +325,7 @@ def build_layers(site, layers):
         add_bible_gospels(site, dest)
         add_bible_life_of_david(site, dest)
         add_bible_silent_years(site, dest)
+        add_bible_prophets(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -1164,6 +1165,25 @@ def add_bible_silent_years(site, dest):
          '  <script src="/bible-silent-years.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible silent years script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-silent-years.css?v=%s" />\n</head>' % v, "bible silent years css"),
+    ])
+
+
+BIBLE_PROPHETS_DIR = os.path.join(OUT, "bible-prophets")
+
+
+def add_bible_prophets(site, dest):
+    """Divided Kingdom Writing Prophets (930-586 BC) (GS-304), globalbiblehistory only: 14 dated pins in
+    chronological order from Obadiah (c. 845 BC) to Jeremiah in Egypt (c. 585 BC), with prophetic mission / oracle
+    arcs and Prev / Next study buttons, under 930-586 BC Divided Kingdom & Exile (bible-era-4).
+    Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-prophets.js", "bible-prophets.css"):
+        shutil.copyfile(os.path.join(BIBLE_PROPHETS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-prophets.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible prophets script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-prophets.css?v=%s" />\n</head>' % v, "bible prophets css"),
     ])
 
 
