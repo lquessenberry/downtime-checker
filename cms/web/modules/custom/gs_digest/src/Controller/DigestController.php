@@ -245,29 +245,6 @@ final class DigestController extends ControllerBase {
     foreach ($digest['wiki_entries'] as $w) {
       $wikiEntries[] = ['title' => (string) $w['title'], 'url' => $this->withPreview('/wiki/' . $w['slug'], $preview)];
     }
-    $mapReferences = [];
-    foreach (($page['map_references'] ?? []) as $mr) {
-      $gUrl = (string) ($mr['globe_url'] ?? '');
-      if ($gUrl === '') {
-        continue;
-      }
-      $stageUrl = '';
-      if (str_contains($gUrl, '://globalstatus.app/')) {
-        $q = parse_url($gUrl, PHP_URL_QUERY);
-        $stageUrl = '/globe' . ($q ? ('?' . $q) : '');
-      }
-      $dom = (string) ($mr['app_domain'] ?? '');
-      $mapReferences[] = [
-        'globe_url' => $gUrl,
-        'stage_url' => $stageUrl,
-        'app_domain' => $dom,
-        'link_title' => (string) ($mr['link_title'] ?: ($mr['globe_title'] ?: ('Open on ' . $dom))),
-        'screenshot_url' => (string) ($mr['screenshot_url'] ?? ''),
-        'screenshot_alt' => (string) ($mr['screenshot_alt'] ?: ($page['title'] . ' on ' . $dom)),
-        'capture_status' => (string) ($mr['capture_status'] ?? 'pending'),
-        'capture_mode' => (string) ($mr['capture_mode'] ?? 'url'),
-      ];
-    }
     $refs = [];
     foreach ($digest['layers'] as $l) {
       $refs[] = (string) $l['title'];
@@ -375,6 +352,29 @@ final class DigestController extends ControllerBase {
         'title' => (string) ($gl['title'] ?: 'Open on map'),
         'uri' => $uri,
         'stage_url' => $stageUrl,
+      ];
+    }
+    $mapReferences = [];
+    foreach (($page['map_references'] ?? []) as $mr) {
+      $gUrl = DomainRegistry::withDirectMapParams((string) ($mr['globe_url'] ?? ''));
+      if ($gUrl === '') {
+        continue;
+      }
+      $stageUrl = '';
+      if (str_contains($gUrl, '://globalstatus.app/')) {
+        $q = parse_url($gUrl, PHP_URL_QUERY);
+        $stageUrl = DomainRegistry::withDirectMapParams('/globe' . ($q ? ('?' . $q) : ''));
+      }
+      $dom = (string) ($mr['app_domain'] ?? '');
+      $mapReferences[] = [
+        'globe_url' => $gUrl,
+        'stage_url' => $stageUrl,
+        'app_domain' => $dom,
+        'link_title' => (string) ($mr['link_title'] ?: ($mr['globe_title'] ?: ('Open on ' . $dom))),
+        'screenshot_url' => (string) ($mr['screenshot_url'] ?? ''),
+        'screenshot_alt' => (string) ($mr['screenshot_alt'] ?: ($page['title'] . ' on ' . $dom)),
+        'capture_status' => (string) ($mr['capture_status'] ?? 'pending'),
+        'capture_mode' => (string) ($mr['capture_mode'] ?? 'url'),
       ];
     }
     $refs = [];
