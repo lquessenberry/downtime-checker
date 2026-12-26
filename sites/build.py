@@ -318,6 +318,7 @@ def build_layers(site, layers):
         add_bible_revelation_context(site, dest)
         add_bible_american_missions(site, dest)
         add_bible_women_of_god(site, dest)
+        add_bible_creation_flood(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -1026,6 +1027,23 @@ def add_bible_women_of_god(site, dest):
          '  <script src="/bible-women-of-god.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible women of god script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-women-of-god.css?v=%s" />\n</head>' % v, "bible women of god css"),
+    ])
+
+BIBLE_CREATION_FLOOD_DIR = os.path.join(OUT, "bible-creation-flood")
+
+
+def add_bible_creation_flood(site, dest):
+    """Creation & Global Flood Evidence (c. 4004-2348 BC) under bible-era-0 and Standalone Interactive
+    Adam to Jesus Chronology & Lifespans (4004 BC - Sept 11, 3 BC) under bible-timeline (GS-286),
+    globalbiblehistory only. Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-creation-flood.js", "bible-creation-flood.css"):
+        shutil.copyfile(os.path.join(BIBLE_CREATION_FLOOD_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-creation-flood.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible creation flood script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-creation-flood.css?v=%s" />\n</head>' % v, "bible creation flood css"),
     ])
 
 
