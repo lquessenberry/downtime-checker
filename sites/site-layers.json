@@ -592,6 +592,11 @@
     },
     {
       "group": "bible-era-7",
+      "name": "American & Frontier Missions (1607–1900)",
+      "attrs": "data-xl-toggle=bam-american-frontier-missions data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
       "name": "Modern Church, Bible Translation & Israel (AD 1900–Present)",
       "attrs": "data-xl-toggle=bch-modern-church data-xl-sub=Church History"
     }
