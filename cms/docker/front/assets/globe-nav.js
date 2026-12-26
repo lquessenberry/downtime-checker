@@ -10,7 +10,7 @@
   var path = (location.pathname || "").replace(/\/+$/, "");
   var q = new URLSearchParams(location.search);
   var framed = false; try { framed = w.self !== w.top; } catch (e) { framed = true; }
-  if (path !== "/globe" || q.get("embed") === "1" || q.get("preview") === "1" || framed) return;
+  if (path !== "/globe" || q.get("embed") === "1" || q.get("preview") === "1" || q.get("screenshot") === "1" || framed) return;
 
   var KEY = "gs-front-nav-collapsed";
   var TOGGLES = "[data-layer-toggle],[data-xl-toggle],[data-cf-toggle],[data-sdr-toggle]";
@@ -26,6 +26,17 @@
     ".gs-unlock__box{background:#0f1726;color:#e8eefc;border:1px solid rgba(255,255,255,.2);border-radius:12px;max-width:420px;margin:16px;padding:18px 20px;font:14px/1.45 system-ui,sans-serif}" +
     ".gs-unlock__box h2{font-size:17px;margin:0 0 8px}.gs-unlock__box p{margin:6px 0}.gs-unlock__acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}" +
     ".gs-unlock__acts a,.gs-unlock__acts button{background:#2f6fec;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;text-decoration:none;cursor:pointer}.gs-unlock__acts .gs-ghost{background:transparent;border:1px solid rgba(255,255,255,.3)}";
+  css.textContent += ".gs-softgate{position:fixed;inset:0;z-index:2147483002;background:rgba(4,9,18,.58);display:flex;align-items:center;justify-content:center;padding:16px}" +
+    ".gs-softgate__box{position:relative;background:#0f1726;color:#e8eefc;border:1px solid rgba(148,184,255,.3);border-radius:14px;max-width:440px;width:100%;padding:22px 24px;box-shadow:0 18px 48px rgba(0,0,0,.55);font:14px/1.5 system-ui,sans-serif}" +
+    ".gs-softgate__box h2{font-size:19px;line-height:1.25;margin:0 28px 10px 0;color:#fff}" +
+    ".gs-softgate__box p{margin:8px 0;color:#c9d6f0}" +
+    ".gs-softgate__close{position:absolute;top:12px;right:12px;background:transparent;border:0;color:#9fb2d9;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:6px}" +
+    ".gs-softgate__close:hover{color:#fff;background:rgba(255,255,255,.08)}" +
+    ".gs-softgate__acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}" +
+    ".gs-softgate__acts a,.gs-softgate__acts button{border-radius:8px;padding:8px 14px;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}" +
+    ".gs-softgate__primary{background:#2f6fec;color:#fff}" +
+    ".gs-softgate__donate{background:#15803d;color:#fff}" +
+    ".gs-softgate__ghost{background:transparent;color:#d8e3f8;border-color:rgba(255,255,255,.28)!important}";
   d.head.appendChild(css);
 
   var nav = d.createElement("nav");
@@ -152,4 +163,125 @@
       .then(function () { render(); mark(); });
   }
   load();
+
+  // ---- Drupal-controlled wiki link soft-gate modal ----
+  var SG_STORE = "gs-softgate-dismissed";
+  function sgScriptHasFlag() {
+    var s = d.querySelector('script[src*="/gs-front/globe-nav.js"]');
+    return !!(s && s.getAttribute("data-gs-sg") === "1");
+  }
+  function sgRecentlyDismissed(key, cooldownHours) {
+    if (!cooldownHours || cooldownHours <= 0) return false;
+    try {
+      var raw = localStorage.getItem(SG_STORE);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return false;
+      var ts = Number(parsed[key] || parsed["__all__"] || 0);
+      return ts > 0 && (Date.now() - ts) < (cooldownHours * 3600 * 1000);
+    } catch (e) { return false; }
+  }
+  function sgMarkDismissed(key) {
+    try {
+      var cur = {};
+      var raw = localStorage.getItem(SG_STORE);
+      if (raw) cur = JSON.parse(raw) || {};
+      cur[key || "__all__"] = Date.now();
+      localStorage.setItem(SG_STORE, JSON.stringify(cur));
+    } catch (e) { /* private mode */ }
+  }
+  function licenceAckOpen() {
+    var el = d.getElementById("licence-ack");
+    if (!el || el.hidden) return false;
+    if (el.getAttribute("aria-hidden") === "true") return false;
+    try {
+      var st = w.getComputedStyle(el);
+      if (st.display === "none" || st.visibility === "hidden") return false;
+    } catch (e) {}
+    return true;
+  }
+  function unlockOpen() {
+    return !!d.querySelector(".gs-unlock");
+  }
+  function renderSoftGate(cfg) {
+    if (!cfg || !cfg.show || d.querySelector(".gs-softgate")) return;
+    if (licenceAckOpen() || unlockOpen()) {
+      setTimeout(function () { waitAndShowSoftGate(cfg); }, 800);
+      return;
+    }
+    var box = d.createElement("div");
+    box.className = "gs-softgate";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "gs-sg-title");
+    var acts = "";
+    if (cfg.donate_url) {
+      acts += '<a class="gs-softgate__donate" href="' + esc(cfg.donate_url) + '">' + esc(cfg.donate_label || "Donate") + '</a>';
+    }
+    if (!cfg.signed_in && cfg.signup_url) {
+      acts += '<a class="gs-softgate__primary" href="' + esc(cfg.signup_url) + '">' + esc(cfg.signup_label || "Sign up free") + '</a>';
+    }
+    if (!cfg.donate_url && cfg.pricing_url) {
+      acts += '<a class="gs-softgate__ghost" href="' + esc(cfg.pricing_url) + '">' + esc(cfg.pricing_label || "See plans") + '</a>';
+    }
+    if (!cfg.signed_in && cfg.signin_url) {
+      acts += '<a class="gs-softgate__ghost" href="' + esc(cfg.signin_url) + '">' + esc(cfg.signin_label || "Sign in") + '</a>';
+    }
+    acts += '<button type="button" class="gs-softgate__ghost" data-sg-dismiss>' + esc(cfg.dismiss_label || "Keep using map") + '</button>';
+    box.innerHTML = '<div class="gs-softgate__box">' +
+      '<button type="button" class="gs-softgate__close" aria-label="Close" data-sg-dismiss>&times;</button>' +
+      '<h2 id="gs-sg-title">' + esc(cfg.heading || "Keep exploring — support Global Status") + '</h2>' +
+      '<p>' + esc(cfg.body || "The globe is free and open.") + '</p>' +
+      '<div class="gs-softgate__acts">' + acts + '</div>' +
+      '</div>';
+    function dismiss() {
+      sgMarkDismissed(cfg.dismiss_key || "__all__");
+      d.removeEventListener("keydown", onKey);
+      box.remove();
+    }
+    function onKey(ev) { if (ev.key === "Escape") dismiss(); }
+    box.addEventListener("click", function (ev) {
+      if (ev.target === box || (ev.target && ev.target.closest && ev.target.closest("[data-sg-dismiss]"))) dismiss();
+    });
+    d.addEventListener("keydown", onKey);
+    d.body.appendChild(box);
+    var firstBtn = box.querySelector("[data-sg-dismiss], a");
+    if (firstBtn && firstBtn.focus) firstBtn.focus();
+  }
+  function waitAndShowSoftGate(cfg) {
+    var delayMs = Math.max(0, Number(cfg.delay_seconds || 0)) * 1000;
+    if (licenceAckOpen() || unlockOpen()) {
+      var done = false;
+      var obs = null;
+      var poll = null;
+      function check() {
+        if (done) return;
+        if (!licenceAckOpen() && !unlockOpen()) {
+          done = true;
+          if (poll) clearInterval(poll);
+          if (obs) obs.disconnect();
+          setTimeout(function () { renderSoftGate(cfg); }, delayMs);
+        }
+      }
+      poll = setInterval(check, 400);
+      try {
+        obs = new MutationObserver(check);
+        obs.observe(d.body, { attributes: true, subtree: true, childList: true, attributeFilter: ["hidden", "aria-hidden", "style", "class"] });
+      } catch (e) {}
+      return;
+    }
+    setTimeout(function () { renderSoftGate(cfg); }, delayMs);
+  }
+  function checkSoftGate() {
+    if (!sgScriptHasFlag()) return;
+    fetch("/gs-auth/soft-gate", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (!cfg || !cfg.show) return;
+        if (sgRecentlyDismissed(cfg.dismiss_key || "__all__", Number(cfg.cooldown_hours || 0))) return;
+        waitAndShowSoftGate(cfg);
+      })
+      .catch(function () { /* fail open */ });
+  }
+  checkSoftGate();
 })();

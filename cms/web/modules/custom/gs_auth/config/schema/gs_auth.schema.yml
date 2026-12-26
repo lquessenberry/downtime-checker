@@ -1,1 +1,110 @@
-# gs_auth stores no config of its own; packages live in src/Packages.php.
+gs_auth.soft_gate:
+  type: config_object
+  label: 'Global Status wiki soft-gate settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Enable soft gate on wiki map links'
+    delay_seconds:
+      type: integer
+      label: 'Delay in seconds before showing modal'
+    cooldown_hours:
+      type: integer
+      label: 'Hours to suppress modal after dismissal'
+    heading:
+      type: string
+      label: 'Modal heading'
+    body:
+      type: string
+      label: 'Modal body text'
+    donate_label:
+      type: string
+      label: 'Donate button label'
+    donate_url:
+      type: string
+      label: 'Donate URL (empty hides button)'
+    signup_label:
+      type: string
+      label: 'Sign up button label'
+    signup_url:
+      type: string
+      label: 'Sign up URL'
+    signin_label:
+      type: string
+      label: 'Sign in button label'
+    signin_url:
+      type: string
+      label: 'Sign in URL'
+    pricing_label:
+      type: string
+      label: 'Plans button label'
+    pricing_url:
+      type: string
+      label: 'Plans URL'
+    dismiss_label:
+      type: string
+      label: 'Dismiss button label'
+    default_gate_anonymous:
+      type: boolean
+      label: 'Show soft gate to anonymous visitors on wrapped wiki links even for free layers'
+    gate_all_globe_visits:
+      type: boolean
+      label: 'Also apply soft gate to direct /globe visits (not recommended for landing pages)'
+    staging_proxy_all_domains:
+      type: boolean
+      label: 'Keep all 9 domain redirects on the CMS staging host /globe'
+    exempt_roles:
+      type: sequence
+      label: 'Exempt role IDs'
+      sequence:
+        type: string
+    exempt_uids:
+      type: sequence
+      label: 'Exempt user IDs'
+      sequence:
+        type: integer
+    exempt_domains:
+      type: sequence
+      label: 'Exempt domains'
+      sequence:
+        type: string
+    exempt_layers:
+      type: sequence
+      label: 'Exempt layer keys (trailing * supported)'
+      sequence:
+        type: string
+    layer_rules:
+      type: sequence
+      label: 'Per-layer role and account rules'
+      sequence:
+        type: mapping
+        mapping:
+          pattern:
+            type: string
+            label: 'Layer key or prefix*'
+          mode:
+            type: string
+            label: 'Rule mode (soft_gate, open, restrict)'
+          allowed_roles:
+            type: sequence
+            label: 'Allowed roles'
+            sequence:
+              type: string
+          denied_roles:
+            type: sequence
+            label: 'Denied roles'
+            sequence:
+              type: string
+          allowed_uids:
+            type: sequence
+            label: 'Allowed user IDs'
+            sequence:
+              type: integer
+          denied_uids:
+            type: sequence
+            label: 'Denied user IDs'
+            sequence:
+              type: integer
+          note:
+            type: string
+            label: 'Admin note'

@@ -64,3 +64,15 @@ function _gs_auth_ensure_plans(): array {
   }
   return $made;
 }
+
+/**
+ * Seed default gs_auth.soft_gate configuration without overwriting edits.
+ */
+function gs_auth_update_11001(): string {
+  $cfg = \Drupal::configFactory()->getEditable('gs_auth.soft_gate');
+  if ($cfg->isNew()) {
+    $cfg->setData(\Drupal\gs_auth\SoftGateEvaluator::DEFAULTS)->save();
+    return 'Created default gs_auth.soft_gate configuration.';
+  }
+  return 'gs_auth.soft_gate already present.';
+}

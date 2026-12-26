@@ -24,7 +24,7 @@
                 <a class="gs-pill-link" href="{{ w.url }}">{{ w.title }}</a>
               {% endfor %}
               {% for gl in e.globe_links %}
-                <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}" target="_blank" rel="noopener">{{ gl.title }} ↗</a>
+                <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}">{{ gl.title }} ↗</a>
                 {% if gl.stage_url %}
                   <a class="gs-pill-link gs-pill-link--stage" href="{{ gl.stage_url }}">{{ 'Staging /globe'|t }} →</a>
                 {% endif %}

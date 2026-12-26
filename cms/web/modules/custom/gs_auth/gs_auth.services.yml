@@ -7,3 +7,6 @@ services:
   gs_auth.tokens:
     class: Drupal\gs_auth\TokenIssuer
     arguments: ['@gs_auth.keys', '@gs_auth.entitlements', '@datetime.time']
+  gs_auth.soft_gate:
+    class: Drupal\gs_auth\SoftGateEvaluator
+    arguments: ['@config.factory', '@entity_type.manager', '@gs_auth.entitlements', '@datetime.time']

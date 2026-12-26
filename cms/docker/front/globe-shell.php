@@ -15,7 +15,7 @@
 
 declare(strict_types=1);
 
-const GSF_VER = '2';
+const GSF_VER = '3';
 
 $upstream = getenv('GS_APP_UPSTREAM') ?: 'globalstatus-stage.internal:8080';
 if (!preg_match('/^[A-Za-z0-9.\-]+(:\d+)?$|^\[[0-9a-fA-F:]+\](:\d+)?$/', $upstream)) {
@@ -54,7 +54,7 @@ foreach (['HTTP_FLY_CLIENT_IP' => 'Fly-Client-IP', 'HTTP_ACCEPT_LANGUAGE' => 'Ac
   }
 }
 $inm = (string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '');
-if ($inm !== '' && str_contains($inm, $suffix)) {
+if ($inm !== '' && str_contains($inm, $suffix) && empty($_COOKIE['gs_sg'])) {
   $send[] = 'If-None-Match: ' . str_replace($suffix . '"', '"', preg_replace('/[\r\n]/', '', $inm));
 }
 
@@ -116,7 +116,12 @@ $head_pos = stripos($body, '</head>');
 if ($inject !== '' && $head_pos !== FALSE) {
   $body = substr_replace($body, $inject, $head_pos, 0);
 }
-$tag = '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '" defer></script>';
+$hasSg = !empty($_COOKIE['gs_sg']);
+if ($hasSg) {
+  header('Cache-Control: private, no-store');
+  header('Vary: Accept-Encoding, Cookie');
+}
+$tag = '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '"' . ($hasSg ? ' data-gs-sg="1"' : '') . ' defer></script>';
 $pos = strripos($body, '</body>');
 $body = $pos === FALSE ? $body . $tag : substr_replace($body, $tag, $pos, 0);
 echo $body;

@@ -216,15 +216,11 @@ final class DigestController extends ControllerBase {
         if ($uri === '') {
           continue;
         }
-        $stageUrl = '';
-        if (str_contains($uri, '://globalstatus.app/')) {
-          $q = parse_url($uri, PHP_URL_QUERY);
-          $stageUrl = DomainRegistry::withDirectMapParams('/globe' . ($q ? ('?' . $q) : ''));
-        }
+        $wrapped = DomainRegistry::wrapMapUrl($uri, '', $domain, $preview);
         $globeLinks[] = [
           'title' => (string) ($gl['title'] ?: 'Open on map'),
-          'uri' => $uri,
-          'stage_url' => $stageUrl,
+          'uri' => $wrapped,
+          'stage_url' => '',
         ];
       }
       $entries[] = [
@@ -337,38 +333,40 @@ final class DigestController extends ControllerBase {
     foreach ($page['domains'] as $d) {
       $domains[] = ['label' => $d, 'url' => $this->withPreview('/wiki/domain/' . $d, $preview)];
     }
+    $wikiSlug = (string) ($page['slug'] ?? '');
     $globeLinks = [];
+    $glIdx = 0;
     foreach ($page['globe_links'] as $gl) {
       $uri = DomainRegistry::withDirectMapParams((string) ($gl['uri'] ?? ''));
       if ($uri === '') {
+        $glIdx++;
         continue;
       }
-      $stageUrl = '';
-      if (str_contains($uri, '://globalstatus.app/')) {
-        $q = parse_url($uri, PHP_URL_QUERY);
-        $stageUrl = DomainRegistry::withDirectMapParams('/globe' . ($q ? ('?' . $q) : ''));
-      }
+      $wrapped = $wikiSlug !== ''
+        ? DomainRegistry::wrapWikiUrl($wikiSlug, 'link', $glIdx, $uri, $preview)
+        : DomainRegistry::wrapMapUrl($uri, '', '', $preview);
       $globeLinks[] = [
         'title' => (string) ($gl['title'] ?: 'Open on map'),
-        'uri' => $uri,
-        'stage_url' => $stageUrl,
+        'uri' => $wrapped,
+        'stage_url' => '',
       ];
+      $glIdx++;
     }
     $mapReferences = [];
+    $mrIdx = 0;
     foreach (($page['map_references'] ?? []) as $mr) {
       $gUrl = DomainRegistry::withDirectMapParams((string) ($mr['globe_url'] ?? ''));
       if ($gUrl === '') {
+        $mrIdx++;
         continue;
       }
-      $stageUrl = '';
-      if (str_contains($gUrl, '://globalstatus.app/')) {
-        $q = parse_url($gUrl, PHP_URL_QUERY);
-        $stageUrl = DomainRegistry::withDirectMapParams('/globe' . ($q ? ('?' . $q) : ''));
-      }
       $dom = (string) ($mr['app_domain'] ?? '');
+      $wrapped = $wikiSlug !== ''
+        ? DomainRegistry::wrapWikiUrl($wikiSlug, 'ref', $mrIdx, $gUrl, $preview)
+        : DomainRegistry::wrapMapUrl($gUrl, '', $dom, $preview);
       $mapReferences[] = [
-        'globe_url' => $gUrl,
-        'stage_url' => $stageUrl,
+        'globe_url' => $wrapped,
+        'stage_url' => '',
         'app_domain' => $dom,
         'link_title' => (string) ($mr['link_title'] ?: ($mr['globe_title'] ?: ('Open on ' . $dom))),
         'screenshot_url' => (string) ($mr['screenshot_url'] ?? ''),
@@ -376,6 +374,7 @@ final class DigestController extends ControllerBase {
         'capture_status' => (string) ($mr['capture_status'] ?? 'pending'),
         'capture_mode' => (string) ($mr['capture_mode'] ?? 'url'),
       ];
+      $mrIdx++;
     }
     $refs = [];
     foreach ($page['layers'] as $l) {

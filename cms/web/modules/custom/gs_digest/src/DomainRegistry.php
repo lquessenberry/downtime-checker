@@ -359,6 +359,48 @@ final class DomainRegistry {
     return substr($s !== '' ? $s : 'entry', 0, 96);
   }
 
+  /**
+   * Wraps a validated globe URL through Drupal's /go/wiki/{slug} or /go/map route.
+   *
+   * Keeps the original URL intact in storage while routing clicks through Drupal
+   * access checks and the dismissible soft-gate modal.
+   */
+  public static function wrapWikiUrl(string $slug, string $kind = '', int $refIdx = 0, string $rawUrl = '', string $preview = ''): string {
+    $slug = trim($slug);
+    $q = [];
+    if ($kind === 'link' || $kind === 'ref') {
+      $q[] = 'kind=' . $kind;
+    }
+    if ($refIdx > 0) {
+      $q[] = 'ref=' . $refIdx;
+    }
+    if ($slug === '' && $rawUrl !== '') {
+      return self::wrapMapUrl($rawUrl, '', '', $preview);
+    }
+    if ($preview !== '' && self::isValidDomain($preview)) {
+      $q[] = 'brand_preview=' . rawurlencode($preview);
+    }
+    return '/go/wiki/' . rawurlencode($slug) . ($q ? '?' . implode('&', $q) : '');
+  }
+
+  public static function wrapMapUrl(string $rawUrl, string $slug = '', string $domain = '', string $preview = ''): string {
+    $normalized = self::withDirectMapParams($rawUrl);
+    if ($normalized === '') {
+      return '';
+    }
+    $q = ['u=' . rawurlencode($normalized)];
+    if ($slug !== '') {
+      $q[] = 'slug=' . rawurlencode($slug);
+    }
+    if ($domain !== '' && self::isValidDomain($domain)) {
+      $q[] = 'domain=' . rawurlencode($domain);
+    }
+    if ($preview !== '' && self::isValidDomain($preview)) {
+      $q[] = 'brand_preview=' . rawurlencode($preview);
+    }
+    return '/go/map?' . implode('&', $q);
+  }
+
   public static function formatDateLabel(string $ymd): string {
     $dt = \DateTimeImmutable::createFromFormat('Y-m-d', $ymd, new \DateTimeZone('America/Chicago'));
     return $dt ? $dt->format('M j, Y') : $ymd;

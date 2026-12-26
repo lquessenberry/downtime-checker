@@ -1,0 +1,326 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_auth\Controller;
+
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\gs_auth\SoftGateEvaluator;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Cookie;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * Drupal wrapper routes for wiki map links (/go/wiki/{slug}, /go/map)
+ * and the server-evaluated soft-gate decision endpoint (/gs-auth/soft-gate).
+ */
+final class MapWrapperController extends ControllerBase {
+
+  public function __construct(
+    private readonly SoftGateEvaluator $evaluator,
+    private readonly EntityTypeManagerInterface $etm,
+  ) {}
+
+  public static function create(ContainerInterface $container): self {
+    return new self(
+      $container->get('gs_auth.soft_gate'),
+      $container->get('entity_type.manager'),
+    );
+  }
+
+  /**
+   * GET /go/wiki/{slug}
+   *
+   * Resolves a wiki page's globe link (by ?ref= index, ?kind=link|ref, or
+   * validated ?u=), checks Drupal permissions/layer rules via a signed
+   * short-lived HttpOnly cookie (gs_sg), and redirects immediately to the
+   * same Cesium view with splash=0&welcome=0.
+   */
+  public function wiki(string $slug, Request $request): Response {
+    $node = $this->loadWikiNode($slug);
+    if (!$node) {
+      return new Response('Wiki page not found.', 404, ['Cache-Control' => 'no-store, private']);
+    }
+
+    $chosenRaw = '';
+    $chosenDomain = '';
+    $explicitUrl = trim((string) $request->query->get('u', ''));
+    $kind = (string) $request->query->get('kind', '');
+    $refIdx = max(0, (int) $request->query->get('ref', 0));
+
+    $mapRefs = $this->loadWikiMapRefs((int) $node->id(), $slug);
+    $globeLinks = [];
+    if ($node->hasField('field_globe_links')) {
+      foreach ($node->get('field_globe_links')->getValue() as $item) {
+        if (!empty($item['uri'])) {
+          $globeLinks[] = (string) $item['uri'];
+        }
+      }
+    }
+
+    if ($explicitUrl !== '') {
+      $validated = SoftGateEvaluator::validateTargetUrl($explicitUrl);
+      if (!$validated) {
+        return new Response('Invalid map target URL.', 400, ['Cache-Control' => 'no-store, private']);
+      }
+      $chosenRaw = $validated['url'];
+      $chosenDomain = $validated['domain'];
+    }
+    elseif ($kind === 'link' && isset($globeLinks[$refIdx])) {
+      $chosenRaw = $globeLinks[$refIdx];
+    }
+    elseif ($kind === 'ref' && isset($mapRefs[$refIdx])) {
+      $chosenRaw = $mapRefs[$refIdx]['url'];
+      $chosenDomain = $mapRefs[$refIdx]['domain'];
+    }
+    elseif (isset($mapRefs[$refIdx])) {
+      $chosenRaw = $mapRefs[$refIdx]['url'];
+      $chosenDomain = $mapRefs[$refIdx]['domain'];
+    }
+    elseif (isset($globeLinks[$refIdx])) {
+      $chosenRaw = $globeLinks[$refIdx];
+    }
+    elseif (!empty($mapRefs)) {
+      $chosenRaw = $mapRefs[0]['url'];
+      $chosenDomain = $mapRefs[0]['domain'];
+    }
+    elseif (!empty($globeLinks)) {
+      $chosenRaw = $globeLinks[0];
+    }
+
+    if ($chosenRaw === '') {
+      return new Response('No map link configured for this wiki page.', 404, ['Cache-Control' => 'no-store, private']);
+    }
+
+    $target = SoftGateEvaluator::validateTargetUrl($chosenRaw);
+    if (!$target) {
+      return new Response('Invalid map target URL.', 400, ['Cache-Control' => 'no-store, private']);
+    }
+    if ($chosenDomain === '') {
+      $chosenDomain = $target['domain'];
+    }
+
+    // Collect layer keys from BOTH the URL query and referenced gs_layer nodes.
+    $layers = SoftGateEvaluator::extractLayersFromQuery($target['query']);
+    if ($node->hasField('field_layers')) {
+      foreach ($node->get('field_layers')->referencedEntities() as $layerNode) {
+        if ($layerNode->hasField('field_machine_name')) {
+          $mn = trim((string) $layerNode->get('field_machine_name')->value);
+          if ($mn !== '') {
+            $layers[] = $mn;
+          }
+        }
+        if ($layerNode->hasField('field_legacy_key')) {
+          $lk = trim((string) $layerNode->get('field_legacy_key')->value);
+          if ($lk !== '') {
+            $layers[] = $lk;
+          }
+        }
+      }
+    }
+    $layers = array_values(array_unique(array_filter($layers)));
+
+    $preview = strtolower(trim((string) $request->query->get('brand_preview', '')));
+    if (!in_array($preview, SoftGateEvaluator::ALL_DOMAINS, TRUE)) {
+      $preview = '';
+    }
+
+    return $this->redirectWithSoftGate($request, $target, $chosenDomain, $slug, $layers, $preview);
+  }
+
+  /**
+   * GET /go/map?u=<globe_url>
+   *
+   * Generic validated wrapper for news/wiki map links (strict 9-domain allowlist).
+   */
+  public function map(Request $request): Response {
+    $raw = trim((string) $request->query->get('u', ''));
+    $target = SoftGateEvaluator::validateTargetUrl($raw);
+    if (!$target) {
+      return new Response('Invalid map target URL.', 400, ['Cache-Control' => 'no-store, private']);
+    }
+    $slug = trim((string) $request->query->get('slug', ''));
+    if ($slug !== '' && !preg_match('/^[a-z0-9][a-z0-9\-]{0,160}$/', $slug)) {
+      $slug = '';
+    }
+    $domain = strtolower(trim((string) $request->query->get('domain', '')));
+    if (!in_array($domain, SoftGateEvaluator::ALL_DOMAINS, TRUE)) {
+      $domain = $target['domain'];
+    }
+    $preview = strtolower(trim((string) $request->query->get('brand_preview', '')));
+    if (!in_array($preview, SoftGateEvaluator::ALL_DOMAINS, TRUE)) {
+      $preview = '';
+    }
+    $layers = SoftGateEvaluator::extractLayersFromQuery($target['query']);
+    return $this->redirectWithSoftGate($request, $target, $domain, $slug, $layers, $preview);
+  }
+
+  /**
+   * GET /gs-auth/soft-gate
+   *
+   * Server-side decision endpoint called by globe-nav.js on /globe.
+   * Re-evaluates the visitor's live Drupal session + signed gs_sg cookie.
+   */
+  public function softGate(Request $request): JsonResponse {
+    $rawCookie = (string) $request->cookies->get(SoftGateEvaluator::COOKIE, '');
+    $ctx = $rawCookie !== '' ? $this->evaluator->verifyCookie($rawCookie) : NULL;
+    if (!$ctx) {
+      $ctx = [
+        'src' => 'direct',
+        'slug' => '',
+        'domain' => $this->requestDomain($request),
+        'layers' => [],
+        'dest' => '/globe',
+      ];
+    }
+    $decision = $this->evaluator->evaluate($this->currentUser(), $ctx);
+    return new JsonResponse($decision, 200, [
+      'Cache-Control' => 'no-store, private',
+      'Vary' => 'Cookie',
+      'X-Robots-Tag' => 'noindex',
+    ]);
+  }
+
+  /**
+   * Builds the safe redirect + signed HttpOnly gs_sg cookie.
+   */
+  private function redirectWithSoftGate(
+    Request $request,
+    array $target,
+    string $domain,
+    string $slug,
+    array $layers,
+    string $preview,
+  ): RedirectResponse {
+    $cfg = $this->evaluator->configData();
+    $query = SoftGateEvaluator::withDirectQueryParams($target['query']);
+    if ($preview !== '' && !preg_match('/(?:^|&)brand_preview=/i', $query)) {
+      $query .= '&brand_preview=' . rawurlencode($preview);
+    }
+
+    $host = strtolower($request->getHost());
+    $isStagingHost = str_contains($host, 'fly.dev') || $host === 'localhost' || $host === '127.0.0.1';
+    $keepSameOrigin = $target['is_relative']
+      || $domain === $host
+      || ($isStagingHost && !empty($cfg['staging_proxy_all_domains']));
+
+    if ($keepSameOrigin) {
+      $dest = '/globe?' . $query;
+      // Preserve brand_preview context on staging when opening another domain's link.
+      if ($isStagingHost && $domain !== 'globalstatus.app' && $preview === '' && !preg_match('/(?:^|&)brand_preview=/i', $query)) {
+        $dest .= '&brand_preview=' . rawurlencode($domain);
+      }
+    }
+    else {
+      // Production cross-domain link: target host is guaranteed in ALL_DOMAINS.
+      $dest = 'https://' . $domain . '/globe?' . $query;
+    }
+
+    $cookieVal = $this->evaluator->signCookie([
+      'src' => 'wiki',
+      'slug' => $slug,
+      'domain' => $domain,
+      'layers' => $layers,
+      'dest' => $keepSameOrigin ? $dest : '/globe',
+    ]);
+
+    $response = new RedirectResponse($dest, 302, [
+      'Cache-Control' => 'no-store, private',
+      'X-Robots-Tag' => 'noindex',
+      'Referrer-Policy' => 'strict-origin-when-cross-origin',
+    ]);
+    $secure = $request->isSecure() || $request->headers->get('X-Forwarded-Proto') === 'https';
+    $response->headers->setCookie(Cookie::create(
+      SoftGateEvaluator::COOKIE,
+      $cookieVal,
+      time() + SoftGateEvaluator::COOKIE_TTL,
+      '/',
+      NULL,
+      $secure,
+      TRUE,
+      FALSE,
+      Cookie::SAMESITE_LAX
+    ));
+    return $response;
+  }
+
+  private function loadWikiNode(string $slug) {
+    $storage = $this->etm->getStorage('node');
+    $ids = $storage->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('type', 'gs_wiki_page')
+      ->condition('status', 1)
+      ->condition('field_slug', $slug)
+      ->range(0, 1)
+      ->execute();
+    if ($ids) {
+      return $storage->load((int) reset($ids));
+    }
+    // Fallback: match path alias /wiki/{slug}.
+    $aliases = $this->etm->getStorage('path_alias')->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('alias', '/wiki/' . $slug)
+      ->range(0, 1)
+      ->execute();
+    if ($aliases) {
+      $alias = $this->etm->getStorage('path_alias')->load((int) reset($aliases));
+      if ($alias && preg_match('#^/node/(\d+)$#', (string) $alias->getPath(), $m)) {
+        $node = $storage->load((int) $m[1]);
+        if ($node && $node->bundle() === 'gs_wiki_page' && $node->isPublished()) {
+          return $node;
+        }
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * @return array<int, array{url: string, domain: string}>
+   */
+  private function loadWikiMapRefs(int $nid, string $slug): array {
+    $out = [];
+    try {
+      $storage = $this->etm->getStorage('node');
+      $q = $storage->getQuery()
+        ->accessCheck(FALSE)
+        ->condition('type', 'gs_wiki_reference')
+        ->condition('status', 1)
+        ->sort('nid', 'ASC');
+      $or = $q->orConditionGroup()
+        ->condition('field_wiki_page', $nid)
+        ->condition('field_wiki_slug', $slug);
+      $ids = $q->condition($or)->execute();
+      if (!$ids) {
+        return [];
+      }
+      foreach ($storage->loadMultiple($ids) as $ref) {
+        $url = $ref->hasField('field_globe_url') ? trim((string) ($ref->get('field_globe_url')->uri ?? '')) : '';
+        if ($url === '') {
+          continue;
+        }
+        $domain = '';
+        if ($ref->hasField('field_app_domain') && ($term = $ref->get('field_app_domain')->entity)) {
+          $domain = strtolower(trim((string) ($term->hasField('field_domain_host') ? $term->get('field_domain_host')->value : '')));
+        }
+        $out[] = ['url' => $url, 'domain' => $domain];
+      }
+    }
+    catch (\Throwable) {
+      return [];
+    }
+    return $out;
+  }
+
+  private function requestDomain(Request $request): string {
+    $host = strtolower($request->getHost());
+    if (in_array($host, SoftGateEvaluator::ALL_DOMAINS, TRUE)) {
+      return $host;
+    }
+    return 'globalstatus.app';
+  }
+
+}
