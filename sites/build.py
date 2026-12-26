@@ -315,6 +315,7 @@ def build_layers(site, layers):
         add_bible_empires_context(site, dest)
         add_bible_greece_rome_context(site, dest)
         add_bible_church_history(site, dest)
+        add_bible_revelation_context(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -348,7 +349,7 @@ def drop_cryptids(dest):
                       r'        <p class="sw-note" data-cryptid-note="cr[a-z]+" hidden></p>\n', "", page)
     if n < 1:
         raise SystemExit("cryptid rows not found")
-    page, n1 = re.subn(r'  <script src="/cryptids\.js\?v=[^"]+"><\/script>\n', "", page)
+    page, n1 = re.subn(r'  <script src="/cryptids\.js\?v=[^"]+"></script>\n', "", page)
     page, n2 = re.subn(r'  <link rel="stylesheet" href="/cryptids\.css\?v=[^"]+" />\n', "", page)
     if n1 != 1 or n2 != 1:
         raise SystemExit("cryptid script/css tags not found")
@@ -969,6 +970,24 @@ def add_bible_church_history(site, dest):
     text = text[:b] + '    { id: "bible-era-7", group: "group-bible-era-7", title: "AD 100 – Present · Church History", sub: "Post-apostolic church, councils, medieval pre-reformers, Reformation, awakenings, global missions & modern Bible history (AD 100–Present)", ' + col + text[b:]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+BIBLE_REVELATION_CONTEXT_DIR = os.path.join(OUT, "bible-revelation-context")
+
+
+def add_bible_revelation_context(site, dest):
+    """Bruce Gore Revelation additions (GS-284), globalbiblehistory only: Revelation & First-Century Context
+    (AD 65-96) under AD 30 - AD 100 Early Church & Revelation (bible-era-6), with the Patmos Nero vs. Domitian
+    date comparison. Loads after bible-church-history and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-revelation-context.js", "bible-revelation-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_REVELATION_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-revelation-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible revelation context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-revelation-context.css?v=%s" />\n</head>' % v, "bible revelation context css"),
+    ])
 
 
 def add_splash(site, dest):

@@ -41,4 +41,35 @@
 }
 #selected.fj-pin-minimized .selected-body { display: none !important; }
 #selected.fj-pin-minimized { max-height: 48px !important; min-height: 48px; }
+/* GS-284: the minimized bar keeps a usable width so its restore, full-screen and close buttons stay reachable. */
+#selected.fj-pin-minimized { width: min(360px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); }
 #selected { position: absolute; }
+
+/* GS-284: the longer Nero vs. Domitian comparison reads as one column in normal-width pin cards. */
+.fj-dating-grid { grid-template-columns: 1fr; }
+#selected.gsa-popup-fs .fj-dating-grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .fj-dating-grid { grid-template-columns: 1fr; }
+}
+/* GS-284: beside the docked Layers panel the pin card is narrow, so stack the Scripture / History boxes in one readable column. */
+.fj-compare { grid-template-columns: 1fr; }
+#selected.gsa-popup-fs .fj-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .fj-compare { grid-template-columns: 1fr; }
+}
+
+/* GS-284: keep the card text clear of the corner buttons only in the title strip; let the body use the full card width. */
+#selected:has(.fj-card) #selected-body { padding-right: 12px; }
+#selected:has(.fj-card) #selected-body > strong { display: block; }
+
+/* GS-284: while a Patmos date-comparison card is open on desktop beside the docked Layers panel, widen the
+ * pin card so the Nero vs. Domitian comparison reads in two columns. Dragged and full-screen cards keep their own size. */
+@media (min-width: 1100px) {
+  body:has(#welcome.is-docked:not([hidden])) #selected:has(.fj-card):not(.gsa-popup-fs):not(.gsa-dragged):not(.fj-pin-minimized):has(.fj-dating, .brc-dating) {
+    width: min(760px, calc(100vw - min(420px, 42vw) - 36px));
+    max-width: min(760px, calc(100vw - min(420px, 42vw) - 36px));
+  }
+}
+@media (min-width: 1100px) {
+  #selected:has(.fj-dating) .fj-dating-grid { grid-template-columns: 1fr 1fr; }
+}
