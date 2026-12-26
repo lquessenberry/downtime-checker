@@ -1,0 +1,10 @@
+name: 'Global Status Meilisearch'
+type: module
+description: 'Fielded Drupal entity import and Meilisearch indexing across all 9 Global Status domains, with query-time access enforcement.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:field
+  - drupal:text
+  - drupal:user

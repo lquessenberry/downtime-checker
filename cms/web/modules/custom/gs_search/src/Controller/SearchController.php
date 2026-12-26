@@ -1,0 +1,119 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_search\Controller;
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\gs_search\MeiliClient;
+use Drupal\gs_search\SearchAccessFilter;
+use Drupal\gs_search\SearchIndexer;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+
+/**
+ * Search API and staff status dashboard for Meilisearch.
+ */
+final class SearchController extends ControllerBase {
+
+  public function __construct(
+    private readonly MeiliClient $client,
+    private readonly SearchAccessFilter $accessFilter,
+    private readonly SearchIndexer $indexer,
+  ) {}
+
+  public static function create(ContainerInterface $container): self {
+    return new self(
+      $container->get('gs_search.meili_client'),
+      $container->get('gs_search.access_filter'),
+      $container->get('gs_search.indexer'),
+    );
+  }
+
+  public function search(Request $request): JsonResponse {
+    if (!$this->client->isConfigured()) {
+      return new JsonResponse(['error' => 'Search service is not configured.'], 503);
+    }
+    $q = trim((string) $request->query->get('q', ''));
+    $limit = max(1, min(100, (int) $request->query->get('limit', 20)));
+    $offset = max(0, (int) $request->query->get('offset', 0));
+    $index = $request->query->get('index') === 'site_pages'
+      ? SearchIndexer::INDEX_SITE_PAGES
+      : SearchIndexer::INDEX_CONTENT;
+
+    $filters = $this->accessFilter->buildFilter([
+      'domain' => $request->query->get('domain'),
+      'type' => $request->query->get('type'),
+      'layer' => $request->query->get('layer'),
+      'page_kind' => $request->query->get('page_kind'),
+      'lat' => $request->query->get('lat'),
+      'lon' => $request->query->get('lon'),
+      'radius_km' => $request->query->get('radius_km'),
+    ]);
+
+    $res = $this->client->search($index, [
+      'q' => $q,
+      'limit' => $limit,
+      'offset' => $offset,
+      'filter' => $filters,
+      'attributesToCrop' => ['summary:160', 'body:220'],
+      'attributesToHighlight' => ['title', 'summary', 'scripture_ref'],
+      'facets' => ['domains', 'type', 'layer'],
+    ]);
+
+    if (!$res['ok']) {
+      return new JsonResponse(['error' => 'Search query failed.'], 502);
+    }
+    return new JsonResponse([
+      'query' => $q,
+      'index' => $index,
+      'hits' => $res['data']['hits'] ?? [],
+      'estimatedTotalHits' => $res['data']['estimatedTotalHits'] ?? 0,
+      'processingTimeMs' => $res['data']['processingTimeMs'] ?? 0,
+      'facets' => $res['data']['facetDistribution'] ?? [],
+      'tiers_applied' => $this->accessFilter->allowedTiers(),
+    ]);
+  }
+
+  public function stats(): JsonResponse {
+    return new JsonResponse($this->indexer->verify());
+  }
+
+  public function statusPage(): array {
+    $v = $this->indexer->verify();
+    $rows = [];
+    foreach ($v['drupal_by_type'] as $type => $cnt) {
+      $m = $v['meili_facets']['type'][$type] ?? 0;
+      $rows[] = [$type, (string) $cnt, (string) $m];
+    }
+    $domainRows = [];
+    foreach (($v['meili_facets']['domains'] ?? []) as $d => $cnt) {
+      $domainRows[] = [$d, (string) $cnt];
+    }
+    return [
+      '#type' => 'container',
+      'summary' => [
+        '#markup' => '<p><strong>Meilisearch health:</strong> ' . Html::escape((string) ($v['health']['status'] ?? 'unreachable'))
+          . ' &middot; <strong>Drupal total:</strong> ' . (int) $v['drupal_total']
+          . ' &middot; <strong>Meilisearch gs_content:</strong> ' . (int) ($v['meili_total'] ?? 0)
+          . ' &middot; <strong>Meilisearch gs_site_pages:</strong> ' . (int) ($v['meili_site_pages'] ?? 0)
+          . ' &middot; <strong>Queue pending:</strong> ' . (int) $v['queue_pending'] . '</p>',
+      ],
+      'types' => [
+        '#type' => 'table',
+        '#header' => ['Entity Bundle', 'Drupal Count', 'Meilisearch Count'],
+        '#rows' => $rows,
+        '#empty' => 'No entities indexed yet.',
+      ],
+      'domains' => [
+        '#type' => 'table',
+        '#header' => ['Domain', 'Meilisearch Docs'],
+        '#rows' => $domainRows,
+        '#empty' => 'No domains indexed yet.',
+      ],
+    ];
+  }
+
+}

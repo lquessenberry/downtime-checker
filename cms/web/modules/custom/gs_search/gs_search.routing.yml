@@ -1,0 +1,23 @@
+gs_search.api:
+  path: '/api/gs-search'
+  defaults:
+    _controller: '\Drupal\gs_search\Controller\SearchController::search'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+gs_search.stats:
+  path: '/api/gs-search/stats'
+  defaults:
+    _controller: '\Drupal\gs_search\Controller\SearchController::stats'
+  requirements:
+    _permission: 'view gs_search status'
+  methods: [GET]
+
+gs_search.admin_status:
+  path: '/admin/config/search/gs-search'
+  defaults:
+    _controller: '\Drupal\gs_search\Controller\SearchController::statusPage'
+    _title: 'Global Status Search (Meilisearch)'
+  requirements:
+    _permission: 'view gs_search status'
