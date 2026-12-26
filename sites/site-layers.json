@@ -627,6 +627,11 @@
     },
     {
       "group": "bible-era-7",
+      "name": "Law & Legal Theory in America (c. 1446 BC–Present)",
+      "attrs": "data-xl-toggle=bla-law-legal-theory data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
       "name": "Modern Church, Bible Translation & Israel (AD 1900–Present)",
       "attrs": "data-xl-toggle=bch-modern-church data-xl-sub=Church History"
     },
