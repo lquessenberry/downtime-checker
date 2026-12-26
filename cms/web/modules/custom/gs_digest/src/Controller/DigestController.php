@@ -159,7 +159,7 @@ final class DigestController extends ControllerBase {
         'label' => $this->brandLabel($dom, $meta),
         'map_mode_label' => $meta['map_mode'] === 'flat_map' ? 'Flat map' : '3D Globe',
         'count' => (int) ($counts[$dom] ?? 0),
-        'url' => $this->withPreview('/news/' . $dom, $preview),
+        'url' => $this->withPreview('/news/' . $dom, $showSwitcher ? $dom : $preview),
       ];
     }
     return $this->themedBuild([
@@ -413,14 +413,15 @@ final class DigestController extends ControllerBase {
     $tabs = [[
       'label' => 'All',
       'count' => array_sum($counts),
-      'url' => $this->withPreview($allHref ?? $prefix, $preview),
+      'url' => $allHref ?? $prefix,
       'active' => $active === NULL,
     ]];
+    $onStage = in_array(strtolower(trim(\Drupal::request()->getHost())), ['globalstatus-cms-stage.fly.dev', 'localhost', '127.0.0.1'], TRUE);
     foreach (DomainRegistry::DOMAINS as $dom => $meta) {
       $tabs[] = [
         'label' => (string) ($meta['short'] ?? $dom),
         'count' => (int) ($counts[$dom] ?? 0),
-        'url' => $this->withPreview($prefix . '/' . $dom, $preview),
+        'url' => $this->withPreview($prefix . '/' . $dom, $onStage ? $dom : $preview),
         'active' => $active === $dom,
       ];
     }
