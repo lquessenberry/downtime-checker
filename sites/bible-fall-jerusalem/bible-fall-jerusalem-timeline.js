@@ -1,4 +1,4 @@
-/* globalbiblehistory.app only — Play Timeline: Fall of Jerusalem (AD 64–70) (GS-275).
+/* globalbiblehistory.app only — Play Timeline: Fall of Jerusalem (AD 64–74) (GS-275).
  * Separate Play Timeline layer: turning on the map pins layer never starts playback.
  * Steps chronologically through the dated stages (July AD 64 → AD 71–81), animating
  * crimson Roman advances, emerald Christian escape routes, amber refugee inflow and siege rings,
@@ -16,10 +16,10 @@
   var CREDIT = "Sources: Bruce Gore lectures; Josephus; Tacitus; Eusebius; Arch of Titus. Zero outbound links.";
 
   [
-    { key: "fj-play-fall-jerusalem", name: "Play Timeline: Fall of Jerusalem (AD 64–70)", group: "bible-timeline", sub: "Fall of Jerusalem & First Jewish–Roman War" },
+    { key: "fj-play-fall-jerusalem", name: "Play Timeline: Fall of Jerusalem (AD 64–74)", group: "bible-timeline", sub: "Fall of Jerusalem & First Jewish–Roman War" },
   ].forEach(function (def) {
     if (REG.layers.some(function (x) { return x.key === def.key; })) return;
-    REG.layers.push({ key: def.key, name: def.name, group: def.group, sub: def.sub, kind: KIND, color: "#ef4444", count: 15, desc: DESC, credit: CREDIT });
+    REG.layers.push({ key: def.key, name: def.name, group: def.group, sub: def.sub, kind: KIND, color: "#ef4444", count: 23, desc: DESC, credit: CREDIT });
   });
 
   function D() { return root.GsaBibleFallJerusalem; }
@@ -170,7 +170,8 @@
     if (p.id === "rome-fire" || p.id === "arch" || p.id === "wars-rumors") { flyRect(12.30, 41.80, 12.66, 41.98, 1.5); return; }
     if (p.id === "patmos") { flyRect(26.30, 37.18, 26.80, 37.45, 1.5); return; }
     if (p.id === "escape") { flyRect(28.8, 30.4, 37.2, 36.8, 1.6); return; }
-    if (p.id === "galilee") { flyRect(34.6, 31.4, 36.2, 33.5, 1.5); return; }
+    if (p.id === "galilee" || p.id === "jotapata" || p.id === "tarichaeae" || p.id === "tabor" || p.id === "gamla") { flyRect(34.6, 31.4, 36.2, 33.5, 1.5); return; }
+    if (p.id === "machaerus" || p.id === "masada") { flyRect(35.15, 31.2, 35.8, 31.75, 1.5); return; }
     if (p.id === "beth-horon") { flyRect(35.02, 31.72, 35.32, 31.95, 1.4); return; }
     if (p.id === "caesarea") { flyRect(34.70, 32.30, 35.35, 32.70, 1.4); return; }
     if (p.lon > 34 && p.lon < 36 && p.lat > 31 && p.lat < 32.2) { flyRect(35.17, 31.735, 35.29, 31.815, 1.4); return; }
@@ -248,7 +249,7 @@
     el.style.zIndex = String(++topZ);
     el.innerHTML =
       '<header class="fjt-head">' +
-        '<div class="fjt-title">Play Timeline: Fall of Jerusalem (AD 64–70)</div>' +
+        '<div class="fjt-title">Play Timeline: Fall of Jerusalem (AD 64–74)</div>' +
         '<div class="fjt-ctrls">' +
           '<button type="button" class="fjt-icon-btn fjt-min" title="Minimize" aria-label="Minimize">&minus;</button>' +
           '<button type="button" class="fjt-icon-btn fjt-full" title="Full Screen" aria-label="Full Screen">&#x26F6;</button>' +
@@ -266,7 +267,7 @@
         '</div>' +
         '<div class="fjt-scrub-wrap">' +
           '<input type="range" id="fjt-scrub" class="fjt-scrub" min="0" max="1000" value="0" aria-label="Timeline position" />' +
-          '<div class="fjt-marks"><span style="left:0%">AD 64</span><span style="left:33%">AD 66</span><span style="left:60%">AD 68–69</span><span style="left:80%">AD 70</span><span style="left:100%">AD 81</span></div>' +
+          '<div class="fjt-marks"><span style="left:0%">AD 64</span><span style="left:33%">AD 66</span><span style="left:60%">AD 68–69</span><span style="left:80%">AD 70</span><span style="left:100%">AD 74</span></div>' +
         '</div>' +
         '<div class="fjt-row fjt-toggles"><label><input type="checkbox" id="fjt-follow" checked /> Follow Camera</label></div>' +
         (D() && D().olivetButtonHtml ? '<div class="fjt-row fjt-olivet-row">' + D().olivetButtonHtml("fjt-olivet-btn") + '</div>' : "") +
