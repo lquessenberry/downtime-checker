@@ -19,7 +19,7 @@
     { key: "btl-kings-prophets", name: "Kings & Prophets Synchronism", group: CAT_ID, sub: "Study Tools & Timelines", color: "#22c55e",
       desc: "Side-by-side Israel & Judah kings (1050–586 BC) with dynasties, co-regencies, Did Right/Did Evil ratings, and aligned prophets." },
     { key: "btl-parallel-timeline", name: "Parallel Bible & World History Timeline", group: CAT_ID, sub: "Study Tools & Timelines", color: "#38bdf8",
-      desc: "Synchronized 4-track timeline (4004 BC – AD 100) comparing Biblical Eras, Reigns, Bible Books Written, and World Empires." },
+      desc: "Synchronized 4-track timeline (4004 BC – Present) comparing Biblical Eras, Reigns, Bible Books Written, and World Empires." },
     { key: "btl-genealogy", name: "Genealogy & Lifespan Overlap Bars", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
       desc: "Family trees (Matthew vs. Luke, 12 Tribes, House of David, Herodians), BFS Connection Finder across 2,500+ Biblical people, and scaled Genesis 5 & 11 lifespan overlap bars." },
     { key: "btl-distance", name: "Distance & Travel-Time Calculator", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f59e0b",
@@ -432,11 +432,11 @@
   }
 
   /* =========================================================================
-   * TOOL 2: Parallel Bible + World History Multi-Track Timeline (4004 BC – AD 100)
+   * TOOL 2: Parallel Bible + World History Multi-Track Timeline (4004 BC – Present)
    * ========================================================================= */
   function openParallelTimeline() {
     var key = "btl-parallel-timeline";
-    var p = createPanel(key, "Parallel Bible & World History Timeline (4004 BC – AD 100)", { wide: true });
+    var p = createPanel(key, "Parallel Bible & World History Timeline (4004 BC – Present)", { wide: true });
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading multi-track timeline...</div>';
 
@@ -457,8 +457,13 @@
             '<button type="button" class="btl-btn is-muted btl-pt-z" data-z="1">1×</button>' +
             '<button type="button" class="btl-btn is-active btl-pt-z" data-z="2">2×</button>' +
             '<button type="button" class="btl-btn is-muted btl-pt-z" data-z="4">4×</button>' +
+            '<button type="button" class="btl-btn btl-pt-jump" data-jump="start" title="Scroll to Creation">Creation</button>' +
+            '<button type="button" class="btl-btn btl-pt-jump" data-jump="post100" title="Scroll to the AD 100 – Present Church History bands">AD 100 – Present</button>' +
           '</div>' +
         '</div>' +
+        '<div class="btl-pt-band-legend" aria-label="Church History era bands, AD 100 to Present">' + (Array.isArray(data.churchBands) ? data.churchBands : []).map(function (b) {
+          return '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + '</span>';
+        }).join("") + '</div>' +
         '<div class="btl-pt-wrap"></div>' +
         '<div class="btl-card btl-pt-detail"><div class="btl-meta">Click any timeline bar to fly the 3D globe to its region and view dated details.</div></div>' +
         '<div class="btl-credit">' + esc(data.credit) + '</div>';
@@ -515,11 +520,21 @@
         var widthPx = Math.round(920 * zoom);
         function xOf(y) { return Math.max(0, Math.min(widthPx - 6, ((y - minY) / span) * widthPx)); }
 
-        var ticks = [-4000, -3500, -3000, -2500, -2000, -1500, -1000, -500, 0, 100];
+        var ticks = [-4000, -3500, -3000, -2500, -2000, -1500, -1000, -500, 0, 100, 500, 1000, 1500, 1900, 2026];
         var html = '<div style="width:' + widthPx + 'px;">';
         html += '<div class="btl-pt-axis">' + ticks.map(function (t) {
-          return '<span class="btl-pt-tick" style="left:' + xOf(t) + 'px;">' + esc(t === 0 ? "1 BC/AD" : fmtYear(t)) + '</span>';
+          return '<span class="btl-pt-tick" style="left:' + xOf(t) + 'px;">' + esc(t === 0 ? "1 BC/AD" : (t >= 2026 ? "Present" : fmtYear(t))) + '</span>';
         }).join("") + '</div>';
+
+        // GS-283: four dated Church History era bands from AD 100 to Present.
+        var bands = Array.isArray(data.churchBands) ? data.churchBands : [];
+        if (bands.length) {
+          html += '<div class="btl-pt-bands" aria-label="Church History era bands, AD 100 to Present">' + bands.map(function (b) {
+            var l = xOf(b.ys), r = xOf(b.ye);
+            var shortLabel = String(b.label).split(" · ")[0];
+            return '<span class="btl-pt-band" data-band-start="' + b.ys + '" style="left:' + l + 'px;width:' + Math.max(4, r - l) + 'px;background:' + b.color + ';" title="' + esc(b.label) + '">' + esc(shortLabel) + '</span>';
+          }).join("") + '</div>';
+        }
 
         var clickMap = [];
         trackMeta.forEach(function (tm) {
@@ -562,6 +577,18 @@
           badgeFilter = b.getAttribute("data-bf");
           p.body.querySelectorAll("[data-bf]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
           render();
+        });
+      });
+      p.body.querySelectorAll(".btl-pt-jump").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.getAttribute("data-jump") === "post100") {
+            var inner = wrap.firstElementChild;
+            var innerW = inner ? inner.offsetWidth : wrap.scrollWidth;
+            var frac = (100 - data.minYear) / (data.maxYear - data.minYear);
+            wrap.scrollLeft = Math.max(0, Math.round(frac * innerW) - 12);
+          } else {
+            wrap.scrollLeft = 0;
+          }
         });
       });
       p.body.querySelectorAll(".btl-pt-z").forEach(function (b) {

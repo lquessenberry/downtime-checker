@@ -56,6 +56,11 @@
       "attrs": "data-xl-toggle=fj-play-fall-jerusalem data-xl-sub=Fall of Jerusalem & First Jewish–Roman War"
     },
     {
+      "group": "bible-timeline",
+      "name": "Play Timeline: Church History (AD 100 – Present)",
+      "attrs": "data-xl-toggle=bch-play-church-history data-xl-sub=Church History (AD 100 – Present)"
+    },
+    {
       "group": "bible-era-0",
       "name": "Creation, Eden & Early Rivers",
       "attrs": "data-xl-toggle=be-creation-eden data-xl-sub=Creation, Flood & Babel"

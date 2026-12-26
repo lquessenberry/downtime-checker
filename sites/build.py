@@ -949,13 +949,13 @@ def add_bible_church_history(site, dest):
     Medieval Church, Monasteries & Pre-Reformers; Reformation, Awakenings & Global Missions; and Modern Church,
     Bible Translation & Israel. Loads after bible-greece-rome-context and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-church-history.js", "bible-church-history.css"):
+    for name in ("bible-church-history.js", "bible-church-history.css", "bible-church-history-timeline.js", "bible-church-history-timeline.css"):
         shutil.copyfile(os.path.join(BIBLE_CHURCH_HISTORY_DIR, name), os.path.join(dest, name))
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-church-history.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         '  <script src="/bible-church-history.js?v=%s"></script>\n  <script src="/bible-church-history-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
          "bible church history script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-church-history.css?v=%s" />\n</head>' % v, "bible church history css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-church-history.css?v=%s" />\n  <link rel="stylesheet" href="/bible-church-history-timeline.css?v=%s" />\n</head>' % (v, v), "bible church history css"),
     ])
     # Church History category right after the Early Church & Revelation category.
     path = os.path.join(dest, "welcome.js")
