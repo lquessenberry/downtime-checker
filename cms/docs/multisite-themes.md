@@ -65,3 +65,8 @@ When migrating from SQLite multisite (`sites.php` + `gs_apps`) to a single Drupa
 1. Keep `gs_brand_base`, all 9 `gs_brand_*` subthemes, and `DomainThemeNegotiator` unchanged.
 2. Update `BrandCatalog::currentDomain()` / `resolveDomain()` to read the active `domain.negotiator` entity.
 3. No Twig template or CSS rewrites are required.
+
+## Single Page Title and Single Branded Footer (Dec 26, 2026)
+
+- **One H1 per page.** Drupal's page-title block printed a plain `<h1 class="gsb-h1">` above news, wiki, legal, home, and theme-preview content that already renders its own styled `<h1 class="gs-digest__title">` (or hero/legal H1). `gs_brand_base_preprocess_block()` now flags the page-title block on routes whose content supplies its own H1 (`_gs_brand_base_content_has_own_h1()`), and `block.html.twig` skips rendering it. The template's H1 remains the single accessible heading. Routes without their own H1 (pricing, login, 404, help, etc.) keep the page-title block.
+- **One footer.** `gs_ads` appended a generic `gs-legal-foot` footer through `page_bottom` after the branded `.brand-foot`, with Global Status text on every domain and links that dropped `brand_preview`. `gs_brand_base_page_bottom_alter()` removes that duplicate on brand themes, and `BrandCatalog::buildThemeContext()` adds its Cookies, About, and Contact links to the branded footer (after Privacy and Terms), carrying `brand_preview` in preview mode. Home, Live globe, Pricing, and Sign in from the old footer remain reachable from the branded header and footer. `.brand-foot` now carries `role="contentinfo"`, which the removed legal footer previously provided. The `gs_ads` module itself is unchanged, so admin pages and the ads tests are unaffected.
