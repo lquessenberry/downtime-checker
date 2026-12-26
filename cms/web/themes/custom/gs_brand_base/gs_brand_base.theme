@@ -59,6 +59,12 @@ function gs_brand_base_preprocess_html(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
   $variables['attributes']['data-gs-brand'] = $brand['domain'];
+  // gs_ads appends its generic gs-legal-foot footer through page_bottom. Brand
+  // themes render one branded .brand-foot that now carries those legal links,
+  // so drop the duplicate here (theme alter hooks are not reliable for page_bottom).
+  if (isset($variables['page_bottom']['gs_ads_footer'])) {
+    unset($variables['page_bottom']['gs_ads_footer']);
+  }
   if (!empty($brand['is_preview'])) {
     $variables['attributes']['data-gs-brand-preview'] = '1';
   }
@@ -218,7 +224,7 @@ function gs_brand_base_preprocess_block(array &$variables): void {
  * gs_ads appends a second, generic "gs-legal-foot" footer (Global Status text,
  * links without brand_preview) after the branded .brand-foot. Its Cookies,
  * About, and Contact links are merged into the branded footer by
- * BrandCatalog::buildThemeContext(), so the duplicate is removed here and each
+ * BrandCatalog::buildThemeContext(), so the duplicate is removed in preprocess_html() and each
  * domain keeps a single footer in its own branding.
  */
 function gs_brand_base_page_bottom_alter(array &$page_bottom): void {
