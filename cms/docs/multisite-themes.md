@@ -13,7 +13,7 @@ Each domain subtheme extends its current live homepage (`https://<domain>/`, mat
 - Exact `.brand-foot` footer carrying the brand mark, tagline, live homepage links, `News`, `Wiki`, `Methodology`, `Privacy`, and `Terms`
 - Frosted glass cards (`--glass`, `backdrop-filter: blur(16px) saturate(180%)`, `--glow` halo, `16px` radius) and live button colors
 - **QuietEarth** (`gs_brand_quietearth`) loads zero AdSense or advertising libraries, and keeps Hiroshima/Nagasaki entries in memorial tone.
-- No invented logos, counts, testimonials, trust badges, or "OSINT" wording.
+- No invented logos, counts, testimonials, trust badges, or prohibited intelligence-jargon wording.
 
 ## Architecture
 
