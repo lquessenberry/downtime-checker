@@ -1446,7 +1446,7 @@
     var nodes = [
       { idx: 0, x: 56,  date: "457 BC",   line1: "Artaxerxes", line2: "Decree (Susa)", col: "#f59e0b" },
       { idx: 1, x: 138, date: "408 BC",   line1: "City & Temple", line2: "Restored", col: "#38bdf8" },
-      { idx: 2, x: 356, date: "AD 27",    line1: "Jesus Starts", line2: "His Ministry", col: "#3b82f6" },
+      { idx: 2, x: 356, date: "AD 27",    line1: "Jesus Starts", line2: "Ministry (Baptized)", col: "#3b82f6" },
       { idx: 3, x: 432, date: "AD 31",    line1: "Jesus Cut Off", line2: "(Crucified)", col: "#ef4444", cross: true },
       { idx: 4, x: 508, date: "AD 34",    line1: "Stephen",    line2: "Stoned", col: "#a855f7" },
       { idx: 5, x: 604, date: "AD 66–67", line1: "Flight to",  line2: "Pella", col: "#22c55e", epilogue: true },
@@ -1573,6 +1573,43 @@
     });
   }
 
+  // GS-288: Hebrew Word Study — Daniel 9:27 (v'higbir berit larabbim): the "He" is the same Mashiach of vv. 25-26, Jesus.
+  function buildHebrewStudy70w(m) {
+    var hs = m && m.hebrewStudy;
+    if (!hs) return "";
+    return '<div class="br5-70w-hebrew">' +
+      '<div class="br5-70w-hebrew-title">' + esc(hs.title) + '</div>' +
+      '<div class="br5-70w-hebrew-phrase"><span class="br5-70w-hebrew-he" dir="rtl" lang="he">' + esc(hs.phrase) + '</span>' +
+        '<span class="br5-70w-hebrew-tr">(<i>' + esc(hs.translit) + '</i> — ' + esc(hs.gloss) + ')</span></div>' +
+      '<ul class="br5-70w-hebrew-list">' +
+        (hs.items || []).map(function (it) {
+          return '<li><b>' + esc(it.word) + '</b> (<span class="br5-70w-hebrew-he" dir="rtl" lang="he">' + esc(it.hebrew) + '</span>): ' + esc(it.text) + '</li>';
+        }).join("") +
+      '</ul>' +
+    '</div>';
+  }
+
+  // GS-288: what "he shall cause the sacrifice and the offering to cease" (Daniel 9:27) means at the Cross (AD 31).
+  function buildSacrificeCease70w(m) {
+    var sc = m && m.sacrificeCease;
+    if (!sc) return "";
+    return '<div class="br5-70w-cease">' +
+      '<div class="br5-70w-cease-title">' + esc(sc.title) + '</div>' +
+      '<div class="br5-70w-cease-intro">' + esc(sc.intro) + '</div>' +
+      '<ul class="br5-70w-cease-list">' +
+        (sc.items || []).map(function (it) {
+          return '<li><b>' + esc(it.label) + ':</b> ' + esc(it.text) +
+            (it.quote ? '<div class="br5-70w-cease-quote">' + esc(it.quote) + '</div>' : '') + '</li>';
+        }).join("") +
+      '</ul>' +
+      '<div class="br5-row" style="margin-top:5px;">' +
+        (sc.refs || []).map(function (r) {
+          return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">&#128214; ' + esc(r) + '</button>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+  }
+
   function openDaniel70Weeks() {
     var key = "bp-daniel-70-weeks";
     var p = createPanel(key, "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", { wide: true });
@@ -1684,6 +1721,9 @@
               '<div class="br5-note" style="color:#94a3b8;margin-top:2px;"><b>Location:</b> ' + esc(m.place) + '</div>' +
               '<p style="margin:6px 0 6px;color:#e2e8f0;line-height:1.45;">' + esc(m.summary) + '</p>' +
               (m.extraNote ? '<div style="padding:7px 9px;border-radius:7px;background:rgba(30,41,59,0.85);border-left:3px solid ' + esc(m.color) + ';color:#cbd5e1;font-size:12px;line-height:1.45;margin-bottom:6px;">' + esc(m.extraNote) + '</div>' : '') +
+              buildHebrewStudy70w(m) +
+              (m.hebrewSummary ? '<div class="br5-70w-hebrew is-summary">' + esc(m.hebrewSummary) + '</div>' : '') +
+              buildSacrificeCease70w(m) +
               '<div class="br5-row">' +
                 (m.refs || []).map(function (r) {
                   return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">&#128214; ' + esc(r) + '</button>';
