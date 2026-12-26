@@ -1446,8 +1446,8 @@
     var nodes = [
       { idx: 0, x: 56,  date: "457 BC",   line1: "Artaxerxes", line2: "Decree (Susa)", col: "#f59e0b" },
       { idx: 1, x: 138, date: "408 BC",   line1: "City & Temple", line2: "Restored", col: "#38bdf8" },
-      { idx: 2, x: 356, date: "AD 27",    line1: "Jesus",      line2: "Baptized", col: "#3b82f6" },
-      { idx: 3, x: 432, date: "AD 31",    line1: "Jesus",      line2: "Crucified", col: "#ef4444", cross: true },
+      { idx: 2, x: 356, date: "AD 27",    line1: "Jesus Starts", line2: "His Ministry", col: "#3b82f6" },
+      { idx: 3, x: 432, date: "AD 31",    line1: "Jesus Cut Off", line2: "(Crucified)", col: "#ef4444", cross: true },
       { idx: 4, x: 508, date: "AD 34",    line1: "Stephen",    line2: "Stoned", col: "#a855f7" },
       { idx: 5, x: 604, date: "AD 66–67", line1: "Flight to",  line2: "Pella", col: "#22c55e", epilogue: true },
       { idx: 6, x: 682, date: "AD 70",    line1: "Titus Destroys", line2: "Temple", col: "#f97316", epilogue: true }
@@ -1527,7 +1527,12 @@
         '</g>';
     });
 
-    svg += '</svg></div>';
+    svg += '</svg>' +
+      /* GS-285: Daniel 9:27 — Jesus (not an Antichrist) confirms the covenant at the start of His ministry */
+      '<div class="br5-70w-covenant is-chart"><b>Daniel 9:27 — "He shall confirm the covenant with many for one week":</b> ' +
+        'the "He" is <b>Jesus (Messiah the Prince)</b>, who confirms the New Covenant with His people when He <b>starts His ministry (AD 27, start of the 70th week)</b> — not a future Antichrist. ' +
+        '<b>3½ years later, in the midst of the 70th week (AD 31)</b>, Jesus is <b>"cut off"</b> (crucified) and causes the sacrifice and offering to cease (Daniel 9:26–27).</div>' +
+      '</div>';
     return svg;
   }
 
@@ -1605,7 +1610,7 @@
             lon: m.lon,
             color: m.color,
             scripture: (m.refs || []).join("; "),
-            desc: m.mathBadge + " — " + m.summary
+            desc: m.mathBadge + " — " + m.summary + (m.covenantNote ? " " + m.covenantNote : "")
           }, idx === activeIdx ? 15 : 11);
         });
       }
@@ -1674,6 +1679,7 @@
                 '<strong style="color:#f8fafc;font-size:13.5px;">' + esc(m.dateLabel + " — " + m.name) + '</strong>' +
                 '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
               '</div>' +
+              (m.covenantNote ? '<div class="br5-70w-covenant">' + esc(m.covenantNote) + '</div>' : '') +
               '<div class="br5-note" style="color:#fde68a;margin-top:4px;"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
               '<div class="br5-note" style="color:#94a3b8;margin-top:2px;"><b>Location:</b> ' + esc(m.place) + '</div>' +
               '<p style="margin:6px 0 6px;color:#e2e8f0;line-height:1.45;">' + esc(m.summary) + '</p>' +
@@ -1698,6 +1704,7 @@
                 '<span class="br5-badge">' + esc(item.mathBadge) + '</span>' +
               '</div>' +
               '<div class="br5-note">' + esc(item.place) + ' · ' + esc((item.refs || []).slice(0, 3).join(", ")) + '</div>' +
+              (item.covenantNote ? '<div class="br5-70w-covenant is-compact">' + esc(item.covenantNote) + '</div>' : '') +
             '</div>';
           }).join("") + '</div>';
         } else {
