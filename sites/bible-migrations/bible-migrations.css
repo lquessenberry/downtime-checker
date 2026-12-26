@@ -320,3 +320,16 @@
   border-color: #53d17a;
   color: #e8fff0;
 }
+
+/* GS-277: Historical & Scientific Evidence nav buttons */
+.bm-nav-btn.is-evidence {
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #f3e8ff;
+}
+.bm-nav-btn.is-evidence:hover {
+  background: rgba(192, 132, 252, 0.22);
+}
+.bm-nav-btn.is-evidence.is-current {
+  background: rgba(192, 132, 252, 0.38);
+  border-color: #c084fc;
+}
