@@ -875,6 +875,7 @@
       if (item.ref) out.push('<span class="bf-ref">Scripture: ' + esc(item.ref) + "</span>");
     }
 
+    if (item.name === "Phase 1: Birth in Bethlehem" && root.GsaRev12BirthSkyHtml) out.push(root.GsaRev12BirthSkyHtml());
     if (def.credit) out.push('<span class="gsx-card-credit">' + esc(def.credit) + "</span>");
     return out.map(function (x) { return "<br>" + x; }).join("");
   }
