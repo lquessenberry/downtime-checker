@@ -4,7 +4,7 @@
  * Shown once per browser session; ?splash=1 forces it, ?splash=0 turns it off.
  * Tap/click anywhere, the SKIP button or Esc ends it.
  * If autoplay is blocked or the video fails, the end image is shown for about 2.5 s instead.
- * Never blocks the site: nothing playing after 4 s, a 5 s stall, or 30 s in all ends it.
+ * Never blocks the site: nothing playing after 4 s, a 5 s stall, or 40 s in all ends it.
  * prefers-reduced-motion: no splash. Modeled on the globalsims.app splash.
  */
 (function () {
@@ -107,7 +107,7 @@
   v.addEventListener("playing", function () { started = true; });
   v.addEventListener("volumechange", function () { if (!v.muted) v.muted = true; if (!v.defaultMuted) v.defaultMuted = true; });
   later(function () { if (!started) showImage(); }, 4000);
-  later(fadeOut, 30000);
+  later(fadeOut, 40000);
   var lastT = -1, still = 0;
   dog = setInterval(function () {
     if (done) { clearInterval(dog); return; }
