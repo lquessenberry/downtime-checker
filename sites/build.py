@@ -311,6 +311,7 @@ def build_layers(site, layers):
     if folder == "globalbiblehistory":
         add_bible_fall_jerusalem(site, dest)
         add_bible_egypt_judges(site, dest)
+        add_bible_genesis_context(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -881,6 +882,24 @@ def add_bible_egypt_judges(site, dest):
         ("</head>", '  <link rel="stylesheet" href="/bible-egypt-judges.css?v=%s" />\n</head>' % v, "bible egypt judges css"),
     ])
 
+
+
+BIBLE_GENESIS_CONTEXT_DIR = os.path.join(OUT, "bible-genesis-context")
+
+
+def add_bible_genesis_context(site, dest):
+    """Bruce Gore Step 2 (GS-278), globalbiblehistory only: Ancient Near East & Genesis Context (c. 4000-1750 BC)
+    in c. 4000-2100 BC Creation, Flood & Babel. Loads after bible-egypt-judges and before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-genesis-context.js", "bible-genesis-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_GENESIS_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-genesis-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible genesis context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-genesis-context.css?v=%s" />\n</head>' % v, "bible genesis context css"),
+    ])
 
 def add_splash(site, dest):
     """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
