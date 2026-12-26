@@ -66,6 +66,11 @@
       "attrs": "data-xl-toggle=bcf-adam-to-jesus data-xl-sub=Chronological Lifespan Chart"
     },
     {
+      "group": "bible-timeline",
+      "name": "Play Timeline: Life of Jesus (3 BC – AD 31)",
+      "attrs": "data-xl-toggle=bg-play-life-of-jesus data-xl-sub=Life of Jesus (Sept 11, 3 BC – AD 31)"
+    },
+    {
       "group": "bible-era-0",
       "name": "Creation, Eden & Early Rivers",
       "attrs": "data-xl-toggle=be-creation-eden data-xl-sub=Creation, Flood & Babel"
@@ -254,6 +259,16 @@
       "group": "biblical-footsteps",
       "name": "Jesus",
       "attrs": "data-xl-toggle=bf-jesus data-xl-sub=Biblical Footsteps"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Miracles & Parables of Jesus (AD 27–31)",
+      "attrs": "data-xl-toggle=bg-miracles-parables data-xl-sub=Galilee, Samaria, Decapolis, Perea & Judea"
+    },
+    {
+      "group": "biblical-footsteps",
+      "name": "Passion Week — Day by Day in Jerusalem (AD 31)",
+      "attrs": "data-xl-toggle=bg-passion-week data-xl-sub=Bethany to Mount of Olives · Connected Route"
     },
     {
       "group": "biblical-footsteps",
@@ -614,6 +629,11 @@
       "group": "bible-era-7",
       "name": "Women of God Who Shaped History (AD 326–1940)",
       "attrs": "data-xl-toggle=bwg-women-of-god data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-3",
+      "name": "The Life of David & United Kingdom (c. 1040–930 BC)",
+      "attrs": "data-xl-toggle=bld-life-of-david data-xl-sub=United Kingdom"
     }
   ],
   "globalbigfootsightings": [

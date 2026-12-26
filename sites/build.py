@@ -320,6 +320,7 @@ def build_layers(site, layers):
         add_bible_women_of_god(site, dest)
         add_bible_creation_flood(site, dest)
         add_bible_gospels(site, dest)
+        add_bible_life_of_david(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -1063,6 +1064,24 @@ def add_bible_gospels(site, dest):
          '  <script src="/bible-gospels.js?v=%s"></script>\n  <script src="/bible-gospels-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
          "bible gospels script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-gospels.css?v=%s" />\n  <link rel="stylesheet" href="/bible-gospels-timeline.css?v=%s" />\n</head>' % (v, v), "bible gospels css"),
+    ])
+
+
+BIBLE_LIFE_OF_DAVID_DIR = os.path.join(OUT, "bible-life-of-david")
+
+
+def add_bible_life_of_david(site, dest):
+    """The Life of David & United Kingdom (c. 1040-930 BC) (GS-295), globalbiblehistory only:
+    18 dated pins following Bruce Gore's Life of David series plus Solomon and the Tel Dan Stele,
+    under 1050-930 BC United Kingdom (bible-era-3). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-life-of-david.js", "bible-life-of-david.css"):
+        shutil.copyfile(os.path.join(BIBLE_LIFE_OF_DAVID_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-life-of-david.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible life of david script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-life-of-david.css?v=%s" />\n</head>' % v, "bible life of david css"),
     ])
 
 
