@@ -47,12 +47,56 @@ and drop `/methodology/`.
    with the same guest path. Every other embedded file (nginx config, Drupal proxy
    include, hero and story images) and every other config field (image, env,
    services, checks, mounts, guest, restart) stays as it was.
-3. Verify. The script checks that the machine is `started` with its checks passing,
-   that the other config fields and embedded files did not change, and that the live
-   `/`, `/methodology/`, `/methodology/index.html`, `/index.html`, `/user/login`
-   and `/start` return HTTP 200 with `/` and `/methodology/` matching the local
-   md5. It also reports whether `/index.html` changed during the relaunch.
-4. Audit all 9 apps at any time, read-only:
+3. The relaunch resets `/index.html`. `index.html` is not an embedded machine
+   file, so the relaunch that applies the machine update rebuilds it from the
+   image. On `gsapp-sdrmesh` at 10:09 PM CT on Dec 25, 2026 this reverted
+   `/index.html` from the newer `sm20261224p-263` copy (md5
+   `02b01f2aeb3e61d6d1d7a41f9ee91f26`, SDR welcome text) to the older image copy
+   `sm20261224-248fix` (md5 `12bc94ab36332bc9aaf3641fdaef5e2e`). The script now
+   handles this itself:
+   - **Before** the update it saves `/usr/share/nginx/html/index.html` from the
+     machine (Fly SSH `sftp get`, falling back to the live `/index.html`) to
+     `/workspace/piece2-landing/deploy/index-snapshots/<app>-index-<ts>.html`,
+     and saves an md5 manifest of the other root-FS files next to it
+     (`<app>-rootfs-pre-<ts>.txt`).
+   - **After** the relaunch it compares the live `/index.html` md5 with the
+     snapshot. If they differ, it uploads the snapshot over Fly SSH, moves it
+     into place as `/usr/share/nginx/html/index.html`, and re-verifies that the
+     live `/index.html` returns HTTP 200 with the snapshot md5. A failed restore
+     is reported as a problem and makes the script exit 1.
+   - It also saves a tar.gz of the whole web root (except the `data` volume) to
+     `/workspace/piece2-landing/deploy/rootfs-snapshots/<app>-rootfs-pre-<ts>.tgz`
+     (chmod 600). After the relaunch it compares md5 manifests of the root-FS
+     files (`<app>-rootfs-pre-<ts>.txt` and `<app>-rootfs-post-<ts>.txt`) and
+     puts back, from that tar, every other file the relaunch changed or removed.
+     This matters: on Dec 25, 2026 the relaunches reverted `welcome.js` and
+     `site-domain.css` on the satellite apps (bringing back the Grid Tester row
+     that belongs only on globalstatus.app), and on `gsapp-bible` they also
+     removed about 60 SSH-synced Bible layer files (Tribe Migrations, Fall of
+     Jerusalem, Genesis Context, release 3–5 data, splash media). It then
+     re-checks the manifests and reports a problem if any file still differs.
+     `brand-home.html` and `methodology/index.html` are excluded, because the
+     machine files intentionally replace them.
+4. Verify. The script checks that the machine is `started` with its checks passing
+   and that the other config fields and embedded files did not change. It then
+   runs these post-relaunch health checks:
+   - HTTP 200 on `/`, `/methodology/`, `/methodology/index.html`,
+     `/index.html`, `/user/login` and `/start`.
+   - Byte-for-byte md5 match of `/` with `landings/<domain>/brand-home.html`
+     and of `/methodology/` and `/methodology/index.html` with
+     `landings/<domain>/methodology/index.html`.
+   - `/index.html` md5 equals the pre-relaunch snapshot.
+   - On `gsapp-globalstatus`, `gsapp-noglobe` and `gsapp-bigfoot`: a `crond`
+     process is running, and every volume in the machine config's `mounts` is
+     present in the machine's `/proc/mounts`.
+   - On `gsapp-sdrmesh`: the landing and methodology pages contain 0 `OSINT`
+     and 0 `NUKEMAP`, and the landing page still mentions PyrateRadio. (The app's
+     own `/index.html` has the sentence "It is not NUKEMAP ...", which is Will's
+     app copy and is not counted.)
+
+   Any failed check is printed as `PROBLEM:`, written to ROLLBACK.md, and makes
+   the script exit 1.
+5. Audit all 9 apps at any time, read-only:
 
    ```bash
    python3 sync_landing_machine_files.py --all --dry-run
@@ -61,6 +105,14 @@ and drop `/methodology/`.
    Exit status 0 means every embedded landing and methodology file matches
    `landings/`. Exit status 2 means at least one is stale or missing and would
    revert on the next relaunch.
+
+   Add `--health` to also run the read-only health checks from step 4 on every
+   app (routes, md5s, crond and volumes on the three cron apps, sdr-mesh
+   guardrails). With `--health`, exit status 1 means a health check failed.
+
+   ```bash
+   python3 sync_landing_machine_files.py --all --dry-run --health
+   ```
 
 If a page is instead baked into the image or served from a volume, that also
 satisfies the rule. Either way, confirm after the deploy that the persisted copy
@@ -74,11 +126,21 @@ matches `landings/<domain>/`.
   that. When it finishes, it moves its own lock aside to
   `/workspace/franken-notes/DEPLOY.lock.released-landing-persist-<timestamp>`
   instead of deleting it.
-- Before updating, it saves the full machine JSON (chmod 600) under
-  `/workspace/piece2-landing/deploy/machine-backups/` and appends the pre-update
+- Before updating, it saves the full machine JSON (chmod 600) as
+  `/workspace/piece2-landing/deploy/<app>-machine-backup-<ts>.json`, saves the
+  pre-relaunch `index.html` snapshot under
+  `/workspace/piece2-landing/deploy/index-snapshots/`, and appends the pre-update
   machine version, the backup path and the result to
   `/workspace/franken-notes/ROLLBACK.md`. Keep the backups out of git.
-- It never writes `index.html`, the nginx config, `fly.toml`, crond or volumes.
+- It writes `index.html` only to put back the exact pre-relaunch copy when the
+  relaunch changed it, and to put back other root-FS files the relaunch
+  changed or removed, always from the pre-relaunch snapshot. It never writes the nginx config, `fly.toml`, crond or
+  volumes, and never changes any `config.files` entry other than
+  `brand-home.html` and `methodology/index.html`.
+- `index.html` is still not embedded in the machine config, so it is protected
+  only by this snapshot-and-restore step. If `index.html` must survive relaunches
+  that happen outside this script (host migrations, stop/start), it has to be
+  baked into the image or embedded as a machine file as well.
 - `--all` works only with `--dry-run`. Update one app at a time.
 - `--source-dir` points at a different `landings/` directory. The default is
   `../landings` next to this folder.

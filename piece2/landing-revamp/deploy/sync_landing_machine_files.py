@@ -20,7 +20,16 @@ What it does for one app:
   4. Checks that every other config field and embedded file is unchanged, that the
      machine is started with its checks passing, and that the live pages return
      HTTP 200 with an md5 matching the local files. It also reports the md5 of
-     /index.html before and after (read-only; this script never writes index.html).
+     /index.html before and after.
+
+Hardening (Dec 25, 2026): before the update the script snapshots
+/usr/share/nginx/html/index.html to
+/workspace/piece2-landing/deploy/index-snapshots/<app>-index-<ts>.html and records a
+manifest of the other root-FS files. After the relaunch it compares /index.html with
+the snapshot and, if the relaunch reverted it, restores the snapshot over Fly SSH and
+re-verifies HTTP 200 and the md5. It then runs the health checks (routes, md5 of / and
+/methodology/, crond and volume mounts on the cron apps, sdr-mesh guardrails).
+--dry-run --health runs those health checks read-only.
 
 Usage:
   sync_landing_machine_files.py --app gsapp-sdrmesh [--dry-run]
@@ -221,6 +230,268 @@ def wait_started(fly_cmd, app, mid, timeout_s=300):
     raise RuntimeError("%s/%s did not reach started with passing checks" % (app, mid))
 
 
+
+# --- Hardening added Dec 25, 2026 (Lee: "make sure they're all working and our
+# processes are tightened") -------------------------------------------------
+# A machine update relaunches the machine, which resets the ephemeral root
+# filesystem to the image. index.html is not an embedded machine file, so a
+# relaunch can silently revert it to an older image copy (this happened on
+# gsapp-sdrmesh at 22:09 CT). The script now snapshots index.html (and a
+# manifest of the other root-FS files) before the relaunch and restores
+# index.html over Fly SSH if the relaunch changed it, then runs health checks.
+
+GUEST_INDEX = "/usr/share/nginx/html/index.html"
+GUEST_ROOT = "/usr/share/nginx/html"
+SNAPSHOT_DIR = "/workspace/piece2-landing/deploy/index-snapshots"
+BACKUP_DIR_TOP = "/workspace/piece2-landing/deploy"
+CRON_APPS = {"gsapp-globalstatus", "gsapp-noglobe", "gsapp-bigfoot"}
+ROUTES = ("/", "/methodology/", "/methodology/index.html", "/index.html", "/user/login", "/start")
+
+
+def fetch_full(url):
+    """Return (status, md5, body bytes)."""
+    req = urllib.request.Request(url, headers={"User-Agent": "gs-landing-persist-check", "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            b = resp.read()
+            return resp.status, md5_bytes(b), b
+    except urllib.error.HTTPError as e:
+        b = e.read() or b""
+        return e.code, md5_bytes(b), b
+    except Exception as e:
+        return "ERR:%s" % e.__class__.__name__, "-", b""
+
+
+def ssh_console(fly_cmd, app, mid, cmd, timeout=120):
+    try:
+        r = subprocess.run(fly_cmd + ["ssh", "console", "-a", app, "--machine", mid, "-C", cmd],
+                           capture_output=True, text=True, timeout=timeout)
+        out = "\n".join(l for l in (r.stdout + "\n" + r.stderr).splitlines() if not l.startswith("Connecting to "))
+        return r.returncode, out
+    except subprocess.TimeoutExpired:
+        return 124, "timeout"
+
+
+def sftp_get(fly_cmd, app, mid, remote, local):
+    if os.path.exists(local):
+        local = local + ".%d" % int(time.time() * 1000)
+    r = subprocess.run(fly_cmd + ["ssh", "sftp", "get", "-a", app, "--machine", mid, remote, local],
+                       capture_output=True, text=True, timeout=180)
+    return r.returncode == 0 and os.path.isfile(local), local, (r.stderr or r.stdout).strip()[-300:]
+
+
+def snapshot_index(fly_cmd, app, domain, mid, ts):
+    """Save the current index.html. Prefer the on-disk file over Fly SSH; fall back to the live URL."""
+    os.makedirs(SNAPSHOT_DIR, exist_ok=True)
+    local = os.path.join(SNAPSHOT_DIR, "%s-index-%s.html" % (app, ts))
+    ok, got, err = sftp_get(fly_cmd, app, mid, GUEST_INDEX, local)
+    source = "ssh-sftp"
+    if ok and got != local:
+        os.replace(got, local)
+    if not ok:
+        st, h, body = fetch_full("https://%s/index.html" % domain)
+        if st != 200:
+            raise RuntimeError("%s: could not snapshot index.html (sftp: %s; http %s)" % (app, err, st))
+        with open(local, "wb") as f:
+            f.write(body)
+        source = "live-http (sftp failed: %s)" % err
+    return local, md5_file(local), source
+
+
+MANIFEST_CMD = ("sh -c 'cd %s && find . -type f ! -path \"./data/*\" ! -name \"*.gz\" ! -name \"*.br\" ! -name \"*.zst\" "
+                "-exec md5sum {} + 2>/dev/null | sort -k2'" % GUEST_ROOT)
+
+
+def rootfs_manifest(fly_cmd, app, mid, ts, phase):
+    rc, out = ssh_console(fly_cmd, app, mid, MANIFEST_CMD, timeout=240)
+    man = {}
+    for line in out.splitlines():
+        parts = line.strip().split(None, 1)
+        if len(parts) == 2 and len(parts[0]) == 32 and all(c in "0123456789abcdef" for c in parts[0]):
+            man[parts[1].strip()] = parts[0]
+    if man:
+        os.makedirs(SNAPSHOT_DIR, exist_ok=True)
+        with open(os.path.join(SNAPSHOT_DIR, "%s-rootfs-%s-%s.txt" % (app, phase, ts)), "w") as f:
+            for k in sorted(man):
+                f.write("%s  %s\n" % (man[k], k))
+    return man
+
+
+def diff_manifests(before, after):
+    changed = sorted(k for k in before if k in after and before[k] != after[k])
+    removed = sorted(k for k in before if k not in after)
+    added = sorted(k for k in after if k not in before)
+    return changed, removed, added
+
+
+def restore_index(fly_cmd, app, mid, snap, want_md5):
+    remote_tmp = "/tmp/landing-persist-index-restore-%s.html" % datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+    r = subprocess.run(fly_cmd + ["ssh", "sftp", "put", "-a", app, "--machine", mid, snap, remote_tmp],
+                       capture_output=True, text=True, timeout=180)
+    if r.returncode != 0:
+        return False, "sftp put failed: %s" % (r.stderr or r.stdout).strip()[-300:]
+    cmd = ("sh -c 'R=%s; cp %s $R/.index.restore && chmod 644 $R/.index.restore && mv -f $R/.index.restore $R/index.html "
+           "&& md5sum $R/index.html'" % (GUEST_ROOT, remote_tmp))
+    rc, out = ssh_console(fly_cmd, app, mid, cmd)
+    return want_md5 in out, out.strip()[-300:]
+
+
+
+ROOTFS_SNAPSHOT_DIR = "/workspace/piece2-landing/deploy/rootfs-snapshots"
+LANDING_PATHS = {"./brand-home.html", "./methodology/index.html"}
+
+
+def snapshot_rootfs_tar(fly_cmd, app, mid, ts):
+    """Save a tar.gz of the web root (excluding the data volume) before the relaunch."""
+    os.makedirs(ROOTFS_SNAPSHOT_DIR, exist_ok=True)
+    remote = "/tmp/landing-persist-rootfs-pre-%s.tgz" % ts
+    rc, out = ssh_console(fly_cmd, app, mid,
+                          "sh -c 'cd %s && tar czf %s --exclude=./data . && ls -l %s'" % (GUEST_ROOT, remote, remote), timeout=300)
+    local = os.path.join(ROOTFS_SNAPSHOT_DIR, "%s-rootfs-pre-%s.tgz" % (app, ts))
+    ok, got, err = sftp_get(fly_cmd, app, mid, remote, local)
+    if ok and got != local:
+        os.replace(got, local)
+    if not ok:
+        return None
+    try:
+        os.chmod(local, 0o600)
+    except PermissionError:
+        subprocess.run(["sudo", "-n", "chown", "box:box", local], capture_output=True)
+        subprocess.run(["sudo", "-n", "chmod", "600", local], capture_output=True)
+    return local
+
+
+def restore_rootfs_files(fly_cmd, app, mid, tar_path, paths, man_before, ts):
+    """Put back pre-relaunch copies of root-FS files the relaunch changed or removed."""
+    import io
+    import tarfile
+    buf = io.BytesIO()
+    picked = []
+    with tarfile.open(tar_path, "r:gz") as src, tarfile.open(fileobj=buf, mode="w:gz") as dst:
+        members = {}
+        for m in src.getmembers():
+            name = m.name
+            if name.startswith("./"):
+                key = name
+            else:
+                key = "./" + name
+            members[key] = m
+        for p in paths:
+            m = members.get(p)
+            if m is None or not m.isfile():
+                continue
+            data = src.extractfile(m).read()
+            if md5_bytes(data) != man_before.get(p):
+                continue
+            dst.addfile(m, io.BytesIO(data))
+            picked.append(p)
+    if not picked:
+        return [], "no matching files in snapshot"
+    local = os.path.join(ROOTFS_SNAPSHOT_DIR, "%s-rootfs-restore-%s.tgz" % (app, ts))
+    with open(local, "wb") as f:
+        f.write(buf.getvalue())
+    os.chmod(local, 0o600)
+    remote = "/tmp/landing-persist-rootfs-restore-%s.tgz" % ts
+    r = subprocess.run(fly_cmd + ["ssh", "sftp", "put", "-a", app, "--machine", mid, local, remote],
+                       capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        return [], "sftp put failed: %s" % (r.stderr or r.stdout).strip()[-300:]
+    rc, out = ssh_console(fly_cmd, app, mid, "sh -c 'cd %s && tar xzf %s && echo EXTRACT_OK'" % (GUEST_ROOT, remote), timeout=300)
+    if "EXTRACT_OK" not in out:
+        return [], "extract failed: %s" % out.strip()[-300:]
+    return picked, "ok"
+
+def runtime_checks(fly_cmd, app, mid):
+    """crond process and volume mounts (read-only)."""
+    cmd = ("sh -c 'echo CROND=$(ps 2>/dev/null | grep -c \"[c]rond\" || true); "
+           "echo PS:; ps 2>/dev/null | grep \"[c]ron\" || true; echo MOUNTS:; "
+           "grep -E \" /usr/share/nginx/html| /data| /var/www|sqlite|board\" /proc/mounts 2>/dev/null || true; echo ALLMOUNTS:; "
+           "grep -E \"^(ext|/dev/)\" /proc/mounts 2>/dev/null | cut -d\" \" -f1-3 || true'")
+    rc, out = ssh_console(fly_cmd, app, mid, cmd)
+    crond = None
+    for line in out.splitlines():
+        if line.startswith("CROND="):
+            try:
+                crond = int(line.split("=", 1)[1].strip())
+            except ValueError:
+                crond = 0
+    mounts = []
+    sect = None
+    for line in out.splitlines():
+        s = line.strip()
+        if s in ("PS:", "MOUNTS:", "ALLMOUNTS:"):
+            sect = s
+            continue
+        if sect == "ALLMOUNTS:" and s:
+            mounts.append(s)
+    return crond, mounts, out
+
+
+def health_checks(fly_cmd, app, domain, want, mid, machine, idx_expected=None, verbose=True):
+    """Post-update / audit health checks. Returns (problems, info dict)."""
+    problems, info = [], {"routes": {}}
+    bodies = {}
+    for path in ROUTES:
+        st, h, b = fetch_full("https://%s%s" % (domain, path))
+        info["routes"][path] = (st, h)
+        bodies[path] = b
+        if st != 200:
+            problems.append("live %s HTTP %s" % (path, st))
+    if info["routes"]["/"][1] != want[GUEST_BRAND]:
+        problems.append("live / md5 does not match local brand-home.html")
+    for path in ("/methodology/", "/methodology/index.html"):
+        if info["routes"][path][1] != want[GUEST_METH]:
+            problems.append("live %s md5 does not match local methodology/index.html" % path)
+    if idx_expected and info["routes"]["/index.html"][1] != idx_expected:
+        problems.append("/index.html md5 %s != expected %s" % (info["routes"]["/index.html"][1], idx_expected))
+    if app == "gsapp-sdrmesh":
+        pages = [bodies["/"], bodies["/methodology/"], bodies["/methodology/index.html"]]
+        osint = sum(b.count(b"OSINT") for b in pages)
+        nukemap = sum(b.count(b"NUKEMAP") for b in pages)
+        pyrate = bodies["/"].count(b"PyrateRadio")
+        info["guardrail"] = (osint, nukemap, pyrate)
+        if osint:
+            problems.append("guardrail: OSINT appears %d times on sdr-mesh landing/methodology" % osint)
+        if nukemap:
+            problems.append("guardrail: NUKEMAP appears %d times on sdr-mesh landing/methodology" % nukemap)
+        if not pyrate:
+            problems.append("guardrail: PyrateRadio missing from sdr-mesh landing")
+    if fly_cmd and mid:
+        mounts_cfg = machine["config"].get("mounts") if machine else None
+        crond, mounts, raw = runtime_checks(fly_cmd, app, mid)
+        info["crond"] = crond
+        info["mounts_cfg"] = mounts_cfg
+        info["mounts_live"] = mounts
+        if app in CRON_APPS:
+            if not crond:
+                problems.append("crond is not running on %s" % app)
+            if not mounts_cfg:
+                problems.append("no volume mount in %s machine config" % app)
+            else:
+                for mt in mounts_cfg:
+                    dest = mt.get("path")
+                    if dest and not any((" %s " % dest) in (" %s " % m) for m in mounts):
+                        problems.append("volume mount %s not present in /proc/mounts" % dest)
+    if verbose:
+        for path, (st, h) in info["routes"].items():
+            print("   live %-24s %s %s" % (path, st, h[:12]))
+        if "guardrail" in info:
+            print("   guardrail sdr-mesh: OSINT=%d NUKEMAP=%d PyrateRadio on /=%d" % info["guardrail"])
+        if "crond" in info:
+            cfg = ", ".join("%s->%s" % (m.get("volume"), m.get("path")) for m in (info.get("mounts_cfg") or [])) or "none"
+            print("   runtime: crond procs=%s; config mounts: %s; live mounts: %s" % (
+                info["crond"], cfg, "; ".join(info["mounts_live"]) or "none"))
+    return problems, info
+
+
+def save_backup_top(app, machine, ts):
+    os.makedirs(BACKUP_DIR_TOP, exist_ok=True)
+    p = os.path.join(BACKUP_DIR_TOP, "%s-machine-backup-%s.json" % (app, ts))
+    with open(p, "w") as f:
+        json.dump(machine, f, indent=2)
+    os.chmod(p, 0o600)
+    return p
+
 def update_app(fly_cmd, app, source_dir, machine_id=None):
     domain, bh, me, want, rows = inspect(fly_cmd, app, source_dir, machine_id)
     print_audit(app, domain, want, rows)
@@ -238,18 +509,26 @@ def update_app(fly_cmd, app, source_dir, machine_id=None):
         if not needs_update(rows):
             print("%s: embedded files already match; nothing to do" % app)
             return 0
-        backup = save_backup(app, before)
-        idx_before = fetch("https://%s/index.html" % domain)
+        ts = datetime.datetime.now().strftime("%Y%m%dT%H%M%S")
+        backup = save_backup_top(app, before, ts)
+        # Pre-relaunch snapshots.
+        snap, idx_before_md5, snap_src = snapshot_index(fly_cmd, app, domain, mid, ts)
+        man_before = rootfs_manifest(fly_cmd, app, mid, ts, "pre")
+        tar_before = snapshot_rootfs_tar(fly_cmd, app, mid, ts)
+        print("%s: pre-relaunch rootfs tar snapshot %s" % (app, tar_before or "UNAVAILABLE"))
+        print("%s: pre-relaunch index.html snapshot %s md5 %s (%s); rootfs manifest %d files" % (
+            app, snap, idx_before_md5, snap_src, len(man_before)))
         append_rollback(
             "\n## %s: %s landing machine-file persistence (sync_landing_machine_files.py)\n"
             "- Pre-update: machine %s, version %s, image %s.\n"
             "- Embedded before: brand-home.html %s (%s), methodology/index.html %s (%s).\n"
             "- Full pre-update machine JSON backup (chmod 600, keep out of git): %s\n"
+            "- Pre-relaunch /index.html snapshot: %s (md5 %s, via %s).\n"
             "- Rollback: restore the embedded files from that backup with flyctl machine update %s -a %s --machine-config <backup .config> --yes.\n"
             % (now_ct(), app, mid, before.get("instance_id"), before["config"].get("image"),
                before_md5(rows[0], GUEST_BRAND), rows[0]["status"][GUEST_BRAND],
                before_md5(rows[0], GUEST_METH), rows[0]["status"][GUEST_METH],
-               backup, mid, app))
+               backup, snap, idx_before_md5, snap_src, mid, app))
         args = ["machine", "update", mid, "-a", app,
                 "--file-local", "%s=%s" % (GUEST_BRAND, bh),
                 "--file-local", "%s=%s" % (GUEST_METH, me), "--yes"]
@@ -275,29 +554,60 @@ def update_app(fly_cmd, app, source_dir, machine_id=None):
             problems.append("embedded brand-home.html md5 mismatch")
         if ea.get(GUEST_METH) != want[GUEST_METH]:
             problems.append("embedded methodology/index.html md5 mismatch")
-        time.sleep(3)
-        live = {}
-        for path in ("/", "/methodology/", "/methodology/index.html", "/index.html", "/user/login", "/start"):
-            live[path] = fetch("https://%s%s" % (domain, path))
-        for path in ("/", "/methodology/", "/methodology/index.html", "/index.html", "/user/login", "/start"):
-            if live[path][0] != 200:
-                problems.append("live %s HTTP %s" % (path, live[path][0]))
-        if live["/"][1] != want[GUEST_BRAND]:
-            problems.append("live / md5 does not match local brand-home.html")
-        for path in ("/methodology/", "/methodology/index.html"):
-            if live[path][1] != want[GUEST_METH]:
-                problems.append("live %s md5 does not match local methodology/index.html" % path)
-        idx_note = "unchanged" if live["/index.html"][1] == idx_before[1] else "CHANGED by relaunch (%s -> %s)" % (idx_before[1], live["/index.html"][1])
+        time.sleep(5)
+        # index.html: compare with the pre-relaunch snapshot and restore if reverted.
+        idx_post = fetch("https://%s/index.html" % domain)
+        idx_note = "unchanged (%s)" % idx_before_md5
+        if idx_post[1] != idx_before_md5:
+            print("%s: /index.html changed across relaunch %s -> %s; restoring pre-relaunch snapshot" % (app, idx_before_md5, idx_post[1]))
+            ok, detail = restore_index(fly_cmd, app, mid, snap, idx_before_md5)
+            time.sleep(2)
+            idx_chk = fetch("https://%s/index.html" % domain)
+            if ok and idx_chk[0] == 200 and idx_chk[1] == idx_before_md5:
+                idx_note = "REVERTED by relaunch (%s -> %s) and RESTORED from snapshot (live HTTP %s, md5 %s)" % (
+                    idx_before_md5, idx_post[1], idx_chk[0], idx_chk[1])
+            else:
+                idx_note = "REVERTED by relaunch (%s -> %s); restore FAILED (%s; live %s %s)" % (
+                    idx_before_md5, idx_post[1], detail, idx_chk[0], idx_chk[1])
+                problems.append("index.html restore failed")
+        man_after = rootfs_manifest(fly_cmd, app, mid, ts, "post")
+        changed, removed, added = diff_manifests(man_before, man_after) if man_before and man_after else ([], [], [])
+        other_changed = [c for c in changed if c not in ("./index.html", "./brand-home.html", "./methodology/index.html")]
+        other_removed = [c for c in removed if c not in ("./brand-home.html", "./methodology/index.html")]
+        rootfs_note = "no other rootfs changes"
+        to_restore = [c for c in other_changed + other_removed if c not in LANDING_PATHS]
+        if to_restore:
+            if not tar_before:
+                problems.append("rootfs files changed but no pre-relaunch tar snapshot: %s" % ", ".join(to_restore))
+                rootfs_note = "changed but NOT restored (no tar snapshot): %s" % ", ".join(to_restore)
+            else:
+                picked, detail = restore_rootfs_files(fly_cmd, app, mid, tar_before, to_restore, man_before, ts)
+                man_check = rootfs_manifest(fly_cmd, app, mid, ts, "restored")
+                still_bad = [c for c in to_restore if man_check.get(c) != man_before.get(c)]
+                if still_bad:
+                    problems.append("rootfs restore incomplete (%s): %s" % (detail, ", ".join(still_bad)))
+                    rootfs_note = "restore incomplete: %s" % ", ".join(still_bad)
+                else:
+                    rootfs_note = "RESTORED from pre-relaunch snapshot: %s" % ", ".join(picked)
+                print("%s: other rootfs files %s" % (app, rootfs_note))
         print("%s: machine %s version %s -> %s, state %s" % (app, mid, before.get("instance_id"), after.get("instance_id"), after.get("state")))
-        for path, (code, h) in live.items():
-            print("   live %-24s %s %s" % (path, code, h[:12]))
         print("   /index.html %s" % idx_note)
+        if man_before and man_after:
+            print("   rootfs other files changed: %s; removed: %s; added: %s" % (
+                ", ".join(other_changed) or "none", ", ".join(other_removed) or "none", ", ".join(added) or "none"))
+        else:
+            print("   rootfs manifest unavailable (pre %d, post %d files)" % (len(man_before), len(man_after)))
+        hprobs, info = health_checks(fly_cmd, app, domain, want, mid, after, idx_expected=idx_before_md5)
+        problems += hprobs
         for p in problems:
             print("   PROBLEM: %s" % p)
-        append_rollback("- Result %s: machine %s version %s -> %s, state %s. Live / %s %s, /methodology/ %s %s. /index.html %s. %s\n" % (
-            now_ct(), mid, before.get("instance_id"), after.get("instance_id"), after.get("state"),
-            live["/"][0], live["/"][1][:12], live["/methodology/"][0], live["/methodology/"][1][:12], idx_note,
-            "Problems: " + "; ".join(problems) if problems else "Config and other embedded files preserved; verification OK."))
+        append_rollback(
+            "- Result %s: machine %s version %s -> %s, state %s. Live / %s %s, /methodology/ %s %s. /index.html %s. "
+            "Other rootfs files changed: %s; removed: %s; %s. Runtime: crond=%s. %s\n" % (
+                now_ct(), mid, before.get("instance_id"), after.get("instance_id"), after.get("state"),
+                info["routes"]["/"][0], info["routes"]["/"][1][:12], info["routes"]["/methodology/"][0], info["routes"]["/methodology/"][1][:12],
+                idx_note, ", ".join(other_changed) or "none", ", ".join(other_removed) or "none", rootfs_note, info.get("crond"),
+                "Problems: " + "; ".join(problems) if problems else "Config and other embedded files preserved; health checks OK."))
         return 1 if problems else 0
     finally:
         release_lock()
@@ -315,9 +625,11 @@ def main():
     ap.add_argument("--machine", help="machine id, if the app has more than one machine")
     ap.add_argument("--source-dir", default=DEFAULT_SOURCE, help="landings dir with <domain>/brand-home.html and <domain>/methodology/index.html (default: %(default)s)")
     ap.add_argument("--dry-run", action="store_true", help="read-only audit; exit 2 if any embedded file is stale or missing")
+    ap.add_argument("--health", action="store_true", help="with --dry-run: also run the read-only post-deploy health checks (routes, md5, crond/volume on cron apps, sdr-mesh guardrails)")
     ap.add_argument("--flyctl", default=" ".join(DEFAULT_FLY), help="flyctl command prefix")
     a = ap.parse_args()
     fly_cmd = a.flyctl.split()
+    health_bad = False
 
     if a.all:
         apps = list(APPS)
@@ -336,7 +648,16 @@ def main():
             domain, bh, me, want, rows = inspect(fly_cmd, app, a.source_dir, a.machine)
             print_audit(app, domain, want, rows)
             stale = stale or needs_update(rows)
+            if a.health:
+                for r in rows:
+                    hp, info = health_checks(fly_cmd, app, domain, want, r["machine"]["id"], r["machine"])
+                    for p in hp:
+                        print("   PROBLEM: %s" % p)
+                    health_bad = health_bad or bool(hp)
         print("dry-run: %s" % ("some embedded landing/methodology files are stale or missing" if stale else "all embedded landing/methodology files match"))
+        if a.health and health_bad:
+            print("dry-run: health check problems found")
+            return 1
         return 2 if stale else 0
 
     return update_app(fly_cmd, apps[0], a.source_dir, a.machine)
