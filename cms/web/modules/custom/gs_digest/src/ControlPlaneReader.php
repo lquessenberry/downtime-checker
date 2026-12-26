@@ -204,7 +204,6 @@ final class ControlPlaneReader {
     $row['layers'] = $this->fetchReferencedNodes($nid, 'node__field_layers', 'field_layers_target_id');
     $row['pins'] = $this->fetchReferencedNodes($nid, 'node__field_pins', 'field_pins_target_id');
     $row['globe_links'] = $this->fetchLinks($nid, 'node__field_globe_links', 'field_globe_links');
-    $row['map_references'] = $this->fetchWikiReferences($nid, (string) ($row['slug'] ?? ''));
     $row['content_items'] = $this->fetchReferencedNodes($nid, 'node__field_content_item', 'field_content_item_target_id', FALSE);
     $row['neighbors'] = $this->fetchDigestNeighbors((string) $row['domain'], (string) $row['digest_date']);
     return $row;
@@ -364,6 +363,7 @@ final class ControlPlaneReader {
     $nid = (int) $row['nid'];
     $row['domains'] = $this->fetchWikiDomains($nid);
     $row['globe_links'] = $this->fetchLinks($nid, 'node__field_globe_links', 'field_globe_links');
+    $row['map_references'] = $this->fetchWikiReferences($nid, (string) ($row['slug'] ?? ''));
     $row['layers'] = $this->fetchReferencedNodes($nid, 'node__field_layers', 'field_layers_target_id');
     $row['pins'] = $this->fetchReferencedNodes($nid, 'node__field_pins', 'field_pins_target_id');
     $row['news_digests'] = $this->fetchWikiDigests($nid);
