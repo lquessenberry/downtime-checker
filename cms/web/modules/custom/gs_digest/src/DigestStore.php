@@ -730,9 +730,9 @@ odeNodeInterface|null $node */
 
   private static function normalizeGlobeUri(string $u): string {
     if (preg_match('#^https://([a-z0-9-]+\.app)(?:/(\?.*)?)?$#i', $u, $m) && DomainRegistry::isValidDomain(strtolower($m[1]))) {
-      return 'https://' . strtolower($m[1]) . '/globe' . ($m[2] ?? '');
+      $u = 'https://' . strtolower($m[1]) . '/globe' . ($m[2] ?? '');
     }
-    return $u;
+    return DomainRegistry::withDirectMapParams($u);
   }
 
   private function mergeLinks(NodeInterface $node, string $field, array $newLinks): array {

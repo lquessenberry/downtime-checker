@@ -158,7 +158,7 @@ final class DigestController extends ControllerBase {
       . '<p class="gs-digest__eyebrow">' . Html::escape($domain) . ' · Daily Digest</p>'
       . '<p class="gs-digest__lede">' . Html::escape($meta['tagline'] ?? '') . '</p>'
       . '<div class="gs-digest__pills">'
-      . '<a class="gs-pill-link gs-pill-link--globe" href="https://' . Html::escape($domain) . '/globe" target="_blank" rel="noopener">Open ' . Html::escape($label) . ' ↗</a> '
+      . '<a class="gs-pill-link gs-pill-link--globe" href="' . Html::escape(DomainRegistry::withDirectMapParams('https://' . $domain . '/globe')) . '" target="_blank" rel="noopener">Open ' . Html::escape($label) . ' ↗</a> '
       . '<a class="gs-pill-link" href="/wiki/domain/' . Html::escape($domain) . '">Browse ' . Html::escape($meta['short'] ?? $label) . ' Wiki →</a>'
       . '</div>'
       . '</header>'
@@ -214,7 +214,7 @@ final class DigestController extends ControllerBase {
         $pills .= '<a class="gs-pill-link" href="/wiki/' . Html::escape((string) $w['slug']) . '">' . Html::escape((string) $w['title']) . '</a>';
       }
       foreach ($e['globe_links'] as $gl) {
-        $uri = (string) ($gl['uri'] ?? '');
+        $uri = DomainRegistry::withDirectMapParams((string) ($gl['uri'] ?? ''));
         if ($uri === '') {
           continue;
         }
@@ -244,7 +244,7 @@ final class DigestController extends ControllerBase {
       : '<span></span>';
     $navHtml .= '</nav>';
 
-    $primaryGlobe = 'https://' . $domain . '/globe';
+    $primaryGlobe = DomainRegistry::withDirectMapParams('https://' . $domain . '/globe');
     $html = '<div class="gs-digest">'
       . '<header class="gs-digest__header">'
       . '<p class="gs-digest__eyebrow"><a href="/news/' . Html::escape($domain) . '">' . Html::escape($label) . '</a> · ' . Html::escape($dateLabel) . '</p>'
@@ -344,7 +344,7 @@ final class DigestController extends ControllerBase {
       $pills = '';
       $seenDomains = [];
       foreach ($page['globe_links'] as $gl) {
-        $uri = (string) ($gl['uri'] ?? '');
+        $uri = DomainRegistry::withDirectMapParams((string) ($gl['uri'] ?? ''));
         if ($uri === '') {
           continue;
         }
