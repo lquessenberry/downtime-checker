@@ -269,6 +269,7 @@
           '<div class="fjt-marks"><span style="left:0%">AD 64</span><span style="left:33%">AD 66</span><span style="left:60%">AD 68–69</span><span style="left:80%">AD 70</span><span style="left:100%">AD 81</span></div>' +
         '</div>' +
         '<div class="fjt-row fjt-toggles"><label><input type="checkbox" id="fjt-follow" checked /> Follow Camera</label></div>' +
+        (D() && D().olivetButtonHtml ? '<div class="fjt-row fjt-olivet-row">' + D().olivetButtonHtml("fjt-olivet-btn") + '</div>' : "") +
         '<div class="fjt-stage" id="fjt-stage"></div>' +
         '<div class="fjt-readout" id="fjt-readout"></div>' +
         '<div class="fjt-legend"><span><i style="background:#ef4444"></i>Roman advances</span><span><i style="background:#22c55e"></i>Christians leaving</span><span><i style="background:#f59e0b"></i>Refugees into Jerusalem</span></div>' +
@@ -385,11 +386,13 @@
         bindClicks();
       }
       renderPanel(true);
+      if (D() && D().setOlivetSource) D().setOlivetSource("timeline:" + Lr.key, true);
       if (s) s.count = D() ? D().pins.length : 15;
       return { fjt: true };
     },
     remove: function (Lr) {
       S.on[Lr.key] = false;
+      if (D() && D().setOlivetSource) D().setOlivetSource("timeline:" + Lr.key, false);
       if (anyOn()) return;
       pause();
       clearAll();
