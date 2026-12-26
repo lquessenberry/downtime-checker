@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Kingdom of Castile & Iberia — Golden Three-Towered Castle">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a81c22"/>
+      <stop offset="100%" stop-color="#731015"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <g fill="url(#gold)" stroke="#4f3509" stroke-width="2">
+        <rect x="64" y="108" width="112" height="100"/>
+        <rect x="58" y="82" width="32" height="126"/>
+        <rect x="150" y="82" width="32" height="126"/>
+        <rect x="100" y="64" width="40" height="60"/>
+        <!-- Battlements -->
+        <rect x="56" y="70" width="10" height="14"/><rect x="69" y="70" width="10" height="14"/><rect x="82" y="70" width="10" height="14"/>
+        <rect x="148" y="70" width="10" height="14"/><rect x="161" y="70" width="10" height="14"/><rect x="174" y="70" width="10" height="14"/>
+        <rect x="98" y="52" width="10" height="14"/><rect x="115" y="52" width="10" height="14"/><rect x="132" y="52" width="10" height="14"/>
+      </g>
+      <!-- Azure gate & windows (classic Castile tincture) -->
+      <path d="M104,208 L104,158 A16,16 0 0,1 136,158 L136,208 Z" fill="#1852a8" stroke="#4f3509" stroke-width="2"/>
+      <rect x="68" y="104" width="12" height="20" rx="6" fill="#1852a8" stroke="#4f3509" stroke-width="1.5"/>
+      <rect x="160" y="104" width="12" height="20" rx="6" fill="#1852a8" stroke="#4f3509" stroke-width="1.5"/>
+      <rect x="114" y="82" width="12" height="20" rx="6" fill="#1852a8" stroke="#4f3509" stroke-width="1.5"/>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">CASTILE · IBERIA</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">SPANISH & PORTUGUESE CASTLE</text>
+</svg>

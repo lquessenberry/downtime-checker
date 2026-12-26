@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Tribe of Benjamin Heraldry — Wolf of Benjamin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#25294a"/>
+      <stop offset="100%" stop-color="#111429"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Subtle crimson chevron -->
+      <polygon points="20,188 120,134 220,188 220,214 120,160 20,214" fill="#8b1d24" opacity="0.75"/>
+      <!-- Fierce Prowling Silver-Gold Wolf -->
+      <g transform="translate(120,134)" fill="#dce4f0" stroke="#2c384a" stroke-width="2.2" stroke-linejoin="round">
+        <!-- Body -->
+        <path d="M-42,6 C-22,-14 16,-14 38,-2 C48,8 44,26 26,30 L-30,28 C-46,24 -50,14 -42,6 Z"/>
+        <!-- Head, Snout & Pointed Ears -->
+        <path d="M26,-6 L48,-30 L52,-48 L58,-28 L72,-18 L66,-8 L48,-4 L34,14 Z"/>
+        <path d="M40,-24 L42,-44 L48,-24 Z"/>
+        <!-- Bushy Tail -->
+        <path d="M-44,8 C-66,0 -74,-18 -62,-28 C-50,-22 -46,-8 -38,2 Z"/>
+        <!-- Legs -->
+        <path d="M-32,26 L-52,58 L-40,60 L-20,28 Z"/>
+        <path d="M-12,26 L-18,60 L-6,60 L0,28 Z"/>
+        <path d="M16,26 L26,60 L38,56 L28,24 Z"/>
+        <path d="M30,22 L54,48 L62,40 L38,14 Z"/>
+        <!-- Fierce golden eye -->
+        <circle cx="53" cy="-22" r="2.6" fill="#f7c948"/>
+      </g>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">BENJAMIN</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">WOLF OF BENJAMIN</text>
+</svg>

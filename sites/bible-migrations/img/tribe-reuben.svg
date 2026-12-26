@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Tribe of Reuben Heraldry — Mandrake & Waves">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b1d24"/>
+      <stop offset="100%" stop-color="#540f15"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Blue & white wavy waters at base -->
+      <path d="M20,175 Q45,160 70,175 T120,175 T170,175 T220,175 L220,260 L20,260 Z" fill="#1b5ea8"/>
+      <path d="M20,192 Q45,178 70,192 T120,192 T170,192 T220,192 L220,206 Q195,192 170,206 T120,206 T70,206 T20,206 Z" fill="#dceeff" opacity="0.9"/>
+      <path d="M20,218 Q45,206 70,218 T120,218 T170,218 T220,218 L220,230 Q195,218 170,230 T120,230 T70,230 T20,230 Z" fill="#dceeff" opacity="0.75"/>
+      <!-- Mandrake / Fleur-de-lis stylized blossom -->
+      <g transform="translate(120,108)">
+        <path d="M0,-58 C14,-35 18,-10 8,16 L-8,16 C-18,-10 -14,-35 0,-58 Z" fill="#7c6be6" stroke="#f5de9b" stroke-width="2.5"/>
+        <path d="M-8,10 C-36,4 -54,-18 -46,-42 C-28,-38 -14,-20 -8,10 Z" fill="#6352d1" stroke="#f5de9b" stroke-width="2.5"/>
+        <path d="M8,10 C36,4 54,-18 46,-42 C28,-38 14,-20 8,10 Z" fill="#6352d1" stroke="#f5de9b" stroke-width="2.5"/>
+        <!-- Golden summer buds -->
+        <circle cx="0" cy="-36" r="5" fill="#f7d560"/>
+        <circle cx="-30" cy="-22" r="4.5" fill="#f7d560"/>
+        <circle cx="30" cy="-22" r="4.5" fill="#f7d560"/>
+        <!-- Horizontal band & base -->
+        <rect x="-24" y="14" width="48" height="9" rx="4" fill="url(#gold)" stroke="#5c4210" stroke-width="1.5"/>
+        <path d="M0,23 C12,34 10,48 0,56 C-10,48 -12,34 0,23 Z" fill="url(#gold)"/>
+        <path d="M-12,23 C-24,32 -32,38 -36,34 C-28,28 -20,25 -12,23 Z" fill="url(#gold)"/>
+        <path d="M12,23 C24,32 32,38 36,34 C28,28 20,25 12,23 Z" fill="url(#gold)"/>
+      </g>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">REUBEN</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">MANDRAKE · WATER WAVES</text>
+</svg>

@@ -63,3 +63,5 @@ globalstatus/data/mesh-chat/
 globalstatus/mesh/data/*
 !globalstatus/mesh/data/.htaccess
 globalstatus/data/city-crime*
+!sites/bible-migrations/
+!sites/bible-migrations/**

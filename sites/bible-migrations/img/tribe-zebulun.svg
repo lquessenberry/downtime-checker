@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Tribe of Zebulun Heraldry — Ship at Haven of the Sea">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#134e70"/>
+      <stop offset="100%" stop-color="#09293d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Sea Waves -->
+      <path d="M20,182 Q45,168 70,182 T120,182 T170,182 T220,182 L220,260 L20,260 Z" fill="#0d3552"/>
+      <path d="M20,198 Q45,186 70,198 T120,198 T170,198 T220,198" fill="none" stroke="#8ad4f5" stroke-width="3"/>
+      <path d="M20,218 Q45,208 70,218 T120,218 T170,218 T220,218" fill="none" stroke="#8ad4f5" stroke-width="2.5" opacity="0.7"/>
+      <!-- Ancient Sailing Ship -->
+      <g transform="translate(120,148)">
+        <!-- Mast -->
+        <line x1="0" y1="-92" x2="0" y2="28" stroke="url(#gold)" stroke-width="5"/>
+        <!-- Pennant -->
+        <polygon points="0,-92 34,-84 0,-76" fill="#f7d560"/>
+        <!-- Billowing Main Sail -->
+        <path d="M-50,-66 Q0,-76 50,-66 Q64,-22 48,10 Q0,0 -48,10 Q-34,-22 -50,-66 Z" fill="#f7f9fc" stroke="#5c728a" stroke-width="2"/>
+        <!-- Blue stripe on sail -->
+        <path d="M-46,-26 Q4,-34 52,-26" fill="none" stroke="#1b6ca8" stroke-width="7"/>
+        <!-- Hull -->
+        <path d="M-64,14 L64,14 C56,42 36,50 0,50 C-36,50 -56,42 -64,14 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2.5"/>
+        <!-- Prow & Stern -->
+        <path d="M-64,14 L-76,-4 L-56,14 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+        <path d="M64,14 L74,-2 L54,14 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+      </g>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">ZEBULUN</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">SHIP · HAVEN OF THE SEA</text>
+</svg>
