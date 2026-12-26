@@ -61,6 +61,11 @@
       "attrs": "data-xl-toggle=bch-play-church-history data-xl-sub=Church History (AD 100 – Present)"
     },
     {
+      "group": "bible-timeline",
+      "name": "Adam to Jesus Lifespans (4004 BC – 3 BC)",
+      "attrs": "data-xl-toggle=bcf-adam-to-jesus data-xl-sub=Chronological Lifespan Chart"
+    },
+    {
       "group": "bible-era-0",
       "name": "Creation, Eden & Early Rivers",
       "attrs": "data-xl-toggle=be-creation-eden data-xl-sub=Creation, Flood & Babel"
@@ -79,6 +84,11 @@
       "group": "bible-era-0",
       "name": "Ancient Near East & Genesis Context (c. 4000–1750 BC)",
       "attrs": "data-xl-toggle=bgc-genesis-context data-xl-sub=Creation, Flood & Babel"
+    },
+    {
+      "group": "bible-era-0",
+      "name": "Creation & Global Flood Evidence (c. 4004–2348 BC)",
+      "attrs": "data-xl-toggle=bcf-creation-flood data-xl-sub=Creation, Flood & Babel"
     },
     {
       "group": "bible-era-1",
