@@ -1,0 +1,41 @@
+gs_feature_drops.ingest:
+  path: '/api/feature-drops/ingest'
+  defaults:
+    _controller: '\Drupal\gs_feature_drops\Controller\FeatureDropController::ingest'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_feature_drops.github:
+  path: '/api/feature-drops/github'
+  defaults:
+    _controller: '\Drupal\gs_feature_drops\Controller\FeatureDropController::github'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_feature_drops.feed:
+  path: '/api/feature-drops'
+  defaults:
+    _controller: '\Drupal\gs_feature_drops\Controller\FeatureDropController::feed'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_feature_drops.admin:
+  path: '/admin/marketing/feature-drops'
+  defaults:
+    _controller: '\Drupal\gs_feature_drops\Controller\FeatureDropController::admin'
+    _title: 'Feature drops'
+  requirements:
+    _permission: 'view gs feature drops+administer site configuration'
+gs_feature_drops.public:
+  path: '/feature-drops'
+  defaults:
+    _controller: '\Drupal\gs_feature_drops\Controller\FeatureDropController::publicList'
+    _title: 'Feature drops'
+  requirements:
+    _permission: 'view gs feature drops+administer site configuration'

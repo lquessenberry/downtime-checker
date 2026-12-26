@@ -1,0 +1,4 @@
+services:
+  gs_feature_drops.store:
+    class: Drupal\gs_feature_drops\SignalStore
+    arguments: ['@database', '@entity_type.manager', '@datetime.time', '@state']

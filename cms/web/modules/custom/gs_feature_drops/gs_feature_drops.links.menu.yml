@@ -1,0 +1,5 @@
+gs_feature_drops.admin:
+  title: 'Feature drops'
+  description: 'New layers and features detected from commits and PR merges, with draft marketing copy awaiting approval.'
+  route_name: gs_feature_drops.admin
+  parent: system.admin_reports

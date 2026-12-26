@@ -1,0 +1,4 @@
+view gs feature drops:
+  title: 'View feature-drop signals'
+  description: 'See the feature-drop list detected from commits and PR merges.'
+  restrict access: true
