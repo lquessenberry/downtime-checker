@@ -398,6 +398,12 @@
         ref: "Genesis 8:4; 9:13",
         caption: "\"And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.\" (Gen 8:4) After the Flood, God set His bow in the cloud as the token of His covenant." }));
     }
+    if (p.id === "peleg-babel" && root.GsaBibleScenePicHtml) {
+      // GS-306: Will's original Batch 2 illustration (copyright-free).
+      out.push(root.GsaBibleScenePicHtml({ src: "babel-tower-scattering.jpg", title: "The Tower of Babel & the Scattering of the Nations",
+        ref: "Genesis 11:1\u20139",
+        caption: "The whole earth was of one language, and the people built a city and a tower whose top reached unto heaven. The LORD confounded their language and scattered them abroad upon the face of all the earth." }));
+    }
     out.push('<div>' + chartButtonHtml("") + '</div>');
     out.push('<div class="bcf-nav">' + FLOOD_PINS.map(function (q) {
       return '<button type="button" class="bcf-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bcf-jump="' + esc(K_FLOOD + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';

@@ -1527,12 +1527,7 @@
         '</g>';
     });
 
-    svg += '</svg>' +
-      /* GS-285: Daniel 9:27 — Jesus (not an Antichrist) confirms the covenant at the start of His ministry */
-      '<div class="br5-70w-covenant is-chart"><b>Daniel 9:27 — "He shall confirm the covenant with many for one week":</b> ' +
-        'the "He" is <b>Jesus (Messiah the Prince)</b>, who confirms the New Covenant with His people when He <b>starts His ministry (AD 27, start of the 70th week)</b> — not a future Antichrist. ' +
-        '<b>3½ years later, in the midst of the 70th week (AD 31)</b>, Jesus is <b>"cut off"</b> (crucified) and causes the sacrifice and offering to cease (Daniel 9:26–27).</div>' +
-      '</div>';
+    svg += '</svg></div>';
     return svg;
   }
 
@@ -1571,6 +1566,23 @@
         draws.forEach(function (fn) { fn(); });
       });
     });
+  }
+
+  // GS-306: each 70 Weeks step shows its own Daniel 9:24-27 verse (in timeline order) and explanation.
+  function buildStepVerse70w(m) {
+    if (!m || !m.verseText) return "";
+    return '<div class="br5-70w-verse" style="margin:6px 0;padding:8px 10px;border-radius:7px;background:rgba(120,83,14,0.22);border:1px solid rgba(250,204,21,0.45);border-left:4px solid #fde047;">' +
+      '<div style="font-weight:800;color:#fde68a;font-size:12.5px;">&#128220; ' + esc(m.verseLabel || "Bible Verse for This Step") + '</div>' +
+      '<div style="margin-top:4px;color:#fef9c3;font-style:italic;line-height:1.5;">' + esc(m.verseText) + '</div>' +
+      (m.verseRef ? '<div style="margin-top:3px;color:#93c5fd;font-size:11.5px;font-weight:700;">' + esc(m.verseRef) + '</div>' : '') +
+      (m.verseExplain ? '<div style="margin-top:5px;color:#e2e8f0;line-height:1.45;"><b>Explanation:</b> ' + esc(m.verseExplain) + '</div>' : '') +
+    '</div>';
+  }
+
+  function buildStepPic70w(m) {
+    var one = root.GsaBibleScenePicHtml;
+    if (!one || !m || !m.scenePic) return "";
+    return one(m.scenePic);
   }
 
   // GS-288: Hebrew Word Study — Daniel 9:27 (v'higbir berit larabbim): the "He" is the same Mashiach of vv. 25-26, Jesus.
@@ -1716,6 +1728,7 @@
                 '<strong style="color:#f8fafc;font-size:13.5px;">' + esc(m.dateLabel + " — " + m.name) + '</strong>' +
                 '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
               '</div>' +
+              buildStepVerse70w(m) +
               (m.covenantNote ? '<div class="br5-70w-covenant">' + esc(m.covenantNote) + '</div>' : '') +
               '<div class="br5-note" style="color:#fde68a;margin-top:4px;"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
               '<div class="br5-note" style="color:#94a3b8;margin-top:2px;"><b>Location:</b> ' + esc(m.place) + '</div>' +
@@ -1724,6 +1737,7 @@
               buildHebrewStudy70w(m) +
               (m.hebrewSummary ? '<div class="br5-70w-hebrew is-summary">' + esc(m.hebrewSummary) + '</div>' : '') +
               buildSacrificeCease70w(m) +
+              buildStepPic70w(m) +
               '<div class="br5-row">' +
                 (m.refs || []).map(function (r) {
                   return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">&#128214; ' + esc(r) + '</button>';
