@@ -71,6 +71,11 @@
       "attrs": "data-xl-toggle=bt-wk-era-0 data-xl-sub=Creation, Flood & Babel"
     },
     {
+      "group": "bible-era-0",
+      "name": "Ancient Near East & Genesis Context (c. 4000–1750 BC)",
+      "attrs": "data-xl-toggle=bgc-genesis-context data-xl-sub=Creation, Flood & Babel"
+    },
+    {
       "group": "bible-era-1",
       "name": "Patriarchs (Abraham, Isaac, Jacob & Joseph)",
       "attrs": "data-xl-toggle=be-patriarchs data-xl-sub=Patriarchs & Egypt"
