@@ -313,6 +313,7 @@ def build_layers(site, layers):
         add_bible_egypt_judges(site, dest)
         add_bible_genesis_context(site, dest)
         add_bible_empires_context(site, dest)
+        add_bible_greece_rome_context(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -918,6 +919,24 @@ def add_bible_empires_context(site, dest):
          '  <script src="/bible-empires-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible empires context script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-empires-context.css?v=%s" />\n</head>' % v, "bible empires context css"),
+    ])
+
+BIBLE_GREECE_ROME_CONTEXT_DIR = os.path.join(OUT, "bible-greece-rome-context")
+
+
+def add_bible_greece_rome_context(site, dest):
+    """Bruce Gore Step 4 (GS-280), globalbiblehistory only: Alexander, Septuagint & Intertestamental Judea
+    (586-5 BC Return, Empires & Maccabees), Herod the Great & Roman Judea (5 BC - AD 33 Life of Jesus), and
+    Rome, Paul & Nero's Persecution (AD 30 - AD 100 Early Church & Revelation). Loads after
+    bible-empires-context and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-greece-rome-context.js", "bible-greece-rome-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_GREECE_ROME_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-greece-rome-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible greece rome context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-greece-rome-context.css?v=%s" />\n</head>' % v, "bible greece rome context css"),
     ])
 
 def add_splash(site, dest):
