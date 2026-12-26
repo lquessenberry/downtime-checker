@@ -808,12 +808,29 @@
 }
 /* /Modal Demo Viewer v5 */
 
+/* Global Status verbose hero: lighter overlay, shift the globe up so the layer data stays clear of the headline */
+.visual .plate { filter: saturate(1.08) brightness(1); object-position: center 100%; }
+.visual::after {
+  background:
+    linear-gradient(180deg, rgba(5,7,13,0.58) 0%, rgba(5,7,13,0.10) 24%, rgba(5,7,13,0.26) 56%, rgba(5,7,13,0.90) 96%, #05070d 100%),
+    linear-gradient(90deg, rgba(5,7,13,0.70) 0%, rgba(5,7,13,0.42) 44%, rgba(5,7,13,0.06) 78%, rgba(5,7,13,0.10) 100%);
+}
+@media (max-width: 980px) {
+  .visual .plate { object-position: 22% 0%; }
+  .visual::after {
+    background:
+      linear-gradient(180deg, rgba(5,7,13,0.42) 0%, rgba(5,7,13,0.06) 22%, rgba(5,7,13,0.46) 50%, rgba(5,7,13,0.92) 84%, #05070d 100%);
+  }
+}
+/* /Global Status verbose hero */
+
+
 </style>
 </head>
 <body>
   <section class="fold">
     <div class="visual">
-      <img class="plate" src="landing-media/hero-app.webp" alt="Global Status 3D globe displaying global airline route arcs over the Atlantic, Europe, and Africa" width="1152" height="648" fetchpriority="high" decoding="async">
+      <img class="plate" src="landing-media/hero-verbose.webp" alt="Global Status live globe on the aerial photo basemap over the Americas and Atlantic, with aircraft over North America, ships along the coasts and off Europe and Africa, wildfire and volcano markers, and the live aircraft list panel" width="1152" height="648" fetchpriority="high" decoding="async">
     </div>
     <header class="nav">
       <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/><path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Global Status</a>
@@ -836,7 +853,7 @@
           <a class="btn" href="/app/">Launch the live globe <span aria-hidden="true">→</span></a>
           <button class="btn ghost" type="button" data-open-demo="video">Watch demo clip</button>
         </div>
-        <p class="hero-caption">Airline routes layered on the live 3D globe — captured directly in a browser on globalstatus.app.</p>
+        <p class="hero-caption">Aircraft, ships, wildfires, and volcanoes on the aerial photo globe, with the live aircraft list — captured directly in a browser on globalstatus.app.</p>
       </div>
     </div>
   </section>
@@ -1105,7 +1122,7 @@
         </div>
         <div id="demo-panel-slides" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-slides" hidden>
           <div id="demo-stage" class="demo-stage">
-            <img id="demo-slide-img" src="landing-media/hero-app.webp" alt="Global Status 3D globe displaying global airline route arcs over the Atlantic, Europe, and Africa" width="1152" height="648">
+            <img id="demo-slide-img" src="landing-media/hero-verbose.webp" alt="Global Status live globe on the aerial photo basemap over the Americas and Atlantic, with aircraft over North America, ships along the coasts and off Europe and Africa, wildfire and volcano markers, and the live aircraft list panel" width="1152" height="648">
             <button class="demo-nav prev" type="button" data-slide-dir="-1" aria-label="Previous slide">‹</button>
             <button class="demo-nav next" type="button" data-slide-dir="1" aria-label="Next slide">›</button>
           </div>
@@ -1114,7 +1131,7 @@
             <span style="display:flex;align-items:center;gap:.85rem"><span id="demo-slide-counter" class="demo-slide-counter">1 / 4</span><a id="demo-slide-link" class="demo-link-btn" href="/app/">Open view →</a></span>
           </div>
           <div class="demo-thumbs" aria-label="Slide thumbnails">
-            <button class="demo-thumb" type="button" data-slide-thumb="0" aria-current="true" aria-label="Slide 1: globalstatus.app"><img src="landing-media/hero-app.webp" alt="" width="240" height="135" loading="lazy"></button>
+            <button class="demo-thumb" type="button" data-slide-thumb="0" aria-current="true" aria-label="Slide 1: globalstatus.app"><img src="landing-media/hero-verbose.webp" alt="" width="240" height="135" loading="lazy"></button>
             <button class="demo-thumb" type="button" data-slide-thumb="1" aria-current="false" aria-label="Slide 2: Maritime traffic"><img src="landing-media/gallery-1.webp" alt="" width="240" height="135" loading="lazy"></button>
             <button class="demo-thumb" type="button" data-slide-thumb="2" aria-current="false" aria-label="Slide 3: Wildfire detections"><img src="landing-media/gallery-2.webp" alt="" width="240" height="135" loading="lazy"></button>
             <button class="demo-thumb" type="button" data-slide-thumb="3" aria-current="false" aria-label="Slide 4: Earthquakes &amp; alerts"><img src="landing-media/gallery-3.webp" alt="" width="240" height="135" loading="lazy"></button>
@@ -1122,7 +1139,7 @@
         </div>
       </div>
     </div>
-    <script type="application/json" id="demo-slides-data">[{"src": "landing-media/hero-app.webp", "alt": "Global Status 3D globe displaying global airline route arcs over the Atlantic, Europe, and Africa", "title": "globalstatus.app", "caption": "Airline routes layered on the live 3D globe — captured directly in a browser on globalstatus.app.", "href": "/app/"}, {"src": "landing-media/gallery-1.webp", "alt": "Global Status globe with maritime ship markers clustered across coastlines alongside airline routes", "title": "Maritime traffic", "caption": "Live vessel markers layered over the Atlantic, Europe, and Africa.", "href": "/app/?splash=0&welcome=0&on=ships"}, {"src": "landing-media/gallery-2.webp", "alt": "Global Status globe highlighting active wildfire detections in orange across Africa", "title": "Wildfire detections", "caption": "Active fire hotspots drawn directly on the 3D globe.", "href": "/app/?splash=0&welcome=0&on=wildfires"}, {"src": "landing-media/gallery-3.webp", "alt": "Global Status globe displaying earthquakes and maritime layers over the Atlantic and Americas", "title": "Earthquakes & alerts", "caption": "Recent seismic events layered with global transport feeds.", "href": "/app/?splash=0&welcome=0&on=quakes"}]</script>
+    <script type="application/json" id="demo-slides-data">[{"src": "landing-media/hero-verbose.webp", "alt": "Global Status live globe on the aerial photo basemap over the Americas and Atlantic, with aircraft over North America, ships along the coasts and off Europe and Africa, wildfire and volcano markers, and the live aircraft list panel", "title": "globalstatus.app", "caption": "Aircraft, ships, wildfires, and volcanoes on the aerial photo globe, with the live aircraft list — captured directly in a browser on globalstatus.app.", "href": "/app/"}, {"src": "landing-media/gallery-1.webp", "alt": "Global Status globe with maritime ship markers clustered across coastlines alongside airline routes", "title": "Maritime traffic", "caption": "Live vessel markers layered over the Atlantic, Europe, and Africa.", "href": "/app/?splash=0&welcome=0&on=ships"}, {"src": "landing-media/gallery-2.webp", "alt": "Global Status globe highlighting active wildfire detections in orange across Africa", "title": "Wildfire detections", "caption": "Active fire hotspots drawn directly on the 3D globe.", "href": "/app/?splash=0&welcome=0&on=wildfires"}, {"src": "landing-media/gallery-3.webp", "alt": "Global Status globe displaying earthquakes and maritime layers over the Atlantic and Americas", "title": "Earthquakes & alerts", "caption": "Recent seismic events layered with global transport feeds.", "href": "/app/?splash=0&welcome=0&on=quakes"}]</script>
   </div>
   <!-- app-media-script -->
   <script>
