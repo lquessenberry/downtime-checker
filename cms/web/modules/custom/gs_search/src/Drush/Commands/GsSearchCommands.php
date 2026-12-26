@@ -8,15 +8,21 @@ use Drupal\gs_search\ContentImporter;
 use Drupal\gs_search\SearchDocumentBuilder;
 use Drupal\gs_search\SearchIndexer;
 use Drush\Attributes as CLI;
+use Drush\Commands\AutowireTrait;
 use Drush\Commands\DrushCommands;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Drush CLI commands for importing and indexing Global Status content.
  */
 final class GsSearchCommands extends DrushCommands {
 
+  use AutowireTrait;
+
   public function __construct(
+    #[Autowire(service: 'gs_search.indexer')]
     private readonly SearchIndexer $indexer,
+    #[Autowire(service: 'gs_search.importer')]
     private readonly ContentImporter $importer,
   ) {
     parent::__construct();
