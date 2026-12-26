@@ -37,7 +37,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { classifyCommit } from './lib/classify.mjs';
-import { extractDigestItem } from './lib/digest.mjs';
+import { extractDigestItems } from './lib/digest.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 

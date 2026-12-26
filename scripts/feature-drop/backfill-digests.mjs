@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { extractDigestItem } from './lib/digest.mjs';
+import { extractDigestItems } from './lib/digest.mjs';
 
 function parseArgs(argv) {
   const o = { ref: 'origin/feat/globalstatus-prod', batchSize: 15, shas: [] };
@@ -53,14 +53,15 @@ async function main() {
   const daysByDomain = {};
   const wikiKeys = new Set();
   for (const sha of shas) {
-    const item = extractDigestItem(repo, sha);
-    if (!item) continue;
-    items.push(item);
-    for (const d of item.apps) {
-      byDomain[d] = (byDomain[d] || 0) + 1;
-      (daysByDomain[d] ||= new Set()).add(item.digest_date);
+    const extracted = extractDigestItems(repo, sha);
+    for (const item of extracted) {
+      items.push(item);
+      for (const d of item.apps) {
+        byDomain[d] = (byDomain[d] || 0) + 1;
+        (daysByDomain[d] ||= new Set()).add(item.digest_date);
+      }
+      for (const w of item.wiki_entries) wikiKeys.add(w.slug);
     }
-    for (const w of item.wiki_entries) wikiKeys.add(w.slug);
   }
   console.log(JSON.stringify({
     scanned_commits: shas.length,

@@ -213,7 +213,7 @@ final class DomainRegistry {
       $qs[] = $k . '=' . $v;
     }
     $query = $qs ? ('?' . implode('&', $qs)) : '';
-    $url = 'https://' . $domain . '/' . $query;
+    $url = 'https://' . $domain . '/globe' . $query;
     $stagingUrl = ($domain === 'globalstatus.app') ? ('/globe' . $query) : NULL;
     if ($hasCoords && $hasLayers) {
       $precision = 'camera_and_layer';

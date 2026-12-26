@@ -199,9 +199,9 @@ function appsFromCommit(info, files, layerAdds, bumps) {
   if (/\bnoglobe\b|flat[- ]earth|azimuthal|sky dome|chicago skyline|seasons timeline/i.test(subj)) apps.add('noglobe.app');
   if (/\bsdr[- ]?mesh\b|\bmeshtastic\b|\bmeshcore\b/i.test(subj)) apps.add('sdr-mesh.app');
   if (/\bquietearth\b/i.test(subj)) apps.add('quietearth.app');
-  if (/\bglobalsims\b|\b(tornado|hurricane|earthquake|disease|asteroid|flood|dam break)\s+sim(ulator)?\b/i.test(subj)) apps.add('globalsims.app');
-  if (/\bglobalwarhistory\b|\b(world war|wwii|ww1|ww2|civil war|revolutionary war|korean war|vietnam war|napoleonic|eastern front|western front|battle layer|battle site|naval battle|military campaign|normandy|gettysburg|pearl harbor|midway|stalingrad|1914-1918)\b/i.test(subj)) { apps.add('globalwarhistory.app'); apps.add('globalhistory.app'); }
-  if (/\bglobalhistory\b|\b(ancient ruins|historical empire|trade route|roman road|silk road|amistad|pyramids|ghost town|castles|archaeolog|medieval|migration & human history|historical pandemic|historical earthquake|historical hurricane|historical tornado|15 real historical|13 real historical|5 historical)\b/i.test(subj)) apps.add('globalhistory.app');
+  if (/\bglobalsims\b|\b(tornado|hurricane|earthquake|disease|asteroid|flood|dam[- ]?break|wildfire|volcano|chem\/bio|chemical(?:\s+(?:&|and)\s+biological)?|nuke|simulators?)\b.*\b(sim|simulator|simulators|fx|ring|spread|surge|swath|funnel|crater|breach|eruption|picker|counter|damage|death rate|timeline|run|launch|payload|detonation|blast|fallout)\b|\b(tornado|hurricane|earthquake|disease|asteroid|flood|dam[- ]?break|wildfire|volcano|nuke)\s+sim(ulator)?\b|\bsimulators?(?:\s+phase|\s*[:(]|\s+batch)/i.test(subj)) apps.add('globalsims.app');
+  if (/\bglobalwarhistory\b|\b(world war|wwii|ww1|ww2|civil war|revolutionary war|korean war|vietnam war|napoleonic|eastern front|western front|battle layer|battle site|naval battle|military campaign|normandy|gettysburg|pearl harbor|midway|stalingrad|1914-1918|chemical weapons battles|historic air|nuclear disasters?)\b/i.test(subj)) { apps.add('globalwarhistory.app'); apps.add('globalhistory.app'); }
+  if (/\bglobalhistory\b|\b(ancient ruins|historical empire|trade route|roman road|silk road|amistad|pyramids|ghost town|castles|archaeolog|medieval|migration & human history|historical pandemic|historical earthquake|historical hurricane|historical tornado|historical flood|historical wildfire|historical dam|historical eruption|historical asteroid|historical event|15 real historical|13 real historical|12 real historical|10 real historical|9 real historical|7 real historical|5 historical|shipwreck|fossil sites)\b/i.test(subj)) apps.add('globalhistory.app');
   if (/\bdomain sites batch 2\b/i.test(subj)) {
     apps.add('globalsims.app'); apps.add('globalwarhistory.app'); apps.add('globalhistory.app'); apps.add('sdr-mesh.app');
   }
@@ -210,7 +210,13 @@ function appsFromCommit(info, files, layerAdds, bumps) {
   for (const f of files) {
     const p = f.path;
     if (p.startsWith('noglobe/')) apps.add('noglobe.app');
-    else if (p.startsWith('globalstatus/')) hasGs = true;
+    else if (p.startsWith('globalstatus/')) {
+      hasGs = true;
+      if (p.startsWith('globalstatus/layers-data/history/')) { apps.add('globalwarhistory.app'); apps.add('globalhistory.app'); }
+      else if (p.startsWith('globalstatus/layers-data/bigfoot-stories/')) apps.add('globalbigfootsightings.app');
+      else if (p.startsWith('globalstatus/layers-data/sdr-freqs/')) apps.add('sdr-mesh.app');
+      else if (p.startsWith('globalstatus/layers-data/flat-earth-seasons/')) apps.add('noglobe.app');
+    }
     else if (p.startsWith('sites/')) {
       const m = p.match(/^sites\/([^/]+)/);
       if (m) {
@@ -247,10 +253,14 @@ function cleanTitle(subject, body) {
     .replace(/^Merge pull request #\d+ from \S+\s*/, '')
     .replace(/\s*\(#\d+\)\s*$/, '')
     .replace(/^(feat|fix|ci|chore|docs|perf|style|refactor)(\([^)]*\))?:\s*/i, '')
+    .replace(/^(?:GS-\d+|bh\d+[a-z]?[-_]\d+)\s*[:—–-]?\s*/i, '')
+    .replace(/^Bruce Gore Step \d+\s*[:—–-]?\s*/i, '')
     .replace(/^(globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)(\.app)?:\s*/i, '')
     .replace(/^(?:www\.)?(globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)\.app\s+(?=\S)/i,
       (m, name) => (APPS[name.toLowerCase() + '.app']?.label || name) + ' ')
-    .replace(/\s*\((GS-\d+|bh\d+[a-z]?[-_]\d+)\)\s*/gi, ' ')
+    .replace(/\s*\((GS-\d+|bh\d+[a-z]?[-_]\d+|ng\d+[a-z]*|bf\d+[a-z]*|PR\s*#\d+)\)\s*/gi, ' ')
+    .replace(/\s*;\s*cache\s+[a-z0-9\s/]+$/i, '')
+    .replace(/\s+/g, ' ')
     .trim();
   return scrub(t);
 }
@@ -282,7 +292,7 @@ function buildGlobeUrl(domain, lat, lon, z, layerKeys) {
     const clean = [...new Set(layerKeys.map((k) => String(k).trim()).filter((k) => /^(?:[xcf]:)?[a-z0-9][a-z0-9_-]{0,80}$/i.test(k)))].sort();
     if (clean.length) parts.push('on=' + clean.join(','));
   }
-  return 'https://' + domain + '/' + (parts.length ? ('?' + parts.join('&')) : '');
+  return 'https://' + domain + '/globe' + (parts.length ? ('?' + parts.join('&')) : '');
 }
 
 function extractAddedPinsFromDiff(diffText) {
@@ -297,7 +307,9 @@ function extractAddedPinsFromDiff(diffText) {
     const label = scrub(m[1].trim());
     const lat = Number(m[2]);
     const lon = Number(m[3]);
-    if (!label || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    if (!label || label.length < 4 || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    // Skip short all-caps radio callsigns / node IDs like "BAY", "LEE", "TEST".
+    if (/^[A-Z0-9_-]{2,5}$/.test(label)) continue;
     if (Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
     const k = label.toLowerCase();
     if (seen.has(k)) continue;
@@ -323,6 +335,274 @@ export function isDigestWorthy(info, files, layersAdded, regAdded, text) {
     return false;
   }
   return MEANINGFUL_CONTENT_RE.test(t + ' ' + text.slice(0, 600)) || /\b(add|adds|added|new|release|launch|upgrade|update|note|compare)\b/i.test(t);
+}
+
+
+const PACK_CATALOG_CACHE = new Map();
+const FOLDER_TO_DOMAIN_MAP = Object.fromEntries(Object.entries(APPS).map(([dom, a]) => [a.folder, dom]));
+
+function loadPackCatalog(repo, ref = 'origin/feat/globalstatus-prod') {
+  const key = repo + '@' + ref;
+  if (PACK_CATALOG_CACHE.has(key)) return PACK_CATALOG_CACHE.get(key);
+  const layers = new Map(); // layerKey -> { name, count, group, samples, domains }
+  const byDomain = new Map(); // domain -> [{ key, name, group, sub, count, samples }]
+  try {
+    const slRaw = gitMaybe(repo, ['show', ref + ':sites/site-layers.json']);
+    const sl = slRaw ? JSON.parse(slRaw) : {};
+    const packData = {};
+    for (let i = 1; i <= 9; i++) {
+      const pr = gitMaybe(repo, ['show', ref + ':globalstatus/layers-data/pack-' + i + '.json']);
+      if (!pr) continue;
+      const pj = JSON.parse(pr);
+      for (const [lk, items] of Object.entries(pj.layers || {})) {
+        packData[lk] = Array.isArray(items) ? items : [];
+      }
+    }
+    for (const [folder, list] of Object.entries(sl)) {
+      const domain = FOLDER_TO_DOMAIN_MAP[folder];
+      if (!domain || !Array.isArray(list)) continue;
+      for (const it of list) {
+        const attrs = String(it.attrs || '');
+        const m = attrs.match(/data-(?:xl|layer|sim|sdr)-toggle=([a-z0-9_-]+)/i);
+        const lk = m ? m[1] : '';
+        if (!lk || !(lk in packData)) continue;
+        const subM = attrs.match(/data-xl-sub=([^\n]+)$/);
+        const sub = subM ? subM[1].trim() : '';
+        const items = packData[lk];
+        const samples = [];
+        for (const row of items.slice(0, 4)) {
+          if (Array.isArray(row) && row.length >= 3) {
+            const nm = String(row[2] || '').trim();
+            const loc = String(row[3] || '').trim();
+            const dt = String(row[4] || '').trim();
+            const desc = String(row[5] || '').trim();
+            if (nm) samples.push({ name: nm, loc, date: dt, desc });
+          }
+        }
+        const entry = { key: lk, name: String(it.name || lk).trim(), group: String(it.group || '').trim(), sub, count: items.length, samples };
+        if (!byDomain.has(domain)) byDomain.set(domain, []);
+        byDomain.get(domain).push(entry);
+        if (!layers.has(lk)) {
+          layers.set(lk, { ...entry, domains: new Set([domain]) });
+        } else {
+          layers.get(lk).domains.add(domain);
+        }
+      }
+    }
+  } catch {
+    // Catalog enrichment is best-effort.
+  }
+  const cat = { layers, byDomain };
+  PACK_CATALOG_CACHE.set(key, cat);
+  return cat;
+}
+
+function formatPackLayerBody(entry, sourceRef, dateStr, framing) {
+  const parts = [];
+  const label = entry.sub || entry.group || 'curated map dataset';
+  parts.push(`${entry.name} is ${/^[aeiou]/i.test(label) ? 'an' : 'a'} ${label} layer containing ${entry.count} mapped item${entry.count === 1 ? '' : 's'}, introduced in ${sourceRef} (${dateStr}).`);
+  if (entry.samples && entry.samples.length) {
+    const sampleLines = entry.samples.slice(0, 3).map((s) => {
+      const bits = [s.name];
+      if (s.loc) bits.push(s.loc);
+      if (s.date) bits.push(s.date);
+      let line = '- **' + scrub(bits[0]) + '**' + (bits.length > 1 ? ' (' + scrub(bits.slice(1).join(', ')) + ')' : '');
+      if (s.desc) line += ': ' + scrub(s.desc.slice(0, 180));
+      return line;
+    });
+    parts.push('Sample entries from the dataset:\n' + sampleLines.join('\n'));
+  }
+  if (framing) parts.push(framing);
+  return scrub(parts.join('\n\n'));
+}
+
+function buildRichEntityBody(label, entryType, title, bodyLead, sourceRef, domainLabels, framing, pc) {
+  const typePhrase = {
+    person: 'historical or cited figure',
+    organization: 'institution, agency, network, or historical empire',
+    object: 'document, artifact, text, or technical asset',
+    concept: 'concept or framework',
+    action: 'interactive map workflow or playback feature',
+    event: 'dated event, phenomenon, or historical episode',
+    place: 'geographic location',
+    feature: 'interactive app capability',
+    reference: 'reference topic',
+  }[entryType] || entryType;
+  const appText = domainLabels.length ? domainLabels.join(', ') : 'Global Status';
+  const parts = [`${label} (${typePhrase}) appears in ${appText}, updated in "${title}" (${sourceRef}).`];
+  if (pc) {
+    parts.push(`Centered near ${pc[0].toFixed(3)}°, ${pc[1].toFixed(3)}° for map navigation. Open the linked /globe view to inspect the corresponding region and active layer.`);
+  }
+  if (bodyLead && bodyLead.length > 25 && !/merge pull request/i.test(bodyLead)) {
+    parts.push(`Update context: ${bodyLead.slice(0, 280)}`);
+  }
+  if (framing) {
+    parts.push(framing);
+  }
+  return scrub(parts.join('\n\n'));
+}
+
+function splitPr197Items(repo, info) {
+  const cat = loadPackCatalog(repo);
+  if (!cat.byDomain.size) return null;
+  const dateStr = toCentralDate(info.committed_at);
+  const srcRef = info.pr ? 'PR #' + info.pr : info.short;
+  const items = [];
+  const targetDomains = ['globalhistory.app', 'globalwarhistory.app', 'sdr-mesh.app', 'quietearth.app', 'globalbiblehistory.app'];
+  for (const dom of targetDomains) {
+    const domLayers = cat.byDomain.get(dom) || [];
+    if (!domLayers.length) continue;
+    const subCounts = {};
+    for (const l of domLayers) {
+      const g = l.sub || l.group || 'Curated layers';
+      subCounts[g] = (subCounts[g] || 0) + 1;
+    }
+    const topGroups = Object.entries(subCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([g, c]) => `${g} (${c})`).join(', ');
+    const sampleNames = domLayers.slice(0, 6).map((l) => l.name).join(', ');
+    const brandLabel = APPS[dom]?.label || dom;
+    const framing = framingNoteFor(sampleNames + ' ' + topGroups);
+    const title = dom === 'globalhistory.app'
+      ? `Import ${domLayers.length} curated historical, ruins, shipwreck, and expedition layers`
+      : dom === 'globalwarhistory.app'
+        ? `Import ${domLayers.length} battle, campaign, and conflict history layers`
+        : dom === 'sdr-mesh.app'
+          ? `Import ${domLayers.length} atmospheric sensor, RF, and space observatory layers`
+          : dom === 'quietearth.app'
+            ? `Import ${domLayers.length} hazard, infrastructure, and global monitoring layers`
+            : `Import ${domLayers.length} biblical geography reference layer`;
+    const summary = scrub(`Brings ${domLayers.length} curated map layer${domLayers.length === 1 ? '' : 's'} from the 471-layer staging import (${srcRef}) to ${brandLabel}. Categories include ${topGroups}. Highlights: ${sampleNames}${domLayers.length > 6 ? ', and more' : ''}.`);
+    const wikiEntries = domLayers.slice(0, 12).map((l) => {
+      const firstPt = l.samples && l.samples[0];
+      return {
+        slug: l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90),
+        label: scrub(l.name),
+        entry_type: 'layer',
+        body: formatPackLayerBody(l, srcRef, dateStr, framingNoteFor(l.name)),
+        lat: null,
+        lon: null,
+        z: null,
+        layer_keys: ['x:' + l.key],
+        pin_refs: firstPt ? [firstPt.name] : [l.name],
+        framing_note: framingNoteFor(l.name),
+      };
+    });
+    const layerKeys = domLayers.slice(0, 4).map((l) => 'x:' + l.key);
+    items.push({
+      signal_id: 'gh:' + info.sha + ':' + dom,
+      sha: info.sha,
+      pr: info.pr,
+      committed_at: info.committed_at,
+      digest_date: dateStr,
+      apps: [dom],
+      kind: 'new_layer',
+      title,
+      summary,
+      framing_note: framing,
+      layer_keys: layerKeys,
+      pin_refs: [],
+      lat: null,
+      lon: null,
+      z: null,
+      globe_links: [{
+        uri: buildGlobeUrl(dom, null, null, null, layerKeys.slice(0, 2)),
+        title: 'Open on ' + brandLabel + ' globe',
+      }],
+      source_url: GITHUB_BASE + '/commit/' + info.sha,
+      wiki_entries: wikiEntries,
+    });
+  }
+  return items.length ? items : null;
+}
+
+
+function splitDomainBatchItems(repo, info, layerDelta) {
+  if (!layerDelta.added.length) return null;
+  const dateStr = toCentralDate(info.committed_at);
+  const srcRef = info.pr ? 'PR #' + info.pr : info.short;
+  const cat = loadPackCatalog(repo);
+  const bySite = new Map();
+  for (const l of layerDelta.added) {
+    const dom = FOLDER_TO_DOMAIN_MAP[l.site];
+    if (!dom) continue;
+    if (!bySite.has(dom)) bySite.set(dom, []);
+    bySite.get(dom).push(l);
+  }
+  const items = [];
+  for (const [dom, list] of bySite.entries()) {
+    const brandLabel = APPS[dom]?.label || dom;
+    const isQeBrand = APPS[dom]?.brand === 'quietearth' || dom === 'globalsims.app' || dom === 'quietearth.app';
+    const sampleNames = [...new Set(list.map((l) => l.name))].slice(0, 8);
+    const title = `Launch ${brandLabel} with ${list.length} dedicated map layer${list.length === 1 ? '' : 's'}`;
+    const summary = scrub(`Adds ${list.length} curated layer${list.length === 1 ? '' : 's'} to ${brandLabel} (${srcRef}): ${sampleNames.join(', ')}${list.length > 8 ? ', and more' : ''}.`);
+    const g = lint(title + '\n' + summary, { brand: isQeBrand ? 'quietearth' : 'globalstatus', channel: 'newsletter', sourceText: info.subject });
+    if (blocked(g)) continue;
+    const layerKeys = [...new Set(list.map((l) => l.id).filter(Boolean))].slice(0, 4).map((id) => 'x:' + id);
+    const wikiEntries = [];
+    const seen = new Set();
+    for (const l of list.slice(0, 12)) {
+      const slug = l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      const pk = l.id && cat.layers.get(l.id);
+      const fn = framingNoteFor(l.name);
+      wikiEntries.push({
+        slug,
+        label: scrub(l.name),
+        entry_type: 'layer',
+        body: pk
+          ? formatPackLayerBody(pk, srcRef, dateStr, fn)
+          : `${l.name} is a dedicated layer on ${brandLabel} in the ${l.group || 'app layer'} group, added during the ${brandLabel} launch (${srcRef}, ${dateStr}).${fn ? '\n\n' + fn : ''}`,
+        lat: null,
+        lon: null,
+        z: null,
+        layer_keys: l.id ? ['x:' + l.id] : [],
+        pin_refs: [l.name],
+        framing_note: fn,
+      });
+    }
+    items.push({
+      signal_id: 'gh:' + info.sha + ':' + dom,
+      sha: info.sha,
+      pr: info.pr,
+      committed_at: info.committed_at,
+      digest_date: dateStr,
+      apps: [dom],
+      kind: 'new_layer',
+      title,
+      summary,
+      framing_note: framingNoteFor(summary),
+      layer_keys: layerKeys,
+      pin_refs: [],
+      lat: null,
+      lon: null,
+      z: null,
+      globe_links: [{
+        uri: buildGlobeUrl(dom, null, null, null, layerKeys.slice(0, 2)),
+        title: 'Open on ' + brandLabel + (dom === 'noglobe.app' ? ' (flat map)' : ' globe'),
+      }],
+      source_url: GITHUB_BASE + '/commit/' + info.sha,
+      wiki_entries: wikiEntries,
+    });
+  }
+  return items.length ? items : null;
+}
+
+export function extractDigestItems(repo, sha) {
+  const info0 = commitInfo(repo, sha);
+  if (info0.sha.startsWith('e3609a3b')) {
+    const split = splitPr197Items(repo, info0);
+    if (split) {
+      const main = extractDigestItem(repo, sha);
+      return main ? [main, ...split] : split;
+    }
+  }
+  if (/^domain sites batch\s+2\b/i.test(info0.subject) && info0.parents[0]) {
+    const ld = siteLayerDelta(repo, info0.parents[0], info0.sha);
+    const split = splitDomainBatchItems(repo, info0, ld);
+    if (split) return split;
+  }
+  const single = extractDigestItem(repo, sha);
+  return single ? [single] : [];
 }
 
 export function extractDigestItem(repo, sha) {
@@ -393,7 +673,7 @@ export function extractDigestItem(repo, sha) {
   }
   const summary = scrub(summaryParts.join(' '));
 
-  const guard = lint(title + '\n' + summary, { brand: apps.includes('quietearth.app') ? 'quietearth' : 'globalstatus', channel: 'newsletter', sourceText: fullText });
+  const guard = lint(title + '\n' + summary, { brand: apps.some((a) => a === 'quietearth.app' || a === 'globalsims.app') ? 'quietearth' : 'globalstatus', channel: 'newsletter', sourceText: fullText });
   if (blocked(guard)) return null;
 
   const wikiMap = new Map();
@@ -416,32 +696,51 @@ export function extractDigestItem(repo, sha) {
     }
   };
 
+  const bodyLeadClean = scrub((info.body || '').split(/\r?\n/).map((l) => l.replace(/^[-*]\s+/, '').trim()).filter((l) => l && !/^signed-off-by|^co-authored-by|^\*|^merge pull request/i.test(l)).slice(0, 2).join(' '));
+  const domainLabels = apps.map((dom) => APPS[dom]?.label || dom);
+  const srcRefLabel = info.pr ? 'PR #' + info.pr : info.short;
+  const catForItem = loadPackCatalog(repo);
   for (const l of layerDelta.added) {
+    const pk = l.id && catForItem.layers.get(l.id);
+    const fn = framingNoteFor(l.name + ' ' + fullText);
+    const richBody = pk
+      ? formatPackLayerBody(pk, srcRefLabel, toCentralDate(info.committed_at), fn)
+      : `${l.name} is an interactive map layer in the ${l.group || 'app layer'} group on ${domainLabels.join(', ')}, added in ${srcRefLabel} (${toCentralDate(info.committed_at)}).${bodyLeadClean ? '\n\nContext: ' + bodyLeadClean.slice(0, 240) : ''}${fn ? '\n\n' + fn : ''}`;
     addWiki({
       label: l.name,
       entry_type: 'layer',
-      body: 'Map layer added in ' + (info.pr ? 'PR #' + info.pr : info.short) + ' (' + toCentralDate(info.committed_at) + '). Group: ' + (l.group || 'app layer') + '.',
+      body: richBody,
       layer_keys: l.id ? ['x:' + l.id] : [],
-      framing_note: framingNoteFor(l.name + ' ' + fullText),
+      framing_note: fn,
     });
   }
   for (const r of regAdded) {
+    const pk = r.id && catForItem.layers.get(r.id);
+    const fn = framingNoteFor(r.name + ' ' + fullText);
+    const body = pk
+      ? formatPackLayerBody(pk, srcRefLabel, toCentralDate(info.committed_at), fn)
+      : `${r.name} is a shared registry map layer added in ${srcRefLabel} (${toCentralDate(info.committed_at)}). Toggle key: ${r.id}.${fn ? '\n\n' + fn : ''}`;
     addWiki({
       label: r.name,
       entry_type: 'layer',
-      body: 'Shared registry layer added in ' + (info.pr ? 'PR #' + info.pr : info.short) + ' (' + toCentralDate(info.committed_at) + '). Toggle key: ' + r.id + '.',
+      body,
       layer_keys: ['x:' + r.id],
+      framing_note: fn,
     });
   }
   for (const p of diffPins) {
+    const isParableOrConcept = /\b(parable|sower|soils|covenant|prophecy|timeline|comparison|word study)\b/i.test(p.label);
     addWiki({
       label: p.label,
-      entry_type: 'place',
-      body: p.label + ' pin added or updated in "' + title + '" (' + (info.pr ? 'PR #' + info.pr : info.short) + '). Coordinates extracted from app data.',
+      entry_type: isParableOrConcept ? 'event' : 'place',
+      body: isParableOrConcept
+        ? `${p.label} is a mapped reference pin on ${domainLabels.join(', ')}, added or updated in "${title}" (${srcRefLabel}) near ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°.${bodyLeadClean ? '\n\n' + bodyLeadClean.slice(0, 240) : ''}`
+        : `${p.label} is a mapped location pin on ${domainLabels.join(', ')}, located near ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}° and added or updated in "${title}" (${srcRefLabel}).${bodyLeadClean ? '\n\n' + bodyLeadClean.slice(0, 220) : ''}`,
       lat: p.lat,
       lon: p.lon,
       z: 350000,
       layer_keys: layerKeys.slice(0, 3),
+      framing_note: framingNoteFor(p.label + ' ' + fullText),
     });
   }
 
@@ -452,7 +751,7 @@ export function extractDigestItem(repo, sha) {
       addWiki({
         label,
         entry_type: entryType,
-        body: label + ' (' + entryType + ') is referenced in "' + title + '"' + (info.pr ? ' (PR #' + info.pr + ')' : '') + '. ' + (framingNoteFor(label + ' ' + scanText) || 'Linked to the corresponding app view and daily digest.'),
+        body: buildRichEntityBody(label, entryType, title, bodyLeadClean, srcRefLabel, domainLabels, framingNoteFor(label + ' ' + scanText), pc),
         lat: pc ? pc[0] : null,
         lon: pc ? pc[1] : null,
         z: pc ? pc[2] : null,

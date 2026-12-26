@@ -216,7 +216,9 @@ odeNodeInterface|null $node */
     $node->set('field_layers', $this->mergeTargetIds($node, 'field_layers', $data['layer_nids']));
     $node->set('field_pins', $this->mergeTargetIds($node, 'field_pins', $data['pin_nids']));
     if (!empty($data['globe_links'])) {
-      $node->set('field_globe_links', $this->mergeLinks($node, 'field_globe_links', $data['globe_links']));
+      $node->set('field_globe_links', $locked
+        ? $this->mergeLinks($node, 'field_globe_links', $data['globe_links'])
+        : $this->cleanLinks($data['globe_links']));
     }
     if ($data['source_url'] !== '' && preg_match('#^https?://#', $data['source_url'])) {
       $node->set('field_source_url', ['uri' => $data['source_url'], 'title' => $data['pr'] ? ('PR #' . $data['pr']) : substr($data['sha'], 0, 8)]);
@@ -299,7 +301,7 @@ odeNodeInterface|null $node */
         }
       }
       foreach ($e->get('field_globe_links')->getValue() as $v) {
-        $uri = (string) ($v['uri'] ?? '');
+        $uri = self::normalizeGlobeUri((string) ($v['uri'] ?? ''));
         if ($uri !== '' && str_contains($uri, '://' . $domain)) {
           $links[$uri] = ['uri' => $uri, 'title' => (string) ($v['title'] ?? 'Open on map')];
         }
@@ -421,11 +423,25 @@ odeNodeInterface|null $node */
       $node->set('field_editorial_locked', FALSE);
     }
 
+    // Pre-match layers so we can borrow gs_layer.field_description for thin auto-generated layer entries.
+    $layerKeysPre = array_values(array_unique(array_merge(
+      is_array($w['layer_keys'] ?? NULL) ? $w['layer_keys'] : [],
+      $defaultLayerKeys
+    )));
+    $layerNidsPre = $this->matchLayers($layerKeysPre);
+    if (!$locked && $layerNidsPre && $typeSlug === 'layer') {
+      $layerDesc = $this->layerDescriptionFor($layerNidsPre[0]);
+      if ($layerDesc !== '' && !str_contains($body, $layerDesc)) {
+        $body = trim($layerDesc . "\n\n" . $body);
+      }
+    }
+
     if (!$locked) {
       $node->setTitle($label);
-      // Preserve richer existing auto-generated body when a shorter mention arrives.
+      // Prefer richer auto-generated body, or replace bare legacy boilerplate when a new body is meaningfully better.
       $oldBody = (string) $node->get('field_body_md')->value;
-      if ($isNew || strlen($body) >= strlen($oldBody)) {
+      $oldIsStub = $oldBody === '' || strlen($oldBody) < 120 || preg_match('/^Map layer added in |is referenced in "|pin added or updated in "/', $oldBody);
+      if ($isNew || strlen($body) >= strlen($oldBody) || ($oldIsStub && strlen($body) >= 80)) {
         $node->set('field_body_md', $body);
       }
       if ($framing !== '') {
@@ -449,11 +465,8 @@ odeNodeInterface|null $node */
       }
     }
 
-    $layerKeys = array_values(array_unique(array_merge(
-      is_array($w['layer_keys'] ?? NULL) ? $w['layer_keys'] : [],
-      $defaultLayerKeys
-    )));
-    $layerNids = $this->matchLayers($layerKeys);
+    $layerKeys = $layerKeysPre;
+    $layerNids = $layerNidsPre;
     if ($layerNids) {
       $node->set('field_layers', $this->mergeTargetIds($node, 'field_layers', $layerNids));
     }
@@ -684,18 +697,54 @@ odeNodeInterface|null $node */
     return $merged;
   }
 
+  private function layerDescriptionFor(int $layerNid): string {
+    try {
+      $val = (string) $this->database->query(
+        'SELECT field_description_value FROM {node__field_description} WHERE entity_id = :nid LIMIT 1',
+        [':nid' => $layerNid]
+      )->fetchField();
+      $val = Guardrails::scrub(trim(preg_replace('/\s+/', ' ', $val) ?? ''));
+      // Drop tautological descriptions like "Foo: notable sites from public historical records."
+      if (strlen($val) < 18 || str_contains($val, ': notable sites from public historical records.')) {
+        return '';
+      }
+      return $val;
+    }
+    catch (\Throwable) {
+      return '';
+    }
+  }
+
+  private function cleanLinks(array $links): array {
+    $byUri = [];
+    foreach ($links as $v) {
+      $u = self::normalizeGlobeUri((string) ($v['uri'] ?? ''));
+      if ($u !== '' && preg_match('#^https?://#', $u)) {
+        $byUri[$u] = ['uri' => $u, 'title' => mb_substr((string) ($v['title'] ?? 'Open on map'), 0, 250)];
+      }
+    }
+    return array_slice(array_values($byUri), 0, 30);
+  }
+
+  private static function normalizeGlobeUri(string $u): string {
+    if (preg_match('#^https://([a-z0-9-]+\.app)(?:/(\?.*)?)?$#i', $u, $m) && DomainRegistry::isValidDomain(strtolower($m[1]))) {
+      return 'https://' . strtolower($m[1]) . '/globe' . ($m[2] ?? '');
+    }
+    return $u;
+  }
+
   private function mergeLinks(NodeInterface $node, string $field, array $newLinks): array {
     $byUri = [];
     if ($node->hasField($field)) {
       foreach ($node->get($field)->getValue() as $v) {
-        $u = (string) ($v['uri'] ?? '');
+        $u = self::normalizeGlobeUri((string) ($v['uri'] ?? ''));
         if ($u !== '') {
           $byUri[$u] = ['uri' => $u, 'title' => (string) ($v['title'] ?? '')];
         }
       }
     }
     foreach ($newLinks as $v) {
-      $u = (string) ($v['uri'] ?? '');
+      $u = self::normalizeGlobeUri((string) ($v['uri'] ?? ''));
       if ($u !== '' && preg_match('#^https?://#', $u)) {
         $byUri[$u] = ['uri' => $u, 'title' => mb_substr((string) ($v['title'] ?? 'Open on map'), 0, 250)];
       }
@@ -714,40 +763,131 @@ odeNodeInterface|null $node */
     }
   }
 
+  private static function cleanTopic(string $t, string $brand): string {
+    $s = trim(preg_replace('/\s+/', ' ', $t) ?? '');
+    // Strip internal prefixes, ticket codes, and duplicate brand prefixes.
+    $s = preg_replace('/^(?:GS-\d+|bh\d+[a-z]?[-_]\d+)\s*[:\-–—]?\s*/i', '', $s) ?? $s;
+    $s = preg_replace('/\s*\((?:GS-\d+|bh\d+[a-z]?[-_]\d+|ng\d+[a-z]*|bf\d+[a-z]*|PR\s*#\d+)\)\s*/i', ' ', $s) ?? $s;
+    $s = preg_replace('/^Bruce Gore Step \d+\s*[:—–-]?\s*/i', '', $s) ?? $s;
+    $s = preg_replace('/^' . preg_quote($brand, '/') . '\s*(?:Release\s+\d+\s*)?[:—–-]?\s*/i', '', $s) ?? $s;
+    $s = preg_replace('/^(?:globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)(?:\.app)?\s*[:—–-]?\s*/i', '', $s) ?? $s;
+    $s = preg_replace('/^Domain sites(?:\s+batch\s+\d+)?\s*[:—–-]?\s*/i', '', $s) ?? $s;
+    $s = trim($s, " 	
+ ,:;-–—");
+    // Only take the lead clause on spaced dashes (never break GS-249, ADS-B, 1914-1918, two-way!).
+    if (preg_match('/^(.{14,68}?)\s+[—–]\s+/', $s, $m)) {
+      $s = $m[1];
+    }
+    elseif (preg_match('/^(.{14,68}?);\s+/', $s, $m)) {
+      $s = $m[1];
+    }
+    $s = trim($s, " 	
+ ,:;-–—");
+    // Word-boundary truncation without unbalanced parentheses.
+    if (mb_strlen($s) > 62) {
+      $cut = mb_substr($s, 0, 62);
+      $sp = mb_strrpos($cut, ' ');
+      if ($sp !== FALSE && $sp > 20) {
+        $cut = mb_substr($cut, 0, $sp);
+      }
+      $s = trim($cut, " 	
+ ,:;-–—&+");
+    }
+    // Strip trailing dangling preposition/conjunction/article or unbalanced open paren.
+    $s = preg_replace('/\s+(?:and|or|the|of|to|in|on|at|for|with|by|from|vs\.?|a|an|&|\+)$/i', '', $s) ?? $s;
+    $openCount = substr_count($s, '(');
+    $closeCount = substr_count($s, ')');
+    if ($openCount > $closeCount) {
+      $p = strrpos($s, '(');
+      if ($p !== FALSE) {
+        $s = trim(substr($s, 0, $p), " 	
+ ,:;-–—&+");
+      }
+    }
+    // Capitalize first letter gently if lowercase.
+    if ($s !== '' && preg_match('/^[a-z]/', $s)) {
+      $s = mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);
+    }
+    return trim($s, " 	
+ .,:;-–—");
+  }
+
   private static function composeHeadline(string $brand, array $titles): string {
     $n = count($titles);
     if ($n === 0) {
       return $brand . ' daily digest';
     }
     if ($n === 1) {
-      return $brand . ': ' . mb_substr($titles[0], 0, 180);
+      $one = self::cleanTopic($titles[0], $brand);
+      if ($one === '') {
+        $one = trim($titles[0]);
+      }
+      return mb_substr($brand . ': ' . $one, 0, 180);
     }
     $clean = [];
-    foreach (array_slice($titles, 0, 3) as $t) {
-      $short = preg_replace('/\s*[—–-]\s*.+$/u', '', $t) ?? $t;
-      $short = mb_substr(trim($short), 0, 58);
-      if ($short !== '') {
-        $clean[] = $short;
+    $seen = [];
+    foreach ($titles as $t) {
+      $short = self::cleanTopic($t, $brand);
+      if ($short === '' || mb_strlen($short) < 6) {
+        continue;
+      }
+      $key = strtolower(preg_replace('/[^a-z0-9]+/', '', $short) ?? $short);
+      if (isset($seen[$key])) {
+        continue;
+      }
+      $seen[$key] = TRUE;
+      $clean[] = $short;
+      if (count($clean) >= 3) {
+        break;
       }
     }
-    $extra = $n > 3 ? (' + ' . ($n - 3) . ' more') : '';
-    return $brand . ': ' . implode(', ', $clean) . $extra;
+    if (!$clean) {
+      return $brand . ': ' . $n . ' updates';
+    }
+    $top = count($clean) > 2 ? array_slice($clean, 0, 2) : $clean;
+    $remaining = $n - count($top);
+    $tail = $remaining > 0 ? (', plus ' . $remaining . ' more update' . ($remaining === 1 ? '' : 's')) : '';
+    return mb_substr($brand . ': ' . implode('; ', $top) . $tail, 0, 220);
   }
 
   private static function composeDeck(string $brand, string $dateLabel, array $titles, int $wikiCount, bool $hasFraming): string {
     $n = count($titles);
+    $themes = [];
+    $seen = [];
+    foreach ($titles as $t) {
+      $c = self::cleanTopic($t, $brand);
+      if ($c === '' || mb_strlen($c) < 6) {
+        continue;
+      }
+      $k = strtolower(preg_replace('/[^a-z0-9]+/', '', $c) ?? $c);
+      if (isset($seen[$k])) {
+        continue;
+      }
+      $seen[$k] = TRUE;
+      $themes[] = $c;
+      if (count($themes) >= 3) {
+        break;
+      }
+    }
     $lead = sprintf(
-      'Daily digest for %s on %s (America/Chicago), combining %d update%s into one briefing.',
+      'Daily briefing for %s (%s, CT), combining %d update%s',
       $brand,
       $dateLabel,
       $n,
       $n === 1 ? '' : 's'
     );
+    if ($themes) {
+      $lead .= ' covering ' . implode(', ', $themes);
+      if ($n > count($themes)) {
+        $lead .= ', and related refinements';
+      }
+    }
+    $lead .= '.';
     if ($wikiCount > 0) {
-      $lead .= sprintf(' Cross-links to %d deduplicated wiki reference %s with direct map deep links.', $wikiCount, $wikiCount === 1 ? 'entry' : 'entries');
+      $lead .= sprintf(' Links to %d wiki reference %s with direct /globe map links.', $wikiCount, $wikiCount === 1 ? 'entry' : 'entries');
     }
     if ($hasFraming) {
-      $lead .= ' Interpretive or contested details are described as what the app displays.';
+      $lead .= ' Interpretive or contested details are framed as what the app displays.';
     }
     return $lead;
   }
