@@ -3,8 +3,13 @@ name: Deploy noglobe.app FTP
 # noglobe.app is its own site (the flat earth map). It never touches globalstatus.app:
 # this uploads only noglobe/ with its own FTP login. Until Lee adds the secrets
 # NOGLOBE_FTP_HOST, NOGLOBE_FTP_USER and NOGLOBE_FTP_PASSWORD the job skips cleanly.
-# Manual fallback only. Automatic deploys now go to Fly.io via deploy-fly.yml.
 on:
+  push:
+    branches:
+      - feat/globalstatus-prod
+    paths:
+      - "noglobe/**"
+      - ".github/workflows/deploy-noglobe-ftp.yml"
   workflow_dispatch:
 
 permissions:
