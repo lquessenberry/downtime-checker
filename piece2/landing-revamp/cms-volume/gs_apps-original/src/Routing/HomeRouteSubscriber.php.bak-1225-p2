@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_apps\Routing;
+
+use Drupal\Core\Routing\RouteBuildEvent;
+use Drupal\Core\Routing\RoutingEvents;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+
+/**
+ * One /start route. The trial module owns it when that module is on.
+ */
+final class HomeRouteSubscriber implements EventSubscriberInterface {
+
+  public static function getSubscribedEvents(): array {
+    return [RoutingEvents::ALTER => ['onAlter', -100]];
+  }
+
+  public function onAlter(RouteBuildEvent $event): void {
+    $routes = $event->getRouteCollection();
+    if ($routes->get('gs_start.page') !== NULL) {
+      $routes->remove('gs_apps.home');
+    }
+  }
+
+}

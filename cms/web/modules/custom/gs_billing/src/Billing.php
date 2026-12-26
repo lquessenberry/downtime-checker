@@ -94,9 +94,21 @@ final class Billing {
    * @return \Drupal\node\NodeInterface[]
    */
   public function activePlans(): array {
-    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_plan')->condition('status', 1)
-      ->condition($this->nodes()->getQuery()->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'))
-      ->sort('field_weight')->sort('field_price_cents')->execute();
+    if (!\Drupal::entityTypeManager()->getStorage('node_type')->load('gs_plan')) {
+      return [];
+    }
+    $defs = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('node');
+    $query = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_plan')->condition('status', 1);
+    if (isset($defs['field_status'])) {
+      $query->condition($query->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'));
+    }
+    if (isset($defs['field_weight'])) {
+      $query->sort('field_weight');
+    }
+    if (isset($defs['field_price_cents'])) {
+      $query->sort('field_price_cents');
+    }
+    $ids = $query->execute();
     return $this->nodes()->loadMultiple($ids);
   }
 
@@ -129,7 +141,7 @@ final class Billing {
   }
 
   public static function priceFor(NodeInterface $plan, ?NodeInterface $coupon): int {
-    $p = (int) $plan->get('field_price_cents')->value;
+    $p = $plan->hasField('field_price_cents') ? (int) $plan->get('field_price_cents')->value : 0;
     if ($coupon) {
       $p = (int) round($p * (100 - min(100, max(0, (int) $coupon->get('field_percent_off')->value))) / 100);
       $p -= (int) $coupon->get('field_amount_off_cents')->value;

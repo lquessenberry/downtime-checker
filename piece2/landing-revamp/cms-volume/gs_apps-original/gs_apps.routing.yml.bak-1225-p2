@@ -1,0 +1,9 @@
+gs_apps.home:
+  path: '/start'
+  defaults:
+    _controller: '\Drupal\gs_apps\Controller\HomeController::page'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

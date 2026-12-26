@@ -50,7 +50,7 @@ final class SubscribeForm extends FormBase {
   }
 
   public static function priceLine(NodeInterface $plan): string {
-    $cents = (int) $plan->get('field_price_cents')->value;
+    $cents = $plan->hasField('field_price_cents') ? (int) $plan->get('field_price_cents')->value : 0;
     if ($cents === 0) {
       return (string) t('Free');
     }
