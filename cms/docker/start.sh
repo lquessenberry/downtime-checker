@@ -5,6 +5,16 @@ mkdir -p /data/db /data/files /data/private /data/backups /data/tmp /data/caddy-
 chown -R app:app /data
 chmod 0700 /data/db /data/private /data/backups
 
+# Per-domain multisite kept on the volume (/data/multisite): restore the site
+# folders, sites.php, trusted hosts, Caddy multisite rules and the extra modules
+# (cesium_ion, gs_apps, gs_start, key) on every boot, before drush updatedb and
+# before FrankenPHP starts. A new image otherwise starts without them, and the
+# public domains then fail Drupal's trusted-host check. Never touches the
+# SQLite databases under /data/db.
+if [ -x /data/multisite/restore.sh ]; then
+  /data/multisite/restore.sh --from-start || echo "gs-cms: multisite restore failed"
+fi
+
 installed=1
 if [ "${DB_DRIVER:-sqlite}" = "sqlite" ] && [ ! -s "${DRUPAL_SQLITE_PATH:-/data/db/gs.sqlite}" ]; then installed=0; fi
 # Backup + updatedb + cache rebuild only when the image changed (a deploy), not on
