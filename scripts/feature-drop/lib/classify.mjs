@@ -156,11 +156,16 @@ function cleanTitle(subject) {
     .replace(/\s*\(#\d+\)\s*$/, '')
     .replace(/^(feat|fix|ci|chore|docs)(\([^)]*\))?:\s*/i, '')
     .replace(/^fix\s+/i, '')
-    .replace(/^(globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)(\.app)?:\s*/i, '')
-    .replace(/\.app:\s*/i, ': ')
-    .replace(/\s*\((GS-\d+|bh\d+[a-z]?-\d+)\)\s*/gi, ' ')
     .trim();
-  return scrub(t);
+  // Raw domain prefix followed by a colon ("globalbiblehistory: ..." / "globalbiblehistory.app: ..."): drop it.
+  t = t.replace(/^(globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)(\.app)?:\s*/i, '')
+    .replace(/\.app:\s*/i, ': ');
+  // Raw domain prefix followed by a space ("globalbiblehistory.app Release 5: ..."): use the clean brand name.
+  t = t.replace(/^(?:www\.)?(globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)\.app\s+(?=\S)/i,
+    (m, name) => (APPS[name.toLowerCase() + '.app']?.label || name) + ' ');
+  return scrub(t
+    .replace(/\s*\((GS-\d+|bh\d+[a-z]?-\d+)\)\s*/gi, ' ')
+    .trim());
 }
 
 function appNames(apps) { return apps.map((d) => APPS[d]?.label || d); }
