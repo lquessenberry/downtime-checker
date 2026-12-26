@@ -506,8 +506,7 @@ async function main() {
     return true;
   });
 
-  const todoAll = todo;
-  let todoSlice = todoAll;
+  let todoSlice = todo.slice();
   if (args.offset > 0) todoSlice = todoSlice.slice(args.offset);
   if (args.limit > 0) todoSlice = todoSlice.slice(0, args.limit);
   todo.length = 0;
