@@ -607,6 +607,7 @@
                 '<span class="br5-badge is-purple">' + esc(c.dates) + '</span>' +
               '</div>' +
               '<div class="br5-note">Meaning: <i>' + esc(c.meaning) + '</i> · ' + esc(c.summary) + '</div>' +
+              (c.detail ? '<div class="br5-note br5-seven-detail">' + esc(c.detail) + '</div>' : '') +
               '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">Read ' + esc(c.ref) + ' (KJV)</button></div>' +
             '</div>';
           }).join("") +
