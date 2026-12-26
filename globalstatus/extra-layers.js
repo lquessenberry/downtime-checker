@@ -404,8 +404,30 @@
   if (document.querySelector(".rail .live-overlays")) buildSidebar();
   else document.addEventListener("DOMContentLoaded", buildSidebar);
 
+
+  // Find a loaded pin by name (exact case-insensitive match first, then substring)
+  // across the given layer keys (or all currently active extra layers).
+  function findPin(name, keys) {
+    const q = String(name || "").trim().toLowerCase();
+    if (!q) return null;
+    const list = (Array.isArray(keys) && keys.length) ? keys : Array.from(collections.keys());
+    let partial = null;
+    for (const key of list) {
+      const c = collections.get(key);
+      if (!c || !c.length || !S(key).on) continue;
+      for (let i = 0; i < c.length; i += 1) {
+        const it = c.get(i).id;
+        if (!it || !it.name) continue;
+        const n = String(it.name).trim().toLowerCase();
+        if (n === q) return it;
+        if (!partial && n.includes(q)) partial = it;
+      }
+    }
+    return partial;
+  }
+
   root.GsaExtraLayers = {
-    registry: REG, register, init, setActive, pick, popupHtml, clearAll, visiblePin, frame,
+    registry: REG, register, init, setActive, pick, popupHtml, clearAll, visiblePin, findPin, frame,
     state: st, plain, esc,
     isOn: (key) => Boolean(st[key] && st[key].on),
   };
