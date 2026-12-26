@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Australia Emblem — Southern Cross &amp; Commonwealth 1901">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b2a6b"/><stop offset="100%" stop-color="#06183f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e39c"/><stop offset="50%" stop-color="#d4a438"/><stop offset="100%" stop-color="#9e731e"/></linearGradient>
+    <clipPath id="shieldClip"><path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/></clipPath>
+  </defs>
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+<g><rect x="24" y="20" width="96" height="64" fill="#0b2a6b"/><path d="M24,20 L120,84 M120,20 L24,84" stroke="#fff" stroke-width="10"/><path d="M24,20 L120,84 M120,20 L24,84" stroke="#c8102e" stroke-width="4"/><path d="M72,20 L72,84 M24,52 L120,52" stroke="#fff" stroke-width="16"/><path d="M72,20 L72,84 M24,52 L120,52" stroke="#c8102e" stroke-width="8"/></g>
+<polygon points="72.0,144.0 76.7,160.2 92.3,153.8 82.6,167.6 97.3,175.8 80.5,176.8 83.3,193.4 72.0,180.9 60.7,193.4 63.5,176.8 46.7,175.8 61.4,167.6 51.7,153.8 67.3,160.2" fill="#ffffff" stroke="#3b2a08" stroke-width="1"/><polygon points="160.0,57.0 162.4,65.1 170.2,61.9 165.3,68.8 172.7,72.9 164.3,73.4 165.6,81.7 160.0,75.5 154.4,81.7 155.7,73.4 147.3,72.9 154.7,68.8 149.8,61.9 157.6,65.1" fill="#ffffff" stroke="#3b2a08" stroke-width="1"/><polygon points="186.0,107.0 188.4,115.1 196.2,111.9 191.3,118.8 198.7,122.9 190.3,123.4 191.6,131.7 186.0,125.5 180.4,131.7 181.7,123.4 173.3,122.9 180.7,118.8 175.8,111.9 183.6,115.1" fill="#ffffff" stroke="#3b2a08" stroke-width="1"/><polygon points="150.0,137.0 152.4,145.1 160.2,141.9 155.3,148.8 162.7,152.9 154.3,153.4 155.6,161.7 150.0,155.5 144.4,161.7 145.7,153.4 137.3,152.9 144.7,148.8 139.8,141.9 147.6,145.1" fill="#ffffff" stroke="#3b2a08" stroke-width="1"/><polygon points="166.0,191.0 168.7,200.3 177.7,196.6 172.1,204.6 180.6,209.3 170.9,209.9 172.5,219.5 166.0,212.3 159.5,219.5 161.1,209.9 151.4,209.3 159.9,204.6 154.3,196.6 163.3,200.3" fill="#ffffff" stroke="#3b2a08" stroke-width="1"/><polygon points="176.0,121.0 177.7,125.6 182.7,125.8 178.8,128.9 180.1,133.7 176.0,130.9 171.9,133.7 173.2,128.9 169.3,125.8 174.3,125.6" fill="#ffffff" stroke="#3b2a08" stroke-width="1"/>  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#f3d98a" stroke-width="1.5" opacity="0.8"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f3d98a">Australia 1901</text>
+</svg>

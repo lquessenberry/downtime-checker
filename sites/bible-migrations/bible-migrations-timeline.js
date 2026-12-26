@@ -36,7 +36,7 @@
   ];
   LAYER_DEFS.forEach(function (def) {
     if (REG.layers.some(function (x) { return x.key === def.key; })) return;
-    REG.layers.push({ key: def.key, name: def.name, group: def.group, sub: def.sub, kind: KIND, color: def.color, count: 13, desc: def.desc, credit: def.credit });
+    REG.layers.push({ key: def.key, name: def.name, group: def.group, sub: def.sub, kind: KIND, color: def.color, count: 13 + 7, desc: def.desc, credit: def.credit });
   });
 
   function esc(v) {
@@ -101,83 +101,83 @@
   var NORTH = ["reuben", "gad", "manasseh", "naphtali", "zebulun", "issachar", "asher", "ephraim", "dan", "levi"];
   var OVERLAND = ["reuben", "levi", "dan", "naphtali", "gad", "issachar", "zebulun", "ephraim", "manasseh", "benjamin"];
   var BATTLES = [
-    { id: "tiglath", p: 0.225, name: "Assyrian Campaigns of Tiglath-Pileser III", date: "c. 734–732 BC", year: -733,
+    { id: "tiglath", p: 0.171, name: "Assyrian Campaigns of Tiglath-Pileser III", date: "c. 734–732 BC", year: -733,
       tribes: ["reuben", "gad", "manasseh", "naphtali", "zebulun"], opponent: "Assyria under Tiglath-Pileser III",
       location: "Galilee, Gilead & Transjordan", lat: 32.95, lon: 35.75,
       outcome: "Tiglath-Pileser III overran Galilee and the lands east of the Jordan and carried away the Reubenites, the Gadites, and the half-tribe of Manasseh, with captives from Naphtali (2 Kings 15:29; 1 Chronicles 5:26). This opened the exile of the northern tribes." },
-    { id: "samaria", p: 0.25, name: "Siege & Fall of Samaria", date: "c. 725–722 BC", year: -722,
+    { id: "samaria", p: 0.19, name: "Siege & Fall of Samaria", date: "c. 725–722 BC", year: -722,
       tribes: NORTH.concat(["simeon", "benjamin", "judah"]).filter(function (v, i, a) { return a.indexOf(v) === i; }), opponent: "Assyria under Shalmaneser V & Sargon II",
       location: "Samaria, capital of the northern kingdom", lat: 32.276, lon: 35.195,
       outcome: "After a three-year siege Samaria fell, and Israel was carried away to Assyria and placed in Halah, by the Habor, on the river of Gozan, and in the cities of the Medes (2 Kings 17:5–6; 18:9–11). The starting point of the migration corridors." },
-    { id: "urartu", p: 0.31, name: "Cimmerian & Scythian Clashes with Assyria & Urartu", date: "c. 714–679 BC", year: -700,
+    { id: "urartu", p: 0.2356, name: "Cimmerian & Scythian Clashes with Assyria & Urartu", date: "c. 714–679 BC", year: -700,
       tribes: OVERLAND, opponent: "Assyria (Sargon II, Esarhaddon) & the Kingdom of Urartu",
       location: "Caucasus passes & Lake Urmia region", lat: 41.6, lon: 45.3,
       outcome: "Assyrian royal records report Cimmerian and Scythian forces moving through the Caucasus and fighting Assyria and Urartu. Migration traditions place the exiled northern tribes among these northward-moving peoples." },
-    { id: "sardis", p: 0.345, name: "Cimmerian Capture of Sardis", date: "c. 652 BC", year: -652,
+    { id: "sardis", p: 0.2622, name: "Cimmerian Capture of Sardis", date: "c. 652 BC", year: -652,
       tribes: ["dan", "asher", "naphtali", "zebulun"], opponent: "Lydia under King Gyges",
       location: "Sardis, western Anatolia", lat: 38.49, lon: 28.04,
       outcome: "Cimmerian raiders swept into western Anatolia and took Sardis, and the Lydian king Gyges fell in the fighting (reported by Herodotus and Assyrian annals)." },
-    { id: "medes", p: 0.375, name: "Scythian Struggles with the Median Empire", date: "c. 625 BC", year: -625,
+    { id: "medes", p: 0.285, name: "Scythian Struggles with the Median Empire", date: "c. 625 BC", year: -625,
       tribes: OVERLAND, opponent: "Median Empire under Cyaxares",
       location: "Media & the northern Zagros", lat: 36.6, lon: 47.5,
       outcome: "Herodotus recounts that the Scythians ruled Upper Asia for 28 years before Cyaxares of Media overthrew their leaders, pushing the steppe peoples farther west and north." },
-    { id: "cyrus", p: 0.42, name: "Battle of Cyrus the Great against the Massagetae", date: "c. 530 BC", year: -530,
+    { id: "cyrus", p: 0.3192, name: "Battle of Cyrus the Great against the Massagetae", date: "c. 530 BC", year: -530,
       tribes: ["gad", "dan", "benjamin"], opponent: "Achaemenid Persia under Cyrus the Great",
       location: "East of the Caspian Sea (Massagetae lands)", lat: 43.3, lon: 55.5,
       outcome: "Cyrus crossed the river to fight the Massagetae queen Tomyris and was defeated and killed, according to Herodotus." },
-    { id: "darius", p: 0.445, name: "Darius I's Scythian Campaign", date: "c. 513 BC", year: -513,
+    { id: "darius", p: 0.3382, name: "Darius I's Scythian Campaign", date: "c. 513 BC", year: -513,
       tribes: OVERLAND, opponent: "Achaemenid Persia under Darius I",
       location: "North of the Danube, Pontic steppe", lat: 46.3, lon: 29.6,
       outcome: "Darius crossed the Danube into Scythian lands; the Scythians avoided pitched battle and wore down the Persian army, which withdrew back across the Danube." },
-    { id: "moytura1", p: 0.47, name: "First Battle of Moytura (Mag Tuired)", date: "Legendary era (Lebor Gabála Érenn)", year: -450,
+    { id: "moytura1", p: 0.3572, name: "First Battle of Moytura (Mag Tuired)", date: "Legendary era (Lebor Gabála Érenn)", year: -450,
       tribes: ["dan"], opponent: "The Fir Bolg",
       location: "Moytura, County Mayo, Ireland", lat: 53.63, lon: -9.25,
       outcome: "Irish tradition tells that the seafaring Tuatha Dé Danann landed in Ireland and defeated the Fir Bolg at the First Battle of Moytura. Danite migration studies connect this tradition with Dan's sea routes." },
-    { id: "noreia", p: 0.50, name: "Battle of Noreia", date: "113 BC", year: -113,
+    { id: "noreia", p: 0.38, name: "Battle of Noreia", date: "113 BC", year: -113,
       tribes: ["issachar", "naphtali", "zebulun", "benjamin"], opponent: "Roman Republic under Gnaeus Papirius Carbo",
       location: "Noreia, Noricum (Austria)", lat: 47.0, lon: 14.4,
       outcome: "The migrating Cimbri and Teutones defeated a Roman consular army at Noreia, beginning the Cimbrian War." },
-    { id: "arausio", p: 0.525, name: "Battle of Arausio", date: "105 BC", year: -105,
+    { id: "arausio", p: 0.399, name: "Battle of Arausio", date: "105 BC", year: -105,
       tribes: ["reuben", "levi", "ephraim", "manasseh"], opponent: "Roman Republic",
       location: "Arausio (Orange), southern Gaul", lat: 44.14, lon: 4.81,
       outcome: "The Cimbri and Teutones destroyed two Roman armies near Arausio on the Rhône, one of Rome's worst defeats." },
-    { id: "aquae", p: 0.545, name: "Battle of Aquae Sextiae", date: "102 BC", year: -102,
+    { id: "aquae", p: 0.4142, name: "Battle of Aquae Sextiae", date: "102 BC", year: -102,
       tribes: ["reuben", "levi"], opponent: "Roman Republic under Gaius Marius",
       location: "Aquae Sextiae (Aix-en-Provence), Gaul", lat: 43.53, lon: 5.45,
       outcome: "Marius defeated the Teutones and Ambrones near Aquae Sextiae, ending their push toward Italy." },
-    { id: "numantia", p: 0.565, name: "Siege of Numantia", date: "133 BC", year: -133,
+    { id: "numantia", p: 0.4294, name: "Siege of Numantia", date: "133 BC", year: -133,
       tribes: ["simeon"], opponent: "Roman Republic under Scipio Aemilianus (after earlier wars with Carthage)",
       location: "Numantia, near Soria, Spain", lat: 41.81, lon: -2.44,
       outcome: "The Celtiberians of Numantia resisted Rome for years until Scipio Aemilianus starved the city into surrender in 133 BC." },
-    { id: "teutoburg", p: 0.60, name: "Battle of the Teutoburg Forest", date: "AD 9", year: 9,
+    { id: "teutoburg", p: 0.456, name: "Battle of the Teutoburg Forest", date: "AD 9", year: 9,
       tribes: ["issachar", "naphtali", "zebulun", "benjamin"], opponent: "Roman Empire under Publius Quinctilius Varus",
       location: "Teutoburg Forest / Kalkriese, Germania", lat: 52.41, lon: 8.13,
       outcome: "A Germanic alliance led by Arminius ambushed and destroyed three Roman legions, halting Roman expansion east of the Rhine." },
-    { id: "danube378", p: 0.65, name: "Gothic Crossing of the Danube & Battle of Adrianople", date: "AD 376–378", year: 378,
+    { id: "danube378", p: 0.494, name: "Gothic Crossing of the Danube & Battle of Adrianople", date: "AD 376–378", year: 378,
       tribes: OVERLAND, opponent: "Eastern Roman Empire under Emperor Valens",
       location: "Danube frontier & Adrianople (Edirne)", lat: 41.68, lon: 26.56,
       outcome: "Goths crossed the Danube in AD 376 and defeated and killed the emperor Valens at Adrianople in AD 378." },
-    { id: "britain", p: 0.675, name: "Celtic Britons Resist Rome: Caratacus & Boudica", date: "AD 43–61", year: 60,
+    { id: "britain", p: 0.513, name: "Celtic Britons Resist Rome: Caratacus & Boudica", date: "AD 43–61", year: 60,
       tribes: ["ephraim", "judah", "levi"], opponent: "Roman Empire (Claudian invasion & governors)",
       location: "Southern Britain & Wales", lat: 52.2, lon: -3.3,
       outcome: "Caratacus led British resistance in Wales until AD 51, and Boudica's revolt in AD 60–61 burned Camulodunum and Londinium before Rome prevailed." },
-    { id: "vouille", p: 0.71, name: "Battle of Vouillé", date: "AD 507", year: 507,
+    { id: "vouille", p: 0.5396, name: "Battle of Vouillé", date: "AD 507", year: 507,
       tribes: ["reuben"], opponent: "Visigoths under Alaric II (and earlier Roman Gaul)",
       location: "Vouillé, near Poitiers, Gaul", lat: 46.64, lon: 0.17,
       outcome: "Clovis and the Franks defeated the Visigoths at Vouillé and took most of Gaul, laying the foundation of the Frankish kingdom of France." },
-    { id: "moytura2", p: 0.73, name: "Second Battle of Moytura (Mag Tuired)", date: "Legendary era (Cath Maige Tuired)", year: 520,
+    { id: "moytura2", p: 0.5548, name: "Second Battle of Moytura (Mag Tuired)", date: "Legendary era (Cath Maige Tuired)", year: 520,
       tribes: ["dan"], opponent: "The Fomorians",
       location: "Moytura, County Sligo, Ireland", lat: 54.1, lon: -8.4,
       outcome: "In Irish saga the Tuatha Dé Danann defeated the Fomorians at the Second Battle of Moytura, led by Lugh." },
-    { id: "tailtiu", p: 0.765, name: "Battle of Tailtiu against the Milesians", date: "Legendary era (Lebor Gabála Érenn)", year: 560,
+    { id: "tailtiu", p: 0.5814, name: "Battle of Tailtiu against the Milesians", date: "Legendary era (Lebor Gabála Érenn)", year: 560,
       tribes: ["dan"], opponent: "The Milesians (Sons of Míl)",
       location: "Tailtiu (Teltown), County Meath, Ireland", lat: 53.73, lon: -6.75,
       outcome: "Irish tradition says the Milesians defeated the Tuatha Dé Danann at Tailtiu, after which the Tuatha Dé Danann withdrew into the fairy mounds." },
-    { id: "nordic", p: 0.80, name: "Early Nordic & Viking-Age Clashes", date: "c. AD 700–1000", year: 850,
+    { id: "nordic", p: 0.608, name: "Early Nordic & Viking-Age Clashes", date: "c. AD 700–1000", year: 850,
       tribes: ["dan", "benjamin", "asher"], opponent: "Rival Nordic kingdoms & North Sea neighbors",
       location: "Scandinavia & the North Sea coasts", lat: 57.6, lon: 10.3,
       outcome: "The early Nordic kingdoms fought rival chieftains and neighboring peoples for control of the Scandinavian and North Sea coasts through the Viking Age." },
-    { id: "bannockburn", p: 0.90, name: "Battle of Bannockburn", date: "AD 1314", year: 1314,
+    { id: "bannockburn", p: 0.684, name: "Battle of Bannockburn", date: "AD 1314", year: 1314,
       tribes: ["judah", "ephraim"], opponent: "England under King Edward II",
       location: "Bannockburn, near Stirling, Scotland", lat: 56.09, lon: -3.91,
       outcome: "Robert the Bruce defeated Edward II at Bannockburn, securing Scottish independence and leading to the Declaration of Arbroath (April 6, 1320)." }
@@ -195,7 +195,10 @@
 
   // ---------------------------------------------------------------- timeline math
   // Piecewise mapping t -> year so era markers line up with the scrub slider.
-  var TMAP = [[0, -1400], [0.20, -930], [0.27, -722], [0.50, -400], [0.72, 500], [1, 1320]];
+  // GS-293: the earlier eras keep their shape, compressed into t 0–0.76, and t 0.76–1 carries the
+  // onward global settlement era (AD 1320–1910).
+  var TMAP = [[0, -1400], [0.152, -930], [0.2052, -722], [0.38, -400], [0.5472, 500], [0.76, 1320], [1, 1910]];
+  var ONWARD_T0 = 0.76;
   function yearAt(t) {
     for (var i = 1; i < TMAP.length; i++) {
       if (t <= TMAP[i][0]) {
@@ -211,10 +214,11 @@
     return "AD " + y;
   }
   var STAGES = [
-    { from: 0, to: 0.20, title: "c. 1400–930 BC · Tribal Allotment in Israel", text: "Each tribe holds its allotted land in Israel, shown in its own color (Joshua 13–19)." },
-    { from: 0.20, to: 0.32, title: "c. 740–722 BC · Assyrian Exile", text: "Assyria deports the northern tribes and the Transjordan tribes; the migration begins (2 Kings 15:29; 17:6; 1 Chronicles 5:26)." },
-    { from: 0.32, to: 0.70, title: "c. 700–300 BC · Overland & Maritime Migration", text: "The tribes move north through Assyria and the Caucasus, across the Black Sea steppe and Danube, and by Mediterranean sea lanes toward Europe." },
-    { from: 0.70, to: 1.01, title: "c. 300 BC–AD 1320 · Destination Settlement & Heraldry", text: "The destination lands fill with the same color the tribe held in Israel, with traditional heraldry and later landmark battles." }
+    { from: 0, to: 0.152, title: "c. 1400–930 BC · Tribal Allotment in Israel", text: "Each tribe holds its allotted land in Israel, shown in its own color (Joshua 13–19)." },
+    { from: 0.152, to: 0.2432, title: "c. 740–722 BC · Assyrian Exile", text: "Assyria deports the northern tribes and the Transjordan tribes; the migration begins (2 Kings 15:29; 17:6; 1 Chronicles 5:26)." },
+    { from: 0.2432, to: 0.532, title: "c. 700–300 BC · Overland & Maritime Migration", text: "The tribes move north through Assyria and the Caucasus, across the Black Sea steppe and Danube, and by Mediterranean sea lanes toward Europe." },
+    { from: 0.532, to: 0.76, title: "c. 300 BC–AD 1320 · Destination Settlement & Heraldry", text: "The destination lands fill with the same color the tribe held in Israel, with traditional heraldry and later landmark battles." },
+    { from: 0.76, to: 1.01, title: "AD 1320–1910 · Onward Global Settlement from Europe", text: "Dated onward routes leave the European tribal regions: the Scythian, steppe & Rus' corridor to Russia & Eastern Europe (from c. 700 BC), the Iberian route to Latin America (1492), Atlantic settlement of the United States (1607) and Canada (1608), the Cape route to South Africa (1652), and the Southern Ocean routes to Australia (1788) and New Zealand (1840)." },
   ];
   function stageAt(t) {
     for (var i = 0; i < STAGES.length; i++) if (t >= STAGES[i].from && t < STAGES[i].to) return STAGES[i];
@@ -225,13 +229,32 @@
   // ---------------------------------------------------------------- state
   var S = {
     on: {}, viewer: null, t: 0, playing: false, speed: 1, tribe: "all", follow: true, battles: true,
-    raf: 0, lastTs: 0, ents: [], byTribe: {}, battleEnts: [], danEnts: [], handler: null,
+    raf: 0, lastTs: 0, ents: [], byTribe: {}, battleEnts: [], danEnts: [], onwardEnts: [], handler: null,
     panel: null, card: null, built: false, userMoved: false
   };
 
   function tribesData() {
     var M = root.GsaBibleMigrations;
     return (M && M.tribes) ? M.tribes : [];
+  }
+  function onwardData() {
+    var M = root.GsaBibleMigrations;
+    return (M && M.globalPins) ? M.globalPins : [];
+  }
+  // Year -> timeline position, inverse of the piecewise TMAP.
+  function tForYear(y) {
+    if (y <= TMAP[0][1]) return 0;
+    for (var i = 1; i < TMAP.length; i++) {
+      if (y <= TMAP[i][1]) {
+        var a = TMAP[i - 1], b = TMAP[i];
+        return a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
+      }
+    }
+    return 1;
+  }
+  function onwardVisible(gp) {
+    if (S.tribe === "all") return true;
+    return gp.tribes.indexOf(S.tribe) >= 0;
   }
   function tribeById(id) {
     var list = tribesData();
@@ -339,7 +362,7 @@
     if (S.viewer && !S.viewer.isDestroyed()) {
       S.ents.forEach(function (e) { try { S.viewer.entities.remove(e); } catch (_) {} });
     }
-    S.ents = []; S.byTribe = {}; S.battleEnts = []; S.danEnts = [];
+    S.ents = []; S.byTribe = {}; S.battleEnts = []; S.danEnts = []; S.onwardEnts = [];
     S.built = false;
   }
 
@@ -499,6 +522,40 @@
       }, S.danEnts);
     });
 
+    // GS-293: onward global routes & dated destination pins, in chronological order
+    onwardData().slice().sort(function (a, b) { return a.appearYear - b.appearYear; }).forEach(function (gp) {
+      var col = Cesium.Color.fromCssColorString(gp.color);
+      var tA = tForYear(gp.appearYear);
+      gp.routes.forEach(function (rt) {
+        var flat = [];
+        rt.path.forEach(function (pt) { flat.push(pt[1], pt[0]); });
+        var e = addEnt({
+          name: gp.name,
+          polyline: {
+            positions: Cesium.Cartesian3.fromDegreesArray(flat),
+            width: rt.style === "sea" ? 3.5 : 4.5,
+            clampToGround: true,
+            material: rt.style === "sea"
+              ? new Cesium.PolylineDashMaterialProperty({ color: col.withAlpha(0.9), dashLength: 14 })
+              : new Cesium.PolylineArrowMaterialProperty(col.withAlpha(0.9))
+          }
+        }, S.onwardEnts);
+        e._bmOnward = gp; e._bmOnwardT = tA;
+      });
+      var pin = addEnt({
+        name: gp.name,
+        position: Cesium.Cartesian3.fromDegrees(gp.lon, gp.lat),
+        point: { pixelSize: 14, color: col, outlineColor: Cesium.Color.WHITE, outlineWidth: 2.5, disableDepthTestDistance: Number.POSITIVE_INFINITY },
+        label: {
+          text: gp.shortName + "\n" + gp.dateLabel, font: "bold 12px sans-serif", fillColor: Cesium.Color.WHITE,
+          outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          showBackground: true, backgroundColor: col.withAlpha(0.55), pixelOffset: new Cesium.Cartesian2(0, -16),
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM, disableDepthTestDistance: Number.POSITIVE_INFINITY
+        }
+      }, S.onwardEnts);
+      pin._bmOnward = gp; pin._bmOnwardT = tA;
+    });
+
     // Battle markers
     BATTLES.forEach(function (b) {
       var primary = b.tribes[0];
@@ -523,16 +580,16 @@
   function update() {
     if (!S.built || !S.viewer) return;
     var t = S.t;
-    var glow = t < 0.20 ? 0.55 + 0.2 * Math.abs(Math.sin(Date.now() / 400)) * (S.playing ? 1 : 0.5) : 0.5;
-    var corridorF = clamp((t - 0.20) / 0.50, 0, 1);
-    var destF = clamp((t - 0.70) / 0.30, 0, 1);
+    var glow = t < 0.152 ? 0.55 + 0.2 * Math.abs(Math.sin(Date.now() / 400)) * (S.playing ? 1 : 0.5) : 0.5;
+    var corridorF = clamp((t - 0.152) / 0.38, 0, 1);
+    var destF = clamp((t - 0.532) / 0.228, 0, 1);
     ORDER.forEach(function (id) {
       var rec = S.byTribe[id];
       if (!rec) return;
       var vis = visible(id);
       rec.home.forEach(function (e) { e.show = vis; if (e._bmtFill) e._bmtFill.v = vis ? glow : 0; });
       rec.corridor.forEach(function (e) {
-        var f = e._bmtBranch ? clamp((t - 0.62) / 0.18, 0, 1) : corridorF;
+        var f = e._bmtBranch ? clamp((t - 0.4712) / 0.1368, 0, 1) : corridorF;
         var on = vis && f > 0.005;
         e.show = on;
         e._bmtCorr.f = f;
@@ -556,7 +613,8 @@
         }
       }
     });
-    S.danEnts.forEach(function (e) { e.show = visible("dan") && t >= 0.36; });
+    S.danEnts.forEach(function (e) { e.show = visible("dan") && t >= 0.2736; });
+    S.onwardEnts.forEach(function (e) { e.show = onwardVisible(e._bmOnward) && t >= e._bmOnwardT - 0.0001; });
     S.battleEnts.forEach(function (e) {
       var b = e._bmtBattle;
       e.show = S.battles && battleApplies(b) && t >= b.p - 0.0001;
@@ -583,7 +641,7 @@
   function frameForTime(dur) {
     if (!S.follow || S.userMoved) return;
     var t = S.t;
-    if (t < 0.2) { frameIsrael(); return; }
+    if (t < 0.152) { frameIsrael(); return; }
     var pts = [];
     ORDER.forEach(function (id) {
       if (!visible(id)) return;
@@ -593,9 +651,13 @@
       tr.path.forEach(function (p) { pts.push(p); });
       if (id === "dan") DAN_SEA_BRANCH.forEach(function (p) { pts.push(p); });
       var rec = S.byTribe[id];
-      if (rec && t >= 0.7) rec.dest.forEach(function (e) {});
+      if (rec && t >= 0.532) rec.dest.forEach(function (e) {});
     });
     if (S.tribe === "manasseh") pts.push([40, -100]);
+    onwardData().forEach(function (gp) {
+      if (!onwardVisible(gp) || t < tForYear(gp.appearYear)) return;
+      gp.routes.forEach(function (rt) { rt.path.forEach(function (p) { pts.push(p); }); });
+    });
     var b = boundsOf(pts);
     var padX = Math.max(2, (b.e - b.w) * 0.08), padY = Math.max(2, (b.n - b.s) * 0.12);
     flyRect(b.w - padX, b.s - padY, b.e + padX, b.n + padY, dur == null ? 1.8 : dur);
@@ -617,7 +679,7 @@
   }
   var lastFollowStage = -1;
   function followStep() {
-    var stage = S.t < 0.2 ? 0 : S.t < 0.7 ? 1 : 2;
+    var stage = S.t < 0.152 ? 0 : S.t < 0.532 ? 1 : S.t < 0.76 ? 2 : 3;
     if (stage !== lastFollowStage) { lastFollowStage = stage; frameForTime(2.2); }
   }
   function play() {
@@ -644,7 +706,7 @@
     S.tribe = id || "all";
     S.userMoved = false;
     build(); // rebuild ribbons with single/all widths
-    if (S.t < 0.2) frameIsrael(); else frameForTime();
+    if (S.t < 0.152) frameIsrael(); else frameForTime();
     renderPanel(true);
   }
 
@@ -728,7 +790,7 @@
       '</div>' +
       '<div class="bmt-scrub-wrap">' +
         '<input type="range" id="bmt-scrub" class="bmt-scrub" min="0" max="1000" value="0" aria-label="Timeline position" />' +
-        '<div class="bmt-marks"><span style="left:0%">1400 BC</span><span style="left:27%">722 BC</span><span style="left:50%">400 BC</span><span style="left:72%">AD 500+</span><span style="left:100%">AD 1320</span></div>' +
+        '<div class="bmt-marks"><span style="left:0%">1400 BC</span><span style="left:20.5%">722 BC</span><span style="left:38%">400 BC</span><span style="left:54.7%">AD 500+</span><span style="left:76%">AD 1320</span><span style="left:100%">AD 1910</span></div>' +
       '</div>' +
       '<div class="bmt-era" id="bmt-era"></div>' +
       '<div class="bmt-row bmt-toggles">' +
@@ -736,6 +798,7 @@
         '<label><input type="checkbox" id="bmt-battles" checked /> Battles</label>' +
       '</div>' +
       '<div class="bmt-battles" id="bmt-battle-list"></div>' +
+      '<div class="bmt-battles" id="bmt-onward"></div>' +
       '<div class="bmt-legend" id="bmt-legend"></div>';
     S.panel = el;
     el.querySelector("#bmt-tribe").addEventListener("change", function (ev) { setTribe(ev.target.value); });
@@ -822,6 +885,15 @@
           return '<li class="' + cls + '" data-bmt-battle="' + b.id + '"><span class="bmt-bdate">' + esc(b.date) + '</span> ' + esc(b.name) + '<br/><span class="bmt-bopp">vs. ' + esc(b.opponent) + '</span></li>';
         }).join("") + '</ul>';
     }
+    var ob = el.querySelector("#bmt-onward");
+    if (ob) {
+      var ol = onwardData().filter(onwardVisible).slice().sort(function (a, b) { return a.appearYear - b.appearYear; });
+      ob.innerHTML = '<div class="bmt-sec-title">Onward Global Destinations from Europe (' + ol.length + ')</div>' +
+        (ol.length ? '<ul class="bmt-blist">' + ol.map(function (gp) {
+          var reached = S.t >= tForYear(gp.appearYear);
+          return '<li class="bmt-bitem' + (reached ? " is-reached" : "") + '" data-bm-jump="' + esc(gp.id) + '" data-bm-layer="bm-tribes-heraldry"><span class="bmt-bdate">' + esc(gp.dateLabel) + '</span> ' + esc(gp.shortName) + '</li>';
+        }).join("") + '</ul>' : '<div class="bmt-muted">No onward global routes for this tribe.</div>');
+    }
     var lg = el.querySelector("#bmt-legend");
     if (lg) {
       if (S.tribe === "all") {
@@ -866,6 +938,9 @@
       var picked = S.viewer.scene.pick(mv.position);
       var ent = picked && picked.id;
       if (ent && ent._bmtBattle && ent.show) openBattleCard(ent._bmtBattle);
+      else if (ent && ent._bmOnward && ent.show && root.GsaBibleMigrations && root.GsaBibleMigrations.openTribe) {
+        root.GsaBibleMigrations.openTribe(ent._bmOnward.id);
+      }
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
     var canvas = S.viewer.scene.canvas;
     S._userMove = function () { if (S.playing || S.t > 0) S.userMoved = true; };
@@ -903,7 +978,7 @@
         frameIsrael();
       }
       renderPanel(true);
-      return { bmt: true, count: ORDER.length + BATTLES.length };
+      return { bmt: true, count: ORDER.length + BATTLES.length + onwardData().length };
     },
     remove: function (Lr) {
       S.on[Lr.key] = false;
