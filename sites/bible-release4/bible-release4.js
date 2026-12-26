@@ -745,7 +745,8 @@
             '<div style="font-size:12.5px;color:#f1f5f9;margin:3px 0;">&ldquo;' + esc(pr.ntText) + '&rdquo;</div>' +
             '<button type="button" class="br4-ref-btn br4-pf-nt">Read ' + esc(pr.ntRef) + ' (KJV)</button>' +
           '</div>' +
-          '<div class="br4-note" style="margin-top:6px;">' + esc(pr.note) + '</div>';
+          '<div class="br4-note" style="margin-top:6px;">' + esc(pr.note) + '</div>' +
+          (pr.id === "p01" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
 
         card.querySelector(".br4-pf-ot").addEventListener("click", function () { openVerse(pr.otRef); });
         card.querySelector(".br4-pf-nt").addEventListener("click", function () { openVerse(pr.ntRef); });

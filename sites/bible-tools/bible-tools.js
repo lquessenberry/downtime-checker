@@ -492,7 +492,8 @@
           '</div>' +
           '<div class="btl-meta">' + esc(it.dl) + ' · ' + esc(it.region) + '</div>' +
           '<div class="btl-note">' + esc(it.summary) + '</div>' +
-          (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '');
+          (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '') +
+          (it.name === "Birth of Jesus in Bethlehem" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
 
         clearToolEntities(key);
         if (viewerRef && root.Cesium && typeof it.lat === "number") {
@@ -1547,7 +1548,8 @@
           '<div style="font-size:14px;font-weight:800;color:#f8fafc;margin-top:6px;">' + esc(st.name) + '</div>' +
           '<div class="btl-meta">' + esc(st.place) + '</div>' +
           '<div class="btl-note" style="font-size:12.5px;color:#e2e8f0;margin-top:6px;">' + esc(st.story) + '</div>' +
-          '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>';
+          '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>' +
+          (/Birth in Bethlehem|Born in Bethlehem/.test(st.name || "") && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
 
         clearToolEntities(key);
         if (viewerRef && root.Cesium) {

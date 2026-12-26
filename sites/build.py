@@ -318,6 +318,7 @@ def build_layers(site, layers):
         add_bible_revelation_context(site, dest)
         add_bible_american_missions(site, dest)
         add_bible_women_of_god(site, dest)
+        add_bible_rev12_sky(site, dest)
         add_bible_creation_flood(site, dest)
         add_bible_gospels(site, dest)
         add_bible_life_of_david(site, dest)
@@ -1030,6 +1031,24 @@ def add_bible_women_of_god(site, dest):
          "bible women of god script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-women-of-god.css?v=%s" />\n</head>' % v, "bible women of god css"),
     ])
+
+BIBLE_REV12_SKY_DIR = os.path.join(OUT, "bible-rev12-sky")
+
+
+def add_bible_rev12_sky(site, dest):
+    """Revelation 12:1-5 celestial star chart for Birth of Jesus popups (GS-298), globalbiblehistory only.
+    Shared helper window.GsaRev12BirthSkyHtml(). Popup only: nothing is added to the 3D globe.
+    Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("rev12-birth-sky.js", "rev12-birth-sky.css", "rev12-birth-of-the-king-3bc.jpg"):
+        shutil.copyfile(os.path.join(BIBLE_REV12_SKY_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/rev12-birth-sky.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "rev12 birth sky script"),
+        ("</head>", '  <link rel="stylesheet" href="/rev12-birth-sky.css?v=%s" />\n</head>' % v, "rev12 birth sky css"),
+    ])
+
 
 BIBLE_CREATION_FLOOD_DIR = os.path.join(OUT, "bible-creation-flood")
 
