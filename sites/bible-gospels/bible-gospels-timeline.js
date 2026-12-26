@@ -470,7 +470,7 @@
         (p.place ? '<div class="bgt-place">' + esc(p.place) + '</div>' : "");
     }
     var ro = el.querySelector("#bgt-readout");
-    if (ro) ro.innerHTML = readoutHtml(p) + (p.id === "tl-bethlehem-birth" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
+    if (ro) ro.innerHTML = readoutHtml(p) + (D() && D().scenePicHtml ? D().scenePicHtml(p) : "") + (p.id === "tl-bethlehem-birth" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
     var listEl = el.querySelector("#bgt-list");
     if (listEl) {
       var html = "";

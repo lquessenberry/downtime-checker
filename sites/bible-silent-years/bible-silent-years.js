@@ -252,6 +252,12 @@
     out.push('<div class="bsy-top"><span class="bsy-step">Pin ' + p.n + ' of ' + list.length + ' · 400 Silent Years</span><span class="bsy-date">' + esc(p.date) + '</span></div>');
     if (p.place) out.push('<div class="bsy-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    if (p.id === "hanukkah" && root.GsaBibleScenePicHtml) {
+      // GS-302: Will's original illustration (copyright-free).
+      out.push(root.GsaBibleScenePicHtml({ src: "maccabees-temple-hanukkah.jpg", title: "Rededication of the Temple \u00b7 The First Hanukkah, December 164 BC",
+        ref: "1 Maccabees 4:52\u201359; John 10:22",
+        caption: "Judas Maccabeus and the priests cleansed the sanctuary and lit the golden menorah again. The Feast of Dedication (Hanukkah) that Jesus attended in John 10:22 commemorates this rededication." }));
+    }
     out.push('<div class="bsy-nav">' + list.map(function (q) {
       return '<button type="button" class="bsy-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bsy-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
     }).join("") + '</div>');

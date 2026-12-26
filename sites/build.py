@@ -309,6 +309,7 @@ def build_layers(site, layers):
     if folder in BIBLE_MIGRATIONS_SITES:
         add_bible_migrations(site, dest)
     if folder == "globalbiblehistory":
+        add_bible_pictures(site, dest)
         add_bible_fall_jerusalem(site, dest)
         add_bible_egypt_judges(site, dest)
         add_bible_genesis_context(site, dest)
@@ -1068,6 +1069,29 @@ def add_bible_rev12_sky(site, dest):
          '  <script src="/rev12-birth-sky.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "rev12 birth sky script"),
         ("</head>", '  <link rel="stylesheet" href="/rev12-birth-sky.css?v=%s" />\n</head>' % v, "rev12 birth sky css"),
+    ])
+
+
+BIBLE_PICTURES_DIR = os.path.join(OUT, "bible-pictures")
+
+
+def add_bible_pictures(site, dest):
+    """Bible Scene Pictures helper (GS-302), globalbiblehistory only: reusable framed 16:9
+    illustration cards (window.GsaBibleScenePicHtml / GsaBibleSceneGalleryHtml) with title, Scripture /
+    historical reference, caption and an Enlarge lightbox. Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-pictures.js", "bible-pictures.css"):
+        shutil.copyfile(os.path.join(BIBLE_PICTURES_DIR, name), os.path.join(dest, name))
+    img_dest = os.path.join(dest, "bible-pictures", "img")
+    os.makedirs(img_dest, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(BIBLE_PICTURES_DIR, "img"))):
+        if name.endswith(".jpg"):
+            shutil.copyfile(os.path.join(BIBLE_PICTURES_DIR, "img", name), os.path.join(img_dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-pictures.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible pictures script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-pictures.css?v=%s" />\n</head>' % v, "bible pictures css"),
     ])
 
 

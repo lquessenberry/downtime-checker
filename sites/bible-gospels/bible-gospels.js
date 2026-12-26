@@ -461,6 +461,23 @@
       '</div>';
   }
 
+  // GS-302: Will's original Batch 1 illustrations (copyright-free), via the shared Bible Scene Pictures helper.
+  function scenePicHtml(p) {
+    var one = root.GsaBibleScenePicHtml;
+    if (!one || !p) return "";
+    if (p.id === "pw-golgotha") {
+      return one({ src: "temple-veil-torn.jpg", title: "The Temple Veil Torn at the Crucifixion",
+        ref: "Matthew 27:50\u201351; Hebrews 10:19\u201320",
+        caption: "When Jesus gave up His spirit, the veil of the Temple was torn in two from the top to the bottom, opening the way into God's presence through His sacrifice." });
+    }
+    if (p.id === "pw-resurrection") {
+      return one({ src: "empty-tomb-resurrection.jpg", title: "Resurrection Morning \u00b7 The Empty Tomb",
+        ref: "Matthew 28:1\u20136; Luke 24:1\u20136",
+        caption: "At dawn on the first day of the week the stone was rolled away, and the angel said, \"He is not here: for he is risen, as he said.\"" });
+    }
+    return "";
+  }
+
   function cardHtml(p) {
     var k = p.layerKey;
     var list = PINS[k] || [];
@@ -468,6 +485,7 @@
     out.push('<div class="bg-top"><span class="bg-step">Pin ' + p.n + ' of ' + list.length + '</span><span class="bg-date">' + esc(p.date) + '</span></div>');
     if (p.place) out.push('<div class="bg-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    out.push(scenePicHtml(p));
     out.push('<div class="bg-nav">' + list.map(function (q) {
       return '<button type="button" class="bg-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bg-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
     }).join("") + '</div>');
@@ -740,6 +758,7 @@
     pins: PINS,
     routes: ROUTES,
     cardHtml: cardHtml,
+    scenePicHtml: scenePicHtml,
     compareHtml: compareHtml,
     openPin: openPin,
     entities: function (k) { return (entsByKey[k] || []).length; },
