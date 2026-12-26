@@ -485,17 +485,13 @@
         duration: 0.9
       });
     }
-    // Use GsaExtraLayers / cesium card if available
-    if (root.GsaExtraLayers && typeof root.GsaExtraLayers.popupHtml === "function") {
-      var card = document.getElementById("selected-card");
-      var body = document.getElementById("selected-body") || (card && card.querySelector(".pin-card-body, .card-body"));
-      var titleEl = document.getElementById("selected-title") || (card && card.querySelector("h2, h3, strong"));
-      if (card && body) {
-        if (titleEl) titleEl.textContent = match.name;
-        body.innerHTML = loader.popupHtml(match);
-        card.hidden = false;
-        card.classList.add("is-open");
-      }
+    // Open the standard #selected pin popup (which has Minimize, Full Screen & Close controls)
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (card && body) {
+      body.innerHTML = "<strong>" + esc(match.name) + "</strong>" + loader.popupHtml(match);
+      card.hidden = false;
+      card.classList.add("is-open");
     }
   }
 
