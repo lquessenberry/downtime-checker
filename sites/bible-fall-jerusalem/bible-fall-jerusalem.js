@@ -67,8 +67,8 @@
       hText: "Patmos was a Roman prison island, “something like Alcatraz.” John was exiled there around the same time Peter and Paul were executed (AD 66–67), under the persecution Nero launched. Gore dates Revelation to about AD 65, written under Nero's persecution and describing the convulsion of both Jerusalem and Rome.",
       witnesses: "Bruce Gore, “Historical Setting of the Book of Revelation”",
       dating: [
-        ["Early date · c. AD 65 (Nero)", "Gore's working view, held by a robust body of scholars on internal and external evidence: Revelation was written under Nero's persecution, just before the Jewish War of AD 66–70."],
-        ["Late date · c. AD 95 (Domitian)", "Based largely on a somewhat ambiguous statement by Irenaeus (2nd century, Against Heresies), placing Revelation under a brief, severe persecution by Domitian."]
+        ["Early date · c. AD 65–66 (Reign of Nero)", "Gore's working view, held by a robust body of scholars on internal and external evidence: Revelation was written under Nero's persecution, just before the Jewish War of AD 66–70. Bruce Gore (Apocalypse in Space and Time), Kenneth Gentry, R. C. Sproul and Milton Terry hold this early date. It points to the Jerusalem Temple still standing (Rev 11:1–2); Nero as the sixth king of Rome, “five are fallen, and one is” — Julius Caesar, Augustus, Tiberius, Caligula, Claudius, then Nero (Rev 17:10); the Greek/Hebrew gematria of “Nero Caesar” (NRON QSR = 666; Latin NRO QSR = 616, matching the ancient Papyrus 115 variant); “things which must shortly take place” (Rev 1:1; 22:6); and the Syriac Peshitta superscription naming Nero."],
+        ["Late date · c. AD 95–96 (Reign of Domitian)", "Based largely on a somewhat ambiguous statement by Irenaeus (2nd century, Against Heresies), placing Revelation under a brief, severe persecution by Domitian. This is the traditional view of the early church writers Irenaeus (Against Heresies 5.30.3), Eusebius and Victorinus. It points to Irenaeus's statement that the vision was seen “almost in our day, towards the end of Domitian's reign”; widespread imperial-cult pressure in Asia Minor under Domitian, who was addressed as “Dominus et Deus” (Lord and God); the spiritual maturity and decline of the Seven Churches (Laodicea rebuilt and wealthy after the AD 60 earthquake; Ephesus losing its first love); and the Nero Redivivus traditions."]
       ]
     },
     {
@@ -248,14 +248,14 @@
     out.push('<div class="fj-top"><span class="fj-step">Stage ' + p.n + ' of ' + PINS.length + '</span><span class="fj-date">' + esc(p.date) + '</span></div>');
     if (p.highlight && opts.badge !== false) out.push('<div class="fj-highlight-badge">&#9733; Highlight: ' + esc(p.highlight) + '</div>');
     out.push('<div class="fj-place">' + esc(p.place) + '</div>');
+    if (p.dating) {
+      out.push('<div class="fj-dating"><div class="fj-dating-title">Dating of Revelation — two views: Nero (c. AD 65–66) vs. Domitian (c. AD 95–96)</div><div class="fj-dating-grid">' +
+        p.dating.map(function (d) { return '<div class="fj-dating-box"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join("") + '</div></div>');
+    }
     out.push('<div class="fj-compare">');
     out.push('<div class="fj-box fj-scripture"><div class="fj-box-title">&#128220; What Scripture Said</div><div class="fj-ref">' + esc(p.sRef) + '</div><div class="fj-quote">' + esc(p.sQuote) + '</div>' + (p.sNote ? '<div class="fj-note">' + esc(p.sNote) + '</div>' : "") + '</div>');
     out.push('<div class="fj-box fj-history"><div class="fj-box-title">&#127963; What Happened (Historical Fulfillment)</div><div class="fj-hdate">' + esc(p.date) + '</div><div class="fj-htext">' + esc(p.hText) + '</div><div class="fj-wit"><b>Witnesses:</b> ' + esc(p.witnesses) + '</div></div>');
     out.push('</div>');
-    if (p.dating) {
-      out.push('<div class="fj-dating"><div class="fj-dating-title">Dating of Revelation — two views</div><div class="fj-dating-grid">' +
-        p.dating.map(function (d) { return '<div class="fj-dating-box"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join("") + '</div></div>');
-    }
     if (opts.nav !== false) {
       out.push('<div class="fj-nav">' + PINS.map(function (q) {
         return '<button type="button" class="fj-nav-btn' + (q.id === p.id ? " is-current" : "") + (q.highlight ? " is-hl" : "") + '" data-fj-jump="' + q.id + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';

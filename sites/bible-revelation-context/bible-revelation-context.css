@@ -1,0 +1,84 @@
+/* globalbiblehistory.app only — Bruce Gore Revelation additions (GS-284): Revelation & First-Century Context (AD 65–96) cards, with the Nero vs. Domitian date comparison. Zero outbound links. */
+.brc-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; container-type: inline-size; }
+.brc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.brc-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.brc-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.14); border: 1px solid rgba(243, 201, 105, 0.45); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.brc-place { color: #cbd5e1; font-style: italic; }
+/* Normal-width pin popups read as one clean column; side-by-side only when the card is wide (full screen / wide panels). */
+.brc-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.brc-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; }
+.brc-box-title { font-weight: 800; font-size: 12.5px; }
+.brc-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.brc-scripture .brc-box-title { color: #fde68a; }
+.brc-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.brc-history .brc-box-title { color: #6ee7b7; }
+.brc-ref, .brc-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.brc-quote { color: #fef3c7; }
+.brc-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.9; }
+.brc-htext { color: #ecfdf5; }
+.brc-wit { color: #cbd5e1; font-size: 11px; }
+.brc-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.brc-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.brc-nav-btn.is-current { background: #f3c969; color: #111827; }
+.brc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #cbd5e1; }
+.brc-legend i { display: inline-block; margin-right: 4px; vertical-align: middle; }
+.brc-legend .brc-swatch { width: 12px; height: 12px; border-radius: 3px; opacity: 0.85; }
+.brc-legend .brc-line { width: 18px; height: 4px; border-radius: 2px; }
+.brc-credit { color: #94a3b8; font-size: 10.5px; }
+@container (min-width: 680px) {
+  .brc-compare { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .brc-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .brc-compare { grid-template-columns: 1fr; }
+}
+#selected.brc-pin-open { position: absolute; }
+#selected .brc-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.brc-pin-minimized .selected-body { display: none !important; }
+#selected.brc-pin-minimized { max-height: 48px !important; min-height: 48px; }
+/* GS-284: the minimized bar keeps a usable width so its restore, full-screen and close buttons stay reachable. */
+#selected.brc-pin-minimized { width: min(360px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); }
+
+.brc-dating { border: 1px dashed rgba(249, 115, 22, 0.65); border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; background: rgba(30, 27, 46, 0.45); }
+.brc-dating-title { font-weight: 800; color: #fdba74; font-size: 12.5px; }
+.brc-dating-intro { color: #e2e8f0; font-size: 11.5px; }
+.brc-dating-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.brc-dating-box { border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 3px; }
+.brc-dating-early { background: rgba(120, 53, 15, 0.30); border: 1px solid rgba(251, 146, 60, 0.55); border-left: 4px solid #fb923c; }
+.brc-dating-late { background: rgba(49, 46, 129, 0.32); border: 1px solid rgba(129, 140, 248, 0.55); border-left: 4px solid #818cf8; }
+.brc-dating-head { font-weight: 800; font-size: 12px; color: #f8fafc; }
+.brc-dating-early .brc-dating-head { color: #fed7aa; }
+.brc-dating-late .brc-dating-head { color: #c7d2fe; }
+.brc-dating-who { font-style: italic; color: #cbd5e1; font-size: 11px; }
+.brc-dating-list { margin: 2px 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 3px; color: #e2e8f0; font-size: 11.5px; }
+.brc-dating-list b { color: #f8fafc; }
+@container (min-width: 680px) {
+  .brc-dating-grid { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .brc-dating-grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .brc-dating-grid { grid-template-columns: 1fr; }
+}
+
+/* GS-284: fill the pin card width beside the docked Layers panel. */
+.brc-card { width: 100%; box-sizing: border-box; }
+
+/* GS-284: keep the card text clear of the corner buttons only in the title strip; let the body use the full card width. */
+#selected.brc-pin-open #selected-body { padding-right: 12px; }
+#selected.brc-pin-open #selected-body > strong { display: block; }
+
+/* GS-284: while a Patmos date-comparison card is open on desktop beside the docked Layers panel, widen the
+ * pin card so the Nero vs. Domitian comparison reads in two columns. Dragged and full-screen cards keep their own size. */
+@media (min-width: 1100px) {
+  body:has(#welcome.is-docked:not([hidden])) #selected.brc-pin-open:not(.gsa-popup-fs):not(.gsa-dragged):not(.brc-pin-minimized):has(.fj-dating, .brc-dating) {
+    width: min(760px, calc(100vw - min(420px, 42vw) - 36px));
+    max-width: min(760px, calc(100vw - min(420px, 42vw) - 36px));
+  }
+}
+@media (min-width: 1100px) {
+  #selected.brc-pin-open:has(.brc-dating) .brc-dating-grid { grid-template-columns: 1fr 1fr; }
+}
