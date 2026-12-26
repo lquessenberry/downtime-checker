@@ -86,13 +86,13 @@
 }
 .fj-olivet-btn:hover { filter: brightness(1.15); }
 .fj-olivet-launch {
-  position: fixed; right: 14px; bottom: 70px; z-index: 2300;
+  position: fixed; right: 14px; bottom: 96px; z-index: 2300;
   width: auto; max-width: min(420px, calc(100vw - 28px));
   padding: 10px 14px; font-size: 13px; border-radius: 999px;
 }
 .fj-olivet-launch[hidden] { display: none !important; }
 @media (max-width: 800px) {
-  .fj-olivet-launch { right: 8px; bottom: 64px; font-size: 12px; padding: 8px 11px; }
+  .fj-olivet-launch { right: 8px; bottom: 76px; font-size: 12px; padding: 8px 11px; }
 }
 
 .fjo-panel {
@@ -163,3 +163,49 @@
 }
 .fjo-panel .gsa-fs-btn { display: none !important; }
 .fj-olivet-launch { white-space: nowrap; max-width: calc(100vw - 28px); }
+
+/* GS-292 (globalbiblehistory.app only): every #selected pin card gets a clean top control row.
+ * The three window buttons sit side by side at the top-right: [full screen] [minimize] [close].
+ * The minimize buttons used right: 84px, which left a wide gap before the close button, and the
+ * full-screen button copied that wide gap, so the buttons spread across the title and covered it.
+ * The body starts below the button row, so the title never runs under the buttons. */
+#selected .fj-pin-min, #selected .bm-pin-min, #selected .bch-pin-min, #selected .bgc-pin-min,
+#selected .bej-pin-min, #selected .bec-pin-min, #selected .bgr-pin-min, #selected .brc-pin-min,
+#selected .bam-pin-min, #selected .bwg-pin-min {
+  right: 46px !important;
+  top: 6px !important;
+}
+#selected > #selected-body {
+  padding-top: 50px !important;
+  padding-right: 12px !important;
+}
+@media (max-width: 800px) {
+  #selected .fj-pin-min, #selected .bm-pin-min, #selected .bch-pin-min, #selected .bgc-pin-min,
+  #selected .bej-pin-min, #selected .bec-pin-min, #selected .bgr-pin-min, #selected .brc-pin-min,
+  #selected .bam-pin-min, #selected .bwg-pin-min {
+    right: 54px !important;
+    top: calc(7px + env(safe-area-inset-top, 0px)) !important;
+  }
+  #selected > #selected-body {
+    padding-top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* GS-292: opaque top strip behind the three window buttons, so text scrolling up passes underneath
+ * the strip instead of running through the buttons. */
+#selected:not([hidden])::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 46px;
+  background: #0b1218;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 2px 2px 0 0;
+  z-index: 2;
+  pointer-events: none;
+}
+#selected > #selected-close, #selected > [class$="-pin-min"], #selected > .gsa-fs-btn { z-index: 4; }
+@media (max-width: 800px) {
+  #selected:not([hidden])::before { height: calc(54px + env(safe-area-inset-top, 0px)); border-radius: 0; }
+}
