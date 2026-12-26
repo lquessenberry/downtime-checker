@@ -1,0 +1,6 @@
+administer gs digests:
+  title: 'Administer domain news digests and wiki entries'
+  description: 'View the digest overview, toggle editorial locks, and manage auto-generated digests.'
+ingest gs digests:
+  title: 'Ingest domain news digests via API'
+  description: 'Internal HMAC-authenticated ingest permission.'

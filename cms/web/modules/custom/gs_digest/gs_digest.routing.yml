@@ -1,0 +1,91 @@
+gs_digest.news:
+  path: '/news'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::newsIndex'
+    _title: 'News'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: FALSE
+gs_digest.news_domain:
+  path: '/news/{domain}'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::newsDomain'
+    _title_callback: '\Drupal\gs_digest\Controller\DigestController::newsDomainTitle'
+  requirements:
+    _access: 'TRUE'
+    domain: '[a-z0-9\-]+\.app'
+gs_digest.news_digest:
+  path: '/news/{domain}/{date}'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::newsDigest'
+    _title_callback: '\Drupal\gs_digest\Controller\DigestController::newsDigestTitle'
+  requirements:
+    _access: 'TRUE'
+    domain: '[a-z0-9\-]+\.app'
+    date: '\d{4}-\d{2}-\d{2}'
+gs_digest.news_slug:
+  path: '/news/digest/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::newsDigestBySlug'
+    _title_callback: '\Drupal\gs_digest\Controller\DigestController::newsDigestSlugTitle'
+  requirements:
+    _access: 'TRUE'
+    slug: '[a-z0-9][a-z0-9\-]{0,160}'
+gs_digest.wiki:
+  path: '/wiki'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::wikiIndex'
+    _title: 'Wiki'
+  requirements:
+    _access: 'TRUE'
+gs_digest.wiki_domain:
+  path: '/wiki/domain/{domain}'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::wikiDomain'
+    _title_callback: '\Drupal\gs_digest\Controller\DigestController::wikiDomainTitle'
+  requirements:
+    _access: 'TRUE'
+    domain: '[a-z0-9\-]+\.app'
+gs_digest.wiki_page:
+  path: '/wiki/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestController::wikiPage'
+    _title_callback: '\Drupal\gs_digest\Controller\DigestController::wikiPageTitle'
+  requirements:
+    _access: 'TRUE'
+    slug: '[a-z0-9][a-z0-9\-]{0,160}'
+gs_digest.api_ingest:
+  path: '/api/digest/ingest'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::ingest'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_digest.api_news:
+  path: '/api/digest/news'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::newsFeed'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_digest.api_wiki:
+  path: '/api/digest/wiki'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::wikiFeed'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_digest.admin:
+  path: '/admin/marketing/digests'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestAdminController::overview'
+    _title: 'News digests & wiki'
+  requirements:
+    _permission: 'administer gs digests+view gs feature drops+administer site configuration'

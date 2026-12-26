@@ -1,0 +1,263 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_digest;
+
+use Drupal\Core\Site\Settings;
+
+/**
+ * Canonical 9-domain registry, host resolution, and verified map-link.js URL builder.
+ *
+ * Verified deep-link parameters (identical in globalstatus/map-link.js and noglobe/map-link.js):
+ *   lat, lon  camera position in degrees
+ *   z         camera height in meters
+ *   hd, pt    heading / pitch in degrees (optional)
+ *   on        comma-separated layer keys (bare = builtin, x: = extra, c: = cams, f: = feed)
+ * Additional noglobe.app parameter (flat-earth-boot.js):
+ *   flat=1|0  show or hide flat-earth projection button
+ * Note: map-link.js does NOT support a pin=<id> auto-open query parameter.
+ */
+final class DomainRegistry {
+
+  public const DOMAINS = [
+    'globalstatus.app' => [
+      'slug' => 'globalstatus',
+      'label' => 'Global Status',
+      'short' => 'Global Status',
+      'brand' => 'globalstatus',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-globalstatus.fly.dev',
+      'staging_globe' => '/globe',
+      'tagline' => 'Live global situational globe, weather, aviation, outages, and infrastructure layers.',
+    ],
+    'noglobe.app' => [
+      'slug' => 'noglobe',
+      'label' => 'No Globe',
+      'short' => 'No Globe',
+      'brand' => 'globalstatus',
+      'map_mode' => 'flat_map',
+      'fly_host' => 'gsapp-noglobe.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Flat-earth azimuthal map view, sky dome, flight paths, and observation board.',
+    ],
+    'quietearth.app' => [
+      'slug' => 'quietearth',
+      'label' => 'Quiet Earth',
+      'short' => 'Quiet Earth',
+      'brand' => 'quietearth',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-quietearth.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Hard-edged monitoring, threat layers, resilient radio notes, and simulation tools.',
+    ],
+    'sdr-mesh.app' => [
+      'slug' => 'sdr-mesh',
+      'label' => 'SDR Mesh',
+      'short' => 'SDR Mesh',
+      'brand' => 'globalstatus',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-sdrmesh.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Software-defined radio receivers, spectrum monitoring, and internet-relayed mesh maps.',
+    ],
+    'globalsims.app' => [
+      'slug' => 'globalsims',
+      'label' => 'Global Sims',
+      'short' => 'Global Sims',
+      'brand' => 'quietearth',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-sims.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Interactive schematic hazard, weather, seismic, and scenario simulations.',
+    ],
+    'globalhistory.app' => [
+      'slug' => 'globalhistory',
+      'label' => 'Global History',
+      'short' => 'Global History',
+      'brand' => 'globalstatus',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-history.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Historical empires, trade routes, archaeological sites, and timeline layers.',
+    ],
+    'globalbiblehistory.app' => [
+      'slug' => 'globalbiblehistory',
+      'label' => 'Global Bible History',
+      'short' => 'Bible History',
+      'brand' => 'globalstatus',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-bible.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Biblical geography, ancient kingdoms, tribe migrations, church history, and timeline layers.',
+    ],
+    'globalwarhistory.app' => [
+      'slug' => 'globalwarhistory',
+      'label' => 'Global War History',
+      'short' => 'War History',
+      'brand' => 'globalstatus',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-war.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Military campaigns, historic battlefields, naval engagements, and treaty boundaries.',
+    ],
+    'globalbigfootsightings.app' => [
+      'slug' => 'globalbigfootsightings',
+      'label' => 'Global Bigfoot Sightings',
+      'short' => 'Bigfoot Sightings',
+      'brand' => 'globalstatus',
+      'map_mode' => 'globe',
+      'fly_host' => 'gsapp-bigfoot.fly.dev',
+      'staging_globe' => NULL,
+      'tagline' => 'Field reports, habitat regions, sightings map, and community observation board.',
+    ],
+  ];
+
+  public const ENTRY_TYPES = [
+    'person' => 'Person',
+    'organization' => 'Organization',
+    'object' => 'Object / Artifact',
+    'concept' => 'Concept',
+    'action' => 'Action',
+    'event' => 'Event',
+    'place' => 'Place',
+    'layer' => 'Layer',
+    'feature' => 'Feature',
+    'reference' => 'Reference',
+  ];
+
+  public static function isValidDomain(string $domain): bool {
+    return isset(self::DOMAINS[strtolower(trim($domain))]);
+  }
+
+  public static function info(string $domain): ?array {
+    $d = strtolower(trim($domain));
+    return self::DOMAINS[$d] ?? NULL;
+  }
+
+  public static function isControlPlane(): bool {
+    try {
+      $fallback = \Drupal::getContainer()->getParameter('site.path') === 'sites/default';
+    }
+    catch (\Throwable) {
+      $fallback = TRUE;
+    }
+    return (bool) Settings::get('gs_apps_control_plane', $fallback);
+  }
+
+  /**
+   * Resolves a domain from a Host header (supports Fly hostnames & www prefix).
+   * Returns NULL for the staging control-plane host unless a brand is matched.
+   */
+  public static function domainFromHost(string $host): ?string {
+    $h = strtolower(preg_replace('/:\d+$/', '', trim($host)) ?? '');
+    if (str_starts_with($h, 'www.')) {
+      $h = substr($h, 4);
+    }
+    if (isset(self::DOMAINS[$h])) {
+      return $h;
+    }
+    foreach (self::DOMAINS as $domain => $meta) {
+      if (($meta['fly_host'] ?? '') === $h) {
+        return $domain;
+      }
+    }
+    return NULL;
+  }
+
+  public static function isStagingControlHost(string $host): bool {
+    $h = strtolower(preg_replace('/:\d+$/', '', trim($host)) ?? '');
+    return in_array($h, ['globalstatus-cms-stage.fly.dev', 'localhost', '127.0.0.1'], TRUE);
+  }
+
+  /**
+   * Builds a verified map-link.js deep link for any of the 9 domains.
+   *
+   * @return array{url: string, staging_url: ?string, precision: string, label: string}
+   */
+  public static function buildGlobeLink(
+    string $domain,
+    ?float $lat = NULL,
+    ?float $lon = NULL,
+    ?int $z = NULL,
+    array $layersOn = [],
+    ?string $label = NULL,
+  ): array {
+    $meta = self::DOMAINS[$domain] ?? self::DOMAINS['globalstatus.app'];
+    $params = [];
+    $hasCoords = $lat !== NULL && $lon !== NULL && $lat >= -90 && $lat <= 90 && $lon >= -180 && $lon <= 180;
+    $hasLayers = !empty($layersOn);
+    if ($meta['map_mode'] === 'flat_map') {
+      $params['flat'] = '1';
+    }
+    if ($hasCoords) {
+      $params['lat'] = number_format(round($lat, 4), 4, '.', '');
+      $params['lon'] = number_format(round($lon, 4), 4, '.', '');
+      $params['z'] = (string) max(100, min(80000000, $z ?? 1800000));
+    }
+    if ($hasLayers) {
+      $clean = [];
+      foreach ($layersOn as $tok) {
+        $tok = trim((string) $tok);
+        if (preg_match('/^(?:[xcf]:)?[a-z0-9][a-z0-9_\-]{0,80}$/i', $tok)) {
+          $clean[] = $tok;
+        }
+      }
+      if ($clean) {
+        sort($clean);
+        $params['on'] = implode(',', array_unique($clean));
+      }
+    }
+    $qs = [];
+    foreach ($params as $k => $v) {
+      $qs[] = $k . '=' . $v;
+    }
+    $query = $qs ? ('?' . implode('&', $qs)) : '';
+    $url = 'https://' . $domain . '/' . $query;
+    $stagingUrl = ($domain === 'globalstatus.app') ? ('/globe' . $query) : NULL;
+    if ($hasCoords && $hasLayers) {
+      $precision = 'camera_and_layer';
+    }
+    elseif ($hasLayers) {
+      $precision = 'layer_only';
+    }
+    elseif ($hasCoords) {
+      $precision = 'camera_only';
+    }
+    else {
+      $precision = 'app_root_fallback';
+    }
+    return [
+      'url' => $url,
+      'staging_url' => $stagingUrl,
+      'precision' => $precision,
+      'label' => $label ?: ('Open on ' . $meta['label'] . ($meta['map_mode'] === 'flat_map' ? ' (flat map)' : ' globe')),
+    ];
+  }
+
+  public static function precisionLabel(string $precision): string {
+    return match ($precision) {
+      'camera_and_layer' => 'Camera + layer link (pin auto-open not supported by map-link.js)',
+      'layer_only' => 'Layer toggle link (opens with layer enabled)',
+      'camera_only' => 'Camera view link (centers on coordinates)',
+      default => 'App link (no exact pin/layer link available)',
+    };
+  }
+
+  public static function domainSlug(string $domain): string {
+    return self::DOMAINS[$domain]['slug'] ?? preg_replace('/[^a-z0-9]+/', '-', strtolower($domain));
+  }
+
+  public static function slugify(string $text): string {
+    $s = strtolower(trim($text));
+    $s = preg_replace('/[^a-z0-9]+/', '-', $s) ?? '';
+    $s = trim($s, '-');
+    return substr($s !== '' ? $s : 'entry', 0, 96);
+  }
+
+  public static function formatDateLabel(string $ymd): string {
+    $dt = \DateTimeImmutable::createFromFormat('Y-m-d', $ymd, new \DateTimeZone('America/Chicago'));
+    return $dt ? $dt->format('M j, Y') : $ymd;
+  }
+
+}

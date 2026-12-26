@@ -37,6 +37,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { classifyCommit } from './lib/classify.mjs';
+import { extractDigestItem } from './lib/digest.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -143,6 +144,23 @@ export function sign(body, secret) {
   return 'sha256=' + crypto.createHmac('sha256', secret).update(body).digest('hex');
 }
 
+async function postDigest(url, secret, repo, sha) {
+  try {
+    const item = extractDigestItem(repo, sha);
+    if (!item) return { status: null, result: 'skipped' };
+    const body = JSON.stringify({ items: [item] });
+    const sig = 'sha256=' + crypto.createHmac('sha256', secret).update(body).digest('hex');
+    const res = await fetch(url.replace(/\/$/, '') + '/api/digest/ingest', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'X-GS-Signature': sig },
+      body,
+    });
+    return { status: res.status, result: res.ok ? 'ok' : 'http_' + res.status };
+  } catch (e) {
+    return { status: 0, result: String(e.message || e) };
+  }
+}
+
 async function postCms(url, secret, payload) {
   const body = JSON.stringify(payload);
   const res = await fetch(url.replace(/\/$/, '') + '/api/feature-drops/ingest', {
@@ -221,7 +239,7 @@ export async function run(argv, env = process.env) {
       sig.detected_at = new Date().toISOString();
       let cmsResult = null;
       if (cmsUrl && secret && !o.dryRun) {
-        try { cmsResult = await postCms(cmsUrl, secret, sig); }
+        try { cmsResult = await postCms(cmsUrl, secret, sig); await postDigest(cmsUrl, secret, repo, sig.sha); }
         catch (e) { cmsResult = { status: 0, text: String(e.message || e) }; }
         summary.cms.push({ sha: sig.short, status: cmsResult.status, result: cmsResult.json?.result || cmsResult.text });
       }
