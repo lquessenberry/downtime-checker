@@ -96,6 +96,11 @@
       "attrs": "data-xl-toggle=bt-wk-era-1 data-xl-sub=Patriarchs & Egypt"
     },
     {
+      "group": "bible-era-1",
+      "name": "Joseph & the Hyksos Pharaohs (c. 1720–1570 BC)",
+      "attrs": "data-xl-toggle=bej-joseph-hyksos data-xl-sub=Patriarchs & Egypt"
+    },
+    {
       "group": "bible-era-2",
       "name": "Exodus Route: Traditional Sites",
       "attrs": "data-xl-toggle=cp-exodus-route-traditional-sites data-xl-sub=Exodus, Conquest & Judges"
@@ -134,6 +139,16 @@
       "group": "bible-era-2",
       "name": "World Kingdoms: 1500–1050 BC",
       "attrs": "data-xl-toggle=bt-wk-era-2 data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Israel's Slavery & the 18th Dynasty Exodus (c. 1570–1446 BC)",
+      "attrs": "data-xl-toggle=bej-slavery-exodus data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
+      "name": "Egypt, Hittites & the Judges World (c. 1400–1200 BC)",
+      "attrs": "data-xl-toggle=bej-judges-world data-xl-sub=Exodus, Conquest & Judges"
     },
     {
       "group": "bible-era-3",
