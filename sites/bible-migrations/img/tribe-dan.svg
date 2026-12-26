@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Tribe of Dan Heraldry — Serpent, Scales & Eagle">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3b6e"/>
+      <stop offset="100%" stop-color="#0d1f3d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Scales of Justice at top -->
+      <g stroke="url(#gold)" stroke-width="3" fill="none">
+        <line x1="120" y1="44" x2="120" y2="112"/>
+        <line x1="68" y1="62" x2="172" y2="62"/>
+        <polygon points="113,44 127,44 120,34" fill="url(#gold)"/>
+        <!-- Left pan -->
+        <line x1="68" y1="62" x2="54" y2="96"/><line x1="68" y1="62" x2="82" y2="96"/>
+        <path d="M50,96 Q68,112 86,96 Z" fill="url(#gold)"/>
+        <!-- Right pan -->
+        <line x1="172" y1="62" x2="158" y2="96"/><line x1="172" y1="62" x2="186" y2="96"/>
+        <path d="M154,96 Q172,112 190,96 Z" fill="url(#gold)"/>
+      </g>
+      <!-- Coiled Serpent / Viper in lower half -->
+      <path d="M62,196 C54,174 86,166 118,176 C150,186 184,176 174,152 C164,130 120,132 94,144 C70,154 68,128 96,120 C118,114 138,118 148,126" fill="none" stroke="#53d17a" stroke-width="11" stroke-linecap="round"/>
+      <path d="M62,196 C54,174 86,166 118,176 C150,186 184,176 174,152 C164,130 120,132 94,144 C70,154 68,128 96,120 C118,114 138,118 148,126" fill="none" stroke="#e9f7c4" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
+      <!-- Serpent head & tongue -->
+      <ellipse cx="152" cy="128" rx="10" ry="7" fill="#53d17a" stroke="#1a4d2c" stroke-width="1.5"/>
+      <circle cx="155" cy="126" r="1.8" fill="#101820"/>
+      <path d="M162,128 L172,124 M162,128 L172,132" stroke="#ff5252" stroke-width="2"/>
+      <!-- Small Golden Eagle Crest at base -->
+      <path d="M120,204 L94,218 L108,220 L120,236 L132,220 L146,218 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="1.5"/>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">DAN</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">SERPENT · SCALES · EAGLE</text>
+</svg>

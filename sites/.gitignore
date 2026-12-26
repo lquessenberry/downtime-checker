@@ -23,3 +23,5 @@
 !bible-release5/**
 !/bible-splash/
 !/bible-splash/**
+!bible-migrations/
+!bible-migrations/**

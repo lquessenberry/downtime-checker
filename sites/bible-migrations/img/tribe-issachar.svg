@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Tribe of Issachar Heraldry — Sun, Moon & Burdened Donkey">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162447"/>
+      <stop offset="100%" stop-color="#0a1124"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e39c"/>
+      <stop offset="50%" stop-color="#d4a438"/>
+      <stop offset="100%" stop-color="#9e731e"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer shadow & shield -->
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+    
+      <!-- Radiant Golden Sun (top left) -->
+      <g transform="translate(82,78)">
+        <circle cx="0" cy="0" r="18" fill="#f7d560" stroke="#9e731e" stroke-width="2"/>
+        <line x1="22" y1="0" x2="30" y2="0" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="15.556349186104047" y1="15.556349186104043" x2="21.213203435596427" y2="21.213203435596423" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="1.3471114790620886e-15" y1="22" x2="1.83697019872103e-15" y2="30" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="-15.556349186104043" y1="15.556349186104047" x2="-21.213203435596423" y2="21.213203435596427" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="-22" y1="2.6942229581241772e-15" x2="-30" y2="3.67394039744206e-15" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="-15.556349186104049" y1="-15.556349186104043" x2="-21.21320343559643" y2="-21.213203435596423" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="-4.0413344371862654e-15" y1="-22" x2="-5.510910596163089e-15" y2="-30" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/><line x1="15.556349186104041" y1="-15.556349186104049" x2="21.21320343559642" y2="-21.21320343559643" stroke="#f7d560" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <!-- Silver Crescent Moon (top right) -->
+      <path d="M168,58 A22,22 0 1,0 168,98 A17,17 0 1,1 168,58 Z" fill="#dce8f8" stroke="#7d96b8" stroke-width="1.5"/>
+      <!-- Stars -->
+      <circle cx="122" cy="64" r="2.2" fill="#f5de9b"/><circle cx="132" cy="86" r="1.8" fill="#f5de9b"/>
+      <!-- Strong Burdened Donkey / Ass -->
+      <g transform="translate(116,170)" fill="#c9b89e" stroke="#473c2e" stroke-width="2" stroke-linejoin="round">
+        <!-- Body -->
+        <rect x="-36" y="-12" width="68" height="32" rx="14"/>
+        <!-- Two Saddlebag Burdens -->
+        <rect x="-24" y="-22" width="20" height="22" rx="4" fill="url(#gold)"/>
+        <rect x="0" y="-22" width="20" height="22" rx="4" fill="url(#gold)"/>
+        <!-- Neck & Head -->
+        <path d="M24,-8 L42,-34 L58,-24 L52,-12 L34,6 Z"/>
+        <!-- Long Donkey Ears -->
+        <path d="M40,-34 L34,-58 L44,-36 Z"/>
+        <path d="M46,-32 L52,-56 L52,-30 Z"/>
+        <!-- Legs -->
+        <rect x="-30" y="18" width="10" height="36" rx="3"/>
+        <rect x="-14" y="18" width="10" height="36" rx="3"/>
+        <rect x="10" y="18" width="10" height="36" rx="3"/>
+        <rect x="22" y="18" width="10" height="36" rx="3"/>
+        <!-- Tail -->
+        <path d="M-36,0 L-50,20" stroke="#473c2e" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    
+    <!-- Subtle inner heraldic sheen -->
+    <path d="M24,20 L120,20 L120,258 C68,240 24,200 24,138 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#e6c36a" stroke-width="3"/>
+  <!-- Top heraldic scroll -->
+  <rect x="40" y="6" width="160" height="24" rx="12" fill="#131926" stroke="url(#gold)" stroke-width="2"/>
+  <text x="120" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" fill="#f5de9b">ISSACHAR</text>
+  <!-- Bottom caption bar -->
+  <rect x="28" y="252" width="184" height="22" rx="6" fill="#101520" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="120" y="267" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="0.6" fill="#e6edf5">SUN & MOON · DONKEY</text>
+</svg>
