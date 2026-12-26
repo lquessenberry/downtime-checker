@@ -25,3 +25,5 @@
 !/bible-splash/**
 !bible-migrations/
 !bible-migrations/**
+!bible-fall-jerusalem/
+!bible-fall-jerusalem/**
