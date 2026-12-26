@@ -410,3 +410,87 @@
   font-size: 11px;
   color: #94a3b8;
 }
+
+/* GS-303: Declaration of Arbroath full text, gold highlights & KJV scripture notes */
+.bm-arb { display: block; margin: 8px 0; }
+.bm-arb-filter {
+  padding: 8px 9px; border-radius: 10px;
+  background: rgba(243, 201, 105, 0.07);
+  border: 1px solid rgba(243, 201, 105, 0.38);
+}
+.bm-arb-help { display: block; font-size: 11.5px; line-height: 1.45; color: #dfe7f2; margin-bottom: 6px; }
+.bm-arb-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.bm-arb-chip {
+  display: inline-flex; align-items: center; gap: 4px; text-align: left;
+  font-size: 11px; font-weight: 600; line-height: 1.3; cursor: pointer;
+  padding: 4px 8px; border-radius: 999px;
+  border: 1px solid rgba(243, 201, 105, 0.55);
+  background: rgba(58, 42, 16, 0.72); color: #fde68a;
+}
+.bm-arb-chip:hover, .bm-arb-chip.is-active { background: rgba(243, 201, 105, 0.32); border-color: #f6d77a; color: #fff7dc; }
+.bm-arb-badge { font-weight: 700; color: #ffd76a; }
+.bm-arb-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.bm-arb-all, .bm-arb-clear {
+  font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px 10px; border-radius: 8px;
+  border: 1px solid rgba(243, 201, 105, 0.6); background: rgba(15, 23, 42, 0.85); color: #fae19e;
+}
+.bm-arb-all[aria-pressed="true"] { background: rgba(83, 209, 122, 0.25); border-color: #53d17a; color: #e8fff0; }
+.bm-arb-clear { border-color: rgba(148, 163, 184, 0.5); color: #cbd5e1; }
+.bm-arb-callout { margin-top: 7px; }
+.bm-arb-callout-empty { display: block; font-size: 11px; font-style: italic; color: #a9b8cf; padding: 4px 2px; }
+.bm-arb-doc {
+  margin: 9px 0; padding: 10px 11px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(243, 201, 105, 0.28);
+}
+.bm-arb-doc-head {
+  text-align: center; font-weight: 700; font-size: 13.5px; color: #fae19e;
+  letter-spacing: 0.02em; margin-bottom: 8px;
+}
+.bm-arb-p { margin: 0 0 8px; font-size: 12px; line-height: 1.6; color: #e3eaf4; }
+.bm-arb-salute { font-style: italic; color: #cfd9e8; }
+.bm-arb-sign { color: #d6c79a; }
+mark.bm-arb-hl {
+  background: rgba(243, 201, 105, 0.30);
+  color: #fff3cf;
+  border-bottom: 2px solid #f3c969;
+  border-radius: 4px;
+  padding: 1px 3px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.bm-arb-hl:hover { background: rgba(243, 201, 105, 0.45); }
+mark.bm-arb-hl.is-spot {
+  background: rgba(255, 205, 84, 0.62);
+  color: #1b1405;
+  outline: 2px solid #ffe08a;
+  box-shadow: 0 0 0 3px rgba(255, 215, 106, 0.25);
+}
+mark.bm-arb-hl.is-spot .bm-arb-badge { color: #5a3d00; }
+.bm-arb-note {
+  display: block; margin: 6px 0 8px; padding: 7px 9px; border-radius: 8px;
+  background: rgba(20, 16, 6, 0.55);
+  border: 1px solid rgba(243, 201, 105, 0.45);
+  border-left: 4px solid #f3c969;
+  font-size: 11.5px; line-height: 1.5; color: #e6edf6;
+}
+.bm-arb-inline { display: none; }
+.bm-arb-inline.is-open, .bm-arb-showall .bm-arb-inline { display: block; }
+.bm-arb-allnotes { display: none; margin: 8px 0; }
+.bm-arb-showall .bm-arb-allnotes { display: none; }
+.bm-arb-note-title { display: block; font-weight: 700; font-size: 12px; color: #fae19e; margin-bottom: 3px; }
+.bm-arb-quote { display: block; font-style: italic; color: #ffe7a8; margin-bottom: 4px; }
+.bm-arb-sub {
+  display: block; margin-top: 5px; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; color: #f3c969;
+}
+.bm-arb-verse { display: block; margin-top: 3px; }
+.bm-arb-ref { font-weight: 700; color: #fde68a; }
+.bm-arb-vtext { color: #e6edf6; }
+.bm-arb-hist { display: block; color: #cfd9e8; }
+.bm-arb-xref {
+  margin: 8px 0; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; line-height: 1.5;
+  background: rgba(255, 255, 255, 0.04); border-left: 3px solid #d4a438; color: #dfe7f2;
+}
+.bm-arb-xref .bm-nav-btn { margin-left: 4px; }

@@ -734,6 +734,33 @@
       '</div>';
   }
 
+  // GS-302: Will's original Batch 1 illustrations (copyright-free), via the shared Bible Scene Pictures helper.
+  function scenePicsHtml(p) {
+    var one = root.GsaBibleScenePicHtml, many = root.GsaBibleSceneGalleryHtml;
+    if (!one || !many) return "";
+    if (p.id === "temple") {
+      return many([
+        { src: "temple-burning-ad70.jpg", title: "Herod's Temple Burning \u00b7 August AD 70",
+          ref: "Matthew 24:2; Luke 19:44; Josephus, Wars 6.4\u20137.1",
+          caption: "In August AD 70 the walls were breached and Herod's Temple was set on fire and fully destroyed, fulfilling Jesus's words that not one stone would be left upon another." },
+        { src: "antonia-retaining-wall.jpg", title: "Herod's Temple, the Outer Retaining Wall & the Antonia Fortress",
+          ref: "Josephus, Wars 5.5.8; 7.1.1",
+          caption: "The white-and-gold Temple sanctuary stood in the center of the platform, the four-towered Antonia Fortress joined its northwest corner, and massive retaining walls held up the platform. The Temple itself was thrown down; the wall standing in Jerusalem today is part of that outer retaining wall, not the Temple." }
+      ], { title: "Stage 19 \u00b7 Herod's Temple Destroyed \u2014 Illustrated" });
+    }
+    if (p.id === "cestius" || p.id === "escape") {
+      return one({ src: "cestius-gallus-retreat-pella.jpg", title: "Cestius Gallus Withdraws \u00b7 Jerusalem's Christians Flee to Pella",
+        ref: "Luke 21:20\u201321; Eusebius, Church History 3.5.3",
+        caption: "When the Roman army surrounding Jerusalem suddenly withdrew in November AD 66, Jerusalem's Christians took the open window Jesus foretold and fled across the Jordan to Pella, before Vespasian (AD 67) and Titus (AD 70) returned." });
+    }
+    if (p.id === "masada") {
+      return one({ src: "masada-roman-ramp.jpg", title: "Masada \u00b7 The Roman Siege Ramp & Camps, AD 73\u201374",
+        ref: "Josephus, Wars 7.8\u20139",
+        caption: "Flavius Silva surrounded Masada with a wall and camps and built a great earthen siege ramp up the western cliff. When the Romans broke through, the revolt's last fortress had fallen." });
+    }
+    return "";
+  }
+
   function cardHtml(p, opts) {
     opts = opts || {};
     var out = [];
@@ -757,6 +784,7 @@
     if (p.id === "civil-war") out.push('<div class="fj-x fj-civil"><div class="fj-x-title">&#9733; Prophecy Beside History &mdash; Matthew 24:6&ndash;7; Mark 13:7&ndash;8; Luke 21:9&ndash;10</div><div>Jesus said, &ldquo;ye shall hear of wars and rumours of wars&rdquo; and &ldquo;nation shall rise against nation, and kingdom against kingdom.&rdquo; Before the Temple fell, those wars were fought inside Jerusalem itself: Israel fighting Israel, as John of Gischala, Eleazar ben Simon and Simon bar Giora destroyed one another and burned the city&rsquo;s own grain.</div></div>');
     if (p.skyBox) out.push(skyBoxHtml());
     if (p.antoniaBox) out.push(antoniaBoxHtml());
+    out.push(scenePicsHtml(p));
     if (opts.nav !== false) {
       out.push('<div class="fj-nav">' + PINS.map(function (q) {
         return '<button type="button" class="fj-nav-btn' + (q.id === p.id ? " is-current" : "") + (q.highlight ? " is-hl" : "") + '" data-fj-jump="' + q.id + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
