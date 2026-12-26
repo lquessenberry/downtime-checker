@@ -212,6 +212,11 @@
     },
     {
       "group": "bible-era-5",
+      "name": "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)",
+      "attrs": "data-xl-toggle=bec-persia-return data-xl-sub=Return, Empires & Maccabees"
+    },
+    {
+      "group": "bible-era-5",
       "name": "Biblical World Empires",
       "attrs": "data-xl-toggle=be-world-empires data-xl-sub=Return, Empires & Maccabees"
     },
@@ -529,6 +534,16 @@
       "group": "bible-era-4",
       "name": "Assyrian vs. Babylonian Deportations (734–586 BC)",
       "attrs": "data-xl-toggle=bp-deportations data-xl-sub=Exile Routes"
+    },
+    {
+      "group": "bible-era-4",
+      "name": "Assyrian Empire & Fall of Samaria (c. 911–612 BC)",
+      "attrs": "data-xl-toggle=bec-assyria-samaria data-xl-sub=Divided Kingdom & Exile"
+    },
+    {
+      "group": "bible-era-4",
+      "name": "Babylonian Exile & Fall of Jerusalem (c. 612–539 BC)",
+      "attrs": "data-xl-toggle=bec-babylon-exile data-xl-sub=Divided Kingdom & Exile"
     },
     {
       "group": "bible-era-6",
