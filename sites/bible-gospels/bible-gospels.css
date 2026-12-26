@@ -1,0 +1,56 @@
+/* globalbiblehistory.app only — Life of Jesus / Gospels Expansion (GS-296). Zero outbound links. */
+.bg-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.42; container-type: inline-size; box-sizing: border-box; width: 100%; }
+.bg-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bg-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.bg-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.16); border: 1px solid rgba(243, 201, 105, 0.48); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.bg-place { color: #cbd5e1; font-style: italic; }
+.bg-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.bg-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; }
+.bg-box-title { font-weight: 800; font-size: 12.5px; }
+.bg-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.bg-scripture .bg-box-title { color: #fde68a; }
+.bg-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.bg-history .bg-box-title { color: #6ee7b7; }
+.bg-ref, .bg-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.bg-quote { color: #fef3c7; }
+.bg-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.92; }
+.bg-htext { color: #ecfdf5; }
+.bg-wit { color: #cbd5e1; font-size: 11px; }
+.bg-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bg-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.bg-nav-btn.is-current { background: #12b76a; color: #052e16; border-color: #4ade80; }
+.bg-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #cbd5e1; }
+.bg-legend i { display: inline-block; margin-right: 4px; vertical-align: middle; }
+.bg-legend .bg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.bg-legend .bg-line { width: 18px; height: 4px; border-radius: 2px; }
+.bg-credit { color: #94a3b8; font-size: 10.5px; }
+@container (min-width: 680px) {
+  .bg-compare { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .bg-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .bg-compare { grid-template-columns: 1fr; }
+}
+/* Clean [fullscreen][minimize][close] header on #selected */
+#selected.bg-pin-open { position: absolute; }
+#selected.bg-pin-open > .gsa-fs-btn { right: 84px !important; }
+#selected .bg-pin-min {
+  position: absolute; top: 6px; right: 46px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bg-pin-open #selected-body { padding-right: 118px; box-sizing: border-box; }
+#selected.bg-pin-open #selected-body .bg-card { margin-right: -118px; width: calc(100% + 118px); }
+#selected.bg-pin-minimized .selected-body,
+#selected.bg-pin-minimized #selected-body .bg-card { display: none !important; }
+#selected.bg-pin-minimized { max-height: 48px !important; min-height: 48px; overflow: hidden; }
+
+@media (min-width: 801px) {
+  #selected.bg-pin-open:not([hidden]) {
+    z-index: 42;
+  }
+  body:has(#welcome.is-docked:not([hidden])) #selected.bg-pin-open:not(.gsa-popup-fs):not(.gsa-dragged) {
+    left: calc(min(420px, 42vw) + 12px);
+    max-width: min(380px, calc(100vw - min(420px, 42vw) - 24px));
+  }
+}
