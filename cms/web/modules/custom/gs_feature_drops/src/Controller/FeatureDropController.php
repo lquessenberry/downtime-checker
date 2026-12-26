@@ -61,6 +61,14 @@ final class FeatureDropController extends ControllerBase implements ContainerInj
         continue;
       }
       [$result, $row] = $this->store->store($item, 'cli');
+      if (\Drupal::hasService('gs_digest.cron') && in_array($result, ['stored', 'updated'], TRUE)) {
+        try {
+          \Drupal::service('gs_digest.cron')->enqueueReconcileSignal((string) $item['signal_id']);
+        }
+        catch (\Throwable) {
+          // Non-fatal: cron reconcile will also scan gs_feature_drop directly.
+        }
+      }
       $results[] = [
         'signal_id' => $item['signal_id'],
         'result' => $result,

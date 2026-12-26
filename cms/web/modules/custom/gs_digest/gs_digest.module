@@ -2,7 +2,7 @@
 
 /**
  * @file
- * Twig theme hooks for domain daily news digests (/news) and wiki (/wiki).
+ * Hooks for Global Status domain news digests and wiki.
  */
 
 declare(strict_types=1);
@@ -92,4 +92,23 @@ function gs_digest_theme(): array {
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Drains retry queues, reconciles stored feature-drop signals that have not yet
+ * reached /news or /wiki, and finalizes past-day digests (America/Chicago).
+ * Never sends email or external posts and preserves editorial locks.
+ */
+function gs_digest_cron(): void {
+  if (!\Drupal::hasService('gs_digest.cron')) {
+    return;
+  }
+  try {
+    \Drupal::service('gs_digest.cron')->runAll(FALSE);
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('gs_digest')->error('Digest cron failed: @msg', ['@msg' => $e->getMessage()]);
+  }
 }

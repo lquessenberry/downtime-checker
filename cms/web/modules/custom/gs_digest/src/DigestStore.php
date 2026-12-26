@@ -763,7 +763,23 @@ odeNodeInterface|null $node */
     }
   }
 
-  private static function cleanTopic(string $t, string $brand): string {
+  private static function stripTrailingStopwords(string $s): string {
+    $s = trim($s, " 	
+ .,:;-–—&+·/");
+    // Iteratively remove dangling prepositions, articles, conjunctions, or half-phrases.
+    for ($i = 0; $i < 4; $i++) {
+      $next = preg_replace('/\s+(?:and|or|the|of|to|in|on|at|for|with|by|from|vs\.?|per|as|get|into|that|same|setup|a|an|parallel|&|\+)$/i', '', $s) ?? $s;
+      $next = trim($next, " 	
+ .,:;-–—&+·/");
+      if ($next === $s) {
+        break;
+      }
+      $s = $next;
+    }
+    return $s;
+  }
+
+  private static function cleanTopic(string $t, string $brand, bool $allowClip = TRUE): string {
     $s = trim(preg_replace('/\s+/', ' ', $t) ?? '');
     // Strip internal prefixes, ticket codes, and duplicate brand prefixes.
     $s = preg_replace('/^(?:GS-\d+|bh\d+[a-z]?[-_]\d+)\s*[:\-–—]?\s*/i', '', $s) ?? $s;
@@ -772,39 +788,54 @@ odeNodeInterface|null $node */
     $s = preg_replace('/^' . preg_quote($brand, '/') . '\s*(?:Release\s+\d+\s*)?[:—–-]?\s*/i', '', $s) ?? $s;
     $s = preg_replace('/^(?:globalbiblehistory|globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalwarhistory|globalbigfootsightings)(?:\.app)?\s*[:—–-]?\s*/i', '', $s) ?? $s;
     $s = preg_replace('/^Domain sites(?:\s+batch\s+\d+)?\s*[:—–-]?\s*/i', '', $s) ?? $s;
-    $s = trim($s, " 	
- ,:;-–—");
-    // Only take the lead clause on spaced dashes (never break GS-249, ADS-B, 1914-1918, two-way!).
-    if (preg_match('/^(.{14,68}?)\s+[—–]\s+/', $s, $m)) {
-      $s = $m[1];
-    }
-    elseif (preg_match('/^(.{14,68}?);\s+/', $s, $m)) {
-      $s = $m[1];
+    $s = preg_replace('/^Play Timeline\s*:\s*/i', '', $s) ?? $s;
+    $s = preg_replace('/\s*\(no sound\).*$/i', '', $s) ?? $s;
+    $s = preg_replace('/\s*,\s*same setup as .+$/i', '', $s) ?? $s;
+    $s = preg_replace('/\s*\bper the\s+/i', ' (', $s) ?? $s;
+    if (substr_count($s, '(') > substr_count($s, ')') && str_contains($s, ' (KJV')) {
+      $s .= ')';
     }
     $s = trim($s, " 	
  ,:;-–—");
-    // Word-boundary truncation without unbalanced parentheses.
-    if (mb_strlen($s) > 62) {
-      $cut = mb_substr($s, 0, 62);
-      $sp = mb_strrpos($cut, ' ');
-      if ($sp !== FALSE && $sp > 20) {
-        $cut = mb_substr($cut, 0, $sp);
+
+    if ($allowClip) {
+      // Prefer natural clause boundary (spaced dash, semicolon, or opening parenthetical).
+      if (preg_match('/^(.{16,74}?)\s+[—–]\s+/', $s, $m)) {
+        $s = $m[1];
       }
-      $s = trim($cut, " 	
- ,:;-–—&+");
+      elseif (preg_match('/^(.{16,74}?);\s+/', $s, $m)) {
+        $s = $m[1];
+      }
+      elseif (preg_match('/^(.{16,68}?)\s+\(/', $s, $m)) {
+        $s = $m[1];
+      }
+      elseif (mb_strlen($s) > 76) {
+        $cut = mb_substr($s, 0, 76);
+        $sp = mb_strrpos($cut, ' ');
+        if ($sp !== FALSE && $sp > 24) {
+          $cut = mb_substr($cut, 0, $sp);
+        }
+        $s = $cut;
+      }
+      $s = self::stripTrailingStopwords($s);
     }
-    // Strip trailing dangling preposition/conjunction/article or unbalanced open paren.
-    $s = preg_replace('/\s+(?:and|or|the|of|to|in|on|at|for|with|by|from|vs\.?|a|an|&|\+)$/i', '', $s) ?? $s;
-    $openCount = substr_count($s, '(');
-    $closeCount = substr_count($s, ')');
-    if ($openCount > $closeCount) {
+    else {
+      // Single-item headline: keep the full clean title without chopping mid-phrase.
+      if (mb_strlen($s) > 155) {
+        $cut = mb_substr($s, 0, 155);
+        $sp = mb_strrpos($cut, ' ');
+        $s = $sp !== FALSE && $sp > 40 ? mb_substr($cut, 0, $sp) : $cut;
+        $s = self::stripTrailingStopwords($s);
+      }
+    }
+
+    // Balance any stray unclosed parenthesis.
+    if (substr_count($s, '(') > substr_count($s, ')')) {
       $p = strrpos($s, '(');
       if ($p !== FALSE) {
-        $s = trim(substr($s, 0, $p), " 	
- ,:;-–—&+");
+        $s = self::stripTrailingStopwords(substr($s, 0, $p));
       }
     }
-    // Capitalize first letter gently if lowercase.
     if ($s !== '' && preg_match('/^[a-z]/', $s)) {
       $s = mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);
     }
@@ -818,17 +849,17 @@ odeNodeInterface|null $node */
       return $brand . ' daily digest';
     }
     if ($n === 1) {
-      $one = self::cleanTopic($titles[0], $brand);
+      $one = self::cleanTopic($titles[0], $brand, FALSE);
       if ($one === '') {
         $one = trim($titles[0]);
       }
-      return mb_substr($brand . ': ' . $one, 0, 180);
+      return mb_substr($brand . ': ' . $one, 0, 190);
     }
     $clean = [];
     $seen = [];
     foreach ($titles as $t) {
-      $short = self::cleanTopic($t, $brand);
-      if ($short === '' || mb_strlen($short) < 6) {
+      $short = self::cleanTopic($t, $brand, TRUE);
+      if ($short === '' || mb_strlen($short) < 8) {
         continue;
       }
       $key = strtolower(preg_replace('/[^a-z0-9]+/', '', $short) ?? $short);
@@ -846,8 +877,8 @@ odeNodeInterface|null $node */
     }
     $top = count($clean) > 2 ? array_slice($clean, 0, 2) : $clean;
     $remaining = $n - count($top);
-    $tail = $remaining > 0 ? (', plus ' . $remaining . ' more update' . ($remaining === 1 ? '' : 's')) : '';
-    return mb_substr($brand . ': ' . implode('; ', $top) . $tail, 0, 220);
+    $tail = $remaining > 0 ? (', plus ' . $remaining . ' more') : '';
+    return mb_substr($brand . ': ' . implode(' & ', $top) . $tail, 0, 220);
   }
 
   private static function composeDeck(string $brand, string $dateLabel, array $titles, int $wikiCount, bool $hasFraming): string {
@@ -855,8 +886,8 @@ odeNodeInterface|null $node */
     $themes = [];
     $seen = [];
     foreach ($titles as $t) {
-      $c = self::cleanTopic($t, $brand);
-      if ($c === '' || mb_strlen($c) < 6) {
+      $c = self::cleanTopic($t, $brand, $n > 1);
+      if ($c === '' || mb_strlen($c) < 8) {
         continue;
       }
       $k = strtolower(preg_replace('/[^a-z0-9]+/', '', $c) ?? $c);
@@ -869,25 +900,26 @@ odeNodeInterface|null $node */
         break;
       }
     }
-    $lead = sprintf(
-      'Daily briefing for %s (%s, CT), combining %d update%s',
-      $brand,
-      $dateLabel,
-      $n,
-      $n === 1 ? '' : 's'
-    );
+    $lead = sprintf('In this %s edition for %s (%s, CT): ', $n === 1 ? 'single-update' : 'daily', $brand, $dateLabel);
     if ($themes) {
-      $lead .= ' covering ' . implode(', ', $themes);
-      if ($n > count($themes)) {
-        $lead .= ', and related refinements';
+      if (count($themes) === 1) {
+        $lead .= $themes[0] . '.';
+      }
+      elseif (count($themes) === 2) {
+        $lead .= $themes[0] . ' and ' . $themes[1] . '.';
+      }
+      else {
+        $lead .= $themes[0] . ', ' . $themes[1] . ', and ' . $themes[2] . ($n > 3 ? ' (among ' . $n . ' updates)' : '') . '.';
       }
     }
-    $lead .= '.';
+    else {
+      $lead .= sprintf('%d update%s.', $n, $n === 1 ? '' : 's');
+    }
     if ($wikiCount > 0) {
-      $lead .= sprintf(' Links to %d wiki reference %s with direct /globe map links.', $wikiCount, $wikiCount === 1 ? 'entry' : 'entries');
+      $lead .= sprintf(' Cross-linked to %d wiki reference %s with direct /globe map links.', $wikiCount, $wikiCount === 1 ? 'entry' : 'entries');
     }
     if ($hasFraming) {
-      $lead .= ' Interpretive or contested details are framed as what the app displays.';
+      $lead .= ' Interpretive or contested details are described as what the app displays.';
     }
     return $lead;
   }

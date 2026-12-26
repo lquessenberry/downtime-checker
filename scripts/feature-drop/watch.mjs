@@ -239,9 +239,22 @@ export async function run(argv, env = process.env) {
       sig.detected_at = new Date().toISOString();
       let cmsResult = null;
       if (cmsUrl && secret && !o.dryRun) {
-        try { cmsResult = await postCms(cmsUrl, secret, sig); await postDigest(cmsUrl, secret, repo, sig.sha); }
-        catch (e) { cmsResult = { status: 0, text: String(e.message || e) }; }
-        summary.cms.push({ sha: sig.short, status: cmsResult.status, result: cmsResult.json?.result || cmsResult.text });
+        let digestResult = null;
+        try {
+          cmsResult = await postCms(cmsUrl, secret, sig);
+        } catch (e) {
+          cmsResult = { status: 0, text: String(e.message || e) };
+        }
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            digestResult = await postDigest(cmsUrl, secret, repo, sig.sha);
+            if (!digestResult || (digestResult.status >= 200 && digestResult.status < 300)) break;
+          } catch (e) {
+            digestResult = { status: 0, text: String(e.message || e) };
+          }
+          if (attempt === 0) await new Promise((r) => setTimeout(r, 2500));
+        }
+        summary.cms.push({ sha: sig.short, status: cmsResult.status, result: cmsResult.json?.result || cmsResult.text, digest: digestResult ? { status: digestResult.status, ok: digestResult.json?.ok ?? null } : null });
       }
       sig.delivery.cms = cmsResult ? { status: cmsResult.status, result: cmsResult.json?.result || null } : { status: null, result: cmsUrl ? 'dry-run or no secret' : 'not configured' };
       if (!o.dryRun) {

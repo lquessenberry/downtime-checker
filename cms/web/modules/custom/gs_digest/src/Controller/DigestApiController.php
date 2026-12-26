@@ -6,6 +6,7 @@ namespace Drupal\gs_digest\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\gs_digest\ControlPlaneReader;
+use Drupal\gs_digest\DigestCronService;
 use Drupal\gs_digest\DigestStore;
 use Drupal\gs_digest\DomainRegistry;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -13,7 +14,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * HMAC-authenticated digest ingest and read-only JSON feeds.
+ * HMAC-authenticated digest ingest, cron trigger, status, and read-only JSON feeds.
  */
 final class DigestApiController extends ControllerBase {
 
@@ -22,10 +23,15 @@ final class DigestApiController extends ControllerBase {
   public function __construct(
     private readonly DigestStore $store,
     private readonly ControlPlaneReader $reader,
+    private readonly DigestCronService $cron,
   ) {}
 
   public static function create(ContainerInterface $container): static {
-    return new static($container->get('gs_digest.store'), $container->get('gs_digest.reader'));
+    return new static(
+      $container->get('gs_digest.store'),
+      $container->get('gs_digest.reader'),
+      $container->get('gs_digest.cron'),
+    );
   }
 
   private static function json(array $data, int $status = 200): JsonResponse {
@@ -73,14 +79,50 @@ final class DigestApiController extends ControllerBase {
     }
     $items = isset($payload['items']) && is_array($payload['items']) ? $payload['items'] : [$payload];
     $results = [];
+    $queued = 0;
     foreach ($items as $item) {
       if (!is_array($item)) {
         $results[] = ['result' => 'rejected', 'error' => 'item must be object'];
         continue;
       }
-      $results[] = $this->store->ingestUpdate($item);
+      try {
+        $results[] = $this->store->ingestUpdate($item);
+      }
+      catch (\Throwable $e) {
+        $this->cron->enqueueRetry($item, $e->getMessage());
+        $queued++;
+        $results[] = ['result' => 'queued_retry', 'signal_id' => $item['signal_id'] ?? NULL, 'error' => $e->getMessage()];
+      }
     }
-    return self::json(['ok' => TRUE, 'count' => count($results), 'results' => $results]);
+    return self::json(['ok' => TRUE, 'count' => count($results), 'queued_retry' => $queued, 'results' => $results]);
+  }
+
+  /**
+   * POST /api/digest/cron (HMAC-signed): wakes auto-stopped CMS staging, drains
+   * retry queues, reconciles stored feature drops, and finalizes past CT days.
+   */
+  public function runCron(Request $request): JsonResponse {
+    if (!DomainRegistry::isControlPlane()) {
+      return self::json(['error' => 'cron is control-plane only'], 403);
+    }
+    $secret = self::secret();
+    if ($secret === '') {
+      return self::json(['error' => 'ingest secret not configured'], 503);
+    }
+    $body = (string) $request->getContent();
+    if (!self::verifyHmac($body, (string) $request->headers->get('X-GS-Signature', ''), $secret)) {
+      return self::json(['error' => 'bad signature'], 401);
+    }
+    $report = $this->cron->runAll(TRUE);
+    return self::json(['ok' => TRUE, 'report' => $report, 'sent' => FALSE]);
+  }
+
+  public function status(): JsonResponse {
+    return self::json([
+      'ok' => TRUE,
+      'cron' => DomainRegistry::isControlPlane() ? $this->cron->status() : NULL,
+      'counts' => $this->reader->digestCountsByDomain(),
+    ]);
   }
 
   public function newsFeed(Request $request): JsonResponse {

@@ -89,3 +89,21 @@ gs_digest.admin:
     _title: 'News digests & wiki'
   requirements:
     _permission: 'administer gs digests+view gs feature drops+administer site configuration'
+gs_digest.api_cron:
+  path: '/api/digest/cron'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::runCron'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_digest.api_status:
+  path: '/api/digest/status'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::status'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
