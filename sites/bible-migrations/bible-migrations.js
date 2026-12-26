@@ -519,6 +519,115 @@
     }
   ];
 
+
+  // GS-277: dated Historical & Scientific Evidence pins. Presents the older classical and
+  // medieval texts alongside modern ancient-DNA, linguistic, and cuneiform findings.
+  var EVIDENCE_PINS = [
+    {
+      id: "ev-ancient-dna",
+      kindTag: "evidence",
+      shortName: "Ancient DNA & Levantine Continuity",
+      name: "Ancient DNA & Levantine Continuity (c. 1800 BC \u2013 Present)",
+      mapLabel: "Ancient DNA & Levantine Continuity\n(c. 1800 BC \u2013 Present)",
+      labelDx: -10, labelDy: 6, labelSide: "left",
+      lat: 32.585, lon: 35.184,
+      region: "Megiddo & the Levant (Sidon, Megiddo, Ashkelon & northern Israel)",
+      dateLabel: "c. 1800 BC \u2013 Present (Bronze & Iron Age samples; studies published 2017\u20132020)",
+      yearStart: -1800, yearEnd: 2026,
+      color: "#c084fc",
+      sections: [
+        ["Ancient DNA Findings", "Peer-reviewed ancient-DNA studies have sequenced Bronze and Iron Age people buried in the Levant. Samples from Sidon on the Phoenician coast (published 2017), from Megiddo and other sites in northern Israel and the southern Levant (published 2020), and from the Philistine city of Ashkelon (published 2019) show that the Bronze Age Canaanite population of the region continued, with later admixture, into the Iron Age peoples of Israel, Judah, and their neighbors. At Ashkelon, an influx of southern-European-related ancestry appeared in the early Iron Age and was largely diluted within about two centuries."],
+        ["Continuity in the Levant & Jewish Diaspora Communities", "Genome-wide comparisons find that present-day Lebanese and other Levantine populations derive much of their ancestry from the Bronze Age Canaanites. Jewish diaspora communities\u2014including Ashkenazi, Sephardi, and Mizrahi Jews\u2014share substantial ancestry tracing back to the ancient Levant, combined with varying degrees of admixture from the regions where each community later lived."],
+        ["Y-Chromosome Lineages", "Y-chromosome lineages common in the Levant and among many Jewish communities include haplogroups J1 and J2. In Northern and Western Europe the most frequent Y-chromosome lineages are R1b and, farther east and north, R1a. Haplogroups are shared across many populations and do not by themselves identify any individual\u2019s ancestry, but their overall distribution is one line of evidence used alongside genome-wide data."],
+        ["What This Means for the Migration Question", "Taken together, modern population genetics does not show a mass Iron Age migration from Israel that replaced or substantially reshaped the populations of Northern or Western Europe. The older texts and traditions on this layer are presented alongside these findings so readers can weigh both."]
+      ],
+      source: "Haber et al., American Journal of Human Genetics (2017), Sidon; Feldman et al., Science Advances (2019), Ashkelon; Agranat-Tamir et al., Cell (2020), Bronze & Iron Age southern Levant including Megiddo",
+      timeline: "c. 1800\u20131200 BC (Bronze Age Canaanite burials) \u2192 c. 1200\u2013586 BC (Iron Age Israel, Judah & Philistia) \u2192 2017 (Sidon study) \u2192 2019 (Ashkelon study) \u2192 2020 (southern Levant study) \u2192 Present (modern Levantine & Jewish diaspora populations)"
+    },
+    {
+      id: "ev-assyrian-archives",
+      kindTag: "evidence",
+      shortName: "Assyrian Archives: Nimrud & Assur",
+      name: "Assyrian Cuneiform Archives \u2014 Nimrud & Assur (722\u2013612 BC)",
+      mapLabel: "Assyrian Archives \u2014 Nimrud & Assur\n(722\u2013612 BC)",
+      labelDx: -10, labelDy: -4, labelSide: "left",
+      lat: 36.098, lon: 43.329,
+      region: "Nimrud (Kalhu), Assyria, northern Iraq",
+      dateLabel: "722\u2013612 BC (Fall of Samaria to the Fall of Assyria)",
+      yearStart: -722, yearEnd: -612,
+      color: "#c084fc",
+      sections: [
+        ["What the Tablets Record", "After the fall of Samaria (722 BC), Assyrian royal inscriptions and administrative tablets from Nimrud (Kalhu) and Assur record people deported from the northern kingdom of Israel. Assyrian texts call Israel Bit-Humri, the \u201cHouse of Omri.\u201d The tablets list Israelites among soldiers, charioteers, craftsmen, and workers in Assyrian service, and some carry names containing the divine element Yah (Yahweh)."],
+        ["Living & Assimilating in Assyria, Media & Babylon", "These records show deported northern Israelites living, serving, and gradually assimilating inside Assyria and in the cities of the Medes (2 Kings 17:6), and later in Babylonia. They document resettled communities rather than a single body leaving the empire together."],
+        ["How It Relates to the Older Migration View", "Older writers who traced Israel north and west often began from the same deportations. The cuneiform archives, read more fully in the 20th century, are the main reason many modern historians conclude that large numbers of the exiles remained and were absorbed in Mesopotamia and Media."]
+      ],
+      source: "2 Kings 17:5\u20136, 18:11; Sargon II inscriptions; Nimrud & Assur administrative tablets",
+      timeline: "722 BC (Samaria falls; deportations begin) \u2192 8th\u20137th centuries BC (Israelites recorded in Nimrud & Assur tablets) \u2192 612 BC (Nineveh falls) \u2192 20th century (archives deciphered and published)"
+    },
+    {
+      id: "ev-2-esdras",
+      kindTag: "evidence",
+      shortName: "2 Esdras: Arsareth",
+      name: "2 Esdras (4 Ezra) 13:40\u201346 \u2014 Arsareth / Seret River (c. AD 90\u2013100)",
+      mapLabel: "2 Esdras 13:40\u201346 \u2014 Arsareth / Seret\n(c. AD 90\u2013100)",
+      labelDx: -10, labelDy: -4, labelSide: "left",
+      lat: 46.5, lon: 26.9,
+      region: "Seret (Siret) River & the Carpathians, Romania",
+      dateLabel: "c. AD 90\u2013100 (late 1st century AD Jewish apocalypse)",
+      yearStart: 90, yearEnd: 100,
+      color: "#c084fc",
+      sections: [
+        ["What the Text Says", "2 Esdras (4 Ezra), a Jewish apocalypse written near the end of the 1st century AD, describes the Ten Tribes taken captive by Shalmaneser. It says they decided to leave the multitude of the nations and go to a more distant region where no human beings had ever lived, entered by the narrow passages of the Euphrates, and traveled a journey of a year and a half to a country called Arzareth (Arsareth)."],
+        ["The Seret River Link", "Several older commentators connected the name Arsareth with the Seret (Siret) River, which flows from the Carpathian Mountains through Romania to the Danube near the Black Sea. This pin marks that proposed region. The identification is a later interpretation; the text itself does not name the Seret."],
+        ["Place in the Migration Tradition", "This passage became one of the most frequently cited ancient texts for the view that the Ten Tribes traveled far to the north and west after the Assyrian exile."]
+      ],
+      source: "2 Esdras (4 Ezra) 13:40\u201346; 2 Kings 17:6",
+      timeline: "722 BC (Assyrian exile of the northern kingdom) \u2192 c. AD 90\u2013100 (2 Esdras written) \u2192 later centuries (commentators link Arsareth with the Seret River)"
+    },
+    {
+      id: "ev-josephus",
+      kindTag: "evidence",
+      shortName: "Josephus: Beyond the Euphrates",
+      name: "Josephus, Antiquities 11.5.2 \u2014 Beyond the Euphrates (AD 93\u201394)",
+      mapLabel: "Josephus 11.5.2 \u2014 Beyond the Euphrates (AD 93\u201394)",
+      labelDx: 12, labelDy: 12, labelSide: "below",
+      lat: 33.094, lon: 44.581,
+      region: "Ctesiphon, Parthian Mesopotamia (east of the Euphrates)",
+      dateLabel: "AD 93\u201394 (Josephus, Antiquities of the Jews)",
+      yearStart: 93, yearEnd: 94,
+      color: "#c084fc",
+      sections: [
+        ["What Josephus Wrote", "Recounting the return from the Babylonian exile under Ezra, the first-century Jewish historian Josephus wrote that only two tribes in Asia and Europe were subject to the Romans, \"while the ten tribes are beyond Euphrates till now, and are an immense multitude, and not to be estimated by numbers.\""],
+        ["How It Has Been Read", "Josephus places the Ten Tribes east of the Euphrates in his own day, in the Parthian world of Mesopotamia and beyond. Later writers who traced Israel into Europe often cited this statement as evidence that the tribes still existed as a distinct multitude centuries after the Assyrian exile, while others read it as referring to Jewish communities remaining in Mesopotamia and Media."]
+      ],
+      source: "Josephus, Antiquities of the Jews 11.5.2 (11.133); Ezra 1\u20132",
+      timeline: "538 BC (return from Babylon begins) \u2192 c. 458 BC (Ezra\u2019s return) \u2192 AD 93\u201394 (Josephus completes the Antiquities)"
+    },
+    {
+      id: "ev-behistun",
+      kindTag: "evidence",
+      shortName: "Behistun: Saka & Gimirri",
+      name: "Behistun Inscription \u2014 Saka & Gimirri (520 BC)",
+      mapLabel: "Behistun \u2014 Saka & Gimirri (520 BC)",
+      labelDx: 10, labelDy: 0, labelSide: "right",
+      lat: 34.391, lon: 47.436,
+      region: "Mount Behistun (Bisotun), western Iran",
+      dateLabel: "c. 520 BC (Darius I) & Assyrian annals of the 700s\u2013600s BC",
+      yearStart: -720, yearEnd: -520,
+      color: "#c084fc",
+      sections: [
+        ["The Inscription", "Carved high on a cliff around 520 BC, the trilingual inscription of Darius I (Old Persian, Elamite, and Babylonian) lists the lands and peoples of his empire, including the Saka (Scythians). Assyrian annals of the 8th and 7th centuries BC name the Gimirri (Cimmerians), steppe peoples who moved through the Caucasus and Anatolia."],
+        ["Why Older Writers Linked Them to Israel", "Around the same centuries that Assyria deported the House of Omri (Bit-Humri) into Media, these names appear in the same broad region. Many 18th- and 19th-century writers connected Bit-Humri with the Gimirri and the later Cimbri, and Saka with the Saxons, treating the similar sounds as traces of Israelite migration into Europe."],
+        ["What Modern Linguistics Finds", "Modern comparative linguistics identifies Scythian and Cimmerian as Indo-European (Iranian) languages, not Semitic Hebrew. This is the main reason most historians today do not accept the name links between Bit-Humri, the Cimmerians, the Saka, and the Saxons."]
+      ],
+      source: "Behistun Inscription of Darius I (c. 520 BC); Assyrian royal annals naming the Gimirri; 2 Kings 17:6",
+      timeline: "c. 714 BC (Assyrian records of the Gimirri) \u2192 722\u2013720 BC (deportation of Israel) \u2192 c. 520 BC (Behistun Inscription names the Saka) \u2192 1835\u20131847 (Behistun deciphered by Henry Rawlinson) \u2192 1800s (name links proposed in European books)"
+    }
+  ];
+
+  var evidenceById = {};
+  EVIDENCE_PINS.forEach(function (ep) { evidenceById[ep.id] = ep; });
+
   var docById = {};
   DOCS.forEach(function (d) { docById[d.id] = d; });
   var danPinById = {};
@@ -561,7 +670,7 @@
       sub: def.sub,
       kind: KIND,
       color: def.color,
-      count: TRIBES.length + DOCS.length + DAN_TRAIL_PINS.length,
+      count: TRIBES.length + DOCS.length + DAN_TRAIL_PINS.length + EVIDENCE_PINS.length,
       desc: def.desc,
       credit: def.credit
     });
@@ -620,6 +729,31 @@
     });
     entities.push(danSeaEnt);
 
+    // GS-277: dated labels for the Historical & Scientific Evidence pins
+    EVIDENCE_PINS.forEach(function (ep) {
+      var lab = viewerRef.entities.add({
+        name: ep.name,
+        position: Cesium.Cartesian3.fromDegrees(ep.lon, ep.lat, 0),
+        label: {
+          text: ep.mapLabel,
+          font: "600 12px system-ui, sans-serif",
+          fillColor: Cesium.Color.fromCssColorString("#f3e8ff"),
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 3,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          showBackground: true,
+          backgroundColor: Cesium.Color.fromCssColorString("#2e1065").withAlpha(0.78),
+          pixelOffset: new Cesium.Cartesian2(ep.labelDx || 0, ep.labelDy || -16),
+          horizontalOrigin: ep.labelSide === "left" ? Cesium.HorizontalOrigin.RIGHT : (ep.labelSide === "right" ? Cesium.HorizontalOrigin.LEFT : (ep.labelSide === "below" ? Cesium.HorizontalOrigin.LEFT : Cesium.HorizontalOrigin.CENTER)),
+          verticalOrigin: ep.labelSide === "below" ? Cesium.VerticalOrigin.TOP : (ep.labelSide ? Cesium.VerticalOrigin.CENTER : Cesium.VerticalOrigin.BOTTOM),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 1.2e7)
+        }
+      });
+      lab._bmLayerKey = layerKey;
+      entities.push(lab);
+    });
+
     routeHandles[layerKey] = entities;
     if (viewerRef.scene && viewerRef.scene.requestRender) viewerRef.scene.requestRender();
   }
@@ -642,7 +776,7 @@
       var Cesium = root.Cesium;
       viewer.camera.cancelFlight();
       viewer.camera.flyTo({
-        destination: Cesium.Cartesian3.fromDegrees(14.5, 45.0, 6200000),
+        destination: Cesium.Cartesian3.fromDegrees(37.0, 41.0, 9400000),
         orientation: { heading: 0, pitch: Cesium.Math.toRadians(-86), roll: 0 },
         duration: 1.25
       });
@@ -726,6 +860,14 @@
           size: 10, color: dp.color
         });
       });
+      EVIDENCE_PINS.forEach(function (ep) {
+        items.push({
+          lat: ep.lat, lon: ep.lon, name: ep.name, region: ep.region,
+          dateLabel: ep.dateLabel, yearStart: ep.yearStart, yearEnd: ep.yearEnd,
+          bmId: ep.id, bmKind: "evidence", bmLayer: Lr.key, xlKey: Lr.key,
+          size: 14, color: ep.color
+        });
+      });
       activeItemsByKey[Lr.key] = items;
       var h = api.drawPins(Lr, s, items);
       drawMigrationRoutes(Lr.key);
@@ -756,6 +898,11 @@
             var cls = dp.id === currentId ? "bm-nav-btn is-dan is-current" : "bm-nav-btn is-dan";
             return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(dp.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(dp.shortName) + '</button>';
           }).join("") +
+          '<span class="bm-nav-group-label">Historical &amp; Scientific Evidence</span>' +
+          EVIDENCE_PINS.map(function (ep) {
+            var cls = ep.id === currentId ? "bm-nav-btn is-evidence is-current" : "bm-nav-btn is-evidence";
+            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(ep.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(ep.shortName) + '</button>';
+          }).join("") +
         '</div>';
       }
 
@@ -777,6 +924,21 @@
         dout.push(renderNavBar(doc.id));
         dout.push('<span class="gsx-card-credit">Dated historical landmark &amp; chronicle overview. Local artwork; zero outbound links.</span>');
         return dout.join("");
+      }
+
+      var ev = evidenceById[item.bmId];
+      if (ev) {
+        var eout = [];
+        eout.push('<span class="bm-kicker">HISTORICAL &amp; SCIENTIFIC EVIDENCE · TRIBE MIGRATIONS</span>');
+        eout.push('<span class="gsx-card-region">' + esc(ev.region) + '</span>');
+        eout.push('<span class="bm-date-badge">' + esc(ev.dateLabel) + '</span>');
+        ev.sections.forEach(function (sec) {
+          eout.push('<div class="bm-section"><span class="bm-section-title">' + esc(sec[0]) + '</span>' + esc(sec[1]) + '</div>');
+        });
+        eout.push('<div class="bm-section"><span class="bm-section-title">Chronology</span>' + esc(ev.timeline) + '<span class="bm-scripture">Sources: ' + esc(ev.source) + '</span></div>');
+        eout.push(renderNavBar(ev.id));
+        eout.push('<span class="gsx-card-credit">Dated historical &amp; scientific evidence overview, presenting older texts alongside modern findings. Zero outbound links.</span>');
+        return eout.join("");
       }
 
       var danPin = danPinById[item.bmId];
@@ -911,6 +1073,7 @@
     tribes: TRIBES,
     docs: DOCS,
     danTrailPins: DAN_TRAIL_PINS,
+    evidencePins: EVIDENCE_PINS,
     byId: byId,
     docById: docById,
     danPinById: danPinById,
