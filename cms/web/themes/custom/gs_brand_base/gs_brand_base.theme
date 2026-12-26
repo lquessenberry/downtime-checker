@@ -1,0 +1,155 @@
+<?php
+
+/**
+ * @file
+ * Shared preprocess hooks and theme suggestions for Global Status brand themes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+
+/**
+ * Resolves the active brand payload via gs_brand_theme if available.
+ *
+ * @return array<string, mixed>
+ */
+function _gs_brand_base_context(): array {
+  if (\Drupal::hasService('gs_brand_theme.catalog')) {
+    return \Drupal::service('gs_brand_theme.catalog')->buildThemeContext(\Drupal::request(), \Drupal::currentUser());
+  }
+  return [
+    'domain' => 'globalstatus.app',
+    'label' => 'Global Status',
+    'short' => 'Global Status',
+    'theme' => 'gs_brand_globalstatus',
+    'tagline' => 'Satellites, flights, ships, mesh, disasters, power, and radio. Public layers are on when you arrive.',
+    'map_url' => '/globe',
+    'map_cta' => 'Launch the globe',
+    'action_mode' => 'signin',
+    'action_label' => 'Sign in',
+    'action_url' => '/user/login',
+    'nav_links' => [
+      ['title' => 'News', 'url' => '/news', 'active' => FALSE],
+      ['title' => 'Wiki', 'url' => '/wiki', 'active' => FALSE],
+    ],
+    'footer_links' => [
+      ['title' => 'News', 'url' => '/news'],
+      ['title' => 'Wiki', 'url' => '/wiki'],
+      ['title' => 'Methodology', 'url' => '/methodology/'],
+      ['title' => 'Privacy', 'url' => '/privacy'],
+      ['title' => 'Terms', 'url' => '/terms'],
+    ],
+    'footer_note' => '',
+    'is_preview' => FALSE,
+    'preview_allowed' => FALSE,
+    'preview_exit_url' => '/',
+    'preview_domains' => [],
+    'hero_plate' => '',
+    'hero_h1_lines' => [],
+    'hero_accent' => '',
+    'hero_sub' => '',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function gs_brand_base_preprocess_html(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $variables['brand'] = $brand;
+  $variables['attributes']['data-gs-brand'] = $brand['domain'];
+  if (!empty($brand['is_preview'])) {
+    $variables['attributes']['data-gs-brand-preview'] = '1';
+  }
+  if (isset($variables['head_title']) && is_array($variables['head_title'])) {
+    $variables['head_title']['name'] = $brand['label'];
+  }
+  // Cache separately per host, theme, and staging preview query param.
+  $variables['#cache']['contexts'][] = 'url.site';
+  $variables['#cache']['contexts'][] = 'theme';
+  $variables['#cache']['contexts'][] = 'url.query_args:brand_preview';
+
+  $variables['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => ['name' => 'theme-color', 'content' => '#0B1120'],
+    ],
+    'gs_brand_theme_color',
+  ];
+
+  // Use each domain's own favicon (No Globe carries its custom favicon on live).
+  $favicon = $brand['domain'] === 'noglobe.app'
+    ? 'https://gsapp-noglobe.fly.dev/favicon.png?v=ng20261225a'
+    : '/' . \Drupal::theme()->getActiveTheme()->getPath() . '/favicon.svg';
+  $variables['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'icon',
+        'href' => $favicon,
+        'type' => str_ends_with($favicon, '.svg') ? 'image/svg+xml' : 'image/png',
+      ],
+    ],
+    'gs_brand_favicon',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function gs_brand_base_preprocess_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $variables['brand'] = $brand;
+  $path = \Drupal::request()->getPathInfo();
+  $variables['current_path'] = $path;
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $variables['is_home_route'] = in_array($route, ['gs_brand_theme.home', 'gs_start.page', 'gs_apps.home'], TRUE) || $path === '/' || $path === '/start';
+  $variables['is_auth_route'] = in_array($route, ['user.login', 'user.pass', 'user.register', 'user.reset', 'user.reset.form', 'user.reset.login'], TRUE) && \Drupal::currentUser()->isAnonymous();
+  $variables['is_flush_route'] = $variables['is_home_route'] || in_array($route, [
+    'gs_digest.news_index',
+    'gs_digest.news_domain',
+    'gs_digest.news_digest',
+    'gs_digest.news_digest_slug',
+    'gs_digest.wiki_domain',
+    'gs_support.wiki',
+    'gs_support.wiki_page',
+  ], TRUE);
+  $variables['#cache']['contexts'][] = 'url.site';
+  $variables['#cache']['contexts'][] = 'theme';
+  $variables['#cache']['contexts'][] = 'url.query_args:brand_preview';
+  $variables['#cache']['contexts'][] = 'url.path';
+  $variables['#cache']['contexts'][] = 'user.roles:authenticated';
+}
+
+/**
+ * Implements hook_theme_suggestions_page_alter().
+ */
+function gs_brand_base_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $auth_routes = ['user.login', 'user.pass', 'user.register', 'user.reset', 'user.reset.form', 'user.reset.login'];
+  if (in_array($route, $auth_routes, TRUE) && \Drupal::currentUser()->isAnonymous()) {
+    $suggestions[] = 'page__gs_auth';
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function gs_brand_base_preprocess_node(array &$variables): void {
+  $variables['brand'] = _gs_brand_base_context();
+  $node = $variables['node'];
+  if ($node->bundle() === 'gs_news_digest' && \Drupal::hasService('gs_digest.reader')) {
+    $domain = (string) ($node->hasField('field_digest_domain_key') ? $node->get('field_digest_domain_key')->value : '');
+    $date = (string) ($node->hasField('field_digest_date') ? $node->get('field_digest_date')->value : '');
+    if ($domain !== '' && $date !== '') {
+      $variables['digest_canonical_path'] = '/news/' . $domain . '/' . $date;
+    }
+  }
+  elseif ($node->bundle() === 'gs_wiki_page') {
+    $slug = (string) ($node->hasField('field_slug') ? $node->get('field_slug')->value : '');
+    if ($slug !== '') {
+      $variables['wiki_canonical_path'] = '/wiki/' . $slug;
+    }
+  }
+}

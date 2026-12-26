@@ -1,0 +1,27 @@
+/**
+ * Global Bigfoot Sightings (globalbigfootsightings.app) brand tokens — extended directly from https://globalbigfootsightings.app/
+ * Card surface blends --surface (#14532D) with canvas (#05070d) matching the live hero glass card.
+ */
+:root,
+[data-gs-brand="globalbigfootsightings.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #14532D;
+  --gs-card-bg: #0b2415;
+  --gs-card-hover: #10311d;
+  --primary: #FEF3C7;
+  --accent: #EA580C;
+  --accent-line: #EA580C;
+  --text: #FEF3C7;
+  --muted: #D6D3D1;
+  --glass: rgba(20, 83, 45, 0.4);
+  --glow: rgba(234, 88, 12, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #EA580C;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}

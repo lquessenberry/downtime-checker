@@ -1,0 +1,27 @@
+name: 'Global Status Brand Base'
+type: theme
+description: 'Shared Drupal 11 base theme extending the live homepage design system (header, nav, typography, glass cards, footer) across all 9 Global Status domains.'
+package: 'Global Status Brands'
+core_version_requirement: ^11
+base theme: stable9
+logo: favicon.svg
+libraries:
+  - gs_brand_base/global
+libraries-override:
+  # Replace gs_digest light-mode stylesheet with our brand-tokenized dark sheet.
+  gs_digest/digest:
+    css:
+      theme:
+        css/digest.css: false
+regions:
+  header: 'Header'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Messages'
+  help: 'Help'
+  content: 'Content'
+  footer: 'Footer'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+regions_hidden:
+  - page_top
+  - page_bottom

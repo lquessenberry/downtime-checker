@@ -1,0 +1,63 @@
+<div class="gs-digest">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow">{{ 'Daily Updates · All 9 Apps'|t }}</p>
+    <h1 class="gs-digest__title">{{ 'App News &amp;'|t }} <span class="accent">{{ 'Daily Digests'|t }}</span></h1>
+    <p class="gs-digest__lede">{{ 'Daily briefings summarizing new map layers, historical datasets, and interactive features across every app, with direct links to the live maps and reference wiki.'|t }}</p>
+    {% if show_switcher %}
+      <div class="gs-digest__pills">
+        <a class="gs-pill-link gs-pill-link--globe" href="/_theme-preview">{{ 'Preview all 9 brand themes'|t }} →</a>
+      </div>
+    {% endif %}
+  </header>
+
+  {% if show_switcher and tabs %}
+    <nav class="gs-digest__tabs" aria-label="{{ 'Filter by app domain'|t }}">
+      {% for tab in tabs %}
+        <a class="gs-digest__tab{% if tab.active %} gs-digest__tab--active{% endif %}" href="{{ tab.url }}">
+          {{ tab.label }} <span class="gs-digest__tab-count">{{ tab.count }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <section class="gs-digest__section">
+    <h2>{{ 'All 9 App Domains'|t }}</h2>
+    <div class="gs-digest__grid">
+      {% for item in domains %}
+        <a class="gs-digest__card" href="{{ item.url }}">
+          <div class="gs-digest__meta">
+            <span class="gs-badge gs-badge--domain">{{ item.domain }}</span>
+            <span>{{ item.map_mode_label }}</span>
+          </div>
+          <strong>{{ item.label }}</strong>
+          <div class="gs-digest__meta">
+            <span>{{ item.count }} {{ item.count == 1 ? 'edition'|t : 'editions'|t }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="gs-digest__section">
+    <h2>{{ 'Recent Editions'|t }}</h2>
+    {% if digests %}
+      <div class="gs-digest__grid">
+        {% for d in digests %}
+          <a class="gs-digest__card" href="{{ d.url }}">
+            <div class="gs-digest__meta">
+              <span class="gs-badge gs-badge--domain">{{ d.domain }}</span>
+              <span>{{ d.date_label }}</span>
+            </div>
+            <strong>{{ d.title }}</strong>
+            {% if d.deck_short %}<p class="gs-digest__card-deck">{{ d.deck_short }}</p>{% endif %}
+            <div class="gs-digest__meta">
+              <span>{{ d.update_count }} {{ d.update_count == 1 ? 'update'|t : 'updates'|t }}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="gs-digest__empty">{{ 'No daily digests have been published yet.'|t }}</div>
+    {% endif %}
+  </section>
+</div>

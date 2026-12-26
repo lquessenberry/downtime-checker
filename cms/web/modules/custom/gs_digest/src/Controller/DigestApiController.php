@@ -9,6 +9,7 @@ use Drupal\gs_digest\ControlPlaneReader;
 use Drupal\gs_digest\DigestCronService;
 use Drupal\gs_digest\DigestStore;
 use Drupal\gs_digest\DomainRegistry;
+use Drupal\gs_digest\WikiReferenceStore;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,12 +19,13 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class DigestApiController extends ControllerBase {
 
-  private const MAX_BODY = 2097152;
+  private const MAX_BODY = 6291456;
 
   public function __construct(
     private readonly DigestStore $store,
     private readonly ControlPlaneReader $reader,
     private readonly DigestCronService $cron,
+    private readonly WikiReferenceStore $refStore,
   ) {}
 
   public static function create(ContainerInterface $container): static {
@@ -31,6 +33,7 @@ final class DigestApiController extends ControllerBase {
       $container->get('gs_digest.store'),
       $container->get('gs_digest.reader'),
       $container->get('gs_digest.cron'),
+      $container->get('gs_digest.wiki_ref_store'),
     );
   }
 
@@ -145,6 +148,129 @@ final class DigestApiController extends ControllerBase {
       'counts' => $this->reader->wikiCountsByDomain(),
       'entries' => $this->reader->listWikiPages($domain, 'app_reference', NULL, NULL, 500),
     ]);
+  }
+
+
+  /**
+   * POST /api/digest/references/list (HMAC-signed): returns published wiki pages
+   * with globe_links and existing gs_wiki_reference capture status.
+   */
+  public function referencesList(Request $request): JsonResponse {
+    if (!DomainRegistry::isControlPlane()) {
+      return self::json(['error' => 'references API is control-plane only'], 403);
+    }
+    $secret = self::secret();
+    if ($secret === '') {
+      return self::json(['error' => 'ingest secret not configured'], 503);
+    }
+    $body = (string) $request->getContent();
+    if (!self::verifyHmac($body, (string) $request->headers->get('X-GS-Signature', ''), $secret)) {
+      return self::json(['error' => 'bad signature'], 401);
+    }
+    $payload = json_decode($body, TRUE);
+    $includePyrateradio = is_array($payload) ? (bool) ($payload['include_pyrateradio'] ?? TRUE) : TRUE;
+    $limit = is_array($payload) ? (int) ($payload['limit'] ?? 1000) : 1000;
+    return self::json([
+      'ok' => TRUE,
+      'pages' => $this->reader->listWikiPagesForReferences($includePyrateradio, $limit),
+    ]);
+  }
+
+  /**
+   * POST /api/digest/references/sync (HMAC-signed): syncs gs_wiki_reference rows
+   * and applies optional globe URL fixes (respects field_editorial_locked).
+   */
+  public function referencesSync(Request $request): JsonResponse {
+    if (!DomainRegistry::isControlPlane()) {
+      return self::json(['error' => 'references API is control-plane only'], 403);
+    }
+    $secret = self::secret();
+    if ($secret === '') {
+      return self::json(['error' => 'ingest secret not configured'], 503);
+    }
+    $body = (string) $request->getContent();
+    if (strlen($body) > self::MAX_BODY) {
+      return self::json(['error' => 'payload too large'], 413);
+    }
+    if (!self::verifyHmac($body, (string) $request->headers->get('X-GS-Signature', ''), $secret)) {
+      return self::json(['error' => 'bad signature'], 401);
+    }
+    $payload = json_decode($body, TRUE);
+    if (!is_array($payload)) {
+      return self::json(['error' => 'invalid JSON'], 400);
+    }
+    $fixResults = [];
+    foreach (($payload['url_fixes'] ?? []) as $fix) {
+      if (!is_array($fix)) {
+        continue;
+      }
+      $fixResults[] = $this->refStore->applyWikiGlobeUrlFix(
+        (string) ($fix['slug'] ?? ''),
+        (string) ($fix['old_url'] ?? ''),
+        (string) ($fix['new_url'] ?? ''),
+        (string) ($fix['title'] ?? ''),
+      );
+    }
+    $refResults = [];
+    foreach (($payload['references'] ?? []) as $ref) {
+      if (!is_array($ref)) {
+        continue;
+      }
+      $refResults[] = $this->refStore->upsertWikiReference(
+        $ref,
+        NULL,
+        (string) ($ref['alt'] ?? ''),
+        (string) ($ref['status'] ?? ''),
+        (string) ($ref['error'] ?? ''),
+        (string) ($ref['sha256'] ?? ''),
+        (string) ($ref['capture_key'] ?? ''),
+        (string) ($ref['capture_url'] ?? ''),
+      );
+    }
+    return self::json([
+      'ok' => TRUE,
+      'url_fixes' => count($fixResults),
+      'references' => count($refResults),
+      'fix_results' => $fixResults,
+      'ref_results' => $refResults,
+    ]);
+  }
+
+  /**
+   * POST /api/digest/references/upload (HMAC-signed): saves one deduplicated
+   * WebP/PNG screenshot under public://wiki-refs/ and attaches it to every
+   * referenced gs_wiki_reference entity (respects field_editorial_locked).
+   */
+  public function referencesUpload(Request $request): JsonResponse {
+    if (!DomainRegistry::isControlPlane()) {
+      return self::json(['error' => 'references API is control-plane only'], 403);
+    }
+    $secret = self::secret();
+    if ($secret === '') {
+      return self::json(['error' => 'ingest secret not configured'], 503);
+    }
+    $body = (string) $request->getContent();
+    if (strlen($body) > self::MAX_BODY) {
+      return self::json(['error' => 'payload too large'], 413);
+    }
+    if (!self::verifyHmac($body, (string) $request->headers->get('X-GS-Signature', ''), $secret)) {
+      return self::json(['error' => 'bad signature'], 401);
+    }
+    $payload = json_decode($body, TRUE);
+    if (!is_array($payload)) {
+      return self::json(['error' => 'invalid JSON'], 400);
+    }
+    try {
+      $res = $this->refStore->uploadReferenceCapture($payload);
+      return self::json($res);
+    }
+    catch (\InvalidArgumentException $e) {
+      return self::json(['error' => $e->getMessage()], 400);
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->error('Reference upload failed: @msg', ['@msg' => $e->getMessage()]);
+      return self::json(['error' => $e->getMessage()], 500);
+    }
   }
 
 }

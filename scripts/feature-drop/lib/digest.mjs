@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { APPS, QE_TOPICS, scrub, blocked, lint } from './guardrails.mjs';
 import { commitInfo, siteLayerDelta, registryDelta, sitesJsonBumps } from './classify.mjs';
 import { lookupAppWikiBody, cleanHumanTitle, lookupCuratedDigestCopy, lookupCuratedEntryCopy } from './app-knowledge.mjs';
+import { sanitizeLayerKeysForEntry } from './wiki-ref-rules.mjs';
 
 const GITHUB_BASE = 'https://github.com/lquessenberry/downtime-checker';
 const CT_FMT = new Intl.DateTimeFormat('en-CA', {
@@ -691,7 +692,7 @@ export function extractDigestItem(repo, sha) {
         lat: entry.lat ?? null,
         lon: entry.lon ?? null,
         z: entry.z ?? null,
-        layer_keys: entry.layer_keys || [],
+        layer_keys: sanitizeLayerKeysForEntry(entry.slug || scrub(entry.label).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), entry.label, entry.layer_keys || [], apps[0] || ''),
         pin_refs: entry.pin_refs || [scrub(entry.label)],
         framing_note: entry.framing_note || '',
       });

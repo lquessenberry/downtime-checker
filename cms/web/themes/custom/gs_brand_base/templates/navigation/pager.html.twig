@@ -1,0 +1,6 @@
+{% if items %}
+  <nav class="gs-digest__nav" aria-label="{{ 'Pagination'|t }}">
+    {% if items.previous %}<a href="{{ items.previous.href }}">&larr; {{ 'Previous'|t }}</a>{% else %}<span></span>{% endif %}
+    {% if items.next %}<a href="{{ items.next.href }}">{{ 'Next'|t }} &rarr;</a>{% else %}<span></span>{% endif %}
+  </nav>
+{% endif %}

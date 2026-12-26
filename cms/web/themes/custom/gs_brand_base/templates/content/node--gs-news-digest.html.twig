@@ -1,0 +1,22 @@
+<article{{ attributes.addClass('gs-digest') }}>
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow">
+      {% if node.field_digest_domain_key.value %}
+        <a href="/news/{{ node.field_digest_domain_key.value }}">{{ node.field_digest_domain_key.value }}</a> &middot;
+      {% endif %}
+      {{ node.field_digest_date.value }}
+    </p>
+    <h1 class="gs-digest__title">{{ label }}</h1>
+    {% if node.field_digest_deck.value %}
+      <p class="gs-digest__lede">{{ node.field_digest_deck.value }}</p>
+    {% endif %}
+    {% if digest_canonical_path %}
+      <div class="gs-digest__pills">
+        <a class="gs-pill-link gs-pill-link--globe" href="{{ digest_canonical_path }}">{{ 'Open digest view'|t }} &rarr;</a>
+      </div>
+    {% endif %}
+  </header>
+  <div class="gs-digest__prose">
+    {{ content }}
+  </div>
+</article>

@@ -1,0 +1,55 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for Global Status multidomain brand pages.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function gs_brand_theme_theme(): array {
+  return [
+    'gs_brand_home' => [
+      'variables' => [
+        'brand' => [],
+        'card_title' => '',
+        'card_copy' => '',
+        'show_trial_form' => FALSE,
+        'trial_token' => '',
+        'email' => '',
+        'news_url' => '/news',
+        'wiki_url' => '/wiki',
+        'pricing_url' => '/pricing',
+        'has_pricing' => FALSE,
+      ],
+    ],
+    'gs_brand_legal' => [
+      'variables' => [
+        'brand' => [],
+        'page' => 'privacy',
+        'title_text' => '',
+        'lede' => '',
+        'sections' => [],
+        'other_url' => '/terms',
+        'other_label' => 'Terms of Service',
+        'home_url' => '/',
+      ],
+    ],
+    'gs_brand_preview' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
+    'gs_quietearth_home' => [
+      'variables' => [
+        'brand' => [],
+        'news_url' => '/news',
+        'wiki_url' => '/wiki',
+        'addons' => [],
+      ],
+    ],
+  ];
+}

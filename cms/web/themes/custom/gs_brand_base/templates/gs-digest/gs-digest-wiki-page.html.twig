@@ -1,0 +1,82 @@
+<div class="gs-wiki-v2">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> · {{ space_label }}</p>
+    <h1 class="gs-digest__title">{{ title }}</h1>
+    <div class="gs-digest__pills">
+      {% if entry_type_label %}<span class="gs-badge gs-badge--type">{{ entry_type_label }}</span>{% endif %}
+      {% for d in domains %}
+        <a class="gs-badge gs-badge--domain" href="{{ d.url }}">{{ d.label }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <section class="gs-digest__section gs-digest__prose">
+    {{ body_html }}
+  </section>
+
+  {% if map_references %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Open on the Map'|t }}</h2>
+      <div class="gs-wiki-refs">
+        {% for ref in map_references %}
+          <figure class="gs-wiki-ref-card">
+            <a class="gs-wiki-ref-card__link" href="{{ ref.globe_url }}" target="_blank" rel="noopener">
+              {% if ref.screenshot_url %}
+                <img class="gs-wiki-ref-card__img" src="{{ ref.screenshot_url }}" alt="{{ ref.screenshot_alt }}" loading="lazy" width="1280" height="720">
+              {% else %}
+                <div class="gs-wiki-ref-card__placeholder">
+                  <span>{{ 'Map preview pending'|t }}</span>
+                </div>
+              {% endif %}
+              <figcaption class="gs-wiki-ref-card__meta">
+                <span class="gs-badge gs-badge--domain">{{ ref.app_domain }}</span>
+                <strong class="gs-wiki-ref-card__title">{{ ref.link_title }} ↗</strong>
+              </figcaption>
+            </a>
+            {% if ref.stage_url %}
+              <div class="gs-wiki-ref-card__aux">
+                <a class="gs-pill-link gs-pill-link--stage" href="{{ ref.stage_url }}">{{ 'Staging /globe'|t }} →</a>
+              </div>
+            {% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+      {% if coords %}<p class="gs-digest__precision">{{ coords }}</p>{% endif %}
+    </section>
+  {% elseif globe_links %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Open on the Map'|t }}</h2>
+      <div class="gs-digest__pills">
+        {% for gl in globe_links %}
+          <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}" target="_blank" rel="noopener">{{ gl.title }} ↗</a>
+          {% if gl.stage_url %}
+            <a class="gs-pill-link gs-pill-link--stage" href="{{ gl.stage_url }}">{{ 'Staging /globe'|t }} →</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if coords %}<p class="gs-digest__precision">{{ coords }}</p>{% endif %}
+    </section>
+  {% endif %}
+
+  {% if news_digests %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Mentioned in Daily Digests'|t }}</h2>
+      <div class="gs-digest__grid">
+        {% for d in news_digests %}
+          <a class="gs-digest__card" href="{{ d.url }}">
+            <div class="gs-digest__meta">
+              <span class="gs-badge gs-badge--domain">{{ d.domain }}</span>
+              <span>{{ d.date_label }}</span>
+            </div>
+            <strong>{{ d.title }}</strong>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <nav class="gs-digest__nav">
+    <a href="{{ wiki_index_url }}">← {{ 'All wiki pages'|t }}</a>
+    <a href="{{ news_index_url }}">{{ 'Daily news digests'|t }} →</a>
+  </nav>
+</div>
