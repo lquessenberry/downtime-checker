@@ -107,3 +107,31 @@ gs_digest.api_status:
     _access: 'TRUE'
   options:
     no_cache: TRUE
+
+gs_digest.api_references_list:
+  path: '/api/digest/references/list'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::referencesList'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_digest.api_references_sync:
+  path: '/api/digest/references/sync'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::referencesSync'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_digest.api_references_upload:
+  path: '/api/digest/references/upload'
+  defaults:
+    _controller: '\Drupal\gs_digest\Controller\DigestApiController::referencesUpload'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

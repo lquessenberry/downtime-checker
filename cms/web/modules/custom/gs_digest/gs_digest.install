@@ -242,6 +242,7 @@ function gs_digest_ensure_schema(): string {
   gs_digest_ensure_form_display('gs_digest_entry', array_column($entryFields, 0));
   gs_digest_ensure_form_display('gs_news_digest', array_column($digestFields, 0));
 
+  gs_digest_ensure_wiki_reference_schema();
   return 'gs_digest schema ensured (' . (count($created) ? implode(', ', $created) : 'already current') . ').';
 }
 
@@ -304,4 +305,60 @@ function gs_digest_ensure_form_display(string $bundle, array $fieldNames): void 
     $weight += 5;
   }
   $form->save();
+}
+
+
+/**
+ * Add fielded gs_wiki_reference content type for map screenshots & app links.
+ */
+function gs_digest_update_11002(): string {
+  if (!DomainRegistry::isControlPlane()) {
+    return 'Skipped gs_wiki_reference schema creation on brand multisite (reads control plane).';
+  }
+  return gs_digest_ensure_wiki_reference_schema();
+}
+
+/**
+ * Idempotently creates the gs_wiki_reference bundle and fields.
+ */
+function gs_digest_ensure_wiki_reference_schema(): string {
+  $created = [];
+  if (!NodeType::load('gs_wiki_reference')) {
+    NodeType::create([
+      'type' => 'gs_wiki_reference',
+      'name' => 'Wiki map reference',
+      'description' => 'One app /globe link and map screenshot for a wiki entry.',
+    ])->save();
+    $created[] = 'gs_wiki_reference';
+  }
+  $refFields = [
+    ['field_wiki_page', 'entity_reference', 'Wiki page', 1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_wiki_page' => 'gs_wiki_page']]]],
+    ['field_wiki_slug', 'string', 'Wiki slug', 1, ['max_length' => 191]],
+    ['field_app_domain', 'string', 'App domain', 1, ['max_length' => 128]],
+    ['field_globe_url', 'link', 'App /globe URL', 1, [], ['link_type' => 16, 'title' => 1]],
+    ['field_capture_url', 'string', 'Capture URL (embed=1)', 1, ['max_length' => 1024]],
+    ['field_capture_key', 'string', 'Capture dedupe key', 1, ['max_length' => 64]],
+    ['field_screenshot', 'image', 'Map screenshot', 1, ['uri_scheme' => 'public'], [
+      'file_directory' => 'wiki-refs',
+      'file_extensions' => 'webp png jpg jpeg',
+      'alt_field' => TRUE,
+      'alt_field_required' => FALSE,
+      'title_field' => FALSE,
+    ]],
+    ['field_screenshot_hash', 'string', 'Screenshot SHA-256', 1, ['max_length' => 64]],
+    ['field_capture_status', 'string', 'Capture status', 1, ['max_length' => 32]],
+    ['field_capture_error', 'string_long', 'Capture error / reason', 1],
+    ['field_capture_mode', 'string', 'Capture mode', 1, ['max_length' => 32]],
+    ['field_toggle_key', 'string', 'Interactive toggle key', 1, ['max_length' => 128]],
+    ['field_captured_at', 'timestamp', 'Captured at', 1],
+    ['field_link_title', 'string', 'Link title', 1, ['max_length' => 255]],
+    ['field_editorial_locked', 'boolean', 'Editorial lock', 1],
+    ['field_sort_delta', 'integer', 'Display order', 1],
+  ];
+  foreach ($refFields as $f) {
+    [$name, $type, $label, $card, $storageSettings, $fieldSettings] = array_pad($f, 6, []);
+    gs_digest_ensure_field('node', 'gs_wiki_reference', $name, $type, $label, $card, $storageSettings, $fieldSettings);
+  }
+  gs_digest_ensure_form_display('gs_wiki_reference', array_column($refFields, 0));
+  return 'gs_wiki_reference schema ensured (' . (count($created) ? implode(', ', $created) : 'already current') . ').';
 }
