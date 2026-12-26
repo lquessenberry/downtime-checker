@@ -646,6 +646,251 @@
     }
   ];
 
+
+  // GS-293: dated onward global destination pins — settlement routes from the European
+  // tribal regions to Russia & Eastern Europe, the Americas, Southern Africa, and Australasia.
+  // Traditional migration & heraldry associations, historical settlement, and legal heritage.
+  // Strictly historical and non-racial. Local emblem artwork; zero outbound links.
+  var GLOBAL_PINS = [
+    {
+      id: "gw-russia",
+      kindTag: "global",
+      shortName: "Russia & Eastern Europe",
+      name: "Russia & Eastern Europe — Scythian, Steppe & Rus' Corridor (c. 700 BC – AD 862–1700s)",
+      lat: 55.7558, lon: 37.6173,
+      region: "Black Sea Steppe → Dnieper & Don Rivers → Kievan Rus' → Moscow & Russia",
+      dateLabel: "c. 700 BC (Scythian steppe) → AD 862 (Rus') → AD 988 (Christianization) → 1700s",
+      yearStart: -700, yearEnd: 1799,
+      appearYear: -700,
+      color: "#f87171",
+      tribes: ["gad", "dan", "benjamin", "asher"],
+      from: "Black Sea steppe, the Caucasus corridor & Scandinavia",
+      tribalImg: "tribe-gad.svg", tribalCap: "Tribe of Gad", tribalSub: "Traditional heraldry paired with Russia & Lithuania",
+      countryImg: "onward-russia.svg", countryCap: "Russia & Eastern Europe Emblem", countrySub: "Steppe corridor, Kievan Rus' & Moscow",
+      routeText: "Two northern corridors meet here: the ancient Scythian and Sarmatian steppe route north of the Black Sea along the Don, Dnieper and Dniester (rivers named in the Dan place-name tradition), and the later Varangian (Norse-Rus') river route from Scandinavia across the Baltic to Novgorod, down the Dnieper through Kyiv, and onward to Moscow.",
+      scripture: "Genesis 49:19; Deuteronomy 33:20–21; Judges 18:29; 2 Kings 17:6",
+      scriptureNote: "Jacob said of Gad, 'a troop shall overcome him: but he shall overcome at the last.' Traditional charts pair Gad with Russia and Lithuania, and the Dan river-name trail (Don, Dnieper, Dniester) runs through this same northern corridor.",
+      history: "Greek writers from Herodotus (5th century BC) describe the Scythians of the Pontic steppe north of the Black Sea; Sarmatian and later Alan peoples followed them. In the 9th century AD Varangian (Norse) traders and rulers moved along the Baltic–Dnieper river route; the Primary Chronicle dates the calling of Rurik to AD 862. Kievan Rus' adopted Christianity under Vladimir the Great in AD 988. After the Mongol invasions the center of power shifted north-east, and Moscow rose to lead the Russian lands from the 14th–15th centuries, expanding across Siberia in the 16th–17th centuries.",
+      heraldryNote: "The emblem shows a gold steppe tree above the northern rivers, recalling the river corridor and the forested north where Novgorod, Kyiv and Moscow grew.",
+      routes: [
+        { style: "land", path: [[42.740, 44.620], [47.222, 39.720], [48.70, 44.50], [55.7558, 37.6173]] },
+        { style: "land", path: [[47.8388, 35.1396], [50.4501, 30.5234], [53.90, 27.56], [55.7558, 37.6173]] },
+        { style: "sea", path: [[59.3293, 18.0686], [59.95, 30.30], [58.5215, 31.2755], [54.80, 31.90], [50.4501, 30.5234], [53.20, 34.40], [55.7558, 37.6173]] }
+      ],
+      legal: [
+        ["Russkaya Pravda (11th century)", "The oldest East Slavic law code, begun under Yaroslav the Wise of Kievan Rus' (reigned 1019–1054) and expanded by his sons. It set penalties and compensation for homicide, bodily injury, theft, and damage to property, moving the Rus' lands from blood feud toward written justice."],
+        ["Nomocanon & Kormchaya Kniga", "After the Christianization of Rus' in AD 988, Byzantine church-law collections (the Nomocanon) were translated into Slavonic as the Kormchaya Kniga ('Pilot's Book'). These collections carried the Ten Commandments and Mosaic statutes from Exodus and Deuteronomy into Rus' church courts dealing with marriage, family duties, oaths, and moral offenses."],
+        ["Ten Commandments in Rus' law", "Church teaching and the Kormchaya upheld the Decalogue's bans on murder, theft, false testimony, adultery, and dishonoring parents, and treated oaths sworn before God as binding — a Biblical legal foundation alongside the customary Russkaya Pravda."]
+      ],
+      covenant: "Russia & Eastern Europe: Orthodox Christianity shaped Rus' and Russian public life for centuries; the 20th century brought state atheism under the Soviet Union (1922–1991), followed by a revival of Orthodox identification after 1991 alongside large non-religious and Muslim communities."
+    },
+    {
+      id: "gw-latinamerica",
+      kindTag: "global",
+      shortName: "Latin America",
+      name: "Latin America — Iberian Overseas Route (1492–1820s)",
+      lat: 19.4326, lon: -99.1332,
+      region: "Spain & Portugal (Iberia) → Caribbean → Mexico City, Lima & Brazil",
+      dateLabel: "1492 (Columbus) → 1521 (Mexico City) → 1535 (Lima) → 1500–1822 (Brazil)",
+      yearStart: 1492, yearEnd: 1825,
+      appearYear: 1492,
+      color: "#fbbf24",
+      tribes: ["simeon", "asher"],
+      from: "Spain & Portugal (Iberia)",
+      tribalImg: "tribe-simeon.svg", tribalCap: "Tribe of Simeon", tribalSub: "Traditional heraldry paired with Spain & Portugal",
+      countryImg: "onward-latinamerica.svg", countryCap: "Latin America Emblem", countrySub: "Iberian overseas route — Castile & Portugal",
+      routeText: "From Seville and Cádiz, Spanish fleets crossed the Atlantic by the Canary Islands and the Caribbean to New Spain (Mexico City) and, across the isthmus, down the Pacific to Lima. From Lisbon, Portuguese ships sailed the South Atlantic to Brazil (reached by Pedro Álvares Cabral in 1500).",
+      scripture: "Genesis 49:5–7; Isaiah 49:12 ('and these from the land of Sinim'); Isaiah 66:19 ('the isles afar off')",
+      scriptureNote: "Traditional charts pair Simeon with Iberia. The prophets' words about peoples coming from distant lands and 'the isles afar off' are often cited in migration studies of the overseas expansion from Europe.",
+      history: "Christopher Columbus reached the Caribbean in 1492. Hernán Cortés took Tenochtitlan in 1521, and Mexico City was built as the capital of New Spain. Francisco Pizarro founded Lima in 1535 as the capital of the Viceroyalty of Peru. Portugal settled Brazil from the 1530s. Spanish and Portuguese missionaries, settlers, and colonial governments spread Iberian language, law, and Christianity across the Americas until the independence movements of the 1810s–1820s.",
+      heraldryNote: "The emblem uses the red and gold of Castile with a gold castle, the charge of the Kingdom of Castile, representing the Iberian crowns that sent the overseas fleets.",
+      routes: [
+        { style: "sea", path: [[37.3891, -5.9845], [28.10, -15.40], [22.0, -40.0], [18.47, -66.11], [19.20, -96.13], [19.4326, -99.1332]] },
+        { style: "sea", path: [[18.47, -66.11], [9.36, -79.90], [-2.20, -80.90], [-12.0464, -77.0428]] },
+        { style: "sea", path: [[38.7223, -9.1393], [28.0, -20.0], [5.0, -30.0], [-12.9714, -38.5014], [-22.9068, -43.1729]] }
+      ],
+      legal: [
+        ["Las Siete Partidas (Alfonso X of Castile, compiled c. 1256–1265)", "The great Castilian law code opens from the premise that laws should be in agreement with the law of God and serve justice. Its First Partida treats the Christian faith and church law, and later Partidas set rules on marriage, family, property, contracts, witnesses, and crimes, drawing on Roman law, canon law, and Scripture."],
+        ["Laws of Burgos (1512) & the Laws of the Indies", "The Laws of Burgos, issued by Ferdinand II, were the first code governing Spanish settlers and the native peoples of the Americas, requiring Christian instruction and regulating labor. The later Recopilación de las Leyes de los Reynos de las Indias (1680) gathered colonial law under the Crown, framed in Christian natural-law terms."],
+        ["Ten Commandments foundations", "Iberian colonial law upheld the Decalogue's protections: sanctity of life (against murder), property (against theft), marriage and family, and honest witness in court."]
+      ],
+      covenant: ""
+    },
+    {
+      id: "gw-usa",
+      kindTag: "global",
+      shortName: "United States",
+      name: "United States — Atlantic Settlement (1607–1776)",
+      lat: 37.2090, lon: -76.7766,
+      region: "Britain & Northern Europe → Jamestown (1607), Plymouth (1620) & the Thirteen Colonies",
+      dateLabel: "1607 (Jamestown) → 1620 (Plymouth) → 1776 (Independence) → 1787–1789 (Constitution)",
+      yearStart: 1607, yearEnd: 1789,
+      appearYear: 1607,
+      color: "#60a5fa",
+      tribes: ["manasseh", "ephraim"],
+      from: "Britain & Northern Europe",
+      tribalImg: "tribe-manasseh.svg", tribalCap: "Tribe of Manasseh", tribalSub: "Bundle of arrows & diagonal cross",
+      countryImg: "country-usa.png", countryCap: "Great Seal of the United States", countrySub: "Bald Eagle clutching 13 arrows & olive branch",
+      routeText: "English ships crossed the North Atlantic to Virginia (Jamestown, 1607) and New England (Plymouth, 1620). Settlers from Britain, the Netherlands, Germany, Scandinavia, France and other northern European lands filled the Thirteen Colonies, which declared independence in 1776; the federal capital later rose at Washington, D.C.",
+      scripture: "Genesis 48:19 — 'he also shall become a people, and he also shall be great'; Genesis 49:22–24",
+      scriptureNote: "Jacob's blessing promised Manasseh that 'he also shall become a people, and he also shall be great.' Traditional migration charts pair Manasseh with the United States, whose Great Seal shows the eagle clutching thirteen arrows.",
+      history: "Jamestown, founded by the Virginia Company on May 14, 1607, was the first permanent English settlement in America. The Pilgrims landed at Plymouth in December 1620 and signed the Mayflower Compact. Over the next century thirteen colonies grew along the Atlantic coast, declared independence on July 4, 1776, and adopted the Constitution in 1787.",
+      heraldryNote: "Manasseh's traditional symbols — the bundle of arrows and the diagonal cross of Jacob's crossed arms — are compared with the Great Seal of the United States (1782), where the eagle holds thirteen arrows and an olive branch.",
+      routes: [
+        { style: "sea", path: [[51.5074, -0.1278], [49.50, -8.00], [44.00, -30.00], [38.50, -55.00], [37.2090, -76.7766]] },
+        { style: "sea", path: [[52.3676, 4.9041], [50.00, -12.00], [42.00, -45.00], [40.7128, -74.0060]] }
+      ],
+      legal: [
+        ["Massachusetts Body of Liberties (1641)", "Drafted by Nathaniel Ward, this was the first legal code of Massachusetts Bay. Its capital laws quote Scripture directly, including Exodus 21:12 on murder, Exodus 21:16 on man-stealing, and Exodus 22:18, grounding colonial criminal law in the Mosaic law."],
+        ["Fundamental Orders of Connecticut (1639)", "Often called the first written constitution, the Orders begin by declaring that 'the word of God requires' an orderly government, and the Connecticut Code of 1650 likewise drew its capital laws from Exodus 20–22."],
+        ["King Alfred's Doom Book (c. AD 893) & English Common Law", "Alfred the Great's law code opened with a translation of the Ten Commandments and the Mosaic judgments of Exodus 21–23, joined to Christian teaching. English Common Law grew from this foundation, and William Blackstone's Commentaries on the Laws of England (1765–1769) — the most-read law book in early America — taught that human law is founded on the law of nature and the law of revelation found in Scripture."],
+        ["Ten Commandments in American law", "Laws against murder, theft, and perjury, and protections for the Sabbath, family, and property, came to America through this Biblical and Common Law heritage. Moses holding the tablets of the Ten Commandments appears in the courtroom frieze of the U.S. Supreme Court building, among the great lawgivers of history."]
+      ],
+      covenant: "United States: Christian identification fell from about 90% in the mid-20th century to about 62–64% in recent Pew Research Center surveys, while the religiously unaffiliated ('nones') and non-Christian faiths grew."
+    },
+    {
+      id: "gw-canada",
+      kindTag: "global",
+      shortName: "Canada",
+      name: "Canada — British & French-Canadian Settlement (1608–1867)",
+      lat: 46.8139, lon: -71.2080,
+      region: "France (New France) & Britain → Quebec (1608), Nova Scotia & Confederation (1867)",
+      dateLabel: "1608 (Quebec) → 1713–1763 (Nova Scotia & British rule) → July 1, 1867 (Confederation)",
+      yearStart: 1608, yearEnd: 1867,
+      appearYear: 1608,
+      color: "#f472b6",
+      tribes: ["ephraim", "reuben"],
+      from: "France & Britain",
+      tribalImg: "tribe-ephraim.svg", tribalCap: "Tribe of Ephraim", tribalSub: "Wild bull / ox & unicorn horns",
+      countryImg: "onward-canada.svg", countryCap: "Canada Emblem", countrySub: "Maple leaf & Confederation 1867",
+      routeText: "French ships sailed the St. Lawrence to Quebec, founded by Samuel de Champlain in 1608, building New France. British and Scottish settlers came to Nova Scotia and, after 1763, to Quebec and the other colonies. The British North America Act united Ontario, Quebec, Nova Scotia and New Brunswick as the Dominion of Canada on July 1, 1867.",
+      scripture: "Genesis 48:19 — Ephraim 'shall become a multitude of nations'; Genesis 49:3–4 (Reuben)",
+      scriptureNote: "Traditional charts pair Ephraim with Great Britain and the Commonwealth 'company of nations,' and Reuben with France — the two founding settler peoples of Canada.",
+      history: "Jacques Cartier explored the St. Lawrence in 1534–1535. Champlain founded Quebec in 1608. Port-Royal in Acadia (1605) and later Halifax (1749) anchored Nova Scotia. Britain gained New France in 1763, Loyalists arrived after the American Revolution, and Confederation followed in 1867.",
+      heraldryNote: "Canada's maple-leaf emblem stands beside Ephraim's bull and unicorn horns and the French fleur-de-lis heritage of Quebec.",
+      routes: [
+        { style: "sea", path: [[48.8566, 2.3522], [49.40, -1.00], [47.50, -30.00], [47.00, -52.00], [49.20, -66.50], [46.8139, -71.2080]] },
+        { style: "sea", path: [[51.5074, -0.1278], [50.50, -12.00], [48.00, -40.00], [44.6488, -63.5752], [46.8139, -71.2080]] }
+      ],
+      legal: [
+        ["English Common Law (Alfred's Doom Book & Magna Carta)", "English Canada inherited the Common Law, whose early roots include King Alfred's Doom Book (c. AD 893), which opened with the Ten Commandments, and Magna Carta (1215), which affirmed lawful judgment and the liberties of the church."],
+        ["Quebec civil & Christian legal heritage", "French Canada kept the Coutume de Paris and, later, the Civil Code of Lower Canada (1866), within a strongly Catholic legal and social heritage that upheld marriage, family, and the moral law."],
+        ["Canadian Charter preamble (1982)", "The Canadian Charter of Rights and Freedoms begins: 'Whereas Canada is founded upon principles that recognize the supremacy of God and the rule of law.'"],
+        ["Ten Commandments foundations", "Canadian criminal law, rooted in Common Law, punishes homicide, theft, and false witness (perjury), and historically upheld marriage and property — protections that trace back to the Decalogue."]
+      ],
+      covenant: "Canada: the 2021 Census recorded about 53.3% of Canadians identifying as Christian, down from more than 90% in the mid-20th century, while the religiously unaffiliated and non-Christian faiths grew."
+    },
+    {
+      id: "gw-southafrica",
+      kindTag: "global",
+      shortName: "South Africa",
+      name: "South Africa — Cape Colony & Southern Route (1652–1910)",
+      lat: -33.9249, lon: 18.4241,
+      region: "Netherlands (Dutch Cape Colony) & Britain (1820 Settlers) → Cape Town & South Africa",
+      dateLabel: "1652 (Van Riebeeck at the Cape) → 1820 (British Settlers) → 1910 (Union of South Africa)",
+      yearStart: 1652, yearEnd: 1910,
+      appearYear: 1652,
+      color: "#34d399",
+      tribes: ["zebulun", "ephraim"],
+      from: "Netherlands & Britain",
+      tribalImg: "tribe-zebulun.svg", tribalCap: "Tribe of Zebulun", tribalSub: "Ancient sailing ship at harbor waves",
+      countryImg: "onward-southafrica.svg", countryCap: "South Africa Emblem", countrySub: "Cape sea route & Union 1910",
+      routeText: "The Dutch East India Company sent Jan van Riebeeck to establish a refreshment station at the Cape in 1652, on the sea road between Europe and Asia. British forces took the Cape in 1795 and 1806, and about 4,000 British settlers arrived in the Eastern Cape in 1820. The Union of South Africa was formed in 1910.",
+      scripture: "Genesis 49:13 — 'Zebulun shall dwell at the haven of the sea'; Genesis 48:19",
+      scriptureNote: "Traditional charts pair Zebulun, the maritime tribe, with the Netherlands and its seafaring republic, whose ships founded the Cape Colony; Ephraim is paired with Britain and the 1820 Settlers.",
+      history: "Van Riebeeck landed at Table Bay on April 6, 1652. Dutch, German and French Huguenot settlers (from 1688) formed the Cape's European farming community. Britain took permanent control in 1806, the 1820 Settlers arrived, the Great Trek began in the 1830s, and the Union of South Africa was established on May 31, 1910.",
+      heraldryNote: "Zebulun's sailing ship and harbor emblem matches the Dutch maritime station at the Cape, a haven for ships on the long route to the East Indies.",
+      routes: [
+        { style: "sea", path: [[52.3676, 4.9041], [49.00, -6.00], [36.14, -5.35], [28.29, -16.63], [14.92, -23.51], [0.00, -10.00], [-20.00, 5.00], [-33.9249, 18.4241]] },
+        { style: "sea", path: [[51.5074, -0.1278], [48.00, -7.00], [28.29, -16.63], [5.00, -15.00], [-25.00, 8.00], [-33.96, 25.60]] }
+      ],
+      legal: [
+        ["Roman-Dutch law", "The Cape Colony was governed under Roman-Dutch law, the system of the Netherlands described by Hugo Grotius in his Introduction to Dutch Jurisprudence (1631). Grotius and the Reformed jurists grounded law in Christian natural law and the moral law of Scripture. Roman-Dutch law remains the basis of South African common law."],
+        ["English Common Law", "After 1806 English Common Law influenced Cape procedure, evidence, and criminal law, bringing the same Biblical and Common Law heritage that shaped Britain."],
+        ["Cape ordinances & the Decalogue", "Early Cape ordinances of the Dutch Reformed community upheld the Ten Commandments in public life: punishment of homicide, theft, and perjury, and Sabbath, marriage, and family regulations."]
+      ],
+      covenant: ""
+    },
+    {
+      id: "gw-australia",
+      kindTag: "global",
+      shortName: "Australia",
+      name: "Australia — First Fleet & Commonwealth (1788–1901)",
+      lat: -33.8688, lon: 151.2093,
+      region: "Britain → Southern Ocean sea route (Cape of Good Hope) → Sydney Cove & the Commonwealth",
+      dateLabel: "January 26, 1788 (First Fleet, Sydney Cove) → January 1, 1901 (Federation)",
+      yearStart: 1788, yearEnd: 1901,
+      appearYear: 1788,
+      color: "#818cf8",
+      tribes: ["ephraim"],
+      from: "Britain",
+      tribalImg: "tribe-ephraim.svg", tribalCap: "Tribe of Ephraim", tribalSub: "Wild bull / ox & unicorn horns",
+      countryImg: "onward-australia.svg", countryCap: "Australia Emblem", countrySub: "Southern Cross & Commonwealth 1901",
+      routeText: "The First Fleet left Portsmouth in May 1787, called at Tenerife, Rio de Janeiro and Cape Town, then crossed the Southern Ocean to Botany Bay and Sydney Cove, where Captain Arthur Phillip raised the British flag on January 26, 1788. The six colonies federated as the Commonwealth of Australia on January 1, 1901.",
+      scripture: "Genesis 48:19 — 'a multitude of nations'; Isaiah 49:12 — 'lo, these shall come from far'",
+      scriptureNote: "Traditional charts pair Ephraim with Great Britain and the Commonwealth nations, including Australia, as part of the promised 'multitude (company) of nations.'",
+      history: "James Cook charted the east coast in 1770. The First Fleet of 11 ships arrived in 1788. Free settlers, churches, and schools grew through the 19th century, and the Commonwealth of Australia Constitution Act received royal assent in 1900, taking effect on January 1, 1901.",
+      heraldryNote: "The Australian flag's Southern Cross and Union Jack reflect the British heritage carried across the Southern Ocean.",
+      routes: [
+        { style: "sea", path: [[51.5074, -0.1278], [48.00, -7.00], [28.29, -16.63], [-22.9068, -43.1729], [-34.50, 18.00], [-40.00, 60.00], [-42.00, 110.00], [-38.00, 140.00], [-33.8688, 151.2093]] }
+      ],
+      legal: [
+        ["English Common Law brought in 1788", "The First Fleet carried English Common Law to New South Wales. That tradition reaches back to King Alfred's Doom Book (c. AD 893), which opened with the Ten Commandments, and to Magna Carta (1215)."],
+        ["Commonwealth of Australia Constitution Act (1900)", "The preamble declares that the people 'humbly relying on the blessing of Almighty God, have agreed to unite in one indissoluble Federal Commonwealth.'"],
+        ["Ten Commandments foundations", "Australian criminal and civil law protects life (against murder), property (against theft and fraud), and truth in court (against perjury) — core principles of the Decalogue carried through Common Law."]
+      ],
+      covenant: "Australia: the 2021 Census recorded about 43.9% of Australians identifying as Christian, down from about 96% in 1911, while 'No religion' rose to about 38.9% and non-Christian faiths grew."
+    },
+    {
+      id: "gw-newzealand",
+      kindTag: "global",
+      shortName: "New Zealand",
+      name: "New Zealand — Treaty of Waitangi & Dominion (1840–1907)",
+      lat: -41.2865, lon: 174.7762,
+      region: "Britain & Scotland → Sydney → Auckland, Wellington & Dunedin",
+      dateLabel: "February 6, 1840 (Treaty of Waitangi) → 1848 (Otago, Dunedin) → 1907 (Dominion)",
+      yearStart: 1840, yearEnd: 1907,
+      appearYear: 1840,
+      color: "#2dd4bf",
+      tribes: ["ephraim", "judah"],
+      from: "Britain & Scotland",
+      tribalImg: "tribe-ephraim.svg", tribalCap: "Tribe of Ephraim", tribalSub: "Wild bull / ox & unicorn horns",
+      countryImg: "onward-newzealand.svg", countryCap: "New Zealand Emblem", countrySub: "Southern Cross & Dominion 1907",
+      routeText: "British and Scottish settlers sailed the long route past the Cape of Good Hope and Australia to New Zealand. The Treaty of Waitangi was signed on February 6, 1840; Auckland (1840) and Wellington (1840) were founded soon after, Scottish settlers founded Dunedin in Otago in 1848, and New Zealand became a Dominion in 1907.",
+      scripture: "Genesis 48:19; Isaiah 49:12; Isaiah 66:19 ('the isles afar off')",
+      scriptureNote: "Traditional charts pair Ephraim with Great Britain and the Commonwealth, and Judah with the royal houses of Britain and Scotland, whose settlers helped found New Zealand.",
+      history: "Missionaries including Samuel Marsden (1814) brought Christianity to New Zealand. The Treaty of Waitangi (1840), translated into Māori by missionary Henry Williams, made New Zealand a British colony. Planned settlements followed at Wellington, Nelson, Dunedin (Free Church of Scotland, 1848) and Christchurch (Church of England, 1850). New Zealand became a Dominion on September 26, 1907.",
+      heraldryNote: "New Zealand's flag carries the Southern Cross and the Union Jack, reflecting its British and Scottish settler heritage.",
+      routes: [
+        { style: "sea", path: [[-33.8688, 151.2093], [-36.50, 160.00], [-36.8485, 174.7633], [-41.2865, 174.7762], [-45.8788, 170.5028]] },
+        { style: "sea", path: [[55.9533, -3.1883], [50.00, -6.00], [-34.00, 18.00], [-42.00, 80.00], [-45.00, 140.00], [-45.8788, 170.5028]] }
+      ],
+      legal: [
+        ["English Common Law", "New Zealand inherited English Common Law, with its roots in King Alfred's Ten Commandments code and Magna Carta, protecting life, property, and honest testimony."],
+        ["Treaty of Waitangi (1840) & missionary influence", "Christian missionaries helped draft, translate, and broker the Treaty of Waitangi, and Christian teaching shaped early colonial law and schooling."],
+        ["Crimes Act & oaths", "New Zealand's Crimes Act punishes homicide, theft, and perjury, and parliamentary and judicial oaths are sworn 'by Almighty God,' reflecting a legal order rooted in the Ten Commandments' protection of life, property, truthful witness, and family."]
+      ],
+      covenant: "New Zealand: the 2023 Census recorded about 32.3% of New Zealanders identifying as Christian, while more than half reported no religion."
+    }
+  ];
+
+  var globalById = {};
+  GLOBAL_PINS.forEach(function (gp) { globalById[gp.id] = gp; });
+
+  // GS-293: covenant warnings paired with factual, neutral religious-demographic census trends.
+  var COVENANT_SCRIPTURES = [
+    ["Deuteronomy 28:43–44", "“The stranger that is within thee shall get up above thee very high; and thou shalt come down very low. He shall lend to thee, and thou shalt not lend to him: he shall be the head, and thou shalt be the tail.” Listed among the covenant warnings given to Israel if it would not hearken to the voice of the LORD."],
+    ["Leviticus 26:14–17", "“But if ye will not hearken unto me, and will not do all these commandments… I will set my face against you, and ye shall be slain before your enemies.”"],
+    ["Isaiah 1:7", "“Your country is desolate, your cities are burned with fire: your land, strangers devour it in your presence.” The prophet's warning to Judah when the nation forsook God's law."],
+    ["2 Chronicles 7:14", "“If my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin, and will heal their land.” The Biblical call to humility, repentance, and spiritual renewal."]
+  ];
+  var COVENANT_TRENDS = [
+    ["United Kingdom & Western Europe", "Since the 1960s, church attendance has declined across the UK, France, Germany, the Netherlands and Sweden, alongside growing religiously unaffiliated and non-Christian communities, partly through global migration. The England & Wales 2021 Census recorded Christians falling below half for the first time, at about 46.2%, while the religiously unaffiliated rose to about 37.2% and non-Christian faiths, including Islam, Hinduism and Sikhism, grew."],
+    ["Canada, Australia & New Zealand", "National censuses show sharp drops in Christian identification alongside rising secularism and non-Christian religious communities: about 53.3% Christian in Canada (2021), about 43.9% in Australia (2021), and about 32.3% in New Zealand (2023)."],
+    ["United States", "The Christian share fell from about 90% in the mid-20th century to about 62–64% in recent Pew Research Center surveys, alongside growth in the religiously unaffiliated and non-Christian faiths."]
+  ];
+  var EUROPE_COVENANT_TRIBES = ["ephraim", "judah", "levi", "reuben", "issachar", "zebulun", "asher", "manasseh"];
+
   var evidenceById = {};
   EVIDENCE_PINS.forEach(function (ep) { evidenceById[ep.id] = ep; });
 
@@ -691,7 +936,7 @@
       sub: def.sub,
       kind: KIND,
       color: def.color,
-      count: TRIBES.length + DOCS.length + DAN_TRAIL_PINS.length + EVIDENCE_PINS.length,
+      count: TRIBES.length + DOCS.length + DAN_TRAIL_PINS.length + EVIDENCE_PINS.length + GLOBAL_PINS.length,
       desc: def.desc,
       credit: def.credit
     });
@@ -775,6 +1020,48 @@
       entities.push(lab);
     });
 
+    // GS-293: onward global routes from the European tribal regions
+    GLOBAL_PINS.forEach(function (gp) {
+      gp.routes.forEach(function (rt) {
+        var flat = [];
+        rt.path.forEach(function (pt) { flat.push(pt[1], pt[0]); });
+        var col = Cesium.Color.fromCssColorString(gp.color).withAlpha(0.9);
+        var ent = viewerRef.entities.add({
+          name: gp.name,
+          polyline: {
+            positions: Cesium.Cartesian3.fromDegreesArray(flat),
+            width: rt.style === "sea" ? 3.5 : 4.5,
+            clampToGround: true,
+            material: rt.style === "sea"
+              ? new Cesium.PolylineDashMaterialProperty({ color: col, dashLength: 14 })
+              : new Cesium.PolylineArrowMaterialProperty(col)
+          }
+        });
+        ent._bmTribeId = gp.id;
+        ent._bmLayerKey = layerKey;
+        entities.push(ent);
+      });
+      var lab = viewerRef.entities.add({
+        name: gp.name,
+        position: Cesium.Cartesian3.fromDegrees(gp.lon, gp.lat, 0),
+        label: {
+          text: gp.shortName + "\n" + gp.dateLabel.split(" \u2192 ")[0].replace(/ \(.*\)$/, ""),
+          font: "600 12px system-ui, sans-serif",
+          fillColor: Cesium.Color.fromCssColorString("#fff7e0"),
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 3,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          showBackground: true,
+          backgroundColor: Cesium.Color.fromCssColorString(gp.color).withAlpha(0.55),
+          pixelOffset: new Cesium.Cartesian2(0, -16),
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        }
+      });
+      lab._bmLayerKey = layerKey;
+      entities.push(lab);
+    });
+
     routeHandles[layerKey] = entities;
     if (viewerRef.scene && viewerRef.scene.requestRender) viewerRef.scene.requestRender();
   }
@@ -807,16 +1094,21 @@
 
   function openTribeById(tribeId, layerKey) {
     var key = layerKey || "bm-tribes-heraldry";
-    var items = activeItemsByKey[key] || activeItemsByKey["bm-tribes-heraldry"] || activeItemsByKey["bm-era4-tribe-migrations"];
-    if (!items) return;
+    var items = activeItemsByKey[key] || activeItemsByKey["bm-tribes-heraldry"] || activeItemsByKey["bm-era4-tribe-migrations"] || [];
     var match = null;
     for (var i = 0; i < items.length; i += 1) {
       if (items[i].bmId === tribeId) { match = items[i]; break; }
     }
+    if (!match && globalById[tribeId]) {
+      var g = globalById[tribeId];
+      match = { lat: g.lat, lon: g.lon, name: g.name, bmId: g.id, bmKind: "global", bmLayer: key };
+    }
     if (!match) return;
-    if (viewerRef && !viewerRef.isDestroyed() && root.Cesium) {
+    var camViewer = (viewerRef && !viewerRef.isDestroyed()) ? viewerRef : ((root.GsaBibleMigrationTimeline && root.GsaBibleMigrationTimeline.state && root.GsaBibleMigrationTimeline.state.viewer) || null);
+    if (camViewer && !camViewer.isDestroyed() && root.Cesium) {
+      viewerRef = viewerRef || camViewer;
       var Cesium = root.Cesium;
-      viewerRef.camera.flyTo({
+      camViewer.camera.flyTo({
         destination: Cesium.Cartesian3.fromDegrees(match.lon, match.lat, 2400000),
         orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 },
         duration: 0.9
@@ -843,6 +1135,24 @@
       var lk = btn.getAttribute("data-bm-layer") || "";
       openTribeById(tid, lk);
     });
+  }
+
+  function covenantHtml(brief, compact) {
+    var h = ['<div class="bm-section bm-covenant-box"><span class="bm-section-title">Covenant Warnings &amp; Modern Religious-Demographic Shifts (20th–21st Century)</span>'];
+    if (brief) h.push('<div class="bm-cov-brief">' + esc(brief) + '</div>');
+    h.push('<span class="bm-cov-sub">Scripture on Turning from God &amp; Covenant Warnings</span>');
+    COVENANT_SCRIPTURES.forEach(function (r) {
+      h.push('<div class="bm-cov-row"><span class="bm-cov-ref">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>');
+    });
+    if (!compact) {
+      h.push('<span class="bm-cov-sub">Religious-Demographic &amp; Migration Trends in Historically Christian Nations</span>');
+      COVENANT_TRENDS.forEach(function (r) {
+        h.push('<div class="bm-cov-row"><span class="bm-cov-ref">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>');
+      });
+    }
+    h.push('<span class="bm-cov-note">Presented as Biblical covenant teaching and neutral, verifiable census and survey trends, focused on spiritual faithfulness and repentance — not on any people group.</span>');
+    h.push('</div>');
+    return h.join("");
   }
 
   var loader = {
@@ -890,6 +1200,14 @@
           size: 14, color: ep.color
         });
       });
+      GLOBAL_PINS.forEach(function (gp) {
+        items.push({
+          lat: gp.lat, lon: gp.lon, name: gp.name, region: gp.region,
+          dateLabel: gp.dateLabel, yearStart: gp.yearStart, yearEnd: gp.yearEnd,
+          bmId: gp.id, bmKind: "global", bmLayer: Lr.key, xlKey: Lr.key,
+          size: 15, color: gp.color
+        });
+      });
       activeItemsByKey[Lr.key] = items;
       var h = api.drawPins(Lr, s, items);
       drawMigrationRoutes(Lr.key);
@@ -924,6 +1242,11 @@
           EVIDENCE_PINS.map(function (ep) {
             var cls = ep.id === currentId ? "bm-nav-btn is-evidence is-current" : "bm-nav-btn is-evidence";
             return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(ep.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(ep.shortName) + '</button>';
+          }).join("") +
+          '<span class="bm-nav-group-label">Onward Global Destinations (Europe → Worldwide)</span>' +
+          GLOBAL_PINS.map(function (gp) {
+            var cls = gp.id === currentId ? "bm-nav-btn is-global is-current" : "bm-nav-btn is-global";
+            return '<button type="button" class="' + cls + '" data-bm-jump="' + esc(gp.id) + '" data-bm-layer="' + esc(lk) + '">' + esc(gp.shortName) + '</button>';
           }).join("") +
         '</div>';
       }
@@ -989,6 +1312,51 @@
         pout.push(renderNavBar(danPin.id));
         pout.push('<span class="gsx-card-credit">Traditional Danite toponymy landmark. Local artwork; zero outbound links.</span>');
         return pout.join("");
+      }
+
+      var gp = globalById[item.bmId];
+      if (gp) {
+        var gout = [];
+        gout.push('<span class="bm-kicker">ONWARD GLOBAL MIGRATION · ' + esc(gp.shortName.toUpperCase()) + '</span>');
+        gout.push('<span class="gsx-card-region">' + esc(gp.region) + '</span>');
+        gout.push('<span class="bm-date-badge">' + esc(gp.dateLabel) + '</span>');
+        gout.push(
+          '<div class="bm-heraldry-grid">' +
+            '<div class="bm-heraldry-card">' +
+              '<span class="bm-heraldry-role">Tribal Heraldry</span>' +
+              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(gp.tribalImg) + '" alt="' + esc(gp.tribalCap) + '" loading="eager" /></div>' +
+              '<span class="bm-heraldry-cap">' + esc(gp.tribalCap) + '</span>' +
+              '<span class="bm-heraldry-sub">' + esc(gp.tribalSub) + '</span>' +
+            '</div>' +
+            '<div class="bm-heraldry-card">' +
+              '<span class="bm-heraldry-role">Destination Emblem</span>' +
+              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(gp.countryImg) + '" alt="' + esc(gp.countryCap) + '" loading="eager" /></div>' +
+              '<span class="bm-heraldry-cap">' + esc(gp.countryCap) + '</span>' +
+              '<span class="bm-heraldry-sub">' + esc(gp.countrySub) + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+        gout.push('<div class="bm-section"><span class="bm-section-title">Onward Route from Europe</span><b>From:</b> ' + esc(gp.from) + '<br/>' + esc(gp.routeText) + '</div>');
+        gout.push('<div class="bm-section"><span class="bm-section-title">What Happened (Historical Settlement)</span>' + esc(gp.history) + '</div>');
+        gout.push('<div class="bm-section"><span class="bm-section-title">Biblical &amp; Traditional Migration Notes</span>' + esc(gp.scriptureNote) + '<span class="bm-scripture">Scripture: ' + esc(gp.scripture) + '</span></div>');
+        gout.push('<div class="bm-section"><span class="bm-section-title">Heraldry &amp; Emblem</span>' + esc(gp.heraldryNote) + '</div>');
+        gout.push(
+          '<div class="bm-section bm-legal-box"><span class="bm-section-title">Biblical &amp; Ten Commandments Legal Foundations</span>' +
+          gp.legal.map(function (row) {
+            return '<div class="bm-legal-row"><span class="bm-legal-name">' + esc(row[0]) + '</span><span class="bm-legal-text">' + esc(row[1]) + '</span></div>';
+          }).join("") +
+          '</div>'
+        );
+        gout.push(covenantHtml(gp.covenant, !gp.covenant));
+        gout.push(
+          '<div class="bm-legend">' +
+            '<span class="bm-legend-item"><i style="background:#f3c969"></i>Overland Exile Corridor (Assyria → Caucasus → Europe)</span>' +
+            '<span class="bm-legend-item"><i style="background:#43b581;border-top:2px dashed #43b581;height:0"></i>Sea Corridors (Mediterranean &amp; onward global routes)</span>' +
+          '</div>'
+        );
+        gout.push(renderNavBar(gp.id));
+        gout.push('<span class="gsx-card-credit">Dated onward settlement route, traditional migration &amp; heraldry overview, and historical legal heritage. Local artwork; zero outbound links.</span>');
+        return gout.join("");
       }
 
       var t = byId[item.bmId] || TRIBES[0];
@@ -1070,6 +1438,10 @@
         '</div>'
       );
 
+      if (EUROPE_COVENANT_TRIBES.indexOf(t.id) >= 0) {
+        out.push(covenantHtml("European origin context (" + t.country + "): since the 1960s, church attendance has declined across the United Kingdom and Western Europe, alongside growing religiously unaffiliated and non-Christian communities. England & Wales 2021 Census: Christians about 46.2%, religiously unaffiliated about 37.2%.", true));
+      }
+
       // Route legend
       out.push(
         '<div class="bm-legend">' +
@@ -1139,6 +1511,7 @@
   document.addEventListener("DOMContentLoaded", observeCard);
 
   function register() {
+    bindGlobalClicks();
     if (root.GsaExtraLayers && root.GsaExtraLayers.register) root.GsaExtraLayers.register(KIND, loader);
   }
   register();
@@ -1149,6 +1522,7 @@
     docs: DOCS,
     danTrailPins: DAN_TRAIL_PINS,
     evidencePins: EVIDENCE_PINS,
+    globalPins: GLOBAL_PINS,
     byId: byId,
     docById: docById,
     danPinById: danPinById,
