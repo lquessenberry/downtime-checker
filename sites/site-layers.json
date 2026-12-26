@@ -52,7 +52,7 @@
     },
     {
       "group": "bible-timeline",
-      "name": "Play Timeline: Fall of Jerusalem (AD 64–70)",
+      "name": "Play Timeline: Fall of Jerusalem (AD 64–74)",
       "attrs": "data-xl-toggle=fj-play-fall-jerusalem data-xl-sub=Fall of Jerusalem & First Jewish–Roman War"
     },
     {
@@ -327,7 +327,7 @@
     },
     {
       "group": "bible-era-6",
-      "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)",
+      "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–74)",
       "attrs": "data-xl-toggle=fj-era6-fall-jerusalem data-xl-sub=Early Church & Revelation"
     },
     {
@@ -522,7 +522,7 @@
     },
     {
       "group": "bible-prophecy",
-      "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–70)",
+      "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–74)",
       "attrs": "data-xl-toggle=fj-prophecy-fall-jerusalem data-xl-sub=Matthew 24, Luke 21 & Revelation · AD 64–81"
     },
     {
