@@ -204,6 +204,7 @@ final class ControlPlaneReader {
     $row['layers'] = $this->fetchReferencedNodes($nid, 'node__field_layers', 'field_layers_target_id');
     $row['pins'] = $this->fetchReferencedNodes($nid, 'node__field_pins', 'field_pins_target_id');
     $row['globe_links'] = $this->fetchLinks($nid, 'node__field_globe_links', 'field_globe_links');
+    $row['map_references'] = $this->fetchWikiReferences($nid, (string) ($row['slug'] ?? ''));
     $row['content_items'] = $this->fetchReferencedNodes($nid, 'node__field_content_item', 'field_content_item_target_id', FALSE);
     $row['neighbors'] = $this->fetchDigestNeighbors((string) $row['domain'], (string) $row['digest_date']);
     return $row;
@@ -500,6 +501,76 @@ final class ControlPlaneReader {
     $st = $this->pdo()->prepare("SELECT $col val FROM $table WHERE entity_id = :nid ORDER BY delta ASC");
     $st->execute([':nid' => $nid]);
     return array_column($st->fetchAll(), 'val');
+  }
+
+
+  public function fetchWikiReferences(int $nid, string $slug = ''): array {
+    try {
+      $sql = "SELECT n.nid,
+          gu.field_globe_url_uri globe_url,
+          gu.field_globe_url_title globe_title,
+          ad.field_app_domain_value app_domain,
+          lt.field_link_title_value link_title,
+          cs.field_capture_status_value capture_status,
+          cm.field_capture_mode_value capture_mode,
+          tk.field_toggle_key_value toggle_key,
+          ck.field_capture_key_value capture_key,
+          sd.field_sort_delta_value sort_delta,
+          sh.field_screenshot_alt screenshot_alt,
+          fm.uri screenshot_uri
+        FROM node_field_data n
+        LEFT JOIN node__field_wiki_page wp ON wp.entity_id = n.nid
+        LEFT JOIN node__field_wiki_slug ws ON ws.entity_id = n.nid
+        LEFT JOIN node__field_globe_url gu ON gu.entity_id = n.nid
+        LEFT JOIN node__field_app_domain ad ON ad.entity_id = n.nid
+        LEFT JOIN node__field_link_title lt ON lt.entity_id = n.nid
+        LEFT JOIN node__field_capture_status cs ON cs.entity_id = n.nid
+        LEFT JOIN node__field_capture_mode cm ON cm.entity_id = n.nid
+        LEFT JOIN node__field_toggle_key tk ON tk.entity_id = n.nid
+        LEFT JOIN node__field_capture_key ck ON ck.entity_id = n.nid
+        LEFT JOIN node__field_sort_delta sd ON sd.entity_id = n.nid
+        LEFT JOIN node__field_screenshot sh ON sh.entity_id = n.nid
+        LEFT JOIN file_managed fm ON fm.fid = sh.field_screenshot_target_id
+        WHERE n.type = 'gs_wiki_reference' AND n.status = 1
+          AND (wp.field_wiki_page_target_id = :nid OR (:slug <> '' AND ws.field_wiki_slug_value = :slug))
+        ORDER BY COALESCE(sd.field_sort_delta_value, 0) ASC, n.nid ASC";
+      $st = $this->pdo()->prepare($sql);
+      $st->execute([':nid' => $nid, ':slug' => $slug]);
+      $rows = $st->fetchAll();
+      foreach ($rows as &$r) {
+        $uri = (string) ($r['screenshot_uri'] ?? '');
+        $r['screenshot_url'] = str_starts_with($uri, 'public://')
+          ? ('/sites/default/files/' . substr($uri, strlen('public://')))
+          : '';
+      }
+      return $rows;
+    }
+    catch (\Throwable) {
+      return [];
+    }
+  }
+
+  public function listWikiPagesForReferences(bool $includePyrateradio = TRUE, int $limit = 1000): array {
+    $limit = max(1, min(2000, $limit));
+    $spaces = $includePyrateradio ? "('app_reference', 'pyrateradio')" : "('app_reference')";
+    $sql = "SELECT n.nid, n.title,
+        m.field_machine_name_value slug,
+        ws.field_wiki_space_value space,
+        lk.field_editorial_locked_value locked
+      FROM node_field_data n
+      LEFT JOIN node__field_machine_name m ON m.entity_id = n.nid
+      INNER JOIN node__field_wiki_space ws ON ws.entity_id = n.nid AND ws.field_wiki_space_value IN $spaces
+      LEFT JOIN node__field_editorial_locked lk ON lk.entity_id = n.nid
+      WHERE n.type = 'gs_wiki_page' AND n.status = 1
+      ORDER BY n.nid ASC
+      LIMIT $limit";
+    $pages = $this->pdo()->query($sql)->fetchAll();
+    foreach ($pages as &$p) {
+      $p['locked'] = !empty($p['locked']);
+      $p['globe_links'] = $this->fetchLinks((int) $p['nid'], 'node__field_globe_links', 'field_globe_links');
+      $p['existing_refs'] = $this->fetchWikiReferences((int) $p['nid'], (string) ($p['slug'] ?? ''));
+    }
+    return $pages;
   }
 
 }

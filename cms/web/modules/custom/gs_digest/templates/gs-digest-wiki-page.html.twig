@@ -14,7 +14,36 @@
     {{ body_html }}
   </section>
 
-  {% if globe_links %}
+  {% if map_references %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Open on the Map'|t }}</h2>
+      <div class="gs-wiki-refs">
+        {% for ref in map_references %}
+          <figure class="gs-wiki-ref-card">
+            <a class="gs-wiki-ref-card__link" href="{{ ref.globe_url }}" target="_blank" rel="noopener">
+              {% if ref.screenshot_url %}
+                <img class="gs-wiki-ref-card__img" src="{{ ref.screenshot_url }}" alt="{{ ref.screenshot_alt }}" loading="lazy" width="640" height="360">
+              {% else %}
+                <div class="gs-wiki-ref-card__placeholder">
+                  <span>{{ 'Map preview pending'|t }}</span>
+                </div>
+              {% endif %}
+              <figcaption class="gs-wiki-ref-card__meta">
+                <span class="gs-badge gs-badge--domain">{{ ref.app_domain }}</span>
+                <strong class="gs-wiki-ref-card__title">{{ ref.link_title }} ↗</strong>
+              </figcaption>
+            </a>
+            {% if ref.stage_url %}
+              <div class="gs-wiki-ref-card__aux">
+                <a class="gs-pill-link gs-pill-link--stage" href="{{ ref.stage_url }}">{{ 'Staging /globe'|t }} →</a>
+              </div>
+            {% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+      {% if coords %}<p class="gs-digest__precision">{{ coords }}</p>{% endif %}
+    </section>
+  {% elseif globe_links %}
     <section class="gs-digest__section">
       <h2>{{ 'Open on the Map'|t }}</h2>
       <div class="gs-digest__pills">

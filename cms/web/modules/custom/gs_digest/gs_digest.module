@@ -80,6 +80,7 @@ function gs_digest_theme(): array {
         'locked' => FALSE,
         'framing_note' => '',
         'globe_links' => [],
+        'map_references' => [],
         'precision_label' => '',
         'coords' => '',
         'body_html' => '',

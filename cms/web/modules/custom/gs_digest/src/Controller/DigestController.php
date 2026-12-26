@@ -245,6 +245,29 @@ final class DigestController extends ControllerBase {
     foreach ($digest['wiki_entries'] as $w) {
       $wikiEntries[] = ['title' => (string) $w['title'], 'url' => $this->withPreview('/wiki/' . $w['slug'], $preview)];
     }
+    $mapReferences = [];
+    foreach (($page['map_references'] ?? []) as $mr) {
+      $gUrl = (string) ($mr['globe_url'] ?? '');
+      if ($gUrl === '') {
+        continue;
+      }
+      $stageUrl = '';
+      if (str_contains($gUrl, '://globalstatus.app/')) {
+        $q = parse_url($gUrl, PHP_URL_QUERY);
+        $stageUrl = '/globe' . ($q ? ('?' . $q) : '');
+      }
+      $dom = (string) ($mr['app_domain'] ?? '');
+      $mapReferences[] = [
+        'globe_url' => $gUrl,
+        'stage_url' => $stageUrl,
+        'app_domain' => $dom,
+        'link_title' => (string) ($mr['link_title'] ?: ($mr['globe_title'] ?: ('Open on ' . $dom))),
+        'screenshot_url' => (string) ($mr['screenshot_url'] ?? ''),
+        'screenshot_alt' => (string) ($mr['screenshot_alt'] ?: ($page['title'] . ' on ' . $dom)),
+        'capture_status' => (string) ($mr['capture_status'] ?? 'pending'),
+        'capture_mode' => (string) ($mr['capture_mode'] ?? 'url'),
+      ];
+    }
     $refs = [];
     foreach ($digest['layers'] as $l) {
       $refs[] = (string) $l['title'];
@@ -383,6 +406,7 @@ final class DigestController extends ControllerBase {
       '#locked' => !empty($page['locked']),
       '#framing_note' => (string) ($page['framing_note'] ?? ''),
       '#globe_links' => $globeLinks,
+      '#map_references' => $mapReferences,
       '#precision_label' => !empty($page['link_precision']) ? DomainRegistry::precisionLabel((string) $page['link_precision']) : '',
       '#coords' => $coords,
       '#body_html' => Markup::create($this->renderMarkdown((string) ($page['body_md'] ?? ''))),
@@ -392,7 +416,7 @@ final class DigestController extends ControllerBase {
       '#source_commits' => array_map('strval', $page['source_commits'] ?? []),
       '#wiki_index_url' => $this->withPreview('/wiki', $preview),
       '#news_index_url' => $this->withPreview('/news', $preview),
-    ], ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_news_digest']);
+    ], ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_wiki_reference', 'node_list:gs_news_digest']);
   }
 
   private function digestCardData(array $d, string $preview): array {
