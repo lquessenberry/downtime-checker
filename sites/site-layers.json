@@ -571,6 +571,11 @@
       "attrs": "data-xl-toggle=bgr-rome-paul-nero data-xl-sub=Early Church & Revelation"
     },
     {
+      "group": "bible-era-6",
+      "name": "Revelation & First-Century Context (AD 65–96)",
+      "attrs": "data-xl-toggle=brc-revelation-context data-xl-sub=Early Church & Revelation"
+    },
+    {
       "group": "bible-era-7",
       "name": "Early Church, Fathers & Councils (AD 100–600)",
       "attrs": "data-xl-toggle=bch-early-church-councils data-xl-sub=Church History"
