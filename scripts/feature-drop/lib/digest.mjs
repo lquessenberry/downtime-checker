@@ -761,7 +761,7 @@ export function extractDigestItem(repo, sha) {
         lat: pc ? pc[0] : null,
         lon: pc ? pc[1] : null,
         z: pc ? pc[2] : null,
-        layer_keys: layerKeys.slice(0, 4),
+        layer_keys: sanitizeLayerKeysForEntry(label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), label, [], apps[0] || ''),
         framing_note: framingNoteFor(label + ' ' + scanText),
       });
     }

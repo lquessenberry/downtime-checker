@@ -14,9 +14,11 @@ use Drupal\Core\Site\Settings;
  *   z         camera height in meters
  *   hd, pt    heading / pitch in degrees (optional)
  *   on        comma-separated layer keys (bare = builtin, x: = extra, c: = cams, f: = feed)
- * Additional noglobe.app parameter (flat-earth-boot.js):
- *   flat=1|0  show or hide flat-earth projection button
- * Note: map-link.js does NOT support a pin=<id> auto-open query parameter.
+ * Additional deep-link parameters:
+ *   flat=1|0  show or hide flat-earth projection button (noglobe.app)
+ *   sim=<id>  passive simulator auto-open (globalsims.app / globalstatus.app)
+ *   sdr=<id>  passive RF map layer auto-open (hfspots, repeaters, rfcov — never hardware radio)
+ *   pin=<str> pin card auto-open inside an enabled extra layer
  */
 final class DomainRegistry {
 
@@ -317,11 +319,33 @@ final class DomainRegistry {
 
   public static function precisionLabel(string $precision): string {
     return match ($precision) {
-      'camera_and_layer' => 'Camera + layer link (pin auto-open not supported by map-link.js)',
+      'pin_direct' => 'Direct pin link (centers and opens pin card)',
+      'camera_and_layer' => 'Camera + layer link (opens with layer enabled at coordinates)',
       'layer_only' => 'Layer toggle link (opens with layer enabled)',
+      'tool_direct' => 'Direct tool/simulator link (opens requested simulator or RF layer)',
       'camera_only' => 'Camera view link (centers on coordinates)',
       default => 'App link (no exact pin/layer link available)',
     };
+  }
+
+  /**
+   * Ensure a link title ending in " on <Site Name>" matches the URI's actual domain.
+   */
+  public static function fixLinkTitleDomain(string $uri, string $title): string {
+    $host = strtolower((string) parse_url($uri, PHP_URL_HOST));
+    if (!isset(self::DOMAINS[$host])) {
+      return $title;
+    }
+    $expected = self::DOMAINS[$host]['label'];
+    if (preg_match('/^(.+?\bon\s+)([A-Za-z][A-Za-z ]+)$/u', $title, $m)) {
+      $existing = trim($m[2]);
+      foreach (self::DOMAINS as $meta) {
+        if (strcasecmp($existing, $meta['label']) === 0 || strcasecmp($existing, $meta['short']) === 0) {
+          return $m[1] . $expected;
+        }
+      }
+    }
+    return $title;
   }
 
   public static function domainSlug(string $domain): string {

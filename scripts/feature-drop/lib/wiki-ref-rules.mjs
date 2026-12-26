@@ -121,7 +121,7 @@ const BIGFOOT_ONLY_KEYS = new Set([
  * Default PyrateRadio page -> app /globe mapping (never remove/hide PyrateRadio).
  */
 export const PYRATERADIO_DOMAIN_BY_SLUG = {
-  'pyrateradio-quietearth': { domain: 'quietearth.app', url: 'https://quietearth.app/globe', title: 'Open QuietEarth globe' },
+  'pyrateradio-quietearth': { domain: 'quietearth.app', url: 'https://quietearth.app/globe?on=stream,amfm&splash=0&welcome=0', title: 'Open QuietEarth radio layers' },
   'pyrateradio-home': { domain: 'sdr-mesh.app', url: 'https://sdr-mesh.app/globe?on=stream,amfm', title: 'Open SDR & Mesh radio map' },
   'pyrateradio-p2p-fta': { domain: 'sdr-mesh.app', url: 'https://sdr-mesh.app/globe?on=stream,mesh', title: 'Open SDR & Mesh radio map' },
   'pyrateradio-bands': { domain: 'sdr-mesh.app', url: 'https://sdr-mesh.app/globe?on=stream,amfm', title: 'Open SDR & Mesh radio map' },
@@ -234,23 +234,26 @@ export function resolveWikiReference({ slug, title = '', uri = '', domain = '', 
     reason = 'fixed_bigfoot_exodus_bug';
   }
 
-  // 2. SDR layers stay out of shareable URLs on purpose; capture clicks toggle.
+  // 2. Passive SDR RF map layers (never starts hardware radio).
   if (SDR_TOGGLE_BY_SLUG[s] && appDomain === 'sdr-mesh.app') {
     captureMode = 'sdr_toggle';
     toggleKey = SDR_TOGGLE_BY_SLUG[s];
+    params.set('sdr', toggleKey);
     if (params.has('on')) {
       const cleaned = (params.get('on') || '').split(',').filter((x) => !['hfspots', 'repeaters', 'rfcov'].includes(x));
       if (cleaned.length) params.set('on', cleaned.join(','));
       else params.delete('on');
-      changed = true;
     }
-    reason = reason || 'sdr_toggle_capture';
+    changed = true;
+    reason = reason || 'sdr_deep_link';
   }
-  // 3. Simulators aren't serialized in map links; capture clicks [data-sim-toggle].
+  // 3. Passive simulators open directly via sim=<id>.
   else if (SIM_TOGGLE_BY_SLUG[s] && appDomain === 'globalsims.app') {
     captureMode = 'sim_toggle';
     toggleKey = SIM_TOGGLE_BY_SLUG[s];
-    reason = reason || 'sim_toggle_capture';
+    params.set('sim', toggleKey);
+    changed = true;
+    reason = reason || 'sim_deep_link';
   }
   // 4. Bare /globe links: infer built-in layer + optional camera hint.
   else if (!params.get('on') && parsed.pathname.replace(/\/$/, '') === '/globe') {
@@ -286,12 +289,40 @@ export function resolveWikiReference({ slug, title = '', uri = '', domain = '', 
     }
   }
 
+  // Strip Retail & Grocery keys removed in PR #518.
+  const REMOVED_KEYS = new Set(['x:walmart', 'x:lowes', 'x:kroger', 'x:target']);
+  if (params.has('on')) {
+    const kept = (params.get('on') || '').split(',').map((x) => x.trim()).filter((x) => x && !REMOVED_KEYS.has(x));
+    if (kept.length) params.set('on', kept.join(','));
+    else { params.delete('on'); changed = true; reason = reason || 'removed_retail_layer'; }
+  }
+  // Fill known Bible History & Live Cameras deep links when still bare.
+  const EXTRA_BY_SLUG = {
+    'live-cameras': { dom: 'globalstatus.app', on: 'c:ushighways' },
+    '3d-landmarks': { dom: 'globalbiblehistory.app', on: 'x:ba-3d-landmarks' },
+    'play-timeline': { dom: 'globalbiblehistory.app', on: 'x:bt-timeline' },
+    'tribe-heraldry': { dom: 'globalbiblehistory.app', on: 'x:bm-tribes-heraldry' },
+    'jesus': { dom: 'globalbiblehistory.app', on: 'x:bf-jesus' },
+    'church-history': { dom: 'globalbiblehistory.app', on: 'x:bch-early-church-councils,x:bch-medieval-pre-reformers,x:bch-modern-church,x:bch-reformation-missions' },
+  };
+  if (EXTRA_BY_SLUG[s] && appDomain === EXTRA_BY_SLUG[s].dom && !params.get('on')) {
+    params.set('on', EXTRA_BY_SLUG[s].on);
+    changed = true;
+    reason = reason || 'mapped_known_extra';
+  }
+  if (s === 'intertestamental-judea' && !params.get('lat')) {
+    params.set('lat', '31.7683');
+    params.set('lon', '35.2137');
+    params.set('z', '450000');
+    changed = true;
+  }
+
   // Canonicalize parameter order so identical views dedupe reliably.
   const ordered = new URLSearchParams();
-  for (const k of ['flat', 'lat', 'lon', 'z', 'hd', 'pt', 'on']) {
+  for (const k of ['flat', 'lat', 'lon', 'z', 'hd', 'pt', 'on', 'sim', 'sdr', 'pin']) {
     if (params.has(k)) {
       let val = params.get(k);
-      if (k === 'on' && val) {
+      if ((k === 'on' || k === 'sdr') && val) {
         val = [...new Set(val.split(',').map((x) => x.trim()).filter(Boolean))].sort().join(',');
       }
       if (val) ordered.set(k, val);
@@ -300,10 +331,28 @@ export function resolveWikiReference({ slug, title = '', uri = '', domain = '', 
   for (const [k, v] of params.entries()) {
     if (!ordered.has(k) && k !== 'embed' && k !== 'splash' && k !== 'welcome') ordered.set(k, v);
   }
+  ordered.set('splash', '0');
+  ordered.set('welcome', '0');
 
   const fmtQs = (sp) => [...sp.entries()].map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v).replace(/%3A/gi, ':').replace(/%2C/gi, ',')).join('&');
   const qs = fmtQs(ordered);
   const globeUrl = 'https://' + appDomain + '/globe' + (qs ? '?' + qs : '');
+
+  const DOMAIN_LABELS = {
+    'globalstatus.app': 'Global Status',
+    'noglobe.app': 'No Globe',
+    'quietearth.app': 'Quiet Earth',
+    'sdr-mesh.app': 'SDR Mesh',
+    'globalsims.app': 'Global Sims',
+    'globalhistory.app': 'Global History',
+    'globalwarhistory.app': 'Global War History',
+    'globalbiblehistory.app': 'Global Bible History',
+    'globalbigfootsightings.app': 'Global Bigfoot Sightings',
+  };
+  let fixedLinkTitle = linkTitle || ('Open on ' + (DOMAIN_LABELS[appDomain] || appDomain));
+  if (DOMAIN_LABELS[appDomain]) {
+    fixedLinkTitle = fixedLinkTitle.replace(/(\bon\s+)(Global Status|No Globe|Quiet Earth|SDR Mesh|Global Sims|Global History|Global War History|Global Bible History|Global Bigfoot Sightings)\s*$/i, '$1' + DOMAIN_LABELS[appDomain]);
+  }
 
   // Capture URL adds embed=1 so intro splash skips cleanly.
   const capParams = new URLSearchParams(ordered);
@@ -323,7 +372,7 @@ export function resolveWikiReference({ slug, title = '', uri = '', domain = '', 
     capture_mode: captureMode,
     toggle_key: toggleKey,
     capture_key: captureKey,
-    link_title: linkTitle || ('Open on ' + appDomain),
+    link_title: fixedLinkTitle,
     changed,
     reason,
   };
