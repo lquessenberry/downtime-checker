@@ -704,7 +704,8 @@
     openSkyZoom(view ? (Number(view.getAttribute("data-fj-sky-active")) || 0) : 0);
   }, true);
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") closeSkyZoom();
+    // Close only the enlarged picture; keep the pin popup / Olivet modal open underneath.
+    if (ev.key === "Escape" && document.getElementById("fj-sky-zoom")) { ev.stopImmediatePropagation(); closeSkyZoom(); }
     if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.hasAttribute && ev.target.hasAttribute("data-fj-sky-item")) {
       ev.preventDefault();
       ev.target.click();
