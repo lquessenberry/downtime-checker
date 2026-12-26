@@ -445,12 +445,12 @@
     OLIVET_ROWS.forEach(function (r, i) {
       out.push('<tr' + (r.sky ? ' class="fjo-sky-row"' : "") + '>' +
         '<td class="fjo-topic" data-label="Prophecy Topic"><span class="fjo-num">' + (i + 1) + '</span>' + esc(r.topic) + '</td>' +
-        '<td class="fjo-scripture" data-label="Scripture (Matt 24 · Mark 13 · Luke 21)"><div class="fjo-refs">' + esc(r.refs) + '</div><div class="fjo-quote">' + esc(r.quote) + '</div></td>' +
+        '<td class="fjo-scripture" data-label="Scripture (Matt 24 · Mark 13 · Luke 21)"><div class="fjo-refs">' + esc(r.refs) + '</div><div class="fjo-quote">' + esc(r.quote) + '</div>' + (r.sky ? skyImagesHtml("stack") : "") + '</td>' +
         '<td class="fjo-history" data-label="What Actually Happened (AD 30–70 + Eyewitnesses)">' +
           (r.sign ? '<div class="fjo-sign">' + esc(r.sign) + '</div>' : "") +
           '<div>' + esc(r.hist) + '</div>' +
           (r.josephus ? '<div class="fjo-josephus"><b>Eyewitness account:</b> ' + esc(r.josephus) + '</div>' : "") +
-          (r.sky ? skyBoxHtml() : "") +
+          (r.sky ? skyBoxHtml({ images: false }) : "") +
           (r.antonia ? antoniaBoxHtml() : "") +
           (r.note ? '<div class="fjo-josephus fjo-context"><b>Context:</b> ' + esc(r.note) + '</div>' : "") +
           '<div class="fjo-wit"><b>Witnesses:</b> ' + esc(r.wit) + '</div></td>' +
@@ -590,16 +590,137 @@
     ["Chariots & armed troops rushing through the clouds", "Before sunset, chariots and troops in armor were seen running about among the clouds and surrounding the cities, across the sky over the whole country."],
     ["The Pentecost voice: “Let us remove hence”", "At Pentecost the priests, going into the inner Temple by night, felt a quaking and heard a great voice saying, “Let us remove hence.”"]
   ];
-  function skyBoxHtml() {
+  // GS-301: Will's two original sky-sign illustrations (no copyright). Served locally; zero outbound links.
+  // Interactive viewer/switcher: (1) Sword-Shaped Star, (2) Chariots in the Clouds.
+  var SKY_IMAGES = [
+    { src: "/sky-sign-sword-star-ad66.jpg", tab: "&#9312; Sword-Shaped Star", short: "Sword-Shaped Star",
+      title: "A Star Resembling a Sword Standing Over Jerusalem & Herod\u2019s Temple",
+      alt: "Illustration: a glowing star shaped like a sword standing in the night sky over Jerusalem and Herod\u2019s Temple, AD 66",
+      verse: "Luke 21:11, 25",
+      quote: "Josephus, <i>The Jewish War</i> 6.5.3: \u201ca star resembling a sword, which stood over the city, and a comet, that continued a whole year.\u201d" },
+    { src: "/sky-sign-chariots-ad66.jpg", tab: "&#9313; Chariots in the Clouds", short: "Chariots in the Clouds",
+      title: "Chariots & Armed Troops in the Clouds over Jerusalem & Herod\u2019s Temple",
+      alt: "Illustration: chariots and armed troops rushing through storm clouds over Jerusalem and Herod\u2019s Temple, AD 66",
+      verse: "Matt 24:30; Mark 13:26; Luke 21:25\u201327",
+      quote: "Josephus, <i>The Jewish War</i> 6.5.3; Tacitus, <i>Histories</i> 5.13: \u201cbefore sunset, chariots and troops of soldiers in their armor were seen running about among the clouds, and surrounding of cities.\u201d Tacitus: armies were seen clashing in the sky." }
+  ];
+  function skyCapHtml(i) {
+    var im = SKY_IMAGES[i];
+    return '<b class="fj-skyview-title">' + esc(im.title) + '</b>' +
+      '<span class="fj-skyview-verse">&#128220; Verse: <b>' + im.verse + '</b></span>' +
+      '<span class="fj-skyview-quote">' + im.quote + '</span>';
+  }
+  function skyImagesHtml(layout) {
+    var im = SKY_IMAGES[0];
+    return '<div class="fj-skyview fj-skyview-' + layout + '" data-fj-skyview="1" data-fj-sky-active="0">' +
+      '<div class="fj-skyview-head">&#127912; What the Eyewitnesses Saw &mdash; Illustrated <span>Pick a picture, or tap the matching Josephus entry</span></div>' +
+      '<div class="fj-skyview-tabs" role="tablist" aria-label="Sky sign pictures">' +
+        SKY_IMAGES.map(function (m, i) {
+          return '<button type="button" class="fj-skyview-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-fj-sky-pick="' + i + '" title="Show: ' + esc(m.title) + '">' +
+            '<img src="' + m.src + '" alt="" loading="lazy" decoding="async" /><span>' + m.tab + '</span></button>';
+        }).join("") +
+      '</div>' +
+      '<div class="fj-skyview-stage">' +
+        '<img class="fj-skyview-img" src="' + im.src + '" alt="' + esc(im.alt) + '" decoding="async" width="1280" height="720" data-fj-sky-zoom="1" title="Click to enlarge" />' +
+        '<button type="button" class="fj-skyview-enlarge" data-fj-sky-zoom="1" title="Enlarge the picture" aria-label="Enlarge the sky sign picture">&#128269; Enlarge</button>' +
+      '</div>' +
+      '<div class="fj-skyview-cap" aria-live="polite">' + skyCapHtml(0) + '</div>' +
+    '</div>';
+  }
+  function skyScope(el) {
+    return (el.closest && (el.closest(".fjo-sky-row") || el.closest(".fj-sky") || el.closest(".fj-card"))) || document;
+  }
+  function setSkyActive(scope, i) {
+    if (!SKY_IMAGES[i]) return;
+    var im = SKY_IMAGES[i];
+    var views = scope.querySelectorAll("[data-fj-skyview]");
+    for (var v = 0; v < views.length; v++) {
+      var vw = views[v];
+      vw.setAttribute("data-fj-sky-active", String(i));
+      var img = vw.querySelector(".fj-skyview-img");
+      if (img) { img.setAttribute("src", im.src); img.setAttribute("alt", im.alt); }
+      var cap = vw.querySelector(".fj-skyview-cap");
+      if (cap) cap.innerHTML = skyCapHtml(i);
+      var tabs = vw.querySelectorAll("[data-fj-sky-pick]");
+      for (var t = 0; t < tabs.length; t++) {
+        var on = Number(tabs[t].getAttribute("data-fj-sky-pick")) === i;
+        tabs[t].classList.toggle("is-active", on);
+        tabs[t].setAttribute("aria-selected", on ? "true" : "false");
+      }
+    }
+    var items = scope.querySelectorAll("[data-fj-sky-item]");
+    for (var k = 0; k < items.length; k++) {
+      items[k].classList.toggle("is-sky-active", Number(items[k].getAttribute("data-fj-sky-item")) === i);
+    }
+  }
+  function closeSkyZoom() {
+    var z = document.getElementById("fj-sky-zoom");
+    if (z && z.parentNode) z.parentNode.removeChild(z);
+  }
+  function openSkyZoom(i) {
+    var im = SKY_IMAGES[i];
+    if (!im) return;
+    closeSkyZoom();
+    var z = document.createElement("div");
+    z.id = "fj-sky-zoom";
+    z.setAttribute("role", "dialog");
+    z.setAttribute("aria-label", im.title + ", enlarged");
+    z.setAttribute("data-fj-sky-cur", String(i));
+    z.innerHTML = '<div class="fj-sky-zoom-bar"><span>' + im.tab + ' &middot; ' + esc(im.title) + '</span>' +
+      '<div class="fj-sky-zoom-ctrls">' +
+        SKY_IMAGES.map(function (m, k) { return '<button type="button" class="fj-sky-zoom-nav' + (k === i ? " is-active" : "") + '" data-fj-sky-zpick="' + k + '" title="Show: ' + esc(m.title) + '">' + m.tab + '</button>'; }).join("") +
+        '<button type="button" class="fj-sky-zoom-close" aria-label="Close enlarged image" title="Close">&#10005;</button></div></div>' +
+      '<div class="fj-sky-zoom-body"><img class="fj-sky-zoom-img" src="' + im.src + '" alt="' + esc(im.alt) + '" /><div class="fj-sky-zoom-cap">' + skyCapHtml(i) + '</div></div>';
+    document.body.appendChild(z);
+    z.addEventListener("click", function (ev) {
+      var t = ev.target;
+      ev.stopPropagation();
+      if (t === z || (t.closest && t.closest(".fj-sky-zoom-close"))) { closeSkyZoom(); return; }
+      var pk = t.closest && t.closest("[data-fj-sky-zpick]");
+      if (pk) openSkyZoom(Number(pk.getAttribute("data-fj-sky-zpick")) || 0);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var pick = t.closest("[data-fj-sky-pick], [data-fj-sky-item]");
+    if (pick && !pick.closest("#fj-sky-zoom")) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var i = Number(pick.getAttribute(pick.hasAttribute("data-fj-sky-pick") ? "data-fj-sky-pick" : "data-fj-sky-item")) || 0;
+      var scope = skyScope(pick);
+      setSkyActive(scope, i);
+      if (pick.hasAttribute("data-fj-sky-item")) {
+        var vw = scope.querySelector("[data-fj-skyview]");
+        if (vw && vw.scrollIntoView) { try { vw.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (_) { vw.scrollIntoView(); } }
+      }
+      return;
+    }
+    var zb = t.closest("[data-fj-sky-zoom]");
+    if (!zb || zb.closest("#fj-sky-zoom")) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var view = zb.closest("[data-fj-skyview]");
+    openSkyZoom(view ? (Number(view.getAttribute("data-fj-sky-active")) || 0) : 0);
+  }, true);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeSkyZoom();
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.hasAttribute && ev.target.hasAttribute("data-fj-sky-item")) {
+      ev.preventDefault();
+      ev.target.click();
+    }
+  });
+
+  function skyBoxHtml(opts) {
     return '<div class="fj-x fj-sky"><div class="fj-x-title">&#9733; The Sign of the Son of Man in the Sky &mdash; Prophecy Beside the Eyewitness Record</div>' +
       '<div class="fj-sky-grid">' +
         '<div class="fj-sky-col fj-sky-scripture"><b>&#128220; What Scripture Said</b><div class="fj-ref">Matthew 24:30; Mark 13:26; Luke 21:27</div>' +
           '<div class="fj-quote">“And then shall appear the sign of the Son of man in heaven: and then shall all the tribes of the earth mourn, and they shall see the Son of man coming in the clouds of heaven with power and great glory.” (Matt 24:30) · “And then shall they see the Son of man coming in the clouds with great power and glory.” (Mark 13:26; Luke 21:27)</div>' +
           '<div class="fj-note">“And there shall be… fearful sights and great signs… from heaven.” (Luke 21:11)</div></div>' +
         '<div class="fj-sky-col fj-sky-history"><b>&#127963; Josephus, The Jewish War 6.5.3</b>' +
-          SKY_SIGNS.map(function (d) { return '<div class="fj-sky-item"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>'; }).join("") +
-          '<div class="fj-sky-tacitus"><b>Corroborated by Tacitus, Histories 5.13:</b> armies were seen clashing in the sky, the Temple doors suddenly flew open, a voice greater than human was heard saying the gods were departing, and a mighty movement as of their going out followed.</div></div>' +
-      '</div></div>';
+          SKY_SIGNS.map(function (d, si) { var img = si === 0 ? 0 : (si === 3 ? 1 : -1); return img < 0 ? '<div class="fj-sky-item"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>' : '<div class="fj-sky-item fj-sky-item-pick' + (img === 0 ? " is-sky-active" : "") + '" data-fj-sky-item="' + img + '" role="button" tabindex="0" title="Show the ' + esc(SKY_IMAGES[img].short) + ' picture"><b>' + esc(d[0]) + ' <span class="fj-sky-item-badge">&#128444; ' + SKY_IMAGES[img].tab + '</span></b><span>' + esc(d[1]) + '</span></div>'; }).join("") +
+          '<div class="fj-sky-tacitus" data-fj-sky-item="1" role="button" tabindex="0" title="Show the Chariots in the Clouds picture"><b>Corroborated by Tacitus, Histories 5.13:</b> armies were seen clashing in the sky, the Temple doors suddenly flew open, a voice greater than human was heard saying the gods were departing, and a mighty movement as of their going out followed.</div></div>' +
+      '</div>' + (opts && opts.images === false ? "" : skyImagesHtml("grid")) + '</div>';
   }
 
   // GS-297: Josephus on the complete destruction of the Temple, and the wall standing today.
