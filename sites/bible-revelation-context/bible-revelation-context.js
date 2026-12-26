@@ -232,6 +232,8 @@
     if (p.place) out.push('<div class="brc-place">' + esc(p.place) + '</div>');
     if (p.dating) out.push(datingHtml());
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("brc:" + (p.id)) : "");
     if (!p.type) {
       out.push('<div class="brc-nav">' + list.map(function (q) {
         return '<button type="button" class="brc-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-brc-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';

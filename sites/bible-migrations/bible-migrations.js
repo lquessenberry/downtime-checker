@@ -1307,6 +1307,8 @@
 
     out.push('<div class="bm-section"><span class="bm-section-title">Migration &amp; Heraldic Connection</span>' + esc(doc.significance) + '<span class="bm-scripture">Source: ' + esc(doc.scripture) + '</span></div>');
     out.push('<div class="bm-section"><span class="bm-section-title">Chronology</span>' + esc(doc.timeline) + '</div>');
+    // GS-309: Batches 3-5 scene pictures.
+    if (root.GsaBibleScenesHtml) out.push(root.GsaBibleScenesHtml("bm:" + doc.id));
     out.push(navHtml);
     out.push('<span class="gsx-card-credit">Full English text of the Declaration of Arbroath (April 6, 1320), with highlighted passages and KJV scripture notes. Local artwork; zero outbound links.</span>');
     return out.join("");
@@ -1496,6 +1498,8 @@
         dout.push('<div class="bm-section"><span class="bm-section-title">Historical Record</span>' + esc(doc.summary) + '</div>');
         dout.push('<div class="bm-section"><span class="bm-section-title">Migration &amp; Heraldic Connection</span>' + esc(doc.significance) + '<span class="bm-scripture">Source / Scripture: ' + esc(doc.scripture) + '</span></div>');
         dout.push('<div class="bm-section"><span class="bm-section-title">Chronology</span>' + esc(doc.timeline) + '</div>');
+        // GS-309: Batches 3-5 scene pictures.
+        if (root.GsaBibleScenesHtml) dout.push(root.GsaBibleScenesHtml("bm:" + doc.id));
         dout.push(renderNavBar(doc.id));
         dout.push('<span class="gsx-card-credit">Dated historical landmark &amp; chronicle overview. Local artwork; zero outbound links.</span>');
         return dout.join("");
@@ -1511,6 +1515,8 @@
           eout.push('<div class="bm-section"><span class="bm-section-title">' + esc(sec[0]) + '</span>' + esc(sec[1]) + '</div>');
         });
         eout.push('<div class="bm-section"><span class="bm-section-title">Chronology</span>' + esc(ev.timeline) + '<span class="bm-scripture">Sources: ' + esc(ev.source) + '</span></div>');
+        // GS-309: Batches 3-5 scene pictures.
+        if (root.GsaBibleScenesHtml) eout.push(root.GsaBibleScenesHtml("bm:" + ev.id));
         eout.push(renderNavBar(ev.id));
         eout.push('<span class="gsx-card-credit">Dated historical &amp; scientific evidence overview, presenting older texts alongside modern findings. Zero outbound links.</span>');
         return eout.join("");
@@ -1539,6 +1545,8 @@
           '</div>'
         );
         pout.push('<div class="bm-section"><span class="bm-section-title">Place-Name Trail Note</span>' + esc(danPin.summary) + '<span class="bm-scripture">Scripture: ' + esc(danPin.scripture) + '</span></div>');
+        // GS-309: Batches 3-5 scene pictures.
+        if (root.GsaBibleScenesHtml) pout.push(root.GsaBibleScenesHtml("bm:" + danPin.id));
         pout.push(renderNavBar(danPin.id));
         pout.push('<span class="gsx-card-credit">Traditional Danite toponymy landmark. Local artwork; zero outbound links.</span>');
         return pout.join("");
@@ -1584,6 +1592,8 @@
             '<span class="bm-legend-item"><i style="background:#43b581;border-top:2px dashed #43b581;height:0"></i>Sea Corridors (Mediterranean &amp; onward global routes)</span>' +
           '</div>'
         );
+        // GS-309: Batches 3-5 scene pictures.
+        if (root.GsaBibleScenesHtml) gout.push(root.GsaBibleScenesHtml("bm:" + gp.id));
         gout.push(renderNavBar(gp.id));
         gout.push('<span class="gsx-card-credit">Dated onward settlement route, traditional migration &amp; heraldry overview, and historical legal heritage. Local artwork; zero outbound links.</span>');
         return gout.join("");
@@ -1680,6 +1690,8 @@
         '</div>'
       );
 
+        // GS-309: Batches 3-5 scene pictures.
+        if (root.GsaBibleScenesHtml) out.push(root.GsaBibleScenesHtml("bm:" + t.id));
       out.push(renderNavBar(t.id));
 
       out.push('<span class="gsx-card-credit">Traditional migration &amp; heraldry overview. Dates approximate; local artwork, zero outbound links.</span>');

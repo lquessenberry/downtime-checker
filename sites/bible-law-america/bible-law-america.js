@@ -228,6 +228,8 @@
     }
     if (p.place) out.push('<div class="bla-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bla:" + (p.id)) : "");
     if (root.GsaBibleScenePicHtml && p.id === "sinai") {
       // GS-306: Will's original Batch 2 illustration (copyright-free).
       out.push(root.GsaBibleScenePicHtml({ src: "mount-sinai-ten-commandments.jpg", title: "Mount Sinai \u00b7 The Ten Commandments & the Beginning of Biblical Law",

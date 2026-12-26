@@ -370,6 +370,8 @@
     }
     if (p.place) out.push('<div class="bgr-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bgr:" + (p.id)) : "");
     if (p.id === "census-augustus" && root.GsaRev12BirthSkyHtml) out.push(root.GsaRev12BirthSkyHtml());
     if (!p.type) {
       out.push('<div class="bgr-nav">' + list.map(function (q) {

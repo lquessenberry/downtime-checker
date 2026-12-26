@@ -304,7 +304,9 @@
     return '<div class="bch-compare">' +
       '<div class="bch-box bch-scripture"><div class="bch-box-title">&#128220; Scripture / Theological Context</div><div class="bch-ref">' + esc(p.sRef) + '</div><div class="bch-quote">' + esc(p.sQuote) + '</div>' + (p.sNote ? '<div class="bch-note">' + esc(p.sNote) + '</div>' : "") + '</div>' +
       '<div class="bch-box bch-history"><div class="bch-box-title">&#127963; What Happened (Historical Context)</div><div class="bch-hdate">' + esc(p.date) + '</div><div class="bch-htext">' + esc(p.hText) + '</div>' + (p.witnesses ? '<div class="bch-wit"><b>Witnesses:</b> ' + esc(p.witnesses) + '</div>' : "") + '</div>' +
-      '</div>';
+      '</div>' +
+      // GS-309: scene pictures in the Church History Play Timeline readout.
+      (root.GsaBibleScenesHtml && p && p.id ? root.GsaBibleScenesHtml("bch:" + p.id) : "");
   }
 
   var lastSig = "";
