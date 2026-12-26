@@ -866,7 +866,8 @@ def add_bible_fall_jerusalem(site, dest):
     """Fall of Jerusalem & First Jewish-Roman War (AD 64-70) map layer + Play Timeline (GS-275),
     globalbiblehistory only. Loads after bible-migrations and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-fall-jerusalem.js", "bible-fall-jerusalem.css", "bible-fall-jerusalem-timeline.js", "bible-fall-jerusalem-timeline.css"):
+    for name in ("bible-fall-jerusalem.js", "bible-fall-jerusalem.css", "bible-fall-jerusalem-timeline.js", "bible-fall-jerusalem-timeline.css",
+                "sky-sign-chariots-ad66.jpg", "sky-sign-sword-star-ad66.jpg"):
         shutil.copyfile(os.path.join(BIBLE_FALL_JERUSALEM_DIR, name), os.path.join(dest, name))
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
