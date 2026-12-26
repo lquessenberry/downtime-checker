@@ -461,6 +461,11 @@ final class BrandCatalog {
     $footerLinks[] = ['title' => 'Methodology', 'url' => 'https://' . $domain . '/methodology/'];
     $footerLinks[] = ['title' => 'Privacy', 'url' => $this->appendPreview('/privacy', $previewDomain)];
     $footerLinks[] = ['title' => 'Terms', 'url' => $this->appendPreview('/terms', $previewDomain)];
+    // Legal links formerly in the separate gs_ads gs-legal-foot footer, which
+    // brand themes no longer render; keep them reachable and preview-aware.
+    $footerLinks[] = ['title' => 'Cookies', 'url' => $this->appendPreview('/cookies', $previewDomain)];
+    $footerLinks[] = ['title' => 'About', 'url' => $this->appendPreview('/about', $previewDomain)];
+    $footerLinks[] = ['title' => 'Contact', 'url' => $this->appendPreview('/contact', $previewDomain)];
     if ($this->isPreviewAllowed($request)) {
       $footerLinks[] = ['title' => 'All 9 themes', 'url' => '/_theme-preview'];
     }

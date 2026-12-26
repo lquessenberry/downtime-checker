@@ -59,6 +59,12 @@ function gs_brand_base_preprocess_html(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
   $variables['attributes']['data-gs-brand'] = $brand['domain'];
+  // gs_ads appends its generic gs-legal-foot footer through page_bottom. Brand
+  // themes render one branded .brand-foot that now carries those legal links,
+  // so drop the duplicate here (theme alter hooks are not reliable for page_bottom).
+  if (isset($variables['page_bottom']['gs_ads_footer'])) {
+    unset($variables['page_bottom']['gs_ads_footer']);
+  }
   if (!empty($brand['is_preview'])) {
     $variables['attributes']['data-gs-brand-preview'] = '1';
   }
@@ -152,4 +158,75 @@ function gs_brand_base_preprocess_node(array &$variables): void {
       $variables['wiki_canonical_path'] = '/wiki/' . $slug;
     }
   }
+}
+
+/**
+ * Whether the current route's main content already renders its own H1.
+ *
+ * News, wiki, legal, home, and theme-preview templates each print a styled
+ * <h1>, so the plain Drupal page-title block above them repeated the title
+ * and produced two H1s. On those routes the page-title block is dropped and
+ * the template's own H1 stays the single accessible heading.
+ */
+function _gs_brand_base_content_has_own_h1(): bool {
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $own = [
+    'gs_digest.news',
+    'gs_digest.news_domain',
+    'gs_digest.news_digest',
+    'gs_digest.news_slug',
+    'gs_digest.wiki',
+    'gs_digest.wiki_domain',
+    'gs_digest.wiki_page',
+    'gs_support.wiki',
+    'gs_support.wiki_page',
+    'gs_brand_theme.home',
+    'gs_brand_theme.preview',
+    'gs_quietearth.home',
+    'gs_apps.privacy',
+    'gs_apps.terms',
+    'gs_ads.page_privacy',
+    'gs_ads.page_terms',
+    'gs_ads.page_cookies',
+    'gs_ads.page_about',
+    'gs_ads.page_contact',
+  ];
+  if (in_array($route, $own, TRUE)) {
+    return TRUE;
+  }
+  if ($route === 'entity.node.canonical') {
+    $node = \Drupal::routeMatch()->getParameter('node');
+    if (is_numeric($node)) {
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($node);
+    }
+    if ($node instanceof \Drupal\node\NodeInterface) {
+      return in_array($node->bundle(), ['gs_news_digest', 'gs_wiki_page', 'gs_digest_entry'], TRUE);
+    }
+  }
+  return FALSE;
+}
+
+/**
+ * Implements hook_preprocess_block().
+ *
+ * Flags the page-title block for removal when the content supplies its own H1.
+ */
+function gs_brand_base_preprocess_block(array &$variables): void {
+  if (($variables['plugin_id'] ?? '') === 'page_title_block' && _gs_brand_base_content_has_own_h1()) {
+    $variables['gsb_hide_page_title'] = TRUE;
+  }
+  $variables['#cache']['contexts'][] = 'route';
+}
+
+/**
+ * Implements hook_page_bottom_alter().
+ *
+ * gs_ads appends a second, generic "gs-legal-foot" footer (Global Status text,
+ * links without brand_preview) after the branded .brand-foot. Its Cookies,
+ * About, and Contact links are merged into the branded footer by
+ * BrandCatalog::buildThemeContext(), so the duplicate is removed in preprocess_html() and each
+ * domain keeps a single footer in its own branding.
+ */
+function gs_brand_base_page_bottom_alter(array &$page_bottom): void {
+  unset($page_bottom['gs_ads_footer']);
 }
