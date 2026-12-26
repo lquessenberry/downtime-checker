@@ -1,6 +1,6 @@
 /* globalbiblehistory.app only — Play Timeline: Church History (AD 100 – Present) (GS-283).
  * Separate Play Timeline layer under Bible Timeline: turning on a Church History map layer never starts playback.
- * Steps chronologically through the 49 dated Church History pins across all 4 eras
+ * Steps chronologically through the 64 dated Church History pins across all 4 eras
  * (AD 100–600 → AD 600–1500 → AD 1500–1900 → AD 1900–Present), flying smoothly between pins,
  * with Play/Pause/Prev/Next/Speed controls and each pin's date, era and summary
  * (Scripture / Theological Context vs. What Happened (Historical Context)).
@@ -14,7 +14,7 @@
   var KIND = "bible-church-history-timeline";
   var KEY = "bch-play-church-history";
   var NAME = "Play Timeline: Church History (AD 100 – Present)";
-  var DESC = "Play Church History step by step from Ignatius of Antioch (c. AD 107) to the present: 49 dated pins across Early Church, Fathers & Councils (AD 100–600), Medieval Church, Monasteries & Pre-Reformers (AD 600–1500), Reformation, Awakenings & Global Missions (AD 1500–1900) and Modern Church, Bible Translation & Israel (AD 1900–Present), flying smoothly from pin to pin with each pin's date, era and summary.";
+  var DESC = "Play Church History step by step from Ignatius of Antioch (c. AD 107) to the present: 64 dated pins across Early Church, Fathers & Councils (AD 100–600), Medieval Church, Monasteries & Pre-Reformers (AD 600–1500), Reformation, Awakenings & Global Missions (AD 1500–1900) and Modern Church, Bible Translation & Israel (AD 1900–Present), flying smoothly from pin to pin with each pin's date, era and summary.";
   var CREDIT = "Sources: Bruce Gore, Church History and Highlights from the History of God's People. Dates are approximate. Zero outbound links.";
   var ORDER = ["bch-early-church-councils", "bch-medieval-pre-reformers", "bch-reformation-missions", "bch-modern-church"];
   var ERA_SHORT = {
@@ -31,7 +31,7 @@
   };
 
   if (!REG.layers.some(function (x) { return x.key === KEY; })) {
-    REG.layers.push({ key: KEY, name: NAME, group: "bible-timeline", sub: "Church History (AD 100 – Present)", kind: KIND, color: "#12b76a", count: 49, desc: DESC, credit: CREDIT });
+    REG.layers.push({ key: KEY, name: NAME, group: "bible-timeline", sub: "Church History (AD 100 – Present)", kind: KIND, color: "#12b76a", count: 64, desc: DESC, credit: CREDIT });
   }
 
   function D() { return root.GsaBibleChurchHistory; }
@@ -400,7 +400,7 @@
       bindClicks();
       if (S.follow) flyToStep(0, 1.6);
       renderPanel(true);
-      if (s) s.count = allSteps().length || 49;
+      if (s) s.count = allSteps().length || 64;
       return { bcht: true, count: allSteps().length };
     },
     remove: function () {
