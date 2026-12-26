@@ -314,6 +314,7 @@ def build_layers(site, layers):
         add_bible_genesis_context(site, dest)
         add_bible_empires_context(site, dest)
         add_bible_greece_rome_context(site, dest)
+        add_bible_church_history(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -938,6 +939,37 @@ def add_bible_greece_rome_context(site, dest):
          "bible greece rome context script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-greece-rome-context.css?v=%s" />\n</head>' % v, "bible greece rome context css"),
     ])
+
+BIBLE_CHURCH_HISTORY_DIR = os.path.join(OUT, "bible-church-history")
+
+
+def add_bible_church_history(site, dest):
+    """Bruce Gore Step 5 (GS-281), globalbiblehistory only: the AD 100 - Present Church History category
+    (bible-era-7) right after AD 30 - AD 100 Early Church & Revelation, with Early Church, Fathers & Councils;
+    Medieval Church, Monasteries & Pre-Reformers; Reformation, Awakenings & Global Missions; and Modern Church,
+    Bible Translation & Israel. Loads after bible-greece-rome-context and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-church-history.js", "bible-church-history.css"):
+        shutil.copyfile(os.path.join(BIBLE_CHURCH_HISTORY_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-church-history.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible church history script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-church-history.css?v=%s" />\n</head>' % v, "bible church history css"),
+    ])
+    # Church History category right after the Early Church & Revelation category.
+    path = os.path.join(dest, "welcome.js")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    a = text.find('    { id: "bible-era-6", group: "group-bible-era-6",')
+    b = text.find("\n", a) + 1
+    if a < 0 or b <= 0:
+        raise SystemExit("missing Early Church category")
+    col = 'view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+    text = text[:b] + '    { id: "bible-era-7", group: "group-bible-era-7", title: "AD 100 – Present · Church History", sub: "Post-apostolic church, councils, medieval pre-reformers, Reformation, awakenings, global missions & modern Bible history (AD 100–Present)", ' + col + text[b:]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
 
 def add_splash(site, dest):
     """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
