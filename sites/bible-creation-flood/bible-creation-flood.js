@@ -577,6 +577,7 @@
           '<div class="bcfl-jesus-pt"><b>2. Jupiter &ndash; Regulus Conjunctions (3&ndash;2 BC)</b>Jupiter (&ldquo;the King planet&rdquo;) circled Regulus (&ldquo;the King star&rdquo;) in Leo—the Lion of Judah (Gen 49:9&ndash;10)—in a rare triple crowning seen by the Magi in the East.</div>' +
           '<div class="bcfl-jesus-pt"><b>3. Priestly Course of Abijah (Luke 1&ndash;2)</b>Zacharias served in the eighth priestly course (Abijah, 1 Chron 24:10) in June 4 BC; Elizabeth conceived John immediately, and Mary conceived Jesus six months later—placing Christ&rsquo;s birth right in September 3 BC.</div>' +
         '</div>' +
+        (root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "") +
       '</div>'
     );
 

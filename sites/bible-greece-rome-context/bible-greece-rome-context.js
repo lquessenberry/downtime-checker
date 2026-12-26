@@ -370,6 +370,7 @@
     }
     if (p.place) out.push('<div class="bgr-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    if (p.id === "census-augustus" && root.GsaRev12BirthSkyHtml) out.push(root.GsaRev12BirthSkyHtml());
     if (!p.type) {
       out.push('<div class="bgr-nav">' + list.map(function (q) {
         return '<button type="button" class="bgr-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bgr-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
