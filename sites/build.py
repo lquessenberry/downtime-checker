@@ -310,6 +310,7 @@ def build_layers(site, layers):
         add_bible_migrations(site, dest)
     if folder == "globalbiblehistory":
         add_bible_fall_jerusalem(site, dest)
+        add_bible_egypt_judges(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
@@ -860,6 +861,24 @@ def add_bible_fall_jerusalem(site, dest):
          '  <script src="/bible-fall-jerusalem.js?v=%s"></script>\n  <script src="/bible-fall-jerusalem-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
          "bible fall jerusalem script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-fall-jerusalem.css?v=%s" />\n  <link rel="stylesheet" href="/bible-fall-jerusalem-timeline.css?v=%s" />\n</head>' % (v, v), "bible fall jerusalem css"),
+    ])
+
+
+BIBLE_EGYPT_JUDGES_DIR = os.path.join(OUT, "bible-egypt-judges")
+
+
+def add_bible_egypt_judges(site, dest):
+    """Bruce Gore Step 1 (GS-276), globalbiblehistory only: Joseph & the Hyksos Pharaohs (2100-1500 BC),
+    Israel's Slavery & the 18th Dynasty Exodus and Egypt, Hittites & the Judges World (1500-1050 BC).
+    Loads after bible-fall-jerusalem and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-egypt-judges.js", "bible-egypt-judges.css"):
+        shutil.copyfile(os.path.join(BIBLE_EGYPT_JUDGES_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-egypt-judges.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible egypt judges script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-egypt-judges.css?v=%s" />\n</head>' % v, "bible egypt judges css"),
     ])
 
 
