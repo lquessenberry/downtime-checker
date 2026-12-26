@@ -281,6 +281,8 @@
         ref: "1 Kings 6\u20138; 2 Chronicles 7:1\u20133",
         caption: "Solomon built the First Temple with its two bronze pillars and the bronze Sea in the courtyard; at its dedication the glory of the LORD filled the house." });
     }
+    // GS-309: Batches 3-5 scene pictures.
+    if (root.GsaBibleScenesHtml && p.id) return root.GsaBibleScenesHtml("bld:" + p.id);
     return "";
   }
 

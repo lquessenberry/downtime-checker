@@ -188,6 +188,8 @@
     out.push('<div class="bjb-top"><span class="bjb-step">Pin ' + p.n + ' of ' + list.length + ' · Book of Job &amp; Land of Uz</span><span class="bjb-date">' + esc(p.date) + '</span></div>');
     if (p.place) out.push('<div class="bjb-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bjb:" + (p.id)) : "");
     out.push('<div class="bjb-nav">' + list.map(function (q) {
       return '<button type="button" class="bjb-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bjb-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
     }).join("") + '</div>');

@@ -465,29 +465,32 @@
   function scenePicHtml(p) {
     var one = root.GsaBibleScenePicHtml;
     if (!one || !p) return "";
+    var html = "";
     if (p.id === "tl-jordan-baptism") {
       // GS-306: Will's original Batch 2 illustration (copyright-free).
-      return one({ src: "jesus-baptism-jordan.jpg", title: "The Baptism of Jesus at the Jordan River \u00b7 AD 27",
+      html = one({ src: "jesus-baptism-jordan.jpg", title: "The Baptism of Jesus at the Jordan River \u00b7 AD 27",
         ref: "Matthew 3:13\u201317; Luke 3:21\u201322; Daniel 9:25",
         caption: "John baptized Jesus in the Jordan, and the heavens were opened: the Spirit of God descended like a dove and the voice from heaven said, \"This is my beloved Son, in whom I am well pleased.\" This begins the 70th week of Daniel 9." });
     }
     if (p.id === "mount-beatitudes") {
       // GS-306: Will's original Batch 2 illustration (copyright-free).
-      return one({ src: "sermon-on-the-mount-galilee.jpg", title: "The Sermon on the Mount Overlooking the Sea of Galilee",
+      html = one({ src: "sermon-on-the-mount-galilee.jpg", title: "The Sermon on the Mount Overlooking the Sea of Galilee",
         ref: "Matthew 5\u20137; Luke 6:20\u201349",
         caption: "Seeing the multitudes, Jesus went up into a mountain and taught His disciples the Beatitudes, the Lord's Prayer and the way of the Kingdom, ending with the wise man who built his house upon a rock." });
     }
     if (p.id === "pw-golgotha") {
-      return one({ src: "temple-veil-torn.jpg", title: "The Temple Veil Torn at the Crucifixion",
+      html = one({ src: "temple-veil-torn.jpg", title: "The Temple Veil Torn at the Crucifixion",
         ref: "Matthew 27:50\u201351; Hebrews 10:19\u201320",
         caption: "When Jesus gave up His spirit, the veil of the Temple was torn in two from the top to the bottom, opening the way into God's presence through His sacrifice." });
     }
     if (p.id === "pw-resurrection") {
-      return one({ src: "empty-tomb-resurrection.jpg", title: "Resurrection Morning \u00b7 The Empty Tomb",
+      html = one({ src: "empty-tomb-resurrection.jpg", title: "Resurrection Morning \u00b7 The Empty Tomb",
         ref: "Matthew 28:1\u20136; Luke 24:1\u20136",
         caption: "At dawn on the first day of the week the stone was rolled away, and the angel said, \"He is not here: for he is risen, as he said.\"" });
     }
-    return "";
+    // GS-309: Batches 3-5 scene pictures.
+    if (root.GsaBibleScenesHtml && p.id) return (html || "") + root.GsaBibleScenesHtml("bg:" + p.id);
+    return html;
   }
 
   function cardHtml(p) {

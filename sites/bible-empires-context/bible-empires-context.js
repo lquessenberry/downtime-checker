@@ -367,6 +367,8 @@
     }
     if (p.place) out.push('<div class="bec-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
+    // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bec:" + (p.id)) : "");
     if (p.id === "babylon-city" && root.GsaBibleScenePicHtml) {
       // GS-306: Will's original Batch 2 illustration (copyright-free).
       out.push(root.GsaBibleScenePicHtml({ src: "daniel-lions-den-babylon.jpg", title: "Daniel in the Lions' Den in Babylon",
