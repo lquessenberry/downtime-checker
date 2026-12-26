@@ -333,3 +333,13 @@
   background: rgba(192, 132, 252, 0.38);
   border-color: #c084fc;
 }
+
+/* GS-278: Minimize button on the Tribe Migrations pin popup */
+#selected.bm-pin-open { position: absolute; }
+#selected .bm-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bm-pin-minimized .selected-body { display: none !important; }
+#selected.bm-pin-minimized { max-height: 48px !important; min-height: 48px; }

@@ -622,6 +622,27 @@
       ],
       source: "Behistun Inscription of Darius I (c. 520 BC); Assyrian royal annals naming the Gimirri; 2 Kings 17:6",
       timeline: "c. 714 BC (Assyrian records of the Gimirri) \u2192 722\u2013720 BC (deportation of Israel) \u2192 c. 520 BC (Behistun Inscription names the Saka) \u2192 1835\u20131847 (Behistun deciphered by Henry Rawlinson) \u2192 1800s (name links proposed in European books)"
+    },
+    {
+      id: "ev-smithsonian-1856",
+      kindTag: "evidence",
+      shortName: "Smithsonian 1856: Lost Tribes in America",
+      name: "Smithsonian Vol. 8 (1856) \u2014 \"Lost Tribes in America\" Hypothesis",
+      mapLabel: "Smithsonian Vol. 8 (1856)\n\"Lost Tribes in America\" Hypothesis",
+      labelDx: 10, labelDy: 0, labelSide: "right",
+      lat: 38.8888, lon: -77.0260,
+      region: "Smithsonian Institution, Washington, D.C.",
+      dateLabel: "1856 (Smithsonian Contributions to Knowledge, Vol. 8) \u00b7 theories surveyed from 1650\u20131856",
+      yearStart: 1650, yearEnd: 1856,
+      color: "#c084fc",
+      sections: [
+        ["What the 1856 Volume Surveyed", "In 1856 the Smithsonian Institution published Samuel Foster Haven's memoir Archaeology of the United States in Smithsonian Contributions to Knowledge, Volume 8. Haven surveyed the many 16th- to 19th-century theories about how the Americas were populated. He observed that, among theories drawn from sacred history, the idea that Native American peoples descended wholly or in part from the Ten Lost Tribes of Israel had \"the warmest and most numerous supporters.\" Writers he discussed included Thomas Thorowgood (Jews in America, 1650), the missionary John Eliot, and Antonio de Montezinos (Montesinos), whose account of meeting people in South America who recited the Shema was widely retold."],
+        ["The Four Historical Arguments Haven Cataloged", "1) Assyrian deportation: Shalmaneser carried the Ten Tribes into northeastern Assyria and Media (2 Kings 17:6), and older writers theorized that from there they moved northeast across Asia toward a crossing into America. 2) 2 Esdras 13:40\u201346: the Ten Tribes traveled a year and a half to a distant, uninhabited \"further country\" called Arsareth (\"another land\"), which some writers placed beyond Asia. 3) Reported similarities in customs and traditions between Native American peoples and ancient Israel. 4) Claimed parallels in Hebrew words and idioms (and, in some versions, Welsh words) in Native American languages."],
+        ["Haven's Own Conclusion in the Same Volume", "Haven was cataloging earlier writers' theories, not endorsing them. In the same 1856 volume he concluded that the peoples of the Americas came from different parts of Asia, entering by way of the northern Pacific and the Bering Strait region, rather than from a migration of the Ten Tribes."],
+        ["What Modern Ancient DNA Finds", "Modern ancient-DNA studies agree with an Asian origin: the ancestry of Indigenous peoples across the Americas traces largely to Siberian and Northeast Asian populations who spread from Beringia, rather than to an Iron Age migration from Israel. The older 1650\u20131856 arguments are presented here alongside these findings so readers can weigh both."]
+      ],
+      source: "Samuel Foster Haven, Archaeology of the United States, Smithsonian Contributions to Knowledge, Vol. 8 (1856); Thomas Thorowgood, Jews in America (1650); 2 Kings 17:6; 2 Esdras 13:40\u201346",
+      timeline: "722\u2013720 BC (Assyrian deportation of Israel) \u2192 late 1st century AD (2 Esdras names Arsareth) \u2192 1650 (Thorowgood, Jews in America) \u2192 1856 (Haven, Smithsonian Contributions to Knowledge, Vol. 8) \u2192 1990s\u20132020s (ancient-DNA studies of the peopling of the Americas)"
     }
   ];
 
@@ -828,6 +849,7 @@
     add: function (Lr, s, api) {
       viewerRef = api.viewer();
       bindGlobalClicks();
+      observeCard();
       var items = TRIBES.map(function (t) {
         return {
           lat: t.lat,
@@ -1062,6 +1084,59 @@
       return out.join("");
     }
   };
+
+  // GS-278: Minimize button on the Tribe Migrations pin popup (next to Full Screen and Close).
+  function ensureMinButton() {
+    var card = document.getElementById("selected");
+    if (!card || card.querySelector(".bm-pin-min")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "bm-pin-min";
+    b.title = "Minimize";
+    b.setAttribute("aria-label", "Minimize");
+    b.innerHTML = "&minus;";
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var min = card.classList.toggle("bm-pin-minimized");
+      b.innerHTML = min ? "+" : "&minus;";
+      b.title = min ? "Restore" : "Minimize";
+      b.setAttribute("aria-label", min ? "Restore" : "Minimize");
+    });
+    var fs = card.querySelector(".gsa-fs-btn");
+    var close = card.querySelector("#selected-close");
+    if (fs) card.insertBefore(b, fs);
+    else if (close) card.insertBefore(b, close);
+    else card.appendChild(b);
+  }
+
+  function syncChrome() {
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body) return;
+    var ours = !card.hidden && !!body.querySelector(".bm-kicker, .bm-nav-bar, .bm-section");
+    var btn = card.querySelector(".bm-pin-min");
+    if (ours) {
+      ensureMinButton();
+      card.classList.add("bm-pin-open");
+    } else {
+      if (btn) btn.remove();
+      card.classList.remove("bm-pin-open", "bm-pin-minimized");
+    }
+  }
+
+  var chromeObserved = false;
+  function observeCard() {
+    if (chromeObserved) return;
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body || !root.MutationObserver) return;
+    chromeObserved = true;
+    var mo = new MutationObserver(function () { syncChrome(); });
+    mo.observe(body, { childList: true, subtree: true });
+    mo.observe(card, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  observeCard();
+  document.addEventListener("DOMContentLoaded", observeCard);
 
   function register() {
     if (root.GsaExtraLayers && root.GsaExtraLayers.register) root.GsaExtraLayers.register(KIND, loader);
