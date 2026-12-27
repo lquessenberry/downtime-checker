@@ -272,3 +272,7 @@
     grid-template-columns: 1fr 104px;
   }
 }
+
+.ba-exp-picture{display:block;margin:6px 0;white-space:normal;text-align:left}
+.ba-exp-picture img{display:block;width:100%;max-width:280px;height:auto;aspect-ratio:16/10;object-fit:contain;background:#0f172a;border-radius:6px}
+.ba-exp-picture span{display:block;margin-top:3px;font-size:11px;line-height:1.35;font-weight:400;opacity:.85}

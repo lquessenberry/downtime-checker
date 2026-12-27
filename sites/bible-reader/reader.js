@@ -470,9 +470,37 @@ function gazetteerEntry(p,g){
  return {name:p.n,lat:p.la,lon:p.lo,dateLabel:p.dl||'',modernName:p.mn||'',alternateNames:p.an||[],placeType:p.t||'',confidence:p.c||'',scripture:refs.join('; ')+(p.vc>8?' … ('+p.vc+' verse mentions)':''),_desc:[p.t,p.mn?'Modern name: '+p.mn:'',p.c?'Location: '+p.c:''].filter(Boolean).join(' · ')};
 }
 async function gazetteer(){return get(A+'gazetteer.json');}
+let atlasPictures=null,atlasPlaceIndex=null;
+R.loadAtlasPictures=async function(){
+ const d=await get(A+'pictures.json');
+ if(atlasPictures!==d){
+   atlasPictures=d;
+   atlasPlaceIndex=new Map(d.names.split('|').map((n,i)=>[n,i]));
+ }
+ return d;
+};
+function atlasDecode(v){
+ const d=atlasPictures;
+ if(!d||v==null)return null;
+ const n=typeof v==='number'?v:parseInt(v,36);
+ const im=d.images[Math.floor(n/2)];
+ if(!im)return null;
+ return {src:'/bible-pictures/img/'+im[0],title:im[1],ref:'',caption:(n%2?'':'Regional view: ')+im[2],credit:''};
+}
+R.atlasPlace=function(name){
+ if(!atlasPlaceIndex||!atlasPlaceIndex.has(name))return null;
+ return atlasDecode(atlasPictures.places[atlasPlaceIndex.get(name)]);
+};
+R.atlasFeature=function(layer,name){
+ return atlasPictures&&atlasPictures.layers[layer]?atlasDecode(atlasPictures.layers[layer][name]):null;
+};
 function addGaz(m,p,g){
  const e=gazetteerEntry(p,g);const d=e._desc;delete e._desc;
  const i=addEntry(m,e,{desc:d});
+ if(atlasPictures&&['ba-gazetteer','ba-book-explorer'].includes(R.atlasPictureLayer)){
+   const ap=R.atlasPlace(p.n);
+   if(ap){m.entries[i].images=[ap];const pin=m.pins[m.pins.length-1];if(pin&&pin.entry===i)pin.image=ap;}
+ }
  if(R.studyPictures&&['btl-smart-search','btl-map-builder','btl-distance','btl-elevation'].includes(R.studyPictureLayer)){
    const pic=R.studyPlace(p.n,p.la,p.lo);
    if(pic){m.entries[i].images=[pic];const pin=m.pins.find(x=>x.entry===i);if(pin)pin.image=pic;}
@@ -544,10 +572,16 @@ async function generic(id){
  const addAll=(arr,section='')=>{for(const e of arr||[])addEntry(m,e,{section});};
  if(id.startsWith('ba-ev-')){d=await get(A+'events.json');addAll(d.layers[id].pins);}
  else if(id.startsWith('ba-jrn-')){d=await get(A+'journeys.json');addAll(d.journeys[id].stops);connect(m);}
- else if(id==='ba-gazetteer'){d=await gazetteer();d.places.forEach(p=>addGaz(m,p,d));}
+ else if(id==='ba-gazetteer'){
+   [d]=await Promise.all([gazetteer(),R.loadAtlasPictures()]);
+   R.atlasPictureLayer=id;d.places.forEach(p=>addGaz(m,p,d));
+ }
  else if(id==='ba-roads'||id==='ba-waters'||id==='ba-land-bounds'){
    const f=id==='ba-roads'?'roads':id==='ba-waters'?'waters':'boundaries';
-   d=await get(A+f+'.json');addGeometryEntries(m,d[f],{order:'latlon',color:id==='ba-waters'?'#38bdf8':'#e2b857'});
+   [d]=await Promise.all([get(A+f+'.json'),R.loadAtlasPictures()]);
+   addGeometryEntries(m,d[f],{order:'latlon',color:id==='ba-waters'?'#38bdf8':'#e2b857'});
+   for(const e of m.entries){const ap=R.atlasFeature(id,e.title);if(ap)e.images=[ap];}
+   for(const p of m.pins)p.image=m.entries[p.entry]?.images[0]||null;
  }
  else if(id==='ba-archaeology'){d=await get(R3+'archaeology.json');addAll(d.items);}
  else if(id==='ba-natural-events'){d=await get(R3+'natural-events.json');addAll(d.events);}
@@ -626,7 +660,7 @@ async function generic(id){
  }
  if(d&&d.credit)m.credit=d.credit;
  // Add catalog illustrations to JSON-backed entries as well.
- if(m.entries.length&&(!id.startsWith('bt-')||id==='bt-wk-era-0'||id==='bt-wk-era-1'||id==='bt-terr-patriarchs'||id==='bt-terr-tribes'||id==='bt-wk-era-2'||id==='bt-wk-era-5'||id==='bt-wk-jesus'||id==='bt-terr-jesus'||id==='bt-wk-era-6'||id==='bt-terr-roman'||id==='bt-wk-era-3'||id==='bt-wk-era-4'||id==='bt-terr-united'||id==='bt-terr-divided')){
+ if(m.entries.length&&!['ba-gazetteer','ba-roads','ba-waters','ba-land-bounds'].includes(id)&&(!id.startsWith('bt-')||id==='bt-wk-era-0'||id==='bt-wk-era-1'||id==='bt-terr-patriarchs'||id==='bt-terr-tribes'||id==='bt-wk-era-2'||id==='bt-wk-era-5'||id==='bt-wk-jesus'||id==='bt-terr-jesus'||id==='bt-wk-era-6'||id==='bt-terr-roman'||id==='bt-wk-era-3'||id==='bt-wk-era-4'||id==='bt-terr-united'||id==='bt-terr-divided')){
    const tools=await get('/bible-reader/data/tools.json');
    const byFile=new Map(tools.catalog.map(p=>[p.file||String(p.src||'').split('?')[0].split('/').pop(),p]));
    for(const e of m.entries){

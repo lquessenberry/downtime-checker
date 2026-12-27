@@ -116,6 +116,32 @@
   // GS-309: Batches 3, 4 & 5 of Will's original illustrations (copyright-free).
   // Catalog of scene pictures + lookup by "<module>:<pin id>" or "<era layer>|<pin name>".
   var SCENE_CATALOG = {
+    "atlas-adummim.jpg": ["The Ancient Road between Jerusalem and Jericho", "", "A historical aerial view of the ancient road between Jerusalem and Jericho, near the traditional site of the Good Samaritan's Inn."],
+    "atlas-tel-arad.jpg": ["The Ancient Fortress of Tel Arad", "", "Ruins of the ancient fortress at Tel Arad in the northern Negev."],
+    "atlas-straight-street.jpg": ["Straight Street in Damascus", "", "A historical photograph of Straight Street in Damascus."],
+    "atlas-avdat.jpg": ["Avdat on the Incense Route", "", "The ruins of Avdat, a Nabataean city on the Incense Route through the Negev."],
+    "atlas-via-appia.jpg": ["The Via Appia at Minturno", "", "The paved surface of the ancient Via Appia at Minturno, Italy."],
+    "atlas-barada.jpg": ["The Barada River", "", "A historical view of the Barada River, the ancient Abana, near Damascus."],
+    "atlas-adriatic.jpg": ["The Adriatic Sea", "", "The Adriatic Sea along the Croatian coast."],
+    "atlas-wadi-qelt.jpg": ["Wadi Qelt", "", "A historical photograph of the landscape of Wadi Qelt, west of Jericho."],
+    "atlas-litani.jpg": ["The Litani River", "", "The southern course of the Litani River in Lebanon."],
+    "atlas-dead-sea.jpg": ["The Dead Sea", "", "The eastern shore of the Dead Sea, the biblical Salt Sea."],
+    "atlas-kishon.jpg": ["The Kishon River", "", "A historical photograph of the Kishon River near the Mediterranean coast."],
+    "atlas-ein-gedi.jpg": ["The Waterfall at En-gedi", "", "The lower waterfall at En-gedi, west of the Dead Sea."],
+    "atlas-jabbok.jpg": ["The Jabbok River", "", "A historical photograph of the Jabbok River, also known as the Zarqa, east of the Jordan."],
+    "atlas-lake-hula.jpg": ["Lake Hula and Mount Hermon", "", "A historical view of the Hula district, traditionally associated with the Waters of Merom, with Mount Hermon in the distance."],
+    "atlas-susa.jpg": ["The Ancient Mounds of Susa", "", "The mounds of the royal city and acropolis of ancient Susa."],
+    "atlas-jericho.jpg": ["Ancient Jericho at Tell es-Sultan", "", "An aerial view of Tell es-Sultan, the archaeological site of ancient Jericho."],
+    "atlas-babylon.jpg": ["The Ruins of Babylon", "", "A historical photograph of the ruins of Babylon, taken in 1932."],
+    "atlas-nineveh.jpg": ["The Archaeological Site of Nineveh", "", "The archaeological site of Nineveh, the ancient capital of Assyria."],
+    "atlas-samaria-ruins.jpg": ["The Colonnaded Street of Samaria", "", "A historical photograph of the colonnaded street among the ruins of Samaria."],
+    "atlas-jordan-river.jpg": ["The Jordan River", "", "A historical aerial photograph of the winding course of the Jordan River."],
+    "atlas-philippi.jpg": ["The Ruins of Philippi", "", "Ancient remains at Philippi, a city on the Via Egnatia in Macedonia."],
+    "atlas-besor.jpg": ["The Brook of Besor", "", "A historical photograph of the Besor stream in the northern Negev."],
+    "atlas-el-arish.jpg": ["El Arish in Northern Sinai", "", "A historical view of El Arish, where the Wadi El Arish reaches the Mediterranean Sea."],
+    "atlas-habor.jpg": ["Irrigation Canal at Hasakah", "", "An irrigation canal near Hasakah in northeastern Syria, in the valley of the Habor River."],
+    "atlas-jericho-spring.jpg": ["The Spring of Jericho", "", "The spring of Ein es-Sultan at Jericho, traditionally known as the Spring of Elisha."],
+    "atlas-mediterranean.jpg": ["The Mediterranean Coast", "", "The Mediterranean coast north of Latakia, on the eastern shore of the Great Sea."],
     // GS-348: United Kingdom and Divided Kingdom & Exile.
     "kingdoms-jabesh.jpg": ["The Men of Jabesh-gilead Recover Saul and His Sons", "1 Samuel 31:11–13", "The valiant men of Jabesh-gilead took the bodies of Saul and his sons from the wall of Beth-shan and buried them at Jabesh."],
     "kingdoms-nob.jpg": ["David Receives the Sword of Goliath at Nob", "1 Samuel 21:1–9", "Ahimelech the priest at Nob gave David the hallowed bread and the sword of Goliath as David fled from Saul."],
@@ -6133,6 +6159,7 @@
     if (!body || !box || box.hidden) return;
     var t = selectedTitle(body);
     if (!t) return;
+    if (body.querySelector('[data-ba-atlas-picture]')) return;
     var files = AUTO_SELECTED[t.layer + "||" + t.name] || AUTO_SELECTED[t.layer + "||*"];
     if (!files) return;
     var missing = files.filter(function (f) { return !hasSrc(body, f); });
