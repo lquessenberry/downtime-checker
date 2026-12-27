@@ -1,0 +1,68 @@
+<div class="gs-dam">
+  <header class="gs-dam__hero">
+    <p class="gs-dam__eyebrow">Digital asset management</p>
+    <h1>Media library</h1>
+    <p class="gs-dam__lede">Screenshots, hero shots, demo videos, audio, icons, fonts, and other reusable files. Originals stay in place. Duplicate checksums reuse one media item.</p>
+    <dl class="gs-dam__stats">
+      <div><dt>Indexed</dt><dd>{{ stats.total }}</dd></div>
+      <div><dt>Public</dt><dd>{{ stats.public }}</dd></div>
+      <div><dt>Staff</dt><dd>{{ stats.staff }}</dd></div>
+      <div><dt>Restricted</dt><dd>{{ stats.restricted }}</dd></div>
+    </dl>
+    <div class="gs-dam__actions">
+      <a class="gs-dam__btn" href="/admin/content/gs-dam/picker">Open picker</a>
+      <a class="gs-dam__btn gs-dam__btn--ghost" href="/admin/content/media">Drupal media</a>
+      <a class="gs-dam__btn gs-dam__btn--ghost" href="/admin/content/gs-dam/rescan?token={{ csrf }}">Rescan for new files</a>
+    </div>
+  </header>
+
+  <form class="gs-dam__filters" method="get" action="/admin/content/gs-dam">
+    <label>Search <input type="search" name="q" value="{{ filters.q }}" placeholder="Alt, tag, path, credit"></label>
+    <label>Kind
+      <select name="kind">
+        <option value="">All</option>
+        {% for kind in ['image','video','audio','icon','font','document','file'] %}
+          <option value="{{ kind }}"{% if filters.kind == kind %} selected{% endif %}>{{ kind }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Section
+      <select name="section">
+        <option value="">All</option>
+        {% for section in ['landing','wiki','simulation','icon','app-media','admin-walkthrough','brand'] %}
+          <option value="{{ section }}"{% if filters.section == section %} selected{% endif %}>{{ section }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Visibility
+      <select name="visibility">
+        <option value="">All</option>
+        {% for vis in ['public','staff','subscriber','restricted'] %}
+          <option value="{{ vis }}"{% if filters.visibility == vis %} selected{% endif %}>{{ vis }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Domain <input type="text" name="domain" value="{{ filters.domain }}" placeholder="globalstatus.app"></label>
+    <button type="submit">Filter</button>
+  </form>
+
+  {% if items %}
+    <ul class="gs-dam__grid">
+      {% for item in items %}
+        <li class="gs-dam__card gs-dam__card--{{ item.visibility }}">
+          <a href="{{ item.detail_url }}">
+            {% if item.thumb %}
+              <img src="{{ item.thumb }}" alt="{{ item.alt }}" loading="lazy" width="320" height="180">
+            {% else %}
+              <span class="gs-dam__kind">{{ item.kind }}</span>
+            {% endif %}
+            <strong>{{ item.alt }}</strong>
+            <span class="gs-dam__meta">{{ item.kind }} · {{ item.section }} · {{ item.visibility }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="gs-dam__empty">No assets match these filters. Run a rescan or import a catalog batch.</p>
+  {% endif %}
+</div>

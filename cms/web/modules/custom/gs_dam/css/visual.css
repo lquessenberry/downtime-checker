@@ -1,0 +1,84 @@
+/* Opt-in visual system for Drupal brand pages. Off until GS_DAM_VISUAL=1. */
+html[data-gs-visual="1"] .gs-digest,
+html[data-gs-visual="1"] .gs-wiki-v2 {
+  max-width: none;
+  padding: 0 0 3.5rem;
+}
+html[data-gs-visual="1"] .gs-hero {
+  position: relative;
+  min-height: min(72vh, 42rem);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, transparent 20%, rgba(5, 7, 13, 0.88) 100%),
+    radial-gradient(50rem 24rem at 80% 0%, var(--glow), transparent 62%),
+    var(--gs-canvas);
+}
+html[data-gs-visual="1"] .gs-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html[data-gs-visual="1"] .gs-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 2.2rem;
+  width: 100%;
+}
+html[data-gs-visual="1"] .gs-section {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+html[data-gs-visual="1"] .gs-pattern--wiki {
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-line) 16%, transparent), transparent 42%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.03) 22px 23px);
+}
+html[data-gs-visual="1"] .gs-pattern--place {
+  background-image: radial-gradient(circle at 12% 20%, var(--glow), transparent 36%);
+}
+html[data-gs-visual="1"] .gs-pattern--person {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--primary) 18%, transparent), transparent 40%);
+}
+html[data-gs-visual="1"] .gs-pattern--layer {
+  background-image: repeating-linear-gradient(-18deg, transparent 0 18px, rgba(255,255,255,.035) 18px 19px);
+}
+html[data-gs-visual="1"] .gs-pattern--simulation {
+  background-image: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 40%);
+}
+html[data-gs-visual="1"] .gs-pattern--news {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--primary) 12%, transparent), transparent 28%);
+}
+html[data-gs-visual="1"] .gs-pattern--help {
+  background-image: linear-gradient(0deg, transparent, color-mix(in srgb, var(--accent-line) 10%, transparent));
+}
+html[data-gs-visual="1"] .gs-demo-open {
+  display: inline-flex;
+  margin-top: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+html[data-gs-visual="1"] dialog.gs-demo-modal {
+  width: min(64rem, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0;
+}
+html[data-gs-visual="1"] dialog.gs-demo-modal video {
+  display: block;
+  width: 100%;
+  background: #000;
+}

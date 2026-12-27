@@ -1,0 +1,3305 @@
+{
+  "format": "gs-dam-catalog-v1",
+  "generated_at": "2026-12-27T02:13:13Z",
+  "batch": {
+    "index": 6,
+    "size": 80,
+    "total_batches": 13,
+    "total_assets": 1002
+  },
+  "assets": [
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_opportunity-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs opportunity fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_opportunity-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs opportunity form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:aebb9cc87c6b7023b4e8428948e99244f53457daf5c86c9d34528c7dea277c92",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_opportunity-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36130,
+      "sha256": "aebb9cc87c6b7023b4e8428948e99244f53457daf5c86c9d34528c7dea277c92",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs opportunity permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9b7a8f5d5475910cabc6ffb9ffc802573b8edd7f70e098838a38bad74527365a",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_opportunity.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 27067,
+      "sha256": "9b7a8f5d5475910cabc6ffb9ffc802573b8edd7f70e098838a38bad74527365a",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs opportunity",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_organization-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs organization display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_organization-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs organization fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_organization-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs organization form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:6a3c68de8ee12462061063e8715b932d772b8b009a711c6adde71518ad184468",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_organization-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 35570,
+      "sha256": "6a3c68de8ee12462061063e8715b932d772b8b009a711c6adde71518ad184468",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs organization permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9849bdddb18cb3eca0ac54d7da5e502b4137ca36d348c2a5f94399d284176668",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_organization.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 39926,
+      "sha256": "9849bdddb18cb3eca0ac54d7da5e502b4137ca36d348c2a5f94399d284176668",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs organization",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_payment-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs payment display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_payment-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs payment fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_payment-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs payment form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:e9988e65d3fd1bf76d7b26ea301179b7de16c600094371264e250c67ca043c0c",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_payment-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 34706,
+      "sha256": "e9988e65d3fd1bf76d7b26ea301179b7de16c600094371264e250c67ca043c0c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs payment permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c70dcc5d61d88270723989037ee892709f0b066623506d6c99f7edbaeb25795f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_payment.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26514,
+      "sha256": "c70dcc5d61d88270723989037ee892709f0b066623506d6c99f7edbaeb25795f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs payment",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_pin-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs pin display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_pin-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs pin fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_pin-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs pin form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:19fe9b9b6ade6c4728d1f846f3e5ec3b470f283a8f96f548bf83e905505186a4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_pin-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 37501,
+      "sha256": "19fe9b9b6ade6c4728d1f846f3e5ec3b470f283a8f96f548bf83e905505186a4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs pin permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d89c2976b600ce9521ba42fc0cbfd301b2bf35f242c5e5779e5f3cecfc7383e3",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_pin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 28066,
+      "sha256": "d89c2976b600ce9521ba42fc0cbfd301b2bf35f242c5e5779e5f3cecfc7383e3",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs pin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_plan-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs plan display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_plan-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs plan fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_plan-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs plan form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:45c1f959d29b108b98eb8d1fcb4a91348fda83533c87067e1a75d12e6498d22f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_plan-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 33974,
+      "sha256": "45c1f959d29b108b98eb8d1fcb4a91348fda83533c87067e1a75d12e6498d22f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs plan permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a4f65d4de1f7e3dc16c7ec97ee9a1c3c934a29a7729af22df2fc747c3d52fb68",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_plan.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 28006,
+      "sha256": "a4f65d4de1f7e3dc16c7ec97ee9a1c3c934a29a7729af22df2fc747c3d52fb68",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs plan",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_playlist-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs playlist display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_playlist-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs playlist fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_playlist-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs playlist form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:19bf5106fbeb0c418f7f93a2db2765de414aaa217e6e832ac1345de587e5d171",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_playlist-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 35952,
+      "sha256": "19bf5106fbeb0c418f7f93a2db2765de414aaa217e6e832ac1345de587e5d171",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs playlist permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1f9e32557227d3c4a5bb77d066c02cee46c022601267e92dbed8d5b617950a7f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_playlist.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 41106,
+      "sha256": "1f9e32557227d3c4a5bb77d066c02cee46c022601267e92dbed8d5b617950a7f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs playlist",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_provider-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs provider display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_provider-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs provider fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_provider-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs provider form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:67f39fcccbed49b737338d1450c8d59d05f9e96fcff16333cabdbb3793638279",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_provider-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 37744,
+      "sha256": "67f39fcccbed49b737338d1450c8d59d05f9e96fcff16333cabdbb3793638279",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs provider permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7df2e05b1caf23dc20c81cdfe6a482ef029edb4a143c36bbc6a8f3a8dd5c0613",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_provider.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 39652,
+      "sha256": "7df2e05b1caf23dc20c81cdfe6a482ef029edb4a143c36bbc6a8f3a8dd5c0613",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs provider",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_resource-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs resource display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_resource-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs resource fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_resource-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs resource form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:fc9112af27c1eaaf6a71b1fed5c03bb9dabab2678855625ad870f45be0dc0810",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_resource-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36851,
+      "sha256": "fc9112af27c1eaaf6a71b1fed5c03bb9dabab2678855625ad870f45be0dc0810",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs resource permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:44f25b8fefdfedfeac939801e8f8d1f80394323fc7961e8d073585d7baa24482",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_resource.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 40523,
+      "sha256": "44f25b8fefdfedfeac939801e8f8d1f80394323fc7961e8d073585d7baa24482",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs resource",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_simulator-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs simulator display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_simulator-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs simulator fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_simulator-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs simulator form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3494cfbb12e86bb9280979798298c06da726c5cfa2db9020dd8288347e053d52",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_simulator-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 32710,
+      "sha256": "3494cfbb12e86bb9280979798298c06da726c5cfa2db9020dd8288347e053d52",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs simulator permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3b4e917059842150ccc74b156aaa1ce3869ad46acba996d08967c6ab1143548b",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_simulator.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 27055,
+      "sha256": "3b4e917059842150ccc74b156aaa1ce3869ad46acba996d08967c6ab1143548b",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs simulator",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_stream-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs stream display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_stream-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs stream fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_stream-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs stream form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:d65f75b75e26f056d6353247eaa2cdfdf68b1ecda9b28564df49905a4edcb477",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_stream-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36466,
+      "sha256": "d65f75b75e26f056d6353247eaa2cdfdf68b1ecda9b28564df49905a4edcb477",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs stream permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a6eb55dc487270c1cf9f9c28719cd3bf2c6f072d74776ebc782422a503fabc04",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_stream.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 39073,
+      "sha256": "a6eb55dc487270c1cf9f9c28719cd3bf2c6f072d74776ebc782422a503fabc04",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs stream",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_subscription-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs subscription display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_subscription-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs subscription fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_subscription-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs subscription form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:940b40d2d82f06b515fbb1fb48994fc087366699c571d4387f57cc57aa9ab58a",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_subscription-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 34701,
+      "sha256": "940b40d2d82f06b515fbb1fb48994fc087366699c571d4387f57cc57aa9ab58a",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs subscription permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2978841f20cc85959efca0f031bb28cba4c57498d068a1fb85c6e002c1ff5304",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_subscription.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 39380,
+      "sha256": "2978841f20cc85959efca0f031bb28cba4c57498d068a1fb85c6e002c1ff5304",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs subscription",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ticket-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ticket display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ticket-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ticket fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ticket-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ticket form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:dbb3e36cbd05013c29bd293c3b017c15901b1194eec4cbb4857f0a49ee6ec894",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ticket-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36749,
+      "sha256": "dbb3e36cbd05013c29bd293c3b017c15901b1194eec4cbb4857f0a49ee6ec894",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ticket permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b33f9c6dc85a263786af03814f8554d7b6fcf88246f748506f7e950d290dae61",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ticket.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26205,
+      "sha256": "b33f9c6dc85a263786af03814f8554d7b6fcf88246f748506f7e950d290dae61",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ticket",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_touchpoint-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs touchpoint display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_touchpoint-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs touchpoint fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_touchpoint-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs touchpoint form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:cb64cbcdd4852f8fcb34cdbf53f39eaa4b7b558a4781a311ad5aca14749762fa",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_touchpoint-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36218,
+      "sha256": "cb64cbcdd4852f8fcb34cdbf53f39eaa4b7b558a4781a311ad5aca14749762fa",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs touchpoint permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7279a631322c4425db886bcad3325c2047e1862267ec2527a5e8c323d7df8e3c",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_touchpoint.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26801,
+      "sha256": "7279a631322c4425db886bcad3325c2047e1862267ec2527a5e8c323d7df8e3c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs touchpoint",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ui_string-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ui string display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ui_string-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ui string fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ui_string-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ui string form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:c879d658893b86aa7cf04d018a3458aca2d7293a4683dac614762e6df560ce2d",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ui_string-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 34548,
+      "sha256": "c879d658893b86aa7cf04d018a3458aca2d7293a4683dac614762e6df560ce2d",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ui string permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:df672d57d1caf3d03a7fbd1c3c46694dfdecc4cddb629e0d1c8c1b22ebd8206b",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_ui_string.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26421,
+      "sha256": "df672d57d1caf3d03a7fbd1c3c46694dfdecc4cddb629e0d1c8c1b22ebd8206b",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs ui string",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_wiki_page-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs wiki page display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_wiki_page-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs wiki page fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_wiki_page-form-display.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs wiki page form display",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:bfd4330c8a5dce329389363ec146beb34ebd582f655897cf5d44303e9068538d",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_wiki_page-permissions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36487,
+      "sha256": "bfd4330c8a5dce329389363ec146beb34ebd582f655897cf5d44303e9068538d",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1102,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs wiki page permissions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:24dc4fed6ccfce30ee15acbc2a430863d3a6815c76a7ca4b280dfb137f549f16",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types-manage-gs_wiki_page.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 28415,
+      "sha256": "24dc4fed6ccfce30ee15acbc2a430863d3a6815c76a7ca4b280dfb137f549f16",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1076,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types manage gs wiki page",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:01a8efeabeadaaa15cae6793555d751b7edb28464780ec168c6ca8a21af10239",
+      "path": "cms/docs/walkthrough/shots/admin-structure-types.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 96604,
+      "sha256": "01a8efeabeadaaa15cae6793555d751b7edb28464780ec168c6ca8a21af10239",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1749,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure types",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:364a8c4857e680ba7d59e2815ecbc9e094cf39a6a03ba6f33300a28ff4e6d788",
+      "path": "cms/docs/walkthrough/shots/admin-structure-views-add.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 32874,
+      "sha256": "364a8c4857e680ba7d59e2815ecbc9e094cf39a6a03ba6f33300a28ff4e6d788",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure views add",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:811f0e911fd2a33564eb0ccd5183a7276abc290056bc197e46c7c3c9f4ace0ea",
+      "path": "cms/docs/walkthrough/shots/admin-structure-views.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 114474,
+      "sha256": "811f0e911fd2a33564eb0ccd5183a7276abc290056bc197e46c7c3c9f4ace0ea",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1876,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure views",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5d7ea9889e9ebc9067650cdc26de4d249e35629142870df93d8a21b6793c6086",
+      "path": "cms/docs/walkthrough/shots/admin-structure.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 17832,
+      "sha256": "5d7ea9889e9ebc9067650cdc26de4d249e35629142870df93d8a21b6793c6086",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8a2f7d1ebce09a098eeb4e7901df6c5689b8cd171b92f0ec874d42539a683796",
+      "path": "cms/docs/walkthrough/shots/admin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 16833,
+      "sha256": "8a2f7d1ebce09a098eeb4e7901df6c5689b8cd171b92f0ec874d42539a683796",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0a897e1de68183dcda23d0d6644ca75652ea2faf0c7d9976ba841ad07ce6490f",
+      "path": "cms/docs/walkthrough/shots/app-preview/form-button.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 38583,
+      "sha256": "0a897e1de68183dcda23d0d6644ca75652ea2faf0c7d9976ba841ad07ce6490f",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 950,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "form button",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    }
+  ]
+}

@@ -221,6 +221,7 @@ final class FragmentController extends ControllerBase {
     $spaceLabel = $space === 'app_reference' ? 'App reference' : ($space === 'pyrateradio' ? 'PyrateRadio' : 'Operations');
     return [
       'title' => (string) $page['title'],
+      'domain' => $this->resolveDomain(\Drupal::request()) ?: 'globalstatus.app',
       'space_label' => $spaceLabel,
       'entry_type_label' => (string) ($page['entry_type_label'] ?? ''),
       'domains' => $domains,

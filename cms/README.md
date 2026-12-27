@@ -25,6 +25,7 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `docs/RAG-DESIGN.md`: design (t148u) plus the phase-1 build (`gs_rag`, search-only; see its last section): indexing the data into a RAG from Drupal, options, embeddings and cost, geo filtering,
   tier and licence rules, answer path, hosting, phased plan. `scripts/rag_corpus_estimate.py` counts the corpus from the seed files.
 - `docs/WIKI-ASTRO-FRONT.md`: staging pilot that wraps Drupal wiki fragments in a separate Astro Fly app, reached only through globalstatus-cms-stage.
+- `docs/DAM.md`: Drupal media library, batched asset catalog import, hashed media URLs, and the opt-in visual system.
 - `docs/APP-API.md`: the static app export at `/api/v1` (files, headers, regeneration, JSON:API recipes);
   `drush gs:export`; `scripts/app-api-test.sh` (schemas, behaviour, parity → `docs/PARITY-REPORT.md`).
 - `app-adapter/`: proposed app-side loader and patch for `globalstatus/` (not applied here).

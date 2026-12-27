@@ -59,6 +59,9 @@ function gs_brand_base_preprocess_html(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
   $variables['attributes']['data-gs-brand'] = $brand['domain'];
+  if (function_exists('gs_dam_visual_enabled') && gs_dam_visual_enabled()) {
+    $variables['attributes']['data-gs-visual'] = '1';
+  }
   // gs_ads appends its generic gs-legal-foot footer through page_bottom. Brand
   // themes render one branded .brand-foot that now carries those legal links,
   // so drop the duplicate here (theme alter hooks are not reliable for page_bottom).
@@ -107,6 +110,8 @@ function gs_brand_base_preprocess_html(array &$variables): void {
 function gs_brand_base_preprocess_page(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand);
+  $variables['gs_visual_hero_alt'] = ($brand['label'] ?? 'Global Status') . ' live map';
   $path = \Drupal::request()->getPathInfo();
   $variables['current_path'] = $path;
   $route = (string) \Drupal::routeMatch()->getRouteName();
@@ -229,4 +234,65 @@ function gs_brand_base_preprocess_block(array &$variables): void {
  */
 function gs_brand_base_page_bottom_alter(array &$page_bottom): void {
   unset($page_bottom['gs_ads_footer']);
+}
+
+/**
+ * Hero URL for the opt-in visual system. Empty when the flag is off.
+ *
+ * @param array<string, mixed> $brand
+ */
+function _gs_brand_base_visual_hero(array $brand): string {
+  if (!function_exists('gs_dam_visual_enabled') || !gs_dam_visual_enabled()) {
+    return '';
+  }
+  $domain = (string) ($brand['domain'] ?? 'globalstatus.app');
+  if (\Drupal::hasService('gs_dam.store')) {
+    try {
+      $hero = \Drupal::service('gs_dam.store')->pickHero($domain, 'landing');
+      if ($hero) {
+        return \Drupal\gs_dam\Policy::publicUrl((string) $hero['sha256'], 'w1280', 'webp');
+      }
+    }
+    catch (\Throwable $e) {
+      // Fall through to the baked landing poster.
+    }
+  }
+  $map = [
+    'globalstatus.app' => 'global-status-globe',
+    'noglobe.app' => 'live-map-us',
+    'quietearth.app' => 'nuclear-hiroshima',
+    'sdr-mesh.app' => 'skies-aircraft',
+    'globalsims.app' => 'hazards-quakes',
+    'globalhistory.app' => 'skies-conflicts',
+    'globalbiblehistory.app' => 'space-earth',
+    'globalwarhistory.app' => 'skies-conflicts',
+    'globalbigfootsightings.app' => 'live-map-us',
+  ];
+  $stem = $map[$domain] ?? 'global-status-globe';
+  return '/modules/custom/gs_marketing/assets/landing/' . $stem . '-wide.webp';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for digest wiki templates.
+ */
+function gs_brand_base_preprocess_gs_digest_wiki_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand);
+  $variables['gs_visual_hero_alt'] = ($brand['label'] ?? 'Global Status') . ' wiki';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for the wiki index.
+ */
+function gs_brand_base_preprocess_gs_digest_wiki_index(array &$variables): void {
+  gs_brand_base_preprocess_gs_digest_wiki_page($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for news pages.
+ */
+function gs_brand_base_preprocess_gs_digest_news_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand);
+  $variables['gs_visual_hero_alt'] = ($brand['label'] ?? 'Global Status') . ' news';
 }

@@ -1,0 +1,3244 @@
+{
+  "format": "gs-dam-catalog-v1",
+  "generated_at": "2026-12-27T02:13:13Z",
+  "batch": {
+    "index": 3,
+    "size": 80,
+    "total_batches": 13,
+    "total_assets": 1002
+  },
+  "assets": [
+    {
+      "id": "sha256:9d264e6a8ee2a069725adab9e3d6b4cb3c32a1cd7d53ecdf09ea973f55be7d9f",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-234.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 21669,
+      "sha256": "9d264e6a8ee2a069725adab9e3d6b4cb3c32a1cd7d53ecdf09ea973f55be7d9f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 234",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e4b9ac06fef0761dfdc5c4509f90485c0b62e8e7d5cf61eefefc10ebda6da9f6",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-235.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 21505,
+      "sha256": "e4b9ac06fef0761dfdc5c4509f90485c0b62e8e7d5cf61eefefc10ebda6da9f6",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 235",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1ee3c16aa691f0678fea996305c9a09084038a52187b83343da4deb86b06fa8e",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-236.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 33484,
+      "sha256": "1ee3c16aa691f0678fea996305c9a09084038a52187b83343da4deb86b06fa8e",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 236",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c7b3becfc1a828947c264a006e38d86064a1bcf0c59ef9c355c97e6f3b423674",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-237.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 21175,
+      "sha256": "c7b3becfc1a828947c264a006e38d86064a1bcf0c59ef9c355c97e6f3b423674",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 237",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:58ecacd13b3596a9d9481af55e2335219b25e5632ec990c87ce90bc3f6b0c994",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-238.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26351,
+      "sha256": "58ecacd13b3596a9d9481af55e2335219b25e5632ec990c87ce90bc3f6b0c994",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 238",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c1efd0bab1f4b09e8d4a89e0bfd2c0e3740fbfe8125007e7868d1d235c818eb0",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-239.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 27034,
+      "sha256": "c1efd0bab1f4b09e8d4a89e0bfd2c0e3740fbfe8125007e7868d1d235c818eb0",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 239",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4a73f28dd3d2da83d74c03d054b01d2054f25f2c9d40bf18cbf50f3e664a9225",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-240.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 30461,
+      "sha256": "4a73f28dd3d2da83d74c03d054b01d2054f25f2c9d40bf18cbf50f3e664a9225",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 240",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:643693a2fcbc9bafac30fd85a09cd7d0794dd472a796c055918a319f2aa9dc92",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-241.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 21645,
+      "sha256": "643693a2fcbc9bafac30fd85a09cd7d0794dd472a796c055918a319f2aa9dc92",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 241",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:71aeb1e42ba8f3046c5722212b2b6803e49dda342d1bc96f0be9f1f3ed96248a",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-242.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 28858,
+      "sha256": "71aeb1e42ba8f3046c5722212b2b6803e49dda342d1bc96f0be9f1f3ed96248a",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 242",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7d5852b667e027f8f028b747ef050509c4fdcc10b0e7054306fb27a37de1cef7",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-243.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 27203,
+      "sha256": "7d5852b667e027f8f028b747ef050509c4fdcc10b0e7054306fb27a37de1cef7",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 243",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:dbb883597bad820ee9206f3af768fd3a99a35e226e1d047e0f7d651836e4c914",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-244.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25910,
+      "sha256": "dbb883597bad820ee9206f3af768fd3a99a35e226e1d047e0f7d651836e4c914",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 244",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f8757e7bcb76440dbb3cb1c896009e17739b61ae332a2df836c5a8ef9a6dd68f",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-245.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26613,
+      "sha256": "f8757e7bcb76440dbb3cb1c896009e17739b61ae332a2df836c5a8ef9a6dd68f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 245",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9b7858f289ee5f2356ce9fc01677b0caa9eec26529f2a0cec599660a13055059",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-246.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 43601,
+      "sha256": "9b7858f289ee5f2356ce9fc01677b0caa9eec26529f2a0cec599660a13055059",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1063,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 246",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:305b783784d316a6cf2147317cd9c4d0886f868105c0a7a1b5178a7ffccdcf22",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog-event-247.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 43455,
+      "sha256": "305b783784d316a6cf2147317cd9c4d0886f868105c0a7a1b5178a7ffccdcf22",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1063,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog event 247",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c897fbcbb0277f465a06a76a8aafc63d588164f3fe9f3c3123c98497219b2127",
+      "path": "cms/docs/walkthrough/shots/admin-reports-dblog.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 162913,
+      "sha256": "c897fbcbb0277f465a06a76a8aafc63d588164f3fe9f3c3123c98497219b2127",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 2657,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports dblog",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-reports-fields.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports fields",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:0b869328e05c4fa22036f386147a2482831d0b91eb9bf73f3ba5ad91d02bb66c",
+      "path": "cms/docs/walkthrough/shots/admin-reports-gs-attribution.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24962,
+      "sha256": "0b869328e05c4fa22036f386147a2482831d0b91eb9bf73f3ba5ad91d02bb66c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports gs attribution",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:039a5a3e763f3588517114580422d6b323d6ac3916ccc253f6b2e0fd604d3100",
+      "path": "cms/docs/walkthrough/shots/admin-reports-gs-marketing.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 27445,
+      "sha256": "039a5a3e763f3588517114580422d6b323d6ac3916ccc253f6b2e0fd604d3100",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports gs marketing",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6e558b6588bcf6dad07d69c0b5cf054cfdb70abd680564c8c1820c6ba78682fb",
+      "path": "cms/docs/walkthrough/shots/admin-reports-gs-revenue.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26480,
+      "sha256": "6e558b6588bcf6dad07d69c0b5cf054cfdb70abd680564c8c1820c6ba78682fb",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports gs revenue",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "path": "cms/docs/walkthrough/shots/admin-reports-help.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4959,
+      "sha256": "3e6f63af3c28b9421e3494e4db075ad6f05a8668d50f4fc4d2af3b9532c438c4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports help",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-config-people-simple_oauth.png"
+    },
+    {
+      "id": "sha256:7922cf5027f1e7f98e5b49c07663d136a573c17da813b5f32fd2bd9abce41482",
+      "path": "cms/docs/walkthrough/shots/admin-reports-migration-messages.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 15377,
+      "sha256": "7922cf5027f1e7f98e5b49c07663d136a573c17da813b5f32fd2bd9abce41482",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports migration messages",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9125c0b06bdedcb27cb7c37c6ceb52601e4a604bb507304d3f5a90a82ff1e70d",
+      "path": "cms/docs/walkthrough/shots/admin-reports-page-not-found.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 31588,
+      "sha256": "9125c0b06bdedcb27cb7c37c6ceb52601e4a604bb507304d3f5a90a82ff1e70d",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1421,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports page not found",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:78214f0cf661d286d26983ff50d5c040982bde24e9ac0bb9e7bf8de7ebbd2ff4",
+      "path": "cms/docs/walkthrough/shots/admin-reports-status-rebuild.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 20614,
+      "sha256": "78214f0cf661d286d26983ff50d5c040982bde24e9ac0bb9e7bf8de7ebbd2ff4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports status rebuild",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b0aa82c5c67a600e565f33765f745ab18a44cb73ac908f5231478bee4bdfe6db",
+      "path": "cms/docs/walkthrough/shots/admin-reports-status.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 129672,
+      "sha256": "b0aa82c5c67a600e565f33765f745ab18a44cb73ac908f5231478bee4bdfe6db",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 5862,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports status",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:22e22b3918b25e9b1873e4b967af0b2a10910204e537b3738304e3073a5e27e0",
+      "path": "cms/docs/walkthrough/shots/admin-reports-updates-check.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 15629,
+      "sha256": "22e22b3918b25e9b1873e4b967af0b2a10910204e537b3738304e3073a5e27e0",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports updates check",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b2fda13dae6531a244ad16a6230246f0de2302871d4feb2532a94d217a0bab7c",
+      "path": "cms/docs/walkthrough/shots/admin-reports-updates-settings.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 44927,
+      "sha256": "b2fda13dae6531a244ad16a6230246f0de2302871d4feb2532a94d217a0bab7c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports updates settings",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:928aeebadc685d73381921c22f5f16404dc0bb1688578ced28855f87c5aba265",
+      "path": "cms/docs/walkthrough/shots/admin-reports-updates.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 80150,
+      "sha256": "928aeebadc685d73381921c22f5f16404dc0bb1688578ced28855f87c5aba265",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1704,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports updates",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:89d286a8203969011c0770eb5462bb727380125ad3fd832b047651f41e33001f",
+      "path": "cms/docs/walkthrough/shots/admin-reports.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 34505,
+      "sha256": "89d286a8203969011c0770eb5462bb727380125ad3fd832b047651f41e33001f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin reports",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:81d618fc277df679df8ef30e2837e08aae81f629af4832d982ecedeb0b4d88b2",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-local_actions_block-gs_admin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25287,
+      "sha256": "81d618fc277df679df8ef30e2837e08aae81f629af4832d982ecedeb0b4d88b2",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add local actions block gs admin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ed849944fe491c986e08be1e5d6b6762a568bc4e082afc6b472b250fbab6a1d0",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-local_actions_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25317,
+      "sha256": "ed849944fe491c986e08be1e5d6b6762a568bc4e082afc6b472b250fbab6a1d0",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add local actions block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:79ff1fb741487c9994a4fdf655e3b4607deadb11104c118238b40a0a103c0046",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-local_tasks_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25859,
+      "sha256": "79ff1fb741487c9994a4fdf655e3b4607deadb11104c118238b40a0a103c0046",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add local tasks block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a201de0cb00493e892b025c11634dad2754a859b71250707d381e1813d732167",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-page_title_block-gs_admin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25152,
+      "sha256": "a201de0cb00493e892b025c11634dad2754a859b71250707d381e1813d732167",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add page title block gs admin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:dc9195755d556294035711430a14d8145f4c6dced6dee1b2c52d03224d8dbfaf",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-page_title_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24205,
+      "sha256": "dc9195755d556294035711430a14d8145f4c6dced6dee1b2c52d03224d8dbfaf",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add page title block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1576606226192b1781bd7f9a35cc713cd16d0765c1a0c090d6434d844ac2cedf",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_branding_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 50672,
+      "sha256": "1576606226192b1781bd7f9a35cc713cd16d0765c1a0c090d6434d844ac2cedf",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1147,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system branding block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:02d63781dc6220a86bea1169ee2a11beef67740f15f4cf2a595445013f8e2146",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_breadcrumb_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24751,
+      "sha256": "02d63781dc6220a86bea1169ee2a11beef67740f15f4cf2a595445013f8e2146",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system breadcrumb block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5954bf53acc7268756047c5a9192c7af7e0dee6c168e5e0740e5a956de8aaad3",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_clear_cache_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25748,
+      "sha256": "5954bf53acc7268756047c5a9192c7af7e0dee6c168e5e0740e5a956de8aaad3",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system clear cache block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d241da4bf98b5e90e096dcdbc7a7210f0e2838a2ba29848001dd046bcc8e5be9",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_main_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25061,
+      "sha256": "d241da4bf98b5e90e096dcdbc7a7210f0e2838a2ba29848001dd046bcc8e5be9",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system main block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c19ffff3418bfa0320d9bae6043b4cdc510c14896d251576854f501ebd1444b7",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_menu_block-3Aaccount-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25429,
+      "sha256": "c19ffff3418bfa0320d9bae6043b4cdc510c14896d251576854f501ebd1444b7",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system menu block 3Aaccount stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6e3f7769ab8407299301427371762a77c7f489953786e30f0d0938d6a68d6871",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_menu_block-3Aadmin-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26332,
+      "sha256": "6e3f7769ab8407299301427371762a77c7f489953786e30f0d0938d6a68d6871",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system menu block 3Aadmin stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3aad8c89c90d22ec06eddd2f98d6898b8c4b6a60b6ea0e1138b338123ce5b1a7",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_menu_block-3Afooter-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24937,
+      "sha256": "3aad8c89c90d22ec06eddd2f98d6898b8c4b6a60b6ea0e1138b338123ce5b1a7",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system menu block 3Afooter stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9b4e23d31c28f36b52d36f75fcf86cb2f9e9f4afa7c2713ef8271d039946f42c",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_menu_block-3Amain-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26685,
+      "sha256": "9b4e23d31c28f36b52d36f75fcf86cb2f9e9f4afa7c2713ef8271d039946f42c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system menu block 3Amain stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a09ebed25662e4f5ba1d6fd4e518d9b8596cc2502622ee8adef537b822dbc4ea",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_menu_block-3Atools-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24897,
+      "sha256": "a09ebed25662e4f5ba1d6fd4e518d9b8596cc2502622ee8adef537b822dbc4ea",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system menu block 3Atools stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:704800968e8225ebf297dc9818519b42363edf9cd14ead1117b2eb9ac94fb775",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_messages_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24750,
+      "sha256": "704800968e8225ebf297dc9818519b42363edf9cd14ead1117b2eb9ac94fb775",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system messages block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8dbf4dafc8583b1db84adafc57797c354e1f0ed24a76231cb2bbdc706d0e18d8",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-system_powered_by_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25226,
+      "sha256": "8dbf4dafc8583b1db84adafc57797c354e1f0ed24a76231cb2bbdc706d0e18d8",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add system powered by block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7ed4b257b1903f853e3a6bc38fa9f26e832ad0f66b9447786e3787161058ab3d",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-user_login_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25352,
+      "sha256": "7ed4b257b1903f853e3a6bc38fa9f26e832ad0f66b9447786e3787161058ab3d",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add user login block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:22917dbf00d900e263686b20e4bcb08307ae3ebbf40bf287022897ea75213228",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-views_block-3Acontent_recent-block_1-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 33780,
+      "sha256": "22917dbf00d900e263686b20e4bcb08307ae3ebbf40bf287022897ea75213228",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1034,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add views block 3Acontent recent block 1 stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c51b79a48670b4105e89f8e39a442d3bc29ca176042e58f5dab2fd17769ba8fb",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-views_block-3Awho_s_new-block_1-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 32936,
+      "sha256": "c51b79a48670b4105e89f8e39a442d3bc29ca176042e58f5dab2fd17769ba8fb",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1034,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add views block 3Awho s new block 1 stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c9609cc387e472916c443f4a9f69e58bd0d1d09c65c1e44866c168f3daeb38fd",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-add-views_block-3Awho_s_online-who_s_online_block-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 28404,
+      "sha256": "c9609cc387e472916c443f4a9f69e58bd0d1d09c65c1e44866c168f3daeb38fd",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1034,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block add views block 3Awho s online who s online block stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5d38923da6cdb0ad831c1881bea45945a408cdd4e747ed089a28d124bd8c8177",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-library-gs_admin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24819,
+      "sha256": "5d38923da6cdb0ad831c1881bea45945a408cdd4e747ed089a28d124bd8c8177",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1107,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block library gs admin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-library-stark.png"
+    },
+    {
+      "id": "sha256:5d38923da6cdb0ad831c1881bea45945a408cdd4e747ed089a28d124bd8c8177",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-library-stark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 24819,
+      "sha256": "5d38923da6cdb0ad831c1881bea45945a408cdd4e747ed089a28d124bd8c8177",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1107,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block library stark",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:98ec0159ebd0025e4ba2ab9bd94731238d44ecbc8fbdc3fc1f5c672c1a42e071",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-list-gs_admin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 47032,
+      "sha256": "98ec0159ebd0025e4ba2ab9bd94731238d44ecbc8fbdc3fc1f5c672c1a42e071",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1422,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block list gs admin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_admin_menu-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin admin menu disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:39c5046cfdd15ee7e3482e61226472ab767b145b278b92139733a29caf499df5",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_admin_menu.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 35526,
+      "sha256": "39c5046cfdd15ee7e3482e61226472ab767b145b278b92139733a29caf499df5",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1292,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin admin menu",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_breadcrumbs-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin breadcrumbs disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:4c93960e3773bd01d41a47bab97b3ef2e5c0d53dcff5e33d82b843d0acab0d76",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_breadcrumbs.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25442,
+      "sha256": "4c93960e3773bd01d41a47bab97b3ef2e5c0d53dcff5e33d82b843d0acab0d76",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin breadcrumbs",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin content disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9daff0f76863735d1627b34b7b73b8af5251b73beaf994f262d598ea642e652e",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25734,
+      "sha256": "9daff0f76863735d1627b34b7b73b8af5251b73beaf994f262d598ea642e652e",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin content",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_local_actions-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin local actions disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:3d6b813f023c107f84ec8488554e538ef8461b666212fff2698bd05a83ac99bd",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_local_actions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26750,
+      "sha256": "3d6b813f023c107f84ec8488554e538ef8461b666212fff2698bd05a83ac99bd",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin local actions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_local_tasks-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin local tasks disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:6c48815038f8ee1921d2e3195feb0a27395427a7649a70b2728b5d7170d7d63f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_local_tasks.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26355,
+      "sha256": "6c48815038f8ee1921d2e3195feb0a27395427a7649a70b2728b5d7170d7d63f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin local tasks",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_messages-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin messages disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:d2eb8bd172f1582d3eb0afd5c4f2eee1d26b79bed7f5c47a926d05077e4d430d",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_messages.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25624,
+      "sha256": "d2eb8bd172f1582d3eb0afd5c4f2eee1d26b79bed7f5c47a926d05077e4d430d",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin messages",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_page_title-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin page title disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:18fde2d03f039f64226349ed0c21b513faafb59955be649bc87b573f66f1cb56",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_page_title.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25399,
+      "sha256": "18fde2d03f039f64226349ed0c21b513faafb59955be649bc87b573f66f1cb56",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage gs admin page title",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_admin-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark admin disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:b1ea358b3054fdc56af9fb778e2f676f89b22d64033a80c393c8caa0f233e693",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_admin.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25370,
+      "sha256": "b1ea358b3054fdc56af9fb778e2f676f89b22d64033a80c393c8caa0f233e693",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark admin",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_branding-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark branding disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:a1b143263794f5b72573d10d816dd08468cc06b3bff4f5a4708d17c88868ad68",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_branding.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 34037,
+      "sha256": "a1b143263794f5b72573d10d816dd08468cc06b3bff4f5a4708d17c88868ad68",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1147,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark branding",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_local_actions-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark local actions disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:e76cb7247a84dc4ac4f870169e091f70f198d2945059ef99701fb4181f0873a4",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_local_actions.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25412,
+      "sha256": "e76cb7247a84dc4ac4f870169e091f70f198d2945059ef99701fb4181f0873a4",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark local actions",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_local_tasks-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark local tasks disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:70a9bf37e83a5959ecc8892b4fdaa2c23620f7b8d23b918e9466b7c080fbbb3f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_local_tasks.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 29942,
+      "sha256": "70a9bf37e83a5959ecc8892b4fdaa2c23620f7b8d23b918e9466b7c080fbbb3f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark local tasks",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_messages-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark messages disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:185fe15cd4253975a6db89cda7345b3bc8dbcc9be6fb1bb34a3c638f55048c68",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_messages.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25677,
+      "sha256": "185fe15cd4253975a6db89cda7345b3bc8dbcc9be6fb1bb34a3c638f55048c68",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark messages",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_page_title-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark page title disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:7fe252e713dcb8275490daa30873882bdd1c041295729431a83aa3e3311cf02c",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_page_title.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25548,
+      "sha256": "7fe252e713dcb8275490daa30873882bdd1c041295729431a83aa3e3311cf02c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark page title",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_tools-disable.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 12970,
+      "sha256": "a70abbe2b5622ceda8df211fd8a1697d2577aad66cf729a69904024e276eb36f",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark tools disable",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/admin-structure-block-manage-gs_admin_content-disable.png"
+    },
+    {
+      "id": "sha256:845b5f9f49e32ecd161083a11699ad2a9309299b7bd91dc5caf61c61ce4daa24",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block-manage-stark_tools.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 25147,
+      "sha256": "845b5f9f49e32ecd161083a11699ad2a9309299b7bd91dc5caf61c61ce4daa24",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 952,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block manage stark tools",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c8d3597b0f870a8b6c4680e8929aa0773785e250e2b0eb31d14119f00c6ac539",
+      "path": "cms/docs/walkthrough/shots/admin-structure-block.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 55594,
+      "sha256": "c8d3597b0f870a8b6c4680e8929aa0773785e250e2b0eb31d14119f00c6ac539",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1763,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "admin structure block",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    }
+  ]
+}

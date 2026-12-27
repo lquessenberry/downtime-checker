@@ -1,4 +1,9 @@
-<div class="gs-wiki-v2">
+<div class="gs-wiki-v2" data-gs-section="{{ entry_type_label|default('wiki')|lower }}">
+  {% if gs_visual_hero %}
+    <div class="gs-hero gs-pattern--wiki">
+      <img src="{{ gs_visual_hero }}" alt="{{ gs_visual_hero_alt|default('') }}" width="1600" height="900" fetchpriority="high">
+    </div>
+  {% endif %}
   <header class="gs-digest__header">
     <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> · {{ space_label }}</p>
     <h1 class="gs-digest__title">{{ title }}</h1>

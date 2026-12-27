@@ -1,6 +1,7 @@
 ---
 import '../styles/wiki.css';
 import '../styles/brands.css';
+import '../styles/visual.css';
 import { brandFor } from '../brands.mjs';
 import { DOMAINS } from '../lib/domain.mjs';
 
@@ -95,10 +96,14 @@ const footerLinks = [
       </nav>
     </header>
     <main id="main-content">
-      <div class="gsb-shell">
+      <div class="gsb-shell gsb-shell--visual">
         <slot />
       </div>
     </main>
+    <dialog class="gs-demo-modal" data-gs-demo-modal>
+      <form method="dialog"><button type="submit">Close</button></form>
+      <video controls playsinline preload="none"></video>
+    </dialog>
     <footer class="brand-foot" role="contentinfo">
       <div class="wrap">
         <div>
@@ -140,6 +145,17 @@ const footerLinks = [
             window.location.href = u.toString();
           });
         }
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-gs-demo]');
+          if (!btn) return;
+          ev.preventDefault();
+          var dialog = document.querySelector('[data-gs-demo-modal]');
+          if (!dialog) return;
+          var video = dialog.querySelector('video');
+          video.removeAttribute('autoplay');
+          video.src = btn.getAttribute('data-gs-demo') || '';
+          dialog.showModal();
+        });
         var form = document.querySelector('[data-wiki-search]');
         if (!form) return;
         var input = form.querySelector('input[type="search"]');

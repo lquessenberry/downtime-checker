@@ -1,0 +1,98 @@
+/* Staging Astro visual system. Full-width heroes, readable measure, CSS patterns. */
+.gs-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: min(68vh, 40rem);
+  overflow: hidden;
+  background:
+    radial-gradient(48rem 22rem at 82% -8%, var(--glow), transparent 60%),
+    var(--gs-canvas);
+}
+.gs-hero img {
+  display: block;
+  width: 100%;
+  height: min(68vh, 40rem);
+  object-fit: cover;
+}
+.gs-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,7,13,.08), rgba(5,7,13,.72));
+  pointer-events: none;
+}
+.wiki-index,
+.wiki-article {
+  position: relative;
+}
+.wiki-index > header,
+.wiki-article > header,
+.wiki-index > .wiki-search,
+.wiki-index > .wiki-chips,
+.wiki-index > .wiki-group,
+.wiki-article > .wiki-body,
+.wiki-article > .wiki-map,
+.wiki-article > .wiki-digests,
+.wiki-article > .wiki-foot,
+.wiki-article > .wiki-note {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.wiki-index[data-gs-section="wiki-index"] {
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-line) 14%, transparent), transparent 46%),
+    repeating-linear-gradient(90deg, transparent 0 24px, rgba(255,255,255,.025) 24px 25px);
+}
+.wiki-article[data-gs-section="place"] {
+  background-image: radial-gradient(circle at 8% 12%, var(--glow), transparent 34%);
+}
+.wiki-article[data-gs-section="person"] {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--primary) 16%, transparent), transparent 38%);
+}
+.wiki-article[data-gs-section="layer"] {
+  background-image: repeating-linear-gradient(-16deg, transparent 0 18px, rgba(255,255,255,.03) 18px 19px);
+}
+.wiki-article[data-gs-section="simulation"] {
+  background-image: radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 36%);
+}
+.wiki-article[data-gs-section="news"] {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--primary) 12%, transparent), transparent 24%);
+}
+.wiki-ref img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.gs-demo-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 1rem 0 0;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+dialog.gs-demo-modal {
+  width: min(64rem, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+dialog.gs-demo-modal video {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+dialog.gs-demo-modal form {
+  display: flex;
+  justify-content: flex-end;
+  padding: .6rem .8rem;
+}
+@media (max-width: 720px) {
+  .gs-hero, .gs-hero img { min-height: 16rem; height: 16rem; }
+}

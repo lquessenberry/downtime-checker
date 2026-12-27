@@ -1,0 +1,24 @@
+{
+  "total_assets": 1002,
+  "bytes_referenced": 132393382,
+  "by_kind": {
+    "audio": 2,
+    "icon": 16,
+    "image": 891,
+    "video": 93
+  },
+  "by_visibility": {
+    "public": 319,
+    "staff": 683
+  },
+  "by_section": {
+    "admin-ui": 2,
+    "admin-walkthrough": 681,
+    "app-media": 23,
+    "icon": 34,
+    "landing": 216,
+    "other": 9,
+    "simulation": 32,
+    "wiki": 5
+  }
+}

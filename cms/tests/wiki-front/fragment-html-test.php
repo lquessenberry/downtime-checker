@@ -32,6 +32,7 @@ $ok('index has one h1', substr_count(strtolower($index), '<h1') === 1);
 $ok('index keeps PyrateRadio', str_contains($index, 'PyrateRadio') && str_contains($index, '/wiki/pyrateradio-home'));
 $ok('index search posts to wiki and names Meilisearch hook', str_contains($index, 'data-wiki-search') && str_contains($index, '/wiki'));
 $ok('index has no Cesium', !preg_match('/cesium/i', $index));
+$ok('index has a full-width hero', str_contains($index, 'gs-hero') && str_contains($index, 'data-gs-section="wiki-index"'));
 $ok('index has no duplicate title heading', !str_contains($index, '<h1>Global Status Wiki</h1><h1>'));
 
 $page = $builder->pageHtml([
@@ -59,6 +60,8 @@ $ok('article keeps map screenshot', str_contains($page, '/sites/default/files/wi
 $ok('article keeps Drupal map wrapper', str_contains($page, '/go/wiki/chicago?kind=ref'));
 $ok('article uses semantic figure', str_contains($page, '<figure') && str_contains($page, '<figcaption>'));
 $ok('article has no Cesium', !preg_match('/cesium/i', $page));
+$ok('article hero prefers the map screenshot', str_contains($page, 'gs-hero') && str_contains($page, '/sites/default/files/wiki-refs/example.webp'));
+$ok('article does not autoplay video', !preg_match('/autoplay/i', $page));
 $ok('article has no second title', substr_count($page, '<h1>') === 1);
 
 $escaped = $builder->pageHtml([

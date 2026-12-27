@@ -19,7 +19,9 @@ final class WikiFragmentBuilder {
     $title = $this->e((string) ($index['title'] ?? 'Wiki'));
     $eyebrow = $this->e((string) ($index['eyebrow'] ?? 'Reference Wiki'));
     $lede = $this->e((string) ($index['lede'] ?? 'Reference entries for people, organizations, places, events, and map layers, plus the PyrateRadio analog radio reference.'));
-    $html = '<article class="wiki-index">';
+    $domain = (string) ($index['search_domain'] ?? 'globalstatus.app');
+    $html = '<article class="wiki-index" data-gs-section="wiki-index">';
+    $html .= $this->hero($domain, 'wiki', $title, $lede);
     $html .= '<header><p class="wiki-eyebrow">' . $eyebrow . '</p>';
     $html .= '<h1>' . $title . '</h1>';
     $html .= '<p class="wiki-lede">' . $lede . '</p></header>';
@@ -73,7 +75,19 @@ final class WikiFragmentBuilder {
     $wikiIndex = $this->e((string) ($page['wiki_index_url'] ?? '/wiki'));
     $newsIndex = $this->e((string) ($page['news_index_url'] ?? '/news'));
     $space = $this->e((string) ($page['space_label'] ?? ''));
-    $html = '<article class="wiki-article">';
+    $section = $this->sectionFor((string) ($page['entry_type_label'] ?? ''), (string) ($page['space_label'] ?? ''));
+    $domain = (string) ($page['domain'] ?? 'globalstatus.app');
+    $heroShot = '';
+    $heroAlt = $title;
+    foreach ($page['map_references'] ?? [] as $ref) {
+      if (!empty($ref['screenshot_url'])) {
+        $heroShot = (string) $ref['screenshot_url'];
+        $heroAlt = (string) ($ref['screenshot_alt'] ?? $title);
+        break;
+      }
+    }
+    $html = '<article class="wiki-article" data-gs-section="' . $this->e($section) . '">';
+    $html .= $this->hero($domain, $section, $title, '', $heroShot, $heroAlt);
     $html .= '<header><p class="wiki-eyebrow"><a href="' . $wikiIndex . '">Wiki</a>';
     if ($space !== '') {
       $html .= ' · ' . $space;
@@ -103,7 +117,7 @@ final class WikiFragmentBuilder {
         $html .= '<figure class="wiki-ref">';
         $html .= '<a href="' . $href . '">';
         if (!empty($ref['screenshot_url'])) {
-          $html .= '<img src="' . $this->e((string) $ref['screenshot_url']) . '" alt="' . $this->e((string) ($ref['screenshot_alt'] ?? '')) . '" loading="lazy" width="1280" height="720">';
+          $html .= '<img src="' . $this->e((string) $ref['screenshot_url']) . '" alt="' . $this->e((string) ($ref['screenshot_alt'] ?? '')) . '" loading="lazy" decoding="async" width="1280" height="720">';
         }
         else {
           $html .= '<span class="wiki-ref-pending">Map preview pending</span>';
@@ -185,6 +199,82 @@ final class WikiFragmentBuilder {
     }
     $html .= '</ul></nav>';
     return $html;
+  }
+
+  private function sectionFor(string $entryType, string $space): string {
+    $type = strtolower($entryType);
+    return match (TRUE) {
+      str_contains($type, 'person') => 'person',
+      str_contains($type, 'place') => 'place',
+      str_contains($type, 'layer') || str_contains($type, 'feature') => 'layer',
+      str_contains($type, 'event') || str_contains(strtolower($space), 'sim') => 'simulation',
+      str_contains(strtolower($space), 'news') => 'news',
+      default => 'wiki',
+    };
+  }
+
+  /**
+   * Full-width hero. Uses a map screenshot when present, otherwise a baked
+   * landing beauty shot. Demo video stays behind a click-to-open control.
+   */
+  private function hero(string $domain, string $section, string $title, string $lede = '', string $shot = '', string $shotAlt = ''): string {
+    $fallback = $this->fallbackShot($domain, $section);
+    $src = $shot !== '' ? $shot : $fallback['webp'];
+    $alt = $shotAlt !== '' ? $shotAlt : $fallback['alt'];
+    $html = '<div class="gs-hero gs-pattern--' . $this->e($section) . '">';
+    if ($src !== '') {
+      $html .= '<picture>';
+      if ($shot === '' && $fallback['avif'] !== '') {
+        $html .= '<source type="image/avif" srcset="' . $this->e($fallback['avif']) . '">';
+      }
+      $html .= '<img src="' . $this->e($src) . '" alt="' . $this->e($alt) . '" width="1600" height="900" fetchpriority="high" decoding="async">';
+      $html .= '</picture>';
+    }
+    $html .= '<div class="gs-hero__shade" aria-hidden="true"></div>';
+    $html .= '</div>';
+    return $html;
+  }
+
+  /**
+   * @return array{webp:string,avif:string,alt:string}
+   */
+  private function fallbackShot(string $domain, string $section): array {
+    $base = '/modules/custom/gs_marketing/assets/landing/';
+    $map = [
+      'globalstatus.app' => 'global-status-globe',
+      'noglobe.app' => 'live-map-us',
+      'quietearth.app' => 'nuclear-hiroshima',
+      'sdr-mesh.app' => 'skies-aircraft',
+      'globalsims.app' => 'hazards-quakes',
+      'globalhistory.app' => 'skies-conflicts',
+      'globalbiblehistory.app' => 'space-earth',
+      'globalwarhistory.app' => 'skies-conflicts',
+      'globalbigfootsightings.app' => 'live-map-us',
+    ];
+    if ($section === 'simulation') {
+      $stem = 'hazards-quakes';
+    }
+    elseif ($section === 'place') {
+      $stem = 'live-map-us';
+    }
+    elseif ($section === 'person') {
+      $stem = 'live-map-people';
+    }
+    elseif ($section === 'layer') {
+      $stem = 'global-status-radar';
+    }
+    else {
+      $stem = $map[$domain] ?? 'global-status-globe';
+    }
+    $webp = $base . $stem . '-wide.webp';
+    $avif = $base . $stem . '-wide.avif';
+    $alt = $section === 'simulation'
+      ? 'Interactive simulation view from the live map apps'
+      : 'Live map beauty shot';
+    if ($domain === 'quietearth.app' || str_contains($stem, 'hiroshima')) {
+      $alt = 'Memorial historical view';
+    }
+    return ['webp' => $webp, 'avif' => $avif, 'alt' => $alt];
   }
 
   private function e(string $value): string {

@@ -38,6 +38,7 @@ fi
 # Brand multisite databases stay unchanged. Astro itself runs in a separate app.
 if [ "$installed" = "1" ]; then
   su-exec app drush en gs_wiki_front -y >/dev/null 2>&1 || echo "gs-cms: gs_wiki_front enable skipped"
+  su-exec app drush en gs_dam -y >/dev/null 2>&1 || echo "gs-cms: gs_dam enable skipped"
 fi
 
 exec su-exec app frankenphp run --config /etc/frankenphp/Caddyfile

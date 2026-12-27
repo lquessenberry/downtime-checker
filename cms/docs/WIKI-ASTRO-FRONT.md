@@ -107,6 +107,10 @@ curl -s "https://globalstatus-cms-stage.fly.dev/wiki/chicago" | grep -E '<h1|go/
 Live responses must still be Drupal (`x-generator: Drupal 11`). Staging
 Chicago should show one `<h1>` and an `https://` canonical.
 
+## Visual system and DAM
+
+Staging wiki pages use full-width heroes and section patterns from `cms/docs/DAM.md`. Live Drupal wiki pages stay unchanged until `GS_DAM_VISUAL=1`. Demo videos open in a modal after a click. Wiki pages still do not load Cesium.
+
 ## Tests
 
 ```bash

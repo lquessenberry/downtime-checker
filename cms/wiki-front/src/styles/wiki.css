@@ -62,6 +62,7 @@ a { color: var(--accent-line); }
 .foot-brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); text-decoration: none; font-weight: 650; }
 main { flex: 1; background: var(--bg); }
 .gsb-shell { max-width: 68rem; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.gsb-shell--visual { max-width: none; padding: 0 1.25rem 3.5rem; }
 h1 { margin: 0 0 .55rem; font-family: Georgia, "Iowan Old Style", Palatino, serif; font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; }
 .wiki-eyebrow { font-size: .78rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .45rem; }
 .wiki-lede, .wiki-body { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }

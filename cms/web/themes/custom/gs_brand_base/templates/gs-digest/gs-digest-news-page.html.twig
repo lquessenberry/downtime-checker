@@ -1,4 +1,9 @@
-<div class="gs-digest">
+<div class="gs-digest" data-gs-section="news">
+  {% if gs_visual_hero %}
+    <div class="gs-hero gs-pattern--news">
+      <img src="{{ gs_visual_hero }}" alt="{{ gs_visual_hero_alt|default('') }}" width="1600" height="900" fetchpriority="high">
+    </div>
+  {% endif %}
   <header class="gs-digest__header">
     <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ label }}</a> · {{ date_label }}</p>
     <h1 class="gs-digest__title">{{ title }}</h1>

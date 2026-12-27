@@ -1,0 +1,48 @@
+<div class="gs-dam gs-dam--detail">
+  <p class="gs-dam__eyebrow"><a href="/admin/content/gs-dam">Media library</a></p>
+  <h1>{{ asset.alt }}</h1>
+  <div class="gs-dam__detail">
+    <figure>
+      {% if asset.thumb %}
+        <img src="{{ asset.url }}" alt="{{ asset.alt }}" style="object-position: {{ asset.focal_x }}% {{ asset.focal_y }}%">
+      {% else %}
+        <p class="gs-dam__kind">{{ asset.kind }}</p>
+      {% endif %}
+      <figcaption>{{ asset.credit }}{% if asset.license %} · {{ asset.license }}{% endif %}</figcaption>
+    </figure>
+    <dl>
+      <div><dt>Kind</dt><dd>{{ asset.kind }}</dd></div>
+      <div><dt>Visibility</dt><dd>{{ asset.visibility }}</dd></div>
+      <div><dt>Cache</dt><dd>{{ asset.cache_policy }}</dd></div>
+      <div><dt>Section</dt><dd>{{ asset.section }}</dd></div>
+      <div><dt>Feature</dt><dd>{{ asset.feature }}</dd></div>
+      <div><dt>Domains</dt><dd>{{ asset.domains|join(', ') }}</dd></div>
+      <div><dt>Tags</dt><dd>{{ asset.tags|join(', ') }}</dd></div>
+      <div><dt>Source</dt><dd>{{ asset.source }}</dd></div>
+      <div><dt>SHA-256</dt><dd><code>{{ asset.sha256 }}</code></dd></div>
+      <div><dt>Path</dt><dd>{{ asset.path ?: asset.remote_url }}</dd></div>
+      <div><dt>Public URL</dt><dd><code>{{ asset.url }}</code></dd></div>
+      {% if asset.media_edit %}<div><dt>Drupal media</dt><dd><a href="{{ asset.media_edit }}">Edit media {{ asset.media_id }}</a></dd></div>{% endif %}
+    </dl>
+  </div>
+  <section>
+    <h2>Where this is used</h2>
+    {% if asset.usage %}
+      <ul>
+        {% for use in asset.usage %}
+          <li>{{ use.where }}{% if use.role %} · {{ use.role }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No recorded usage yet.</p>
+    {% endif %}
+  </section>
+  <section>
+    <h2>Source aliases</h2>
+    <ul>
+      {% for alias in aliases %}
+        <li>{{ alias.path ?: alias.remote_url }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
