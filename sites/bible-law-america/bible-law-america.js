@@ -23,6 +23,16 @@
   };
   var CREDIT = "Sources: Bruce Gore, Law and Legal Theory in America (6-part series); Scripture (KJV); Justinian, Corpus Juris Civilis; Alfred the Great, Doom Book (Domboc); Magna Carta (1215); John Calvin, Institutes of the Christian Religion (IV.20); Samuel Rutherford, Lex, Rex (1644); William Bradford, Of Plymouth Plantation; the Mayflower Compact (1620); Fundamental Orders of Connecticut (1639); Massachusetts Body of Liberties (1641); William Blackstone, Commentaries on the Laws of England (1765–1769); Jesse Root, Reports (1798); Declaration of Independence (1776); U.S. Constitution (1787); James Madison, The Federalist No. 51; Joseph Story; Christopher Columbus Langdell; Oliver Wendell Holmes Jr., The Common Law (1881) and The Path of the Law (1897); Charles Finney, Memoirs. Dates follow the standard chronology. Zero outbound links.";
 
+  // ------------------------------------------------------------------ GS-323: Biblical Roots of American Liberty & the Constitution
+  var KV2 = "bla-biblical-roots-liberty";
+  LAYERS[KV2] = {
+    key: KV2, name: "Biblical Roots of American Liberty & the Constitution (1540s–1791)", group: "bible-era-7", sub: "Church History", color: "#2563eb",
+    episodes: "Bruce Gore, historical lectures on the American Revolution and the roots of the American Constitution (presented here around biblical principles, Christian liberty, covenant government, the rule of law and Scripture)",
+    desc: "11 dated pins tracing the biblical and historical roots of American liberty and constitutional government: Geneva & biblical covenant government (1540s–1550s), Edinburgh & Lex, Rex (1644), the Mayflower Compact at Plymouth (1620), the Fundamental Orders of Connecticut at Hartford (1639), the Great Awakening at Northampton (1734–1744), colonial pastors preaching liberty in Boston (1760s–1775), Lexington & Concord (1775), the Mecklenburg Resolves at Charlotte (1775), the Declaration of Independence (1776) and the Constitution & separation of powers (1787) in Philadelphia, and the Bill of Rights & freedom of conscience (1789–1791); with a liberty lineage arc from Geneva to New York. Every pin pairs Scripture / Biblical Foundation with Liberty & History.",
+    fly: [-28.0, 40.0, 13500000],
+    credit: "Sources: Bruce Gore, historical lectures on the American Revolution and the roots of the American Constitution; Scripture (KJV); John Calvin, Institutes of the Christian Religion (IV.20); Samuel Rutherford, Lex, Rex (1644); the Mayflower Compact (1620); Fundamental Orders of Connecticut (1639); Jonathan Edwards; colonial election sermons; Mecklenburg Resolves (1775); Declaration of Independence (1776); U.S. Constitution (1787); James Madison, The Federalist No. 51; U.S. Bill of Rights (1791). Dates follow the standard chronology. Zero outbound links."
+  };
+
   Object.keys(LAYERS).forEach(function (k) {
     var def = LAYERS[k];
     if (REG.layers.some(function (x) { return x.key === def.key; })) return;
@@ -75,6 +85,21 @@
   var ROUTE_COLORS = { lineage: "#f59e0b", atlantic: "#fde68a", branch: "#a78bfa" };
   var ROUTE_LEGEND = {};
   ROUTE_LEGEND[KV] = [["lineage", "Lineage of Biblical law: Sinai → Jerusalem → Constantinople → Winchester → Runnymede → Geneva → Leiden, and Plymouth → Philadelphia → Washington"], ["atlantic", "Atlantic crossing: Leiden → Plymouth (1620)"], ["branch", "Branches: Scotland (Lex Rex, 1644) and Oxford (Blackstone, 1765–1769)"]];
+
+
+  // GS-323: liberty lineage arc for the Biblical Roots of American Liberty layer.
+  var EDIN = [55.9533, -3.1883], HART = [41.7658, -72.6734], NORTH = [42.3251, -72.6412], BOS = [42.3601, -71.0589];
+  var LEX = [42.4473, -71.2245], CHAR = [35.2271, -80.8431], NYC = [40.7074, -74.0103];
+  SHAPES[KV2] = [];
+  ROUTES[KV2] = [
+    { id: "liberty-atlantic", kind: "atlantic", date: "1540s–1620", shortLabel: "Covenant Liberty Crosses the Atlantic: Geneva → Edinburgh → Plymouth",
+      label: "Covenant Liberty Crosses the Atlantic (1540s–1620): Geneva → Edinburgh → Plymouth, Massachusetts",
+      path: arc(GENEVA, EDIN, 14, 0.6).concat(arc(EDIN, PLYM, 30, 6.0).slice(1)) },
+    { id: "liberty-america", kind: "lineage", date: "1620–1791", shortLabel: "American Liberty: Plymouth → Hartford → Northampton → Boston → Philadelphia → New York",
+      label: "American Liberty (1620–1791): Plymouth → Hartford → Northampton → Boston → Lexington → Charlotte → Philadelphia → New York",
+      path: [PLYM, HART, NORTH, BOS, LEX, CHAR, PHILA, NYC] }
+  ];
+  ROUTE_LEGEND[KV2] = [["atlantic", "Covenant liberty crosses the Atlantic: Geneva → Edinburgh → Plymouth (1540s–1620)"], ["lineage", "American liberty: Plymouth → Hartford → Boston → Philadelphia → New York (1620–1791)"]];
 
   // ------------------------------------------------------------------ pins
   function P(id, short, lat, lon, color, name, date, place, sRef, sQuote, sNote, hText, witnesses, extra) {
@@ -189,6 +214,78 @@
       "U.S. Supreme Court Building architecture (Cass Gilbert, 1935); Adolph Weinman courtroom friezes; Bruce Gore, Law and Legal Theory in America, Parts 2 and 6", { labelOffset: [14, 30], labelH: "LEFT", labelV: "TOP", farOffset: [10, 10] })
   ];
 
+
+  // GS-323: Biblical Roots of American Liberty & the Constitution — 11 dated pins.
+  var LG = "#2563eb", LR = "#dc2626", LT = "#0d9488";
+  PINS[KV2] = [
+    P("lib-geneva", "Geneva — Biblical Covenant Government", 46.2044, 6.1432, LG, "Geneva — Biblical Covenant Government & Limited Civil Authority", "1540s–1550s", "Geneva, on Lake Geneva, Switzerland · a free city governed by its councils",
+      "Exodus 18:21; Romans 13:1–4; Deuteronomy 17:18–20",
+      "“Moreover thou shalt provide out of all the people able men, such as fear God, men of truth, hating covetousness; and place such over them, to be rulers of thousands, and rulers of hundreds, rulers of fifties, and rulers of tens.” (Ex 18:21)",
+      "God's pattern for government is able, God-fearing rulers who serve under His law, with authority shared and limited rather than gathered into one man's hands.",
+      "In the 1540s and 1550s Geneva was a small self-governing city whose pastors and magistrates taught that civil government is ordained by God but limited by His Word. John Calvin, trained as a lawyer, taught in his Institutes (Book IV, chapter 20) that magistrates are God's servants who must rule justly, and he defended lesser magistrates who could lawfully restrain a ruler who became a tyrant. Geneva also modeled covenant government: rulers and citizens alike were bound by oath to keep God's law and to govern for the good of the people. Students and refugees carried these biblical ideas of limited authority, rule of law and covenant duty to Scotland, England and, later, the American colonies, where they helped shape the belief that government rests on consent and stands under a higher law.",
+      "Bruce Gore, historical lectures on the American Revolution and the roots of the American Constitution; John Calvin, Institutes of the Christian Religion IV.20; Exodus 18:13–26"),
+    P("lib-edinburgh", "Edinburgh — Lex, Rex: The Law Is King", 55.9533, -3.1883, LG, "Edinburgh — Lex, Rex, “The Law Is King”", "1644", "Edinburgh, Scotland · St. Giles and the Scottish capital",
+      "Deuteronomy 17:18–20; 1 Samuel 10:25; Acts 5:29",
+      "“Then Peter and the other apostles answered and said, We ought to obey God rather than men.” (Acts 5:29)",
+      "God's law stands above every king and parliament; rulers are servants of the law, not its masters.",
+      "In 1644 Samuel Rutherford, a Scottish minister and professor, published Lex, Rex (“The Law and the Prince”). Drawing on Deuteronomy 17, 1 Samuel 8–10 and Romans 13, he argued that the king is under the law, not above it, and that government is a trust given for the good of the people. If a ruler broke God's law and the covenant with his people, Rutherford taught, the people and their lesser magistrates could lawfully resist tyranny. His title summed up the principle: the law is king. Lex, Rex was later treasured by Americans who believed that no government may rule without limits, and its biblical case for the rule of law became part of the foundation of constitutional liberty.",
+      "Bruce Gore, historical lectures on the American Revolution; Samuel Rutherford, Lex, Rex (1644); Deuteronomy 17:14–20"),
+    P("lib-plymouth", "Plymouth — Mayflower Compact", 41.9584, -70.6673, LT, "Plymouth — The Mayflower Compact", "November 11, 1620", "Cape Cod Harbor (Provincetown) & Plymouth Colony, Massachusetts",
+      "Joshua 24:15–24; Deuteronomy 29:10–13",
+      "“And the people said unto Joshua, The LORD our God will we serve, and his voice will we obey.” (Josh 24:24)",
+      "A covenant people bind themselves together before God to live under just laws.",
+      "On November 11, 1620 (Old Style), the Mayflower anchored at Cape Cod, far north of its intended destination. Before going ashore, 41 men signed the Mayflower Compact in the ship's cabin. It begins, “In the name of God, Amen,” and says the signers “solemnly and mutually in the presence of God and one another, covenant and combine ourselves together into a civil body politic” to make “just and equal laws” for the good of the colony. The Pilgrims and the other passengers thus formed a government by voluntary covenant, promising to obey the laws they would make together. The Compact became an early American example of self-government under God by the consent of the governed.",
+      "Mayflower Compact (1620); William Bradford, Of Plymouth Plantation; Bruce Gore, historical lectures on the roots of the American Constitution"),
+    P("lib-hartford", "Hartford — Fundamental Orders of Connecticut", 41.7658, -72.6734, LT, "Hartford — The Fundamental Orders of Connecticut", "January 14, 1639", "Hartford, Connecticut Colony · meeting house of the river towns",
+      "Deuteronomy 1:13; Exodus 18:21",
+      "“Take you wise men, and understanding, and known among your tribes, and I will make them rulers over you.” (Deut 1:13)",
+      "The people chose wise, God-fearing leaders and set the limits of their authority in writing.",
+      "On January 14, 1639 (Old Style), the Connecticut towns of Hartford, Windsor and Wethersfield adopted the Fundamental Orders, often called the first written constitution in America. The year before, on May 31, 1638, the pastor Thomas Hooker preached an election sermon in Hartford on Deuteronomy 1:13, teaching that the choice of public magistrates belongs to the people by God's own allowance, and that those who choose magistrates must also set the bounds and limits of their power. The Orders created a government elected by the freemen, with a governor and magistrates chosen yearly and laws made by a general court. This written frame of government, rooted in Scripture, became a model for later American constitutions.",
+      "Fundamental Orders of Connecticut (1639); Thomas Hooker's election sermon (1638); Bruce Gore, historical lectures on the roots of the American Constitution", { labelOffset: [12, 16], labelH: "LEFT", labelV: "TOP" }),
+    P("lib-northampton", "Northampton — The Great Awakening", 42.3251, -72.6412, LG, "Northampton & Colonial America — The Great Awakening", "1734–1744", "Northampton, Massachusetts · meeting house on the Connecticut River, and revival across the colonies",
+      "Psalm 85:6; Acts 2:17; Galatians 3:28",
+      "“Wilt thou not revive us again: that thy people may rejoice in thee?” (Ps 85:6)",
+      "Revival turned hearts back to God and reminded people that every soul, rich or poor, stands equal before Him.",
+      "In 1734–1735 a spiritual awakening began in Northampton, Massachusetts, under the preaching of its pastor Jonathan Edwards, who described many in the town coming under deep conviction of sin and joy in Christ. From about 1739 to 1744 the revival spread through all the colonies as traveling preachers such as George Whitefield preached to great crowds in fields and town squares. Because the Awakening crossed colony borders, it gave Americans a shared experience and shared Christian convictions before they were a nation. It stressed the new birth, personal responsibility before God, and the equal worth of every person before Him, and many historians see it as helping prepare the colonies to act together in the years leading to independence.",
+      "Jonathan Edwards, A Faithful Narrative of the Surprising Work of God (1737); Bruce Gore, historical lectures on the American Revolution; Acts 2"),
+    P("lib-boston", "Boston — Colonial Pastors Preaching Liberty", 42.3601, -71.0589, LR, "Boston & Colonial Pulpits — Colonial Pastors Preaching Liberty", "1760s–1775", "Boston, Massachusetts · Old South Meeting House and pulpits across the colonies",
+      "Galatians 5:1; 2 Corinthians 3:17; Isaiah 10:1–2",
+      "“Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.” (Gal 5:1) · “Where the Spirit of the Lord is, there is liberty.” (2 Cor 3:17)",
+      "Christian liberty is first freedom in Christ, and it teaches that God-given rights must not be taken away by tyranny.",
+      "In the 1760s and 1770s, as disputes grew over taxation without representation and the rights of the colonies, many colonial pastors preached on biblical freedom, moral duty and the limits of government. Election sermons, preached each year before colonial legislatures, often taught from Romans 13 and 1 Peter 2 that rulers are God's ministers for good, and that obedience to God comes before obedience to unjust commands. Pastors in Boston and across New England warned against tyranny and called the people to defend their God-given liberties lawfully. Because so many ministers wore black preaching robes, they were later nicknamed the “Black Robe Regiment.” Their sermons helped ordinary colonists see the struggle for liberty as a matter of conscience before God.",
+      "Colonial election sermons (1760s–1770s); Bruce Gore, historical lectures on the American Revolution; Galatians 5:1", { labelOffset: [12, -18], labelH: "LEFT" }),
+    P("lib-lexington", "Lexington & Concord — Shot Heard 'Round the World", 42.4473, -71.2245, LR, "Lexington & Concord — The Shot Heard 'Round the World", "April 19, 1775", "Lexington Green & Concord's North Bridge, Massachusetts",
+      "Nehemiah 4:14; Judges 5:2",
+      "“Be not ye afraid of them: remember the Lord, which is great and terrible, and fight for your brethren, your sons, and your daughters, your wives, and your houses.” (Neh 4:14)",
+      "God's people have a duty to defend their families, their neighbors and their lawful freedoms.",
+      "Before dawn on April 19, 1775, British troops marched from Boston to seize colonial military supplies at Concord and to arrest patriot leaders. At Lexington Green the colonial militia, many of them members of local churches, stood on the common when a shot was fired and eight militiamen were killed. At Concord's North Bridge the colonists drove the troops back, and militia from surrounding towns harried the British column all the way back to Boston. The poet Ralph Waldo Emerson later called it “the shot heard round the world.” Colonial citizens were defending local self-government, their town meetings and the God-given rights they believed no king could take away. The American Revolution had begun.",
+      "Eyewitness depositions of Lexington and Concord (1775); Bruce Gore, historical lectures on the American Revolution"),
+    P("lib-charlotte", "Charlotte — Mecklenburg Resolves", 35.2271, -80.8431, LR, "Charlotte, North Carolina — The Mecklenburg Resolves", "May 31, 1775", "Charlotte, Mecklenburg County, North Carolina",
+      "Joshua 24:15; Romans 13:1–4",
+      "“Choose you this day whom ye will serve.” (Josh 24:15)",
+      "When lawful authority breaks its duty, a covenant people may govern themselves under God.",
+      "In May 1775, news of the fighting at Lexington and Concord reached the Carolina backcountry. On May 31, 1775, representatives of the militia companies of Mecklenburg County met at Charlotte and adopted the Mecklenburg Resolves. They declared that the crown's authority was suspended and that all laws and commissions derived from it were void, and they set up local committees to govern and keep order until the Continental Congress provided otherwise. Many of the county's settlers were Scots-Irish families whose churches taught covenant principles of self-government under God. The Resolves were one of the earliest local declarations of self-government in the colonies, more than a year before the Declaration of Independence.",
+      "Mecklenburg Resolves (May 31, 1775); Bruce Gore, historical lectures on the American Revolution"),
+    P("lib-declaration", "Philadelphia — Declaration of Independence", 39.9489, -75.1500, LT, "Philadelphia — The Declaration of Independence & the Liberty Bell", "July 4, 1776", "Pennsylvania State House (Independence Hall), Philadelphia",
+      "Genesis 1:27; Leviticus 25:10; Acts 17:26",
+      "“So God created man in his own image, in the image of God created he him.” (Gen 1:27) · “Proclaim liberty throughout all the land unto all the inhabitants thereof.” (Lev 25:10)",
+      "Human dignity and rights come from the Creator, not from government.",
+      "On July 4, 1776, the Continental Congress adopted the Declaration of Independence. It appealed to “the Laws of Nature and of Nature's God” and declared: “We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.” It closed by appealing “to the Supreme Judge of the world” and relying on “the protection of divine Providence.” The bell in the State House, later called the Liberty Bell, carries the inscription from Leviticus 25:10, “Proclaim liberty throughout all the land unto all the inhabitants thereof,” the words of the Year of Jubilee. The Declaration grounded American liberty in the Creator and made government accountable to the rights God gives.",
+      "Declaration of Independence (1776); Liberty Bell inscription (Leviticus 25:10); Bruce Gore, historical lectures on the American Revolution", { labelOffset: [-12, -18], labelH: "RIGHT" }),
+    P("lib-constitution", "Philadelphia — Constitution & Separation of Powers", 39.9526, -75.1440, LT, "Philadelphia — The Constitutional Convention & Separation of Powers", "May–September 1787", "Pennsylvania State House (Independence Hall), Philadelphia",
+      "Jeremiah 17:9; Isaiah 33:22; Exodus 18:21",
+      "“The heart is deceitful above all things, and desperately wicked: who can know it?” (Jer 17:9) · “For the LORD is our judge, the LORD is our lawgiver, the LORD is our king; he will save us.” (Isa 33:22)",
+      "Because human nature is fallen, power must be divided and checked; God alone holds all three offices of Judge, Lawgiver and King.",
+      "The Constitutional Convention met in Philadelphia from May 25 to September 17, 1787, and signed the Constitution on September 17. The framers took a realistic view of human nature: James Madison wrote in The Federalist No. 51, “If men were angels, no government would be necessary,” and “you must first enable the government to control the governed; and in the next place oblige it to control itself.” So the Constitution divides power among the legislative, executive and judicial branches, reflecting the three offices of Isaiah 33:22, and sets checks and balances so that no one branch or person can rule without limits. It begins “We the People,” resting government on the consent of the governed, and its framers drew on the long tradition of written covenants and charters that began in Scripture and continued through the colonial compacts.",
+      "U.S. Constitution (1787); James Madison, The Federalist No. 51 (1788); Bruce Gore, historical lectures on the roots of the American Constitution", { labelOffset: [12, 16], labelH: "LEFT", labelV: "TOP" }),
+    P("lib-bill-of-rights", "New York — Bill of Rights & Freedom of Conscience", 40.7074, -74.0103, LG, "New York — The Bill of Rights & Freedom of Conscience", "1789–1791", "Federal Hall, New York City, seat of the First Congress · ratified by the states, 1791",
+      "Acts 5:29; Romans 14:5; 1 Peter 2:16",
+      "“Let every man be fully persuaded in his own mind.” (Rom 14:5) · “As free, and not using your liberty for a cloke of maliciousness, but as the servants of God.” (1 Pet 2:16)",
+      "Faith and conscience belong to God, and true liberty is used in service to Him and to others.",
+      "The First Congress met at Federal Hall in New York City, where George Washington was inaugurated as the first President on April 30, 1789. Many Americans feared the new Constitution did not clearly protect basic freedoms, so on September 25, 1789, Congress proposed twelve amendments. Ten were ratified by the states on December 15, 1791, and became the Bill of Rights. The First Amendment protects the free exercise of religion, freedom of speech and of the press, the right to assemble peaceably, and the right to petition the government. These freedoms reflect the biblical conviction that conscience is accountable first to God (Acts 5:29) and that liberty is a gift to be used responsibly as servants of God.",
+      "U.S. Bill of Rights (proposed 1789, ratified 1791); George Washington's letter to the Hebrew Congregation in Newport (1790); Bruce Gore, historical lectures on the roots of the American Constitution")
+  ];
+
   // ------------------------------------------------------------------ cards
   var pinIndex = {};
   Object.keys(PINS).forEach(function (k) {
@@ -229,7 +326,7 @@
     if (p.place) out.push('<div class="bla-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
     // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
-    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bla:" + (p.id)) : "");
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml((k === KV2 ? "blr:" : "bla:") + (p.id)) : "");
     if (root.GsaBibleScenePicHtml && p.id === "sinai") {
       // GS-306: Will's original Batch 2 illustration (copyright-free).
       out.push(root.GsaBibleScenePicHtml({ src: "mount-sinai-ten-commandments.jpg", title: "Mount Sinai \u00b7 The Ten Commandments & the Beginning of Biblical Law",
@@ -248,7 +345,7 @@
       }).join("") + '</div>');
     }
     out.push(legendHtml(k));
-    out.push('<span class="bla-credit">' + esc(LAYERS[k].episodes) + '. ' + esc(CREDIT.replace(/^Sources: /, 'Other sources: ')) + '</span>');
+    out.push('<span class="bla-credit">' + esc(LAYERS[k].episodes) + '. ' + esc((LAYERS[k].credit || CREDIT).replace(/^Sources: /, 'Other sources: ')) + '</span>');
     out.push('</div>');
     return out.join("");
   }
