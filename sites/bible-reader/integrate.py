@@ -34,7 +34,7 @@ def add_bible_reader(site, dest):
     subprocess.run(["node", os.path.join(here, "extract.js"), dest,
                     os.path.join(sites, "site-layers.json"), version], check=True)
     out = os.path.join(dest, "bible-reader")
-    for name in ("reader.js", "studies.js", "reader.css", "globe.js"):
+    for name in ("reader.js", "studies.js", "reader.css", "globe.js", "daniel-70-weeks-timeline.svg"):
         shutil.copyfile(os.path.join(here, name), os.path.join(out, name))
 
     # Local vector coastlines derived from public-domain Natural Earth data.
