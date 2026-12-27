@@ -308,6 +308,16 @@
     "queen-esther-before-king-susa.jpg": ["Queen Esther before King Ahasuerus in Susa", "Esther 5:1–3", "On the third day Esther put on her royal apparel and stood in the inner court. The king held out the golden sceptre and said, \"What wilt thou, queen Esther? and what is thy request?\""],
     "hannah-praying-at-shiloh.jpg": ["Hannah Praying at Shiloh", "1 Samuel 1:9–18", "Hannah rose up after they had eaten in Shiloh and prayed unto the LORD in bitterness of soul, and wept sore. Eli the priest sat upon a seat by a post of the temple of the LORD and answered, \"Go in peace.\""],
     "lydia-by-river-philippi.jpg": ["Lydia by the River at Philippi", "Acts 16:13–15", "On the sabbath Paul and his companions went out of the city by a river side, where prayer was wont to be made, and spoke to the women. The Lord opened the heart of Lydia, a seller of purple of Thyatira, and she and her household were baptized."],
+    // GS-327: 9 dedicated paintings for the Ten Plagues of Egypt (Exodus 7-12).
+    "plague-01-nile-blood.jpg": ["Plague 1 · The Nile Turned to Blood", "Exodus 7:14–25", "Aaron stretched out his rod and struck the waters of the Nile, and all the waters in the river were turned to blood. The fish died, the river stank, and the Egyptians could not drink its water. The plague judged the gods of the Nile."],
+    "plague-02-frogs-egypt.jpg": ["Plague 2 · Frogs Covering the Land of Egypt", "Exodus 8:1–15", "Frogs came up from the river and covered the land of Egypt, entering the houses, bedchambers, ovens and kneading troughs. The plague was a judgment on Heqet, the frog-headed goddess of fertility."],
+    "plague-03-gnats-dust.jpg": ["Plague 3 · Gnats from the Dust of the Earth", "Exodus 8:16–19", "Aaron struck the dust of the earth, and it became gnats on man and beast throughout Egypt. The magicians could not do the same and confessed, \"This is the finger of God.\""],
+    "plague-04-swarms-flies.jpg": ["Plague 4 · Swarms of Flies over Egypt", "Exodus 8:20–32", "Swarms of flies filled the houses of the Egyptians and corrupted the land, but the LORD set apart the land of Goshen, where His people lived, so that no swarms of flies were there."],
+    "plague-05-livestock-egypt.jpg": ["Plague 5 · The Death of Egypt's Livestock", "Exodus 9:1–7", "A very grievous pestilence struck the horses, donkeys, camels, cattle and sheep of Egypt in the field, a judgment on the sacred Apis bull and Hathor. Of the cattle of the children of Israel not one died."],
+    "plague-06-boils-ashes.jpg": ["Plague 6 · Boils from the Ashes of the Furnace", "Exodus 9:8–12", "Moses sprinkled ashes of the furnace toward heaven in the sight of Pharaoh, and it became a boil breaking forth on man and beast. The magicians could not stand before Moses because of the boils."],
+    "plague-07-hail-and-fire.jpg": ["Plague 7 · Hail and Fire Mingled over Egypt", "Exodus 9:13–35", "The LORD sent thunder and hail, and fire ran along upon the ground, the worst storm since Egypt became a nation. Only in the land of Goshen, where the children of Israel were, was there no hail."],
+    "plague-08-locusts-egypt.jpg": ["Plague 8 · Locusts Strip the Land of Egypt", "Exodus 10:1–20", "An east wind brought locusts that covered the face of the whole earth and ate every plant and fruit of the trees that the hail had left, so that nothing green remained in Egypt."],
+    "plague-09-three-days-darkness.jpg": ["Plague 9 · Three Days of Darkness over Egypt", "Exodus 10:21–29", "Moses stretched out his hand toward heaven, and there was a thick darkness in all the land of Egypt for three days, a darkness which may be felt, a judgment on Ra, the sun god. But all the children of Israel had light in their dwellings."],
   };
 
   var SCENE_KEYS = {
@@ -592,6 +602,17 @@
     "era:be-ruth-samuel|Moab": ["ruth-and-naomi-bethlehem-fields.jpg"],
     "era:be-bible-books|Susa (Book of Esther)": ["queen-esther-before-king-susa.jpg"],
     "era:be-bible-books|Philippi / Macedonia (2 Corinthians & 1 Timothy)": ["lydia-by-river-philippi.jpg"],
+    // GS-327: Ten Plagues of Egypt (Exodus 7-12) - each pin shows its own painting.
+    "bex:plague-01-blood": ["plague-01-nile-blood.jpg"],
+    "bex:plague-02-frogs": ["plague-02-frogs-egypt.jpg"],
+    "bex:plague-03-gnats": ["plague-03-gnats-dust.jpg"],
+    "bex:plague-04-flies": ["plague-04-swarms-flies.jpg"],
+    "bex:plague-05-livestock": ["plague-05-livestock-egypt.jpg"],
+    "bex:plague-06-boils": ["plague-06-boils-ashes.jpg"],
+    "bex:plague-07-hail": ["plague-07-hail-and-fire.jpg"],
+    "bex:plague-08-locusts": ["plague-08-locusts-egypt.jpg"],
+    "bex:plague-09-darkness": ["plague-09-three-days-darkness.jpg"],
+    "bex:plague-10-passover": ["passover-egypt-night.jpg"],
   };
 
   function sceneItem(file) {
