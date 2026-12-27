@@ -29,6 +29,8 @@
       desc: "Scripture vs. History: eight dated stops from Persia and Alexander the Great through the Kings of the South (Egypt) and North (Syria) to Antiochus IV and the Maccabees." },
     { key: "bp-1260-prophecy", name: "The 1,260 Prophecy (Days vs. Years)", group: PROPHECY_GROUP, sub: "Daniel 12 · Revelation 11–13 · Days vs. Years", color: "#f97316", yearStart: 66, yearEnd: 1844,
       desc: "Compare the First-Century literal days (AD 67–70) and the Historicist day-year interpretation (AD 508–1843), individually or side by side. Separate from Daniel 9's 70 Weeks." },
+    { key: "bp-jesus-fulfilled-prophecies", name: "Prophecies Fulfilled by Jesus", group: PROPHECY_GROUP, sub: "365 Old Testament Prophecies · New Testament Fulfillments", color: "#facc15", yearStart: -3, yearEnd: 2026,
+      desc: "365 Old Testament prophecies and foreshadowings with their New Testament fulfillments, dated locations from Bethlehem to the ascension, and Peter Stoner's probability estimates." },
     { key: "bp-rev-seven-eras", name: "Revelation: 7 Churches by Prophetic Era", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 31–Present", color: "#a855f7",
       desc: "All 7 Churches of Asia Minor & Patmos mapped with colored church-history era rings (AD 31 to Present), dates, and clickable KJV Scripture." },
     { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
@@ -3159,6 +3161,357 @@
     });
   }
 
+
+  /* =========================================================================
+   * Prophecies Fulfilled by Jesus
+   * ========================================================================= */
+  var JESUS_PROPHECY_KEY = "bp-jesus-fulfilled-prophecies";
+
+  function openJesusProphecies(key) {
+    var shell = openUnifiedShell(key), p = shell.p, state = shell.state;
+    return fetchJson("/bible-release5/data/prophecy-jesus-fulfilled.json?v=" + "bh20261227g-333").then(function (data) {
+      if (state.closed) return { count: 0 };
+      var category = "all", location = "", query = "";
+      var cats = {}, locs = {};
+      data.categories.forEach(function (c) { cats[c.id] = c; });
+      data.locations.forEach(function (l) { locs[l.id] = l; });
+
+      function norm(s) {
+        return String(s == null ? "" : s).toLowerCase()
+          .replace(/[–—]/g, "-")
+          .replace(/[’‘]/g, "'")
+          .replace(/\bpsalms\b/g, "psalm")
+          .replace(/\b([123])(?:st|nd|rd)\b/g, "$1")
+          .replace(/#/g, " ")
+          .replace(/\s+/g, " ").trim();
+      }
+      var index = data.prophecies.map(function (e) {
+        var l = e.location ? locs[e.location] : null;
+        return norm([e.number, e.ot, e.prophecy, e.otText, e.nt, e.ntText, e.fulfillment,
+          e.dateLabel, cats[e.category].name, l ? l.name : "", e.note || "",
+          (e.relatedRefs || []).join(" ")].join(" "));
+      });
+
+      function refButtons(display, refs) {
+        if (!refs || !refs.length) return esc(display);
+        var parts = String(display).split(";").map(function (x) { return x.trim(); }).filter(Boolean);
+        var cursor = 0;
+        return parts.map(function (part) {
+          var ref = refs[Math.min(cursor, refs.length - 1)];
+          cursor += part.split(",").length;
+          return '<button type="button" class="br5-ref-btn" data-ref="' + esc(ref) + '" title="Read in the built-in Bible reader">' + esc(part) + '</button>';
+        }).join("");
+      }
+
+      var rowCache = {};
+      function row(e) {
+        if (rowCache[e.number]) return rowCache[e.number];
+        var c = cats[e.category], l = e.location ? locs[e.location] : null;
+        var ntRefs;
+        if (/^(All of Revelation|Acts \(whole book\)|New Testament)$/.test(e.nt)) {
+          ntRefs = '<span class="brj-general">' + esc(e.nt) + '</span><span class="brj-related">Related:</span>' + unifiedRefs(e.ntRefs);
+        } else if (e.number === 251) {
+          ntRefs = unifiedRefs(e.ntRefs);
+        } else {
+          ntRefs = refButtons(e.nt, e.ntRefs);
+        }
+        rowCache[e.number] =
+          '<div class="brj-tr" role="row" data-prophecy="' + e.number + '" style="--brj-color:' + esc(c.color) + '">' +
+            '<div class="brj-num" role="cell"><span>' + e.number + '</span></div>' +
+            '<div class="brj-ot" role="cell"><div class="brj-mobile-label">Old Testament Prophecy</div>' +
+              '<div class="brj-refs">' + refButtons(e.ot, e.otRefs) + '</div>' +
+              '<div class="brj-summary">' + esc(e.prophecy) + '</div>' +
+              '<div class="brj-verse">“' + esc(e.otText) + '”</div>' +
+            '</div>' +
+            '<div class="brj-nt" role="cell"><div class="brj-mobile-label">New Testament Fulfillment</div>' +
+              '<div class="brj-refs">' + ntRefs + '</div>' +
+              '<div class="brj-summary">' + esc(e.fulfillment) + '</div>' +
+              '<div class="brj-meta"><span class="brj-date">' + esc(e.dateLabel) + '</span>' +
+                (l ? '<button type="button" class="brj-place" data-u="loc:' + esc(l.id) + '">' + esc(l.name) + '</button>' : '') +
+              '</div>' +
+              '<div class="brj-verse">' + (e.ntTextRef ? '<b>Related passage (' + esc(e.ntTextRef) + '):</b> ' : '') + '“' + esc(e.ntText) + '”</div>' +
+              (e.note ? '<div class="brj-citation">Citation note: ' + esc(e.note) + (e.relatedRefs ? ' ' + unifiedRefs(e.relatedRefs) : '') + '</div>' : '') +
+            '</div>' +
+          '</div>';
+        return rowCache[e.number];
+      }
+
+      var prob = data.probability;
+      p.body.innerHTML =
+        '<div class="brj">' +
+          '<div class="brj-hero"><img src="' + esc(data.header.image) + '" alt="' + esc(data.header.alt) + '">' +
+            '<div><div class="brj-eyebrow">' + data.count + ' Old Testament prophecies &amp; New Testament fulfillments</div>' +
+            '<div class="brj-hero-text">' + esc(data.header.caption) + '</div></div></div>' +
+          '<details class="brj-prob" open><summary>' + esc(prob.title) + '</summary>' +
+            '<div class="brj-prob-grid">' + prob.cards.map(function (c) {
+              return '<div class="brj-prob-card"><div class="brj-prob-label">' + esc(c.label) + '</div>' +
+                '<div class="brj-prob-value">' + esc(c.value) + '</div>' +
+                '<div class="brj-prob-detail">' + esc(c.detail) + '</div>' +
+                '<p>' + esc(c.explanation) + '</p></div>';
+            }).join("") + '</div>' +
+            '<p class="brj-prob-summary">' + esc(prob.summary) + '</p>' +
+            '<details class="brj-sub"><summary>How the estimate was calculated</summary><p>' + esc(prob.calculation) + '</p><p>' + esc(prob.caveat) + '</p></details>' +
+          '</details>' +
+          '<details class="brj-map" open><summary>Fulfillment Locations <span>(' + data.locations.length + ' dated map pins)</span></summary>' +
+            '<div class="brj-locations">' +
+              '<button type="button" class="brj-location" data-u="overview"><b>Show all locations</b><span>3 BC–AD 31</span></button>' +
+              data.locations.map(function (l, i) {
+                return '<button type="button" class="brj-location" data-u="loc:' + esc(l.id) + '" aria-pressed="false" style="--brj-color:' + esc(l.color) + '">' +
+                  '<b><i>' + (i + 1) + '</i>' + esc(l.name) + '</b><span>' + esc(l.dateLabel) + ' · ' + l.count + (l.count === 1 ? ' prophecy' : ' prophecies') + '</span></button>';
+              }).join("") +
+            '</div><p class="br5-note">' + esc(data.chronology) + '</p>' +
+          '</details>' +
+          '<div class="brj-selected" hidden></div>' +
+          '<div class="brj-controls">' +
+            '<div class="brj-searchrow"><input type="search" class="brj-search" placeholder="Search Isaiah, Psalm 22, Matthew 27, Bethlehem…" aria-label="Search prophecies and fulfillments" autocomplete="off">' +
+              '<select class="brj-sort" aria-label="Sort prophecies"><option value="number">Original order</option><option value="stage">Life stage order</option></select></div>' +
+            '<div class="brj-cats" role="group" aria-label="Filter by life stage">' +
+              '<button type="button" class="bru-pill is-active" data-u="cat:all" aria-pressed="true">All (' + data.count + ')</button>' +
+              data.categories.map(function (c) {
+                return '<button type="button" class="bru-pill" data-u="cat:' + esc(c.id) + '" aria-pressed="false">' + esc(c.name) + ' (' + c.count + ')</button>';
+              }).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="brj-status"><span class="brj-count" aria-live="polite"></span><button type="button" class="br5-btn brj-reset" data-u="reset" hidden>Clear filters</button></div>' +
+          '<div class="brj-table" role="table" aria-label="Old Testament prophecies and New Testament fulfillments">' +
+            '<div class="brj-th" role="row"><div role="columnheader">#</div><div role="columnheader">Old Testament Prophecy</div><div role="columnheader">New Testament Fulfillment</div></div>' +
+            '<div class="brj-rows" role="rowgroup"></div>' +
+          '</div>' +
+          '<div class="brj-empty br5-note" hidden>No prophecies match these filters. Try another word or clear the filters.</div>' +
+          '<p class="br5-note">' + esc(data.source) + ' Select any Scripture reference to read it in the built-in Bible reader.</p>' +
+        '</div>';
+
+      var host = p.body.querySelector(".brj");
+      var rowsEl = host.querySelector(".brj-rows");
+      var search = host.querySelector(".brj-search");
+      var sort = host.querySelector(".brj-sort");
+      var selectedEl = host.querySelector(".brj-selected");
+      var stageOrder = {};
+      data.categories.forEach(function (c, i) { stageOrder[c.id] = i; });
+
+      function renderList() {
+        var terms = norm(query).split(" ").filter(Boolean);
+        var scriptureQuery = /^((?:[123] )?[a-z]+(?: of [a-z]+)?) (\d+)(?::(\d+))?$/.exec(norm(query));
+        var bookNames = {};
+        data.prophecies.forEach(function (e) {
+          e.otRefs.concat(e.ntRefs).forEach(function (r) {
+            var m = /^(.+?) \d+:/.exec(r);
+            if (m) bookNames[norm(m[1])] = true;
+          });
+        });
+        var exact = /^#?\s*\d+$/.test(query.trim()) ? parseInt(query.replace(/\D/g, ""), 10) : null;
+        var list = data.prophecies.filter(function (e, i) {
+          if (category !== "all" && e.category !== category) return false;
+          if (location && e.location !== location) return false;
+          if (exact !== null && e.number === exact) return true;
+          if (scriptureQuery && bookNames[scriptureQuery[1]]) {
+            var wanted = scriptureQuery[1] + " " + scriptureQuery[2] + ":";
+            var refs = e.otRefs.concat(e.ntRefs, e.relatedRefs || []).map(norm);
+            return refs.some(function (r) {
+              if (r.indexOf(wanted) !== 0) return false;
+              if (!scriptureQuery[3]) return true;
+              var range = r.slice(wanted.length).split("-").map(Number);
+              var v = Number(scriptureQuery[3]);
+              return v >= range[0] && v <= (range[1] || range[0]);
+            });
+          }
+          return terms.every(function (t) {
+            // Avoid matching Psalm 2 inside Psalm 22, or Matthew 2 inside Matthew 27.
+            if (/\d/.test(t)) {
+              var hay = index[i], pos = hay.indexOf(t);
+              while (pos !== -1) {
+                var before = pos > 0 ? hay.charAt(pos - 1) : "";
+                var after = hay.charAt(pos + t.length);
+                if (!/\d/.test(before) && !/\d/.test(after)) return true;
+                pos = hay.indexOf(t, pos + 1);
+              }
+              return false;
+            }
+            return index[i].indexOf(t) !== -1;
+          });
+        });
+        if (sort.value === "stage") {
+          list.sort(function (a, b) { return stageOrder[a.category] - stageOrder[b.category] || a.number - b.number; });
+        }
+        rowsEl.innerHTML = list.map(row).join("");
+        host.querySelector(".brj-count").textContent = "Showing " + list.length + " of " + data.count + " prophecies" +
+          (location ? " · " + locs[location].name : "");
+        host.querySelector(".brj-empty").hidden = list.length !== 0;
+        host.querySelector(".brj-table").hidden = list.length === 0;
+        host.querySelector(".brj-reset").hidden = !(category !== "all" || location || query);
+        host.querySelectorAll("[data-u]").forEach(function (b) {
+          var a = b.getAttribute("data-u");
+          if (b.classList.contains("bru-pill")) {
+            var on = a === "cat:" + category;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", String(on));
+          } else if (b.classList.contains("brj-location")) {
+            var active = a === "loc:" + location;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          }
+        });
+      }
+
+      function renderMap() {
+        clearEntities(key);
+        var Cesium = root.Cesium;
+        data.locations.forEach(function (l) {
+          var active = location === l.id;
+          var ent = unifiedPin(key, l, l.color, active, "loc:" + l.id, true);
+          if (!ent) return;
+          if (ent.properties === undefined || ent.properties) {
+            try {
+              ent.properties = new Cesium.PropertyBag({ dateLabel: l.dateLabel, yearStart: l.yearStart, yearEnd: l.yearEnd });
+            } catch (_) {}
+          }
+          var jerusalem = l.flyHeight < 10000;
+          if (ent.label && Cesium.HorizontalOrigin) {
+            var overviewLabels = {
+              galilee: ["right", 12, -14],
+              nazareth: ["left", -12, -4],
+              samaria: ["left", -12, 0],
+              jordan: ["right", 12, -8],
+              golgotha: ["left", -12, -12],
+              bethlehem: ["right", 12, 14],
+              egypt: ["right", 12, 0]
+            };
+            var placement = overviewLabels[l.id];
+            if (placement) {
+              ent.label.horizontalOrigin = placement[0] === "left" ? Cesium.HorizontalOrigin.RIGHT : Cesium.HorizontalOrigin.LEFT;
+              ent.label.verticalOrigin = Cesium.VerticalOrigin.CENTER;
+              ent.label.pixelOffset = new Cesium.Cartesian2(placement[1], placement[2]);
+            }
+          }
+          if (ent.label && Cesium.DistanceDisplayCondition) {
+            if (active) {
+              // Keep the selected location visible at every distance.
+            } else if (jerusalem && l.id !== "golgotha") {
+              ent.label.distanceDisplayCondition = new Cesium.DistanceDisplayCondition(0, 7000);
+            } else if (l.id === "golgotha") {
+              ent.label.text = "Jerusalem (AD 31)";
+            }
+          }
+          if (location && !active && ent.point) {
+            ent.point.color = Cesium.Color.fromCssColorString(l.color).withAlpha(0.45);
+          }
+        });
+        unifiedRequestRender();
+      }
+
+      // Use distinct labels for the Golgotha pin when the camera is close to Jerusalem.
+      var cameraViewer = resolveViewer(null);
+      function updateJerusalemLabel() {
+        if (state.closed || !cameraViewer || cameraViewer.isDestroyed()) return;
+        var list = layerEntities[key] || [];
+        var height = 0;
+        try { height = cameraViewer.camera.positionCartographic.height; } catch (_) { return; }
+        list.forEach(function (ent) {
+          if (ent._bru && ent._bru.action === "loc:golgotha" && ent.label) {
+            var l = locs.golgotha;
+            var txt = height < 12000 || location === "golgotha"
+              ? maybeHebrew(l.name) + " (" + l.dateLabel + ")"
+              : "Jerusalem (AD 31)";
+            if (!ent._brjLabel || ent._brjLabel !== txt) {
+              ent.label.text = txt;
+              ent._brjLabel = txt;
+            }
+          }
+        });
+      }
+
+      function flyJesus(lat, lon, height, dur) {
+        try { if (root.GsaWelcome && root.GsaWelcome.releaseCamera) root.GsaWelcome.releaseCamera(); } catch (_) {}
+        flyTo(lat, lon, height, dur);
+      }
+
+      function overview() {
+        flyJesus(31.65, 33.65, 1450000, 1.2);
+      }
+
+      function showSelected() {
+        if (!location) {
+          selectedEl.hidden = true;
+          selectedEl.innerHTML = "";
+          return;
+        }
+        var l = locs[location];
+        selectedEl.hidden = false;
+        selectedEl.style.setProperty("--brj-color", l.color);
+        selectedEl.innerHTML =
+          '<img src="' + esc(l.image) + '" alt="' + esc(l.name) + '">' +
+          '<div><div class="brj-selected-title">' + esc(l.name) + ' <span>' + esc(l.dateLabel) + '</span></div>' +
+          '<div>' + esc(l.desc) + '</div><div class="br5-note">' + esc(l.scripture) + '</div>' +
+          '<div class="br5-row"><button type="button" class="br5-btn" data-u="map">View on map</button>' +
+          '<button type="button" class="br5-btn" data-u="clearloc">Show all prophecies</button></div></div>';
+      }
+
+      function selectLocation(id) {
+        if (!locs[id]) return;
+        location = id;
+        category = "all";
+        query = "";
+        search.value = "";
+        var l = locs[id];
+        flyJesus(l.lat, l.lon, l.flyHeight, 1.15);
+        renderMap();
+        updateJerusalemLabel();
+        showSelected();
+        renderList();
+        selectedEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+
+      bindUnified(key, shell, function (action) {
+        if (action.indexOf("loc:") === 0) {
+          selectLocation(action.slice(4));
+        } else if (action.indexOf("cat:") === 0) {
+          category = action.slice(4);
+          renderList();
+        } else if (action === "overview" || action === "reset" || action === "clearloc") {
+          location = "";
+          if (action !== "clearloc") {
+            category = "all";
+            query = "";
+            search.value = "";
+          }
+          if (action === "overview") overview();
+          renderMap();
+          updateJerusalemLabel();
+          showSelected();
+          renderList();
+        } else if (action === "map") {
+          var l = locs[location];
+          if (l) flyJesus(l.lat, l.lon, l.flyHeight, 1.0);
+          p.root.classList.remove("is-full");
+          p.root.classList.add("is-min");
+        }
+      });
+
+      if (cameraViewer && cameraViewer.camera && cameraViewer.camera.changed) {
+        cameraViewer.camera.changed.addEventListener(updateJerusalemLabel);
+        var previousUnbind = state.unbind;
+        state.unbind = function () {
+          if (previousUnbind) previousUnbind();
+          try { cameraViewer.camera.changed.removeEventListener(updateJerusalemLabel); } catch (_) {}
+          state.unbind = null;
+        };
+      }
+
+      search.addEventListener("input", function () {
+        query = search.value;
+        renderList();
+      });
+      search.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
+      sort.addEventListener("change", renderList);
+
+      renderMap();
+      renderList();
+      p.body.scrollTop = 0;
+      overview();
+      return { count: data.locations.length };
+    });
+  }
+
   /* =========================================================================
    * Extra-Layers Loader & Registration ({ add, remove } interface)
    * ========================================================================= */
@@ -3171,6 +3524,8 @@
       prom = openUnifiedKingdoms(key);
     } else if (key === "bp-daniel-70-weeks") {
       prom = openDaniel70Weeks();
+    } else if (key === JESUS_PROPHECY_KEY) {
+      prom = openJesusProphecies(key);
     } else if (key === UNIFIED_1260) {
       prom = openUnified1260(key);
     } else if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") {
@@ -3213,7 +3568,7 @@
 
   function removeLayer(Lr) {
     var key = Lr.key;
-    if (key === UNIFIED_1260 || key === "bp-nebuchadnezzar-kingdoms" || key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") close1260Layer(key);
+    if (key === JESUS_PROPHECY_KEY || key === UNIFIED_1260 || key === "bp-nebuchadnezzar-kingdoms" || key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") close1260Layer(key);
     stopTimer(key);
     hidePanel(key);
     clearEntities(key);

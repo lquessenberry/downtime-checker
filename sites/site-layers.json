@@ -582,6 +582,11 @@
     },
     {
       "group": "bible-prophecy",
+      "name": "Prophecies Fulfilled by Jesus",
+      "attrs": "data-xl-toggle=bp-jesus-fulfilled-prophecies data-xl-sub=365 Old Testament Prophecies · New Testament Fulfillments"
+    },
+    {
+      "group": "bible-prophecy",
       "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–74)",
       "attrs": "data-xl-toggle=fj-prophecy-fall-jerusalem data-xl-sub=Matthew 24, Luke 21 & Revelation · AD 64–81"
     },
