@@ -69,10 +69,15 @@ final class FunnelHooks {
     }
     $utm = static fn (string $url, string $content): string => $url . (str_contains($url, '?') ? '&' : '?')
       . http_build_query(['utm_source' => 'landing', 'utm_medium' => 'cta', 'utm_campaign' => $slug, 'utm_content' => $content]);
-    $app = (string) ($variables['app'] ?? '');
     $demoUrl = '/demo/for-' . $persona;
-    // No live globe configured: the persona demo is the primary action.
-    $globe = $app !== '' ? $utm(rtrim($app, '/') . '/', 'open-globe') : $utm($demoUrl, 'open-globe');
+    // Open this domain's map with the persona's existing safe layers. Do not
+    // send visitors to the staging preview host.
+    $layers = $this->personas->safeLayerKeys($persona, 5);
+    $globePath = '/app/';
+    if ($layers) {
+      $globePath .= '?on=' . rawurlencode(implode(',', $layers));
+    }
+    $globe = $utm($globePath, 'open-globe');
     $pricing = $utm($this->pricingPath(), 'member-upgrade');
     $variables['funnel_hero'] = [
       '#theme' => 'gs_funnel_hero_cta',

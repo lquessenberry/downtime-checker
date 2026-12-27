@@ -5,7 +5,7 @@ services:
   Drupal\gs_demo\DemoData: '@gs_demo.data'
   gs_demo.builder:
     class: Drupal\gs_demo\DemoBuilder
-    arguments: ['@gs_demo.data', '@gs_marketing.landing', '@gs_support.markdown', '@module_handler']
+    arguments: ['@gs_demo.data', '@gs_marketing.landing', '@?gs_support.markdown', '@module_handler']
   Drupal\gs_demo\DemoBuilder: '@gs_demo.builder'
   gs_demo.generator:
     class: Drupal\gs_demo\Generator

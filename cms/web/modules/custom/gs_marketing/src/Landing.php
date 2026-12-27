@@ -20,7 +20,7 @@ final class Landing {
   use StringTranslationTrait;
 
   public function __construct(
-    private readonly Markdown $markdown,
+    private readonly ?Markdown $markdown,
     private readonly ModuleHandlerInterface $modules,
   ) {}
 
@@ -51,10 +51,10 @@ final class Landing {
     $build = [
       '#theme' => 'gs_product_landing',
       '#headline' => $headline,
-      '#lede' => $lede === '' ? '' : $this->markdown->toHtml($lede),
-      '#body' => $rest === '' ? '' : $this->markdown->toHtml($rest),
+      '#lede' => $lede === '' ? '' : $this->markdownHtml($lede),
+      '#body' => $rest === '' ? '' : $this->markdownHtml($rest),
       '#sections' => $sections,
-      '#prose' => $sections === [] && $rest !== '' ? $this->markdown->toHtml($rest) : '',
+      '#prose' => $sections === [] && $rest !== '' ? $this->markdownHtml($rest) : '',
       '#eyebrow' => $this->eyebrow($slug),
       '#slug' => $slug,
       '#cta' => $cta,
@@ -698,7 +698,7 @@ final class Landing {
       $body = trim($m[2] ?? '');
       $out[] = [
         'title' => trim($m[1]),
-        'html' => $body === '' ? '' : $this->markdown->toHtml($body),
+        'html' => $body === '' ? '' : $this->markdownHtml($body),
       ];
     }
     return $out;
@@ -707,6 +707,13 @@ final class Landing {
   /**
    * @return array{0: string, 1: string}
    */
+  private function markdownHtml(string $text): string {
+    if ($this->markdown) {
+      return $this->markdown->toHtml($text);
+    }
+    return nl2br(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+  }
+
   private function splitLede(string $raw): array {
     if ($raw === '') {
       return ['', ''];

@@ -24,7 +24,7 @@ final class DemoBuilder {
   public function __construct(
     private readonly DemoData $data,
     private readonly Landing $landing,
-    private readonly Markdown $markdown,
+    private readonly ?Markdown $markdown,
     private readonly ModuleHandlerInterface $modules,
   ) {}
 
@@ -275,8 +275,8 @@ final class DemoBuilder {
       '#slug' => $slug,
       '#kind' => $cfg['kind'],
       '#headline' => (string) $n->get('field_headline')->value ?: (string) $n->label(),
-      '#lede' => $parts[0] === '' ? '' : $this->markdown->toHtml($parts[0]),
-      '#body' => isset($parts[1]) ? $this->markdown->toHtml($parts[1]) : '',
+      '#lede' => $parts[0] === '' ? '' : $this->markdownHtml($parts[0]),
+      '#body' => isset($parts[1]) ? $this->markdownHtml($parts[1]) : '',
       '#config' => $cfg,
       '#map' => $this->assetBase() . 'assets/world-110m.svg',
       '#viewbox' => self::viewBox($firstStep['camera'] ?? NULL),
@@ -308,6 +308,13 @@ final class DemoBuilder {
    *
    * @return list<array{url: string, label: string, current: bool}>
    */
+  private function markdownHtml(string $text): string {
+    if ($this->markdown) {
+      return $this->markdown->toHtml($text);
+    }
+    return nl2br(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+  }
+
   public function related(string $slug): array {
     $out = [];
     foreach ((Generator::seed()['order'] ?? []) as $s) {

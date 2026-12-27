@@ -273,7 +273,7 @@ foreach ($slugs as $slug) {
       'html layout' => str_starts_with($m['html'], '<!doctype html>') && !str_contains($m['html'], '## ') && !str_contains($m['html'], '<br>- '),
     ];
     if ($step === 1) {
-      $checks['globe link'] = str_contains($m['text'], 'https://app.example.test/?utm_source=welcome');
+      $checks['globe link'] = str_contains($m['text'], 'https://cms.example.test/app/?') && str_contains($m['text'], 'on=');
       $checks['persona demo'] = str_contains($m['text'], '/demo/for-' . $slug . '?');
       $checks['persona page'] = str_contains($m['text'], '/l/for-' . $slug . '?');
       $checks['persona name'] = str_contains($m['text'], $catalog->archetype($slug));
@@ -285,12 +285,15 @@ foreach ($slugs as $slug) {
     if ($step === 2) {
       $checks['simulators'] = str_contains($m['text'], 'Nuke Simulator') && str_contains($m['text'], '/l/nuclear?');
       $checks['tools'] = str_contains($m['text'], '/demo/hazards?');
+      $checks['persona page'] = str_contains($m['text'], '/l/for-' . $slug . '?');
+      $checks['dark layout'] = str_contains($m['html'], 'background:#050805') && !str_contains($m['html'], 'background:#f3f6f4');
     }
     if ($step === 3) {
       $checks['pricing link'] = str_contains($m['text'], '/pricing?utm_source=welcome');
       $checks['no ads copy'] = str_contains($m['text'], 'No ads');
       $checks['wiki'] = str_contains($m['text'], '/wiki?');
       $checks['PyrateRadio kept'] = str_contains($m['text'], 'PyrateRadio') && str_contains($m['text'], '/wiki/pyrateradio-home');
+      $checks['persona page'] = str_contains($m['text'], '/l/for-' . $slug . '?');
     }
     foreach ($checks as $name => $pass) { if (!$pass) { $allOk = FALSE; $why[] = "$slug step $step: $name"; } }
   }

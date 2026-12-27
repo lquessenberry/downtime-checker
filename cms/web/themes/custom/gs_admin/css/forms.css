@@ -1129,6 +1129,12 @@ html.gs-has-bulkbar .gs-main {
   min-width: 0;
 }
 
+.gs-save-progress {
+  margin: 0.75rem 0 0;
+  color: var(--gs-text, #d7ffe4);
+  font-weight: 700;
+}
+
 .ajax-progress-throbber,
 .ajax-progress--throbber {
   display: inline-flex;

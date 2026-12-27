@@ -80,6 +80,7 @@
 
 .gs-funnel__submit {
   width: 100%;
+  min-height: 44px;
   cursor: pointer;
 }
 

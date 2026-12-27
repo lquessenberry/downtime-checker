@@ -10,3 +10,4 @@ dependencies:
   - gs_core:gs_core
   - gs_marketing:gs_marketing
   - gs_persona:gs_persona
+  - gs_support:gs_support

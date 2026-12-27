@@ -70,7 +70,12 @@ final class WelcomeComposer {
     $landingSlug = $has ? 'for-' . $persona : 'global-status';
     $demoUrl = $has ? $utm($site . '/demo/for-' . $persona, 'persona-demo') : $utm($site . '/demo/live-map', 'live-map-demo');
     $landingUrl = $utm($site . '/l/' . $landingSlug, 'persona-page');
-    $globe = $urls['app'] !== '' ? $utm(rtrim($urls['app'], '/') . '/', 'open-globe') : $landingUrl;
+    $layers = $has ? $this->personas->safeLayerKeys($persona, 5) : [];
+    $globeBase = $site . '/app/';
+    if ($layers) {
+      $globeBase .= '?on=' . rawurlencode(implode(',', $layers));
+    }
+    $globe = $utm($globeBase, 'open-globe');
 
     $links = ['- [Open the live globe](' . $globe . ')', '- [Your guided demo](' . $demoUrl . ')'];
     if ($has) {
@@ -129,7 +134,8 @@ final class WelcomeComposer {
         $url = $site . $target;
       }
       elseif (str_starts_with($target, 'app:')) {
-        $url = $app !== '' ? rtrim($app, '/') . '/' . ltrim(substr($target, 4), '/') : '';
+        // Simulator links open this site's map, not the staging preview host.
+        $url = $site . '/app/' . ltrim(substr($target, 4), '/');
       }
       elseif (preg_match('#^https://[^\s)]+$#', $target)) {
         $url = $target;

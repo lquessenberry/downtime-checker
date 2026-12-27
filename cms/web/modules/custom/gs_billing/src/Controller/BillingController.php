@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\gs_billing\Controller;
 
-use Drupal\Component\Utility\Html;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
@@ -41,10 +40,10 @@ final class BillingController extends ControllerBase {
       $features = $plan->hasField('field_features') ? array_filter(array_map('trim', explode("\n", (string) $plan->get('field_features')->value))) : [];
       $build['plan_' . $plan->id()] = [
         '#type' => 'html_tag', '#tag' => 'section', '#attributes' => ['class' => ['gs-portal__plan'], 'aria-labelledby' => 'plan-' . $plan->id(), 'id' => 'plan-' . $plan->get('field_machine_name')->value],
-        'h' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => Html::escape($plan->label()), '#attributes' => ['id' => 'plan-' . $plan->id()]],
+        'h' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => $plan->label(), '#attributes' => ['id' => 'plan-' . $plan->id()]],
         'price' => ['#markup' => '<p class="gs-portal__price">' . SubscribeForm::priceLine($plan) . '</p>'],
         'body' => ['#markup' => !$plan->hasField('field_body_md') || $plan->get('field_body_md')->isEmpty() ? '' : $this->markdown->toHtml(self::publicCopy((string) $plan->get('field_body_md')->value))],
-        'features' => ['#theme' => 'item_list', '#items' => array_map([Html::class, 'escape'], array_values(array_filter(array_map([self::class, 'publicCopy'], $features), static fn (string $f): bool => $f !== '' && !preg_match('/^price,? not final\.?$/i', $f))))],
+        'features' => ['#theme' => 'item_list', '#items' => array_values(array_filter(array_map([self::class, 'publicCopy'], $features), static fn (string $f): bool => $f !== '' && !preg_match('/^price,? not final\.?$/i', $f)))],
         'go' => Link::fromTextAndUrl($this->t('Choose @plan', ['@plan' => $plan->label()]),
           Url::fromRoute('gs_billing.subscribe', ['slug' => $plan->get('field_machine_name')->value], ['query' => $query, 'attributes' => ['class' => ['gs-portal__button']]]))->toRenderable(),
       ];

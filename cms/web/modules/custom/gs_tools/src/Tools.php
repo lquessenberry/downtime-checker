@@ -29,7 +29,7 @@ final class Tools {
   public function __construct(
     private readonly EntityTypeManagerInterface $etm,
     private readonly Landing $landing,
-    private readonly Markdown $markdown,
+    private readonly ?Markdown $markdown,
     private readonly ConfigFactoryInterface $configFactory,
   ) {}
 
@@ -172,11 +172,11 @@ final class Tools {
     }
     $faq = [];
     foreach (self::pairs((string) $n->get('field_tool_faq')->value, 20) as [$q, $a]) {
-      $faq[] = ['q' => $q, 'a_html' => (string) $this->markdown->toHtml($a), 'a_text' => self::plain($a)];
+      $faq[] = ['q' => $q, 'a_html' => (string) $this->markdownHtml($a), 'a_text' => self::plain($a)];
     }
     $steps = [];
     foreach (self::pairs((string) $n->get('field_tool_steps')->value, 10) as [$title, $text]) {
-      $steps[] = ['title' => $title, 'html' => (string) $this->markdown->toHtml($text), 'text' => self::plain($text)];
+      $steps[] = ['title' => $title, 'html' => (string) $this->markdownHtml($text), 'text' => self::plain($text)];
     }
     $about = trim((string) $n->get('field_tool_about')->value);
     $path = Url::fromRoute('gs_tools.tool', ['slug' => $slug]);
@@ -188,11 +188,11 @@ final class Tools {
       'seo_title' => trim((string) $n->get('field_seo_title')->value) ?: $headline,
       'description' => $desc !== '' ? $desc : mb_substr($lede, 0, 160),
       'lede' => $lede,
-      'lede_html' => $ledeMd === '' ? '' : (string) $this->markdown->toHtml($ledeMd),
-      'body_html' => $restMd === '' ? '' : (string) $this->markdown->toHtml($restMd),
+      'lede_html' => $ledeMd === '' ? '' : (string) $this->markdownHtml($ledeMd),
+      'body_html' => $restMd === '' ? '' : (string) $this->markdownHtml($restMd),
       'steps' => $steps,
       'faq' => $faq,
-      'about_html' => $about === '' ? '' : (string) $this->markdown->toHtml($about),
+      'about_html' => $about === '' ? '' : (string) $this->markdownHtml($about),
       'about_text' => self::plain($about),
       'features' => self::lines((string) $n->get('field_tool_features')->value),
       'credits' => self::lines((string) $n->get('field_tool_credits')->value),
@@ -262,6 +262,13 @@ final class Tools {
   private static function liveAndIndexable(NodeInterface $n): bool {
     $noindex = $n->hasField('field_noindex') && $n->get('field_noindex')->value;
     return $n->isPublished() && ((string) $n->get('field_status')->value ?: 'active') === 'active' && !$noindex;
+  }
+
+  private function markdownHtml(string $text): string {
+    if ($this->markdown) {
+      return (string) $this->markdown->toHtml($text);
+    }
+    return nl2br(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
   }
 
   /**

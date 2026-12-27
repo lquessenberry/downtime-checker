@@ -31,7 +31,7 @@ final class MarketingController extends ControllerBase {
 
   public function __construct(
     private readonly Crm $crm,
-    private readonly Markdown $markdown,
+    private readonly ?Markdown $markdown,
     private readonly Landing $landing,
     private readonly FloodInterface $flood,
   ) {}
@@ -39,7 +39,7 @@ final class MarketingController extends ControllerBase {
   public static function create(ContainerInterface $container): self {
     return new self(
       $container->get('gs_crm.crm'),
-      $container->get('gs_support.markdown'),
+      $container->has('gs_support.markdown') ? $container->get('gs_support.markdown') : NULL,
       $container->get('gs_marketing.landing'),
       $container->get('flood'),
     );
@@ -54,15 +54,41 @@ final class MarketingController extends ControllerBase {
   }
 
   public function landingTitle(string $slug): string {
-    return (string) $this->page($slug)->get('field_headline')->value;
+    $page = $this->page($slug);
+    $title = trim((string) $page->get('field_seo_title')->value) ?: (string) $page->get('field_headline')->value;
+    return self::seoTitle($title);
+  }
+
+  /**
+   * Keep SEO titles within 60 characters, and keep a PyrateRadio mention.
+   */
+  public static function seoTitle(string $title): string {
+    $title = trim(preg_replace('/\s+/', ' ', $title) ?? $title);
+    if (mb_strlen($title) <= 60 || str_contains($title, 'PyrateRadio')) {
+      return $title;
+    }
+    $cut = rtrim(mb_substr($title, 0, 60));
+    $space = mb_strrpos($cut, ' ');
+    return $space !== FALSE && $space >= 40 ? rtrim(mb_substr($cut, 0, $space)) : $cut;
+  }
+
+  /**
+   * Public canonical links use https, including when the request arrived as http.
+   */
+  public static function httpsCanonical(string $url): string {
+    $host = (string) parse_url($url, PHP_URL_HOST);
+    if ($host === '' || $host === 'localhost' || str_ends_with($host, '.localhost') || str_ends_with($host, '.ddev.site')) {
+      return $url;
+    }
+    return preg_replace('#^http://#i', 'https://', $url) ?? $url;
   }
 
   public function landing(string $slug): array {
     $n = $this->page($slug);
     $headline = (string) $n->get('field_headline')->value;
-    $title = trim((string) $n->get('field_seo_title')->value) ?: $headline;
+    $title = self::seoTitle(trim((string) $n->get('field_seo_title')->value) ?: $headline);
     $desc = trim((string) $n->get('field_seo_description')->value);
-    $self = Url::fromRoute('gs_marketing.landing', ['slug' => $slug])->setAbsolute()->toString();
+    $self = self::httpsCanonical(Url::fromRoute('gs_marketing.landing', ['slug' => $slug])->setAbsolute()->toString());
     $build = $this->landing->build($n, $slug);
     $build['#attached']['library'][] = 'gs_marketing/landing';
     $head = [

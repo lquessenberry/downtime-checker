@@ -31,6 +31,28 @@
 
   Drupal.gsAdmin = Drupal.gsAdmin || {};
 
+  // Full-page saves give no feedback while the next page is still loading.
+  Drupal.behaviors.gsAdminSaveProgress = {
+    attach(context) {
+      once('gs-save-progress', 'form.node-form, form.gs-admin-form, #block-gs-admin-content form', context).forEach((form) => {
+        form.addEventListener('submit', () => {
+          if (form.dataset.gsSaving === '1') {
+            return;
+          }
+          form.dataset.gsSaving = '1';
+          const note = document.createElement('p');
+          note.className = 'gs-save-progress';
+          note.setAttribute('role', 'status');
+          note.textContent = plainT('Saving…');
+          form.appendChild(note);
+          form.querySelectorAll('[type="submit"]').forEach((button) => {
+            button.setAttribute('aria-busy', 'true');
+          });
+        });
+      });
+    },
+  };
+
   // ------------------------------------------------------------- sheets
 
   /**

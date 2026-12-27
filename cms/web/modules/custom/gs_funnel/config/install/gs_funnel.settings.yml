@@ -60,6 +60,8 @@ emails:
 
       Pick one, use it for a minute, and the full globe is one tap away: [Open the live globe]({{ globe_url }}).
 
+      [Your page: {{ persona_name }}]({{ landing_url }})
+
       In a few days: what Member adds, and where the community hangs out.
 
       Global Status
@@ -82,6 +84,7 @@ emails:
       - [Global Status wiki]({{ wiki_url }}): how the data works, with sources and credits.
       - [PyrateRadio wiki]({{ pyrateradio_url }}): band, free-to-air and peer-to-peer radio guides.
       - [Help articles]({{ help_url }})
+      - [Your page: {{ persona_name }}]({{ landing_url }})
       - [Ask us a question or suggest a layer]({{ support_url }})
 
       Thanks for being here.

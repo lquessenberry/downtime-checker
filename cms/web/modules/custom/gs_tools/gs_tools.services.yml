@@ -1,7 +1,7 @@
 services:
   gs_tools.tools:
     class: Drupal\gs_tools\Tools
-    arguments: ['@entity_type.manager', '@gs_marketing.landing', '@gs_support.markdown', '@config.factory']
+    arguments: ['@entity_type.manager', '@gs_marketing.landing', '@?gs_support.markdown', '@config.factory']
   Drupal\gs_tools\Tools: '@gs_tools.tools'
   gs_tools.ads:
     class: Drupal\gs_tools\AdGate
