@@ -637,6 +637,11 @@
     },
     {
       "group": "bible-era-7",
+      "name": "Crusades & Christian–Islamic Conflicts (AD 636–1683)",
+      "attrs": "data-xl-toggle=bch-crusades-conflicts data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
       "name": "Reformation, Awakenings & Global Missions (AD 1500–1900)",
       "attrs": "data-xl-toggle=bch-reformation-missions data-xl-sub=Church History"
     },
