@@ -2011,7 +2011,7 @@
 
   /* =========================================================================
    * TOOL 11: Seven Churches Side-by-Side Study Table (GS-325)
-   * The text of Revelation 2–3 plus first-century city settings; no era claims.
+   * The text of Revelation 2–3, first-century city settings, and the Church Ages.
    * ========================================================================= */
   function sccCityGallery(c, compact) {
     var visuals = c.cityVisuals || [];
@@ -2040,19 +2040,24 @@
 
   function openSevenChurchesCompare() {
     var key = "btl-seven-churches-compare";
-    var p = createPanel(key, "Seven Churches Side-by-Side Study Table (Revelation 2–3)", { wide: true });
+    var p = createPanel(key, "Seven Churches Side-by-Side Study Table — Historical Cities & Church Ages", { wide: true });
     p.root.classList.add("btl-scc-panel");
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
-    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227i-335").then(function (data) {
+    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227j-336").then(function (data) {
       p.inited = true;
       var churches = data.churches || [];
       var cols = data.columns || [];
       var focus = "all";
       var q = "";
       var big = false;
-      p.body.innerHTML =
+      var view = "first";
+      var G = root.GsaChurchAges;
+      var ages = data.churchAges;
+      p.body.innerHTML = '<div class="gca-root">' +
+        '<div class="gca-switch-host">' + G.switcher(view) + '</div>' +
         '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="gca-overview"></div>' +
         (data.patmos ? '<details class="btl-scc-city-details"><summary>Patmos and the road through the seven churches (Revelation 1:9–11)</summary>' + sccCityHistory(data.patmos) + '</details>' : '') +
         '<div class="btl-row btl-scc-chips" role="group" aria-label="Focus on one church">' +
           '<button type="button" class="btl-btn btl-scc-chip is-active" data-church="all">All 7 churches</button>' +
@@ -2070,7 +2075,11 @@
           '<tbody class="btl-scc-body"></tbody>' +
         '</table></div>' +
         '<div class="btl-scc-cards"></div>' +
-        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+        '<div class="gca-list gca-study-views"></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div></div>';
+      var switchHost = p.body.querySelector(".gca-switch-host");
+      var overview = p.body.querySelector(".gca-overview");
+      var alternate = p.body.querySelector(".gca-study-views");
       var search = p.body.querySelector(".btl-scc-search");
       var tbody = p.body.querySelector(".btl-scc-body");
       var cards = p.body.querySelector(".btl-scc-cards");
@@ -2096,11 +2105,33 @@
       }
       function matches(c, needle) {
         if (!needle) return true;
-        var hay = [c.name, c.ref].concat(cols.map(function (col) { return c[col.key]; }))
+        var a = G.find(ages, c.name);
+        var ageText = a ? [a.title, a.dates, a.stage, a.text, a.parallel, a.remnant, a.prosperity || "", a.quote, a.focus, a.verdict, a.note].join(" ") : "";
+        var hay = [c.name, c.ref, ageText].concat(cols.map(function (col) { return c[col.key]; }))
           .concat((c.cityHistory || []).map(function (h) { return [h.ref, h.quote, h.title, h.history].join(" "); })).join(" ").toLowerCase();
         return hay.indexOf(needle) !== -1;
       }
       function render() {
+        switchHost.innerHTML = G.switcher(view);
+        overview.innerHTML = view === "first" ? G.gore(ages) : G.decline(ages);
+        wireShared(overview);
+        if (view !== "first") {
+          var term = q.trim().toLowerCase();
+          var selected = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, term); });
+          wrap.style.display = "none";
+          cards.style.display = "none";
+          alternate.style.display = "";
+          alternate.innerHTML = selected.length ? selected.map(function (c) {
+            var a = G.find(ages, c.name);
+            var i = churches.indexOf(c);
+            return view === "historicist" ? '<div data-gca-church="' + esc(a.id) + '">' + G.age(a, i) + '</div>' : G.pair(c, a, i);
+          }).join("") : '<div class="btl-meta">No churches match that search.</div>';
+          wireShared(alternate);
+          count.textContent = "Showing " + selected.length + " of " + churches.length + " churches";
+          return;
+        }
+        alternate.style.display = "none";
+        alternate.innerHTML = "";
         var needle = q.trim().toLowerCase();
         var shown = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, needle); });
         var one = focus !== "all";
@@ -2112,6 +2143,7 @@
             '<div class="btl-card btl-scc-focus">' +
               '<div class="btl-scc-focus-head"><span class="btl-scc-focus-name">' + c_n(c) + '. ' + esc(c.name) + '</span><span class="btl-ref">' + esc(c.ref) + '</span></div>' +
               '<div class="btl-row">' + refButtons(c.ref) + '<button type="button" class="btl-btn is-green btl-scc-fly" data-lat="' + c.lat + '" data-lon="' + c.lon + '">Show ' + esc(c.name) + ' on the globe</button></div>' +
+              G.assessment(G.find(ages, c.name)) +
               '<div class="btl-scc-focus-grid">' + cols.map(function (col) {
                 return '<div class="btl-scc-cell btl-scc-' + esc(col.key) + '"><div class="btl-scc-cell-label">' + esc(col.label) + '</div><div>' + esc(c[col.key]) + '</div></div>';
               }).join("") + '</div>' +
@@ -2123,7 +2155,7 @@
           wireRefButtons(cards);
         } else {
           var html = shown.map(function (c) {
-            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div>' + sccCityGallery(c, true) + '</td>' +
+            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div>' + G.assessment(G.find(ages, c.name)) + sccCityGallery(c, true) + '</td>' +
               cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>' +
               (c.cityHistory ? '<tr class="btl-scc-city-row"><td colspan="' + (cols.length + 1) + '"><details class="btl-scc-city-details"' + (needle ? ' open' : '') + '><summary>Scripture vs. 1st-Century City History — ' + esc(c.name) + '</summary>' + sccCityHistory(c) + '</details></td></tr>' : '');
           }).join("");
@@ -2135,6 +2167,30 @@
         }
         count.textContent = one ? "Focused on " + (churches.filter(function (c) { return c.id === focus; })[0] || {}).name + " · use Previous / Next to move through the seven" : "Showing " + shown.length + " of " + churches.length + " churches · click a church name to focus on it";
       }
+      function wireShared(scope) {
+        scope.querySelectorAll("[data-gca-ref]").forEach(function (b) {
+          b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-gca-ref")); });
+        });
+        scope.querySelectorAll("[data-gca-jump]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-gca-jump");
+            if (focus !== "all" || q.trim()) {
+              q = "";
+              search.value = "";
+              setFocus("all");
+            }
+            G.jump(p.body, id);
+          });
+        });
+      }
+      switchHost.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-gca-view]");
+        if (!b) return;
+        view = b.getAttribute("data-gca-view");
+        render();
+        p.body.scrollTop = 0;
+        G.restoreFocus(p.body, view);
+      });
       function c_n(c) { return churches.indexOf(c) + 1; }
       search.addEventListener("input", function () { q = search.value; render(); });
       chips.forEach(function (b) { b.addEventListener("click", function () { setFocus(b.getAttribute("data-church")); }); });
