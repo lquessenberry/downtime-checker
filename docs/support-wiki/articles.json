@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "support-wiki-start-here",
+      "label": "Support wiki: start here",
+      "category": "getting-started",
+      "weight": -10,
+      "body": "Welcome to the support wiki. Pick a topic below, or open **Contact support** at the bottom of any help page.\n\n## Getting started\n- [Getting started with the map](/help/getting-started-map)\n- [What is Global Status?](/help/what-is-global-status)\n\n## Map navigation and layers\n- [Moving around the map](/help/map-navigation)\n- [How do I turn layers on and off?](/help/turn-layers-on)\n- [Pin cards, popups and map tools](/help/pin-cards-and-tools)\n- [How fresh is the data?](/help/how-fresh-is-the-data)\n\n## The nine sites\n- [The nine Global Status sites](/help/nine-sites)\n\n## News and wiki\n- [News digests and the wiki](/help/news-and-wiki)\n\n## Search\n- [Searching for places and addresses](/help/search-places)\n\n## Accounts and packages\n- [Accounts, sign-in and restricted layers](/help/accounts-and-packages)\n- [Plans and billing](/help/plans-and-billing)\n- [What do you collect about me?](/help/privacy-basics)\n\n## Troubleshooting\n- [The globe is slow or blank](/help/globe-is-slow-or-blank)\n- [Troubleshooting common problems](/help/troubleshooting-common-problems)\n- [A layer looks wrong. How do I report it?](/help/report-a-data-problem)\n\n## Contacting support\n- [How to contact support](/help/contact-support)\n"
+    },
+    {
+      "id": "getting-started-map",
+      "label": "Getting started with the map",
+      "category": "getting-started",
+      "weight": 2,
+      "body": "Each Global Status site has a landing page and a map.\n\n1. Open the site's landing page, for example [globalstatus.app](https://globalstatus.app/).\n2. Use the main button on the landing page to open the map at `/app/`. The map starts on the **Aerial photo** view and shows **Choose your first view**, where you can jump to a region or topic.\n3. Open the **Layers** panel to switch layers on or off. A layer's icon turns green while it is on.\n4. Tap or click a pin to open its info card.\n\nThe landing pages also have a demo you can open to watch short videos and slideshows of the site.\n\nNext: [Moving around the map](/help/map-navigation) · [The nine Global Status sites](/help/nine-sites)\n"
+    },
+    {
+      "id": "map-navigation",
+      "label": "Moving around the map",
+      "category": "layers-and-data",
+      "weight": 2,
+      "body": "- **Drag** to move the map. Use the scroll wheel, pinch, or the zoom slider to zoom. On a 3D globe, drag with the right mouse button (or use two fingers) to tilt.\n- **View panel:** switch between 3D, 2D and 2.5D (a tilted flat map), and choose a base map such as aerial photo, street map, Sentinel-2, Blue Marble or Earth at night.\n- **Camera controls:** Rotate Earth, the orientation and zoom panel, and **Reset map**.\n- **Quick Views** reopens the first-launch picker so you can jump to a region or category.\n- **Copy map link** copies a link that keeps the camera position and the layers that are on, so you can share or bookmark a view.\n- **Location:** choose \"Use my exact location (GPS)\" or \"Show my approximate area, city-level\".\n\nOn phones, use the mobile navigation bar (Layers, Quick Views, and List where the site has it).\n"
+    },
+    {
+      "id": "pin-cards-and-tools",
+      "label": "Pin cards, popups and map tools",
+      "category": "layers-and-data",
+      "weight": 3,
+      "body": "## Pin cards and popups\nTap or click a pin to open its info card. You can drag a card by its title bar. Cards have **Minimize**, **Full Screen** and **Close** buttons; press Full Screen again or Escape to restore the card.\n\n## Tools\n- **Layer scope:** show layers for the \"Entire map\" or within a \"Radius around me\" (10 to 250 miles).\n- **Measuring tape:** tap points on the map to measure ground distance.\n- **Street view:** opens the nearest Mapillary street photo, with the capture date and previous/next photos in the sequence.\n- **Live-feed drawer:** on some sites, a right-side drawer lists live feeds, with a **List** button on mobile.\n\n## Simulators\nSimulators are rough, educational models. See [Are the simulators real predictions?](/help/are-simulators-real)\n"
+    },
+    {
+      "id": "nine-sites",
+      "label": "The nine Global Status sites",
+      "category": "getting-started",
+      "weight": 3,
+      "body": "Global Status is a family of nine sites that share the same map engine. Each one focuses on a different subject.\n\n| Site | Focus |\n| --- | --- |\n| [globalstatus.app](https://globalstatus.app/) | The flagship live-status globe: aircraft and ships, outages, disasters, news, live cams, simulators, radio and the Grid Tester |\n| [noglobe.app](https://noglobe.app/) | The flat-earth disc shown beside the globe, with tests you can run, and a message board |\n| [quietearth.app](https://quietearth.app/) | Earth observation, environment, infrastructure and society layers |\n| [sdr-mesh.app](https://sdr-mesh.app/) | Software-defined radio, mesh radios and RF signals, with the SDR Workbench |\n| [globalsims.app](https://globalsims.app/) | Hazard, impact and scenario simulators |\n| [globalhistory.app](https://globalhistory.app/) | World history and archaeology: ruins, fossils, expeditions, shipwrecks and battles |\n| [globalbiblehistory.app](https://globalbiblehistory.app/) | Bible history atlas with timelines, a place gazetteer and a built-in Bible reader |\n| [globalwarhistory.app](https://globalwarhistory.app/) | Military and war history |\n| [globalbigfootsightings.app](https://globalbigfootsightings.app/) | Reported Bigfoot sightings and wild-human traditions, and a message board |\n\nOn every site the landing page is at `/` and the map is at `/app/`.\n\n**About mesh on sdr-mesh.app:** the mesh features relay messages over the internet using MQTT. They need an internet connection.\n"
+    },
+    {
+      "id": "news-and-wiki",
+      "label": "News digests and the wiki",
+      "category": "getting-started",
+      "weight": 4,
+      "body": "## Wiki\nEach site has a wiki at `/wiki`. Wiki entries describe places, layers, features and topics shown on that site, often with a map screenshot and a link that opens the matching place or layer on the map.\n\nThe wiki also keeps the PyrateRadio reference pages.\n\n## News\nDaily news digests at `/news` summarize recent updates to each site. If `/news` on a site opens the map instead of a digest, the digests are not available on that site yet.\n\n## Wiki map links\nIf a wiki link does not open the place or layer it describes, please tell us through [Contact support](/support/new) and include the wiki page address and the link you clicked.\n"
+    },
+    {
+      "id": "search-places",
+      "label": "Searching for places and addresses",
+      "category": "layers-and-data",
+      "weight": 4,
+      "body": "On the map, use the **\"Search address, place, or lat, lon\"** box to find addresses, streets, towns, landmarks and businesses, or type coordinates such as `41.88, -87.63`.\n\n- Picking a result moves the map there and drops a pin.\n- The result offers **\"Open with Layer Radius?\"**, which draws a circle around the place and switches on the layers that have pins inside it (What's Nearby).\n\nOn sdr-mesh.app you can also search frequencies by US ZIP code or Canadian postal code.\n"
+    },
+    {
+      "id": "accounts-and-packages",
+      "label": "Accounts, sign-in and restricted layers",
+      "category": "account-and-billing",
+      "weight": 1,
+      "body": "You can browse the map without an account.\n\n- **Sign in** and account links are in the site header.\n- Some layers are part of a package. When a layer is restricted, the map shows a notice instead of the layer.\n- Some links from the wiki may show a short, dismissible prompt with sign-in options. You can close it and keep using the map.\n\nFor plan and billing questions, see [Plans and billing](/help/plans-and-billing), or ask through [Contact support](/support/new).\n"
+    },
+    {
+      "id": "troubleshooting-common-problems",
+      "label": "Troubleshooting common problems",
+      "category": "troubleshooting",
+      "weight": 1,
+      "body": "**The map is slow or blank.** See [The globe is slow or blank](/help/globe-is-slow-or-blank).\n\n**A layer does not show.** Check that the layer is switched on (its icon turns green). Some layers only appear when you zoom in. If the layer scope is set to \"Radius around me\", switch it back to \"Entire map\".\n\n**A layer shows a notice instead of data.** The layer may be part of a restricted package. See [Accounts, sign-in and restricted layers](/help/accounts-and-packages).\n\n**A shared link opens a different view.** Links keep the camera position and the layers that were on when the link was copied. Copy a fresh link with **Copy map link**.\n\n**A wiki link does not open the right place.** Send us the wiki page address and the link you clicked through [Contact support](/support/new).\n\n**Street view has no photo.** Street view uses Mapillary photos, which do not cover every road. Try a nearby spot.\n\n**My location is wrong.** Choose \"Use my exact location (GPS)\" and allow location access in your browser, or search for the place instead.\n"
+    },
+    {
+      "id": "contact-support",
+      "label": "How to contact support",
+      "category": "troubleshooting",
+      "weight": 2,
+      "body": "Use the [Contact support](/support/new) form. Enter your name, your email (only used to answer your request), a subject and a description.\n\nTo help us answer quickly, include:\n- the site and page address,\n- what you did and what happened,\n- your browser and device,\n- a screenshot, if you can describe it in the message.\n\nIf a layer looks wrong, name the layer, the place and what looked wrong. See [A layer looks wrong. How do I report it?](/help/report-a-data-problem)\n\nFor how we handle your details, see [What do you collect about me?](/help/privacy-basics).\n"
+    }
+  ]
+}
