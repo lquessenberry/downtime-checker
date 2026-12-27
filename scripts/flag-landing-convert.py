@@ -28,9 +28,13 @@ DOMAINS = [
 def block(domain: str) -> str:
     quiet = domain == "quietearth.app"
     list_field = (
-        '<input type="hidden" name="list" value="quietearth">'
+        '<input type="hidden" name="list" value="quietearth">\n'
+        '        <label><input type="checkbox" name="also_consent" value="1"> Also email me Global Status updates. I can unsubscribe any time.</label>\n'
+        '        <input type="hidden" name="also_list" value="globalstatus">'
         if quiet
-        else '<input type="hidden" name="list" value="globalstatus">'
+        else '<input type="hidden" name="list" value="globalstatus">\n'
+        '        <label><input type="checkbox" name="also_consent" value="1"> Also email me QuietEarth dispatches. I can unsubscribe any time.</label>\n'
+        '        <input type="hidden" name="also_list" value="quietearth">'
     )
     consent = (
         "Yes, email me QuietEarth dispatches. I can unsubscribe any time."

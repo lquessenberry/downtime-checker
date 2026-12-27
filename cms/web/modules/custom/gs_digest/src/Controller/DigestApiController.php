@@ -127,7 +127,11 @@ final class DigestApiController extends ControllerBase {
         $funnel = ['error' => 'funnel_cron_failed'];
       }
     }
-    return self::json(['ok' => TRUE, 'report' => $report, 'funnel' => $funnel, 'sent' => FALSE]);
+    $ma = NULL;
+    if (\Drupal::moduleHandler()->moduleExists('gs_ma')) {
+      $ma = \Drupal\gs_ma\Hook\MaHooks::runBatches(40);
+    }
+    return self::json(['ok' => TRUE, 'report' => $report, 'funnel' => $funnel, 'ma' => $ma, 'sent' => FALSE]);
   }
 
   public function status(): JsonResponse {

@@ -52,6 +52,8 @@ $blocked = $live->createDonationSession([
   'reference' => 'donate-live',
 ]);
 $ok('live keys cannot open a donation checkout', ($blocked['error'] ?? '') === 'live_key_blocked');
+$donateForm = file_get_contents(dirname(__DIR__, 2) . '/web/modules/custom/gs_billing/src/Form/DonateForm.php');
+$ok('donation form rate-limits attempts before Checkout', str_contains($donateForm, "FLOOD = 'gs_billing.donate'") && str_contains($donateForm, 'flood->register'));
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);

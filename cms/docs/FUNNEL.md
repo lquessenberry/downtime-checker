@@ -2,7 +2,9 @@
 
 Module: `web/modules/custom/gs_funnel` (depends on gs_core, gs_crm, gs_marketing).
 When `gs_ma` is enabled and `GS_MA_ENABLED=1`, a successful funnel signup also
-enters the marketing-automation lists. See `docs/MARKETING-AUTOMATION.md`.
+enters the marketing-automation lists, and the old welcome series yields to
+`gs_ma` so the same address does not get both. See `docs/MARKETING-AUTOMATION.md`
+and `docs/MA-REVENUE-LOOP.md`.
 Everything is managed in Drupal. Resend sends mail, and **dry run is the default**: until
 `GS_RESEND_DRY_RUN=0` is set, the sender only writes each email to the log.
 
@@ -81,7 +83,7 @@ The app URL for "Open the live globe" comes from the existing `GS_PREVIEW_APP_UR
 3. Enable the module: `drush en gs_funnel -y` (creates the table, default copy and the `administer gs funnel` permission). Then `drush cr`. No config import is needed.
 4. Open a `/l/for-*` page, submit a test address, then `drush gs:funnel-status` and `drush ws --type=gs_funnel` to read the dry-run lines.
 5. Read the three emails with `drush gs:funnel-preview`, edit copy in the admin form, and add the postal address line.
-6. To send for real (separate, explicit decision): `flyctl secrets set RESEND_API_KEY=... RESEND_FROM_EMAIL=... GS_RESEND_DRY_RUN=0`. Make sure cron runs even when the CMS machine sleeps: `POST /api/funnel/cron` with the same HMAC secret as `/api/digest/cron`. Digest cron also processes due welcome emails on the control plane. Dry run stays on unless `GS_RESEND_DRY_RUN` is explicitly off.
+6. To send for real (separate, explicit decision): `flyctl secrets set RESEND_API_KEY=... RESEND_FROM_EMAIL=... GS_RESEND_DRY_RUN=0`. Make sure cron runs even when the CMS machine sleeps: `POST /api/funnel/cron` on each brand host. Sign `timestamp + body` with the same HMAC secret as `/api/digest/cron`, send `X-GS-Timestamp`, and do not replay the same signature. That ping also runs `gs_ma` batches. Digest cron also processes due welcome emails on the control plane. Dry run stays on unless `GS_RESEND_DRY_RUN` is explicitly off.
 
 ## Tests
 

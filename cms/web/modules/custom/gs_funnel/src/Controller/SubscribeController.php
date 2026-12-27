@@ -40,17 +40,34 @@ final class SubscribeController extends ControllerBase {
     if ($in === NULL) {
       return $this->respond($wantsJson, 400, ['ok' => FALSE, 'error' => 'body'], '');
     }
-    $result = $this->leads->capture($in, self::clientId($request->getClientIp()), \Drupal::time()->getRequestTime());
-    if ($result['lead_id'] !== NULL && \Drupal::moduleHandler()->moduleExists('gs_ma')) {
-      \Drupal\gs_ma\Hook\MaHooks::onFunnelLead($in);
+    $now = \Drupal::time()->getRequestTime();
+    $client = self::clientId($request->getClientIp());
+    $lists = LeadValidator::requestedLists($in);
+    if ($lists === []) {
+      return $this->respond($wantsJson, 422, ['ok' => FALSE, 'error' => 'list'], LeadValidator::localPath((string) ($in['source_path'] ?? '')));
     }
-    if ($result['lead_id'] !== NULL) {
-      // The first email is "immediate". Never let a send problem fail the sign-up.
-      try {
-        $this->processor->processLead($result['lead_id'], \Drupal::time()->getRequestTime());
+    $result = ['http' => 200, 'body' => ['ok' => TRUE], 'lead_id' => NULL];
+    foreach ($lists as $list) {
+      $payload = $in;
+      $payload['list'] = $list;
+      $payload['consent'] = $in['consent'] ?? '';
+      $one = $this->leads->capture($payload, $client, $now);
+      if (($one['http'] ?? 200) >= 400) {
+        $result = $one;
+        break;
       }
-      catch (\Throwable $e) {
-        \Drupal::logger('gs_funnel')->error('First welcome email failed: @m', ['@m' => $e->getMessage()]);
+      $result = $one['lead_id'] !== NULL ? $one : $result;
+      if ($one['lead_id'] !== NULL && \Drupal::moduleHandler()->moduleExists('gs_ma')) {
+        \Drupal\gs_ma\Hook\MaHooks::onFunnelLead($payload);
+      }
+      if ($one['lead_id'] !== NULL) {
+        // The first email is "immediate". Never let a send problem fail the sign-up.
+        try {
+          $this->processor->processLead($one['lead_id'], $now);
+        }
+        catch (\Throwable $e) {
+          \Drupal::logger('gs_funnel')->error('First welcome email failed: @m', ['@m' => $e->getMessage()]);
+        }
       }
     }
     return $this->respond($wantsJson, $result['http'], $result['body'], LeadValidator::localPath((string) ($in['source_path'] ?? '')));

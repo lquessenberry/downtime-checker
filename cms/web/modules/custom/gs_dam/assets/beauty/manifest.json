@@ -1,7 +1,7 @@
 {
   "project": "Global Status beauty shots",
   "generated_at": "2026-12-26T20:55:49-06:00",
-  "root": "/workspace/beauty-shots",
+  "root": "cms/web/modules/custom/gs_dam/assets/beauty",
   "phrasing_note": "Alt text and section labels written for SEO are new marketing phrasing and are pending review with WOPR (Lee's Gemini assistant).",
   "counts_by_domain_captures": {
     "globalbiblehistory.app": 3,
@@ -843,7 +843,7 @@
       "description": "Will Casey artwork: country celtic britain",
       "alt": "Bible Migrations emblem by Will Casey: country celtic britain",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-celtic-britain.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-celtic-britain.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -868,7 +868,7 @@
       "description": "Will Casey artwork: country denmark",
       "alt": "Bible Migrations emblem by Will Casey: country denmark",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-denmark.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-denmark.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         343,
@@ -893,7 +893,7 @@
       "description": "Will Casey artwork: country europe stag",
       "alt": "Bible Migrations emblem by Will Casey: country europe stag",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-europe-stag.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-europe-stag.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -918,7 +918,7 @@
       "description": "Will Casey artwork: country france",
       "alt": "Bible Migrations emblem by Will Casey: country france",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-france.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-france.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         1000,
@@ -943,7 +943,7 @@
       "description": "Will Casey artwork: country germany",
       "alt": "Bible Migrations emblem by Will Casey: country germany",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-germany.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-germany.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -968,7 +968,7 @@
       "description": "Will Casey artwork: country holland",
       "alt": "Bible Migrations emblem by Will Casey: country holland",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-holland.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-holland.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         545,
@@ -993,7 +993,7 @@
       "description": "Will Casey artwork: country iberia castile",
       "alt": "Bible Migrations emblem by Will Casey: country iberia castile",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-iberia-castile.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-iberia-castile.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1018,7 +1018,7 @@
       "description": "Will Casey artwork: country ireland harp",
       "alt": "Bible Migrations emblem by Will Casey: country ireland harp",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-ireland-harp.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-ireland-harp.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -1043,7 +1043,7 @@
       "description": "Will Casey artwork: country lithuania",
       "alt": "Bible Migrations emblem by Will Casey: country lithuania",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-lithuania.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-lithuania.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -1068,7 +1068,7 @@
       "description": "Will Casey artwork: country norway",
       "alt": "Bible Migrations emblem by Will Casey: country norway",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-norway.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-norway.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         262,
@@ -1093,7 +1093,7 @@
       "description": "Will Casey artwork: country scotland unicorn",
       "alt": "Bible Migrations emblem by Will Casey: country scotland unicorn",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-scotland-unicorn.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-scotland-unicorn.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -1118,7 +1118,7 @@
       "description": "Will Casey artwork: country sweden",
       "alt": "Bible Migrations emblem by Will Casey: country sweden",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-sweden.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-sweden.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -1143,7 +1143,7 @@
       "description": "Will Casey artwork: country uk royal",
       "alt": "Bible Migrations emblem by Will Casey: country uk royal",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-uk-royal.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-uk-royal.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -1168,7 +1168,7 @@
       "description": "Will Casey artwork: country usa",
       "alt": "Bible Migrations emblem by Will Casey: country usa",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-usa.png",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-usa.png",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         330,
@@ -1193,7 +1193,7 @@
       "description": "Will Casey artwork: doc arbroath",
       "alt": "Bible Migrations emblem by Will Casey: doc arbroath",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/doc-arbroath.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/doc-arbroath.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1218,7 +1218,7 @@
       "description": "Will Casey artwork: doc scone",
       "alt": "Bible Migrations emblem by Will Casey: doc scone",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/doc-scone.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/doc-scone.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1243,7 +1243,7 @@
       "description": "Will Casey artwork: doc spartans",
       "alt": "Bible Migrations emblem by Will Casey: doc spartans",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/doc-spartans.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/doc-spartans.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1268,7 +1268,7 @@
       "description": "Will Casey artwork: onward australia",
       "alt": "Bible Migrations emblem by Will Casey: onward australia",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-australia.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-australia.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1293,7 +1293,7 @@
       "description": "Will Casey artwork: onward canada",
       "alt": "Bible Migrations emblem by Will Casey: onward canada",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-canada.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-canada.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1318,7 +1318,7 @@
       "description": "Will Casey artwork: onward latinamerica",
       "alt": "Bible Migrations emblem by Will Casey: onward latinamerica",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-latinamerica.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-latinamerica.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1343,7 +1343,7 @@
       "description": "Will Casey artwork: onward newzealand",
       "alt": "Bible Migrations emblem by Will Casey: onward newzealand",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-newzealand.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-newzealand.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1368,7 +1368,7 @@
       "description": "Will Casey artwork: onward russia",
       "alt": "Bible Migrations emblem by Will Casey: onward russia",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-russia.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-russia.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1393,7 +1393,7 @@
       "description": "Will Casey artwork: onward southafrica",
       "alt": "Bible Migrations emblem by Will Casey: onward southafrica",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-southafrica.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-southafrica.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1418,7 +1418,7 @@
       "description": "Will Casey artwork: onward usa",
       "alt": "Bible Migrations emblem by Will Casey: onward usa",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-usa.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-usa.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1443,7 +1443,7 @@
       "description": "Will Casey artwork: tribe asher",
       "alt": "Bible Migrations emblem by Will Casey: tribe asher",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-asher.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-asher.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1468,7 +1468,7 @@
       "description": "Will Casey artwork: tribe benjamin",
       "alt": "Bible Migrations emblem by Will Casey: tribe benjamin",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-benjamin.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-benjamin.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1493,7 +1493,7 @@
       "description": "Will Casey artwork: tribe dan",
       "alt": "Bible Migrations emblem by Will Casey: tribe dan",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-dan.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-dan.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1518,7 +1518,7 @@
       "description": "Will Casey artwork: tribe ephraim",
       "alt": "Bible Migrations emblem by Will Casey: tribe ephraim",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-ephraim.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-ephraim.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1543,7 +1543,7 @@
       "description": "Will Casey artwork: tribe gad",
       "alt": "Bible Migrations emblem by Will Casey: tribe gad",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-gad.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-gad.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1568,7 +1568,7 @@
       "description": "Will Casey artwork: tribe issachar",
       "alt": "Bible Migrations emblem by Will Casey: tribe issachar",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-issachar.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-issachar.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1593,7 +1593,7 @@
       "description": "Will Casey artwork: tribe judah",
       "alt": "Bible Migrations emblem by Will Casey: tribe judah",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-judah.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-judah.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1618,7 +1618,7 @@
       "description": "Will Casey artwork: tribe levi",
       "alt": "Bible Migrations emblem by Will Casey: tribe levi",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-levi.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-levi.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1643,7 +1643,7 @@
       "description": "Will Casey artwork: tribe manasseh",
       "alt": "Bible Migrations emblem by Will Casey: tribe manasseh",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-manasseh.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-manasseh.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1668,7 +1668,7 @@
       "description": "Will Casey artwork: tribe naphtali",
       "alt": "Bible Migrations emblem by Will Casey: tribe naphtali",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-naphtali.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-naphtali.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1693,7 +1693,7 @@
       "description": "Will Casey artwork: tribe reuben",
       "alt": "Bible Migrations emblem by Will Casey: tribe reuben",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-reuben.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-reuben.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1718,7 +1718,7 @@
       "description": "Will Casey artwork: tribe simeon",
       "alt": "Bible Migrations emblem by Will Casey: tribe simeon",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-simeon.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-simeon.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1743,7 +1743,7 @@
       "description": "Will Casey artwork: tribe zebulun",
       "alt": "Bible Migrations emblem by Will Casey: tribe zebulun",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-zebulun.svg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-zebulun.svg",
       "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
       "dimensions": [
         null,
@@ -1768,7 +1768,7 @@
       "description": "Will Casey artwork: battle of lepanto 1571",
       "alt": "Bible illustration by Will Casey: battle of lepanto 1571",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/battle-of-lepanto-1571.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/battle-of-lepanto-1571.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1793,7 +1793,7 @@
       "description": "Will Casey artwork: bible timeline eras panorama",
       "alt": "Bible illustration by Will Casey: bible timeline eras panorama",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/bible-timeline-eras-panorama.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/bible-timeline-eras-panorama.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1818,7 +1818,7 @@
       "description": "Will Casey artwork: daniel in the lions den",
       "alt": "Bible illustration by Will Casey: daniel in the lions den",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/daniel-in-the-lions-den.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/daniel-in-the-lions-den.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1843,7 +1843,7 @@
       "description": "Will Casey artwork: david and goliath elah valley",
       "alt": "Bible illustration by Will Casey: david and goliath elah valley",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/david-and-goliath-elah-valley.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/david-and-goliath-elah-valley.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1868,7 +1868,7 @@
       "description": "Will Casey artwork: elijah mount carmel fire",
       "alt": "Bible illustration by Will Casey: elijah mount carmel fire",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/elijah-mount-carmel-fire.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/elijah-mount-carmel-fire.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1893,7 +1893,7 @@
       "description": "Will Casey artwork: empire babylon ishtar gate",
       "alt": "Bible illustration by Will Casey: empire babylon ishtar gate",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/empire-babylon-ishtar-gate.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/empire-babylon-ishtar-gate.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1918,7 +1918,7 @@
       "description": "Will Casey artwork: empire persepolis gate of all nations",
       "alt": "Bible illustration by Will Casey: empire persepolis gate of all nations",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/empire-persepolis-gate-of-all-nations.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/empire-persepolis-gate-of-all-nations.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1943,7 +1943,7 @@
       "description": "Will Casey artwork: empty tomb resurrection morning",
       "alt": "Bible illustration by Will Casey: empty tomb resurrection morning",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/empty-tomb-resurrection-morning.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/empty-tomb-resurrection-morning.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1968,7 +1968,7 @@
       "description": "Will Casey artwork: gutenberg bible printing press 1455",
       "alt": "Bible illustration by Will Casey: gutenberg bible printing press 1455",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/gutenberg-bible-printing-press-1455.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/gutenberg-bible-printing-press-1455.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -1993,7 +1993,7 @@
       "description": "Will Casey artwork: jesus calming storm galilee",
       "alt": "Bible illustration by Will Casey: jesus calming storm galilee",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/jesus-calming-storm-galilee.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/jesus-calming-storm-galilee.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2018,7 +2018,7 @@
       "description": "Will Casey artwork: john patmos revelation",
       "alt": "Bible illustration by Will Casey: john patmos revelation",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/john-patmos-revelation.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/john-patmos-revelation.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2043,7 +2043,7 @@
       "description": "Will Casey artwork: mount sinai ten commandments",
       "alt": "Bible illustration by Will Casey: mount sinai ten commandments",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/mount-sinai-ten-commandments.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/mount-sinai-ten-commandments.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2068,7 +2068,7 @@
       "description": "Will Casey artwork: nativity bethlehem shepherds",
       "alt": "Bible illustration by Will Casey: nativity bethlehem shepherds",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/nativity-bethlehem-shepherds.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/nativity-bethlehem-shepherds.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2093,7 +2093,7 @@
       "description": "Will Casey artwork: new jerusalem revelation vision",
       "alt": "Bible illustration by Will Casey: new jerusalem revelation vision",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/new-jerusalem-revelation-vision.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/new-jerusalem-revelation-vision.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2118,7 +2118,7 @@
       "description": "Will Casey artwork: noahs ark mount ararat rainbow",
       "alt": "Bible illustration by Will Casey: noahs ark mount ararat rainbow",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/noahs-ark-mount-ararat-rainbow.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/noahs-ark-mount-ararat-rainbow.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2143,7 +2143,7 @@
       "description": "Will Casey artwork: parting of the red sea exodus",
       "alt": "Bible illustration by Will Casey: parting of the red sea exodus",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/parting-of-the-red-sea-exodus.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/parting-of-the-red-sea-exodus.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2168,7 +2168,7 @@
       "description": "Will Casey artwork: paul mars hill athens",
       "alt": "Bible illustration by Will Casey: paul mars hill athens",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/paul-mars-hill-athens.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/paul-mars-hill-athens.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2193,7 +2193,7 @@
       "description": "Will Casey artwork: paul shipwreck malta",
       "alt": "Bible illustration by Will Casey: paul shipwreck malta",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/paul-shipwreck-malta.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/paul-shipwreck-malta.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2218,7 +2218,7 @@
       "description": "Will Casey artwork: pentecost upper room",
       "alt": "Bible illustration by Will Casey: pentecost upper room",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/pentecost-upper-room.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/pentecost-upper-room.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2243,7 +2243,7 @@
       "description": "Will Casey artwork: plague 07 hail and fire",
       "alt": "Bible illustration by Will Casey: plague 07 hail and fire",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/plague-07-hail-and-fire.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/plague-07-hail-and-fire.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2268,7 +2268,7 @@
       "description": "Will Casey artwork: promised land covenant borders vista",
       "alt": "Bible illustration by Will Casey: promised land covenant borders vista",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/promised-land-covenant-borders-vista.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/promised-land-covenant-borders-vista.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2293,7 +2293,7 @@
       "description": "Will Casey artwork: queen of sheba solomon jerusalem",
       "alt": "Bible illustration by Will Casey: queen of sheba solomon jerusalem",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/queen-of-sheba-solomon-jerusalem.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/queen-of-sheba-solomon-jerusalem.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2318,7 +2318,7 @@
       "description": "Will Casey artwork: road to emmaus sunset",
       "alt": "Bible illustration by Will Casey: road to emmaus sunset",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/road-to-emmaus-sunset.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/road-to-emmaus-sunset.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2343,7 +2343,7 @@
       "description": "Will Casey artwork: ruth and naomi bethlehem fields",
       "alt": "Bible illustration by Will Casey: ruth and naomi bethlehem fields",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/ruth-and-naomi-bethlehem-fields.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2368,7 +2368,7 @@
       "description": "Will Casey artwork: sermon on the mount galilee",
       "alt": "Bible illustration by Will Casey: sermon on the mount galilee",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/sermon-on-the-mount-galilee.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/sermon-on-the-mount-galilee.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2393,7 +2393,7 @@
       "description": "Will Casey artwork: solomons temple jerusalem",
       "alt": "Bible illustration by Will Casey: solomons temple jerusalem",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/solomons-temple-jerusalem.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/solomons-temple-jerusalem.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2418,7 +2418,7 @@
       "description": "Will Casey artwork: tower of babel shinar plain",
       "alt": "Bible illustration by Will Casey: tower of babel shinar plain",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/tower-of-babel-shinar-plain.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/tower-of-babel-shinar-plain.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2443,7 +2443,7 @@
       "description": "Will Casey artwork: twelve tribes camp banners wilderness",
       "alt": "Bible illustration by Will Casey: twelve tribes camp banners wilderness",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/twelve-tribes-camp-banners-wilderness.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/twelve-tribes-camp-banners-wilderness.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,
@@ -2468,7 +2468,7 @@
       "description": "Will Casey artwork: walls of jericho joshua trumpets",
       "alt": "Bible illustration by Will Casey: walls of jericho joshua trumpets",
       "source_url": "",
-      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/walls-of-jericho-joshua-trumpets.jpg",
+      "source_path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/walls-of-jericho-joshua-trumpets.jpg",
       "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
       "dimensions": [
         1280,

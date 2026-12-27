@@ -18,7 +18,7 @@ final class Schema {
     return [
       'CREATE TABLE IF NOT EXISTS gs_ma_contact (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        email TEXT NOT NULL UNIQUE,
+        email TEXT NOT NULL,
         list TEXT NOT NULL,
         domain TEXT NOT NULL,
         persona TEXT NOT NULL DEFAULT \'\',
@@ -37,7 +37,8 @@ final class Schema {
         utm_term TEXT NOT NULL DEFAULT \'\',
         utm_content TEXT NOT NULL DEFAULT \'\',
         last_activity INTEGER NOT NULL DEFAULT 0,
-        created INTEGER NOT NULL
+        created INTEGER NOT NULL,
+        UNIQUE (email, list)
       )',
       'CREATE TABLE IF NOT EXISTS gs_ma_event (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -124,6 +125,12 @@ final class Schema {
         cta TEXT NOT NULL,
         seo_title TEXT NOT NULL,
         seo_description TEXT NOT NULL
+      )',
+      'CREATE TABLE IF NOT EXISTS gs_ma_freq (
+        email TEXT NOT NULL,
+        day TEXT NOT NULL,
+        n INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (email, day)
       )',
     ];
   }

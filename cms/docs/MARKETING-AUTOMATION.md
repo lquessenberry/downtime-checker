@@ -29,12 +29,14 @@ campaigns before turning the flag on. Stripe stays in test mode. Ads stay off.
 - Lead scoring using the same idea as `gs_crm`, plus wiki/map/tour/quiz weights.
 - Visual campaign builder: triggers, delays, decisions, actions. Default graphs ship for all nine domains (welcome with A/B, daily digest, retention, win-back).
 - Forms and landing pages per domain. Headlines and CTAs come from WOPR 2026-12-26.
-- Email through the existing Resend dry-run path. Unique send keys stop duplicate sends. Frequency cap: two marketing emails per contact per UTC day.
-- Consent required. Unsubscribe and bounce exit campaigns. QuietEarth is a separate list; an address cannot join both lists.
+- Email through the existing Resend dry-run path. Unique send keys stop duplicate sends. Frequency cap: two marketing emails per mailbox per UTC day, shared with `gs_funnel`.
+- Consent required. Unsubscribe and bounce exit campaigns. QuietEarth stays a separate list. One address may join both lists only after a separate explicit opt-in for each list.
 - Conversion records for subscriptions and donations. App-themed add-ons stay Will Casey's; this module does not invent add-on features. Private extras still appear only after subscribe. The globe stays free.
 - Dashboard: funnel and revenue per domain, list counts kept separate.
 
-Campaigns run on Drupal cron (or `drush gs:ma-run`) in batches of 40, which fits the 512 MB CMS machine. High-volume events live in SQLite tables, not nodes.
+Campaigns run on Drupal cron, `drush gs:ma-run`, or the HMAC `POST /api/funnel/cron` ping, in batches of 40. That ping is per brand host because each site has its own SQLite file. It requires a timestamped signature and rejects replay. High-volume events live in SQLite tables, not nodes.
+
+Public tracking ignores email and conversion fields. Unsubscribe requires a token. Bounce requires HMAC.
 
 ## QuietEarth
 
@@ -52,6 +54,7 @@ QuietEarth (`quietearth.app`) uses list `quietearth`. The other eight domains us
 ```bash
 cd cms
 php tests/ma/ma-flow-test.php
+php tests/ma/combined-loop-test.php
 ```
 
 The test uses synthetic contacts in dry-run mode: tracked visit and signup, segmentation, scoring, a multi-step campaign, conversion, unsubscribe, and QuietEarth list separation. It never opens a network socket.
@@ -82,6 +85,8 @@ Approved already: domain headlines and signup CTAs from the 2026-12-26 WOPR resp
 Pending:
 
 - QuietEarth consent line: "Email me QuietEarth dispatches. I can unsubscribe any time."
+- Also email me QuietEarth dispatches. I can unsubscribe any time.
+- Also email me Global Status updates. I can unsubscribe any time.
 - Welcome, nurture, digest, conversion, retention and win-back email subjects and bodies
 - Welcome A/B variant B subject
 - Landing body: "Read the wiki, open the map, and ask for the digest if you want the notes by email."

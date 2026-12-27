@@ -30,5 +30,13 @@ $ok('matching HMAC is accepted', FunnelCronAuth::verifyHmac($body, $good, $secre
 $ok('wrong HMAC is refused', FunnelCronAuth::verifyHmac($body, 'sha256=deadbeef', $secret) === FALSE);
 $ok('empty secret is refused', FunnelCronAuth::verifyHmac($body, $good, '') === FALSE);
 
+$now = 1_767_000_000;
+$ts = (string) $now;
+$timed = FunnelCronAuth::sign($body, $ts, $secret);
+$ok('timestamped HMAC is accepted inside the skew window', FunnelCronAuth::verifyTimedHmac($body, $timed, $ts, $secret, $now));
+$ok('stale timestamp is refused', FunnelCronAuth::verifyTimedHmac($body, $timed, $ts, $secret, $now + 301) === FALSE);
+$ok('body-only signature is refused for timed cron', FunnelCronAuth::verifyTimedHmac($body, $good, $ts, $secret, $now) === FALSE);
+$ok('replay key is stable for the same timestamp and signature', FunnelCronAuth::replayKey($ts, $timed) === FunnelCronAuth::replayKey($ts, $timed));
+
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);

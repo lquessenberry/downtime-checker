@@ -16,6 +16,7 @@ require $root . '/Schema.php';
 require $root . '/Flag.php';
 require $root . '/Copy.php';
 require $root . '/Catalog.php';
+require $root . '/FrequencyCap.php';
 require $root . '/Automation.php';
 
 use Drupal\gs_ma\Engine\Automation;
@@ -140,10 +141,12 @@ $qe = $ma->signup([
   'path' => '/',
 ], $t0 + 210);
 $ok('QuietEarth signup lands on the quietearth list', $qe['ok'] && ($qe['list'] ?? '') === 'quietearth');
-$conflict = $ma->signup(['email' => 'pat@example.test', 'domain' => 'quietearth.app', 'consent' => 1], $t0 + 220);
-$ok('a Global Status address cannot join the QuietEarth list', $conflict['ok'] === FALSE && ($conflict['error'] ?? '') === 'list_conflict');
-$conflict2 = $ma->signup(['email' => 'sam@example.test', 'domain' => 'globalstatus.app', 'consent' => 1], $t0 + 221);
-$ok('a QuietEarth address cannot join the Global Status list', $conflict2['ok'] === FALSE && ($conflict2['error'] ?? '') === 'list_conflict');
+$noAlso = $ma->signup(['email' => 'pat@example.test', 'domain' => 'quietearth.app', 'consent' => 0, 'list' => 'quietearth'], $t0 + 220);
+$ok('the other list is not joined without its own consent', $noAlso['ok'] === FALSE && ($noAlso['error'] ?? '') === 'consent');
+$alsoQe = $ma->signup(['email' => 'pat@example.test', 'domain' => 'globalstatus.app', 'consent' => 1, 'list' => 'quietearth'], $t0 + 221);
+$ok('an explicit QuietEarth opt-in can join the second list', $alsoQe['ok'] === TRUE && ($alsoQe['list'] ?? '') === 'quietearth' && !empty($alsoQe['created']));
+$alsoGs = $ma->signup(['email' => 'sam@example.test', 'domain' => 'quietearth.app', 'consent' => 1, 'list' => 'globalstatus'], $t0 + 222);
+$ok('an explicit Global Status opt-in can join the second list', $alsoGs['ok'] === TRUE && ($alsoGs['list'] ?? '') === 'globalstatus' && !empty($alsoGs['created']));
 
 $ma->runDue($t0 + 210, 50);
 $qeContact = $ma->contactByEmail('sam@example.test');
@@ -154,7 +157,7 @@ $gsSends = $sql->all('SELECT c.list FROM gs_ma_send s INNER JOIN gs_ma_campaign 
 $ok('Global Status mail never uses a QuietEarth campaign', array_unique(array_column($gsSends, 'list')) === ['globalstatus']);
 
 $ma->rebuildSegments($t0 + 210);
-$ok('lists stay separate in segment membership', count($ma->members('list-globalstatus')) === 1 && count($ma->members('list-quietearth')) === 1);
+$ok('lists stay separate in segment membership', count($ma->members('list-globalstatus')) === 2 && count($ma->members('list-quietearth')) === 2);
 
 // Frequency cap: two marketing emails per contact per UTC day.
 $before = count($sql->all('SELECT id FROM gs_ma_send WHERE contact_id = ? AND created >= ? AND created < ?', [$cid, $t0 - ($t0 % 86400), $t0 - ($t0 % 86400) + 86400]));
@@ -175,8 +178,8 @@ $ok('retention campaign fires after conversion', count($retain) === 1);
 $report = $ma->report();
 $ok('dashboard reports Global Status revenue', ($report['domains']['globalstatus.app']['revenue_cents'] ?? 0) === 700);
 $ok('dashboard reports QuietEarth revenue separately', ($report['domains']['quietearth.app']['revenue_cents'] ?? 0) === 500);
-$ok('dashboard keeps list counts separate', ($report['lists']['globalstatus'] ?? 0) === 1 && ($report['lists']['quietearth'] ?? 0) === 1);
-$ok('dashboard signup counts exist per domain', ($report['domains']['globalstatus.app']['signups'] ?? 0) === 1 && ($report['domains']['quietearth.app']['signups'] ?? 0) === 1);
+$ok('dashboard keeps list counts separate', ($report['lists']['globalstatus'] ?? 0) === 2 && ($report['lists']['quietearth'] ?? 0) === 2);
+$ok('dashboard signup counts exist per domain', ($report['domains']['globalstatus.app']['signups'] ?? 0) >= 1 && ($report['domains']['quietearth.app']['signups'] ?? 0) >= 1);
 
 // Bounce stops mail.
 $ma->bounce('sam@example.test', $tConv + 400);
@@ -207,16 +210,21 @@ $digest2 = $sql->all("SELECT * FROM gs_ma_send WHERE contact_id = ? AND template
 $ok('digest send is not duplicated on the same day', count($digest2) === count($digest));
 
 // Unsubscribe exits campaigns and blocks further mail.
-$ok('unsubscribe succeeds', $ma->unsubscribe('pat@example.test', $tDig + 100) === TRUE);
+$tok = $ma->unsubscribeToken($cid, 'pat@example.test', 'globalstatus');
+$ok('unsubscribe token is required and verifies', $ma->parseUnsubscribeToken($tok) !== NULL && $ma->parseUnsubscribeToken('1.deadbeef') === NULL);
+$ok('unsubscribe succeeds', $ma->unsubscribeByToken($tok, $tDig + 100) === TRUE);
 $after = $ma->contactByEmail('pat@example.test');
 $ok('unsubscribed contact loses consent', (int) $after['unsubscribed'] === 1 && (int) $after['consent'] === 0);
 $active = $sql->one("SELECT COUNT(*) AS n FROM gs_ma_enrollment WHERE contact_id = ? AND status = 'active'", [$cid]);
 $ok('unsubscribe exits active campaigns', (int) $active['n'] === 0);
 $logBefore = count($ma->dryRunLog);
 $ma->runDue($tDig + 100 + 10 * 86400, 80);
-$ok('no further dry-run mail after unsubscribe', count($ma->dryRunLog) === $logBefore);
-$rejoin = $ma->signup(['email' => 'pat@example.test', 'domain' => 'globalstatus.app', 'consent' => 1], $tDig + 200);
+$gsNew = array_values(array_filter(array_slice($ma->dryRunLog, $logBefore), static fn ($row) => ($row['to'] ?? '') === 'pat@example.test' && ($row['list'] ?? '') === 'globalstatus'));
+$ok('no further Global Status dry-run mail after that list is unsubscribed', $gsNew === []);
+$rejoin = $ma->signup(['email' => 'pat@example.test', 'domain' => 'globalstatus.app', 'consent' => 1, 'list' => 'globalstatus'], $tDig + 200);
 $ok('an unsubscribed address is not silently re-subscribed', $rejoin['ok'] === FALSE);
+$stillQe = $ma->contactByEmailAndList('pat@example.test', 'quietearth');
+$ok('unsubscribing one list leaves the other list membership', $stillQe && (int) $stillQe['unsubscribed'] === 0);
 
 $ok('live transport was never used', $liveCalls === 0);
 $ok('every dry-run payload names a list', $ma->dryRunLog !== [] && !in_array('', array_column($ma->dryRunLog, 'list'), TRUE));

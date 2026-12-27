@@ -438,9 +438,10 @@ final class PageRenderer {
     $gsChecked = !$requireList && $list !== 'quietearth' ? ' checked' : '';
     $qeChecked = !$requireList && $list === 'quietearth' ? ' checked' : '';
     $listField = '<fieldset class="gsx-listpick"><legend>Inbox</legend>'
-      . '<label><input type="radio" name="list" value="globalstatus" required' . $gsChecked . '> Global Status daily brief</label>'
-      . '<label><input type="radio" name="list" value="quietearth"' . $qeChecked . '> QuietEarth dispatches</label>'
-      . '</fieldset>';
+      . '<label><input type="checkbox" name="list_globalstatus" value="1"' . $gsChecked . '> Global Status daily brief</label>'
+      . '<label><input type="checkbox" name="list_quietearth" value="1"' . $qeChecked . '> QuietEarth dispatches</label>'
+      . '</fieldset>'
+      . '<input type="hidden" name="list_choice" value="1">';
     $button = $list === 'quietearth' ? (string) (($c['quietearth']['signup'] ?? 'Request QuietEarth Dispatches')) : (string) ($copy['button'] ?? 'Send my quick-start');
     return '<section class="gsx-lead" data-gsx-form>'
       . '<h2>' . Html::e((string) ($copy['headline'] ?? '')) . '</h2>'

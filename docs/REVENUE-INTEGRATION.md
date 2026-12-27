@@ -32,7 +32,7 @@ Conflict resolution kept the #823 `PrivateCacheSubscriber` host gate, robots gat
 ## What this branch changes
 
 1. Nginx on all nine prepared gsapp configs sends campaign, donate, and `/api/funnel/` to Drupal. Existing map fallback, uploads, caching, cron, and volumes stay.
-2. CMS boot still restores `/data/multisite`. Brand databases enable billing, marketing, funnel, tools, digest, and explore, then seed existing test plans and persona landings if missing.
+2. CMS boot still restores `/data/multisite`. The control-plane database can preview billing, marketing, funnel, tools, digest, explore, and `gs_ma`. Brand databases keep the live #823 module set unless `GS_BRAND_BOOTSTRAP=1`. Every brand database still runs `updatedb` on image change.
 3. Sitemap generation skips missing bundles/fields instead of 500ing.
 4. `POST /api/funnel/cron` uses the same HMAC secret as digest cron. Digest cron also processes due welcome emails on the control plane. Dry run stays default.
 5. `/donate` opens Stripe Checkout in `mode=payment`, test keys only. The visitor types the amount. No suggested prices were added.
@@ -46,12 +46,7 @@ Lee wants Drupal Commerce with Stripe for layer packages. This branch does not i
 
 ## Overlap with marketing automation
 
-A separate agent is building Mautic-style automation in Drupal. This branch only adds:
-
-- `gs_funnel`: HMAC cron, landing-flag endpoint
-- `gs_crm`: donation touchpoints through the existing `touch()` API
-
-It does not add journeys, scoring rules, or campaign builders.
+The combined branch merges `gs_ma` from PR #829 and connects it to these signup, donate, and cron paths. See `docs/MA-REVENUE-LOOP.md`.
 
 ## Copy pending WOPR review
 
@@ -66,6 +61,9 @@ New visitor-facing lines pending review:
 - Thanks. If the payment went through, the donation is recorded in Stripe test mode.
 - QuietEarth uses a separate email list.
 - Landing conversion helper: Three short emails for the welcome series. No spam. Unsubscribe in one click.
+- Also email me QuietEarth dispatches. I can unsubscribe any time.
+- Also email me Global Status updates. I can unsubscribe any time.
+- Too many donation attempts from here in the last hour. Please try again later.
 
 Do not use the banned intelligence acronym. PyrateRadio mentions stay.
 
@@ -77,6 +75,8 @@ Do not use the banned intelligence acronym. PyrateRadio mentions stay.
 - `GS_EXPLORE_ENABLED` unset
 - `GS_LANDING_CONVERT` unset
 - `GS_ADS_ENABLED` unset
+- `GS_MA_ENABLED` unset
+- `GS_BRAND_BOOTSTRAP` unset
 - Stripe live keys refused
 
 ## Staging deploy (Lee only)
@@ -86,11 +86,11 @@ Do not run these without Lee's approval. Staging is live for the nine domains.
 1. Build CMS and wiki-front images from this branch. Do not raise RAM. Keep auto-stop.
 2. `cd cms && flyctl deploy -c fly.toml --ha=false --local-only`
 3. Confirm `/healthz.php` 200. Keep dry-run flags.
-4. `drush updb -y` for `gs_billing_update_11006` and `gs_funnel_update_11001` if pending.
-5. Leave `GS_EXPLORE_ENABLED` and `GS_LANDING_CONVERT` unset until review.
+4. `drush updb -y` on the default site and each brand URI for `gs_billing_update_11006`, `gs_funnel_update_11001`, and `gs_ma_update_11001` if pending.
+5. Leave `GS_EXPLORE_ENABLED`, `GS_LANDING_CONVERT`, `GS_MA_ENABLED`, and `GS_BRAND_BOOTSTRAP` unset until review.
 6. Optional HMAC ping, dry run still on:
-   `BODY='{}'; SIG="sha256=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$FEATURE_DROP_INGEST_SECRET" | awk '{print $2}')"`
-   then `POST /api/funnel/cron` on each brand host after nginx is applied.
+   `TS=$(date +%s); BODY='{}'; SIG="sha256=$(printf '%s\n%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$FEATURE_DROP_INGEST_SECRET" | awk '{print $2}')"`
+   then `POST /api/funnel/cron` with `X-GS-Timestamp` and `X-GS-Signature` on each brand host after nginx is applied.
 7. Live gsapp nginx/landing persist is a separate Lee step. Volume apps need an image rebuild that keeps crond, PHP 8.3 extensions, and Fly volumes.
 
 ## Rollback

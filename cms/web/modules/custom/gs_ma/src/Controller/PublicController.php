@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\gs_ma\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\gs_funnel\FunnelCronAuth;
 use Drupal\gs_funnel\Lead\OriginGuard;
 use Drupal\gs_ma\Engine\Automation;
 use Drupal\gs_ma\Engine\Copy;
@@ -13,6 +14,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -35,11 +37,25 @@ final class PublicController extends ControllerBase {
 
   public function track(Request $request): JsonResponse {
     $this->guard();
+    if (!OriginGuard::allows($request->getHost(), $request->headers->get('Origin'), $request->headers->get('Referer'), $request->headers->get('Sec-Fetch-Site'))) {
+      return new JsonResponse(['ok' => FALSE, 'error' => 'origin'], 403);
+    }
     $in = json_decode((string) $request->getContent(), TRUE);
     if (!is_array($in)) {
       $in = $request->request->all();
     }
-    $in['domain'] = $in['domain'] ?? $request->getHost();
+    // Public tracking never accepts an email or a conversion. Those events
+    // come from consented forms and billing webhooks.
+    unset($in['email'], $in['value_cents']);
+    $type = strtolower((string) ($in['type'] ?? 'visit'));
+    if (!in_array($type, ['visit', 'wiki', 'map', 'tour', 'quiz'], TRUE)) {
+      $in['type'] = 'visit';
+    }
+    $in['domain'] = $request->getHost();
+    $in['visitor_id'] = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($in['visitor_id'] ?? '')) ?? '', 0, 64);
+    if ($in['visitor_id'] === '') {
+      return new JsonResponse(['ok' => FALSE, 'error' => 'visitor'], 422);
+    }
     $result = $this->engine->track($in, \Drupal::time()->getRequestTime());
     $r = new JsonResponse($result);
     $r->headers->set('Cache-Control', 'no-store, private');
@@ -60,8 +76,17 @@ final class PublicController extends ControllerBase {
     }
     $in['domain'] = $form['domain'];
     $in['list'] = $form['list'];
-    $result = $this->engine->signup($in, \Drupal::time()->getRequestTime());
+    $now = \Drupal::time()->getRequestTime();
+    $result = $this->engine->signup($in, $now);
     $this->syncCrm($in, $result);
+    $also = strtolower(trim((string) ($in['also_list'] ?? '')));
+    if (!empty($in['also_consent']) && in_array($also, ['globalstatus', 'quietearth'], TRUE) && $also !== $form['list']) {
+      $second = $in;
+      $second['list'] = $also;
+      $second['consent'] = 1;
+      $other = $this->engine->signup($second, $now);
+      $this->syncCrm($second, $other);
+    }
     if ($request->headers->get('Accept') === 'application/json' || str_contains((string) $request->headers->get('Content-Type'), 'json')) {
       $r = new JsonResponse($result, !empty($result['ok']) ? 200 : 422);
       $r->headers->set('Cache-Control', 'no-store, private');
@@ -84,13 +109,22 @@ final class PublicController extends ControllerBase {
     }
     $copy = Copy::domains()[$page['domain']] ?? Copy::domains()['globalstatus.app'];
     $formId = 'signup-' . str_replace('.', '-', $page['domain']);
+    $primaryConsent = $page['list'] === 'quietearth' ? 'Email me QuietEarth dispatches. I can unsubscribe any time.' : Copy::consentExisting();
+    $otherList = $page['list'] === 'quietearth' ? 'globalstatus' : 'quietearth';
+    $otherConsent = $otherList === 'quietearth'
+      ? 'Also email me QuietEarth dispatches. I can unsubscribe any time.'
+      : 'Also email me Global Status updates. I can unsubscribe any time.';
     $html = '<p class="benefit">' . htmlspecialchars($copy['benefit'], ENT_QUOTES) . '</p>'
       . '<p>Read the wiki, open the map, and ask for the digest if you want the notes by email.</p>'
       . '<form method="post" action="/gs/ma/form/' . htmlspecialchars($formId, ENT_QUOTES) . '">'
       . '<label>Email <input type="email" name="email" required></label>'
       . '<label><input type="checkbox" name="consent" value="1" required> '
-      . htmlspecialchars($page['list'] === 'quietearth' ? 'Email me QuietEarth dispatches. I can unsubscribe any time.' : Copy::consentExisting(), ENT_QUOTES)
+      . htmlspecialchars($primaryConsent, ENT_QUOTES)
       . '</label>'
+      . '<label><input type="checkbox" name="also_consent" value="1"> '
+      . htmlspecialchars($otherConsent, ENT_QUOTES)
+      . '</label>'
+      . '<input type="hidden" name="also_list" value="' . htmlspecialchars($otherList, ENT_QUOTES) . '">'
       . '<button type="submit">' . htmlspecialchars($page['cta'], ENT_QUOTES) . '</button>'
       . '</form>'
       . '<p><a href="/wiki">Wiki</a> · <a href="/globe">Map</a></p>';
@@ -120,16 +154,21 @@ final class PublicController extends ControllerBase {
 
   public function unsubscribe(Request $request): Response {
     $this->guard();
-    $email = (string) ($request->query->get('email') ?: $request->request->get('email'));
-    if ($email !== '') {
-      $this->engine->unsubscribe($email, \Drupal::time()->getRequestTime());
+    $token = (string) ($request->query->get('token') ?: $request->request->get('token'));
+    if ($token === '' || !$this->engine->unsubscribeByToken($token, \Drupal::time()->getRequestTime())) {
+      throw new AccessDeniedHttpException();
     }
     return $this->darkPage('Unsubscribe', '<p>' . htmlspecialchars(Copy::unsubscribeConfirm(), ENT_QUOTES) . '</p>');
   }
 
   public function bounce(Request $request): JsonResponse {
     $this->guard();
-    $in = json_decode((string) $request->getContent(), TRUE) ?: [];
+    $secret = FunnelCronAuth::secret();
+    $body = (string) $request->getContent();
+    if ($secret === '' || !FunnelCronAuth::verifyHmac($body, (string) $request->headers->get('X-GS-Signature', ''), $secret)) {
+      return new JsonResponse(['ok' => FALSE, 'error' => 'signature'], 401);
+    }
+    $in = json_decode($body, TRUE) ?: [];
     $email = (string) ($in['email'] ?? $in['data']['email'] ?? '');
     $ok = $email !== '' && $this->engine->bounce($email, \Drupal::time()->getRequestTime());
     $r = new JsonResponse(['ok' => $ok]);
@@ -174,7 +213,7 @@ final class PublicController extends ControllerBase {
       $contact = $crm->upsertContact((string) $in['email'], [
         'lifecycle' => 'lead',
         'consent' => TRUE,
-        'consent_source' => 'gs_ma:' . ($in['domain'] ?? ''),
+        'consent_source' => 'gs_ma:' . ($in['domain'] ?? '') . ':' . ($in['list'] ?? ''),
       ]);
       $crm->touch('form', $contact, $in, ['path' => (string) ($in['path'] ?? '/')]);
       \Drupal::database()->update('gs_ma_contact')->fields(['crm_nid' => $contact->id()])->condition('id', $result['contact_id'])->execute();

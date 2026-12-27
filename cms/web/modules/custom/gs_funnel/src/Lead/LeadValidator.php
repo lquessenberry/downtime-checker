@@ -75,6 +75,33 @@ final class LeadValidator {
     return $v === 'quietearth' ? 'quietearth' : 'globalstatus';
   }
 
+  /**
+   * Lists the visitor explicitly asked for. Empty means none were chosen.
+   *
+   * @param array<string, mixed> $in
+   * @return list<string>
+   */
+  public static function requestedLists(array $in): array {
+    $out = [];
+    if (!empty($in['list_globalstatus']) || (($in['list'] ?? '') === 'globalstatus')) {
+      $out[] = 'globalstatus';
+    }
+    if (!empty($in['list_quietearth']) || (($in['list'] ?? '') === 'quietearth')) {
+      $out[] = 'quietearth';
+    }
+    $also = strtolower(trim((string) ($in['also_list'] ?? '')));
+    if (!empty($in['also_consent']) && in_array($also, ['globalstatus', 'quietearth'], TRUE) && !in_array($also, $out, TRUE)) {
+      $out[] = $also;
+    }
+    if ($out === [] && empty($in['list_choice']) && trim((string) ($in['list'] ?? $in['list_id'] ?? '')) === '') {
+      // Persona and other existing forms stay on the Global Status list when
+      // the visitor ticks the Global Status consent box. That is an explicit
+      // opt-in to that list, not a silent join of QuietEarth.
+      $out[] = 'globalstatus';
+    }
+    return array_values(array_unique($out));
+  }
+
   public static function truthy(mixed $v): bool {
     if (is_bool($v)) {
       return $v;

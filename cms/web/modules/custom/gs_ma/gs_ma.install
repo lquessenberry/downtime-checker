@@ -39,7 +39,16 @@ function gs_ma_schema(): array {
         'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
       ],
       'primary key' => ['id'],
-      'unique keys' => ['email' => ['email']],
+      'unique keys' => ['email_list' => ['email', 'list']],
+    ],
+    'gs_ma_freq' => [
+      'description' => 'Shared marketing frequency cap per address per UTC day.',
+      'fields' => [
+        'email' => $varchar(254),
+        'day' => $varchar(10),
+        'n' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['email', 'day'],
     ],
     'gs_ma_event' => [
       'description' => 'First-party activity timeline.',
@@ -168,5 +177,28 @@ function gs_ma_install(): void {
     if ($role) {
       $role->grantPermission('administer gs marketing automation')->grantPermission('view gs marketing automation')->save();
     }
+  }
+}
+
+/**
+ * Allow one address on both lists, and add the shared frequency-cap table.
+ */
+function gs_ma_update_11001(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('gs_ma_contact') && $schema->indexExists('gs_ma_contact', 'email')) {
+    $schema->dropUniqueKey('gs_ma_contact', 'email');
+  }
+  if ($schema->tableExists('gs_ma_contact') && !$schema->indexExists('gs_ma_contact', 'email_list')) {
+    $schema->addUniqueKey('gs_ma_contact', 'email_list', ['email', 'list']);
+  }
+  if (!$schema->tableExists('gs_ma_freq')) {
+    $schema->createTable('gs_ma_freq', [
+      'fields' => [
+        'email' => ['type' => 'varchar', 'length' => 254, 'not null' => TRUE, 'default' => ''],
+        'day' => ['type' => 'varchar', 'length' => 10, 'not null' => TRUE, 'default' => ''],
+        'n' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['email', 'day'],
+    ]);
   }
 }

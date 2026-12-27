@@ -181,6 +181,8 @@ final class QuietEarthRenderer {
       . '<input type="hidden" name="source_path" value="/terminal">'
       . '<input type="hidden" name="utm_campaign" value="c8-quietearth">'
       . '<label class="qe-signup__check"><input type="checkbox" name="consent" value="1" required> ' . Html::e((string) ($copy['consent'] ?? '')) . '</label>'
+      . '<label class="qe-signup__check"><input type="checkbox" name="also_consent" value="1"> Also email me Global Status updates. I can unsubscribe any time.</label>'
+      . '<input type="hidden" name="also_list" value="globalstatus">'
       . '<div class="gsx-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1"></div>'
       . '<button class="qe-btn" type="submit">' . Html::e((string) ($c['quietearth']['signup'] ?? 'Request QuietEarth Dispatches')) . '</button>'
       . '</form></section>';

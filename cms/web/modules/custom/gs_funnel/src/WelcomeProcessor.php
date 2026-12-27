@@ -65,6 +65,15 @@ final class WelcomeProcessor {
     if (($lead['list'] ?? 'globalstatus') === 'quietearth') {
       return 'skipped';
     }
+    // When marketing automation is on, gs_ma owns the welcome series so the
+    // same address does not get both sequences.
+    $ma = strtolower(trim((string) (getenv('GS_MA_ENABLED') ?: '')));
+    if (in_array($ma, ['1', 'true', 'yes', 'on'], TRUE)) {
+      return 'skipped';
+    }
+    if (!$this->sharedCapAllows((string) $lead['email'], $now)) {
+      return 'skipped';
+    }
     $done = (int) $lead['welcome_step'];
     $config = $this->sender->config();
     $settings = (array) ($this->settings)();
@@ -100,6 +109,7 @@ final class WelcomeProcessor {
     if ($config->isDryRun()) {
       $this->sender->send($payload, ResendPayloadBuilder::idempotencyKey($id, $step));
       $this->repo->recordDryRun($id, $step);
+      $this->recordSharedCap((string) $lead['email'], $now);
       return 'dry_run';
     }
     // A live email must carry absolute links and a working unsubscribe link.
@@ -124,6 +134,7 @@ final class WelcomeProcessor {
         $next = max((int) $lead['consented_at'] + $days * 86400, $now + $gap);
       }
       $this->repo->markSent($id, $step, $now, $next);
+      $this->recordSharedCap((string) $lead['email'], $now);
       return 'sent';
     }
     $attempts = (int) $lead['attempts'] + 1;
@@ -138,6 +149,36 @@ final class WelcomeProcessor {
   private function delayDays(array $settings, int $step): int {
     $default = [1 => 0, 2 => 2, 3 => 5][$step] ?? 0;
     return max(0, (int) ($settings['emails']['step' . $step]['delay_days'] ?? $default));
+  }
+
+  private function sharedCapAllows(string $email, int $now): bool {
+    try {
+      if (!class_exists(\Drupal::class) || !\Drupal::hasContainer() || !\Drupal::database()->schema()->tableExists('gs_ma_freq')) {
+        return TRUE;
+      }
+      $n = (int) \Drupal::database()->query('SELECT n FROM {gs_ma_freq} WHERE email = :e AND day = :d', [
+        ':e' => strtolower(trim($email)),
+        ':d' => gmdate('Y-m-d', $now),
+      ])->fetchField();
+      return $n < 2;
+    }
+    catch (\Throwable) {
+      return TRUE;
+    }
+  }
+
+  private function recordSharedCap(string $email, int $now): void {
+    try {
+      if (!class_exists(\Drupal::class) || !\Drupal::hasContainer() || !\Drupal::database()->schema()->tableExists('gs_ma_freq')) {
+        return;
+      }
+      \Drupal::database()->query(
+        'INSERT INTO {gs_ma_freq} (email, day, n) VALUES (:e, :d, 1) ON CONFLICT(email, day) DO UPDATE SET n = n + 1',
+        [':e' => strtolower(trim($email)), ':d' => gmdate('Y-m-d', $now)]
+      );
+    }
+    catch (\Throwable) {
+    }
   }
 
 }

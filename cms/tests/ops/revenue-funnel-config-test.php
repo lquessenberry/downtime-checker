@@ -23,7 +23,7 @@ $ok = static function (string $name, bool $pass, string $detail = '') use (&$fai
 $apps = ['gsapp-globalstatus', 'gsapp-noglobe', 'gsapp-bigfoot', 'gsapp-bible', 'gsapp-history', 'gsapp-quietearth', 'gsapp-sdrmesh', 'gsapp-sims', 'gsapp-war'];
 foreach ($apps as $app) {
   $conf = file_get_contents($repo . '/deploy/gsapp/' . $app . '/default.conf');
-  $ok("$app routes campaign paths", str_contains($conf, '|explore|articles|terminal|puzzles|donate)'));
+  $ok("$app routes campaign paths", str_contains($conf, '|explore|articles|terminal|puzzles|donate|ma)'));
   $ok("$app proxies funnel cron before globe /api/", strpos($conf, 'location ^~ /api/funnel/') < strpos($conf, 'location /api/'));
   $ok("$app keeps landing and map shell", str_contains($conf, 'try_files /brand-home.html =404;') && str_contains($conf, 'try_files $uri $uri/ /index.html;'));
 }
@@ -34,7 +34,18 @@ $ok('Caddy private headers stay host-gated', str_contains($caddy, 'host globalst
 
 $start = file_get_contents($repo . '/cms/docker/start.sh');
 $ok('CMS boot still restores /data/multisite', str_contains($start, '/data/multisite/restore.sh --from-start'));
-$ok('Brand boot enables billing, marketing, funnel, and tools', str_contains($start, 'gs_billing gs_marketing gs_funnel gs_tools'));
+$ok('Control-plane boot can preview billing, marketing, funnel, tools, digest, and gs_ma', str_contains($start, 'gs_billing gs_marketing gs_funnel gs_tools gs_digest gs_ma'));
+$ok('Brand boot keeps live gs_auth and gs_search unless GS_BRAND_BOOTSTRAP is set', str_contains($start, 'en gs_auth gs_search') && str_contains($start, 'GS_BRAND_BOOTSTRAP'));
+$ok('Brand boot does not seed plans unless the bootstrap flag is on', str_contains($start, 'GS_BRAND_BOOTSTRAP') && str_contains($start, 'gs_billing_seed_plans_if_empty'));
+$ok('Brand databases run updatedb on image change', str_contains($start, 'drush --uri="https://${domain}" updatedb -y'));
+$donate = file_get_contents($repo . '/cms/web/modules/custom/gs_billing/src/Form/DonateForm.php');
+$ok('Donate form rate-limits checkout attempts', str_contains($donate, 'gs_billing.donate') && str_contains($donate, 'flood->isAllowed'));
+$cronAuth = file_get_contents($repo . '/cms/web/modules/custom/gs_funnel/src/FunnelCronAuth.php');
+$cronCtl = file_get_contents($repo . '/cms/web/modules/custom/gs_funnel/src/Controller/FunnelCronController.php');
+$ok('Funnel cron requires a timestamped HMAC and rejects replay', str_contains($cronAuth, 'verifyTimedHmac') && str_contains($cronCtl, 'X-GS-Timestamp') && str_contains($cronCtl, 'replay'));
+$ok('Funnel cron stays per-site because brand databases are separate', !str_contains($cronCtl, 'isControlPlane'));
+$dam = file_get_contents($repo . '/cms/web/modules/custom/gs_dam/assets/beauty/manifest.json');
+$ok('DAM manifest uses repo-relative paths', !str_contains($dam, '/workspace') && str_contains($dam, 'cms/web/modules/custom/gs_dam/assets/beauty'));
 
 $billing = file_get_contents($repo . '/cms/web/modules/custom/gs_billing/gs_billing.routing.yml');
 $ok('Donate route exists', str_contains($billing, "path: '/donate'"));
@@ -44,6 +55,14 @@ $ok('Stripe still refuses live keys', str_contains($stripe, 'sk_live_'));
 
 $funnel = file_get_contents($repo . '/cms/web/modules/custom/gs_funnel/gs_funnel.routing.yml');
 $ok('Funnel cron route exists', str_contains($funnel, '/api/funnel/cron'));
+$cron = file_get_contents($repo . '/cms/web/modules/custom/gs_funnel/src/Controller/FunnelCronController.php');
+$ok('Funnel cron also runs gs_ma batches', str_contains($cron, 'MaHooks::runBatches'));
+$maRoutes = file_get_contents($repo . '/cms/web/modules/custom/gs_ma/gs_ma.routing.yml');
+$ok('Marketing automation public routes exist', str_contains($maRoutes, "path: '/ma/{slug}'") && str_contains($maRoutes, "path: '/gs/ma/unsubscribe'") && str_contains($maRoutes, "path: '/gs/ma/track'"));
+$unsub = file_get_contents($repo . '/cms/web/modules/custom/gs_ma/src/Controller/PublicController.php');
+$ok('Unsubscribe requires a token', str_contains($unsub, 'unsubscribeByToken') && !str_contains($unsub, "query->get('email')"));
+$ok('Bounce webhook requires HMAC', str_contains($unsub, 'verifyHmac'));
+$ok('Public tracking ignores email and conversion events', str_contains($unsub, "unset(\$in['email']") && str_contains($unsub, "['visit', 'wiki', 'map', 'tour', 'quiz']"));
 $ok('Landing convert flag route exists', str_contains($funnel, '/gs/landing-convert'));
 $resend = file_get_contents($repo . '/cms/web/modules/custom/gs_funnel/src/Mail/ResendConfig.php');
 $ok('Resend dry run stays the default', str_contains($resend, 'GS_RESEND_DRY_RUN'));

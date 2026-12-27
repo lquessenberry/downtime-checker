@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Drupal\gs_billing\Form;
 
+use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\gs_billing\Billing;
+use Drupal\gs_support\Form\SupportRequestForm;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
@@ -18,10 +20,15 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
  */
 final class DonateForm extends FormBase {
 
-  public function __construct(private readonly Billing $billing) {}
+  public const FLOOD = 'gs_billing.donate';
+
+  public function __construct(
+    private readonly Billing $billing,
+    private readonly FloodInterface $flood,
+  ) {}
 
   public static function create(ContainerInterface $container): self {
-    return new self($container->get('gs_billing.billing'));
+    return new self($container->get('gs_billing.billing'), $container->get('flood'));
   }
 
   public function getFormId(): string {
@@ -61,6 +68,10 @@ final class DonateForm extends FormBase {
       $form_state->setErrorByName('website', $this->t('Your request could not be sent.'));
       return;
     }
+    if (!$this->flood->isAllowed(self::FLOOD, 5, 3600, SupportRequestForm::floodId($this->getRequest()->getClientIp()))) {
+      $form_state->setErrorByName('', $this->t('Too many donation attempts from here in the last hour. Please try again later.'));
+      return;
+    }
     $amount = (float) $form_state->getValue('amount');
     if ($amount < 1 || $amount > 10000) {
       $form_state->setErrorByName('amount', $this->t('Enter an amount of at least one dollar.'));
@@ -68,6 +79,7 @@ final class DonateForm extends FormBase {
   }
 
   public function submitForm(array &$form, FormStateInterface $form_state): void {
+    $this->flood->register(self::FLOOD, 3600, SupportRequestForm::floodId($this->getRequest()->getClientIp()));
     $cents = (int) round(((float) $form_state->getValue('amount')) * 100);
     $success = Url::fromRoute('gs_billing.donate_thanks', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
     $cancel = Url::fromRoute('gs_billing.donate', [], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();

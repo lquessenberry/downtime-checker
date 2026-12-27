@@ -104,7 +104,10 @@ final class Automation {
     if (!in_array($domain, Catalog::DOMAINS, TRUE)) {
       $domain = 'globalstatus.app';
     }
-    $list = Catalog::listForDomain($domain);
+    $requested = strtolower(trim((string) ($in['list'] ?? '')));
+    $list = in_array($requested, [Catalog::LIST_GS, Catalog::LIST_QE], TRUE)
+      ? $requested
+      : Catalog::listForDomain($domain);
     $visitor = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($in['visitor_id'] ?? '')) ?? '', 0, 64);
     $path = (string) ($in['path'] ?? '/');
     if ($path === '' || $path[0] !== '/') {
@@ -112,15 +115,14 @@ final class Automation {
     }
     $path = substr($path, 0, 255);
     $utm = self::cleanUtm($in);
-    $contactId = NULL;
+    $contacts = [];
     if (!empty($in['email'])) {
-      $c = $this->contactByEmail((string) $in['email']);
-      $contactId = $c['id'] ?? NULL;
+      $contacts = $this->contactsByEmail((string) $in['email']);
     }
     elseif ($visitor !== '') {
-      $c = $this->sql->one('SELECT id FROM gs_ma_contact WHERE visitor_id = ?', [$visitor]);
-      $contactId = $c['id'] ?? NULL;
+      $contacts = $this->sql->all('SELECT * FROM gs_ma_contact WHERE visitor_id = ?', [$visitor]);
     }
+    $contactId = $contacts[0]['id'] ?? NULL;
     $this->sql->exec(
       'INSERT INTO gs_ma_event (contact_id, visitor_id, type, domain, path, list, utm_source, utm_medium, utm_campaign, utm_term, utm_content, meta, value_cents, created)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
@@ -130,17 +132,17 @@ final class Automation {
         json_encode($in['meta'] ?? new \stdClass()), (int) ($in['value_cents'] ?? 0), $now,
       ]
     );
-    if ($contactId) {
-      $this->touchInterests((int) $contactId, $type, $in);
-      $this->sql->exec('UPDATE gs_ma_contact SET last_activity = ? WHERE id = ?', [$now, $contactId]);
-      $this->scoreContact((int) $contactId, $now);
+    foreach ($contacts as $c) {
+      $this->touchInterests((int) $c['id'], $type, $in);
+      $this->sql->exec('UPDATE gs_ma_contact SET last_activity = ? WHERE id = ?', [$now, $c['id']]);
+      $this->scoreContact((int) $c['id'], $now);
     }
     return ['ok' => TRUE, 'type' => $type, 'list' => $list, 'contact_id' => $contactId];
   }
 
   /**
-   * Consented signup onto exactly one list. A later signup on the other list
-   * is refused so QuietEarth and Global Status never share a mailbox.
+   * Consented signup onto one list. The same address may join the other list
+   * later with a separate explicit consent. Never auto-subscribes.
    *
    * @param array<string, mixed> $in
    * @return array{ok: bool, error?: string, contact_id?: int, list?: string, created?: bool}
@@ -157,15 +159,12 @@ final class Automation {
     if (!in_array($domain, Catalog::DOMAINS, TRUE)) {
       $domain = 'globalstatus.app';
     }
-    $list = Catalog::listForDomain($domain);
-    if (!empty($in['list']) && $in['list'] !== $list) {
-      return ['ok' => FALSE, 'error' => 'list'];
-    }
-    $existing = $this->contactByEmail($email);
+    $requested = strtolower(trim((string) ($in['list'] ?? '')));
+    $list = in_array($requested, [Catalog::LIST_GS, Catalog::LIST_QE], TRUE)
+      ? $requested
+      : Catalog::listForDomain($domain);
+    $existing = $this->contactByEmailAndList($email, $list);
     if ($existing) {
-      if ($existing['list'] !== $list) {
-        return ['ok' => FALSE, 'error' => 'list_conflict', 'list' => $existing['list']];
-      }
       if ((int) $existing['unsubscribed'] === 1) {
         return ['ok' => FALSE, 'error' => 'unsubscribed'];
       }
@@ -189,6 +188,7 @@ final class Automation {
       'domain' => $domain,
       'path' => (string) ($in['path'] ?? '/'),
       'visitor_id' => $visitor,
+      'list' => $list,
     ] + $utm, $now);
     $this->rebuildSegments($now);
     $this->enrollFromTriggers($now);
@@ -234,20 +234,30 @@ final class Automation {
       $type = $trigger['type'] ?? '';
       $contacts = [];
       if ($type === 'signup') {
-        $contacts = $this->sql->all('SELECT * FROM gs_ma_contact WHERE list = ? AND domain = ? AND consent = 1 AND unsubscribed = 0 AND bounced = 0', [$camp['list'], $camp['domain']]);
+        $contacts = $this->contactsForCampaign($camp, 'consent = 1 AND unsubscribed = 0 AND bounced = 0');
       }
       elseif ($type === 'segment') {
         $seg = (string) ($trigger['segment'] ?? '');
-        $contacts = $this->sql->all(
-          'SELECT c.* FROM gs_ma_contact c INNER JOIN gs_ma_segment_member m ON m.contact_id = c.id WHERE m.segment_id = ? AND c.list = ? AND c.domain = ? AND c.unsubscribed = 0 AND c.bounced = 0',
-          [$seg, $camp['list'], $camp['domain']]
-        );
+        $contacts = [];
+        foreach ($this->sql->all(
+          'SELECT c.* FROM gs_ma_contact c INNER JOIN gs_ma_segment_member m ON m.contact_id = c.id WHERE m.segment_id = ? AND c.list = ? AND c.unsubscribed = 0 AND c.bounced = 0',
+          [$seg, $camp['list']]
+        ) as $c) {
+          if ($this->campaignOwnsContact($camp, $c)) {
+            $contacts[] = $c;
+          }
+        }
       }
       elseif ($type === 'conversion') {
-        $contacts = $this->sql->all(
-          "SELECT DISTINCT c.* FROM gs_ma_contact c INNER JOIN gs_ma_event e ON e.contact_id = c.id WHERE e.type IN ('conversion', 'donation') AND c.list = ? AND c.domain = ? AND c.unsubscribed = 0",
-          [$camp['list'], $camp['domain']]
-        );
+        $contacts = [];
+        foreach ($this->sql->all(
+          "SELECT DISTINCT c.* FROM gs_ma_contact c INNER JOIN gs_ma_event e ON e.contact_id = c.id WHERE e.type IN ('conversion', 'donation') AND c.list = ? AND c.unsubscribed = 0",
+          [$camp['list']]
+        ) as $c) {
+          if ($this->campaignOwnsContact($camp, $c)) {
+            $contacts[] = $c;
+          }
+        }
       }
       foreach ($contacts as $c) {
         if ($this->enroll($camp, $c, $graph, $now)) {
@@ -317,41 +327,68 @@ final class Automation {
     return TRUE;
   }
 
-  public function unsubscribe(string $email, int $now): bool {
-    $c = $this->contactByEmail($email);
-    if (!$c) {
+  public function unsubscribe(string $email, int $now, ?string $list = NULL): bool {
+    $rows = $list !== NULL && $list !== ''
+      ? array_filter([$this->contactByEmailAndList($email, $list)])
+      : $this->contactsByEmail($email);
+    if ($rows === []) {
       return FALSE;
     }
-    $this->sql->exec('UPDATE gs_ma_contact SET unsubscribed = 1, consent = 0 WHERE id = ?', [$c['id']]);
-    $this->sql->exec("UPDATE gs_ma_enrollment SET status = 'exited' WHERE contact_id = ? AND status = 'active'", [$c['id']]);
-    $this->track(['type' => 'unsubscribe', 'email' => $c['email'], 'domain' => $c['domain'], 'path' => '/unsubscribe'], $now);
+    foreach ($rows as $c) {
+      $this->sql->exec('UPDATE gs_ma_contact SET unsubscribed = 1, consent = 0 WHERE id = ?', [$c['id']]);
+      $this->sql->exec("UPDATE gs_ma_enrollment SET status = 'exited' WHERE contact_id = ? AND status = 'active'", [$c['id']]);
+      $this->track(['type' => 'unsubscribe', 'email' => $c['email'], 'domain' => $c['domain'], 'path' => '/unsubscribe', 'list' => $c['list']], $now);
+    }
     $this->rebuildSegments($now);
     return TRUE;
   }
 
-  public function bounce(string $email, int $now): bool {
-    $c = $this->contactByEmail($email);
-    if (!$c) {
+  public function unsubscribeByToken(string $token, int $now): bool {
+    $parsed = $this->parseUnsubscribeToken($token);
+    if ($parsed === NULL) {
       return FALSE;
     }
-    $this->sql->exec('UPDATE gs_ma_contact SET bounced = 1 WHERE id = ?', [$c['id']]);
-    $this->sql->exec("UPDATE gs_ma_enrollment SET status = 'exited' WHERE contact_id = ? AND status = 'active'", [$c['id']]);
-    $this->track(['type' => 'visit', 'email' => $c['email'], 'domain' => $c['domain'], 'path' => '/bounce', 'meta' => ['bounce' => TRUE]], $now);
+    return $this->unsubscribe($parsed['email'], $now, $parsed['list']);
+  }
+
+  public function bounce(string $email, int $now): bool {
+    $rows = $this->contactsByEmail($email);
+    if ($rows === []) {
+      return FALSE;
+    }
+    foreach ($rows as $c) {
+      $this->sql->exec('UPDATE gs_ma_contact SET bounced = 1 WHERE id = ?', [$c['id']]);
+      $this->sql->exec("UPDATE gs_ma_enrollment SET status = 'exited' WHERE contact_id = ? AND status = 'active'", [$c['id']]);
+      $this->track(['type' => 'visit', 'email' => $c['email'], 'domain' => $c['domain'], 'path' => '/bounce', 'meta' => ['bounce' => TRUE]], $now);
+    }
     return TRUE;
   }
 
   /**
+   * Record a paid conversion. Does not create a list membership.
+   *
    * @param array<string, mixed> $in
    */
   public function convert(array $in, int $now): array {
     $email = self::normalizeEmail((string) ($in['email'] ?? ''));
-    $c = $this->contactByEmail($email);
-    if (!$c) {
-      return ['ok' => FALSE, 'error' => 'contact'];
-    }
     $kind = (($in['kind'] ?? 'subscription') === 'donation') ? 'donation' : 'conversion';
     $cents = max(0, (int) ($in['value_cents'] ?? 0));
-    $this->sql->exec("UPDATE gs_ma_contact SET lifecycle = 'customer' WHERE id = ?", [$c['id']]);
+    $rows = $this->contactsByEmail($email);
+    if ($rows === []) {
+      $this->track([
+        'type' => $kind,
+        'domain' => (string) ($in['domain'] ?? 'globalstatus.app'),
+        'path' => (string) ($in['path'] ?? '/subscribe'),
+        'value_cents' => $cents,
+        'meta' => ['email_present' => $email !== '', 'unenrolled' => TRUE],
+      ], $now);
+      return ['ok' => TRUE, 'kind' => $kind, 'value_cents' => $cents, 'enrolled' => FALSE];
+    }
+    foreach ($rows as $c) {
+      $this->sql->exec("UPDATE gs_ma_contact SET lifecycle = 'customer' WHERE id = ?", [$c['id']]);
+      $this->stopNurture((int) $c['id']);
+    }
+    $c = $rows[0];
     $this->track([
       'type' => $kind,
       'email' => $email,
@@ -364,7 +401,7 @@ final class Automation {
     ], $now);
     $this->rebuildSegments($now);
     $this->enrollFromTriggers($now);
-    return ['ok' => TRUE, 'kind' => $kind, 'value_cents' => $cents];
+    return ['ok' => TRUE, 'kind' => $kind, 'value_cents' => $cents, 'enrolled' => TRUE];
   }
 
   /**
@@ -411,7 +448,42 @@ final class Automation {
   }
 
   public function contactByEmail(string $email): ?array {
-    return $this->sql->one('SELECT * FROM gs_ma_contact WHERE email = ?', [self::normalizeEmail($email)]);
+    return $this->sql->one('SELECT * FROM gs_ma_contact WHERE email = ? ORDER BY id LIMIT 1', [self::normalizeEmail($email)]);
+  }
+
+  public function contactByEmailAndList(string $email, string $list): ?array {
+    return $this->sql->one('SELECT * FROM gs_ma_contact WHERE email = ? AND list = ?', [self::normalizeEmail($email), $list]);
+  }
+
+  /**
+   * @return list<array<string, mixed>>
+   */
+  public function contactsByEmail(string $email): array {
+    return $this->sql->all('SELECT * FROM gs_ma_contact WHERE email = ? ORDER BY id', [self::normalizeEmail($email)]);
+  }
+
+  public function unsubscribeToken(int $contactId, string $email, string $list): string {
+    $email = self::normalizeEmail($email);
+    return $contactId . '.' . substr(hash_hmac('sha256', $contactId . '|' . $email . '|' . $list, $this->salt . 'unsub'), 0, 32);
+  }
+
+  /**
+   * @return array{id: int, email: string, list: string}|null
+   */
+  public function parseUnsubscribeToken(string $token): ?array {
+    $parts = explode('.', $token, 2);
+    if (count($parts) !== 2 || !ctype_digit($parts[0])) {
+      return NULL;
+    }
+    $c = $this->sql->one('SELECT * FROM gs_ma_contact WHERE id = ?', [(int) $parts[0]]);
+    if (!$c) {
+      return NULL;
+    }
+    $expect = $this->unsubscribeToken((int) $c['id'], (string) $c['email'], (string) $c['list']);
+    if (!hash_equals($expect, $token)) {
+      return NULL;
+    }
+    return ['id' => (int) $c['id'], 'email' => (string) $c['email'], 'list' => (string) $c['list']];
   }
 
   public function tokenForSend(int $sendId): string {
@@ -565,9 +637,7 @@ final class Automation {
       $this->lastSendSkip = 'list';
       return FALSE;
     }
-    $dayStart = $now - ($now % 86400);
-    $today = $this->sql->one('SELECT COUNT(*) AS n FROM gs_ma_send WHERE contact_id = ? AND created >= ?', [$contact['id'], $dayStart]);
-    if ((int) ($today['n'] ?? 0) >= self::FREQ_PER_DAY) {
+    if (!FrequencyCap::allow($this->sql, (string) $contact['email'], $now)) {
       $this->lastSendSkip = 'frequency';
       return FALSE;
     }
@@ -613,6 +683,7 @@ final class Automation {
       'domain' => $camp['domain'],
       'template' => $template,
       'variant' => $variant,
+      'unsubscribe' => '/gs/ma/unsubscribe?token=' . $this->unsubscribeToken((int) $contact['id'], (string) $contact['email'], (string) $contact['list']),
     ];
     if ($this->dryRun) {
       $this->dryRunLog[] = $payload;
@@ -636,6 +707,7 @@ final class Automation {
         [$camp['id'], $stepId, $variant]
       );
     }
+    FrequencyCap::record($this->sql, (string) $contact['email'], $now);
     return TRUE;
   }
 
@@ -655,7 +727,7 @@ final class Automation {
     if (isset($filters['list']) && $c['list'] !== $filters['list']) {
       return FALSE;
     }
-    if (isset($filters['domain']) && $c['domain'] !== $filters['domain']) {
+    if (isset($filters['domain']) && !$this->domainMatches((string) $c['domain'], (string) $c['list'], (string) $filters['domain'])) {
       return FALSE;
     }
     if (isset($filters['persona']) && $c['persona'] !== $filters['persona']) {
@@ -686,6 +758,52 @@ final class Automation {
       return FALSE;
     }
     return TRUE;
+  }
+
+  /**
+   * @return list<array<string, mixed>>
+   */
+  private function contactsForCampaign(array $camp, string $extraWhere): array {
+    $rows = $this->sql->all('SELECT * FROM gs_ma_contact WHERE list = ? AND ' . $extraWhere, [$camp['list']]);
+    $out = [];
+    foreach ($rows as $c) {
+      if ($this->campaignOwnsContact($camp, $c)) {
+        $out[] = $c;
+      }
+    }
+    return $out;
+  }
+
+  /**
+   * @param array<string, mixed> $camp
+   * @param array<string, mixed> $contact
+   */
+  private function campaignOwnsContact(array $camp, array $contact): bool {
+    return $this->domainMatches((string) $contact['domain'], (string) $contact['list'], (string) $camp['domain']);
+  }
+
+  private function domainMatches(string $contactDomain, string $list, string $campaignDomain): bool {
+    if ($contactDomain === $campaignDomain) {
+      return TRUE;
+    }
+    // A QuietEarth opt-in from another host still belongs on quietearth.app
+    // campaigns, and the reverse for a Global Status opt-in from QuietEarth.
+    return Catalog::listForDomain($contactDomain) !== $list
+      && Catalog::listForDomain($campaignDomain) === $list
+      && $campaignDomain === ($list === Catalog::LIST_QE ? 'quietearth.app' : 'globalstatus.app');
+  }
+
+  private function stopNurture(int $contactId): void {
+    $rows = $this->sql->all(
+      "SELECT e.id, c.id AS campaign_id FROM gs_ma_enrollment e INNER JOIN gs_ma_campaign c ON c.id = e.campaign_id WHERE e.contact_id = ? AND e.status = 'active'",
+      [$contactId]
+    );
+    foreach ($rows as $row) {
+      $id = (string) $row['campaign_id'];
+      if (str_starts_with($id, 'welcome-') || str_starts_with($id, 'digest-') || str_starts_with($id, 'winback-')) {
+        $this->sql->exec("UPDATE gs_ma_enrollment SET status = 'exited' WHERE id = ?", [$row['id']]);
+      }
+    }
   }
 
   private function touchInterests(int $contactId, string $type, array $in): void {

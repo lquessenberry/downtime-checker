@@ -30,9 +30,10 @@ a live delivery.
 
 ## QuietEarth list isolation
 
-One email, one list. The first consented signup wins. A later signup on the
-other brand is refused. That keeps QuietEarth dispatches off the Global Status
-list and the reverse.
+QuietEarth stays a separate list. A Global Status opt-in never adds the
+QuietEarth list, and the reverse. One person may join both lists when they
+tick each list's consent. The earlier rule that an address could not join both
+lists blocked that explicit choice.
 
 ## globalsims stays on the Global Status list
 

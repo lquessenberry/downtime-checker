@@ -32,11 +32,24 @@ final class FunnelCronController extends ControllerBase {
       return self::json(['error' => 'ingest secret not configured'], 503);
     }
     $body = (string) $request->getContent();
-    if (!FunnelCronAuth::verifyHmac($body, (string) $request->headers->get('X-GS-Signature', ''), $secret)) {
+    $timestamp = (string) $request->headers->get('X-GS-Timestamp', '');
+    $signature = (string) $request->headers->get('X-GS-Signature', '');
+    $now = \Drupal::time()->getRequestTime();
+    if (!FunnelCronAuth::verifyTimedHmac($body, $signature, $timestamp, $secret, $now)) {
       return self::json(['error' => 'bad signature'], 401);
     }
-    $counts = $this->processor->processDue(\Drupal::time()->getRequestTime(), 50);
-    return self::json(['ok' => TRUE, 'counts' => $counts, 'dry_run' => self::dryRun()]);
+    $replay = FunnelCronAuth::replayKey($timestamp, $signature);
+    $store = \Drupal::keyValueExpirable('gs_funnel_cron');
+    if ($store->get($replay)) {
+      return self::json(['error' => 'replay'], 409);
+    }
+    $store->setWithExpire($replay, 1, FunnelCronAuth::MAX_SKEW);
+    $counts = $this->processor->processDue($now, 50);
+    $ma = NULL;
+    if (\Drupal::moduleHandler()->moduleExists('gs_ma')) {
+      $ma = \Drupal\gs_ma\Hook\MaHooks::runBatches(40);
+    }
+    return self::json(['ok' => TRUE, 'counts' => $counts, 'ma' => $ma, 'dry_run' => self::dryRun()]);
   }
 
   public function landingFlag(): JsonResponse {

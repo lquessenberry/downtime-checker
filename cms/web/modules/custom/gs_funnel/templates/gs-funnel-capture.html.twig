@@ -22,6 +22,12 @@
       <input type="checkbox" name="consent" value="1" required>
       <span>{{ 'Yes, email me the welcome series and Global Status news. I can unsubscribe any time.'|t }}</span>
     </label>
+    <label class="gs-funnel__check">
+      <input type="checkbox" name="also_consent" value="1">
+      <span>{{ 'Also email me QuietEarth dispatches. I can unsubscribe any time.'|t }}</span>
+    </label>
+    <input type="hidden" name="list" value="globalstatus">
+    <input type="hidden" name="also_list" value="quietearth">
     <div class="gs-funnel__trap" aria-hidden="true">
       <label for="gs-funnel-website">{{ 'Leave this empty'|t }}</label>
       <input id="gs-funnel-website" type="text" name="website" tabindex="-1" autocomplete="off">
