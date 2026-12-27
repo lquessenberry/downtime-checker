@@ -36,6 +36,15 @@ final class StripeGateway implements GatewayInterface {
     // Local HTTP tests can mock Checkout without calling Stripe. Never on staging.
     if (self::stubEnvironmentAllowed() && in_array(strtolower(trim((string) (getenv('GS_STRIPE_MOCK') ?: ''))), ['1', 'true', 'yes', 'on'], TRUE)) {
       $mock = static function (string $method, string $path, array $fields): array {
+        if (in_array(strtolower(trim((string) (getenv('GS_STRIPE_MOCK_CANCEL_FAIL') ?: ''))), ['1', 'true', 'yes', 'on'], TRUE) && str_starts_with($path, '/subscriptions/')) {
+          return ['_error' => 'stripe_down'];
+        }
+        if ($method === 'DELETE' && str_starts_with($path, '/subscriptions/')) {
+          return ['id' => basename($path), 'status' => 'canceled'];
+        }
+        if ($method === 'POST' && str_starts_with($path, '/subscriptions/')) {
+          return ['id' => basename($path), 'status' => 'active', 'cancel_at_period_end' => TRUE];
+        }
         return ['id' => 'cs_test_mock', 'url' => 'https://checkout.stripe.com/c/pay/cs_test_mock'];
       };
       return new self('sk_test_mock_local_only_key', self::stubWebhookSecret(), $http, $mock, FALSE);

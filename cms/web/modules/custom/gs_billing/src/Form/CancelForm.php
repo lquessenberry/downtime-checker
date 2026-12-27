@@ -32,6 +32,9 @@ final class CancelForm extends FormBase {
 
   public function buildForm(array $form, FormStateInterface $form_state, int $nid = 0, string $token = ''): array {
     $s = $this->subscription((int) $nid, (string) $token);
+    // Anonymous cancel errors are stored in the session. Drupal drops a
+    // session that has no stored value, so the message never survives redirect.
+    \Drupal\gs_billing\DonateSession::keep($this->getRequest());
     $form_state->set('sid', $s->id());
     $form['#attributes']['class'][] = 'gs-portal-form';
     $form['#attached']['library'][] = 'gs_billing/pricing';
@@ -70,6 +73,7 @@ final class CancelForm extends FormBase {
         ? (($result['status'] ?? '') === 'canceled')
         : (!empty($result['cancel_at_period_end']) || ($result['status'] ?? '') === 'canceled');
       if (!empty($result['error']) || !$confirmed) {
+        \Drupal\gs_billing\DonateSession::keep($this->getRequest());
         $this->messenger()->addError($this->t('The subscription could not be canceled with Stripe. It is still active. Please try again.'));
         return;
       }

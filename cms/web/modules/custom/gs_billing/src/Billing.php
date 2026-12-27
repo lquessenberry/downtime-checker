@@ -651,6 +651,10 @@ final class Billing {
     }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     if ($ref !== '' && $this->paymentWithRef($ref)) {
+      // A replayed paid invoice must not leave a later stale failure in place.
+      if ($sub->get('field_sub_status')->value === 'past_due') {
+        $sub->set('field_sub_status', 'active')->save();
+      }
       return 'duplicate';
     }
     $amountPaid = array_key_exists('amount_paid', $obj) ? (int) $obj['amount_paid'] : NULL;
@@ -659,11 +663,16 @@ final class Billing {
     if ($zeroTrial) {
       return $this->stripeTrialInvoicePaid($sub, $obj, $now, $ref);
     }
+    [$stripeStart, $stripeEnd] = $this->stripePeriod($obj, $now);
     $invoice = $this->openInvoice($sub);
     if (!$invoice) {
       $plan = $sub->get('field_plan')->entity;
-      $from = self::ts($sub->get('field_period_end')->value) ?: $now;
-      $invoice = $this->invoice($sub, $from, self::addInterval($from, (string) ($plan->get('field_billing_interval')->value ?: 'month')));
+      $from = $stripeStart > 0 ? $stripeStart : (self::ts($sub->get('field_period_end')->value) ?: $now);
+      $to = $stripeEnd > $from ? $stripeEnd : self::addInterval($from, (string) ($plan->get('field_billing_interval')->value ?: 'month'));
+      $invoice = $this->invoice($sub, $from, $to);
+    }
+    elseif ($stripeEnd > self::ts($invoice->get('field_period_end')->value)) {
+      $invoice->set('field_period_end', self::iso($stripeEnd))->save();
     }
     if ($invoice->get('field_invoice_status')->value === 'paid') {
       return 'already_paid';
@@ -767,6 +776,13 @@ final class Billing {
     if ($this->subscriptionEnded($sub)) {
       return 'canceled';
     }
+    // 3-D Secure can fail first and succeed later. A replayed or delayed
+    // failure for an invoice that was paid must not downgrade the subscription.
+    $invoiceId = (string) ($obj['id'] ?? '');
+    $intent = $this->stripeObjectId($obj['payment_intent'] ?? '');
+    if (($invoiceId !== '' && $this->paymentWithRef($invoiceId)) || ($intent !== '' && $this->paymentWithRef($intent))) {
+      return 'already_paid';
+    }
     if (in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
       $sub->set('field_sub_status', 'past_due')->save();
     }
@@ -804,9 +820,17 @@ final class Billing {
     }
     // Plan switch (portal upgrade/downgrade): the price carries our plan machine name.
     $planName = (string) ($obj['items']['data'][0]['price']['metadata']['gs_plan'] ?? $obj['metadata']['plan'] ?? '');
+    $periodEnd = (int) ($obj['current_period_end'] ?? $obj['items']['data'][0]['current_period_end'] ?? 0);
     if ($planName !== '' && ($plan = $this->plan($planName)) && (int) $plan->id() !== (int) $sub->get('field_plan')->target_id) {
-      $sub->set('field_plan', $plan)->save();
+      $sub->set('field_plan', $plan);
+      if ($periodEnd > 0) {
+        $sub->set('field_period_end', self::iso($periodEnd));
+      }
+      $sub->save();
       return 'plan_changed';
+    }
+    if ($periodEnd > 0 && $periodEnd !== self::ts($sub->get('field_period_end')->value) && ($obj['status'] ?? '') !== 'trialing') {
+      $sub->set('field_period_end', self::iso($periodEnd))->save();
     }
     $status = (string) ($obj['status'] ?? '');
     if ($status === 'trialing') {
@@ -818,6 +842,10 @@ final class Billing {
       return 'trial';
     }
     if ($status === 'past_due' && $sub->get('field_sub_status')->value !== 'past_due') {
+      $latest = $this->stripeObjectId($obj['latest_invoice'] ?? '');
+      if ($latest !== '' && $this->paymentWithRef($latest)) {
+        return 'already_paid';
+      }
       $sub->set('field_sub_status', 'past_due')->save();
       return 'past_due';
     }

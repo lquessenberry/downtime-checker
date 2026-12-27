@@ -48,7 +48,9 @@ Checkout now sends `subscription_data.metadata`, including `subscription_nid`, s
 
 A $0 trial invoice keeps the subscription in trial, records a 0-cent payment, and uses Stripe's trial period. It does not mark a 700-cent invoice paid and does not move `period_end` one month past the trial end.
 
-The cancel link `/billing/cancel/{nid}/{token}` updates Stripe before it changes the site. A paid subscription is set to cancel at the end of the period. A trial is canceled in Stripe before the first charge. The page says the subscription is canceled only after Stripe confirms. If Stripe fails, the page shows an error and the subscription stays active. An invalid token stays rejected, and a second cancel is safe.
+The cancel link `/billing/cancel/{nid}/{token}` updates Stripe before it changes the site. A paid subscription is set to cancel at the end of the period. A trial is canceled in Stripe before the first charge. The page says the subscription is canceled only after Stripe confirms. If Stripe fails, the page shows an error and the subscription stays active. The cancel page keeps the anonymous session so that error is still visible after the redirect. An invalid token stays rejected, and a second cancel is safe.
+
+A replayed or delayed `invoice.payment_failed` for an invoice that was later paid does not move an active subscription back to past due. A new unpaid failure still marks the subscription past due. When Stripe sends a current period end, including after a plan switch, Drupal stores that date instead of adding the old trial remainder.
 
 An empty soft-gate Donate URL hides the Donate button. A configured `/donate` URL still shows it.
 
