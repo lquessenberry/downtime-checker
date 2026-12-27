@@ -542,6 +542,39 @@ R.studyPlace=function(name,lat,lon){
  if(!c)return null;
  return best[4]?c:{...c,caption:'Nearby region: '+c.caption};
 };
+R.distinctPlacePictures=function(m){
+ const d=R.studyPictures;
+ if(!d)return;
+ let regional=R.regionalStudyPictures;
+ if(!regional){
+   regional=new Map();
+   for(const p of d.geo.places){
+     const f=d.geo.files[p[3]];
+     if(!d.catalog[f])continue;
+     if(!regional.has(f)||p[4])regional.set(f,p);
+   }
+   R.regionalStudyPictures=regional;
+ }
+ for(let i=1;i<m.entries.length;i++){
+   const e=m.entries[i],prev=m.entries[i-1];
+   const cur=e.images[0],before=prev.images[0];
+   if(!cur||!before||cur.src!==before.src)continue;
+   const next=m.entries[i+1]?.images[0];
+   let best=null,bd=Infinity;
+   for(const [f,p] of regional){
+     const c=d.catalog[f];
+     if(c.src===before.src||(next&&c.src===next.src))continue;
+     let dd=Infinity;
+     if(valid(e.lat,e.lon))dd=(p[1]-e.lat)**2+((p[2]-e.lon)*Math.cos(e.lat*Math.PI/180))**2;
+     else dd=best?bd:0;
+     if(dd<bd){bd=dd;best=c;}
+   }
+   if(best){
+     e.images=[{...best,caption:'Nearby region: '+best.caption}];
+     for(const pin of m.pins)if(pin.entry===i)pin.image=e.images[0];
+   }
+ }
+};
 R.studyPerson=function(i){
  const d=R.studyPictures;if(!d)return '';
  return R.studyThumb(d.catalog[d.geo.files[d.geo.people[i]]]);

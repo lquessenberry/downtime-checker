@@ -347,7 +347,17 @@ async function tools(id){
      const render=()=>{
        const q=$('#person-search').value.toLowerCase().trim();
        const list=d.people.map((p,i)=>({p,i})).filter(({p})=>!q||(p[1]+' '+p[4]+' '+(Array.isArray(p[2])?p[2].join(' '):'')).toLowerCase().includes(q));
-       $('#person-results').innerHTML='<p class="muted">'+list.length+' people'+(list.length>40?' — showing the first 40':'')+'</p><div class="cards">'+list.slice(0,40).map(({p,i})=>'<article class="mini-card"><h3>'+esc(p[1])+'</h3>'+R.studyPerson(i)+para(p[4])+'<details><summary>Family connections</summary>'+(d.edges[i]||[]).map(e=>'<div>'+esc(e[1])+': <button type="button" class="text-button" data-person="'+e[0]+'">'+esc(d.people[e[0]]?.[1]||'')+'</button> <span class="scripture">'+esc(e[2])+'</span></div>').join('')+'</details></article>').join('')+'</div>';
+       const personPictures=[];
+       list.slice(0,40).forEach(({p,i},j)=>{
+         const sd=R.studyPictures,geo=sd.geo;
+         let f=geo.files[geo.people[i]];
+         if(j&&f===personPictures[j-1]){
+           const opts=(geo.personAlternatives||{})[f]||[];
+           f=opts.find(x=>x!==personPictures[j-1]&&sd.catalog[x])||f;
+         }
+         personPictures.push(f);
+       });
+       $('#person-results').innerHTML='<p class="muted">'+list.length+' people'+(list.length>40?' — showing the first 40':'')+'</p><div class="cards">'+list.slice(0,40).map(({p,i},j)=>'<article class="mini-card"><h3>'+esc(p[1])+'</h3>'+R.studyThumb(R.studyPictures.catalog[personPictures[j]])+para(p[4])+'<details><summary>Family connections</summary>'+(d.edges[i]||[]).map(e=>'<div>'+esc(e[1])+': <button type="button" class="text-button" data-person="'+e[0]+'">'+esc(d.people[e[0]]?.[1]||'')+'</button> <span class="scripture">'+esc(e[2])+'</span></div>').join('')+'</details></article>').join('')+'</div>';
        $$('[data-person]',$('#person-results')).forEach(b=>b.onclick=()=>{$('#person-search').value=d.people[Number(b.dataset.person)][1];render();});
      };
      $('#person-search').addEventListener('input',render);render();
@@ -470,7 +480,8 @@ async function tools(id){
        m.entries=[];m.pins=[];m.lines=[];
        pts.forEach(p=>{const pic=routePic(p);addEntry(m,p,{images:pic?[pic]:[]});});connect(m);
        let km=0;for(let i=1;i<pts.length;i++)km+=distance(pts[i-1],pts[i]);
-       let h='<div class="study-route-pictures">'+pts.map(p=>'<div><b>'+esc(p.name)+'</b>'+R.studyThumb(routePic(p))+'</div>').join('')+'</div>';
+       R.distinctPlacePictures(m);
+       let h='<div class="study-route-pictures">'+pts.map((p,i)=>'<div><b>'+esc(p.name)+'</b>'+R.studyThumb(m.entries[i]?.images[0]||routePic(p))+'</div>').join('')+'</div>';
        h+='<div class="stat-row"><div><b>'+km.toFixed(1)+' km</b><span>Straight-line distance</span></div><div><b>'+(km*.621371).toFixed(1)+' mi</b><span>Miles</span></div><div><b>'+(km*1.25).toFixed(1)+' km</b><span>Estimated ancient road distance</span></div></div>';
        if(id==='btl-distance'){
          h+=table(['Travel method','Assumed daily distance','Estimated travel time'],[['On foot',30],['Donkey / caravan',25],['Mounted',50],['Ship',100]].map(([n,v])=>[esc(n),esc(v+' km / day'),esc(((n==='Ship'?km:km*1.25)/v).toFixed(1)+' days')]))+'<p class="muted">Travel times are approximate and depend on terrain, weather, and route.</p>';
@@ -498,6 +509,7 @@ async function tools(id){
    const g=await R.gazetteer();
    if(id==='ba-book-explorer'){
      await R.loadAtlasPictures();
+     await R.loadStudyPictures();
      R.atlasPictureLayer=id;
      m.custom=section('Book & Chapter Map Explorer','<div class="form-row"><label>Book<select id="explore-book">'+g.books.map((b,i)=>'<option value="'+i+'">'+esc(b[1])+'</option>').join('')+'</select></label><label>Chapter<select id="explore-chapter"></select></label></div><div id="explore-results"></div>');
      m.mount=()=>{
@@ -594,6 +606,7 @@ function lifespans(arr){
 }
 function placeResults(m){
  if(!m.entries.length)return '<p class="muted">No places selected or found.</p>';
+ R.distinctPlacePictures(m);
  return '<p class="muted">'+m.entries.length+' places</p>'+table(['#','Place','Date','Details','3D Globe'],m.entries.map((e,i)=>[
  String(i+1),'<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b>'+(['ba-book-explorer','btl-smart-search','btl-map-builder'].includes(R.state.id)||['btl-smart-search','btl-map-builder'].includes(R.studyPictureLayer)?R.studyThumb(e.images[0]):'')+'</span>',esc(e.date),esc(e.desc)+(e.raw.scripture?'<div class="scripture">'+esc(e.raw.scripture)+'</div>':''),globeButton(e)
  ]));

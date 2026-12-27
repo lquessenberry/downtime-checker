@@ -661,13 +661,6 @@
         },
         "visuals": [
           {
-            "src": "/bible-release5/img/antiochus4-coin.webp",
-            "caption": "Coin of Antiochus IV Epiphanes",
-            "kind": "coin",
-            "width": 720,
-            "height": 359
-          },
-          {
             "src": "/bible-release5/img/scipio.webp",
             "caption": "Bust traditionally identified as Scipio Africanus — historical engraving",
             "kind": "bust",
