@@ -22,7 +22,8 @@ $install = file_get_contents(dirname(__DIR__, 2) . '/web/modules/custom/gs_billi
 $rollout = file_get_contents(dirname(__DIR__, 2) . '/docker/brand-rollout.php');
 $ok('repair skips modules that are not installed', str_contains($install, 'moduleExists($module)') && str_contains($install, 'Creating it early makes Drupal refuse the install.'));
 $ok('rollout repairs dependencies only after modules are enabled', str_contains($rollout, 'Repaired missing dependencies') && !preg_match('/foreach \(\$modules as \$module\) \{\s*if \(function_exists\(\'gs_billing_repair_dependencies\'\)\)/', $rollout));
-$ok('rollout removes leftover config without marking field values deleted', str_contains($rollout, 'marks stored values deleted') && str_contains($rollout, "database()->delete('config')"));
+$ok('rollout preserves field config and content types', str_contains($rollout, 'field.storage.') && str_contains($rollout, 'node.type.') && !str_contains($rollout, "database()->delete('config')"));
+$ok('rollout fails instead of deleting data when leftover config blocks install', str_contains($rollout, 'without deleting the data those objects describe'));
 
 $cache = file_get_contents(dirname(__DIR__, 2) . '/web/modules/custom/gs_digest/src/EventSubscriber/DeniedWikiCacheSubscriber.php');
 $ok('denied wiki responses are private and not stored', str_contains($cache, 'private, no-store') && str_contains($cache, 'getStatusCode() !== 403'));

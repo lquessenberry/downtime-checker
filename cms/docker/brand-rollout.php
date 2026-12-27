@@ -34,6 +34,11 @@ if (!\Drupal::moduleHandler()->moduleExists('gs_support')) {
     }
     $removed = 0;
     foreach ($names as $name) {
+      // Content types and field config can still describe stored content.
+      // Leave them. A leftover role or display can be removed so install can proceed.
+      if (str_starts_with($name, 'field.storage.') || str_starts_with($name, 'field.field.') || str_starts_with($name, 'node.type.') || str_starts_with($name, 'taxonomy.vocabulary.')) {
+        continue;
+      }
       $config = \Drupal::configFactory()->getEditable($name);
       if (!$config->isNew()) {
         $config->delete();
@@ -72,52 +77,24 @@ $clearOrphanConfig = static function (string $module) use ($log): void {
   foreach (['/config/install', '/config/optional'] as $suffix) {
     foreach (glob($base . $suffix . '/*.yml') ?: [] as $file) {
       $name = basename($file, '.yml');
-      if (\Drupal::config($name)->isNew()) {
+      // Field storage, field config, content types, and vocabularies can still
+      // describe stored content. Leave them in place. If Drupal then refuses
+      // the install because that config already exists, the rollout fails
+      // without deleting the data those objects describe.
+      if (str_starts_with($name, 'field.storage.') || str_starts_with($name, 'field.field.') || str_starts_with($name, 'node.type.') || str_starts_with($name, 'taxonomy.vocabulary.')) {
         continue;
       }
-      // Delete the config row directly. Loading and deleting a field config
-      // entity marks stored values deleted, which drops tool and contact data.
-      \Drupal::database()->delete('config')->condition('name', $name)->execute();
-      $removed++;
+      $config = \Drupal::configFactory()->getEditable($name);
+      if (!$config->isNew()) {
+        $config->delete();
+        $removed++;
+      }
     }
   }
   if ($removed) {
-    \Drupal::configFactory()->reset();
-    \Drupal::cache('config')->deleteAll();
-    foreach (['field_storage_config', 'field_config', 'node_type'] as $entityType) {
-      if (\Drupal::entityTypeManager()->hasDefinition($entityType)) {
-        \Drupal::entityTypeManager()->getStorage($entityType)->resetCache();
-      }
-    }
-    \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
     $log("Removed {$removed} leftover {$module} config objects so the module can install.");
   }
 };
-/**
- * Drop a disabled module's empty schema tables so reinstall can recreate them.
- * Tables that still hold rows are left in place.
- */
-function gs_brand_rollout_drop_empty_schema(string $module): void {
-  $install = \Drupal::service('extension.list.module')->getPath($module) . '/' . $module . '.install';
-  if (!is_file($install)) {
-    return;
-  }
-  require_once $install;
-  $hook = $module . '_schema';
-  if (!function_exists($hook)) {
-    return;
-  }
-  $schema = \Drupal::database()->schema();
-  foreach (array_keys($hook()) as $table) {
-    if (!$schema->tableExists($table)) {
-      continue;
-    }
-    $count = (int) \Drupal::database()->select($table)->countQuery()->execute()->fetchField();
-    if ($count === 0) {
-      $schema->dropTable($table);
-    }
-  }
-}
 
 $billingInstall = \Drupal::service('extension.list.module')->getPath('gs_billing') . '/gs_billing.install';
 if (is_file($billingInstall)) {
@@ -142,7 +119,6 @@ foreach ($modules as $module) {
   }
   try {
     $clearOrphanConfig($module);
-    gs_brand_rollout_drop_empty_schema($module);
     $installer->install([$module], TRUE);
     $log("Enabled {$module}.");
   }

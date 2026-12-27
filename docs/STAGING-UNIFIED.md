@@ -17,7 +17,7 @@ Set `GS_BRAND_BOOTSTRAP=1` only when Lee wants the eight brand databases brought
 On that boot, `cms/docker/brand-rollout.php` runs for each brand URI:
 
 1. Creates `user.role.gs_support_agent` if it is missing, without requiring the optional tour module.
-2. Enables modules in dependency order: tour, gs_support, gs_crm, gs_billing, gs_auth, gs_marketing, gs_persona, gs_demo, gs_funnel, gs_tools, gs_digest, gs_explore, gs_ma.
+2. Enables modules in dependency order: tour, gs_support, gs_crm, gs_billing, gs_auth, gs_marketing, gs_persona, gs_demo, gs_funnel, gs_tools, gs_digest, gs_explore, gs_ma. Repair of missing CRM, billing, and persona fields runs only after those modules are enabled. Leftover field storage, field config, content types, and vocabularies are left in place. If that leftover config blocks an install, the rollout stops instead of deleting it.
 3. Installs missing `gs_subscription` storage and fields, including `field_account`, without overwriting existing field config.
 4. Seeds plans only when no `gs_plan` exists. Creates missing landing pages only. Existing pages and editor changes stay.
 5. Creates `gs_auth.soft_gate` only when it is missing. Sets Donate to `/donate` only when that URL is empty.
@@ -81,7 +81,7 @@ Do not run these without Lee's approval. Staging already serves the nine live do
 
 ## Rollback
 
-- CMS: redeploy the previous staging image. The last documented staging image in `docs/REVENUE-INTEGRATION.md` is `registry.fly.io/globalstatus-cms-stage:pr823-stage-8b4f83ca` (release v75), unless a newer staging image has been deployed since.
+- CMS: redeploy the staging image that already includes the staff wiki hotfix from PR #833. That image is `registry.fly.io/globalstatus-cms-stage@sha256:3d09249a9506ec19b008d45341102ad28c8142d6b7ceb870873df547526e3405` (release v76). Do not roll back to `registry.fly.io/globalstatus-cms-stage:pr823-stage-8b4f83ca` (release v75); that older image exposed staff wiki pages.
 - Database: restore the pre-deploy `gs-backup` copies under `/data/backups` for the default site and each brand SQLite file. Module enable and field repair are not undone by an image rollback alone.
 - Leave `/data/multisite` in place. Restore does not rewrite the SQLite files.
 - Unset `GS_BRAND_BOOTSTRAP` and `GS_COMMERCE_ENABLED` after rollback.
