@@ -11,7 +11,7 @@
   var K_FLOOD = "bcf-creation-flood";
   var K_CHART = "bcf-adam-to-jesus";
 
-  var CREDIT = "Biblical chronology and creation/flood study notes synthesized from Genesis 1–11, 1 Kings 6:1, Daniel 9, Luke 1–2, Revelation 12:1–5, Kent Hovind's Creation Seminar & Flood Theory lectures, and historical geology observations. All dates follow the classic 4004 BC Masoretic creation chronology.";
+  var CREDIT = "Biblical chronology and creation/flood study notes synthesized from Genesis 1–11, 1 Kings 6:1, Daniel 9, Luke 1–2, Revelation 12:1–5, Creation Seminar & Flood Theory studies, and historical geology observations. All dates follow the classic 4004 BC Masoretic creation chronology.";
 
   var LAYERS = {};
   LAYERS[K_FLOOD] = {
@@ -20,7 +20,7 @@
     group: "bible-era-0",
     sub: "Creation, Flood & Babel",
     color: "#38bdf8",
-    desc: "12 dated global pins exploring Biblical Creation, the pre-Flood world, and worldwide geological and historical evidence for Noah's Global Flood (2348 BC / Year 1656 AM), pairing Genesis Scripture with Creation Seminar and Hovind Flood Theory observations.",
+    desc: "12 dated global pins exploring Biblical Creation, the pre-Flood world, and worldwide geological and historical evidence for Noah's Global Flood (2348 BC / Year 1656 AM), pairing Genesis Scripture with Creation Seminar and Flood Theory observations.",
     fly: [15.0, 28.0, 19500000]
   };
   LAYERS[K_CHART] = {
@@ -76,7 +76,7 @@
       "Genesis 1:6–7; 5:1–32",
       "“And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament.” (Gen 1:7)",
       "Across ten pre-Flood generations from Adam to Noah, Genesis 5 records an average lifespan above 912 years (excluding Enoch, who was translated at 365).",
-      "In the Creation Seminar and Hovind Flood model, an upper-atmospheric water or crystalline ice canopy shielded early Earth from harsh cosmic and UV radiation while raising barometric pressure and oxygen absorption. That greenhouse-like pre-Flood environment explains both extraordinary human longevity and the fossil record's giant insects, ferns, and reptiles—before the canopy collapsed during the Flood.",
+      "In the Creation Seminar and Flood model, an upper-atmospheric water or crystalline ice canopy shielded early Earth from harsh cosmic and UV radiation while raising barometric pressure and oxygen absorption. That greenhouse-like pre-Flood environment explains both extraordinary human longevity and the fossil record's giant insects, ferns, and reptiles—before the canopy collapsed during the Flood.",
       "Genesis 1:6–7; 5:1–32; 2 Peter 3:5–6; Creation Seminar 1"),
 
     P("mount-ararat", 3, "Mount Ararat · Noah's Ark", 39.7024, 44.2991, CYAN,
@@ -86,7 +86,7 @@
       "“And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.” (Gen 8:4)",
       "God gave exact naval dimensions: 300 cubits long, 50 wide, and 30 high—a 6:1 length-to-width ratio still favored by modern shipbuilders for stability in open swells rather than speed.",
       "Built as a massive barge rather than a pointed boat, the Ark provided roughly 1.4 million cubic feet of interior deck space—comparable to over 500 standard railroad stock cars—easily housing juvenile representatives of each land-dwelling, air-breathing Genesis 'kind' plus a year's provisions. The waters prevailed 150 days before receding as the Ark grounded in the Ararat mountain range.",
-      "Genesis 6–8; Josephus, Antiquities 1.3.5–6; Creation Seminar & Hovind Flood Model"),
+      "Genesis 6–8; Josephus, Antiquities 1.3.5–6; Creation Seminar & Flood Model"),
 
     P("mid-atlantic-ridge", 4, "Fountains of the Great Deep", 25.00, -45.00, CYAN,
       "Fountains of the Great Deep — Mid-Atlantic Ridge", "2348 BC · Year 1656 AM",
@@ -94,8 +94,8 @@
       "Genesis 7:11; Psalm 104:6–9",
       "“In the six hundredth year of Noah's life... the same day were all the fountains of the great deep broken up, and the windows of heaven were opened.” (Gen 7:11)",
       "Genesis names the bursting of subterranean waters first—before the forty days of rain—marking a planet-wide crustal rupture.",
-      "The Hovind Flood Theory highlights the 40,000-mile seam stitching Earth's ocean floors like a baseball cover. When pressurized subterranean reservoirs ruptured along these fractures, scalding water and magma surged upward, triggering global tsunamis, rapid sediment transport, and swift continental shifting—leaving matching coastlines and ocean trenches as scars of a single catastrophic year.",
-      "Genesis 7:11; 8:2; The Hovind Theory about the Flood"),
+      "The Flood Theory highlights the 40,000-mile seam stitching Earth's ocean floors like a baseball cover. When pressurized subterranean reservoirs ruptured along these fractures, scalding water and magma surged upward, triggering global tsunamis, rapid sediment transport, and swift continental shifting—leaving matching coastlines and ocean trenches as scars of a single catastrophic year.",
+      "Genesis 7:11; 8:2; The Flood Theory"),
 
     P("grand-canyon", 5, "Grand Canyon Erosion", 36.1069, -112.1129, CYAN,
       "Grand Canyon — Rapid Post-Flood Water Erosion", "c. 2348–2200 BC",
@@ -104,7 +104,7 @@
       "“And the waters returned from off the earth continually: and after the end of the hundred and fifty days the waters were abated.” (Gen 8:3)",
       "Receding Flood waters and massive trapped inland basins scoured newly laid, water-saturated sediments across continental interiors.",
       "Uniformitarian geology claims the Colorado River slowly carved the Grand Canyon over millions of years—yet the river enters the Kaibab Uplift at ~2,800 ft elevation while the plateau rises above 7,000 ft, meaning water would have had to flow uphill without a breached dam. In the Flood model, a vast post-Flood inland lake trapped behind the Kaibab ridge burst its rim, carving the canyon rapidly through soft sediment.",
-      "Genesis 8:1–5; Creation Seminar 1 & Hovind Flood Theory"),
+      "Genesis 8:1–5; Creation Seminar & Flood Theory"),
 
     P("mount-st-helens", 6, "Mount St. Helens Analog", 46.1914, -122.1956, EMERALD,
       "Mount St. Helens — Rapid Canyon & Polystrate Analog", "1980–1982 · Modern Flood Analog",
@@ -130,7 +130,7 @@
       "Genesis 7:19–20; Psalm 104:6–8",
       "“The waters stood above the mountains. At thy rebuke they fled... They go up by the mountains; they go down by the valleys unto the place which thou hast founded for them.” (Ps 104:6–8)",
       "Psalm 104 describes the closing stage of the Flood: mountains buckled upward and ocean basins sank downward so the global waters drained off the continents.",
-      "Clams, ammonites, crinoids, and marine limestones sit near the summit of Mount Everest—and many fossil clams are found tightly closed, proving they were buried alive before their muscles could relax and open. In the Hovind Flood model, pre-Flood mountains were much lower; late-Flood crustal buckling pushed marine-fossil-bearing strata five miles into the sky.",
+      "Clams, ammonites, crinoids, and marine limestones sit near the summit of Mount Everest—and many fossil clams are found tightly closed, proving they were buried alive before their muscles could relax and open. In the Flood model, pre-Flood mountains were much lower; late-Flood crustal buckling pushed marine-fossil-bearing strata five miles into the sky.",
       "Genesis 7:19–20; Psalm 104:6–9; Creation Seminar 1"),
 
     P("siberian-mammoths", 9, "Siberian Frozen Mammoths", 67.50, 134.00, CYAN,
@@ -139,8 +139,8 @@
       "Genesis 8:22; Job 38:29–30",
       "“While the earth remaineth, seedtime and harvest, and cold and heat, and summer and winter, and day and night shall not cease.” (Gen 8:22)",
       "Only after the Flood does Scripture introduce sharp seasonal extremes of winter and cold, alongside Job's repeated references to ice and frost.",
-      "In the Hovind Flood Theory, an ice comet or collapsed polar ice canopy coupled with warm post-Flood oceans triggered a rapid, single Ice Age. Thousands of woolly mammoths perished in Arctic Siberia—some frozen standing upright with undigested buttercups and temperate grasses still inside their stomachs—pointing to a sudden flash-freeze from a formerly mild climate rather than slow glacial creep.",
-      "Genesis 8:22; Job 37–38; The Hovind Theory about the Flood"),
+      "In the Flood Theory, an ice comet or collapsed polar ice canopy coupled with warm post-Flood oceans triggered a rapid, single Ice Age. Thousands of woolly mammoths perished in Arctic Siberia—some frozen standing upright with undigested buttercups and temperate grasses still inside their stomachs—pointing to a sudden flash-freeze from a formerly mild climate rather than slow glacial creep.",
+      "Genesis 8:22; Job 37–38; The Flood Theory"),
 
     P("flood-legends", 10, "Global Flood Legends", 31.32, 45.63, GOLD,
       "Global Flood Legends — Sumer, China, Americas & Pacific", "c. 2348–2100 BC",
@@ -387,7 +387,7 @@
     out.push('<div class="bcf-note">' + esc(p.sNote) + '</div>');
     out.push('</div>');
     out.push('<div class="bcf-box bcf-evidence">');
-    out.push('<div class="bcf-box-title">Evidence &amp; Hovind Theory Notes</div>');
+    out.push('<div class="bcf-box-title">Evidence &amp; Flood Theory Notes</div>');
     out.push('<div class="bcf-etext">' + esc(p.hText) + '</div>');
     out.push('<div class="bcf-wit">Reference: ' + esc(p.witnesses) + '</div>');
     out.push('</div>');

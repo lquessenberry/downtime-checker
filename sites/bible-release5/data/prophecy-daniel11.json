@@ -586,7 +586,7 @@
           },
           {
             "src": "/bible-release5/img/dore-heliodorus.webp",
-            "caption": "Heliodorus driven from the Temple — Gustave Doré",
+            "caption": "Heliodorus driven from the Temple",
             "kind": "art",
             "width": 607,
             "height": 760
@@ -738,7 +738,7 @@
         "visuals": [
           {
             "src": "/bible-release5/img/maccabees.webp",
-            "caption": "Judas Maccabeus before the Army of Nicanor — Gustave Doré",
+            "caption": "Judas Maccabeus before the army of Nicanor",
             "kind": "art",
             "width": 720,
             "height": 580
@@ -1948,6 +1948,6 @@
         ]
       }
     ],
-    "credit": "KJV Scripture; Herodotus; Polybius, Histories; Livy, History of Rome; Diodorus Siculus; Josephus, Antiquities of the Jews; 1–2 Maccabees; Jerome, Commentary on Daniel. Map routes are approximate. Historical images: public-domain and CC0 works from Wikimedia Commons."
+    "credit": ""
   }
 }

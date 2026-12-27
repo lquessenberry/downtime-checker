@@ -40,7 +40,7 @@
  "views": {
   "first": {
    "name": "First-Century View",
-   "subtitle": "Bruce Gore / Partial Preterist",
+   "subtitle": "First-Century / Partial Preterist",
    "color": "#f97316",
    "stops": [
     "babylon",
@@ -1300,7 +1300,7 @@
      ],
      "label": "Daniel 2:41-43",
      "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
-     "history": "Bruce Gore’s First-Century reading places the iron and clay within first-century Imperial Rome: Rome’s strong iron rule mixed with weaker, divided peoples and rulers, including the Herodian rulers and factions of Judea, which did not hold together.",
+     "history": "The First-Century reading places the iron and clay within first-century Imperial Rome: Rome’s strong iron rule mixed with weaker, divided peoples and rulers, including the Herodian rulers and factions of Judea, which did not hold together.",
      "visuals": [
       "vespasian",
       "titus"
@@ -4831,7 +4831,7 @@
    ]
   }
  ],
- "credit": "KJV Scripture; Herodotus; Polybius; Livy; Josephus; Eusebius; Procopius. Interpretations are attributed to each view so readers can compare them with Scripture. Map territories are approximate. Historical images: public-domain and CC0 works from Wikimedia Commons.",
+ "credit": "",
  "visuals": {
   "babylon-lion": {
    "src": "/bible-release5/img/babylon-lion.webp",
@@ -4870,7 +4870,7 @@
   },
   "dore-beasts": {
    "src": "/bible-release5/img/dore-beasts.webp",
-   "caption": "Daniel’s Vision of the Four Beasts — Gustave Doré",
+   "caption": "Daniel’s vision of the four beasts",
    "kind": "art",
    "width": 720,
    "height": 570
@@ -4947,7 +4947,7 @@
   },
   "jerusalem": {
    "src": "/bible-release5/img/jerusalem.webp",
-   "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+   "caption": "The destruction of the Temple of Jerusalem",
    "kind": "art",
    "width": 720,
    "height": 518
@@ -4961,35 +4961,35 @@
   },
   "durer13": {
    "src": "/bible-release5/img/durer13.webp",
-   "caption": "The seven-headed beast — Albrecht Dürer, Apocalypse, 1498",
+   "caption": "The seven-headed beast — Revelation 13",
    "kind": "art",
    "width": 567,
    "height": 760
   },
   "durer17": {
    "src": "/bible-release5/img/durer17.webp",
-   "caption": "The woman riding the scarlet beast — Albrecht Dürer, 1498",
+   "caption": "The woman riding the scarlet beast — Revelation 17",
    "kind": "art",
    "width": 545,
    "height": 760
   },
   "durer18": {
    "src": "/bible-release5/img/durer18.webp",
-   "caption": "Burning city and the angel with the key — Albrecht Dürer, 1498",
+   "caption": "Burning city and the angel with the key — Revelation",
    "kind": "art",
    "width": 562,
    "height": 760
   },
   "durer-lamb": {
    "src": "/bible-release5/img/durer-lamb.webp",
-   "caption": "Adoration of the Lamb — Albrecht Dürer, Apocalypse, 1498",
+   "caption": "Adoration of the Lamb — Revelation 5",
    "kind": "art",
    "width": 539,
    "height": 760
   },
   "durer-dragon": {
    "src": "/bible-release5/img/durer-dragon.webp",
-   "caption": "The woman and the seven-headed dragon — Albrecht Dürer, 1498",
+   "caption": "The woman and the seven-headed dragon — Revelation 12",
    "kind": "art",
    "width": 536,
    "height": 760
@@ -5031,14 +5031,14 @@
   },
   "maccabees": {
    "src": "/bible-release5/img/maccabees.webp",
-   "caption": "Judas Maccabeus before the Army of Nicanor — Gustave Doré",
+   "caption": "Judas Maccabeus before the army of Nicanor",
    "kind": "art",
    "width": 720,
    "height": 580
   },
   "tolbiac": {
    "src": "/bible-release5/img/tolbiac.webp",
-   "caption": "Battle of Tolbiac, AD 496 — Ary Scheffer",
+   "caption": "Battle of Tolbiac, AD 496",
    "kind": "art",
    "width": 720,
    "height": 642
@@ -5059,7 +5059,7 @@
   },
   "cyrus-dore": {
    "src": "/bible-release5/img/cyrus-dore.webp",
-   "caption": "Cyrus Restores the Vessels of the Temple — Gustave Doré",
+   "caption": "Cyrus restores the vessels of the Temple",
    "kind": "art",
    "width": 603,
    "height": 760
@@ -5073,7 +5073,7 @@
   },
   "stpeter-interior": {
    "src": "/bible-release5/img/stpeter-interior.webp",
-   "caption": "Interior of St. Peter’s Basilica, Vatican — Giovanni Paolo Panini",
+   "caption": "Interior of St. Peter’s Basilica, Vatican",
    "kind": "art",
    "width": 720,
    "height": 459
@@ -5108,35 +5108,35 @@
   },
   "dore-babylon": {
    "src": "/bible-release5/img/dore-babylon.webp",
-   "caption": "Isaiah’s Vision of the Destruction of Babylon — Gustave Doré",
+   "caption": "Isaiah’s vision of the destruction of Babylon",
    "kind": "art",
    "width": 720,
    "height": 563
   },
   "dore-belshazzar": {
    "src": "/bible-release5/img/dore-belshazzar.webp",
-   "caption": "Daniel Interprets the Writing on the Wall — Gustave Doré",
+   "caption": "Daniel interprets the writing on the wall",
    "kind": "art",
    "width": 607,
    "height": 760
   },
   "dore-heliodorus": {
    "src": "/bible-release5/img/dore-heliodorus.webp",
-   "caption": "Heliodorus driven from the Temple — Gustave Doré",
+   "caption": "Heliodorus driven from the Temple",
    "kind": "art",
    "width": 607,
    "height": 760
   },
   "dream": {
    "src": "/bible-release5/img/dream.webp",
-   "caption": "Nebuchadnezzar’s Dream — Wolfgang Kilian, 1623",
+   "caption": "Nebuchadnezzar’s dream — Daniel 2",
    "kind": "art",
    "width": 556,
    "height": 760
   },
   "new-jerusalem": {
    "src": "/bible-release5/img/new-jerusalem.webp",
-   "caption": "The New Jerusalem — Julius Schnorr von Carolsfeld, 1860",
+   "caption": "The New Jerusalem — Revelation 21",
    "kind": "art",
    "width": 720,
    "height": 592

@@ -61,7 +61,7 @@
           "kind": "photo",
           "width": 720,
           "height": 568,
-          "credit": "FDV / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+          "credit": ""
         },
         {
           "src": "/bible-release5/img/church-ephesus-theater.jpg",
@@ -69,7 +69,7 @@
           "kind": "photo",
           "width": 720,
           "height": 540,
-          "credit": "Jordan Klein / Wikimedia Commons, CC BY 2.0 (resized)"
+          "credit": ""
         }
       ]
     },
@@ -106,7 +106,7 @@
           "kind": "photo",
           "width": 720,
           "height": 405,
-          "credit": "A.Savin / Wikimedia Commons, FAL (resized)"
+          "credit": ""
         }
       ]
     },
@@ -149,7 +149,7 @@
           "kind": "photo",
           "width": 720,
           "height": 220,
-          "credit": "Lestat (Jan Mehlich) / Wikimedia Commons, CC BY-SA 3.0 (resized)"
+          "credit": ""
         },
         {
           "src": "/bible-release5/img/church-pergamon-asclepieion.jpg",
@@ -157,7 +157,7 @@
           "kind": "photo",
           "width": 720,
           "height": 463,
-          "credit": "Radosław Botev / Wikimedia Commons, CC BY 3.0 pl (resized)"
+          "credit": ""
         }
       ]
     },
@@ -194,15 +194,15 @@
           "kind": "photo",
           "width": 720,
           "height": 480,
-          "credit": "Klaus-Peter Simon / Wikimedia Commons, CC BY-SA 3.0 (resized)"
+          "credit": ""
         },
         {
           "src": "/bible-release5/img/church-thyatira-madder.jpg",
-          "caption": "Madder plant and its root, a source of red dye — Köhler’s Medizinal-Pflanzen",
+          "caption": "Madder plant and its root, a source of red dye",
           "kind": "photo",
           "width": 720,
           "height": 936,
-          "credit": "Franz Eugen Köhler / Wikimedia Commons, Public domain (resized)"
+          "credit": ""
         }
       ]
     },
@@ -239,7 +239,7 @@
           "kind": "photo",
           "width": 720,
           "height": 775,
-          "credit": "Klaus-Peter Simon / Wikimedia Commons, CC BY 3.0 (resized)"
+          "credit": ""
         }
       ]
     },
@@ -282,7 +282,7 @@
           "kind": "photo",
           "width": 720,
           "height": 482,
-          "credit": "Simon Jenkins / Wikimedia Commons, CC BY-SA 2.0 (resized)"
+          "credit": ""
         }
       ]
     },
@@ -325,7 +325,7 @@
           "kind": "photo",
           "width": 720,
           "height": 540,
-          "credit": "Rjdeadly / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+          "credit": ""
         },
         {
           "src": "/bible-release5/img/church-hierapolis-springs.jpg",
@@ -333,7 +333,7 @@
           "kind": "photo",
           "width": 720,
           "height": 540,
-          "credit": "Pvasiliadis / Wikimedia Commons, CC BY-SA 3.0 (resized)"
+          "credit": ""
         }
       ]
     }
@@ -362,15 +362,15 @@
         "kind": "photo",
         "width": 720,
         "height": 405,
-        "credit": "Stargirl351 / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+        "credit": ""
       }
     ]
   },
   "churchAges": {
     "title": "Seven Churches: Historical Cities & Church Ages",
-    "gore": {
-      "title": "Bruce Gore’s historical pattern: persecution, comfort, and faithfulness",
-      "intro": "Bruce Gore observed that the churches under the greatest pressure received Christ’s strongest praise, while the most comfortable churches received His harshest rebuke.",
+    "pattern": {
+      "title": "A historical pattern: persecution, comfort, and faithfulness",
+      "intro": "The churches under the greatest pressure received Christ’s strongest praise, while the most comfortable churches received His harshest rebuke.",
       "groups": [
         {
           "kind": "praise",
@@ -388,7 +388,7 @@
           "text": "These three churches received both commendation and correction."
         }
       ],
-      "focusIntro": "Bruce Gore’s seven areas of spiritual focus"
+      "focusIntro": "Seven areas of spiritual focus"
     },
     "intro": "Seven approximate eras of church history, compared with the seven churches of Revelation 2–3. This reading follows the overall decline from the fire of Pentecost to lukewarm self-sufficiency, while recognizing the faithful believers and revivals that God preserved.",
     "overlap": "Balance note — David Guzik: The boundaries between these eras are approximate, and the eras overlap. In particular, the final four church conditions — Thyatira, Sardis, Philadelphia, and Laodicea — continue alongside one another to the end. Each letter also remains a message to the original church and a lesson for believers in every age.",
@@ -412,11 +412,11 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-ephesus.jpg",
-            "caption": "Pentecost — Duccio di Buoninsegna, 1308–1311",
+            "caption": "Pentecost — the disciples filled with the Holy Spirit",
             "kind": "art",
             "width": 800,
             "height": 710,
-            "credit": "Duccio di Buoninsegna / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ]
       },
@@ -439,19 +439,19 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-smyrna.jpg",
-            "caption": "The Christian Martyrs’ Last Prayer — Jean-Léon Gérôme, 1863–1883",
+            "caption": "The Christian martyrs’ last prayer",
             "kind": "art",
             "width": 800,
             "height": 467,
-            "credit": "Jean-Léon Gérôme / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           },
           {
             "src": "/bible-pictures/img/church-age-smyrna-catacombs.jpg",
-            "caption": "The Catacombs of Rome, burial places of early Christians — Adolphe Rouargue, 1860s",
+            "caption": "The Catacombs of Rome, burial places of early Christians",
             "kind": "art",
             "width": 540,
             "height": 800,
-            "credit": "Adolphe Rouargue / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ]
       },
@@ -474,11 +474,11 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-pergamum.jpg",
-            "caption": "The First Council of Nicaea (AD 325), convened by Emperor Constantine — Michael Damaskinos, 1591",
+            "caption": "The First Council of Nicaea (AD 325), convened by Emperor Constantine",
             "kind": "art",
             "width": 597,
             "height": 800,
-            "credit": "Michael Damaskinos / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ]
       },
@@ -501,11 +501,11 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-thyatira.jpg",
-            "caption": "Choir of Chartres Cathedral, a great medieval church — Sergent-Marceau, 1782",
+            "caption": "Choir of Chartres Cathedral, a great medieval church",
             "kind": "art",
             "width": 548,
             "height": 800,
-            "credit": "Sergent-Marceau / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ]
       },
@@ -528,11 +528,11 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-sardis.jpg",
-            "caption": "Martin Luther posting his Ninety-five Theses at Wittenberg — Julius Hübner, 1878",
+            "caption": "Martin Luther posting his Ninety-five Theses at Wittenberg, 1517",
             "kind": "art",
             "width": 800,
             "height": 460,
-            "credit": "Julius Hübner / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ]
       },
@@ -555,11 +555,11 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-philadelphia.jpg",
-            "caption": "An open-air camp meeting revival in North America — J. Milbert and M. Dubourg, 1819",
+            "caption": "An open-air camp meeting revival in North America, 1819",
             "kind": "art",
             "width": 800,
             "height": 538,
-            "credit": "Jacques Gérard Milbert and M. Dubourg / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           },
           {
             "src": "/bible-pictures/img/church-age-philadelphia-mission.jpg",
@@ -567,7 +567,7 @@
             "kind": "art",
             "width": 615,
             "height": 800,
-            "credit": "London Missionary Society / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ]
       },
@@ -590,11 +590,11 @@
         "visuals": [
           {
             "src": "/bible-pictures/img/church-age-laodicea.jpg",
-            "caption": "The Light of the World — William Holman Hunt, 1851–1853. Christ knocks at a door with no outside handle; it must be opened from within (Revelation 3:20).",
+            "caption": "Christ knocking at the door — “Behold, I stand at the door, and knock” (Revelation 3:20). Christ knocks at a door with no outside handle; it must be opened from within.",
             "kind": "art",
             "width": 403,
             "height": 800,
-            "credit": "William Holman Hunt / Wikimedia Commons, Public domain (resized)"
+            "credit": ""
           }
         ],
         "prosperity": "The Prosperity Gospel equates material wealth, status, and comfortable mega-entertainment with God’s blessing. It repeats Laodicea’s boast, “I am rich, and increased with goods, and have need of nothing” (Revelation 3:17), while those who follow it may be spiritually wretched, poor, blind, and naked.",

@@ -621,7 +621,7 @@
         ["What Modern Linguistics Finds", "Modern comparative linguistics identifies Scythian and Cimmerian as Indo-European (Iranian) languages, not Semitic Hebrew. This is the main reason most historians today do not accept the name links between Bit-Humri, the Cimmerians, the Saka, and the Saxons."]
       ],
       source: "Behistun Inscription of Darius I (c. 520 BC); Assyrian royal annals naming the Gimirri; 2 Kings 17:6",
-      timeline: "c. 714 BC (Assyrian records of the Gimirri) \u2192 722\u2013720 BC (deportation of Israel) \u2192 c. 520 BC (Behistun Inscription names the Saka) \u2192 1835\u20131847 (Behistun deciphered by Henry Rawlinson) \u2192 1800s (name links proposed in European books)"
+      timeline: "c. 714 BC (Assyrian records of the Gimirri) \u2192 722\u2013720 BC (deportation of Israel) \u2192 c. 520 BC (Behistun Inscription names the Saka) \u2192 1835\u20131847 (Behistun inscription deciphered) \u2192 1800s (name links proposed in European books)"
     },
     {
       id: "ev-smithsonian-1856",

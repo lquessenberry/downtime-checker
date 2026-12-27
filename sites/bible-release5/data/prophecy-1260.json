@@ -307,7 +307,7 @@
         "historicalVisuals": [
           {
             "src": "/bible-release5/img/jerusalem.webp",
-            "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+            "caption": "The destruction of the Temple of Jerusalem",
             "kind": "art",
             "width": 720,
             "height": 518
@@ -764,7 +764,7 @@
           },
           {
             "src": "/bible-release5/img/tolbiac.webp",
-            "caption": "Battle of Tolbiac, AD 496 — Ary Scheffer",
+            "caption": "Battle of Tolbiac, AD 496",
             "kind": "art",
             "width": 720,
             "height": 642
@@ -872,14 +872,14 @@
         "historicalVisuals": [
           {
             "src": "/bible-release5/img/berthier.jpg",
-            "caption": "Marshal Louis-Alexandre Berthier — after Jacques Augustin Catherine Pajou",
+            "caption": "Marshal Louis-Alexandre Berthier",
             "kind": "art",
             "width": 517,
             "height": 800
           },
           {
             "src": "/bible-release5/img/rome-1798.jpg",
-            "caption": "Entry of the French Army into Rome, 15 February 1798 — Hippolyte Lecomte",
+            "caption": "Entry of the French Army into Rome, 15 February 1798",
             "kind": "art",
             "width": 720,
             "height": 556
@@ -940,7 +940,7 @@
           },
           {
             "src": "/bible-release5/img/william-miller.jpg",
-            "caption": "William Miller, preacher during the 1843–1844 revival — Horace Bundy",
+            "caption": "William Miller, preacher during the 1843–1844 revival",
             "kind": "bust",
             "width": 631,
             "height": 800
