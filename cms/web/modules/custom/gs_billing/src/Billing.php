@@ -275,6 +275,19 @@ final class Billing {
     if (($contact = $sub->get('field_contact')->entity) && $amount > 0) {
       $this->crm->upsertContact((string) $contact->get('field_email')->value, ['lifecycle' => 'customer']);
       $this->crm->touch('purchase', $this->nodes()->load($contact->id()), [], ['value_cents' => $amount, 'at' => $at, 'path' => '/subscribe']);
+      if (\Drupal::moduleHandler()->moduleExists('gs_ma') && \Drupal\gs_ma\Engine\Flag::enabled()) {
+        try {
+          \Drupal::service('gs_ma.engine')->convert([
+            'email' => (string) $contact->get('field_email')->value,
+            'kind' => 'subscription',
+            'value_cents' => $amount,
+            'path' => '/subscribe',
+          ], $at);
+        }
+        catch (\Throwable $e) {
+          \Drupal::logger('gs_ma')->error('Conversion bridge failed: @m', ['@m' => $e->getMessage()]);
+        }
+      }
     }
   }
 

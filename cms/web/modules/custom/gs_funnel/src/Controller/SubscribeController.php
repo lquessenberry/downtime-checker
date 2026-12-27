@@ -41,6 +41,9 @@ final class SubscribeController extends ControllerBase {
       return $this->respond($wantsJson, 400, ['ok' => FALSE, 'error' => 'body'], '');
     }
     $result = $this->leads->capture($in, self::clientId($request->getClientIp()), \Drupal::time()->getRequestTime());
+    if ($result['lead_id'] !== NULL && \Drupal::moduleHandler()->moduleExists('gs_ma')) {
+      \Drupal\gs_ma\Hook\MaHooks::onFunnelLead($in);
+    }
     if ($result['lead_id'] !== NULL) {
       // The first email is "immediate". Never let a send problem fail the sign-up.
       try {
