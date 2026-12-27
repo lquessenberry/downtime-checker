@@ -315,6 +315,7 @@ def build_layers(site, layers):
         add_bible_american_missions(site, dest)
         add_bible_law_america(site, dest)
         add_bible_women_of_god(site, dest)
+        add_bible_ten_plagues(site, dest)
         add_bible_rev12_sky(site, dest)
         add_bible_creation_flood(site, dest)
         add_bible_gospels(site, dest)
@@ -1031,6 +1032,24 @@ def add_bible_women_of_god(site, dest):
          '  <script src="/bible-women-of-god.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible women of god script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-women-of-god.css?v=%s" />\n</head>' % v, "bible women of god css"),
+    ])
+
+
+BIBLE_TEN_PLAGUES_DIR = os.path.join(OUT, "bible-ten-plagues")
+
+
+def add_bible_ten_plagues(site, dest):
+    """GS-327, globalbiblehistory only: Ten Plagues of Egypt (Exodus 7-12), 10 numbered dated (1446 BC) pins
+    across Egypt, under 1500-1050 BC Exodus, Conquest & Judges (bible-era-2). Loads before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-ten-plagues.js", "bible-ten-plagues.css"):
+        shutil.copyfile(os.path.join(BIBLE_TEN_PLAGUES_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-ten-plagues.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible ten plagues script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-ten-plagues.css?v=%s" />\n</head>' % v, "bible ten plagues css"),
     ])
 
 BIBLE_LAW_AMERICA_DIR = os.path.join(OUT, "bible-law-america")
