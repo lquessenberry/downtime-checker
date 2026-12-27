@@ -116,6 +116,11 @@ $head_pos = stripos($body, '</head>');
 if ($inject !== '' && $head_pos !== FALSE) {
   $body = substr_replace($body, $inject, $head_pos, 0);
 }
+// Hold layer activations until package permissions are known (globe-gate.js).
+// Synchronous and in <head>, so it wraps the layer APIs before the app scripts run.
+$gate = '<script src="/gs-front/globe-gate.js?v=' . GSF_VER . '"></script>';
+$head_pos = stripos($body, '</head>');
+$body = $head_pos === FALSE ? $gate . $body : substr_replace($body, $gate, $head_pos, 0);
 $hasSg = !empty($_COOKIE['gs_sg']);
 if ($hasSg) {
   header('Cache-Control: private, no-store');
