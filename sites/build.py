@@ -80,7 +80,7 @@ BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
 BIBLE_RELEASE4_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
 # globalbiblehistory only (Will, Dec 25 2026, GS-265): Release 5 — Prophecy category
-# (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+# (Nebuchadnezzar's Kingdoms -> Medieval Christendom, 7 Churches by Era), Competing Exodus Routes,
 # Animated Biblical Battles & Bonus Atlas.
 BIBLE_RELEASE5_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE5_DIR = os.path.join(OUT, "bible-release5")
@@ -809,7 +809,7 @@ def add_bible_release4(site, dest):
 
 
 def add_bible_release5(site, dest):
-    """Prophecy (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+    """Prophecy (Nebuchadnezzar's Kingdoms -> Medieval Christendom, 7 Churches by Era), Competing Exodus Routes,
     Animated Biblical Battles & Bonus Atlas (Release 5) — globalbiblehistory only.
     Loads after bible-release4.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -828,7 +828,7 @@ def add_bible_release5(site, dest):
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
-         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Papal Rome) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Medieval Christendom) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
          '    { id: "bible-study-tools", group: "group-bible-study-tools",',
          "bible prophecy welcome category"),
     ])

@@ -397,3 +397,37 @@
 .br5-70w-cease-list li { margin: 4px 0; }
 .br5-70w-cease-list li b { color: #fde68a; }
 .br5-70w-cease-quote { margin-top: 2px; padding-left: 8px; border-left: 2px solid rgba(253, 224, 71, 0.6); color: #fef3c7; font-style: italic; }
+
+/* Shared note: Daniel's 70 Weeks and the 1,260 / 1,290 days are separate periods */
+.br5-separate-periods {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(14, 116, 144, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-left: 4px solid #38bdf8;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+.br5-separate-title {
+  color: #7dd3fc;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.br5-separate-periods ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.br5-separate-periods li {
+  margin: 0 0 8px;
+  padding-left: 2px;
+}
+.br5-separate-periods li:last-child { margin-bottom: 0; }
+.br5-separate-periods li strong { color: #f8fafc; }
+.br5-separate-refs { margin-top: 4px; gap: 4px; }
+.br5-70w-node:focus { outline: none; }
+.br5-70w-node:focus-visible circle.node-dot { stroke: #38bdf8; stroke-width: 4; }
+
+#br5-panel-bp-1260-days-first-century .br5-70w-svg,
+#br5-panel-bp-1260-years-historicist .br5-70w-svg { aspect-ratio: 740 / 250; }

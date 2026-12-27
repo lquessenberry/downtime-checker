@@ -129,7 +129,7 @@ Site-specific differences:
 
 **Complete Layer & Data Breakdown**
 
-**Prophecy (4):** Nebuchadnezzar's Kingdoms (Babylon → Papal Rome) · Daniel's 70 Weeks (457 BC–AD 34 & AD 70) · Fall of Jerusalem & First Jewish–Roman War (AD 64–74) · Revelation: 7 Churches by Prophetic Era.
+**Prophecy (6):** Nebuchadnezzar's Kingdoms (Babylon → Medieval Christendom) · Daniel's 70 Weeks (457 BC–AD 34 & AD 70) · 1,260 Days — First-Century View (AD 67–70) · 1,260 Years — Historicist View (AD 508–1843) · Fall of Jerusalem & First Jewish–Roman War (AD 64–74) · Revelation: 7 Churches by Prophetic Era.
 
 **Bible Timeline (14):** Play Full Bible Timeline · Play Timeline: Creation, Flood & Babel · Patriarchs & Egypt · Exodus, Conquest & Judges · United Kingdom · Divided Kingdom & Exile · Tribe Migrations & Heraldry · Return, Empires & Maccabees · Life of Jesus · Life of Jesus (3 BC – AD 31) · Early Church & Revelation · Fall of Jerusalem (AD 64–74) · Church History (AD 100 – Present) · Adam to Jesus Lifespans (4004 BC – 3 BC).
 
@@ -147,7 +147,7 @@ Site-specific differences:
 
 **5 BC – AD 33 · Life of Jesus (9):** Jesus · Miracles of Jesus · Miracles & Parables of Jesus (AD 27–31) · Passion Week — Day by Day in Jerusalem (AD 31) · Gospel Harmony: 12 Phases of Jesus' Life · Ancient Jerusalem 3D City Layout · Herod the Great & Roman Judea · Territories: Israel in the Time of Jesus · World Kingdoms: 5 BC – AD 33.
 
-**AD 30 – AD 100 · Early Church & Revelation (13):** Peter & Early Apostles · Peter's Ministry Journeys · Paul's Missionary Journeys · 7 Churches of Revelation · Peoples Present at Pentecost (Acts 2) · Where Books of the Bible Were Written · Fall of Jerusalem & First Jewish–Roman War (AD 64–74) · Revelation & First-Century Context (AD 65–96) · Rome, Paul & Nero's Persecution · Roman Legions & Imperial Garrisons · Daniel's Kingdoms: Rome, 10 Divisions & Papal Rome · Territories: Roman Provinces in Acts & Revelation · World Kingdoms: AD 30 – AD 100.
+**AD 30 – AD 100 · Early Church & Revelation (13):** Peter & Early Apostles · Peter's Ministry Journeys · Paul's Missionary Journeys · 7 Churches of Revelation · Peoples Present at Pentecost (Acts 2) · Where Books of the Bible Were Written · Fall of Jerusalem & First Jewish–Roman War (AD 64–74) · Revelation & First-Century Context (AD 65–96) · Rome, Paul & Nero's Persecution · Roman Legions & Imperial Garrisons · Daniel's Kingdoms: Rome, 10 Divisions & Medieval Christendom · Territories: Roman Provinces in Acts & Revelation · World Kingdoms: AD 30 – AD 100.
 
 **AD 100 – Present · Church History (7):** Early Church, Fathers & Councils (AD 100–600) · Medieval Church, Monasteries & Pre-Reformers (AD 600–1500) · Reformation, Awakenings & Global Missions (AD 1500–1900) · American & Frontier Missions (1607–1900; 16 dated pins) · Modern Church, Bible Translation & Israel (AD 1900–Present) · Women of God Who Shaped History (AD 326–1940; 12 pins) · Law & Legal Theory in America (c. 1446 BC–Present; 17 dated pins).
 
