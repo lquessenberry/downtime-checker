@@ -82,3 +82,6 @@
 
 /* GS-346: show complete images of Creation, Flood, Babel, and the Patriarchs. */
 .bsp-img[src*="/creation-patriarchs-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-347: show complete images of the Exodus, Conquest, and Judges. */
+.bsp-img[src*="/exodus-judges-"] { object-fit: contain; background: #080e1b; }
