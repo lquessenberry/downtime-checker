@@ -28,11 +28,19 @@ $crm->upsertContact($email, [
   'consent' => TRUE,
   'consent_source' => 'funnel:quietearth:/',
 ]);
+$contact->set('field_consent_on', '2020-01-02T03:04:05')->save();
+$crm->upsertContact($email, [
+  'consent' => TRUE,
+  'consent_source' => 'funnel:quietearth:/',
+]);
 $fresh = \Drupal::entityTypeManager()->getStorage('node')->load($contact->id());
 $ok('first consent source stays on the shared contact', (string) $fresh->get('field_consent_source')->value === 'funnel:/start');
+$ok('shared consent time stays with the first consent source', (string) $fresh->get('field_consent_on')->value === '2020-01-02T03:04:05');
 $gsHistory = \Drupal\gs_crm\Crm::listConsentHistory($email, 'globalstatus');
 $qeHistory = \Drupal\gs_crm\Crm::listConsentHistory($email, 'quietearth');
 $ok('each list keeps its own consent record', ($gsHistory[0]['source'] ?? '') === 'funnel:/start' && ($qeHistory[0]['source'] ?? '') === 'funnel:quietearth:/');
+$qeLast = $qeHistory === [] ? [] : $qeHistory[array_key_last($qeHistory)];
+$ok('the later list consent is recorded in that list history', ($qeLast['source'] ?? '') === 'funnel:quietearth:/' && (int) ($qeLast['at'] ?? 0) >= $now);
 
 $leads = \Drupal::service('gs_funnel.leads');
 $gs = $leads->capture(['email' => $email, 'consent' => '1', 'list' => 'globalstatus', 'source_path' => '/start'], 'h:list-consent', $now);

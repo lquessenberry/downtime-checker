@@ -23,30 +23,16 @@ $fail = FALSE;
 // A previous rollout created user.role.gs_support_agent before gs_support was
 // installed. Drupal then refused to install gs_support because that config
 // already existed. Remove only that orphan role, and only while gs_support is
-// still off and its content types were never installed.
+// still off and none of its content types were installed. Displays, views,
+// migrations, and the role stay when support config or content is already there.
 if (!\Drupal::moduleHandler()->moduleExists('gs_support')) {
-  $wikiType = \Drupal::entityTypeManager()->getStorage('node_type')->load('gs_wiki_page');
-  if (!$wikiType) {
-    $dir = \Drupal::service('extension.list.module')->getPath('gs_support') . '/config/install';
-    $names = [];
-    foreach (glob($dir . '/*.yml') ?: [] as $file) {
-      $names[] = basename($file, '.yml');
-    }
-    $removed = 0;
-    foreach ($names as $name) {
-      // Content types and field config can still describe stored content.
-      // Leave them. A leftover role or display can be removed so install can proceed.
-      if (str_starts_with($name, 'field.storage.') || str_starts_with($name, 'field.field.') || str_starts_with($name, 'node.type.') || str_starts_with($name, 'taxonomy.vocabulary.')) {
-        continue;
-      }
-      $config = \Drupal::configFactory()->getEditable($name);
-      if (!$config->isNew()) {
-        $config->delete();
-        $removed++;
-      }
-    }
-    if ($removed) {
-      $log("Removed {$removed} leftover gs_support config objects so the module can install.");
+  $types = \Drupal::entityTypeManager()->getStorage('node_type');
+  $supportInstalled = (bool) ($types->load('gs_wiki_page') || $types->load('gs_kb_article') || $types->load('gs_ticket'));
+  if (!$supportInstalled) {
+    $role = \Drupal::configFactory()->getEditable('user.role.gs_support_agent');
+    if (!$role->isNew()) {
+      $role->delete();
+      $log('Removed the orphan gs_support_agent role so gs_support can install.');
     }
   }
 }
@@ -70,6 +56,12 @@ $modules = [
 $installer = \Drupal::service('module_installer');
 $clearOrphanConfig = static function (string $module) use ($log): void {
   if (\Drupal::moduleHandler()->moduleExists($module)) {
+    return;
+  }
+  // gs_support config can remain while the module is off. Deleting displays,
+  // views, migrations, or the support role loses admin screens and is not
+  // recreated when the module is enabled in place.
+  if ($module === 'gs_support') {
     return;
   }
   $base = \Drupal::service('extension.list.module')->getPath($module);
@@ -146,6 +138,33 @@ foreach ($modules as $module) {
     }
     $fail = TRUE;
     $log("Failed to enable {$module}: " . $e->getMessage());
+  }
+}
+
+// A earlier rollout may have deleted support config and then enabled the
+// module in place. Put back any missing gs_support object. Leave existing
+// config and content unchanged.
+if (\Drupal::moduleHandler()->moduleExists('gs_support')) {
+  $supportRoot = \Drupal::service('extension.list.module')->getPath('gs_support');
+  $restored = 0;
+  foreach (['/config/install', '/config/optional'] as $suffix) {
+    foreach (glob($supportRoot . $suffix . '/*.yml') ?: [] as $file) {
+      $name = basename($file, '.yml');
+      $config = \Drupal::configFactory()->getEditable($name);
+      if (!$config->isNew()) {
+        continue;
+      }
+      $data = \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents($file));
+      if (!is_array($data)) {
+        continue;
+      }
+      unset($data['uuid'], $data['_core']);
+      $config->setData($data)->save(TRUE);
+      $restored++;
+    }
+  }
+  if ($restored) {
+    $log("Restored {$restored} missing gs_support config objects.");
   }
 }
 

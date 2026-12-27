@@ -17,7 +17,7 @@ Set `GS_BRAND_BOOTSTRAP=1` only when Lee wants the eight brand databases brought
 On that boot, `cms/docker/brand-rollout.php` runs for each brand URI:
 
 1. Creates `user.role.gs_support_agent` if it is missing, without requiring the optional tour module.
-2. Enables modules in dependency order: tour, gs_support, gs_crm, gs_billing, gs_auth, gs_marketing, gs_persona, gs_demo, gs_funnel, gs_tools, gs_digest, gs_explore, gs_ma. Repair of missing CRM, billing, and persona fields runs only after those modules are enabled. Leftover field storage, field config, content types, and vocabularies are left in place. If that leftover config blocks an install, the rollout stops instead of deleting it.
+2. Enables modules in dependency order: tour, gs_support, gs_crm, gs_billing, gs_auth, gs_marketing, gs_persona, gs_demo, gs_funnel, gs_tools, gs_digest, gs_explore, gs_ma. Repair of missing CRM, billing, and persona fields runs only after those modules are enabled. Leftover field storage, field config, content types, and vocabularies are left in place. If that leftover config blocks an install, the rollout stops instead of deleting it. When `gs_support` is off and its config remains, rollout keeps the support form displays, views, migrations, and `gs_support_agent` role. If an earlier run already removed one of those objects, the next rollout restores the missing object from the module and leaves existing config unchanged.
 3. Installs missing `gs_subscription` storage and fields, including `field_account`, without overwriting existing field config.
 4. Seeds plans only when no `gs_plan` exists. Creates missing landing pages only. Existing pages and editor changes stay.
 5. Creates `gs_auth.soft_gate` only when it is missing. Sets Donate to `/donate` only when that URL is empty.
@@ -30,7 +30,7 @@ Leave `GS_BRAND_BOOTSTRAP` unset for a normal staging deploy.
 
 ## Consent and lists
 
-QuietEarth stays a separate list. Consent boxes start unticked. quietearth.app home and `/start` offer a QuietEarth list sign-up that posts to `/gs/funnel/subscribe` with `list=quietearth`. Those leads stay on the QuietEarth list and do not receive the Global Status welcome series. A visitor can join only the second list. Each list keeps its own consent history, and a later signup does not replace the first consent source.
+QuietEarth stays a separate list. Consent boxes start unticked. quietearth.app home and `/start` offer a QuietEarth list sign-up that posts to `/gs/funnel/subscribe` with `list=quietearth`. Those leads stay on the QuietEarth list and do not receive the Global Status welcome series. A visitor can join only the second list. Each list keeps its own consent history, and a later signup does not replace the first consent source or the shared consent time. The later consent is recorded in that list's history.
 
 A bare CRM unsubscribe link, the one that says marketing email will stop, unsubscribes that address from every list and campaign, including QuietEarth lead rows. A link with `?list=quietearth` or `?list=globalstatus` still unsubscribes only that list. Invalid tokens stay rejected.
 
@@ -40,7 +40,7 @@ Marketing welcome, digest, and campaign email waits during quiet hours, 9 PM to 
 
 Simulated checkout grants access only when `DRUPAL_ENV` is `local`, `test`, or `dev`. Staging and any public deploy fail closed when no test key is set.
 
-Subscription checkout, donations, the customer portal, and Drupal Commerce Stripe checkout redirect with `TrustedRedirectResponse` only when the destination is an HTTPS URL on `checkout.stripe.com` or `billing.stripe.com`. Other external redirects stay blocked.
+Subscription checkout, donations, the customer portal, and Drupal Commerce Stripe checkout redirect with `TrustedRedirectResponse` only when the destination is an HTTPS URL on `checkout.stripe.com` or `billing.stripe.com`. Commerce buy and donate forms also accept a same-site path that starts with one `/`. A protocol-relative URL, a backslash, or a control character is rejected. Other external redirects stay blocked.
 
 Success, cancel, and portal return URLs use the request `Host` header. A local port such as 18087 is kept. The nine brand hosts and `globalstatus-cms-stage.fly.dev` return on https. `X-Forwarded-Host` is ignored, so a caller cannot choose the return host.
 

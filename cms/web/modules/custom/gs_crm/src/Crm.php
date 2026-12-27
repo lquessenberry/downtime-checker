@@ -177,11 +177,17 @@ final class Crm {
     }
     if (!empty($data['consent']) && !$c->get('field_unsubscribed')->value) {
       $source = mb_substr((string) ($data['consent_source'] ?? ''), 0, 255);
-      $c->set('field_consent_marketing', TRUE)->set('field_consent_on', self::now($now));
-      // Keep the first consent source on the contact. A later signup for the
-      // other list is stored in that list's history instead of replacing it.
-      if ($c->get('field_consent_source')->isEmpty() && $source !== '') {
-        $c->set('field_consent_source', $source);
+      $c->set('field_consent_marketing', TRUE);
+      // Keep the first consent source and its timestamp together. A later
+      // signup for the other list is stored in that list's history.
+      if ($c->get('field_consent_source')->isEmpty()) {
+        $c->set('field_consent_on', self::now($now));
+        if ($source !== '') {
+          $c->set('field_consent_source', $source);
+        }
+      }
+      elseif ($c->get('field_consent_on')->isEmpty()) {
+        $c->set('field_consent_on', self::now($now));
       }
       self::rememberListConsent($email, self::listFromConsentSource($source), $source, $now);
     }

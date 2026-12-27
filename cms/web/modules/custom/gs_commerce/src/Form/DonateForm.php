@@ -54,7 +54,7 @@ final class DonateForm extends FormBase {
       $form_state->setResponse(\Drupal\gs_billing\StripeRedirect::response((string) $result['url']));
       return;
     }
-    if (!empty($result['url']) && str_starts_with((string) $result['url'], '/')) {
+    if (!empty($result['url']) && \Drupal\gs_commerce\SameSitePath::allowed((string) $result['url'])) {
       $form_state->setResponse(new RedirectResponse((string) $result['url']));
       return;
     }

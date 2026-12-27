@@ -14,12 +14,14 @@ require $root . '/gs_auth/src/Packages.php';
 require $root . '/gs_commerce/src/Flag.php';
 require $root . '/gs_commerce/src/StripeGuard.php';
 require $root . '/gs_commerce/src/Catalog.php';
+require $root . '/gs_commerce/src/SameSitePath.php';
 require $root . '/gs_billing/src/Gateway/GatewayInterface.php';
 require $root . '/gs_billing/src/Gateway/StripeGateway.php';
 
 use Drupal\gs_auth\Packages;
 use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\gs_commerce\Catalog;
+use Drupal\gs_commerce\SameSitePath;
 use Drupal\gs_commerce\Flag;
 use Drupal\gs_commerce\StripeGuard;
 
@@ -112,6 +114,10 @@ $blocked = $live->createCheckoutSession([
   'reference' => 'sub-1',
 ]);
 $ok('live keys cannot open subscription checkout', ($blocked['error'] ?? '') === 'live_key_blocked');
+$ok('same-site checkout path is allowed', SameSitePath::allowed('/store/thanks'));
+$ok('protocol-relative redirect is rejected', !SameSitePath::allowed('//other-host/phish'));
+$ok('backslash redirect is rejected', !SameSitePath::allowed('/\\other-host'));
+$ok('control character redirect is rejected', !SameSitePath::allowed("/store/\nhttps://evil.example"));
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);
