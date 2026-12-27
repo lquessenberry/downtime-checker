@@ -27,3 +27,43 @@
 #bsp-lightbox .bsp-lb-body { flex: 1; overflow: auto; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; -webkit-overflow-scrolling: touch; }
 #bsp-lightbox .bsp-lb-img { display: block; max-width: 100%; max-height: calc(100vh - 170px); width: auto; height: auto; margin: auto; border-radius: 6px; }
 #bsp-lightbox .bsp-lb-cap { max-width: 1100px; text-align: center; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding-bottom: 6px; }
+
+/* GS-316 (globalbiblehistory.app only): pin popups open scrolled to the very top, so the title and
+ * picture are visible right away. Scroll anchoring would otherwise push the view down when the
+ * picture card is moved up to the top of the popup. */
+#selected-body, .selected-body, .btl-body, .bgt-readout, .bsp-card, .bsp-gallery { overflow-anchor: none; }
+
+/* GS-316: on desktop the pin detail popup (#selected) opens tall, docked on the right side below the
+ * top toolbar (it used to sit short at the bottom-left). Dragged, resized, auto-placed (moved beside
+ * another popup such as Play Timeline), full-screen and minimized cards keep their own position/size.
+ * Resized cards keep the right dock (cesium.js clears inline left/top of #selected every frame unless
+ * the card was dragged); their inline !important width/height from popup-resize.js still win.
+ * Phones (<= 800px) keep the full-screen card layout from cesium.css. */
+@media (min-width: 801px) {
+  #selected:not([hidden]):not(.gsa-popup-fs):not(.gsa-dragged):not([class*="minimized"]):not(.is-min) {
+    position: fixed !important; /* viewport coordinates: popup-resize.js switches #selected to fixed when it moves it beside another popup */
+    left: auto !important;
+    right: 14px !important;
+    top: 68px !important;
+    bottom: auto !important;
+    width: 390px !important;
+    max-width: min(390px, calc(100vw - 28px)) !important;
+    height: calc(100vh - 96px) !important;
+    max-height: calc(100vh - 96px) !important;
+  }
+  #selected:not([hidden]):not(.gsa-popup-fs):not([class*="minimized"]):not(.is-min) > #selected-body {
+    flex: 1 1 auto;
+  }
+}
+
+/* GS-316: pin card moved beside Play Timeline (or another popup) on desktop. Class-based so the
+ * shared pin-card code clearing inline left/top on content changes cannot drop it back on top. */
+@media (min-width: 801px) {
+  html body #selected.selected.gs316-beside.gs316-beside:not([hidden]):not(.gsa-popup-fs):not(.gsa-dragged):not(.gsa-popup-sized) {
+    position: fixed !important;
+    left: var(--gs316-beside-left) !important;
+    right: auto !important;
+    top: 68px !important;
+    bottom: auto !important;
+  }
+}
