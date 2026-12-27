@@ -484,6 +484,196 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPlacer);
   else startPlacer();
 
+
+  // GS-316: pin popups open scrolled to the very top (title + picture visible).
+  //  - #selected-body kept its scroll position from the previous pin, and closing + reopening kept it too.
+  //  - moving the picture card up to the top could shift the view down (scroll anchoring).
+  // Reset scrollTop to 0 whenever the pin popup opens or shows a different pin, right after a picture
+  // card is inserted/moved, and when that picture finishes loading -- but never after the user has
+  // scrolled the current pin popup themselves.
+  var scrollState = typeof WeakMap === "function" ? new WeakMap() : null;
+  var scrollStateFallback = [];
+  function stOf(el) {
+    if (scrollState) {
+      var s = scrollState.get(el);
+      if (!s) { s = { sig: null, userScrolled: false, programmatic: false }; scrollState.set(el, s); }
+      return s;
+    }
+    for (var i = 0; i < scrollStateFallback.length; i += 1) if (scrollStateFallback[i].el === el) return scrollStateFallback[i].s;
+    var n = { sig: null, userScrolled: false, programmatic: false };
+    scrollStateFallback.push({ el: el, s: n });
+    return n;
+  }
+  function pinSignature(body) {
+    var t = "";
+    for (var i = 0; i < body.childNodes.length && t.length < 160; i += 1) {
+      var n = body.childNodes[i];
+      if (n.nodeType === 1 && n.classList && (n.classList.contains("bsp-card") || n.classList.contains("bsp-gallery"))) continue;
+      t += n.textContent || "";
+    }
+    return t.slice(0, 160);
+  }
+  function resetTop(el) {
+    if (!el) return;
+    var s = stOf(el);
+    if (s.userScrolled) return;
+    if (el.scrollTop !== 0) {
+      s.programmatic = true;
+      el.scrollTop = 0;
+      setTimeout(function () { s.programmatic = false; }, 0);
+    }
+  }
+  function watchScroll(el) {
+    if (!el || el._gs316ScrollWatch) return;
+    el._gs316ScrollWatch = true;
+    el.addEventListener("scroll", function () {
+      var s = stOf(el);
+      if (s.programmatic) return;
+      if (el.scrollTop > 0) s.userScrolled = true;
+    }, { passive: true });
+  }
+  function syncSelectedScroll(newPin) {
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body) return;
+    watchScroll(body);
+    var s = stOf(body);
+    var hidden = card.hidden || getComputedStyle(card).display === "none";
+    if (hidden) { s.wasHidden = true; return; }
+    var sig = pinSignature(body);
+    if (newPin || s.wasHidden || s.sig !== sig) {
+      s.userScrolled = false;
+      s.sig = sig;
+    }
+    s.wasHidden = false;
+    resetTop(body);
+    // layout / picture loading can settle a moment later
+    setTimeout(function () { resetTop(body); }, 60);
+    setTimeout(function () { resetTop(body); }, 350);
+  }
+  function resetPictureHolders(scope) {
+    var rootEl = scope && scope.querySelectorAll ? scope : document;
+    var found = rootEl.querySelectorAll(".bsp-card img, .bsp-gallery img");
+    for (var i = 0; i < found.length; i += 1) {
+      var img = found[i];
+      var holder = img.closest("#selected-body, .btl-body, .bgt-readout");
+      if (!holder || img.closest("#bsp-lightbox")) continue;
+      watchScroll(holder);
+      if (holder.id !== "selected-body") {
+        var hs = stOf(holder);
+        var hsig = (holder.textContent || "").replace(/\s+/g, " ").slice(0, 200);
+        if (hs.sig !== hsig) { hs.sig = hsig; hs.userScrolled = false; }
+        resetTop(holder);
+      }
+      if (!img._gs316LoadHook) {
+        img._gs316LoadHook = true;
+        (function (h) {
+          img.addEventListener("load", function () {
+            if (h.id === "selected-body") syncSelectedScroll(false);
+            resetTop(h);
+          });
+        })(holder);
+      }
+    }
+  }
+  function startScrollReset() {
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body || typeof MutationObserver === "undefined") return;
+    watchScroll(body);
+    new MutationObserver(function () { syncSelectedScroll(false); resetPictureHolders(document); })
+      .observe(card, { attributes: true, attributeFilter: ["hidden", "class"] });
+    new MutationObserver(function () { syncSelectedScroll(false); resetPictureHolders(document); })
+      .observe(body, { childList: true }); /* signature decides new pin */
+    // picture cards moved inside Play Timeline readouts
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i += 1) {
+        var t = muts[i].target;
+        if (t && t.nodeType === 1 && t.closest && t.closest(".btl-body, .bgt-readout")) { resetPictureHolders(document); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    syncSelectedScroll(true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startScrollReset);
+  else startScrollReset();
+
+
+  // GS-316: keep the pin popup beside Play Timeline. popup-resize.js moves a newly opened popup
+  // beside another open popup, but the shared pin-card code (fillSelected in cesium.js) clears the
+  // card's inline left/top every time the card content changes (e.g. each Play Timeline stop), which
+  // dropped the card back onto the right-docked spot on top of Play Timeline. On desktop, whenever
+  // the right-docked pin card overlaps another open popup and the user has not dragged or resized it,
+  // move it to the free side beside that popup.
+  function rectOf(e) { var r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; }
+  function overlaps(a, b) {
+    var x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return x > 2 && y > 2;
+  }
+  function shown(e) {
+    if (!e || e.hidden || !e.isConnected) return false;
+    var cs = getComputedStyle(e);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    var r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function keepBesidePopups() {
+    if (window.innerWidth <= 800) return;
+    var card = document.getElementById("selected");
+    if (!shown(card)) { if (card) card.classList.remove("gs316-beside"); return; }
+    var cl = card.classList;
+    if (cl.contains("gsa-dragged") || cl.contains("gsa-popup-sized") || cl.contains("gsa-popup-fs") || cl.contains("gsa-rz-active")) { cl.remove("gs316-beside"); return; }
+    for (var i = 0; i < cl.length; i += 1) if (/minimized$/.test(cl[i]) || cl[i] === "is-min") return;
+    var others = [];
+    var tl = document.getElementById("btl-popup");
+    if (shown(tl) && !tl.classList.contains("gsa-popup-fs")) others.push(tl);
+    var hosts = document.querySelectorAll(".gsa-rz-host");
+    for (var h = 0; h < hosts.length; h += 1) {
+      var o = hosts[h];
+      if (o === card || o === tl || card.contains(o) || o.contains(card) || others.indexOf(o) >= 0) continue;
+      if (o.closest && o.closest("#welcome, .welcome, #bsp-lightbox")) continue;
+      if (!shown(o) || o.classList.contains("gsa-popup-fs")) continue;
+      var orr = o.getBoundingClientRect();
+      if (orr.width >= window.innerWidth - 2 && orr.height >= window.innerHeight - 2) continue;
+      others.push(o);
+    }
+    if (!others.length) { cl.remove("gs316-beside"); return; }
+    if (cl.contains("gs316-beside")) return; /* held beside by CSS; inline clears cannot undo it */
+    var r = rectOf(card);
+    var hit = others.filter(function (o) { return overlaps(r, rectOf(o)); });
+    if (!hit.length) return;
+    var vw = window.innerWidth, vh = window.innerHeight, gap = 12, m = 4;
+    var cands = [];
+    hit.forEach(function (o) {
+      var q = rectOf(o);
+      cands.push({ l: q.left - gap - r.width, t: 68 });
+      cands.push({ l: q.right + gap, t: 68 });
+    });
+    for (var c = 0; c < cands.length; c += 1) {
+      var cd = cands[c];
+      if (cd.l < m || cd.l + r.width > vw - m) continue;
+      var rect = { left: cd.l, top: cd.t, right: cd.l + r.width, bottom: cd.t + r.height };
+      if (others.some(function (o) { return overlaps(rect, rectOf(o)); })) continue;
+      card.style.setProperty("--gs316-beside-left", Math.round(cd.l) + "px");
+      card.classList.add("gs316-beside");
+      return;
+    }
+  }
+  var besideQueued = false;
+  function queueBeside() {
+    if (besideQueued) return;
+    besideQueued = true;
+    setTimeout(function () { besideQueued = false; try { keepBesidePopups(); } catch (e) { /* never break popups */ } }, 320);
+  }
+  function startBeside() {
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    new MutationObserver(queueBeside).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] });
+    window.addEventListener("resize", queueBeside);
+    queueBeside();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startBeside);
+  else startBeside();
+
   root.GsaBibleScenePicHtml = picHtml;
   root.GsaBibleScenesHtml = scenesHtml;
   root.GsaBibleSceneGalleryHtml = galleryHtml;
