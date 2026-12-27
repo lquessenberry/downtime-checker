@@ -502,3 +502,70 @@
 }
 .br5-70w-after-stop strong { display: block; color: #99f6e4; margin-bottom: 3px; }
 .br5-70w-after-stop.is-selected { border-color: #fde047; box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.35); }
+
+/* Daniel 11: Scripture vs. History */
+#br5-panel-bp-daniel-11-north-south .br5-70w-svg { aspect-ratio: 740 / 250; }
+#br5-panel-bp-daniel-11-north-south .br5-body { container-type: inline-size; }
+.br5-d11-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.br5-d11-col { min-width: 0; color: #e2e8f0; line-height: 1.5; overflow-wrap: anywhere; }
+.br5-d11-col p { margin: 7px 0 0; }
+.br5-d11-ref { color: #7dd3fc; font-weight: 800; margin-top: 3px; }
+.br5-d11-col .br5-d11-history-date,
+.br5-d11-table .br5-d11-history-date { color: #fcd34d; }
+.br5-d11-when, .br5-d11-meta { color: #cbd5e1; font-size: 11.5px; margin-top: 3px; }
+.br5-d11-quote {
+  margin: 8px 0 0;
+  padding: 0;
+  color: #fef9c3;
+  font-style: italic;
+}
+.br5-d11-extra {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(30, 41, 59, 0.85);
+  border-left: 3px solid #2dd4bf;
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.br5-d11-table-wrap { margin-top: 8px; overflow-x: auto; }
+.br5-d11-table-wrap[hidden] { display: none; }
+.br5-d11-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 1.4; }
+.br5-d11-table th, .br5-d11-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  overflow-wrap: anywhere;
+}
+.br5-d11-table th { width: 50%; color: #f8fafc; background: rgba(30, 41, 59, 0.95); }
+.br5-d11-table td { color: #e2e8f0; }
+.br5-d11-table tbody tr { cursor: pointer; }
+.br5-d11-table tbody tr:hover { background: rgba(56, 189, 248, 0.10); }
+.br5-d11-table tbody tr.is-selected { background: rgba(250, 204, 21, 0.13); outline: 1px solid rgba(250, 204, 21, 0.65); outline-offset: -1px; }
+.br5-d11-table tbody tr:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
+.br5-d11-note { margin: 0; }
+.br5-d11-note p { margin: 0 0 7px; }
+.br5-d11-note p strong { color: #f8fafc; }
+@container (max-width: 460px) {
+  .br5-d11-compare { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .br5-d11-compare { grid-template-columns: 1fr; }
+  #br5-panel-bp-daniel-11-north-south .br5-70w-svg { min-width: 680px; }
+}
+
+/* Keep the title and Scripture vs. History comparison ahead of the illustration. */
+.br5-d11-step { display: flex; flex-direction: column; }
+.br5-d11-step > .br5-d11-heading { order: 0; }
+.br5-d11-step > .br5-d11-compare { order: 1; }
+.br5-d11-step > .br5-d11-extra { order: 2; }
+.br5-d11-step > .bsp-card, .br5-d11-step > .bsp-gallery { order: 3; margin: 4px 0 8px; }
+.br5-d11-step > .br5-row:not(.br5-d11-heading) { order: 4; }
+.layer.on[data-xl-toggle="bp-daniel-11-north-south"] .gsx-swatch { background: #12b76a !important; }

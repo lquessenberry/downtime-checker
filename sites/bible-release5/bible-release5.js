@@ -25,6 +25,8 @@
       desc: "Colored expanding territories with Scripture pins: Babylon, Medo-Persia (+ 3 ribs), Greece (+ 4 Diadochi), Rome, 10 Divided Kingdoms, 3 Plucked-Up Kingdoms (Heruli, Vandals, Ostrogoths), and Medieval Christendom (AD 476–1500)." },
     { key: "bp-daniel-70-weeks", name: "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus", color: "#ef4444",
       desc: "Day-for-a-year 490-year timeline (457 BC Artaxerxes decree in Susa → AD 27 Jesus baptized → AD 31 Cross & New Covenant → AD 34 Stephen stoned → AD 66–70 Flight to Pella & Titus), with heavenly signs artwork & Matthew 24 vs. Josephus comparison." },
+    { key: "bp-daniel-11-north-south", name: "Daniel 11: Kings of the North & South (539–164 BC)", group: PROPHECY_GROUP, sub: "Daniel 11:1–35 · Scripture vs. History", color: "#14b8a6",
+      desc: "Scripture vs. History: eight dated stops from Persia and Alexander the Great through the Kings of the South (Egypt) and North (Syria) to Antiochus IV and the Maccabees." },
     { key: "bp-1260-days-first-century", name: "1,260 Days — First-Century View (AD 67–70)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Days", color: "#f97316", desc: "First-Century View: the literal 3½-year Roman-Jewish War from AD 67 to the destruction of Jerusalem and the Second Temple in AD 70, with the 1,260, 1,290, and 1,335 days. Separate from Daniel 9's 70th Week (AD 27–34).", yearStart: 66, yearEnd: 70 },
     { key: "bp-1260-years-historicist", name: "1,260 Years — Historicist View (AD 508–1843)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Years", color: "#a855f7", desc: "Historicist View: the Protestant and Reformation year-for-a-day interpretation (Ezekiel 4:6; Numbers 14:34), from AD 508 and AD 538 to AD 1798 and AD 1843 / 1844.", yearStart: 508, yearEnd: 1844 },
     { key: "bp-rev-seven-eras", name: "Revelation: 7 Churches by Prophetic Era", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 31–Present", color: "#a855f7",
@@ -2027,7 +2029,7 @@
       var x = xs[i];
       svg +=
         '<g class="br5-70w-node' + state + '" data-p1260-idx="' + i + '" role="button" tabindex="0" aria-label="' + esc(m.dateLabel + " — " + m.shortLabel) + '">' +
-          '<rect x="' + (x - 55) + '" y="144" width="110" height="96" fill="transparent"/>' +
+          '<rect x="' + (x - (n > 6 ? 44 : 55)) + '" y="144" width="' + (n > 6 ? 88 : 110) + '" height="96" fill="transparent"/>' +
           '<line x1="' + x + '" y1="146" x2="' + x + '" y2="188" stroke="' + (isActive ? "#fde047" : m.color) + '" stroke-width="' + (isActive ? 3 : 2.2) + '"/>' +
           (isActive ? '<circle class="br5-70w-halo" cx="' + x + '" cy="' + yAxis + '" r="9" fill="none" stroke="#fde047" stroke-width="2.2"/>' +
             '<circle class="br5-70w-ring" cx="' + x + '" cy="' + yAxis + '" r="11" fill="none" stroke="#fde047" stroke-width="1.6" stroke-opacity="0.9"/>' : '') +
@@ -2051,6 +2053,95 @@
     }
   }
 
+  function buildDaniel11Html(data, def, activeIdx, prevIdx, key, summaryOpen) {
+    var m = data.milestones[activeIdx];
+    var rule = data.rule;
+    function refs(list) {
+      return (list || []).map(function (r) {
+        return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">' + esc(r) + '</button>';
+      }).join("");
+    }
+    return '<div class="br5-card" style="border-color:' + esc(def.color) + ';">' +
+        '<div class="br5-note" style="color:#e2e8f0;line-height:1.45;">' + esc(data.intro) + '</div>' +
+        '<div class="br5-note" style="color:#fde68a;margin-top:5px;line-height:1.45;">' + esc(data.separation) + '</div>' +
+      '</div>' +
+      '<div class="br5-70w-math-banner">' +
+        '<div class="br5-row" style="justify-content:space-between;">' +
+          '<strong style="color:#fde047;">' + esc(rule.title) + '</strong>' +
+          '<div class="br5-row">' + refs(rule.refs) + '</div>' +
+        '</div>' +
+        '<div class="br5-note" style="color:#e2e8f0;margin-top:3px;">' + esc(rule.formula) + '</div>' +
+        '<div class="br5-70w-math-grid">' +
+          rule.breakdown.map(function (b) {
+            return '<div class="br5-70w-math-pill" style="border-left-color:' + esc(b.color) + ';">' +
+              '<strong style="color:#f8fafc;">' + esc(b.label) + ':</strong> <span style="color:#cbd5e1;">' + esc(b.calc) + '</span>' +
+              '<div style="color:#94a3b8;font-size:10.5px;">' + esc(b.span) + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+      build1260Svg(data, activeIdx, prevIdx) +
+      '<div class="br5-row">' +
+        '<button type="button" class="br5-btn" data-act="prev">&#9664; Prev</button>' +
+        '<button type="button" class="br5-btn is-green" data-act="play">' + (timers[key] ? "&#9208; Pause Tour" : "&#9654; Play Timeline") + '</button>' +
+        '<button type="button" class="br5-btn" data-act="next">Next &#9654;</button>' +
+        '<button type="button" class="br5-btn" data-act="overview">' + esc(data.overview.label) + '</button>' +
+        '<span class="br5-badge is-amber">Step ' + (activeIdx + 1) + ' / ' + data.milestones.length + '</span>' +
+      '</div>' +
+      '<div class="br5-card br5-d11-step" style="border-color:' + esc(m.color) + ';">' +
+        '<div class="br5-row br5-d11-heading" style="justify-content:space-between;">' +
+          '<strong style="color:#f8fafc;font-size:13.5px;">' + esc(m.dateLabel + " — " + m.name) + '</strong>' +
+          '<span class="br5-badge is-amber">' + esc(m.verseLabel) + '</span>' +
+        '</div>' +
+        '<div class="br5-d11-compare">' +
+          '<div class="br5-col-scripture br5-d11-col">' +
+            '<div class="br5-col-label">Scripture (Daniel 11)</div>' +
+            '<div class="br5-d11-ref">' + esc(m.verseLabel) + ' · KJV</div>' +
+            '<div class="br5-d11-when">Given to Daniel c. 536 BC</div>' +
+            '<blockquote class="br5-d11-quote">' + esc(m.verseText) + '</blockquote>' +
+            '<p>' + esc(m.scripture) + '</p>' +
+          '</div>' +
+          '<div class="br5-col-josephus br5-d11-col">' +
+            '<div class="br5-col-label">Verified History</div>' +
+            '<div class="br5-d11-ref br5-d11-history-date">' + esc(m.dateLabel) + '</div>' +
+            '<div class="br5-d11-meta"><b>Rulers:</b> ' + esc(m.rulers) + '</div>' +
+            '<div class="br5-d11-meta"><b>Location:</b> ' + esc(m.place) + '</div>' +
+            '<p>' + esc(m.history) + '</p>' +
+          '</div>' +
+        '</div>' +
+        (m.extraNote ? '<div class="br5-d11-extra" style="border-left-color:' + esc(m.color) + ';">' + esc(m.extraNote) + '</div>' : '') +
+        buildStepPic70w(m) +
+        '<div class="br5-row">' + refs(m.refs) + '</div>' +
+      '</div>' +
+      '<div class="br5-card br5-d11-summary">' +
+        '<div class="br5-row" style="justify-content:space-between;">' +
+          '<strong style="color:#f8fafc;font-size:13.5px;">Scripture vs. History Summary Table</strong>' +
+          '<button type="button" class="br5-btn" data-act="summary" aria-expanded="' + (summaryOpen ? "true" : "false") + '">' + (summaryOpen ? "Hide Table" : "Show Table") + '</button>' +
+        '</div>' +
+        '<div class="br5-d11-table-wrap"' + (summaryOpen ? '' : ' hidden') + '>' +
+          '<table class="br5-d11-table">' +
+            '<thead><tr><th scope="col">Scripture</th><th scope="col">Verified History</th></tr></thead>' +
+            '<tbody>' + data.milestones.map(function (item, idx) {
+              return '<tr class="' + (idx === activeIdx ? "is-selected" : "") + '" data-pick="' + idx + '" role="button" tabindex="0" aria-label="' + esc(item.dateLabel + " — " + item.name) + '"' + (idx === activeIdx ? ' aria-current="step"' : '') + '>' +
+                '<td><strong class="br5-d11-ref">' + esc(item.step + ". " + item.verseLabel) + '</strong><div>' + esc(item.shortScripture) + '</div></td>' +
+                '<td><strong class="br5-d11-history-date">' + esc(item.dateLabel) + '</strong><div>' + esc(item.shortHistory) + '</div></td>' +
+              '</tr>';
+            }).join("") + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>' +
+      data.notes.map(function (n) {
+        return '<div class="br5-separate-periods br5-d11-note">' +
+          '<div class="br5-separate-title">' + esc(n.title) + '</div>' +
+          n.paragraphs.map(function (para) {
+            return '<p>' + (para.label ? '<strong>' + esc(para.label) + ':</strong> ' : '') + esc(para.text) + '</p>';
+          }).join("") +
+          '<div class="br5-row br5-separate-refs">' + refs(n.refs) + '</div>' +
+        '</div>';
+      }).join("") +
+      '<div class="br5-note">' + esc(data.credit) + '</div>';
+  }
+
   function openProphecy1260(key) {
     var def = LAYER_DEFS.filter(function (d) { return d.key === key; })[0];
     close1260Layer(key);
@@ -2066,7 +2157,7 @@
       }
     });
 
-    return fetchJson("/bible-release5/data/prophecy-1260.json").then(function (all) {
+    return fetchJson(key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json" : "/bible-release5/data/prophecy-1260.json").then(function (all) {
       if (state.closed) return { count: 0 };
       var data = all[key];
       var activeIdx = 0;
@@ -2086,6 +2177,7 @@
           rt.points.forEach(function (pt) { flat.push(pt[0], pt[1]); });
           var active = rt.to === activeIdx;
           var col = Cesium.Color.fromCssColorString(active ? "#fde047" : (rt.color || "#f59e0b"));
+          if (key === "bp-daniel-11-north-south" && !active) col = col.withAlpha(0.28);
           addEntity(key, {
             name: rt.name + " (" + rt.dateLabel + ")",
             polyline: {
@@ -2114,9 +2206,18 @@
               labelOffset: s.labelOffset
             };
           }));
-          pins.forEach(function (pin) {
+          pins.forEach(function (pin, pinIdx) {
             var active = idx === activeIdx;
             var off = pin.labelOffset || [0, -16];
+            var showLabel = true;
+            if (key === "bp-daniel-11-north-south" && !active) {
+              // Keep every dated pin, but avoid stacking labels at shared cities.
+              if (pinIdx > 0) return;
+              var near = function (q) { return Math.abs(q.lat - pin.lat) < 0.8 && Math.abs(q.lon - pin.lon) < 0.8; };
+              var current = data.milestones[activeIdx];
+              if ([current].concat(current.secondary || []).some(near)) showLabel = false;
+              if (data.milestones.slice(0, idx).some(near)) showLabel = false;
+            }
             var ent = addEntity(key, {
               name: pin.name + " · " + pin.dateLabel,
               position: Cesium.Cartesian3.fromDegrees(pin.lon, pin.lat, 120),
@@ -2129,6 +2230,7 @@
               },
               label: {
                 text: pin.name + " (" + pin.dateLabel + ")",
+                show: showLabel,
                 font: "700 11px system-ui, sans-serif",
                 fillColor: Cesium.Color.fromCssColorString(active ? "#fde047" : "#f8fafc"),
                 outlineColor: Cesium.Color.BLACK,
@@ -2166,7 +2268,11 @@
         var scroll = p.body.scrollTop;
         var oldWrap = p.body.querySelector(".br5-70w-svg-wrap");
         var chartScroll = oldWrap ? oldWrap.scrollLeft : 0;
-        var html =
+        var html;
+        if (key === "bp-daniel-11-north-south") {
+          html = buildDaniel11Html(data, def, activeIdx, prevIdx, key, state.summaryOpen !== false);
+        } else {
+          html =
           '<div class="br5-card" style="border-color:' + esc(def.color) + ';">' +
             '<div class="br5-note" style="color:#e2e8f0;line-height:1.45;">' + esc(data.intro) + '</div>' +
             '<div class="br5-note" style="color:#fde68a;margin-top:5px;line-height:1.45;">' + esc(data.separation) + '</div>' +
@@ -2227,11 +2333,23 @@
             '</div>';
           }).join("") + '</div>' +
           '<div class="br5-note">' + esc(data.credit) + '</div>';
+        }
 
         p.body.innerHTML = html;
         p.body.scrollTop = scroll;
         var wrap = p.body.querySelector(".br5-70w-svg-wrap");
-        if (wrap) wrap.scrollLeft = chartScroll;
+        if (wrap) {
+          wrap.scrollLeft = chartScroll;
+          if (key === "bp-daniel-11-north-south" && wrap.scrollWidth > wrap.clientWidth) {
+            var activeNode = wrap.querySelector(".br5-70w-node.is-active");
+            if (activeNode) {
+              var wr = wrap.getBoundingClientRect(), nr = activeNode.getBoundingClientRect();
+              if (nr.left < wr.left || nr.right > wr.right) {
+                wrap.scrollLeft += (nr.left + nr.right) / 2 - (wr.left + wr.right) / 2;
+              }
+            }
+          }
+        }
         animate70WeeksSvg(p.body);
         prevIdx = activeIdx;
 
@@ -2265,6 +2383,9 @@
             } else if (act === "next") {
               stopTimer(key);
               focusMilestone((activeIdx + 1) % len, true);
+            } else if (act === "summary") {
+              state.summaryOpen = state.summaryOpen === false;
+              renderUi();
             } else if (act === "overview") {
               stopTimer(key);
               renderUi();
@@ -2336,7 +2457,7 @@
       prom = openProphecyKingdoms(key, "Nebuchadnezzar's Kingdoms (Babylon → Medieval Christendom)", [0, 1, 2, 3, 4, 5, 6, 7, 8]);
     } else if (key === "bp-daniel-70-weeks") {
       prom = openDaniel70Weeks();
-    } else if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist") {
+    } else if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") {
       prom = openProphecy1260(key);
     } else if (key === "bp-age-babylon-persia") {
       prom = openProphecyKingdoms(key, "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", [0, 1, 2, 3]);
@@ -2376,7 +2497,7 @@
 
   function removeLayer(Lr) {
     var key = Lr.key;
-    if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist") close1260Layer(key);
+    if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") close1260Layer(key);
     stopTimer(key);
     hidePanel(key);
     clearEntities(key);

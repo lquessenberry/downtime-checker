@@ -572,6 +572,11 @@
     },
     {
       "group": "bible-prophecy",
+      "name": "Daniel 11: Kings of the North & South (539–164 BC)",
+      "attrs": "data-xl-toggle=bp-daniel-11-north-south data-xl-sub=Daniel 11:1–35 · Scripture vs. History"
+    },
+    {
+      "group": "bible-prophecy",
       "name": "1,260 Days — First-Century View (AD 67–70)",
       "attrs": "data-xl-toggle=bp-1260-days-first-century data-xl-sub=Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Days"
     },
