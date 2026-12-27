@@ -18,8 +18,7 @@ const fragment = await fetchFragment('index', {
 if (!fragment.data?.ok) {
   return new Response(fragment.data?.reason === 'restricted' ? 'Access denied.' : 'Wiki is unavailable.', { status: fragment.status || 502 });
 }
-const origin = `${Astro.url.protocol}//${host}`;
-const canonical = canonicalUrl(origin, Astro.url.pathname, Astro.url.searchParams.toString());
+const canonical = canonicalUrl(host, Astro.url.pathname, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 Astro.response.headers.set('Cache-Control', fragment.data.cacheable ? 'public, max-age=60' : 'private, no-store');
 ---

@@ -20,8 +20,7 @@ const fragment = await fetchFragment('index', {
 if (!fragment.data?.ok) {
   return new Response('Wiki is unavailable.', { status: fragment.status || 502 });
 }
-const origin = `${Astro.url.protocol}//${host}`;
-const canonical = canonicalUrl(origin, Astro.url.pathname, Astro.url.searchParams.toString());
+const canonical = canonicalUrl(host, Astro.url.pathname, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 ---
 <WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)}>

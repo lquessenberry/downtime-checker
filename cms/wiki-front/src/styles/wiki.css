@@ -43,8 +43,23 @@ a { color: var(--accent-line); }
 .nav-actions { display: flex; gap: .45rem; align-items: center; }
 .signin, .open { color: var(--text); text-decoration: none; }
 .open { padding: .48rem .95rem; border-radius: 999px; border: 1px solid var(--line); }
-.gsb-menu-btn { display: none; }
+.gsb-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+}
 .gsb-mobile-drawer { display: none; }
+.gsb-mobile-drawer a { display: flex; min-height: 2.75rem; align-items: center; color: var(--text); text-decoration: none; }
+.gsb-preview-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding: .45rem 1.25rem; background: #141c2c; border-bottom: 1px solid var(--line-strong); font-size: .82rem; }
+.gsb-preview-bar__right { display: flex; gap: .65rem; align-items: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.foot-brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); text-decoration: none; font-weight: 650; }
 main { flex: 1; background: var(--bg); }
 .gsb-shell { max-width: 68rem; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
 h1 { margin: 0 0 .55rem; font-family: Georgia, "Iowan Old Style", Palatino, serif; font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; }

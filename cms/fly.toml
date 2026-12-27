@@ -25,14 +25,13 @@ kill_timeout = '20s'
   # Layer packages: the one switch. '0' opens every layer again.
   GS_GATING_ENFORCED = '1'
   GS_AUTH_KEY_DIR = '/data/keys'
-  # Wiki Astro pilot on this same machine. Set to 0 to return /wiki to Drupal.
-  # Also: touch /data/wiki-front.off (no image rebuild). Do not raise RAM here.
+  # Wiki Astro pilot is a separate Fly app. CMS only forwards the staging host.
+  # Set GS_WIKI_ASTRO=0 to keep every wiki URL on Drupal. Do not raise CMS RAM.
   GS_WIKI_ASTRO = '1'
-  GS_WIKI_ASTRO_PORT = '4321'
-  GS_WIKI_ASTRO_ORIGIN = 'http://127.0.0.1:4321'
-  GS_WIKI_DRUPAL_ORIGIN = 'http://127.0.0.1:8080'
-  GS_WIKI_CACHE_DIR = '/data/wiki-front-cache'
-  # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT, and DATABASE_URL if DB_DRIVER=pgsql.
+  GS_WIKI_FRONT_UPSTREAM = 'globalstatus-wiki-front-stage.internal:4321'
+  GS_WIKI_ASTRO_ORIGIN = 'http://globalstatus-wiki-front-stage.internal:4321'
+  # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT,
+  # GS_WIKI_FRONT_SECRET, and DATABASE_URL if DB_DRIVER=pgsql.
 
 [http_service]
   internal_port = 8080

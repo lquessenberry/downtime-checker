@@ -16,16 +16,9 @@ RUN npm ci --no-audit --no-fund
 COPY admin-ui/ ./
 RUN NEXT_TELEMETRY_DISABLED=1 npx vitest run && NEXT_TELEMETRY_DISABLED=1 npx next build
 
-FROM node:22-alpine AS wikifront
-WORKDIR /src
-COPY wiki-front/package.json wiki-front/package-lock.json ./
-RUN npm ci --no-audit --no-fund
-COPY wiki-front/ ./
-RUN ASTRO_TELEMETRY_DISABLED=1 npm test && ASTRO_TELEMETRY_DISABLED=1 npm run build
-
 FROM dunglas/frankenphp:1-php8.4-alpine
 
-RUN apk add --no-cache su-exec git unzip sqlite libstdc++ \
+RUN apk add --no-cache su-exec git unzip sqlite \
  && install-php-extensions gd intl opcache pdo_sqlite pdo_pgsql zip apcu \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
@@ -40,8 +33,6 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-p
 
 COPY . .
 COPY --from=adminui /src/out web/admin-ui
-COPY --from=wikifront /usr/local/bin/node /usr/local/bin/node
-COPY --from=wikifront /src /app/wiki-front
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress \
       --prefer-dist --optimize-autoloader \
  && rm -rf /root/.composer/cache web/sites/default/files web/sites/default/settings.php \

@@ -3,6 +3,7 @@ import WikiLayout from '../../layouts/WikiLayout.astro';
 import { fetchFragment } from '../../lib/fragment.mjs';
 import { resolveDomain } from '../../lib/domain.mjs';
 import { canonicalUrl } from '../../lib/canonical.mjs';
+import { withSecurityHeaders } from '../../lib/headers.mjs';
 
 const { slug } = Astro.params;
 if (!slug || slug === 'domain') {
@@ -21,16 +22,15 @@ const fragment = await fetchFragment('page', {
   path: Astro.url.pathname,
 });
 if (fragment.status === 404) {
-  return new Response('Wiki page not found.', { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
+  return new Response('Wiki page not found.', { status: 404, headers: withSecurityHeaders({ 'Cache-Control': 'private, no-store' }) });
 }
 if (fragment.status === 403) {
-  return new Response('Access denied.', { status: 403, headers: { 'Cache-Control': 'private, no-store' } });
+  return new Response('Access denied.', { status: 403, headers: withSecurityHeaders({ 'Cache-Control': 'private, no-store' }) });
 }
 if (!fragment.data?.ok) {
-  return new Response('Wiki is unavailable.', { status: 502, headers: { 'Cache-Control': 'private, no-store' } });
+  return new Response('Wiki is unavailable.', { status: 502, headers: withSecurityHeaders({ 'Cache-Control': 'private, no-store' }) });
 }
-const origin = `${Astro.url.protocol}//${host}`;
-const canonical = canonicalUrl(origin, `/wiki/${slug}`, Astro.url.searchParams.toString());
+const canonical = canonicalUrl(host, `/wiki/${slug}`, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 Astro.response.headers.set('Cache-Control', fragment.data.cacheable ? 'public, max-age=60' : 'private, no-store');
 ---

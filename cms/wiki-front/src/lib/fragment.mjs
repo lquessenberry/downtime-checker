@@ -1,5 +1,6 @@
 import http from 'node:http';
 import https from 'node:https';
+import { configuredSecret } from './auth.mjs';
 
 const DRUPAL = process.env.GS_WIKI_DRUPAL_ORIGIN || 'http://127.0.0.1:8080';
 
@@ -23,6 +24,10 @@ function request(url, headers) {
 }
 
 export async function fetchFragment(kind, { slug = '', search = '', cookie = '', host = '', path = '' }) {
+  const secret = configuredSecret();
+  if (!secret) {
+    return { status: 503, data: { ok: false, cacheable: false, private: true, reason: 'unconfigured' }, cacheableHeader: false };
+  }
   const url = new URL(kind === 'page' ? `/gs-wiki-front/v1/page/${encodeURIComponent(slug)}` : '/gs-wiki-front/v1/index', DRUPAL);
   const incoming = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
   for (const key of ['type', 'q', 'brand_preview', 'domain']) {
@@ -30,8 +35,9 @@ export async function fetchFragment(kind, { slug = '', search = '', cookie = '',
   }
   const headers = {
     Accept: 'application/json',
-    Host: host || '127.0.0.1',
+    Host: host || 'globalstatus-cms-stage.fly.dev',
     'X-GS-Wiki-Path': path || '/wiki',
+    'X-GS-Wiki-Front-Secret': secret,
   };
   if (cookie) headers.Cookie = cookie;
   const res = await request(url, headers);
@@ -43,14 +49,4 @@ export async function fetchFragment(kind, { slug = '', search = '', cookie = '',
     data = { ok: false, status: res.status, cacheable: false, private: true };
   }
   return { status: res.status, data, cacheableHeader: String(res.headers['x-gs-wiki-cacheable'] || '') === '1' };
-}
-
-export async function proxyDrupal(requestUrl, headers) {
-  const target = new URL(requestUrl.pathname + requestUrl.search, DRUPAL);
-  const res = await request(target, {
-    Host: headers.get('host') || '127.0.0.1',
-    Cookie: headers.get('cookie') || '',
-    Accept: headers.get('accept') || 'text/html',
-  });
-  return new Response(res.body, { status: res.status, headers: res.headers });
 }

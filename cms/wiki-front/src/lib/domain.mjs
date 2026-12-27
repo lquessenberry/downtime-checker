@@ -1,4 +1,5 @@
 export const PILOT_DOMAIN = 'globalstatus.app';
+export const STAGING_HOST = 'globalstatus-cms-stage.fly.dev';
 
 export const DOMAINS = [
   'globalstatus.app',
@@ -12,7 +13,7 @@ export const DOMAINS = [
   'globalbigfootsightings.app',
 ];
 
-const STAGING_HOSTS = new Set(['globalstatus-cms-stage.fly.dev', 'localhost', '127.0.0.1']);
+const STAGING_HOSTS = new Set([STAGING_HOST, 'localhost', '127.0.0.1']);
 
 export function hostName(hostHeader) {
   return String(hostHeader || '').split(':')[0].trim().toLowerCase().replace(/^www\./, '');
@@ -28,37 +29,31 @@ export function isStagingHost(hostHeader) {
 }
 
 export function resolveDomain({ host, pathname, searchParams }) {
-  const fromHost = domainFromHost(host);
-  if (fromHost) return fromHost;
   const preview = String(searchParams.get('brand_preview') || '').toLowerCase();
   if (preview && isStagingHost(host) && DOMAINS.includes(preview)) return preview;
   const qDomain = String(searchParams.get('domain') || '').toLowerCase();
   if (DOMAINS.includes(qDomain)) return qDomain;
   const m = String(pathname || '').match(/^\/wiki\/domain\/([a-z0-9.-]+)$/);
   if (m && DOMAINS.includes(m[1])) return m[1];
-  if (isStagingHost(host)) return PILOT_DOMAIN;
   return PILOT_DOMAIN;
 }
 
-export function isPilotRequest({ host, pathname, searchParams }) {
+export function isWikiPath(pathname) {
   const path = String(pathname || '');
   if (path === '/wiki/domain' || /^\/wiki\/domain\/(?!globalstatus\.app$).+/.test(path)) return false;
   const article = /^\/wiki\/[a-z0-9][a-z0-9-]{0,160}$/.test(path) && path !== '/wiki/domain';
   const listing = path === '/wiki' || path === '/wiki/' || path === '/wiki/domain/globalstatus.app';
-  if (!listing && !article) return false;
+  return listing || article;
+}
 
-  const fromHost = domainFromHost(host);
-  if (fromHost) return fromHost === PILOT_DOMAIN;
-
+export function isPilotRequest({ host, pathname, searchParams }) {
+  if (!isStagingHost(host)) return false;
+  if (!isWikiPath(pathname)) return false;
   const preview = String(searchParams.get('brand_preview') || '').toLowerCase();
-  if (preview) return preview === PILOT_DOMAIN && isStagingHost(host);
-
-  // Staging article URLs already render with the Global Status theme.
-  // The unscoped /wiki index on the control plane still lists every domain,
-  // so that listing stays on Drupal unless brand_preview=globalstatus.app.
-  if (isStagingHost(host) && article) return true;
-  if (isStagingHost(host) && path === '/wiki/domain/globalstatus.app') return true;
-  return false;
+  if (preview && preview !== PILOT_DOMAIN) return false;
+  const path = String(pathname || '');
+  if ((path === '/wiki' || path === '/wiki/') && !preview) return false;
+  return true;
 }
 
 export function hasSessionCookie(cookieHeader) {

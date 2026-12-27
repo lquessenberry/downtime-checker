@@ -33,7 +33,7 @@ final class FragmentController extends ControllerBase {
   }
 
   public function index(Request $request): JsonResponse {
-    $this->assertLocal($request);
+    $this->assertInternal($request);
     $domain = $this->resolveDomain($request);
     $preview = $this->previewParam($request);
     $typeFilter = strtolower(trim((string) $request->query->get('type', '')));
@@ -46,7 +46,7 @@ final class FragmentController extends ControllerBase {
   }
 
   public function page(string $slug, Request $request): JsonResponse {
-    $this->assertLocal($request);
+    $this->assertInternal($request);
     $page = $this->reader->loadWikiPage($slug);
     if (!$page) {
       return $this->json([
@@ -307,12 +307,11 @@ final class FragmentController extends ControllerBase {
     return '<p>' . nl2br($esc) . '</p>';
   }
 
-  private function assertLocal(Request $request): void {
-    $ip = (string) $request->getClientIp();
-    $remote = (string) $request->server->get('REMOTE_ADDR', '');
-    $ok = in_array($ip, ['127.0.0.1', '::1'], TRUE) || in_array($remote, ['127.0.0.1', '::1'], TRUE);
-    if (!$ok) {
-      throw new AccessDeniedHttpException('Wiki fragments are local-only.');
+  private function assertInternal(Request $request): void {
+    $expected = (string) (getenv('GS_WIKI_FRONT_SECRET') ?: '');
+    $provided = (string) $request->headers->get('X-GS-Wiki-Front-Secret', '');
+    if ($expected === '' || $provided === '' || !hash_equals($expected, $provided)) {
+      throw new AccessDeniedHttpException('Wiki fragments require an internal secret.');
     }
   }
 

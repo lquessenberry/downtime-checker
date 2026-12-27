@@ -1,79 +1,112 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
-import { stripTrackingSearch } from './canonical.mjs';
+import { isCacheableSearch, stripTrackingSearch } from './canonical.mjs';
 
-export function cacheRoot(env = process.env) {
-  return env.GS_WIKI_CACHE_DIR || (fs.existsSync('/data') ? '/data/wiki-front-cache' : path.join(process.cwd(), '.cache'));
+const DEFAULT_MAX_ENTRIES = 200;
+const DEFAULT_MAX_BYTES = 16 * 1024 * 1024;
+const DEFAULT_TTL_MS = 5 * 60 * 1000;
+
+export function cacheLimits(env = process.env) {
+  return {
+    maxEntries: Number(env.GS_WIKI_CACHE_MAX_ENTRIES || DEFAULT_MAX_ENTRIES),
+    maxBytes: Number(env.GS_WIKI_CACHE_MAX_BYTES || DEFAULT_MAX_BYTES),
+    ttlMs: Number(env.GS_WIKI_CACHE_TTL_MS || DEFAULT_TTL_MS),
+  };
 }
 
-export function cacheKey({ domain, pathname, search, cookie }) {
+export function cacheKey({ domain, pathname, search }) {
   const clean = stripTrackingSearch(search || '');
   return `${domain}|${pathname}|${clean}`;
 }
 
-export function cacheFile(root, key) {
-  const hash = crypto.createHash('sha256').update(key).digest('hex');
-  return path.join(root, hash.slice(0, 2), `${hash}.html`);
-}
+export function createMemoryCache(limits = cacheLimits()) {
+  const entries = new Map();
+  const byPath = new Map();
+  let bytes = 0;
 
-export function readCache(root, key) {
-  const file = cacheFile(root, key);
-  try {
-    const raw = fs.readFileSync(file, 'utf8');
-    return JSON.parse(raw);
+  function forget(key) {
+    const entry = entries.get(key);
+    if (!entry) return false;
+    entries.delete(key);
+    bytes -= entry.size;
+    const set = byPath.get(entry.pathname);
+    if (set) {
+      set.delete(key);
+      if (!set.size) byPath.delete(entry.pathname);
+    }
+    return true;
   }
-  catch {
-    return null;
+
+  function evictExpired(now = Date.now()) {
+    for (const [key, entry] of entries) {
+      if (now - entry.storedAt > limits.ttlMs) forget(key);
+    }
   }
-}
 
-export function writeCache(root, key, entry) {
-  const file = cacheFile(root, key);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(entry));
-  fs.renameSync(tmp, file);
-}
+  function evictOverflow() {
+    while (entries.size > limits.maxEntries || bytes > limits.maxBytes) {
+      const oldest = entries.keys().next().value;
+      if (!oldest) break;
+      forget(oldest);
+    }
+  }
 
-export function purgeCache(root, paths = []) {
-  if (!fs.existsSync(root)) return 0;
-  let removed = 0;
-  const walk = (dir) => {
-    for (const name of fs.readdirSync(dir)) {
-      const full = path.join(dir, name);
-      const st = fs.statSync(full);
-      if (st.isDirectory()) {
-        walk(full);
-        continue;
+  return {
+    read(key) {
+      evictExpired();
+      const entry = entries.get(key);
+      if (!entry) return null;
+      if (Date.now() - entry.storedAt > limits.ttlMs) {
+        forget(key);
+        return null;
       }
-      if (!name.endsWith('.html')) continue;
+      entries.delete(key);
+      entries.set(key, entry);
+      return entry;
+    },
+    write(key, { pathname, body }) {
+      evictExpired();
+      forget(key);
+      const size = Buffer.byteLength(body, 'utf8');
+      if (size > limits.maxBytes) return false;
+      const entry = { key, pathname, body, size, storedAt: Date.now() };
+      entries.set(key, entry);
+      if (!byPath.has(pathname)) byPath.set(pathname, new Set());
+      byPath.get(pathname).add(key);
+      bytes += size;
+      evictOverflow();
+      return entries.has(key);
+    },
+    purge(paths = []) {
       if (!paths.length) {
-        fs.unlinkSync(full);
-        removed++;
-        continue;
+        const n = entries.size;
+        entries.clear();
+        byPath.clear();
+        bytes = 0;
+        return n;
       }
-      try {
-        const entry = JSON.parse(fs.readFileSync(full, 'utf8'));
-        const pathname = String(entry.key || '').split('|')[1] || '';
-        if (paths.some((p) => pathname === p || (p === '/wiki' && pathname.startsWith('/wiki')))) {
-          fs.unlinkSync(full);
-          removed++;
+      let removed = 0;
+      for (const pathname of paths) {
+        const keys = [...(byPath.get(pathname) || [])];
+        for (const key of keys) {
+          if (forget(key)) removed++;
         }
       }
-      catch {
-        fs.unlinkSync(full);
-        removed++;
-      }
-    }
+      return removed;
+    },
+    stats() {
+      evictExpired();
+      return { entries: entries.size, bytes, paths: byPath.size };
+    },
   };
-  walk(root);
-  return removed;
 }
 
-export function mayStore({ cacheable, status, cookie, privateFlag }) {
+export function mayStore({ cacheable, status, cookie, privateFlag, search }) {
   if (status !== 200) return false;
   if (!cacheable || privateFlag) return false;
+  if (!isCacheableSearch(search || '')) return false;
   if (cookie && /(?:^|;\s*)S?SESS[0-9a-f]+=/i.test(cookie)) return false;
   return true;
+}
+
+export function listingPaths() {
+  return ['/wiki', '/wiki/', '/wiki/domain/globalstatus.app'];
 }

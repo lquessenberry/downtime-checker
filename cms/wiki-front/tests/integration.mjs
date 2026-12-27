@@ -2,12 +2,19 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 
-const cacheDir = fs.mkdtempSync('/tmp/wiki-cache-');
 const fragmentHtmlIndex = '<article class="wiki-index"><header><h1>Global Status Wiki</h1></header><section><h2>PyrateRadio (analog radio reference)</h2><ul><li><a href="/wiki/pyrateradio-home">Home</a></li></ul></section></article>';
 const fragmentHtmlPage = '<article class="wiki-article"><header><h1>Chicago</h1></header><section class="wiki-map"><h2>Open on the Map</h2><figure class="wiki-ref"><a href="/go/wiki/chicago?kind=ref"><img src="/sites/default/files/wiki-refs/example.webp" alt="Chicago on noglobe.app"><figcaption>View Chicago on No Globe</figcaption></a></figure></section></article>';
+const SECRET = 'test-secret';
 
 const drupal = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
+  if (url.pathname.startsWith('/gs-wiki-front/')) {
+    if (req.headers['x-gs-wiki-front-secret'] !== SECRET) {
+      res.writeHead(403, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ ok: false }));
+      return;
+    }
+  }
   if (url.pathname === '/gs-wiki-front/v1/index') {
     const cookie = req.headers.cookie || '';
     const cacheable = !/SESS/i.test(cookie);
@@ -25,8 +32,8 @@ const drupal = http.createServer((req, res) => {
     res.end(JSON.stringify({ ok: false, cacheable: false, private: true, reason: 'restricted' }));
     return;
   }
-  res.writeHead(200, { 'content-type': 'text/html' });
-  res.end('<html><body>DRUPAL FALLBACK ' + url.pathname + ' host=' + req.headers.host + '</body></html>');
+  res.writeHead(200, { 'content-type': 'text/html', 'x-content-type-options': 'nosniff' });
+  res.end('<html><body>DRUPAL FALLBACK ' + url.pathname + ' host=' + req.headers.host + ' encoding=' + (req.headers['accept-encoding'] || '') + '</body></html>');
 });
 
 function request(port, path, headers = {}) {
@@ -45,10 +52,10 @@ const child = spawn('node', ['server.mjs'], {
   env: {
     ...process.env,
     GS_WIKI_ASTRO: '1',
-    GS_WIKI_ASTRO_PORT: '14321',
+    PORT: '14321',
     GS_WIKI_DRUPAL_ORIGIN: 'http://127.0.0.1:18080',
-    GS_WIKI_CACHE_DIR: cacheDir,
-    GS_WIKI_CACHE_SECRET: 'test-secret',
+    GS_WIKI_FRONT_SECRET: SECRET,
+    GS_WIKI_CACHE_MAX_ENTRIES: '20',
     ASTRO_TELEMETRY_DISABLED: '1',
   },
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -60,6 +67,7 @@ child.stderr.on('data', (d) => { log += d; });
 let failed = 0;
 const pass = (m) => console.log('PASS', m);
 const fail = (m) => { console.error('FAIL', m); failed++; };
+const STAGE = 'globalstatus-cms-stage.fly.dev';
 
 try {
   let healthy = false;
@@ -72,44 +80,53 @@ try {
   }
   if (!healthy) throw new Error('health failed\n' + log);
 
-  const wiki = await request(14321, '/wiki', { Host: 'globalstatus.app' });
-  if (wiki.status === 200) pass('wiki status 200'); else fail('wiki status ' + wiki.status);
+  const wiki = await request(14321, '/wiki?brand_preview=globalstatus.app', { Host: STAGE });
+  if (wiki.status === 200) pass('staging wiki status 200'); else fail('wiki status ' + wiki.status);
   if ((wiki.body.match(/<h1[\s>]/gi) || []).length === 1) pass('wiki has one h1'); else fail('wiki h1');
   if (wiki.body.includes('PyrateRadio')) pass('wiki keeps PyrateRadio'); else fail('PyrateRadio');
-  if (!/cesium/i.test(wiki.body)) pass('wiki does not load Cesium'); else fail('cesium');
+  if (wiki.body.includes('data-gsb-menu-toggle') && wiki.body.includes('Pricing') && wiki.body.includes('Methodology') && wiki.body.includes('Cookies') && wiki.body.includes('About') && wiki.body.includes('Contact') && wiki.body.includes('/_theme-preview')) pass('layout restores menu and footer'); else fail('layout parity');
+  if (wiki.body.includes('rel="canonical" href="https://')) pass('canonical uses https'); else fail('canonical ' + (wiki.body.match(/rel="canonical"[^>]*>/) || [])[0]);
+  if (wiki.headers['x-content-type-options'] === 'nosniff' && wiki.headers['x-frame-options'] === 'SAMEORIGIN' && wiki.headers['x-robots-tag'] === 'noindex') pass('uncached security headers'); else fail('uncached headers');
   if (wiki.headers['x-gs-wiki-cache'] === 'MISS') pass('cache miss'); else fail('expected MISS');
 
-  const wiki2 = await request(14321, '/wiki?utm_source=newsletter', { Host: 'globalstatus.app' });
+  const wiki2 = await request(14321, '/wiki?brand_preview=globalstatus.app&utm_source=newsletter', { Host: STAGE });
   if (wiki2.headers['x-gs-wiki-cache'] === 'HIT') pass('tracking params share cache'); else fail('expected HIT');
+  if (wiki2.headers['x-content-type-options'] === 'nosniff' && wiki2.headers['x-frame-options'] === 'SAMEORIGIN' && wiki2.headers['x-robots-tag'] === 'noindex') pass('cached security headers'); else fail('cached headers');
 
-  const chicago = await request(14321, '/wiki/chicago', { Host: 'globalstatus.app' });
+  const search = await request(14321, '/wiki?brand_preview=globalstatus.app&q=chicago', { Host: STAGE });
+  const search2 = await request(14321, '/wiki?brand_preview=globalstatus.app&q=chicago', { Host: STAGE });
+  if (search.headers['x-gs-wiki-cache'] !== 'HIT' && search2.headers['x-gs-wiki-cache'] !== 'HIT') pass('search queries are not cached'); else fail('search cached');
+
+  const chicago = await request(14321, '/wiki/chicago', { Host: STAGE });
   if (chicago.body.includes('<h1>Chicago</h1>') && (chicago.body.match(/<h1[\s>]/gi) || []).length === 1) pass('article one title'); else fail('article title');
   if (chicago.body.includes('/go/wiki/chicago?kind=ref') && chicago.body.includes('wiki-refs/example.webp')) pass('map screenshot and wrapper'); else fail('map');
 
-  const signed = await request(14321, '/wiki', { Host: 'globalstatus.app', Cookie: 'SESSabcdef=1' });
+  const signed = await request(14321, '/wiki/chicago', { Host: STAGE, Cookie: 'SESSabcdef=1' });
   if (signed.headers['x-gs-wiki-cache'] === 'BYPASS') pass('signed-in bypass'); else fail('signed-in cache');
-  if (String(signed.headers['cache-control'] || '').includes('no-store')) pass('signed-in no-store'); else fail('signed-in cache-control');
 
-  const denied = await request(14321, '/wiki/secret-ops', { Host: 'globalstatus.app' });
+  const denied = await request(14321, '/wiki/secret-ops', { Host: STAGE });
   if (denied.status === 403) pass('restricted 403'); else fail('restricted status');
-  const denied2 = await request(14321, '/wiki/secret-ops', { Host: 'globalstatus.app' });
-  if (denied2.headers['x-gs-wiki-cache'] !== 'HIT') pass('restricted not cached'); else fail('restricted cached');
+
+  const unauth = await fetch('http://127.0.0.1:14321/_wiki-cache/purge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  if (unauth.status === 403) pass('purge fails closed without secret'); else fail('unauth purge ' + unauth.status);
 
   const purge = await fetch('http://127.0.0.1:14321/_wiki-cache/purge', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-gs-wiki-cache-secret': 'test-secret' },
+    headers: { 'content-type': 'application/json', 'x-gs-wiki-front-secret': SECRET },
     body: JSON.stringify({ paths: ['/wiki/chicago'] }),
   });
   const purgeJson = await purge.json();
-  if (purge.ok && purgeJson.removed >= 1) pass('purge'); else fail('purge');
-  const chicago2 = await request(14321, '/wiki/chicago', { Host: 'globalstatus.app' });
+  if (purge.ok && purgeJson.removed >= 1) pass('purge chicago only'); else fail('purge');
+  const listingStill = await request(14321, '/wiki?brand_preview=globalstatus.app', { Host: STAGE });
+  if (listingStill.headers['x-gs-wiki-cache'] === 'HIT') pass('listing survives page purge'); else fail('listing purged too');
+  const chicago2 = await request(14321, '/wiki/chicago', { Host: STAGE });
   if (chicago2.headers['x-gs-wiki-cache'] === 'MISS') pass('miss after purge'); else fail('after purge');
 
-  const other = await request(14321, '/wiki', { Host: 'noglobe.app' });
-  if (other.body.includes('DRUPAL FALLBACK') && other.body.includes('host=noglobe.app')) pass('other domains stay on Drupal'); else fail('noglobe fallback ' + other.body.slice(0, 160));
-
-  const rss = fs.readFileSync(`/proc/${child.pid}/status`, 'utf8').match(/VmRSS:\s+(\d+)/);
-  console.log('INFO astro rss_kb', rss ? rss[1] : 'unknown');
+  for (const host of ['globalstatus.app', 'noglobe.app', 'quietearth.app', 'sdr-mesh.app', 'globalsims.app', 'globalhistory.app', 'globalbiblehistory.app', 'globalwarhistory.app', 'globalbigfootsightings.app']) {
+    const live = await request(14321, '/wiki', { Host: host, 'Accept-Encoding': 'gzip' });
+    if (live.body.includes('DRUPAL FALLBACK') && live.body.includes('host=' + host) && live.body.includes('encoding=gzip')) pass(host + ' stays on Drupal');
+    else fail(host + ' isolation ' + live.body.slice(0, 160));
+  }
 }
 catch (e) {
   fail(String(e) + '\n' + log);

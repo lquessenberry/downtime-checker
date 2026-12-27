@@ -279,27 +279,27 @@
 
 	header /jsonapi/* Cache-Control "public, max-age=300, stale-while-revalidate=600"
 
-	# Local-only Drupal fragments for the Astro wiki pilot.
+	# Internal Drupal fragments for the Astro wiki app. Public clients get 404.
+	# Fly 6PN addresses are unique-local (fc00::/7), covered by private_ranges.
 	@wikiFragments path /gs-wiki-front/*
 	handle @wikiFragments {
-		@wikiFragLocal remote_ip 127.0.0.1 ::1
-		handle @wikiFragLocal {
+		@wikiFragPrivate remote_ip private_ranges
+		handle @wikiFragPrivate {
 			php_server
 		}
 		respond 404
 	}
 
-	# globalstatus.app wiki listing and articles. Other domains stay on Drupal.
-	# Kill switch: GS_WIKI_ASTRO=0, or create /data/wiki-front.off (Astro then
-	# proxies the same URLs back to Drupal). If Astro is down, Caddy falls
-	# through to php_server below via handle_errors.
+	# Staging-host wiki only. Live domains keep Drupal with no Node hop.
+	# If the Astro app is down, handle_errors falls back to Drupal.
 	@wikiAstro {
 		expression `{env.GS_WIKI_ASTRO} == "1"`
+		host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
 		path /wiki /wiki/ /wiki/domain/globalstatus.app
 		path_regexp ^/wiki/[a-z0-9][a-z0-9\-]{0,160}$
 	}
 	handle @wikiAstro {
-		reverse_proxy 127.0.0.1:4321 {
+		reverse_proxy {env.GS_WIKI_FRONT_UPSTREAM} {
 			transport http {
 				dial_timeout 1s
 				response_header_timeout 20s
@@ -312,6 +312,7 @@
 	handle_errors {
 		@wikiFallback {
 			expression `{env.GS_WIKI_ASTRO} == "1"`
+			host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
 			path /wiki /wiki/ /wiki/domain/globalstatus.app
 			path_regexp ^/wiki/[a-z0-9][a-z0-9\-]{0,160}$
 		}
