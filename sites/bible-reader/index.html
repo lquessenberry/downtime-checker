@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Read and explore Bible history, prophecy, people, places, archaeology, and timelines.">
+<title>Global Bible History — Website View</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Fallback for hosting that serves the main app document for every /app/ page. */
+(function () {
+  if (/^\/app\/globe(?:\.html|\/|\/index\.html)?$/.test(location.pathname)) {
+    location.replace('/globe/' + location.search + location.hash);
+  }
+})();
+</script>
+<link rel="stylesheet" href="/bible-reader/reader.css?v=__VERSION__">
+<script src="/bible-reader/reader.js?v=__VERSION__" defer></script>
+<script src="/bible-reader/studies.js?v=__VERSION__" defer></script>
+</head>
+<body data-version="__VERSION__">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="row1">
+    <a class="brand" href="#home" aria-label="Global Bible History home"><span class="logo">GB</span><span><span class="brand-name">Global Bible History</span><span class="brand-sub">globalbiblehistory.app</span></span></a>
+    <div class="search-wrap">
+      <form id="search-form" role="search" class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" autocomplete="off" placeholder="Search 145 layers, 365 prophecies, 7 churches, people, eras…" aria-label="Search all Bible history" aria-controls="search-results">
+        <kbd>/</kbd>
+      </form>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <a class="btn globe" id="open-globe" href="/app/globe/"><span aria-hidden="true">🌐</span> Open 3D Globe</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Categories"></nav>
+  <div class="substrip" id="substrip" hidden></div>
+</header>
+<main id="main" tabindex="-1"><div class="loading">Loading Bible history…</div></main>
+<footer class="footer"><a href="#home">Global Bible History</a><span>Explore Scripture, history, and geography.</span><a href="/">Landing page</a></footer>
+<dialog id="image-dialog" aria-label="Enlarged image">
+ <div class="dialog-head"><strong id="image-title">Image</strong><div>
+ <button type="button" data-dialog="min" aria-label="Minimize image window">—</button>
+ <button type="button" data-dialog="full" aria-label="Full screen image window">⛶</button>
+ <button type="button" data-dialog="close" aria-label="Close image window">×</button>
+ </div></div>
+ <div class="dialog-body"><img id="dialog-image" alt=""><p id="dialog-caption"></p></div>
+</dialog>
+<noscript><p>Please enable JavaScript to browse Global Bible History.</p></noscript>
+</body>
+</html>
