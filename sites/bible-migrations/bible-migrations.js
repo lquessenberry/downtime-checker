@@ -310,17 +310,17 @@
       yearStart: -722, yearEnd: 1707,
       corridor: "overland",
       color: "#a855f7",
-      symbols: ["Wild Bull / Ox (Western Camp)", "Unicorn", "Pushing Horns"],
+      symbols: ["Unicorn (Wild Ox)", "Bullock", "Pushing Horns"],
       tribalImg: "tribe-ephraim.png",
       tribalCap: "Tribe of Ephraim",
-      tribalSub: "Red ox on a gold and white field",
+      tribalSub: "White unicorn on a green field",
       countryImg: "country-scotland-unicorn.png",
       countryCap: "British Royal Arms (Unicorn)",
       countrySub: "Crowned Unicorn & Lion royal supporters",
       blessing: "Receiving Jacob's crossed-hand firstborn blessing over Joseph's house, Ephraim was promised to become 'a multitude of nations,' and Moses declared 'his glory is like the firstling of his bullock, and his horns are like the horns of unicorns.'",
       scripture: "Genesis 48:14–20; Deuteronomy 33:13–17",
       migration: "As the leading tribe of the northern Kingdom of Israel (Samaria, fell 722 BC), Ephraim's traditional migration path moves from Assyria over the Caucasus and across northern Europe to the British Isles.",
-      heraldryNote: "Ephraim led Israel's western camp under the bull banner and carries the horn/unicorn motif from Deuteronomy 33:17. In British heraldry, the crowned Unicorn stands opposite the Lion of Judah as royal supporter of the United Kingdom, alongside Britain's traditional John Bull emblem.",
+      heraldryNote: "Ephraim's shield shows a white unicorn on a green field, drawn from Deuteronomy 33:17. In Moses' blessing of Joseph, which names both Ephraim and Manasseh, the King James Version says: 'His glory is like the firstling of his bullock, and his horns are like the horns of unicorns.' The Hebrew word translated 'unicorns' there refers to the wild ox. In British heraldry, the crowned Unicorn is a royal supporter of the United Kingdom.",
       path: [ [32.22, 35.26], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5074, -0.1278] ],
       traits: [{"biblical":"Promised 'a multitude (company) of nations' (Gen 48:19)","match":"The British Commonwealth and historic global family of nations"},{"biblical":"'Horns like the horns of unicorns' & bull banner (Deut 33:17)","match":"Crowned Unicorn royal supporter on British Coat of Arms & traditional John Bull emblem"},{"biblical":"Firstborn birthright portion over Joseph's house (1 Chr 5:1–2)","match":"Global maritime, industrial & diplomatic prominence following earlier continental empires"}],
       placeNames: {"places":["England (Angles)","East Anglia","British Isles"],"note":"Traditional heraldic studies note the Anglo-Saxon tribal name Angles (linked in those traditions to bull/horn symbolism) across England and the wider British Isles."}
@@ -337,17 +337,17 @@
       yearStart: -740, yearEnd: 1782,
       corridor: "overland",
       color: "#60a5fa",
-      symbols: ["Bundle of Arrows & Bow", "Diagonal Saltire Cross (Crossed Arms)", "Olive Branch"],
+      symbols: ["Fruitful Bough", "Archers and Arrows", "Bow"],
       tribalImg: "tribe-manasseh.png",
       tribalCap: "Tribe of Manasseh",
-      tribalSub: "White unicorn on a green field",
+      tribalSub: "Fruitful olive branch and sheaf of arrows on a green field",
       countryImg: "country-usa.png",
       countryCap: "Great Seal of the United States",
       countrySub: "Bald Eagle clutching 13 arrows & olive branch",
       blessing: "Jacob crossed his arms to bless Joseph's sons—promising Manasseh, 'he also shall become a people, and he also shall be great'—while Joseph's bow 'abode in strength.'",
       scripture: "Genesis 48:14–19; Genesis 49:22–26; Deuteronomy 33:17",
       migration: "Deported from Bashan and Samaria (740–722 BC), migration traditions trace Manasseh alongside Ephraim across Europe to the British Isles and onward across the Atlantic to North America.",
-      heraldryNote: "Manasseh's traditional symbols are the bundle of arrows/bow (Joseph's strength) and the diagonal cross (Jacob's crossed arms). Adopted in 1782, the Great Seal of the United States prominently features an eagle clutching a bundle of thirteen arrows in one talon and an olive branch in the other.",
+      heraldryNote: "Manasseh's shield draws on Jacob's blessing of Joseph, the father of Manasseh and Ephraim, in Genesis 49:22–24: 'Joseph is a fruitful bough, even a fruitful bough by a well; whose branches run over the wall.' The archers shot at him, but 'his bow abode in strength.' These verses do not name the kind of plant; the shield depicts the fruitful bough as an olive branch beside a sheaf of arrows. Adopted in 1782, the Great Seal of the United States features an eagle holding an olive branch and thirteen arrows.",
       path: [ [32.60, 35.80], WP.nineveh, WP.caucasus, WP.blackSeaN, WP.centralEu, [51.5, -0.1], [46.0, -35.0], [38.9072, -77.0369] ],
       traits: [{"biblical":"Promised to become 'a single great nation' (Gen 48:19)","match":"Rise of the United States as a single vast, prosperous nation following the British Empire"},{"biblical":"'His bow abode in strength' — bundle of arrows (Gen 49:24)","match":"Great Seal of the United States (1782) showing the eagle clutching 13 arrows & an olive branch"},{"biblical":"Jacob's crossed-arms blessing (Gen 48:14)","match":"Diagonal saltire cross heritage carried from early Anglo-Saxon & British flags to North America"}],
       placeNames: {"places":["Mercia (Saltire Heritage)","Thirteen Colonies","United States"],"note":"Traces the diagonal cross heritage from ancient Mercia and Britain across the Atlantic to the thirteen founding states and the United States."}
@@ -729,13 +729,13 @@
       color: "#60a5fa",
       tribes: ["manasseh", "ephraim"],
       from: "Britain & Northern Europe",
-      tribalImg: "tribe-manasseh.png", tribalCap: "Tribe of Manasseh", tribalSub: "White unicorn on a green field",
+      tribalImg: "tribe-manasseh.png", tribalCap: "Tribe of Manasseh", tribalSub: "Fruitful olive branch and sheaf of arrows on a green field",
       countryImg: "country-usa.png", countryCap: "Great Seal of the United States", countrySub: "Bald Eagle clutching 13 arrows & olive branch",
       routeText: "English ships crossed the North Atlantic to Virginia (Jamestown, 1607) and New England (Plymouth, 1620). Settlers from Britain, the Netherlands, Germany, Scandinavia, France and other northern European lands filled the Thirteen Colonies, which declared independence in 1776; the federal capital later rose at Washington, D.C.",
       scripture: "Genesis 48:19 — 'he also shall become a people, and he also shall be great'; Genesis 49:22–24",
       scriptureNote: "Jacob's blessing promised Manasseh that 'he also shall become a people, and he also shall be great.' Traditional migration charts pair Manasseh with the United States, whose Great Seal shows the eagle clutching thirteen arrows.",
       history: "Jamestown, founded by the Virginia Company on May 14, 1607, was the first permanent English settlement in America. The Pilgrims landed at Plymouth in December 1620 and signed the Mayflower Compact. Over the next century thirteen colonies grew along the Atlantic coast, declared independence on July 4, 1776, and adopted the Constitution in 1787.",
-      heraldryNote: "Manasseh's traditional symbols — the bundle of arrows and the diagonal cross of Jacob's crossed arms — are compared with the Great Seal of the United States (1782), where the eagle holds thirteen arrows and an olive branch.",
+      heraldryNote: "Manasseh's shield draws on Genesis 49:22–24, where Joseph is called 'a fruitful bough,' the archers shot at him, and 'his bow abode in strength.' The passage does not specify an olive tree; the shield depicts the fruitful bough as an olive branch beside arrows. The Great Seal of the United States (1782) shows an eagle holding thirteen arrows and an olive branch.",
       routes: [
         { style: "sea", path: [[51.5074, -0.1278], [49.50, -8.00], [44.00, -30.00], [38.50, -55.00], [37.2090, -76.7766]] },
         { style: "sea", path: [[52.3676, 4.9041], [50.00, -12.00], [42.00, -45.00], [40.7128, -74.0060]] }
@@ -761,13 +761,13 @@
       color: "#f472b6",
       tribes: ["ephraim", "reuben"],
       from: "France & Britain",
-      tribalImg: "tribe-ephraim.png", tribalCap: "Tribe of Ephraim", tribalSub: "Red ox on a gold and white field",
+      tribalImg: "tribe-ephraim.png", tribalCap: "Tribe of Ephraim", tribalSub: "White unicorn on a green field",
       countryImg: "onward-canada.svg", countryCap: "Canada Emblem", countrySub: "Maple leaf & Confederation 1867",
       routeText: "French ships sailed the St. Lawrence to Quebec, founded by Samuel de Champlain in 1608, building New France. British and Scottish settlers came to Nova Scotia and, after 1763, to Quebec and the other colonies. The British North America Act united Ontario, Quebec, Nova Scotia and New Brunswick as the Dominion of Canada on July 1, 1867.",
       scripture: "Genesis 48:19 — Ephraim 'shall become a multitude of nations'; Genesis 49:3–4 (Reuben)",
       scriptureNote: "Traditional charts pair Ephraim with Great Britain and the Commonwealth 'company of nations,' and Reuben with France — the two founding settler peoples of Canada.",
       history: "Jacques Cartier explored the St. Lawrence in 1534–1535. Champlain founded Quebec in 1608. Port-Royal in Acadia (1605) and later Halifax (1749) anchored Nova Scotia. Britain gained New France in 1763, Loyalists arrived after the American Revolution, and Confederation followed in 1867.",
-      heraldryNote: "Canada's maple-leaf emblem stands beside Ephraim's bull and unicorn horns and the French fleur-de-lis heritage of Quebec.",
+      heraldryNote: "Canada's maple-leaf emblem stands beside Ephraim's unicorn shield, drawn from the bullock and horns of unicorns in Deuteronomy 33:17, and the French fleur-de-lis heritage of Quebec.",
       routes: [
         { style: "sea", path: [[48.8566, 2.3522], [49.40, -1.00], [47.50, -30.00], [47.00, -52.00], [49.20, -66.50], [46.8139, -71.2080]] },
         { style: "sea", path: [[51.5074, -0.1278], [50.50, -12.00], [48.00, -40.00], [44.6488, -63.5752], [46.8139, -71.2080]] }
@@ -824,13 +824,13 @@
       color: "#818cf8",
       tribes: ["ephraim"],
       from: "Britain",
-      tribalImg: "tribe-ephraim.png", tribalCap: "Tribe of Ephraim", tribalSub: "Red ox on a gold and white field",
+      tribalImg: "tribe-ephraim.png", tribalCap: "Tribe of Ephraim", tribalSub: "White unicorn on a green field",
       countryImg: "onward-australia.svg", countryCap: "Australia Emblem", countrySub: "Southern Cross & Commonwealth 1901",
       routeText: "The First Fleet left Portsmouth in May 1787, called at Tenerife, Rio de Janeiro and Cape Town, then crossed the Southern Ocean to Botany Bay and Sydney Cove, where Captain Arthur Phillip raised the British flag on January 26, 1788. The six colonies federated as the Commonwealth of Australia on January 1, 1901.",
       scripture: "Genesis 48:19 — 'a multitude of nations'; Isaiah 49:12 — 'lo, these shall come from far'",
       scriptureNote: "Traditional charts pair Ephraim with Great Britain and the Commonwealth nations, including Australia, as part of the promised 'multitude (company) of nations.'",
       history: "James Cook charted the east coast in 1770. The First Fleet of 11 ships arrived in 1788. Free settlers, churches, and schools grew through the 19th century, and the Commonwealth of Australia Constitution Act received royal assent in 1900, taking effect on January 1, 1901.",
-      heraldryNote: "The Australian flag's Southern Cross and Union Jack reflect the British heritage carried across the Southern Ocean.",
+      heraldryNote: "The Australian flag's Southern Cross and Union Jack reflect the British heritage carried across the Southern Ocean. Ephraim's unicorn shield draws on Deuteronomy 33:17, which speaks of the firstling of Joseph's bullock and horns like the horns of unicorns.",
       routes: [
         { style: "sea", path: [[51.5074, -0.1278], [48.00, -7.00], [28.29, -16.63], [-22.9068, -43.1729], [-34.50, 18.00], [-40.00, 60.00], [-42.00, 110.00], [-38.00, 140.00], [-33.8688, 151.2093]] }
       ],
@@ -854,13 +854,13 @@
       color: "#2dd4bf",
       tribes: ["ephraim", "judah"],
       from: "Britain & Scotland",
-      tribalImg: "tribe-ephraim.png", tribalCap: "Tribe of Ephraim", tribalSub: "Red ox on a gold and white field",
+      tribalImg: "tribe-ephraim.png", tribalCap: "Tribe of Ephraim", tribalSub: "White unicorn on a green field",
       countryImg: "onward-newzealand.svg", countryCap: "New Zealand Emblem", countrySub: "Southern Cross & Dominion 1907",
       routeText: "British and Scottish settlers sailed the long route past the Cape of Good Hope and Australia to New Zealand. The Treaty of Waitangi was signed on February 6, 1840; Auckland (1840) and Wellington (1840) were founded soon after, Scottish settlers founded Dunedin in Otago in 1848, and New Zealand became a Dominion in 1907.",
       scripture: "Genesis 48:19; Isaiah 49:12; Isaiah 66:19 ('the isles afar off')",
       scriptureNote: "Traditional charts pair Ephraim with Great Britain and the Commonwealth, and Judah with the royal houses of Britain and Scotland, whose settlers helped found New Zealand.",
       history: "Missionaries including Samuel Marsden (1814) brought Christianity to New Zealand. The Treaty of Waitangi (1840), translated into Māori by missionary Henry Williams, made New Zealand a British colony. Planned settlements followed at Wellington, Nelson, Dunedin (Free Church of Scotland, 1848) and Christchurch (Church of England, 1850). New Zealand became a Dominion on September 26, 1907.",
-      heraldryNote: "New Zealand's flag carries the Southern Cross and the Union Jack, reflecting its British and Scottish settler heritage.",
+      heraldryNote: "New Zealand's flag carries the Southern Cross and the Union Jack, reflecting its British and Scottish settler heritage. Ephraim's unicorn shield draws on Deuteronomy 33:17, which speaks of the firstling of Joseph's bullock and horns like the horns of unicorns.",
       routes: [
         { style: "sea", path: [[-33.8688, 151.2093], [-36.50, 160.00], [-36.8485, 174.7633], [-41.2865, 174.7762], [-45.8788, 170.5028]] },
         { style: "sea", path: [[55.9533, -3.1883], [50.00, -6.00], [-34.00, 18.00], [-42.00, 80.00], [-45.00, 140.00], [-45.8788, 170.5028]] }
@@ -1562,7 +1562,7 @@
           '<div class="bm-heraldry-grid">' +
             '<div class="bm-heraldry-card">' +
               '<span class="bm-heraldry-role">Tribal Heraldry</span>' +
-              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(gp.tribalImg) + (gp.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : "") + '" alt="' + esc(gp.tribalCap) + '" loading="eager" /></div>' +
+              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(gp.tribalImg) + (gp.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : (gp.tribalImg === "tribe-ephraim.png" || gp.tribalImg === "tribe-manasseh.png") ? "?v=ephraim-manasseh-20261227" : "") + '" alt="' + esc(gp.tribalCap) + '" loading="eager" /></div>' +
               '<span class="bm-heraldry-cap">' + esc(gp.tribalCap) + '</span>' +
               '<span class="bm-heraldry-sub">' + esc(gp.tribalSub) + '</span>' +
             '</div>' +
@@ -1610,7 +1610,7 @@
         '<div class="bm-heraldry-grid">' +
           '<div class="bm-heraldry-card">' +
             '<span class="bm-heraldry-role">Tribal Heraldry</span>' +
-            '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(t.tribalImg) + (t.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : "") + '" alt="' + esc(t.tribalCap) + '" loading="eager" /></div>' +
+            '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(t.tribalImg) + (t.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : (t.tribalImg === "tribe-ephraim.png" || t.tribalImg === "tribe-manasseh.png") ? "?v=ephraim-manasseh-20261227" : "") + '" alt="' + esc(t.tribalCap) + '" loading="eager" /></div>' +
             '<span class="bm-heraldry-cap">' + esc(t.tribalCap) + '</span>' +
             '<span class="bm-heraldry-sub">' + esc(t.tribalSub) + '</span>' +
           '</div>' +
