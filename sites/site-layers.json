@@ -652,6 +652,11 @@
     },
     {
       "group": "bible-era-7",
+      "name": "Biblical Roots of American Liberty & the Constitution (1540s–1791)",
+      "attrs": "data-xl-toggle=bla-biblical-roots-liberty data-xl-sub=Church History"
+    },
+    {
+      "group": "bible-era-7",
       "name": "Modern Church, Bible Translation & Israel (AD 1900–Present)",
       "attrs": "data-xl-toggle=bch-modern-church data-xl-sub=Church History"
     },
