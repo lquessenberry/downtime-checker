@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "id": "neurocysticercosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Neurocysticercosis",
+  "class": "Fecal-oral parasitic illness of the brain. Eggs can pass from person to person.",
+  "agent": "Larval Taenia solium",
+  "color": "#0ea5e9",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Larval pork tapeworm cysts in the brain. The adult intestinal worm is a different illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "WHO estimates 2.56 to 8.30 million people living with it. A range, not one count"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowing eggs from human stool in food, water, or on hands"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC, months to years. WHO, usually within eight years, or decades later. Not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "Seizures, chronic headache, and other brain symptoms. Years are not day counts"
+    },
+    {
+      "k": "Epilepsy link",
+      "v": "About 25 percent of seizures in many endemic areas. Up to 70 percent is a separate bound"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No human vaccine is named. Drugs and sometimes surgery are used"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death rate on the opened pages. Disability figures are not deaths"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Neurocysticercosis is still circulating. A WHO fact sheet dated 24 November 2026 and a CDC page reviewed 2 December 2026 still describe it. Eggs pass from a person who carries the adult tapeworm. Eating pork does not cause this brain illness.",
+  "affects": "Swallowed eggs release larvae that form cysts in the brain. Many people stay without symptoms for years. Symptoms usually appear when cysts cause pressure or begin to die, and they can include seizures, chronic headache, and trouble seeing.",
+  "details": "Neurocysticercosis is larval Taenia solium in the brain or central nervous system. People get it by swallowing tapeworm eggs from human stool, and a CDC page says eating pork cannot cause this illness. WHO gives a range of 2.56 to 8.30 million people living with it, and that range is not one count.",
+  "symptoms": [
+    "Often none for months, years, or life",
+    "Chronic headache",
+    "Seizures, which may become epilepsy",
+    "Trouble seeing, or blindness",
+    "Hydrocephalus",
+    "Meningitis",
+    "Signs of a space-occupying brain lesion"
+  ],
+  "transmission": [
+    "Swallowing eggs passed in the stool of a person who has the adult tapeworm",
+    "Contaminated food, water, or hands",
+    "A person with the adult tapeworm can infect themselves or others in the family",
+    "Eating pork does not cause this illness, on the CDC page",
+    "The adult tapeworm comes from undercooked pork and is not this illness"
+  ],
+  "treatment": [
+    "Not every case needs drugs that kill the parasite",
+    "Killing cysts can cause inflammation, so a specialist may be needed",
+    "Drugs and sometimes surgery are used",
+    "Some people need medicine for seizures even if the parasite is not killed",
+    "Medicine names and doses are not copied"
+  ],
+  "protective": [
+    "Wash hands after using the toilet and before handling food",
+    "Wash or peel produce, and drink safe water",
+    "Cook pork thoroughly so the adult tapeworm is not acquired",
+    "Keep human stool out of food and water, and do not leave pigs free to roam",
+    "A one-minute boil line and medicine doses are not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow tapeworm eggs from human stool on food, in water, or on hands. Eating pork does not cause this illness."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC: months to years. WHO: years or life without symptoms, usually within eight years, or decades later."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Symptoms include chronic headache, seizures, trouble seeing, and other brain findings. Months and years are not turned into days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Treatment can include drugs and sometimes surgery. Killing cysts can cause inflammation."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO gives a range of 2.56 to 8.30 million people living with it."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Taeniasis and cysticercosis, 24 November 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/taeniasis-cysticercosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Cysticercosis, reviewed 2 December 2026, updated 4 September 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/cysticercosis/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Eggs leave the body in the stool of a person who has the adult tapeworm. Another person swallows them in food or water or from contaminated hands. A carrier can also infect themselves or family members. Eating pork does not cause this brain illness."
+    },
+    {
+      "id": "s2",
+      "label": "Not the adult worm",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The adult tapeworm causes a milder intestinal illness about eight weeks after undercooked pork is eaten, and that infection may last 2 to 3 years if untreated. Those facts are not this brain illness and are not stored as its incubation."
+    },
+    {
+      "id": "s3",
+      "label": "Timing",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says symptoms can occur months to years later, often when cysts start dying. WHO says cysticercosis may stay without symptoms for years or for life, symptoms usually appear within the first eight years, and onset 20 to 30 years later has been reported. Those lines are not merged. Years are not day counts."
+    },
+    {
+      "id": "s4",
+      "label": "Burden",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO estimates 2.56 to 8.30 million people living with this illness, a range rather than one count. Around 25 percent of seizures in many endemic areas, and as many as 70 percent of epilepsy cases in high-risk communities, are separate shares and are not death rates."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The WHO fact sheet is dated 24 November 2026. The CDC page was reviewed 2 December 2026. A 2026 estimate of 1.3 million disability-adjusted life years is not a death count. Countries used as mapping examples are not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Taeniasis and cysticercosis, 24 November 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/taeniasis-cysticercosis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Cysticercosis, reviewed 2 December 2026, updated 4 September 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/cysticercosis/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

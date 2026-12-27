@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Seasonal epidemic disease"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Seasonal influenza is a contagious respiratory illness caused by influenza viruses. It causes mild to severe illness and can lead to death, especially in high-risk groups. Annual vaccination is the primary prevention. Outbreaks occur every year, typically in cooler months in temperate regions.",
@@ -214,6 +218,12 @@
       "title": "CDC influenza burden 2017-2018",
       "publisher": "CDC",
       "url": "https://archive.cdc.gov/www_cdc_gov/flu/about/burden/2017-2018.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Flu, page last reviewed 3 February 2026",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/flu/",
       "accessed": "2026-11-29"
     }
   ],
@@ -407,5 +417,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Seasonal influenza is an acute respiratory infection caused by influenza viruses and is common in all parts of the world, according to a WHO fact sheet dated 28 February 2025. WHO says there are around a billion cases a year, including 3 to 5 million cases of severe illness, and 290,000 to 650,000 respiratory deaths a year, and those figures are kept as a range. WHO and a CDC page dated 26 February 2026 both say illness usually begins about 2 days after infection, with a range of about 1 to 4 days, and WHO says most people recover within a week without medical attention. CDC says a 2018 study found that on average about 8 percent of the United States population gets sick from flu each season, with a range of 3 percent to 11 percent, and that share is not combined with the WHO global counts. WHO says the virus spreads when an infected person coughs or sneezes and also by contaminated hands, while CDC says it spreads mainly by droplets from coughs, sneezes, or talking and less often from surfaces. WHO says vaccination is the best prevention and that annual vaccination is recommended because immunity fades, CDC's page dated 26 February 2026 describes flu as a current contagious illness, and an NHS page last reviewed 3 February 2026 says flu often gets better on its own but can make some people seriously ill."
 }

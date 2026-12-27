@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "influenza-1957-h2n2",
+  "mode": "disease",
+  "group": "disease",
+  "name": "1957-1958 influenza pandemic (H2N2)",
+  "class": "Pandemic influenza A virus of 1957 to 1958.",
+  "agent": "Influenza A virus subtype H2N2",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Influenza A (H2N2), called Asian flu"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People of all ages; severe pneumonia was described with heart or lung disease and late pregnancy"
+    },
+    {
+      "k": "Illness length",
+      "v": "Fever for 2 or 3 days, then about 4 days of disability, in a 1957 Singapore report"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "A vaccine was prepared in 1957; no antidote is described"
+    },
+    {
+      "k": "Classification",
+      "v": "Pandemic influenza A virus"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "China · 1957"
+    },
+    {
+      "k": "Status",
+      "v": "Declared over 1958"
+    }
+  ],
+  "overview": "Asian flu was a worldwide influenza outbreak in 1957 and 1958 caused by an influenza A (H2N2) virus.",
+  "affects": "It is a respiratory illness. A Singapore report quoted by the UK Ministry of Health describes headache, generalised pains, and a short fever, and says most cases were mild. Kilbourne writes that some people, including people with heart or lung disease and women late in pregnancy, developed severe pneumonia, and that the virus itself could kill.",
+  "details": "The CDC page last reviewed on 2 January 2019 says a new influenza A (H2N2) virus emerged in East Asia in February 1957 and caused the pandemic called Asian flu. That page says it was first reported in Singapore in February 1957, in Hong Kong in April 1957, and in coastal cities of the United States in the summer of 1957. A WHO page dated 30 March 2024 says the pandemic started in Guizhou in southern China, that the initial outbreak was reported in February, and that it reached Hong Kong and Singapore by April, which is not the same timing as the CDC first-report account. A Ministry of Health memorandum quoted in the 1957 Port of London report says most cases were clinically mild, with headache, generalised pains, and fever lasting 2 or 3 days, and that the fatality rate was low without giving a decimal rate. Kilbourne, writing in 2006, says the H2N2 virus later disappeared and was replaced by the 1968 virus, and the status year used here is 1958 because CDC dates this pandemic 1957 to 1958 and no separate proclamation date is published.",
+  "symptoms": [
+    "Severe headache",
+    "Generalised pains",
+    "Fever lasting 2 or 3 days",
+    "About 4 days of disability after the fever",
+    "Most cases were described as clinically mild",
+    "Severe illness included pneumonia"
+  ],
+  "transmission": [
+    "CDC key facts say a new pandemic influenza virus spreads easily from person to person",
+    "CDC says it was first reported in Singapore in February 1957 and in Hong Kong in April 1957",
+    "A 1957 Ministry of Health memorandum says a large outbreak developed at Manila in the first half of May",
+    "WHO says it crossed south-east Asia by the end of May and reached the United Kingdom and the United States by June",
+    "The same memorandum says outbreaks occurred among people travelling by sea or air"
+  ],
+  "treatment": [
+    "Most cases were described as clinically mild",
+    "WHO says a vaccine was prepared before the northern flu season of 1957",
+    "WHO says medical care and treatment of bacterial complications saved lives",
+    "Kilbourne says some patients developed viral pneumonia and needed hospital care",
+    "Opened pages are not used here for medicine names or day-by-day schedules"
+  ],
+  "protective": [
+    "WHO says a vaccine against this virus was prepared in 1957",
+    "The WHO page also says vaccination and good hygiene protect against influenza",
+    "Staying away from others while sick reduces exposure, because pandemic influenza spreads from person to person",
+    "People with heart or lung disease, and women late in pregnancy, should seek care if illness is severe",
+    "The 1957 Ministry of Health asked officers to report influenza-like illness in arriving travelers"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Pandemic influenza spreads from person to person."
+    },
+    {
+      "id": "fever",
+      "label": "Fever",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "A Singapore report quoted in 1957 describes severe headache, generalised pains, and fever lasting 2 or 3 days."
+    },
+    {
+      "id": "disability",
+      "label": "Disability",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "That report says the fever was followed by about 4 days of disability. Most cases were described as clinically mild."
+    },
+    {
+      "id": "severe-illness",
+      "label": "Severe illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Kilbourne writes that illness ranged from an uncomplicated 3-day course to fatal pneumonia."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC estimates one point one million deaths worldwide. WHO estimates one to four million. No day from first symptom to death is published."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Singapore first report",
+      "years": "1957",
+      "place": "Singapore, Singapore",
+      "lat": 1.2899,
+      "lon": 103.8519,
+      "summary": "CDC says the new H2N2 virus was first reported in Singapore in February 1957. The pin is the center of place-city relation 17140517, because Nominatim returned no place node."
+    },
+    {
+      "name": "Hong Kong wave",
+      "years": "1957",
+      "place": "Hong Kong, Hong Kong",
+      "lat": 22.2818,
+      "lon": 114.1583,
+      "summary": "CDC says the virus was reported in Hong Kong in April 1957. The pin is the center of administrative city relation 20044132, because Nominatim returned no place node."
+    },
+    {
+      "name": "Manila outbreak",
+      "years": "1957",
+      "place": "Manila, Metro Manila, Philippines",
+      "lat": 14.5904,
+      "lon": 120.9804,
+      "summary": "A 1957 Ministry of Health note says a large outbreak developed at Manila in the first half of May. The pin is the center of administrative city relation 103703, because no place node was returned."
+    }
+  ],
+  "sources": [
+    {
+      "title": "1957-1958 Pandemic (H2N2 virus), last reviewed 2 January 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1957-1958-pandemic.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Influenza Historic Timeline 1930 and Beyond, last reviewed 30 January 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/pandemic-timeline-1930-and-beyond.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The burden of Influenza, 30 March 2024",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/feature-stories/detail/the-burden-of-influenza",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Influenza Pandemics of the 20th Century, January 2006",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/12/1/05-1254_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pandemic Flu: Key Facts, 17 October 2005",
+      "publisher": "CDC",
+      "url": "https://stacks.cdc.gov/view/cdc/49284/cdc_49284_DS1.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Report of the Medical Officer of Health for the Port of London, 1957, page 13",
+      "publisher": "Wellcome Library",
+      "url": "https://wellcomelibrary.org/moh/report/b19884734/14",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First reports",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the virus was first reported in Singapore in February 1957. WHO says it started in Guizhou in southern China and that the initial outbreak was reported in February. Those accounts are not merged."
+    },
+    {
+      "id": "s2",
+      "label": "Hong Kong",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says Hong Kong reported the virus in April 1957. Kilbourne cites a contemporary report of a Hong Kong epidemic involving 250,000 people."
+    },
+    {
+      "id": "s3",
+      "label": "Manila",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A Ministry of Health memorandum quoted in the 1957 Port of London report says a large outbreak developed at Manila in the first half of May."
+    },
+    {
+      "id": "s4",
+      "label": "Wider spread",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says the outbreak had crossed south-east Asia by the end of May and reached the United Kingdom and the United States by June. The 2005 CDC key facts also say it reached the United States by June."
+    },
+    {
+      "id": "s5",
+      "label": "Pandemic toll",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC dates the pandemic 1957 to 1958 and estimates one point one million deaths worldwide. WHO estimates one to four million deaths. Those totals are not averaged."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "1957-1958 Pandemic (H2N2 virus), last reviewed 2 January 2019",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1957-1958-pandemic.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Influenza Historic Timeline 1930 and Beyond, last reviewed 30 January 2019",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/pandemic-timeline-1930-and-beyond.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The burden of Influenza, 30 March 2024",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/feature-stories/detail/the-burden-of-influenza",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

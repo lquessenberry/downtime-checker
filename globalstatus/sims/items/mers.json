@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Priority pathogen (WHO)"
+    },
+    {
+      "k": "Origin",
+      "v": "Saudi Arabia and Jordan · 2012"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "MERS is a viral respiratory illness first identified in 2012. Most human cases are linked to dromedary camels. Sustained person-to-person transmission is limited and occurs mainly in healthcare settings. Case fatality is high among confirmed cases.",
@@ -165,6 +173,14 @@
       "lat": 21.5,
       "lon": 39.2,
       "summary": "Large hospital-associated outbreak"
+    },
+    {
+      "name": "First identified case",
+      "years": "2012-06",
+      "place": "Jeddah, Makkah Region, Saudi Arabia",
+      "lat": 21.5504,
+      "lon": 39.1742,
+      "summary": "Wikipedia says the first identified case was in June 2012 in Jeddah. WHO names Saudi Arabia and Jordan in 2012 and does not name the city. The pin is the city node, not a hospital."
     }
   ],
   "sources": [
@@ -208,6 +224,18 @@
       "title": "Epidemiological Characteristics of MERS-CoV Human Cases 2012-2025",
       "publisher": "Journal of Epidemiology and Global Health",
       "url": "https://link.springer.com/article/10.1007/s44197-025-00446-2",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Middle East Respiratory Syndrome (MERS), updated 15 September 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mers/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Middle East respiratory syndrome",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Middle_East_respiratory_syndrome",
       "accessed": "2026-11-29"
     }
   ],
@@ -408,5 +436,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Middle East respiratory syndrome is a viral respiratory disease caused by the MERS coronavirus. A WHO fact sheet dated 11 December 2025 says it was first identified in Saudi Arabia and Jordan in 2012, that more than 2,600 laboratory-confirmed cases have been reported, and that the key facts say 84% were reported from the Arabian Peninsula while the overview says 84% were reported by Saudi Arabia. That page says about 37% of reported cases have died and that this is likely an overestimate because mild cases may be missed, that there is no licensed vaccine or specific treatment, and that a May 2015 hospital outbreak in the Republic of Korea infected 186 people and 38 patients died. CDC, on a page updated 15 September 2026 and reviewed 17 June 2026, says about 30% to 40% of people reported with MERS died, that symptoms usually appear 5 or 6 days after exposure with a range of 2 to 14 days, and that the only two United States patients, in May 2014, were healthcare providers who lived and worked in Saudi Arabia. Wikipedia says the first identified case was in June 2012 in Jeddah, which the opened WHO page does not name, so the origin year stays 2012 and the pin is the city rather than a hospital."
 }

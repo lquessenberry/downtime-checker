@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "id": "hepatitis-e",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Hepatitis E",
+  "class": "Fecal-oral viral illness. It can spread from person to person.",
+  "agent": "Hepatitis E virus",
+  "color": "#b45309",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Liver illness caused by the hepatitis E virus, mainly from contaminated water"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People who swallow the virus, often where safe water is limited"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Through the mouth, in water or, for some forms, in undercooked meat"
+    },
+    {
+      "k": "Incubation",
+      "v": "WHO, 2 to 10 weeks, average 5 to 6. CDC, 2 to 6 weeks. Not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "WHO gives 2 to 6 weeks to resolve and 1 to 6 weeks of symptoms. Not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "WHO estimates 20 million infections a year, with 3.3 million symptomatic. Estimated is kept"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "A vaccine is licensed in some countries, not in the United States. Names are not copied"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Hepatitis E is still circulating, and the WHO fact sheet dated 28 July 2026 still gives yearly estimates. A CDC page reviewed 3 November 2026 says most people recover fully. It spreads through contaminated water, and some forms also spread through food.",
+  "affects": "The virus leaves the body in stool and enters through the mouth. It inflames the liver, and many people, especially young children, have no symptoms. Most infections resolve, but WHO says acute liver failure can be fatal, and that wording is not a death rate.",
+  "details": "Hepatitis E is a liver illness caused by the hepatitis E virus. WHO says incubation ranges from 2 to 10 weeks, while CDC says symptoms usually appear 2 to 6 weeks after exposure, and weeks are not turned into days. There is no specific antiviral treatment. A vaccine is licensed in some countries, including China, and CDC says none is available in the United States.",
+  "symptoms": [
+    "Fever",
+    "Tiredness",
+    "Loss of appetite",
+    "Nausea or vomiting",
+    "Stomach pain",
+    "Dark urine or pale stools",
+    "Yellow skin or eyes",
+    "Often none, especially in young children"
+  ],
+  "transmission": [
+    "Drinking water contaminated by stool",
+    "Undercooked pork, venison, or wild boar, on the CDC page",
+    "Shellfish, on the CDC page",
+    "The water route and the meat route are not merged",
+    "WHO says the virus can leave the body from a few days before illness until 3 to 4 weeks after"
+  ],
+  "treatment": [
+    "No specific antiviral treatment",
+    "Most people recover with rest",
+    "Medicine names are not copied",
+    "A vaccine is licensed in some countries and not in the United States",
+    "Product names and dose schedules are not copied"
+  ],
+  "protective": [
+    "Drink safe water",
+    "Avoid raw or undercooked pork, venison, and wild boar",
+    "Keep human stool out of water supplies",
+    "No vaccine is available in the United States, on the CDC page",
+    "A vaccine licensed elsewhere is not copied as a product or a schedule"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow the virus in contaminated water, or, for some forms, in undercooked meat."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "WHO says 2 to 10 weeks, with an average of 5 to 6 weeks. CDC says symptoms usually appear 2 to 6 weeks after exposure. Weeks are not turned into days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says the infection usually resolves within 2 to 6 weeks, and also says symptoms typically last 1 to 6 weeks. Weeks are not turned into days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "There is no specific antiviral treatment. Most people recover with rest. A vaccine exists in some countries but not in the United States."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Hepatitis E, 28 July 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hepatitis E Basics, reviewed 3 November 2026, updated 31 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-e/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The virus leaves the body in stool and is swallowed, mainly in contaminated drinking water. Some forms reach people in undercooked meat. Those routes are not merged. CDC says most United States cases follow travel to places where the illness is common."
+    },
+    {
+      "id": "s2",
+      "label": "Four forms",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO names four forms. Two mainly infect people and spread by contaminated water in parts of Africa and Asia. Two mainly infect other mammals and can reach people through meat. The word for those forms is not copied. The routes are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Timing",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says incubation is 2 to 10 weeks, average 5 to 6 weeks, and that the virus can leave the body from a few days before illness until 3 to 4 weeks after. CDC says symptoms usually appear in 2 to 6 weeks. A few days is not a number. Weeks are not turned into days."
+    },
+    {
+      "id": "s4",
+      "label": "Still present",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The WHO fact sheet is dated 28 July 2026, and the CDC page was reviewed 3 November 2026. WHO names 2024 outbreaks in Chad, South Sudan, and the Central African Republic. A 2022 campaign and a 2023 campaign in South Sudan name a town and a county. Those places are not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Hepatitis E, 28 July 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Hepatitis E Basics, reviewed 3 November 2026, updated 31 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-e/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

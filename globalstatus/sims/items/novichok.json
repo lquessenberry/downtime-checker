@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemicals under the Chemical Weapons Convention; banned for warfare"
+    },
+    {
+      "k": "Origin",
+      "v": "Soviet Union · 1971"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 1993"
     }
   ],
   "overview": "Novichok refers to a class of nerve agents developed in the Soviet Union. They inhibit acetylcholinesterase and produce a cholinergic crisis. They were used in the 2018 poisoning of Sergei and Yulia Skripal in Salisbury, United Kingdom, and in a related incident in Amesbury. They do not spread from person to person.",
@@ -198,6 +206,24 @@
       "publisher": "Arms Control Association",
       "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Novichok",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Novichok",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK statement to the OPCW Executive Council, 13 March 2018",
+      "publisher": "OPCW document EC-87/NAT.5",
+      "url": "https://www.opcw.org/fileadmin/OPCW/EC/87/en/ec87nat05_e_.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "UK statement on the Salisbury incident",
+      "publisher": "OPCW document EC-M-59/NAT.6",
+      "url": "https://www.opcw.org/fileadmin/OPCW/EC/M-59/en/ecm59nat06_e_.pdf",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -265,7 +291,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Novichok class does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Novichok agents are persistent. The initial hazard area is defined by the liquid deposition. The contact hazard on surfaces can remain for hours to days depending on conditions and shrinks only with decontamination. Protective actions focus on avoiding contact and thorough decontamination. The hazard area does not expand after the release ends."
+    "note": "Novichok class does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Novichok agents are persistent. The initial hazard area is defined by the liquid deposition. The contact hazard on surfaces can remain for hours to days depending on conditions and shrinks only with decontamination. Protective actions focus on avoiding contact and thorough decontamination. The hazard area does not expand after the release ends."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -344,5 +370,13 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says Novichok is a family of nerve agents developed by the Soviet Union and Russia from 1971 to 1993 under a program it calls Foliant. It says they were not used on a battlefield. A United Kingdom statement to the OPCW on 13 March 2018 says a nerve agent of the Novichok group was used in Salisbury on 4 March 2018. A later United Kingdom statement on the OPCW file says the OPCW verified that finding. Wikipedia also records a 2020 poisoning of Alexei Navalny and says Russia denies producing agents under the name Novichok.",
+  "class_rate": {
+    "kind": "range",
+    "lo": 0.002,
+    "hi": 0.012,
+    "text": "Class estimate, not published for this agent: the nerve-agent range from the sarin incidents (about 0.2 percent to 1.2 percent died among people who sought care at Tokyo in 1995 and Matsumoto in 1994).",
+    "class": "nerve"
+  }
 }

@@ -1,0 +1,117 @@
+Global Status mesh messaging, stage 2 draft
+Folder: /home/will/Desktop/mesh-stage2-output
+Stage 1 files were read and copied. They were not edited in place.
+
+RECOMMENDED OPTION
+B. A Python bridge on an always-on machine (Raspberry Pi or home PC), using paho-mqtt, posting to relay.php over HTTPS.
+Why: the site is shared Apache + PHP. It cannot hold an MQTT subscription, and it has no pdo_sqlite (the JSON store is the working path). A browser WSS client would expose the broker username, password, and channel key to every visitor. PHP peek-per-poll cannot receive reliably. The bridge keeps the HMAC secret off the page and outside the web root. Option A is the second draft. Option C is explained and not coded as a receiver.
+
+FILES
+mesh/relay.php
+  Stage 1 relay plus source (web or mesh), short node nick, node id, radio flag, and HMAC from a secret file outside the web root. See CHANGES.txt.
+mesh/data/.htaccess
+  Unchanged copy. Denies web access to the JSON store.
+mesh-chat.js
+  Stage 1 chat plus a "via mesh" / "via web" tag and a "Send to radio mesh" switch that is off by default.
+mesh-chat.css
+  Styles for that tag and node id.
+bridge/gsa_codec.py
+  Topic strings, JSON uplink parsing, JSON downlink envelope, rate gates, HMAC, config refusal. No network.
+bridge/gsa_protobuf.py
+  Optional ServiceEnvelope encode/decode via an installed meshtastic package. Skips encrypted packets. Does not embed a channel key.
+bridge/mesh_bridge.py
+  Subscribe, POST mesh text, poll the outbox, publish website text. Refuses the example config. Does not publish positions.
+bridge/requirements.txt
+  paho-mqtt only. The GPL meshtastic package is not pinned.
+bridge/gsa-mesh-bridge.service
+  systemd unit, user gsa-mesh, restart on failure.
+browser/mesh-mqtt.js
+  Option A. Plain script, no build. start() is off until a real wss config passes the guard. No relay secret.
+browser/mqtt-config.example.js
+  enabled false, placeholder host, sendPosition false, hopLimit 0.
+config/bridge.example.json
+  Placeholders only. hop_limit 0. Refused by the bridge until replaced.
+config/relay-secret.example
+  Placeholder line. The real file must not live in the web root.
+tests/mesh-relay-test.php
+  Stage 1 checks plus source, HMAC, 200-byte cap, and outbox.
+tests/mesh-chat-test.js
+  Stage 1 checks plus the radio switch and the via tag.
+tests/mesh-mqtt-test.js
+  Option A guard, sendtext shape, position refusal.
+tests/mesh-codec-test.py
+  Topic, JSON conversion, rate gate, example-config refusal, protobuf round trip when the package is installed.
+README-STAGE2.md
+  Radio setup, broker setup, how to run the bridge, what Will or Lee must create.
+OPTION-C.md
+  Why a PHP poll cannot receive.
+MESHCORE.md
+  Why MeshCore was not drafted.
+CHANGES.txt
+  Every edit relative to the stage 1 copies.
+
+FINISHED
+- Research of topics, JSON vs ServiceEnvelope, default PSK string, uplink/downlink, public-broker zero-hop, port filter, and location-precision filter.
+- Recommendation and drafts for A and B. C explained. MeshCore explained and skipped.
+- Relay source, node name, and HMAC. Chat tag and radio switch, off by default.
+- Rate limits both ways, 200-byte cap, no positions, hop limit 0, no history dump on first connect.
+- Tests run on this machine. PHP 8.4 JSON path: all passed (no pdo_sqlite). Node chat and mqtt tests: all passed. System Python codec test: all passed. The radio-tools virtualenv also passed the ServiceEnvelope round trip and the encrypted-payload skip. Example config exits 2 without connecting. PHP and Python HMAC of the same string match.
+- No git, no FTP, no live site, no broker connection, no radio transmission.
+
+TODO
+- Will or Lee: private broker account, gateway node id, and a real relay secret outside the web root.
+- Radio owner: MQTT, uplink, and downlink stay off until they choose to turn them on. JSON downlink needs a channel named mqtt on firmware that still has JSON.
+- Global Status Bot: deploy the PHP, JS, and CSS later, and set GSA_MESH_SECRET_FILE on Apache. Not done here.
+- Protobuf mode on firmware 2.8 still cannot read frames the radio published with encryption enabled. Decryption was not implemented, on purpose.
+- Outbox cursor is in memory only.
+- No end-to-end test with a broker or a radio.
+- MeshCore and SDR transmit were not built.
+
+ACCOUNTS AND HARDWARE
+- A private MQTT broker (host, TLS, username, password). EMQX Cloud Serverless is a current WSS option if option A is ever tried. HiveMQ Cloud serverless lists WebSockets, and a secondary report says that free plan ends 2026-12-31. The public Meshtastic broker is the wrong place for this website.
+- An always-on computer for option B, plus the gateway radio (Wi-Fi, Ethernet, or the phone MQTT proxy). A USB radio on the bridge PC is optional and is not required for the MQTT path.
+- The relay secret file, outside the web root.
+- No new account was created in this session.
+
+SOURCE URLS AND LICENSES
+Facts were read from these pages. No GPL source was copied into this folder. The optional protobuf file only imports the meshtastic package when the operator has installed it.
+- https://meshtastic.org/docs/software/integrations/mqtt/  Meshtastic docs. Topics, ServiceEnvelope vs JSON, JSON downlink fields, zero-hop, default-PSK port filter, 10–16 bit location filter, private-broker warning. Firmware and docs project are GPL-3.0; this draft copies no page text into code.
+- https://meshtastic.org/docs/configuration/module/mqtt/  Module fields and the public-server warning. Same docs project.
+- https://meshtastic.org/docs/configuration/radio/channels/  Default PSK string AQ==, uplink and downlink default off.
+- https://meshtastic.org/docs/software/android/user/mqtt/  Firmware 2.8 removed JSON. Browser test requires a wss:// URL. Public broker defaults are published on that page and were not copied into these files.
+- https://meshtastic.org/docs/software/apple/user/mqtt/  JSON Enabled marked removed.
+- https://github.com/meshtastic/firmware  GPL-3.0. PRs cited, not copied: https://github.com/meshtastic/firmware/pull/10152 (JSON removed), https://github.com/meshtastic/firmware/pull/8636 (MQTT downlink zero-hop), https://github.com/meshtastic/firmware/pull/3141 (JSON downlink only on a channel named mqtt). Issue https://github.com/meshtastic/firmware/issues/5000 (OK to MQTT).
+- https://github.com/meshtastic/protobufs  GPL-3.0. Schema not vendored. Field names used via the installed package's descriptor.
+- https://github.com/meshtastic/python  GPL-3.0. Optional import only.
+- https://github.com/meshtastic/meshtastic/issues/1384  Public-broker restriction notes that were later written into the docs.
+- https://github.com/eclipse/paho.mqtt.python  EPL-2.0 OR BSD-3-Clause. Listed in requirements, not vendored.
+- https://github.com/mqttjs/MQTT.js  MIT. Not vendored. Option A expects the page to load it later.
+- https://github.com/php-mqtt/client  MIT. Cited in OPTION-C.md. Not vendored.
+- https://www.emqx.com/en/mqtt/public-mqtt5-broker  Public sandbox WSS port 8084 path /mqtt. Not for this chat.
+- https://www.emqx.com/en/blog/hivemq-cloud-serverless-is-shutting-down  EMQX's report that HiveMQ Cloud Serverless retires 2026-12-31, and that EMQX Serverless offers secure WebSockets.
+- https://www.hivemq.com/cloud/  HiveMQ lists WebSocket support on the serverless plan.
+- https://github.com/CesiumGS/cesium  Apache-2.0. Already on the page at 1.128. Not vendored. cesium.css was not edited.
+Reference repos, ideas only, no code copied:
+- https://github.com/IceNet-01/Mesh-Bridge  custom non-GPL license (SPDX NOASSERTION).
+- https://github.com/geoffwhittington/meshtastic-bridge  MIT.
+- https://github.com/RonV42/meshtastic-mqtt-bridge  MIT.
+- https://github.com/ssnofall/meshtastic-web-chat  GPL-3.0.
+- https://github.com/RocketGod-git/meshtastic-web-chat-interface  no license file, all rights reserved.
+- https://github.com/pdxlocations/firefly  GPL-3.0.
+- https://github.com/MeshAddicts/meshinfo  GPL-3.0.
+- https://github.com/meshtastic/web  GPL-3.0.
+MeshCore, not drafted:
+- https://github.com/ipnet-mesh/meshcore-mqtt  GPL-3.0. Device bridge, topics under a meshcore prefix.
+- https://github.com/jackcoble/meshcore-mqtt  GPL-3.0.
+- https://github.com/m9wav/MeshConsole  MIT.
+- https://github.com/Slofi/overmesh  MIT.
+
+OPEN QUESTIONS
+- Which private broker Will or Lee will create, and who holds the password and the relay secret.
+- Whether the gateway stays on firmware that still emits JSON (2.7 and older) or moves to 2.8, where JSON is gone and encrypted protobufs stay opaque to this draft.
+- Whether downlink is acceptable on the local mesh. Public zero-hop still puts website text on the air at the gateway. The page switch and the channel switch both default off.
+- The host still has no pdo_sqlite. JSON remains the storage path until that changes.
+- Nicknames are not signed. A mesh short name is display text, not an account.
+- The bridge cursor is not saved across restarts.
+- No decision yet on loading option A. It should stay off the public page.
+- MeshCore and any SDR transmit path are out of this stage.

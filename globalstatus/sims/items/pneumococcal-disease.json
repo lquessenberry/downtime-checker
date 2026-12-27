@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "pneumococcal-disease",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Pneumococcal disease",
+  "class": "Bacterium that can cause pneumonia, meningitis, and bloodstream infection.",
+  "agent": "Streptococcus pneumoniae",
+  "color": "#84cc16",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Streptococcus pneumoniae, also called pneumococcus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; higher risk under age 5, age 50 or older, and with certain health conditions"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Direct contact with saliva or mucus, including respiratory droplets"
+    },
+    {
+      "k": "Incubation",
+      "v": "Pneumonia usually 1 to 3 days; other forms not known"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Pneumococcal vaccines; antibiotics treat illness"
+    },
+    {
+      "k": "Classification",
+      "v": "Bacterium that can cause pneumonia, meningitis, and bloodstream infection"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1881"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Pneumococcal disease is any infection caused by Streptococcus pneumoniae. It can be a mild ear or sinus infection, or a serious lung, brain-lining, or bloodstream infection. People still spread the bacteria, and vaccines lower the risk.",
+  "affects": "The bacteria often live in the nose or throat without causing illness. They can be passed in saliva or mucus and then infect the lungs, the lining of the brain and spinal cord, or the blood. Serious infection can cause sepsis, long-term harm, or death.",
+  "details": "The Pink Book says Louis Pasteur first isolated Streptococcus pneumoniae in 1881 from the saliva of a patient with rabies, and it does not name a country or city. A CDC page dated 25 February 2026 says pneumonia symptoms usually appear 1 to 3 days after the bacteria enter the body, while the time for other pneumococcal illnesses is not known. The illness is still circulating as of 2026 because CDC pages dated in 2026 still describe current infection, and vaccines reduce risk but do not end spread.",
+  "symptoms": [
+    "Fever and chills",
+    "Cough",
+    "Chest pain",
+    "Hard or fast breathing",
+    "Headache",
+    "Stiff neck",
+    "Confusion"
+  ],
+  "transmission": [
+    "CDC says people spread the bacteria by direct contact with saliva or mucus",
+    "Spread is person to person through respiratory droplets",
+    "Many people, especially children, carry the bacteria without feeling ill",
+    "Carriage only rarely leads to sickness"
+  ],
+  "treatment": [
+    "Healthcare providers use antibiotics, and medicine names are not copied",
+    "In more than 40 percent of invasive cases the bacteria are not stopped by one or more antibiotic classes",
+    "Serious infection can need hospital care",
+    "CDC says antibiotics are generally not prescribed after exposure to prevent illness",
+    "Vaccines are the main way to prevent disease"
+  ],
+  "protective": [
+    "Stay up to date on pneumococcal vaccines",
+    "CDC recommends vaccines for young children, adults 50 or older, and some people with risk conditions",
+    "Wash hands and cover coughs",
+    "Seek care quickly for signs of serious infection",
+    "Antibiotics are not routinely used after exposure to prevent illness"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the bacteria spread by direct contact with saliva or mucus, including respiratory droplets."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Pneumonia symptoms usually appear in 1 to 3 days. The time for other pneumococcal illnesses is not known."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Serious infection can cause sepsis, long-term harm, or death."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Serious infection can need hospital care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Separate pages give different fatality ratios for pneumonia, meningitis, and bloodstream infection."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Pneumococcal Disease, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pneumococcal/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pneumococcal Disease: Causes and How It Spreads, 25 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pneumococcal/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pneumococcal Disease Symptoms and Complications, 25 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pneumococcal/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Pneumococcal Disease, 25 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pneumococcal/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pneumococcal Disease Surveillance and Trends, 25 February 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pneumococcal/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 17: Pneumococcal Disease, 1 May 2024",
+      "publisher": "CDC Pink Book",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-17-pneumococcal-disease.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Isolation",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says Louis Pasteur first isolated the bacterium in 1881 from the saliva of a patient with rabies. The page names no city. The year 1883 is a later link to lobar pneumonia."
+    },
+    {
+      "id": "s2",
+      "label": "Carriage",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says many people carry the bacteria in the nose or throat without feeling ill, and that carriage only rarely leads to sickness. The contagious period is unknown."
+    },
+    {
+      "id": "s3",
+      "label": "Syndrome deaths",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC symptoms page says pneumonia kills about 1 in 20 people who get it. It gives different ratios for meningitis and bloodstream infection in children and adults. Those ratios are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Current illness",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages dated in 2026 still describe pneumococcal disease as a current infection. Conjugate vaccines lowered invasive disease in young children, and cases still occur."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Pneumococcal Disease, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/pneumococcal/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Pneumococcal Disease: Causes and How It Spreads, 25 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/pneumococcal/causes/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Pneumococcal Disease Symptoms and Complications, 25 February 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/pneumococcal/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

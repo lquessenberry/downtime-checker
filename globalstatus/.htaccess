@@ -7,7 +7,12 @@ Options -Indexes
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   RewriteRule ^data/ - [F,L]
-  RewriteRule ^(poll-(runner|lib)|community-feed|live-cams)\.php$ - [F,L]
+  RewriteRule ^(poll-(runner|lib)|community-feed|live-cams|gdelt-news|street)\.php$ - [F,L]
+  RewriteRule ^live-cams-les\.json$ - [F,L]
+  # Removed Skyline catalog: the FTP deploy does not delete old files, so keep it blocked.
+  RewriteRule ^live-cams-skyline\.json$ - [F,L]
+  # Removed standalone OnAir /decoder/ page (replaced by built-in SDR Workbench decoders, GS-238).
+  RewriteRule ^decoder(?:/|$) / [R=301,L]
   RewriteRule ^api(?:/|$) router.php [L,QSA]
 </IfModule>
 
@@ -15,7 +20,7 @@ AddType application/manifest+json .webmanifest
 
 # Cron-only scripts (World Grid and aircraft polls). Never reachable from the web.
 # data/ (scan cache, aircraft cache, locks) is blocked above.
-<FilesMatch "^(poll-runner|poll-lib|community-feed|live-cams)\.php$">
+<FilesMatch "^(poll-runner|poll-lib|community-feed|live-cams|gdelt-news)\.php$|^live-cams-les\.json$|^live-cams-skyline\.json$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -25,8 +30,30 @@ AddType application/manifest+json .webmanifest
   </IfModule>
 </FilesMatch>
 
-<FilesMatch "^(router\.php|index\.html|cesium\.(js|css)|sw\.js|manifest\.webmanifest)$">
+# Versioned JS/CSS (?v=...) and static vendor libs (e.g. Cesium.js) can be cached safely
+# because index.html is no-store and always stamps a fresh ?v= on every deploy.
+<FilesMatch "\.(js|css)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=86400"
+  </IfModule>
+</FilesMatch>
+<FilesMatch "^(Cesium\.js|widgets\.css|sdr-mayhem-worker\.js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=604800"
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(router\.php|index\.html|sw\.js|manifest\.webmanifest)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-store"
+  </IfModule>
+</FilesMatch>
+
+# SURVEILLANCE layer files (layers-data/alpr/). The splash service worker never
+# caches these; this header makes the browser revalidate so a weekly data refresh
+# reaches visitors without bumping sw.js. 304 replies are still allowed.
+<FilesMatch "^(cameras\.json\.gz|cctv-cameras\.json\.gz|agencies\.json|cell-site-simulators\.json|face-recognition\.json|layer-counts\.json)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
   </IfModule>
 </FilesMatch>

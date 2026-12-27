@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "id": "hepatitis-d",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Hepatitis D",
+  "class": "Contagious virus that can infect the liver only when hepatitis B is present.",
+  "agent": "Hepatitis D virus (HDV)",
+  "color": "#0ea5e9",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Hepatitis D virus (HDV)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Only people who also have hepatitis B"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Blood or other body fluids, including sex and shared injection equipment"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC and WHO: symptoms usually appear 3 to 7 weeks after infection"
+    },
+    {
+      "k": "Illness length",
+      "v": "Coinfection is often short. Superinfection is more likely to last"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No hepatitis D vaccine. Hepatitis B vaccine can prevent it before hepatitis B"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious virus that needs hepatitis B infection"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Italy · 1977"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Hepatitis D is a contagious liver infection caused by the hepatitis D virus. It can infect only people who also have hepatitis B. It still circulates, and hepatitis B vaccination can prevent it in people who do not already have hepatitis B.",
+  "affects": "The virus enters through blood or other body fluids and infects the liver, but only when hepatitis B is present. Getting both viruses at once can cause a short severe illness. Infection in someone who already has hepatitis B is more likely to last and to damage the liver faster.",
+  "details": "A 2022 review says the agent later called hepatitis D was first detected in Turin, Italy, in 1977, in people who already had hepatitis B. CDC says only people with hepatitis B can get it, that symptoms usually appear 3 to 7 weeks after infection, and that the number of cases in the United States is unknown because it is not nationally notifiable. There is no hepatitis D vaccine, hepatitis B vaccination can prevent it in people who do not already have hepatitis B, and WHO says that vaccination does not protect people already infected with hepatitis B.",
+  "symptoms": [
+    "Yellow skin or eyes",
+    "Dark urine",
+    "Feeling very tired",
+    "Nausea or vomiting",
+    "Stomach pain",
+    "Fever",
+    "Joint pain",
+    "No symptoms until late illness in many chronic cases"
+  ],
+  "transmission": [
+    "Sex with a person who has the virus",
+    "Shared needles or other injection equipment",
+    "Rarely, during birth",
+    "Contact with blood from open sores, or a shared razor or toothbrush",
+    "Not by food, water, utensils, breastfeeding, hugging, kissing, coughing, or sneezing"
+  ],
+  "treatment": [
+    "Medicine names are not copied",
+    "NIDDK says no medicine is approved in the United States",
+    "CDC says a newer medicine received accelerated approval, and that is not merged with NIDDK",
+    "Severe liver failure may require a transplant",
+    "There is no hepatitis D vaccine"
+  ],
+  "protective": [
+    "Get the hepatitis B vaccine if you do not already have hepatitis B",
+    "Do not share needles, razors, or toothbrushes",
+    "Practice safer sex",
+    "There is no hepatitis D vaccine",
+    "Hepatitis B vaccination does not protect people who already have hepatitis B"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "The virus spreads when blood or other body fluids from an infected person enter someone who also has, or gets, hepatitis B."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC and WHO say symptoms usually appear 3 to 7 weeks after infection. That span is not converted into days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Coinfection is often a short illness. Superinfection is more likely to last and to damage the liver faster."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "There is no hepatitis D vaccine."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Some people recover. Others develop lasting liver damage."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Hepatitis D Basics, reviewed 3 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-d/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hepatitis D, 28 July 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-d",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hepatitis D, last reviewed December 2024",
+      "publisher": "NIDDK",
+      "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-d",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Management of Delta Hepatitis 45 Years after the Discovery of HDV, 13 March 2022",
+      "publisher": "Journal of Clinical Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8953848/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First detection",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2022 review says the agent later called hepatitis D was first detected in Turin, Italy, in 1977, in people who already had hepatitis B. The pin is the city center, not a building."
+    },
+    {
+      "id": "s2",
+      "label": "Global estimate",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO estimates that hepatitis D affects nearly 5 percent of people with chronic hepatitis B, about 12 million people. That is an estimate. It is not one outbreak and is not a United States count."
+    },
+    {
+      "id": "s3",
+      "label": "Two patterns",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says getting both viruses at once usually does not become lifelong, while infection after hepatitis B is already present is more likely to cause long-term illness. Those two patterns are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Chronic bounds",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says chronic hepatitis D is rare after simultaneous infection, less than 5 percent of acute hepatitis, and that superinfection is more severe in 70 to 90 percent of people. NIDDK gives separate bounds that are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still circulating",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages reviewed on 3 November 2026 and the WHO fact sheet dated 28 July 2026 still describe hepatitis D as a current infection. The United States case total is unknown. There is no hepatitis D vaccine."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Hepatitis D Basics, reviewed 3 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-d/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Hepatitis D, 28 July 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-d",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Hepatitis D, last reviewed December 2024",
+        "publisher": "NIDDK",
+        "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-d",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First detection",
+        "years": "1977",
+        "place": "Turin, Piedmont, Italy",
+        "lat": 45.0677551,
+        "lon": 7.6824892,
+        "summary": "A 2022 review says the agent later called hepatitis D was first detected in Turin in 1977. No place node was returned. The pin is the center of city relation 43992."
+      }
+    ],
+    "possession": []
+  }
+}

@@ -60,7 +60,7 @@ FORBIDDEN = re.compile(
     r"\bfission\b|\bfusion\b|\bimplosion\b|gun-type|\blithium\b|\bdeuterium\b|"
     r"\buranium\b|\bplutonium\b|\btamper\b|physics package|"
     r"how to (build|make|obtain)|synthes|weaponi[sz]|vaults?\b|\bbunker\b|"
-    r"transport route|dissemina",
+    r"transport route|dissemina|\bLD50\b|\bdoses?\b|\benrichment\b|\bpit\b|\bcore\b",
     re.I,
 )
 # "days" wording is not used on these cards (no person/spread timelines).
@@ -141,12 +141,22 @@ class NukeWeaponsTest(unittest.TestCase):
                         self.assertEqual(item.get("status_label"), "Still in service")
                         self.assertIsNone(item.get("in_service_until"))
                     elif item["status"] == "designed_not_deployed":
-                        self.assertEqual(item.get("status_label"), "Designed, never deployed")
+                        self.assertIn(item.get("status_label"), {
+                            "Designed, never deployed", "Never fielded",
+                        })
+                        self.assertIsNone(item.get("in_service_until"))
+                    elif item["status"] == "illustrative":
+                        self.assertEqual(item.get("status_label"), "Hypothetical scenario")
+                        self.assertIsNone(item.get("in_service_until"))
+                    elif item["status"] == "test_only" and item.get("status_label") == "Test only":
                         self.assertIsNone(item.get("in_service_until"))
                     elif item["status"] in {"retired", "test_only"}:
-                        self.assertRegex(item.get("status_label") or "", r"^Out of service \d{4}$")
-                        year = int(item["status_label"].rsplit(" ", 1)[1])
-                        self.assertEqual(item.get("in_service_until"), year)
+                        label = item.get("status_label") or ""
+                        matched = re.fullmatch(r"Out of service (\d{4})", label)
+                        if matched is None:
+                            matched = re.fullmatch(r"Used \d{4}, out of service (\d{4})", label)
+                        self.assertIsNotNone(matched, label)
+                        self.assertEqual(item.get("in_service_until"), int(matched.group(1)))
                 else:
                     self.assertIsNone(item.get("status_label"))
                     self.assertIsNone(item.get("in_service_until"))
@@ -164,6 +174,41 @@ class NukeWeaponsTest(unittest.TestCase):
                     self.assertTrue(-90 <= float(row["lat"]) <= 90)
                     self.assertTrue(-180 <= float(row["lon"]) <= 180)
                     self.assertFalse((row["lat"] == 0 and row["lon"] == 0))
+
+    def test_filled_cards_and_livermore_pins(self):
+        filled = [
+            "w78", "w88", "b83", "topol", "r12", "df4", "df5", "tn8081",
+            "nk-2006", "nk-2009", "nk-2013", "nk-2017", "india", "pakistan",
+        ]
+        for wid in filled:
+            self.assertFalse(self.by_id[wid].get("details_pending"), wid)
+        for wid in ("crude-terrorist", "improvised-heu"):
+            self.assertTrue(self.by_id[wid].get("details_pending"), wid)
+        for wid in ("w80", "w87"):
+            for row in self.by_id[wid].get("history") or []:
+                blob = (row.get("name") or "") + " " + (row.get("place") or "")
+                self.assertNotIn("Livermore", blob)
+
+    def test_accidents(self):
+        rows = self.catalog.get("accidents") or []
+        self.assertGreaterEqual(len(rows), 1)
+        for row in rows:
+            self.assertTrue(row.get("name"))
+            self.assertTrue(row.get("place"))
+            self.assertNotIn(row["place"].strip().lower(), {
+                "united states", "europe", "asia", "africa", "russia",
+                "china", "france", "united kingdom", "soviet union",
+            })
+            self.assertIsInstance(row["lat"], (int, float))
+            self.assertIsInstance(row["lon"], (int, float))
+            self.assertFalse(row["lat"] == 0 and row["lon"] == 0)
+            source = row["source"]
+            self.assertTrue(source["title"])
+            self.assertTrue(source["publisher"])
+            self.assertTrue(source["url"].startswith("https://"))
+            path = re.sub(r"^https://[^/]+", "", source["url"])
+            self.assertTrue(path not in ("", "/"), source["url"])
+            self.assertRegex(source["accessed"], DATE)
 
     def test_display_language(self):
         for item in self.items:

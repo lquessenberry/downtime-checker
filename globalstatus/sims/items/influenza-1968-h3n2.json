@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "id": "influenza-1968-h3n2",
+  "mode": "disease",
+  "group": "disease",
+  "name": "1968 influenza pandemic (H3N2)",
+  "class": "Pandemic influenza A virus that still circulates as seasonal flu.",
+  "agent": "Influenza A virus subtype H3N2",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Influenza A (H3N2), called Hong Kong flu"
+    },
+    {
+      "k": "Who is affected",
+      "v": "All ages; CDC says most excess deaths were in people 65 years and older"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Person to person, as a respiratory infection"
+    },
+    {
+      "k": "Illness length",
+      "v": "Median five days in one student survey; cough sometimes lasted three weeks"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "A vaccine was prepared in 1968; no antidote is described"
+    },
+    {
+      "k": "Classification",
+      "v": "Pandemic influenza A virus, still seasonal"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1968"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "The 1968 pandemic, often called Hong Kong flu, was caused by an influenza A (H3N2) virus that still circulates as seasonal influenza. Chang says the Hong Kong outbreak began on 13 July 1968, lasted some 6 weeks, and affected about 15 percent of the population, with mild symptoms and a mortality rate described only as low.",
+  "affects": "It is a respiratory infection. Jester and colleagues say most illnesses were mild, with fever, cough, headache, muscle pain, a runny nose, and sore throat. Severe disease included pneumonia, more often in people with other medical conditions, and CDC says most excess deaths were in people 65 years and older.",
+  "details": "A CDC page last reviewed on 2 January 2019 says the 1968 pandemic was caused by an influenza A (H3N2) virus and was first noted in the United States in September 1968. Chang, in a 1969 World Health Organization bulletin, says the origin is uncertain, that it may have spread from mainland China, and that the Hong Kong epidemic began on 13 July 1968. Jester and colleagues, writing in 2020, say about 500,000 influenza-like illnesses occurred in Hong Kong that July, that the same virus was identified in Singapore in August, and that the first reported civilian outbreak in the continental United States was in Needles, California. Jester and colleagues say most infections were mild, with fever, cough, headache, and muscle pain, and that a survey of students found a median illness of five days. The WHO page says this H3N2 virus is still in circulation as a seasonal flu virus, so the status year is 2024.",
+  "symptoms": [
+    "Fever",
+    "Cough",
+    "Headache",
+    "Muscle pain",
+    "Runny nose",
+    "Sore throat",
+    "Feeling generally unwell",
+    "Some patients had nausea, severe loss of appetite, or eye pain"
+  ],
+  "transmission": [
+    "CDC key facts say pandemic influenza spreads easily from person to person",
+    "Jester and colleagues say the virus was identified in Singapore and several other places in Asia in August 1968",
+    "The first reported civilian outbreak in the continental United States was in Needles, California",
+    "Jester and colleagues say air travel moved the virus between countries during the pandemic",
+    "A second wave followed in the 1969 to 1970 season, and in many countries it was worse than the first"
+  ],
+  "treatment": [
+    "Most infections were clinically mild",
+    "People with severe illness, including pneumonia, needed medical care",
+    "WHO says a vaccine was prepared, but illness had largely peaked before it was widely given",
+    "Jester and colleagues say vaccines and antiviral medicines were available in 1968",
+    "Medicine names and day-by-day schedules are not copied"
+  ],
+  "protective": [
+    "Vaccination is the prevention named by WHO and by Jester and colleagues",
+    "WHO says good hygiene lowers the risk of influenza",
+    "Stay away from others while sick, because the virus spreads from person to person",
+    "Older adults and people with long-term illness should seek care early if symptoms worsen",
+    "CDC says this H3N2 virus still circulates, so seasonal influenza precautions still apply"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The virus spreads from person to person."
+    },
+    {
+      "id": "early-illness",
+      "label": "Early illness",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Jester and colleagues describe fever, cough, headache, muscle pain, a runny nose, and sore throat in uncomplicated cases."
+    },
+    {
+      "id": "course",
+      "label": "Course",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A survey of nearly 7000 United States high school students found a median illness of five days. That median is not a clock for every patient."
+    },
+    {
+      "id": "severe-illness",
+      "label": "Severe illness",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Some people developed pneumonia. Chang says Hong Kong symptoms were mostly mild."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Hong Kong epidemic",
+      "years": "1968",
+      "place": "Hong Kong, Hong Kong",
+      "lat": 22.2818,
+      "lon": 114.1583,
+      "summary": "Chang says the epidemic began in Hong Kong on 13 July 1968. The pin is the center of administrative city relation 20044132, because Nominatim returned no place node."
+    },
+    {
+      "name": "Singapore identification",
+      "years": "1968",
+      "place": "Singapore, Singapore",
+      "lat": 1.2899,
+      "lon": 103.8519,
+      "summary": "Jester and colleagues say this virus was identified in Singapore in August 1968. The pin is the center of place-city relation 17140517, because no place node was returned."
+    },
+    {
+      "name": "Needles outbreak",
+      "years": "1968",
+      "place": "Needles, California, United States",
+      "lat": 34.8383,
+      "lon": -114.6039,
+      "summary": "Jester and colleagues say the first reported civilian outbreak in the continental United States was in Needles. The pin is the center of town relation 111815, because no place node was returned."
+    }
+  ],
+  "sources": [
+    {
+      "title": "1968 Pandemic (H3N2 virus), last reviewed 2 January 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1968-pandemic.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Influenza Historic Timeline 1930 and Beyond, last reviewed 30 January 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/pandemic-timeline-1930-and-beyond.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "The burden of Influenza, 30 March 2024",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/feature-stories/detail/the-burden-of-influenza",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Influenza Pandemics of the 20th Century, January 2006",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/12/1/05-1254_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pandemic Flu: Key Facts, 17 October 2005",
+      "publisher": "CDC",
+      "url": "https://stacks.cdc.gov/view/cdc/49284/cdc_49284_DS1.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "National influenza experience in Hong Kong, 1968",
+      "publisher": "Bulletin of the World Health Organization",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2427693/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Fifty Years of Influenza A(H3N2) Following the Pandemic of 1968, May 2020",
+      "publisher": "American Journal of Public Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7144439/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Hong Kong start",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Jester and colleagues say influenza-like illness rose suddenly in Hong Kong on 13 July 1968, with about 500,000 cases that July."
+    },
+    {
+      "id": "s2",
+      "label": "Warning",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Chang says the World Health Organization warned on 16 August 1968 of possible worldwide spread. No day-from-start number is calculated here."
+    },
+    {
+      "id": "s3",
+      "label": "Singapore",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Jester and colleagues say the same virus was identified in Singapore in August 1968, and also in Taiwan, the Philippines, Vietnam, and Malaysia."
+    },
+    {
+      "id": "s4",
+      "label": "Needles",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Jester and colleagues say United States influenza activity rose in October, and that the first reported civilian outbreak in the continental United States was in Needles, California."
+    },
+    {
+      "id": "s5",
+      "label": "Later wave",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Jester and colleagues say a second wave in the United States came in the 1969 to 1970 season, while many other countries had a worse second wave. WHO says H3N2 still circulates."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "1968 Pandemic (H3N2 virus), last reviewed 2 January 2019",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1968-pandemic.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Influenza Historic Timeline 1930 and Beyond, last reviewed 30 January 2019",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/pandemic-timeline-1930-and-beyond.htm",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "The burden of Influenza, 30 March 2024",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/feature-stories/detail/the-burden-of-influenza",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "Hong Kong epidemic start",
+        "years": "1968",
+        "place": "Hong Kong, Hong Kong",
+        "lat": 22.2818333,
+        "lon": 114.1582831,
+        "summary": "Chang says the recognized epidemic began in Hong Kong on 13 July 1968 and that the ultimate origin is uncertain. The pin is the center of administrative city relation 20044132."
+      }
+    ],
+    "possession": []
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "id": "influenza-h5n1",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Avian influenza A(H5N1)",
+  "class": "Avian influenza A virus with rare human infection and no sustained person-to-person spread.",
+  "agent": "Influenza A virus subtype H5N1",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Avian influenza A(H5N1), also called H5N1 bird flu"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in close contact with infected birds, other animals, or contaminated places"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Through the eyes, nose, or mouth, or by breathing it in, usually after animal contact"
+    },
+    {
+      "k": "Incubation",
+      "v": "A(H5) page: respiratory symptoms about 2 to 7 days; eye redness in 1 to 2 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "A(H5) page: usually a few days to less than two weeks; severe illness can last weeks"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No commercial H5 vaccine for the public; no antidote is described"
+    },
+    {
+      "k": "Classification",
+      "v": "Avian influenza A virus with limited person-to-person spread"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1997"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "H5N1 is an avian influenza A virus that usually spreads among birds and has caused rare human infections since the first known cases in Hong Kong in 1997. CDC says more than 1,000 human infections have been reported from 25 countries since 1997, and approximately 48 percent of those people died. WHO says sustained spread from person to person has not been reported.",
+  "affects": "CDC says illness has ranged from no symptoms or mild illness to death. A CDC page on avian influenza A(H5) says respiratory symptoms usually begin about 3 days after exposure, within about 2 to 7 days, while eye redness can begin in 1 to 2 days. Most recent United States H5 cases have been mild, and eye redness has been the main symptom.",
+  "details": "A CDC chart dated 13 July 2026 says highly pathogenic avian influenza A(H5N1) viruses were first identified in poultry in southern China in 1996, and that large poultry outbreaks in Hong Kong in 1997 were associated with the first known human infections. WHO says human infections can cause severe disease with a high mortality rate, that detected cases are mostly linked to close contact with infected birds, other animals, or contaminated environments, and that sustained person-to-person transmission has not been reported. CDC says limited person-to-person spread has been reported in other countries, meaning the virus might spread to one or two people and then stop, and that no person-to-person spread has been identified in the United States. The same CDC chart says that since 1997, 25 countries, including the United States, have reported more than 1,000 sporadic human infections and that approximately 48 percent of those people have died, which is the page's approximation and not an exact rate. The chart date is 13 July 2026 and it still describes sporadic human infections, so the status is still circulating as of 2026, and CDC says there is no commercially available vaccine against avian influenza viruses, including H5.",
+  "symptoms": [
+    "Eye redness",
+    "Fever or feeling feverish, which may be absent",
+    "Cough",
+    "Sore throat",
+    "Runny or stuffy nose",
+    "Muscle aches, headache, or fatigue",
+    "Shortness of breath in more severe illness",
+    "Diarrhea, nausea, or vomiting are less common"
+  ],
+  "transmission": [
+    "CDC says people most often get it after close unprotected contact with infected birds or other animals",
+    "The virus can enter the eyes, nose, or mouth, or be inhaled, including from droplets or possibly dust",
+    "Infected animals can spread it in saliva, mucous, feces, and other body fluids, including milk",
+    "WHO says it does not appear to transmit easily between people, and sustained person-to-person spread has not been reported",
+    "CDC says limited spread to one or two people, which then stops, has been reported in other countries"
+  ],
+  "treatment": [
+    "CDC says flu antiviral medicine can treat avian influenza A virus infection",
+    "People who develop symptoms after exposure to infected animals should get medical care promptly",
+    "CDC says antiviral treatment should not be delayed while waiting for test results",
+    "There is no commercially available vaccine against avian influenza viruses, including H5",
+    "Medicine names and hour counts from the CDC treatment paragraph are not copied"
+  ],
+  "protective": [
+    "Avoid direct contact with sick or dead poultry, wild birds, dairy cows, or other sick or dead animals",
+    "Do not touch or drink raw milk, and choose pasteurized milk",
+    "Cook poultry, eggs, and beef thoroughly",
+    "People who become sick within 10 days after an exposure should stay home and contact public health",
+    "CDC does not recommend a bird-flu vaccine for the public, and seasonal flu vaccine does not protect against H5N1"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says infection usually follows direct contact, when virus gets into the eyes, nose, or mouth, or is inhaled."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "A CDC A(H5) page says respiratory symptoms start in about 2 to 7 days. Eye redness can start in 1 to 2 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "The same A(H5) page says illness usually lasts a few days to less than two weeks. Severely ill people may be sick for several weeks."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says antiviral medicine can treat bird flu and that people with symptoms after animal exposure should get care promptly."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says illness has ranged from no symptoms to death. Since 1997, approximately 48 percent of reported infections have died. That figure is not a decimal rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Global Human Cases with Avian Influenza A(H5N1), 1997-2026, 13 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bird-flu/php/surveillance/chart-epi-curve-ah5n1.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Avian influenza A(H5N1) virus",
+      "publisher": "WHO",
+      "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Bird Flu, 30 December 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bird-flu/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Signs and Symptoms of Bird Flu in People, 20 December 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bird-flu/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Preventing Bird Flu Infections, 23 April 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/bird-flu/prevention/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First recognition",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the viruses were first identified in poultry in southern China in 1996. Southern China is a region and is not used as a city pin."
+    },
+    {
+      "id": "s2",
+      "label": "Later spread in birds",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Beginning in 2003, CDC says the viruses spread widely in birds through Asia and later Africa, Europe, and the Middle East, with sporadic human infections."
+    },
+    {
+      "id": "s3",
+      "label": "Recent infections",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says recent H5 viruses became predominant in fall 2021 and that sporadic human infections have been reported in Asia, the Americas, and Europe."
+    },
+    {
+      "id": "s4",
+      "label": "Current reports",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC chart dated 13 July 2026 still counts human H5N1 infections from 1997 through 2026. WHO says sustained person-to-person transmission has not been reported."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Global Human Cases with Avian Influenza A(H5N1), 1997-2026, 13 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/bird-flu/php/surveillance/chart-epi-curve-ah5n1.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Avian influenza A(H5N1) virus",
+        "publisher": "WHO",
+        "url": "https://www.who.int/teams/global-influenza-programme/avian-influenza/avian-a-h5n1-virus",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Bird Flu, 30 December 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/bird-flu/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "First known human infections",
+        "years": "1997",
+        "place": "Hong Kong, Hong Kong",
+        "lat": 22.2818333,
+        "lon": 114.1582831,
+        "summary": "CDC says the 1997 Hong Kong poultry outbreaks were associated with the first known human infections. Nominatim returned no place node. The pin is the center of administrative relation 20044132."
+      }
+    ],
+    "possession": []
+  }
+}

@@ -1,0 +1,805 @@
+{
+  "credit": "Biblical Historical Geography & Ancient Near Eastern Climate Records (Zero Outbound Links)",
+  "quiz": [
+    {
+      "name": "Jerusalem",
+      "era": "Old Testament",
+      "diff": "Easy",
+      "dateLabel": "c. 1000 BC",
+      "lat": 31.7767,
+      "lon": 35.2345,
+      "ref": "2 Samuel 5:7",
+      "clue": "King David captured this Jebusite stronghold and made it the capital of Israel; Solomon later built the First Temple here.",
+      "fact": "Situated at ~754 m elevation in the Judean Hills, Jerusalem is mentioned over 800 times in Scripture."
+    },
+    {
+      "name": "Bethlehem",
+      "era": "Gospels & Jesus",
+      "diff": "Easy",
+      "dateLabel": "c. 5 BC",
+      "lat": 31.7054,
+      "lon": 35.2024,
+      "ref": "Luke 2:4",
+      "clue": "City of David in Judea where Ruth gleaned barley and where Jesus was born in a manger.",
+      "fact": "Located ~9 km south of Jerusalem; its name means 'House of Bread'."
+    },
+    {
+      "name": "Nazareth",
+      "era": "Gospels & Jesus",
+      "diff": "Easy",
+      "dateLabel": "c. 5 BC – AD 27",
+      "lat": 32.7022,
+      "lon": 35.2978,
+      "ref": "Luke 1:26",
+      "clue": "Small Galilean hill town where the angel Gabriel appeared to Mary and where Jesus grew up.",
+      "fact": "A modest 1st-century agricultural village overlooking the Jezreel Valley."
+    },
+    {
+      "name": "Capernaum",
+      "era": "Gospels & Jesus",
+      "diff": "Easy",
+      "dateLabel": "c. AD 28",
+      "lat": 32.8806,
+      "lon": 35.5751,
+      "ref": "Matthew 4:13",
+      "clue": "Fishing town on the north shore of the Sea of Galilee that served as Jesus' ministry headquarters.",
+      "fact": "Home to Simon Peter, Andrew, and Matthew the tax collector."
+    },
+    {
+      "name": "Jericho",
+      "era": "Old Testament",
+      "diff": "Easy",
+      "dateLabel": "c. 1406 BC",
+      "lat": 31.8711,
+      "lon": 35.4444,
+      "ref": "Joshua 6:20",
+      "clue": "Ancient oasis city in the Jordan Valley whose walls fell after Israel marched around it for seven days.",
+      "fact": "At ~258 m below sea level, Jericho is one of the lowest and oldest continuously inhabited cities on Earth."
+    },
+    {
+      "name": "Mount Sinai (Traditional)",
+      "era": "Old Testament",
+      "diff": "Easy",
+      "dateLabel": "c. 1446 BC",
+      "lat": 28.5392,
+      "lon": 33.975,
+      "ref": "Exodus 19:20",
+      "clue": "Desert mountain peak where God descended in fire and gave Moses the Ten Commandments.",
+      "fact": "Israel encamped at Sinai for nearly a year while receiving the Law and building the Tabernacle."
+    },
+    {
+      "name": "Babylon",
+      "era": "Old Testament",
+      "diff": "Easy",
+      "dateLabel": "586 BC",
+      "lat": 32.5364,
+      "lon": 44.4208,
+      "ref": "Daniel 1:1",
+      "clue": "Mesopotamian capital on the Euphrates where Daniel interpreted dreams and Judah spent 70 years in exile.",
+      "fact": "Famous for the blue-glazed Ishtar Gate and Processional Way."
+    },
+    {
+      "name": "Nineveh",
+      "era": "Old Testament",
+      "diff": "Easy",
+      "dateLabel": "c. 760 BC",
+      "lat": 36.3594,
+      "lon": 43.1528,
+      "ref": "Jonah 3:3",
+      "clue": "Great Assyrian capital on the Tigris River that repented in sackcloth at Jonah's preaching.",
+      "fact": "Located across the Tigris from modern Mosul, Iraq."
+    },
+    {
+      "name": "Ur of the Chaldees",
+      "era": "Old Testament",
+      "diff": "Easy",
+      "dateLabel": "c. 2100 BC",
+      "lat": 30.9625,
+      "lon": 46.1031,
+      "ref": "Genesis 11:31",
+      "clue": "Southern Mesopotamian ziggurat city from which Terah and Abram set out toward Canaan.",
+      "fact": "One of Sumer's wealthiest trading ports near the ancient Euphrates."
+    },
+    {
+      "name": "Damascus",
+      "era": "Acts & Paul",
+      "diff": "Easy",
+      "dateLabel": "c. AD 34",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "ref": "Acts 9:3",
+      "clue": "Ancient Syrian oasis city; on the road approaching it, Saul of Tarsus encountered the risen Christ.",
+      "fact": "Paul was later lowered in a basket through an opening in its city wall (Acts 9:25)."
+    },
+    {
+      "name": "Rome",
+      "era": "Acts & Paul",
+      "diff": "Easy",
+      "dateLabel": "c. AD 60–62",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "ref": "Acts 28:16",
+      "clue": "Imperial capital where Paul preached under house arrest for two years and wrote the Prison Epistles.",
+      "fact": "Reached via the Appian Way after Paul's shipwreck on Malta."
+    },
+    {
+      "name": "Athens",
+      "era": "Acts & Paul",
+      "diff": "Easy",
+      "dateLabel": "c. AD 51",
+      "lat": 37.9715,
+      "lon": 23.7257,
+      "ref": "Acts 17:22",
+      "clue": "Greek city of philosophy where Paul addressed the Areopagus on Mars Hill about the 'Unknown God'.",
+      "fact": "The rocky outcrop of the Areopagus stands immediately northwest of the Acropolis."
+    },
+    {
+      "name": "Ephesus",
+      "era": "Acts & Paul",
+      "diff": "Easy",
+      "dateLabel": "c. AD 53–55",
+      "lat": 37.9411,
+      "lon": 27.3419,
+      "ref": "Acts 19:10",
+      "clue": "Major Ionian port with the Temple of Artemis where Paul taught for over two years and a silversmith riot broke out.",
+      "fact": "First of the Seven Churches of Revelation (Rev 2:1)."
+    },
+    {
+      "name": "Corinth",
+      "era": "Acts & Paul",
+      "diff": "Easy",
+      "dateLabel": "c. AD 50–52",
+      "lat": 37.9061,
+      "lon": 22.8803,
+      "ref": "Acts 18:1",
+      "clue": "Strategic Greek isthmus city where Paul made tents with Aquila and Priscilla and stood before Gallio's bema.",
+      "fact": "Controlled east–west shipping between the Aegean and Adriatic seas."
+    },
+    {
+      "name": "Antioch of Syria",
+      "era": "Acts & Paul",
+      "diff": "Medium",
+      "dateLabel": "c. AD 42",
+      "lat": 36.2021,
+      "lon": 36.1606,
+      "ref": "Acts 11:26",
+      "clue": "Great Orontes River metropolis where the disciples were first called 'Christians' and Paul's journeys launched.",
+      "fact": "Third largest city in the Roman Empire after Rome and Alexandria."
+    },
+    {
+      "name": "Caesarea Maritima",
+      "era": "Acts & Paul",
+      "diff": "Medium",
+      "dateLabel": "c. AD 40–59",
+      "lat": 32.5,
+      "lon": 34.8906,
+      "ref": "Acts 10:1",
+      "clue": "Herod's deep-water Mediterranean port where Cornelius was baptized and Paul appealed to Caesar before Festus.",
+      "fact": "The Pilate Stone inscription was discovered in its Roman theater in 1961."
+    },
+    {
+      "name": "Hebron",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 2060 BC",
+      "lat": 31.5247,
+      "lon": 35.1107,
+      "ref": "Genesis 23:19",
+      "clue": "Judean highland city containing the Cave of Machpelah where Abraham, Sarah, Isaac, and Jacob were buried.",
+      "fact": "Also served as David's first royal capital for seven and a half years."
+    },
+    {
+      "name": "Beersheba",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 2050 BC",
+      "lat": 31.245,
+      "lon": 34.8408,
+      "ref": "Genesis 21:31",
+      "clue": "Negev well city marking Israel's southern boundary ('from Dan to Beersheba') where Abraham made a treaty with Abimelech.",
+      "fact": "Its name means 'Well of the Seven' or 'Well of the Oath'."
+    },
+    {
+      "name": "Mount Carmel",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 860 BC",
+      "lat": 32.7422,
+      "lon": 35.0444,
+      "ref": "1 Kings 18:19",
+      "clue": "Coastal ridge overlooking the Jezreel Valley where Elijah challenged the 450 prophets of Baal and fire fell from heaven.",
+      "fact": "Its height catches moist Mediterranean winds, keeping it green even in summer."
+    },
+    {
+      "name": "Megiddo",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 950 BC",
+      "lat": 32.5853,
+      "lon": 35.1844,
+      "ref": "1 Kings 9:15",
+      "clue": "Fortified chariot city guarding the Via Maris pass; its name gives rise to 'Armageddon' (Har Megiddo).",
+      "fact": "Site of King Josiah's fatal battle against Pharaoh Neco in 609 BC."
+    },
+    {
+      "name": "Samaria",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 880 BC",
+      "lat": 32.2764,
+      "lon": 35.195,
+      "ref": "1 Kings 16:24",
+      "clue": "Hilltop capital of the Northern Kingdom of Israel built by King Omri and famous for Ahab's 'ivory house'.",
+      "fact": "Fell to Assyria in 722 BC after a three-year siege."
+    },
+    {
+      "name": "Shechem",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 1406 BC",
+      "lat": 32.2136,
+      "lon": 35.2819,
+      "ref": "Joshua 24:1",
+      "clue": "Pass between Mounts Ebal and Gerizim where Joshua renewed the covenant and near which Jacob's Well stands.",
+      "fact": "Modern Tell Balata; Jesus spoke with the Samaritan woman nearby at Sychar (John 4)."
+    },
+    {
+      "name": "Shiloh",
+      "era": "Old Testament",
+      "diff": "Medium",
+      "dateLabel": "c. 1400 BC",
+      "lat": 32.0558,
+      "lon": 35.2896,
+      "ref": "1 Samuel 1:3",
+      "clue": "Ephraim highland sanctuary where the Tabernacle and Ark rested during the days of Eli and young Samuel.",
+      "fact": "Hannah prayed here for a son and dedicated Samuel to the LORD."
+    },
+    {
+      "name": "Philippi",
+      "era": "Acts & Paul",
+      "diff": "Medium",
+      "dateLabel": "c. AD 50",
+      "lat": 41.0131,
+      "lon": 24.2869,
+      "ref": "Acts 16:12",
+      "clue": "Roman colony in Macedonia where Lydia was baptized by the river and an earthquake opened Paul and Silas's prison.",
+      "fact": "First European city where Paul established a church."
+    },
+    {
+      "name": "Thessalonica",
+      "era": "Acts & Paul",
+      "diff": "Medium",
+      "dateLabel": "c. AD 50",
+      "lat": 40.6401,
+      "lon": 22.9444,
+      "ref": "Acts 17:1",
+      "clue": "Macedonian port on the Via Egnatia where Paul reasoned in the synagogue for three Sabbaths.",
+      "fact": "Recipient of Paul's earliest surviving New Testament letters (1 & 2 Thessalonians)."
+    },
+    {
+      "name": "Patmos",
+      "era": "Acts & Paul",
+      "diff": "Medium",
+      "dateLabel": "c. AD 95",
+      "lat": 37.309,
+      "lon": 26.5471,
+      "ref": "Revelation 1:9",
+      "clue": "Rocky Aegean island where the Apostle John was exiled and received the visions of Revelation.",
+      "fact": "Located about 60 km southwest of Miletus and Ephesus."
+    },
+    {
+      "name": "Malta (Melita)",
+      "era": "Acts & Paul",
+      "diff": "Medium",
+      "dateLabel": "c. AD 59",
+      "lat": 35.948,
+      "lon": 14.399,
+      "ref": "Acts 28:1",
+      "clue": "Central Mediterranean island where Paul survived shipwreck and shook a viper off his hand into the fire.",
+      "fact": "St. Paul's Bay on Malta's northeast coast is the traditional landing site."
+    },
+    {
+      "name": "Caesarea Philippi",
+      "era": "Gospels & Jesus",
+      "diff": "Medium",
+      "dateLabel": "c. AD 32",
+      "lat": 33.2481,
+      "lon": 35.6944,
+      "ref": "Matthew 16:13",
+      "clue": "Spring-fed pagan shrine at the foot of Mount Hermon where Peter confessed, 'Thou art the Christ.'",
+      "fact": "Known today as Banias, one of the primary headwaters of the Jordan River."
+    },
+    {
+      "name": "Cana of Galilee",
+      "era": "Gospels & Jesus",
+      "diff": "Medium",
+      "dateLabel": "c. AD 28",
+      "lat": 32.8233,
+      "lon": 35.3025,
+      "ref": "John 2:1",
+      "clue": "Galilean village where Jesus performed his first sign by turning water into wine at a wedding.",
+      "fact": "Khirbet Qana overlooking the Beit Netofa Valley is the leading archaeological candidate."
+    },
+    {
+      "name": "Bethany",
+      "era": "Gospels & Jesus",
+      "diff": "Medium",
+      "dateLabel": "c. AD 33",
+      "lat": 31.7714,
+      "lon": 35.2614,
+      "ref": "John 11:1",
+      "clue": "Village on the eastern slope of the Mount of Olives, home of Mary, Martha, and Lazarus.",
+      "fact": "About 3 km (15 stadia) east of Jerusalem."
+    },
+    {
+      "name": "Haran",
+      "era": "Old Testament",
+      "diff": "Hard",
+      "dateLabel": "c. 2091 BC",
+      "lat": 36.8603,
+      "lon": 39.0314,
+      "ref": "Genesis 12:4",
+      "clue": "Upper Mesopotamian caravan crossroads where Abraham's father Terah died and Jacob later worked for Laban.",
+      "fact": "Located in southeastern Turkey near the Balikh River."
+    },
+    {
+      "name": "Susa (Shushan)",
+      "era": "Old Testament",
+      "diff": "Hard",
+      "dateLabel": "c. 475 BC",
+      "lat": 32.1892,
+      "lon": 48.2578,
+      "ref": "Esther 1:2",
+      "clue": "Persian winter palace where Queen Esther interceded for her people and Nehemiah served as cupbearer.",
+      "fact": "Capital of ancient Elam and winter residence of the Achaemenid kings."
+    },
+    {
+      "name": "Dan (Tel Dan)",
+      "era": "Old Testament",
+      "diff": "Hard",
+      "dateLabel": "c. 930 BC",
+      "lat": 33.249,
+      "lon": 35.6522,
+      "ref": "1 Kings 12:29",
+      "clue": "Israel's northernmost border city where Jeroboam set up a golden calf and where the 'House of David' stele was found.",
+      "fact": "Watered by the abundant Dan Spring at the base of Mount Hermon."
+    },
+    {
+      "name": "Lachish",
+      "era": "Old Testament",
+      "diff": "Hard",
+      "dateLabel": "701 BC",
+      "lat": 31.565,
+      "lon": 34.8492,
+      "ref": "2 Kings 18:14",
+      "clue": "Judah's second-greatest fortress in the Shephelah, besieged by Sennacherib and later documented in the Lachish Letters.",
+      "fact": "Sennacherib's stone wall reliefs depicting the siege were found in his Nineveh palace."
+    },
+    {
+      "name": "Tarsus",
+      "era": "Acts & Paul",
+      "diff": "Hard",
+      "dateLabel": "c. AD 5",
+      "lat": 36.9166,
+      "lon": 34.8952,
+      "ref": "Acts 21:39",
+      "clue": "Cilician university city in southern Asia Minor — birthplace of the Apostle Paul ('no mean city').",
+      "fact": "Famous in antiquity for its Stoic philosophy schools and woven goat-hair tent cloth (cilicium)."
+    },
+    {
+      "name": "Lystra",
+      "era": "Acts & Paul",
+      "diff": "Hard",
+      "dateLabel": "c. AD 48",
+      "lat": 37.575,
+      "lon": 32.453,
+      "ref": "Acts 14:8",
+      "clue": "Lycaonian town where crowds called Paul 'Hermes' and Barnabas 'Zeus' before stoning Paul — hometown of Timothy.",
+      "fact": "Located on the Anatolian plateau southwest of Iconium."
+    },
+    {
+      "name": "Berea",
+      "era": "Acts & Paul",
+      "diff": "Hard",
+      "dateLabel": "c. AD 50",
+      "lat": 40.5244,
+      "lon": 22.2024,
+      "ref": "Acts 17:11",
+      "clue": "Macedonian town whose synagogue listeners were praised as 'more noble' for searching the Scriptures daily.",
+      "fact": "Modern Veria in northern Greece."
+    },
+    {
+      "name": "Emmaus",
+      "era": "Gospels & Jesus",
+      "diff": "Hard",
+      "dateLabel": "AD 33 (Resurrection Day)",
+      "lat": 31.8394,
+      "lon": 34.9894,
+      "ref": "Luke 24:13",
+      "clue": "Village west of Jerusalem where two disciples recognized the risen Jesus in the breaking of bread.",
+      "fact": "Located about 60 stadia (~11 km) from Jerusalem."
+    },
+    {
+      "name": "Qumran",
+      "era": "Old Testament",
+      "diff": "Hard",
+      "dateLabel": "c. 150 BC – AD 68",
+      "lat": 31.7413,
+      "lon": 35.459,
+      "ref": "Isaiah 40:3",
+      "clue": "Dead Sea wilderness plateau beside the caves where the Dead Sea Scrolls were discovered in 1947.",
+      "fact": "Preserved biblical manuscripts a thousand years older than medieval codices."
+    },
+    {
+      "name": "Gadara / Kursi (Decapolis)",
+      "era": "Gospels & Jesus",
+      "diff": "Hard",
+      "dateLabel": "c. AD 29",
+      "lat": 32.8256,
+      "lon": 35.6497,
+      "ref": "Mark 5:1",
+      "clue": "Eastern shore of the Sea of Galilee where Jesus delivered the demoniac 'Legion' among the tombs.",
+      "fact": "Steep slopes at Kursi drop directly toward the lake, matching the Gospel account."
+    }
+  ],
+  "climateZones": [
+    {
+      "id": "coastal-plain",
+      "name": "Mediterranean Coastal Plain (Sharon & Philistia)",
+      "dateLabel": "c. 2000 BC – AD 100",
+      "color": "#22c55e",
+      "rainfall": "450–600 mm/yr",
+      "elevation": "0 – 100 m",
+      "crops": "Wheat, barley, citrus/orchards, figs, grapes, sycamore",
+      "ref": "Song of Solomon 2:1; Isaiah 35:2",
+      "summary": "Fertile sandy-loam strip along the Mediterranean carrying the ancient Via Maris trade route.",
+      "coords": [
+        [
+          34.2,
+          31.2
+        ],
+        [
+          34.7,
+          31.6
+        ],
+        [
+          34.95,
+          32.1
+        ],
+        [
+          35.1,
+          32.8
+        ],
+        [
+          35.3,
+          33.3
+        ],
+        [
+          35,
+          33.3
+        ],
+        [
+          34.8,
+          32.7
+        ],
+        [
+          34.6,
+          32
+        ],
+        [
+          34.3,
+          31.5
+        ],
+        [
+          34.1,
+          31.2
+        ]
+      ]
+    },
+    {
+      "id": "hill-country",
+      "name": "Central Hill Country (Galilee, Samaria & Judea)",
+      "dateLabel": "c. 2000 BC – AD 100",
+      "color": "#84cc16",
+      "rainfall": "500–850 mm/yr",
+      "elevation": "400 – 1,000 m",
+      "crops": "Olives, grapevines, almonds, wheat terraces, sheep & goats",
+      "ref": "Deuteronomy 8:7–9; Psalm 125:2",
+      "summary": "Limestone highland spine receiving winter rains and morning dew; home to Jerusalem, Hebron, Bethlehem, Shechem, and Nazareth.",
+      "coords": [
+        [
+          35,
+          31.3
+        ],
+        [
+          35.4,
+          31.4
+        ],
+        [
+          35.5,
+          32.1
+        ],
+        [
+          35.6,
+          33.1
+        ],
+        [
+          35.2,
+          33.2
+        ],
+        [
+          35,
+          32.6
+        ],
+        [
+          34.95,
+          31.9
+        ],
+        [
+          34.9,
+          31.4
+        ]
+      ]
+    },
+    {
+      "id": "jordan-rift",
+      "name": "Jordan Rift Valley & Dead Sea Basin",
+      "dateLabel": "c. 2000 BC – AD 100",
+      "color": "#f59e0b",
+      "rainfall": "50–250 mm/yr",
+      "elevation": "-430 m to -210 m",
+      "crops": "Date palms (Jericho), balsam, early-ripening barley, reeds",
+      "ref": "Genesis 13:10; Deuteronomy 34:3",
+      "summary": "Deep subtropical tectonic trench running from the Sea of Galilee to the Dead Sea; scorching summers and mild winters.",
+      "coords": [
+        [
+          35.4,
+          30.9
+        ],
+        [
+          35.7,
+          30.9
+        ],
+        [
+          35.75,
+          32
+        ],
+        [
+          35.75,
+          33.1
+        ],
+        [
+          35.45,
+          33.1
+        ],
+        [
+          35.4,
+          32
+        ],
+        [
+          35.35,
+          31.3
+        ]
+      ]
+    },
+    {
+      "id": "fertile-crescent",
+      "name": "Mesopotamian Fertile Crescent (Tigris & Euphrates)",
+      "dateLabel": "c. 3500 BC – AD 100",
+      "color": "#14b8a6",
+      "rainfall": "150–450 mm/yr + River Irrigation",
+      "elevation": "0 – 450 m",
+      "crops": "Irrigated barley, emmer wheat, date palms, sesame, flax",
+      "ref": "Genesis 2:14; Psalm 137:1",
+      "summary": "Great river-fed arc curving from Sumer and Babylon north through Assyria and Haran into Syria — cradle of Abraham's journey and the Exile.",
+      "coords": [
+        [
+          36,
+          36.2
+        ],
+        [
+          38.5,
+          37.4
+        ],
+        [
+          42.5,
+          37
+        ],
+        [
+          44.5,
+          35
+        ],
+        [
+          46.5,
+          32.2
+        ],
+        [
+          47.8,
+          30.5
+        ],
+        [
+          45.5,
+          30.8
+        ],
+        [
+          43.5,
+          32.8
+        ],
+        [
+          41,
+          35
+        ],
+        [
+          37.8,
+          35.8
+        ],
+        [
+          35.8,
+          35.2
+        ]
+      ]
+    },
+    {
+      "id": "negev-sinai",
+      "name": "Negev & Sinai Wilderness",
+      "dateLabel": "c. 2000 BC – AD 100",
+      "color": "#ea580c",
+      "rainfall": "25–150 mm/yr",
+      "elevation": "100 – 2,285 m",
+      "crops": "Seasonal wadi grazing, acacia trees, nomadic flocks",
+      "ref": "Deuteronomy 8:15; Psalm 63:1",
+      "summary": "Arid limestone and granite wilderness south of Beersheba — setting of the 40-year Exodus wanderings and Elijah's journey to Horeb.",
+      "coords": [
+        [
+          32.5,
+          27.8
+        ],
+        [
+          34.8,
+          28.1
+        ],
+        [
+          35.4,
+          29.6
+        ],
+        [
+          35.2,
+          31.2
+        ],
+        [
+          34.1,
+          31.1
+        ],
+        [
+          32.8,
+          30.8
+        ],
+        [
+          32.4,
+          29.2
+        ]
+      ]
+    },
+    {
+      "id": "arabian-desert",
+      "name": "Syrian & Arabian Desert",
+      "dateLabel": "c. 2000 BC – AD 100",
+      "color": "#dc2626",
+      "rainfall": "< 100 mm/yr",
+      "elevation": "300 – 900 m",
+      "crops": "Oasis dates, frankincense/spice caravan routes",
+      "ref": "Isaiah 21:13; Galatians 1:17",
+      "summary": "Vast hyper-arid steppe east of the Transjordan plateau forcing ancient armies and caravans north along the Fertile Crescent.",
+      "coords": [
+        [
+          36.2,
+          29
+        ],
+        [
+          43,
+          29
+        ],
+        [
+          43.5,
+          32
+        ],
+        [
+          39.5,
+          34.5
+        ],
+        [
+          36.5,
+          33.5
+        ],
+        [
+          36,
+          31
+        ]
+      ]
+    }
+  ],
+  "seasons": [
+    {
+      "id": "early-rain",
+      "name": "Early Rain & Plowing",
+      "months": "Oct–Nov (Cheshvan–Kislev)",
+      "hebrew": "Yoreh (Former Rain)",
+      "color": "#38bdf8",
+      "ref": "Deuteronomy 11:14; Joel 2:23",
+      "activeZones": [
+        "coastal-plain",
+        "hill-country"
+      ],
+      "desc": "First autumn showers soften baked summer soil so farmers can plow and sow winter wheat and barley."
+    },
+    {
+      "id": "winter-rain",
+      "name": "Heavy Winter Rains",
+      "months": "Dec–Feb (Tevet–Shevat)",
+      "hebrew": "Geshem (Winter Rain)",
+      "color": "#3b82f6",
+      "ref": "Song of Solomon 2:11; Ezra 10:9",
+      "activeZones": [
+        "coastal-plain",
+        "hill-country",
+        "fertile-crescent"
+      ],
+      "desc": "Peak rainfall fills cisterns and wadis; almond trees blossom in late winter while snow occasionally dusts Jerusalem."
+    },
+    {
+      "id": "barley-harvest",
+      "name": "Barley Harvest & Passover",
+      "months": "Mar–Apr (Nisan–Iyyar)",
+      "hebrew": "Abib / Latter Rain (Malkosh)",
+      "color": "#22c55e",
+      "ref": "Exodus 9:31; Ruth 1:22; Leviticus 23:10",
+      "activeZones": [
+        "jordan-rift",
+        "coastal-plain",
+        "hill-country"
+      ],
+      "desc": "Spring 'latter rain' swells the grain; firstfruits of barley are waved at Passover and Unleavened Bread."
+    },
+    {
+      "id": "wheat-harvest",
+      "name": "Wheat Harvest & Pentecost",
+      "months": "May–Jun (Sivan)",
+      "hebrew": "Shavuot (Feast of Weeks)",
+      "color": "#eab308",
+      "ref": "Exodus 34:22; Ruth 2:23; Acts 2:1",
+      "activeZones": [
+        "coastal-plain",
+        "hill-country",
+        "fertile-crescent"
+      ],
+      "desc": "Dry sunny winds ripen the wheat fields; threshing floors winnow grain on breezy hilltops for Pentecost."
+    },
+    {
+      "id": "summer-fruit",
+      "name": "Summer Grapes, Figs & Dry Heat",
+      "months": "Jul–Aug (Tammuz–Av)",
+      "hebrew": "Qayitz (Summer Fruit)",
+      "color": "#f97316",
+      "ref": "Amos 8:1; Numbers 13:23; Isaiah 16:9",
+      "activeZones": [
+        "hill-country",
+        "jordan-rift",
+        "negev-sinai"
+      ],
+      "desc": "Rainless summer heat relies on heavy coastal dew; vineyards, figs, and Jericho date palms ripen."
+    },
+    {
+      "id": "olive-harvest",
+      "name": "Olive & Pomegranate Harvest / Tabernacles",
+      "months": "Sep–Oct (Elul–Tishri)",
+      "hebrew": "Sukkot (Ingathering)",
+      "color": "#a855f7",
+      "ref": "Exodus 23:16; Deuteronomy 16:13",
+      "activeZones": [
+        "hill-country",
+        "coastal-plain"
+      ],
+      "desc": "Olives are beaten from trees and pressed for oil; pomegranates and late grapes conclude the year at Tabernacles."
+    }
+  ]
+}

@@ -31,6 +31,14 @@
     {
       "k": "Vaccine",
       "v": "A licensed vaccine protects against Zaire ebolavirus"
+    },
+    {
+      "k": "Origin",
+      "v": "Democratic Republic of the Congo and South Sudan · 1976"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Ebola disease is a rare but severe illness caused by orthoebolaviruses. It was first identified in 1976 in what is now the Democratic Republic of the Congo and in South Sudan. Fruit bats are thought to be the natural host. People catch it from infected animals or from the body fluids of sick people, and outbreaks grow where caregivers, health workers and funeral attendees touch the sick or the dead without protection.",
@@ -173,6 +181,14 @@
       "lat": 0.56,
       "lon": 31.39,
       "summary": "An outbreak caused by Sudan virus, for which no licensed vaccine or treatment existed. It was contained by early isolation and contact tracing."
+    },
+    {
+      "name": "1976 Yambuku outbreak",
+      "years": "1976",
+      "place": "Yambuku, Mongala, Democratic Republic of the Congo",
+      "lat": 2.8248,
+      "lon": 22.2244,
+      "summary": "WHO says the 1976 Ebola virus disease outbreak was in Yambuku, a village near the Ebola River. The pin is village node 1102158818, not a health boundary."
     }
   ],
   "sources": [
@@ -187,6 +203,12 @@
       "publisher": "CDC",
       "url": "https://www.cdc.gov/ebola/about/index.html",
       "accessed": "2026-11-28"
+    },
+    {
+      "title": "Signs and Symptoms of Ebola Disease, 23 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/ebola/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -388,5 +410,6 @@
         "accessed": "2026-11-28"
       }
     ]
-  }
+  },
+  "details": "Ebola disease first occurred in 1976 in two outbreaks at the same time, according to a WHO fact sheet dated 24 April 2025. That page places a Sudan virus outbreak in Nzara, in what is now South Sudan, and an Ebola virus outbreak in Yambuku, in what is now the Democratic Republic of the Congo. CDC, on a page updated 2 June 2026, says these viruses were discovered in 1976 in the Democratic Republic of the Congo and are found mainly in sub-Saharan Africa. WHO says symptoms can start 2 to 21 days after infection, which matches the CDC range, and CDC adds that symptoms begin on average 8 to 10 days after exposure. Both pages say approved vaccines and treatments exist for Ebola virus only, and the CDC page updated in 2026 still points to a current outbreak."
 }

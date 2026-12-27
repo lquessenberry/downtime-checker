@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "tick-borne-relapsing-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Tick-borne relapsing fever",
+  "class": "Soft-tick bacterial illness. Not spread in the ordinary way from person to person.",
+  "agent": "Borrelia hermsii, Borrelia turicatae, and other Borrelia species",
+  "color": "#ef4444",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Tick-borne relapsing fever, also called soft tick relapsing fever on the CDC page"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected soft ticks, including overnight stays in rodent-infested buildings"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected Ornithodoros soft tick. Bites are brief and often painless"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC page says 4 to 21 days. A graphic says roughly one week. Not merged"
+    },
+    {
+      "k": "Illness pattern",
+      "v": "CDC graphic, fever around 3 days, then around 7 days well, then fever again"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Soft-tick bacterial illness. Hard-tick disease is not this illness"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Manual, fewer than 10 percent untreated and fewer than 2 percent treated. CDC gives no percent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Tick-borne relapsing fever is a bacterial illness spread by soft ticks. CDC pages reviewed through 2026 still describe cases, including in the western United States. It is not spread in the ordinary way from person to person.",
+  "affects": "The bacteria enter through the bite of a soft tick. Fever can last around 3 days, then stop for around 7 days, and then return.",
+  "details": "Tick-borne relapsing fever is a bacterial illness spread by the bite of an infected soft tick. A CDC page also calls it soft tick relapsing fever and says hard-tick disease is a different illness. Fever, headache, muscle aches, and chills can return after days of feeling well. A manual says fewer than 10 percent of untreated patients die and fewer than 2 percent of treated patients die.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Muscle aches",
+    "Chills",
+    "Drenching sweats",
+    "Nausea",
+    "Joint pain",
+    "Dizziness"
+  ],
+  "transmission": [
+    "Bite of an infected soft tick of the genus Ornithodoros",
+    "In the United States, often during an overnight stay in a rodent-infested building",
+    "Less often while exploring caves, on the CDC page",
+    "Soft ticks can live for many years and some pass the bacteria through their eggs",
+    "Not by ordinary cough or touch between people"
+  ],
+  "treatment": [
+    "Antibiotics can treat the infection",
+    "Medicine names, doses, and course lengths are not copied",
+    "A sudden worsening can follow the start of antibiotics",
+    "The clinical page says that worsening occurs in up to 50 percent of cases",
+    "Supportive care may also be needed"
+  ],
+  "protective": [
+    "Avoid sleeping in rodent-infested buildings",
+    "Keep beds away from walls",
+    "Wear covering clothes in caves where this illness occurs",
+    "No vaccine is named on the opened pages",
+    "Insect-product names and percentages are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected soft tick. The CDC page says bites are brief, painless, and often unnoticed."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "4–21 days after exposure",
+      "zone": "site",
+      "text": "The CDC about page says symptoms may appear 4 to 21 days after exposure. A graphic on that page says roughly one week."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever, headache, muscle aches, and chills can be severe. The CDC page says fever lasts around 3 days, then around 7 days without fever. Around is kept."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics can treat the infection. A sudden worsening can follow the start of treatment."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The manual says fewer than 10 percent of untreated patients die and fewer than 2 percent of treated patients die. The CDC pages give no death percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Soft Tick Relapsing Fever, 19 July 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/relapsing-fever/about/about-strf.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Guidance for Soft Tick Relapsing Fever, 10 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/relapsing-fever/hcp/soft-tick-relapsing-fever/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Relapsing Fever, full review January 2025, last updated September 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/professional/infectious-diseases/spirochetes/relapsing-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Tick and Louse-borne Relapsing Fevers, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/relapsing-fever/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The route is the bite of an infected soft tick. The CDC page does not describe spread by cough or touch. Hard-tick relapsing fever is named as a different illness and is not merged into this card."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The CDC page says human cases have been found on every continent except Australia and Antarctica. In the United States it names mountainous western areas and parts of Texas, and it names regions of Africa, the Mediterranean, and the Middle East. Those regions are not merged. States are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Relapse counts",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The CDC graphic says untreated illness can return 1 to 4 times. The CDC text says the process can repeat multiple times and gives no number. The manual says up to 10 relapses for the tick-borne form. Up to is a bound. Those lines are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Death wordings",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The manual says the tick-borne fatality is fewer than 10 percent if untreated and fewer than 2 percent if treated. Fewer than is a bound. The CDC pages give no death percent. The manual incubation of 3 to 11 days is for relapsing fever as a group and is not stored as this form alone."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "A CDC clinical page dated 10 July 2026 still describes this illness. The about page is dated 19 July 2024 and still describes cases. No discovery year or city is named. Buildings, caves, and states are not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Soft Tick Relapsing Fever, 19 July 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/relapsing-fever/about/about-strf.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Guidance for Soft Tick Relapsing Fever, 10 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/relapsing-fever/hcp/soft-tick-relapsing-fever/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Relapsing Fever, full review January 2025, last updated September 2026",
+        "publisher": "Merck Manual",
+        "url": "https://www.merckmanuals.com/professional/infectious-diseases/spirochetes/relapsing-fever",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

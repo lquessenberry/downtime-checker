@@ -87,6 +87,13 @@
               const err = sim.ackError != null ? sim.ackError : 0;
               setTimeout(() => emit(Array.from(root.GsaMeshDevice.mtFromRouting(ev.id, err, ev.to, N[0].num))), 200);
             }
+            if (ev.port === 70 && ev.id && !sim.noTraceReply) {
+              // GS-247 QA: answer a traceroute with a RouteDiscovery reply (one relay hop back).
+              const tgt = N.find((x) => x.num === ev.to) || N[1];
+              const back = tgt.hops ? [N[3].num] : [];
+              const sb = tgt.hops ? [Math.round((tgt.snr || 0) * 4), 28] : [30];
+              setTimeout(() => emit(Array.from(root.GsaMeshDevice.mtFromTrace(ev.id, tgt.num, N[0].num, back, sb, [26], 7.5, -91))), 420);
+            }
           }
           else sim.sent.other += 1;
         });
@@ -133,6 +140,12 @@
         const ack = [0x11, 0x22, 0x33, 0x44];
         out([6, 1].concat(ack, le(8000)));
         setTimeout(() => out([0x82].concat(ack, le(150))), 200);
+      }
+      else if (code === 27) {
+        // GS-247 QA: status request -> SENT, then STATUS_RESPONSE push with battery / RSSI
+        const pfx = p.slice(1, 7);
+        out([6, 0, 0, 0, 0, 0].concat(le(3000)));
+        setTimeout(() => out([0x87, 0].concat(pfx, le(0), [0xb8, 0x0f], [0, 0], [0x9c, 0xff], [0xa6, 0xff])), 260);
       }
       else if (code === 3) {
         const ch = p[2], textBytes = p.slice(7), msg = new TextDecoder().decode(Uint8Array.from(textBytes));

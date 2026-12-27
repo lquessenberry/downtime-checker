@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "id": "rotavirus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Rotavirus",
+  "class": "Fecal-oral viral illness. It can spread from person to person.",
+  "agent": "Rotavirus",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral illness with watery diarrhea and vomiting, mainly in young children"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Infants and young children are most at risk. Adults often have milder symptoms"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Through the mouth, from stool on hands, food, water, or surfaces"
+    },
+    {
+      "k": "Incubation",
+      "v": "About 2 days on one page and approximately 2 days on the other. Not an exact day"
+    },
+    {
+      "k": "Illness",
+      "v": "Vomiting and watery diarrhea can last 3 to 8 days on both opened pages"
+    },
+    {
+      "k": "Burden",
+      "v": "Before 2006 in the United States, more than 400000 doctor visits a year. More than is a bound"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccination is the best protection. Product names are not copied"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No current death percent. People can even die is not a rate"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Rotavirus is still circulating. The CDC about page is dated 22 April 2024 and the clinical page is dated 2 April 2024, and the clinical page says outbreaks still occur. Disease rates dropped after a vaccine was introduced in 2006, and that year is a vaccine year, not an origin year.",
+  "affects": "People shed the virus in stool, and another person can swallow it from hands, food, water, or surfaces. It causes vomiting and watery diarrhea that can lead to dehydration, which is especially dangerous for infants and young children. Severe dehydration may need fluids given through a vein.",
+  "details": "Rotavirus is a viral illness that causes watery diarrhea and vomiting, especially in infants and young children. The about page says symptoms usually start about 2 days after exposure, and the clinical page says incubation is approximately 2 days, so those lines are not stored as one exact day. Both pages say vomiting and watery diarrhea can last 3 to 8 days. There is no specific medicine, and antibiotics will not help. Outbreaks still occur after a vaccine was introduced in 2006, so the illness is still circulating.",
+  "symptoms": [
+    "Severe watery diarrhea",
+    "Vomiting",
+    "Fever",
+    "Stomach pain",
+    "Loss of appetite",
+    "Decreased urination",
+    "Dry mouth and throat",
+    "Feeling dizzy when standing up"
+  ],
+  "transmission": [
+    "Unwashed hands that touched stool, then the mouth",
+    "Contaminated objects or surfaces, then the mouth",
+    "Contaminated food",
+    "Contaminated water, on the clinical page",
+    "Direct contact between people, on the clinical page"
+  ],
+  "treatment": [
+    "No specific medicine treats the infection",
+    "Antibiotics will not help a virus",
+    "Drink plenty of liquids",
+    "Oral rehydration solutions may help mild fluid loss",
+    "Severe fluid loss may need fluids given through a vein"
+  ],
+  "protective": [
+    "Vaccinate infants. Product names and shot schedules are not copied",
+    "Handwashing and cleanliness help but are not enough to control spread",
+    "Wash hands after changing diapers and before eating",
+    "Keep stool off hands, food, and surfaces",
+    "Vaccinated children are less likely to get sick. Less likely is not a percent"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People swallow virus from stool on hands, food, water, or surfaces, or through direct contact. It spreads from person to person."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The about page says symptoms usually start about 2 days after exposure. The clinical page says approximately 2 days. About and approximately are not an exact day."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "3–8 days after exposure",
+      "zone": "tracing",
+      "text": "Both pages say vomiting and watery diarrhea last 3 to 8 days. The clinical page also says a few days for people with healthy immune systems."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "There is no specific medicine. Antibiotics will not help. Drink liquids. Severe fluid loss may need fluids through a vein."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Rotavirus, 22 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rotavirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Rotavirus, 2 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rotavirus/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "People shed virus in stool. It spreads by hands, food, water, surfaces, and direct contact. People shed most while they have symptoms and during the first 3 days after they recover, and they can also infect others before symptoms. Those are not one infectious period."
+    },
+    {
+      "id": "s2",
+      "label": "Timing",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page says symptoms usually start about 2 days after exposure. The clinical page says incubation is approximately 2 days. About and approximately are not stored as day 2. Vomiting and watery diarrhea last 3 to 8 days on both pages. A few days on the clinical page is not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Vaccine year",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The clinical page says a vaccine was introduced in 2006 and disease rates dropped, but outbreaks still occur. That year is not an origin year. Two vaccines are available. Product names and shot schedules are not copied. Vaccinated children are less likely to get sick. Less likely is not a percent."
+    },
+    {
+      "id": "s4",
+      "label": "Still present",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page is dated 22 April 2024. The clinical page is dated 2 April 2024. Both still describe this illness. Winter and spring, January through June, is a season, not an origin year. Childcare centers and families are not pinned. No discovery city is named."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Rotavirus, 22 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rotavirus/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Rotavirus, 2 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rotavirus/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

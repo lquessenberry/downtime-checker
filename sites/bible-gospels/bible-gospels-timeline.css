@@ -1,0 +1,68 @@
+/* globalbiblehistory.app only — Play Timeline: Life of Jesus (3 BC – AD 31) panel (GS-296). Zero outbound links. */
+.bgt-panel {
+  position: fixed; right: 16px; bottom: 28px;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100vh - 110px);
+  display: flex; flex-direction: column;
+  background: rgba(10, 15, 24, 0.96); color: #e2e8f0;
+  border: 1px solid rgba(18, 183, 106, 0.55); border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68); backdrop-filter: blur(12px);
+  z-index: 2420; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 13px; overflow: hidden;
+  box-sizing: border-box;
+}
+.bgt-panel.is-hidden { display: none !important; }
+.bgt-panel.is-min { max-height: none; height: auto !important; }
+.bgt-panel.is-min .bgt-body { display: none !important; }
+.bgt-panel.is-full {
+  left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100vw !important; max-width: 100vw !important; height: 100vh !important; max-height: 100vh !important;
+  border-radius: 0 !important; z-index: 2620 !important;
+}
+.bgt-panel .gsa-fs-btn { display: none !important; }
+.bgt-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; cursor: move; touch-action: none; user-select: none; flex: 0 0 auto;
+  background: linear-gradient(90deg, rgba(18, 183, 106, 0.28), rgba(15, 23, 42, 0.4));
+  border-bottom: 1px solid rgba(18, 183, 106, 0.35);
+}
+.bgt-title { font-weight: 700; color: #bbf7d0; font-size: 14px; }
+.bgt-ctrls { display: flex; gap: 4px; flex: 0 0 auto; }
+.bgt-icon-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; font-size: 16px; line-height: 1; cursor: pointer; }
+.bgt-icon-btn:hover { background: rgba(51, 65, 85, 0.95); }
+.bgt-body { padding: 10px; overflow-y: auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; box-sizing: border-box; }
+.bgt-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bgt-lbl { color: #cbd5e1; font-weight: 600; }
+.bgt-select { background: #0f172a; color: #f8fafc; border: 1px solid rgba(18, 183, 106, 0.5); border-radius: 6px; padding: 5px 6px; font-size: 13px; }
+.bgt-btn { border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.95); color: #f1f5f9; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-weight: 600; }
+.bgt-btn:hover { background: rgba(51, 65, 85, 0.95); }
+.bgt-play { background: rgba(6, 95, 70, 0.92); border-color: rgba(52, 211, 153, 0.75); }
+.bgt-scrub-wrap { position: relative; padding-bottom: 16px; }
+.bgt-scrub { width: 100%; accent-color: #12b76a; }
+.bgt-dwell-track { height: 3px; background: rgba(148, 163, 184, 0.25); border-radius: 2px; margin-top: 2px; overflow: hidden; }
+.bgt-dwell { height: 100%; width: 0%; background: #34d399; }
+.bgt-marks { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; font-size: 10px; color: #94a3b8; }
+.bgt-marks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.bgt-marks span:first-child { transform: none; }
+.bgt-marks span:last-child { transform: translateX(-100%); }
+.bgt-status { margin-left: auto; font-size: 11px; font-weight: 700; color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); border-radius: 999px; padding: 1px 8px; }
+.bgt-status.is-playing { color: #052e16; background: #4ade80; border-color: #4ade80; }
+.bgt-stage-date { color: #fde68a; font-weight: 700; }
+.bgt-era { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 2px; padding: 2px 8px; border-left: 3px solid; border-radius: 4px; background: rgba(30, 41, 59, 0.7); font-size: 11.5px; font-weight: 700; color: #e2e8f0; }
+.bgt-era i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.bgt-stage-title { font-weight: 800; font-size: 15px; color: #f8fafc; margin: 2px 0 2px; }
+.bgt-place { font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
+.bgt-readout .bg-compare { margin-top: 2px; }
+.bgt-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #cbd5e1; }
+.bgt-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.bgt-list { list-style: none; margin: 0; padding: 0; max-height: 185px; overflow-y: auto; flex: 0 0 auto; }
+.bgt-panel.is-full .bgt-list { max-height: none; }
+.bgt-era-head { padding: 6px 6px 2px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+.bgt-item { padding: 4px 6px; border-radius: 6px; cursor: pointer; opacity: 0.58; line-height: 1.3; }
+.bgt-item.is-reached { opacity: 1; }
+.bgt-item.is-active { background: rgba(18, 183, 106, 0.22); outline: 1px solid rgba(74, 222, 128, 0.65); }
+.bgt-item:hover { background: rgba(148, 163, 184, 0.15); }
+.bgt-item-date { color: #fde68a; font-weight: 600; }
+.bgt-item-n { color: #94a3b8; }
+@media (max-width: 640px) {
+  .bgt-panel { left: 6px; right: 6px; bottom: 56px; width: auto; max-height: 56vh; }
+}

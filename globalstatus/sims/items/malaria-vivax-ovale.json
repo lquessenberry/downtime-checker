@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "id": "malaria-vivax-ovale",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Vivax and ovale malaria",
+  "class": "Two malaria parasites that can relapse from a dormant liver stage.",
+  "agent": "Plasmodium vivax or Plasmodium ovale",
+  "color": "#06b6d4",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Plasmodium vivax and Plasmodium ovale, two relapsing malaria parasites"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected mosquitoes where these species circulate"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected female Anopheles mosquito"
+    },
+    {
+      "k": "Incubation",
+      "v": "Pages give different bounds, plus later relapses. Not merged"
+    },
+    {
+      "k": "Classification",
+      "v": "Mosquito-borne parasites that can relapse from the liver"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Vivax malaria and ovale malaria are parasitic illnesses spread mainly by mosquitoes. Either species can hide in the liver and cause a new illness months or years after the bite. They are still circulating, and medicines can treat the illness and the dormant liver stage.",
+  "affects": "The parasite infects red blood cells after a mosquito bite and can also leave a dormant form in the liver. That liver form can reactivate months or years later and cause another illness. Plasmodium vivax can enlarge the spleen and, rarely, the spleen can rupture, while severe disease is less common than with falciparum malaria but can still occur.",
+  "details": "Plasmodium vivax and Plasmodium ovale are two malaria parasites that can stay dormant in the liver and cause illness again months or years later. WHO says Plasmodium vivax is the dominant malaria parasite in most countries outside sub-Saharan Africa, while a CDC page says Plasmodium ovale predominates in sub-Saharan Africa and Plasmodium vivax elsewhere, and that their ranges overlap. Both still circulate, spread mainly by infected Anopheles mosquitoes, and can also spread rarely by transfusion, transplant, or needles.",
+  "symptoms": [
+    "Fever",
+    "Chills",
+    "Headache",
+    "Muscle aches and tiredness",
+    "Nausea, vomiting, or diarrhea",
+    "A later return of illness months or years after the first bout",
+    "Rarely, with Plasmodium vivax, spleen rupture"
+  ],
+  "transmission": [
+    "Bite of an infected female Anopheles mosquito",
+    "Rarely by blood transfusion, organ transplant, or shared needles",
+    "Rarely from a mother to her baby",
+    "Not by casual contact",
+    "A dormant liver stage can cause a new illness without a new bite"
+  ],
+  "treatment": [
+    "Antimalarial medicines can treat the blood infection",
+    "Further medicine may be needed for the dormant liver stage",
+    "Medicine names and course lengths are not copied",
+    "Early testing matters because fever can be mistaken for other illnesses",
+    "Care is supportive if the illness is already severe"
+  ],
+  "protective": [
+    "Sleep under a bed net where malaria is present",
+    "Cover skin and use insect repellent",
+    "A clinician may prescribe preventive medicine before travel",
+    "Tell a clinician about travel if fever starts weeks or months later",
+    "Finish the full course of prescribed medicine, including any liver-stage treatment"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Most people get either parasite from the bite of an infected female Anopheles mosquito. Rare routes include transfusion, transplant, shared needles, or mother to baby."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "WHO says symptoms usually start within 10 to 15 days. CDC gives 7 to 30 days for most malaria, and another page says 10 days to 4 weeks or as late as 1 year."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever, chills, and headache are common. Either species can cause a new illness months or years later from a dormant liver stage. That relapse timing is not stored as a day count."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A blood test can confirm the illness. Antimalarial medicines treat the blood infection, and further medicine may be needed for the liver stage."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "People often recover with prompt treatment. Severe illness is less common than with falciparum malaria, but it can occur. Plasmodium vivax can rarely rupture the spleen. These are not one rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Malaria, 4 December 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Features of Malaria, 20 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Malaria, including Plasmodium vivax and Plasmodium ovale",
+      "publisher": "CDC DPDx",
+      "url": "https://www.cdc.gov/dpdx/malaria/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Health Update on locally acquired malaria, 28 August 2023",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/han/2023/han00496.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Malaria, reviewed 12 May 2025",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000621.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Two species",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says Plasmodium vivax is the dominant malaria parasite in most countries outside sub-Saharan Africa. CDC says Plasmodium ovale predominates in sub-Saharan Africa and Plasmodium vivax elsewhere, and that the ranges overlap. Those statements are not merged. No origin city is named, so there is no pin."
+    },
+    {
+      "id": "s2",
+      "label": "Relapse",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says both species can leave a dormant stage in the liver that reactivates months after the bite. A 2023 CDC notice says relapses may occur after months or even years without symptoms. Those timings are not merged and are not stored as days. There is no separate outbreak name."
+    },
+    {
+      "id": "s3",
+      "label": "Recent local counts",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC notice dated 28 August 2023 says Florida identified seven locally acquired vivax cases and Texas identified one, with none reported there since mid-July 2023. It also says eight vivax cases occurred in Palm Beach County in 2003. Those counts are not merged, and a county is not pinned."
+    },
+    {
+      "id": "s4",
+      "label": "Rare direct spread",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same notice says malaria can rarely spread from a mother to her baby, by transfusion or organ transplant, or by unsafe needle sharing. A WHO fact sheet names transfusion and contaminated needles. Those routes are not the usual mosquito route and are not a reproduction number."
+    },
+    {
+      "id": "s5",
+      "label": "Still circulating",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A WHO fact sheet dated 4 December 2025 still describes Plasmodium vivax as dominant outside sub-Saharan Africa and lists Plasmodium ovale among species that infect humans. Medicines can treat the illness. Opened pages do not say a vaccine exists for these two species."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Malaria, 4 December 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Features of Malaria, 20 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Malaria, including Plasmodium vivax and Plasmodium ovale",
+        "publisher": "CDC DPDx",
+        "url": "https://www.cdc.gov/dpdx/malaria/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "id": "babesiosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Babesiosis",
+  "class": "Tick-borne parasitic illness. Not spread in the ordinary way from person to person.",
+  "agent": "Babesia microti",
+  "color": "#8b5cf6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Babesiosis, a tick-borne parasitic illness of red blood cells"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected blacklegged ticks. Many people never feel ill"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected blacklegged tick. Transfusion and birth are less common"
+    },
+    {
+      "k": "Incubation",
+      "v": "About page says around a week, or weeks to months. Consumer page says 1 to 2 weeks"
+    },
+    {
+      "k": "Illness length",
+      "v": "Consumer page says symptoms usually go away after a week in healthy people"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Medicines can treat people who are ill. Names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne parasitic illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No shared death percent. Severe illness can be life-threatening for some people"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Babesiosis is a tick-borne parasitic illness that infects red blood cells. One CDC page says most cases in the United States occur in the Northeast and upper Midwest. It is not spread in the ordinary way from person to person.",
+  "affects": "The parasite enters red blood cells and can destroy them faster than the body replaces them. Fever, chills, and tiredness can follow. In some people with no spleen or with weak immunity, severe illness can be life-threatening.",
+  "details": "Babesiosis is a parasitic illness caused by Babesia parasites that infect red blood cells. The species most often found in people in the United States is Babesia microti. People usually get it from the bite of an infected blacklegged tick, also called a deer tick. CDC pages say the parasite does not spread from person to person like a cold or the flu. Some people never feel sick, and others have fever, chills, and tiredness.",
+  "symptoms": [
+    "Fever",
+    "Chills",
+    "Headache",
+    "Body aches",
+    "Fatigue",
+    "Yellow skin or eyes when red cells break down"
+  ],
+  "transmission": [
+    "Bite of an infected blacklegged tick, also called a deer tick, the usual route",
+    "A blood transfusion that contains the parasite, a less common route",
+    "Very rarely, a mother can pass it to her baby during pregnancy or at birth",
+    "It does not spread from person to person like a cold or the flu",
+    "White-footed mice and other small mammals usually carry Babesia microti"
+  ],
+  "treatment": [
+    "People with no symptoms usually do not need treatment",
+    "Medicines can treat people who are ill, and names are not copied",
+    "Course lengths are not copied",
+    "Severe illness may need care beyond ordinary medicines",
+    "Symptoms may first appear or return many months later if immunity is suppressed"
+  ],
+  "protective": [
+    "No vaccine is available",
+    "Avoid wooded, brushy, and grassy places where these ticks live",
+    "Wear covering clothes, including long sleeves and long pants",
+    "Check the skin for ticks and remove an attached tick promptly",
+    "Insect-product names and removal recipes are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are usually infected by the bite of an infected blacklegged tick. A transfusion, or passage from mother to baby, is less common."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The about page says symptoms may start around a week after infection, but usually over weeks or months. The consumer page says about 1 to 2 weeks after a bite."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Many people have no symptoms. Others have fever, chills, headache, body aches, and fatigue. Red blood cells can break down, which can turn the skin and eyes yellow."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "People with no symptoms usually do not need treatment. Medicines can treat people who are ill."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The about page says illness can be life-threatening for people with no spleen, weak immunity, serious health issues, or age older than 50."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Babesiosis, 12 February 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/babesiosis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Babesiosis, 13 February 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/babesiosis/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How Babesiosis Spreads, reviewed 18 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/babesiosis/spreads/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Babesiosis, last updated November 2026",
+      "publisher": "Merck Manual Consumer Version",
+      "url": "https://www.merckmanuals.com/home/infections/parasitic-infections-extraintestinal-protozoa/babesiosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Data and Statistics on Babesiosis, 3 March 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/babesiosis/php/data-stats/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary contact",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is the bite of an infected blacklegged tick. The spreads page also names transfusion and, very rarely, passage from a mother to her baby. It says the parasite does not spread from person to person like a cold or the flu."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The about page says most cases are in the Northeast and upper Midwest. The spreads page names New England, New York, New Jersey, Wisconsin, and Minnesota. The consumer page names coastal areas and other species in Missouri, Washington, and California. Those lists are not merged. States and islands are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Burden",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The consumer page says there were 1,827 reported cases in the United States in 2020. A CDC data page dated 3 March 2026 shows cases by state and year for 2014 to 2023. The table columns do not line up, so other year totals are not stored. Cases are by state of residence, not necessarily exposure."
+    },
+    {
+      "id": "s4",
+      "label": "Timing",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The clinical page says symptoms usually develop within a few weeks or months, and may first appear or recur many months later if immunity is suppressed. The consumer page says that in healthy people symptoms usually go away after a week. Those lines are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages dated February 2024 and a spreads page reviewed 18 November 2026 still describe this illness. A data page dated 3 March 2026 still lists reported cases. The consumer page was last updated in November 2026. No discovery city or discovery year is named on the opened pages."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Babesiosis, 12 February 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/babesiosis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Babesiosis, 13 February 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/babesiosis/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How Babesiosis Spreads, reviewed 18 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/babesiosis/spreads/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "id": "malaria-knowlesi",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Knowlesi malaria",
+  "class": "A macaque malaria parasite that also infects people, mainly in Southeast Asia.",
+  "agent": "Plasmodium knowlesi",
+  "color": "#6366f1",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Plasmodium knowlesi, a malaria parasite of macaques and people"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Mostly adults in forest-edge areas of Southeast Asia, more often men"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of a mosquito that has bitten an infected macaque"
+    },
+    {
+      "k": "Incubation",
+      "v": "Experimental bounds differ and are not merged. See NOTE"
+    },
+    {
+      "k": "Illness length",
+      "v": "A 2021 review says the median fever lasts 5 days. That is not a course length"
+    },
+    {
+      "k": "Classification",
+      "v": "Zoonotic malaria parasite. Natural mosquito spread between people is not proven"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "India · 1931"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Knowlesi malaria is a zoonotic illness caused by a parasite whose usual hosts are macaques. Mosquitoes pass it to people mainly around forests in Southeast Asia, and it can be severe or fatal. Natural spread from person to person by mosquito has not been proven, while transfusion spread has been reported.",
+  "affects": "A mosquito injects the parasite, which then infects red blood cells. The 2021 review says the blood-stage cycle lasts about a day, so fever often spikes daily. There is no latent liver stage, and severe illness can injure organs, with coma notably absent compared with falciparum malaria.",
+  "details": "Plasmodium knowlesi is a malaria parasite of long-tailed and pig-tailed macaques that also infects people, and it is the most common cause of zoonotic malaria. A 2021 review says it was discovered in 1931 in Calcutta, India, in a macaque imported from Singapore, and that the first reported naturally acquired human infection was in 1965 in a person working in Malaysia. People are usually infected by a mosquito that has bitten an infected macaque, natural spread from person to person by mosquito has not been proven, and transfusion spread has been reported. Illness ranges from no symptoms to severe disease and death, and there is no latent liver stage, so relapses of that kind do not occur. It is still circulating in Southeast Asia, with the greatest number of reported human cases in Malaysia, and antimalarial medicines can treat it when started promptly.",
+  "symptoms": [
+    "Fever, often with daily spikes",
+    "Chills",
+    "Headache",
+    "Muscle pain",
+    "Nausea or vomiting",
+    "Cough",
+    "Abdominal pain",
+    "Severe illness can cause organ injury without the coma seen in falciparum malaria"
+  ],
+  "transmission": [
+    "A mosquito bites an infected macaque, then bites a person",
+    "Most often in forest or forest-edge areas, including among farmers and plantation workers",
+    "Natural spread from person to person by mosquito has not been proven",
+    "Transfusion spread has been reported in Thailand and Malaysia",
+    "Not a relapse illness, because there is no latent liver stage"
+  ],
+  "treatment": [
+    "Antimalarial medicines can treat it",
+    "Medicine names and course lengths are not copied",
+    "Starting treatment promptly matters, because delay is a risk for severe disease and death",
+    "Care is supportive when the illness is already severe",
+    "Many natural infections are uncomplicated"
+  ],
+  "protective": [
+    "Avoid mosquito bites in forest and forest-edge areas of Southeast Asia",
+    "Cover skin and use insect repellent, especially if sleeping outside",
+    "A clinician may prescribe preventive medicine before travel",
+    "Get tested promptly for fever after time in those areas",
+    "The 2021 review says bed nets were not protective in one study. That finding is not a reason to skip other bite precautions"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Most people are infected when a mosquito that has bitten an infected macaque bites them. Transfusion spread has also been reported. Natural mosquito spread between people is not proven."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Experimental reports give about 8 to 12 days, a wider range of 3 to 27 days, and a mosquito pre-patent period of 9 to 12 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever, chills, and headache are common, and fever often spikes daily. A 2021 review says the median fever lasts 5 days. Severe illness occurs in some adults and can cause death."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A blood test can confirm the illness. Antimalarial medicines can treat it if started promptly."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Many infections are uncomplicated or cause no symptoms. Severe disease and death can occur if treatment is delayed. That is not one rate, and this species does not relapse from a latent liver stage."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Knowlesi malaria: human risk factors, clinical spectrum, and pathophysiology, 28 August 2021",
+      "publisher": "Advances in Parasitology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299579/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Malaria, 4 December 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Malaria, including Plasmodium knowlesi",
+      "publisher": "CDC DPDx",
+      "url": "https://www.cdc.gov/dpdx/malaria/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Health Update on locally acquired malaria, 28 August 2023",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/han/2023/han00496.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Discovery",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2021 review says the parasite was discovered in 1931 in Calcutta, now Kolkata, in a long-tailed macaque imported from Singapore. The pin is the center of city relation 9381363 because no place node was returned. The 1965 human report is not the origin year."
+    },
+    {
+      "id": "s2",
+      "label": "Human reports",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same review says the first reported naturally acquired human infection was in 1965, in a person from the United States working in Malaysia. A large focus in Sarawak was reported in 2004. Those later reports are not stored as the origin, and Sarawak is not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Where it spreads",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Human cases are reported throughout Southeast Asia, with the greatest number from Malaysia, especially Sabah and Sarawak. CDC says this parasite is found in Southeast Asia and is still considered a zoonotic malaria. A WHO fact sheet dated 4 December 2025 still lists it among the species that can infect humans."
+    },
+    {
+      "id": "s4",
+      "label": "Person-to-person limits",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The 2021 review says mosquito spread between people was shown in a laboratory but is not proven in nature. Transfusion spread is reported in Thailand and Malaysia. CDC says natural mosquito spread between people is not determined. Those statements are not one rate."
+    },
+    {
+      "id": "s5",
+      "label": "Severe illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The 2021 review says over 90 percent of clinical disease is in adults, and severe malaria occurs in 6 to 9 percent of symptomatic adults. A 2023 CDC notice says this species can cause rapidly progressive severe illness or death. That percent is not a death rate. Local cases in the notice were other species."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Knowlesi malaria: human risk factors, clinical spectrum, and pathophysiology, 28 August 2021",
+        "publisher": "Advances in Parasitology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299579/",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Malaria, 4 December 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Malaria, including Plasmodium knowlesi",
+        "publisher": "CDC DPDx",
+        "url": "https://www.cdc.gov/dpdx/malaria/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "Parasite discovery",
+        "years": "1931",
+        "place": "Kolkata, West Bengal, India",
+        "lat": 22.5726459,
+        "lon": 88.3638953,
+        "summary": "A 2021 review says this parasite was discovered in 1931 in Calcutta, now Kolkata, in a macaque imported from Singapore. No place node was returned. The pin is the center of city relation 9381363."
+      }
+    ],
+    "possession": []
+  }
+}

@@ -83,6 +83,17 @@ Shared schema is `claims.jsonl` (#59): `claimant`, `basis`, `asserted_date`, `st
 
 Do not cron designation dumps into git. Source addresses stay on the claim. NUCLEAR is a first-party cube-root blast layer on the globe (#39). Math lives in `downtime-core` and `globalstatus/blast.js`. The multithreaded server is `downtime-server` (tokio). PHP is legacy.
 
+## CRIME category (added Dec 14, 2026)
+
+| Layer | Coverage | Source | Cadence | Notes |
+| --- | --- | --- | --- | --- |
+| U.S. Crime Index, U.S. Violent Crime, U.S. Property Crime, Motor Vehicle Theft | 50 states + D.C. | FBI Crime Data Explorer, estimated crimes by state (estimated_crimes_1979_2025), public domain | Yearly | 2025 estimates. Rates per 100,000 people. Index = state violent + property rate / U.S. rate x 100. File: globalstatus/layers-data/crime/us-crime.json. |
+| Global Homicide Rates | 167 countries | UNODC data portal, victims of intentional homicide, rate per 100,000 | Yearly | Latest year reported by each country (2010-2024). layers-data/crime/homicide.json. |
+| Global Organized Crime Index | 193 countries | Global Organized Crime Index 2025, Global Initiative Against Transnational Organized Crime (GI-TOC) | Every 2 years | Criminality, markets, actors, resilience. layers-data/crime/organized-crime.json. |
+| Maritime Piracy | 9,182 incidents | NGA Anti-Shipping Activity Messages (ASAM) archive, public domain | Static | 1978 to June 30, 2024. piracy.json.gz pins, piracy-details.json.gz descriptions. Newer ONI / MARAD / UKMTO reports are PDFs, not added. |
+
+Small-country outlines missing from geo/countries.geojson come from Natural Earth 1:50m (public domain), in layers-data/crime/small-countries.json. Build script: scripts/crime/build_crime_layers.py.
+
 ## Credit / license reminders
 
 - gpsjam.org: credit John Wiseman; underlying aircraft from ADS-B Exchange and airplanes.live.

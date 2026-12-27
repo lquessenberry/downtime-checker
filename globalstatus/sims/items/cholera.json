@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Waterborne disease"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Cholera causes severe watery diarrhea. It spreads through contaminated water. First pandemic began in Jessore, India, in 1817.",
@@ -190,6 +194,12 @@
       "title": "WHO Cholera",
       "publisher": "WHO",
       "url": "https://www.who.int/health-topics/cholera",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Cholera, last reviewed 12 June 2024",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cholera/",
       "accessed": "2026-11-29"
     }
   ],
@@ -383,5 +393,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Cholera is an acute diarrhoeal infection caused by the bacterium Vibrio cholerae, according to a WHO fact sheet dated 29 September 2026. That page says people get it from food or water contaminated with the bacterium, that symptoms can appear from 12 hours to 5 days after infection, and that the illness can be fatal within hours if it is not treated. CDC, on a page dated 29 May 2025, says about 1 in 10 people develop severe symptoms and that cholera is not likely to spread by casual contact, and an NHS page reviewed 12 June 2024 says cholera is not found in the United Kingdom and is mostly found in parts of Africa and Asia. WHO says the current seventh pandemic started in south Asia in 1961 and is still affecting populations, and that safe water, sanitation, and prompt rehydration are the main protections and treatment."
 }

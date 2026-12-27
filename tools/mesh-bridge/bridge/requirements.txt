@@ -1,0 +1,3 @@
+# Runtime for bridge/mesh_bridge.py on the always-on machine.
+# Do not add the meshtastic package here. That package is GPL-3.0.
+paho-mqtt>=2.1.0

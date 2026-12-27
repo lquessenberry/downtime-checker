@@ -1,0 +1,274 @@
+/* Global Bible History — Bible Atlas, Book & Chapter Explorer, Events, Journeys, Roads, Waters & Covenant Boundaries */
+
+.ba-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.ba-badge-known { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.55); }
+.ba-badge-probable { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); }
+.ba-badge-debated { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
+
+.ba-meta-row {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.ba-meta-row strong { color: #f8fafc; }
+
+.ba-cand-box {
+  display: block;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+.ba-cand-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fcd34d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.ba-cand-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #e2e8f0;
+  padding: 2px 0;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+}
+.ba-cand-item:last-child { border-bottom: none; }
+.ba-cand-btn {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 158, 11, 0.7);
+  background: rgba(245, 158, 11, 0.18);
+  color: #fef3c7;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ba-cand-btn:hover { background: rgba(245, 158, 11, 0.34); }
+
+.ba-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+.ba-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.ba-legend-item i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+
+/* Book & Chapter Map Explorer Floating Panel (Draggable, Minimizable, Full-Screenable) */
+.ba-explorer {
+  position: fixed;
+  top: 78px;
+  right: 16px;
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 104px);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 18, 28, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  color: #e2e8f0;
+  font-family: inherit;
+  overflow: hidden;
+}
+.ba-explorer.is-hidden { display: none !important; }
+.ba-explorer.is-min .ba-exp-body { display: none !important; }
+.ba-explorer.is-full {
+  top: 10px !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  height: calc(100vh - 20px) !important;
+  border-radius: 10px;
+}
+
+.ba-exp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.95));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.ba-exp-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ba-exp-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ba-exp-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ba-exp-btn:hover { background: rgba(51, 65, 85, 0.9); color: #fff; }
+
+.ba-exp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.ba-exp-controls {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 7px;
+}
+.ba-exp-select, .ba-exp-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 12.5px;
+}
+.ba-exp-filters {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ba-exp-chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.75);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ba-exp-chip.is-active {
+  background: rgba(34, 197, 94, 0.25);
+  border-color: rgba(34, 197, 94, 0.75);
+  color: #bbf7d0;
+}
+.ba-exp-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #94a3b8;
+  padding: 2px 2px 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+.ba-exp-fly {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ba-exp-fly:hover { background: rgba(56, 189, 248, 0.32); }
+
+.ba-exp-list {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 3px;
+}
+.ba-exp-item {
+  text-align: left;
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(30, 41, 59, 0.58);
+  color: #f1f5f9;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.ba-exp-item:hover {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+.ba-exp-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ba-exp-item-name { font-size: 12.5px; font-weight: 700; color: #f8fafc; }
+.ba-exp-item-mod { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+.ba-exp-item-ref { font-size: 11px; color: #7dd3fc; margin-top: 3px; }
+.ba-exp-credit {
+  font-size: 10.5px;
+  color: #64748b;
+  text-align: center;
+  padding-top: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+@media (max-width: 720px) {
+  .ba-explorer {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 62vh;
+  }
+  .ba-exp-controls {
+    grid-template-columns: 1fr 104px;
+  }
+}

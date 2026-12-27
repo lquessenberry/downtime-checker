@@ -84,8 +84,8 @@
   }
 
   // ------------------------------------------------------------------ HackRF
-  const HR = { SET_TRANSCEIVER_MODE: 1, SAMPLE_RATE_SET: 6, BASEBAND_FILTER_BANDWIDTH_SET: 7, BOARD_ID_READ: 14, VERSION_STRING_READ: 15, SET_FREQ: 16, AMP_ENABLE: 17, SET_LNA_GAIN: 19, SET_VGA_GAIN: 20, ANTENNA_ENABLE: 23 };
-  const MODE_OFF = 0, MODE_RX = 1;
+  const HR = { SET_TRANSCEIVER_MODE: 1, SAMPLE_RATE_SET: 6, BASEBAND_FILTER_BANDWIDTH_SET: 7, BOARD_ID_READ: 14, VERSION_STRING_READ: 15, SET_FREQ: 16, AMP_ENABLE: 17, SET_LNA_GAIN: 19, SET_VGA_GAIN: 20, SET_TXVGA_GAIN: 21, ANTENNA_ENABLE: 23 };
+  const MODE_OFF = 0, MODE_RX = 1, MODE_TX = 2;
   const HR_FILTERS = [1750000, 2500000, 3500000, 5000000, 5500000, 6000000, 7000000, 8000000, 9000000, 10000000, 12000000, 14000000, 15000000, 20000000, 24000000, 28000000];
 
   class HackRF {
@@ -101,6 +101,7 @@
       await this.setTransceiverMode(MODE_OFF);
       await this.setBiasT(false); // always off on connect
       await this.vout(HR.AMP_ENABLE, 0, 0); // front-end RF amp off
+      this.amp = false;
       return this;
     }
     vin(request, value, index, len) {
@@ -110,8 +111,17 @@
       return this.dev.controlTransferOut({ requestType: "vendor", recipient: "device", request, value, index }, data).then((r) => { if (r.status !== "ok") throw new Error("HackRF request " + request + " " + r.status); });
     }
     setTransceiverMode(mode) {
-      if (mode !== MODE_OFF && mode !== MODE_RX) throw new Error("Global Status is receive only");
+      // RX / OFF always allowed. TX (2) only while the SDR Workbench TRANSMIT tab has an
+      // authorised session open (HackRF.txAllowed, set by sdr-tx.js after the safety check).
+      if (mode === MODE_TX) { if (!this.txAllowed) throw new Error("Transmit is not authorised"); }
+      else if (mode !== MODE_OFF && mode !== MODE_RX) throw new Error("Unknown transceiver mode");
       return this.vout(HR.SET_TRANSCEIVER_MODE, mode, 0);
+    }
+    // TX VGA gain 0..47 dB (HackRF vendor request 21, gain in the index, read back).
+    async setTxVgaGain(db) {
+      db = Math.max(0, Math.min(47, Math.round(db)));
+      await this.vin(HR.SET_TXVGA_GAIN, 0, db, 1);
+      this.txvga = db;
     }
     async setFrequency(hz) {
       hz = Math.round(Math.max(this.minHz, Math.min(this.maxHz, hz)));
@@ -127,15 +137,36 @@
       await this.vout(HR.SAMPLE_RATE_SET, 0, 0, b.buffer);
       let bw = HR_FILTERS[0];
       for (const f of HR_FILTERS) if (f <= sps * 0.75) bw = f;
-      await this.vout(HR.BASEBAND_FILTER_BANDWIDTH_SET, bw & 0xffff, bw >>> 16);
+      this.bw = 0;
+      await this.setBaseband(bw);
       this.rate = sps;
+    }
+    async setBaseband(hz) { // MAX2837 baseband filter, nearest supported width at or below hz
+      let bw = HR_FILTERS[0];
+      for (const f of HR_FILTERS) if (f <= hz) bw = f;
+      if (bw === this.bw) return;
+      await this.vout(HR.BASEBAND_FILTER_BANDWIDTH_SET, bw & 0xffff, bw >>> 16);
+      this.bw = bw;
     }
     async setGain(pct) { // 0..100 -> LNA 0..40 dB (8 dB steps) + VGA 0..62 dB (2 dB steps)
       const p = Math.max(0, Math.min(100, pct)) / 100;
-      const lna = Math.round((p * 40) / 8) * 8, vga = Math.round((p * 62) / 2) * 2;
+      await this.setGainDb(Math.round((p * 40) / 8) * 8, Math.round((p * 62) / 2) * 2);
+    }
+    async setGainDb(lna, vga) { // LNA 0..40 dB in 8 dB steps, VGA 0..62 dB in 2 dB steps
+      lna = Math.max(0, Math.min(40, Math.round(lna / 8) * 8)); vga = Math.max(0, Math.min(62, Math.round(vga / 2) * 2));
       await this.vin(HR.SET_LNA_GAIN, 0, lna, 1);
       await this.vin(HR.SET_VGA_GAIN, 0, vga, 1);
-      this.gainText = "LNA " + lna + " · VGA " + vga + " dB";
+      this.lna = lna; this.vga = vga;
+      this.gainText = "LNA " + lna + " · VGA " + vga + " dB" + (this.amp ? " · AMP +14 dB" : "");
+    }
+    // Front-end RF amplifier (receive LNA, about +14 dB). Used on 1090/978 MHz where aircraft
+    // replies are weak, the same as dump1090 and the PortaPack ADS-B app; off everywhere else.
+    async setAmp(on) {
+      on = Boolean(on);
+      if (on === Boolean(this.amp)) return;
+      await this.vout(HR.AMP_ENABLE, on ? 1 : 0, 0);
+      this.amp = on;
+      if (this.gainText) this.gainText = "LNA " + this.lna + " · VGA " + this.vga + " dB" + (on ? " · AMP +14 dB" : "");
     }
     async setBiasT(on) { await this.vout(HR.ANTENNA_ENABLE, on ? 1 : 0, 0); this.biasT = Boolean(on); }
     async start(onData, onDrop) { await this.setTransceiverMode(MODE_RX); bulkLoop(this, 1, 262144, 4, onData, onDrop); }
@@ -484,9 +515,17 @@
     async close() { this.running = false; }
   }
 
+  async function connectRemote(url, opts) {
+    const Cls = (root.GsaSdrRemote && root.GsaSdrRemote.RemoteRtlTcpDriver) || root.GsaSdrDriver.RemoteRtlTcpDriver;
+    if (!Cls) throw new Error("Remote SDR bridge module is not loaded.");
+    const drv = new Cls(url, opts);
+    await drv.open();
+    return drv;
+  }
+
   root.GsaSdrDriver = {
     support, request, granted, openDevice, waitForHackrf, kindOf, friendlyError,
-    portapackSwitchUsb, portapackSwitchSerial, SimDevice,
-    FILTERS, MODE_RX, MODE_OFF,
+    portapackSwitchUsb, portapackSwitchSerial, SimDevice, connectRemote,
+    FILTERS, MODE_RX, MODE_OFF, MODE_TX,
   };
 })(window);

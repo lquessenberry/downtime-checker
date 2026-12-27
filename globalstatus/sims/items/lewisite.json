@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Schedule 1 chemical under the Chemical Weapons Convention"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1904"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Lewisite is a man-made blister agent developed in 1918. It causes immediate pain and blistering of skin, eyes, and airways. It contains arsenic and can cause systemic poisoning. It is not contagious. Large stockpiles were produced but it was not widely used in combat.",
@@ -189,6 +197,30 @@
       "publisher": "Arms Control Association",
       "url": "https://www.armscontrol.org/factsheets/chemical-and-biological-weapons-status-glance",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Lewisite",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lewisite",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What is a Chemical Weapon?",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/our-work/what-chemical-weapon",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Schedule 1",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -256,7 +288,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Lewisite does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate casualties. The rings show only how the response and hazard area are organized over time. Lewisite does not spread person to person. A release creates a local hazard that shrinks as vapor disperses and liquid is decontaminated. Immediate pain helps limit exposure."
+    "note": "Lewisite does not spread from person to person, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response and hazard area are organized over time. Lewisite does not spread person to person. A release creates a local hazard that shrinks as vapor disperses and liquid is decontaminated. Immediate pain helps limit exposure."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or researchers; suspected = publicly assessed but not officially confirmed.",
@@ -318,5 +350,13 @@
       }
     ]
   },
-  "timeline_unit": "minute"
+  "timeline_unit": "minute",
+  "details": "Wikipedia says Julius Arthur Nieuwland's 1904 doctoral thesis described lewisite. It says the agent is named for Winford Lee Lewis, who worked on it in 1918 after being shown that thesis in Washington, D.C. The page says lewisite has no use except as a chemical weapon. OPCW lists lewisite on Schedule 1. The 7 July 2023 OPCW announcement says declared chemical-weapon stockpiles were verified destroyed and does not name lewisite. The pin is the city of Washington, not a university building.",
+  "class_rate": {
+    "kind": "under",
+    "lo": 0,
+    "hi": 0.05,
+    "text": "Class estimate, not published for this agent: the blister-agent figure from sulfur mustard (under 5 percent died among people who received care in wartime).",
+    "class": "vesicant"
+  }
 }

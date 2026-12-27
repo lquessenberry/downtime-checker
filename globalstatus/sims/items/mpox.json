@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Emerging infectious disease with ongoing outbreaks"
+    },
+    {
+      "k": "Origin",
+      "v": "Democratic Republic of the Congo · 1970"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Mpox is a viral disease that causes a painful rash and flu-like symptoms. It spreads mainly through close contact. Most people recover fully, but severe cases and deaths occur, especially in people with weakened immune systems. Outbreaks have occurred in endemic African countries and, since 2022, in many other countries.",
@@ -202,6 +210,12 @@
       "title": "CDC Mpox",
       "publisher": "CDC",
       "url": "https://www.cdc.gov/monkeypox/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Mpox, page last reviewed 9 April 2026",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/mpox/",
       "accessed": "2026-11-29"
     }
   ],
@@ -395,5 +409,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Mpox, previously known as monkeypox, is a viral illness caused by monkeypox virus, according to a WHO fact sheet dated 26 August 2024. WHO says the virus was discovered in Denmark in 1958 in monkeys kept for research, and that the first reported human case was a nine-month-old boy in the Democratic Republic of the Congo in 1970. A CDC page dated 17 June 2026 also says the virus was discovered in 1958 in colonies of monkeys kept for research, and that the first human case was recorded in 1970 in what is now the Democratic Republic of the Congo, and CDC does not name Denmark. WHO and CDC both say mpox spreads through close contact with a person who has it, through contaminated materials, or through infected animals, and CDC says most people recover within 2 to 4 weeks with supportive care."
 }

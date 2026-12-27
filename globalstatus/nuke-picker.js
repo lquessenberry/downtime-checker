@@ -4,13 +4,20 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261129n2";
+  var VERSION = "20261203b1"; // data version for nuke-weapons.json
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
-  var tab = "all";
+  var accidents = [];
   var selected = "";
   var loaded = false;
   var loadError = "";
+  var drop = null;
+  var unitDrop = null;
+  var burstDrop = null;
+  function syncSelects() {
+    if (unitDrop && unitDrop.sync) unitDrop.sync();
+    if (burstDrop && burstDrop.sync) burstDrop.sync();
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -28,47 +35,69 @@
     return !item || item.details_pending;
   }
 
-  function statusGroup(item) {
-    if (isPending(item) || !item.status) return null;
-    if (item.status === "in_service") return "in_service";
-    if (item.status === "illustrative") return null;
-    if (item.status === "retired" || item.status === "test_only" || item.status === "designed_not_deployed") {
-      return "retired";
-    }
-    return null;
+  // Delivery method shown at the end of every weapon's dropdown description line.
+  // Weapons with a delivery animation (nuke-history.js WEAPON_DELIVERY) use that animation's
+  // system; every other weapon uses its real historical delivery method or test setup.
+  var DELIVERY_METHOD = {
+    "davy-crockett": "Recoilless rifle",
+    "crude-terrorist": "Truck / covert",
+    "b61-mod3": "F-16",
+    "nk-2006": "Underground test",
+    "nk-2009": "Underground test",
+    "nk-2013": "Underground test",
+    "improvised-heu": "Truck / covert",
+    "little-boy": "B-29",
+    "gadget": "Test tower",
+    "fat-man": "B-29",
+    "pakistan": "F-16",
+    "india": "Mirage 2000",
+    "w76": "SLBM",
+    "nk-2017": "Underground test",
+    "w80": "B-52",
+    "w87": "ICBM",
+    "tn8081": "Mirage 2000",
+    "b61-mod7": "B-2",
+    "w78": "ICBM",
+    "w88": "SLBM",
+    "ivy-king": "B-36",
+    "topol": "ICBM",
+    "w59": "ICBM",
+    "b83": "B-2",
+    "r12": "MRBM",
+    "df4": "ICBM",
+    "w39": "Bomber / missile",
+    "df5": "ICBM",
+    "w53": "ICBM",
+    "ivy-mike": "Surface test",
+    "castle-bravo": "Surface test",
+    "tsar-tested": "Tu-95",
+    "tsar-designed": "Tu-95"
+  };
+  function deliveryMethod(item) {
+    if (!item) return "";
+    return Object.prototype.hasOwnProperty.call(DELIVERY_METHOD, item.id) ? DELIVERY_METHOD[item.id] : "";
   }
 
-  function cardTitle(item) {
-    if (isPending(item) || !item.origin_country || !item.year) return item.name;
-    var title = item.name + " — " + item.origin_country + ", " + item.year;
-    if (item.status_label) title += " — " + item.status_label;
-    return title;
-  }
-
-  function cardSubtitle(item) {
+  // Country, year, and yield already stored on the card, then the delivery method.
+  // Pending cards have no country or year.
+  function optionMeta(item) {
+    if (!item) return "";
     var parts = [];
-    if (item.class) parts.push(item.class);
-    if (item.yield_label) parts.push(item.yield_label);
+    if (!isPending(item)) {
+      var country = item.discovering_country || item.origin_country || "";
+      var year = item.discovery_year != null ? item.discovery_year : item.year;
+      if (country) parts.push(String(country));
+      if (year != null && year !== "") parts.push(String(year));
+    }
+    if (item.yield_label) parts.push(String(item.yield_label));
+    var delivery = deliveryMethod(item);
+    if (delivery) parts.push(delivery);
     return parts.join(" · ");
   }
 
-  function visibleItems() {
-    return items.filter(function (item) {
-      if (tab === "all") return true;
-      return statusGroup(item) === tab;
-    });
-  }
-
-  function counts() {
-    var all = items.length;
-    var inService = 0;
-    var retired = 0;
-    items.forEach(function (item) {
-      var group = statusGroup(item);
-      if (group === "in_service") inService += 1;
-      if (group === "retired") retired += 1;
-    });
-    return { all: all, in_service: inService, retired: retired };
+  function optionLabelHtml(item) {
+    var meta = optionMeta(item);
+    return "<strong>" + esc(item.name) + "</strong>" + (meta ? "<em>" + esc(meta) + "</em>" : "");
   }
 
   function selectedItem() {
@@ -97,6 +126,24 @@
     }).join("");
   }
 
+  function accidentsHtml() {
+    if (!accidents.length) return "";
+    var rows = accidents.map(function (row) {
+      var head = (row.years ? row.years + " · " : "") + (row.name || "");
+      if (row.place) head += " (" + row.place + ")";
+      var source = row.source || {};
+      var line = source.title || "";
+      if (source.publisher) line += (line ? " · " : "") + source.publisher;
+      return '<div class="nuke-hist-row">' +
+        '<p class="nuke-hist-head">' + esc(head) + "</p>" +
+        (row.summary ? '<p class="nuke-hist-sum">' + esc(row.summary) + "</p>" : "") +
+        (line ? '<p class="nuke-hist-sum">' + esc(line) + "</p>" : "") +
+        "</div>";
+    }).join("");
+    return '<details class="nuke-accidents"><summary>Broken Arrow and lost weapons</summary>' +
+      rows + "</details>";
+  }
+
   function sourcesHtml(item) {
     var rows = item.sources || [];
     if (!rows.length) return "";
@@ -123,50 +170,28 @@
   }
 
   function render() {
-    var tabs = $("nuke-tabs");
-    var list = $("nuke-list");
     var detail = $("nuke-detail");
     var facts = $("nuke-facts");
     var history = $("nuke-history");
     var err = $("nuke-picker-error");
-    var n = counts();
     if (err) {
       err.hidden = !loadError;
       err.textContent = loadError;
     }
-    if (!tabs || !list) return;
+    var picked = selectedItem();
+    if (drop) {
+      drop.render({
+        disabled: Boolean(loadError),
+        items: loadError ? [] : items.map(function (item) { return { id: item.id, name: item.name, sub: optionMeta(item) }; }),
+        selected: selected,
+        label: picked ? { name: picked.name, sub: optionMeta(picked) } : null,
+        empty: "No weapons in this list."
+      });
+    }
     if (loadError) {
-      tabs.innerHTML = "";
-      list.innerHTML = "";
       if (detail) detail.hidden = true;
       return;
     }
-    tabs.innerHTML = [
-      { id: "all", label: "All", count: n.all },
-      { id: "in_service", label: "In service", count: n.in_service },
-      { id: "retired", label: "Retired", count: n.retired }
-    ].map(function (entry) {
-      var on = tab === entry.id;
-      return '<button type="button" role="tab" class="hz-tab' + (on ? " on" : "") +
-        '" data-nuke-tab="' + entry.id + '" aria-selected="' + on + '">' +
-        esc(entry.label) + " <em>" + entry.count + "</em></button>";
-    }).join("");
-
-    var vis = visibleItems();
-    if (!vis.length) {
-      list.innerHTML = '<p class="hz-empty">No weapons in this list.</p>';
-    } else {
-      list.innerHTML = vis.map(function (item) {
-        var on = item.id === selected;
-        var sub = cardSubtitle(item);
-        return '<button type="button" class="hz-item' + (on ? " on" : "") +
-          '" data-nuke-item="' + esc(item.id) + '" aria-pressed="' + on + '">' +
-          "<strong>" + esc(cardTitle(item)) + "</strong>" +
-          (sub ? "<em>" + esc(sub) + "</em>" : "") +
-          "</button>";
-      }).join("");
-    }
-
     var item = selectedItem();
     if (!detail || !facts) return;
     if (!item) {
@@ -178,7 +203,8 @@
     detail.hidden = false;
     facts.innerHTML = detailHtml(item);
     if (history) {
-      history.innerHTML = isPending(item) ? "" : (historyHtml(item) + sourcesHtml(item));
+      var body = isPending(item) ? "" : (historyHtml(item) + sourcesHtml(item));
+      history.innerHTML = body + accidentsHtml();
     }
   }
 
@@ -186,18 +212,26 @@
     var select = $("effects-weapon");
     var root = $("nuke-picker-root") || (select && select.parentNode);
     if (!root) return null;
-    if (!$("nuke-tabs")) {
-      var tabs = document.createElement("div");
-      tabs.className = "hz-tabs";
-      tabs.id = "nuke-tabs";
-      tabs.setAttribute("role", "tablist");
-      root.insertBefore(tabs, select);
+    if (!drop && window.GsaSimUI) {
+      drop = window.GsaSimUI.dropdown({
+        host: root,
+        before: select && select.parentNode === root ? select : null,
+        prefix: "nuke",
+        placeholder: "Choose weapon",
+        label: "Weapon",
+        onChoose: function (id) { choose(id); }
+      });
     }
-    if (!$("nuke-list")) {
-      var list = document.createElement("div");
-      list.className = "hz-list";
-      list.id = "nuke-list";
-      root.insertBefore(list, select);
+    // Unit and Burst use the same picker. Their selects stay as the form values.
+    if (window.GsaSimUI && !unitDrop) {
+      unitDrop = window.GsaSimUI.enhanceSelect($("effects-unit"), {
+        prefix: "nuke-unit", label: "Unit",
+        describe: function (o) { return { "0.001": "Tons of TNT", "1": "Thousands of tons of TNT", "1000": "Millions of tons of TNT" }[o.value] || ""; }
+      });
+      burstDrop = window.GsaSimUI.enhanceSelect($("effects-burst"), {
+        prefix: "nuke-burst", label: "Burst",
+        describe: function (o) { return o.value === "air" ? "Height set for the widest 5 psi ring" : "Burst at ground level, with a crater"; }
+      });
     }
     if (!$("nuke-detail")) {
       var detail = document.createElement("div");
@@ -216,7 +250,9 @@
       err.id = "nuke-picker-error";
       err.className = "hz-empty";
       err.hidden = true;
-      root.insertBefore(err, $("nuke-tabs"));
+      var dropEl = $("nuke-drop");
+      if (dropEl && dropEl.parentNode === root) root.insertBefore(err, dropEl.nextSibling);
+      else root.appendChild(err);
     }
     if (select) {
       select.classList.add("nuke-select-hidden");
@@ -281,35 +317,27 @@
     var root = ensureMount();
     if (!root || root.getAttribute("data-nuke-picker-bound")) return;
     root.setAttribute("data-nuke-picker-bound", "1");
-    root.addEventListener("click", function (event) {
-      var tabBtn = event.target.closest("[data-nuke-tab]");
-      if (tabBtn) {
-        tab = tabBtn.getAttribute("data-nuke-tab") || "all";
-        render();
-        return;
-      }
-      var itemBtn = event.target.closest("[data-nuke-item]");
-      if (itemBtn) choose(itemBtn.getAttribute("data-nuke-item"));
-    });
     var select = $("effects-weapon");
     var yieldEl = $("effects-yield");
     var unitEl = $("effects-unit");
-    if (select) select.addEventListener("change", syncFromForm);
+    if (select) select.addEventListener("change", function () { syncFromForm(); setTimeout(syncSelects, 0); });
     if (yieldEl) yieldEl.addEventListener("input", syncFromForm);
     if (unitEl) unitEl.addEventListener("change", syncFromForm);
     var presets = $("effects-presets");
     if (presets) presets.addEventListener("click", function () {
-      setTimeout(syncFromForm, 0);
+      setTimeout(function () { syncFromForm(); syncSelects(); }, 0);
     });
   }
 
   function start() {
+    if (root.SITE_LAYERS && root.SITE_LAYERS.groups && !root.SITE_LAYERS.groups.simulators) return;
     bind();
     fetch(DATA_URL, { cache: "no-cache" }).then(function (res) {
       if (!res.ok) throw new Error("Could not load weapon list");
       return res.json();
     }).then(function (data) {
       items = (data && data.items) || [];
+      accidents = (data && data.accidents) || [];
       loaded = true;
       loadError = items.length ? "" : "Weapon details could not be loaded. You can still type a yield and press Launch Nuke.";
       ensureSelectOptions();
@@ -326,6 +354,7 @@
     version: VERSION,
     start: start,
     items: function () { return items.slice(); },
+    deliveryMethod: deliveryMethod,
     selected: function () { return selected; }
   };
 

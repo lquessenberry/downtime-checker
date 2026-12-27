@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Pandemic pathogen; ongoing surveillance"
+    },
+    {
+      "k": "Origin",
+      "v": "China · 2019"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
     }
   ],
   "overview": "COVID-19 is a highly contagious respiratory illness caused by SARS-CoV-2. It spreads efficiently through the air, including before symptom onset. Severity ranges from asymptomatic to fatal pneumonia. Vaccines and supportive care reduce severe outcomes.",
@@ -193,6 +201,24 @@
       "title": "COVID-19 data dashboard",
       "publisher": "WHO",
       "url": "https://data.who.int/dashboards/covid19/data",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Coronavirus disease (COVID-19) fact sheet, 27 November 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About COVID-19, 13 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/covid/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "COVID-19 still causes severe disease, news release, 31 December 2025",
+      "publisher": "WHO/Europe",
+      "url": "https://www.who.int/europe/news/item/31-12-2025-covid-19-still-causes-severe-disease--but-up-to-date-vaccines-are-effective--new-research-shows",
       "accessed": "2026-11-29"
     }
   ],
@@ -398,5 +424,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "COVID-19 is a disease caused by the SARS-CoV-2 coronavirus, according to a WHO fact sheet dated 27 November 2025. A WHO/Europe news release dated 31 December 2025 says the first reports of pneumonia cases appeared on 31 December 2019 on the website of the Wuhan Municipal Health Commission in China, and that those early cases began the pandemic. The WHO fact sheet says the virus spreads through the air in infectious respiratory particles, that the most common symptoms reported for currently circulating variants are fever, chills, and sore throat, and that symptoms usually begin 3 to 6 days after exposure, with a footnote that Omicron strains now have a shorter incubation than earlier strains. That page reports nearly 780 million cases and more than 7.1 million deaths worldwide since December 2019, and says about 6 percent of people develop post COVID-19 condition. CDC, on a page dated 13 June 2024, says that as of 1 June 2024 nearly 1.2 million people had died of COVID-19 in the United States, which is a national count and not a global total. The WHO fact sheet says the Director-General lifted the Public Health Emergency of International Concern in May 2023, while that page and the December 2025 Europe page both say COVID-19 still circulates and still causes hospitalizations and deaths, and WHO recommends vaccination using a risk-based approach because vaccines continue to protect against severe illness and death."
 }

@@ -1,0 +1,1124 @@
+/* Bible Scene Pictures (GS-302) — globalbiblehistory.app only.
+ * Reusable framed 16:9 illustration cards for Bible history popups, with Title,
+ * Scripture / Historical Reference, Caption and an Enlarge button that opens a
+ * full-screen lightbox (Escape, backdrop or × closes it).
+ *   window.GsaBibleScenePicHtml({ src, title, ref, caption, alt })
+ *   window.GsaBibleSceneGalleryHtml([item, item, ...], { title })
+ *   window.GsaBibleScenesHtml("<module>:<pin id>")  // GS-309 Batches 3-5 lookup
+ * Images are served locally from /bible-pictures/img/. Zero outbound links. */
+(function (root) {
+  "use strict";
+  var BASE = "/bible-pictures/img/";
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function srcOf(src) {
+    src = String(src || "");
+    if (src.charAt(0) === "/") return src;
+    return BASE + src;
+  }
+
+  function picHtml(o) {
+    o = o || {};
+    var src = srcOf(o.src);
+    var title = o.title || "";
+    var ref = o.ref || "";
+    var caption = o.caption || "";
+    return '<figure class="bsp-card" data-bsp-src="' + esc(src) + '" data-bsp-title="' + esc(title) + '" data-bsp-ref="' + esc(ref) + '" data-bsp-caption="' + esc(caption) + '">' +
+      '<button type="button" class="bsp-imgbtn" data-bsp-enlarge="1" title="Enlarge: ' + esc(title) + '" aria-label="Enlarge: ' + esc(title) + '">' +
+        '<img class="bsp-img" src="' + esc(src) + '" alt="' + esc(o.alt || title) + '" loading="lazy" decoding="async" width="1280" height="720" />' +
+      '</button>' +
+      '<figcaption class="bsp-cap">' +
+        (title ? '<div class="bsp-title">' + esc(title) + '</div>' : "") +
+        (ref ? '<div class="bsp-ref">&#128220; ' + esc(ref) + '</div>' : "") +
+        (caption ? '<div class="bsp-text">' + esc(caption) + '</div>' : "") +
+        '<button type="button" class="bsp-enlarge" data-bsp-enlarge="1">&#9974; Enlarge</button>' +
+      '</figcaption>' +
+    '</figure>';
+  }
+
+  function galleryHtml(items, opts) {
+    items = items || [];
+    opts = opts || {};
+    return '<div class="bsp-gallery' + (items.length === 2 ? " bsp-gallery-2" : "") + '">' +
+      (opts.title ? '<div class="bsp-gallery-title">' + esc(opts.title) + '</div>' : "") +
+      '<div class="bsp-gallery-grid">' + items.map(picHtml).join("") + '</div>' +
+    '</div>';
+  }
+
+  function closeLightbox() {
+    var z = document.getElementById("bsp-lightbox");
+    if (z && z.parentNode) z.parentNode.removeChild(z);
+    document.documentElement.classList.remove("bsp-lb-open");
+  }
+
+  function openLightbox(card) {
+    if (!card) return;
+    closeLightbox();
+    var src = card.getAttribute("data-bsp-src") || "";
+    var title = card.getAttribute("data-bsp-title") || "";
+    var ref = card.getAttribute("data-bsp-ref") || "";
+    var caption = card.getAttribute("data-bsp-caption") || "";
+    var z = document.createElement("div");
+    z.id = "bsp-lightbox";
+    z.setAttribute("role", "dialog");
+    z.setAttribute("aria-modal", "true");
+    z.setAttribute("aria-label", (title || "Bible scene picture") + ", enlarged");
+    z.innerHTML = '<div class="bsp-lb-bar"><span class="bsp-lb-title">' + esc(title) + '</span>' +
+        '<button type="button" class="bsp-lb-close" data-bsp-close="1" title="Close" aria-label="Close">&times;</button></div>' +
+      '<div class="bsp-lb-body" data-bsp-backdrop="1">' +
+        '<img class="bsp-lb-img" src="' + esc(src) + '" alt="' + esc(title) + '" />' +
+        '<div class="bsp-lb-cap">' +
+          (ref ? '<div class="bsp-ref">&#128220; ' + esc(ref) + '</div>' : "") +
+          (caption ? '<div class="bsp-text">' + esc(caption) + '</div>' : "") +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(z);
+    document.documentElement.classList.add("bsp-lb-open");
+    var c = z.querySelector(".bsp-lb-close");
+    if (c) { try { c.focus({ preventScroll: true }); } catch (_) { c.focus(); } }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var lb = document.getElementById("bsp-lightbox");
+    if (lb && lb.contains(t)) {
+      if (t.closest("[data-bsp-close]") || t.hasAttribute("data-bsp-backdrop")) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        closeLightbox();
+      }
+      return;
+    }
+    var b = t.closest("[data-bsp-enlarge]");
+    if (!b) return;
+    var card = b.closest(".bsp-card");
+    if (!card) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openLightbox(card);
+  }, true);
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && document.getElementById("bsp-lightbox")) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      closeLightbox();
+    }
+  }, true);
+
+
+  // GS-309: Batches 3, 4 & 5 of Will's original illustrations (copyright-free).
+  // Catalog of scene pictures + lookup by "<module>:<pin id>" or "<era layer>|<pin name>".
+  var SCENE_CATALOG = {
+    "abraham-covenant-stars.jpg": ["God's Covenant with Abram under the Stars", "Genesis 15:5\u20136", "The LORD brought Abram outside and said, \"Look now toward heaven, and tell the stars, if thou be able to number them: so shall thy seed be.\" And he believed in the LORD; and he counted it to him for righteousness."],
+    "abraham-isaac-moriah.jpg": ["Abraham Offers Isaac on Mount Moriah", "Genesis 22:1\u201314", "Abraham bound Isaac on the altar on Mount Moriah, and the angel of the LORD stayed his hand. Abraham called the place Jehovah-jireh, \"In the mount of the LORD it shall be seen.\""],
+    "ark-entering-jerusalem-david.jpg": ["David Brings the Ark of the Covenant into Jerusalem", "2 Samuel 6:12\u201315", "David brought up the ark of the LORD from the house of Obed-edom into the city of David with gladness, and David danced before the LORD with all his might."],
+    "brazen-serpent-wilderness.jpg": ["The Brazen Serpent Lifted Up in the Wilderness", "Numbers 21:6\u20139; John 3:14\u201315", "Fiery serpents bit the people, and Moses made a serpent of brass and put it upon a pole; everyone who looked upon it lived. Jesus said, \"Even so must the Son of man be lifted up.\""],
+    "calvary-three-crosses-golgotha.jpg": ["The Crucifixion at Golgotha \u00b7 Three Crosses", "Luke 23:33\u201343; John 19:17\u201318", "At Calvary, the place called Golgotha, they crucified Jesus between two malefactors. He prayed, \"Father, forgive them; for they know not what they do.\""],
+    "council-of-nicaea-ad325.jpg": ["The Council of Nicaea \u00b7 AD 325", "John 1:1; Colossians 2:9", "Emperor Constantine called the bishops to Nicaea, where the council confessed that the Son is true God, of one substance with the Father."],
+    "declaration-of-arbroath-1320.jpg": ["The Declaration of Arbroath \u00b7 April 6, 1320", "Declaration of Arbroath (1320)", "The Scottish barons wrote to Pope John XXII declaring that they fought \"not for glory, nor riches, nor honours but for freedom alone.\""],
+    "elijah-mount-carmel-fire.jpg": ["Elijah and the Fire on Mount Carmel", "1 Kings 18:30\u201339", "Elijah repaired the altar of the LORD, and the fire of the LORD fell and consumed the burnt sacrifice. The people fell on their faces and said, \"The LORD, he is the God.\""],
+    "elisha-chariots-of-fire-dothan.jpg": ["Elisha and the Chariots of Fire at Dothan", "2 Kings 6:13\u201317", "The mountain around Dothan was full of horses and chariots of fire round about Elisha, and Elisha prayed, \"LORD, open his eyes, that he may see.\""],
+    "esther-before-king-susa.jpg": ["Esther Comes before King Ahasuerus in Susa", "Esther 4:14\u201316; 5:1\u20133", "Queen Esther went in to the king in the inner court, and the king held out the golden sceptre. \"Who knoweth whether thou art come to the kingdom for such a time as this?\""],
+    "ezekiel-valley-dry-bones.jpg": ["Ezekiel's Vision of the Valley of Dry Bones", "Ezekiel 37:1\u201314", "The LORD set Ezekiel down in the valley full of dry bones and said, \"O ye dry bones, hear the word of the LORD.\" Breath came into them, and they lived, an exceeding great army."],
+    "feeding-five-thousand-galilee.jpg": ["Jesus Feeds the Five Thousand", "Matthew 14:15\u201321; John 6:5\u201313", "Jesus blessed five loaves and two fishes, and the disciples gave them to the multitude. They all ate and were filled, and twelve baskets of fragments remained."],
+    "fiery-furnace-babylon.jpg": ["The Fiery Furnace in Babylon", "Daniel 3:19\u201327", "Shadrach, Meshach and Abed-nego were cast into the burning fiery furnace, and the king saw four men loose, walking in the fire, \"and the form of the fourth is like the Son of God.\""],
+    "garden-of-eden-creation.jpg": ["The Garden of Eden", "Genesis 1:31; 2:8\u201315", "God planted a garden eastward in Eden and put the man there to dress it and to keep it. \"And God saw every thing that he had made, and, behold, it was very good.\""],
+    "gethsemane-olive-trees.jpg": ["Jesus Prays in the Garden of Gethsemane", "Matthew 26:36\u201346; Luke 22:39\u201344", "Among the olive trees Jesus prayed, \"O my Father, if it be possible, let this cup pass from me: nevertheless not as I will, but as thou wilt.\""],
+    "gideon-300-midian.jpg": ["Gideon and the Three Hundred against Midian", "Judges 7:16\u201322", "Gideon's three hundred men blew the trumpets, broke the pitchers and cried, \"The sword of the LORD, and of Gideon,\" and the LORD set every man's sword against his fellow."],
+    "hezekiah-sennacherib-jerusalem.jpg": ["Hezekiah, Jerusalem and the Assyrian Army of Sennacherib", "2 Kings 18:13\u201319:36; Isaiah 37", "Hezekiah spread Sennacherib's letter before the LORD and prayed. That night the angel of the LORD smote the Assyrian camp, and Jerusalem was delivered."],
+    "isaiah-temple-vision.jpg": ["Isaiah's Vision of the LORD in the Temple", "Isaiah 6:1\u20138", "Isaiah saw the Lord sitting upon a throne, high and lifted up, and the seraphim cried, \"Holy, holy, holy, is the LORD of hosts.\" Isaiah answered, \"Here am I; send me.\""],
+    "jacobs-ladder-bethel.jpg": ["Jacob's Ladder at Bethel", "Genesis 28:10\u201322", "Jacob dreamed of a ladder set up on the earth reaching to heaven, with the angels of God ascending and descending on it. He said, \"This is none other but the house of God.\""],
+    "jeremiah-weeping-jerusalem-586bc.jpg": ["Jeremiah Weeps over Jerusalem \u00b7 586 BC", "Jeremiah 9:1; Lamentations 1:1; 2 Kings 25:8\u201310", "\"Oh that my head were waters, and mine eyes a fountain of tears, that I might weep day and night for the slain of the daughter of my people!\" In 586 BC Nebuchadnezzar burned the house of the LORD."],
+    "jesus-calming-storm-galilee.jpg": ["Jesus Calms the Storm on the Sea of Galilee", "Mark 4:37\u201341", "Jesus arose, rebuked the wind and said unto the sea, \"Peace, be still.\" The wind ceased, and there was a great calm."],
+    "job-whirlwind-uz.jpg": ["The LORD Answers Job out of the Whirlwind", "Job 38:1\u20134; 42:5\u20136", "Then the LORD answered Job out of the whirlwind: \"Where wast thou when I laid the foundations of the earth? declare, if thou hast understanding.\""],
+    "john-patmos-revelation.jpg": ["John Receives the Revelation on the Island of Patmos", "Revelation 1:9\u201311", "John was on the isle called Patmos for the word of God, and heard behind him a great voice saying, \"What thou seest, write in a book.\""],
+    "jonah-nineveh-gates.jpg": ["Jonah Preaches at the Gates of Nineveh", "Jonah 3:1\u201310", "Jonah entered Nineveh and cried, \"Yet forty days, and Nineveh shall be overthrown.\" The people of Nineveh believed God and turned from their evil way."],
+    "joseph-pharaoh-egypt.jpg": ["Joseph Stands before Pharaoh in Egypt", "Genesis 41:14\u201341", "Pharaoh told Joseph his dreams, and Joseph said, \"God shall give Pharaoh an answer of peace.\" Pharaoh set Joseph over all the land of Egypt."],
+    "last-supper-upper-room.jpg": ["The Last Supper in the Upper Room", "Matthew 26:26\u201328; Luke 22:19\u201320", "Jesus took bread and blessed it, and took the cup, saying, \"This is my blood of the new testament, which is shed for many for the remission of sins.\""],
+    "moses-burning-bush-horeb.jpg": ["Moses and the Burning Bush at Horeb", "Exodus 3:1\u20136", "The angel of the LORD appeared to Moses in a flame of fire out of the midst of a bush, and God said, \"Put off thy shoes from off thy feet, for the place whereon thou standest is holy ground.\""],
+    "nativity-bethlehem-shepherds.jpg": ["The Birth of Jesus in Bethlehem \u00b7 The Shepherds", "Luke 2:8\u201316", "The angel said to the shepherds, \"Unto you is born this day in the city of David a Saviour, which is Christ the Lord.\" They found Mary and Joseph, and the babe lying in a manger."],
+    "nebuchadnezzar-statue-dream.jpg": ["Nebuchadnezzar's Dream of the Great Statue", "Daniel 2:31\u201345", "Daniel told the king of the great image of gold, silver, brass, iron and clay, and of the stone cut out without hands that became a great mountain and filled the whole earth."],
+    "nehemiah-rebuilding-walls.jpg": ["Nehemiah Rebuilds the Walls of Jerusalem", "Nehemiah 2:17\u201318; 6:15", "Nehemiah said, \"Come, and let us build up the wall of Jerusalem, that we be no more a reproach.\" The wall was finished in fifty and two days."],
+    "passover-egypt-night.jpg": ["The Passover Night in Egypt", "Exodus 12:7\u201313", "Israel put the blood of the lamb on the two side posts and the upper door post. \"When I see the blood, I will pass over you,\" and at midnight the LORD struck the firstborn of Egypt."],
+    "paul-shipwreck-malta.jpg": ["Paul's Shipwreck on the Island of Malta", "Acts 27:41\u201344; 28:1\u20132", "The ship ran aground, and all escaped safe to land on the island called Melita, where the barbarous people shewed them no little kindness."],
+    "road-to-damascus-paul.jpg": ["Saul Meets the Risen Jesus on the Road to Damascus", "Acts 9:3\u20136", "Suddenly there shined round about Saul a light from heaven, and he heard a voice saying, \"Saul, Saul, why persecutest thou me?\""],
+    "ruth-boaz-bethlehem.jpg": ["Ruth and Boaz in the Fields of Bethlehem", "Ruth 2:8\u201312", "Boaz said to Ruth, \"The LORD recompense thy work, and a full reward be given thee of the LORD God of Israel, under whose wings thou art come to trust.\""],
+    "samson-temple-dagon.jpg": ["Samson Pulls Down the Temple of Dagon at Gaza", "Judges 16:23\u201330", "Samson took hold of the two middle pillars and bowed himself with all his might, and the house fell upon the lords and all the people."],
+    "sodom-gomorrah-judgment.jpg": ["The Judgment of Sodom and Gomorrah", "Genesis 19:24\u201328", "Then the LORD rained upon Sodom and upon Gomorrah brimstone and fire from the LORD out of heaven, and the smoke of the country went up as the smoke of a furnace."],
+    "tabernacle-wilderness-sinai.jpg": ["The Tabernacle in the Wilderness at Sinai", "Exodus 25:8\u20139; 40:34\u201338", "\"Let them make me a sanctuary; that I may dwell among them.\" When the tabernacle was finished, the glory of the LORD filled it, and the cloud rested upon it."],
+    "transfiguration-mount-hermon.jpg": ["The Transfiguration of Jesus", "Matthew 17:1\u20135", "Jesus was transfigured before Peter, James and John: \"his face did shine as the sun, and his raiment was white as the light.\" Moses and Elijah appeared, and the voice said, \"This is my beloved Son.\""],
+    "triumphal-entry-palm-sunday.jpg": ["The Triumphal Entry into Jerusalem \u00b7 Palm Sunday", "Matthew 21:8\u20139; Zechariah 9:9", "The multitudes spread their garments and branches in the way and cried, \"Hosanna to the Son of David: Blessed is he that cometh in the name of the Lord.\""],
+    "wycliffe-tyndale-bible-translation.jpg": ["Wycliffe and Tyndale Translate the Bible into English", "Psalm 119:105", "John Wycliffe's followers produced the first English Bible (c. 1382), and William Tyndale translated the New Testament from Greek (1526), so ordinary people could read God's Word."],
+    "alexander-great-jerusalem-332bc.jpg": ["Alexander the Great Comes to Jerusalem \u00b7 332 BC", "Daniel 8:5\u20138, 21; Josephus, Antiquities 11.8.5", "After taking Tyre and Gaza, Alexander came to Jerusalem. Josephus records that the high priest showed him the prophecy of Daniel, and Alexander offered sacrifice in the Temple."],
+    "arsareth-carpathian-valley.jpg": ["Arsareth \u00b7 The Far Country beyond the River", "2 Esdras (4 Ezra) 13:40\u201346", "The ten tribes taken captive by Assyria went to a far country, \"where never mankind dwelt,\" called Arsareth, through the narrow passages of the river."],
+    "ascension-mount-of-olives.jpg": ["The Ascension of Jesus from the Mount of Olives", "Acts 1:9\u201312", "While the disciples beheld, Jesus was taken up, and a cloud received Him out of their sight. The angels said He would come again in like manner."],
+    "assyrian-exile-samaria-722bc.jpg": ["The Assyrian Exile of Israel from Samaria \u00b7 722 BC", "2 Kings 17:5\u20136, 18", "The king of Assyria took Samaria and carried Israel away into Assyria, because they obeyed not the voice of the LORD their God."],
+    "balaam-angel-vineyard-path.jpg": ["Balaam, the Donkey and the Angel in the Vineyard Path", "Numbers 22:22\u201331", "The angel of the LORD stood in a narrow path of the vineyards, and the donkey saw him. Then the LORD opened the eyes of Balaam, and he saw the angel standing in the way."],
+    "battle-of-emmaus-maccabees-165bc.jpg": ["Judas Maccabeus Defeats the Greeks at Emmaus \u00b7 165 BC", "1 Maccabees 4:1\u201325", "Judas and his small army fell upon the camp at Emmaus, and the Gentile host fled into the plain, opening the way to cleanse the Temple."],
+    "behistun-rock-inscription-media.jpg": ["The Behistun Inscription of Darius I", "Ezra 5\u20136; Behistun Inscription (c. 520 BC)", "High on the rock at Behistun, Darius recorded his victories in Old Persian, Elamite and Babylonian, the key that later unlocked cuneiform writing."],
+    "caucasus-dariel-gorge-migration.jpg": ["The Dariel Gorge through the Caucasus Mountains", "2 Kings 17:6; 2 Esdras 13:40\u201345", "The mountain passes of the Caucasus, including the Dariel Gorge, were ancient routes between the lands of the Assyrian exile and the northern steppes."],
+    "cyrus-decree-babylon-539bc.jpg": ["The Decree of Cyrus \u00b7 Babylon, 539 BC", "Ezra 1:1\u20134; Isaiah 44:28; 45:1", "Cyrus king of Persia proclaimed, \"The LORD God of heaven... hath charged me to build him an house at Jerusalem,\" and let the exiles return."],
+    "danite-phoenician-mediterranean-ships.jpg": ["Danite and Phoenician Ships on the Mediterranean", "Judges 5:17; Genesis 49:13", "\"Why did Dan remain in ships?\" Phoenician and Danite seafarers carried trade and settlers across the Mediterranean."],
+    "david-hiding-en-gedi-caves.jpg": ["David Hiding from Saul in the Caves of En-gedi", "1 Samuel 24:1\u20137", "Saul went into the cave at En-gedi where David and his men were hiding. David cut off the skirt of Saul's robe but would not stretch forth his hand against the LORD's anointed."],
+    "dead-sea-scrolls-qumran-caves.jpg": ["The Dead Sea Scrolls in the Caves of Qumran", "Isaiah 40:8", "Scrolls hidden in caves near Qumran preserved copies of the Hebrew Scriptures, including the Great Isaiah Scroll, more than a thousand years older than previously known manuscripts."],
+    "deborah-barak-kishon-river.jpg": ["Deborah and Barak at the Kishon River", "Judges 4:4\u201316; 5:20\u201321", "Deborah judged Israel and sent Barak against Sisera. The LORD discomfited Sisera, and the river of Kishon swept them away."],
+    "eleazar-war-elephant-beth-zechariah.jpg": ["Eleazar and the War Elephant at Beth-zechariah", "1 Maccabees 6:43\u201346", "Eleazar ran under the elephant he thought carried the king, slew it, and was crushed beneath it, \"and gave his life to save his people.\""],
+    "elijah-brook-cherith-ravens.jpg": ["Elijah Fed by Ravens at the Brook Cherith", "1 Kings 17:2\u20136", "Elijah hid by the brook Cherith, and the ravens brought him bread and flesh in the morning and in the evening, and he drank of the brook."],
+    "ephesus-seven-churches-revelation.jpg": ["Ephesus \u00b7 The Church That Left Its First Love", "Revelation 2:1\u20137", "To the church of Ephesus the risen Christ said, \"Thou hast left thy first love. Remember therefore from whence thou art fallen, and repent.\""],
+    "ezra-reading-law-water-gate.jpg": ["Ezra Reads the Law at the Water Gate", "Nehemiah 8:1\u20138", "Ezra the scribe brought the law before the congregation, read it from morning until midday, and gave the sense so that the people understood the reading."],
+    "great-awakening-open-air-preaching.jpg": ["The Great Awakening \u00b7 Open-Air Preaching", "Acts 2:37\u201338", "In the 1730s and 1740s preachers such as George Whitefield and Jonathan Edwards preached in the open air, and multitudes were awakened to repent and believe the gospel."],
+    "hannah-praying-shiloh-tabernacle.jpg": ["Hannah Prays at the Tabernacle in Shiloh", "1 Samuel 1:9\u201318", "Hannah, in bitterness of soul, prayed unto the LORD and wept sore, vowing to give her son to the LORD. Eli answered, \"Go in peace.\""],
+    "herod-rebuilding-second-temple.jpg": ["Herod the Great Rebuilds the Second Temple", "John 2:20; Josephus, Antiquities 15.11", "Herod began rebuilding and enlarging the Temple in Jerusalem. \"Forty and six years was this temple in building,\" the Jews told Jesus."],
+    "amos-tekoa-shepherd-prophet.jpg": ["Amos of Tekoa, the Shepherd Prophet", "Amos 1:1; 7:14\u201315", "Amos was a herdman and gatherer of sycomore fruit from Tekoa. \"The LORD took me as I followed the flock, and the LORD said unto me, Go, prophesy unto my people Israel.\""],
+    "belshazzar-handwriting-on-wall.jpg": ["Belshazzar and the Handwriting on the Wall", "Daniel 5:1\u201328", "At Belshazzar's feast fingers of a man's hand wrote on the plaster of the wall: MENE, MENE, TEKEL, UPHARSIN. That night Babylon fell."],
+    "cain-abel-altars.jpg": ["Cain and Abel Bring Their Offerings", "Genesis 4:3\u20138", "The LORD had respect unto Abel and to his offering, but unto Cain and to his offering he had not respect. By faith Abel offered a more excellent sacrifice (Hebrews 11:4)."],
+    "constantine-milvian-bridge-ad312.jpg": ["Constantine at the Milvian Bridge \u00b7 AD 312", "Eusebius, Life of Constantine 1.28\u201331", "Before the battle of the Milvian Bridge Constantine saw a sign in the sky, and after his victory he favored the Christian church."],
+    "crossing-jordan-ark-gilgal.jpg": ["Israel Crosses the Jordan \u00b7 The Ark and the Memorial at Gilgal", "Joshua 3:14\u201317; 4:19\u201324", "The priests bearing the ark stood on dry ground in the midst of Jordan, and all Israel passed over. At Gilgal they set up twelve stones as a memorial."],
+    "doubting-thomas-upper-room.jpg": ["Thomas Sees the Risen Jesus", "John 20:26\u201329", "Jesus said to Thomas, \"Reach hither thy finger, and behold my hands... and be not faithless, but believing.\" Thomas answered, \"My Lord and my God.\""],
+    "elijah-chariot-of-fire-jordan.jpg": ["Elijah Taken Up by a Chariot of Fire at the Jordan", "2 Kings 2:8\u201311", "Elijah and Elisha crossed the Jordan, and \"there appeared a chariot of fire, and horses of fire... and Elijah went up by a whirlwind into heaven.\""],
+    "good-samaritan-jericho-road.jpg": ["The Good Samaritan on the Road to Jericho", "Luke 10:30\u201337", "A certain man went down from Jerusalem to Jericho and fell among thieves. A Samaritan had compassion, bound up his wounds and took care of him."],
+    "gutenberg-bible-printing-press-1455.jpg": ["Gutenberg's Printing Press and the Bible \u00b7 c. 1455", "Psalm 119:130", "Johann Gutenberg printed the Bible with movable type at Mainz, the first major book printed in the West, opening the way for Scripture to spread widely."],
+    "habakkuk-watchtower-judah.jpg": ["Habakkuk on His Watchtower", "Habakkuk 2:1\u20134", "\"I will stand upon my watch... and will watch to see what he will say unto me.\" The LORD answered, \"The just shall live by his faith.\""],
+    "hosea-prophesying-samaria-market.jpg": ["Hosea Prophesies in Samaria", "Hosea 4:6; 14:1", "Hosea called Israel to return to the LORD: \"My people are destroyed for lack of knowledge.\" \"O Israel, return unto the LORD thy God.\""],
+    "jacob-wrestling-angel-peniel.jpg": ["Jacob Wrestles with the Angel at Peniel", "Genesis 32:24\u201330", "Jacob wrestled until the breaking of the day and said, \"I will not let thee go, except thou bless me.\" He called the place Peniel, \"for I have seen God face to face.\""],
+    "jesus-cleansing-temple-court.jpg": ["Jesus Cleanses the Temple Court", "Matthew 21:12\u201313; John 2:14\u201316", "Jesus cast out all them that sold and bought in the temple and said, \"My house shall be called the house of prayer; but ye have made it a den of thieves.\""],
+    "joshua-sun-stand-still-gibeon.jpg": ["The Sun Stands Still over Gibeon", "Joshua 10:12\u201314", "Joshua said, \"Sun, stand thou still upon Gibeon,\" and the sun stood still until the people had avenged themselves upon their enemies."],
+    "josiah-rediscovering-book-of-law.jpg": ["Josiah Hears the Rediscovered Book of the Law", "2 Kings 22:8\u201311; 23:1\u20133", "Hilkiah the high priest found the book of the law in the house of the LORD. When King Josiah heard it, he rent his clothes and renewed the covenant."],
+    "king-james-bible-translators-1611.jpg": ["The King James Bible Translators \u00b7 1611", "Psalm 12:6\u20137", "About fifty scholars, meeting at Westminster, Oxford and Cambridge, translated the Authorized Version published in 1611."],
+    "laodicea-lukewarm-aqueduct-ruins.jpg": ["Laodicea \u00b7 The Lukewarm Church", "Revelation 3:14\u201320", "Laodicea received water by aqueduct and was known for lukewarm water. Christ said, \"Because thou art lukewarm... I will spue thee out of my mouth.\""],
+    "manna-quail-wilderness-sin.jpg": ["Manna and Quail in the Wilderness of Sin", "Exodus 16:4\u201315", "At evening the quails came up and covered the camp, and in the morning the dew left a small round thing, manna, which Israel ate forty years."],
+    "melchizedek-blessing-abraham.jpg": ["Melchizedek Blesses Abram at Salem", "Genesis 14:18\u201320; Hebrews 7:1\u20133", "Melchizedek king of Salem brought forth bread and wine, and blessed Abram. Abram gave him tithes of all."],
+    "micah-bethlehem-prophecy-hills.jpg": ["Micah Foretells the Ruler from Bethlehem", "Micah 5:2", "\"But thou, Bethlehem Ephratah... out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.\""],
+    "paul-corinth-tentmaking-agora.jpg": ["Paul Makes Tents and Preaches in Corinth", "Acts 18:1\u20134", "Paul stayed with Aquila and Priscilla in Corinth, and because he was of the same craft he worked with them as tentmakers, reasoning in the synagogue every sabbath."],
+    "paul-rome-house-arrest-letters.jpg": ["Paul under House Arrest in Rome", "Acts 28:30\u201331", "Paul dwelt two whole years in his own hired house, receiving all that came in unto him, preaching the kingdom of God with all confidence."],
+    "pergamum-acropolis-altar-hill.jpg": ["Pergamum \u00b7 Where Satan's Seat Is", "Revelation 2:12\u201317", "Christ wrote to Pergamum, \"I know thy works, and where thou dwellest, even where Satan's seat is,\" and commended Antipas, His faithful martyr."],
+    "peter-cornelius-caesarea-maritima.jpg": ["Peter and Cornelius at Caesarea", "Acts 10:34\u201345", "Peter said, \"Of a truth I perceive that God is no respecter of persons,\" and the Holy Ghost fell on the Gentiles who heard the word."],
+    "philadelphia-open-door-archway.jpg": ["Philadelphia \u00b7 The Open Door", "Revelation 3:7\u20138", "\"Behold, I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word.\""],
+    "prodigal-son-father-embrace.jpg": ["The Prodigal Son Welcomed by His Father", "Luke 15:20\u201324", "When the son was yet a great way off, his father saw him, had compassion, ran, fell on his neck and kissed him."],
+    "sardis-acropolis-temple-artemis.jpg": ["Sardis \u00b7 \"Thou Hast a Name That Thou Livest\"", "Revelation 3:1\u20133", "To Sardis Christ said, \"Thou hast a name that thou livest, and art dead. Be watchful, and strengthen the things which remain.\""],
+    "smyrna-polycarp-roman-arena.jpg": ["Smyrna and the Martyrdom of Polycarp", "Revelation 2:8\u201310", "\"Fear none of those things which thou shalt suffer... be thou faithful unto death, and I will give thee a crown of life.\" Polycarp, bishop of Smyrna, was martyred there about AD 155."],
+    "solomon-wisdom-judgment-court.jpg": ["Solomon's Wise Judgment", "1 Kings 3:16\u201328", "Two women claimed one living child. Solomon's judgment revealed the true mother, and all Israel feared the king, for they saw that the wisdom of God was in him."],
+    "stephen-first-martyr-jerusalem.jpg": ["Stephen, the First Martyr", "Acts 7:55\u201360", "Stephen, full of the Holy Ghost, looked up and saw the glory of God and Jesus standing on the right hand of God. As he was stoned he prayed, \"Lord, lay not this sin to their charge.\""],
+    "thyatira-purple-dye-guild-market.jpg": ["Thyatira \u00b7 Trade Guilds and Purple Dye", "Revelation 2:18\u201329; Acts 16:14", "Thyatira was known for its trade guilds and purple dye; Lydia, a seller of purple from Thyatira, heard Paul at Philippi."],
+    "twelve-spies-eschol-grapes.jpg": ["The Twelve Spies Return with Grapes from Eshcol", "Numbers 13:23\u201327", "The spies came to the brook of Eshcol and cut down a branch with one cluster of grapes, which they carried between two on a staff."],
+    "us-supreme-court-moses-ten-commandments.jpg": ["Moses and the Ten Commandments at the U.S. Supreme Court", "Exodus 20:1\u201317", "The courtroom frieze of the U.S. Supreme Court includes Moses holding the tablets of the Ten Commandments among the great lawgivers of history."],
+    "waldensians-alpine-valley-preachers.jpg": ["The Waldensians in the Alpine Valleys", "Matthew 5:14\u201316", "The followers of Peter Waldo preached in the common tongue and carried Scripture into the Alpine valleys of Piedmont, enduring persecution for centuries."],
+    "zechariah-golden-lampstand-vision.jpg": ["Zechariah's Vision of the Golden Lampstand", "Zechariah 4:2\u20136", "Zechariah saw a candlestick all of gold with two olive trees beside it. \"Not by might, nor by power, but by my spirit, saith the LORD of hosts.\""],
+    // GS-312: Biblical World Empires museum busts, reliefs and ruins photographs.
+    "empire-assur-ziggurat-ruins.jpg": ["The Ziggurat and City Walls of Assur", "2 Kings 15:19\u201329; Isaiah 10:5\u201312", "The ancient ziggurat and ruins of Assur (Qal'at Sherqat, Iraq), the religious heartland of the Neo-Assyrian Empire whose kings Tiglath-Pileser III, Shalmaneser V and Sargon II conquered the northern kingdom of Israel."],
+    "empire-nineveh-lamassu-sennacherib.jpg": ["Assyrian Siege Relief from Sennacherib's Palace at Nineveh", "2 Kings 17:6; 2 Kings 19:36; Nahum 1\u20133", "A gypsum wall relief from the South-West Palace of Sennacherib at Nineveh (about 700\u2013692 BC, now in the British Museum) showing Assyrian siege engines attacking the walls of Lachish in Judah."],
+    "empire-babylon-ishtar-gate.jpg": ["The Ishtar Gate of Babylon", "Daniel 2:37\u201338; Daniel 4:30; Daniel 5:30\u201331", "The blue-glazed Ishtar Gate of Babylon, built by Nebuchadnezzar II and rebuilt in the Pergamon Museum, Berlin. Babylon, the head of gold in Daniel's vision, destroyed Jerusalem in 586 BC and fell to Persia in 539 BC."],
+    "empire-susa-palace-darius-ruins.jpg": ["Persian Immortal Archers from the Palace of Darius at Susa", "Daniel 8:2, 20; Esther 1:2; Nehemiah 1:1", "The glazed-brick frieze of Persian royal guards (the Immortals) from the Palace of Darius I at Susa, now in the Louvre. Susa was the Persian winter capital and the setting of the Book of Esther."],
+    "empire-persepolis-gate-of-all-nations.jpg": ["The Gate of All Nations at Persepolis", "Daniel 2:39; Esther 1:1; Ezra 1:1\u20134", "The ruins of the Gate of All Nations at Persepolis, the ceremonial capital begun by Darius I and completed by Xerxes, with its colossal guardian bulls."],
+    "empire-alexander-the-great-bust.jpg": ["Alexander the Great \u00b7 The Azara Herm", "Daniel 8:5\u20138, 21; Daniel 11:3\u20134", "The Azara Herm, a Roman marble copy of a portrait of Alexander the Great, inscribed with his name (Louvre Ma 436). From Pella, the royal capital of Macedonia, Alexander launched the Greek conquest of Persia."],
+    "empire-battle-of-issus-alexander-mosaic.jpg": ["The Alexander Mosaic \u00b7 Battle of Issus", "Daniel 8:5\u20137", "The Alexander Mosaic from the House of the Faun at Pompeii (Naples National Archaeological Museum) shows Alexander the Great charging King Darius III of Persia at the Battle of Issus in 333 BC."],
+    "empire-tyre-causeway-ruins.jpg": ["The Ancient Ruins of Tyre", "Ezekiel 26:3\u201314; Zechariah 9:3\u20134", "The hippodrome among the ruins of ancient Tyre, Lebanon. In 332 BC Alexander built a causeway from the mainland to the island fortress, and the silted causeway joined the island to the coast."],
+    "empire-alexandria-ptolemy-bust-ruins.jpg": ["Marble Bust of Ptolemy I Soter", "Daniel 11:4\u20135; Acts 18:24", "A marble bust of Ptolemy I Soter (Louvre Ma 849), Alexander's general who founded the Ptolemaic dynasty of Egypt. Alexandria became the Ptolemaic capital and the home of the Greek translation of the Hebrew Scriptures, the Septuagint."],
+    "empire-gaugamela-battle-darius-alexander.jpg": ["Greeks and Persians in Battle \u00b7 The Alexander Sarcophagus", "Daniel 8:5\u20138, 20\u201321", "A battle relief of Greeks and Persians on the Alexander Sarcophagus (Istanbul Archaeological Museums, late 4th century BC), the closest ancient depiction of Alexander's war with Persia, which ended at Gaugamela in 331 BC."],
+    "empire-seleucus-i-nicator-bust.jpg": ["Bronze Bust of Seleucus I Nicator", "Daniel 11:6\u201331; Acts 11:19\u201326", "The bronze bust of Seleucus I Nicator from the Villa of the Papyri at Herculaneum (Naples National Archaeological Museum). Seleucus founded Antioch on the Orontes, capital of the Seleucid Empire and later a launchpad for the early church."],
+    "empire-augustus-prima-porta-rome.jpg": ["Augustus of Prima Porta", "Daniel 2:40; Daniel 7:7; Luke 2:1; Acts 28:16", "The marble statue of Caesar Augustus from Prima Porta (Vatican Museums), shown addressing his troops. Augustus issued the census decree at the time of Jesus's birth (Luke 2:1)."],
+    "empire-caesarea-maritima-ruins.jpg": ["The Roman Aqueduct at Caesarea Maritima", "Luke 3:1; Acts 23:23\u201333; Acts 25:1\u201312", "The Roman aqueduct on the Mediterranean beach at Caesarea Maritima, the deep-water harbor city Herod the Great built in honor of Augustus and the seat of the Roman governors of Judea."],
+    // GS-317: 65 new pictures from Will (Batch 4 remainder + all 16 categories).
+    "samuel-anointing-david-bethlehem.jpg": ["Samuel Anoints Young David at Bethlehem", "1 Samuel 16:1\u201313", "The LORD sent Samuel to Bethlehem to the house of Jesse, and Samuel anointed the young shepherd David in the midst of his brothers; and the Spirit of the LORD came upon David from that day forward."],
+    "queen-of-sheba-solomon-jerusalem.jpg": ["The Queen of Sheba Visits King Solomon in Jerusalem", "1 Kings 10:1\u201313; 2 Chronicles 9:1\u201312", "The queen of Sheba came to Jerusalem with a very great train, camels bearing spices, gold and precious stones, to test Solomon with hard questions, and she saw that the half had not been told her."],
+    "naaman-healed-jordan-river.jpg": ["Naaman the Syrian Healed in the Jordan River", "2 Kings 5:1\u201314", "Naaman, captain of the host of Syria, dipped himself seven times in the Jordan as the prophet Elisha directed, and his flesh came again like the flesh of a little child, and he was clean."],
+    "scythian-cimmerian-steppe-riders.jpg": ["Scythian and Cimmerian Riders on the Eurasian Steppe", "Genesis 10:2\u20133; Jeremiah 51:27; Josephus, Antiquities 1.6.1", "The Bible names Gomer and Ashkenaz among the sons of Japheth. Josephus identifies Gomer with the peoples the Greeks called Galatians and later writers linked the northern steppe riders, the Cimmerians and Scythians, with these early migrations."],
+    "stone-of-scone-tara-coronation.jpg": ["The Stone of Scone and the Hill of Tara", "Genesis 28:18\u201322; Declaration of Arbroath (1320)", "Medieval Scottish and Irish tradition linked the coronation stone of Scone and Tara with Jacob's pillar stone at Bethel, carried west by the wanderings of God's people."],
+    "septuagint-alexandria-library.jpg": ["The Septuagint Translated in Alexandria", "Letter of Aristeas; Psalm 119:105", "In the third century BC, Jewish scholars in Alexandria translated the Hebrew Scriptures into Greek. This translation, the Septuagint, was widely read by Greek-speaking Jews and quoted often in the New Testament."],
+    "mattathias-modein-revolt-167bc.jpg": ["Mattathias Begins the Maccabean Revolt at Modi'in \u00b7 167 BC", "1 Maccabees 2:1\u201328", "When the king's officers ordered sacrifice to idols at Modi'in, the aged priest Mattathias refused, cried out for all who were zealous for the law to follow him, and fled with his sons to the mountains."],
+    "judas-maccabeus-beth-horon-166bc.jpg": ["Judas Maccabeus at the Pass of Beth-horon \u00b7 166 BC", "1 Maccabees 3:13\u201324", "Judas Maccabeus met the army of Seron at the going up of Beth-horon with a small company, trusted the LORD who saves by many or by few, and won the victory."],
+    "wise-men-magi-star-bethlehem.jpg": ["The Wise Men Follow the Star to Bethlehem", "Matthew 2:1\u201312", "Wise men from the east saw His star and came to worship the newborn King of the Jews. They rejoiced with exceeding great joy, fell down and worshipped Him, and opened their treasures of gold, frankincense and myrrh."],
+    "wedding-at-cana-water-to-wine.jpg": ["Jesus Turns Water into Wine at the Wedding in Cana", "John 2:1\u201311", "At a wedding in Cana of Galilee, Jesus told the servants to fill six stone water jars with water, and the water became wine. This beginning of miracles manifested His glory, and His disciples believed on Him."],
+    "jesus-woman-at-jacobs-well.jpg": ["Jesus and the Samaritan Woman at Jacob's Well", "John 4:5\u201326", "Jesus, wearied with His journey, sat on Jacob's well at Sychar and told the Samaritan woman of living water: \"Whosoever drinketh of the water that I shall give him shall never thirst.\""],
+    "jesus-walking-on-water-galilee.jpg": ["Jesus Walks on the Sea of Galilee and Reaches Out to Peter", "Matthew 14:22\u201333", "In the fourth watch of the night Jesus went to His disciples walking on the sea. Peter walked on the water to go to Jesus, and when he was afraid and began to sink, Jesus caught him and said, \"O thou of little faith, wherefore didst thou doubt?\""],
+    "raising-of-lazarus-bethany.jpg": ["Jesus Raises Lazarus from the Tomb at Bethany", "John 11:38\u201344", "Before the open tomb at Bethany Jesus cried with a loud voice, \"Lazarus, come forth,\" and he that was dead came forth, bound hand and foot with graveclothes."],
+    "road-to-emmaus-sunset.jpg": ["The Risen Jesus Walks with Two Disciples on the Road to Emmaus", "Luke 24:13\u201335", "On resurrection day the risen Jesus drew near and walked with two disciples going to Emmaus, and beginning at Moses and all the prophets He expounded the things concerning Himself."],
+    "philip-ethiopian-eunuch-gaza-road.jpg": ["Philip and the Ethiopian Official on the Gaza Road", "Acts 8:26\u201339", "Philip joined the Ethiopian official reading Isaiah in his chariot, preached unto him Jesus, and baptized him in water along the desert road that goes down from Jerusalem to Gaza."],
+    "paul-silas-philippi-prison-earthquake.jpg": ["Paul and Silas in the Philippian Prison \u00b7 The Earthquake", "Acts 16:25\u201334", "At midnight Paul and Silas prayed and sang praises unto God. Suddenly there was a great earthquake, the prison doors opened and everyone's bands were loosed, and the jailer believed in God with all his house."],
+    "iona-abbey-early-celtic-church.jpg": ["Iona Abbey and the Early Celtic Church", "Psalm 96:3; Matthew 28:19\u201320", "Columba founded a monastery on the island of Iona in AD 563, and from Iona missionaries carried the Gospel across Scotland and northern England, copying the Scriptures by hand."],
+    "martin-luther-wittenberg-1517.jpg": ["Martin Luther and the Ninety-Five Theses at Wittenberg \u00b7 1517", "Romans 1:17; Habakkuk 2:4", "On October 31, 1517, Martin Luther posted his Ninety-Five Theses on the door of the Castle Church in Wittenberg, calling the church back to Scripture and to salvation by faith alone."],
+    "mayflower-compact-plymouth-1620.jpg": ["The Pilgrims Sign the Mayflower Compact \u00b7 1620", "Psalm 105:8\u201311; Hebrews 11:13\u201316", "Before landing at Plymouth, the Pilgrim leaders signed the Mayflower Compact in the ship's cabin, covenanting together for the glory of God and the advancement of the Christian faith."],
+    "liberty-bell-independence-hall-1776.jpg": ["The Liberty Bell at Independence Hall, Philadelphia \u00b7 1776", "Leviticus 25:10", "The bell in the Pennsylvania State House, later called the Liberty Bell, carries the words \"Proclaim liberty throughout all the land unto all the inhabitants thereof\" (Leviticus 25:10)."],
+    "daniel-70-weeks-jerusalem-decree.jpg": ["Daniel's Seventy Weeks \u00b7 The Decree to Restore and Build Jerusalem", "Daniel 9:24\u201327; Ezra 7:11\u201313", "Seventy weeks are determined upon thy people and upon thy holy city. From the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks."],
+    "fall-of-jerusalem-ad70-temple.jpg": ["The Fall of Jerusalem and the Temple \u00b7 AD 70", "Matthew 24:1\u20132; Luke 21:20\u201324; Daniel 9:26", "Jesus foretold that Jerusalem would be compassed with armies and that not one stone of the Temple would be left upon another. In AD 70 the Roman armies of Titus besieged Jerusalem and the Temple was burned."],
+    "four-beasts-daniel-7-vision.jpg": ["Daniel's Vision of the Four Beasts", "Daniel 7:1\u201314", "Daniel saw four great beasts come up from the sea: a lion with eagle's wings, a bear, a leopard with four wings, and a dreadful fourth beast. Then the Son of man came with the clouds of heaven, and His dominion is an everlasting dominion."],
+    "bible-timeline-eras-panorama.jpg": ["The Bible Timeline from Creation to the Early Church", "2 Timothy 3:16\u201317; Luke 24:27", "From Creation, the Flood and Babel, through the patriarchs, the Exodus, the kingdoms, the exile and return, to the life of Jesus and the early church, the Bible tells one unfolding story of God's plan."],
+    "adam-to-jesus-generations-scroll.jpg": ["From Adam to Jesus \u00b7 Generations and Lifespans", "Genesis 5; Genesis 11:10\u201332; Luke 3:23\u201338", "Scripture records the generations from Adam to Noah, from Shem to Abraham, and on to David and Jesus, with the long lifespans before the Flood and the shorter lifespans after Babel."],
+    "noahs-ark-mount-ararat-rainbow.jpg": ["Noah's Ark Rests on the Mountains of Ararat beneath the Rainbow", "Genesis 8:4; 9:12\u201316", "The ark rested upon the mountains of Ararat, and God set His bow in the cloud as the token of His covenant that the waters would never again become a flood to destroy all flesh."],
+    "tower-of-babel-shinar-plain.jpg": ["The Tower of Babel on the Plain of Shinar", "Genesis 11:1\u20139", "The whole earth was of one language, and the people built a city and a tower on the plain of Shinar. The LORD confounded their language and scattered them abroad upon the face of all the earth."],
+    "abraham-leaving-ur-caravan.jpg": ["Abraham's Family Leaves Ur of the Chaldeans", "Genesis 11:31; 12:1\u20134; Hebrews 11:8", "Terah took Abram his son and Lot and Sarai, and they went forth from Ur of the Chaldees toward Canaan. Later the LORD called Abram to leave Haran for the land He would show him, and Abram went out by faith."],
+    "joseph-coat-of-many-colors.jpg": ["Joseph's Coat of Many Colours", "Genesis 37:3\u201328", "Israel loved Joseph more than all his children and made him a coat of many colours. His brothers envied him, sold him to Ishmeelite traders, and Joseph was carried down into Egypt."],
+    "job-restored-land-of-uz.jpg": ["Job Restored in the Land of Uz", "Job 42:10\u201317", "The LORD turned the captivity of Job when he prayed for his friends, and the LORD gave Job twice as much as he had before. So the LORD blessed the latter end of Job more than his beginning."],
+    "parting-of-the-red-sea-exodus.jpg": ["Israel Crosses the Parted Red Sea", "Exodus 14:21\u201329", "Moses stretched out his hand over the sea, and the LORD made the sea dry land, and the children of Israel went into the midst of the sea upon the dry ground, the waters a wall unto them."],
+    "ten-commandments-mount-sinai.jpg": ["The Ten Commandments Given on Mount Sinai", "Exodus 19:16\u201320; 20:1\u201317; 31:18", "The LORD descended upon Mount Sinai in fire and spoke the Ten Commandments to Israel, and He gave Moses two tables of testimony, tables of stone, written with the finger of God."],
+    "walls-of-jericho-joshua-trumpets.jpg": ["The Trumpets Sound and the Walls of Jericho Fall", "Joshua 6:1\u201320", "On the seventh day the priests blew the trumpets of rams' horns, the people shouted with a great shout, and the wall of Jericho fell down flat."],
+    "cities-of-refuge-levitical-gates.jpg": ["The Levitical Cities and the Cities of Refuge", "Numbers 35:6\u201314; Joshua 20:1\u20139; 21:41", "Israel gave the Levites forty-eight cities with their suburbs, and six of them were cities of refuge, where someone who killed a person by accident could flee for safety."],
+    "deborah-palm-tree-ephraim.jpg": ["Deborah the Prophetess under Her Palm Tree", "Judges 4:4\u201314", "Deborah, a prophetess, dwelt under the palm tree of Deborah between Ramah and Bethel in mount Ephraim, and the children of Israel came up to her for judgment. She called Barak to lead Israel against Sisera."],
+    "david-and-goliath-elah-valley.jpg": ["David Faces Goliath in the Valley of Elah", "1 Samuel 17:40\u201350", "David took his staff, chose five smooth stones out of the brook, and with his sling struck the Philistine champion Goliath, so that all the earth would know there is a God in Israel."],
+    "david-cave-of-adullam-judea.jpg": ["David in the Cave of Adullam", "1 Samuel 22:1\u20132; Psalm 57; Psalm 142", "David escaped to the cave Adullam, and everyone that was in distress, in debt, or discontented gathered themselves unto him, and he became a captain over them."],
+    "solomons-temple-dedication-jerusalem.jpg": ["Solomon Dedicates the Temple in Jerusalem", "1 Kings 8:10\u201311, 22\u201330; 2 Chronicles 7:1\u20133", "When Solomon finished praying at the dedication of the Temple, the fire came down from heaven and the glory of the LORD filled the house."],
+    "daniel-in-the-lions-den.jpg": ["Daniel Kept Safe in the Lions' Den", "Daniel 6:16\u201323", "Daniel was cast into the den of lions for praying to his God, and God sent His angel and shut the lions' mouths, because Daniel believed in his God."],
+    "amos-shepherd-prophet-tekoa.jpg": ["Amos, the Shepherd Prophet of Tekoa", "Amos 1:1; 7:14\u201315", "Amos was a herdman of Tekoa and a gatherer of sycomore fruit. The LORD took him as he followed the flock and said, \"Go, prophesy unto my people Israel.\""],
+    "hosea-samaria-northern-kingdom.jpg": ["Hosea Calls the Northern Kingdom Back to the LORD", "Hosea 1:1; 6:1\u20133; 14:1\u20134", "Hosea prophesied in the days of Jeroboam son of Joash, king of Israel, calling Samaria and the northern kingdom to return to the LORD, for He will heal and love them freely."],
+    "ezra-reads-law-water-gate-platform.jpg": ["Ezra Reads the Law from the Wooden Pulpit at the Water Gate", "Nehemiah 8:1\u20138", "Ezra the scribe stood upon a pulpit of wood at the water gate, opened the book in the sight of all the people, and read in the law of God distinctly, giving the sense."],
+    "cyrus-decree-return-babylon.jpg": ["Cyrus's Decree Sends the Exiles Home to Rebuild the Temple", "Ezra 1:1\u20134; 2 Chronicles 36:22\u201323; Isaiah 44:28", "The LORD stirred up the spirit of Cyrus king of Persia to make a proclamation: whoever among His people wished to go up to Jerusalem could go and build the house of the LORD."],
+    "boy-jesus-in-the-temple.jpg": ["The Boy Jesus in the Temple", "Luke 2:41\u201352", "When Jesus was twelve years old, His parents found Him in the Temple sitting in the midst of the doctors, both hearing them and asking them questions, and all that heard Him were astonished."],
+    "jesus-calling-fishermen-galilee.jpg": ["Jesus Calls the Fishermen by the Sea of Galilee", "Matthew 4:18\u201322; Mark 1:16\u201320", "Walking by the Sea of Galilee, Jesus saw Peter and Andrew casting a net into the sea and said, \"Follow me, and I will make you fishers of men.\" He also called James and John, who left their boat and their father and followed Him."],
+    "empty-tomb-resurrection-morning.jpg": ["Resurrection Morning at the Empty Tomb", "Matthew 28:1\u20136; John 20:1\u20138", "At dawn on the first day of the week the stone was rolled away from the tomb, and the angel said to the women, \"He is not here: for he is risen, as he said.\""],
+    "ancient-jerusalem-second-temple-model.jpg": ["First-Century Jerusalem and Herod's Second Temple", "Luke 21:5; John 2:20; Matthew 24:1\u20132", "In the time of Jesus, Jerusalem was crowned by Herod's great Temple, built of white stone and gold on the Temple Mount, with its courts, colonnades and the Antonia Fortress."],
+    "day-of-pentecost-upper-room.jpg": ["The Day of Pentecost in Jerusalem", "Acts 2:1\u20134", "When the day of Pentecost was fully come, the disciples were all with one accord in one place. There came a sound from heaven as of a rushing mighty wind, and they were all filled with the Holy Ghost."],
+    "paul-preaching-mars-hill-athens.jpg": ["Paul Preaches on Mars Hill in Athens", "Acts 17:22\u201331", "Paul stood in the midst of Mars' hill and declared to the Athenians the God whom they ignorantly worshipped, the Lord of heaven and earth who gives to all life and breath."],
+    "where-bible-books-were-written-scrolls.jpg": ["Where the Books of the Bible Were Written", "2 Peter 1:21; 2 Timothy 3:16", "Holy men of God spoke as they were moved by the Holy Ghost. The books of the Bible were written in many places, from Sinai and Jerusalem to Babylon, Corinth, Rome and the island of Patmos."],
+    "new-jerusalem-revelation-vision.jpg": ["The New Jerusalem Coming Down from God", "Revelation 21:1\u20134, 10\u201323", "John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband, with a wall of jasper and a city of pure gold like clear glass."],
+    "women-of-god-faith-history.jpg": ["Women of God Who Shaped History", "Proverbs 31:30; Acts 16:14\u201315; 2 Timothy 1:5", "Across the centuries, faithful Christian women prayed, taught their children the Scriptures, and encouraged the church, from the early church to the missionaries of modern times."],
+    "american-frontier-circuit-rider.jpg": ["A Frontier Circuit Rider Carries the Bible", "Romans 10:14\u201315; 2 Timothy 4:2", "Circuit-riding preachers rode horseback through the American frontier, carrying the Bible to cabins, camp meetings and new settlements, preaching the Gospel wherever people gathered."],
+    "law-and-legal-theory-ten-commandments.jpg": ["Biblical Law and the Foundations of Law in America", "Exodus 20:1\u201317; Deuteronomy 16:18\u201320", "The Ten Commandments and the laws God gave Israel shaped ideas of justice for centuries, and American founders and courts often looked to biblical law as a foundation of righteous judgment."],
+    "ancient-roman-road-via-maris.jpg": ["The Via Maris \u00b7 The Ancient Way of the Sea", "Isaiah 9:1; Matthew 4:15", "The Via Maris, the Way of the Sea, was the great ancient road linking Egypt with Syria and Mesopotamia along the coast and through Galilee, \"by the way of the sea, beyond Jordan, in Galilee of the nations.\""],
+    "jordan-river-sea-of-galilee-waters.jpg": ["The Jordan River Flowing from the Sea of Galilee", "Joshua 3:14\u201317; Matthew 3:13; Mark 1:9", "The Jordan River flows south from the Sea of Galilee toward the Dead Sea. Israel crossed it on dry ground, Naaman was healed in it, and John baptized Jesus in the Jordan."],
+    "promised-land-covenant-borders-vista.jpg": ["The Promised Land Seen from Mount Nebo", "Deuteronomy 34:1\u20134; Genesis 15:18", "The LORD showed Moses from Mount Nebo all the land which He swore to give Abraham, Isaac and Jacob, from the river of Egypt unto the great river, the river Euphrates."],
+    "parable-of-the-sower-galilee.jpg": ["The Parable of the Sower", "Matthew 13:3\u201323; Mark 4:3\u201320", "A sower went forth to sow. Some seeds fell by the way side, some upon stony places, some among thorns, and some into good ground and brought forth fruit. The seed is the word of God."],
+    "parable-of-the-lost-sheep-shepherd.jpg": ["The Parable of the Lost Sheep", "Luke 15:3\u20137; Matthew 18:12\u201314", "The shepherd leaves the ninety and nine and goes after the one lost sheep until he finds it, and lays it on his shoulders rejoicing. There is joy in heaven over one sinner that repenteth."],
+    "covenant-rainbow-altar-stones.jpg": ["God's Covenant Remembered at the Stone Altar beneath the Rainbow", "Genesis 8:20; 9:12\u201316; 12:7", "Noah built an altar to the LORD after the Flood, and God set His rainbow in the cloud as the token of His covenant. The patriarchs later built altars wherever God renewed His promises."],
+    "hebrew-feasts-menorah-shofar.jpg": ["The Hebrew Feasts \u00b7 Menorah, Shofar and Unleavened Bread", "Leviticus 23:1\u201344; Exodus 25:31\u201337", "The LORD appointed holy feasts for Israel: Passover, Unleavened Bread, Firstfruits, Weeks, Trumpets, the Day of Atonement and Tabernacles, celebrated with the menorah, the shofar and unleavened bread."],
+    "ancient-biblical-coins-weights-shekel.jpg": ["Ancient Biblical Coins and Stone Weights", "Exodus 30:13; Leviticus 19:36; Mark 12:42", "Israel used the shekel as a weight of silver, with the gerah, bekah and talent, and in New Testament times people used coins such as the denarius and the widow's two mites."],
+    "dead-sea-scrolls-qumran-jar-caves.jpg": ["Scroll Jars in the Caves of Qumran above the Dead Sea", "Isaiah 40:8; Psalm 119:89", "In caves near Qumran, clay jars preserved the Dead Sea Scrolls, including copies of the Hebrew Scriptures more than a thousand years older than previously known manuscripts."],
+    "biblical-languages-hebrew-greek-scroll.jpg": ["The Biblical Languages \u00b7 Hebrew and Greek Manuscripts", "John 19:20; Luke 4:17; Daniel 2:4", "The Old Testament was written mostly in Hebrew, with some Aramaic, and the New Testament in Greek. Faithful copyists preserved these manuscripts so we can read God's Word today."],
+    "twelve-tribes-camp-banners-wilderness.jpg": ["The Twelve Tribes Encamped around the Tabernacle", "Numbers 2:1\u201334", "The children of Israel pitched their tents by their own standard, with the ensign of their father's house, round about the tabernacle of the congregation."],
+    // GS-326: 16 dedicated historical and biblical illustrations.
+    "battle-of-tours-ad732.jpg": ["The Battle of Tours · AD 732", "Battle of Tours (AD 732)", "Between Tours and Poitiers in Francia, the Frankish army of Charles Martel met the advancing Umayyad force. The battle checked the northward advance into western Europe and became a turning point in the early medieval West."],
+    "first-crusade-jerusalem-1099.jpg": ["The First Crusade at the Walls of Jerusalem · AD 1099", "First Crusade, capture of Jerusalem (July 15, 1099)", "After the long march from Europe and the sieges of Antioch and Jerusalem, the First Crusade took Jerusalem in July 1099. Crusader banners rose over the city walls, and the Latin Kingdom of Jerusalem was established."],
+    "hattin-third-crusade-levant.jpg": ["Hattin and the Third Crusade in the Levant · AD 1187–1192", "Battle of Hattin (AD 1187); Third Crusade (AD 1189–1192)", "In 1187 Saladin defeated the crusader army at the Horns of Hattin and retook Jerusalem. The Third Crusade followed, with the siege of Acre and the battle of Arsuf, and the coastal cities remained contested until Acre fell in 1291."],
+    "fall-of-constantinople-1453.jpg": ["The Fall of Constantinople at the Theodosian Walls · AD 1453", "Fall of Constantinople (May 29, 1453)", "In May 1453 the Ottoman army besieged Constantinople and broke through the Theodosian Walls. The city fell on May 29, ending the Byzantine Empire and closing a long chapter of Christian rule on the Bosporus."],
+    "battle-of-lepanto-1571.jpg": ["The Battle of Lepanto · AD 1571", "Battle of Lepanto (October 7, 1571)", "On October 7, 1571, the fleet of the Holy League met the Ottoman fleet in the Gulf of Patras near Lepanto. The Christian galleys won a major naval victory that checked Ottoman expansion in the western Mediterranean."],
+    "battle-of-vienna-1683.jpg": ["The Relief of Vienna · AD 1683", "Battle of Vienna (September 12, 1683)", "In 1683 an Ottoman army besieged Vienna. On September 12 a relief army, led in the final charge by the Polish king, broke the siege and turned back the advance into central Europe."],
+    "john-writing-revelation-patmos.jpg": ["The Apostle John Writing the Revelation on Patmos", "Revelation 1:9–11", "John was on the isle called Patmos for the word of God and for the testimony of Jesus Christ. He heard a great voice saying, \"What thou seest, write in a book, and send it unto the seven churches.\""],
+    "wilderness-tabernacle-camp-sinai.jpg": ["The Wilderness Tabernacle and the Camp of Israel at Sinai", "Exodus 25:8–9; 40:34–38; Numbers 2:1–2", "\"Let them make me a sanctuary; that I may dwell among them.\" The tabernacle stood in the midst of the camp, and the tribes of Israel pitched their tents round about it while the cloud of the LORD rested upon the sanctuary."],
+    "lex-rex-law-is-king-1644.jpg": ["Lex, Rex · \"The Law Is King\" · 1644", "Lex, Rex (1644); Deuteronomy 17:18–20", "In 1644 the book Lex, Rex argued that the law is king, and that rulers are under the law rather than above it. The open Bible, the quill, and the volumes of law recall the biblical principle that government is bound by a higher law."],
+    "colonial-pastors-preaching-liberty.jpg": ["Colonial Pastors Preaching Liberty · 1760s–1775", "Colonial sermons on liberty (1760s–1775); Galatians 5:1", "In colonial meetinghouses, pastors preached that liberty is a gift of God and that conscience must not be bound by tyranny. Their sermons helped prepare the colonies for the stand taken in 1775."],
+    "lexington-concord-dawn-1775.jpg": ["Lexington and Concord at Dawn · April 19, 1775", "Battles of Lexington and Concord (April 19, 1775)", "At dawn on April 19, 1775, colonial militia faced British regulars on Lexington Green and later at Concord. The fighting that morning opened the American Revolution."],
+    "constitutional-convention-1787.jpg": ["The Constitutional Convention and the Bill of Rights · 1787–1791", "U.S. Constitution (1787); Bill of Rights (1791)", "Delegates met in Philadelphia in 1787 and framed the Constitution, with separation of powers and checks and balances. The Bill of Rights, ratified in 1791, secured freedoms of religion, speech, and conscience."],
+    "ruth-and-naomi-bethlehem-fields.jpg": ["Ruth and Naomi in the Barley Fields of Bethlehem", "Ruth 1:19–22; 2:2–3", "Ruth and Naomi came to Bethlehem at the beginning of the barley harvest. Ruth went to glean in the field, and her hap was to light on a part of the field belonging unto Boaz."],
+    "queen-esther-before-king-susa.jpg": ["Queen Esther before King Ahasuerus in Susa", "Esther 5:1–3", "On the third day Esther put on her royal apparel and stood in the inner court. The king held out the golden sceptre and said, \"What wilt thou, queen Esther? and what is thy request?\""],
+    "hannah-praying-at-shiloh.jpg": ["Hannah Praying at Shiloh", "1 Samuel 1:9–18", "Hannah rose up after they had eaten in Shiloh and prayed unto the LORD in bitterness of soul, and wept sore. Eli the priest sat upon a seat by a post of the temple of the LORD and answered, \"Go in peace.\""],
+    "lydia-by-river-philippi.jpg": ["Lydia by the River at Philippi", "Acts 16:13–15", "On the sabbath Paul and his companions went out of the city by a river side, where prayer was wont to be made, and spoke to the women. The Lord opened the heart of Lydia, a seller of purple of Thyatira, and she and her household were baptized."],
+    // GS-327: 9 dedicated paintings for the Ten Plagues of Egypt (Exodus 7-12).
+    "plague-01-nile-blood.jpg": ["Plague 1 · The Nile Turned to Blood", "Exodus 7:14–25", "Aaron stretched out his rod and struck the waters of the Nile, and all the waters in the river were turned to blood. The fish died, the river stank, and the Egyptians could not drink its water. The plague judged the gods of the Nile."],
+    "plague-02-frogs-egypt.jpg": ["Plague 2 · Frogs Covering the Land of Egypt", "Exodus 8:1–15", "Frogs came up from the river and covered the land of Egypt, entering the houses, bedchambers, ovens and kneading troughs. The plague was a judgment on Heqet, the frog-headed goddess of fertility."],
+    "plague-03-gnats-dust.jpg": ["Plague 3 · Gnats from the Dust of the Earth", "Exodus 8:16–19", "Aaron struck the dust of the earth, and it became gnats on man and beast throughout Egypt. The magicians could not do the same and confessed, \"This is the finger of God.\""],
+    "plague-04-swarms-flies.jpg": ["Plague 4 · Swarms of Flies over Egypt", "Exodus 8:20–32", "Swarms of flies filled the houses of the Egyptians and corrupted the land, but the LORD set apart the land of Goshen, where His people lived, so that no swarms of flies were there."],
+    "plague-05-livestock-egypt.jpg": ["Plague 5 · The Death of Egypt's Livestock", "Exodus 9:1–7", "A very grievous pestilence struck the horses, donkeys, camels, cattle and sheep of Egypt in the field, a judgment on the sacred Apis bull and Hathor. Of the cattle of the children of Israel not one died."],
+    "plague-06-boils-ashes.jpg": ["Plague 6 · Boils from the Ashes of the Furnace", "Exodus 9:8–12", "Moses sprinkled ashes of the furnace toward heaven in the sight of Pharaoh, and it became a boil breaking forth on man and beast. The magicians could not stand before Moses because of the boils."],
+    "plague-07-hail-and-fire.jpg": ["Plague 7 · Hail and Fire Mingled over Egypt", "Exodus 9:13–35", "The LORD sent thunder and hail, and fire ran along upon the ground, the worst storm since Egypt became a nation. Only in the land of Goshen, where the children of Israel were, was there no hail."],
+    "plague-08-locusts-egypt.jpg": ["Plague 8 · Locusts Strip the Land of Egypt", "Exodus 10:1–20", "An east wind brought locusts that covered the face of the whole earth and ate every plant and fruit of the trees that the hail had left, so that nothing green remained in Egypt."],
+    "plague-09-three-days-darkness.jpg": ["Plague 9 · Three Days of Darkness over Egypt", "Exodus 10:21–29", "Moses stretched out his hand toward heaven, and there was a thick darkness in all the land of Egypt for three days, a darkness which may be felt, a judgment on Ra, the sun god. But all the children of Israel had light in their dwellings."],
+    // GS-328: earlier illustrations, included so the gallery catalog contains every painting.
+    "antonia-retaining-wall.jpg": ["Herod's Temple, the Outer Retaining Wall & the Antonia Fortress", "Josephus, Wars 5.5.8; 7.1.1", "The white-and-gold Temple sanctuary stood in the center of the platform, the four-towered Antonia Fortress joined its northwest corner, and massive retaining walls held up the platform. The Temple itself was thrown down; the wall standing in Jerusalem today is part of that outer retaining wall, not the Temple."],
+    "babel-tower-scattering.jpg": ["The Tower of Babel & the Scattering of the Nations", "Genesis 11:1–9", "The whole earth was of one language, and the people built a city and a tower whose top reached unto heaven. The LORD confounded their language and scattered them abroad upon the face of all the earth."],
+    "cestius-gallus-retreat-pella.jpg": ["Cestius Gallus Withdraws · Jerusalem's Christians Flee to Pella", "Luke 21:20–21; Eusebius, Church History 3.5.3", "When the Roman army surrounding Jerusalem suddenly withdrew in November AD 66, Jerusalem's Christians took the open window Jesus foretold and fled across the Jordan to Pella, before Vespasian (AD 67) and Titus (AD 70) returned."],
+    "daniel-lions-den-babylon.jpg": ["Daniel in the Lions' Den in Babylon", "Daniel 6:16–23", "In Babylon, Daniel was cast into the den of lions for praying to his God, and God sent His angel to shut the lions' mouths so that they did not hurt him."],
+    "david-goliath-elah.jpg": ["David & Goliath in the Valley of Elah", "1 Samuel 17:40–50", "Young shepherd David took his sling and a stone from the brook and struck down the Philistine champion Goliath, while the armies of Israel and the Philistines watched from the hillsides."],
+    "empty-tomb-resurrection.jpg": ["Resurrection Morning · The Empty Tomb", "Matthew 28:1–6; Luke 24:1–6", "At dawn on the first day of the week the stone was rolled away, and the angel said, \"He is not here: for he is risen, as he said.\""],
+    "jericho-walls-falling.jpg": ["The Walls of Jericho Fall Flat", "Joshua 6:1–20", "On the seventh day the priests blew the trumpets, the people shouted with a great shout, and the wall of Jericho fell down flat, so that the people went up into the city."],
+    "jesus-baptism-jordan.jpg": ["The Baptism of Jesus at the Jordan River · AD 27", "Matthew 3:13–17; Luke 3:21–22; Daniel 9:25", "John baptized Jesus in the Jordan, and the heavens were opened: the Spirit of God descended like a dove and the voice from heaven said, \"This is my beloved Son, in whom I am well pleased.\" This begins the 70th week of Daniel 9."],
+    "maccabees-temple-hanukkah.jpg": ["Rededication of the Temple · The First Hanukkah, December 164 BC", "1 Maccabees 4:52–59; John 10:22", "Judas Maccabeus and the priests cleansed the sanctuary and lit the golden menorah again. The Feast of Dedication (Hanukkah) that Jesus attended in John 10:22 commemorates this rededication."],
+    "magna-carta-runnymede.jpg": ["Magna Carta Sealed at Runnymede, June 15, 1215", "Magna Carta (1215), clauses 1 & 39", "King John sealed Magna Carta at Runnymede beside the Thames, with Archbishop Stephen Langton mediating. It affirmed that the king is under the law — a principle rooted in the biblical higher law given at Sinai."],
+    "masada-roman-ramp.jpg": ["Masada · The Roman Siege Ramp & Camps, AD 73–74", "Josephus, Wars 7.8–9", "Flavius Silva surrounded Masada with a wall and camps and built a great earthen siege ramp up the western cliff. When the Romans broke through, the revolt's last fortress had fallen."],
+    "mount-sinai-ten-commandments.jpg": ["Mount Sinai · The LORD Descends in Fire & Gives the Law", "Exodus 19:16–20; 20:1–17", "Mount Sinai was altogether on a smoke, because the LORD descended upon it in fire, and the LORD spoke the Ten Commandments to Israel and made His covenant with them."],
+    "noahs-ark-ararat.jpg": ["Noah's Ark Rests on the Mountains of Ararat", "Genesis 8:4; 9:13", "\"And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.\" (Gen 8:4) After the Flood, God set His bow in the cloud as the token of His covenant."],
+    "paul-mars-hill-athens.jpg": ["Paul on Mars Hill (the Areopagus), Athens", "Acts 17:16–34", "Paul stood in the midst of Mars' hill and declared to the Athenians the God \"whom therefore ye ignorantly worship\", the Lord of heaven and earth who \"giveth to all life, and breath, and all things.\""],
+    "pentecost-upper-room.jpg": ["The Day of Pentecost · The Holy Spirit in the Upper Room", "Acts 2:1–4", "When the day of Pentecost was fully come, there came a sound from heaven as of a rushing mighty wind, and cloven tongues like as of fire sat upon each of them, and they were all filled with the Holy Ghost."],
+    "red-sea-crossing.jpg": ["Israel Crosses the Red Sea on Dry Ground", "Exodus 14:21–29", "Moses stretched out his hand over the sea, and the LORD caused the sea to go back and made the sea dry land. The children of Israel went through the midst of the sea on dry ground, with the waters a wall unto them on their right hand and on their left."],
+    "sermon-on-the-mount-galilee.jpg": ["The Sermon on the Mount Overlooking the Sea of Galilee", "Matthew 5–7; Luke 6:20–49", "Seeing the multitudes, Jesus went up into a mountain and taught His disciples the Beatitudes, the Lord's Prayer and the way of the Kingdom, ending with the wise man who built his house upon a rock."],
+    "solomons-temple-jerusalem.jpg": ["Solomon's Temple on Mount Moriah, Jerusalem", "1 Kings 6–8; 2 Chronicles 7:1–3", "Solomon built the First Temple with its two bronze pillars and the bronze Sea in the courtyard; at its dedication the glory of the LORD filled the house."],
+    "temple-burning-ad70.jpg": ["Herod's Temple Burning · August AD 70", "Matthew 24:2; Luke 19:44; Josephus, Wars 6.4–7.1", "In August AD 70 the walls were breached and Herod's Temple was set on fire and fully destroyed, fulfilling Jesus's words that not one stone would be left upon another."],
+    "temple-veil-torn.jpg": ["The Temple Veil Torn at the Crucifixion", "Matthew 27:50–51; Hebrews 10:19–20", "When Jesus gave up His spirit, the veil of the Temple was torn in two from the top to the bottom, opening the way into God's presence through His sacrifice."],
+  };
+
+  var SCENE_KEYS = {
+    // Creation & Flood
+    "bcf:eden-rivers": ["garden-of-eden-creation.jpg"],
+    "era:be-creation-eden|Garden of Eden (traditional region)": ["garden-of-eden-creation.jpg"],
+    "era:be-creation-eden|Land of Nod (East of Eden)": ["cain-abel-altars.jpg"],
+    // Patriarchs
+    "era:be-patriarchs|Hebron (Mamre)": ["abraham-covenant-stars.jpg"],
+    "bgc:hebron": ["abraham-covenant-stars.jpg"],
+    "era:be-patriarchs|Mount Moriah": ["abraham-isaac-moriah.jpg"],
+    "era:be-patriarchs|Salem (Jerusalem)": ["melchizedek-blessing-abraham.jpg"],
+    "era:be-patriarchs|Bethel": ["jacobs-ladder-bethel.jpg"],
+    "era:be-patriarchs|Jabbok River (Peniel)": ["jacob-wrestling-angel-peniel.jpg"],
+    "era:be-patriarchs|Dead Sea region (Sodom and Gomorrah)": ["sodom-gomorrah-judgment.jpg"],
+    "era:be-sodom|Bab edh-Dhra (southern proposal)": ["sodom-gomorrah-judgment.jpg"],
+    "era:be-patriarchs|Egypt (Nile Valley)": ["joseph-pharaoh-egypt.jpg"],
+    "bej:vizier": ["joseph-pharaoh-egypt.jpg"],
+    "bjb:whirlwind": ["job-whirlwind-uz.jpg"],
+    // Exodus, conquest & judges
+    "era:cp-exodus-route-traditional-sites|Wilderness of Sin": ["manna-quail-wilderness-sin.jpg"],
+    "era:cp-exodus-route-traditional-sites|Mount Sinai (Jabal Musa)": ["wilderness-tabernacle-camp-sinai.jpg", "ten-commandments-mount-sinai.jpg", "tabernacle-wilderness-sinai.jpg"],
+    "era:cp-exodus-route-traditional-sites|Mount Hor": ["brazen-serpent-wilderness.jpg"],
+    "era:cp-exodus-route-traditional-sites|Pi-Ramesses (Raamses)": ["passover-egypt-night.jpg"],
+    "bej:rameses": ["passover-egypt-night.jpg"],
+    "bej:moses-flees": ["moses-burning-bush-horeb.jpg"],
+    "era:cp-exodus-route-traditional-sites|Plains of Moab": ["balaam-angel-vineyard-path.jpg"],
+    "era:be-joshua|Hebron (Valley of Eshcol)": ["twelve-spies-eschol-grapes.jpg"],
+    "era:be-joshua|Gilgal (Jordan crossing)": ["crossing-jordan-ark-gilgal.jpg"],
+    "era:be-joshua|Gibeon": ["joshua-sun-stand-still-gibeon.jpg"],
+    "era:be-judges|Kishon River": ["deborah-palm-tree-ephraim.jpg", "deborah-barak-kishon-river.jpg"],
+    "era:be-judges|Spring of Harod": ["gideon-300-midian.jpg"],
+    "era:be-judges|Gaza": ["samson-temple-dagon.jpg"],
+    "era:be-ruth-samuel|Bethlehem": ["ruth-and-naomi-bethlehem-fields.jpg", "ruth-boaz-bethlehem.jpg"],
+    "era:be-ruth-samuel|Shiloh": ["hannah-praying-at-shiloh.jpg", "hannah-praying-shiloh-tabernacle.jpg"],
+    // United & divided kingdom
+    "era:be-kings|En-gedi": ["david-hiding-en-gedi-caves.jpg"],
+    "bld:engedi-abigail": ["david-hiding-en-gedi-caves.jpg"],
+    "era:be-kings|Jerusalem (City of David)": ["ark-entering-jerusalem-david.jpg"],
+    "bld:jerusalem-city-of-david": ["ark-entering-jerusalem-david.jpg"],
+    "bld:gibeon-wisdom": ["solomon-wisdom-judgment-court.jpg"],
+    "era:be-prophets|Brook Cherith": ["elijah-brook-cherith-ravens.jpg"],
+    "era:be-prophets|Mount Carmel": ["elijah-mount-carmel-fire.jpg"],
+    "era:be-prophets|Dothan": ["elisha-chariots-of-fire-dothan.jpg"],
+    "era:be-prophets|Jericho": ["elijah-chariot-of-fire-jordan.jpg"],
+    "bwp:amos": ["amos-shepherd-prophet-tekoa.jpg", "amos-tekoa-shepherd-prophet.jpg"],
+    "bwp:hosea": ["hosea-samaria-northern-kingdom.jpg", "hosea-prophesying-samaria-market.jpg"],
+    "bwp:isaiah": ["isaiah-temple-vision.jpg"],
+    "bwp:micah": ["micah-bethlehem-prophecy-hills.jpg"],
+    "bwp:habakkuk": ["habakkuk-watchtower-judah.jpg"],
+    "bwp:jonah": ["jonah-nineveh-gates.jpg"],
+    "bwp:jeremiah": ["jeremiah-weeping-jerusalem-586bc.jpg"],
+    "bwp:fall-samaria": ["assyrian-exile-samaria-722bc.jpg"],
+    "era:be-exile|Samaria": ["assyrian-exile-samaria-722bc.jpg", "hosea-prophesying-samaria-market.jpg"],
+    "era:be-exile|Megiddo (death of Josiah)": ["josiah-rediscovering-book-of-law.jpg"],
+    "era:be-exile|Jerusalem": ["hezekiah-sennacherib-jerusalem.jpg"],
+    "bec:jerusalem-siloam": ["hezekiah-sennacherib-jerusalem.jpg"],
+    "era:be-exile|Babylon": ["daniel-in-the-lions-den.jpg", "fiery-furnace-babylon.jpg", "nebuchadnezzar-statue-dream.jpg"],
+    "bec:babylon-city": ["daniel-in-the-lions-den.jpg", "fiery-furnace-babylon.jpg", "nebuchadnezzar-statue-dream.jpg"],
+    "bec:tema": ["belshazzar-handwriting-on-wall.jpg"],
+    "bec:ezekiel-chebar": ["ezekiel-valley-dry-bones.jpg"],
+    // Return, empires & silent years
+    "era:be-return-exile|Babylon (Cyrus's Decree)": ["cyrus-decree-return-babylon.jpg", "cyrus-decree-babylon-539bc.jpg"],
+    "bec:cyrus-cylinder": ["cyrus-decree-return-babylon.jpg", "cyrus-decree-babylon-539bc.jpg"],
+    "era:be-return-exile|Susa (Shushan \u2014 Esther & Nehemiah)": ["queen-esther-before-king-susa.jpg", "esther-before-king-susa.jpg"],
+    "bec:susa": ["queen-esther-before-king-susa.jpg", "esther-before-king-susa.jpg"],
+    "era:be-return-exile|Jerusalem (Rebuilt Temple & Walls)": ["ezra-reading-law-water-gate.jpg", "ezra-reads-law-water-gate-platform.jpg", "zechariah-golden-lampstand-vision.jpg", "nehemiah-rebuilding-walls.jpg"],
+    "bec:nehemiah": ["nehemiah-rebuilding-walls.jpg"],
+    "bec:ezra-return": ["ezra-reading-law-water-gate.jpg", "ezra-reads-law-water-gate-platform.jpg"],
+    "bec:behistun": ["behistun-rock-inscription-media.jpg"],
+    "bm:ev-behistun": ["behistun-rock-inscription-media.jpg"],
+    "bgr:alexander-jerusalem": ["alexander-great-jerusalem-332bc.jpg"],
+    // GS-312: Biblical World Empires (all 13 pins).
+    "era:be-world-empires|Assur (Assyrian Heartland)": ["empire-assur-ziggurat-ruins.jpg"],
+    "era:be-world-empires|Nineveh (Neo-Assyrian Capital)": ["empire-nineveh-lamassu-sennacherib.jpg"],
+    "era:be-world-empires|Babylon (Neo-Babylonian Capital)": ["empire-babylon-ishtar-gate.jpg"],
+    "era:be-world-empires|Susa (Persian Winter Capital)": ["empire-susa-palace-darius-ruins.jpg"],
+    "era:be-world-empires|Persepolis (Persian Ceremonial Capital)": ["empire-persepolis-gate-of-all-nations.jpg"],
+    "era:be-world-empires|Pella (Macedonia \u2014 Alexander's Capital)": ["empire-alexander-the-great-bust.jpg", "alexander-great-jerusalem-332bc.jpg"],
+    "era:be-world-empires|Issus (Alexander Defeats Persia)": ["empire-battle-of-issus-alexander-mosaic.jpg"],
+    "era:be-world-empires|Tyre (Alexander's Siege)": ["empire-tyre-causeway-ruins.jpg"],
+    "era:be-world-empires|Alexandria (Ptolemaic Center & Septuagint)": ["septuagint-alexandria-library.jpg", "empire-alexandria-ptolemy-bust-ruins.jpg"],
+    "era:be-world-empires|Gaugamela (Fall of Persia)": ["empire-gaugamela-battle-darius-alexander.jpg"],
+    "era:be-world-empires|Antioch on the Orontes (Seleucid & Roman East)": ["empire-seleucus-i-nicator-bust.jpg"],
+    "era:be-world-empires|Rome (Roman Empire Capital)": ["empire-augustus-prima-porta-rome.jpg"],
+    "era:be-world-empires|Caesarea Maritima (Roman Seat in Judea)": ["empire-caesarea-maritima-ruins.jpg"],
+    "bsy:beth-horon": ["judas-maccabeus-beth-horon-166bc.jpg", "battle-of-emmaus-maccabees-165bc.jpg"],
+    "era:be-maccabees-herod|Emmaus (Maccabean Victory)": ["battle-of-emmaus-maccabees-165bc.jpg", "eleazar-war-elephant-beth-zechariah.jpg"],
+    "bsy:qumran": ["dead-sea-scrolls-qumran-caves.jpg", "dead-sea-scrolls-qumran-jar-caves.jpg"],
+    "bch:qumran-scrolls": ["dead-sea-scrolls-qumran-caves.jpg", "dead-sea-scrolls-qumran-jar-caves.jpg"],
+    "era:be-maccabees-herod|Qumran (Dead Sea Scrolls Community)": ["dead-sea-scrolls-qumran-caves.jpg", "dead-sea-scrolls-qumran-jar-caves.jpg"],
+    "bsy:herod": ["herod-rebuilding-second-temple.jpg"],
+    "bgr:herod-temple": ["herod-rebuilding-second-temple.jpg"],
+    "era:be-maccabees-herod|Jerusalem Temple (Rededication & Herod's Expansion)": ["herod-rebuilding-second-temple.jpg"],
+    // Migrations
+    "bm:ev-2-esdras": ["arsareth-carpathian-valley.jpg"],
+    "bm:gw-russia": ["scythian-cimmerian-steppe-riders.jpg", "caucasus-dariel-gorge-migration.jpg"],
+    "bm:dan": ["danite-phoenician-mediterranean-ships.jpg"],
+    "bm:zebulun": ["danite-phoenician-mediterranean-ships.jpg"],
+    "bm:doc-arbroath": ["stone-of-scone-tara-coronation.jpg", "declaration-of-arbroath-1320.jpg"],
+    // Life of Jesus
+    "bg:tl-bethlehem-birth": ["wise-men-magi-star-bethlehem.jpg", "nativity-bethlehem-shepherds.jpg"],
+    "bg:sea-galilee-storm": ["jesus-walking-on-water-galilee.jpg", "jesus-calming-storm-galilee.jpg"],
+    "bg:tabgha-5000": ["feeding-five-thousand-galilee.jpg"],
+    "bg:transfiguration": ["transfiguration-mount-hermon.jpg"],
+    "bg:good-samaritan-road": ["good-samaritan-jericho-road.jpg"],
+    "bg:perea-prodigal": ["parable-of-the-lost-sheep-shepherd.jpg", "prodigal-son-father-embrace.jpg"],
+    "bg:pw-triumphal-entry": ["triumphal-entry-palm-sunday.jpg"],
+    "bg:pw-temple-cleansing": ["jesus-cleansing-temple-court.jpg"],
+    "bg:pw-upper-room": ["last-supper-upper-room.jpg"],
+    "bg:pw-gethsemane": ["gethsemane-olive-trees.jpg"],
+    "bg:pw-golgotha": ["calvary-three-crosses-golgotha.jpg"],
+    "bg:pw-resurrection": ["empty-tomb-resurrection-morning.jpg", "doubting-thomas-upper-room.jpg"],
+    "bg:pw-ascension": ["ascension-mount-of-olives.jpg"],
+    "era:be-jerusalem-3d|Garden of Gethsemane": ["gethsemane-olive-trees.jpg"],
+    "era:be-jerusalem-3d|Golgotha (Calvary)": ["calvary-three-crosses-golgotha.jpg"],
+    "era:be-jerusalem-3d|Upper Room (Mount Zion)": ["last-supper-upper-room.jpg"],
+    "era:be-jerusalem-3d|Mount of Olives": ["ascension-mount-of-olives.jpg"],
+    "era:be-miracles-jesus|Sea of Galilee (Calming the Storm & Walking on Water)": ["jesus-walking-on-water-galilee.jpg", "jesus-calming-storm-galilee.jpg"],
+    "era:be-miracles-jesus|Bethsaida (Feeding the 5,000 & Healing a Blind Man)": ["feeding-five-thousand-galilee.jpg"],
+    "era:be-miracles-jesus|Mount of Transfiguration (Hermon / Tabor)": ["transfiguration-mount-hermon.jpg"],
+    // Early church & Revelation
+    "era:be-apostles|Jerusalem (Pentecost)": ["day-of-pentecost-upper-room.jpg", "stephen-first-martyr-jerusalem.jpg"],
+    "era:be-apostles|Caesarea": ["peter-cornelius-caesarea-maritima.jpg"],
+    "era:be-paul|Damascus": ["road-to-damascus-paul.jpg"],
+    "era:be-paul|Corinth": ["paul-corinth-tentmaking-agora.jpg"],
+    "era:be-paul|Malta": ["paul-shipwreck-malta.jpg"],
+    "era:be-paul|Rome": ["paul-rome-house-arrest-letters.jpg"],
+    "bgr:rome-house-arrest": ["paul-rome-house-arrest-letters.jpg"],
+    "bgr:malta-shipwreck": ["paul-shipwreck-malta.jpg"],
+    "era:be-bible-books|Island of Patmos (Book of Revelation)": ["john-writing-revelation-patmos.jpg", "new-jerusalem-revelation-vision.jpg", "john-patmos-revelation.jpg"],
+    "brc:patmos": ["john-writing-revelation-patmos.jpg", "new-jerusalem-revelation-vision.jpg", "john-patmos-revelation.jpg"],
+    "era:be-churches|Ephesus": ["ephesus-seven-churches-revelation.jpg"],
+    "brc:ephesus": ["ephesus-seven-churches-revelation.jpg"],
+    "era:be-churches|Smyrna": ["smyrna-polycarp-roman-arena.jpg"],
+    "brc:smyrna": ["smyrna-polycarp-roman-arena.jpg"],
+    "era:be-churches|Pergamum": ["pergamum-acropolis-altar-hill.jpg"],
+    "brc:pergamum": ["pergamum-acropolis-altar-hill.jpg"],
+    "era:be-churches|Thyatira": ["thyatira-purple-dye-guild-market.jpg"],
+    "brc:thyatira": ["thyatira-purple-dye-guild-market.jpg"],
+    "era:be-churches|Sardis": ["sardis-acropolis-temple-artemis.jpg"],
+    "brc:sardis": ["sardis-acropolis-temple-artemis.jpg"],
+    "era:be-churches|Philadelphia": ["philadelphia-open-door-archway.jpg"],
+    "brc:philadelphia": ["philadelphia-open-door-archway.jpg"],
+    "era:be-churches|Laodicea": ["laodicea-lukewarm-aqueduct-ruins.jpg"],
+    "brc:laodicea": ["laodicea-lukewarm-aqueduct-ruins.jpg"],
+    // Church history & law
+    "bch:decius-diocletian": ["constantine-milvian-bridge-ad312.jpg"],
+    "bch:nicaea-council": ["council-of-nicaea-ad325.jpg"],
+    "bch:lyon-waldo": ["waldensians-alpine-valley-preachers.jpg"],
+    "bch:mainz-gutenberg": ["gutenberg-bible-printing-press-1455.jpg"],
+    "bch:oxford-wycliffe": ["wycliffe-tyndale-bible-translation.jpg"],
+    "bch:london-kjv": ["king-james-bible-translators-1611.jpg"],
+    "bch:northampton-awakening": ["great-awakening-open-air-preaching.jpg"],
+    "bam:whitefield": ["great-awakening-open-air-preaching.jpg"],
+    "bla:scotus": ["law-and-legal-theory-ten-commandments.jpg", "us-supreme-court-moses-ten-commandments.jpg"],
+    // GS-317: new pictures.
+    "bld:bethlehem-anointing": ["samuel-anointing-david-bethlehem.jpg"],
+    "bld:ezion-geber-sheba": ["queen-of-sheba-solomon-jerusalem.jpg"],
+    "bld:elah-goliath": ["david-and-goliath-elah-valley.jpg"],
+    "bld:adullam": ["david-cave-of-adullam-judea.jpg"],
+    "bld:solomons-temple": ["solomons-temple-dedication-jerusalem.jpg"],
+    "era:be-kings|Valley of Elah": ["david-and-goliath-elah-valley.jpg"],
+    "era:be-kings|Cave of Adullam": ["david-cave-of-adullam-judea.jpg"],
+    "era:be-battles-philistines|Valley of Elah (David & Goliath)": ["david-and-goliath-elah-valley.jpg"],
+    "era:be-prophets|Jordan River (Naaman)": ["naaman-healed-jordan-river.jpg"],
+    "bec:artaxerxes": ["daniel-70-weeks-jerusalem-decree.jpg"],
+    "bec:jerusalem-fall": ["fall-of-jerusalem-ad70-temple.jpg"],
+    "bwp:fall-jerusalem": ["fall-of-jerusalem-ad70-temple.jpg"],
+    "bsy:septuagint": ["septuagint-alexandria-library.jpg"],
+    "bgr:alexandria-septuagint": ["septuagint-alexandria-library.jpg"],
+    "bsy:modiin": ["mattathias-modein-revolt-167bc.jpg"],
+    "bgr:modiin-mattathias": ["mattathias-modein-revolt-167bc.jpg"],
+    "era:be-maccabees-herod|Modi'in (Maccabean Revolt Begins)": ["mattathias-modein-revolt-167bc.jpg"],
+    "era:be-maccabees-herod|Beth-horon (Judas Maccabeus Victory)": ["judas-maccabeus-beth-horon-166bc.jpg"],
+    "bec:pasargadae": ["cyrus-decree-return-babylon.jpg"],
+    "bcf:mount-ararat": ["noahs-ark-mount-ararat-rainbow.jpg"],
+    "era:be-flood-babel|Mountains of Ararat": ["noahs-ark-mount-ararat-rainbow.jpg"],
+    "bcf:peleg-babel": ["tower-of-babel-shinar-plain.jpg"],
+    "era:be-flood-babel|Plain of Shinar & Tower of Babel": ["tower-of-babel-shinar-plain.jpg"],
+    "era:be-patriarchs|Ur of the Chaldeans": ["abraham-leaving-ur-caravan.jpg"],
+    "bgc:ur-abraham": ["abraham-leaving-ur-caravan.jpg"],
+    "era:be-patriarchs|Dothan": ["joseph-coat-of-many-colors.jpg"],
+    "bej:joseph-sold": ["joseph-coat-of-many-colors.jpg"],
+    "bjb:restoration": ["job-restored-land-of-uz.jpg"],
+    "bjb:uz": ["job-restored-land-of-uz.jpg"],
+    "era:cp-exodus-route-traditional-sites|Red Sea Crossing": ["parting-of-the-red-sea-exodus.jpg"],
+    "bej:crossing": ["parting-of-the-red-sea-exodus.jpg"],
+    "bej:nuweiba": ["parting-of-the-red-sea-exodus.jpg"],
+    "bla:sinai": ["ten-commandments-mount-sinai.jpg", "wilderness-tabernacle-camp-sinai.jpg"],
+    "era:be-joshua|Jericho": ["walls-of-jericho-joshua-trumpets.jpg"],
+    "era:be-tribes|Kedesh (City of Refuge)": ["cities-of-refuge-levitical-gates.jpg"],
+    "era:be-tribes|Shechem (City of Refuge)": ["cities-of-refuge-levitical-gates.jpg"],
+    "era:be-tribes|Hebron (City of Refuge)": ["cities-of-refuge-levitical-gates.jpg"],
+    "era:be-tribes|Bezer (City of Refuge)": ["cities-of-refuge-levitical-gates.jpg"],
+    "era:be-tribes|Ramoth-gilead (City of Refuge)": ["cities-of-refuge-levitical-gates.jpg"],
+    "era:be-tribes|Golan (City of Refuge)": ["cities-of-refuge-levitical-gates.jpg"],
+    "era:be-judges|Mount Tabor": ["deborah-palm-tree-ephraim.jpg"],
+    "bg:tl-egypt-flight": ["wise-men-magi-star-bethlehem.jpg"],
+    "bg:tl-nazareth-temple": ["boy-jesus-in-the-temple.jpg"],
+    "bg:capernaum-hq": ["jesus-calling-fishermen-galilee.jpg"],
+    "bg:cana-wedding": ["wedding-at-cana-water-to-wine.jpg"],
+    "era:be-miracles-jesus|Cana of Galilee (Water into Wine & Official's Son)": ["wedding-at-cana-water-to-wine.jpg"],
+    "bg:sychar-jacobs-well": ["jesus-woman-at-jacobs-well.jpg"],
+    "bg:bethany-lazarus": ["raising-of-lazarus-bethany.jpg"],
+    "era:be-miracles-jesus|Bethany (Raising of Lazarus)": ["raising-of-lazarus-bethany.jpg"],
+    "era:be-burial-sites|Bethany (Tomb of Lazarus)": ["raising-of-lazarus-bethany.jpg"],
+    "bg:pw-emmaus": ["road-to-emmaus-sunset.jpg"],
+    "era:be-miracles-jesus|Empty Tomb, Jerusalem (The Resurrection)": ["empty-tomb-resurrection-morning.jpg"],
+    "era:be-jerusalem-3d|Temple Mount (Herod's Temple)": ["ancient-jerusalem-second-temple-model.jpg"],
+    "bg:cove-sower": ["parable-of-the-sower-galilee.jpg"],
+    "era:be-apostles|Gaza Road": ["philip-ethiopian-eunuch-gaza-road.jpg"],
+    "era:be-paul|Philippi": ["lydia-by-river-philippi.jpg", "paul-silas-philippi-prison-earthquake.jpg"],
+    "era:be-pentecost|Jerusalem (Pentecost gathering)": ["day-of-pentecost-upper-room.jpg"],
+    "era:be-paul|Athens": ["paul-preaching-mars-hill-athens.jpg"],
+    "era:be-bible-books|Jerusalem (Psalms, Proverbs, Isaiah & James)": ["where-bible-books-were-written-scrolls.jpg"],
+    "era:be-bible-books|Rome (Prison Epistles, Mark, Acts & 1\u20132 Peter)": ["where-bible-books-were-written-scrolls.jpg"],
+    "brc:megiddo": ["new-jerusalem-revelation-vision.jpg"],
+    "bch:iona-lindisfarne": ["iona-abbey-early-celtic-church.jpg"],
+    "bch:wittenberg-luther": ["martin-luther-wittenberg-1517.jpg"],
+    "bch:plymouth-pilgrims": ["mayflower-compact-plymouth-1620.jpg"],
+    "bam:plymouth": ["mayflower-compact-plymouth-1620.jpg"],
+    "bla:plymouth": ["mayflower-compact-plymouth-1620.jpg"],
+    "bla:declaration": ["liberty-bell-independence-hall-1776.jpg"],
+    "bam:philadelphia": ["liberty-bell-independence-hall-1776.jpg"],
+    "bam:circuit-riders": ["american-frontier-circuit-rider.jpg"],
+    "bla:constitution": ["law-and-legal-theory-ten-commandments.jpg"],
+    // GS-323: Biblical Roots of American Liberty & the Constitution.
+    "blr:lib-geneva": ["lex-rex-law-is-king-1644.jpg"],
+    "blr:lib-edinburgh": ["lex-rex-law-is-king-1644.jpg"],
+    "blr:lib-plymouth": ["mayflower-compact-plymouth-1620.jpg"],
+    "blr:lib-hartford": ["lex-rex-law-is-king-1644.jpg"],
+    "blr:lib-northampton": ["great-awakening-open-air-preaching.jpg"],
+    "blr:lib-boston": ["colonial-pastors-preaching-liberty.jpg"],
+    "blr:lib-lexington": ["lexington-concord-dawn-1775.jpg"],
+    "blr:lib-charlotte": ["colonial-pastors-preaching-liberty.jpg"],
+    "blr:lib-declaration": ["liberty-bell-independence-hall-1776.jpg"],
+    "blr:lib-constitution": ["constitutional-convention-1787.jpg"],
+    "blr:lib-bill-of-rights": ["constitutional-convention-1787.jpg"],
+    // GS-324: Crusades & Christian-Islamic Conflicts (AD 636-1683).
+    "bch:crus-yarmouk": ["battle-of-tours-ad732.jpg"],
+    "bch:crus-jerusalem-umar": ["ancient-jerusalem-second-temple-model.jpg"],
+    "bch:crus-constantinople-717": ["fall-of-constantinople-1453.jpg"],
+    "bch:crus-tours": ["battle-of-tours-ad732.jpg"],
+    "bch:crus-clermont": ["first-crusade-jerusalem-1099.jpg"],
+    "bch:crus-antioch": ["first-crusade-jerusalem-1099.jpg"],
+    "bch:crus-jerusalem-1099": ["first-crusade-jerusalem-1099.jpg"],
+    "bch:crus-hattin": ["hattin-third-crusade-levant.jpg"],
+    "bch:crus-acre-arsuf": ["hattin-third-crusade-levant.jpg"],
+    "bch:crus-constantinople-1204": ["fall-of-constantinople-1453.jpg"],
+    "bch:crus-acre-1291": ["hattin-third-crusade-levant.jpg"],
+    "bch:crus-reconquista": ["hattin-third-crusade-levant.jpg"],
+    "bch:crus-constantinople-1453": ["fall-of-constantinople-1453.jpg"],
+    "bch:crus-vienna-1529": ["battle-of-vienna-1683.jpg"],
+    "bch:crus-lepanto": ["battle-of-lepanto-1571.jpg"],
+    "bch:crus-vienna-1683": ["battle-of-vienna-1683.jpg"],
+    "bm:doc-scone": ["stone-of-scone-tara-coronation.jpg"],
+    "era:be-tribes|Judah": ["twelve-tribes-camp-banners-wilderness.jpg"],
+    "bm:judah": ["twelve-tribes-camp-banners-wilderness.jpg"],
+    "bm:reuben": ["twelve-tribes-camp-banners-wilderness.jpg"],
+    "bm:levi": ["twelve-tribes-camp-banners-wilderness.jpg"],
+    "era:be-highways-geo|Megiddo (Via Maris Pass)": ["ancient-roman-road-via-maris.jpg"],
+    "era:be-highways-geo|Gaza (Via Maris Coastal Road)": ["ancient-roman-road-via-maris.jpg"],
+    "era:be-highways-geo|Jordan River": ["jordan-river-sea-of-galilee-waters.jpg"],
+    "era:be-highways-geo|Mount Nebo": ["promised-land-covenant-borders-vista.jpg"],
+    "era:cp-exodus-route-traditional-sites|Mount Nebo": ["promised-land-covenant-borders-vista.jpg"],
+    "bwg:helena": ["women-of-god-faith-history.jpg"],
+    "bwg:monica": ["women-of-god-faith-history.jpg"],
+    "bwg:clotilde": ["women-of-god-faith-history.jpg"],
+    "bwg:hildegard": ["women-of-god-faith-history.jpg"],
+    "bwg:elizabeth": ["women-of-god-faith-history.jpg"],
+    "bwg:renee": ["women-of-god-faith-history.jpg"],
+    "bwg:idelette": ["women-of-god-faith-history.jpg"],
+    "bwg:jeanne": ["women-of-god-faith-history.jpg"],
+    "bwg:sarah-edwards": ["women-of-god-faith-history.jpg"],
+    "bwg:sarah-osborn": ["women-of-god-faith-history.jpg"],
+    "bwg:abigail": ["women-of-god-faith-history.jpg"],
+    "bwg:gladys": ["women-of-god-faith-history.jpg"],
+    "bch:tours-islam": ["battle-of-tours-ad732.jpg"],
+    "bch:crusades": ["first-crusade-jerusalem-1099.jpg"],
+    "bej:midian-sinai": ["wilderness-tabernacle-camp-sinai.jpg"],
+    "era:be-ruth-samuel|Moab": ["ruth-and-naomi-bethlehem-fields.jpg"],
+    "era:be-bible-books|Susa (Book of Esther)": ["queen-esther-before-king-susa.jpg"],
+    "era:be-bible-books|Philippi / Macedonia (2 Corinthians & 1 Timothy)": ["lydia-by-river-philippi.jpg"],
+    // GS-327: Ten Plagues of Egypt (Exodus 7-12) - each pin shows its own painting.
+    "bex:plague-01-blood": ["plague-01-nile-blood.jpg"],
+    "bex:plague-02-frogs": ["plague-02-frogs-egypt.jpg"],
+    "bex:plague-03-gnats": ["plague-03-gnats-dust.jpg"],
+    "bex:plague-04-flies": ["plague-04-swarms-flies.jpg"],
+    "bex:plague-05-livestock": ["plague-05-livestock-egypt.jpg"],
+    "bex:plague-06-boils": ["plague-06-boils-ashes.jpg"],
+    "bex:plague-07-hail": ["plague-07-hail-and-fire.jpg"],
+    "bex:plague-08-locusts": ["plague-08-locusts-egypt.jpg"],
+    "bex:plague-09-darkness": ["plague-09-three-days-darkness.jpg"],
+    "bex:plague-10-passover": ["passover-egypt-night.jpg"],
+    // GS-328: False Gods & Idols of the Bible.
+    "bfg:golden-calf-sinai": ["ten-commandments-mount-sinai.jpg"],
+    "bfg:baal-peor": ["balaam-angel-vineyard-path.jpg"],
+    "bfg:dagon-ashdod": ["samson-temple-dagon.jpg"],
+    "bfg:ashtoreth-sidon": ["empire-tyre-causeway-ruins.jpg"],
+    "bfg:chemosh-moab": ["queen-of-sheba-solomon-jerusalem.jpg"],
+    "bfg:molech-hinnom": ["josiah-rediscovering-book-of-law.jpg"],
+    "bfg:golden-calves-bethel-dan": ["hosea-samaria-northern-kingdom.jpg"],
+    "bfg:baal-asherah-carmel": ["elijah-mount-carmel-fire.jpg"],
+    "bfg:nisroch-nineveh": ["empire-nineveh-lamassu-sennacherib.jpg"],
+    "bfg:bel-nebo-babylon": ["fiery-furnace-babylon.jpg"],
+    "bfg:tammuz-queen-heaven": ["jeremiah-weeping-jerusalem-586bc.jpg"],
+    "bfg:zeus-hermes-lystra": ["paul-corinth-tentmaking-agora.jpg"],
+    "bfg:unknown-god-athens": ["paul-preaching-mars-hill-athens.jpg"],
+    "bfg:artemis-ephesus": ["ephesus-seven-churches-revelation.jpg"],
+  };
+
+  function sceneItem(file) {
+    var c = SCENE_CATALOG[file];
+    return c ? { src: file, title: c[0], ref: c[1], caption: c[2] } : null;
+  }
+
+  function scenesHtml(key) {
+    var files = SCENE_KEYS[key];
+    if (!files || !files.length) return "";
+    var items = files.map(sceneItem).filter(Boolean);
+    if (!items.length) return "";
+    if (items.length === 1) return picHtml(items[0]);
+    return galleryHtml(items);
+  }
+
+  // GS-315: pictures were appended at the END of pin popups and Play Timeline readouts,
+  // below long text (and below the tall Revelation 12 sky panel), so they sat under the
+  // visible fold and nobody saw them. Move each picture block up so it shows right away:
+  //  - pin detail popup (#selected-body): right after the pin title line
+  //  - Play Timeline readouts / other panels: first thing in the block that holds it.
+  function topBlocks(container) {
+    var out = [];
+    var kids = container.children;
+    for (var i = 0; i < kids.length; i += 1) {
+      var k = kids[i];
+      if (k.classList && (k.classList.contains("bsp-gallery") ||
+          (k.classList.contains("bsp-card") && !(k.parentElement && k.parentElement.classList.contains("bsp-gallery-grid"))))) {
+        out.push(k);
+      }
+    }
+    return out;
+  }
+
+  function placeInSelectedBody(body) {
+    var blocks = topBlocks(body);
+    if (!blocks.length) return;
+    // Title line = everything before the first <br>.
+    var anchorNode = null;
+    for (var i = 0; i < body.childNodes.length; i += 1) {
+      if (body.childNodes[i].nodeName === "BR") { anchorNode = body.childNodes[i]; break; }
+    }
+    var ref = anchorNode ? anchorNode.nextSibling : body.firstChild;
+    blocks.forEach(function (blk) {
+      if (blk === ref) { ref = blk.nextSibling; return; }
+      // already directly after the title (skipping <br>s)?
+      body.insertBefore(blk, ref);
+      ref = blk.nextSibling;
+    });
+  }
+
+  function placeInContainer(container) {
+    if (!container || container.nodeType !== 1) return;
+    if (container.id === "selected-body") { placeInSelectedBody(container); return; }
+    var blocks = topBlocks(container);
+    if (!blocks.length) return;
+    var first = container.firstElementChild;
+    blocks.forEach(function (blk) {
+      if (blk === first) { first = blk.nextElementSibling; return; }
+      container.insertBefore(blk, first);
+    });
+  }
+
+  function placeAll(scope) {
+    var rootEl = scope && scope.querySelectorAll ? scope : document;
+    var found = rootEl.querySelectorAll(".bsp-card, .bsp-gallery");
+    var parents = [];
+    for (var i = 0; i < found.length; i += 1) {
+      var el = found[i];
+      if (el.closest("#bsp-lightbox")) continue;
+      var holder = el.classList.contains("bsp-card") ? (el.closest(".bsp-gallery") || el) : el;
+      var par = holder.parentElement;
+      if (par && parents.indexOf(par) < 0) parents.push(par);
+    }
+    if (scope && scope.nodeType === 1 && (scope.classList.contains("bsp-card") || scope.classList.contains("bsp-gallery"))) {
+      var h2 = scope.classList.contains("bsp-card") ? (scope.closest(".bsp-gallery") || scope) : scope;
+      if (h2.parentElement && parents.indexOf(h2.parentElement) < 0) parents.push(h2.parentElement);
+    }
+    parents.forEach(placeInContainer);
+  }
+
+  var placeQueued = false;
+  function queuePlace() {
+    if (placeQueued) return;
+    placeQueued = true;
+    setTimeout(function () { placeQueued = false; injectAll(); try { placeAll(document); } catch (e) { /* never break popups */ } }, 0);
+  }
+
+  function startPlacer() {
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i += 1) {
+        var m = muts[i];
+        if (m.target && m.target.closest && m.target.closest(".bsp-card, .bsp-gallery, #bsp-lightbox")) continue;
+        if (m.addedNodes && m.addedNodes.length) { queuePlace(); return; }
+        if (m.type === "characterData") { queuePlace(); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    queuePlace();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPlacer);
+  else startPlacer();
+
+
+  // GS-316: pin popups open scrolled to the very top (title + picture visible).
+  //  - #selected-body kept its scroll position from the previous pin, and closing + reopening kept it too.
+  //  - moving the picture card up to the top could shift the view down (scroll anchoring).
+  // Reset scrollTop to 0 whenever the pin popup opens or shows a different pin, right after a picture
+  // card is inserted/moved, and when that picture finishes loading -- but never after the user has
+  // scrolled the current pin popup themselves.
+  var scrollState = typeof WeakMap === "function" ? new WeakMap() : null;
+  var scrollStateFallback = [];
+  function stOf(el) {
+    if (scrollState) {
+      var s = scrollState.get(el);
+      if (!s) { s = { sig: null, userScrolled: false, programmatic: false }; scrollState.set(el, s); }
+      return s;
+    }
+    for (var i = 0; i < scrollStateFallback.length; i += 1) if (scrollStateFallback[i].el === el) return scrollStateFallback[i].s;
+    var n = { sig: null, userScrolled: false, programmatic: false };
+    scrollStateFallback.push({ el: el, s: n });
+    return n;
+  }
+  function pinSignature(body) {
+    var t = "";
+    for (var i = 0; i < body.childNodes.length && t.length < 160; i += 1) {
+      var n = body.childNodes[i];
+      if (n.nodeType === 1 && n.classList && (n.classList.contains("bsp-card") || n.classList.contains("bsp-gallery"))) continue;
+      t += n.textContent || "";
+    }
+    return t.slice(0, 160);
+  }
+  function resetTop(el) {
+    if (!el) return;
+    var s = stOf(el);
+    if (s.userScrolled) return;
+    if (el.scrollTop !== 0) {
+      s.programmatic = true;
+      el.scrollTop = 0;
+      setTimeout(function () { s.programmatic = false; }, 0);
+    }
+  }
+  function watchScroll(el) {
+    if (!el || el._gs316ScrollWatch) return;
+    el._gs316ScrollWatch = true;
+    el.addEventListener("scroll", function () {
+      var s = stOf(el);
+      if (s.programmatic) return;
+      if (el.scrollTop > 0) s.userScrolled = true;
+    }, { passive: true });
+  }
+  function syncSelectedScroll(newPin) {
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body) return;
+    watchScroll(body);
+    var s = stOf(body);
+    var hidden = card.hidden || getComputedStyle(card).display === "none";
+    if (hidden) { s.wasHidden = true; return; }
+    var sig = pinSignature(body);
+    if (newPin || s.wasHidden || s.sig !== sig) {
+      s.userScrolled = false;
+      s.sig = sig;
+    }
+    s.wasHidden = false;
+    resetTop(body);
+    // layout / picture loading can settle a moment later
+    setTimeout(function () { resetTop(body); }, 60);
+    setTimeout(function () { resetTop(body); }, 350);
+  }
+  function resetPictureHolders(scope) {
+    var rootEl = scope && scope.querySelectorAll ? scope : document;
+    var found = rootEl.querySelectorAll(".bsp-card img, .bsp-gallery img");
+    for (var i = 0; i < found.length; i += 1) {
+      var img = found[i];
+      var holder = img.closest("#selected-body, .btl-body, .bgt-readout");
+      if (!holder || img.closest("#bsp-lightbox")) continue;
+      watchScroll(holder);
+      if (holder.id !== "selected-body") {
+        var hs = stOf(holder);
+        var hsig = (holder.textContent || "").replace(/\s+/g, " ").slice(0, 200);
+        if (hs.sig !== hsig) { hs.sig = hsig; hs.userScrolled = false; }
+        resetTop(holder);
+      }
+      if (!img._gs316LoadHook) {
+        img._gs316LoadHook = true;
+        (function (h) {
+          img.addEventListener("load", function () {
+            if (h.id === "selected-body") syncSelectedScroll(false);
+            resetTop(h);
+          });
+        })(holder);
+      }
+    }
+  }
+  function startScrollReset() {
+    var card = document.getElementById("selected");
+    var body = document.getElementById("selected-body");
+    if (!card || !body || typeof MutationObserver === "undefined") return;
+    watchScroll(body);
+    new MutationObserver(function () { syncSelectedScroll(false); resetPictureHolders(document); })
+      .observe(card, { attributes: true, attributeFilter: ["hidden", "class"] });
+    new MutationObserver(function () { syncSelectedScroll(false); resetPictureHolders(document); })
+      .observe(body, { childList: true }); /* signature decides new pin */
+    // picture cards moved inside Play Timeline readouts
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i += 1) {
+        var t = muts[i].target;
+        if (t && t.nodeType === 1 && t.closest && t.closest(".btl-body, .bgt-readout")) { resetPictureHolders(document); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    syncSelectedScroll(true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startScrollReset);
+  else startScrollReset();
+
+
+  // GS-316: keep the pin popup beside Play Timeline. popup-resize.js moves a newly opened popup
+  // beside another open popup, but the shared pin-card code (fillSelected in cesium.js) clears the
+  // card's inline left/top every time the card content changes (e.g. each Play Timeline stop), which
+  // dropped the card back onto the right-docked spot on top of Play Timeline. On desktop, whenever
+  // the right-docked pin card overlaps another open popup and the user has not dragged or resized it,
+  // move it to the free side beside that popup.
+  function rectOf(e) { var r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; }
+  function overlaps(a, b) {
+    var x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return x > 2 && y > 2;
+  }
+  function shown(e) {
+    if (!e || e.hidden || !e.isConnected) return false;
+    var cs = getComputedStyle(e);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    var r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function keepBesidePopups() {
+    if (window.innerWidth <= 800) return;
+    var card = document.getElementById("selected");
+    if (!shown(card)) { if (card) card.classList.remove("gs316-beside"); return; }
+    var cl = card.classList;
+    if (cl.contains("gsa-dragged") || cl.contains("gsa-popup-sized") || cl.contains("gsa-popup-fs") || cl.contains("gsa-rz-active")) { cl.remove("gs316-beside"); return; }
+    for (var i = 0; i < cl.length; i += 1) if (/minimized$/.test(cl[i]) || cl[i] === "is-min") return;
+    var others = [];
+    var tl = document.getElementById("btl-popup");
+    if (shown(tl) && !tl.classList.contains("gsa-popup-fs")) others.push(tl);
+    var hosts = document.querySelectorAll(".gsa-rz-host");
+    for (var h = 0; h < hosts.length; h += 1) {
+      var o = hosts[h];
+      if (o === card || o === tl || card.contains(o) || o.contains(card) || others.indexOf(o) >= 0) continue;
+      if (o.closest && o.closest("#welcome, .welcome, #bsp-lightbox")) continue;
+      if (!shown(o) || o.classList.contains("gsa-popup-fs")) continue;
+      var orr = o.getBoundingClientRect();
+      if (orr.width >= window.innerWidth - 2 && orr.height >= window.innerHeight - 2) continue;
+      others.push(o);
+    }
+    if (!others.length) { cl.remove("gs316-beside"); return; }
+    if (cl.contains("gs316-beside")) return; /* held beside by CSS; inline clears cannot undo it */
+    var r = rectOf(card);
+    var hit = others.filter(function (o) { return overlaps(r, rectOf(o)); });
+    if (!hit.length) return;
+    var vw = window.innerWidth, vh = window.innerHeight, gap = 12, m = 4;
+    var cands = [];
+    hit.forEach(function (o) {
+      var q = rectOf(o);
+      cands.push({ l: q.left - gap - r.width, t: 68 });
+      cands.push({ l: q.right + gap, t: 68 });
+    });
+    for (var c = 0; c < cands.length; c += 1) {
+      var cd = cands[c];
+      if (cd.l < m || cd.l + r.width > vw - m) continue;
+      var rect = { left: cd.l, top: cd.t, right: cd.l + r.width, bottom: cd.t + r.height };
+      if (others.some(function (o) { return overlaps(rect, rectOf(o)); })) continue;
+      card.style.setProperty("--gs316-beside-left", Math.round(cd.l) + "px");
+      card.classList.add("gs316-beside");
+      return;
+    }
+  }
+  var besideQueued = false;
+  function queueBeside() {
+    if (besideQueued) return;
+    besideQueued = true;
+    setTimeout(function () { besideQueued = false; try { keepBesidePopups(); } catch (e) { /* never break popups */ } }, 320);
+  }
+  function startBeside() {
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    new MutationObserver(queueBeside).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] });
+    window.addEventListener("resize", queueBeside);
+    queueBeside();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startBeside);
+  else startBeside();
+
+  // GS-317: pictures for layers whose popups and panels do not call the scene lookup
+  // (Bible Atlas, Archaeology & Languages, prophecy and study-tool panels, Jesus footsteps,
+  // the Play Timeline player, Adam to Jesus lifespans, tribe migration timeline).
+  var AUTO_SELECTED = {"Ancient OT/NT & Roman Roads||Via Maris (Way of the Sea)": ["ancient-roman-road-via-maris.jpg"], "The King's Highway & Biblical Mountains / Rivers||Megiddo (Via Maris Pass)": ["ancient-roman-road-via-maris.jpg"], "Biblical Rivers, Seas & Waters||Jordan": ["jordan-river-sea-of-galilee-waters.jpg"], "Biblical Rivers, Seas & Waters||Sea of Galilee": ["jordan-river-sea-of-galilee-waters.jpg"], "Promised Land Covenant Boundaries||*": ["promised-land-covenant-borders-vista.jpg"], "Parables of Jesus||The Sower & the Four Soils": ["parable-of-the-sower-galilee.jpg"], "Parables of Jesus||Lost Sheep, Lost Coin & Prodigal Son": ["parable-of-the-lost-sheep-shepherd.jpg"], "Biblical Covenants||Noahic Covenant (The Rainbow)": ["covenant-rainbow-altar-stones.jpg"], "Major Prophecies||Daniel: Seventy Weeks (Messiah the Prince)": ["daniel-70-weeks-jerusalem-decree.jpg"], "Visions & Dreams||Daniel's Vision of the Four Beasts & Son of Man": ["four-beasts-daniel-7-vision.jpg"], "Divine Judgments||Fall of Jerusalem to Rome (Prophesied Judgment)": ["fall-of-jerusalem-ad70-temple.jpg"], "Divine Judgments||The Great Flood": ["noahs-ark-mount-ararat-rainbow.jpg"], "Divine Judgments||Confusion of Languages at Babel": ["tower-of-babel-shinar-plain.jpg"], "OT Miracles & Expanded Biblical Battles||Parting of the Red Sea": ["parting-of-the-red-sea-exodus.jpg"], "OT Miracles & Expanded Biblical Battles||Naaman Healed of Leprosy in the Jordan": ["naaman-healed-jordan-river.jpg"], "OT Miracles & Expanded Biblical Battles||Daniel Delivered from the Lions' Den": ["daniel-in-the-lions-den.jpg"], "OT Miracles & Expanded Biblical Battles||Deborah & Barak at Mount Tabor / Kishon": ["deborah-palm-tree-ephraim.jpg"], "Archaeological Discoveries & Inscriptions (30)||Dead Sea Scrolls (Qumran Caves)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Bible Manuscript Discoveries||Qumran Great Isaiah Scroll (1QIsa-a)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Biblical Languages (Hebrew, Aramaic, Greek)||*": ["biblical-languages-hebrew-greek-scroll.jpg"], "Jesus||East (Journey of the Magi)": ["wise-men-magi-star-bethlehem.jpg"], "Jesus||Cana": ["wedding-at-cana-water-to-wine.jpg"], "Jesus||Sychar": ["jesus-woman-at-jacobs-well.jpg"], "Jesus||Sea of Galilee": ["jesus-calling-fishermen-galilee.jpg", "jesus-walking-on-water-galilee.jpg"], "Jesus||Bethany": ["raising-of-lazarus-bethany.jpg"], "Jesus||Emmaus": ["road-to-emmaus-sunset.jpg"], "Jesus||Nazareth": ["boy-jesus-in-the-temple.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 4: Early Judean Ministry & Cana": ["wedding-at-cana-water-to-wine.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 9: Later Perean Ministry & Raising Lazarus": ["raising-of-lazarus-bethany.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 11: Crucifixion & Resurrection": ["empty-tomb-resurrection-morning.jpg"], "David Fleeing Saul (c. 1020\u20131010 BC)||5. Cave of Adullam": ["david-cave-of-adullam-judea.jpg"], "All Bible Places (1,335 \u00b7 Confidence)||Jericho": ["walls-of-jericho-joshua-trumpets.jpg"], "Where Books of the Bible Were Written||Jerusalem (Psalms, Proverbs, Isaiah & James)": ["where-bible-books-were-written-scrolls.jpg"], "Women of God Who Shaped History (AD 326\u20131940)||*": ["women-of-god-faith-history.jpg"], "Twelve Tribes & Cities of Refuge||*": ["twelve-tribes-camp-banners-wilderness.jpg"]};
+  var AUTO_PANELS = [["#br5-panel-bp-daniel-70-weeks .br5-body", ["daniel-70-weeks-jerusalem-decree.jpg"]], ["#br5-panel-bp-nebuchadnezzar-kingdoms .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-age-babylon-persia .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-levitical-cities .br5-body", ["cities-of-refuge-levitical-gates.jpg"]], ["#br3-panel-btl-weights-feasts .btl-body", ["hebrew-feasts-menorah-shofar.jpg", "ancient-biblical-coins-weights-shekel.jpg"]], ["#btl-panel-btl-parallel-timeline .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-panel-btl-genealogy .btl-body", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-kings-prophets .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-popup .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#bmt-panel .bmt-body", ["twelve-tribes-camp-banners-wilderness.jpg", "scythian-cimmerian-steppe-riders.jpg"]], ["#bcf-longevity-panel", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-tabernacle-priesthood .btl-body", ["wilderness-tabernacle-camp-sinai.jpg"]], ["#btl-panel-btl-revelation-ot-roots .btl-body", ["john-writing-revelation-patmos.jpg"]]];
+
+  function normText(t) {
+    return String(t || "").replace(/\s+/g, " ").trim();
+  }
+
+  function autoHtml(files, tag) {
+    var items = files.map(sceneItem).filter(Boolean);
+    if (!items.length) return "";
+    var html = items.length === 1 ? picHtml(items[0]) : galleryHtml(items);
+    return html.replace(/^<(figure|div) /, "<$1 data-bsp-auto=\"" + esc(tag) + "\" ");
+  }
+
+  function hasSrc(container, file) {
+    var imgs = container.querySelectorAll("img.bsp-img");
+    for (var i = 0; i < imgs.length; i += 1) {
+      var src = imgs[i].getAttribute("src") || "";
+      if (src.slice(-(file.length + 1)) === "/" + file || src === file) return true;
+    }
+    return false;
+  }
+
+  function selectedTitle(body) {
+    var b = null;
+    for (var i = 0; i < body.childNodes.length; i += 1) {
+      var n = body.childNodes[i];
+      if (n.nodeType === 1 && n.nodeName === "B") { b = n; break; }
+      if (n.nodeType === 1 && (n.classList.contains("bsp-card") || n.classList.contains("bsp-gallery"))) continue;
+      if (n.nodeType === 3 && !normText(n.nodeValue)) continue;
+      break;
+    }
+    if (!b) return null;
+    var name = "";
+    var x = b.nextSibling;
+    while (x && x.nodeName !== "BR") {
+      if (x.nodeType === 3) name += x.nodeValue;
+      else if (x.nodeType === 1 && !(x.classList.contains("bsp-card") || x.classList.contains("bsp-gallery"))) name += x.textContent;
+      x = x.nextSibling;
+    }
+    return { layer: normText(b.textContent), name: normText(name) };
+  }
+
+  function injectSelected() {
+    var body = document.getElementById("selected-body");
+    var box = document.getElementById("selected");
+    if (!body || !box || box.hidden) return;
+    var t = selectedTitle(body);
+    if (!t) return;
+    var files = AUTO_SELECTED[t.layer + "||" + t.name] || AUTO_SELECTED[t.layer + "||*"];
+    if (!files) return;
+    var missing = files.filter(function (f) { return !hasSrc(body, f); });
+    if (!missing.length) return;
+    var tag = t.layer + "||" + t.name;
+    if (body.querySelector('[data-bsp-auto="' + tag.replace(/"/g, "") + '"]')) return;
+    var holder = document.createElement("div");
+    holder.innerHTML = autoHtml(missing, tag);
+    var br = null;
+    for (var i = 0; i < body.childNodes.length; i += 1) {
+      if (body.childNodes[i].nodeName === "BR") { br = body.childNodes[i]; break; }
+    }
+    var ref = br ? br.nextSibling : body.firstChild;
+    while (holder.firstChild) body.insertBefore(holder.firstChild, ref);
+  }
+
+  function injectFallTimeline() {
+    var title = document.querySelector(".fjt-stage-title");
+    var ro = document.getElementById("fjt-readout");
+    if (!title || !ro) return;
+    var txt = normText(title.textContent);
+    if (txt.indexOf("Herod's Temple") !== 0 && txt.indexOf("Temple Burned") < 0) return;
+    if (hasSrc(ro, "fall-of-jerusalem-ad70-temple.jpg")) return;
+    var holder = document.createElement("div");
+    holder.innerHTML = autoHtml(["fall-of-jerusalem-ad70-temple.jpg"], "fj-temple");
+    var card = ro.querySelector(".fj-card") || ro;
+    card.insertBefore(holder.firstChild, card.firstChild);
+  }
+
+  function injectPanels() {
+    AUTO_PANELS.forEach(function (pair) {
+      var host = document.querySelector(pair[0]);
+      if (!host) return;
+      var panel = host.closest("[hidden]");
+      if (panel) return;
+      var missing = pair[1].filter(function (f) { return !hasSrc(host, f); });
+      if (!missing.length) return;
+      var holder = document.createElement("div");
+      holder.innerHTML = autoHtml(missing, pair[0]);
+      var ref;
+      if (host.id === "bcf-longevity-panel") {
+        var tb = host.querySelector(".bcfl-toolbar");
+        ref = tb ? tb.nextSibling : host.firstChild;
+      } else {
+        ref = host.firstChild;
+      }
+      var kids = [];
+      while (holder.firstChild) kids.push(holder.removeChild(holder.firstChild));
+      kids.forEach(function (k) { host.insertBefore(k, ref); });
+    });
+  }
+
+  function injectAll() {
+    try { injectSelected(); } catch (e) { /* never break popups */ }
+    try { injectFallTimeline(); } catch (e) { /* never break popups */ }
+    try { injectPanels(); } catch (e) { /* never break popups */ }
+  }
+
+  // GS-328: read-only catalog for the Bible Image Gallery. Returns fresh frozen copies.
+  var GALLERY_FALLBACK_KEYS = {
+    "bcf:mount-ararat": ["noahs-ark-ararat.jpg"],
+    "bld:solomons-temple": ["solomons-temple-dedication-jerusalem.jpg"],
+    "era:be-ruth-samuel|Bethlehem": ["nativity-bethlehem-shepherds.jpg", "wise-men-magi-star-bethlehem.jpg"],
+    "era:be-highways-geo|Jordan River": ["jesus-baptism-jordan.jpg"]
+  };
+  var LEGACY_PICTURE_KEYS = {
+  "era:be-flood-babel|Plain of Shinar & Tower of Babel": [
+    "babel-tower-scattering.jpg"
+  ],
+  "era:cp-exodus-route-traditional-sites|Red Sea Crossing": [
+    "red-sea-crossing.jpg"
+  ],
+  "era:cp-exodus-route-traditional-sites|Mount Sinai (Jabal Musa)": [
+    "mount-sinai-ten-commandments.jpg"
+  ],
+  "era:be-joshua|Jericho": [
+    "jericho-walls-falling.jpg"
+  ],
+  "era:be-exile|Babylon": [
+    "daniel-lions-den-babylon.jpg"
+  ],
+  "era:be-apostles|Jerusalem (Pentecost)": [
+    "pentecost-upper-room.jpg"
+  ],
+  "era:be-paul|Athens": [
+    "paul-mars-hill-athens.jpg"
+  ],
+  "bcf:mount-ararat": [
+    "noahs-ark-ararat.jpg"
+  ],
+  "bcf:peleg-babel": [
+    "babel-tower-scattering.jpg"
+  ]
+};
+  function getCatalog() {
+    return Object.freeze(Object.keys(SCENE_CATALOG).map(function (file) {
+      var c = SCENE_CATALOG[file];
+      return Object.freeze({ file: file, src: BASE + file, title: c[0], ref: c[1], caption: c[2] });
+    }));
+  }
+  function copyMap(src) {
+    var out = {};
+    Object.keys(src).forEach(function (k) { out[k] = src[k].slice(); });
+    return out;
+  }
+  Object.defineProperty(root, "BIBLE_PICTURES", {
+    value: Object.freeze({
+      getCatalog: getCatalog,
+      getSceneKeys: function () {
+        var out = copyMap(SCENE_KEYS);
+        Object.keys(LEGACY_PICTURE_KEYS).forEach(function (k) {
+          out[k] = (out[k] || []).concat(LEGACY_PICTURE_KEYS[k]);
+        });
+        Object.keys(GALLERY_FALLBACK_KEYS).forEach(function (k) {
+          out[k] = (out[k] || []).concat(GALLERY_FALLBACK_KEYS[k]);
+        });
+        return out;
+      },
+      getAutoSelected: function () { return copyMap(AUTO_SELECTED); }
+    }),
+    writable: false, configurable: false, enumerable: true
+  });
+
+  root.GsaBibleScenePicHtml = picHtml;
+  root.GsaBibleScenesHtml = scenesHtml;
+  root.GsaBibleSceneGalleryHtml = galleryHtml;
+  root.GsaBibleScenePicClose = closeLightbox;
+})(typeof window !== "undefined" ? window : this);

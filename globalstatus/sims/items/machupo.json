@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "machupo",
+  "mode": "chembio",
+  "group": "biological",
+  "name": "Machupo virus",
+  "class": "Arenavirus that causes Bolivian hemorrhagic fever",
+  "agent": "Machupo virus",
+  "color": "#f59e0b",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral hemorrhagic fever"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in Bolivia, especially in Beni department, including some healthcare workers"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Rodents, or rarely the body fluids of a sick person (UKHSA). No dose is published"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No licensed vaccine or specific antiviral (UKHSA, 14 August 2026)"
+    },
+    {
+      "k": "Classification",
+      "v": "Mammarenavirus, family Arenaviridae (UKHSA and the Canadian page)"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Bolivia · 1959"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Machupo virus is the cause of Bolivian hemorrhagic fever, which the 1994 MMWR says was first described in 1959 and is known only from Bolivia. UK guidance updated in 2026 still calls it endemic in Beni department.",
+  "affects": "The MMWR says the illness can begin like influenza, with fever, malaise, and fatigue, then headache, dizziness, muscle pain, and severe lower back pain. Bleeding from the mouth, nose, gut, urinary tract, or lungs can follow. This card does not describe effects on cells.",
+  "details": "Machupo virus causes Bolivian hemorrhagic fever. A 1994 CDC MMWR says the illness was first described in 1959 and is endemic only in Bolivia. The same guidance says the virus remains endemic in part of Bolivia, with recent outbreaks reported from Beni department. A Canadian page says a 1971 outbreak in Cochabamba was nosocomial. The MMWR describes a 1994 family outbreak in Magdalena in which six of seven people died.",
+  "symptoms": [
+    "Fever",
+    "Malaise and fatigue",
+    "Headache",
+    "Muscle pain",
+    "Severe lower back pain",
+    "Abdominal pain",
+    "Bleeding from the mouth or nose",
+    "Tremor"
+  ],
+  "transmission": [
+    "The MMWR says the virus is kept in the rodent Calomys callosus and that people are believed to be infected from rodent urine",
+    "UKHSA says infection follows exposure to infected wild rodents in Bolivia",
+    "UKHSA says human-to-human spread is rare and that hospital spread has been documented",
+    "The MMWR says a 1971 outbreak in Cochabamba suggested spread from person to person",
+    "A UK contact sheet says the virus is not spread by routine social contact with people who do not have symptoms"
+  ],
+  "treatment": [
+    "UKHSA says there is no licensed vaccine and no specific antiviral",
+    "UKHSA says treatment is supportive, including fluids and care for symptoms",
+    "The MMWR says treatment uses supportive measures",
+    "Drug names and plasma treatments in the pages are not copied",
+    "The Canadian page's laboratory procedures are not copied"
+  ],
+  "protective": [
+    "UKHSA says avoid contact with body fluids of a person who is sick",
+    "The UK contact sheet says routine social contact with people who have no symptoms does not spread the virus",
+    "Avoid contact with wild rodents in the part of Bolivia where the virus occurs",
+    "Hospital precautions are mentioned by UKHSA, and the equipment lists are not copied",
+    "No opened page says the virus has been eradicated"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Infection can follow contact with an infected rodent. A dose is not published."
+    },
+    {
+      "id": "mmwr-lower-week",
+      "label": "MMWR lower week",
+      "when": "7 days after exposure",
+      "zone": "care",
+      "text": "The MMWR says the incubation period is 1 to 2 weeks. Seven days is 1 week converted and labeled."
+    },
+    {
+      "id": "mmwr-upper-week",
+      "label": "MMWR upper week",
+      "when": "14 days after exposure",
+      "zone": "tracing",
+      "text": "Fourteen days is the MMWR's 2 weeks, converted and labeled."
+    },
+    {
+      "id": "other-ranges-not-used",
+      "label": "Other ranges not used",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Canada says 4 to 21 days. A UK sheet says up to 21 days."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "No single day of death is published."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "1971 Cochabamba outbreak",
+      "years": "1971",
+      "place": "Cochabamba, Cochabamba, Bolivia",
+      "lat": -17.3936,
+      "lon": -66.1569,
+      "summary": "The MMWR says a 1971 outbreak in Cochabamba suggested person-to-person spread. The pin is the city node, not a hospital."
+    },
+    {
+      "name": "1994 Magdalena outbreak",
+      "years": "1994",
+      "place": "Magdalena, Beni, Bolivia",
+      "lat": -13.2637,
+      "lon": -64.0545,
+      "summary": "The MMWR says seven family members in Magdalena became ill in July and August 1994 and six died. The pin is the town node, not a worksite."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bolivian Hemorrhagic Fever, El Beni Department, Bolivia, 1994, 23 December 1994",
+      "publisher": "CDC MMWR",
+      "url": "https://www.cdc.gov/mmwr/PDF/wk/mm4350.pdf",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Haemorrhagic fevers in Bolivia, updated 14 August 2026",
+      "publisher": "UK Health Security Agency",
+      "url": "https://www.gov.uk/guidance/haemorrhagic-fevers-in-bolivia-origins-reservoirs-transmission-and-guidelines",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Bolivian haemorrhagic fever, Machupo virus, information sheet, 13 August 2026",
+      "publisher": "UK Health Security Agency",
+      "url": "https://www.gov.uk/guidance/bolivian-haemorrhagic-fever-machupo-virus-information-sheet-for-category-4-contacts",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pathogen Safety Data Sheet, Machupo virus, page reviewed 28 February 2026",
+      "publisher": "Public Health Agency of Canada",
+      "url": "https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/machupo-virus.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First description",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The MMWR says Bolivian hemorrhagic fever was first described in 1959. UKHSA says the virus was first identified in 1963 in Beni department. Those years are not averaged, and Beni is a department, not a city pin."
+    },
+    {
+      "id": "s2",
+      "label": "Cochabamba 1971",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The MMWR and the Canadian page say a 1971 outbreak in Cochabamba suggested person-to-person spread. The pin is the city, not a hospital."
+    },
+    {
+      "id": "s3",
+      "label": "Magdalena 1994",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The MMWR says seven family members in Magdalena became ill from 4 July through 12 August 1994, and six died. A laboratory exposure described in that report is not copied."
+    },
+    {
+      "id": "s4",
+      "label": "Later status",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "UKHSA, updated 14 August 2026, says the virus is still endemic in Beni department and that recent outbreaks have been reported there. No case after 1994 is given as a city on the opened pages."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Bolivian Hemorrhagic Fever, El Beni Department, Bolivia, 1994, 23 December 1994",
+        "publisher": "CDC MMWR",
+        "url": "https://www.cdc.gov/mmwr/PDF/wk/mm4350.pdf",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Haemorrhagic fevers in Bolivia, updated 14 August 2026",
+        "publisher": "UK Health Security Agency",
+        "url": "https://www.gov.uk/guidance/haemorrhagic-fevers-in-bolivia-origins-reservoirs-transmission-and-guidelines",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Bolivian haemorrhagic fever, Machupo virus, information sheet, 13 August 2026",
+        "publisher": "UK Health Security Agency",
+        "url": "https://www.gov.uk/guidance/bolivian-haemorrhagic-fever-machupo-virus-information-sheet-for-category-4-contacts",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

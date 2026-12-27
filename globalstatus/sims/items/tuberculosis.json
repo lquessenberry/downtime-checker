@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "tuberculosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Tuberculosis",
+  "class": "Airborne bacterial infection that usually affects the lungs",
+  "agent": "Mycobacterium tuberculosis",
+  "color": "#06b6d4",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial infection that usually affects the lungs"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in every country and age group; risk is higher if immunity is weak"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing air that carries bacteria from a person with active lung disease"
+    },
+    {
+      "k": "Illness length",
+      "v": "WHO says symptoms may be mild for many months"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "A childhood vaccine is used in some countries; antibiotics can cure disease"
+    },
+    {
+      "k": "Classification",
+      "v": "Airborne bacterial disease; inactive infection does not spread"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Tuberculosis is caused by Mycobacterium tuberculosis and most often affects the lungs, though it can also affect other parts of the body. WHO, on a fact sheet dated 12 November 2026, says about a quarter of the world's population has been infected, that most infected people are not sick or contagious, and that the disease is present in every country. CDC, on a page dated 17 January 2025, separates inactive infection, which does not spread, from active disease, which can.",
+  "affects": "The bacteria can remain in the body without causing illness, which CDC calls inactive tuberculosis. If the immune system does not hold the bacteria back, they multiply and cause active disease, most often in the lungs. WHO says active disease can also involve the kidneys, brain, spine, or skin, and that some people with disease have no symptoms but can still spread it.",
+  "details": "Tuberculosis is an infectious disease caused by bacteria that most often affects the lungs, according to a WHO fact sheet dated 12 November 2026. WHO says it spreads through the air when people with tuberculosis cough, sneeze, or spit, and that the disease is preventable and curable.",
+  "symptoms": [
+    "A cough lasting more than 2 weeks on the ECDC page, more than 3 weeks on the NHS page, or three weeks or longer on the CDC page",
+    "Coughing up mucus or blood",
+    "Fever and night sweats",
+    "Weight loss and loss of appetite",
+    "Weakness or fatigue",
+    "Chest pain",
+    "People with inactive tuberculosis have no symptoms, as CDC and the NHS describe"
+  ],
+  "transmission": [
+    "Through the air when a person with active lung or throat tuberculosis coughs, speaks, sings, sneezes, or spits",
+    "CDC says the bacteria can stay in the air for several hours and spread more easily indoors",
+    "People with inactive tuberculosis cannot spread it, according to CDC and the NHS",
+    "ECDC says some people can spread the bacteria without symptoms",
+    "Close everyday contact is the setting CDC says is most likely"
+  ],
+  "treatment": [
+    "WHO and the NHS say tuberculosis is treated with antibiotics",
+    "ECDC says treatment uses a combination of medicines for several months and must be completed",
+    "CDC says treating inactive tuberculosis can keep it from becoming active disease",
+    "Opened pages are not used here for drug names or day-by-day schedules",
+    "WHO says the disease can be fatal without treatment"
+  ],
+  "protective": [
+    "Seek medical care for a prolonged cough, fever, or unexplained weight loss",
+    "CDC says people at higher risk should be tested",
+    "Finish the full course of treatment if it is prescribed",
+    "A vaccine is given to babies and young children in countries where tuberculosis is common",
+    "WHO says about a quarter of people have been infected and that most are not contagious"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "Bacteria enter when a person breathes air carrying tuberculosis from someone with active lung disease who coughs, sneezes, or speaks."
+    },
+    {
+      "id": "inactive-infection",
+      "label": "Inactive infection",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "WHO says about a quarter of people worldwide have been infected and most do not feel sick or spread tuberculosis."
+    },
+    {
+      "id": "progression",
+      "label": "Progression",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "WHO says about 5 to 10 percent of infected people develop disease. CDC says 1 in 10 with inactive tuberculosis become sick if untreated."
+    },
+    {
+      "id": "active-illness",
+      "label": "Active illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Active disease can cause a long cough, fever, night sweats, and weight loss."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO says tuberculosis is curable and that one point one three million people died in 2025. No day from first symptom to death is published."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Tuberculosis fact sheet, 12 November 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "10 facts on tuberculosis, 12 November 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/facts-in-pictures/detail/tuberculosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Tuberculosis, 17 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/tb/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tuberculosis (TB), page last reviewed 10 September 2026",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/tuberculosis-tb/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tuberculosis",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/tuberculosis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Airborne contact",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A person with active tuberculosis of the lungs or throat puts bacteria into the air by coughing, speaking, or singing, as CDC describes."
+    },
+    {
+      "id": "s2",
+      "label": "Shared air",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the bacteria can remain in the air for several hours and spread more readily indoors than outdoors. No outbreak day number is published."
+    },
+    {
+      "id": "s3",
+      "label": "New infection",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "People who breathe that air can become infected. WHO says most infected people do not feel sick and are not contagious."
+    },
+    {
+      "id": "s4",
+      "label": "Active disease",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says about 5 to 10 percent of infected people later develop disease. CDC's 1 in 10 figure for untreated inactive tuberculosis is stated separately."
+    },
+    {
+      "id": "s5",
+      "label": "Ongoing illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A person with active lung disease can spread tuberculosis to people they spend time with. ECDC says the treatment course must be finished so the illness is less likely to spread."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Tuberculosis fact sheet, 12 November 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "10 facts on tuberculosis, 12 November 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/facts-in-pictures/detail/tuberculosis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Tuberculosis, 17 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/tb/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

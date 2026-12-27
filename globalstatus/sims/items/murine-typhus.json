@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "murine-typhus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Murine typhus",
+  "class": "Flea-borne bacterial illness that does not spread from person to person.",
+  "agent": "Rickettsia typhi",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Murine typhus, also called flea-borne or endemic typhus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in contact with infected fleas, often near rats, cats, or opossums"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Flea feces on broken skin, in the eyes, or breathed in"
+    },
+    {
+      "k": "Incubation",
+      "v": "3 to 14 days on one CDC page. Usually 7 to 14 days on another. Not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Flea-borne rickettsial illness. People do not give it to each other"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Estimated at less than 1 percent of cases. Not one decimal rate"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Murine typhus is a flea-borne bacterial illness caused by Rickettsia typhi. Infected fleas leave the bacteria in their feces, and people do not catch it from each other. It still occurs in many regions, and antibiotics can treat it.",
+  "affects": "Flea feces can enter through a scratch, the eyes, or breathing. Fever and headache are common, and a rash appears in only some people. Most illnesses stay limited, but severe illness can damage organs.",
+  "details": "Murine typhus, also called flea-borne typhus, is a bacterial illness caused by Rickettsia typhi. People get it from infected flea feces on broken skin, in the eyes, or by breathing those feces, and it does not spread from person to person. Severe illness can occur. One page estimates deaths at less than 1 percent of cases, which is a bound and not a single rate.",
+  "symptoms": [
+    "Fever and chills",
+    "Headache",
+    "Body and muscle aches",
+    "Nausea, vomiting, or stomach pain",
+    "Loss of appetite",
+    "Cough",
+    "Rash in some people, often starting on the trunk",
+    "Confusion in severe illness"
+  ],
+  "transmission": [
+    "Infected flea feces rubbed into a bite or other broken skin",
+    "Flea feces in the eyes",
+    "Breathing infected flea feces",
+    "Not from person to person",
+    "Fleas get the bacteria from animals such as rats, cats, or opossums"
+  ],
+  "treatment": [
+    "Antibiotics can shorten the illness if started early",
+    "Care is also supportive",
+    "Medicine names and course lengths are not copied",
+    "Without prompt treatment, fever can last up to 2 to 3 weeks",
+    "Most people recover"
+  ],
+  "protective": [
+    "Avoid flea bites",
+    "Keep fleas off pets",
+    "Keep rodents and wild animals away from the home",
+    "Do not handle sick or dead animals with bare hands",
+    "No vaccine is available"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by flea feces on broken skin, in the eyes, or by breathing those feces. The bacteria do not spread from person to person."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "One CDC page says symptoms begin within 3 to 14 days. The clinical page says they usually begin 7 to 14 days after infection."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever and headache are common. A rash begins around day 5 on one page and at the end of the first week on another."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics work best when started soon. Without prompt treatment, fever can last up to 2 to 3 weeks."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC estimates deaths at less than 1 percent of cases. The encyclopedia says this illness is rarely deadly and that prompt treatment cures nearly all people."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Flea-borne Typhus, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/about/murine.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Flea-borne Typhus, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-murine-typhus.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Flea-borne Typhus Historical Trends, reviewed 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/typhus/data-research/facts-stats/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Typhus, reviewed 10 November 2024",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/001363.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Typhus (epidemic, murine and other rickettsial diseases), 30 January 2025",
+      "publisher": "NSW Health",
+      "url": "https://www.health.nsw.gov.au/Infectious/factsheets/Pages/typhus.aspx",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not between people",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says these bacteria do not spread from person to person. People are infected by flea feces on skin, in the eyes, or by breathing them. Fleas become infected for life after biting animals such as rats, cats, or opossums. No origin city is named."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "One CDC page says most reported United States cases are in southern California, Hawaii, and southern Texas, and that cases likely occur in other states. The clinical page lists Texas, California, and Hawaii without the word southern. Those lists are not merged, and states are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The about page says symptoms begin within 3 to 14 days after contact with fleas or flea dirt. The clinical page says symptoms usually begin 7 to 14 days after infection. A one-to-two-week line on a 2025 fact sheet is for most forms of typhus, not this form alone. Those windows are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Reported counts",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "A CDC statistics page says thousands of flea-borne typhus cases were reported each year in the United States from 1930 through the 1940s. It says fewer than 100 cases were reported each year by 1958. Those bounds are not merged, and 1930 is a notifiability date, not an origin year."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages reviewed on 20 November 2026 say cases in a few states have increased since 2008 and that the illness may be re-emerging in parts of the United States. Deaths are estimated at less than 1 percent of cases. No vaccine is available. No city is named."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Flea-borne Typhus, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/about/murine.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Flea-borne Typhus, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-murine-typhus.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Flea-borne Typhus Historical Trends, reviewed 20 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/typhus/data-research/facts-stats/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "disclaimer": "Illustrative estimate for public-safety education, not a prediction.",
+  "method": [
+    "Spread rate is the Rothermel surface model in the English units Andrews (2018) writes down, including Albini's 1976 weighting. Fuel is one of Anderson's 1982 standard models: short grass (1), tall grass (3), chaparral (4), timber litter (8), or timber with understory (10). Live moisture stays at 100 percent. The controls do not ask for it.",
+    "Dead-fuel moisture is a chosen bracket, not a published class. Dry is 5 percent, Moderate is 8 percent (the moisture in Anderson's worked examples), and Humid is 12 percent. Slope is also a chosen bracket. Flat is level, Moderate is a 30 percent slope, and Steep is a 60 percent slope.",
+    "At 5 miles per hour, moderate moisture, and flat ground, the model is close to Anderson's worked examples. Short grass is about 81 chains per hour and a 4 foot flame, against 78 and 4. Tall grass is about 102 and 12, against 104 and 12. Chaparral is about 71 and 19, against 75 and 19. Timber litter is about 1.8 and 1, against 1.6 and 1. Timber and understory is about 7.9 and 4.8, against 7.9 and 4.8. Short grass is more than 20 times the timber-litter rate.",
+    "If the midflame wind, in feet per minute, is above 0.9 times the reaction intensity, the extra speed is not used. The 5 mile per hour examples stay under that cap. At 30 miles per hour, short grass is capped near 4 kilometres per hour and is still much faster than timber litter.",
+    "The outline is Anderson's 1983 length-to-breadth ellipse. Length over breadth is 1 plus 0.50 times the wind in miles per hour. That is the numbered lab equation. A field fit used 0.44 instead of 0.50. Backing distance is 0.492 times an exponential decay of 0.1845 per mile per hour, as a fraction of the head distance. Below 0.5 miles per hour the outline is a circle. Those regressions were fit from about 0 to 12 miles per hour, so a stronger wind is an extrapolation. Area is pi times the two semi-axes.",
+    "People come from the 2015 population grid inside the outline at five fractions of the full duration, and the clock interpolates between them. Counts grow as the area grows. A click is an assumed fire start. The same fuel, moisture, slope, and wind are held for the whole run, from 1 to 72 hours. The drag handle only turns the direction the fire spreads toward. It does not change the spread rate.",
+    "Deaths, injuries, and building shares are a wide range, not a copied table. Wind raises them a little, up to the 40 mile per hour end of the slider. A warning cuts the death range to about a third and counts more people as displaced. It does not change the building counts. Destroyed homes are capped at 85 percent of the homes in the outline. Homes are 0.424 per person. The median home is the 2024 Census figure, and the structure multiplier is the same 1.61 to 2.11 range as the other simulators. Dollars are 2025.",
+    "The named fires are an order-of-magnitude check, not a reconstruction. Most of their losses came from embers and from fire moving between buildings, which this outline does not draw. Camp Fire 2018: CAL FIRE lists 85 deaths, 18,804 structures destroyed, and 153,336 acres. About 30,000 people in chaparral at 30 miles per hour gives a death range that includes 85 and a few thousand destroyed buildings. That is the same order. It is not that fire's footprint. Tubbs Fire 2017: the CAL FIRE incident assessment lists 22 deaths, 5,636 structures destroyed, and 317 damaged. The destructive-fire list gives 36,807 acres and 5,636 structures. The deadliest-fire list says 5,643 structures. Marshall Fire 2021: Calkin and others (2023) give 2 deaths and 1,084 structures. Acres for that fire were not used here. Lahaina 2023: published counts disagree. One 2023 account gives 98 deaths and more than 2,200 structures. Other accounts are near 100 deaths, a few thousand structures, and about 2,170 acres. The comparison stays at that order.",
+    "What is not modelled: spotting, crown fire, fire moving from building to building, a change of fuel or weather during the run, and firefighting."
+  ],
+  "checks": [
+    "Anderson 1982 worked examples at 5 miles per hour, 8 percent dead moisture, and no slope: short grass about 81 chains per hour versus 78, tall grass about 102 versus 104, chaparral about 71 versus 75, timber litter about 1.8 versus 1.6, timber and understory about 7.9 versus 7.9. Flame lengths are about 4, 12, 19, 1, and 4.8 feet.",
+    "Short grass is more than 20 times as fast as timber litter. At 30 miles per hour the short-grass rate is wind-capped near 4 kilometres per hour and is still faster than the 5 mile per hour grass rate.",
+    "Length-to-breadth at 5 miles per hour is 3.5. Below 0.5 miles per hour the outline is a circle. A warning lowers deaths and raises the displaced count. A rural start of about 15 people in timber litter stays under one death.",
+    "Camp, Tubbs, Marshall, and Lahaina are the same order of magnitude only. The surface ellipse does not rebuild their acres or their ember-driven losses."
+  ],
+  "safety": [
+    "This is a natural-hazard illustration for public-safety education.",
+    "It does not give instructions for starting a fire, making one larger, or fighting one."
+  ],
+  "sources": [
+    {"title": "Aids to determining fuel models for estimating fire behavior", "publisher": "Anderson, USDA Forest Service INT-122, 1982"},
+    {"title": "The Rothermel surface fire spread model and associated developments: A comprehensive explanation", "publisher": "Andrews, USDA Forest Service RMRS-GTR-371, 2018"},
+    {"title": "Predicting wind-driven wild land fire size and shape", "publisher": "Anderson, USDA Forest Service INT-305, 1983"},
+    {"title": "A mathematical model for predicting fire spread in wildland fuels", "publisher": "Rothermel, USDA Forest Service Research Paper INT-115, 1972"},
+    {"title": "Estimating wildfire behavior and effects", "publisher": "Albini, USDA Forest Service General Technical Report INT-30, 1976"},
+    {"title": "Gridded Population of the World, version 4 (2015)", "publisher": "NASA SEDAC"},
+    {"title": "Median Value of Owner-Occupied Housing Units, ACS 1-year table B25077", "publisher": "U.S. Census Bureau, 2024"},
+    {"title": "Current-Cost Net Stock of Fixed Assets and Consumer Durable Goods, Table 1.1", "publisher": "U.S. Bureau of Economic Analysis, 2024"},
+    {"title": "Top 20 most destructive California wildfires", "publisher": "CAL FIRE"},
+    {"title": "Camp Fire incident", "publisher": "CAL FIRE"},
+    {"title": "Tubbs Fire incident", "publisher": "CAL FIRE"},
+    {"title": "Wildland-urban fire disasters aren't actually a wildfire problem", "publisher": "Calkin and others, Proceedings of the National Academy of Sciences, 2023"},
+    {"title": "Lahaina fire narratives with disagreeing casualty counts", "publisher": "NOAA National Centers for Environmental Information and USDA Forest Service"}
+  ]
+}

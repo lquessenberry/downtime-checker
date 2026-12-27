@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Global Bigfoot Sightings · Message board admin</title>
+  <link rel="icon" href="/favicon.png?v=20261126h" type="image/png" />
+  <link rel="stylesheet" href="/board.css?v={{V}}" />
+  <style>
+    :root { --text: #d7e6ea; --dim: #7f97a1; --line: rgba(120, 190, 210, 0.28); --font: "IBM Plex Mono", ui-monospace, monospace; }
+    body { margin: 0; background: #0b1116; color: var(--text); font-family: var(--font); }
+    .adm { max-width: 960px; margin: 0 auto; padding: 16px 12px 60px; }
+    .adm h1 { font-size: 18px; letter-spacing: 0.08em; color: #fff; margin: 4px 0 14px; }
+    .adm-tabs, .adm-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .adm-tabs .on, .adm-filters .on { border-color: #ffb347; color: #ffb347; }
+    .adm-item { padding: 12px; margin-bottom: 8px; border-radius: 6px; border: 1px solid rgba(120, 190, 210, 0.18); background: #101a22; }
+    .adm-item.st-hidden { border-color: rgba(255, 179, 71, 0.5); }
+    .adm-item.st-deleted { opacity: 0.6; border-style: dashed; }
+    .adm-item h3 { margin: 0 0 4px; font-size: 14px; color: #fff; }
+    .adm-st { display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 3px; font-size: 9px; letter-spacing: 0.1em; border: 1px solid var(--line); }
+    .adm-item .ngb-actions { margin-top: 8px; }
+    .adm-item .ngb-btn { min-height: 34px; font-size: 11px; }
+    .adm-danger { background: transparent; color: #ff8f8f; border: 1px solid rgba(255, 77, 77, 0.5); }
+    .adm-pager { display: flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--dim); font-size: 11px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="adm">
+    <p class="ngb-kicker">GLOBAL BIGFOOT SIGHTINGS · GLOBALBIGFOOTSIGHTINGS.APP</p>
+    <h1>MESSAGE BOARD ADMIN</h1>
+    <form id="adm-login" class="ngb-card" autocomplete="off">
+      <h3>Sign in</h3>
+      <input id="adm-pw" class="ngb-input" type="password" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password" />
+      <p id="adm-login-err" class="ngb-error" hidden></p>
+      <div class="ngb-actions"><button class="ngb-btn ngb-primary" type="submit">SIGN IN</button></div>
+    </form>
+    <section id="adm-panel" hidden>
+      <div class="adm-tabs">
+        <button type="button" class="ngb-btn ngb-ghost on" data-kind="topics">TOPICS</button>
+        <button type="button" class="ngb-btn ngb-ghost" data-kind="comments">COMMENTS</button>
+        <button type="button" class="ngb-btn ngb-ghost" data-kind="blocks">BLOCKED</button>
+        <button type="button" class="ngb-btn ngb-ghost" id="adm-out">SIGN OUT</button>
+      </div>
+      <div class="adm-filters" id="adm-filters">
+        <button type="button" class="ngb-btn ngb-ghost on" data-status="all">ALL</button>
+        <button type="button" class="ngb-btn ngb-ghost" data-status="reported">REPORTED</button>
+        <button type="button" class="ngb-btn ngb-ghost" data-status="live">LIVE</button>
+        <button type="button" class="ngb-btn ngb-ghost" data-status="hidden">HIDDEN</button>
+        <button type="button" class="ngb-btn ngb-ghost" data-status="deleted">DELETED</button>
+      </div>
+      <p id="adm-err" class="ngb-error" hidden></p>
+      <div id="adm-list"></div>
+      <div class="adm-pager"><button type="button" class="ngb-btn ngb-ghost" id="adm-prev">‹ NEWER</button><span id="adm-page"></span><button type="button" class="ngb-btn ngb-ghost" id="adm-next">OLDER ›</button></div>
+    </section>
+  </main>
+  <script src="/board-admin.js?v={{V}}"></script>
+</body>
+</html>

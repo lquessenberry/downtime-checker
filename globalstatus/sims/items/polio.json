@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "polio",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Polio",
+  "class": "Fecal-oral viral illness. It spreads from person to person.",
+  "agent": "Poliovirus",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Viral illness, also called poliomyelitis, spread mainly by the fecal-oral route"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone unvaccinated, and WHO says it mainly affects children under 5"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Through the mouth, from stool or, less often, cough or sneeze droplets"
+    },
+    {
+      "k": "Incubation",
+      "v": "Clinical page, 3 to 6 days for nonparalytic symptoms and 7 to 21 days for paralysis. Not merged"
+    },
+    {
+      "k": "Paralysis",
+      "v": "WHO says one in 200. CDC bounds differ. Death ranges among paralyzed people are not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccination can prevent it. There is no cure. Dose schedules are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Person-to-person viral illness. Wild virus remains endemic in two countries"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No single rate for all infections. Paralysis death ranges are kept separate and not merged"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Polio is still described as a global health emergency on the WHO fact sheet, and wild poliovirus transmission continues in two countries. CDC pages dated 9 May 2024 say wild poliovirus has been eliminated in the United States, and the clinical page says the last wild case acquired there was in 1979. It spreads from person to person.",
+  "affects": "The virus enters through the mouth and multiplies in the throat and intestines. Most people have no visible symptoms.",
+  "details": "Polio, also called poliomyelitis, is a viral illness that spreads from person to person, mainly by the fecal-oral route. There is no cure. Wild poliovirus still has endemic transmission in Afghanistan and Pakistan, on the WHO fact sheet dated 2 April 2025.",
+  "symptoms": [
+    "Often no visible symptoms",
+    "Sore throat",
+    "Fever",
+    "Tiredness",
+    "Headache",
+    "Stomach pain, nausea, or vomiting",
+    "Neck stiffness or pain in the limbs",
+    "Weakness or paralysis in a smaller share of infections"
+  ],
+  "transmission": [
+    "Contact with the stool of an infected person",
+    "Less often, droplets from a sneeze or cough",
+    "Contaminated food or water",
+    "People with no symptoms can still spread the virus",
+    "The CDC about page says the virus infects people only"
+  ],
+  "treatment": [
+    "There is no cure for paralytic polio",
+    "There is no specific treatment",
+    "Therapy can help arm or leg weakness",
+    "Vaccination can prevent infection",
+    "Dose schedules and product names are not copied"
+  ],
+  "protective": [
+    "Vaccination is the main protection",
+    "Wash hands with soap and water",
+    "The CDC about page says alcohol-based hand sanitizers do not kill the virus",
+    "People who are not up to date on vaccination are at risk",
+    "Dose counts are not copied"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "The virus enters through the mouth. It spreads by stool, and less often by cough or sneeze droplets. People with no symptoms can still spread it."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The clinical page says nonparalytic symptoms begin in 3 to 6 days, and paralysis usually begins in 7 to 21 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Flu-like symptoms usually last 2 to 5 days on the CDC pages. Paralysis can be permanent. Later shedding measured in weeks is not turned into this span."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "There is no cure and no specific treatment for paralytic polio. Therapy can help weakness."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO says 5 to 10 percent of people with paralysis die. The CDC about page says 2 to 10 out of 100 people with paralysis die."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Poliomyelitis, 2 April 2025",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Polio in the United States, 9 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/polio/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Poliomyelitis, 9 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/polio/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Person to person",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The main route is stool that reaches another person's mouth. Cough or sneeze droplets are less common. People with no symptoms can still spread the virus. Food and water can also carry it."
+    },
+    {
+      "id": "s2",
+      "label": "Paralysis figures",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says one in 200 infections leads to irreversible paralysis. The about page says about 1 out of 200 to 1 in 2000, depending on virus type. The clinical page says fewer than 1 percent have weakness or paralysis. Those lines are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Shedding",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page says spread can start just before symptoms and last up to 2 weeks after they appear. Up to is a bound, and weeks are not turned into days. The clinical page says secretions often hold the virus for 1 to 2 weeks and stool for several weeks. Those lines are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Where wild virus remains",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO says endemic wild poliovirus transmission continues in Afghanistan and Pakistan. It lists regional wild-poliovirus-free certifications in 1994, 2000, 2002, 2014, and 2020. Those years are not one global eradication year. Countries are not pinned."
+    },
+    {
+      "id": "s5",
+      "label": "United States years",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The clinical page says no wild case was acquired in the United States since 1979, and the last imported wild case was in 1993. The about page says wild poliovirus has been eliminated there and gives no year. A 2022 vaccine-derived case is not a wild case. The place named is not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Poliomyelitis, 2 April 2025",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Polio in the United States, 9 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/polio/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Poliomyelitis, 9 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/polio/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

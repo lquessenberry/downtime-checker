@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Endemic mosquito-borne disease"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "West Nile virus is the leading cause of mosquito-borne disease in the contiguous United States. First isolated in Uganda in 1937. Most infections are asymptomatic.",
@@ -185,6 +189,12 @@
       "publisher": "CDC",
       "url": "https://stacks.cdc.gov/view/cdc/28079",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "West Nile virus cases in Europe, 24 July 2026",
+      "publisher": "WHO Regional Office for Europe",
+      "url": "https://www.who.int/europe/news/item/24-07-2026-west-nile-virus--as-cases-rise-across-parts-of-europe--here-is-what-you-need-to-know",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -282,5 +292,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "West Nile virus mostly spreads to people through the bites of infected mosquitoes, according to a WHO fact sheet dated 25 November 2026. The opened WHO, CDC, and WHO Europe pages do not give a country or year for the first recognition of the virus in people. CDC says about 2,000 people in the United States are diagnosed each year, and that more than 1,300 people develop severe illness and more than 130 die each year, and those United States figures are not combined with the WHO fractions. WHO says there is no specific treatment and no vaccine for people, and that no human-to-human spread through everyday contact has been documented."
 }

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "pertussis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Pertussis (whooping cough)",
+  "class": "Very contagious bacterial cough illness that is most dangerous for babies.",
+  "agent": "Bordetella pertussis",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Bacterial respiratory illness caused by Bordetella pertussis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "All ages; babies younger than 1 year have the highest risk of severe illness and death"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing in droplets from coughs or sneezes of a person who is infected"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC usually 5 to 10 days, up to 3 weeks; Pink Book 7 to 10, range 4 to 21; WHO 7 to 10"
+    },
+    {
+      "k": "Illness length",
+      "v": "CDC cough fits usually 1 to 6 weeks, up to 10; WHO says coughing spells of 4 to 8 weeks"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccines are recommended for everyone; early antibiotics may make illness less serious"
+    },
+    {
+      "k": "Classification",
+      "v": "Very contagious bacterial cough illness that is most dangerous for babies"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1906"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Pertussis, also called whooping cough, is a very contagious respiratory illness caused by Bordetella pertussis. It often starts like a cold, then causes coughing fits that can last for weeks. It still occurs, and it is most dangerous for babies.",
+  "affects": "CDC says the bacteria attach to the hair-like lining of the upper airways and release toxins that damage that lining and make the airways swell. The cough can come in violent fits, and some people make a high whoop when they breathe in afterward. Babies may pause their breathing instead of coughing.",
+  "details": "The CDC Pink Book page dated 12 April 2024 says Jules Bordet and Octave Gengou first isolated Bordetella pertussis in 1906, that outbreaks were described in the 16th century, and that the page names no country or city. A CDC page dated 24 June 2026 says whooping cough is a very contagious respiratory illness found only in humans, that it spreads when people breathe in droplets from coughs or sneezes, and that vaccination is recommended for everyone. The symptoms page says about 1 in 3 babies younger than 1 year who get whooping cough need hospital care, and that 1 in 100 of the babies treated in hospital die, while the Pink Book says 307 pertussis deaths were reported from 2000 through 2017 and 84.0 percent of those deaths were in children younger than 2 months, and those figures are not combined. A CDC surveillance page updated 27 October 2026 says more than 200,000 cases were reported annually before a vaccine in the 1940s, that 48,277 cases were reported in 2012, and that the fall in cases is described as more than 90 percent on that page and more than 75 percent in the Pink Book, and those bounds are not combined. The illness is still circulating as of 2026 because that surveillance page says reports continue, with a peak in November 2024 and fewer preliminary 2026 reports than at the same point in 2025, and WHO says there were more than 264,000 cases globally in 2025.",
+  "symptoms": [
+    "Runny or stuffed nose",
+    "Mild cough that later becomes violent fits",
+    "Low fever",
+    "Whoop when breathing in after a fit",
+    "Vomiting after coughing",
+    "Exhaustion after a fit",
+    "Pauses in breathing in babies",
+    "Trouble breathing"
+  ],
+  "transmission": [
+    "CDC says it spreads through the air when an infected person coughs or sneezes",
+    "People can spread it from the start of symptoms and for at least 2 weeks after coughing begins",
+    "WHO says people are most contagious up to about 3 weeks after the cough begins",
+    "Some people have mild symptoms and do not know they can spread it",
+    "The Pink Book says about 80 percent of susceptible household contacts become infected, and that figure is not a reproduction number"
+  ],
+  "treatment": [
+    "CDC says antibiotics are started early, before coughing fits begin, and may make the illness less serious",
+    "CDC says treatment started after three weeks of illness is unlikely to help, because the airways still need time to heal",
+    "Babies and people with serious illness may need hospital care to keep the airway clear and support breathing",
+    "Close contacts may be offered antibiotics after a clinician or health department decides",
+    "Drug names are not copied"
+  ],
+  "protective": [
+    "CDC recommends whooping cough vaccination for everyone",
+    "WHO says vaccination is the best prevention and that pregnant people may be vaccinated to protect young infants",
+    "Antibiotics may be offered to some people who were around someone with whooping cough",
+    "Cover coughs and sneezes, and wash hands",
+    "Keep smoke, dust, and fumes away from someone who is coughing"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says people get whooping cough by breathing in droplets from coughs or sneezes. The bacteria are found only in humans."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says symptoms usually start in 5 to 10 days and sometimes not for 3 weeks. The Pink Book says 7 to 10 days, range 4 to 21."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says early cold-like symptoms last 1 to 2 weeks, then coughing fits usually last 1 to 6 weeks and can last up to 10 weeks. WHO says spells of 4 to 8 weeks."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says early antibiotics may make the illness less serious and may shorten the time a person can spread it."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says about 1 in 3 babies younger than 1 year need hospital care, and 1 in 100 of those hospitalized babies die. Other death counts are not combined."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Whooping Cough, 24 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pertussis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Whooping Cough, 2 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pertussis/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pertussis Surveillance and Trends, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pertussis/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Treatment of Whooping Cough, 2 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pertussis/treatment/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 16: Pertussis, Pink Book, page dated 12 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-16-pertussis.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pertussis",
+      "publisher": "WHO",
+      "url": "https://www.who.int/health-topics/pertussis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Bacterium isolated",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says Jules Bordet and Octave Gengou first isolated the bacterium in 1906. No city is named. The 16th century descriptions are not a single year."
+    },
+    {
+      "id": "s2",
+      "label": "Before vaccine",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC surveillance page says more than 200,000 cases were reported each year before a vaccine in the 1940s. The Pink Book gives an average of 175,000 cases a year for 1940 through 1945. Those figures are not averaged."
+    },
+    {
+      "id": "s3",
+      "label": "Peak year",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says reported cases rose to a peak of 48,277 in 2012. That is a national annual total, not one city outbreak."
+    },
+    {
+      "id": "s4",
+      "label": "Recent pattern",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says that in 2024 the United States returned to a pattern of more than 10,000 cases in a typical year, and that preliminary 2024 reports were more than six times the 2023 reports. The last peak in that series was November 2024."
+    },
+    {
+      "id": "s5",
+      "label": "Current reports",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says preliminary 2026 reports are fewer than at the same point in 2025. WHO says there were more than 264,000 cases globally in 2025. Those figures are not combined."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Whooping Cough, 24 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/pertussis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Whooping Cough, 2 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/pertussis/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Pertussis Surveillance and Trends, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/pertussis/php/surveillance/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

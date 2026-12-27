@@ -1,0 +1,654 @@
+/* Global Bible History — Release 2: Bible Study Tools & Timelines
+ * Scope: globalbiblehistory.app ONLY. ZERO outbound links.
+ * Every floating tool panel has Minimize (-), Full Screen (⛶), Close (×), and clean title-bar drag (desktop & mobile).
+ */
+
+.btl-panel {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  width: 480px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 96px);
+  z-index: 1210;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 18, 28, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  color: #e2e8f0;
+  font-family: inherit;
+  overflow: hidden;
+}
+.btl-panel.btl-wide { width: 680px; }
+.btl-panel.is-hidden { display: none !important; }
+.btl-panel.is-min .btl-body { display: none !important; }
+.btl-panel.is-full {
+  top: 10px !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  height: calc(100vh - 20px) !important;
+  border-radius: 10px;
+}
+
+.btl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(15, 23, 42, 0.96));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.btl-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btl-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.btl-btn-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btl-btn-icon:hover { background: rgba(51, 65, 85, 0.92); color: #fff; }
+
+.btl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px 12px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.btl-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.btl-input, .btl-select {
+  flex: 1 1 120px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 12.5px;
+}
+.btl-btn {
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(56, 189, 248, 0.52);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btl-btn:hover { background: rgba(56, 189, 248, 0.3); }
+.btl-btn.is-green {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+.btl-btn.is-green:hover { background: rgba(34, 197, 94, 0.34); }
+.btl-btn.is-amber {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+}
+.btl-btn.is-active {
+  border-color: rgba(34, 197, 94, 0.85);
+  background: rgba(34, 197, 94, 0.32);
+  color: #dcfce7;
+}
+.btl-btn.is-muted {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+}
+
+.btl-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  padding-bottom: 7px;
+}
+.btl-tab {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btl-tab.is-active {
+  background: rgba(34, 197, 94, 0.26);
+  border-color: rgba(34, 197, 94, 0.78);
+  color: #bbf7d0;
+}
+
+.btl-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.btl-badge-right, .btl-badge-known, .btl-badge-chron { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.52); }
+.btl-badge-evil, .btl-badge-debated { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.52); }
+.btl-badge-mixed, .btl-badge-probable, .btl-badge-est { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.52); }
+.btl-badge-prophet { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.55); }
+
+.btl-card {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.58);
+}
+.btl-card.is-highlight {
+  border-color: rgba(34, 197, 94, 0.8);
+  background: rgba(20, 83, 45, 0.34);
+}
+.btl-card-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: background 0.12s, border-color 0.12s;
+}
+.btl-card-btn:hover {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(56, 189, 248, 0.58);
+}
+.btl-meta { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+.btl-ref { font-size: 11px; color: #7dd3fc; margin-top: 3px; font-weight: 600; }
+.btl-note { font-size: 12px; color: #cbd5e1; margin-top: 4px; line-height: 1.42; }
+.btl-credit {
+  font-size: 10.5px;
+  color: #64748b;
+  text-align: center;
+  padding-top: 5px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* Tool 1: Kings & Prophets Synchronism */
+.btl-kp-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+.btl-kp-year {
+  font-size: 14px;
+  font-weight: 800;
+  color: #34d399;
+  min-width: 72px;
+  text-align: center;
+}
+.btl-kp-slider { flex: 1 1 auto; accent-color: #22c55e; }
+.btl-kp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btl-kp-col-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #93c5fd;
+  margin-bottom: 5px;
+}
+.btl-kp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+.btl-panel.is-full .btl-kp-list { max-height: 55vh; }
+.btl-kp-prophets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Tool 2: Parallel Bible + World History Multi-Track Timeline */
+.btl-pt-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  padding: 8px;
+  max-height: 350px;
+}
+.btl-panel.is-full .btl-pt-wrap { max-height: 60vh; }
+.btl-pt-axis {
+  position: relative;
+  height: 22px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  margin-bottom: 6px;
+}
+.btl-pt-tick {
+  position: absolute;
+  top: 2px;
+  font-size: 10px;
+  color: #94a3b8;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.btl-pt-track {
+  margin-bottom: 8px;
+}
+.btl-pt-track-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+  position: sticky;
+  left: 0;
+}
+.btl-pt-lane {
+  position: relative;
+  min-height: 30px;
+  background: rgba(30, 41, 59, 0.45);
+  border-radius: 6px;
+}
+.btl-pt-bar {
+  position: absolute;
+  height: 24px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-sizing: border-box;
+  line-height: 18px;
+}
+.btl-pt-bar:hover { filter: brightness(1.18); z-index: 3; }
+
+/* Tool 3: Genealogy & Lifespan Overlap Bars */
+.btl-gen-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+.btl-gen-node {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.btl-gen-edge {
+  font-size: 10.5px;
+  color: #86efac;
+  font-weight: 600;
+}
+.btl-life-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.btl-panel.is-full .btl-life-wrap { max-height: 62vh; }
+.btl-life-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 48px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 3px;
+  border-radius: 4px;
+}
+.btl-life-row:hover { background: rgba(51, 65, 85, 0.45); }
+.btl-life-track {
+  position: relative;
+  height: 15px;
+  background: rgba(30, 41, 59, 0.65);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.btl-life-bar {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  border-radius: 3px;
+}
+.btl-life-flood {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #38bdf8;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Tool 4: Distance & Travel-Time Calculator */
+.btl-dist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.btl-stat-box {
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+.btl-stat-label { font-size: 10.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+.btl-stat-val { font-size: 15px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+.btl-stat-sub { font-size: 11px; color: #7dd3fc; margin-top: 1px; }
+
+/* Tool 5: 3D Elevation Cross-Section Profile */
+.btl-elev-svg-wrap {
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.9);
+  padding: 6px;
+}
+.btl-elev-svg {
+  width: 100%;
+  height: 195px;
+  display: block;
+  cursor: crosshair;
+}
+
+/* Tool 6 & 7 Lists & Progress */
+.btl-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+.btl-panel.is-full .btl-scroll-list { max-height: 55vh; }
+.btl-progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.9);
+  overflow: hidden;
+}
+.btl-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+@media (max-width: 720px) {
+  .btl-panel, .btl-panel.btl-wide {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 68vh;
+  }
+  .btl-kp-grid {
+    grid-template-columns: 1fr;
+  }
+  .btl-dist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* GS-283: Church History era bands (AD 100 – Present) on the Parallel Bible & World History Timeline. */
+.btl-pt-bands {
+  position: relative;
+  height: 22px;
+  margin: 0 0 6px;
+}
+.btl-pt-band {
+  position: absolute;
+  top: 0;
+  height: 20px;
+  line-height: 20px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0b1220;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.9;
+}
+.btl-pt-jump { border-color: rgba(56, 189, 248, 0.55); }
+.btl-pt-band-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+.btl-pt-band-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Tool 8: Tabernacle & Priesthood Study (GS-322) */
+.btl-ref-btn { padding: 3px 7px; font-size: 11px; }
+.btl-tab-diagram { padding: 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(148, 163, 184, 0.24); }
+.btl-tab-court {
+  display: flex; flex-direction: row-reverse; align-items: stretch; gap: 6px;
+  padding: 8px; border: 2px dashed rgba(214, 195, 156, 0.55); border-radius: 6px;
+}
+.btl-tab-court.is-zone { border-color: rgba(214, 195, 156, 0.95); }
+.btl-tab-yard { display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; flex: 1 1 40%; flex-wrap: wrap; justify-content: flex-start; }
+.btl-tab-tent {
+  display: flex; flex-direction: row-reverse; align-items: stretch; gap: 4px; flex: 1 1 55%;
+  padding: 6px; border: 2px solid rgba(252, 211, 77, 0.45); border-radius: 5px; background: rgba(120, 53, 15, 0.25);
+}
+.btl-tab-hp, .btl-tab-mh { display: flex; flex-direction: column; gap: 4px; justify-content: center; padding: 4px; border-radius: 4px; }
+.btl-tab-hp { flex: 2 1 0; }
+.btl-tab-mh { flex: 1 1 0; background: rgba(76, 29, 149, 0.28); }
+.btl-tab-hp.is-zone, .btl-tab-mh.is-zone, .btl-tab-tent.is-zone { outline: 2px solid rgba(34, 197, 94, 0.7); }
+.btl-tab-veil { display: flex; align-items: stretch; }
+.btl-tab-veil .btl-tab-piece { writing-mode: vertical-rl; padding: 4px 2px; }
+.btl-tab-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; text-align: center; }
+.btl-tab-piece {
+  padding: 5px 7px; border-radius: 6px; border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(146, 64, 14, 0.35); color: #fef3c7; font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.btl-tab-piece:hover { background: rgba(180, 83, 9, 0.55); }
+.btl-tab-piece.is-active { border-color: rgba(34, 197, 94, 0.9); background: rgba(34, 197, 94, 0.32); color: #dcfce7; }
+@media (max-width: 560px) {
+  .btl-tab-court, .btl-tab-tent { flex-direction: column-reverse; }
+  .btl-tab-yard { flex-direction: row; }
+  .btl-tab-veil .btl-tab-piece { writing-mode: horizontal-tb; }
+}
+
+/* Tool 9: Messianic Prophecies Fulfilled (GS-322) */
+.btl-mp-table-wrap { overflow: auto; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; }
+.btl-mp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.btl-mp-table th {
+  position: sticky; top: 0; text-align: left; padding: 7px 8px; background: rgba(15, 23, 42, 0.98);
+  color: #93c5fd; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+.btl-mp-table td { padding: 7px 8px; vertical-align: top; border-bottom: 1px solid rgba(148, 163, 184, 0.16); color: #e2e8f0; line-height: 1.4; }
+.btl-mp-table td .btl-ref { margin-top: 0; display: inline-block; }
+.btl-mp-group td { background: rgba(34, 197, 94, 0.14); color: #bbf7d0; font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+@media (max-width: 640px) {
+  .btl-mp-table thead { display: none; }
+  .btl-mp-table, .btl-mp-table tbody, .btl-mp-table tr, .btl-mp-table td { display: block; width: 100%; box-sizing: border-box; }
+  .btl-mp-table tr { border-bottom: 1px solid rgba(148, 163, 184, 0.3); padding: 4px 0; }
+  .btl-mp-table td { border-bottom: none; padding: 3px 8px; }
+  .btl-mp-table td[data-label]::before { content: attr(data-label) ": "; color: #93c5fd; font-weight: 700; font-size: 10.5px; text-transform: uppercase; }
+  .btl-mp-group td::before { content: none !important; }
+}
+/* Tool 10: Old Testament Roots of Revelation (GS-325) */
+.btl-ror-chips .btl-btn { padding: 4px 9px; font-size: 11.5px; }
+
+/* Tool 11: Seven Churches Side-by-Side Study Table (GS-325) */
+.btl-panel.btl-scc-panel.btl-wide { width: 980px; }
+.btl-scc-chips .btl-btn { padding: 4px 9px; font-size: 11.5px; }
+.btl-scc-table { font-size: 11.5px; }
+.btl-scc-table td:first-child { min-width: 92px; }
+.btl-scc-name { padding: 3px 7px; font-size: 11.5px; font-weight: 700; }
+.btl-scc-cards { display: none; }
+.btl-scc-focus-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.btl-scc-focus-name { font-size: 18px; font-weight: 800; color: #fde68a; }
+.btl-scc-focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.btl-scc-cell { border-radius: 8px; padding: 8px 9px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.24); border-left: 4px solid #eab308; color: #e2e8f0; line-height: 1.45; }
+.btl-scc-cell-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #93c5fd; margin-bottom: 3px; }
+.btl-scc-context { border-left-color: #f97316; }
+.btl-scc-title { border-left-color: #a78bfa; }
+.btl-scc-commend { border-left-color: #22c55e; }
+.btl-scc-warn { border-left-color: #ef4444; }
+.btl-scc-call { border-left-color: #38bdf8; }
+.btl-scc-promise { border-left-color: #facc15; }
+.btl-scc-large .btl-scc-table { font-size: 15px; }
+.btl-scc-large .btl-scc-focus-name { font-size: 26px; }
+.btl-scc-large .btl-scc-cell { font-size: 17px; }
+.btl-scc-large .btl-scc-cell-label { font-size: 13px; }
+@media (max-width: 640px) {
+  .btl-scc-focus-grid { grid-template-columns: 1fr; }
+}
+
+
+/* GS-328: Bible Image Gallery, Presentation Mode, Genealogy of Jesus */
+.btl-gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.btl-gal-thumb { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px; text-align: left; background: rgba(30,41,59,.75); border: 1px solid rgba(148,163,184,.3); border-radius: 9px; color: #e2e8f0; cursor: pointer; font: inherit; min-width: 0; }
+.btl-gal-thumb:hover, .btl-gal-thumb:focus-visible { border-color: #4ade80; outline: none; background: rgba(30,64,52,.75); }
+.btl-gal-thumb img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; background: #0f172a; }
+.btl-gal-thumb-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.btl-gal-tag { font-size: 11px; color: #7dd3fc; }
+.btl-gal-era { font-size: 10.5px; color: #fde68a; }
+.btl-gal-slide { z-index: 1300; }
+.btl-gal-slide .btl-body { background: #05080e; }
+.btl-gal-stage { flex: 1 1 auto; min-height: 180px; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; }
+.btl-gal-fullimg { flex: 1 1 auto; min-width: 0; width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+.btl-gal-slide:not(.is-full):not(.gsa-popup-fs) .btl-gal-stage { min-height: 240px; }
+.btl-gal-slide:not(.is-full):not(.gsa-popup-fs) .btl-gal-fullimg { max-height: 55vh; }
+.btl-gal-prev, .btl-gal-next { flex: 0 0 auto; font-size: 28px; line-height: 1; padding: 8px 13px; }
+.btl-gal-slide-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
+.btl-gal-slide-info { flex: 0 0 auto; }
+.btl-gal-slide-actions { flex: 0 0 auto; }
+.btl-gal-slide [hidden] { display: none !important; }
+
+html.btl-presenting .btl-present-hidden { display: none !important; }
+html.btl-presenting main.stage { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important; }
+html.btl-presenting .cesium-viewer-toolbar { display: none !important; }
+.btl-present-overlay { position: fixed; inset: 0; pointer-events: none !important; z-index: 2147483000; overflow: hidden; }
+.btl-present-overlay * { pointer-events: none !important; }
+.btl-spotlight { position: absolute; inset: 0; display: none; }
+.btl-laser-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ff2020; box-shadow: 0 0 6px 3px rgba(255,30,30,.95), 0 0 16px 7px rgba(255,0,0,.55); display: none; z-index: 2; }
+.btl-laser-trail { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: rgba(255,40,40,.65); animation: btl-laser-fade .45s linear forwards; }
+@keyframes btl-laser-fade { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(.3); } }
+.btl-present-bar { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 2147483100; display: flex; gap: 5px; align-items: center; padding: 5px 7px; border-radius: 999px; background: rgba(15,23,42,.62); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(6px); max-width: calc(100vw - 16px); box-sizing: border-box; }
+.btl-present-bar button { border: 1px solid rgba(255,255,255,.22); background: rgba(15,23,42,.55); color: #f8fafc; border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.btl-present-bar button.is-active { background: rgba(22,163,74,.85); border-color: #86efac; }
+.btl-present-red { width: 8px; height: 8px; border-radius: 50%; background: #ff3030; box-shadow: 0 0 5px #ff3030; }
+
+.btl-jg-panel { container-type: inline-size; }
+.btl-jg-content { display: flex; flex-direction: column; gap: 12px; }
+.btl-jg-section { display: flex; flex-direction: column; gap: 8px; }
+.btl-jg-heading { font-size: 13px; font-weight: 800; color: #fde68a; }
+.btl-jg-heading.is-matthew { color: #7dd3fc; }
+.btl-jg-heading.is-luke { color: #d8b4fe; }
+.btl-jg-root { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.btl-jg-root .btl-jg-node { max-width: 190px; }
+.btl-jg-arrow { color: #94a3b8; }
+.btl-jg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btl-jg-col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.btl-jg-node { display: flex; flex-direction: column; gap: 2px; width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 7px; border: 1px solid rgba(148,163,184,.3); background: rgba(30,41,59,.7); color: #e2e8f0; text-align: left; font: inherit; cursor: pointer; }
+.btl-jg-root .btl-jg-node { width: auto; }
+.btl-jg-node:hover, .btl-jg-node:focus-visible { border-color: #4ade80; outline: none; }
+.btl-jg-node.is-root { border-color: rgba(243,201,105,.55); background: rgba(120,83,14,.25); }
+.btl-jg-node.is-matthew { border-left: 3px solid #38bdf8; }
+.btl-jg-node.is-luke { border-left: 3px solid #c084fc; }
+.btl-jg-node.is-woman { border-left: 3px solid #f472b6; }
+.btl-jg-node.is-inferred { border-style: dashed; }
+.btl-jg-name { font-size: 12.5px; font-weight: 700; }
+.btl-jg-ref { font-size: 10.5px; color: #94a3b8; }
+.btl-jg-note { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+.btl-jg-group { margin-top: 6px; padding: 5px 7px; border-radius: 6px; background: rgba(56,189,248,.16); color: #bae6fd; font-size: 11.5px; font-weight: 700; }
+.btl-jg-final { text-align: center; padding: 10px; border-radius: 8px; background: rgba(22,163,74,.2); border: 1px solid rgba(74,222,128,.5); color: #f0fdf4; font-weight: 800; }
+.btl-jg-women { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.btl-jg-why p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #e2e8f0; }
+.btl-jg-details > summary { cursor: pointer; font-weight: 700; color: #fde68a; padding: 6px 0; }
+.btl-jg-table { width: 100%; }
+.btl-jg-panel .btl-jg-filter { flex: 0 1 auto; }
+@media (max-width: 640px) {
+  .btl-gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .btl-jg-cols { grid-template-columns: 1fr; }
+  .btl-gal-prev, .btl-gal-next { padding: 6px 8px; font-size: 22px; }
+  .btl-present-bar { flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+  .btl-present-bar button { padding: 5px 8px; font-size: 11px; }
+}

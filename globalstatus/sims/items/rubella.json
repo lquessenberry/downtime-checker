@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "rubella",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Rubella",
+  "class": "Contagious virus that is usually mild and can harm a developing baby.",
+  "agent": "Rubella virus",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Rubella virus, sometimes called German measles"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone who is not immune; the greatest harm is to a developing baby"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets from coughs or sneezes, or direct contact with secretions"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC average 17 days; Pink Book average 14 days; WHO usually 2 to 3 weeks"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Rubella vaccine; there is no specific antiviral treatment"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious virus that is usually mild and can cause birth defects"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1814"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Rubella is a contagious viral illness that is usually mild in children and adults. Its main danger is infection in pregnancy, which can cause miscarriage, stillbirth, or serious birth defects. The virus still spreads in many parts of the world, and vaccination prevents it.",
+  "affects": "The virus enters through the nose or throat and can then spread through the body. In many people it causes a short rash and swollen lymph nodes, and some people have no symptoms. In early pregnancy it can infect the fetus and damage the heart, hearing, or eyes.",
+  "details": "The Pink Book says rubella was first described as a separate disease in the German medical literature in 1814, and it does not name a country or city. WHO estimates 100,000 infants are born with congenital rubella syndrome each year and says a woman infected early in pregnancy has a 90 percent chance of passing the virus to the fetus, and those figures are not a single death rate. The illness is still circulating as of 2026 because the WHO fact sheet dated July 2026 still describes worldwide infection, even though endemic spread has ended in some regions.",
+  "symptoms": [
+    "Red rash that starts on the face",
+    "Low-grade fever",
+    "Swollen lymph nodes",
+    "Headache",
+    "Sore throat",
+    "Pink eye",
+    "Joint pain in some adults"
+  ],
+  "transmission": [
+    "CDC says it spreads by droplets or direct contact with nose and throat secretions",
+    "People can spread it from 7 days before the rash to 7 days after the rash",
+    "CDC says about 25 to 50 percent of people have no symptoms and can still spread it",
+    "A pregnant person can pass the virus to a developing baby",
+    "Infants with congenital rubella can shed virus for a year or more"
+  ],
+  "treatment": [
+    "There is no specific antiviral treatment",
+    "Many people recover with rest",
+    "Medicine names are not copied",
+    "Pregnancy infection and serious illness need medical care",
+    "Vaccination is the way to prevent infection"
+  ],
+  "protective": [
+    "Stay up to date on measles, mumps, and rubella vaccination",
+    "CDC says people with rubella should stay apart from others for 7 days after the rash starts",
+    "Tell close contacts, especially anyone who is pregnant",
+    "Cover coughs and wash hands",
+    "WHO says vaccination is the best way to avoid illness and spread"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says rubella spreads by droplets or direct contact with nose and throat secretions."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC gives an average of 17 days. The Pink Book gives an average of 14 days. WHO says symptoms usually appear in 2 to 3 weeks."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "The rash often lasts about 3 days on CDC pages. WHO says the rash lasts 1 to 3 days. Joint symptoms have other spans."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "There is no specific antiviral treatment. Many people rest at home. Pregnancy infection and serious illness need medical care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Most illness is mild. Infection in pregnancy can cause miscarriage, stillbirth, or birth defects."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Rubella, 5 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rubella/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Rubella, 15 July 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rubella/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rubella Symptoms and Complications, 17 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rubella/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 20: Rubella, 25 April 2024",
+      "publisher": "CDC Pink Book",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-20-rubella.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rubella, 15 July 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rubella",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Description",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says rubella was first described as a separate disease in the German medical literature in 1814. The page names no city. Virus isolation in 1962 is not the description year."
+    },
+    {
+      "id": "s2",
+      "label": "Elimination years",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says rubella was declared eliminated in the United States in 2004. The Pink Book says the Americas eliminated endemic rubella in 2009. WHO says that region was declared free of endemic transmission in 2015. Those years are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Contagious windows",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says people can spread rubella from 7 days before the rash to 7 days after it. WHO says the most infectious period is usually 1 to 5 days after the rash. Infants with congenital infection may shed virus for a year or more."
+    },
+    {
+      "id": "s4",
+      "label": "Birth defects",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO estimates that 100,000 infants are born with congenital rubella syndrome each year. It also says a woman infected early in pregnancy has a 90 percent chance of passing the virus to the fetus. Those figures are not one death rate."
+    },
+    {
+      "id": "s5",
+      "label": "Current illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A WHO fact sheet dated 15 July 2026 still describes rubella as a worldwide infection. Endemic spread has ended in some regions, and cases still occur elsewhere."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Rubella, 5 June 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rubella/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Rubella, 15 July 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rubella/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Rubella Symptoms and Complications, 17 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rubella/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

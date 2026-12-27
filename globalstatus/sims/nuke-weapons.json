@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "20261129n1",
+  "version": "20261202n1",
   "disclaimer": "Illustrative public-education simulation, not a prediction and not a targeting tool.",
   "items": [
     {
@@ -123,26 +123,258 @@
     {
       "id": "nk-2006",
       "name": "North Korean weapon tested in 2006",
+      "class": "Nuclear · announced test · 0.5 to 15 kt",
+      "origin_country": "North Korea",
+      "year": 2006,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": null,
+      "status_label": "Test only",
       "yield_amount": 500,
       "yield_unit": "0.001",
       "yield_label": "500 t",
-      "details_pending": true
+      "discovering_country": "North Korea",
+      "discovery_year": 2006,
+      "details": "North Korea's announced nuclear test of 9 October 2006 is recorded by the U.S. Geological Survey as a magnitude 4.3 nuclear explosion at 01:35:28 UTC. The Survey's event record says it was felt at Kimchaek. An earlier Survey report that week gave magnitude 4.2 and described the event as 65 km north of Kimchaek, 90 km southwest of Chongjin, and 185 km south of Yanji. On 16 October 2006 the office of the U.S. Director of National Intelligence said air samples confirmed an underground nuclear explosion that day in the vicinity of P'unggye, with a yield of less than a kiloton. Physics Today also reports a Russian figure of 5 to 15 kilotons and a South Korean and French figure of 0.5 to 0.8 kilotons. The CTBTO International Data Centre issued its reviewed bulletin for the event late on 11 October 2006.",
+      "history": [
+        {
+          "name": "Felt report",
+          "years": "2006",
+          "place": "Kimchaek, North Hamgyong, North Korea",
+          "lat": 40.674265,
+          "lon": 129.1994761,
+          "summary": "The USGS reviewed event record says the 9 October 2006 nuclear explosion was felt at Kimchaek."
+        },
+        {
+          "name": "Named vicinity",
+          "years": "2006",
+          "place": "Punggye-ri, Kilju, North Hamgyong, North Korea",
+          "lat": 41.1512088,
+          "lon": 129.1520977,
+          "summary": "The U.S. Director of National Intelligence said the 9 October 2006 explosion was in the vicinity of P'unggye."
+        },
+        {
+          "name": "Distance reference",
+          "years": "2006",
+          "place": "Yanji, Jilin, China",
+          "lat": 42.9047375,
+          "lon": 129.5043827,
+          "summary": "An early USGS report places the 9 October 2006 event 185 km south of Yanji."
+        },
+        {
+          "name": "Distance reference",
+          "years": "2006",
+          "place": "Chongjin, North Hamgyong, North Korea",
+          "lat": 41.783248,
+          "lon": 129.8206615,
+          "summary": "The same early USGS report places the event 90 km southwest of Chongjin."
+        }
+      ],
+      "sources": [
+        {
+          "title": "M 4.3 Nuclear Explosion, event usp000eurb",
+          "publisher": "U.S. Geological Survey",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usp000eurb&format=geojson",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Magnitude 4.2, North Korea, event ustqab, page last modified 12 October 2006",
+          "publisher": "U.S. Geological Survey, captured by the Internet Archive",
+          "url": "https://web.archive.org/web/20061013041024/http://earthquake.usgs.gov/eqcenter/recenteqsww/Quakes/ustqab.php",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "What we know about North Korea's nuclear tests",
+          "publisher": "Physics Today",
+          "url": "https://physicstoday.aip.org/news/what-we-know-about-north-koreas-nuclear-tests",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Technical Analysis of the DPRK Nuclear Test",
+          "publisher": "Nautilus Institute",
+          "url": "https://nautilus.org/napsnet/napsnet-special-reports/technical-analysis-of-the-dprk-nuclear-test/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "North Korea: a real test for the CTBT verification system?",
+          "publisher": "CTBTO Spectrum",
+          "url": "https://www.ctbto.org/sites/default/files/Documents/p24.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures on opened pages do not agree. The Director of National Intelligence statement of 16 October 2006, quoted by Physics Today and by the Nautilus Institute, says the yield was less than a kiloton. Physics Today says North Korea told China to expect 4 kilotons, that Russian defense minister Sergey Ivanov gave 5 to 15 kilotons, and that South Korean and French government geologists gave 0.5 to 0.8 kilotons. The Nautilus Institute gives its own estimate of about 0.5 to 0.9 kilotons from the magnitudes it cites. The card uses 0.5 to 15 kilotons, the span of the point figures in the Physics Today article, not an average. Magnitude: the reviewed USGS record is 4.3 at 41.294 N, 129.094 E. The early USGS page of 12 October 2006 is 4.2 at 41.277 N, 129.114 E. The Nautilus article says the USGS published 4.2 at 41.294 N, 129.134 E, and says the CTBTO announced 4.0. The CTBTO Spectrum article opened here does not state a magnitude or a yield. Those epicenters are not used as row coordinates. Coordinates are OpenStreetMap place points retrieved 29 November 2026. Kimchaek and Yanji are city nodes. Punggye-ri is the Kilju County village polygon center. A separate Nominatim object for the nuclear test site was not used. Chongjin is the city boundary center because the search returned no separate city node. CONFIDENCE: low that the Punggye-ri polygon center is the settlement people mean by P'unggye, because the village polygon is large. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list."
     },
     {
       "id": "nk-2009",
       "name": "North Korean weapon tested in 2009",
+      "class": "Nuclear · announced test · 1.6 to 7 kt",
+      "origin_country": "North Korea",
+      "year": 2009,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": null,
+      "status_label": "Test only",
       "yield_amount": 6,
       "yield_unit": "1",
       "yield_label": "6 kt",
-      "details_pending": true
+      "discovering_country": "North Korea",
+      "discovery_year": 2009,
+      "details": "On 25 May 2009 North Korea announced a second nuclear test. The SIPRI Yearbook 2010 records the explosion at 00:54 UTC and says the Korean Central News Agency called it an underground nuclear test. The U.S. Geological Survey lists the event as a magnitude 4.7 nuclear explosion. SIPRI says most public estimates of the yield were between 2 and 7 kilotons, and that in June 2009 the U.S. government estimated the yield as approximately a few kilotons. Physics Today places the event about 40 miles northwest of Kimchaek and reports analyst figures of about 4 kilotons and as low as 1.6 kilotons. A Bulletin of the Atomic Scientists article the next day gave a yield range of 2 to 6 kilotons and treated 4 kilotons or smaller as likely.",
+      "history": [
+        {
+          "name": "Location description",
+          "years": "2009",
+          "place": "Kimchaek, North Hamgyong, North Korea",
+          "lat": 40.674265,
+          "lon": 129.1994761,
+          "summary": "Physics Today places the 25 May 2009 event about 40 miles northwest of the city of Kimchaek."
+        },
+        {
+          "name": "Data centre reading",
+          "years": "2009",
+          "place": "Vienna, Austria",
+          "lat": 48.2083537,
+          "lon": 16.3725042,
+          "summary": "SIPRI's table gives the International Data Centre in Vienna a magnitude of 4.52 for the 25 May 2009 event."
+        },
+        {
+          "name": "Data centre reading",
+          "years": "2009",
+          "place": "Denver, Colorado, United States",
+          "lat": 39.7392364,
+          "lon": -104.984862,
+          "summary": "The same SIPRI table gives the U.S. National Earthquake Information Center in Denver a magnitude of 4.7."
+        }
+      ],
+      "sources": [
+        {
+          "title": "M 4.7 Nuclear Explosion, event usp000gxgc",
+          "publisher": "U.S. Geological Survey",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usp000gxgc&format=geojson",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Appendix 8B, Nuclear explosions, 1945-2009, SIPRI Yearbook 2010",
+          "publisher": "Stockholm International Peace Research Institute",
+          "url": "https://www.sipri.org/sites/default/files/SIPRIYB201008B.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "What we know about North Korea's nuclear tests",
+          "publisher": "Physics Today",
+          "url": "https://physicstoday.aip.org/news/what-we-know-about-north-koreas-nuclear-tests",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "The North Korean nuclear test: What the seismic data says",
+          "publisher": "Bulletin of the Atomic Scientists, captured by the Internet Archive",
+          "url": "https://web.archive.org/web/20090528161909/http://www.thebulletin.org/web-edition/features/the-north-korean-nuclear-test-what-the-seismic-data-says",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures on opened pages do not agree. SIPRI says most estimates were 2 to 7 kilotons and that the U.S. government said approximately a few kilotons. Physics Today reports Martin Kalinowski at about 4 kilotons and Andreas Persbo as low as 1.6 kilotons. Jeffrey Park in the Bulletin gives 2 to 6 kilotons and says 4 or smaller was likely. The card uses 1.6 to 7 kilotons, the span of those numeric figures, not an average. Magnitude: the reviewed USGS record is 4.7 at 41.303 N, 129.037 E. SIPRI's table, using figures current in 2009, lists the Denver center at 4.7 and 41.306 N, 129.029 E, and the Vienna centre at 4.52 and 41.3110 N, 129.0464 E. The same table also lists Beijing 4.6, Obninsk 5.0, and Karasjok 4.7. Those epicenters are not used as row coordinates. Coordinates are OpenStreetMap place points retrieved 29 November 2026: the Kimchaek city node, the Vienna city point, and the Denver city point. They are not a test tunnel and not an office door. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list."
     },
     {
       "id": "nk-2013",
       "name": "North Korean weapon tested in 2013",
+      "class": "Nuclear · announced test · 4 to 39.5 kt",
+      "origin_country": "North Korea",
+      "year": 2013,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": null,
+      "status_label": "Test only",
       "yield_amount": 10,
       "yield_unit": "1",
       "yield_label": "10 kt",
-      "details_pending": true
+      "discovering_country": "North Korea",
+      "discovery_year": 2013,
+      "details": "On 12 February 2013 North Korea announced its third nuclear test. The U.S. Geological Survey records a magnitude 5.1 nuclear explosion at 02:57:51 UTC and says it was felt at Chongjin, at Kilju, and at Tumen in China. The Survey first reported magnitude 4.9 and later revised it to 5.1. James Acton of the Carnegie Endowment writes that the U.S. Director of National Intelligence called the yield several kilotons, that the South Korean government gave 6 to 7 kilotons, and that his own estimate was 4 to 15 kilotons. An IRIS page records a separate estimate of 14.8 to 39.5 kilotons, with 19.8 described as most likely, from a comparison at a station in Mudanjiang.",
+      "history": [
+        {
+          "name": "Felt report",
+          "years": "2013",
+          "place": "Chongjin, North Hamgyong, North Korea",
+          "lat": 41.783248,
+          "lon": 129.8206615,
+          "summary": "The USGS event record says the 12 February 2013 nuclear explosion was felt at Chongjin."
+        },
+        {
+          "name": "Distance reference",
+          "years": "2013",
+          "place": "Kilju, North Hamgyong, North Korea",
+          "lat": 40.9642445,
+          "lon": 129.3337322,
+          "summary": "The IRIS page, citing an early USGS notice, places the event 43 km north-northwest of Kilju."
+        },
+        {
+          "name": "Station comparison",
+          "years": "2013",
+          "place": "Mudanjiang, Heilongjiang, China",
+          "lat": 44.5790216,
+          "lon": 129.6113766,
+          "summary": "The IRIS page says a station in Mudanjiang, about 380 km away, was used in a yield comparison for this test."
+        },
+        {
+          "name": "Felt report",
+          "years": "2013",
+          "place": "Tumen, Jilin, China",
+          "lat": 42.9653277,
+          "lon": 129.8365626,
+          "summary": "The USGS event record says the explosion was also felt at Tumen, China."
+        }
+      ],
+      "sources": [
+        {
+          "title": "M 5.1 Nuclear Explosion, event usc000f5t0",
+          "publisher": "U.S. Geological Survey",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usc000f5t0&format=geojson",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Special Event: North Korea nuclear explosion, 12 February 2013",
+          "publisher": "NSF SAGE / IRIS",
+          "url": "https://ds.iris.edu/ds/nodes/dmc/specialevents/2013/02/12/north-korea-nuclear-explosion/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Nuclear Defiance out of North Korea",
+          "publisher": "Carnegie Endowment for International Peace",
+          "url": "https://carnegieendowment.org/posts/2013/02/nuclear-defiance-out-of-north-korea",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "2013 North Korean nuclear test",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2013_North_Korean_nuclear_test",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures on opened pages do not agree. Carnegie cites the U.S. Director of National Intelligence for \"several kilotons,\" the South Korean government for 6 to 7 kilotons, and gives Acton's own range of 4 to 15 kilotons. The IRIS page reports Rick Aster's comparison, based on earlier estimates by Kalinowski and others, of 14.8 to 39.5 kilotons, with 19.8 called most likely. The card uses 4 to 39.5 kilotons, the span of those numeric figures, not an average. A Wikipedia page lists further national estimates. Those figures are not used here because the underlying reports were not opened. Magnitude: the reviewed USGS record is 5.1. Carnegie and Wikipedia both say the first public figure was 4.9. The IRIS page also prints an early location of 41.307 N, 129.076 E and says it was preliminary. The reviewed USGS coordinates in the event record opened here are 41.299 N, 129.004 E. Those epicenters are not used as row coordinates. Coordinates are OpenStreetMap place points retrieved 29 November 2026. Kilju is the town node of Kilju-eup. Mudanjiang is the city node, not the seismometer. Chongjin and Tumen are city boundary centers. A Tumen river result was not used. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list."
     },
     {
       "id": "improvised-heu",
@@ -371,18 +603,182 @@
     {
       "id": "pakistan",
       "name": "Largest Pakistani weapon tested",
+      "class": "Nuclear · announced test · 1 to 40 kt",
+      "origin_country": "Pakistan",
+      "year": 1998,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": null,
+      "status_label": "Test only",
       "yield_amount": 45,
       "yield_unit": "1",
       "yield_label": "45 kt",
-      "details_pending": true
+      "discovering_country": "Pakistan",
+      "discovery_year": 1998,
+      "details": "On 28 May 1998 Pakistan announced nuclear tests in Balochistan. The U.S. Geological Survey records a magnitude 4.8 nuclear explosion at 10:16:15 UTC that day and describes the place as 37 km east of Dalbandin. The Nuclear Weapon Archive calls this test Chagai-I and places it at Ras Koh in Chagai District, Balochistan. A statement by Prime Minister Nawaz Sharif, datelined Islamabad, says five tests were conducted and that the results were as expected. Published yields do not agree: the Federation of American Scientists says the Pakistan Atomic Energy Commission reported a total of up to 40 kilotons for those five tests and lists an announced 25 to 36 kilotons for the largest, while seismic estimates on the opened pages run from 1 to 6 kilotons up to about 9 to 12 kilotons for the day. On 30 May the Survey records a smaller magnitude 4.6 nuclear explosion, so the 28 May test is the largest in the series.",
+      "history": [
+        {
+          "name": "Announcement",
+          "years": "1998",
+          "place": "Islamabad, Pakistan",
+          "lat": 33.6938118,
+          "lon": 73.0651511,
+          "summary": "The text of Sharif's statement on the tests is datelined Islamabad, 29 May 1998. The point is the city."
+        },
+        {
+          "name": "Nearby town",
+          "years": "1998",
+          "place": "Dalbandin, Balochistan, Pakistan",
+          "lat": 28.8963483,
+          "lon": 64.4097124,
+          "summary": "USGS says the 28 May 1998 nuclear explosion was 37 km east of Dalbandin. The point is the town, not the epicenter."
+        },
+        {
+          "name": "Later smaller test",
+          "years": "1998",
+          "place": "Kharan, Balochistan, Pakistan",
+          "lat": 28.5807325,
+          "lon": 65.4207071,
+          "summary": "The Nuclear Weapon Archive says the smaller 30 May 1998 test was at Kharan. The point is the town."
+        }
+      ],
+      "sources": [
+        {
+          "title": "M 4.8 Nuclear Explosion, event usp0008nv3",
+          "publisher": "U.S. Geological Survey",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usp0008nv3&format=geojson",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "M 4.6 Nuclear Explosion, event usp0008nzp",
+          "publisher": "U.S. Geological Survey",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=usp0008nzp&format=geojson",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Pakistan's Nuclear Weapons Program, 1998: The Year of Testing",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Pakistan/PakTests.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Pakistan's Nuclear Tests, Seismic Data",
+          "publisher": "Berkeley Seismological Laboratory",
+          "url": "https://seismo.berkeley.edu/~rallen/research/nuke/Pakistan.May98/seismic.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Pakistan Nuclear Weapons",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/pakistan/nuke/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Chagai Hills",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/pakistan/facility/chagai.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Text of Prime Minister Muhammad Nawaz Sharif's statement on the tests",
+          "publisher": "Associated Press of Pakistan text, via the Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Pakistan/SharifAnnounce.txt",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures for the 28 May 1998 test do not agree. Berkeley estimates somewhere between 1 and 6 kilotons from the magnitudes, against a Pakistani claim of 12 and 25 kilotons for two of the tests, which that page says would be about 37 kilotons if added. The Nuclear Weapon Archive table gives about 9 kilotons, a possible range of 5 to 20, and claimed yields of 18 to 40. On that page, a Wallace formula gives 8 to 12 kilotons, Barker and coauthors give 9 kilotons with a 6 to 13 range, and Walter gives 5 to 20. The same page reports an A.Q. Khan claim of about 30 to 35 kilotons for the largest and a Pakistan Atomic Energy Commission statement of up to 40 kilotons for the five blasts. FAS states the Commission total of up to 40 kilotons and a claimed Richter magnitude of 5.0, lists an announced 25 to 36 kilotons for the largest device, and cites the Southern Arizona Seismic Observatory for a seismic total of 9 to 12 kilotons. The card uses 1 to 40 kilotons, the span of those opened figures, not an average. The 30 May test is smaller on every opened seismic comparison: USGS magnitude 4.6 against 4.8, Berkeley about 1 kiloton with reports up to 18, FAS an announced 12 kilotons and an estimate of 4 to 6, and the Archive estimates of 4 to 6 or 3 to 11. USGS does not print a yield. The Archive says the USGS magnitude on 28 May was 4.9; the opened reviewed record says 4.8. Berkeley gives NEIC mb 4.8 and pIDC mb 4.6 for 28 May. FAS says the tests were south of the Chagai Hills, not in them. Coordinates are OpenStreetMap place points retrieved 29 November 2026. Islamabad is the city node. Dalbandin is the town node, not the railway station. The opened USGS epicenter is 28.902 N, 64.789 E. The Archive cites an earlier USGS point of 28.950 N, 64.720 E and a PIDC center of 28.9032 N, 64.8933 E. Those points are not used. Kharan is the town node. The Archive places the 30 May test in the Kharan valley, while USGS describes that explosion as 79 km southwest of Dalbandin, epicenter 28.493 N, 63.731 E. CONFIDENCE: low that the Kharan town node is the valley in that account. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list."
     },
     {
       "id": "india",
       "name": "Largest Indian weapon tested",
+      "class": "Nuclear · announced test · 12 to 60 kt",
+      "origin_country": "India",
+      "year": 1998,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": null,
+      "status_label": "Test only",
       "yield_amount": 60,
       "yield_unit": "1",
       "yield_label": "60 kt",
-      "details_pending": true
+      "discovering_country": "India",
+      "discovery_year": 1998,
+      "details": "India's largest announced nuclear test was part of the Pokhran-II series in May 1998. A Press Information Bureau statement says five tests were conducted on 11 and 13 May 1998 at the Pokhran range in Rajasthan, and that the largest device on 11 May was given as 45 kilotons. The same statement cites radiochemical measurements of 50, plus or minus 10, kilotons for that device. The Federation of American Scientists says the Indian claim for that device has also been given as about 43 kilotons, and as 43 to 60 kilotons, while seismic estimates cited there were 12 to 25 kilotons. The Nuclear Weapon Archive, reviewing the public argument, treats about 31 kilotons, with an upper figure around 35, as the more plausible yield. A BARC newsletter gives about 60 kilotons as the combined yield of the explosions on 11 to 13 May, which is a total for the series rather than a figure for the single largest device.",
+      "history": [
+        {
+          "name": "Test series",
+          "years": "1998",
+          "place": "Pokhran, Rajasthan, India",
+          "lat": 26.9198813,
+          "lon": 71.9197573,
+          "summary": "The Press Information Bureau says the May 1998 tests were at the Pokhran range in Rajasthan. The point is the town."
+        },
+        {
+          "name": "Named village",
+          "years": "1998",
+          "place": "Khetolai, Rajasthan, India",
+          "lat": 27.0221453,
+          "lon": 71.7122127,
+          "summary": "The same statement names Khetolai, about 5 km from the test, when it gives the 45 kiloton figure."
+        },
+        {
+          "name": "Magnitude reports",
+          "years": "1998",
+          "place": "Arlington, Virginia, United States",
+          "lat": 38.8903961,
+          "lon": -77.0841585,
+          "summary": "A BARC newsletter says body-wave magnitudes for these tests were reported by the International Data Centre in Arlington."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Press statement on the Pokhran-II tests",
+          "publisher": "Press Information Bureau, Government of India",
+          "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=52814",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "India nuclear forces",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/india/nuke/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Update on the yield of May 11-13, 1998 nuclear detonations at Pokhran",
+          "publisher": "BARC Newsletter, via the Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/india/nuke/981100-barc.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "What Are the Real Yields of India's Tests?",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/India/IndiaRealYields.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Pokhran-II",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pokhran-II",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures for the largest device do not agree. The Press Information Bureau states 45 kilotons and also cites radiochemical measurements of 50 plus or minus 10 kilotons. FAS says the claim has been given as about 43 kilotons and as 43 to 60 kilotons, and that seismic estimates were 12 to 25 kilotons. The Nuclear Weapon Archive argues for about 31 kilotons, with an upper figure around 35. The BARC newsletter's figure of about 60 kilotons is the combined yield of the 11 to 13 May explosions, not a separate measurement of the single largest device. The card uses 12 to 60 kilotons, the span of the figures those pages attach to the largest device or to the Indian claim for it, not an average. The 1974 test is smaller on every opened page that gives both, so Pokhran-II is the largest Indian test in this set. Coordinates are OpenStreetMap place points retrieved 29 November 2026: Pokhran town, Khetolai village in Pokaran tehsil, and the Arlington city node. They are not a shaft. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list."
     },
     {
       "id": "w76",
@@ -430,10 +826,86 @@
     {
       "id": "nk-2017",
       "name": "North Korean weapon tested in 2017",
+      "class": "Nuclear · announced test · 30 to 328 kt",
+      "origin_country": "North Korea",
+      "year": 2017,
+      "year_basis": "first_tested",
+      "status": "test_only",
+      "in_service_until": null,
+      "status_label": "Test only",
       "yield_amount": 150,
       "yield_unit": "1",
       "yield_label": "150 kt",
-      "details_pending": true
+      "discovering_country": "North Korea",
+      "discovery_year": 2017,
+      "details": "On 3 September 2017 North Korea carried out its sixth announced nuclear test. The U.S. Geological Survey records it as a magnitude 6.3 nuclear explosion. An IRIS page gives the time as 03:30:01 UTC. NORSAR assessed the magnitude as 6.1 and the yield as 250 kilotons, and called this the largest of North Korea's tests. An American Geophysical Union news release describes a later study that put the yield at about 250 kilotons, inside a range of 148 to 328, and says earlier published estimates ran from 30 to 300 kilotons. The same release says a report in The Diplomat gave a U.S. intelligence estimate of 140 kilotons.",
+      "history": [
+        {
+          "name": "Named test area",
+          "years": "2017",
+          "place": "Punggye-ri, Kilju, North Hamgyong, North Korea",
+          "lat": 41.1512088,
+          "lon": 129.1520977,
+          "summary": "NORSAR says the 3 September 2017 test was at the Punggye-ri test site. The point used here is the village."
+        },
+        {
+          "name": "Distance reference",
+          "years": "2017",
+          "place": "Pyongyang, North Korea",
+          "lat": 39.0196585,
+          "lon": 125.7526222,
+          "summary": "NORSAR says that site is about 375 km from the capital, Pyongyang."
+        },
+        {
+          "name": "Recording center",
+          "years": "2017",
+          "place": "Kjeller, Akershus, Norway",
+          "lat": 59.9738693,
+          "lon": 11.0475937,
+          "summary": "NORSAR, which published the 250 kiloton estimate, lists its address in Kjeller. The point is the village."
+        }
+      ],
+      "sources": [
+        {
+          "title": "M 6.3 Nuclear Explosion, event us2000aert",
+          "publisher": "U.S. Geological Survey",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us2000aert&format=geojson",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Summing up the nuclear test in North Korea on 3 September 2017",
+          "publisher": "NORSAR",
+          "url": "https://www.norsar.no/news/summing-up-the-nuclear-test-in-north-korea-on-3-september-2017",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "2017 North Korean nuclear test order of magnitude larger than previous tests",
+          "publisher": "American Geophysical Union",
+          "url": "https://news.agu.org/press-release/2017-north-korean-nuclear-test-order-of-magnitude-larger-than-previous-tests-new-study-finds/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Special Event: 2017 North Korean nuclear test",
+          "publisher": "NSF SAGE / IRIS",
+          "url": "https://ds.iris.edu/ds/nodes/dmc/specialevents/2017/09/03/2017-north-korean-nuclear-test/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "2017 North Korean nuclear test",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2017_North_Korean_nuclear_test",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures on opened pages do not agree. NORSAR gives 250 kilotons. The AGU release gives a study range of 148 to 328 kilotons, with about 250 as the study's figure, and says previously published estimates ran from 30 to 300 kilotons. It also says The Diplomat reported a U.S. intelligence estimate of 140 kilotons. The card uses 30 to 328 kilotons, the span of those figures, not an average. Magnitude: USGS 6.3, NORSAR 6.1. The reviewed USGS coordinates in the event record are 41.3324 N, 129.0297 E. The IRIS page prints an early location of 41.343 N, 129.036 E. Those epicenters are not used as row coordinates. Coordinates are OpenStreetMap place points retrieved 29 November 2026. Punggye-ri is the Kilju County village polygon center, not the nuclear-test-site object. Pyongyang is the city boundary center because the search returned no separate city node. Kjeller is the village node, not the institute street. CONFIDENCE: low that the Punggye-ri polygon center is the settlement meant by that name, because the village polygon is large. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list."
     },
     {
       "id": "w80",
@@ -451,16 +923,7 @@
       "discovering_country": "United States",
       "discovery_year": 1981,
       "details": "The W80 was developed at Lawrence Livermore National Laboratory and entered service in 1981 on the AGM-86 Air-Launched Cruise Missile. It later armed the AGM-129 Advanced Cruise Missile and the nuclear Tomahawk sea-launched cruise missile. Public sources list selectable yields of 5 or 150 kilotons. A life-extension version (W80-4) is in production for the future Long-Range Standoff missile. The warhead remains in the U.S. stockpile as of 2026.",
-      "history": [
-        {
-          "name": "Livermore design",
-          "years": "1970s–1980s",
-          "place": "Lawrence Livermore National Laboratory, Livermore, California, United States",
-          "lat": 37.68,
-          "lon": -121.77,
-          "summary": "Design center."
-        }
-      ],
+      "history": [],
       "sources": [
         {
           "title": "The W80 Warhead",
@@ -481,9 +944,9 @@
           "accessed": "2026-11-29"
         }
       ],
-      "last_reviewed": "2026-11-29",
+      "last_reviewed": "2026-12-02",
       "details_pending": false,
-      "notes": "Livermore coordinates used because this is a Livermore design; a Los Alamos pin from the upload was not kept."
+      "notes": "The Livermore laboratory pin was removed. It marked a laboratory, and the card file has no other design place from a named public source."
     },
     {
       "id": "w87",
@@ -501,16 +964,7 @@
       "discovering_country": "United States",
       "discovery_year": 1986,
       "details": "The W87 was developed at Lawrence Livermore National Laboratory and entered service in 1986 on the LGM-118 Peacekeeper ICBM. After the Peacekeeper was retired, the warhead was transferred to the Minuteman III. A life-extension program (W87-1) is underway for the future Sentinel ICBM. Public sources list the yield as approximately 300 kilotons. The warhead remains in the U.S. stockpile as of 2026.",
-      "history": [
-        {
-          "name": "Livermore design",
-          "years": "1970s–1980s",
-          "place": "Lawrence Livermore National Laboratory, Livermore, California, United States",
-          "lat": 37.68,
-          "lon": -121.77,
-          "summary": "Design center."
-        }
-      ],
+      "history": [],
       "sources": [
         {
           "title": "The W87 Warhead",
@@ -525,17 +979,105 @@
           "accessed": "2026-11-29"
         }
       ],
-      "last_reviewed": "2026-11-29",
+      "last_reviewed": "2026-12-02",
       "details_pending": false,
-      "notes": "Livermore coordinates used because this is a Livermore design; a Los Alamos pin from the upload was not kept."
+      "notes": "The Livermore laboratory pin was removed. It marked a laboratory, and the card file has no other design place from a named public source."
     },
     {
       "id": "tn8081",
       "name": "TN 80/81",
+      "class": "Nuclear · air-launched missile warhead · 300 kt",
+      "origin_country": "France",
+      "year": 1986,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 2010,
+      "status_label": "Out of service 2010",
       "yield_amount": 300,
       "yield_unit": "1",
       "yield_label": "300 kt",
-      "details_pending": true
+      "discovering_country": "France",
+      "discovery_year": 1986,
+      "details": "The TN-80 and the TN-81 are the French warheads associated with the ASMP air-launched missile. GlobalSecurity says the ASMP became operational in May 1986 on the Mirage IVP and beginning in 1988 on the Mirage 2000N, and its specifications table gives the warhead as 300 kilotons. The same page says 60 TN81 warheads were built. An Observatoire des armes nucléaires françaises table gives the TN-80 a service span of 1 September 1985 to 1 July 1996 on the Mirage IVP, and gives the TN-81 entry dates of 1 July 1988 on the Mirage 2000N and April 1989 on the Super Etendard, each at 300 kilotons. A French finance-bill text carried by GlobalSecurity says the TN 81 would start to be withdrawn in 2007 and replaced by a new warhead, the TNA. GlobalSecurity says that successor's missile, the ASMPA, was declared operational in 2009.",
+      "history": [
+        {
+          "name": "Mirage 2000N squadron",
+          "years": "1988",
+          "place": "Luxeuil-les-Bains, Haute-Saône, France",
+          "lat": 47.817177,
+          "lon": 6.3808865,
+          "summary": "GlobalSecurity says squadron 1/4 was declared operational on the Mirage 2000N in July 1988 at Luxeuil and that the aircraft carry the ASMP."
+        },
+        {
+          "name": "Mirage 2000N squadrons",
+          "years": "2001",
+          "place": "Istres, Bouches-du-Rhône, France",
+          "lat": 43.5139051,
+          "lon": 4.9884323,
+          "summary": "The Nuclear Weapon Archive, as of 1 May 2001, says the Mirage 2000N nuclear squadrons were at Luxeuil and Istres."
+        },
+        {
+          "name": "Successor commissioned",
+          "years": "2010",
+          "place": "Saint-Dizier, Haute-Marne, France",
+          "lat": 48.6371125,
+          "lon": 4.9473513,
+          "summary": "GlobalSecurity says the ASMP-A was commissioned on the Rafale at Saint-Dizier in July 2010, and that the TNA was meant to replace the TN81."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ASMP",
+          "publisher": "GlobalSecurity",
+          "url": "https://www.globalsecurity.org/wmd/world/france/asmp.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Base de Luxeuil",
+          "publisher": "GlobalSecurity",
+          "url": "https://www.globalsecurity.org/wmd/world/france/luxeuil.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Projet de loi de finances pour 2000, airborne component",
+          "publisher": "GlobalSecurity, carrying the National Assembly finance-bill text",
+          "url": "https://www.globalsecurity.org/wmd/library/news/france/a99-09247-e.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "The Current French Arsenal",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/France/FranceArsenalRecent.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Bombes et têtes nucléaires françaises retirées du service",
+          "publisher": "Observatoire des armes nucléaires françaises",
+          "url": "https://webarchive.obsarm.info/obsnuc/donnes-diverses/bombes-tetes-hs-france.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "ASMP",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/france/bomber/asmp.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "ASMP",
+          "publisher": "Encyclopedia Astronautica, captured by the Internet Archive",
+          "url": "https://web.archive.org/web/20121004233758/http://astronautix.com/lvs/asmp.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield: the FAS specifications table, the GlobalSecurity specifications table, the Nuclear Weapon Archive table, the Observatoire table rows, and Encyclopedia Astronautica each state 300 kilotons. One prose sentence on the Observatoire page says 100 to 300 kilotons for the TN-80/81. The card uses 300 kilotons, the figure in the tables. Counts: GlobalSecurity says 60 TN81 warheads were built. FAS, at the beginning of 2000, counts 42 TN81 warheads for the Mirage 2000N and 20 for the Super Etendard. Astronautica says 65 TN-81s were produced. Those counts are not averaged. Year: GlobalSecurity and Astronautica put operational service in 1986. The Observatoire table instead dates the TN-80 from 1 September 1985 and the TN-81 from 1 July 1988, while a prose line on that same page says the pair had been in service since 1988. The Nuclear Weapon Archive table line lists the ASMP in 1986 with a TN 81, and lists the Mirage 2000N in 1988 with a TN 81. The archive's HTML table did not render as clean columns, so that line is used with CONFIDENCE: medium. Astronautica says the first 18 missiles carried the TN-80 and that those were later replaced by the TN-81. Status: the Observatoire table gives the TN-80 a withdrawal date of 1 July 1996 and, as of its 1 April 2004 in-service table, still lists the TN-81 with no withdrawal date. The finance-bill text says the TN 81 \"will start to be withdrawn from the service into 2007,\" which is a start, not a finished date. GlobalSecurity says the ASMPA was declared operational in 2009, that the TNA was meant to replace the TN81, and that the transition continued in 2010. No opened page states the day the last TN-81 left service. STATUS_LINE uses 2010, the latest of those years. CONFIDENCE: low on that end year. Astronautica's archived page still says Status Active. That page is not used for the end year. Coordinates are OpenStreetMap town points retrieved 29 November 2026 for Luxeuil-les-Bains, Istres, and Saint-Dizier. They are not air-base gates. The Saint-Dizier row is the town named for the 2010 commissioning of the successor, not a claim that the TN-81 was based there. CONFIDENCE: low that no accident exists, because the accident list consulted is a U.S. list and the French pages opened here do not have an accident section."
     },
     {
       "id": "b61-mod7",
@@ -590,18 +1132,188 @@
     {
       "id": "w78",
       "name": "W-78",
+      "class": "Nuclear · Minuteman III warhead · 335 to 350 kt",
+      "origin_country": "United States",
+      "year": 1979,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
       "yield_amount": 350,
       "yield_unit": "1",
       "yield_label": "350 kt",
-      "details_pending": true
+      "discovering_country": "United States",
+      "discovery_year": 1979,
+      "details": "The W78 is a nuclear warhead developed by Los Alamos National Laboratory for the United States Air Force Minuteman III missile. A National Nuclear Security Administration fact sheet states that it was first deployed in 1979. The Nuclear Weapon Archive records manufacture from August 1979 to October 1982, first deployment in December 1979, and 1,083 warheads built. The Department of Energy fiscal year 2027 budget justification says the W78 is deployed on the Minuteman III and will be replaced by the W87-1. The Bulletin of the Atomic Scientists March 2026 force table lists about 600 W78 warheads available, with about 200 of them deployed. Public yield figures are 335 kilotons in that 2026 table and 335 to 350 kilotons in the Nuclear Weapon Archive.",
+      "history": [
+        {
+          "name": "Design and manufacture",
+          "years": "1979",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88137,
+          "lon": -106.298959,
+          "summary": "The Nuclear Weapon Archive says Los Alamos National Laboratory designed the W78, with manufacture starting in August 1979."
+        },
+        {
+          "name": "Minot wing",
+          "years": "2026",
+          "place": "Minot Air Force Base, Minot, North Dakota, United States",
+          "lat": 48.420011,
+          "lon": -101.3372095,
+          "summary": "The March 2026 Nuclear Notebook says the Minot wing uses Mk-12A reentry vehicles, listed in that table as the W78."
+        },
+        {
+          "name": "Malmstrom wing",
+          "years": "2026",
+          "place": "Malmstrom Air Force Base, Great Falls, Montana, United States",
+          "lat": 47.5048651,
+          "lon": -111.1785139,
+          "summary": "The same 2026 account says the Malmstrom wing has both Mk-12A (W78) and Mk-21 reentry vehicles."
+        }
+      ],
+      "sources": [
+        {
+          "title": "W87-1 Modification Program fact sheet, 8 March 2019",
+          "publisher": "National Nuclear Security Administration",
+          "url": "https://www.energy.gov/sites/prod/files/2019/03/f60/2019-03-08-FACTSHEET-W87-1.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Department of Energy FY2027 Congressional Justification, Weapons Activities, Volume 1",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/documents/doe-fy-2027-volume-1-wa",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, United States nuclear forces, 2026",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2026/03/rbul_a_2633029_t0001.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "The W-78 Warhead",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/W78.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Complete List of All U.S. Nuclear Weapons",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/Allbombs.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+          "publisher": "U.S. Department of Defense, via Internet Archive",
+          "url": "https://archive.org/details/broken-arrow-summaries-1950-1980",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "The Bulletin of the Atomic Scientists March 2026 table uses 335 kilotons. The Nuclear Weapon Archive list, last changed 30 March 2023, uses 335 to 350 kilotons. No Department of Energy page opened for this weapon states a yield. The archive page last updated in 2001 said 920 warheads were then in service. Its 2023 list says about 600 in active service, which matches the 2026 table figure of 600 available, of which about 200 are described as deployed. F.E. Warren Air Force Base is not given a row because that 2026 account assigns its wing to the Mk-21, not the W78. Coordinates are OpenStreetMap place points for the named city or base, retrieved 29 November 2026, not silo or storage points. CONFIDENCE: low on how many W78 warheads are at Malmstrom, because the 2026 authors say that mix is not clear. CONFIDENCE: low that no accident exists after 1980, because the official narrative consulted ends in 1980 and no later public account found in this search named the W78."
     },
     {
       "id": "w88",
       "name": "W-88",
+      "class": "Nuclear · Trident II warhead · 455 to 475 kt",
+      "origin_country": "United States",
+      "year": 1988,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
       "yield_amount": 455,
       "yield_unit": "1",
       "yield_label": "455 kt",
-      "details_pending": true
+      "discovering_country": "United States",
+      "discovery_year": 1988,
+      "details": "The W88 is a nuclear warhead designed at Los Alamos National Laboratory for the U.S. Navy Trident II missile. The National Nuclear Security Administration states that it entered the stockpile in 1988 and is carried on Ohio-class ballistic missile submarines. The Nuclear Weapon Archive records first manufacture in September 1988, initial operating capability in June 1989, and about 400 warheads built, with manufacture ending in November 1989. A 2019 Navy fact file says the Trident II was deployed in 1990 and can carry the W88. The Bulletin of the Atomic Scientists March 2026 table lists the deployed year as 1990, a yield of 455 kilotons, and 384 warheads available. The Department of Energy fiscal year 2027 justification says the W88 remains part of the submarine-launched missile force. NNSA announced on 16 December 2025 that the last unit of a refurbishment called Alteration 370 had been completed.",
+      "history": [
+        {
+          "name": "Design",
+          "years": "1988",
+          "place": "Los Alamos, New Mexico, United States",
+          "lat": 35.88137,
+          "lon": -106.298959,
+          "summary": "The Nuclear Weapon Archive says Los Alamos National Laboratory designed the W88, with first manufacture in September 1988."
+        },
+        {
+          "name": "Stockpile entry",
+          "years": "1988",
+          "place": "Washington, District of Columbia, United States",
+          "lat": 38.8950982,
+          "lon": -77.0363849,
+          "summary": "NNSA in Washington states the W88 entered the stockpile in 1988 and is carried on Ohio-class submarines."
+        },
+        {
+          "name": "Trident II contractor named with the warhead",
+          "years": "1990",
+          "place": "Sunnyvale, California, United States",
+          "lat": 37.3688301,
+          "lon": -122.036349,
+          "summary": "A 2019 Navy fact file names Lockheed in Sunnyvale as the Trident II contractor and says that missile can carry the W88."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The W88 Warhead",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/W88.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Complete List of All U.S. Nuclear Weapons",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/Allbombs.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, United States nuclear forces, 2026",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2026/03/rbul_a_2633029_t0001.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "NNSA completes Last Production Unit of W88 Nuclear Warhead Upgrade, 16 December 2025",
+          "publisher": "National Nuclear Security Administration",
+          "url": "https://www.energy.gov/nnsa/articles/nnsa-completes-last-production-unit-w88-nuclear-warhead-upgrade",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "NNSA completes First Production Unit of W88 Alteration 370, 13 July 2021",
+          "publisher": "National Nuclear Security Administration",
+          "url": "https://www.energy.gov/nnsa/articles/nnsa-completes-first-production-unit-w88-alteration-370",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Trident II (D5) Missile fact file, updated 15 May 2019",
+          "publisher": "U.S. Navy, via Internet Archive capture of 13 November 2019",
+          "url": "https://web.archive.org/web/20191113213305/https://www.navy.mil/navydata/fact_display.asp?cid=2200&tid=1400&ct=2",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Department of Energy FY2027 Congressional Justification, Weapons Activities, Volume 1",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/documents/doe-fy-2027-volume-1-wa",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yields disagree. The Bulletin of the Atomic Scientists March 2026 table uses 455 kilotons. The Nuclear Weapon Archive W88 page and its 30 March 2023 weapons list both use 475 kilotons. No NNSA page opened for this weapon states a yield. Years also disagree. NNSA says the warhead entered the stockpile in 1988. The archive says initial operating capability in June 1989. The 2019 Navy fact file and the 2026 table both use 1990 as the deployed year. The archive says about 400 were built. The 2026 table lists 384 available. NNSA dates the Alteration 370 first production unit to 1 July 2021 and announced the last production unit on 16 December 2025. Pages that would name a submarine base for this warhead did not open in this session, so no base row is included. Sunnyvale is the missile contractor city named on the Navy fact file, not a storage site. Coordinates are OpenStreetMap city points retrieved 29 November 2026. CONFIDENCE: low on Sunnyvale as a warhead location. CONFIDENCE: medium on 1988 versus 1990, because the sources print both and they mark different events. CONFIDENCE: low that no accident exists after 1980, because the official narrative consulted ends in 1980."
     },
     {
       "id": "ivy-king",
@@ -664,10 +1376,122 @@
     {
       "id": "topol",
       "name": "Topol (SS-25)",
+      "class": "Nuclear · road-mobile missile · 550 to 800 kt",
+      "origin_country": "Soviet Union",
+      "year": 1982,
+      "year_basis": "first_tested",
+      "status": "retired",
+      "in_service_until": 2024,
+      "status_label": "Out of service 2024",
       "yield_amount": 800,
       "yield_unit": "1",
       "yield_label": "800 kt",
-      "details_pending": true
+      "discovering_country": "Soviet Union",
+      "discovery_year": 1982,
+      "details": "The RT-2PM Topol, called the SS-25 Sickle in the West, is a road-mobile intercontinental ballistic missile developed for the Soviet Strategic Rocket Forces by the Moscow Institute of Thermal Technology. TASS reports that work at that institute began in 1975, that the first test launch on 27 October 1982 at the Kapustin Yar range failed, and that the first successful launch was on 8 February 1983 at the Plesetsk range. A U.S. On-Site Inspection Agency history of the INF Treaty states that SS-25 missiles were assembled at the Votkinsk Machine Building Plant in Udmurtia. TASS says the Soviet government accepted the Topol for service on 1 December 1988, that 288 systems were in service in 1991, and that the number peaked at 369 in 1993. Russia then replaced the force with later mobile missiles. The Bulletin of the Atomic Scientists 2026 force table says the last brigade that had been equipped with the SS-25 finished its upgrade in 2024.",
+      "history": [
+        {
+          "name": "First test",
+          "years": "1982",
+          "place": "Kapustin Yar, Astrakhan Oblast, Russia",
+          "lat": 48.575634,
+          "lon": 45.766895,
+          "summary": "TASS says the first Topol launch, on 27 October 1982 at the Kapustin Yar range, failed."
+        },
+        {
+          "name": "First success",
+          "years": "1983",
+          "place": "Plesetsk, Arkhangelsk Oblast, Russia",
+          "lat": 62.709524,
+          "lon": 40.2843885,
+          "summary": "TASS says the first successful launch was on 8 February 1983 at the Plesetsk range."
+        },
+        {
+          "name": "Design order",
+          "years": "1977",
+          "place": "Moscow, Russia",
+          "lat": 55.7505412,
+          "lon": 37.6174782,
+          "summary": "FAS says a 19 July 1977 order assigned the missile to the Moscow Institute of Thermal Technology under A. D. Nadiradze."
+        },
+        {
+          "name": "Assembly",
+          "years": "1988",
+          "place": "Votkinsk, Udmurtia, Russia",
+          "lat": 57.0309627,
+          "lon": 53.9529099,
+          "summary": "A U.S. INF inspection history says the Votkinsk plant was assembling the SS-25 when the treaty took effect in June 1988."
+        },
+        {
+          "name": "Accepted for service",
+          "years": "1988",
+          "place": "Moscow, Russia",
+          "lat": 55.7505412,
+          "lon": 37.6174782,
+          "summary": "TASS says a Soviet government resolution accepted the Topol for service on 1 December 1988."
+        },
+        {
+          "name": "Last division",
+          "years": "2023",
+          "place": "Bologoye, Tver Oblast, Russia",
+          "lat": 57.885204,
+          "lon": 34.049603,
+          "summary": "Pavel Podvig writes that the 7th Guards Missile Division at Bologoye was the last SS-25 Topol division."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Key facts about Russia's Topol intercontinental ballistic missile, 7 February 2018",
+          "publisher": "TASS",
+          "url": "https://tass.com/defense/988915",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "RT-2PM - SS-25 Sickle",
+          "publisher": "Federation of American Scientists",
+          "url": "https://programs.fas.org/ssp/nukes/nuclearweapons/russia_nukescurrent/ss25.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "INF continuous portal monitoring inspections, chapter 5",
+          "publisher": "U.S. On-Site Inspection Agency history, via Federation of American Scientists",
+          "url": "https://nuke.fas.org/control/inf/infbook/ch5.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "RT-2PM Topol (SS-25)",
+          "publisher": "Missile Threat, Center for Strategic and International Studies",
+          "url": "https://missilethreat.csis.org/missile/ss-25/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 2, Estimated status of Russian ICBM forces, 2026",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2026/05/rbul_a_2659527_t0002-full.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Notes on the status of Russian strategic nuclear forces in 2026, 14 January 2026",
+          "publisher": "Russian strategic nuclear forces (Pavel Podvig)",
+          "url": "https://russianforces.org/blog/2026/01/notes_on_the_status_of_russian.shtml",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "SS-25 Topol missiles to be retired in 2023, 22 July 2023",
+          "publisher": "Russian strategic nuclear forces (Pavel Podvig)",
+          "url": "https://russianforces.org/blog/2023/07/ss-25_topol_missiles_to_be_ret.shtml",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "The three items this section asked to add are in this entry: the first test (27 October 1982, Kapustin Yar, failed; first success 8 February 1983 at Plesetsk, both from TASS), the Votkinsk assembly history (U.S. INF inspection history), and an official source (TASS, 7 February 2018). Yield: the FAS table gives 0.550 megatons (550 kilotons). The CSIS Missile Threat page gives 550 to 800 kilotons. No TASS page opened here states a yield. Dates: the FAS table matches TASS on the first flight (failure 27 October 1982, success 8 February 1983). FAS prose instead says flight tests at Plesetsk ran from 8 February 1985 through 23 December 1985 and that firings were completed on 23 December 1987. Both wordings are left as printed. Service: TASS in 2018 still described replacement by Topol-M and did not give an end year. Pavel Podvig's 14 January 2026 note says withdrawal of the SS-25 was completed in 2023. His 22 July 2023 note, citing a Strategic Rocket Forces council account, said rearmament of the last division, at Bologoye, was to be completed by the end of 2023. The Bulletin table PDF (file dated May 2026) says that last brigade's upgrade to the next missile was completed in 2024. STATUS_LINE uses 2024, the latest year a named source ties to the end of that brigade's SS-25 equipment. The CSIS page still says the missile is operational and undergoing retirement, and it still cites a 2016 count, so it was not used for the end year. TASS says four of 17 early test launches failed. Those are flight-test failures, not a documented nuclear-weapon accident. Coordinates are OpenStreetMap place points for the named town or city, retrieved 29 November 2026: Kapustin Yar village, Plesetsk town, Votkinsk city, Moscow city, and Bologoye town. They are not a launch pad, a plant gate, or a garrison point. The Bulletin table prints regiment coordinates; those are not used. CONFIDENCE: low on whether the last missile left in 2023 or 2024. CONFIDENCE: low that no accident exists, because the official accident narratives consulted are U.S. lists ending in 1980."
     },
     {
       "id": "w59",
@@ -721,26 +1545,260 @@
     {
       "id": "b83",
       "name": "B-83",
+      "class": "Nuclear · gravity bomb · up to 1,200 kt",
+      "origin_country": "United States",
+      "year": 1983,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
       "yield_amount": 1.2,
       "yield_unit": "1000",
       "yield_label": "1.2 Mt",
-      "details_pending": true
+      "discovering_country": "United States",
+      "discovery_year": 1983,
+      "details": "The B83 is a nuclear gravity bomb designed by Lawrence Livermore National Laboratory. The Nuclear Weapon Archive records initial manufacture in June 1983, initial deployment in 1983, and 650 bombs built, and it lists a maximum yield of 1,200 kilotons. That archive identifies a 1984 underground test named Tierra, at the Nevada Test Site, as a B83 proof test. The Department of Energy fiscal year 2027 budget justification still calls the B83 a strategic gravity bomb deployed by the Air Force on the B-2, and says work continues until the bombs are retired and dismantled under presidential guidance. The Bulletin of the Atomic Scientists reported in March 2026 that a small number remained in the stockpile, that retirement was thought to be underway, and that the B83-1 was believed to be no longer deployed. No source opened for this entry gives a year when that retirement was finished.",
+      "history": [
+        {
+          "name": "Design and deployment",
+          "years": "1983",
+          "place": "Livermore, California, United States",
+          "lat": 37.6820583,
+          "lon": -121.768053,
+          "summary": "The Nuclear Weapon Archive says Lawrence Livermore National Laboratory designed the B83, with initial deployment in 1983."
+        },
+        {
+          "name": "Tierra test",
+          "years": "1984",
+          "place": "Nevada National Security Site, Nye County, Nevada, United States",
+          "lat": 36.9800785,
+          "lon": -116.1869081,
+          "summary": "The archive identifies the Tierra shot at the Nevada Test Site as a B83 proof test. The coordinate is the mapped site center, not a shaft."
+        },
+        {
+          "name": "Still listed for the B-2",
+          "years": "2026",
+          "place": "Washington, District of Columbia, United States",
+          "lat": 38.8950982,
+          "lon": -77.0363849,
+          "summary": "The Department of Energy FY2027 justification still lists the B83-1 as an Air Force strategic bomb for the B-2."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The B83 Bomb",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/B83.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Complete List of All U.S. Nuclear Weapons",
+          "publisher": "Nuclear Weapon Archive",
+          "url": "https://nuclearweaponarchive.org/Usa/Weapons/Allbombs.html",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, United States nuclear forces, 2026",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2026/03/rbul_a_2633029_t0001.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Department of Energy FY2027 Congressional Justification, Weapons Activities, Volume 1",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/documents/doe-fy-2027-volume-1-wa",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Operation Grenadier Nuclear Tests",
+          "publisher": "GlobalSecurity.org",
+          "url": "https://globalsecurity.org/wmd/ops/testing-grenadier.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+          "publisher": "U.S. Department of Defense, via Internet Archive",
+          "url": "https://archive.org/details/broken-arrow-summaries-1950-1980",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "The archive describes the low end of the yield only as the low kiloton range, not as a single number, and the maximum as 1,200 kilotons. Its weapons list, last changed 30 March 2023, still said the B83 was in active service and was to be retired under the 2022 Nuclear Posture Review. The Department of Energy fiscal year 2027 text says the bomb is deployed by the Air Force and also says surveillance continues until retirement and dismantlement. The Bulletin of the Atomic Scientists March 2026 says a small number remain in the stockpile, retirement is thought to be underway, and the bomb is believed to be no longer deployed. No completed retirement year was found, so the status line stays Still in service. CONFIDENCE: low on that status line, because one 2026 official text still calls it deployed and another 2026 account says it is believed not to be deployed. A Department of Energy test compilation reprinted by GlobalSecurity dates the Tierra shot to 15 December 1984, names Lawrence Livermore as the sponsor, places it at the Nevada site, and gives a yield band of 20 to 150 kilotons. That page does not name the B83. The archive does name Tierra as the B83 proof test and gives the same 20 to 150 kiloton band. The Nevada coordinate is the OpenStreetMap center of the Nevada National Security Site polygon, retrieved 29 November 2026, not a test shaft. CONFIDENCE: medium that Tierra was the B83 proof test, because the weapon name and the shot date are on different pages. CONFIDENCE: low that no accident exists after 1980, because the official narrative consulted ends in 1980 and the B83 entered service in 1983."
     },
     {
       "id": "r12",
       "name": "R-12 (SS-4)",
+      "class": "Nuclear · ballistic missile · 1 to 2.3 Mt",
+      "origin_country": "Soviet Union",
+      "year": 1959,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 1990,
+      "status_label": "Out of service 1990",
       "yield_amount": 2.42,
       "yield_unit": "1000",
       "yield_label": "2.42 Mt",
-      "details_pending": true
+      "discovering_country": "Soviet Union",
+      "discovery_year": 1959,
+      "details": "The R-12, called the SS-4 Sandal in the West, was a ballistic missile developed for the Soviet Union by Mikhail Yangel's OKB-586 design bureau. GlobalSecurity records that the bureau was created in Dnepropetrovsk in April 1954 and that the R-12 was its first missile project. The Federation of American Scientists records that the Ministerial Council accepted development on 13 August 1955, that the first tests ran at Kapustin Yar from 22 June 1957 through December 1958, and that Russian sources date entry into the inventory to 4 March 1959. The same account says the missile was shown publicly in November 1960 and was deployed to Cuba in the fall of 1962. Launcher inventory peaked at 608 in 1964-1966, phase-out of soft sites began in 1968, and replacement by the Pioneer began in 1978. Under the INF Treaty, the last of 149 remaining Soviet SS-4 missiles was eliminated at Lesnaya on 22 May 1990.",
+      "history": [
+        {
+          "name": "Design bureau",
+          "years": "1954",
+          "place": "Dnipro, Dnipropetrovsk Oblast, Ukraine",
+          "lat": 48.4680221,
+          "lon": 35.0417711,
+          "summary": "GlobalSecurity says OKB-586 was created in Dnepropetrovsk in April 1954 and that the R-12 was its first missile project."
+        },
+        {
+          "name": "First tests",
+          "years": "1957-1958",
+          "place": "Kapustin Yar, Astrakhan Oblast, Russia",
+          "lat": 48.575634,
+          "lon": 45.766895,
+          "summary": "FAS says the first tests were at Kapustin Yar from 22 June 1957 through December 1958."
+        },
+        {
+          "name": "Elimination",
+          "years": "1990",
+          "place": "Lesnaya, Baranovichi District, Brest Region, Belarus",
+          "lat": 52.9812231,
+          "lon": 25.7702225,
+          "summary": "FAS says the last of 149 Soviet SS-4 missiles was eliminated at Lesnaya on 22 May 1990."
+        }
+      ],
+      "sources": [
+        {
+          "title": "R-12 / SS-4 Sandal",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/russia/theater/r-12.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "R-12 / SS-4 Sandal",
+          "publisher": "GlobalSecurity.org",
+          "url": "https://www.globalsecurity.org/wmd/world/russia/r-12.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "R-12 / SS-4 Sandal specifications",
+          "publisher": "GlobalSecurity.org",
+          "url": "https://www.globalsecurity.org/wmd/world/russia/r-12-specs.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "INF Treaty memorandum of understanding, document CD/798",
+          "publisher": "United Nations",
+          "url": "https://digitallibrary.un.org/record/157717/files/CD_798-EN.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+          "publisher": "U.S. Department of Defense, via Internet Archive",
+          "url": "https://archive.org/details/broken-arrow-summaries-1950-1980",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield on the FAS page and on the GlobalSecurity specifications page is printed as two bands, 1 to 1.3 and 2 to 2.3 megatons, for both the R-12 and the R-12U. No opened government page states a single yield figure, so the card uses the full published span, 1 to 2.3 megatons. Western intelligence, on the FAS page, dated an initial operational capability to late 1958. Russian sources on that page date the inventory to 4 March 1959, which is the year used here. The day 22 May 1990 is from the FAS page. GlobalSecurity says May 1990 and does not give the day. The opened FAS page does not name a city for the November 1960 public display or for the 1962 deployment to Cuba, so those events are not history rows. The UN INF memorandum CD/798 lists an elimination facility named Lesnaya at 52 degrees 59 minutes north, 25 degrees 46 minutes east. The history row uses the OpenStreetMap village point for Lesnaya (Lyasnaya), Baranovichi District, retrieved 29 November 2026, not that facility point and not a gate. Kapustin Yar is the village point, not a launch pad. Dnipro is the city point, not a plant gate. CONFIDENCE: medium on yield, because the two public tables repeat the same bands. CONFIDENCE: low that no accident exists, because the accident narratives consulted are U.S. lists and the missile histories opened here do not mention one."
     },
     {
       "id": "df4",
       "name": "Dong Feng-4",
+      "class": "Nuclear · ballistic missile · 1 to 3.3 Mt",
+      "origin_country": "China",
+      "year": 1980,
+      "year_basis": "first_fielded",
+      "status": "retired",
+      "in_service_until": 2024,
+      "status_label": "Out of service 2024",
       "yield_amount": 3.3,
       "yield_unit": "1000",
       "yield_label": "3.3 Mt",
-      "details_pending": true
+      "discovering_country": "China",
+      "discovery_year": 1980,
+      "details": "The DF-4, called the CSS-3 in the West, is a Chinese ballistic missile. The Federation of American Scientists names the Chinese Academy of Launch Vehicle Technology as the contractor. The Center for Strategic and International Studies says development began in 1965, that the first test at the Jiuquan Satellite Launch Center in November 1969 failed, and that a successful test followed on 30 January 1970. The same page says a full-range test was flown in November 1970 from the Northeast Missile Test Base near Jingyu in Jilin, and that the first deployments began in 1980. SIPRI's 2023 yearbook still listed six DF-4 launchers and a yield of 3.3 megatons, and assessed that as of January 2023 the missile was being retired and most likely no longer had an operational nuclear strike role. The Bulletin of the Atomic Scientists force tables for 2024 and 2026 do not list the DF-4.",
+      "history": [
+        {
+          "name": "Failed first test",
+          "years": "1969",
+          "place": "Jiuquan, Gansu, China",
+          "lat": 39.7437455,
+          "lon": 98.5098426,
+          "summary": "CSIS says the first DF-4 test, at the Jiuquan Satellite Launch Center in November 1969, failed."
+        },
+        {
+          "name": "Full-range test",
+          "years": "1970",
+          "place": "Jingyu, Jilin, China",
+          "lat": 42.3844568,
+          "lon": 126.8018007,
+          "summary": "CSIS says a full-range test was flown in November 1970 from the test base near Jingyu."
+        },
+        {
+          "name": "Named brigade area",
+          "years": "2016",
+          "place": "Lingbao, Henan, China",
+          "lat": 34.5453526,
+          "lon": 110.8795605,
+          "summary": "The CSIS page says one brigade remained operational near Lingbao, citing a 2016 account."
+        }
+      ],
+      "sources": [
+        {
+          "title": "DF-4",
+          "publisher": "Missile Threat, Center for Strategic and International Studies",
+          "url": "https://missilethreat.csis.org/missile/df-4/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "DF-4, China nuclear forces",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/china/theater/df-4.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Chinese nuclear forces, SIPRI Yearbook 2023",
+          "publisher": "Stockholm International Peace Research Institute",
+          "url": "https://www.sipri.org/sites/default/files/SIPRIYB23c07sV.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, Chinese nuclear forces, 2024",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2024/01/rbul_a_2295206_t0001_withnotes.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, Chinese nuclear forces, 2026",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2026/07/rbul_a_2691662_t0001.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield: CSIS gives 1 to 3 megatons. The FAS specifications table gives 2 to 3 megatons. SIPRI's January 2023 table gives 3.3 megatons. The card uses the span of those figures, 1 to 3.3 megatons. Deployment year: CSIS says the first deployments began in 1980 and that the missile entered service in 1980. The FAS page says deployment began in 1975-76 and lists an initial operational capability of 1974-79. SIPRI uses 1980 as the year first deployed. This entry uses 1980. Status: SIPRI, as of January 2023, says the DF-4 was in the process of being retired and most likely no longer had an operational nuclear strike role. It does not give a finished retirement year. The Bulletin tables opened here for 2024 and 2026 do not list the DF-4. STATUS_LINE uses 2024, the year of the first of those tables. CONFIDENCE: low on the exact end year. The CSIS page still says the missile is operational and still cites a 2017 count, so it was not used for the end year. Its Lingbao sentence is kept as a historical place that page names, not as a current base. A 2023 Bulletin footnote, seen in search and not used as the only source, pointed to a last site in Hunan province and did not name a city, so Hunan is not a row. Coordinates are OpenStreetMap place points retrieved 29 November 2026: Jiuquan city, Jingyu county, and Lingbao city. They are not a launch pad or a cave mouth. CONFIDENCE: low that no accident exists, because the accident narratives consulted are U.S. lists."
     },
     {
       "id": "w39",
@@ -797,10 +1855,86 @@
     {
       "id": "df5",
       "name": "Dong Feng-5",
+      "class": "Nuclear · intercontinental missile · 1 to 5 Mt",
+      "origin_country": "China",
+      "year": 1981,
+      "year_basis": "first_fielded",
+      "status": "in_service",
+      "in_service_until": null,
+      "status_label": "Still in service",
       "yield_amount": 5,
       "yield_unit": "1000",
       "yield_label": "5 Mt",
-      "details_pending": true
+      "discovering_country": "China",
+      "discovery_year": 1981,
+      "details": "The DF-5, called the CSS-4 in the West, is a Chinese intercontinental ballistic missile. The Federation of American Scientists records a reduced-range flight test in September 1971 and two long-range shots, on 18 and 21 May 1980, from the Shuangchengzi site into the Pacific. The Center for Strategic and International Studies says the missile entered operational service in 1981. Later public designations are the DF-5A, the DF-5B, and the DF-5C. The Bulletin of the Atomic Scientists 2026 table lists 6 DF-5A launchers deployed from 1981, 12 DF-5B launchers deployed from 2015, and 5 DF-5C launchers with a deployment year marked 2025. That 2026 table gives the DF-5A yield as 4.5 megatons. SIPRI's January 2023 table gives the DF-5A yield as 4 to 5 megatons.",
+      "history": [
+        {
+          "name": "Full-range tests",
+          "years": "1980",
+          "place": "Jiuquan, Gansu, China",
+          "lat": 39.7437455,
+          "lon": 98.5098426,
+          "summary": "FAS says the May 1980 long-range shots were prepared at the Shuangchengzi site, the historical name of the Jiuquan launch center."
+        },
+        {
+          "name": "Basing list",
+          "years": "2000",
+          "place": "Luoning, Henan, China",
+          "lat": 34.3437633,
+          "lon": 111.4859594,
+          "summary": "A FAS page updated in 2000 lists Luoning among DF-5 basing locations."
+        },
+        {
+          "name": "Basing list",
+          "years": "2000",
+          "place": "Xuanhua, Zhangjiakou, Hebei, China",
+          "lat": 40.6067217,
+          "lon": 115.072195,
+          "summary": "The same 2000 FAS page lists Xuanhua among DF-5 basing locations."
+        }
+      ],
+      "sources": [
+        {
+          "title": "DF-5",
+          "publisher": "Missile Threat, Center for Strategic and International Studies",
+          "url": "https://missilethreat.csis.org/missile/df-5-ab/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "DF-5, China nuclear forces",
+          "publisher": "Federation of American Scientists",
+          "url": "https://nuke.fas.org/guide/china/icbm/df-5.htm",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Chinese nuclear forces, SIPRI Yearbook 2023",
+          "publisher": "Stockholm International Peace Research Institute",
+          "url": "https://www.sipri.org/sites/default/files/SIPRIYB23c07sV.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, Chinese nuclear forces, 2024",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2024/01/rbul_a_2295206_t0001_withnotes.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Table 1, Chinese nuclear forces, 2026",
+          "publisher": "Bulletin of the Atomic Scientists",
+          "url": "https://thebulletin.org/wp-content/uploads/2026/07/rbul_a_2691662_t0001.pdf",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Broken Arrow Accidents",
+          "publisher": "National Museum of Nuclear Science and History",
+          "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "last_reviewed": "2026-12-02",
+      "details_pending": false,
+      "notes": "Yield figures on opened pages do not agree. The FAS specifications table says 2 megatons, and the FAS prose also refers to a 5-megaton warhead. CSIS says 1 to 3 megatons for a single warhead on the DF-5A. SIPRI's January 2023 table says 4 to 5 megatons for the DF-5A. The Bulletin 2024 table says 4,000 to 5,000 kilotons for the DF-5A. The Bulletin 2026 table says 4.5 megatons for the DF-5A, up to five warheads of 425 kilotons for the DF-5B, and \"multi-MT\" for the DF-5C. The card uses 1 to 5 megatons, the span of the single-warhead figures on those pages. The 2026 table is the basis for Still in service as of 2026. FAS says the first of the two May 1980 shots traveled about 6,000 miles and that the second may have failed. Those are flight tests, not a documented nuclear-weapon accident. The 2000 FAS page names Luoning, Wuzhai, Xuanhua, and Tongdao as basing locations. Only Luoning and Xuanhua are rows. Wuzhai and Tongdao were not given rows because this pass did not confirm a town point separate from a launch site. The rows are not a claim that those counties are the 2026 bases. The Bulletin 2026 article text, seen in search, names later DF-5 brigades, but that article page was not opened cleanly, so those cities are not rows. Coordinates are OpenStreetMap place points retrieved 29 November 2026: Jiuquan city, Luoning county, and Xuanhua district. The Jiuquan point is the city, not the Shuangchengzi pad. CONFIDENCE: low that no accident exists, because the accident narratives consulted are U.S. lists."
     },
     {
       "id": "w53",
@@ -1127,6 +2261,288 @@
       ],
       "last_reviewed": "2026-11-29",
       "details_pending": false
+    }
+  ],
+  "accidents": [
+    {
+      "name": "B-29; Wikipedia and the Los Alamos table say Mark 4",
+      "years": "1950-04-11",
+      "place": "Albuquerque, New Mexico, United States",
+      "lat": 35.0841034,
+      "lon": -106.650985,
+      "summary": "Three minutes after leaving Kirtland Air Force Base, a B-29 crashed at Manzano Base. The Department of Defense summary says the weapon was damaged, some high explosive burned, and the recovered components were returned. A Los Alamos slide instead says a Mark 4 was still on Manzano Mountain.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-50; Wikipedia and the Los Alamos table say Mark 4",
+      "years": "1950-07-13",
+      "place": "Lebanon, Ohio, United States",
+      "lat": 39.4353373,
+      "lon": -84.2029922,
+      "summary": "A B-50 on a flight from Biggs Air Force Base flew into the ground near Lebanon. The high explosive detonated. Sixteen men were killed. The Department of Defense summary does not describe a lost weapon.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-29; Wikipedia and the Los Alamos table say Mark 4",
+      "years": "1950-08-05",
+      "place": "Fairfield, California, United States",
+      "lat": 38.2493581,
+      "lon": -122.039966,
+      "summary": "A B-29 crashed and burned on takeoff from Fairfield-Suisun Air Force Base, now Travis. The high explosive detonated. The Department of Defense summary says 19 people were killed, including General Travis. A Los Alamos slide gives a different casualty telling of the same crash.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-36; museum and Wikipedia say Mark 17; Los Alamos table says B-17",
+      "years": "1957-05-22",
+      "place": "Albuquerque, New Mexico, United States",
+      "lat": 35.0841034,
+      "lon": -106.650985,
+      "summary": "A weapon fell from a B-36 on approach to Kirtland. The high explosive detonated. The Department of Defense summary says a nuclear detonation was not possible and that there was a cleanup. The pin is the city, not the impact point.",
+      "source": {
+        "title": "Broken Arrow Accidents",
+        "publisher": "National Museum of Nuclear Science and History",
+        "url": "https://ahf.nuclearmuseum.org/ahf/history/broken-arrow-accidents/",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "C-124; Los Alamos table: B5",
+      "years": "1957-07-28",
+      "place": "Atlantic City, New Jersey, United States",
+      "lat": 39.3642852,
+      "lon": -74.4229351,
+      "summary": "Two weapons were jettisoned off the east coast of the United States. No detonation was seen. A search found nothing. The aircraft landed near Atlantic City with one weapon still aboard. The pin is that landing city, not the drop.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-47; Los Alamos table: Mk15-0",
+      "years": "1957-10-11",
+      "place": "Homestead, Florida, United States",
+      "lat": 25.4718946,
+      "lon": -80.4759905,
+      "summary": "A B-47 crashed after takeoff from Homestead. The weapon burned. The Department of Defense summary says the major pieces were damaged but accounted for.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-47; Los Alamos table and Wikipedia say Mark 15 Mod 0",
+      "years": "1958-02-05",
+      "place": "Tybee Island, Georgia, United States",
+      "lat": 31.9987321,
+      "lon": -80.8469427,
+      "summary": "After a collision near Savannah, a weapon was jettisoned into Wassaw Sound off Tybee Beach. No detonation occurred. A search did not find it. The Department of Defense summary says it was irretrievably lost. The pin is the town, not the sound. The summary says the impact point is unknown.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-47; Los Alamos table: Mk6",
+      "years": "1958-03-11",
+      "place": "Florence, South Carolina, United States",
+      "lat": 34.1984435,
+      "lon": -79.7671658,
+      "summary": "A B-47 accidentally dropped an unarmed weapon. The high explosive exploded about 6.5 miles east of Florence. There was property damage and several injuries. The pin is the city, not that impact point.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-52 and KC-135; Los Alamos table: Mk15-2",
+      "years": "1959-10-15",
+      "place": "Hardinsburg, Kentucky, United States",
+      "lat": 37.7800592,
+      "lon": -86.4605337,
+      "summary": "The aircraft collided near Hardinsburg while refueling. The Department of Defense spells the place Hardinsberg. It says two unarmed weapons were recovered intact. One was partly burned.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-52; Los Alamos table: B39",
+      "years": "1961-01-24",
+      "place": "Goldsboro, North Carolina, United States",
+      "lat": 35.3848841,
+      "lon": -77.9927651,
+      "summary": "A B-52 broke up in flight. Two weapons came off the aircraft. One was little damaged. The other broke apart on impact. No explosion occurred. The Department of Defense summary says a portion of one weapon could not be recovered. The pin is the city.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-52; Los Alamos table: B39",
+      "years": "1961-03-14",
+      "place": "Yuba City, California, United States",
+      "lat": 39.1404477,
+      "lon": -121.6169108,
+      "summary": "A B-52 ran out of fuel and crashed near Yuba City. Two weapons were torn off on impact. The high explosive did not detonate. The summary does not describe them as lost.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "Wikipedia: one B43",
+      "years": "1965-12-05",
+      "place": "Kikai, Kagoshima, Japan",
+      "lat": 28.3171831,
+      "lon": 129.9398802,
+      "summary": "Wikipedia says one account places this loss 68 miles from Kikai Island, and that another telling, attributed to the Defense Department, placed it 500 miles off Japan. The pin is the town of Kikai, not a point at sea.",
+      "source": {
+        "title": "List of military nuclear accidents",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_military_nuclear_accidents",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-52 and KC-135; Los Alamos table: four B28 weapons",
+      "years": "1966-01-17",
+      "place": "Palomares, Almería, Spain",
+      "lat": 37.2473814,
+      "lon": -1.7973403,
+      "summary": "The aircraft collided and crashed near Palomares. Of four weapons, one was recovered on land and one was recovered from the sea on 7 April 1966. The high explosive of the other two exploded on impact. The pin is the village.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "B-52; Wikipedia's heading says four bombs and a partial recovery; the Department of Defense summary says the weapons were destroyed by fire",
+      "years": "1968-01-21",
+      "place": "Thule, Greenland",
+      "lat": 76.5370519,
+      "lon": -68.7544909,
+      "summary": "A B-52 crashed and burned about seven miles from the runway at Thule. The Department of Defense summary says the weapons were destroyed by fire and that a cleanup followed. Wikipedia's heading calls it a loss and a partial recovery. The pin is the hamlet node named Thule, not the airfield and not the crash point.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "Titan II; Los Alamos table: W53, and it writes the place as Damascus, AK",
+      "years": "1980-09-19",
+      "place": "Damascus, Arkansas, United States",
+      "lat": 35.367302,
+      "lon": -92.4096005,
+      "summary": "During maintenance a socket punctured a fuel tank. Fuel vapors later exploded. One person was killed and 21 were injured. The Department of Defense summary says the warhead was recovered intact. The pin is the Van Buren County hamlet, not the silo. The Alaska label in the table is not used as a second place.",
+      "source": {
+        "title": "Narrative Summaries of Accidents Involving U.S. Nuclear Weapons, 1950-1980",
+        "publisher": "U.S. Department of Defense, via Internet Archive",
+        "url": "https://archive.org/download/DODNarrativeSummariesofAccidentsInvolvingUSNuclearWeapons19501980/DOD%20Narrative%20Summaries%20of%20Accidents%20Involving%20U.S.%20Nuclear%20Weapons%201950-1980.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "Polaris warheads",
+      "years": "August 1983",
+      "place": "Glasgow, Scotland, United Kingdom",
+      "lat": 55.861155,
+      "lon": -4.2501687,
+      "summary": "A load carrier collided with a car on the M8 near Glasgow. The table says the warheads were not damaged. The pin is the Glasgow city node, not the road.",
+      "source": {
+        "title": "Nuclear weapon convoy accidents",
+        "publisher": "Nukewatch UK",
+        "url": "https://www.nukewatch.org.uk/convoys/nuclear-weapon-convoy-accidents/",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "load carrier",
+      "years": "June 1985",
+      "place": "Glasgow, Scotland, United Kingdom",
+      "lat": 55.861155,
+      "lon": -4.2501687,
+      "summary": "Brake failure near Glasgow. The table says no weapon was damaged. The pin is the city node, not the road.",
+      "source": {
+        "title": "Nuclear weapon convoy accidents",
+        "publisher": "Nukewatch UK",
+        "url": "https://www.nukewatch.org.uk/convoys/nuclear-weapon-convoy-accidents/",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "Goiânia accident",
+      "years": "1987-09-13 to 1987-09-29",
+      "place": "Goiânia, Goiás, Brazil",
+      "lat": -16.680882,
+      "lon": -49.2532691,
+      "summary": "An accident. Two men removed a radiotherapy source from an abandoned clinic. It was opened and the contents spread. Four people died. The slides say 112,000 people were monitored, 271 were contaminated, and 20 needed hospital care. The Bulletin says 20 were hospitalized, 28 were seriously contaminated, and more than 112,000 were screened. The pin is the city boundary center, not the clinic.",
+      "source": {
+        "title": "Radiological accidents, Goiânia accident, slides",
+        "publisher": "IAEA",
+        "url": "https://www.iaea.org/sites/default/files/21/12/9-d_radiological_accidents_goiania_accident.pdf",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "Izmailovsky Park container",
+      "years": "1995-11-23",
+      "place": "Izmailovsky Park, Moscow, Russia",
+      "lat": 55.7746666,
+      "lon": 37.7846275,
+      "summary": "Placed, never exploded. The Moscow Times of 24 November 1995 says NTV reported the day before that a cesium container had been left in a Moscow park and that a crew dug it out of the snow. The Independent of 25 November 1995 names Izmailova Park and says emergency workers went to the scene. Neither article describes an explosion or a death. The pin is the park boundary center, not a railway station and not the spot in the snow.",
+      "source": {
+        "title": "TV Shows How Rebels Left Cesium",
+        "publisher": "The Moscow Times",
+        "url": "https://www.themoscowtimes.com/1995/11/24/tv-shows-how-rebels-left-cesium-a331861",
+        "accessed": "2026-11-29"
+      }
+    },
+    {
+      "name": "Jose Padilla arrest",
+      "years": "2002-05-08",
+      "place": "Chicago, Illinois, United States",
+      "lat": 41.8755616,
+      "lon": -87.6244212,
+      "summary": "A plot, not carried out. A Justice Department transcript dated 10 June 2002 says Jose Padilla, also called Abdullah Al Muhajir, flew from Pakistan into Chicago O'Hare on 8 May 2002 and was taken into custody. It says the government disrupted a plot that was being explored. It does not say a device was built or set off. The pin is the Chicago city boundary center, not the airport.",
+      "source": {
+        "title": "Transcript, transfer of Abdullah Al Muhajir, 10 June 2002",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archive/ag/speeches/2002/061002agtranscripts.htm",
+        "accessed": "2026-11-29"
+      }
     }
   ]
 }

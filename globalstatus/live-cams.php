@@ -3,6 +3,7 @@
 // Public camera lists from road agencies, cities and USGS, cut down to
 // [id, name, road, lat, lon, image, video] so the globe can pin them.
 //
+// GET /api/live-cams/counts        camera counts from cache + LES, no refresh.
 // GET /api/live-cams/<layer>       one layer: every source in it, merged.
 //      Each camera is [id, name, road, lat, lon, image, video, extra, source#].
 // GET /api/live-cams/img?s=<src>&id=<id>  current snapshot for one camera
@@ -20,9 +21,23 @@ defined('GSA_LC_LIST_PER_MIN') || define('GSA_LC_LIST_PER_MIN', 90);   // list c
 defined('GSA_LC_IMG_PER_MIN') || define('GSA_LC_IMG_PER_MIN', 240);    // snapshot calls per network per minute
 defined('GSA_LC_FETCH_TIMEOUT') || define('GSA_LC_FETCH_TIMEOUT', 30);
 
+function gsa_lc_les_meta()
+{
+    static $meta = null;
+    if ($meta !== null) {
+        return $meta;
+    }
+    $raw = @file_get_contents(__DIR__ . '/live-cams-les.json');
+    $meta = json_decode((string) $raw, true);
+    if (!is_array($meta)) {
+        $meta = array();
+    }
+    return $meta;
+}
+
 function gsa_lc_layers()
 {
-    return array(
+    $layers = array(
         'ushighways' => array('caltrans', 'iowadot', 'deldot', 'illinois', 'modot'),
         'uscity' => array('nyc', 'austin', 'batonrouge'),
         'canada' => array('drivebc', 'calgary', 'toronto'),
@@ -30,8 +45,16 @@ function gsa_lc_layers()
         'europe' => array('dgt', 'digitraffic', 'iceland'),
         'asiapac' => array('hongkong', 'singapore', 'nzta'),
         'border' => array('border'),
-        'volcano' => array('usgsvolc', 'ndbc'),
+        'volcano' => array('usgsvolc', 'ndbc', 'gml'),
     );
+    foreach (gsa_lc_les_meta() as $key => $block) {
+        $layer = $block['layer'] ?? '';
+        if ($layer === '' || !isset($layers[$layer]) || !is_string($key)) {
+            continue;
+        }
+        $layers[$layer][] = $key;
+    }
+    return $layers;
 }
 
 // Each source: credit (plain text, shown in the card), ttl (seconds), hosts the
@@ -40,7 +63,7 @@ function gsa_lc_layers()
 // rotates), or 'proxy' (ask us, we fetch it).
 function gsa_lc_sources()
 {
-    return array(
+    $sources = array(
         'caltrans' => array('credit' => 'Caltrans CCTV (California DOT)', 'ttl' => 43200, 'img' => 'direct', 'hosts' => array('cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov')),
         'iowadot' => array('credit' => 'Iowa DOT traffic cameras (Iowa DOT open data)', 'ttl' => 43200, 'img' => 'direct', 'hosts' => array('atmsqf.iowadot.gov')),
         'deldot' => array('credit' => 'DelDOT Transportation Management Center', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('video.deldot.gov')),
@@ -62,7 +85,21 @@ function gsa_lc_sources()
         'border' => array('credit' => 'Caltrans CCTV and DriveBC border crossing cameras', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'www.drivebc.ca')),
         'usgsvolc' => array('credit' => 'USGS Volcano Hazards Program webcams (public domain)', 'ttl' => 3600, 'img' => 'direct', 'hosts' => array('volcview.wr.usgs.gov')),
         'ndbc' => array('credit' => 'NOAA National Data Buoy Center BuoyCAMs (public domain)', 'ttl' => 21600, 'img' => 'direct', 'hosts' => array('www.ndbc.noaa.gov')),
+        'gml' => array('credit' => 'NOAA Global Monitoring Laboratory', 'ttl' => 86400, 'img' => 'direct', 'hosts' => array('gml.noaa.gov', 'www.gml.noaa.gov')),
     );
+    foreach (gsa_lc_les_meta() as $key => $block) {
+        if (!is_string($key) || !is_array($block) || empty($block['hosts']) || empty($block['credit'])) {
+            continue;
+        }
+        $sources[$key] = array(
+            'credit' => $block['credit'],
+            'ttl' => 604800,
+            'img' => 'direct',
+            'hosts' => array_values($block['hosts']),
+            'les' => $key,
+        );
+    }
+    return $sources;
 }
 
 function gsa_lc_file($name)
@@ -657,6 +694,58 @@ function gsa_lc_fetch_ndbc($hosts)
     return $out;
 }
 
+// Static public streams from live-cams-les.json (Live Environment Streams, CC BY 4.0).
+// HLS and MP4 play in the card. MJPEG is the snapshot image.
+function gsa_lc_fetch_gml($hosts)
+{
+    $raw = @file_get_contents(__DIR__ . '/geo/cams/noaa-gml.json');
+    $j = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($j) || empty($j['cams']) || !is_array($j['cams'])) {
+        return array();
+    }
+    $out = array();
+    foreach ($j['cams'] as $c) {
+        if (!is_array($c)) {
+            continue;
+        }
+        $cam = gsa_lc_cam($c['id'] ?? '', $c['name'] ?? '', $c['place'] ?? '', $c['lat'] ?? null, $c['lon'] ?? null, $c['img'] ?? '', '', $hosts);
+        if ($cam) {
+            $out[] = $cam;
+        }
+    }
+    return $out;
+}
+
+function gsa_lc_fetch_les($key, $hosts)
+{
+    $block = gsa_lc_les_meta()[$key] ?? null;
+    if (!is_array($block) || empty($block['cams'])) {
+        return array();
+    }
+    $out = array();
+    foreach ($block['cams'] as $c) {
+        if (!is_array($c) || count($c) < 7) {
+            continue;
+        }
+        $kind = (string) $c[5];
+        $url = (string) $c[6];
+        $img = '';
+        $vid = '';
+        if ($kind === 'mjpeg') {
+            $img = $url;
+        } elseif ($kind === 'hls' || $kind === 'mp4') {
+            $vid = $kind . ':' . $url;
+        } else {
+            continue;
+        }
+        $cam = gsa_lc_cam($c[0], $c[1], $c[2], $c[3], $c[4], $img, $vid, $hosts);
+        if ($cam) {
+            $out[] = $cam;
+        }
+    }
+    return $out;
+}
+
 // ---------------------------------------------------------------- cache
 function gsa_lc_source_list($key, $force = false)
 {
@@ -687,7 +776,13 @@ function gsa_lc_source_list($key, $force = false)
     }
     $fn = 'gsa_lc_fetch_' . $key;
     try {
-        $cams = $fn($src['hosts']);
+        if (!empty($src['les'])) {
+            $cams = gsa_lc_fetch_les($src['les'], $src['hosts']);
+        } elseif (function_exists($fn)) {
+            $cams = $fn($src['hosts']);
+        } else {
+            throw new RuntimeException('Unknown camera source');
+        }
         if (!$cams) {
             throw new RuntimeException('Empty list');
         }
@@ -825,6 +920,56 @@ function gsa_lc_img_route()
     exit;
 }
 
+
+// Counts only, from lists we already have. Never refreshes a source: a cold
+// cache stays off this payload so a page load cannot stampede the agencies.
+function gsa_lc_counts_route()
+{
+    $layers = gsa_lc_layers();
+    $srcs = gsa_lc_sources();
+    $out = array('layers' => array());
+    foreach ($layers as $layer => $keys) {
+        $n = 0;
+        $any = false;
+        foreach ($keys as $key) {
+            if (!isset($srcs[$key])) {
+                continue;
+            }
+            $src = $srcs[$key];
+            $file = gsa_lc_file($key);
+            $cached = is_file($file) ? json_decode((string) @file_get_contents($file), true) : null;
+            if (is_array($cached) && isset($cached['cams']) && is_array($cached['cams'])) {
+                $n += count($cached['cams']);
+                $any = true;
+                continue;
+            }
+            if (!empty($src['les'])) {
+                $cams = gsa_lc_fetch_les($src['les'], $src['hosts']);
+                $n += is_array($cams) ? count($cams) : 0;
+                $any = true;
+                continue;
+            }
+            // NOAA GML stills ship as a static file the fetcher already reads.
+            if ($key === 'gml') {
+                $gml = __DIR__ . '/geo/cams/noaa-gml.json';
+                if (is_file($gml)) {
+                    $j = json_decode((string) @file_get_contents($gml), true);
+                    $n += is_array($j) && isset($j['cams']) && is_array($j['cams']) ? count($j['cams']) : 0;
+                    $any = true;
+                }
+            }
+        }
+        if ($any) {
+            $out['layers'][$layer] = $n;
+        }
+    }
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: public, max-age=300');
+    echo json_encode($out, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 function gsa_lc_routes($path, $method)
 {
     if ($method !== 'GET') {
@@ -832,6 +977,9 @@ function gsa_lc_routes($path, $method)
     }
     if ($path === '/api/live-cams/img') {
         gsa_lc_img_route();
+    }
+    if ($path === '/api/live-cams/counts') {
+        gsa_lc_counts_route();
     }
     if (preg_match('#^/api/live-cams/([a-z]{2,16})$#', $path, $m)) {
         gsa_lc_layer_route($m[1]);

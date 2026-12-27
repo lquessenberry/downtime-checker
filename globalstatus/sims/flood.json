@@ -1,0 +1,31 @@
+{
+  "disclaimer": "Illustrative estimate for public-safety education, not a prediction.",
+  "method": [
+    "Click a point. The window is about 80 km on a side, centered on that click. The water is one flat level above today's high water, from 0.25 m to 10 m. It is not a forecast for that place.",
+    "The five buttons are the 2100 global-mean heights in the 2022 Sea Level Rise Technical Report: Low 0.3 m (1 ft), Intermediate-Low 0.5 m (1.6 ft), Intermediate 1.0 m (3.3 ft), Intermediate-High 1.5 m (4.9 ft), and High 2.0 m (6.6 ft). A local tide gauge can sit higher or lower than the global mean. The 2017 extreme scenario is not a button. The clock runs from 2025 to 2150, but the water reaches the chosen height in 2100 and then holds. The report also discusses later years. This run does not add that extra rise.",
+    "Water reaches only low land that connects to the sea. A ridge stops it, so a hollow with no connection stays dry. Cells at or below 0 m are treated as open water and are not counted, which leaves out some basins that sit at or below sea level. Levees, seawalls, and tide gates are not in the elevation, so low land behind one can draw as wet. The picture samples terrain level 11, a few hundred metres between posts. A sampled height can be off by several metres, so a thin sheet is the least certain part.",
+    "Slow rise is the years mode. Deaths and injuries stay at zero, including when an evacuation is on. Displaced people are a wide share of the people on wet land, and an ordered evacuation raises the low end of that share. It is not a published displacement rate. Buildings use a wide share by depth for homes on land below the water. That share is not a copied depth-damage table, and it is not wave destruction. The property line is the 2025 exposed value of those homes: 0.424 homes per person, the 2024 median home value, and a 1.61 to 2.11 regional multiplier. It is the value sitting on wet land, not a repair bill.",
+    "Sudden flood is a storm tide over hours. The water rises over 3 hours and holds through hour 6. If the full level divided by 3 hours is at least 0.5 m per hour, deaths use the fast side of the shared flood range. Under that, they use the slow side. The 1.0 m button is slow. The 1.5 m button is fast. Deaths are a wide range by depth. The 2008 Journal of Flood Risk Management lognormal constants could not be read from an open copy, so this is not that fitted curve. Injuries are an illustration band. Evacuation removes none, half, or 90 percent of the people from deaths and injuries and does not change the buildings. Sudden dollars use the same wide depth shares as the shared flood grid, in the manner of a depth-damage table whose foot-by-foot percentages were not in the pages that could be read.",
+    "People come from the 2015 population grid, at most 24 tiles, times the wet land in each depth class at the full level. Earlier moments use that average density on the wet land at that moment. Wind, waves, rain, and erosion are not added.",
+    "The NOAA Sea Level Rise Viewer draws ocean-connected inundation and separate low-lying areas, in half-foot steps, on its own coastal elevation. A point query of the public 1 ft and 3 ft map service returned no depth pixel at Charleston, Miami Beach, or Norfolk. The low-lying layer at those three points was one nationwide polygon, so it is not a local wet or dry reading. This estimate does not claim those maps."
+  ],
+  "checks": [
+    "On a test coast, 1 m wets only the low land that touches the sea. A hollow behind a ridge stays dry. 2 m wets a higher shelf that 1 m leaves dry, so the wet area grows.",
+    "Slow rise keeps deaths at 0, including when an evacuation is on, and still counts displaced people and an exposed home value above 0. Buildings do not change with the evacuation. Sudden flood with people in about 2 m of water gives a death range above 0. Ordered evacuation lowers that range and leaves the building counts unchanged. Raising the sudden level from 1 m to 2 m moves the same depth class onto the fast side, so the high end of deaths rises.",
+    "The five buttons are 0.3, 0.5, 1.0, 1.5, and 2.0 m. A 1.0 m sudden rise is under 0.5 m per hour. A 1.5 m rise is at that line, so it uses the fast side.",
+    "A point query of the public NOAA Sea Level Rise Viewer map service, at 1 ft and at 3 ft, returned no depth pixel at Charleston, Miami Beach, or Norfolk. The low-lying polygon at those points was one nationwide shape. No local area was read from the viewer, and none is claimed here."
+  ],
+  "safety": [
+    "Illustrative estimate for public-safety education, not a prediction.",
+    "A slow rise is standing water over many years. It is not a wave, and it gives no instructions for making a flood more destructive.",
+    "Levees, seawalls, and tide gates are not in the elevation. The picture can draw low land behind one as wet."
+  ],
+  "sources": [
+    { "title": "Global and Regional Sea Level Rise Scenarios for the United States", "publisher": "National Oceanic and Atmospheric Administration, 2022" },
+    { "title": "Sea Level Rise Viewer", "publisher": "NOAA Office for Coastal Management" },
+    { "title": "Loss of life due to floods", "publisher": "S. N. Jonkman and J. K. Vrijling, Journal of Flood Risk Management, 2008" },
+    { "title": "Hazus Flood Model Technical Manual", "publisher": "Federal Emergency Management Agency" },
+    { "title": "Gridded Population of the World, version 4 (2015)", "publisher": "NASA SEDAC" },
+    { "title": "American Community Survey 2024 housing units and median home value, with regional multipliers", "publisher": "U.S. Census Bureau and Bureau of Economic Analysis" }
+  ]
+}

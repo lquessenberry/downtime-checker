@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "st-louis-encephalitis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "St. Louis encephalitis",
+  "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+  "agent": "St. Louis encephalitis virus",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "St. Louis encephalitis, a mosquito-borne viral illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected mosquitoes, mostly in the United States"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected mosquito. Rare transfusion is also named"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms and clinical pages both say 4 to 14 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Symptoms can worsen over several days to a week. Later harm can last longer"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine and no treating medicine are named on the CDC pages"
+    },
+    {
+      "k": "Classification",
+      "v": "Mosquito-borne viral illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "5 to 20 percent on two pages. One page says approximately. Not merged"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Saint Louis encephalitis is a mosquito-borne viral illness that can inflame the brain. CDC pages reviewed in 2026 still describe cases, mainly in the United States. It is not spread in the ordinary way from person to person.",
+  "affects": "The virus can cause fever and headache, and in some people it inflames the brain. Fewer than 1 percent of infections cause noticeable illness, on the clinical page. Severe illness is more likely in older adults.",
+  "details": "Saint Louis encephalitis is a viral illness spread by the bite of an infected mosquito. Most people who are infected do not feel sick. People who do become ill can have fever, headache, nausea, and tiredness, and some develop illness of the brain. No vaccine or medicine prevents or treats it. A symptoms page says 5 to 20 percent of diagnosed patients die, and a clinical page says approximately 5 to 20 percent of cases are fatal.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Nausea",
+    "Vomiting",
+    "Tiredness",
+    "Confusion",
+    "Stiff neck"
+  ],
+  "transmission": [
+    "Bite of an infected mosquito, the usual route",
+    "Birds, including sparrows, pigeons, blue jays, and robins, carry the virus on the causes page",
+    "Culex mosquitoes are the main vectors, and the species differ by region on that page",
+    "People are dead-end hosts and do not infect mosquitoes that bite them",
+    "Rarely, a blood transfusion, which is not ordinary person-to-person spread"
+  ],
+  "treatment": [
+    "No medicine treats the infection",
+    "Antibiotics do not treat this virus",
+    "Rest, fluids, and pain relief may ease some symptoms",
+    "Severe illness may need supportive care",
+    "The setting word on the about page is not copied"
+  ],
+  "protective": [
+    "No vaccine is available",
+    "Avoid mosquito bites",
+    "Wear covering clothes",
+    "People recently infected should not donate blood for 120 days, on the causes page",
+    "Insect-product names are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected mosquito. A blood transfusion is a rare route on the causes page."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "4–14 days after exposure",
+      "zone": "site",
+      "text": "The symptoms page and the clinical page both say illness starts 4 to 14 days after a mosquito bite."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most people have no symptoms. Others have fever, headache, nausea, and weakness that can worsen over several days to a week. Some develop brain or lining inflammation."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "No medicine treats the infection. Rest, fluids, and pain relief may ease symptoms. Severe illness may need supportive care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The symptoms page says 5 to 20 percent of diagnosed patients die, and risk rises with age. The clinical page says approximately 5 to 20 percent of cases are fatal."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About St. Louis Encephalitis Virus, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sle/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of St. Louis Encephalitis, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sle/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "St. Louis Encephalitis: Causes and How It Spreads, 15 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sle/cause-and-spread/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Signs and Symptoms of St. Louis Encephalitis, reviewed 22 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sle/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Data and Maps for St. Louis Encephalitis, 3 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sle/data-maps/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is the bite of an infected mosquito. People are dead-end hosts. The causes page says the virus does not spread from person to person except rarely by transfusion. Recently infected people should not donate blood or bone marrow for 120 days."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The about page says most United States cases are in Eastern and Central states, with sporadic cases in the Southwest. The data page says the virus ranges from Canada to Argentina, but human cases are almost only in the United States. Those lines are not merged. States are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Season and burden",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The data page says cases in temperate areas occur mainly in late summer or early fall, and that southern states can have cases year-round. Annual counts fluctuate widely. No single national total is stored. Outbreaks since the 1930s are a vague era, not an origin year."
+    },
+    {
+      "id": "s4",
+      "label": "Harm after illness",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The clinical page says approximately 5 to 10 percent of survivors have lasting neurologic harm. It also says one-third to half of patients can have symptoms that mostly fade over months to years, and that 5 to 10 percent with brain illness may have longer trouble. Those shares are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages reviewed in June, July, and October 2026 still describe this illness, and a data page dated 3 June 2026 points to 2026 case reporting. No discovery city or year is named on the opened pages. The disease name is not used as a pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About St. Louis Encephalitis Virus, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/sle/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of St. Louis Encephalitis, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/sle/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "St. Louis Encephalitis: Causes and How It Spreads, 15 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/sle/cause-and-spread/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

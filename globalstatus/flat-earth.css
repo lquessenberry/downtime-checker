@@ -1,0 +1,90 @@
+/* Global Status: Flat Earth view. FLAT button (flat-earth-boot.js) and the badge shown while flat. */
+#flat-earth-badge {
+  position: fixed;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 3px 8px;
+  border: 1px dashed #4b6475;
+  border-radius: 4px;
+  background: rgba(7, 11, 16, 0.82);
+  color: #9fd4e2;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+#flat-earth-badge[hidden] { display: none; }
+@media (max-width: 600px) {
+  #flat-earth-badge { top: 82px; bottom: auto; font-size: 10px; white-space: nowrap; }
+}
+
+/* GRID on/off inside the badge (the badge itself ignores the pointer). */
+#flat-earth-badge { display: flex; align-items: center; gap: 8px; }
+#flat-earth-badge[hidden] { display: none; }
+#flat-grid {
+  pointer-events: auto;
+  font: inherit;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  min-height: 0;
+  background: #1a2530;
+  color: #e6edf2;
+  border: 1px solid #9aa7b2;
+  border-radius: 4px;
+}
+#flat-grid.on { border-color: #9fd4e2; color: #9fd4e2; }
+
+/* VIEW panel: VIEW / CLOSE, then 3D | 2D | 2.5D, FLAT EARTH full width, MAP, TERRAIN, GRAPHICS. */
+.view-settings { gap: 10px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.view-settings .view-head span,
+.view-settings > span,
+.view-settings label span { color: #ffffff; text-transform: uppercase; letter-spacing: 0.06em; }
+.view-settings #close-view,
+.view-settings .mode-row .chip,
+.view-settings select {
+  box-sizing: border-box;
+  background: #1a2530;
+  color: #ffffff;
+  border: 1px solid #9aa7b2;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.view-settings select { text-transform: none; min-height: 44px; }
+.view-settings #close-view { padding: 6px 12px; }
+.view-settings .mode-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.view-settings .mode-row.graphics-row { grid-template-columns: minmax(0, 1fr); }
+/* FLAT EARTH over columns 1-2, the tilted-disc 2.5D in column 3 (under 2.5D). */
+.view-settings .mode-row.flat-row #mode-flat { grid-column: 1 / span 2; }
+.view-settings #mode-flat-tilt.loading { opacity: 0.6; cursor: progress; }
+.view-settings .mode-row .chip { width: 100%; min-height: 44px; margin: 0; padding: 4px 6px; }
+.view-settings .mode-row .chip.on,
+.view-settings .mode-row .chip[aria-pressed="true"] { border-color: #9fd4e2; background: #23384a; color: #9fd4e2; }
+.view-settings .mode-row .chip:hover,
+.view-settings #close-view:hover,
+.view-settings select:hover { border-color: #9fd4e2; }
+.view-settings #mode-flat.loading { opacity: 0.6; cursor: progress; }
+
+/* First-launch picker (#welcome) only: an off layer switch is neutral slate, not red.
+   The on state (green) is unchanged; the main layer menu is not touched. */
+#welcome .welcome-drop .switch { background: #243038; box-shadow: inset 0 0 0 1px #5b6b76; }
+#welcome .welcome-drop .switch::after { background: #9aa7b2; }
+#welcome .welcome-drop button.on .switch,
+#welcome .welcome-drop button.welcome-sim-layer.on .switch,
+#welcome .welcome-drop .sub-all.on .switch { background: #12b76a; box-shadow: none; }
+#welcome .welcome-drop button.on .switch::after,
+#welcome .welcome-drop button.welcome-sim-layer.on .switch::after,
+#welcome .welcome-drop .sub-all.on .switch::after { background: #fff; }
+
+/* Boot splash layer list: an off switch is neutral slate, not red (cesium.css still has the
+   red copy; this wins as it loads later). On (green) is unchanged. */
+html[data-splash="video-v4"] #boot-layers .bl-switch { background: #243038; box-shadow: inset 0 0 0 1px #5b6b76; }
+html[data-splash="video-v4"] #boot-layers .bl-switch::after { background: #9aa7b2; }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch { background: #12b76a; box-shadow: inset 0 0 0 1px rgba(120, 190, 210, 0.2); }
+html[data-splash="video-v4"] #boot-layers .bl-row.on .bl-switch::after { background: #fff; }
+
+/* FLAT EARTH layer category: SEASONS swatch (gold sun dot). */
+.swatch.seasons { background: #e6b325; border-radius: 50%; }

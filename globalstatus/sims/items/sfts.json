@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "sfts",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Severe fever with thrombocytopenia syndrome",
+  "class": "Tick-borne viral illness. Not spread in the ordinary way from person to person.",
+  "agent": "Severe fever with thrombocytopenia syndrome virus",
+  "color": "#be185d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Severe fever with thrombocytopenia syndrome, a tick-borne viral illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in parts of East Asia. One page also describes three patients in Thailand"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Often the bite of an infected tick. One page also describes a dog bite"
+    },
+    {
+      "k": "Incubation",
+      "v": "Opened pages do not give one shared range. One report gap is not stored as the range"
+    },
+    {
+      "k": "Illness pattern",
+      "v": "Fever with vomiting, diarrhea, fatigue, or muscle aches. Severe illness can add bleeding"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine or effective treating medicine is named on the opened pages"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne viral illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "2025 page, approximately 20 percent. One 2020 death on day 40 is not a rate"
+    },
+    {
+      "k": "Origin",
+      "v": "China · 2009"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Severe fever with thrombocytopenia syndrome is a tick-borne viral illness reported from parts of East Asia and, on one page, Thailand. A 2025 page says it continues to spread in East Asia. It is not spread in the ordinary way from person to person.",
+  "affects": "The virus can cause fever and low blood-cell counts, and in severe illness bleeding or organ failure. The 2025 page gives an approximate human fatality of 20 percent. One 2020 patient died on day 40, and that single death is not a rate.",
+  "details": "Severe fever with thrombocytopenia syndrome is a viral illness often spread by the bite of an infected tick. A 2020 page says the virus was identified in China in 2009. Illness can include fever, vomiting, diarrhea, fatigue, and muscle aches, and severe infections can cause bleeding and organ failure. A 2025 page says the human fatality rate is approximately 20 percent. That figure is an approximation on that page and is not taken from the single death described on the 2020 page.",
+  "symptoms": [
+    "Fever",
+    "Vomiting",
+    "Diarrhea",
+    "Fatigue",
+    "Muscle aches",
+    "Bleeding in severe illness"
+  ],
+  "transmission": [
+    "Often by the bite of an infected tick, on the Thailand page",
+    "That page names four tick species and says one of them is not present in Thailand",
+    "Those species are not merged into a single vector for every country",
+    "A 2025 page describes one infection after a dog bite, which is not person-to-person spread",
+    "Opened pages do not describe ordinary spread by cough or touch between people"
+  ],
+  "treatment": [
+    "No treating medicine is named as effective on the opened pages",
+    "Drug names in a single-patient report are not copied",
+    "Severe illness may need supportive care",
+    "A procedure named for one patient is not stored as the general treatment"
+  ],
+  "protective": [
+    "Avoid tick bites",
+    "No vaccine is named on the opened pages",
+    "The 2025 page does not show that wound washing prevents this illness",
+    "Insect-product names are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are usually infected by the bite of an infected tick. A 2025 page also describes one infection after a dog bite. That bite is not person-to-person spread."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "A single bite-to-illness gap in one report is not stored as the incubation for all cases."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "The Thailand page links the illness to fever, vomiting, diarrhea, fatigue, and muscle aches. Severe infections can cause bleeding and organ failure."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Severe illness may need supportive care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The 2025 page says the human fatality rate is approximately 20 percent. The 2020 page describes one death on day 40 of illness."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Human Case of Severe Fever with Thrombocytopenia Syndrome Virus Infection, Taiwan, 2019, reviewed 18 June 2020",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0104_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Severe Fever with Thrombocytopenia Syndrome Virus Infection, Thailand, 2019-2020, reviewed 21 November 2022",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/28/12/22-1183_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Severe Fever with Thrombocytopenia Syndrome Acquired through Dog Bite, South Korea, reviewed 22 July 2025",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/31/8/25-0090_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route on the opened pages is the bite of an infected tick. The 2025 page describes one dog-bite infection and says ticks are the primary route. That bite is not stored as ordinary person-to-person spread. Contacts in that report who were watched did not become ill."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Thailand page: most reports are from South Korea, Japan, and China, with cases also named in Taiwan, Vietnam, and Myanmar. The 2020 page says the virus was identified in China in 2009 and afterward in South Korea, Japan, and Vietnam. Not merged. Cities are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Season and burden",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Opened pages do not give one season for every country. The Thailand page gives sample shares in a selected group of febrile illnesses. Those shares are not a death rate and are not a national total. No yearly national total is stored."
+    },
+    {
+      "id": "s4",
+      "label": "Harm after illness",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The 2025 page says the human fatality rate is approximately 20 percent. Approximately is kept. The 2020 page describes one death on day 40. That death is not a rate and is not merged. The Thailand page names bleeding and organ failure in severe infections."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The 2025 page, reviewed 22 July 2025, says this illness continues to spread across East Asia. The 2020 page gives 2009 in China as the identification year and names no city. The disease name is not a pin."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Human Case of Severe Fever with Thrombocytopenia Syndrome Virus Infection, Taiwan, 2019, reviewed 18 June 2020",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/26/7/20-0104_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Severe Fever with Thrombocytopenia Syndrome Virus Infection, Thailand, 2019-2020, reviewed 21 November 2022",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/28/12/22-1183_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Severe Fever with Thrombocytopenia Syndrome Acquired through Dog Bite, South Korea, reviewed 22 July 2025",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/31/8/25-0090_article",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

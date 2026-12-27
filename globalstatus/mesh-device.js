@@ -139,9 +139,35 @@
       else if (ev.port === 4) ev.user = user(pb(pl));
       else if (ev.port === 67) ev.telemetry = telemetry(pb(pl));
       else if (ev.port === 5) { const r = pl.length ? pb(pl) : {}; ev.routing = uint(r, 3) || 0; ev.routingName = ROUTING_ERR[ev.routing] || ("Error " + ev.routing); ev.requestId = fixed(d, 6) !== undefined ? fixed(d, 6) : uint(d, 6); }
+      else if (ev.port === 70) { try { ev.trace = routeDiscovery(pl.length ? pb(pl) : {}); } catch (e) { ev.trace = null; } }
     } catch (e) { ev.bad = true; }
     ev.requestId = ev.requestId || (fixed(d, 6) !== undefined ? fixed(d, 6) : uint(d, 6));
     return ev;
+  }
+  // RouteDiscovery (TRACEROUTE_APP, port 70): route / route_back are fixed32 node numbers,
+  // snr_towards / snr_back are int32 values in quarter-dB (-128 = unknown). Packed or unpacked.
+  function rep32(f, n, signed) {
+    const out = [];
+    for (const v of f[n] || []) {
+      if (v instanceof Uint8Array) {
+        if (v.length % 4 === 0 && v.length >= 4) { for (let i = 0; i + 4 <= v.length; i += 4) { const x = (v[i] | (v[i + 1] << 8) | (v[i + 2] << 16) | (v[i + 3] << 24)) >>> 0; out.push(signed ? x | 0 : x); } }
+        else {
+          let i = 0;
+          while (i < v.length) { let x = 0, sh = 0, b; do { b = v[i++]; x += (b & 0x7f) * Math.pow(2, sh); sh += 7; } while (b & 0x80 && i < v.length); out.push(signed && x >= 2147483648 ? x - 4294967296 : x); }
+        }
+      } else if (v.f32 !== undefined) out.push(signed ? v.f32 | 0 : v.f32);
+      else if (v.lo !== undefined) out.push(signed ? v.lo | 0 : v.u);
+    }
+    return out;
+  }
+  const qdb = (x) => (x === -128 ? null : Math.round((x / 4) * 100) / 100);
+  function routeDiscovery(f) {
+    return {
+      route: rep32(f, 1, false).map(nodeId),
+      snrTowards: rep32(f, 2, true).map(qdb),
+      routeBack: rep32(f, 3, false).map(nodeId),
+      snrBack: rep32(f, 4, true).map(qdb),
+    };
   }
   // One FromRadio protobuf -> one normalized event (or null for things we do not show).
   function decodeFromRadio(buf) {
@@ -194,6 +220,23 @@
     const routing = kv(3, error || 0);
     const data = kv(1, 5).concat(kby(2, routing), kfx(6, requestId >>> 0));
     const mp = kfx(1, fromNum >>> 0).concat(kfx(2, toNum >>> 0), kby(4, data));
+    return u8([kby(2, mp)]);
+  }
+  // ToRadio.packet carrying a TRACEROUTE_APP (port 70) request to one node (want_response + want_ack).
+  function mtTracePacket(opts) {
+    const to = (opts.to >>> 0);
+    const id = opts.id >>> 0;
+    const hop = opts.hopLimit == null ? 3 : opts.hopLimit;
+    const data = kv(1, 70).concat(kv(3, 1));
+    const mp = kfx(2, to).concat(opts.channel ? kv(3, opts.channel) : [], kby(4, data), kfx(6, id), kv(9, hop), kv(10, 1), kv(11, 70));
+    return u8([kby(1, mp)]);
+  }
+  // FromRadio.packet with a RouteDiscovery reply (tests + simulator).
+  function mtFromTrace(requestId, fromNum, toNum, routeBack, snrBack, snrTowards, snr, rssi) {
+    const f32b = (x) => { const d = new DataView(new ArrayBuffer(4)); d.setFloat32(0, x, true); return d.getUint32(0, true); };
+    const rd = [].concat(...(routeBack || []).map((n) => kfx(3, n >>> 0)), ...(snrBack || []).map((x) => kv(4, x < 0 ? x + 4294967296 : x)), ...(snrTowards || []).map((x) => kv(2, x < 0 ? x + 4294967296 : x)));
+    const data = kv(1, 70).concat(kby(2, rd), kfx(6, requestId >>> 0));
+    const mp = kfx(1, fromNum >>> 0).concat(kfx(2, toNum >>> 0), kby(4, data), snr != null ? kfx(8, f32b(snr)) : [], rssi != null ? kv(12, rssi < 0 ? rssi + 4294967296 : rssi) : []);
     return u8([kby(2, mp)]);
   }
   function decodeToRadio(buf) {
@@ -289,6 +332,18 @@
     if (code === 0x80) return { type: "mcAdvert", pubkey: hex(b.subarray(1, 33)) };
     if (code === 0x82) return { type: "mcAck", ack: b.length >= 5 ? hex(b.subarray(1, 5)) : "", tripMs: b.length >= 9 ? le32(b, 5) : undefined };
     if (code === 0x83) return { type: "mcWaiting" };
+    if (code === 0x87) {
+      // STATUS_RESPONSE push: [0x87, reserved, pubkey prefix(6), then repeater/sensor stats]
+      const ev = { type: "mcStatus", fromPrefix: hex(b.subarray(2, 8)), fromId: "!" + hex(b.subarray(2, 6)) };
+      if (b.length >= 56) {
+        ev.batteryMv = b[8] | (b[9] << 8);
+        ev.voltage = Math.round(ev.batteryMv / 10) / 100;
+        ev.txQueueLen = b[10] | (b[11] << 8);
+        ev.noiseFloor = (b[12] | (b[13] << 8)) << 16 >> 16;
+        ev.rssi = (b[14] | (b[15] << 8)) << 16 >> 16;
+      }
+      return ev;
+    }
     if (code === 0) return { type: "mcOk" };
     if (code === 1) return { type: "mcError", err: b[1] };
     return null;
@@ -388,6 +443,24 @@
       if (s.proto === "meshcore") { startMeshCore(); return; }
       throw new Error("NO_ANSWER");
     }
+    // Ping / range test: Meshtastic traceroute request to one node. Returns the packet id.
+    s.sendTrace = async function (opts) {
+      if (!s.open || !s.proto) throw new Error("NOT_CONNECTED");
+      if (s.proto !== "meshtastic") throw new Error("UNSUPPORTED");
+      const id = (opts.id != null ? opts.id : (Math.floor(Math.random() * 0xfffffffe) + 1)) >>> 0;
+      await writeMt(mtTracePacket({ to: opts.to, id, hopLimit: opts.hopLimit, channel: opts.channel }));
+      return { proto: "meshtastic", id };
+    };
+    // MeshCore: status request to a contact (full 32-byte public key). Reply arrives as mcStatus push.
+    s.sendStatusReq = async function (pubkeyHex) {
+      if (!s.open || !s.proto) throw new Error("NOT_CONNECTED");
+      if (s.proto !== "meshcore") throw new Error("UNSUPPORTED");
+      const key = String(pubkeyHex || "");
+      if (key.length < 64) throw new Error("NO_DEST");
+      const cmd = Uint8Array.from([27].concat(key.match(/.{2}/g).map((x) => parseInt(x, 16))));
+      const ev = await mcRequest(Array.from(cmd), [6, 0], 4000);
+      return { proto: "meshcore", ev, sentAt: Date.now() };
+    };
     s.maxText = () => (s.proto === "meshcore" ? MC_MAX_TEXT : MT_MAX_TEXT);
     s.sendText = async function (opts) {
       if (!s.open || !s.proto) throw new Error("NOT_CONNECTED");
@@ -524,7 +597,7 @@
     return "Couldn't connect to the mesh radio: " + m.replace(/(https?:\/\/|www\.)\S*/g, "").slice(0, 140);
   }
 
-  const api = { support, connect, friendlyError, decodeFromRadio, decodeToRadio, decodeMeshCore, MtFramer, McFramer, mtFrame, mcFrame, mtWantConfig, mtHeartbeat, mtTextPacket, mtFromRouting, mcAppStart, mcSendDm, mcSendChan, pb, nodeId, hwName, ROLES, MT_MAX_TEXT, MC_MAX_TEXT, ROUTING_ERR, MT_SVC, NUS_SVC };
+  const api = { support, connect, friendlyError, decodeFromRadio, decodeToRadio, decodeMeshCore, MtFramer, McFramer, mtFrame, mcFrame, mtWantConfig, mtHeartbeat, mtTextPacket, mtFromRouting, mtTracePacket, mtFromTrace, routeDiscovery, mcAppStart, mcSendDm, mcSendChan, pb, nodeId, hwName, ROLES, MT_MAX_TEXT, MC_MAX_TEXT, ROUTING_ERR, MT_SVC, NUS_SVC };
   root.GsaMeshDevice = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "id": "strongyloidiasis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Strongyloidiasis",
+  "class": "Soil-borne parasitic illness. Ordinary community spread from person to person is not described.",
+  "agent": "Strongyloides roundworm",
+  "color": "#ec4899",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Roundworm infection acquired through skin exposed to contaminated soil"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Most often in tropical regions and in warm, wet, rural places. Not a city pin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Larvae in soil enter bare skin, often the feet"
+    },
+    {
+      "k": "Incubation",
+      "v": "No incubation is given on the opened page"
+    },
+    {
+      "k": "Illness",
+      "v": "Most people have no symptoms. Severe illness can follow weakened immunity"
+    },
+    {
+      "k": "Spread limit",
+      "v": "Rare person-to-person routes are named. No reproduction number is given"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antiparasitic drugs are used"
+    },
+    {
+      "k": "Case fatality",
+      "v": "No death percent. People with weakened immunity can die if not treated"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Strongyloidiasis is still circulating. A CDC page dated 10 September 2024 still describes it. Ordinary community spread from person to person is not described. A WHO fact-sheet address returned 404 and is not cited.",
+  "affects": "Larvae in soil enter through the skin and the worms settle in the small intestine. Most larvae leave in stool.",
+  "details": "Strongyloidiasis is infection with a parasitic roundworm that enters through skin exposed to soil. The worms settle in the small intestine and lay eggs. Most people have no symptoms. A CDC page dated 10 September 2024 says the illness is usually found in tropical regions and in warm, wet, rural places, and those regions are not pinned. Rare spread through organ transplants or certain care settings is not ordinary community spread.",
+  "symptoms": [
+    "Often none",
+    "Abdominal pain",
+    "Bloating or heartburn",
+    "Occasional diarrhea and constipation",
+    "Skin rashes",
+    "Dry cough",
+    "Rarely, arthritis, kidney problems, or heart conditions"
+  ],
+  "transmission": [
+    "Bare skin, often the feet, in soil contaminated with larvae",
+    "Some larvae re-enter the body from the intestine and keep the infection going",
+    "Rarely, through an organ transplant",
+    "Rarely, in care settings where help with hygiene is needed",
+    "Those rare routes are not ordinary community spread, and no reproduction number is given"
+  ],
+  "treatment": [
+    "Antiparasitic drugs can treat the infection",
+    "A course might be as short as 1 to 2 days, or several weeks if the person is severely ill",
+    "Those lengths are not one course, and medicine names are not copied",
+    "People with weakened immunity can become severely ill or die if not treated",
+    "A named immune-suppressing drug is not copied as a regimen"
+  ],
+  "protective": [
+    "Wear shoes on soil",
+    "Avoid stool and sewage",
+    "Clean up after dogs",
+    "Use improved sanitation",
+    "No vaccine is named on the opened page"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "Larvae in contaminated soil enter through bare skin, often the feet. The larvae are too small to see."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The opened page gives no incubation. A treatment length of 1 to 2 days is not an incubation and is not merged with it."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most people have no symptoms. Symptoms can include abdominal pain, bloating, heartburn, diarrhea, constipation, rash, and a dry cough."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antiparasitic drugs are used. A course might last 1 to 2 days, or several weeks if illness is severe. Those lengths are not one course."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The page gives no death percent. People whose immunity is weakened can become severely ill or die if they are not treated. That wording is not a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Strongyloides, 10 September 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/strongyloides/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary community spread",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is skin contact with soil that contains larvae. CDC also names rare spread through organ transplants and in some care settings. No reproduction number is given, so none is invented."
+    },
+    {
+      "id": "s2",
+      "label": "Inside one person",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Most larvae leave in stool. Some mature and re-enter through the intestinal wall, which can keep the infection going. The method is not copied beyond that sentence."
+    },
+    {
+      "id": "s3",
+      "label": "Where it occurs",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "CDC says it is usually found in tropical regions, particularly Southeast Asia and the South Pacific, and anywhere that is warm, wet, and rural. Those regions are not pinned. No city is named."
+    },
+    {
+      "id": "s4",
+      "label": "Who becomes severely ill",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Most people have no symptoms. People with immune disorders, or who take drugs that weaken immunity, can become severely ill or die if not treated. No death percent is given. A drug example is not copied as a regimen."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The CDC page is dated 10 September 2024. A WHO fact-sheet address returned 404 and is not cited. Diagnosis can use a blood test or a stool test. The microscope method is not named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Strongyloides, 10 September 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/strongyloides/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Priority pathogen; endemic in several West African countries"
+    },
+    {
+      "k": "Origin",
+      "v": "Nigeria · 1969"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
     }
   ],
   "overview": "Lassa fever is an acute viral illness transmitted primarily by the multimammate rat. Most infections are mild or asymptomatic. Severe cases can cause multi-organ failure. Person-to-person transmission occurs mainly in healthcare settings with inadequate infection control.",
@@ -201,6 +209,18 @@
       "title": "2018 Lassa Fever Outbreak in Nigeria NCDC Situation Report",
       "publisher": "ReliefWeb",
       "url": "https://reliefweb.int/report/nigeria/2018-lassa-fever-outbreak-nigeria-ncdc-situation-report-51-23-december-2018",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Lassa Fever, 31 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/lassa-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Lassa fever",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lassa_fever",
       "accessed": "2026-11-29"
     }
   ],
@@ -406,5 +426,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Lassa fever is an acute viral illness caused by Lassa virus, and a WHO fact sheet dated 5 December 2024 says it was first identified in 1969 in Nigeria. That page says it is known to be endemic in Benin, Ghana, Guinea, Liberia, Mali, Nigeria, and Sierra Leone, and probably in other West African countries. It also says the overall case fatality rate is 1% and the rate among patients hospitalized with severe disease is 15% and above, that about 80% of infections cause no or mild symptoms, and that there is no licensed vaccine and no approved antiviral. CDC, on a page dated 31 January 2025, says the first documented case occurred in 1969, that the illness is named after the town in Nigeria where the first cases occurred, and that it lists Sierra Leone, Liberia, Guinea, and Nigeria. Wikipedia names the town Lassa in Borno State and also says descriptions date from the 1950s, which is not used in place of 1969, and two different places named Lassa in Borno were returned by the map search, so no pin is used."
 }

@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "legionnaires-disease",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Legionnaires' disease",
+  "class": "Serious bacterial pneumonia that people get from water mist, not from each other.",
+  "agent": "Legionella pneumophila",
+  "color": "#84cc16",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Legionnaires' disease, a serious pneumonia caused by Legionella"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Higher risk at age 50 or older, smokers, and people with lung, kidney, or immune disease"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Breathing in contaminated water mist, or, less often, water that enters the lungs"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC: usually 2 to 14 days, can be longer; WHO: 2 to 10, up to 16 recorded"
+    },
+    {
+      "k": "Illness length",
+      "v": "WHO: untreated illness worsens in the first week; recovery can take weeks or months"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine; treatment is antibiotics"
+    },
+    {
+      "k": "Classification",
+      "v": "Bacterial pneumonia that does not spread person to person"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1976"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Legionnaires' disease is a serious pneumonia caused by Legionella bacteria. It was recognized after a 1976 convention outbreak in Philadelphia, and the bacterium was identified in 1977. People get it from contaminated water mist, not from one another, and it still occurs.",
+  "affects": "CDC says the illness is a pneumonia with cough, fever, headache, muscle aches, and shortness of breath, and that confusion, diarrhea, or nausea can occur. WHO says death follows worsening pneumonia, respiratory failure, shock, or failure of more than one organ. CDC says complications can include lung failure and death.",
+  "details": "A CDC page dated 6 August 2025 says Legionella was discovered after a 1976 outbreak among people at an American Legion convention in Philadelphia. WHO, on 6 September 2022, says Legionella pneumophila was first identified in 1977 as the cause of the 1976 outbreak in the United States, that there is no vaccine, and that the disease is believed to occur worldwide. A CDC page updated 22 July 2026 says people usually get sick by breathing in contaminated mist, that most healthy people who are exposed do not get sick, and that in general people do not spread the illness to other people. CDC says about 1 in 10 people who get sick die, and about 1 in 4 die if the illness is tied to a healthcare stay, while WHO says the overall death rate is usually within 5 to 10 percent and also prints wider ranges that are not combined with the CDC figures.",
+  "symptoms": [
+    "Cough",
+    "Fever",
+    "Headache",
+    "Muscle aches",
+    "Shortness of breath",
+    "Confusion",
+    "Diarrhea or nausea",
+    "Loss of appetite"
+  ],
+  "transmission": [
+    "CDC says the usual route is breathing in mist from water that contains the bacteria",
+    "Less often, drinking water can go into the lungs by accident",
+    "Water sources include showers, hot tubs, fountains, large plumbing systems, and cooling towers",
+    "CDC and WHO say people do not, in general, spread it directly to other people"
+  ],
+  "treatment": [
+    "CDC says treatment is antibiotics and that starting early improves the chance of recovery",
+    "Most people who recover still need care in a hospital",
+    "WHO says recovery usually takes several weeks or months",
+    "There is no vaccine",
+    "Drug names are not copied"
+  ],
+  "protective": [
+    "CDC says prevention depends on reducing growth of the bacteria in building water",
+    "Building owners and managers can use a water management program",
+    "Most healthy people who are exposed do not get sick",
+    "People at higher risk can talk with a clinician if they are concerned",
+    "Home and car air conditioners that do not use water are not a source"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "CDC says people usually get sick by breathing in mist that contains the bacteria. Most healthy people who are exposed do not get sick."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "CDC says symptoms usually begin 2 to 14 days after exposure and can take longer. WHO says 2 to 10 days, and up to 16 days has been recorded."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "WHO says untreated illness usually worsens during the first week. Recovery with treatment is usually complete after several weeks or months."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "CDC says the illness is treated with antibiotics and that early treatment improves the chance of recovery."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says about 1 in 10 people who get sick die, and about 1 in 4 die if the illness is tied to a healthcare stay. WHO ranges are not combined with those figures."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Legionnaires' Disease, 6 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/legionella/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "How Legionella Spreads, updated 22 July 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/legionella/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Legionellosis, 6 September 2022",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/legionellosis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Legionnaires' Disease, David J. Sencer CDC Museum, last reviewed 23 March 2021",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/museum/online/story-of-cdc/legionnaires/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Epidemiologic Notes and Reports, Respiratory Infection, Pennsylvania, reprint of the 6 August 1976 report",
+      "publisher": "MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00045728.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Recognition",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the illness was recognized after a 1976 American Legion convention in Philadelphia."
+    },
+    {
+      "id": "s2",
+      "label": "Early report",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The 6 August 1976 MMWR says 152 people linked to the 21 to 24 July convention had been hospitalized and 22 had died, with no confirmed spread to contacts."
+    },
+    {
+      "id": "s3",
+      "label": "Later count",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The CDC museum page says that within a few weeks 221 people in Pennsylvania were sick and 34 had died. That count is not averaged with the August report."
+    },
+    {
+      "id": "s4",
+      "label": "Bacterium named",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "WHO says Legionella pneumophila was first identified in 1977 as the cause. The museum page says a CDC microbiologist isolated the bacterium months after the investigation."
+    },
+    {
+      "id": "s5",
+      "label": "Current risk",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "A CDC page updated 22 July 2026 says people still get sick by breathing mist from building water systems, and that people do not generally spread it to one another."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Legionnaires' Disease, 6 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/legionella/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "How Legionella Spreads, updated 22 July 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/legionella/causes/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Legionellosis, 6 September 2022",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/legionellosis",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "1976 convention outbreak",
+        "years": "1976",
+        "place": "Philadelphia, Pennsylvania, United States",
+        "lat": 39.9527237,
+        "lon": -75.1635262,
+        "summary": "CDC says the 1976 outbreak was among people at an American Legion convention in Philadelphia. No place node was returned. The pin is the center of city relation 188022."
+      }
+    ],
+    "possession": []
+  }
+}

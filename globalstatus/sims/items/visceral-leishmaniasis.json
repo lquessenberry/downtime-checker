@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "id": "visceral-leishmaniasis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Visceral leishmaniasis",
+  "class": "Sand-fly parasitic illness. Not spread in the ordinary way from person to person.",
+  "agent": "Leishmania donovani and Leishmania infantum",
+  "color": "#f59e0b",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Visceral leishmaniasis, a sand-fly parasitic illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected sand flies. Most cases are in Brazil, east Africa, and India"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected female sand fly. Rare other routes are also named"
+    },
+    {
+      "k": "Incubation",
+      "v": "About page says within months, and it can be years. Clinical page says weeks to months"
+    },
+    {
+      "k": "Illness length",
+      "v": "Severe illness can kill if untreated. A shared day count is not published"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine or preventive drug. Medicines can treat it. Names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Sand-fly parasitic illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "WHO says over 95 percent if untreated. CDC says typically deadly. Not merged"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Visceral leishmaniasis is a sand-fly parasitic illness that attacks the spleen, liver, and bone marrow. It is still present in parts of Brazil, east Africa, and India. It is not spread in the ordinary way from person to person.",
+  "affects": "The parasite multiplies inside cells and enlarges the spleen and liver. Fever, weight loss, and low blood counts follow. Without treatment, severe illness is typically deadly.",
+  "details": "Visceral leishmaniasis is a parasitic illness caused by Leishmania parasites, usually Leishmania donovani or Leishmania infantum. People get it from the bite of an infected sand fly. A WHO fact sheet says it is fatal if left untreated in over 95 percent of cases, and CDC pages say severe untreated illness is typically deadly. A WHO page that still carries 2026 news describes the illness as present.",
+  "symptoms": [
+    "Fever in irregular bouts",
+    "Weight loss",
+    "Enlarged spleen",
+    "Enlarged liver",
+    "Anemia",
+    "Low white cells and low platelets on the clinical page"
+  ],
+  "transmission": [
+    "Bite of an infected female sand fly, the usual route",
+    "Some species can also spread by shared needles, transfusion, or during pregnancy, on the about page",
+    "In parts of South Asia the cycle is human, sand fly, human, which is not direct contact",
+    "Dogs are the main animal reservoir for Leishmania infantum on the clinical page",
+    "Those routes are not ordinary spread from person to person"
+  ],
+  "treatment": [
+    "Medicines can treat this illness, and names are not copied",
+    "Severe illness needs prompt complete treatment",
+    "CDC says early care matters because advanced untreated illness is typically deadly",
+    "The parasite can remain, and illness can return if immunity falls",
+    "A later skin illness can follow in some people, and the shares are not merged"
+  ],
+  "protective": [
+    "No vaccine or preventive drug is available",
+    "Avoid sand fly bites from dusk to dawn",
+    "Wear covering clothes",
+    "Use a bed net when sleeping where flies are active",
+    "Insect-product names and spray recipes are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected female sand fly. Some species can also spread by needles, transfusion, or during pregnancy."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The about page says people usually become sick within months, though it can be years. The clinical page says weeks to months, and years to decades if immunity falls."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever, weight loss, and an enlarged spleen and liver are the usual picture. The spleen is often larger than the liver. Low blood counts are part of the clinical picture."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Medicines can treat this illness. The parasite may remain, and illness can return if immunity falls."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A WHO fact sheet says the illness is fatal if untreated in over 95 percent of cases. CDC says severe untreated illness is typically deadly."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Leishmaniasis, 6 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/leishmaniasis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Leishmaniasis, 13 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/leishmaniasis/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Leishmaniasis, 12 January 2023",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/leishmaniasis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary contact",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is the bite of an infected female sand fly. The about page also names shared needles, transfusion, and pregnancy passage for some species. A human, sand fly, human cycle in South Asia is not direct contact between people."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "A WHO fact sheet says most cases occur in Brazil, east Africa, and India. The about page says leishmaniasis occurs in parts of about 90 countries, and that line is for the whole group, not this form alone. Countries are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Burden",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The WHO fact sheet estimates 50,000 to 90,000 new cases of this form worldwide each year, with only 25 to 45 percent reported. The same page estimates 700,000 to 1 million new cases of all forms together. Those estimates are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "After illness",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "A later skin illness can follow apparent cure. The WHO page says 5 to 10 percent of patients on the Indian subcontinent develop it, usually 6 months to 1 year or more later. The clinical page says the interval varies. Those lines are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages dated March 2024 still describe this illness. A WHO fact sheet dated 12 January 2023 also shows news from May and July 2026 about this illness. One country has been validated for control as a public health problem. That is not the end of the illness worldwide. No discovery city is named."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Leishmaniasis, 6 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/leishmaniasis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Leishmaniasis, 13 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/leishmaniasis/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Leishmaniasis, 12 January 2023",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/leishmaniasis",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

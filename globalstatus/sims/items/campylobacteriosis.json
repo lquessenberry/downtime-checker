@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "id": "campylobacteriosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Campylobacteriosis",
+  "class": "Foodborne bacterial illness. Not spread in the ordinary way from person to person.",
+  "agent": "Campylobacter, most often Campylobacter jejuni and Campylobacter coli",
+  "color": "#d946ef",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Diarrheal illness caused by Campylobacter bacteria"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Higher risk in young children, older adults, animal workers, and travelers"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in food or untreated water, or from animals that carry it"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC, usually 2 to 5 days. WHO, usually 2 to 5, and can be 1 to 10. Not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "CDC, within 7 days. WHO, typically 3 to 6 days. Those spans are not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC estimates nearly 1.9 million United States illnesses a year. Nearly is kept"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Most people recover without antibiotics"
+    },
+    {
+      "k": "Case fatality",
+      "v": "WHO says death is rare. No death percent is given on the opened pages"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Campylobacteriosis is still circulating. CDC pages reviewed in 2026 still describe it, and WHO calls it a common bacterial cause of gastroenteritis.",
+  "affects": "The bacteria are swallowed and usually cause diarrhea, fever, and stomach cramps. Some people later develop irritable bowel syndrome, arthritis, or Guillain-Barre syndrome. Those complications are not given as a death rate.",
+  "details": "Campylobacteriosis is a diarrheal illness caused by Campylobacter bacteria. People most often get it from raw or undercooked poultry, and also from other food, untreated water, or animals. A CDC page reviewed 12 August 2026 estimates nearly 1.9 million illnesses a year in the United States, and nearly is kept. Most people recover without antibiotics.",
+  "symptoms": [
+    "Diarrhea, which can be bloody",
+    "Fever",
+    "Stomach cramps",
+    "Nausea",
+    "Vomiting",
+    "Headache, on the WHO page"
+  ],
+  "transmission": [
+    "Most often raw or undercooked poultry and other contaminated food",
+    "Untreated water, and raw milk or other raw dairy",
+    "Touching animals that carry it, including pets",
+    "WHO says some people shed the bacteria without symptoms. No day count is given",
+    "Ordinary cough or touch between people is not described on the opened pages"
+  ],
+  "treatment": [
+    "Most people get better without antibiotics",
+    "Drink extra fluids",
+    "WHO says antimicrobial treatment is for invasive illness or to stop a carrier state",
+    "Medicine names are not copied",
+    "A trademark rehydration product is not copied"
+  ],
+  "protective": [
+    "Wash hands with soap and water",
+    "Cook poultry thoroughly and keep raw meat away from other food",
+    "Drink pasteurized milk and treated water",
+    "Be careful around pets and their stool",
+    "Cooking temperatures and disinfectant recipes are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People swallow the bacteria, most often in raw or undercooked poultry, and also in other food, untreated water, or from animals."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "CDC says symptoms usually start 2 to 5 days after swallowing the germ. WHO says onset is usually 2 to 5 days and can range from 1 to 10 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "CDC says symptoms usually end within 7 days, and the about page says most people fully recover within 7 days. WHO says symptoms typically last 3 to 6 days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most people get better without antibiotics and should drink extra fluids."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "WHO says death is rare and is usually confined to very young children, older people, or people already seriously ill. CDC gives no death percent. Those lines are not a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Campylobacter, reviewed 12 August 2026, updated 12 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/campylobacter/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Campylobacter, reviewed 12 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/campylobacter/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Preventing Campylobacter Infection, reviewed 12 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/campylobacter/prevention/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Campylobacter, 1 May 2020",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/campylobacter",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened pages describe food, untreated water, raw milk, and animals. They do not describe ordinary spread by cough or touch. WHO calls it a zoonosis, a disease from animals or animal products."
+    },
+    {
+      "id": "s2",
+      "label": "Incubation lines",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC says symptoms usually start 2 to 5 days after swallowing the germ and usually end within 7 days. WHO says onset is usually 2 to 5 days, can range from 1 to 10 days, and symptoms typically last 3 to 6 days. Those lines are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Burden",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "CDC estimates nearly 1.9 million people in the United States get ill every year. Nearly is kept. Many infections are not diagnosed or reported, and most are not part of recognized outbreaks. No outbreak case count is given."
+    },
+    {
+      "id": "s4",
+      "label": "Complications",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "CDC names irritable bowel syndrome, arthritis, and Guillain-Barre syndrome. WHO says death is rare and names Guillain-Barre syndrome in a small number of cases. Small number is not a rate. The lines are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The CDC about page and prevention page were reviewed 12 August 2026. The WHO fact sheet is dated 1 May 2020 and is not the status year. No city is named. Pet-store puppies are named as an outbreak setting, with no count, and are not pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Campylobacter, reviewed 12 August 2026, updated 12 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/campylobacter/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Campylobacter, reviewed 12 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/campylobacter/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Preventing Campylobacter Infection, reviewed 12 August 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/campylobacter/prevention/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

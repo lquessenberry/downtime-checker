@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "High-consequence infectious disease"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Crimean-Congo hemorrhagic fever is a severe tick-borne viral disease. It causes outbreaks with high case fatality. Human-to-human transmission occurs through contact with blood or body fluids, especially in health-care settings. It is endemic in Africa, the Balkans, the Middle East, and Asia.",
@@ -209,6 +213,18 @@
       "title": "Crimean-Congo Hemorrhagic Fever - Iraq",
       "publisher": "WHO Disease Outbreak News",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON386",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Crimean-Congo haemorrhagic fever",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/crimean-congo-haemorrhagic-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Crimean-Congo hemorrhagic fever",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crimean–Congo_hemorrhagic_fever",
       "accessed": "2026-11-29"
     }
   ],
@@ -403,5 +419,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Crimean-Congo haemorrhagic fever is a tick-borne viral disease. The same page says the virus is endemic in Africa, the Balkans, the Middle East, and Asia south of the 50th parallel north, and that no vaccine is available for people or animals. ECDC says more than 80% of infections are asymptomatic or mild, that among severe cases that require hospital care around 30% of patients die, and that there is no vaccine. ECDC lists a seasonal surveillance report for this disease in the EU/EEA for 2026 dated 16 October 2026, and the status year follows that report date rather than the February 2025 WHO fact sheet. Wikipedia says the virus was initially detected in the 1940s among troops and civilians in Crimea and that a similar virus was identified in the 1960s in Kisangani, now in the Democratic Republic of the Congo, so those decades are not used as a single origin year and no history pin is used."
 }

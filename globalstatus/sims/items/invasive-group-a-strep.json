@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "invasive-group-a-strep",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Invasive group A streptococcal disease",
+  "class": "Bacterium that can cause throat and skin illness and deadly invasive disease.",
+  "agent": "Streptococcus pyogenes (group A Streptococcus)",
+  "color": "#3b82f6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Streptococcus pyogenes, also called group A Streptococcus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone; serious illness is more common at age 65 or older and with wounds or weak immunity"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets, contact with infected skin sores, or rarely food"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine; antibiotics and hospital care treat serious illness"
+    },
+    {
+      "k": "Classification",
+      "v": "Bacterium that can cause throat illness and life-threatening invasive disease"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1874"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Invasive group A strep disease happens when the bacteria enter parts of the body that are normally free of germs, such as the blood. It can include necrotizing fasciitis or streptococcal toxic shock syndrome, and people can die even with treatment. The bacteria still spread from person to person, and there is no vaccine.",
+  "affects": "Group A strep bacteria can live in the throat or on the skin, including in people who feel well. They can enter deep tissue or the bloodstream and cause rapidly worsening infection, shock, or failure of more than one organ. CDC also describes rheumatic fever and kidney inflammation as later illnesses thought to be an immune response.",
+  "details": "Emerging Infectious Diseases says Theodor Billroth in 1874 described chain-forming organisms in erysipelas or wound infections, and that page does not name a country or city. A CDC page updated 27 October 2026 says these bacteria cause common illnesses such as strep throat and also serious invasive illness, and that some infected people have no symptoms and can still spread the bacteria. A CDC outbreak page dated 7 August 2025 says there is currently no vaccine to prevent group A strep infections. The illness is still circulating as of 2026 because the surveillance page updated in October 2026 still describes current invasive disease, including a 20-year high in preliminary 2023 data.",
+  "symptoms": [
+    "Fever and chills",
+    "Muscle aches",
+    "Nausea and vomiting",
+    "Red, warm, or swollen skin that spreads quickly",
+    "Severe pain that is worse than the skin changes",
+    "Low blood pressure",
+    "Fast breathing"
+  ],
+  "transmission": [
+    "CDC says it generally spreads by droplets from talking, coughing, or sneezing",
+    "Touching those droplets and then the mouth or nose can spread it",
+    "Direct contact with infected skin sores or their fluid can spread it",
+    "Some people have no symptoms and can still spread the bacteria",
+    "CDC says it is very rare for someone with toxic shock to spread that illness"
+  ],
+  "treatment": [
+    "Serious invasive illness needs care in a hospital",
+    "Antibiotics are used, and medicine names are not copied",
+    "Fluids through a vein and support for shock or organ failure may be needed",
+    "Surgery may be needed to remove infected tissue",
+    "CDC says there is no vaccine"
+  ],
+  "protective": [
+    "Wash hands and cover coughs and sneezes",
+    "Keep skin sores covered until they heal",
+    "CDC says prompt treatment can limit serious illness and spread",
+    "Preventive antibiotics may be used for some close contacts, and medicine names are not copied",
+    "There is no vaccine"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says the bacteria spread by droplets from talking, coughing, or sneezing, or by contact with infected skin sores."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The opened pages do not give a day count from exposure until invasive illness."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says low blood pressure usually develops about 24 to 48 hours after the first toxic shock symptoms. That window is not a full illness length."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Serious illness is treated in a hospital with antibiotics, fluids, and sometimes surgery to remove infected tissue."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Even with treatment, CDC says as many as 3 of 10 people with toxic shock die, and up to 1 in 5 people with necrotizing fasciitis died."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Group A Strep Infection, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/group-a-strep/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Group A Strep Surveillance, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/group-a-strep/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Streptococcal Toxic Shock Syndrome, 7 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/group-a-strep/about/streptococcal-toxic-shock-syndrome.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Necrotizing Fasciitis, 7 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/group-a-strep/about/necrotizing-fasciitis.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Etymologia: Streptococcus, November 2016",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/22/11/et-2211_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Public Health Response for Outbreaks, 7 August 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/group-a-strep/php/public-health-strategy/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Description",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Emerging Infectious Diseases says Billroth in 1874 described chain-forming organisms in erysipelas or wound infections. The page names no city. A 4th century account is not used as a year."
+    },
+    {
+      "id": "s2",
+      "label": "Later work",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The same page says the bacteria now called Streptococcus pyogenes were characterized over later decades. No single later year and no city are given."
+    },
+    {
+      "id": "s3",
+      "label": "Severe forms",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page says that even with treatment, as many as 3 of 10 people with streptococcal toxic shock die. Another page says up to 1 in 5 people with necrotizing fasciitis died. Those ceilings are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Current illness",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages updated in October 2026 still describe invasive group A strep as a current illness. Preliminary 2023 data showed a 20-year high in serious infections. There is no vaccine."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Group A Strep Infection, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/group-a-strep/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Group A Strep Surveillance, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/group-a-strep/php/surveillance/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Streptococcal Toxic Shock Syndrome, 7 August 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/group-a-strep/about/streptococcal-toxic-shock-syndrome.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "id": "enterovirus-d68",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Enterovirus D68",
+  "class": "Contagious virus that usually causes respiratory illness.",
+  "agent": "Enterovirus D68 (EV-D68)",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Enterovirus D68, one of more than 100 non-polio enteroviruses"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Infants, children, and teenagers most often. Asthma raises severe-illness risk"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Respiratory droplets from coughs or sneezes, or touched surfaces"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine on the CDC page dated 4 December 2025"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious virus that usually causes respiratory illness"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1962"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Enterovirus D68 is a contagious virus that usually causes a respiratory illness, from a mild cold-like illness to severe breathing trouble. It can also cause uncommon sudden limb weakness, mostly in children. It still circulates, and there is no vaccine.",
+  "affects": "The virus spreads in saliva, nasal mucus, and sputum, and it enters when those droplets are breathed in or when a person touches a contaminated surface and then the face. It mainly irritates the airways. In some children it is linked to weakness of the muscles and reflexes.",
+  "details": "A CDC archive page last reviewed 8 January 2019 says enterovirus D68 was first identified in California in 1962, and it does not name a city. A CDC about page dated 4 December 2025 says the illness can be mild, severe, or absent, and that limb weakness from acute flaccid myelitis can start several weeks after infection, which is not an incubation period. The illness is still circulating as of 2025 because the about page dated 4 December 2025 still describes it and says there is no vaccine.",
+  "symptoms": [
+    "Runny nose",
+    "Sneezing",
+    "Cough",
+    "Body and muscle aches",
+    "Wheezing or difficulty breathing",
+    "No symptoms in some people",
+    "Rare sudden weakness in an arm or leg"
+  ],
+  "transmission": [
+    "Coughs and sneezes can spread saliva, nasal mucus, or sputum",
+    "Touching a surface that an infected person touched can spread it",
+    "A non-polio enterovirus page that names this virus says spread can last several weeks",
+    "People can spread those viruses even when they have no symptoms"
+  ],
+  "treatment": [
+    "There is no specific treatment",
+    "Care is supportive",
+    "Severe breathing illness may need hospital care",
+    "Medicine names are not copied"
+  ],
+  "protective": [
+    "Wash hands with soap and water",
+    "Cover coughs and sneezes",
+    "Avoid close contact with people who are sick",
+    "There is no vaccine",
+    "Children with asthma should follow their asthma care plan"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says this virus spreads when an infected person coughs, sneezes, or touches a surface that someone else then touches."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "A delay of several weeks before limb weakness is not that period."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Illness may be a mild cold, severe breathing trouble, or no symptoms. Uncommon limb weakness can follow. Hospital stays in older reports are not one illness length."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "There is no specific treatment. Care is supportive. Severe illness may need hospital care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A 2011 page reports two deaths among 21 patients in one region, one death in Japan, and no deaths in several other groups. Those figures are not one rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Kansas City 2014",
+      "years": "2014",
+      "place": "Kansas City, Missouri, United States",
+      "lat": 39.1001,
+      "lon": -94.5781,
+      "summary": "A 2014 MMWR says this virus was found in 19 of 22 specimens from Kansas City. The pin is the center of administrative relation 141008, because no place node was returned."
+    },
+    {
+      "name": "Chicago 2014",
+      "years": "2014",
+      "place": "Chicago, Illinois, United States",
+      "lat": 41.8756,
+      "lon": -87.6244,
+      "summary": "A 2014 MMWR says this virus was found in 11 of 14 specimens from Chicago. The pin is the center of administrative relation 122604, because no place node was returned."
+    },
+    {
+      "name": "Philadelphia 2009",
+      "years": "2009",
+      "place": "Philadelphia, Pennsylvania, United States",
+      "lat": 39.9527,
+      "lon": -75.1635,
+      "summary": "A 2011 MMWR says 28 children in Philadelphia had this virus in 2009, and none died. The pin is the center of administrative relation 188022, because no place node was returned."
+    },
+    {
+      "name": "Atlanta 2009",
+      "years": "2009-2010",
+      "place": "Atlanta, Georgia, United States",
+      "lat": 33.7545,
+      "lon": -84.3898,
+      "summary": "A 2011 MMWR says 6 patients in Atlanta had this virus in 2009 to 2010, and none died. The pin is the center of administrative relation 119557, because no place node was returned."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Enterovirus D68, 4 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/about/about-enterovirus-d68.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Enterovirus D68, 4 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Non-Polio Enteroviruses, 11 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Non-Polio Enterovirus Outbreaks, 4 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/non-polio-enterovirus/outbreak-surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Identifying Enterovirus D68 in Children with Respiratory Illness, last reviewed 8 January 2019",
+      "publisher": "CDC",
+      "url": "https://archive.cdc.gov/www_cdc_gov/amd/whats-new/enteroviruses.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Severe Respiratory Illness Associated with Enterovirus D68, Missouri and Illinois, 2014, posted 8 September 2014",
+      "publisher": "MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6336a4.htm",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clusters of Acute Respiratory Illness Associated with Human Enterovirus 68, 2008-2010, last reviewed 30 September 2011",
+      "publisher": "MMWR",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6038a1.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC archive page says this virus was first identified in California in 1962 and does not name a city. A 2011 MMWR says it was found that year in four children with bronchiolitis and pneumonia. California is a state, not a city. The year 1962 is identification."
+    },
+    {
+      "id": "s2",
+      "label": "Earlier clusters",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2011 MMWR keeps these clusters separate: 21 Eastern Visayas patients, two deaths; more than 120 Japan detections in 2010, one death; 24 Netherlands patients, no deaths; 28 Philadelphia children, no deaths; 6 Atlanta patients, no deaths; 5 Arizona detections, no deaths. Places with no named city are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "2014 cities",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2014 MMWR says the virus was found in 19 of 22 specimens from Kansas City and in 11 of 14 specimens from Chicago. Those specimen counts are not merged with each other or with the later national total."
+    },
+    {
+      "id": "s4",
+      "label": "National reports",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "As of 10 November 2014, a CDC archive page says 1,116 people in 47 states and the District of Columbia had confirmed respiratory illness from this virus. A CDC outbreaks page names 2016 and 2018 outbreaks and gives no case counts. Those figures are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Current illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC about page dated 4 December 2025 still describes enterovirus D68 as a cause of respiratory illness and acute flaccid myelitis, and it says there is no vaccine."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Enterovirus D68, 4 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/non-polio-enterovirus/about/about-enterovirus-d68.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Enterovirus D68, 4 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/non-polio-enterovirus/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Non-Polio Enteroviruses, 11 April 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/non-polio-enterovirus/about/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

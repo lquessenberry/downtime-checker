@@ -39,6 +39,14 @@
     {
       "k": "Classification",
       "v": "Category A bioterrorism agent (CDC); naturally occurring zoonosis"
+    },
+    {
+      "k": "Origin",
+      "v": "Kenya · 1931"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
     }
   ],
   "overview": "Rift Valley fever primarily affects livestock but can infect humans through contact with infected animals or mosquito bites. Most human infections are mild. A small proportion develop severe disease including hemorrhagic fever or encephalitis. No person-to-person transmission has been documented.",
@@ -198,6 +206,12 @@
       "publisher": "WHO",
       "url": "https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccine-standardization/rift-valley-fever",
       "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rift Valley fever",
+      "publisher": "ECDC",
+      "url": "https://www.ecdc.europa.eu/en/rift-valley-fever",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-29",
@@ -295,5 +309,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Rift Valley fever is a viral infection that primarily affects animals but can also infect people, according to a WHO fact sheet dated 20 December 2024. WHO says the virus was first identified in 1931 during an investigation of an epidemic among sheep in the Rift Valley of Kenya, and the opened CDC and ECDC pages do not give that year. WHO says the incubation period varies from 2 to 6 days, and a CDC page dated 14 May 2024 says signs begin about 2 to 6 days after exposure. WHO says most human infections come from contact with the blood or organs of infected animals, and that infections have also come from mosquito bites, and both WHO and CDC say no person-to-person spread has been documented. WHO says there is no specific treatment for mild illness and that a human vaccine exists but is not licensed, and CDC says most people get better without treatment and that no vaccine is currently available for people."
 }

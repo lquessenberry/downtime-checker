@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "enteritis-necroticans",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Enteritis necroticans",
+  "class": "Food-linked bacterial illness of the small intestine. Ordinary person-to-person spread is not described.",
+  "agent": "Clostridium perfringens type C",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Necrosis of the jejunum and ileum caused by Clostridium perfringens type C"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Mainly where several risk factors occur together. New Guinea is a region, not a pin"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Contaminated pork, other meats, and perhaps peanuts, in the New Guinea description"
+    },
+    {
+      "k": "Incubation",
+      "v": "No incubation for this illness is used. A different outbreak's timing is not stored"
+    },
+    {
+      "k": "Illness",
+      "v": "Mild diarrhea to septic shock, and sometimes death within 24 hours"
+    },
+    {
+      "k": "Surgery",
+      "v": "Perhaps 50 percent of seriously ill patients need surgery. Perhaps is not a death rate"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics and sometimes surgery are used"
+    },
+    {
+      "k": "Case fatality",
+      "v": "CDC note, 15 to 25 percent. Not merged with a surgery bound or with sometimes death"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Enteritis necroticans is still described. The Merck Manual full review is dated December 2025. Ordinary person-to-person spread is not described. A CDC article from 2012 mentions this illness in a note and describes a different outbreak that is not this illness.",
+  "affects": "Type C bacteria and their toxin damage the jejunum and ileum. Illness can stay a mild diarrhea or progress to severe pain, vomiting, bloody stool, and septic shock. The Merck page says death can follow within 24 hours in severe illness, and that timing is not an incubation.",
+  "details": "Enteritis necroticans, also called pigbel, is death of parts of the small intestine caused by Clostridium perfringens type C. A Merck Manual review dated December 2025 says illness ranges from mild diarrhea to septic shock and sometimes death. It occurs mainly where several risk factors occur together, including a protein-poor diet, and New Guinea is named as a region rather than a city. In that region it is usually linked to contaminated meat. A CDC note gives a mortality range of 15 to 25 percent and says the illness is rare in developed countries.",
+  "symptoms": [
+    "Mild diarrhea in some people",
+    "Severe abdominal pain",
+    "Vomiting",
+    "Bloody stool",
+    "Septic shock",
+    "Sometimes death"
+  ],
+  "transmission": [
+    "In New Guinea, usually contaminated pork or other meats, and perhaps peanuts",
+    "Several risk factors are named together, including a protein-poor diet and poor food hygiene",
+    "The food example and the enzyme detail are not copied",
+    "Ordinary cough or touch between people is not described",
+    "A type A outbreak in the CDC article is not this illness"
+  ],
+  "treatment": [
+    "Antibiotics",
+    "Sometimes surgery",
+    "Medicine names are not copied",
+    "Perhaps 50 percent of seriously ill patients need surgery. Perhaps is a bound",
+    "An experimental product and an antiserum are not copied"
+  ],
+  "protective": [
+    "The Merck page says ordinary cooking inactivates the toxin. A temperature is not copied",
+    "Improved food hygiene is one of the named protections in general terms",
+    "A protein-poor diet is a risk factor, not a set of instructions",
+    "No vaccine product is copied",
+    "A hospital and a state in a different outbreak are not pinned"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People become ill where contaminated meat and several other risk factors occur together. The usual New Guinea description names pork and other meats."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "A timing from a different toxin type in the CDC article is not stored."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Illness ranges from mild diarrhea to severe pain, vomiting, bloody stool, and septic shock. Sometimes death follows within 24 hours. That timing is not an incubation."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics and sometimes surgery are used. Perhaps 50 percent of seriously ill patients need surgery."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A CDC note says mortality is 15 to 25 percent and that the illness is rare in developed countries. Merck says sometimes death."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Clostridial Necrotizing Enteritis, full review December 2025",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/professional/infectious-diseases/anaerobic-bacteria/clostridial-necrotizing-enteritis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Fatal Foodborne Clostridium perfringens Illness at a State Psychiatric Hospital, last reviewed 17 August 2012",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6132a1.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The opened pages describe contaminated food where several risk factors occur together. They do not describe ordinary spread by cough or touch. Perhaps peanuts is kept as perhaps."
+    },
+    {
+      "id": "s2",
+      "label": "Where it occurs",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Merck says the risk factors occur together mainly in the hinterlands of New Guinea and in parts of Africa, Central and South America, and Asia. New Guinea is a region, not a city. Those places are not pinned. In New Guinea the illness is called pigbel."
+    },
+    {
+      "id": "s3",
+      "label": "Death wordings",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The CDC editorial note says mortality is 15 to 25 percent and that the illness is rare in developed countries such as the United States. Merck says severe illness sometimes causes death within 24 hours, and perhaps 50 percent of seriously ill patients need surgery. Those lines are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Not the other outbreak",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The CDC article's own outbreak was a different toxin type at a psychiatric hospital. Its case count, death count, and incubation are not this illness and are not stored. The hospital and the state are not pinned."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "The Merck review is dated December 2025 and is the status year. The CDC page was last reviewed 17 August 2012 and is not the status year. No discovery city or year is named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Clostridial Necrotizing Enteritis, full review December 2025",
+        "publisher": "Merck Manual",
+        "url": "https://www.merckmanuals.com/professional/infectious-diseases/anaerobic-bacteria/clostridial-necrotizing-enteritis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Fatal Foodborne Clostridium perfringens Illness at a State Psychiatric Hospital, last reviewed 17 August 2012",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6132a1.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

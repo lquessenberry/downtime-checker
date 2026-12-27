@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "rat-bite-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Rat-bite fever",
+  "class": "A rodent-associated bacterial illness that does not spread from person to person.",
+  "agent": "Streptobacillus moniliformis or Spirillum minus",
+  "color": "#f43f5e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Rat-bite fever, a bacterial illness from rodents"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone with rodent contact, including people who keep or work with rodents"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "A bite, scratch, saliva, urine, or contaminated food or drink"
+    },
+    {
+      "k": "Incubation",
+      "v": "Usual CDC window is 3 to 10 days, up to 21. The Asia-linked window is not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "MedlinePlus says symptoms usually resolve within 2 weeks. Untreated illness can return"
+    },
+    {
+      "k": "Classification",
+      "v": "Illness from Streptobacillus moniliformis or Spirillum minus"
+    },
+    {
+      "k": "Case fatality",
+      "v": "MedlinePlus says the untreated death rate can be 10 to 15 percent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2024)"
+    }
+  ],
+  "overview": "Rat-bite fever is a rare bacterial illness people get from rodents, not from other people. Fever and a rash are common, and severe illness can damage major organs. Antibiotics can cure it when treatment starts soon.",
+  "affects": "The bacteria can enter through a bite, a scratch, or contact with a rodent's saliva or urine. They can also enter if a person eats or drinks something contaminated. The illness can then cause fever, rash, joint pain, and, in rare cases, infection of major organs.",
+  "details": "CDC says rat-bite fever does not spread from person to person, and that it is rare in the United States. CDC says symptoms usually begin 3 to 10 days after contact and can appear up to 21 days later, while the clinician page gives a separate 7 to 21 day window for the Asia-linked bacterium.",
+  "symptoms": [
+    "Fever",
+    "Headache and muscle pain",
+    "Vomiting",
+    "A rash, often on the hands and feet",
+    "Joint pain or swelling",
+    "An open sore at a bite, with the Asia-linked bacterium",
+    "Rare infection of the heart, brain, lungs, or other organs"
+  ],
+  "transmission": [
+    "A bite or scratch from a rodent",
+    "Contact with a rodent's saliva or urine",
+    "Contaminated food or drink",
+    "Rarely, from a dog, cat, ferret, or rabbit that met an infected rodent",
+    "CDC says it cannot spread from person to person"
+  ],
+  "treatment": [
+    "Antibiotics can cure it if treatment starts soon",
+    "Medicine names and course lengths are not copied",
+    "Tell a clinician about any rodent contact",
+    "Take all of the medicine a clinician prescribes",
+    "See a clinician again if symptoms get worse"
+  ],
+  "protective": [
+    "Avoid contact with rodents",
+    "Do not kiss pet rodents",
+    "Wash after handling a pet rodent or its cage",
+    "Seek care quickly after a bite or scratch if symptoms start",
+    "The opened pages do not say a vaccine is available"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "The bacteria enter through a rodent bite or scratch, or through saliva, urine, or contaminated food or drink. People do not catch it from each other."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "CDC says symptoms usually begin 3 to 10 days after contact and can appear up to 21 days later."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Fever, rash, and joint pain are common. MedlinePlus says symptoms usually resolve within 2 weeks, while untreated symptoms can return for many weeks."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics can cure the illness if started soon. Tell a clinician about rodent contact."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "MedlinePlus says the untreated death rate can be 10 to 15 percent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Rat Bite Fever, 9 July 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rat-bite-fever/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Rat Bite Fever, 22 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/rat-bite-fever/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Rat-bite fever, reviewed 10 November 2024",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/001348.htm",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Two bacteria",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says Streptobacillus moniliformis causes most cases in North America, and Spirillum minus more often causes cases in Asia. No city is named for a first report. No pin is made."
+    },
+    {
+      "id": "s2",
+      "label": "Not between people",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC says the illness cannot spread from person to person. It can spread from rodents, and rarely from a dog, cat, ferret, or rabbit that had contact with an infected rodent."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The about page says symptoms usually begin 3 to 10 days after contact and can appear up to 21 days later. The clinician page gives 7 to 21 days for the Asia-linked bacterium. Those windows are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Rash and joints",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "CDC says about half of people infected in North America have joint pain or swelling, and 3 in 4 develop a rash. The clinician page says 50 percent develop arthritis in several joints. Those figures are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages dated in May and July 2024 say the illness is rare in the United States and is not nationally notifiable. MedlinePlus, reviewed on 10 November 2024, says early treatment gives an excellent outlook. No vaccine is stated as available."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Rat Bite Fever, 9 July 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rat-bite-fever/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Rat Bite Fever, 22 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/rat-bite-fever/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Rat-bite fever, reviewed 10 November 2024",
+        "publisher": "MedlinePlus",
+        "url": "https://medlineplus.gov/ency/article/001348.htm",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

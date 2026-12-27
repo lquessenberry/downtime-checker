@@ -1,0 +1,18 @@
+Third-Party Attribution — sdr-mayhem-worker.js
+==============================================
+
+globalstatus/sdr-mayhem-worker.js is a bundled client-side Web Worker built from
+Mayhem Mobile's pure-TypeScript DSP decoders:
+
+  Upstream repository: https://github.com/RocketGod-git/mayhem-mobile
+  Upstream commit:     e84e5934d3d75c477f2379fb4cc05f4bfc260f22
+  Included modules:    web/src/dsp/fleet/* (Dispatch trunked radio: P25 Ph1/2,
+                       DMR / Capacity Plus, NXDN, TETRA, Motorola Smartnet/Type II,
+                       EDACS, LTR, MPT-1327 + vocoders),
+                       web/src/dsp/atsc/* (ATSC 8-VSB Digital TV + PSIP + MPEG-2),
+                       web/src/dsp/ham/{demod,apt,lrpt,sstv}.ts,
+                       web/src/dsp/{g3ruh,geoscan}.ts
+  License:             GNU General Public License v3.0 (GPL-3.0)
+
+Full upstream source code and GPL-3.0 license text are available at:
+https://github.com/RocketGod-git/mayhem-mobile/blob/e84e5934d3d75c477f2379fb4cc05f4bfc260f22/LICENSE

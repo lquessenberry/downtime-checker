@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 66" width="60" height="66" fill="none">
+  <title>My location</title>
+  <defs>
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.55" result="wide"/>
+      <feGaussianBlur in="wide" stdDeviation="0.22" result="blur"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.95" result="white"/>
+      <feComposite in="white" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#halo)">
+    <path d="M20.889 42.885 A22.400 7.350 0 1 0 39.111 42.885"
+          stroke="#111111" stroke-width="2.55" stroke-linecap="round" fill="none"/>
+    <path d="M30.0 49.600
+             L16.721 26.700
+             A15.35 15.35 0 1 1 43.279 26.700
+             Z"
+          fill="#FE0000" stroke="#111111" stroke-width="2.55"
+          stroke-linejoin="miter" stroke-miterlimit="12" stroke-linecap="butt"/>
+    <circle cx="30.0" cy="19.700" r="5.850" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+    <path d="M26.550 12.200 L29.350 11.850"
+          stroke="#111111" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M22.550 13.250 Q20.250 15.250 19.450 17.050"
+          stroke="#111111" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

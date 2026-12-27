@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "id": "western-equine-encephalitis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Western equine encephalitis",
+  "class": "Mosquito-borne viral illness. Not spread in the ordinary way from person to person.",
+  "agent": "Western equine encephalitis virus",
+  "color": "#a855f7",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Western equine encephalitis, a mosquito-borne viral illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by infected mosquitoes in parts of the Americas"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected mosquito. People are dead-end hosts on one page"
+    },
+    {
+      "k": "Incubation",
+      "v": "Symptoms and clinical pages both say 5 to 10 days"
+    },
+    {
+      "k": "Illness length",
+      "v": "Mild illness usually a few days. Severe recovery can take weeks or months"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine or medicine for people on the CDC pages"
+    },
+    {
+      "k": "Classification",
+      "v": "Mosquito-borne viral illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Two CDC wordings differ and are not merged"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1930"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Western equine encephalitis is a mosquito-borne viral illness that can inflame the brain. CDC pages reviewed in 2026 still describe it in parts of the Americas. It is not spread in the ordinary way from person to person.",
+  "affects": "The virus can inflame the brain and the lining around it. Most infected people never feel sick. In a few people, severe illness can lead to confusion, seizures, or death.",
+  "details": "Western equine encephalitis is a viral illness spread by the bite of an infected mosquito. A CDC clinical page says the virus was first identified in horses in California in 1930. It has been found in parts of North America, Central America, and South America. Most infected people do not feel sick. No vaccine or medicine for people is named on the CDC pages.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Body aches",
+    "Fatigue",
+    "Vomiting",
+    "Confusion",
+    "Seizures"
+  ],
+  "transmission": [
+    "Bite of an infected mosquito, the usual route",
+    "Culex tarsalis is the main mosquito in North America on the clinical page",
+    "Aedes mosquitoes are named for South America on the clinical page",
+    "Horses and people are dead-end hosts on the animal-health page",
+    "Passerine birds are the main reservoir animals on that page"
+  ],
+  "treatment": [
+    "No medicine treats the infection in people",
+    "No vaccine for people is named on the CDC pages",
+    "Rest, fluids, and pain relief may ease some symptoms",
+    "Antibiotics do not treat this virus, on the about page",
+    "Severe illness may need supportive care"
+  ],
+  "protective": [
+    "No vaccine for people is available on the CDC pages",
+    "Avoid mosquito bites when mosquitoes are active",
+    "Wear covering clothes",
+    "The about page says risk is highest from summer through fall",
+    "Insect-product names are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected mosquito."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "5–10 days after exposure",
+      "zone": "site",
+      "text": "The symptoms page and the clinical page both say illness starts 5 to 10 days after a mosquito bite."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most people have no symptoms. Some have fever, headache, body aches, fatigue, or vomiting for a few days. A few develop severe illness of the brain or spinal cord."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "No medicine treats the infection, and no vaccine for people is named on the CDC pages. Rest, fluids, and pain relief may ease symptoms. Severe illness may need supportive care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The symptoms page says about 3 to 15 out of 100 people with severe disease will die. The clinical page says 3 to 15 percent of people with this illness."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Western Equine Encephalitis Virus, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/wee/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Western Equine Encephalitis, 23 June 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/wee/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Features, Diagnosis, and Treatment of Western Equine Encephalitis, reviewed 26 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/wee/hcp/clinical-diagnosis-treatment/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Data and Maps for Western Equine Encephalitis, reviewed 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/wee/data-maps/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Equine encephalomyelitis (Western), review date not shown on the page",
+      "publisher": "WOAH",
+      "url": "https://www.woah.org/en/disease/equine-encephalomyelitis-western/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The usual route is the bite of an infected mosquito. The animal-health page says horses and people are dead-end hosts. The CDC pages do not describe ordinary spread from one person to another."
+    },
+    {
+      "id": "s2",
+      "label": "Where it occurs",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "CDC pages say parts of North America, Central America, and South America. Most historical human cases in the United States were in Colorado, Texas, North Dakota, and California. A late 2023 outbreak in Argentina and Uruguay ended in April 2024. Countries and states are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "United States cases",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The clinical page and the data page say no human case has been reported in the United States since 1999. The about page key point says the late 1990s, and the same page says the last reported case was in 1999. After a 1987 outbreak, that page says five later cases were identified. Those lines are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Death and recovery",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "Mild illness usually ends within a few days. Severe illness may take several weeks or months, and some effects can last, especially in infants and young children. Death wordings are not merged, as the outcome step says."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "Pages reviewed in June and October 2026 still describe the virus in the Americas. The April 2024 outbreak end is not the end of the illness. The 1930 identification was in horses in a California valley, and that valley is not pinned. No discovery city is named."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Western Equine Encephalitis Virus, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/wee/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Western Equine Encephalitis, 23 June 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/wee/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Features, Diagnosis, and Treatment of Western Equine Encephalitis, reviewed 26 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/wee/hcp/clinical-diagnosis-treatment/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

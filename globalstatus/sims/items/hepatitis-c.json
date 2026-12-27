@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "hepatitis-c",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Hepatitis C",
+  "class": "Contagious virus that infects the liver.",
+  "agent": "Hepatitis C virus (HCV)",
+  "color": "#14b8a6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Hepatitis C virus (HCV)"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone. Many people have no symptoms and do not know they are infected"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Blood from an infected person, including shared injection equipment"
+    },
+    {
+      "k": "Incubation",
+      "v": "Clinical overview: average 2 to 12 weeks, range 2 to 26 weeks. Not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "Acute illness can be short. Chronic infection can last for life if untreated"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine. Antiviral medicines can cure more than 95 percent of people"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious virus that infects the liver"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "United States · 1989"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Hepatitis C is a contagious liver infection caused by the hepatitis C virus. It spreads through blood and can be a short illness or a lifelong infection. It still circulates, there is no vaccine, and antiviral medicines can cure most people.",
+  "affects": "The virus enters through blood and infects the liver. Many people have no symptoms for years. Without treatment, chronic infection can scar the liver and can lead to liver cancer.",
+  "details": "NIDDK says the virus, earlier called non-A, non-B hepatitis, was identified in 1989 by scientists at a California company working with CDC, and that page does not name a city. The illness is still circulating as of 2026 because the WHO fact sheet dated 28 July 2026 estimates that 47 million people have chronic infection, with about 0.9 million new infections a year, and that approximately 239,000 people died in 2024, mostly from cirrhosis and primary liver cancer.",
+  "symptoms": [
+    "Yellow skin or eyes",
+    "Dark urine",
+    "Feeling very tired",
+    "Nausea or vomiting",
+    "Stomach pain",
+    "Fever",
+    "Joint pain",
+    "No symptoms in many people"
+  ],
+  "transmission": [
+    "Sharing needles, syringes, or other injection equipment",
+    "Less often, during birth, sex that exposes someone to blood, or a shared razor or toothbrush",
+    "A person can spread it without symptoms",
+    "CDC basics: not by sharing utensils, hugging, kissing, coughing, sneezing, or food or water",
+    "People who cleared the virus or were cured can be infected again"
+  ],
+  "treatment": [
+    "There is no vaccine",
+    "Antiviral medicines can cure more than 95 percent of people",
+    "CDC and WHO give different course lengths, so no single length is copied",
+    "Medicine names are not copied",
+    "Testing finds infection because many people have no symptoms"
+  ],
+  "protective": [
+    "Do not share needles or other injection equipment",
+    "Do not share razors or toothbrushes",
+    "Practice safer sex",
+    "There is no vaccine",
+    "CDC recommends testing for all adults and all pregnant women"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "The virus spreads when blood from an infected person, even a very small amount, enters someone who is not infected."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC clinical overview: average 2 to 12 weeks to symptoms, range 2 to 26 weeks. The symptoms page says 2 weeks to 6 months."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Many people never feel sick. If symptoms occur they are often mild. Serious liver damage can take many years."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "There is no vaccine. Antiviral medicines can cure more than 95 percent of people."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Some people clear the virus without treatment. Others develop lifelong infection that can scar the liver. No page gives one death rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Hepatitis C Basics, reviewed 2 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-c/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Hepatitis C, reviewed 2 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-c/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Hepatitis C, reviewed 3 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/hepatitis-c/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Hepatitis C, 28 July 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Story of Discovery: Hepatitis C, 9 June 2016",
+      "publisher": "NIDDK",
+      "url": "https://www.niddk.nih.gov/news/archive/2016/story-discovery-hepatitis-c-from-non-a-non-b-hepatitis-cure",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "NIDDK says the virus was identified in 1989 by scientists at a California company working with CDC. The page names California, not a city. Earlier illness was called non-A, non-B hepatitis."
+    },
+    {
+      "id": "s2",
+      "label": "Global burden",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "WHO estimates that 47 million people had chronic hepatitis C, with about 0.9 million new infections a year. In 2024, approximately 239,000 people died, mostly from cirrhosis and primary liver cancer. Those figures are estimates."
+    },
+    {
+      "id": "s3",
+      "label": "United States burden",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says more than 2.4 million people, and as many as 4 million, had hepatitis C in the United States from 2017 to 2020. That range is not an exact count and is not the WHO global total."
+    },
+    {
+      "id": "s4",
+      "label": "Reported cases",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC clinical overview says 4,966 acute cases were reported in the United States in 2023, and the actual number was probably closer to 69,000. The reported count and the estimate are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still circulating",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages reviewed in November 2026 and the WHO fact sheet dated 28 July 2026 still describe hepatitis C as a current infection. There is no vaccine. People can spread it without symptoms."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Hepatitis C Basics, reviewed 2 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-c/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Hepatitis C, reviewed 2 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-c/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Hepatitis C, reviewed 3 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/hepatitis-c/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

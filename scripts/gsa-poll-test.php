@@ -89,6 +89,44 @@ check(count($all['results']) === 3, 'everything keeps all');
 $pending = gsa_filter_scan_state(null, 'everything', '');
 check(!empty($pending['pending']), 'missing snapshot is pending');
 
+$job0 = gsa_adsb_civilian_job(0);
+check(($job0['tag'] ?? '') === 'origin', 'civilian step 0 is origin');
+$job3 = gsa_adsb_civilian_job(3);
+check(($job3['tag'] ?? '') === 'squawk7700' && strpos((string) ($job3['url'] ?? ''), '/squawk/7700') !== false, 'civilian step 3 is squawk 7700');
+$job4 = gsa_adsb_civilian_job(4);
+check(($job4['tag'] ?? '') === 'squawk7600' && strpos((string) ($job4['url'] ?? ''), '/squawk/7600') !== false, 'civilian step 4 is squawk 7600');
+$job5 = gsa_adsb_civilian_job(5);
+check(($job5['tag'] ?? '') === 'squawk7500' && strpos((string) ($job5['url'] ?? ''), '/squawk/7500') !== false, 'civilian step 5 is squawk 7500');
+$job6 = gsa_adsb_civilian_job(6);
+check(($job6['tag'] ?? '') === 'origin', 'civilian cycle repeats');
+
+$nowMs = (int) round(microtime(true) * 1000);
+$pruned = gsa_aircraft_live_prune(array(
+    'normal' => array('hex' => 'abc123', 'squawk' => '1200', 'ts' => $nowMs - (20 * 60 * 1000), 'lat' => 1, 'lon' => 2),
+    'emerg' => array('hex' => 'def456', 'squawk' => '7600', 'ts' => $nowMs - (30 * 60 * 1000), 'lat' => 3, 'lon' => 4),
+    'fresh' => array('hex' => 'aaa111', 'squawk' => '2000', 'ts' => $nowMs - 1000, 'lat' => 5, 'lon' => 6),
+));
+check(!isset($pruned['normal']), 'normal aircraft older than 15 min is dropped');
+check(isset($pruned['emerg']), 'emergency squawk is kept past 15 min');
+check(isset($pruned['fresh']), 'fresh aircraft is kept');
+$prunedOld = gsa_aircraft_live_prune(array(
+    'emerg' => array('hex' => 'def456', 'squawk' => '7700', 'ts' => $nowMs - (50 * 60 * 1000), 'lat' => 1, 'lon' => 1),
+));
+check(!isset($prunedOld['emerg']), 'emergency squawk older than 45 min is dropped');
+
+$many = array();
+for ($i = 0; $i < 2502; $i++) {
+    $many['n' . $i] = array('hex' => sprintf('%06x', $i), 'squawk' => '1200', 'ts' => $nowMs - $i, 'lat' => 1, 'lon' => 1);
+}
+$many['em'] = array('hex' => 'ab9d2c', 'squawk' => '7500', 'ts' => $nowMs - 999999, 'lat' => 10, 'lon' => 10);
+list($layer,) = gsa_aircraft_publish($many, array('source' => 'test'));
+$keptHex = array();
+foreach (($layer['points'] ?? array()) as $point) {
+    $keptHex[(string) ($point['hex'] ?? '')] = true;
+}
+check(isset($keptHex['ab9d2c']), 'publish cap keeps an emergency squawk');
+check(count($layer['points'] ?? array()) <= 2500, 'publish cap stays at 2500');
+
 passthru('rm -rf ' . escapeshellarg($dataDir));
 echo $fail ? "\n$fail failed\n" : "\nall passed\n";
 exit($fail ? 1 : 0);

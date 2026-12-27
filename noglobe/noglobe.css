@@ -1,0 +1,169 @@
+/* No Globe (noglobe.app): the same chrome as globalstatus.app with only the FLAT EARTH
+ * layers. Parts that have no data on this site are hidden; nothing in cesium.css changes. */
+.rail .country-pick, #btn-stop,
+.hud-bot .legend, #mobile-pick,
+.traffic-dock,
+.air-credit, .ship-credit, .sw-credit, .infra-credit,
+#grid-results, #sdr-listen,
+#feed-mode { display: none !important; }
+.welcome-dismiss { display: none !important; }
+/* Layer counts come from Global Status data files; the flat earth layers have none. */
+.welcome-xl-count { display: none !important; }
+/* Simulator styles are not on this site, so their hidden overlays stay hidden. */
+#effects-gz-label, #effects-aim, #effects-hud, #ccw-banner, .stage [hidden] { display: none !important; }
+/* LIST: Global Status feeds (outages, scanners) have no data here. */
+#outage-credit, .feed-col .sdr-filter-wrap { display: none !important; }
+#outage-list:empty::after { content: "Nothing to list yet. Turn on a flat earth layer from LAYERS."; display: block; padding: 12px; color: var(--muted, #8aa0b4); font-size: 11px; letter-spacing: 0.04em; }
+
+/* Dec 15, 2026: the NOGLOBE.APP disc logo replaces the "No Globe" title and its dot.
+   Dec 16, 2026: the flat earth disc (no text) sits in the top-left corner with NOGLOBE.APP
+   as text to its right, in the header title style, centred with the disc. */
+.brand .pulse-dot[hidden] { display: none !important; }
+.brand .brand-logo-h { display: flex; align-items: center; gap: 10px; margin: 0; line-height: 1.15; }
+.brand .brand-logo-h .brand-line { white-space: nowrap; }
+.brand .brand-logo { display: block; width: auto; height: 56px; }
+.brand .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 800px) {
+  .brand .brand-logo { height: 44px; }
+  .brand .brand-logo-h { gap: 7px; }
+  /* Five 40px icon buttons start at x 164; keep the text clear of them. */
+  .brand .brand-logo-h .brand-line { font-size: 12px; letter-spacing: 0; }
+  .hud-top .brand { align-self: center; }
+}
+
+/* The "FLAT EARTH · AZIMUTHAL EQUIDISTANT" label is removed; only the GRID button stays,
+   centered above the phone search (magnifying glass) button on the right. */
+#flat-earth-badge > span { display: none !important; }
+#flat-earth-badge {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  gap: 0;
+}
+@media (max-width: 800px) {
+  /* Search button: right 8px, 40px wide, top 108px. */
+  #flat-earth-badge {
+    left: auto;
+    right: 8px;
+    top: 82px;
+    bottom: auto;
+    width: 40px;
+    transform: none;
+    justify-content: center;
+    overflow: visible;
+  }
+}
+@media (min-width: 801px) {
+  /* Desktop search box is on the left; the right-side magnifier-style button is the
+     bottom-right zoom, which desktop hides. Keep GRID on the right, above the
+     bottom-right control column, clear of the MESSAGE BOARD button. */
+  #flat-earth-badge {
+    left: auto;
+    right: 12px;
+    bottom: 94px;
+    width: 40px;
+    justify-content: center;
+    overflow: visible;
+    transform: none;
+  }
+}
+
+/* Dec 16, 2026 (Will): no FLAT EARTH category. The flat earth layers are a flat list of rows
+   styled like the MESSAGE BOARD row. Rows inside .welcome-drop do not get the .welcome-row
+   frame, so give them the same frame, icon tile and text as the MESSAGE BOARD row. */
+#welcome .ng-fe-flat { grid-template-columns: 1fr; }
+#welcome .welcome-drop button.ng-fe-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 10px;
+  text-align: left;
+  letter-spacing: 0;
+  color: var(--text);
+  background: #101820;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#welcome .welcome-drop button.ng-fe-row:hover,
+#welcome .welcome-drop button.ng-fe-row:focus-visible { outline: none; border-color: #9fd4e2; background: #163044; }
+#welcome .welcome-drop button.ng-fe-row .welcome-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; color: var(--dim);
+  background: rgba(120, 190, 210, 0.08); border: 1px solid var(--line); border-radius: 8px;
+}
+#welcome .welcome-drop button.ng-fe-row:hover .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row:focus-visible .welcome-icon { color: var(--text); }
+#welcome .welcome-drop button.ng-fe-row .welcome-icon svg { width: 24px; height: 24px; display: block; }
+#welcome .welcome-drop button.ng-fe-row .welcome-text { display: grid; gap: 3px; min-width: 0; text-align: left; }
+#welcome .welcome-drop button.ng-fe-row .welcome-text strong {
+  color: var(--text); font-size: 12.5px; letter-spacing: 0.1em;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#welcome .welcome-drop button.ng-fe-row .welcome-text em {
+  color: var(--dim); font-size: 11.5px; font-style: normal; line-height: 1.35; letter-spacing: 0;
+}
+/* Icon tile turns the MESSAGE BOARD green while the layer is on; gray when off. */
+#welcome .welcome-drop button.ng-fe-row.on .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row[aria-pressed="true"] .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row.on:hover .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row[aria-pressed="true"]:hover .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row.on:focus-visible .welcome-icon,
+#welcome .welcome-drop button.ng-fe-row[aria-pressed="true"]:focus-visible .welcome-icon {
+  color: #fff;
+  background: #12b76a;
+  border-color: #0a5c38;
+}
+@media (min-width: 801px) {
+  #welcome .welcome-drop button.ng-fe-row { min-height: 48px; padding: 6px 10px; }
+  #welcome .welcome-drop button.ng-fe-row .welcome-text em { line-height: 1.25; }
+}
+@media (max-width: 800px) {
+  #welcome .welcome-drop button.ng-fe-row { min-height: 56px; padding: 9px 10px; gap: 10px; grid-template-columns: 32px 1fr auto; }
+  #welcome .welcome-drop button.ng-fe-row .welcome-icon { width: 32px; height: 32px; }
+}
+/* Drop buttons keep their count labels on one line (#welcome .welcome-drop button em);
+   the new rows' descriptions wrap like the MESSAGE BOARD description instead. */
+#welcome .welcome-drop button.ng-fe-row .welcome-text em,
+#welcome .welcome-drop button.ng-fe-row .welcome-text strong { white-space: normal; overflow-wrap: break-word; }
+#welcome .welcome-drop button.ng-fe-row .welcome-text { overflow: hidden; }
+
+/* RESOURCES & ABOUT panel (resources.js, Dec 16 2026). */
+.ng-res { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(3, 6, 9, 0.6); }
+.ng-res[hidden] { display: none !important; }
+.ng-res-box {
+  box-sizing: border-box; width: min(720px, 100%); max-height: min(86vh, 900px); display: flex; flex-direction: column;
+  background: rgba(7, 11, 16, 0.98); border: 1px solid rgba(120, 190, 210, 0.35); border-radius: 8px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; color: #d7e6ea;
+}
+.ng-res-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(120, 190, 210, 0.2); }
+.ng-res-title { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; color: #f2f7f8; }
+.ng-res-close {
+  width: 32px; height: 32px; margin: 0; padding: 0 0 2px; background: rgba(8, 14, 20, 0.9);
+  border: 1px solid rgba(120, 190, 210, 0.35); border-radius: 4px; color: #d7e6ea; font: 20px/1 "IBM Plex Mono", monospace; cursor: pointer;
+}
+.ng-res-close:hover, .ng-res-close:focus-visible { border-color: #9fd4e2; color: #fff; outline: none; }
+.ng-res-body { overflow-y: auto; padding: 4px 14px 14px; font-size: 12px; line-height: 1.45; }
+.ng-res-h { margin: 14px 0 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: #7f97a1; }
+.ng-res-p { margin: 0 0 8px; color: #c3d3d8; }
+.ng-res-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ng-res-item { display: grid; gap: 1px; padding: 6px 8px; background: #0d151c; border: 1px solid rgba(120, 190, 210, 0.15); border-radius: 4px; }
+.ng-res-link { color: #9fd4e2; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.ng-res-link:hover { color: #fff; }
+.ng-res-desc { color: #9fb3bb; font-size: 11px; }
+#open-resources[aria-expanded="true"] { border-color: #12b76a; }
+.ng-res-row { display: none; }
+@media (max-width: 800px) {
+  .ng-res { padding: 8px; align-items: stretch; }
+  .ng-res-box { max-height: none; }
+  /* One header row on phones: the resources icon moves into the LAYERS panel. */
+  .mobile-nav #open-resources-mobile { display: none !important; }
+  .ng-res-row {
+    display: block; width: 100%; margin: 0 0 10px; padding: 10px; min-height: 40px;
+    background: #101820; border: 1px solid var(--line, rgba(120, 190, 210, 0.35)); border-radius: 4px;
+    color: var(--text, #d7e6ea); font: 12px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-align: left; cursor: pointer;
+  }
+  .ng-res-row:hover, .ng-res-row:focus-visible { border-color: #9fd4e2; outline: none; }
+}

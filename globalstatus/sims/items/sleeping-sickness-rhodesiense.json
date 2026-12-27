@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "sleeping-sickness-rhodesiense",
+  "mode": "disease",
+  "group": "disease",
+  "name": "East African sleeping sickness",
+  "class": "Tsetse-borne parasitic illness. Not spread in the ordinary way from person to person.",
+  "agent": "Trypanosoma brucei rhodesiense",
+  "color": "#f97316",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "East African sleeping sickness, a tsetse-borne parasitic illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People in rural eastern and southern Africa. Hunters and park visitors are named"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected tsetse fly. Animals are the main reservoir on two pages"
+    },
+    {
+      "k": "Incubation",
+      "v": "First stage 1 to 3 weeks on the symptoms page. Other windows are not merged"
+    },
+    {
+      "k": "Illness length",
+      "v": "Second stage a few weeks to two months on the symptoms page. Not a shared length"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine or preventive drug on the about page. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Tsetse-borne parasitic illness. Ordinary person-to-person spread is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Can kill if untreated. Opened pages do not give one shared percent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "East African sleeping sickness is a tsetse-borne parasitic illness caused by Trypanosoma brucei rhodesiense. It progresses faster than the West African form, and it is still present. It is not spread in the ordinary way from person to person.",
+  "affects": "The parasite enters through a tsetse bite and multiplies in the blood. It can reach the brain within weeks and can also affect the heart. Without treatment the illness can kill.",
+  "details": "East African sleeping sickness is a parasitic illness caused by Trypanosoma brucei rhodesiense. People usually get it from the bite of an infected tsetse fly in parts of eastern and southern Africa. Without treatment it can kill, and those pages do not give one shared death rate. Pages reviewed in 2026 still describe the illness.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Sore at the fly bite, more often than in the West African form",
+    "Swollen lymph nodes",
+    "Heart inflammation",
+    "Sleep and wake cycle reversal in the later stage",
+    "Confusion or seizures in the later stage"
+  ],
+  "transmission": [
+    "Bite of an infected tsetse fly, the usual route",
+    "Domestic and wild animals are the main reservoir on a 2023 fact sheet",
+    "Cattle are called the main animal reservoir on a 2019 reference page",
+    "Rare sexual contact, transfusion, transplant, and specimen exposure are poorly documented",
+    "Pregnancy passage on the causes page is named for the West African parasite, not this form"
+  ],
+  "treatment": [
+    "Antiparasitic medicines can treat this illness",
+    "Medicine names and course lengths are not copied",
+    "Treatment should start quickly because this form moves fast",
+    "Follow-up after treatment is required, and the schedule is not copied",
+    "Without treatment the illness can kill"
+  ],
+  "protective": [
+    "No vaccine or preventive drug is named on the about page",
+    "Avoid tsetse fly bites in rural areas and game parks",
+    "Wear long sleeves and long pants",
+    "Inspect vehicles before entering them",
+    "Avoid bushes where the flies rest"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are usually infected by the bite of an infected tsetse fly. Animals, including cattle, are described as the reservoir for this form."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "The symptoms page says the first stage is 1 to 3 weeks. The about page says one to several weeks. A 2023 fact sheet says a few weeks or months."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "The second stage on the symptoms page is a few weeks to two months. Heart inflammation is more likely with this form. A sore at the bite is more common than in the West African form."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antiparasitic medicines can treat this illness."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The about page says the illness causes death if left untreated. A 2019 reference page says it is almost invariably fatal without treatment."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Sleeping Sickness, reviewed 23 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sleeping-sickness/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Sleeping Sickness, reviewed 1 December 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sleeping-sickness/symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "What Causes Sleeping Sickness, reviewed 23 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/sleeping-sickness/causes/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Trypanosomiasis, human African (sleeping sickness), 2 May 2023",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Trypanosomiasis, African, last reviewed 6 March 2019",
+      "publisher": "CDC DPDx",
+      "url": "https://www.cdc.gov/dpdx/trypanosomiasisafrican/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary contact",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The causes page says people get sleeping sickness from an infected tsetse fly. Rare direct routes are called poorly documented. Pregnancy passage on that page is named for the West African parasite, not this form."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "A 2023 fact sheet says 13 countries of eastern and southern Africa. The about page says Eastern and Southern Africa. The causes page says Eastern and Southeastern Africa. A 2019 page says East and Southeast Africa. Those maps are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "The symptoms page says the first stage is 1 to 3 weeks and the second stage is a few weeks to two months. The about page says one to several weeks after exposure. A 2023 fact sheet says the first signs emerge a few weeks or months after infection. Those windows are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Case share",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "A 2023 fact sheet says this form accounts for 8 percent of reported cases. The causes page says it caused around 5 percent of cases in 2022. Those shares are not merged. The about page says it is less commonly reported than the West African form."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "CDC pages reviewed in November and December 2026 still describe this illness. A 2019 page says both forms occur in Uganda, with this form in the central and southern regions. That is a country, not a city, so it is not pinned. No discovery city is named on the opened pages."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Sleeping Sickness, reviewed 23 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/sleeping-sickness/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Sleeping Sickness, reviewed 1 December 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/sleeping-sickness/symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "What Causes Sleeping Sickness, reviewed 23 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/sleeping-sickness/causes/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

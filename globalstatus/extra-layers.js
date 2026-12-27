@@ -1,9 +1,9 @@
 /* Global Status · EXTRA LAYERS core
  *
  * Builds the sidebar for every layer in window.GSX_REGISTRY (extra-layers-registry.js):
- * four new categories and collapsible sub-groups inside each category. welcome.js
+ * four new categories, each one a flat list of layers (no nested sub-groups). welcome.js
  * (the LAYERS picker people actually open) reads these groups from the page, shows the
- * sub-groups with their switches, and has the one search box for every layer.
+ * layers with their switches, and has the one search box for every layer.
  *
  * Toggles use data-xl-toggle, so cesium.js / welcome.js handlers for
  * data-layer-toggle never see them. Loaders register by kind:
@@ -50,10 +50,10 @@
   }
 
   function buttonHtml(L) {
-    const imagery = /^(wmts|wms|arcgis|arcgis-image)$/.test(L.kind);
+    const imagery = /^(wmts|wms|arcgis|arcgis-image|goes-loop)$/.test(L.kind);
     const sw = imagery ? "gsx-swatch gsx-img" : "gsx-swatch";
     const style = imagery ? "" : ` style="background:${esc(L.color || "#9fd4e2")}"`;
-    return `<button type="button" class="layer gsx-layer" data-xl-toggle="${esc(L.key)}" aria-pressed="false" title="${esc(L.desc || "")}">` +
+    return `<button type="button" class="layer gsx-layer" data-xl-toggle="${esc(L.key)}" data-xl-sub="${esc(L.sub || "")}" aria-pressed="false" title="${esc(L.desc || "")}">` +
       `<span class="layer-name"><span class="${sw}"${style}></span> ${esc(L.name)}</span>` +
       `<span class="layer-meta"><em data-xl-count="${esc(L.key)}">—</em><span class="switch gsx-switch" aria-hidden="true"></span></span></button>` +
       `<div class="gsx-note" data-xl-note="${esc(L.key)}" hidden></div>`;
@@ -74,9 +74,20 @@
       const names = Array.from(subs.keys()).sort((a, b) => a.localeCompare(b));
       for (const name of names) {
         const list = subs.get(name).slice().sort((a, b) => a.name.localeCompare(b.name));
-        const d = el("details", { class: "gsx-sub", "data-xl-sub": name },
-          `<summary><span>${esc(name)}</span><em class="gsx-sub-count">${list.length}</em></summary>` + list.map(buttonHtml).join(""));
-        g.appendChild(d);
+        // Flat list: no collapsible subcategory headers inside a category.
+        g.insertAdjacentHTML("beforeend", list.map(buttonHtml).join(""));
+      }
+    }
+    for (const L of REG.layers) render(L.key);
+    // GLOBAL AIRLINE ROUTES sits directly under LIVE AIR TRAFFIC in TRANSPORTATION.
+    const transport = document.getElementById("group-transportation");
+    if (transport) {
+      const fpBtn = transport.querySelector('[data-xl-toggle="flight-paths"]');
+      const airBtn = transport.querySelector('[data-layer-toggle="aircraft"]');
+      if (fpBtn && airBtn) {
+        const note = fpBtn.nextElementSibling;
+        airBtn.insertAdjacentElement("afterend", fpBtn);
+        if (note && note.matches("[data-xl-note='flight-paths']")) fpBtn.insertAdjacentElement("afterend", note);
       }
     }
     const rail = document.querySelector(".rail .live-overlays");
@@ -113,11 +124,15 @@
       else if (s.loading) label = "…";
       else if (s.count != null) label = Number(s.count).toLocaleString("en-US");
       else label = "ON";
+    } else {
+      const n = (L && typeof L.count === "number" && L.count > 0) ? L.count
+        : (root.GsaLayerCounts && root.GsaLayerCounts.get(key));
+      if (n != null) label = Number(n).toLocaleString("en-US");
     }
     for (const c of document.querySelectorAll(`[data-xl-count="${key}"]`)) c.textContent = label;
     for (const note of document.querySelectorAll(`[data-xl-note="${key}"]`)) {
       if (!L) break;
-      const imagery = /^(wmts|wms|arcgis|arcgis-image)$/.test(L.kind);
+      const imagery = /^(wmts|wms|arcgis|arcgis-image|goes-loop)$/.test(L.kind);
       if (!s.on) { note.hidden = true; note.innerHTML = ""; }
       else {
         let html = "";
@@ -136,6 +151,18 @@
     }
     if (root.gsSyncLayerGroups) root.gsSyncLayerGroups();
     if (root.GsaWelcome && root.GsaWelcome.syncSwitches) root.GsaWelcome.syncSwitches();
+    publishSurveillance();
+  }
+
+  function publishSurveillance() {
+    const host = document.getElementById("cesium");
+    if (!host) return;
+    const on = [];
+    byKey.forEach((L, key) => {
+      if (L.group === "surveillance" && S(key).on) on.push(key);
+    });
+    const next = on.join(" ");
+    if (host.dataset.visibleSurveillance !== next) host.dataset.visibleSurveillance = next;
   }
 
   function setActive(key, on) {
@@ -144,6 +171,7 @@
     const s = S(key);
     const ld = loaders[L.kind];
     s.on = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     if (!s.on) {
       s.token += 1;
       s.loading = false;
@@ -265,12 +293,20 @@
     const v = viewer();
     if (!v) return null;
     if (!Object.keys(st).some((k) => st[k].on)) return null;
-    const picked = v.scene.pick(position, 9, 9);
-    if (!picked) return null;
-    let item = picked.id;
-    if (item && item._xl) item = item._xl; // GeoJSON entity
-    if (!item || !item.xl || !S(item.xlKey).on) return null;
-    return item;
+    // drillPick: pins draw on top of the globe but the globe is often the first hit.
+    const hits = v.scene.drillPick(position, 8, 9, 9) || [];
+    for (const picked of hits) {
+      let item = picked && picked.id;
+      if (item && item._xl) item = item._xl; // GeoJSON entity
+      if (item && item.xl && S(item.xlKey).on) return item;
+    }
+    // GLOBAL AIRLINE ROUTES: thin lines often miss drillPick, so fall back to the nearest line.
+    const fp = root.GsaFlightPaths;
+    if (fp && fp.nearest && S("flight-paths").on) {
+      const near = fp.nearest(position);
+      if (near && near.xl && S(near.xlKey).on) return near;
+    }
+    return null;
   }
 
   function fmtVal(v, how) {
@@ -285,6 +321,9 @@
   function popupHtml(item, opts) {
     if (!(opts && opts.list)) lastShown = item;
     const L = byKey.get(item.xlKey) || {};
+    // A loader may draw its own plain-text card (the ALPR layers).
+    const own = loaders[L.kind];
+    if (own && own.popupHtml) return own.popupHtml(item, opts, api);
     const out = [];
     if (item.region) out.push(`<span class="gsx-card-region">${esc(item.region)}</span>`);
     if (item.era) out.push(`<span class="gsx-card-era">${esc(item.era)}</span>`);

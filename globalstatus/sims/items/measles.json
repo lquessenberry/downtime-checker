@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Vaccine-preventable disease"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Measles is one of the most contagious human diseases. It spreads through the air and causes fever, rash, and can lead to pneumonia or encephalitis. Vaccination has made it rare in many places, but outbreaks still occur where vaccination rates are low.",
@@ -207,6 +211,18 @@
       "title": "The Lancet Samoa aftermath",
       "publisher": "The Lancet",
       "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(20)31137-5/fulltext",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Historic low in measles deaths, news release, 27 November 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Measles, updated 20 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/measles/about/index.html",
       "accessed": "2026-11-29"
     }
   ],
@@ -400,5 +416,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Measles is a highly contagious airborne disease caused by a virus, according to a WHO fact sheet dated 27 November 2026. That page and a CDC page updated 20 November 2026 both say symptoms usually begin 7 to 14 days after exposure, and both describe fever, cough, runny nose, red eyes, and a rash. WHO says the measles vaccine was introduced in 1963, and that before widespread vaccination major epidemics caused an estimated 2.6 million deaths each year. The same fact sheet says estimated measles deaths fell from 770,000 in 2000 to 72,000 in 2025, mostly among children under 5 years, and a WHO news release the same day says nearly 10 million people were infected in 2025. CDC, on a history page updated 20 November 2026, says measles was declared eliminated in the United States in 2000, and that continuous spread lasting at least 12 months led to the loss of that elimination status in 2026. WHO says measles remains common in parts of Africa, the Middle East, and Asia, and that vaccination is the most effective prevention."
 }

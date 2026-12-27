@@ -27,6 +27,10 @@
     {
       "k": "Where it occurs",
       "v": "Rural areas with wild rodents in Africa, Asia and the Americas, including the western US"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Plague is a bacterial disease that lives mostly in wild rodents and their fleas. People usually catch it from a flea bite or from handling a sick animal. Bubonic plague is the most common form. It caused history's most famous pandemics, including the Black Death, but today it is rare and treatable with common antibiotics when found early.",
@@ -226,6 +230,12 @@
       "publisher": "WHO",
       "url": "https://www.who.int/news-room/fact-sheets/detail/plague",
       "accessed": "2026-11-28"
+    },
+    {
+      "title": "About Plague, updated 24 August 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/about/index.html",
+      "accessed": "2026-11-29"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -453,5 +463,6 @@
         "accessed": "2026-11-28"
       }
     ]
-  }
+  },
+  "details": "Bubonic plague is the most common form of plague, a disease caused by the bacterium Yersinia pestis, according to a WHO fact sheet dated 29 September 2026. That page says it usually follows the bite of an infected flea and produces a painful swollen lymph node called a bubo, and that spread of this form between people is rare. CDC, on a signs page dated 15 May 2024, says fever, headache, chills, and weakness come with the bubo, and that the incubation period for this form is 2 to 8 days. WHO says the case-fatality ratio for the bubonic type is 30 percent to 60 percent, and that antibiotics can be effective when treatment starts early. A CDC page updated 24 August 2026 says plague still occurs in rural parts of the western United States and in regions of Africa and Asia, and WHO says that during 2019 to 2025 most reported cases were in the Democratic Republic of the Congo and Madagascar."
 }

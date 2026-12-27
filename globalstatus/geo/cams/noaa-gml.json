@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "note": "NOAA Global Monitoring Laboratory observatory stills from official GML webcam pages. Pictures load straight from NOAA and are not stored here. Stale or empty stills were left out.",
+  "cams": [
+    {
+      "id": "gml-brw-archive",
+      "name": "Barrow Observatory building",
+      "place": "Utqiaġvik, Alaska, from the meteorology tower",
+      "lat": 71.323,
+      "lon": -156.6114,
+      "img": "https://gml.noaa.gov/webdata/brw/webcam/archive.jpg",
+      "site": "Barrow Observatory, Alaska"
+    },
+    {
+      "id": "gml-brw-town",
+      "name": "Barrow Observatory, looking toward Utqiaġvik",
+      "place": "Utqiaġvik, Alaska",
+      "lat": 71.323,
+      "lon": -156.6114,
+      "img": "https://gml.noaa.gov/webdata/brw/webcam/town.jpg",
+      "site": "Barrow Observatory, Alaska"
+    },
+    {
+      "id": "gml-brw-tower",
+      "name": "Barrow Observatory, looking down the tower",
+      "place": "Utqiaġvik, Alaska",
+      "lat": 71.323,
+      "lon": -156.6114,
+      "img": "https://gml.noaa.gov/webdata/brw/webcam/tower.jpg",
+      "site": "Barrow Observatory, Alaska"
+    },
+    {
+      "id": "gml-brw-solar",
+      "name": "Barrow Observatory solar radiation equipment",
+      "place": "Utqiaġvik, Alaska",
+      "lat": 71.323,
+      "lon": -156.6114,
+      "img": "https://gml.noaa.gov/webdata/brw/webcam/solar_rad.jpg",
+      "site": "Barrow Observatory, Alaska"
+    },
+    {
+      "id": "gml-brw-albedo",
+      "name": "Barrow Observatory albedo rack",
+      "place": "Utqiaġvik, Alaska",
+      "lat": 71.323,
+      "lon": -156.6114,
+      "img": "https://gml.noaa.gov/webdata/brw/webcam/albedo_rack.jpg",
+      "site": "Barrow Observatory, Alaska"
+    },
+    {
+      "id": "gml-mlo-north",
+      "name": "Mauna Loa Observatory, north camera",
+      "place": "Mauna Loa Observatory, Hawaii, looking at the north sky and Mauna Kea",
+      "lat": 19.5362,
+      "lon": -155.5763,
+      "img": "https://gml.noaa.gov/webdata/mlo/webcam/northcam.jpg",
+      "site": "Mauna Loa Observatory, Hawaii"
+    },
+    {
+      "id": "gml-mk-maunakea",
+      "name": "Mauna Kea camera, looking toward Mauna Loa",
+      "place": "Smithsonian Submillimeter Array, Mauna Kea, Hawaii",
+      "lat": 19.82417,
+      "lon": -155.4775,
+      "img": "https://gml.noaa.gov/webdata/mlo/webcam/mkcam.jpg",
+      "site": "Mauna Kea, Hawaii"
+    },
+    {
+      "id": "gml-spo-station",
+      "name": "Amundsen-Scott South Pole Station",
+      "place": "South Pole Observatory, Antarctica",
+      "lat": -90.0,
+      "lon": 59.0,
+      "img": "https://gml.noaa.gov/webdata/spo/webcam/cmdlfullsize.jpg",
+      "site": "South Pole Observatory"
+    }
+  ]
+}

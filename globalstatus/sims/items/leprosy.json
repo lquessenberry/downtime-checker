@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "leprosy",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Leprosy (Hansen's disease)",
+  "class": "Slow-growing bacteria that can damage skin and nerves.",
+  "agent": "Mycobacterium leprae and Mycobacterium lepromatosis",
+  "color": "#ec4899",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mycobacterium leprae and Mycobacterium lepromatosis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People with many months of close contact with untreated illness; most people do not catch it"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Droplets breathed in during prolonged close contact"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine statement on the opened pages; antibiotics can cure it"
+    },
+    {
+      "k": "Classification",
+      "v": "Chronic bacterial infection of skin, nerves, and the lining of the nose"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "1873"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Leprosy, also called Hansen's disease, is a chronic bacterial infection of the skin and nerves. It does not spread through casual contact, and most people cannot catch it. It is still reported in many countries, and antibiotics can cure it when the full course is finished.",
+  "affects": "The bacteria grow slowly and can infect skin, peripheral nerves, the lining of the nose, and the eyes. Numb skin may hide cuts and burns. Untreated nerve damage can disable the hands and feet or harm sight.",
+  "details": "Emerging Infectious Diseases says Norwegian physician Armauer Hansen identified Mycobacterium leprae in 1873, and the page does not name a city. A CDC page dated 5 December 2025 says signs may take up to 20 years to appear, and that ceiling is not a typical incubation span. WHO says elimination as a public health problem, defined as prevalence below 1 case in 10,000 people, was reached globally in 2000, but new cases still occur in more than 120 countries. The illness is still circulating as of 2026 because the WHO fact sheet dated January 2026 still reports new cases.",
+  "symptoms": [
+    "Lighter or discolored skin patches",
+    "Numb skin",
+    "Firm bumps under the skin",
+    "Stuffy nose",
+    "Nosebleeds",
+    "Muscle weakness in the hands or feet",
+    "Enlarged nerves"
+  ],
+  "transmission": [
+    "CDC says it likely spreads when a person breathes in droplets from someone with untreated illness",
+    "Spread needs prolonged close contact over many months",
+    "It does not spread by casual contact such as a handshake or a shared meal",
+    "CDC says around 95 percent of people cannot be infected",
+    "A person stops spreading it when treatment starts"
+  ],
+  "treatment": [
+    "A combination of antibiotics can cure it",
+    "CDC says treatment usually lasts 1 to 2 years",
+    "WHO gives different course lengths for two forms of illness, and those lengths are not merged with the CDC span",
+    "Medicine names are not copied",
+    "Finishing the full course prevents disability"
+  ],
+  "protective": [
+    "Avoid many months of close contact with someone who has untreated leprosy",
+    "Casual contact does not spread it",
+    "Seek care for numb skin patches or enlarging nerves",
+    "Finish the full course of treatment",
+    "Early care lowers the chance of lasting nerve damage"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says infection needs many months of close contact with untreated illness, usually by breathing in droplets."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "CDC says signs may take up to 20 years to appear. That ceiling is not a typical day count."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Skin, nerves, and the lining of the nose can be affected."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Antibiotics can cure it if the full course is finished. CDC says treatment usually lasts 1 to 2 years."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Early treatment can prevent disability. Untreated illness can damage nerves, hands, feet, or sight."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Leprosy, 5 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/leprosy/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Signs and Symptoms of Leprosy, 5 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/leprosy/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Leprosy, 29 December 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/leprosy/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Leprosy, 23 January 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Etymologia: Leprosy, December 2015",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/21/12/et-2112_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Identification",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Emerging Infectious Diseases says Armauer Hansen identified Mycobacterium leprae in 1873. The page names no city. A skeletal date of 2000 BCE is not used as the identification year."
+    },
+    {
+      "id": "s2",
+      "label": "Slow signs",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says the bacteria grow very slowly and that signs may take up to 20 years after contact. That figure is a ceiling, not a typical incubation span."
+    },
+    {
+      "id": "s3",
+      "label": "Close contact",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC and WHO say spread needs prolonged close contact with untreated illness and does not occur through casual contact. Around 95 percent of people cannot be infected. That figure is an estimate, not an exact rate."
+    },
+    {
+      "id": "s4",
+      "label": "New cases",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says up to 225 people in the United States and 250,000 people worldwide are diagnosed each year. WHO says around 200,000 new cases are reported each year. Those figures are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Current illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A WHO fact sheet dated 23 January 2026 says new cases still occur in more than 120 countries. A global public-health target reached in 2000 is not the end of the illness."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Leprosy, 5 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/leprosy/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Signs and Symptoms of Leprosy, 5 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/leprosy/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Leprosy, 29 December 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/leprosy/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

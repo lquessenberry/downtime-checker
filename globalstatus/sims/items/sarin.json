@@ -31,6 +31,18 @@
     {
       "k": "Contagious",
       "v": "No. It is a chemical, not an infection"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Among 5,510 patients who reached hospitals after the 1995 Tokyo subway attack, 13 died, about 0.2 percent. Among about 600 people exposed in Matsumoto in 1994, 7 died, about 1.2 percent. The counts are not split by medical care."
+    },
+    {
+      "k": "Origin",
+      "v": "Germany · 1938"
+    },
+    {
+      "k": "Status",
+      "v": "Out of service 2023"
     }
   ],
   "overview": "Sarin is a human-made nerve agent first made in Germany in 1938. It is a clear, colorless liquid that turns into vapor quickly. Producing or stockpiling it is banned under the Chemical Weapons Convention, and it is listed in the treaty's strictest category (Schedule 1). It was used in attacks in Iraq, Japan and Syria.",
@@ -169,6 +181,14 @@
       "lat": 35.44,
       "lon": 36.65,
       "summary": "The OPCW confirmed sarin was used, and a joint OPCW-UN investigation attributed the attack to the Syrian government."
+    },
+    {
+      "name": "Discovery",
+      "years": "1938",
+      "place": "Wuppertal, North Rhine-Westphalia, Germany",
+      "lat": 51.264,
+      "lon": 7.178,
+      "summary": "Wikipedia places the discovery in Wuppertal-Elberfeld. The pin is the city boundary center, not Elberfeld alone and not a plant."
     }
   ],
   "sources": [
@@ -195,6 +215,30 @@
       "publisher": "US DOT PHMSA",
       "url": "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg",
       "accessed": "2026-11-28"
+    },
+    {
+      "title": "Sarin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sarin",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "OPCW confirms all declared chemical weapons stockpiles verified as destroyed, 7 July 2023",
+      "publisher": "OPCW",
+      "url": "https://www.opcw.org/media-centre/news/2023/07/opcw-confirms-all-declared-chemical-weapons-stockpiles-verified",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Tokyo Subway Sarin Attack: Emergency Response and Medical Management",
+      "publisher": "CHEMM (US HHS)",
+      "url": "https://chemm.hhs.gov/practice/case-studies/tokyo-subway-sarin",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "What lessons can we learn from the Japanese sarin attacks?",
+      "publisher": "Przeglad Lekarski (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16225116/",
+      "accessed": "2026-12-04"
     }
   ],
   "last_reviewed": "2026-11-28",
@@ -274,7 +318,7 @@
     "type": "none",
     "C": 0,
     "label": "Does not spread person to person (C = 0)",
-    "note": "Sarin is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. The simulator does not estimate chemical casualties. The rings show only how the response is organized."
+    "note": "Sarin is a chemical, not an infection, so the contact spread formula gives C = 0: no one catches it from another person. Any death count shown is a published case-fatality rate times an illustrative share of the people near the release, from the population layer. No release size or weather is modeled. The rings show only how the response is organized."
   },
   "pins": {
     "note": "Country-level pins only, placed at the country's center. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
@@ -360,5 +404,6 @@
         "accessed": "2026-11-28"
       }
     ]
-  }
+  },
+  "details": "Wikipedia says sarin was discovered in 1938 in Wuppertal-Elberfeld, Germany, by scientists at IG Farben who were working on pesticides. It says the name marks Gerhard Schrader, Otto Ambros, Gerhard Ritter, and Hans-Jürgen von der Linde. The same page says the formula was passed to the German army in 1939 and that Germany did not use it against Allied targets. OPCW lists sarin as a Schedule 1 nerve agent. On 7 July 2023 OPCW said every declared chemical-weapon stockpile had been verified destroyed. That page does not name sarin by itself. The pin below is the city of Wuppertal, not a factory."
 }

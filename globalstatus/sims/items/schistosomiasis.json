@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "id": "schistosomiasis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Schistosomiasis",
+  "class": "Freshwater parasitic worm illness. Not spread in the ordinary way from person to person.",
+  "agent": "Schistosoma species named on the opened pages. The CDC and WHO species lists are not merged",
+  "color": "#7c3aed",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Parasitic worm illness, also called bilharzia on the CDC page"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People whose skin touches unsafe freshwater where these snails live"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "The parasite leaves a freshwater snail and enters through the skin"
+    },
+    {
+      "k": "Incubation",
+      "v": "Clinical page, 14 to 84 days for acute illness. Public pages, 1 to 2 months. Not merged"
+    },
+    {
+      "k": "Burden",
+      "v": "CDC, more than 200 million infected. WHO, at least 253.7 million needed treatment in 2024. Not merged"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. An antiparasitic medicine can treat it. The name is not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Freshwater snail parasitic illness. Not ordinary person-to-person spread"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Schistosomiasis is a freshwater parasitic illness that WHO still describes in a fact sheet dated 23 February 2026. The CDC about page, dated 17 June 2024, still describes infections in many regions. It is not spread in the ordinary way from person to person.",
+  "affects": "Larvae from freshwater snails enter through the skin and become adult worms in blood vessels. Some eggs leave the body in stool or urine, and other eggs stay in tissues and cause damage.",
+  "details": "Schistosomiasis, also called bilharzia, is caused by parasitic worms of the genus Schistosoma. People become infected when the parasite leaves a freshwater snail and enters the skin in unsafe freshwater. CDC public pages say a rash or itchy skin can appear within days, and that fever, chills, cough, or muscle aches can appear within 1 to 2 months.",
+  "symptoms": [
+    "Rash or itchy skin",
+    "Fever, chills, cough, or muscle aches",
+    "Belly pain or diarrhea",
+    "Blood in the stool",
+    "Blood in the urine",
+    "Liver, spleen, bladder, or kidney damage in long illness",
+    "In children, anemia, malnutrition, or learning difficulty",
+    "Rare seizures or paralysis if eggs reach the brain or spinal cord"
+  ],
+  "transmission": [
+    "Skin contact with unsafe freshwater that contains the parasite from snails",
+    "Eggs reach freshwater in the urine or stool of an infected person",
+    "The eggs hatch and infect certain freshwater snails",
+    "The CDC page says the parasite can live in the water for about 48 hours",
+    "Not by ordinary cough or touch between people"
+  ],
+  "treatment": [
+    "An antiparasitic medicine can treat the major species",
+    "The medicine name is not copied",
+    "WHO says large-scale treatment may be repeated over a number of years",
+    "Repeated treatment in childhood can lower the chance of severe later illness",
+    "Supportive care may be needed when organs are damaged"
+  ],
+  "protective": [
+    "Do not enter or touch unsafe freshwater where this illness spreads",
+    "Drink safe water",
+    "Keep urine and stool out of freshwater",
+    "No vaccine is named on the opened pages",
+    "A chlorine amount and wait times on the CDC page are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected when the parasite leaves a freshwater snail and enters the skin in unsafe freshwater. The CDC page says it can live in the water for about 48 hours. About is kept."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "Public pages say a rash within days and fever within 1 to 2 months. The clinical page says 14 to 84 days for acute infection. Months are not turned into days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Later illness is mainly the body's reaction to eggs. Belly pain and blood in stool or urine can follow."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "An antiparasitic medicine can treat the major species. WHO says treatment of at-risk groups may be repeated over a number of years."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "Schistosomiasis, 23 February 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Schistosomiasis, 17 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/schistosomiasis/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Schistosomiasis, 11 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/schistosomiasis/symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Schistosomiasis, 11 March 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/schistosomiasis/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The route is skin contact with unsafe freshwater after a snail releases the parasite. People can pass eggs into water in urine or stool, which starts the snail cycle. That is not ordinary spread by cough or touch."
+    },
+    {
+      "id": "s2",
+      "label": "Species lists",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "The CDC page names Schistosoma mansoni, Schistosoma haematobium, and Schistosoma japonicum as the usual human species. It names Schistosoma mekongi and Schistosoma intercalatum as less common. WHO also names Schistosoma guineensis. The lists are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Timing",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "Public pages say rash or itchy skin within days, and fever, chills, cough, or muscle aches within 1 to 2 months. The clinical page says acute infection usually incubates 14 to 84 days. Months are not converted to days. The lines are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Counts",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "CDC says more than 200 million people are infected. WHO says at least 253.7 million people needed preventive treatment in 2024, and more than 100.5 million were reported treated. More than and at least are bounds. The measures are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Places and deaths",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "WHO says transmission has been reported from 79 countries and that preventive treatment is required in 50. It names a 2013 outbreak in Corsica. The CDC about page says Corsica has ongoing spread. Those lines are not merged. No city is named, so nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Schistosomiasis, 23 February 2026",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "About Schistosomiasis, 17 June 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/schistosomiasis/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Schistosomiasis, 11 March 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/schistosomiasis/symptoms/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

@@ -15,7 +15,7 @@
  */
 (function (root) {
   "use strict";
-  const V = "20261127icon2";
+  const V = "20261213ai1";
   const COLOR = "#c084fc";
   const POLL_MS = 20000;
   const LAYERS = [
@@ -89,10 +89,12 @@
   }
 
   function pickerHtml() {
-    const rows = LAYERS.map((l) =>
-      `<button type="button" class="welcome-xl gsc-layer" data-welcome-cf="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
-      `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-cf-count="${l.key}">—</em>` +
-      `<span class="switch" aria-hidden="true"></span></button>`).join("");
+    const rows = LAYERS.map((l) => {
+      const button = `<button type="button" class="welcome-xl gsc-layer" data-welcome-cf="${l.key}" aria-pressed="false" title="${esc(l.desc)}">` +
+        `<span class="welcome-layer-name">${esc(l.name)}</span><em class="welcome-xl-count" data-cf-count="${l.key}">—</em>` +
+        `<span class="switch" aria-hidden="true"></span></button>`;
+      return button;
+    }).join("");
     return rows +
       `<p class="gsr-note gsc-note" data-cf-ui>When this is the only category on, the map shows only live data people opted to share. Turn on LIVE AIR TRAFFIC, GLOBAL MARITIME TRAFFIC, GLOBAL MESH NODES or GLOBAL AM FM TOWERS as well and missing targets are added there too.</p>` +
       `<p class="gsr-note gsc-note" data-cf-ui>Pagers, tire sensors, Bluetooth, meters, radio GPS units and audio are never shared or shown here.</p>`;
@@ -144,6 +146,65 @@
     };
   }
 
+  // Shared-feed aircraft use the same blue plane icon and label style as the
+  // LOCAL ADS-B AIRCRAFT layer drawn by sdr-layers.js, on phones and desktop alike.
+  const AIRCRAFT_KINDS = { adsb: true, uat: true, acars: true };
+  const PLANE_ICON = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 2.5 17.9 12 28.5 17.6v2.3L17.9 16.8l-.5 7.7 3.6 2.9v1.9L16 28l-5 1.3v-1.9l3.6-2.9-.5-7.7L3.5 19.9v-2.3L14.1 12z" fill="#38bdf8" stroke="#0b1117" stroke-width="1.4" stroke-linejoin="round"/></svg>');
+  function isAircraft(p) { return Boolean(AIRCRAFT_KINDS[p.k]); }
+  function markerFor(p, live, Cs) {
+    if (isAircraft(p)) {
+      const bb = {
+        image: PLANE_ICON,
+        width: 26,
+        height: 26,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        alignedAxis: Cs.Cartesian3.ZERO,
+      };
+      const track = Number(p.track);
+      if (p.track != null && p.track !== "" && Number.isFinite(track)) {
+        bb.alignedAxis = Cs.Cartesian3.UNIT_Z;
+        bb.rotation = -Cs.Math.toRadians(track);
+      }
+      return { billboard: bb };
+    }
+    return {
+      point: {
+        pixelSize: 10,
+        color: Cs.Color.fromCssColorString(COLOR),
+        outlineColor: Cs.Color.fromCssColorString("#0f172a"),
+        outlineWidth: 1,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      },
+    };
+  }
+  function labelFor(p, Cs) {
+    const text = String(labelOf(p)).slice(0, 18);
+    if (isAircraft(p)) {
+      return {
+        text,
+        font: "600 11px ui-monospace, SFMono-Regular, Menlo, monospace",
+        fillColor: Cs.Color.fromCssColorString("#e2e8f0"),
+        outlineColor: Cs.Color.fromCssColorString("#0b1117"),
+        outlineWidth: 3,
+        style: Cs.LabelStyle.FILL_AND_OUTLINE,
+        pixelOffset: new Cs.Cartesian2(14, -2),
+        horizontalOrigin: Cs.HorizontalOrigin.LEFT,
+        verticalOrigin: Cs.VerticalOrigin.CENTER,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      };
+    }
+    return {
+      text,
+      font: "11px sans-serif",
+      fillColor: Cs.Color.fromCssColorString("#e2e8f0"),
+      outlineColor: Cs.Color.fromCssColorString("#0f172a"),
+      outlineWidth: 3,
+      style: Cs.LabelStyle.FILL_AND_OUTLINE,
+      pixelOffset: new Cs.Cartesian2(0, -14),
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    };
+  }
+
   function ensureSource() {
     const viewer = st.viewerFn && st.viewerFn();
     const Cs = root.Cesium;
@@ -167,23 +228,8 @@
         const entity = src.entities.add({
           name: live.name,
           position: Cs.Cartesian3.fromDegrees(p.lon, p.lat, Number(p.altM) || 0),
-          point: {
-            pixelSize: 10,
-            color: Cs.Color.fromCssColorString(COLOR),
-            outlineColor: Cs.Color.fromCssColorString("#0f172a"),
-            outlineWidth: 1,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          },
-          label: {
-            text: String(labelOf(p)).slice(0, 18),
-            font: "11px sans-serif",
-            fillColor: Cs.Color.fromCssColorString("#e2e8f0"),
-            outlineColor: Cs.Color.fromCssColorString("#0f172a"),
-            outlineWidth: 3,
-            style: Cs.LabelStyle.FILL_AND_OUTLINE,
-            pixelOffset: new Cs.Cartesian2(0, -14),
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          },
+          ...markerFor(p, live, Cs),
+          label: labelFor(p, Cs),
         });
         entity._live = live;
       }
@@ -218,6 +264,7 @@
   function setLayer(key, on) {
     if (!BYKEY[key]) return;
     st.layers[key] = Boolean(on);
+    if (root.GsaMapLink && root.GsaMapLink.note) root.GsaMapLink.note();
     if (LAYERS.some((l) => st.layers[l.key])) {
       startPoll();
       poll();
@@ -252,6 +299,7 @@
 
   root.GsaCommunity = {
     init, pickerHtml, railHtml, render, clearAll, syncRegular, setLayer,
+    keys: LAYERS.map((l) => l.key),
     isOn: (k) => Boolean(st.layers[k]),
     version: V,
   };

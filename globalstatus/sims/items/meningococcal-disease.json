@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "meningococcal-disease",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Meningococcal disease",
+  "class": "Serious bacterial illness that can cause meningitis or a bloodstream infection.",
+  "agent": "Neisseria meningitidis",
+  "color": "#0ea5e9",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Infection caused by the bacterium Neisseria meningitidis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone can get it; a 2026 CDC page says rates are highest in children younger than 1 year"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Close or lengthy contact with saliva or respiratory secretions"
+    },
+    {
+      "k": "Incubation",
+      "v": "Typically 3 to 4 days; Pink Book also gives a range of 1 to 10 days"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Vaccines are available; treatment is antibiotics started right away"
+    },
+    {
+      "k": "Classification",
+      "v": "Serious bacterial illness that can cause meningitis or a bloodstream infection"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "Switzerland · 1805"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Meningococcal disease is any infection caused by Neisseria meningitidis. It can cause meningitis or a bloodstream infection, and it can become deadly within hours. Vaccines lower the risk, and the illness still occurs.",
+  "affects": "CDC says the bacteria can infect the lining of the brain and spinal cord or enter the blood and damage blood vessels. The Pink Book says meningitis is found in about 50 percent of invasive cases in the United States, bloodstream infection without meningitis in about 30 percent, and bacteremic pneumonia in an additional 15 percent. Those shares are not a death rate.",
+  "details": "Emerging Infectious Diseases says meningococcal disease was first described by Vieusseux during an outbreak in Geneva in 1805, and that Anton Wiechselbaum identified the meningococcus in 1887. A CDC page updated 27 October 2026 says the illness is any infection caused by Neisseria meningitidis, that people spread it by close or lengthy contact, and that about 1 in 10 people carry the bacteria without being sick. A CDC symptoms page dated 6 March 2026 says even with antibiotic treatment 10 to 15 in 100 people with meningococcal disease will die, and that 1 in 5 survivors will have a long-term disability. The CDC Pink Book page dated 25 April 2024 says the incubation period is typically 3 to 4 days, with a range of 1 to 10 days, and that the overall case fatality ratio is 10 percent to 15 percent even with appropriate antibiotic therapy. A CDC surveillance page updated 27 October 2026 says 463 confirmed and probable cases were reported in the United States in 2025 based on preliminary data.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Stiff neck",
+    "Confusion",
+    "Nausea or vomiting",
+    "Cold hands and feet",
+    "Severe muscle or joint pain",
+    "Dark purple rash in later bloodstream infection"
+  ],
+  "transmission": [
+    "CDC says it spreads by sharing saliva or respiratory secretions during close or lengthy contact",
+    "About 1 in 10 people carry the bacteria in the throat and are not sick",
+    "It is not as contagious as the germs that cause a cold or the flu",
+    "The Pink Book says humans are the only natural reservoir",
+    "Outbreaks are more likely where people live close together"
+  ],
+  "treatment": [
+    "CDC says antibiotics are started right away when the illness is suspected",
+    "Antibiotics lower the chance of dying",
+    "Some people need breathing support, care for low blood pressure, or wound care",
+    "Close contacts may be given antibiotics to keep them from getting sick",
+    "Drug names are not copied"
+  ],
+  "protective": [
+    "CDC says vaccination is the best protection",
+    "Vaccines are recommended for all preteens and teens and for people at higher risk",
+    "Close contacts should receive antibiotics when a clinician or health department advises it",
+    "WHO says no single vaccine covers every strain",
+    "Avoid sharing cups or utensils with someone who is sick, and wash hands"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says people spread the bacteria by close or lengthy contact, such as kissing or living together. About 1 in 10 people carry the bacteria and are not sick."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "3–4 days after exposure",
+      "zone": "care",
+      "text": "The Pink Book says the incubation period is typically 3 to 4 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says symptoms can start like a flu-like illness and worsen quickly. Both meningitis and bloodstream infection can be deadly in a matter of hours."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "CDC says antibiotics are started right away if meningococcal disease is suspected."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says even with antibiotic treatment 10 to 15 in 100 people die, and 1 in 5 survivors have a long-term disability. Belt figures are not combined."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Meningococcal Disease, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/meningococcal/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Meningococcal Disease Symptoms and Complications, 6 March 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/meningococcal/symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Meningococcal Disease Surveillance and Trends, updated 27 October 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/meningococcal/php/surveillance/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Meningitis, 29 September 2026",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/meningitis",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 14: Meningococcal Disease, Pink Book, page dated 25 April 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-14-meningococcal-disease.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Etymologia: Meningococcal Disease, created 19 June 2017",
+      "publisher": "Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/23/7/et-2307_article",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First description",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Emerging Infectious Diseases says Vieusseux described the disease during an outbreak in Geneva in 1805. Anton Wiechselbaum identified the meningococcus in 1887."
+    },
+    {
+      "id": "s2",
+      "label": "Earlier United States count",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says 329 cases were reported in the United States in 2018, an incidence of 0.10 per 100,000. That figure is not combined with later counts."
+    },
+    {
+      "id": "s3",
+      "label": "Recent rise",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC page updated 27 October 2026 says rates in the United States fell since the 1990s, then rose sharply since 2021. In 2025, 463 confirmed and probable cases were reported on preliminary data."
+    },
+    {
+      "id": "s4",
+      "label": "Vaccines now",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says vaccination is the best protection. WHO says meningococcal vaccines have been available for many years, and serogroup A campaigns in the belt began in 2010."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Meningococcal Disease, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/meningococcal/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Meningococcal Disease Symptoms and Complications, 6 March 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/meningococcal/symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Meningococcal Disease Surveillance and Trends, updated 27 October 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/meningococcal/php/surveillance/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [
+      {
+        "name": "1805 outbreak",
+        "years": "1805",
+        "place": "Geneva, Switzerland",
+        "lat": 46.2017559,
+        "lon": 6.1466014,
+        "summary": "Emerging Infectious Diseases says Vieusseux described meningococcal disease during an outbreak in Geneva in 1805. No place node was returned. The pin is the center of city relation 1685488."
+      }
+    ],
+    "possession": []
+  }
+}

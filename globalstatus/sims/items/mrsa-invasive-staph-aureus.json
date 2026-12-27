@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "id": "mrsa-invasive-staph-aureus",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Invasive MRSA",
+  "class": "A resistant staph germ that can invade the blood, lungs, or other deep sites.",
+  "agent": "Staphylococcus aureus",
+  "color": "#3b82f6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Resistant Staphylococcus aureus, often called MRSA"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone. Risk rises with inpatient care, surgery, devices, or close skin contact"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Through a break in the skin, or during medical care"
+    },
+    {
+      "k": "Classification",
+      "v": "Staphylococcus aureus that is resistant to several antibiotics"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Origin",
+      "v": "United Kingdom · 1961"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Invasive illness from this resistant staph can include bloodstream infection, pneumonia, and sepsis. It often starts on the skin, and many people carry the germ without being sick. It still circulates, and untreated illness can cause death.",
+  "affects": "The germ often lives on skin or in the nose without causing illness. It can enter through a break in the skin or during medical care. In severe illness it can reach the blood or lungs and can cause sepsis.",
+  "details": "A 2016 review says this resistant form of Staphylococcus aureus was first reported in 1961 in the United Kingdom, and that page does not name a city. CDC pages reviewed on 24 November 2026 still describe it as a current infection that can cause sepsis or death if untreated.",
+  "symptoms": [
+    "A painful, warm, swollen skin bump",
+    "Pus or other drainage",
+    "Fever",
+    "Breathing difficulty if it reaches the lungs",
+    "Dizziness or confusion if illness becomes severe",
+    "Bloodstream infection",
+    "Sepsis"
+  ],
+  "transmission": [
+    "Direct contact with an infected wound",
+    "Contact with hands or objects that touched infected skin",
+    "People who carry it without symptoms can spread it",
+    "Close skin-to-skin contact, including sports",
+    "More common in crowded places and during inpatient care"
+  ],
+  "treatment": [
+    "Antibiotics can treat some infections",
+    "Several antibiotics do not work, and medicine names are not copied",
+    "A clinician may need to drain a pocket of pus",
+    "Serious illness needs care right away",
+    "Course lengths are not copied"
+  ],
+  "protective": [
+    "Wash hands with soap and water",
+    "Cover cuts with a clean, dry bandage",
+    "Do not pick at or pop a skin bump",
+    "Contact a clinician if a skin infection does not improve within 48 hours",
+    "Clean shared equipment if you play contact sports"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "Infection can start when the germ enters a break in the skin, or during medical care. Many people carry it on the skin or in the nose without illness."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "A skin bump may be the first sign, and you cannot tell by looking whether it is this germ."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "A painful skin bump can be followed by fever. If the germ reaches the blood or lungs, breathing trouble, dizziness, or confusion can follow."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A clinician may test a specimen and choose an antibiotic. A pocket of pus may need to be drained."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "MRSA Basics, reviewed 24 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mrsa/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of MRSA in Healthcare Settings, reviewed 24 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mrsa/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Infection Control Guidance for MRSA, reviewed 24 November 2026",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mrsa/hcp/infection-control/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "MRSA, last reviewed 9 October 2026",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/mrsa/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Building a genomic framework for prospective MRSA surveillance in the United Kingdom and the Republic of Ireland, February 2016",
+      "publisher": "Genome Research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4728378/",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "First report",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2016 review says this resistant staph was first reported in 1961 in the United Kingdom. No city is named. The finding word and the antibiotic name on that page are not copied. No pin is made."
+    },
+    {
+      "id": "s2",
+      "label": "Carriage",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says about two in every 100 people carry this germ, and most do not develop a serious infection. About one in three people carry ordinary staph. Those two figures are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Invasive illness",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC says this germ can cause bloodstream infection, pneumonia, surgical-site infection, sepsis, and death. Skin bumps are common and are not the same as invasive illness."
+    },
+    {
+      "id": "s4",
+      "label": "Still circulating",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC pages reviewed on 24 November 2026 and an NHS page reviewed on 9 October 2026 still describe this infection as current. People who carry it without signs can spread it. The opened pages do not say a vaccine is available."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "MRSA Basics, reviewed 24 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mrsa/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of MRSA in Healthcare Settings, reviewed 24 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mrsa/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Infection Control Guidance for MRSA, reviewed 24 November 2026",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mrsa/hcp/infection-control/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

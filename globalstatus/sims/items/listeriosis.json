@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "id": "listeriosis",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Listeriosis",
+  "class": "Foodborne bacterial illness. Not spread in the ordinary way from person to person.",
+  "agent": "Listeria monocytogenes",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Illness from eating food contaminated with Listeria monocytogenes"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Higher risk in pregnancy, newborns, adults 65 or older, and weakened immunity"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Swallowed in contaminated food. A pregnant woman can pass it to her baby"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC invasive, within 2 weeks. WHO, a few days to 90 days. Not merged"
+    },
+    {
+      "k": "Illness",
+      "v": "Intestinal illness usually lasts 1 to 3 days. Invasive illness is a different form"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics can treat invasive illness"
+    },
+    {
+      "k": "Case fatality",
+      "v": "CDC, almost 1 in 6 die in invasive illness not tied to pregnancy. Not a percent"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Listeriosis is still circulating. A CDC symptoms page dated 3 February 2025 still describes it. Ordinary person-to-person spread is not described. Spread from a pregnant woman to her baby is a separate route.",
+  "affects": "The bacteria are swallowed in food. Intestinal illness is usually mild diarrhea and vomiting. Invasive illness can cause fever and nervous-system symptoms, and infection in pregnancy can harm the pregnancy or the newborn.",
+  "details": "Listeriosis is a rare but serious illness from eating food contaminated with Listeria monocytogenes. It is especially harmful in pregnancy, in newborns, in adults 65 or older, and in people with weakened immune systems. Intestinal illness is often mild.",
+  "symptoms": [
+    "In pregnancy, fever and flu-like symptoms",
+    "In others with invasive illness, fever and muscle aches",
+    "Fatigue, headache, stiff neck, or confusion",
+    "Loss of balance or seizures",
+    "Intestinal illness with diarrhea and vomiting",
+    "Miscarriage, stillbirth, premature delivery, or life-threatening newborn infection"
+  ],
+  "transmission": [
+    "Eating contaminated food is the main route",
+    "A pregnant woman can pass the infection to her unborn baby",
+    "Ordinary cough or touch between people is not described on the opened pages",
+    "CDC and WHO incubation lines are not merged",
+    "A laboratory method on the CDC page is not copied"
+  ],
+  "treatment": [
+    "Most intestinal illness recovers without antibiotics",
+    "Invasive illness is treated with antibiotics",
+    "Medicine names are not copied",
+    "Eye and pregnancy care are not given as a product list",
+    "WHO and CDC death wordings are not merged"
+  ],
+  "protective": [
+    "Avoid food that can carry the bacteria, especially for people at higher risk",
+    "The opened pages do not name a vaccine",
+    "No ordinary person-to-person step is described",
+    "Medicine names are not copied",
+    "Growth and shelf-life lines on the WHO page are not copied"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by eating food contaminated with Listeria monocytogenes. A pregnant woman can pass it to her unborn baby."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "CDC: invasive illness usually within 2 weeks, and intestinal illness within 24 hours. WHO: usually 1 to 2 weeks, or a few days to 90 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "1–3 days after exposure",
+      "zone": "exposure",
+      "text": "CDC says intestinal illness usually lasts 1 to 3 days and is usually mild. Some people then develop invasive illness. That later form is not given as 1 to 3 days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Most intestinal illness recovers without antibiotics. Invasive illness is treated with antibiotics."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "CDC says almost 1 in 6 people die in invasive illness not tied to pregnancy. WHO says invasive mortality is 20 to 30 percent. Yearly estimates of 1250 and 172 are not a rate."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Listeria, 2 August 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/listeria/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Symptoms of Listeria, 3 February 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/listeria/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Listeriosis, 20 February 2018",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/listeriosis",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not ordinary person to person",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The main route is eating contaminated food. The opened pages do not describe ordinary spread by cough or touch. Passage from a pregnant woman to her baby is a separate route and is not a community reproduction number."
+    },
+    {
+      "id": "s2",
+      "label": "Two illnesses",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "Intestinal illness usually starts within 24 hours and usually lasts 1 to 3 days. Invasive illness usually starts within 2 weeks on the CDC page. WHO says invasive incubation is usually 1 to 2 weeks but can vary from a few days to 90 days. Those lines are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Who is at higher risk",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "CDC names pregnancy, newborns, adults 65 or older, and weakened immune systems. WHO says pregnant women are about 20 times more likely to get it than other healthy adults, and people with HIV at least 300 times more likely. About and at least are bounds, not death rates."
+    },
+    {
+      "id": "s4",
+      "label": "Still present",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "The symptoms page is dated 3 February 2025. The about page is dated 2 August 2024. The WHO fact sheet is dated 20 February 2018 and is not the status year. No city is named. Nothing is pinned."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Listeria, 2 August 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/listeria/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Symptoms of Listeria, 3 February 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/listeria/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Listeriosis, 20 February 2018",
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/listeriosis",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

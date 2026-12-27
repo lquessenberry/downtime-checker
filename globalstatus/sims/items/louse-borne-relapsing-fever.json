@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "id": "louse-borne-relapsing-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Louse-borne relapsing fever",
+  "class": "Louse-borne bacterial illness that can move between people on shared clothes.",
+  "agent": "Borrelia recurrentis",
+  "color": "#8b5cf6",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Louse-borne relapsing fever, caused by the bacterium Borrelia recurrentis"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People exposed to infected body lice, mainly in parts of Africa"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "CDC page, crushed infected louse on a bite or scratch. Manual wording differs"
+    },
+    {
+      "k": "Incubation",
+      "v": "CDC pages give no day count. Manual, 3 to 11 days for the fever group. Not this form alone"
+    },
+    {
+      "k": "Illness pattern",
+      "v": "CDC names fever and aches. Manual says one relapse for this form. A later count differs"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Louse-borne bacterial illness. Ordinary cough or touch is not the route"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Manual, 10 to 40 percent untreated and 2 to 5 percent treated. CDC rates vary. Not merged"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Louse-borne relapsing fever is a bacterial illness spread by human body lice. Infected lice can move between people, and ordinary cough or touch is not the route described. CDC and a 2026 manual still describe illness in parts of Africa.",
+  "affects": "The bacteria can enter through a bite or a scratch after an infected louse is crushed. Fever and headache can follow, and the illness can return after the person feels well.",
+  "details": "Louse-borne relapsing fever is a bacterial illness caused by Borrelia recurrentis and spread from person to person by body lice. A CDC page says it still causes illness and outbreaks in parts of Africa. Fever, headache, chills, muscle and joint aches, and nausea can occur, and the illness can return after a person feels better. A manual says 10 to 40 percent of untreated patients die and 2 to 5 percent of treated patients die, while the CDC page says death rates vary widely.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Chills",
+    "Muscle aches",
+    "Joint aches",
+    "Nausea"
+  ],
+  "transmission": [
+    "Human body lice carry the bacteria from person to person",
+    "Rarely, the head louse, on the CDC page only",
+    "The CDC page says transmission usually follows crushing an infected louse onto a bite or a scratch",
+    "The manual says intact lice do not transmit it and that bacteria can enter intact skin. Not merged",
+    "No other animal host is named on the CDC page"
+  ],
+  "treatment": [
+    "Antibiotics can treat the infection",
+    "Medicine names, doses, and course lengths are not copied",
+    "A sudden worsening can follow the start of antibiotics",
+    "The clinical page says that worsening occurs in more than half of treated patients and can be fatal",
+    "Supportive care may also be needed"
+  ],
+  "protective": [
+    "Avoid body lice",
+    "Bathe and change into clean clothes",
+    "Do not share clothing, beds, bedding, or towels with someone who may have body lice",
+    "Wash temperatures and lice-killing product names are not copied",
+    "No vaccine is named on the opened pages"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "People are infected when body lice move between people. The CDC page says crushing an infected louse onto a bite or scratch is the usual route."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The CDC pages do not give a day count. The manual gives 3 to 11 days, median 6, for relapsing fever as a group. That range is not stored as this form alone."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Fever, headache, chills, muscle and joint aches, and nausea are named on the CDC page. The manual says a single relapse characterizes this form. A later line gives a wider count."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Antibiotics can treat the infection. A sudden worsening can follow the start of treatment."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "The manual says 10 to 40 percent of untreated patients die and 2 to 5 percent of treated patients die. The CDC page says death rates vary widely."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Louse-borne Relapsing Fever, 31 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/relapsing-fever/about/about-lbrf.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Guidance for Louse-borne Relapsing Fever, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/relapsing-fever/hcp/louse-borne-relapsing-fever/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Relapsing Fever, full review January 2025, last updated September 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/professional/infectious-diseases/spirochetes/relapsing-fever",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "About Tick and Louse-borne Relapsing Fevers, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/relapsing-fever/about/index.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Lice between people",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC page says the bacteria spread from person to person by the human body louse, and rarely the head louse. Ordinary cough or touch is not the route. The manual says intact lice do not transmit it. That line is not on the CDC page and is not merged."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "CDC page: parts of Africa, including Ethiopia, Eritrea, and Somalia. Risk in the United States is extremely unlikely without travel to an endemic region. The manual also names Sudan and illness in Europe among people who left those countries. Not merged. Countries are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Historic totals",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC page says that between 1919 and 1923, 13 million cases and 5 million deaths occurred in Russia and Eastern Europe. It also says around a million cases occurred in North Africa during World War II. Around is kept. Those figures are not divided and are not one city event."
+    },
+    {
+      "id": "s4",
+      "label": "Death wordings",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The manual says 10 to 40 percent of untreated patients die and 2 to 5 percent of treated patients die. The CDC page says reported death rates vary widely with social conditions, geography, and access to treatment. Not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The CDC page dated 31 January 2025 still describes outbreaks in parts of Africa. A manual last updated in September 2026 still describes this form as endemic in northeast Africa. No discovery year or city is on the opened pages. The early 20th century is not an origin year."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Louse-borne Relapsing Fever, 31 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/relapsing-fever/about/about-lbrf.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Guidance for Louse-borne Relapsing Fever, 15 May 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/relapsing-fever/hcp/louse-borne-relapsing-fever/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Relapsing Fever, full review January 2025, last updated September 2026",
+        "publisher": "Merck Manual",
+        "url": "https://www.merckmanuals.com/professional/infectious-diseases/spirochetes/relapsing-fever",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

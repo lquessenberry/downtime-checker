@@ -39,6 +39,10 @@
     {
       "k": "Classification",
       "v": "Most virulent form of plague; person-to-person transmissible"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
     }
   ],
   "overview": "Pneumonic plague is the most virulent form of plague. It infects the lungs and can spread from person to person through respiratory droplets. Untreated pneumonic plague is almost always fatal, but prompt antibiotics lead to high recovery rates.",
@@ -195,6 +199,18 @@
       "title": "Clinical Microbiology Reviews Yersinia pestis",
       "publisher": "ASM",
       "url": "https://journals.asm.org/doi/10.1128/cmr.00044-19",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Signs and Symptoms of Plague, 15 May 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/plague/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Pneumonic plague",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pneumonic_plague",
       "accessed": "2026-11-29"
     }
   ],
@@ -388,5 +404,6 @@
         "accessed": "2026-11-29"
       }
     ]
-  }
+  },
+  "details": "Pneumonic plague is the lung form of infection with Yersinia pestis. A WHO fact sheet dated 29 September 2026 says it is the most virulent form, that incubation can be as short as 24 hours, that it spreads from person to person by respiratory particles, that it is always fatal if untreated, and that recovery rates are high if treatment starts within 24 hours of symptom onset. The same page says untreated pneumonic plague can be fatal within 18 to 24 hours, that human plague remains endemic, and that during 2019-2025 most cases reported to WHO were in the Democratic Republic of the Congo and Madagascar. CDC, on a signs page dated 15 May 2024, says pneumonic plague causes fever, headache, weakness, and rapidly developing pneumonia with shortness of breath, chest pain, cough, and sometimes bloody or watery mucous, and that it is the only form of plague that spreads from person to person. The WHO page's fourteenth-century Black Death total is not tied to one city, so no history pin is added, and the status year follows the 2026 fact sheet."
 }

@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "id": "mediterranean-spotted-fever",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Mediterranean spotted fever",
+  "class": "Tick-borne bacterial illness. Normally not spread directly from person to person.",
+  "agent": "Rickettsia conorii",
+  "color": "#65a30d",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mediterranean spotted fever, a tick-borne bacterial illness"
+    },
+    {
+      "k": "Who is affected",
+      "v": "People bitten by an infected brown dog tick. Age patterns are not one rate"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Bite of an infected brown dog tick. Transfusion is a rare group exception"
+    },
+    {
+      "k": "Incubation",
+      "v": "About 6 days, range 1 to 16 days, on a 2021 review. Not a shared window"
+    },
+    {
+      "k": "Illness length",
+      "v": "12 to 20 days in most cases on a 2021 review. Not a shared length"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "No vaccine is named. Antibiotics can treat it. Medicine names are not copied"
+    },
+    {
+      "k": "Classification",
+      "v": "Tick-borne bacterial illness. Normally not spread directly between people"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Untreated bound is less than 3 percent on a 2023 sheet. Other rates are not merged"
+    },
+    {
+      "k": "Origin",
+      "v": "Tunisia · 1910"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2026)"
+    }
+  ],
+  "overview": "Mediterranean spotted fever is a tick-borne bacterial illness caused by Rickettsia conorii. It was first described in Tunisia in 1910 and is still present around the Mediterranean. It is normally not spread directly from person to person.",
+  "affects": "The bacteria infect the lining of small blood vessels. Fever, a dark spot at the bite, and a rash are the usual picture on a 2021 review. Most illnesses stay relatively mild, and severe illness is also possible.",
+  "details": "Mediterranean spotted fever is a bacterial illness caused by Rickettsia conorii. A 2008 review and a 2021 review both say it was first described in Tunisia in 1910. People get it from the bite of an infected brown dog tick. A 2023 fact sheet says this group of bacteria is normally not passed directly from person to person. A consumer page updated in September 2026 still describes the illness in the Mediterranean region.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Muscle pain",
+    "Joint pain",
+    "Dark spot at the tick bite",
+    "Rash that can include the palms and soles"
+  ],
+  "transmission": [
+    "Bite of an infected brown dog tick",
+    "A 2023 fact sheet says this group is normally not passed directly from person to person",
+    "Blood transfusion is named as a procedure exception, not as routine spread",
+    "A consumer page says this illness may be acquired indoors in the Mediterranean region",
+    "Year-round presence there is tied to the brown dog tick on that consumer page"
+  ],
+  "treatment": [
+    "Antibiotics can treat this illness",
+    "Medicine names and course lengths are not copied",
+    "A 2021 review says there is no chronic form",
+    "Severe illness similar to Rocky Mountain spotted fever is possible on a 2023 sheet",
+    "Death rates on the opened pages are not merged"
+  ],
+  "protective": [
+    "No vaccine is named on the opened pages",
+    "Avoid tick bites",
+    "Cover skin in tick habitat",
+    "Check for ticks and remove them promptly",
+    "Do not crush a removed tick between bare fingers"
+  ],
+  "zones_title": "Illustrative protective-action zones",
+  "zones_note": "Generic zones that show how a response is organized around an exposure. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "site",
+      "label": "Exposure site",
+      "meaning": "The place where the exposure happened. Access is restricted while it is assessed and cleaned.",
+      "color": "#ef4444",
+      "r": 0.2
+    },
+    {
+      "id": "exposure",
+      "label": "People who may have been exposed",
+      "meaning": "Health officials identify and offer care or preventive treatment to people who may have been at the site.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "A wider area where officials watch for illness and tell people how to get care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "site",
+      "text": "People are infected by the bite of an infected brown dog tick. A 2023 fact sheet says this group is normally not passed directly from person to person."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "site",
+      "text": "A 2021 review says fever starts after about 6 days, with a range of 1 to 16 days. Group timing on a consumer page is not stored as this illness alone."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "A 2021 review says the illness lasts 12 to 20 days in most cases. Rash usually starts 2 to 3 days after fever and can wait until day 5."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "exposure",
+      "text": "Antibiotics can treat this illness. A 2021 review says there is no chronic form."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "A 2023 sheet gives an untreated bound below 3 percent. A 2021 review says 0 to 3 percent in most series. A 2008 review gives separate figures."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [
+    {
+      "name": "Black spot described",
+      "years": "1925",
+      "place": "Marseille, France",
+      "lat": 43.2964,
+      "lon": 5.3778,
+      "summary": "A 2008 review says the black spot at the bite was described in Marseille in 1925. A 2021 review says 1927 and names no city. The years are not merged."
+    },
+    {
+      "name": "Beja deaths",
+      "years": "1997",
+      "place": "Beja, Portugal",
+      "lat": 38.0154,
+      "lon": -7.865,
+      "summary": "A 2008 review says 32.3 percent of people under care in Beja died in 1997. That figure is not merged with other death rates."
+    },
+    {
+      "name": "Oran deaths",
+      "years": "2004",
+      "place": "Oran, Algeria",
+      "lat": 35.7044,
+      "lon": -0.6503,
+      "summary": "A 2008 review says 3.2 percent of cases in Oran died in 2004. That figure is not merged with the Beja figure or with other rates."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Questions on Mediterranean Spotted Fever a Century after Its Discovery, September 2008",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "url": "https://wwwnc.cdc.gov/eid/article/14/9/07-1133_article",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Mediterranean Spotted Fever: Current Knowledge and Recent Advances, 24 September 2021",
+      "publisher": "Tropical Medicine and Infectious Disease",
+      "url": "https://www.mdpi.com/2414-6366/6/4/172",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Other Spotted Fever Infections, updated September 2026",
+      "publisher": "Merck Manual",
+      "url": "https://www.merckmanuals.com/home/infections/rickettsial-and-related-infections/other-spotted-fever-infections",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Spotted Fevers Including Rocky Mountain Spotted Fever and Mediterranean Spotted Fever, last updated September 2023",
+      "publisher": "CFSPH",
+      "url": "https://www.cfsph.iastate.edu/Factsheets/pdfs/RMSF.pdf",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Not between people",
+      "day": 0,
+      "zones": {
+        "site": 0.2,
+        "exposure": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A 2023 fact sheet says spotted-fever bacteria are normally not passed directly between people, other than in procedures such as blood transfusion. That exception is not routine spread between people."
+    },
+    {
+      "id": "s2",
+      "label": "Where cases occur",
+      "day": 1,
+      "zones": {
+        "site": 0.16,
+        "exposure": 0.44,
+        "watch": 0.8
+      },
+      "caption": "A 2008 review says the illness is endemic in the Mediterranean area, including northern Africa and southern Europe. A consumer page says it can occur year-round there because of the brown dog tick. Countries are not pinned."
+    },
+    {
+      "id": "s3",
+      "label": "Timing windows",
+      "day": 2,
+      "zones": {
+        "site": 0.1,
+        "exposure": 0.275,
+        "watch": 0.5
+      },
+      "caption": "A 2021 review says fever starts after about 6 days, range 1 to 16 days, and the rash usually starts 2 to 3 days after fever. A consumer page gives timing for the whole group of other spotted fevers. Those windows are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Season",
+      "day": 3,
+      "zones": {
+        "site": 0.06,
+        "exposure": 0.165,
+        "watch": 0.3
+      },
+      "caption": "A 2021 review says most reported cases in endemic areas emerge in summer. A consumer page says this illness can occur year-round in the Mediterranean region because of the brown dog tick. Those season lines are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Still present",
+      "day": 4,
+      "zones": {
+        "site": 0.02,
+        "exposure": 0.055,
+        "watch": 0.1
+      },
+      "caption": "A consumer page updated in September 2026 still describes this illness. It was first described in Tunisia in 1910. Tunisia is a country, so there is no city pin. No vaccine is named on the opened pages."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Does not spread person to person (C = 0)",
+    "note": "It does not spread from person to person, so the contact spread formula gives C = 0. The simulator does not estimate casualties. The rings show only how a response is organized."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "Questions on Mediterranean Spotted Fever a Century after Its Discovery, September 2008",
+        "publisher": "CDC Emerging Infectious Diseases",
+        "url": "https://wwwnc.cdc.gov/eid/article/14/9/07-1133_article",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Mediterranean Spotted Fever: Current Knowledge and Recent Advances, 24 September 2021",
+        "publisher": "Tropical Medicine and Infectious Disease",
+        "url": "https://www.mdpi.com/2414-6366/6/4/172",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Other Spotted Fever Infections, updated September 2026",
+        "publisher": "Merck Manual",
+        "url": "https://www.merckmanuals.com/home/infections/rickettsial-and-related-infections/other-spotted-fever-infections",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}

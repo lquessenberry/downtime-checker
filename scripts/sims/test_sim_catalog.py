@@ -106,8 +106,14 @@ class SimCatalogTest(unittest.TestCase):
                 days = [float(s["day"]) for s in steps]
                 self.assertEqual(days, sorted(days), "stages run in time order")
                 unit = str(item.get("timeline_unit") or "day").lower().rstrip("s")
-                self.assertIn(unit, ("day", "hour", "minute"))
-                if unit == "day":
+                self.assertIn(unit, ("day", "hour", "minute", "step"))
+                if unit == "step":
+                    # Research-order steps with no published clock: day is the step index and
+                    # the label is the research's own short step name.
+                    self.assertEqual(days, list(range(len(days))))
+                    self.assertEqual(item["model"]["type"], "none", "step timelines have no spread model")
+                    label_re = re.compile(r"^\S.{0,59}$")
+                elif unit == "day":
                     self.assertTrue(all(0 <= d <= 365 for d in days))
                     label_re = STAGE_LABEL
                 elif unit == "hour":
@@ -220,9 +226,12 @@ class SimCatalogTest(unittest.TestCase):
                 self.assertTrue(pins["sources"])
                 for s in pins["sources"]:
                     self.assertTrue(s["url"].startswith("https://"))
-                if entry["mode"] == "chembio" and entry["group"] == "chemical":
-                    self.assertTrue(pins.get("developed"), "weapons need a first-developed pin")
-                self.assertTrue(pins.get("origin") or pins.get("developed"), "need an origin or first-developed pin")
+                # Items loaded from the Dec 2026 research (timeline_unit "step") keep only the pins the
+                # research published; it withheld first-developed sites on purpose (safety scope).
+                if item.get("timeline_unit") != "step":
+                    if entry["mode"] == "chembio" and entry["group"] == "chemical":
+                        self.assertTrue(pins.get("developed"), "weapons need a first-developed pin")
+                    self.assertTrue(pins.get("origin") or pins.get("developed"), "need an origin or first-developed pin")
                 for p in pins.get("origin", []) + pins.get("developed", []):
                     for k in ("name", "years", "place", "summary"):
                         self.assertTrue(str(p.get(k, "")).strip(), f"pin needs {k}")

@@ -296,8 +296,12 @@
     const v = viewer();
     if (!v || !shown()) return null;
     // A few pixels of slack so thin lines are tappable on a phone.
-    const picked = v.scene.pick(position, 9, 9);
-    const id = picked && picked.id;
+    // drillPick: the line can sit under the globe in the pick buffer.
+    const hits = v.scene.drillPick(position, 8, 9, 9) || [];
+    let id = null;
+    for (const picked of hits) {
+      if (picked && picked.id && picked.id.__power) { id = picked.id; break; }
+    }
     if (!id || !id.__power) return null;
     const Cesium = C();
     let lat = null;

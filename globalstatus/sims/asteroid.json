@@ -1,0 +1,39 @@
+{
+  "disclaimer": "Illustrative estimate for public-safety education, not a prediction.",
+  "method": [
+    "Energy is one half of the mass times the speed squared. The mass is a sphere at the density you pick.",
+    "Breakup height and airburst height follow Collins, Melosh and Marcus (2005). Strength comes from their density relation. If the pancake spreads to seven times the starting width above the ground, the burst is in the air and no crater is drawn.",
+    "A crater uses their transient-crater formula with the original diameter and the speed at the surface, then 1.25 times that width when the result is under 3.2 km. Larger craters use their complex-crater step. Target rock is 2,500 kg per cubic meter.",
+    "Blast distances are the same 20, 5 and 1 psi curve as the Nuke Simulator, plus a 0.5 psi glass ring. A burst above the ground meets the surface at the horizontal distance left after the height is taken out of the slant range.",
+    "If the 0.5 psi isobar stays above the ground, the map draws the 0.3 psi ground distance instead and says so. That outer distance is a wider window-break range, because the published curve is being used past the usual 1 psi table.",
+    "Deaths, low: people inside 20 psi, plus 25 percent of the people between 5 and 20 psi. Likely: everyone inside 5 psi. High: that, plus 5 percent of the people between 1 and 5 psi.",
+    "Injuries are a share of the people between 1 and 5 psi, plus a smaller share of the glass ring. The wider glass ring uses a much smaller share. Buildings follow the Nuke Simulator damage shares. The glass ring uses the light-damage share. Dollars are 2025.",
+    "People are the 2015 population grid inside each ring. The rings grow at the speed of sound, and the counts grow with the area reached.",
+    "On the ocean the map draws blast rings only. A tsunami is not modelled. If land or ocean cannot be read, no crater is drawn.",
+    "What is not modelled: tsunami, fire, thermal burns, fallout, fragment strewn fields, and the long glowing path of a shallow entry. The approach line is drawing only."
+  ],
+  "checks": [
+    "Chelyabinsk 2013 preset: 20 m, 3,000 kg per cubic meter, 19 km/s, 18 degrees. Airburst near 32 km. The 5 psi ring does not reach the ground, so deaths are 0. The drawn glass ring is the wider 0.3 psi ground distance, about 28 km.",
+    "Tunguska 1908 preset: 40 m stone, 15 km/s, 45 degrees. The 1 psi ground ring is about 28 km, the same order as the roughly 2,150 square kilometre flattened forest.",
+    "Meteor Crater iron preset: 40 m, 7,800 kg per cubic meter, 12 km/s, 45 degrees. Rim diameter about 1.25 km, within 30 percent of the 1.2 km crater."
+  ],
+  "safety": [
+    "This is a natural-hazard illustration for public-safety education.",
+    "It is not a way to place, aim, or enlarge a real impact."
+  ],
+  "presets": [
+    {"id": "chelyabinsk", "name": "Chelyabinsk 2013", "diameterM": 20, "density": 3000, "speedKms": 19, "angleDeg": 18},
+    {"id": "tunguska", "name": "Tunguska 1908", "diameterM": 40, "density": 3000, "speedKms": 15, "angleDeg": 45},
+    {"id": "meteor", "name": "Meteor Crater iron", "diameterM": 40, "density": 7800, "speedKms": 12, "angleDeg": 45},
+    {"id": "m140", "name": "140 m", "diameterM": 140, "density": 3000, "speedKms": 20, "angleDeg": 45},
+    {"id": "km1", "name": "1 km", "diameterM": 1000, "density": 3000, "speedKms": 20, "angleDeg": 45}
+  ],
+  "sources": [
+    {"title": "Earth Impact Effects Program", "publisher": "Collins, Melosh and Marcus, Meteoritics and Planetary Science, 2005"},
+    {"title": "The Effects of Nuclear Weapons, third edition", "publisher": "Glasstone and Dolan, U.S. Department of Defense and Energy Research and Development Administration, 1977"},
+    {"title": "Capabilities of Nuclear Weapons (CEX-62.2)", "publisher": "Defense Nuclear Agency"},
+    {"title": "Gridded Population of the World, version 4 (2015)", "publisher": "NASA SEDAC"},
+    {"title": "Median Value of Owner-Occupied Housing Units, ACS 1-year table B25077", "publisher": "U.S. Census Bureau, 2024"},
+    {"title": "Current-Cost Net Stock of Fixed Assets and Consumer Durable Goods, Table 1.1", "publisher": "U.S. Bureau of Economic Analysis, 2024"}
+  ]
+}

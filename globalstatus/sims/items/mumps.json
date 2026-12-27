@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "mumps",
+  "mode": "disease",
+  "group": "disease",
+  "name": "Mumps",
+  "class": "Contagious virus that usually causes swollen salivary glands.",
+  "agent": "Mumps virus",
+  "color": "#22c55e",
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Mumps virus, a paramyxovirus"
+    },
+    {
+      "k": "Who is affected",
+      "v": "Anyone who is not immune; illness is often milder after vaccination"
+    },
+    {
+      "k": "How it enters the body",
+      "v": "Saliva or respiratory droplets from the mouth, nose, or throat"
+    },
+    {
+      "k": "Incubation",
+      "v": "About page: 2 to 4 weeks; clinical pages: 16 to 18 days, range 12 to 25"
+    },
+    {
+      "k": "Vaccine or antidote",
+      "v": "Two doses of mumps vaccine are the main protection"
+    },
+    {
+      "k": "Classification",
+      "v": "Contagious virus that usually swells the salivary glands"
+    },
+    {
+      "k": "Case fatality",
+      "v": "Not published in the research sources"
+    },
+    {
+      "k": "Status",
+      "v": "Still circulating (as of 2025)"
+    }
+  ],
+  "overview": "Mumps is a contagious viral illness best known for swollen cheeks and a tender jaw. Most people recover within 2 weeks, but it can inflame the brain, the lining of the brain, the pancreas, or the testicles, and it can cause hearing loss. It still spreads in many countries, and vaccination lowers the risk.",
+  "affects": "The virus enters through the nose or mouth and can infect the salivary glands. Swelling there pushes the ear outward and hides the angle of the jaw. It can also inflame the brain, the lining of the brain and spinal cord, the pancreas, the ovaries, or the testicles.",
+  "details": "The Pink Book says parotitis and orchitis were described by Hippocrates in the 5th century BCE, which is not a single year, and it does not name a country or city. The illness is still circulating as of 2025 because the about page dated July 2025 says mumps is still common in many countries, and recent United States counts still range from a couple hundred to a couple thousand cases in some years.",
+  "symptoms": [
+    "Fever",
+    "Headache",
+    "Muscle aches",
+    "Tiredness",
+    "Loss of appetite",
+    "Puffy cheeks",
+    "Tender swollen jaw"
+  ],
+  "transmission": [
+    "CDC says it spreads by saliva or respiratory droplets",
+    "Coughing, sneezing, or talking can spread it",
+    "A person can spread it before the salivary glands swell",
+    "Spread can continue until up to 5 days after swelling begins",
+    "The Pink Book says people with no symptoms can also spread it"
+  ],
+  "treatment": [
+    "Most people recover completely within 2 weeks",
+    "Severe complications, including brain inflammation, need medical care",
+    "Medicine names are not copied",
+    "Vaccination before illness is the main protection",
+    "People with mumps should limit contact with others for up to 5 days after swelling begins"
+  ],
+  "protective": [
+    "Get two doses of measles, mumps, and rubella vaccine",
+    "Limit contact with others for up to 5 days after swelling begins",
+    "Stay home from school, work, and social events while contagious",
+    "Cover coughs and do not share cups or bottles that may hold saliva",
+    "Tell a clinician if you think you have mumps"
+  ],
+  "zones_title": "Illustrative public health response zones",
+  "zones_note": "Generic zones that show how a response is organized around a case. Not to scale and not a measured distance.",
+  "zones": [
+    {
+      "id": "care",
+      "label": "Isolation & care of patients",
+      "meaning": "Patients are isolated and given supportive care. Caregivers use protective equipment.",
+      "color": "#ef4444",
+      "r": 0.22
+    },
+    {
+      "id": "tracing",
+      "label": "Contact tracing",
+      "meaning": "Health workers find and watch people who had close contact with the patient.",
+      "color": "#f59e0b",
+      "r": 0.55
+    },
+    {
+      "id": "watch",
+      "label": "Public health watch area",
+      "meaning": "Clinics are alerted. Residents are told what to watch for and when to seek care.",
+      "color": "#a78bfa",
+      "r": 1
+    }
+  ],
+  "stages_title": "One person's course",
+  "stages": [
+    {
+      "id": "exposure",
+      "label": "Exposure",
+      "when": "At exposure",
+      "zone": "care",
+      "text": "CDC says mumps spreads by saliva or respiratory droplets from the mouth, nose, or throat."
+    },
+    {
+      "id": "incubation",
+      "label": "Incubation",
+      "when": "Time not published",
+      "zone": "care",
+      "text": "The about page says signs can take 2 to 4 weeks. Clinical pages say 16 to 18 days on average, with a range of 12 to 25 days."
+    },
+    {
+      "id": "illness",
+      "label": "Illness",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Most people recover within 2 weeks. Gland swelling averages about 5 days, and most swelling resolves after 10 days."
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "when": "Time not published",
+      "zone": "tracing",
+      "text": "Limit contact with others for up to 5 days after swelling begins. Severe complications need medical care."
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "when": "Time not published",
+      "zone": "watch",
+      "text": "Death is described as rare, and recent United States outbreaks had no reported mumps deaths. That is not stored as one death rate. Hearing loss can be permanent."
+    }
+  ],
+  "history_title": "Historical locations",
+  "history": [],
+  "sources": [
+    {
+      "title": "About Mumps, 11 July 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mumps/about/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Mumps Symptoms and Complications, 5 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mumps/signs-symptoms/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Overview of Mumps, 17 January 2025",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mumps/hcp/clinical-overview/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Clinical Features of Mumps, 5 June 2024",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/mumps/hcp/clinical-signs/index.html",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Chapter 15: Mumps, 1 May 2024",
+      "publisher": "CDC Pink Book",
+      "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-15-mumps.html",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "last_reviewed": "2026-12-03",
+  "timeline_title": "How it unfolds",
+  "timeline_extent": "regional",
+  "timeline_note": "Illustrative, not to scale. The steps follow the order in the research, not a timed clock.",
+  "timeline_unit": "step",
+  "timeline": [
+    {
+      "id": "s1",
+      "label": "Ancient description",
+      "day": 0,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The Pink Book says Hippocrates described parotitis and orchitis in the 5th century BCE. That century is not a year, and no city is named. Later work in 1934 and 1935 is not the first description."
+    },
+    {
+      "id": "s2",
+      "label": "Before vaccine",
+      "day": 1,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The clinical overview says about 186,000 cases were reported each year before the 1967 program. The Pink Book says about 152,000 cases were reported in 1968. Those figures are not merged."
+    },
+    {
+      "id": "s3",
+      "label": "Decline",
+      "day": 2,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "The about page says cases fell by more than 99 percent after 1967. The clinical overview says a 99 percent decrease after a two-dose policy. The Pink Book says a greater than 99 percent reduction. Those statements are not merged."
+    },
+    {
+      "id": "s4",
+      "label": "Recent cases",
+      "day": 3,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "Since 2006, case counts have risen in some years. The clinical overview says yearly United States counts can range from a couple hundred to a couple thousand. The Pink Book says about 500,000 cases are reported worldwide on average each year. Those figures are not merged."
+    },
+    {
+      "id": "s5",
+      "label": "Current illness",
+      "day": 4,
+      "zones": {
+        "care": 0.22,
+        "tracing": 0.55,
+        "watch": 1.0
+      },
+      "caption": "A CDC about page dated 11 July 2025 says mumps is still common in many countries. Vaccination lowers risk, and people who were vaccinated can still get mumps, usually with milder illness."
+    }
+  ],
+  "model": {
+    "type": "none",
+    "C": 0,
+    "label": "Spread rate not published, so no spread is modeled (C = 0)",
+    "note": "This disease can spread between people, but the research did not find a published reproduction number and serial interval, so the simulator does not run the contact spread formula for it. The rings show only how a response is organized, in the order the research describes."
+  },
+  "pins": {
+    "note": "Country-level pins only, placed at the country's center or at a named city. They do not show any site. Status: declared = officially acknowledged by the country; reported = documented by governments, the UN or arms-control researchers; suspected = assessed but not acknowledged.",
+    "as_of": "Nov 2026",
+    "sources": [
+      {
+        "title": "About Mumps, 11 July 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mumps/about/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Mumps Symptoms and Complications, 5 June 2024",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mumps/signs-symptoms/index.html",
+        "accessed": "2026-11-29"
+      },
+      {
+        "title": "Clinical Overview of Mumps, 17 January 2025",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/mumps/hcp/clinical-overview/index.html",
+        "accessed": "2026-11-29"
+      }
+    ],
+    "origin": [],
+    "possession": []
+  }
+}
