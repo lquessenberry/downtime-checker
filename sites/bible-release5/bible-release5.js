@@ -246,7 +246,7 @@
         "<div style='font-family:sans-serif;line-height:1.45'>" +
         "<b>" + esc(pin.name) + "</b>" +
         (pin.dateLabel ? " (" + esc(pin.dateLabel) + ")" : "") + "<br/>" +
-        ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
+        ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
         (pin.scripture || pin.ref ? "Scripture: <b>" + esc(pin.scripture || pin.ref) + "</b><br/>" : "") +
         esc(pin.desc || pin.reason || pin.summary || "") + "</div>"
     });
@@ -471,7 +471,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(pin.color) + ';margin-right:6px;"></span><b>' + esc(maybeHebrew(pin.name)) + '</b></span>' +
               '<span class="br5-badge is-green">' + esc(pin.dateLabel) + '</span>' +
             '</div>' +
-            ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
+            ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
             '<div class="br5-note">' + esc(pin.desc) + '</div>' +
             (pin.scripture ? '<div class="br5-row">' +
               '<button type="button" class="br5-ref-btn" data-ref="' + esc(pin.scripture) + '">' + esc(pin.scripture) + '</button>' +
@@ -752,6 +752,7 @@
                 '<div class="br5-badge is-amber" style="margin-bottom:4px;">' + esc(d.day) + '</div>' +
                 '<div style="font-weight:700;font-size:12px;color:#f8fafc;">' + esc(d.event) + '</div>' +
                 '<div class="br5-note" style="margin:3px 0 5px;">' + esc(d.dateLabel) + '</div>' +
+                (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + ('Day ' + d.day + ' — ' + (d.event.length > 70 ? d.event.slice(0, 69) + '…' : d.event))) : "") +
                 '<button type="button" class="br5-ref-btn" data-ref="' + esc(d.ref) + '">' + esc(d.ref) + '</button>' +
               '</div>';
             }).join("") +
@@ -778,7 +779,7 @@
                 clampToGround: true,
                 material: new Cesium.PolylineArrowMaterialProperty(Cesium.Color.fromCssColorString(r.color))
               },
-              description: "<b>" + esc(r.name) + "</b> (" + esc(r.dateLabel) + ")<br/>Scripture: " + esc(r.scripture) + "<br/>" + esc(r.summary)
+              description: "<b>" + esc(r.name) + "</b> (" + esc(r.dateLabel) + ")<br/>" + (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (r.name)) : "") + "Scripture: " + esc(r.scripture) + "<br/>" + esc(r.summary)
             });
           });
           if (showPostSinai && data.postSinaiRoute) {
@@ -787,6 +788,7 @@
             ps.points.forEach(function (pt) { pflat.push(pt[0], pt[1]); });
             addEntity(key, {
               name: ps.name + " (" + ps.dateLabel + ")",
+              description: "<b>" + esc(ps.name) + "</b><br/>" + (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (ps.name)) : ""),
               polyline: {
                 positions: Cesium.Cartesian3.fromDegreesArray(pflat),
                 width: 3.5,
@@ -797,12 +799,12 @@
           }
           if (showSinaiPins) {
             data.sinaiCandidates.forEach(function (c) {
-              drawPin(key, { name: "[DISPUTED] " + c.name, lat: c.lat, lon: c.lon, dateLabel: c.dateLabel, color: "#f59e0b", ref: c.ref, reason: c.reason }, 11);
+              drawPin(key, { name: "[DISPUTED] " + c.name, pictureName: c.name, lat: c.lat, lon: c.lon, dateLabel: c.dateLabel, color: "#f59e0b", ref: c.ref, reason: c.reason }, 11);
             });
           }
           if (showRedSeaPins) {
             data.redSeaCandidates.forEach(function (c) {
-              drawPin(key, { name: "[DISPUTED] Red Sea: " + c.name, lat: c.lat, lon: c.lon, dateLabel: c.dateLabel, color: "#38bdf8", ref: c.ref, reason: c.reason }, 10);
+              drawPin(key, { name: "[DISPUTED] Red Sea: " + c.name, pictureName: c.name, lat: c.lat, lon: c.lon, dateLabel: c.dateLabel, color: "#38bdf8", ref: c.ref, reason: c.reason }, 10);
             });
           }
         }
@@ -820,6 +822,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(x.color) + ';margin-right:6px;"></span><b>' + esc(x.item.name) + '</b></span>' +
               '<span class="br5-row"><span class="br5-badge is-red">' + esc(x.badge) + '</span><span class="br5-badge is-amber">' + esc(x.item.dateLabel) + '</span></span>' +
             '</div>' +
+            (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (x.item.name)) : "") +
             '<div class="br5-note">' + esc(x.kind) + ': ' + esc(x.item.reason) + '</div>' +
             '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(x.item.ref) + '">Read ' + esc(x.item.ref) + ' (KJV)</button></div>' +
           '</div>';
@@ -1159,7 +1162,7 @@
         filtered.forEach(function (c) {
           var col = clanColor(c.clan);
           drawPin(key, {
-            name: (c.refuge ? "★ REFUGE: " : "") + c.name,
+            name: (c.refuge ? "★ REFUGE: " : "") + c.name, pictureName: c.name,
             lat: c.lat, lon: c.lon, dateLabel: c.dateLabel,
             color: c.refuge ? "#f43f5e" : col,
             ref: c.ref, desc: c.clan + " · Tribe of " + c.tribe
@@ -1181,7 +1184,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(c.refuge ? "#f43f5e" : clanColor(c.clan)) + ';margin-right:6px;"></span><b>' + esc(maybeHebrew(c.name)) + '</b></span>' +
               '<span class="br5-row">' + (c.refuge ? '<span class="br5-badge is-red">CITY OF REFUGE</span>' : '') + '<span class="br5-badge">' + esc(c.clan) + '</span></span>' +
             '</div>' +
-            '<div class="br5-row" style="justify-content:space-between;"><span class="br5-note">Tribe of ' + esc(c.tribe) + ' · ' + esc(c.dateLabel) + '</span>' +
+            (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (c.name)) : "") + '<div class="br5-row" style="justify-content:space-between;"><span class="br5-note">Tribe of ' + esc(c.tribe) + ' · ' + esc(c.dateLabel) + '</span>' +
             '<button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">' + esc(c.ref) + '</button></div>' +
           '</div>';
         }).join("");

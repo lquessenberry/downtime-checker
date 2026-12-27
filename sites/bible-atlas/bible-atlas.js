@@ -875,7 +875,7 @@
       if (item.ref) out.push('<span class="bf-ref">Scripture: ' + esc(item.ref) + "</span>");
     }
 
-    if (((item.baLayer || item.xlKey) === "ba-jrn-gospel-harmony" || (item.baLayer || item.xlKey) === "ba-jrn-peter" || (item.baLayer || item.xlKey) === "ba-jrn-jacob") && root.GsaBibleScenesHtml) {
+    if (((item.baLayer || item.xlKey) === "ba-jrn-gospel-harmony" || (item.baLayer || item.xlKey) === "ba-jrn-peter" || (item.baLayer || item.xlKey) === "ba-jrn-jacob" || (item.baLayer || item.xlKey) === "ba-jrn-stations42" || (item.baLayer || item.xlKey) === "ba-jrn-samson") && root.GsaBibleScenesHtml) {
       var harmonyPic = root.GsaBibleScenesHtml((item.baLayer || item.xlKey) + "|" + item.name);
       if (harmonyPic) out.splice(1, 0, harmonyPic);
     }
