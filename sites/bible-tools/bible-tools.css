@@ -552,3 +552,31 @@
   .btl-mp-table td[data-label]::before { content: attr(data-label) ": "; color: #93c5fd; font-weight: 700; font-size: 10.5px; text-transform: uppercase; }
   .btl-mp-group td::before { content: none !important; }
 }
+/* Tool 10: Old Testament Roots of Revelation (GS-325) */
+.btl-ror-chips .btl-btn { padding: 4px 9px; font-size: 11.5px; }
+
+/* Tool 11: Seven Churches Side-by-Side Study Table (GS-325) */
+.btl-panel.btl-scc-panel.btl-wide { width: 980px; }
+.btl-scc-chips .btl-btn { padding: 4px 9px; font-size: 11.5px; }
+.btl-scc-table { font-size: 11.5px; }
+.btl-scc-table td:first-child { min-width: 92px; }
+.btl-scc-name { padding: 3px 7px; font-size: 11.5px; font-weight: 700; }
+.btl-scc-cards { display: none; }
+.btl-scc-focus-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.btl-scc-focus-name { font-size: 18px; font-weight: 800; color: #fde68a; }
+.btl-scc-focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.btl-scc-cell { border-radius: 8px; padding: 8px 9px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.24); border-left: 4px solid #eab308; color: #e2e8f0; line-height: 1.45; }
+.btl-scc-cell-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #93c5fd; margin-bottom: 3px; }
+.btl-scc-context { border-left-color: #f97316; }
+.btl-scc-title { border-left-color: #a78bfa; }
+.btl-scc-commend { border-left-color: #22c55e; }
+.btl-scc-warn { border-left-color: #ef4444; }
+.btl-scc-call { border-left-color: #38bdf8; }
+.btl-scc-promise { border-left-color: #facc15; }
+.btl-scc-large .btl-scc-table { font-size: 15px; }
+.btl-scc-large .btl-scc-focus-name { font-size: 26px; }
+.btl-scc-large .btl-scc-cell { font-size: 17px; }
+.btl-scc-large .btl-scc-cell-label { font-size: 13px; }
+@media (max-width: 640px) {
+  .btl-scc-focus-grid { grid-template-columns: 1fr; }
+}
