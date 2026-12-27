@@ -6,6 +6,9 @@ namespace Drupal\gs_auth\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\gs_auth\MapRedirector;
+use Drupal\gs_auth\PrivateResponseHeaders;
 use Drupal\gs_auth\SoftGateEvaluator;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -43,7 +46,7 @@ final class MapWrapperController extends ControllerBase {
   public function wiki(string $slug, Request $request): Response {
     $node = $this->loadWikiNode($slug);
     if (!$node) {
-      return new Response('Wiki page not found.', 404, ['Cache-Control' => 'no-store, private']);
+      return new Response('Wiki page not found.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 
     $chosenRaw = '';
@@ -65,7 +68,7 @@ final class MapWrapperController extends ControllerBase {
     if ($explicitUrl !== '') {
       $validated = SoftGateEvaluator::validateTargetUrl($explicitUrl);
       if (!$validated) {
-        return new Response('Invalid map target URL.', 400, ['Cache-Control' => 'no-store, private']);
+        return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
       }
       $chosenRaw = $validated['url'];
       $chosenDomain = $validated['domain'];
@@ -93,12 +96,12 @@ final class MapWrapperController extends ControllerBase {
     }
 
     if ($chosenRaw === '') {
-      return new Response('No map link configured for this wiki page.', 404, ['Cache-Control' => 'no-store, private']);
+      return new Response('No map link configured for this wiki page.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 
     $target = SoftGateEvaluator::validateTargetUrl($chosenRaw);
     if (!$target) {
-      return new Response('Invalid map target URL.', 400, ['Cache-Control' => 'no-store, private']);
+      return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
     if ($chosenDomain === '') {
       $chosenDomain = $target['domain'];
@@ -141,7 +144,7 @@ final class MapWrapperController extends ControllerBase {
     $raw = trim((string) $request->query->get('u', ''));
     $target = SoftGateEvaluator::validateTargetUrl($raw);
     if (!$target) {
-      return new Response('Invalid map target URL.', 400, ['Cache-Control' => 'no-store, private']);
+      return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
     $slug = trim((string) $request->query->get('slug', ''));
     if ($slug !== '' && !preg_match('/^[a-z0-9][a-z0-9\-]{0,160}$/', $slug)) {
@@ -179,7 +182,7 @@ final class MapWrapperController extends ControllerBase {
     }
     $decision = $this->evaluator->evaluate($this->currentUser(), $ctx);
     return new JsonResponse($decision, 200, [
-      'Cache-Control' => 'no-store, private',
+      'Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL,
       'Vary' => 'Cookie',
       'X-Robots-Tag' => 'noindex',
     ]);
@@ -195,29 +198,28 @@ final class MapWrapperController extends ControllerBase {
     string $slug,
     array $layers,
     string $preview,
-  ): RedirectResponse {
+  ): Response {
     $cfg = $this->evaluator->configData();
     $query = SoftGateEvaluator::withDirectQueryParams($target['query']);
     if ($preview !== '' && !preg_match('/(?:^|&)brand_preview=/i', $query)) {
       $query .= '&brand_preview=' . rawurlencode($preview);
     }
 
-    $host = strtolower($request->getHost());
-    $isStagingHost = str_contains($host, 'fly.dev') || $host === 'localhost' || $host === '127.0.0.1';
-    $keepSameOrigin = $target['is_relative']
-      || $domain === $host
-      || ($isStagingHost && !empty($cfg['staging_proxy_all_domains']));
-
-    if ($keepSameOrigin) {
-      $dest = '/globe?' . $query;
-      // Preserve brand_preview context on staging when opening another domain's link.
-      if ($isStagingHost && $domain !== 'globalstatus.app' && $preview === '' && !preg_match('/(?:^|&)brand_preview=/i', $query)) {
-        $dest .= '&brand_preview=' . rawurlencode($domain);
-      }
-    }
-    else {
-      // Production cross-domain link: target host is guaranteed in ALL_DOMAINS.
-      $dest = 'https://' . $domain . '/globe?' . $query;
+    $built = MapRedirector::destination(
+      $request->getHost(),
+      $target,
+      $domain,
+      $query,
+      $slug,
+      $preview,
+      !empty($cfg['staging_proxy_all_domains']),
+    );
+    $dest = $built['url'];
+    if (!empty($built['external']) && !MapRedirector::isAllowedExternalUrl($dest)) {
+      return new Response('Invalid map target URL.', 400, [
+        'Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL,
+        'Vary' => 'Cookie',
+      ]);
     }
 
     $cookieVal = $this->evaluator->signCookie([
@@ -225,14 +227,19 @@ final class MapWrapperController extends ControllerBase {
       'slug' => $slug,
       'domain' => $domain,
       'layers' => $layers,
-      'dest' => $keepSameOrigin ? $dest : '/globe',
+      'dest' => $built['map_path'],
     ]);
 
-    $response = new RedirectResponse($dest, 302, [
-      'Cache-Control' => 'no-store, private',
+    $headers = [
+      'Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL,
       'X-Robots-Tag' => 'noindex',
       'Referrer-Policy' => 'strict-origin-when-cross-origin',
-    ]);
+      'Vary' => 'Cookie',
+    ];
+    // Drupal rejects absolute RedirectResponse unless it is trusted.
+    $response = !empty($built['external'])
+      ? new TrustedRedirectResponse($dest, 302, $headers)
+      : new RedirectResponse($dest, 302, $headers);
     $secure = $request->isSecure() || $request->headers->get('X-Forwarded-Proto') === 'https';
     $response->headers->setCookie(Cookie::create(
       SoftGateEvaluator::COOKIE,

@@ -12,6 +12,14 @@ test('canonical URLs omit tracking parameters and use https', () => {
   assert.equal(publicOrigin('globalstatus-cms-stage.fly.dev'), 'https://globalstatus-cms-stage.fly.dev');
 });
 
+test('wiki search layout can open Drupal go_url', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const layout = await readFile(new URL('../src/layouts/WikiLayout.astro', import.meta.url), 'utf8');
+  assert.match(layout, /\/api\/gs-search/);
+  assert.match(layout, /hit\.go_url/);
+  assert.match(layout, /credentials: 'same-origin'/);
+});
+
 test('search queries are not cacheable', () => {
   assert.equal(isCacheableSearch('?q=chicago'), false);
   assert.equal(isCacheableSearch('?type=place'), true);

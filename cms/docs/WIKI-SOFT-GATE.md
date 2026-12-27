@@ -9,7 +9,7 @@ Stored `field_globe_url` and `field_globe_links` values remain canonical in Drup
 
 ## How it works
 1. **Open-redirect protection:** `SoftGateEvaluator::validateTargetUrl()` allows only relative `/globe` URLs or `https://<one-of-9-domains>/[globe]`. Protocol-relative URLs, backslashes, control chars, traversal, and external hosts return `400 Bad Request`.
-2. **Server-side policy & signed cookie:** `MapWrapperController` extracts layer keys from query params (`on=`, `sim=`, `sdr=`) and referenced `gs_layer` nodes (`field_machine_name`, `field_legacy_key`), signs a short-lived (300 s) `HttpOnly; SameSite=Lax` HMAC cookie (`gs_sg`) with the site's `hash_salt`, and redirects `302` immediately with `splash=0&welcome=0`. On staging (`fly.dev`), all 9 domains stay same-origin on `/globe` with `brand_preview=<domain>` when enabled.
+2. **Server-side policy & signed cookie:** `MapWrapperController` extracts layer keys from query params (`on=`, `sim=`, `sdr=`) and referenced `gs_layer` nodes (`field_machine_name`, `field_legacy_key`), signs a short-lived (300 s) `HttpOnly; SameSite=Lax` HMAC cookie (`gs_sg`) with the site's `hash_salt`, and redirects `302` immediately with `splash=0&welcome=0`. On the CMS staging control host, all 9 domains stay same-origin on `/globe` with `brand_preview=<domain>` when enabled. Live cross-domain links use `TrustedRedirectResponse` to the destination host's `/go/map`, which then opens `/globe` with the same camera and layers.
 3. **Reuse of existing Drupal gating:** `SoftGateEvaluator::evaluate()` checks in order:
    - `gs_auth.soft_gate` enabled & source (`wiki` vs direct `/globe`)
    - exempt domains, exempt UIDs

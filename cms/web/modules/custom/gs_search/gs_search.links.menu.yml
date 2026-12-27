@@ -1,0 +1,6 @@
+gs_search.admin_status:
+  title: 'Global Status Search'
+  description: 'Meilisearch indexing status, entity counts, and verification across all 9 domains.'
+  parent: system.admin_config_search
+  route_name: gs_search.admin_status
+  weight: 20
