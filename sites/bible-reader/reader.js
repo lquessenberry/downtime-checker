@@ -434,7 +434,9 @@ function layerThumbnail(id){
  const l=R.catalog.layers[id];
  if(PROPHECY_THUMBNAILS[id])return PROPHECY_THUMBNAILS[id];
  const src=LAYER_THUMBNAILS[id]||(R.catalog.panelImages||{})[id]?.[0]?.src||CATEGORY_THUMBNAILS[l.category];
- return src?{src,alt:l.name}:null;
+ // Portraits and narrow artwork are shown whole on a dark background.
+ const fit=src&&(src.startsWith('/bible-release5/img/')||src.endsWith('.svg'))?'contain':'cover';
+ return src?{src,alt:l.name,fit}:null;
 }
 function categoryThumbnail(id){
  const src=CATEGORY_THUMBNAILS[id];
