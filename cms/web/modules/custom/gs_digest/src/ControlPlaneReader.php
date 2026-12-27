@@ -33,7 +33,7 @@ final class ControlPlaneReader {
     }
     $path = DomainRegistry::isControlPlane()
       ? (getenv('DRUPAL_SQLITE_PATH') ?: '/data/db/gs.sqlite')
-      : '/data/db/gs.sqlite';
+      : (is_readable('/data/db/gs.sqlite') ? '/data/db/gs.sqlite' : (getenv('GS_CONTROL_SQLITE') ?: '/data/db/gs.sqlite'));
     if (!is_readable($path)) {
       throw new \RuntimeException('Control plane SQLite database not readable: ' . $path);
     }

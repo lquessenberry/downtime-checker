@@ -45,7 +45,8 @@ final class MapWrapperController extends ControllerBase {
    */
   public function wiki(string $slug, Request $request): Response {
     $node = $this->loadWikiNode($slug);
-    if (!$node) {
+    $control = $this->controlPlaneWiki($slug);
+    if (!$node && !$control) {
       return new Response('Wiki page not found.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 
@@ -55,14 +56,20 @@ final class MapWrapperController extends ControllerBase {
     $kind = (string) $request->query->get('kind', '');
     $refIdx = max(0, (int) $request->query->get('ref', 0));
 
-    $mapRefs = $this->loadWikiMapRefs((int) $node->id(), $slug);
+    $mapRefs = $node ? $this->loadWikiMapRefs((int) $node->id(), $slug) : [];
     $globeLinks = [];
-    if ($node->hasField('field_globe_links')) {
+    if ($node && $node->hasField('field_globe_links')) {
       foreach ($node->get('field_globe_links')->getValue() as $item) {
         if (!empty($item['uri'])) {
           $globeLinks[] = (string) $item['uri'];
         }
       }
+    }
+    // Brand databases often lack the canonical wiki page and its map links.
+    // The brand wiki itself is rendered from the control-plane database.
+    if ($control && (!$mapRefs || !array_filter(array_column($mapRefs, 'url'))) && empty($globeLinks)) {
+      $mapRefs = $control['refs'];
+      $globeLinks = $control['links'];
     }
 
     if ($explicitUrl !== '') {
@@ -109,7 +116,7 @@ final class MapWrapperController extends ControllerBase {
 
     // Collect layer keys from BOTH the URL query and referenced gs_layer nodes.
     $layers = SoftGateEvaluator::extractLayersFromQuery($target['query']);
-    if ($node->hasField('field_layers')) {
+    if ($node && $node->hasField('field_layers')) {
       foreach ($node->get('field_layers')->referencedEntities() as $layerNode) {
         if ($layerNode->hasField('field_machine_name')) {
           $mn = trim((string) $layerNode->get('field_machine_name')->value);
@@ -280,16 +287,17 @@ final class MapWrapperController extends ControllerBase {
       catch (\Throwable) {
       }
     }
-    // Fallback: match path alias /wiki/{slug}.
+    // Brand wiki pages are often addressed by path alias, including aliases
+    // that are not exactly /wiki/{slug}.
     try {
-      $aliases = $this->etm->getStorage('path_alias')->getQuery()
+      $aliasStorage = $this->etm->getStorage('path_alias');
+      $aliasIds = $aliasStorage->getQuery()
         ->accessCheck(FALSE)
-        ->condition('alias', '/wiki/' . $slug)
-        ->range(0, 1)
+        ->condition('alias', ['/wiki/' . $slug, '/' . $slug, '/wiki/' . $slug . '/'], 'IN')
+        ->range(0, 5)
         ->execute();
-      if ($aliases) {
-        $alias = $this->etm->getStorage('path_alias')->load((int) reset($aliases));
-        if ($alias && preg_match('#^/node/(\d+)$#', (string) $alias->getPath(), $m)) {
+      foreach ($aliasStorage->loadMultiple($aliasIds) as $alias) {
+        if ($alias && preg_match('#/node/(\d+)$#', (string) $alias->getPath(), $m)) {
           $node = $storage->load((int) $m[1]);
           if ($node && $node->bundle() === 'gs_wiki_page' && $node->isPublished()) {
             return $node;
@@ -300,6 +308,41 @@ final class MapWrapperController extends ControllerBase {
     catch (\Throwable) {
     }
     return NULL;
+  }
+
+  /**
+   * Canonical wiki page and map links from the control-plane database.
+   *
+   * @return array{nid: int, refs: array<int, array{url: string, domain: string}>, links: string[]}|null
+   */
+  private function controlPlaneWiki(string $slug): ?array {
+    if (!\Drupal::hasService('gs_digest.reader')) {
+      return NULL;
+    }
+    try {
+      $reader = \Drupal::service('gs_digest.reader');
+      $page = $reader->loadWikiPage($slug);
+      if (!$page) {
+        return NULL;
+      }
+      $refs = [];
+      foreach ($reader->fetchWikiReferences((int) $page['nid'], $slug) as $row) {
+        $refs[] = [
+          'url' => trim((string) ($row['globe_url'] ?? '')),
+          'domain' => trim((string) ($row['app_domain'] ?? '')),
+        ];
+      }
+      $links = [];
+      foreach ($page['globe_links'] ?? [] as $link) {
+        if (!empty($link['uri'])) {
+          $links[] = (string) $link['uri'];
+        }
+      }
+      return ['nid' => (int) $page['nid'], 'refs' => $refs, 'links' => $links];
+    }
+    catch (\Throwable) {
+      return NULL;
+    }
   }
 
   /**

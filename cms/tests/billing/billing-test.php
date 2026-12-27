@@ -393,6 +393,47 @@ $ok('a $0 trial invoice.paid keeps the subscription in trial', $billing->handleS
 $ok('a $0 trial invoice records no 700-cent revenue', (int) $q('gs_payment')->condition('field_gateway_ref', 'in_trial_0')->count()->execute() === 1 && (int) $nodes->load((int) reset($q('gs_payment')->condition('field_gateway_ref', 'in_trial_0')->execute()))->get('field_amount_cents')->value === 0);
 $ok('a $0 trial invoice uses the Stripe trial end, not one extra month', substr((string) $reload($trial['subscription'])->get('field_period_end')->value, 0, 10) === gmdate('Y-m-d', $trialEnd));
 $ok('a $0 trial invoice.paid is idempotent', $billing->handleStripeEvent($trialInvoice, $t0) === 'duplicate' && $reload($trial['subscription'])->get('field_sub_status')->value === 'trial');
+$collapsedTrial = $billing->subscribe($trialPlan, 'trial-collapsed@example-x.org');
+$collapsedEnd = $t0 + 14 * 86400;
+$collapsedInvoice = [
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_trial_collapsed',
+    'created' => $t0,
+    'amount_paid' => 0,
+    'amount_due' => 0,
+    'billing_reason' => 'subscription_create',
+    'period_start' => $t0,
+    'period_end' => $t0,
+    'payment_intent' => 'pi_trial_collapsed',
+    'lines' => ['data' => [['amount' => 0, 'period' => ['start' => $t0, 'end' => $collapsedEnd]]]],
+    'parent' => ['subscription_details' => [
+      'metadata' => ['subscription_nid' => (string) $collapsedTrial['subscription']->id()],
+    ]],
+  ]],
+];
+$ok('a collapsed $0 trial invoice uses the line-item trial end', $billing->handleStripeEvent($collapsedInvoice, $t0) === 'trial' && substr((string) $reload($collapsedTrial['subscription'])->get('field_trial_ends_on')->value, 0, 10) === gmdate('Y-m-d', $collapsedEnd));
+$billing->handleStripeEvent([
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_donate_refund',
+    'mode' => 'payment',
+    'payment_status' => 'paid',
+    'amount_total' => 2500,
+    'payment_intent' => 'pi_donate_refund',
+    'customer_email' => 'donor-refund@example-x.org',
+    'metadata' => ['donation' => '1'],
+  ]],
+], $t0);
+$ok('donation charge.refunded matches payment_intent and marks the donation refunded', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_donate_refund', 'payment_intent' => 'pi_donate_refund', 'refunded' => TRUE]],
+], $t0) === 'donation_refunded');
+$refundPay = $q('gs_payment')->condition('field_gateway_ref', 'in_trial_collapsed')->range(0, 1)->execute();
+$ok('subscription charge.refunded marks the matched payment refunded', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_trial_collapsed', 'payment_intent' => 'pi_trial_collapsed', 'refunded' => TRUE]],
+], $t0) === 'refunded' && $refundPay && $nodes->load((int) reset($refundPay))->get('field_payment_status')->value === 'refunded');
 $trialCheckout = [
   'type' => 'checkout.session.completed',
   'data' => ['object' => [

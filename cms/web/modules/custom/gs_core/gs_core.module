@@ -26,7 +26,7 @@ const GS_CORE_KEYED_BUNDLES = [
 function gs_core_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
   $bundles = GS_CORE_KEYED_BUNDLES[$entity_type->id()] ?? [];
   if (in_array($bundle, $bundles, TRUE) && isset($fields['field_machine_name'])) {
-    $fields['field_machine_name']->addConstraint('UniqueField', []);
+    $fields['field_machine_name']->addConstraint('GsUniqueMachineName', []);
   }
 }
 

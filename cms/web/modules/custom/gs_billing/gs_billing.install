@@ -18,7 +18,8 @@ function gs_billing_update_11001(): string {
     return (string) t('field_gateway was not found.');
   }
   $values = $storage->getSetting('allowed_values') ?: [];
-  if (isset($values['stripe'])) {
+  // Drupal 11 stores list values as value => label in the field API.
+  if (isset($values['stripe']) || in_array('stripe', array_column(array_filter($values, 'is_array'), 'value'), TRUE)) {
     return (string) t('Stripe was already a payment method.');
   }
   $values['stripe'] = 'Stripe (test/sandbox)';
@@ -178,7 +179,7 @@ function gs_billing_ensure_subscription_fields(): string {
       }
     }
     if ($needed || $field === 'field_account') {
-      \Drupal\field\Entity\FieldStorageConfig::create($data)->save();
+      \Drupal\field\Entity\FieldStorageConfig::create(gs_billing_field_storage_values($data))->save();
       $made[] = $name;
     }
   }
@@ -196,8 +197,50 @@ function gs_billing_ensure_subscription_fields(): string {
 }
 
 /**
+ * Convert exported list-field config into the values FieldStorageConfig saves.
+ *
+ * Config YAML stores allowed_values as a list of value/label maps. The field
+ * API stores them as value => label. Saving the YAML shape makes Drupal look
+ * up settings.allowed_values.0.label.0 and abort the update.
+ *
+ * @param array<string, mixed> $data
+ *
+ * @return array<string, mixed>
+ */
+function gs_billing_field_storage_values(array $data): array {
+  unset($data['uuid'], $data['_core']);
+  $type = (string) ($data['type'] ?? '');
+  if (!in_array($type, ['list_string', 'list_integer', 'list_float'], TRUE)) {
+    return $data;
+  }
+  $allowed = $data['settings']['allowed_values'] ?? [];
+  if (!is_array($allowed) || $allowed === []) {
+    return $data;
+  }
+  $first = reset($allowed);
+  if (!is_array($first) || !array_key_exists('value', $first)) {
+    return $data;
+  }
+  $map = [];
+  foreach ($allowed as $item) {
+    if (is_array($item) && array_key_exists('value', $item)) {
+      $map[$item['value']] = $item['label'] ?? $item['value'];
+    }
+  }
+  $data['settings']['allowed_values'] = $map;
+  return $data;
+}
+
+/**
  * Repair brand databases that enabled gs_auth before subscription fields existed.
  */
 function gs_billing_update_11007(): string {
+  return gs_billing_ensure_subscription_fields();
+}
+
+/**
+ * Re-run the subscription field repair on databases where 11007 aborted.
+ */
+function gs_billing_update_11008(): string {
   return gs_billing_ensure_subscription_fields();
 }

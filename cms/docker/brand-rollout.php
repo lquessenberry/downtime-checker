@@ -20,28 +20,30 @@ $log = static function (string $message): void {
 
 $fail = FALSE;
 
-// The support-agent role used to depend on the optional tour module. Brand
-// databases that never enabled tour then failed every later module install.
-$role_storage = \Drupal::entityTypeManager()->getStorage('user_role');
-if (!$role_storage->load('gs_support_agent')) {
-  $role_storage->create([
-    'id' => 'gs_support_agent',
-    'label' => 'Support agent',
-    'permissions' => [
-      'access content overview',
-      'view the administration theme',
-      'view gs staff pages',
-      'view gs private support',
-      'edit gs private support',
-      'create gs_ticket content',
-      'edit any gs_ticket content',
-      'create gs_kb_article content',
-      'edit any gs_kb_article content',
-      'create gs_wiki_page content',
-      'edit any gs_wiki_page content',
-    ],
-  ])->save();
-  $log('Created missing user.role.gs_support_agent without requiring tour.');
+// A previous rollout created user.role.gs_support_agent before gs_support was
+// installed. Drupal then refused to install gs_support because that config
+// already existed. Remove only that orphan role, and only while gs_support is
+// still off and its content types were never installed.
+if (!\Drupal::moduleHandler()->moduleExists('gs_support')) {
+  $wikiType = \Drupal::entityTypeManager()->getStorage('node_type')->load('gs_wiki_page');
+  if (!$wikiType) {
+    $dir = \Drupal::service('extension.list.module')->getPath('gs_support') . '/config/install';
+    $names = [];
+    foreach (glob($dir . '/*.yml') ?: [] as $file) {
+      $names[] = basename($file, '.yml');
+    }
+    $removed = 0;
+    foreach ($names as $name) {
+      $config = \Drupal::configFactory()->getEditable($name);
+      if (!$config->isNew()) {
+        $config->delete();
+        $removed++;
+      }
+    }
+    if ($removed) {
+      $log("Removed {$removed} leftover gs_support config objects so the module can install.");
+    }
+  }
 }
 
 $modules = [
@@ -61,11 +63,32 @@ $modules = [
 ];
 
 $installer = \Drupal::service('module_installer');
+$clearOrphanConfig = static function (string $module) use ($log): void {
+  if (\Drupal::moduleHandler()->moduleExists($module)) {
+    return;
+  }
+  $base = \Drupal::service('extension.list.module')->getPath($module);
+  $removed = 0;
+  foreach (['/config/install', '/config/optional'] as $suffix) {
+    foreach (glob($base . $suffix . '/*.yml') ?: [] as $file) {
+      $name = basename($file, '.yml');
+      $config = \Drupal::configFactory()->getEditable($name);
+      if (!$config->isNew()) {
+        $config->delete();
+        $removed++;
+      }
+    }
+  }
+  if ($removed) {
+    $log("Removed {$removed} leftover {$module} config objects so the module can install.");
+  }
+};
 foreach ($modules as $module) {
   if (\Drupal::moduleHandler()->moduleExists($module)) {
     continue;
   }
   try {
+    $clearOrphanConfig($module);
     $installer->install([$module], TRUE);
     $log("Enabled {$module}.");
   }
@@ -78,7 +101,13 @@ foreach ($modules as $module) {
 if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
   \Drupal::moduleHandler()->loadInclude('gs_billing', 'install');
   if (function_exists('gs_billing_ensure_subscription_fields')) {
-    $log(gs_billing_ensure_subscription_fields());
+    try {
+      $log(gs_billing_ensure_subscription_fields());
+    }
+    catch (\Throwable $e) {
+      $fail = TRUE;
+      $log('Failed to repair billing fields: ' . $e->getMessage());
+    }
   }
   if (function_exists('gs_billing_seed_plans_if_empty')) {
     $log(gs_billing_seed_plans_if_empty());
@@ -89,6 +118,34 @@ if (\Drupal::moduleHandler()->moduleExists('gs_marketing')) {
   \Drupal::moduleHandler()->loadInclude('gs_marketing', 'install');
   if (function_exists('gs_marketing_seed_missing_landings')) {
     $log(gs_marketing_seed_missing_landings());
+  }
+}
+
+// Import wiki pages only when this brand database has none. Existing pages,
+// including PyrateRadio, stay unchanged.
+if (\Drupal::moduleHandler()->moduleExists('gs_support') && \Drupal::moduleHandler()->moduleExists('migrate')) {
+  $wikiCount = (int) \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'gs_wiki_page')
+    ->range(0, 1)
+    ->execute() ? 1 : 0;
+  if ($wikiCount === 0) {
+    try {
+      $migration = \Drupal::service('plugin.manager.migration')->createInstance('gs_support_wiki');
+      if ($migration) {
+        $executable = new \Drupal\migrate_tools\MigrateExecutable($migration, new \Drupal\migrate\MigrateMessage());
+        $executable->import();
+        $after = (int) \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+          ->accessCheck(FALSE)
+          ->condition('type', 'gs_wiki_page')
+          ->count()
+          ->execute();
+        $log($after > 0 ? 'Imported missing wiki pages.' : 'Wiki import created no pages.');
+      }
+    }
+    catch (\Throwable $e) {
+      $log('Wiki import skipped: ' . $e->getMessage());
+    }
   }
 }
 

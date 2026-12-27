@@ -48,11 +48,6 @@
         },
         "sort-packages": true
     },
-    "autoload": {
-        "psr-4": {
-            "Drupal\\commerce_stripe\\": "web/modules/contrib/commerce_stripe/src/"
-        }
-    },
     "extra": {
         "drupal-scaffold": {
             "locations": {

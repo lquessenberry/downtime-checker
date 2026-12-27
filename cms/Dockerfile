@@ -45,6 +45,7 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-p
  && ln -s /data/files web/sites/default/files \
  && cp docker/php.ini "$PHP_INI_DIR/conf.d/zz-gs-cms.ini" \
  && cp docker/Caddyfile /etc/frankenphp/Caddyfile \
+ && if [ ! -s web/modules/contrib/tour/dist/third-party.js ] && [ -s docker/tour-third-party.js ]; then mkdir -p web/modules/contrib/tour/dist && cp docker/tour-third-party.js web/modules/contrib/tour/dist/third-party.js; fi \
  && install -m 0755 docker/start.sh /usr/local/bin/gs-cms-start \
  && install -m 0755 docker/backup.sh /usr/local/bin/gs-backup \
  && install -m 0755 docker/first-install.sh /usr/local/bin/gs-cms-first-install \

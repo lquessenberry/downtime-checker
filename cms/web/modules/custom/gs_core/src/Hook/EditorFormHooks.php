@@ -303,6 +303,12 @@ final class EditorFormHooks {
         $form_state->setErrorByName($field . '][0][value', t('Use four numbers: west,south,east,north in degrees, like -127,22,-65,51.'));
       }
     }
+    if ($entity->hasField('field_machine_name')) {
+      $machine = $value('field_machine_name');
+      if (is_string($machine) && $machine !== '' && !preg_match('/^[a-z0-9][a-z0-9_-]{0,127}$/', $machine)) {
+        $form_state->setErrorByName('field_machine_name][0][value', t('Use a machine name of lowercase letters, numbers, hyphens, or underscores, like weather or aircraft.'));
+      }
+    }
     if ($entity->hasField('field_color')) {
       $color = $value('field_color');
       $original = $entity->isNew() ? NULL : $entity->get('field_color')->value;

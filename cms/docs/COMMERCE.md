@@ -38,7 +38,7 @@ SQLite is acceptable for staging and low write volume. Concurrent checkout write
 - Env: `GS_COMMERCE_ENABLED` (default `0` in `cms/fly.toml`)
 - Live keys (`sk_live_`, `pk_live_`, `rk_live_`) are refused
 - Test keys: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`
-- Without a test secret, checkout uses the existing Stripe stub and still grants entitlements
+- Without a test secret, checkout uses the Stripe stub only when `DRUPAL_ENV` is `local`, `test`, or `dev`. Staging and public deploys fail closed and do not grant entitlements.
 - Webhooks: `/billing/stripe/webhook` (existing) and `/commerce/stripe/webhook` (Commerce, flag on). Both verify `Stripe-Signature`. Livemode events are refused.
 
 ## Entitlements

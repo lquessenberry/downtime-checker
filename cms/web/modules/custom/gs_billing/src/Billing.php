@@ -538,6 +538,7 @@ final class Billing {
           'field_gateway_ref' => $session ?: $stripe_sub,
           'field_occurred_on' => self::iso($now),
         ])->save();
+        $this->rememberPaymentRefs($session ?: $stripe_sub, $obj);
       }
     }
     elseif ((int) $sub->get('field_plan')->entity?->get('field_trial_days')->value > 0
@@ -568,8 +569,25 @@ final class Billing {
       'occurred' => self::iso($now),
       'livemode' => !empty($obj['livemode']),
     ];
+    $intent = (string) ($obj['payment_intent'] ?? '');
+    if (is_array($obj['payment_intent'] ?? NULL)) {
+      $intent = (string) ($obj['payment_intent']['id'] ?? '');
+    }
+    $charge = (string) ($obj['charge'] ?? '');
+    if ($intent !== '') {
+      $row['payment_intent'] = $intent;
+    }
+    if ($charge !== '') {
+      $row['charge'] = $charge;
+    }
     if ($session !== '') {
       $store->set($session, $row);
+    }
+    if ($intent !== '') {
+      $store->set($intent, $row);
+    }
+    if ($charge !== '') {
+      $store->set($charge, $row);
     }
     if ($email !== '') {
       try {
@@ -644,6 +662,7 @@ final class Billing {
       'field_gateway_ref' => $ref ?: ('in_' . $invoice->id()),
       'field_occurred_on' => self::iso($now),
     ])->save();
+    $this->rememberPaymentRefs($ref ?: ('in_' . $invoice->id()), $obj);
     return 'paid';
   }
 
@@ -682,6 +701,7 @@ final class Billing {
       'field_gateway_ref' => $ref ?: ('in_trial_' . $invoice->id()),
       'field_occurred_on' => self::iso($now),
     ])->save();
+    $this->rememberPaymentRefs($ref ?: ('in_trial_' . $invoice->id()), $obj);
     return 'trial';
   }
 
@@ -693,8 +713,29 @@ final class Billing {
    * @return array{0: int, 1: int}
    */
   private function stripePeriod(array $obj, int $now): array {
-    $start = (int) ($obj['period_start'] ?? $obj['lines']['data'][0]['period']['start'] ?? $now);
-    $end = (int) ($obj['period_end'] ?? $obj['lines']['data'][0]['period']['end'] ?? $obj['trial_end'] ?? 0);
+    $line = $obj['lines']['data'][0]['period'] ?? [];
+    $lineStart = (int) ($line['start'] ?? 0);
+    $lineEnd = (int) ($line['end'] ?? 0);
+    $topStart = (int) ($obj['period_start'] ?? 0);
+    $topEnd = (int) ($obj['period_end'] ?? 0);
+    $created = (int) ($obj['created'] ?? 0);
+    $trialEnd = (int) ($obj['trial_end'] ?? $obj['parent']['subscription_details']['trial_end'] ?? $obj['subscription_details']['trial_end'] ?? 0);
+    // A real $0 trial invoice sets top-level period_start and period_end to
+    // created. The line period, or trial_end, holds the actual trial end.
+    $collapsed = $topEnd > 0 && ($topEnd === $topStart || ($created > 0 && $topEnd === $created));
+    $start = $lineStart > 0 ? $lineStart : ($topStart > 0 ? $topStart : $now);
+    if ($collapsed && $lineEnd > $topEnd) {
+      $end = $lineEnd;
+    }
+    elseif ($collapsed && $trialEnd > $topEnd) {
+      $end = $trialEnd;
+    }
+    elseif ($topEnd > 0 && !$collapsed) {
+      $end = $topEnd;
+    }
+    else {
+      $end = $lineEnd > 0 ? $lineEnd : $trialEnd;
+    }
     return [$start > 0 ? $start : $now, $end];
   }
 
@@ -782,39 +823,24 @@ final class Billing {
    * @param array<string, mixed> $obj
    */
   private function stripeChargeRefunded(array $obj, int $now): string {
-    $refs = [];
-    foreach (['payment_intent', 'id', 'invoice'] as $key) {
-      $val = (string) ($obj[$key] ?? '');
-      if ($val !== '') {
-        $refs[] = $val;
-      }
-    }
+    $refs = $this->stripeRefundRefs($obj);
     $refundKey = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     if ($refundKey !== '') {
-      $seen = \Drupal::keyValue('gs_billing_refunds');
-      if ($seen->get($refundKey) && empty($obj['force'])) {
-        // Continue so a second webhook can still repair a missed revoke.
-      }
-      $seen->set($refundKey, ['at' => $now]);
+      \Drupal::keyValue('gs_billing_refunds')->set($refundKey, ['at' => $now]);
     }
-    $payment = NULL;
-    foreach ($refs as $ref) {
-      $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
-        ->condition('type', 'gs_payment')
-        ->condition('field_gateway_ref', $ref)
-        ->range(0, 1)->execute();
-      if ($ids) {
-        $payment = $this->nodes()->load(reset($ids));
-        break;
-      }
-    }
+    $payment = $this->paymentForRefund($refs);
     if ($payment && $payment->get('field_payment_status')->value !== 'refunded') {
       $payment->set('field_payment_status', 'refunded')->save();
     }
-    $sub = $this->subscriptionFromStripe($obj);
-    if (!$sub && $payment) {
+    // Cancel only the subscription attached to this payment. A customer id
+    // alone can match a different subscription on the same Stripe customer.
+    $sub = NULL;
+    if ($payment) {
       $invoice = $payment->get('field_invoice')->entity;
       $sub = $invoice?->get('field_subscription')->entity;
+    }
+    if (!$sub) {
+      $sub = $this->subscriptionFromRefund($obj);
     }
     if ($sub && !in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
       $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($now))->save();
@@ -823,17 +849,131 @@ final class Billing {
     if ($sub) {
       return 'already_refunded';
     }
-    $session = (string) ($obj['id'] ?? '');
-    if ($session !== '') {
-      $donations = \Drupal::keyValue('gs_billing_donations');
-      $row = $donations->get($session);
-      if (is_array($row)) {
-        $row['status'] = 'refunded';
-        $donations->set($session, $row);
-        return 'donation_refunded';
-      }
+    $donation = $this->donationForRefund($refs);
+    if ($donation) {
+      return 'donation_refunded';
     }
     return $payment ? 'refunded' : 'unknown';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   *
+   * @return string[]
+   */
+  private function stripeRefundRefs(array $obj): array {
+    $refs = [];
+    foreach (['payment_intent', 'id', 'invoice', 'charge'] as $key) {
+      $val = $obj[$key] ?? '';
+      if (is_array($val)) {
+        $val = (string) ($val['id'] ?? '');
+      }
+      $val = (string) $val;
+      if ($val !== '') {
+        $refs[] = $val;
+      }
+    }
+    return array_values(array_unique($refs));
+  }
+
+  /**
+   * @param string[] $refs
+   */
+  private function paymentForRefund(array $refs): ?\Drupal\node\NodeInterface {
+    $map = \Drupal::keyValue('gs_billing_payment_refs');
+    foreach ($refs as $ref) {
+      $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_payment')
+        ->condition('field_gateway_ref', $ref)
+        ->range(0, 1)->execute();
+      if ($ids) {
+        return $this->nodes()->load((int) reset($ids));
+      }
+      $nid = (int) ($map->get($ref) ?: 0);
+      if ($nid && ($node = $this->nodes()->load($nid)) && $node->bundle() === 'gs_payment') {
+        return $node;
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function subscriptionFromRefund(array $obj): ?\Drupal\node\NodeInterface {
+    $meta = $this->stripeMetadata($obj);
+    $nid = (int) ($meta['subscription_nid'] ?? 0);
+    if ($nid && ($node = $this->nodes()->load($nid)) && $node->bundle() === 'gs_subscription') {
+      return $node;
+    }
+    foreach (['subscription', 'invoice'] as $key) {
+      $val = $obj[$key] ?? '';
+      if (is_array($val)) {
+        $val = (string) ($val['id'] ?? '');
+      }
+      $val = (string) $val;
+      if ($val === '') {
+        continue;
+      }
+      $found = $this->nodes()->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_subscription')
+        ->condition('field_gateway_ref', $val, 'CONTAINS')
+        ->range(0, 1)->execute();
+      if ($found) {
+        return $this->nodes()->load((int) reset($found));
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * @param string[] $refs
+   *
+   * @return array<string, mixed>|null
+   */
+  private function donationForRefund(array $refs): ?array {
+    $donations = \Drupal::keyValue('gs_billing_donations');
+    foreach ($refs as $ref) {
+      $row = $donations->get($ref);
+      if (!is_array($row)) {
+        continue;
+      }
+      $row['status'] = 'refunded';
+      $session = (string) ($row['session'] ?? $ref);
+      $donations->set($session, $row);
+      if (!empty($row['payment_intent'])) {
+        $donations->set((string) $row['payment_intent'], $row);
+      }
+      if (!empty($row['charge'])) {
+        $donations->set((string) $row['charge'], $row);
+      }
+      return $row;
+    }
+    return NULL;
+  }
+
+  /**
+   * Remember payment_intent and charge ids so a later refund can find the payment.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function rememberPaymentRefs(string $primary, array $obj): void {
+    if ($primary === '') {
+      return;
+    }
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'gs_payment')
+      ->condition('field_gateway_ref', $primary)
+      ->range(0, 1)->execute();
+    if (!$ids) {
+      return;
+    }
+    $nid = (int) reset($ids);
+    $map = \Drupal::keyValue('gs_billing_payment_refs');
+    $map->set($primary, $nid);
+    foreach ($this->stripeRefundRefs($obj) as $ref) {
+      $map->set($ref, $nid);
+    }
   }
 
   /**

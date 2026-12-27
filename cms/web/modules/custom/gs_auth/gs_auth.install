@@ -69,6 +69,20 @@ function _gs_auth_ensure_plans(): array {
  * Seed default gs_auth.soft_gate configuration without overwriting edits.
  */
 function gs_auth_update_11001(): string {
+  $host = '';
+  try {
+    $host = (string) \Drupal::request()->getHost();
+  }
+  catch (\Throwable) {
+    $host = '';
+  }
+  $bootstrap = in_array(strtolower(trim((string) (getenv('GS_BRAND_BOOTSTRAP') ?: ''))), ['1', 'true', 'yes', 'on'], TRUE);
+  $control = $host === '' || \Drupal\gs_auth\MapRedirector::isControlHost($host);
+  // A normal brand boot must not create soft-gate config. The controlled
+  // rollout writes it only when GS_BRAND_BOOTSTRAP=1.
+  if (!$control && !$bootstrap) {
+    return 'Left gs_auth.soft_gate unchanged on this brand database.';
+  }
   $cfg = \Drupal::configFactory()->getEditable('gs_auth.soft_gate');
   if ($cfg->isNew()) {
     $cfg->setData(\Drupal\gs_auth\SoftGateEvaluator::DEFAULTS)->save();

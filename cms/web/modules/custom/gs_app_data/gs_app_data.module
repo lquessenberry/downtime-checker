@@ -21,7 +21,7 @@ use Drupal\gs_core\Export\FieldReader;
  */
 function gs_app_data_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
   if ($entity_type->id() === 'node' && in_array($bundle, AppDataExport::KEYED, TRUE) && isset($fields['field_machine_name'])) {
-    $fields['field_machine_name']->addConstraint('UniqueField', []);
+    $fields['field_machine_name']->addConstraint('GsUniqueMachineName', []);
   }
 }
 

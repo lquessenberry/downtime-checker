@@ -179,7 +179,6 @@ final class EditorContext {
       case 'gs_layer':
         $set('field_credit', $this->creditFor($entity->get('field_sources')->referencedEntities()), t('from its sources'));
         if ($group = $entity->get('field_layer_group')->entity) {
-          $set('field_icon_key', $group->get('field_icon_key')->value, t('from the layer group'));
           $set('field_min_tier', $group->get('field_min_tier')->target_id, t('from the layer group'));
         }
         if (preg_match('/^news-([a-z]{2,3}(?:-[a-z0-9]+)?)$/i', (string) $entity->get('field_machine_name')->value, $m)
