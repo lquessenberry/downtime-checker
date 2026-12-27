@@ -562,13 +562,23 @@
     },
     {
       "group": "bible-prophecy",
-      "name": "Nebuchadnezzar's Kingdoms (Babylon → Papal Rome)",
+      "name": "Nebuchadnezzar's Kingdoms (Babylon → Medieval Christendom)",
       "attrs": "data-xl-toggle=bp-nebuchadnezzar-kingdoms data-xl-sub=Daniel 2, 7, 8 & 11"
     },
     {
       "group": "bible-prophecy",
       "name": "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)",
       "attrs": "data-xl-toggle=bp-daniel-70-weeks data-xl-sub=Daniel 9:24–27 · Matthew 24 & Josephus"
+    },
+    {
+      "group": "bible-prophecy",
+      "name": "1,260 Days — First-Century View (AD 67–70)",
+      "attrs": "data-xl-toggle=bp-1260-days-first-century data-xl-sub=Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Days"
+    },
+    {
+      "group": "bible-prophecy",
+      "name": "1,260 Years — Historicist View (AD 508–1843)",
+      "attrs": "data-xl-toggle=bp-1260-years-historicist data-xl-sub=Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Years"
     },
     {
       "group": "bible-prophecy",
@@ -602,7 +612,7 @@
     },
     {
       "group": "bible-era-6",
-      "name": "Daniel's Kingdoms: Rome, 10 Divisions & Papal Rome (168 BC–AD 1798)",
+      "name": "Daniel's Kingdoms: Rome, 10 Divisions & Medieval Christendom (168 BC–AD 1500)",
       "attrs": "data-xl-toggle=bp-age-rome-divided data-xl-sub=Prophetic Empires"
     },
     {

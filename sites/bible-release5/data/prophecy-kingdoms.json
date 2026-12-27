@@ -1,5 +1,5 @@
 {
-  "credit": "Curated Historicist Prophetic Map Data (Daniel 2, 7, 8, 11 & Revelation 1–3, 13; KJV)",
+  "credit": "Curated Prophetic & Historical Map Data (Daniel 2, 7, 8, 11 & Revelation; KJV)",
   "stages": [
     {
       "id": "babylon-core",
@@ -1474,18 +1474,18 @@
       ]
     },
     {
-      "id": "papal-rome",
+      "id": "medieval-christendom",
       "index": 8,
-      "era": "Papal Rome (Little Horn)",
-      "title": "Papal Rome — Little Horn Supremacy (AD 538–1798)",
-      "dateLabel": "AD 538–1798",
-      "yearStart": 538,
-      "yearEnd": 1798,
-      "statue": "Iron Mixed with Clay (Dan 2:41–43)",
-      "beast": "Little Horn — 1,260 Years (Dan 7:8, 24–25; Rev 13:5)",
+      "era": "Medieval Christendom",
+      "title": "Medieval Christendom after the Western Roman Empire",
+      "dateLabel": "AD 476–1500",
+      "yearStart": 476,
+      "yearEnd": 1500,
+      "statue": "Medieval Europe",
+      "beast": "Western and Eastern Churches",
       "color": "#9333ea",
-      "scripture": "Daniel 7:8, 24-25; Revelation 13:5-7",
-      "summary": "After the 3rd Arian kingdom (Ostrogoths) is uprooted in AD 538, Papal Rome rises among the remaining kingdoms of Western Europe for 1,260 prophetic years (42 months / time, times & half a time) until Berthier captures Pope Pius VI in AD 1798.",
+      "scripture": "Acts 28:30-31; Matthew 28:19-20",
+      "summary": "Historical note: After the last Western Roman emperor was deposed in AD 476, the kingdoms of Western Europe gradually adopted Christianity. Churches and monasteries preserved learning and Scripture, while the Eastern Roman (Byzantine) Empire continued from Constantinople. The Eastern and Western churches separated in AD 1054. The medieval period is conventionally dated to about AD 1500.",
       "camera": {
         "lat": 44.5,
         "lon": 8.5,
@@ -1493,9 +1493,9 @@
       },
       "territories": [
         {
-          "id": "papal-influence",
-          "name": "Western Christendom — Papal Supremacy (AD 538–1798)",
-          "shortName": "PAPAL ROME INFLUENCE\n(AD 538–1798 · 1,260 Yrs)",
+          "id": "medieval-western-christendom",
+          "name": "Western Christendom — Medieval Period (AD 476–1500)",
+          "shortName": "MEDIEVAL CHRISTENDOM\n(AD 476–1500)",
           "color": "#9333ea",
           "alpha": 0.3,
           "center": [
@@ -1544,14 +1544,16 @@
               36.2
             ]
           ],
-          "dateLabel": "AD 538–1798",
-          "scripture": "Daniel 7:24-25; Revelation 13:5",
-          "desc": "Ecclesiastical and political supremacy across the divided kingdoms of Western Europe from AD 538 to AD 1798."
+          "dateLabel": "AD 476–1500",
+          "scripture": "Matthew 28:19-20",
+          "desc": "Approximate area of the Western Christian kingdoms during the Middle Ages, connected by churches, monasteries, and the Latin liturgy.",
+          "yearStart": 476,
+          "yearEnd": 1500
         },
         {
-          "id": "papal-states",
-          "name": "Papal States — Temporal Domain (Rome & Central Italy)",
-          "shortName": "PAPAL STATES\n(Rome · Little Horn)",
+          "id": "medieval-papal-states",
+          "name": "Papal States — Rome & Central Italy (AD 756–1500)",
+          "shortName": "PAPAL STATES\n(AD 756–1500)",
           "color": "#c084fc",
           "alpha": 0.58,
           "center": [
@@ -1580,13 +1582,15 @@
               43.2
             ]
           ],
-          "dateLabel": "AD 538–1798",
-          "scripture": "Daniel 7:8, 25",
-          "desc": "Temporal seat of the Papacy in Rome and central Italy."
+          "dateLabel": "AD 756–1500",
+          "scripture": "",
+          "desc": "Territory in central Italy governed by the bishops of Rome. The Frankish king Pepin the Short granted lands to the papacy in AD 756.",
+          "yearStart": 756,
+          "yearEnd": 1500
         },
         {
           "id": "plucked-heruli-faded",
-          "name": "Heruli (Uprooted AD 493)",
+          "name": "Heruli (Fallen AD 493)",
           "shortName": "Heruli (Fallen 493)",
           "color": "#64748b",
           "alpha": 0.12,
@@ -1614,13 +1618,15 @@
               44.4
             ]
           ],
-          "dateLabel": "Fallen AD 493",
-          "scripture": "Daniel 7:8",
-          "desc": "Already plucked up before AD 538."
+          "dateLabel": "AD 493",
+          "scripture": "",
+          "desc": "Odoacer's rule in Italy ended when Theodoric took Ravenna in AD 493.",
+          "yearStart": 493,
+          "yearEnd": 493
         },
         {
           "id": "plucked-vandals-faded",
-          "name": "Vandals (Uprooted AD 534)",
+          "name": "Vandals (Fallen AD 534)",
           "shortName": "Vandals (Fallen 534)",
           "color": "#64748b",
           "alpha": 0.12,
@@ -1648,13 +1654,15 @@
               34
             ]
           ],
-          "dateLabel": "Fallen AD 534",
-          "scripture": "Daniel 7:8",
-          "desc": "Already plucked up before AD 538."
+          "dateLabel": "AD 534",
+          "scripture": "",
+          "desc": "The Vandal Kingdom in North Africa fell to the Eastern Roman army under Belisarius in AD 534.",
+          "yearStart": 534,
+          "yearEnd": 534
         },
         {
           "id": "plucked-ostrogoths-faded",
-          "name": "Ostrogoths (Uprooted AD 538)",
+          "name": "Ostrogoths (Fallen AD 538)",
           "shortName": "Ostrogoths (Fallen 538)",
           "color": "#64748b",
           "alpha": 0.12,
@@ -1682,38 +1690,46 @@
               40
             ]
           ],
-          "dateLabel": "Fallen AD 538",
-          "scripture": "Daniel 7:8",
-          "desc": "Uprooted in AD 538, inaugurating Papal Rome's 1,260-year era."
+          "dateLabel": "AD 538",
+          "scripture": "",
+          "desc": "The Ostrogoths abandoned their siege of Rome in March AD 538; their kingdom in Italy ended in the AD 550s.",
+          "yearStart": 538,
+          "yearEnd": 538
         }
       ],
       "pins": [
         {
-          "name": "Rome — Papal Supremacy Begins (AD 538)",
+          "name": "Rome — Medieval Church Center",
           "lat": 41.9022,
           "lon": 12.4539,
-          "dateLabel": "AD 538–1798",
+          "dateLabel": "AD 476–1500",
+          "yearStart": 476,
+          "yearEnd": 1500,
           "color": "#c084fc",
-          "scripture": "Daniel 7:8, 25; Revelation 13:5",
-          "desc": "Beginning of the 1,260-year prophetic period after the 3rd Arian kingdom was uprooted; ended in Feb AD 1798."
+          "scripture": "Acts 28:30-31",
+          "desc": "Rome remained the seat of the Western Church throughout the Middle Ages. Pope Gregory I (AD 590–604) organized relief for the city and supported missionary work in England."
         },
         {
-          "name": "Worms & Wittenberg (Reformation Witness)",
-          "lat": 51.8661,
-          "lon": 12.6497,
-          "dateLabel": "AD 1517–1521",
+          "name": "Aachen — Court of Charlemagne",
+          "lat": 50.7749,
+          "lon": 6.0839,
+          "dateLabel": "AD 800",
+          "yearStart": 800,
+          "yearEnd": 800,
+          "color": "#f59e0b",
+          "scripture": "",
+          "desc": "Pope Leo III crowned the Frankish king Charlemagne as emperor in Rome on Christmas Day, AD 800. Charlemagne's court at Aachen became a center of learning and manuscript copying."
+        },
+        {
+          "name": "Constantinople — East–West Church Split",
+          "lat": 41.0082,
+          "lon": 28.9784,
+          "dateLabel": "AD 1054",
+          "yearStart": 1054,
+          "yearEnd": 1054,
           "color": "#38bdf8",
-          "scripture": "Revelation 14:6-7",
-          "desc": "Protestant Reformers recover the historicist reading of Daniel and Revelation."
-        },
-        {
-          "name": "Rome — End of 1,260 Years (AD 1798)",
-          "lat": 41.8902,
-          "lon": 12.4922,
-          "dateLabel": "AD 1798",
-          "color": "#f43f5e",
-          "scripture": "Revelation 13:3, 10",
-          "desc": "French General Berthier enters Rome in February 1798 and takes Pope Pius VI captive."
+          "scripture": "",
+          "desc": "Mutual excommunications in AD 1054 marked the Great Schism between the Western (Latin) Church and the Eastern Orthodox Church."
         }
       ]
     }
@@ -1765,13 +1781,13 @@
       "ref": "Daniel 7:8"
     },
     {
-      "kingdom": "Papal Rome (Little Horn)",
-      "dates": "AD 538–1798",
-      "dan2": "Iron & Clay Mixture (2:43)",
-      "dan7": "Little Horn — 1,260 Years (7:8, 24–25)",
-      "dan8": "Little Horn Casting Down Truth (8:10–12)",
+      "kingdom": "Medieval Christendom",
+      "dates": "AD 476–1500",
+      "dan2": "Iron & Clay Mixture (2:41–43)",
+      "dan7": "—",
+      "dan8": "—",
       "color": "#9333ea",
-      "ref": "Daniel 7:25"
+      "ref": "Daniel 2:41-43"
     },
     {
       "kingdom": "Kingdom of God (Stone)",
