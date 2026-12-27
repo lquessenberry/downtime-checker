@@ -506,6 +506,128 @@
       "From about AD 1970 evangelical and Pentecostal churches grew rapidly across Latin America, in Brazil, Guatemala and beyond, with São Paulo a major center. Latin American churches increasingly send missionaries abroad.",
       "Bruce Gore, Highlights from the History of God's People; modern church histories")
   ];
+  // ------------------------------------------------------------------ GS-324: Crusades & Christian–Islamic Conflicts (AD 636–1683)
+  var K5 = "bch-crusades-conflicts";
+  var C5 = "#b91c1c";
+  LAYERS[K5] = {
+    key: K5, name: "Crusades & Christian–Islamic Conflicts (AD 636–1683)", group: GROUP, sub: SUB, color: C5,
+    episodes: "Church history sources on the Crusades and the long Christian–Islamic conflicts, set alongside Bruce Gore's Church History",
+    desc: "Dated territory of the lands where Christian and Muslim powers met, four dated campaign routes (the early Islamic conquests, the First Crusade, the Third Crusade and the Ottoman advance into Europe), and 16 dated pins: the Battle of Yarmouk (AD 636), the Fall of Jerusalem to Caliph Umar (AD 638), the Siege of Constantinople (AD 717–718), the Battle of Tours / Poitiers (AD 732), the Council of Clermont (Nov 1095), the Siege of Antioch (AD 1097–1098), the First Crusade captures Jerusalem (Jul 15, 1099), the Battle of Hattin & Saladin retakes Jerusalem (AD 1187), the Third Crusade at Acre & Arsuf (AD 1189–1192), the Fourth Crusade sacks Constantinople (Apr 1204), the Fall of Acre (May 1291), the Reconquista from Covadonga to Granada (AD 718–1492), the Fall of Constantinople (May 29, 1453), the First Siege of Vienna (Sep–Oct 1529), the Battle of Lepanto (Oct 7, 1571) and the Battle of Vienna (Sep 12, 1683). Each pin pairs Historical / Biblical Context with What Happened (Historical Context).",
+    fly: [20.0, 40.0, 9500000]
+  };
+  REG.layers.push({ key: K5, name: LAYERS[K5].name, group: GROUP, sub: SUB, kind: KIND, color: C5, count: 0, desc: LAYERS[K5].desc, credit: CREDIT });
+
+  SHAPES[K5] = [
+    { id: "crusades-conflicts-lands", type: "territory", color: "#b91c1c", alpha: 0.12, date: "AD 636–1683",
+      label: "Lands of the Crusades & Christian–Islamic Conflicts (AD 636–1683)", center: [18.0, 40.0],
+      ring: [[-9.5, 37.0], [-9.0, 43.0], [-2.0, 43.4], [3.0, 42.5], [9.0, 44.0], [13.5, 45.6], [16.5, 48.5], [19.0, 48.3], [22.0, 46.0], [26.0, 44.0], [29.0, 41.5], [33.0, 36.5], [36.2, 36.6], [35.8, 33.0], [34.5, 31.3], [32.0, 31.0], [25.0, 32.0], [19.0, 30.5], [11.0, 33.5], [10.0, 37.0], [3.0, 36.8], [-5.3, 35.9], [-6.5, 36.8]],
+      sRef: "Ecclesiastes 3:8; Psalm 46:9",
+      sQuote: "“A time of war, and a time of peace.” (Eccl 3:8) · “He maketh wars to cease unto the end of the earth.” (Ps 46:9)",
+      sNote: "Across these lands, from Spain and France through Italy, the Balkans and Anatolia to Syria, Palestine and Egypt, Christian and Muslim powers contended for more than a thousand years.",
+      hText: "From the Arab conquests of the 7th century through the Crusades, the Reconquista and the Ottoman advance into Europe, control of Jerusalem, Constantinople, the Mediterranean and the frontiers of Europe shifted repeatedly. The story includes sieges and battles, but also treaties, trade, pilgrimage and the exchange of learning.",
+      witnesses: "William of Tyre; Anna Komnene, Alexiad; Ibn al-Athir; chronicles of the Crusades; standard histories of Byzantium and the Ottoman Empire" }
+  ];
+
+  ROUTES[K5] = [
+    { id: "early-islamic-conquests", kind: "campaign", date: "AD 632–732", label: "Early Islamic Conquests: Medina → Damascus → Jerusalem → Alexandria → Carthage → Spain → Tours (AD 632–732)",
+      path: [[24.47, 39.61], [33.51, 36.29], [31.78, 35.23], [31.20, 29.92], [32.10, 20.07], [36.85, 10.32], [35.8, -5.6], [37.88, -4.78], [41.65, -0.88], [43.3, -1.9], [46.58, 0.34]] },
+    { id: "first-crusade-route", kind: "corridor", date: "AD 1096–1099", label: "First Crusade Route: Clermont → Constantinople → Nicaea → Antioch → Jerusalem (AD 1096–1099)",
+      path: [[45.78, 3.08], [45.76, 4.83], [47.5, 19.04], [44.79, 20.45], [42.70, 23.32], [41.01, 28.98], [40.43, 29.72], [39.75, 30.52], [37.87, 32.49], [36.20, 36.16], [34.9, 35.9], [33.9, 35.5], [32.5, 34.89], [31.78, 35.23]] },
+    { id: "third-crusade-route", kind: "revolt", date: "AD 1189–1192", dashed: true, label: "Third Crusade Route: England/France → Sicily → Cyprus → Acre → Arsuf/Jaffa (AD 1189–1192)",
+      path: [[51.2, 1.4], [49.49, 0.11], [45.0, -3.0], [38.5, -9.3], [36.0, -5.6], [38.19, 15.55], [35.5, 23.0], [34.68, 33.04], [32.92, 35.07], [32.20, 34.81], [32.05, 34.75]] },
+    { id: "ottoman-advance-europe", kind: "campaign", date: "AD 1326–1683", label: "Ottoman Advance into Europe: Bursa → Constantinople → Belgrade → Mohács → Vienna (AD 1326–1683)",
+      path: [[40.18, 29.06], [40.4, 26.7], [41.01, 28.98], [41.7, 26.6], [42.70, 23.32], [43.32, 21.90], [44.79, 20.45], [45.99, 18.68], [47.50, 19.04], [48.21, 16.37]] }
+  ];
+  ROUTE_LEGEND[K5] = [
+    ["campaign", "Early Islamic Conquests: Medina → Spain → Tours (AD 632–732)"],
+    ["corridor", "First Crusade Route: Clermont → Constantinople → Antioch → Jerusalem (AD 1096–1099)"],
+    ["revolt", "Third Crusade Route: England/France → Sicily → Cyprus → Acre → Jaffa (AD 1189–1192, dashed)"],
+    ["campaign", "Ottoman Advance into Europe: Bursa → Constantinople → Belgrade → Mohács → Vienna (AD 1326–1683)"]
+  ];
+
+  PINS[K5] = [
+    P("crus-yarmouk", "Yarmouk · Battle of Yarmouk", 32.72, 35.95, C5, "Yarmouk River Valley (Syria/Jordan) — Battle of Yarmouk", "AD 636", "Yarmouk River valley, on the border of modern Syria, Jordan and Israel",
+      "Psalm 33:16–17", "“There is no king saved by the multitude of an host: a mighty man is not delivered by much strength.” (Ps 33:16)",
+      "The Byzantine army was larger and better equipped, yet the battle ended Byzantine rule in Syria and opened Palestine to the new Arab power.",
+      "In August AD 636, during the reign of the emperor Heraclius, a Byzantine army met the Rashidun army led by Khalid ibn al-Walid near the Yarmouk River. After several days of fighting, a dust storm and the collapse of the Byzantine lines turned the battle into a decisive defeat. Syria and Palestine were lost to Byzantium, and the road to Jerusalem lay open. The battle reshaped the Christian East: the ancient patriarchates of Antioch and Jerusalem soon came under Muslim rule.",
+      "Theophanes the Confessor, Chronicle; al-Baladhuri, Futuh al-Buldan; standard histories of the early Islamic conquests"),
+    P("crus-jerusalem-umar", "Jerusalem · Caliph Umar", 31.79, 35.21, C5, "Jerusalem — Fall of Jerusalem to Caliph Umar", "AD 638", "Jerusalem, Judea",
+      "Psalm 122:6; Luke 21:24", "“Pray for the peace of Jerusalem: they shall prosper that love thee.” (Ps 122:6)",
+      "Jerusalem, holy to Christians, passed from Byzantine to Muslim rule, and Christian worship in the city continued under new terms.",
+      "After Yarmouk, Arab forces besieged Jerusalem. In AD 638 (some sources give AD 637) Patriarch Sophronius agreed to surrender the city on condition that Caliph Umar ibn al-Khattab come in person. Umar entered Jerusalem, and the terms of surrender, often called the Pact of Umar, promised the Christians safety for their lives, churches and worship in exchange for tribute. Byzantine rule over the Holy City ended, and within decades the Dome of the Rock was built on the Temple Mount (completed c. AD 691).",
+      "Theophanes the Confessor; Eutychius of Alexandria; al-Tabari; standard histories of Jerusalem"),
+    P("crus-constantinople-717", "Constantinople · Siege 717–718", 41.03, 28.95, C5, "Constantinople — Siege of Constantinople", "AD 717–718", "Constantinople (modern Istanbul, Turkey)",
+      "Psalm 127:1", "“Except the LORD keep the city, the watchman waketh but in vain.” (Ps 127:1)",
+      "The survival of Constantinople kept the Byzantine Empire, the largest Christian state of the East, standing for more than seven centuries longer.",
+      "In AD 717 the Umayyad caliphate sent a great army under Maslama ibn Abd al-Malik and a large fleet against Constantinople. The new emperor Leo III used the city's massive Theodosian Walls, the chain across the Golden Horn and Greek fire against the fleet, while a harsh winter and disease wore down the besiegers. Bulgarian forces under Khan Tervel attacked the Arab army from the rear. In August AD 718 the siege was lifted. Historians often compare its importance for Eastern Christendom with the later battle of Tours in the West.",
+      "Theophanes the Confessor, Chronicle; Nikephoros, Short History; standard histories of Byzantium"),
+    P("crus-tours", "Tours / Poitiers · Battle of Tours", 47.05, 0.60, C5, "Tours / Poitiers, France — Battle of Tours", "AD 732", "Between Tours and Poitiers, France",
+      "Daniel 2:21", "“He removeth kings, and setteth up kings.” (Dan 2:21)",
+      "The battle checked the Umayyad advance into Frankish Gaul and helped prepare the rise of the Carolingian dynasty.",
+      "After crossing into Spain in AD 711, Umayyad forces raided north across the Pyrenees. In AD 732 an army under Abd al-Rahman al-Ghafiqi, governor of al-Andalus, advanced toward Tours. Charles Martel, mayor of the palace of the Franks, met it between Tours and Poitiers. The Frankish infantry held firm, Abd al-Rahman was killed, and the Umayyad army withdrew. Muslim rule continued in much of Spain for centuries, but the battle marked the limit of Umayyad expansion into western Europe and strengthened Charles's family, whose grandson Charlemagne was crowned emperor in AD 800.",
+      "Chronicle of 754; Continuations of the Chronicle of Fredegar; Bruce Gore, Church History"),
+    P("crus-clermont", "Clermont · Council of Clermont", 45.78, 3.08, C5, "Clermont-Ferrand, France — Council of Clermont & the Call of the First Crusade", "Nov 1095", "Clermont, Auvergne, France",
+      "Psalm 122:1", "“I was glad when they said unto me, Let us go into the house of the LORD.” (Ps 122:1)",
+      "The call joined the older Christian practice of pilgrimage to Jerusalem with armed expedition, and drew on concern for Eastern Christians and pilgrims.",
+      "In 1095 the Byzantine emperor Alexios I Komnenos, whose lands in Anatolia had been lost to the Seljuk Turks after the Battle of Manzikert (AD 1071), appealed to the West for military help. At the Council of Clermont in November 1095, Pope Urban II called on the knights of western Europe to aid the Eastern Christians and to secure the holy places of Jerusalem for pilgrims. Many answered, and the First Crusade set out in 1096.",
+      "Fulcher of Chartres; Robert the Monk; Anna Komnene, Alexiad; standard histories of the Crusades"),
+    P("crus-antioch", "Antioch · Siege 1097–1098", 36.20, 36.16, C5, "Antioch on the Orontes — Siege of Antioch", "AD 1097–1098", "Antioch (modern Antakya, Turkey)",
+      "Acts 11:26", "“And the disciples were called Christians first in Antioch.” (Acts 11:26)",
+      "Antioch, one of the oldest centers of Christianity, was the key gateway on the road from Anatolia to the Levant.",
+      "The First Crusade reached Antioch in October AD 1097 and besieged the city, which was held by the Seljuk governor Yaghi-Siyan. The siege lasted through a hard winter of hunger and disease. In June 1098 the Crusaders entered the city through a tower betrayed by a guard, but days later a relief army under Kerbogha of Mosul besieged them inside. Weakened but rallied, the Crusaders marched out and defeated Kerbogha's army in late June 1098. Bohemond of Taranto kept Antioch, founding the Principality of Antioch, and the road south to Jerusalem was secured.",
+      "Gesta Francorum; Raymond of Aguilers; Fulcher of Chartres; standard histories of the Crusades"),
+    P("crus-jerusalem-1099", "Jerusalem · First Crusade 1099", 31.76, 35.25, C5, "Jerusalem — First Crusade Captures Jerusalem", "Jul 15, 1099", "Jerusalem, Judea",
+      "Lamentations 1:1", "“How doth the city sit solitary, that was full of people!” (Lam 1:1)",
+      "Jerusalem, the city of Christ's death and resurrection, became the capital of a Latin Christian kingdom, but the conquest came with great bloodshed that later generations of Christians have lamented.",
+      "After Antioch, the Crusaders marched south along the coast and reached Jerusalem in June 1099. The city was held by the Fatimids of Egypt, who had taken it from the Seljuks the year before. On July 15, 1099, the Crusaders broke through the northern walls with siege towers. The capture was followed by a massacre of many of the city's Muslim and Jewish inhabitants, recorded by both Christian and Muslim chroniclers. Godfrey of Bouillon was chosen ruler, and after his death his brother Baldwin became the first king of the Kingdom of Jerusalem in 1100.",
+      "Gesta Francorum; Raymond of Aguilers; Fulcher of Chartres; Ibn al-Athir; standard histories of the Crusades"),
+    P("crus-hattin", "Horns of Hattin · Saladin 1187", 32.80, 35.45, C5, "Horns of Hattin (near Tiberias) — Battle of Hattin & Saladin Retakes Jerusalem", "AD 1187", "Horns of Hattin, west of Tiberias, Galilee",
+      "Psalm 20:7", "“Some trust in chariots, and some in horses: but we will remember the name of the LORD our God.” (Ps 20:7)",
+      "The loss of the Crusader field army led to the loss of Jerusalem, which prompted the Third Crusade.",
+      "Saladin, sultan of Egypt and Syria, united much of the Muslim Near East and challenged the Crusader states. In July 1187 he besieged Tiberias. King Guy of Jerusalem marched to relieve it, and on July 4, 1187, Saladin's army trapped the thirsty Crusader army near the twin hills called the Horns of Hattin and destroyed it. Most of the kingdom's castles then fell. Jerusalem surrendered to Saladin on October 2, 1187; unlike 1099, the inhabitants were allowed to ransom themselves. News of the loss led Pope Gregory VIII to call the Third Crusade.",
+      "William of Tyre (continuation); Baha al-Din ibn Shaddad; Ibn al-Athir; standard histories of the Crusades"),
+    P("crus-acre-arsuf", "Acre / Arsuf · Third Crusade", 32.925, 35.07, C5, "Acre & Arsuf — Third Crusade, Siege of Acre & Battle of Arsuf", "AD 1189–1192", "Acre (Akko) and Arsuf, Mediterranean coast of the Levant",
+      "Psalm 34:14", "“Seek peace, and pursue it.” (Ps 34:14)",
+      "The Third Crusade ended in a negotiated peace that restored Christian pilgrimage to Jerusalem without restoring Crusader rule over the city.",
+      "The Third Crusade (AD 1189–1192) was led by King Richard I of England, King Philip II of France and, at first, Emperor Frederick Barbarossa, who drowned in Anatolia in 1190. The Crusaders besieged Acre from 1189 and took it in July 1191. Richard then marched south along the coast and defeated Saladin at the Battle of Arsuf in September 1191. Richard came within sight of Jerusalem twice but judged he could not hold it, and neither side could win decisively. The Treaty of Jaffa (September 1192) left the coast from Tyre to Jaffa in Crusader hands and allowed unarmed Christian pilgrims to visit Jerusalem.",
+      "Itinerarium Peregrinorum; Ambroise; Baha al-Din ibn Shaddad; standard histories of the Crusades"),
+    P("crus-constantinople-1204", "Constantinople · Fourth Crusade 1204", 40.99, 29.00, C5, "Constantinople — Fourth Crusade Sacks Constantinople", "Apr 1204", "Constantinople (modern Istanbul, Turkey)",
+      "Matthew 12:25", "“Every kingdom divided against itself is brought to desolation.” (Matt 12:25)",
+      "A Crusade called to recover Jerusalem instead attacked the greatest Christian city of the East, deepening the division between Eastern and Western Christians.",
+      "The Fourth Crusade (1202–1204) was diverted from Egypt and the Holy Land by debts to Venice and by the appeal of the Byzantine prince Alexios, who promised money and help if the Crusaders restored his father to the throne. After Alexios was overthrown and the promised payment failed, the Crusaders and Venetians attacked Constantinople and captured it on April 13, 1204. The city was sacked for three days, and churches, relics and treasures were plundered. A Latin Empire ruled Constantinople until 1261. The Byzantine Empire never fully recovered, and the sack left lasting bitterness between the Greek East and the Latin West.",
+      "Geoffrey of Villehardouin; Robert of Clari; Niketas Choniates; standard histories of Byzantium"),
+    P("crus-acre-1291", "Acre · Fall of Acre 1291", 32.905, 35.09, C5, "Acre — Fall of Acre & End of the Mainland Crusader States", "May 1291", "Acre (Akko), Mediterranean coast of the Levant",
+      "Ecclesiastes 3:1, 8", "“To every thing there is a season, and a time to every purpose under the heaven.” (Eccl 3:1)",
+      "The fall of Acre ended nearly two centuries of Crusader rule on the mainland of the Levant.",
+      "After the loss of Jerusalem in 1187, Acre became the capital of the shrunken Kingdom of Jerusalem. The Mamluk sultans of Egypt steadily captured Crusader strongholds, including Antioch in 1268 and Tripoli in 1289. In April 1291 Sultan al-Ashraf Khalil besieged Acre with a large army and siege engines. On May 18, 1291, the walls were breached and the city fell after fierce fighting. The remaining coastal towns were abandoned soon after, and the Crusader kingdom survived only on the island of Cyprus.",
+      "Templar of Tyre; Abu al-Fida; standard histories of the Crusades"),
+    P("crus-reconquista", "Granada · Reconquista 718–1492", 37.18, -3.60, C5, "Granada, Spain — The Reconquista from Covadonga to Granada", "AD 718–1492", "Granada, Andalusia, Spain (with Covadonga, Asturias)",
+      "Psalm 33:12", "“Blessed is the nation whose God is the LORD.” (Ps 33:12)",
+      "Over nearly eight centuries the Christian kingdoms of northern Spain gradually recovered the Iberian Peninsula.",
+      "After the Muslim conquest of most of Iberia beginning in AD 711, a small Christian kingdom survived in the mountains of Asturias. Tradition dates its first victory to the Battle of Covadonga (c. AD 718 or 722) under Pelagius. Over the following centuries the kingdoms of León, Castile, Navarre, Aragon and Portugal expanded southward, taking Toledo in 1085. A decisive Christian victory at Las Navas de Tolosa in 1212 opened Andalusia, and Córdoba (1236) and Seville (1248) fell soon after. The last Muslim state, the Emirate of Granada, surrendered to Ferdinand and Isabella on January 2, 1492. Later expulsions of Jews (1492) and Muslims (1609) are also part of this history.",
+      "Chronicle of Alfonso III; chronicles of the reign of Ferdinand and Isabella; standard histories of medieval Spain"),
+    P("crus-constantinople-1453", "Constantinople · Fall 1453", 41.015, 28.965, C5, "Constantinople (Istanbul) — Fall of Constantinople", "May 29, 1453", "Constantinople (modern Istanbul, Turkey)",
+      "2 Timothy 2:9", "“The word of God is not bound.” (2 Tim 2:9)",
+      "The fall of the thousand-year Byzantine Empire ended Christian rule in Constantinople, while Greek scholars fleeing west helped spread Greek learning and the study of the Greek New Testament.",
+      "By 1453 the Byzantine Empire had shrunk to Constantinople and a few territories. The Ottoman sultan Mehmed II surrounded the city in April with a large army and powerful cannon that battered the ancient Theodosian Walls. On May 29, 1453, the Ottomans broke through, Emperor Constantine XI died in the fighting, and the city became the Ottoman capital, later known as Istanbul. Many Greek scholars had already moved west or fled after the fall, bringing Greek manuscripts and teachers to Italy. Their work supported Renaissance Greek studies and, later, printed Greek New Testaments such as Erasmus's edition of 1516.",
+      "Doukas; Kritoboulos; George Sphrantzes; standard histories of Byzantium and the Renaissance"),
+    P("crus-vienna-1529", "Vienna · First Siege 1529", 48.215, 16.36, C5, "Vienna, Austria — First Siege of Vienna", "Sep–Oct 1529", "Vienna, Austria",
+      "Psalm 46:1", "“God is our refuge and strength, a very present help in trouble.” (Ps 46:1)",
+      "The Ottoman advance reached the gates of central Europe, and Vienna's survival halted it for a time.",
+      "After defeating King Louis II of Hungary at Mohács in 1526, the Ottoman Empire under Sultan Suleiman the Magnificent pushed into central Europe. In 1529 Suleiman marched on Vienna, capital of the Habsburg lands. The siege began in late September. The defenders, led by Niklas Graf Salm, held the walls and repelled assaults, including mining attacks. Heavy autumn rains, supply problems and the approach of winter forced Suleiman to withdraw in mid-October 1529. Much of Hungary remained under Ottoman control, and the frontier stayed contested for more than 150 years.",
+      "Ottoman campaign journals of Suleiman; Habsburg siege accounts; standard histories of the Ottoman Empire"),
+    P("crus-lepanto", "Lepanto · Battle of Lepanto", 38.25, 21.73, C5, "Gulf of Patras / Lepanto, Greece — Battle of Lepanto", "Oct 7, 1571", "Gulf of Patras, near Lepanto (Nafpaktos), western Greece",
+      "Psalm 107:23–24", "“They that go down to the sea in ships, that do business in great waters; these see the works of the LORD.” (Ps 107:23–24)",
+      "The battle ended the sense that Ottoman naval power in the Mediterranean could not be beaten, though Ottoman fleets were rebuilt afterward.",
+      "After the Ottomans captured Cyprus from Venice in 1571, Pope Pius V organized the Holy League, a fleet of Venice, Spain, the Papal States and other Italian states, commanded by Don John of Austria. On October 7, 1571, the Holy League met the Ottoman fleet under Ali Pasha in the Gulf of Patras near Lepanto. In a few hours of close fighting, most of the Ottoman galleys were sunk or captured and Ali Pasha was killed. It was one of the largest galley battles in history. The Ottomans rebuilt their fleet and took Cyprus, but Lepanto showed that Ottoman sea power could be defeated.",
+      "Venetian and Spanish battle reports; standard histories of the Mediterranean in the 16th century"),
+    P("crus-vienna-1683", "Vienna · Battle of Vienna 1683", 48.20, 16.385, C5, "Vienna, Austria — Battle of Vienna", "Sep 12, 1683", "Vienna, Austria, and the Kahlenberg heights",
+      "Psalm 124:7–8", "“Our help is in the name of the LORD, who made heaven and earth.” (Ps 124:8)",
+      "The relief of Vienna marked the permanent turning point of Ottoman expansion in Europe.",
+      "In 1683 the Ottoman grand vizier Kara Mustafa Pasha led a large army to besiege Vienna for a second time. The siege began in July, and the defenders under Ernst Rüdiger von Starhemberg held out as the walls were undermined. On September 12, 1683, a relief army of Polish, Austrian and German troops under King Jan III Sobieski of Poland attacked from the Kahlenberg heights. Sobieski's Polish winged hussars led a great cavalry charge, and the Ottoman army was routed. The victory led to the formation of the Holy League and the Great Turkish War, and by the Treaty of Karlowitz (1699) the Ottomans gave up most of Hungary.",
+      "Letters of Jan III Sobieski; Habsburg and Ottoman accounts; standard histories of the Ottoman Empire")
+  ];
+
   var pinIndex = {};
   Object.keys(PINS).forEach(function (k) {
     PINS[k].forEach(function (p, i) { p.layerKey = k; p.n = i + 1; pinIndex[k + "|" + p.id] = p; });
@@ -515,7 +637,7 @@
   function compareHtml(p) {
     var out = [];
     out.push('<div class="bch-compare">');
-    out.push('<div class="bch-box bch-scripture"><div class="bch-box-title">&#128220; Scripture / Theological Context</div><div class="bch-ref">' + esc(p.sRef) + '</div><div class="bch-quote">' + esc(p.sQuote) + '</div>' + (p.sNote ? '<div class="bch-note">' + esc(p.sNote) + '</div>' : "") + '</div>');
+    out.push('<div class="bch-box bch-scripture"><div class="bch-box-title">&#128220; ' + (p.layerKey === K5 ? "Historical / Biblical Context" : "Scripture / Theological Context") + '</div><div class="bch-ref">' + esc(p.sRef) + '</div><div class="bch-quote">' + esc(p.sQuote) + '</div>' + (p.sNote ? '<div class="bch-note">' + esc(p.sNote) + '</div>' : "") + '</div>');
     out.push('<div class="bch-box bch-history"><div class="bch-box-title">&#127963; What Happened (Historical Context)</div><div class="bch-hdate">' + esc(p.date) + '</div><div class="bch-htext">' + esc(p.hText) + '</div><div class="bch-wit"><b>Witnesses:</b> ' + esc(p.witnesses) + '</div></div>');
     out.push('</div>');
     return out.join("");
