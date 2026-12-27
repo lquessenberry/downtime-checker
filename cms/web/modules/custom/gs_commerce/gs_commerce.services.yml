@@ -1,0 +1,22 @@
+services:
+  gs_commerce.stripe_guard:
+    class: Drupal\gs_commerce\StripeGuard
+  gs_commerce.catalog:
+    class: Drupal\gs_commerce\Catalog
+    arguments: ['@entity_type.manager']
+  gs_commerce.installer:
+    class: Drupal\gs_commerce\Installer
+    arguments: ['@entity_type.manager', '@module_installer', '@config.factory', '@gs_commerce.catalog', '@gs_commerce.stripe_guard', '@logger.channel.gs_commerce']
+  gs_commerce.entitlements:
+    class: Drupal\gs_commerce\EntitlementBridge
+    arguments: ['@entity_type.manager', '@gs_billing.billing', '@gs_crm.crm', '@datetime.time', '@config.factory', '@logger.channel.gs_commerce']
+  gs_commerce.checkout:
+    class: Drupal\gs_commerce\Checkout
+    arguments: ['@entity_type.manager', '@gs_billing.billing', '@gs_commerce.catalog', '@gs_commerce.entitlements', '@gs_commerce.stripe_guard', '@gs_commerce.installer', '@datetime.time']
+  gs_commerce.flag_access:
+    class: Drupal\gs_commerce\Access\FlagAccessCheck
+    tags:
+      - { name: access_check, applies_to: _gs_commerce_enabled }
+  logger.channel.gs_commerce:
+    parent: logger.channel_base
+    arguments: ['gs_commerce']

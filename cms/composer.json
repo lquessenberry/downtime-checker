@@ -13,6 +13,9 @@
     "require": {
         "php": ">=8.3",
         "composer/installers": "^2.3",
+        "drupal/commerce": "^3.3",
+        "drupal/commerce_recurring": "^1.0@RC",
+        "drupal/commerce_stripe": "^2.2",
         "drupal/core-composer-scaffold": "^11.2",
         "drupal/core-project-message": "^11.2",
         "drupal/core-recommended": "^11.2",
@@ -44,6 +47,11 @@
             "symfony/runtime": true
         },
         "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "Drupal\\commerce_stripe\\": "web/modules/contrib/commerce_stripe/src/"
+        }
     },
     "extra": {
         "drupal-scaffold": {

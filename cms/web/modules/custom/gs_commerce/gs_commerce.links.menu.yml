@@ -1,0 +1,16 @@
+gs_commerce.dashboard:
+  title: 'Commerce'
+  description: 'Orders, subscriptions, donations, and patron add-ons.'
+  route_name: gs_commerce.dashboard
+  parent: system.admin
+  weight: -4
+gs_commerce.settings:
+  title: 'Commerce settings'
+  description: 'Default-off Commerce flag and Stripe test-mode status.'
+  route_name: gs_commerce.settings
+  parent: system.admin_config_services
+gs_commerce.addons:
+  title: 'Patron bonus add-ons'
+  description: 'Control existing layer packages and subscriber add-ons for patrons.'
+  route_name: gs_commerce.addons
+  parent: gs_commerce.dashboard

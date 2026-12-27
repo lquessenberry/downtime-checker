@@ -1,0 +1,11 @@
+name: 'Global Status Commerce'
+type: module
+description: 'Drupal Commerce catalog, Stripe test-mode checkout, donations, one-time purchases, and entitlement grants for existing Global Status plans and Will Casey layer packages. Default off behind GS_COMMERCE_ENABLED.'
+package: 'Global Status'
+core_version_requirement: ^11
+configure: gs_commerce.settings
+dependencies:
+  - drupal:user
+  - gs_billing:gs_billing
+  - gs_auth:gs_auth
+  - gs_crm:gs_crm

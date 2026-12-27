@@ -54,6 +54,13 @@ final class Entitlements {
         $own[$byPlan[$m]] = TRUE;
       }
     }
+    if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && class_exists('\Drupal\gs_commerce\Flag') && \Drupal\gs_commerce\Flag::enabled()) {
+      foreach (\Drupal::service('gs_commerce.entitlements')->bonusPackages($account) as $key) {
+        if (isset($catalog[$key])) {
+          $own[$key] = TRUE;
+        }
+      }
+    }
     return array_values(array_filter(array_keys($catalog), fn ($k) => isset($own[$k])));
   }
 

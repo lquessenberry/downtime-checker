@@ -474,6 +474,7 @@ final class Billing {
       'invoice.payment_failed' => $this->stripeInvoiceFailed($obj, $now),
       'customer.subscription.deleted' => $this->stripeSubscriptionCanceled($obj, $now),
       'customer.subscription.updated' => $this->stripeSubscriptionUpdated($obj, $now),
+      'charge.refunded' => $this->stripeChargeRefunded($obj, $now),
       default => 'ignored',
     };
   }
@@ -649,6 +650,45 @@ final class Billing {
       return 'past_due';
     }
     return 'updated';
+  }
+
+  /**
+   * Marks a matching payment refunded and ends the linked subscription.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function stripeChargeRefunded(array $obj, int $now): string {
+    $refs = [];
+    foreach (['payment_intent', 'id', 'invoice'] as $key) {
+      $val = (string) ($obj[$key] ?? '');
+      if ($val !== '') {
+        $refs[] = $val;
+      }
+    }
+    $payment = NULL;
+    foreach ($refs as $ref) {
+      $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_payment')
+        ->condition('field_gateway_ref', $ref)
+        ->range(0, 1)->execute();
+      if ($ids) {
+        $payment = $this->nodes()->load(reset($ids));
+        break;
+      }
+    }
+    if ($payment && $payment->get('field_payment_status')->value !== 'refunded') {
+      $payment->set('field_payment_status', 'refunded')->save();
+    }
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub && $payment) {
+      $invoice = $payment->get('field_invoice')->entity;
+      $sub = $invoice?->get('field_subscription')->entity;
+    }
+    if ($sub && !in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
+      $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($now))->save();
+      return 'refunded';
+    }
+    return $payment ? 'refunded' : 'unknown';
   }
 
   /**

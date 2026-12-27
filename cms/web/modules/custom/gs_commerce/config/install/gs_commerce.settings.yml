@@ -1,0 +1,4 @@
+enabled: false
+donor_bonus_packages: []
+subscriber_bonus_addons: true
+package_sale: {}
