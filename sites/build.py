@@ -316,6 +316,7 @@ def build_layers(site, layers):
         add_bible_law_america(site, dest)
         add_bible_women_of_god(site, dest)
         add_bible_ten_plagues(site, dest)
+        add_bible_false_gods(site, dest)
         add_bible_rev12_sky(site, dest)
         add_bible_creation_flood(site, dest)
         add_bible_gospels(site, dest)
@@ -1050,6 +1051,23 @@ def add_bible_ten_plagues(site, dest):
          '  <script src="/bible-ten-plagues.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
          "bible ten plagues script"),
         ("</head>", '  <link rel="stylesheet" href="/bible-ten-plagues.css?v=%s" />\n</head>' % v, "bible ten plagues css"),
+    ])
+
+BIBLE_FALSE_GODS_DIR = os.path.join(OUT, "bible-false-gods")
+
+
+def add_bible_false_gods(site, dest):
+    """GS-328, globalbiblehistory only: False Gods & Idols of the Bible, 14 dated pins
+    under Biblical Events by Type (bible-events). Loads before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-false-gods.js", "bible-false-gods.css"):
+        shutil.copyfile(os.path.join(BIBLE_FALSE_GODS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-false-gods.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible false gods script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-false-gods.css?v=%s" />\n</head>' % v, "bible false gods css"),
     ])
 
 BIBLE_LAW_AMERICA_DIR = os.path.join(OUT, "bible-law-america")
