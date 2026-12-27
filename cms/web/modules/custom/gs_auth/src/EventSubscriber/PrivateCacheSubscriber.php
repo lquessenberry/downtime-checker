@@ -32,7 +32,9 @@ final class PrivateCacheSubscriber implements EventSubscriberInterface {
     if (!$event->isMainRequest()) {
       return;
     }
-    if (MapRedirector::isControlHost($event->getRequest()->getHost()) && PrivateResponseHeaders::matches($event->getRequest()->getPathInfo())) {
+    $path = $event->getRequest()->getPathInfo();
+    $wiki = $path === '/wiki' || str_starts_with($path, '/wiki/') || str_starts_with($path, '/go/wiki/');
+    if (($wiki || MapRedirector::isControlHost($event->getRequest()->getHost())) && PrivateResponseHeaders::matches($path)) {
       $this->pageCacheKillSwitch->trigger();
     }
   }
@@ -41,7 +43,9 @@ final class PrivateCacheSubscriber implements EventSubscriberInterface {
     if (!$event->isMainRequest()) {
       return;
     }
-    if (!MapRedirector::isControlHost($event->getRequest()->getHost()) || !PrivateResponseHeaders::matches($event->getRequest()->getPathInfo())) {
+    $path = $event->getRequest()->getPathInfo();
+    $wiki = $path === '/wiki' || str_starts_with($path, '/wiki/') || str_starts_with($path, '/go/wiki/');
+    if ((!$wiki && !MapRedirector::isControlHost($event->getRequest()->getHost())) || !PrivateResponseHeaders::matches($path)) {
       return;
     }
     $response = $event->getResponse();

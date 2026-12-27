@@ -5,3 +5,4 @@ package: 'Global Status'
 core_version_requirement: ^11
 dependencies:
   - drupal:node
+  - gs_privacy:gs_privacy

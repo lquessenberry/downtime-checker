@@ -9,8 +9,10 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\Markup;
 use Drupal\gs_digest\ControlPlaneReader;
 use Drupal\gs_digest\DomainRegistry;
+use Drupal\gs_privacy\Privacy;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -141,12 +143,18 @@ final class DigestController extends ControllerBase {
     if (!$page) {
       throw new NotFoundHttpException();
     }
+    if (!Privacy::canViewWiki((int) $page['nid'], isset($page['audience']) ? (string) $page['audience'] : NULL)) {
+      throw new AccessDeniedHttpException();
+    }
     return $this->renderWikiPage($page, $this->previewParam($request));
   }
 
   public function wikiPageTitle(string $slug): string {
     $page = $this->reader->loadWikiPage($slug);
-    return $page ? (string) $page['title'] : 'Wiki page';
+    if (!$page || !Privacy::canViewWiki((int) $page['nid'], isset($page['audience']) ? (string) $page['audience'] : NULL)) {
+      return 'Wiki page';
+    }
+    return (string) $page['title'];
   }
 
   private function renderNewsOverview(bool $showSwitcher, string $preview): array {
@@ -291,6 +299,9 @@ final class DigestController extends ControllerBase {
         'active' => $typeFilter === $slug,
       ];
     }
+    $appEntries = array_values(array_filter($appEntries, static fn(array $row): bool => Privacy::canViewWiki((int) ($row['nid'] ?? 0), isset($row['audience']) ? (string) $row['audience'] : NULL)));
+    $pyrateRows = array_values(array_filter($pyrateRows, static fn(array $row): bool => Privacy::canViewWiki((int) ($row['nid'] ?? 0), isset($row['audience']) ? (string) $row['audience'] : NULL)));
+    $opsRows = array_values(array_filter($opsRows, static fn(array $row): bool => Privacy::canViewWiki((int) ($row['nid'] ?? 0), isset($row['audience']) ? (string) $row['audience'] : NULL)));
     $grouped = [];
     foreach ($appEntries as $row) {
       $g = (string) ($row['entry_type_label'] ?: 'Reference');
@@ -514,8 +525,11 @@ final class DigestController extends ControllerBase {
     $build['#cache'] = [
       'tags' => $tags,
       'contexts' => ['url.site', 'theme', 'url.query_args', 'user.permissions'],
-      'max-age' => 300,
+      'max-age' => $private ? 0 : 300,
     ];
+    if ($private) {
+      $build['#attached']['http_header'][] = ['Cache-Control', 'private, no-store'];
+    }
     return $build;
   }
 

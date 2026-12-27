@@ -287,7 +287,7 @@
 	# current cache headers until Lee approves applying private headers there.
 	@gsPrivateCms {
 		host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
-		path /user/login /user/login/* /start /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
+		path /user/login /user/login/* /start /wiki /wiki/* /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
 	}
 	header @gsPrivateCms {
 		Cache-Control "private, no-store"
