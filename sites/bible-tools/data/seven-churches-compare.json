@@ -1,0 +1,123 @@
+{
+  "credit": "Seven Churches Side-by-Side Study Table · Revelation 2–3 · King James Version · First-century city settings · Zero outbound links",
+  "intro": "The risen Christ sent a letter to each of seven churches in the Roman province of Asia (Revelation 2–3). Each letter follows a similar pattern: Christ's title, a commendation, a warning or reproof, a call to action, and a promise to the overcomer. Compare all seven side by side, or focus on one church for class.",
+  "columns": [
+    {
+      "key": "context",
+      "label": "City & 1st-Century Context"
+    },
+    {
+      "key": "title",
+      "label": "Christ's Title"
+    },
+    {
+      "key": "commend",
+      "label": "Commendation"
+    },
+    {
+      "key": "warn",
+      "label": "Warning / Reproof"
+    },
+    {
+      "key": "call",
+      "label": "Call to Action"
+    },
+    {
+      "key": "promise",
+      "label": "Promise to Overcomers"
+    }
+  ],
+  "churches": [
+    {
+      "id": "ephesus",
+      "name": "Ephesus",
+      "ref": "Revelation 2:1–7",
+      "context": "Leading city of Roman Asia and home of the great Temple of Artemis. Paul ministered there about two years (Acts 19). By the time of the letter the church was a generation old.",
+      "title": "“He that holdeth the seven stars in his right hand, who walketh in the midst of the seven golden candlesticks.” (Rev 2:1)",
+      "commend": "Works, labour and patience; cannot bear them which are evil; tried false apostles; hated the deeds of the Nicolaitans. (Rev 2:2–3, 6)",
+      "warn": "“Thou hast left thy first love.” (Rev 2:4)",
+      "call": "“Remember therefore from whence thou art fallen, and repent, and do the first works.” (Rev 2:5)",
+      "promise": "“To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God.” (Rev 2:7)",
+      "lat": 37.9497,
+      "lon": 27.3639
+    },
+    {
+      "id": "smyrna",
+      "name": "Smyrna",
+      "ref": "Revelation 2:8–11",
+      "context": "A proud, loyal ally of Rome that built the first temple in Asia to the goddess Roma (195 BC) and a temple to Tiberius (AD 26). Christians who refused to honor the emperor faced slander, prison and death.",
+      "title": "“The first and the last, which was dead, and is alive.” (Rev 2:8)",
+      "commend": "“I know thy works, and tribulation, and poverty, (but thou art rich).” (Rev 2:9)",
+      "warn": "No rebuke is given. Christ warns of coming suffering: “the devil shall cast some of you into prison, that ye may be tried.” (Rev 2:10)",
+      "call": "“Fear none of those things which thou shalt suffer… be thou faithful unto death.” (Rev 2:10)",
+      "promise": "“I will give thee a crown of life.” “He that overcometh shall not be hurt of the second death.” (Rev 2:10–11)",
+      "lat": 38.4192,
+      "lon": 27.1384
+    },
+    {
+      "id": "pergamum",
+      "name": "Pergamum",
+      "ref": "Revelation 2:12–17",
+      "context": "The old royal capital and the first city in Asia with a provincial temple of the imperial cult, to Roma and Augustus (29 BC). Its acropolis held the Great Altar of Zeus and temples of Athena and Asclepius.",
+      "title": "“He which hath the sharp sword with two edges.” (Rev 2:12)",
+      "commend": "“Thou holdest fast my name, and hast not denied my faith,” even where Antipas, Christ's faithful martyr, was slain. (Rev 2:13)",
+      "warn": "Some there hold the doctrine of Balaam and the doctrine of the Nicolaitans. (Rev 2:14–15)",
+      "call": "“Repent; or else I will come unto thee quickly, and will fight against them with the sword of my mouth.” (Rev 2:16)",
+      "promise": "“To him that overcometh will I give to eat of the hidden manna, and will give him a white stone, and in the stone a new name written.” (Rev 2:17)",
+      "lat": 39.132,
+      "lon": 27.184
+    },
+    {
+      "id": "thyatira",
+      "name": "Thyatira",
+      "ref": "Revelation 2:18–29",
+      "context": "An inland manufacturing and trade city known for its trade guilds, including dyers of purple; Lydia, “a seller of purple,” came from Thyatira (Acts 16:14). Guild feasts were tied to pagan temples, putting Christian artisans under economic pressure.",
+      "title": "“The Son of God, who hath his eyes like unto a flame of fire, and his feet are like fine brass.” (Rev 2:18)",
+      "commend": "Works, charity, service, faith and patience; “the last to be more than the first.” (Rev 2:19)",
+      "warn": "“Thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants.” (Rev 2:20)",
+      "call": "“That which ye have already hold fast till I come.” (Rev 2:25)",
+      "promise": "“To him will I give power over the nations… And I will give him the morning star.” (Rev 2:26, 28)",
+      "lat": 38.9206,
+      "lon": 27.8369
+    },
+    {
+      "id": "sardis",
+      "name": "Sardis",
+      "ref": "Revelation 3:1–6",
+      "context": "Former wealthy capital of Lydia under King Croesus. Its acropolis fell twice, to Cyrus (546 BC) and Antiochus III (214 BC), when its walls were left unguarded. Damaged by the earthquake of AD 17 and rebuilt with help from Tiberius.",
+      "title": "“He that hath the seven Spirits of God, and the seven stars.” (Rev 3:1)",
+      "commend": "“Thou hast a few names even in Sardis which have not defiled their garments.” (Rev 3:4)",
+      "warn": "“Thou hast a name that thou livest, and art dead.” “I have not found thy works perfect before God.” (Rev 3:1–2)",
+      "call": "“Be watchful, and strengthen the things which remain… Remember therefore how thou hast received and heard, and hold fast, and repent.” (Rev 3:2–3)",
+      "promise": "“The same shall be clothed in white raiment; and I will not blot out his name out of the book of life.” (Rev 3:5)",
+      "lat": 38.4883,
+      "lon": 28.0403
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "ref": "Revelation 3:7–13",
+      "context": "Founded by Attalus II of Pergamum as a “gateway” to spread Greek culture eastward. Destroyed by the earthquake of AD 17, after which many lived outside the walls for fear of aftershocks; it took the name Neocaesarea in honor of Tiberius.",
+      "title": "“He that is holy, he that is true, he that hath the key of David, he that openeth, and no man shutteth.” (Rev 3:7)",
+      "commend": "“Thou hast a little strength, and hast kept my word, and hast not denied my name.” (Rev 3:8)",
+      "warn": "No rebuke is given. Christ promises to keep them “from the hour of temptation.” (Rev 3:10)",
+      "call": "“Behold, I come quickly: hold that fast which thou hast, that no man take thy crown.” (Rev 3:11)",
+      "promise": "“Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out.” (Rev 3:12)",
+      "lat": 38.35,
+      "lon": 28.517
+    },
+    {
+      "id": "laodicea",
+      "name": "Laodicea",
+      "ref": "Revelation 3:14–22",
+      "context": "A rich banking and textile city famous for black wool and for an eye salve. Its aqueduct water arrived lukewarm, unlike the hot springs of Hierapolis and the cold water of Colossae. After the earthquake of AD 60 it rebuilt from its own wealth (Tacitus, Annals 14.27).",
+      "title": "“The Amen, the faithful and true witness, the beginning of the creation of God.” (Rev 3:14)",
+      "commend": "No commendation is given.",
+      "warn": "“Thou art lukewarm, and neither cold nor hot.” “Thou sayest, I am rich… and knowest not that thou art wretched, and miserable, and poor, and blind, and naked.” (Rev 3:16–17)",
+      "call": "“Buy of me gold tried in the fire… and white raiment… and anoint thine eyes with eyesalve.” “Be zealous therefore, and repent.” (Rev 3:18–19)",
+      "promise": "“To him that overcometh will I grant to sit with me in my throne.” (Rev 3:21)",
+      "lat": 37.836,
+      "lon": 29.1075
+    }
+  ]
+}
