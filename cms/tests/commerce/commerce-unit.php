@@ -77,6 +77,12 @@ putenv('STRIPE_PUBLISHABLE_KEY=pk_test_' . str_repeat('e', 24));
 $ok('test keys are accepted', $guard->liveKeyPresent() === FALSE && $guard->testSecretReady() && $guard->testPublishableReady());
 $ok('livemode events are refused', $guard->refuseLiveEvent(['livemode' => TRUE]) === TRUE);
 $ok('testmode events are accepted', $guard->refuseLiveEvent(['livemode' => FALSE]) === FALSE);
+$ok('events without livemode are refused', $guard->refuseLiveEvent([]) === TRUE);
+putenv('STRIPE_SECRET_KEY=sk_live_' . str_repeat('h', 24));
+$liveGuard = new StripeGuard();
+$ok('a live key refuses a test-mode event', $liveGuard->refuseLiveEvent(['livemode' => FALSE]) === TRUE);
+$ok('a live key accepts a live-mode event at the mode check', $liveGuard->refuseLiveEvent(['livemode' => TRUE]) === FALSE);
+putenv('STRIPE_SECRET_KEY=sk_test_' . str_repeat('c', 24));
 
 $secret = 'whsec_' . str_repeat('f', 16);
 $gw = new StripeGateway('sk_test_' . str_repeat('g', 24), $secret);

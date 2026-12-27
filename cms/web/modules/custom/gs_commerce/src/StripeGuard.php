@@ -44,7 +44,12 @@ final class StripeGuard {
    * @param array<string, mixed> $event
    */
   public function refuseLiveEvent(array $event): bool {
-    return !empty($event['livemode']);
+    if (!array_key_exists('livemode', $event)) {
+      return TRUE;
+    }
+    $liveEvent = (bool) $event['livemode'];
+    $liveKey = str_starts_with($this->secret(), 'sk_live_');
+    return $liveEvent !== $liveKey;
   }
 
   public function gateway(): StripeGateway {

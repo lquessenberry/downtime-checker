@@ -36,6 +36,9 @@ final class StripeController extends ControllerBase {
     catch (\RuntimeException $e) {
       return new Response('{"error":"invalid"}', 400, ['Content-Type' => 'application/json']);
     }
+    if (!$this->billing->stripeGateway()->eventModeMatches($event)) {
+      return new Response('{"error":"livemode"}', 400, ['Content-Type' => 'application/json']);
+    }
     $this->billing->handleStripeEvent($event);
     return new Response('{"received":true}', 200, ['Content-Type' => 'application/json']);
   }

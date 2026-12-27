@@ -437,3 +437,22 @@ function gs_billing_update_11009(): string {
 function gs_billing_update_11010(): string {
   return gs_billing_ensure_subscription_fields();
 }
+
+/**
+ * Let a fully refunded invoice record that refund.
+ */
+function gs_billing_update_11011(): string {
+  $storage = \Drupal::configFactory()->getEditable('field.storage.node.field_invoice_status');
+  if ($storage->isNew()) {
+    return 'Invoice status storage is not installed yet.';
+  }
+  $values = $storage->get('settings.allowed_values') ?: [];
+  foreach ($values as $row) {
+    if (($row['value'] ?? '') === 'refunded') {
+      return 'Invoice status already includes refunded.';
+    }
+  }
+  $values[] = ['value' => 'refunded', 'label' => 'Refunded'];
+  $storage->set('settings.allowed_values', $values)->save();
+  return 'Invoice status can record a full refund.';
+}

@@ -513,6 +513,9 @@ final class Billing {
       $sub->set('field_account', $uid);
     }
     $sub->save();
+    if ($this->subscriptionEnded($sub)) {
+      return 'canceled';
+    }
     $this->replayPendingInvoices($sub, $now);
     $amountTotal = array_key_exists('amount_total', $obj) ? (int) $obj['amount_total'] : NULL;
     $trialCheckout = $amountTotal === 0
@@ -643,6 +646,9 @@ final class Billing {
       $this->storePendingInvoice($obj, $now);
       return 'pending_link';
     }
+    if ($this->subscriptionEnded($sub)) {
+      return 'canceled';
+    }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     if ($ref !== '' && $this->paymentWithRef($ref)) {
       return 'duplicate';
@@ -758,6 +764,9 @@ final class Billing {
     if (!$sub) {
       return 'unknown';
     }
+    if ($this->subscriptionEnded($sub)) {
+      return 'canceled';
+    }
     if (in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
       $sub->set('field_sub_status', 'past_due')->save();
     }
@@ -785,6 +794,9 @@ final class Billing {
     $sub = $this->subscriptionFromStripe($obj);
     if (!$sub) {
       return 'unknown';
+    }
+    if ($this->subscriptionEnded($sub)) {
+      return 'canceled';
     }
     if (!empty($obj['cancel_at_period_end']) && !$sub->get('field_cancel_at_period_end')->value) {
       $sub->set('field_cancel_at_period_end', TRUE)->save();
@@ -823,6 +835,7 @@ final class Billing {
       'payment_intent' => (string) ($obj['payment_intent'] ?? ''),
       'invoice' => (string) ($obj['invoice'] ?? ''),
       'metadata' => is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [],
+      'refund_amount' => (int) ($obj['amount'] ?? 0),
     ];
     return $this->stripeChargeRefunded($charge, $now);
   }
@@ -841,12 +854,14 @@ final class Billing {
       \Drupal::keyValue('gs_billing_refunds')->set($refundKey, ['at' => $now]);
     }
     $payment = $this->paymentForRefund($refs);
+    $full = $this->refundIsFull($obj);
     if ($payment && $payment->get('field_payment_status')->value !== 'refunded') {
       $payment->set('field_payment_status', 'refunded')->save();
     }
     // Cancel only the subscription attached to this payment. A customer id
     // alone can match a different subscription on the same Stripe customer.
     $sub = NULL;
+    $invoice = NULL;
     if ($payment) {
       $invoice = $payment->get('field_invoice')->entity;
       $sub = $invoice?->get('field_subscription')->entity;
@@ -854,11 +869,23 @@ final class Billing {
     if (!$sub) {
       $sub = $this->subscriptionFromRefund($obj);
     }
+    if ($full && $invoice && $invoice->get('field_invoice_status')->value !== 'refunded') {
+      $invoice->set('field_invoice_status', 'refunded')->save();
+    }
+    // A partial refund keeps the existing Drupal cancel. Stripe is canceled
+    // only when the charge is fully refunded, so a partial refund cannot stop
+    // a subscription the customer still pays for.
     if ($sub && !in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
       $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($now))->save();
+      if ($full) {
+        $this->cancelStripeSubscription($sub);
+      }
       return 'refunded';
     }
     if ($sub) {
+      if ($full) {
+        $this->cancelStripeSubscription($sub);
+      }
       return 'already_refunded';
     }
     $donation = $this->donationForRefund($refs) ?? $this->donationFromRetrievedSession($refs);
@@ -896,6 +923,15 @@ final class Billing {
         if (empty($obj['metadata']) && is_array($charge['metadata'] ?? NULL)) {
           $obj['metadata'] = $charge['metadata'];
         }
+        if (!array_key_exists('amount', $obj) && isset($charge['amount'])) {
+          $obj['amount'] = (int) $charge['amount'];
+        }
+        if (!array_key_exists('amount_refunded', $obj) && isset($charge['amount_refunded'])) {
+          $obj['amount_refunded'] = (int) $charge['amount_refunded'];
+        }
+        if (!array_key_exists('refunded', $obj) && array_key_exists('refunded', $charge)) {
+          $obj['refunded'] = !empty($charge['refunded']);
+        }
       }
     }
     $intent = $this->stripeObjectId($obj['payment_intent'] ?? '');
@@ -910,6 +946,48 @@ final class Billing {
       $obj['checkout_session'] = $session;
     }
     return $obj;
+  }
+
+  /**
+   * Full refunds cancel Stripe. Unknown amounts keep the older Drupal cancel
+   * and do not call Stripe, because a partial refund must not stop billing.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function refundIsFull(array $obj): bool {
+    if (array_key_exists('refunded', $obj)) {
+      return !empty($obj['refunded']);
+    }
+    $amount = (int) ($obj['amount'] ?? 0);
+    $refunded = (int) ($obj['amount_refunded'] ?? 0);
+    if ($amount > 0 && $refunded > 0) {
+      return $refunded >= $amount;
+    }
+    $refundAmount = (int) ($obj['refund_amount'] ?? 0);
+    if ($amount > 0 && $refundAmount > 0) {
+      return $refundAmount >= $amount;
+    }
+    return FALSE;
+  }
+
+  private function subscriptionEnded(NodeInterface $sub): bool {
+    return in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE);
+  }
+
+  /**
+   * Cancels the Stripe subscription linked to a Drupal subscription.
+   * A missing Stripe id is left alone. A Stripe error fails the webhook so
+   * Stripe retries; a second cancel is treated as success.
+   */
+  private function cancelStripeSubscription(NodeInterface $sub): void {
+    $stripeId = StripeGateway::parseRef((string) $sub->get('field_gateway_ref')->value)['subscription'];
+    if ($stripeId === '') {
+      return;
+    }
+    $result = $this->stripeGateway()->cancelSubscription($stripeId);
+    if (!empty($result['error'])) {
+      throw new \RuntimeException('stripe_cancel_failed');
+    }
   }
 
   /**

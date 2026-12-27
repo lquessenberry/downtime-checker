@@ -16,6 +16,8 @@ settings:
     label: Paid
   - value: void
     label: Void
+  - value: refunded
+    label: Refunded
   allowed_values_function: ''
 module: options
 locked: false

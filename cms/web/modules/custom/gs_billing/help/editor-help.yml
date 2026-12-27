@@ -84,7 +84,7 @@ bundles:
           help: Amount due in US cents, after any coupon.
           example: 900
         field_invoice_status:
-          help: Open until paid. Void cancels it.
+          help: Open until paid. Void cancels it. Refunded means the charge was returned in full.
           example: open
         field_period_start:
           help: Start of the period this invoice pays for.

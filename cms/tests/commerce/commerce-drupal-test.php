@@ -105,6 +105,18 @@ $livePayload = json_encode(['id' => 'evt_live', 'type' => 'checkout.session.comp
 $liveReq = Request::create('/commerce/stripe/webhook', 'POST', [], [], [], ['HTTP_STRIPE_SIGNATURE' => $signer->sign($livePayload, $ts), 'CONTENT_TYPE' => 'application/json'], $livePayload);
 $liveRes = $k->handle($liveReq);
 $ok('commerce webhook refuses livemode events', $liveRes->getStatusCode() === 400);
+$testOnLive = json_encode(['id' => 'evt_test_on_live', 'type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => ['id' => 'cs_test_on_live']]], JSON_THROW_ON_ERROR);
+$prevSecret = getenv('STRIPE_SECRET_KEY');
+putenv('STRIPE_SECRET_KEY=sk_live_' . str_repeat('k', 24));
+$testOnLiveReq = Request::create('/commerce/stripe/webhook', 'POST', [], [], [], ['HTTP_STRIPE_SIGNATURE' => $signer->sign($testOnLive, $ts), 'CONTENT_TYPE' => 'application/json'], $testOnLive);
+$testOnLiveRes = $k->handle($testOnLiveReq);
+$ok('commerce webhook refuses a test event when a live key is configured', in_array($testOnLiveRes->getStatusCode(), [400], TRUE), (string) $testOnLiveRes->getStatusCode());
+if ($prevSecret === FALSE) {
+  putenv('STRIPE_SECRET_KEY');
+}
+else {
+  putenv('STRIPE_SECRET_KEY=' . $prevSecret);
+}
 
 $ref = (string) ($sub['id'] ?? '');
 if ($ref !== '') {

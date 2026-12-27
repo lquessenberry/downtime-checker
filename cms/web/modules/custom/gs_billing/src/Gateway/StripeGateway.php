@@ -95,6 +95,58 @@ final class StripeGateway implements GatewayInterface {
     return str_starts_with($this->secret, 'sk_live_');
   }
 
+  /**
+   * Live mode only when the configured secret is a live key.
+   * Test keys, stub mode, and a missing key are test mode.
+   */
+  public function expectsLiveMode(): bool {
+    return $this->blockedLiveKey();
+  }
+
+  /**
+   * A webhook event must carry the same livemode as the configured key.
+   *
+   * @param array<string, mixed> $event
+   */
+  public function eventModeMatches(array $event): bool {
+    if (!array_key_exists('livemode', $event)) {
+      return FALSE;
+    }
+    return ((bool) $event['livemode']) === $this->expectsLiveMode();
+  }
+
+  /**
+   * Cancels a Stripe subscription immediately. Safe to call twice.
+   *
+   * @return array{status?: string, id?: string, error?: string}
+   */
+  public function cancelSubscription(string $subscriptionId): array {
+    if (!str_starts_with($subscriptionId, 'sub_')) {
+      return ['error' => 'missing_subscription'];
+    }
+    if ($this->stub) {
+      return ['status' => 'canceled', 'id' => $subscriptionId];
+    }
+    if (!$this->transport && !$this->isConfigured()) {
+      return ['error' => $this->blockedLiveKey() ? 'live_key_blocked' : 'not_configured'];
+    }
+    try {
+      $res = $this->request('DELETE', '/subscriptions/' . rawurlencode($subscriptionId), []);
+    }
+    catch (\RuntimeException $e) {
+      $msg = strtolower($e->getMessage());
+      if (str_contains($msg, 'canceled') || str_contains($msg, 'no such subscription')) {
+        return ['status' => 'canceled', 'id' => $subscriptionId];
+      }
+      return ['error' => $e->getMessage()];
+    }
+    $status = (string) ($res['status'] ?? '');
+    if ($status === '' || $status === 'canceled') {
+      return ['status' => 'canceled', 'id' => $subscriptionId];
+    }
+    return ['status' => $status, 'id' => $subscriptionId];
+  }
+
   public function hasWebhookSecret(): bool {
     return str_starts_with($this->webhookSecret, 'whsec_') && strlen($this->webhookSecret) >= 16;
   }

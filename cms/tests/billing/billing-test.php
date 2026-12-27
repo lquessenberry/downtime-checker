@@ -253,6 +253,9 @@ $ok('Checkout without a key returns not_configured', ($disabled->createCheckoutS
   'success_url' => 'https://example.test/ok', 'cancel_url' => 'https://example.test/no', 'reference' => 'sub-1',
 ])['error'] ?? '') === 'not_configured');
 $live = new StripeGateway('sk_live_this_must_never_be_used_here', 'whsec_abcdefghijklmnopqrstuv');
+$gwMode = new StripeGateway('sk_test_12345678901234567890', 'whsec_testsecret_123456');
+$ok('A test key expects test-mode webhook events', $gwMode->eventModeMatches(['livemode' => FALSE]) && !$gwMode->eventModeMatches(['livemode' => TRUE]) && !$gwMode->eventModeMatches([]));
+$ok('A live key expects live-mode webhook events', $live->expectsLiveMode() && $live->eventModeMatches(['livemode' => TRUE]) && !$live->eventModeMatches(['livemode' => FALSE]));
 $ok('Live Stripe keys are blocked', $live->blockedLiveKey() && !$live->isConfigured() && ($live->createCheckoutSession([
   'amount_cents' => 900, 'interval' => 'month', 'email' => 'a@b.c', 'plan_name' => 'X',
   'success_url' => 'https://example.test/ok', 'cancel_url' => 'https://example.test/no', 'reference' => 'sub-1',
@@ -300,6 +303,12 @@ $transport = static function (string $method, string $path, array $fields) use (
   if ($path === '/checkout/sessions/cs_scan_only') {
     return ['id' => 'cs_scan_only', 'payment_intent' => 'pi_scan_only', 'latest_charge' => 'ch_scan_only'];
   }
+  if ($method === 'DELETE' && str_starts_with($path, '/subscriptions/sub_')) {
+    return ['id' => substr($path, strlen('/subscriptions/')), 'status' => 'canceled'];
+  }
+  if ($path === '/charges/ch_partial_keep') {
+    return ['id' => 'ch_partial_keep', 'payment_intent' => 'pi_partial_keep', 'amount' => 700, 'amount_refunded' => 100, 'refunded' => FALSE, 'metadata' => []];
+  }
   return ['_error' => 'unexpected ' . $path];
 };
 $gw = new StripeGateway('sk_test_12345678901234567890', 'whsec_testsecret_123456', NULL, $transport);
@@ -318,6 +327,7 @@ $ok('Stubbed customer portal returns a test URL', ($portal['url'] ?? '') === 'ht
 $payload = json_encode([
   'id' => 'evt_test_1',
   'type' => 'checkout.session.completed',
+  'livemode' => FALSE,
   'data' => ['object' => ['id' => 'cs_test_abc', 'customer' => 'cus_1', 'subscription' => 'sub_1', 'client_reference_id' => 'sub-99']],
 ], JSON_THROW_ON_ERROR);
 $ts = $t0;
@@ -491,6 +501,71 @@ $ok('refund by charge id matches the nested invoice payment and leaves the other
   && $nestedPay && $nodes->load((int) reset($nestedPay))->get('field_payment_status')->value === 'refunded'
   && $reload($nested['subscription'])->get('field_sub_status')->value === 'canceled'
   && $reload($other['subscription'])->get('field_sub_status')->value !== 'canceled');
+$nestedInvoiceNode = $nestedPay ? $nodes->load((int) reset($nestedPay))->get('field_invoice')->entity : NULL;
+$ok('a full refund records the refund on the Drupal invoice', $nestedInvoiceNode && $reload($nestedInvoiceNode)->get('field_invoice_status')->value === 'refunded');
+
+$full = $billing->subscribe($member, 'full-refund-stripe@example-x.org');
+$full['subscription']->set('field_gateway', 'stripe')->set('field_gateway_ref', 'cus_full|sub_full_refund|cs_full')->set('field_sub_status', 'active')->save();
+$billing->handleStripeEvent([
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_full_refund',
+    'amount_paid' => 900,
+    'payment_intent' => 'pi_full_refund',
+    'parent' => ['subscription_details' => ['metadata' => ['subscription_nid' => (string) $full['subscription']->id()]]],
+  ]],
+], $t0);
+$callsBefore = count($calls);
+$ok('a full refund cancels the Stripe subscription', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_full_refund', 'payment_intent' => 'pi_full_refund', 'refunded' => TRUE, 'amount' => 900, 'amount_refunded' => 900]],
+], $t0) === 'refunded'
+  && $reload($full['subscription'])->get('field_sub_status')->value === 'canceled'
+  && (bool) array_filter(array_slice($calls, $callsBefore), static fn ($c) => ($c[0] ?? '') === 'DELETE' && ($c[1] ?? '') === '/subscriptions/sub_full_refund'));
+$callsBefore = count($calls);
+$ok('a second full refund cancels Stripe again without reactivating', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_full_refund', 'payment_intent' => 'pi_full_refund', 'refunded' => TRUE]],
+], $t0) === 'already_refunded'
+  && (bool) array_filter(array_slice($calls, $callsBefore), static fn ($c) => ($c[0] ?? '') === 'DELETE' && ($c[1] ?? '') === '/subscriptions/sub_full_refund')
+  && $reload($full['subscription'])->get('field_sub_status')->value === 'canceled');
+$ok('customer.subscription.deleted after a refund leaves the subscription canceled', $billing->handleStripeEvent([
+  'type' => 'customer.subscription.deleted',
+  'data' => ['object' => ['id' => 'sub_full_refund', 'customer' => 'cus_full', 'metadata' => ['subscription_nid' => (string) $full['subscription']->id()]]],
+], $t0) === 'canceled' && $reload($full['subscription'])->get('field_sub_status')->value === 'canceled');
+$ok('a later invoice.paid does not reactivate a refunded subscription', $billing->handleStripeEvent([
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_full_refund_later',
+    'amount_paid' => 900,
+    'parent' => ['subscription_details' => ['metadata' => ['subscription_nid' => (string) $full['subscription']->id()]]],
+  ]],
+], $t0) === 'canceled' && $reload($full['subscription'])->get('field_sub_status')->value === 'canceled');
+$ok('a later subscription update does not reactivate a refunded subscription', $billing->handleStripeEvent([
+  'type' => 'customer.subscription.updated',
+  'data' => ['object' => ['id' => 'sub_full_refund', 'status' => 'trialing', 'trial_end' => $t0 + 86400, 'metadata' => ['subscription_nid' => (string) $full['subscription']->id()]]],
+], $t0) === 'canceled' && $reload($full['subscription'])->get('field_sub_status')->value === 'canceled');
+
+$partial = $billing->subscribe($member, 'partial-refund@example-x.org');
+$partial['subscription']->set('field_gateway', 'stripe')->set('field_gateway_ref', 'cus_partial|sub_partial_keep|cs_partial')->set('field_sub_status', 'active')->save();
+$billing->handleStripeEvent([
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_partial_keep',
+    'amount_paid' => 700,
+    'payment_intent' => 'pi_partial_keep',
+    'parent' => ['subscription_details' => ['metadata' => ['subscription_nid' => (string) $partial['subscription']->id()]]],
+  ]],
+], $t0);
+$partialPay = $q('gs_payment')->condition('field_gateway_ref', 'in_partial_keep')->range(0, 1)->execute();
+$partialInvoice = $partialPay ? $nodes->load((int) reset($partialPay))->get('field_invoice')->entity : NULL;
+$callsBefore = count($calls);
+$billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_partial_keep', 'payment_intent' => 'pi_partial_keep', 'refunded' => FALSE, 'amount' => 700, 'amount_refunded' => 100]],
+], $t0);
+$ok('a partial refund does not cancel the subscription in Stripe', !(bool) array_filter(array_slice($calls, $callsBefore), static fn ($c) => ($c[0] ?? '') === 'DELETE'));
+$ok('a partial refund does not mark the invoice fully refunded', $partialInvoice && $reload($partialInvoice)->get('field_invoice_status')->value !== 'refunded');
 $billing->handleStripeEvent([
   'type' => 'checkout.session.completed',
   'data' => ['object' => [
@@ -663,6 +738,17 @@ $goodReq = Request::create('/billing/stripe/webhook', 'POST', [], [], [], [], $p
 $goodReq->headers->set('Stripe-Signature', $gw->sign($payload, $ts));
 $res = $ctl->webhook($goodReq);
 $ok('Webhook HTTP with a valid signature is 200 (unknown sub is acknowledged)', $res->getStatusCode() === 200 && str_contains((string) $res->getContent(), 'received'), (string) $res->getStatusCode() . ' ' . $res->getContent());
+$livePayload = json_encode([
+  'id' => 'evt_live_mismatch',
+  'type' => 'customer.subscription.updated',
+  'livemode' => TRUE,
+  'data' => ['object' => ['id' => 'sub_test_1', 'status' => 'trialing', 'metadata' => ['subscription_nid' => (string) $r['subscription']->id()]]],
+], JSON_THROW_ON_ERROR);
+$beforeLive = $reload($r['subscription'])->get('field_sub_status')->value;
+$liveReq = Request::create('/billing/stripe/webhook', 'POST', [], [], [], [], $livePayload);
+$liveReq->headers->set('Stripe-Signature', $gw->sign($livePayload, $ts));
+$liveRes = $ctl->webhook($liveReq);
+$ok('a signed live-mode event is rejected on a test key and changes nothing', $liveRes->getStatusCode() === 400 && str_contains((string) $liveRes->getContent(), 'livemode') && $reload($r['subscription'])->get('field_sub_status')->value === $beforeLive, (string) $liveRes->getStatusCode() . ' ' . $liveRes->getContent());
 
 $switcher->switchTo($mgr);
 [$c, $html] = $get('/admin/config/services/gs-billing');

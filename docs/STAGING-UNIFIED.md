@@ -48,7 +48,9 @@ Checkout now sends `subscription_data.metadata`, including `subscription_nid`, s
 
 A $0 trial invoice keeps the subscription in trial, records a 0-cent payment, and uses Stripe's trial period. It does not mark a 700-cent invoice paid and does not move `period_end` one month past the trial end.
 
-Refund events (`charge.refunded`, `charge.refund.updated`, `refund.created`, `refund.updated`) mark the matching payment refunded and end the linked subscription. A second refund event does not grant access again. Commerce refund handling uses the same `gs_billing` records and does not create a second subscription.
+The billing webhook and the Commerce webhook both check Stripe `livemode` against the configured key. A test key, stub mode, or a missing key accepts only `livemode=false`. A live key would accept only `livemode=true`. A mismatch, or a missing `livemode`, is rejected with HTTP 400 and does not change subscriptions, payments, or invoices. Live keys stay blocked for checkout.
+
+Refund events (`charge.refunded`, `charge.refund.updated`, `refund.created`, `refund.updated`) mark the matching payment refunded and end the linked subscription. A full refund also marks the Drupal invoice refunded and cancels the Stripe subscription, including when the same refund event arrives again. `customer.subscription.deleted` leaves that subscription canceled. A later `invoice.paid` or `customer.subscription.updated` does not turn a canceled or refunded subscription back on. A partial refund does not cancel the subscription in Stripe and does not mark the invoice fully refunded. Drupal still ends the linked subscription on a partial refund, which is the behavior already in place. A second refund event does not grant access again. Commerce refund handling uses the same `gs_billing` records and does not create a second subscription.
 
 ## Cache headers
 
