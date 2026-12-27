@@ -1697,6 +1697,28 @@
       }).join("") + '</ol></aside>';
   }
 
+  // Historical & mathematical notes — Daniel's 70 Weeks only.
+  function build70WeeksHistoricalNotes() {
+    return '<aside class="br5-separate-periods br5-70w-history-notes" aria-label="Historical and Mathematical Notes">' +
+      '<div class="br5-separate-title">Historical &amp; Mathematical Notes</div>' +
+      '<ol>' +
+        '<li><strong>The Talmudic Warning (<em>Babylonian Talmud, Sanhedrin 97b</em>):</strong>' +
+          '<blockquote class="br5-quote" style="margin:5px 0;">“Blasted be the bones of those who calculate the end.” — Rabbi Samuel bar Nahmani in the name of Rabbi Jonathan</blockquote>' +
+          'The Talmud warns against calculating the end, explaining that people would lose hope if a calculated date passed without the Messiah coming. Some Christian readers also connect this warning with Daniel 9, noting that its timetable points to the first century, before the Second Temple fell; the Talmud itself does not give that reason.' +
+        '</li>' +
+        '<li><strong>Messiah Had to Come Before AD 70 (Daniel 9:26):</strong> ' +
+          'Daniel 9:26 states that the Messiah is cut off <strong>before</strong> the city and sanctuary are destroyed. Since the Second Temple was destroyed in <strong>August AD 70</strong>, no one born after AD 70 can fulfill Daniel 9\'s timeline.' +
+          '<div class="br5-row br5-separate-refs"><button type="button" class="br5-ref-btn" data-ref="Daniel 9:26">Daniel 9:26</button></div>' +
+        '</li>' +
+        '<li><strong>Mathematical Odds Against Chance:</strong>' +
+          '<ul style="margin:5px 0 0;padding-left:20px;">' +
+            '<li><strong>Daniel 9\'s timing alone:</strong> An illustrative estimate considers the timing of Messiah\'s appearance within a 500-year window, His death at the 3½-year midpoint, and the permanent destruction of the Temple afterward. Treating these as independent, it suggests odds by pure chance of roughly <strong>1 in 10,000 to 1 in 100,000</strong>. This range is an approximation, not a formal calculation.</li>' +
+            '<li><strong>Combined with other Old Testament Messianic prophecies — Peter Stoner\'s classic apologetic estimate:</strong> In <em>Science Speaks</em>, mathematician Peter Stoner estimated the odds of one man fulfilling just <strong>8 specific Messianic prophecies</strong> by chance (including birth in Bethlehem, 30 pieces of silver, and pierced hands and feet) at <strong>1 in 10<sup>17</sup> (1 in 100 quadrillion)</strong>. He illustrated this as covering the entire state of Texas two feet deep in silver dollars, marking one coin, and picking that coin blindfolded on the first try.</li>' +
+          '</ul>' +
+        '</li>' +
+      '</ol></aside>';
+  }
+
   function openDaniel70Weeks() {
     var key = "bp-daniel-70-weeks";
     var p = createPanel(key, "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", { wide: true });
@@ -1823,6 +1845,7 @@
             '</div>';
 
           html += buildAbominationNote();
+          html += build70WeeksHistoricalNotes();
 
           // Compact Heavenly Signs artwork banner when viewing AD 66–70 milestones
           if (activeIdx >= 5) {
