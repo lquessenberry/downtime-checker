@@ -1639,6 +1639,11 @@
     }
     if (item.place) out.push('<span class="gsx-card-region">' + esc(item.place) + "</span>");
     if (item.category) out.push('<span class="ba-meta-row"><strong>Type:</strong> ' + esc(item.category) + (item.discovered ? ' · <strong>Discovered:</strong> ' + esc(item.discovered) : '') + "</span>");
+    var pictureLayer = item.br3Layer || item.xlKey;
+    if (root.GsaBibleScenesHtml && ["ba-archaeology", "ba-table-of-nations", "ba-natural-events", "ba-early-church", "ba-manuscripts"].indexOf(pictureLayer) !== -1) {
+      var picture = root.GsaBibleScenesHtml(pictureLayer + "|" + item.name);
+      if (picture) out.push(picture);
+    }
     if (item.desc) out.push('<span class="bf-text">' + esc(item.desc) + "</span>");
     if (item.ref) out.push('<span class="bf-ref">Scripture: ' + linkifyRefsHtml(item.ref) + "</span>");
     if (def.credit) out.push('<span class="gsx-card-credit">' + esc(def.credit) + "</span>");

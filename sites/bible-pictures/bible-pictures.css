@@ -76,3 +76,6 @@
 
 /* GS-344: show complete paintings, artifacts, and monuments of the Early Church & Revelation. */
 .bsp-img[src*="/early-church-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-345: show complete Church History, archaeological, and manuscript images. */
+.bsp-img[src*="/church-history-arch-"] { object-fit: contain; background: #080e1b; }

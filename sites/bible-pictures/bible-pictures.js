@@ -116,6 +116,137 @@
   // GS-309: Batches 3, 4 & 5 of Will's original illustrations (copyright-free).
   // Catalog of scene pictures + lookup by "<module>:<pin id>" or "<era layer>|<pin name>".
   var SCENE_CATALOG = {
+    // GS-345: Church History, Archaeology, Languages & Manuscripts.
+    "church-history-arch-ignatius.jpg": ["The Martyrdom of Ignatius of Antioch", "c. AD 107 · Acts 11:26; Philippians 1:21", "Ignatius, bishop of Antioch, wrote letters to churches while being taken under guard to Rome, where he was martyred."],
+    "church-history-arch-justin-martyr.jpg": ["Justin Martyr", "c. AD 155–165 · 1 Peter 3:15; John 1:1", "Justin, a philosopher who became a Christian, taught in Rome and wrote defenses of the Christian faith."],
+    "church-history-arch-irenaeus.jpg": ["Irenaeus of Lyon", "c. AD 180 · Luke 1:1–4; John 20:31", "Irenaeus, bishop of Lyon, defended the four Gospels and the apostolic faith in his writings against heresies."],
+    "church-history-arch-tertullian.jpg": ["Tertullian of Carthage", "c. AD 197–258 · Matthew 16:18; Ephesians 4:4–5", "Tertullian wrote in Latin at Carthage, defending Christians and declaring that the blood of the martyrs is the seed of the church."],
+    "church-history-arch-athanasius.jpg": ["Athanasius of Alexandria", "c. AD 230–367 · 2 Peter 3:15–16; 1 Timothy 5:18", "Athanasius defended the faith confessed at Nicaea. His festal letter of AD 367 listed the twenty-seven books of the New Testament."],
+    "church-history-arch-antony.jpg": ["Antony of Egypt", "c. AD 285–356 · Matthew 19:21; Hebrews 11:38", "Antony withdrew into the Egyptian desert to pray and live a life of discipline, inspiring many who followed him into monastic life."],
+    "church-history-arch-edict-of-milan.jpg": ["The Edict of Milan", "AD 313 · 1 Timothy 2:1–2; Acts 5:29", "In AD 313 Constantine and Licinius agreed at Milan to grant Christians freedom to worship throughout the Roman Empire."],
+    "church-history-arch-council-constantinople.jpg": ["The First Council of Constantinople", "AD 381 · Matthew 28:19; 2 Corinthians 13:14", "The council of AD 381 reaffirmed the faith of Nicaea and confessed the full deity of the Holy Spirit."],
+    "church-history-arch-jerome.jpg": ["Jerome at Work on the Scriptures", "AD 382–405 · Psalm 119:160; 2 Timothy 3:15", "Jerome settled in Bethlehem and translated the Bible into Latin. His translation became known as the Vulgate."],
+    "church-history-arch-augustine.jpg": ["Augustine of Hippo", "AD 395–430 · Romans 13:13–14; Psalm 46:1", "Augustine, bishop of Hippo in North Africa, wrote the Confessions and The City of God."],
+    "church-history-arch-carthage-basilica.jpg": ["Ruins of an Early Christian Basilica at Carthage", "AD 418 · Romans 5:12–21; Ephesians 2:8–9", "Carthage was a major center of the North African church, where bishops gathered in councils during the fourth and fifth centuries."],
+    "church-history-arch-chalcedon.jpg": ["The Council of Chalcedon", "AD 451 · John 1:14; Philippians 2:6–7", "In AD 451 the Council of Chalcedon confessed Jesus Christ as one person, truly God and truly man."],
+    "church-history-arch-patrick.jpg": ["Patrick Preaching in Ireland", "c. AD 432–461 · Acts 16:9; Romans 10:14", "Patrick returned to Ireland, where he had once been held captive, and preached the gospel there."],
+    "church-history-arch-early-christian-catacombs.jpg": ["Early Christians in the Catacombs of Rome", "AD 100–600 · Matthew 28:19–20; Acts 1:8", "The catacombs of Rome preserve the burial places and worship of early Christian communities."],
+    "church-history-arch-glendalough.jpg": ["The Monastic Settlement of Glendalough", "c. AD 432–600 · Isaiah 49:6; Romans 15:19", "Monasteries in Ireland and Britain became centers of prayer, learning, and missionary work in the early Celtic church."],
+    "church-history-arch-boniface.jpg": ["Boniface", "AD 723–754 · Matthew 28:19; Isaiah 44:14–17", "Boniface, an English monk, carried the gospel to the Frisians and Germans and is remembered for felling the sacred oak at Geismar."],
+    "church-history-arch-alfred.jpg": ["Alfred the Great", "AD 871–899 · Psalm 119:105; Deuteronomy 17:18–19", "Alfred, king of Wessex, defended his kingdom against Viking invasions and promoted Christian learning."],
+    "church-history-arch-francis.jpg": ["Francis of Assisi", "AD 1093–1226 · Romans 3:24–26; Matthew 10:7–9", "Francis of Assisi embraced a life of poverty and preaching, and his followers carried his message throughout Europe."],
+    "church-history-arch-aquinas.jpg": ["Thomas Aquinas", "AD 1252–1274 · 1 Peter 3:15; Romans 1:20", "Thomas Aquinas, a Dominican teacher at the University of Paris, wrote the Summa Theologiae."],
+    "church-history-arch-avignon.jpg": ["The Papal Palace at Avignon", "AD 1309–1417 · John 17:21; 1 Corinthians 1:12–13", "The papal court resided at Avignon for much of the fourteenth century, before the divisions of the Western Schism."],
+    "church-history-arch-hus-preaching.jpg": ["Jan Hus Preaching", "AD 1402–1414 · Acts 2:6, 8; 2 Timothy 4:2", "Jan Hus preached in Czech at the Bethlehem Chapel in Prague and called the church back to Scripture."],
+    "church-history-arch-hus-constance.jpg": ["The Martyrdom of Jan Hus at Constance", "AD 1415 · John 8:32; Acts 5:29", "Jan Hus was condemned by the Council of Constance and burned at the stake in AD 1415."],
+    "church-history-arch-savonarola.jpg": ["Girolamo Savonarola", "AD 1490–1498 · Amos 5:24; Jeremiah 7:3", "Savonarola preached repentance and church renewal in Florence during the 1490s."],
+    "church-history-arch-erasmus.jpg": ["The Greek New Testament of Erasmus", "AD 1516 · 2 Timothy 2:15; Acts 17:11", "Erasmus published his printed Greek New Testament with a Latin translation at Basel in AD 1516."],
+    "church-history-arch-book-of-kells.jpg": ["The Book of Kells", "AD 600–1500 · Psalm 119:105; Romans 10:17", "This illuminated Gospel book was produced by Celtic monks around AD 800."],
+    "church-history-arch-crusader-kingdoms.jpg": ["The Crusader Fortress of Krak des Chevaliers", "AD 636–1683 · Ecclesiastes 3:8; Psalm 46:9", "Krak des Chevaliers was one of the great fortresses held by the Crusader states in the Levant."],
+    "church-history-arch-diet-of-worms.jpg": ["Martin Luther at the Diet of Worms", "AD 1521 · Acts 4:19–20; Psalm 119:46", "At Worms in AD 1521 Luther refused to recant unless he was convinced by Scripture and clear reason."],
+    "church-history-arch-zwingli.jpg": ["Ulrich Zwingli", "AD 1519–1531 · John 6:63; 2 Timothy 3:16", "Zwingli preached through the Scriptures in Zurich and led the Reformation in that city."],
+    "church-history-arch-calvin.jpg": ["John Calvin", "AD 1536–1564 · Isaiah 42:8; Romans 11:36", "John Calvin ministered in Geneva and wrote the Institutes of the Christian Religion."],
+    "church-history-arch-oxford-martyrs.jpg": ["The Martyrdom of Latimer and Ridley", "AD 1555–1556 · Acts 7:59–60; 2 Timothy 4:7", "Hugh Latimer and Nicholas Ridley were burned at Oxford in AD 1555 during the reign of Mary I."],
+    "church-history-arch-john-knox.jpg": ["John Knox Preaching", "AD 1560 · Galatians 1:8; Acts 20:27", "John Knox preached during the Scottish Reformation, which established a Reformed church in Scotland in AD 1560."],
+    "church-history-arch-huguenots.jpg": ["The Edict of Nantes", "AD 1572–1598 · Psalm 46:1; Hebrews 11:37–38", "The Edict of Nantes, issued in AD 1598, granted religious rights to the French Protestants known as Huguenots."],
+    "church-history-arch-peace-of-westphalia.jpg": ["The Peace of Westphalia", "AD 1618–1648 · Psalm 46:9; Isaiah 2:4", "The treaties of AD 1648 ended the Thirty Years' War and reshaped the religious and political order of Europe."],
+    "church-history-arch-john-bunyan.jpg": ["John Bunyan", "AD 1660–1678 · Hebrews 11:13, 16; Philippians 3:14", "John Bunyan, an English Puritan preacher, wrote The Pilgrim's Progress while imprisoned at Bedford."],
+    "church-history-arch-john-wesley.jpg": ["John Wesley", "AD 1738–1779 · Ephesians 2:8; 1 Chronicles 16:24", "John Wesley traveled widely preaching the gospel, and his ministry helped give rise to the Methodist movement."],
+    "church-history-arch-william-carey.jpg": ["William Carey", "AD 1793–1834 · Isaiah 54:2–3; Matthew 28:19", "William Carey went to India in AD 1793 and worked at Serampore translating the Bible and spreading the gospel."],
+    "church-history-arch-adoniram-judson.jpg": ["Adoniram Judson", "AD 1813–1850 · Isaiah 49:6; Acts 13:47", "Adoniram Judson served in Burma, where he translated the Bible into Burmese."],
+    "church-history-arch-david-livingstone.jpg": ["David Livingstone", "AD 1841–1873 · Matthew 28:19; Isaiah 61:1", "David Livingstone traveled through the interior of Africa as a missionary and opposed the slave trade."],
+    "church-history-arch-hudson-taylor.jpg": ["Hudson Taylor", "AD 1854–1905 · Mark 16:15; Romans 15:20", "Hudson Taylor founded the China Inland Mission in AD 1865 to bring the gospel to inland China."],
+    "church-history-arch-charles-spurgeon.jpg": ["Charles Spurgeon", "AD 1854–1892 · Isaiah 45:22; 1 Corinthians 2:2", "Charles Spurgeon preached in London, where the Metropolitan Tabernacle opened for his congregation in AD 1861."],
+    "church-history-arch-reformation-wall.jpg": ["The Reformation Monument in Geneva", "AD 1517–1800 · Romans 1:17; Ephesians 2:8–9", "This monument in Geneva commemorates the leaders and spread of the Reformation in Europe."],
+    "church-history-arch-jamestown.jpg": ["The Old Church Tower at Jamestown", "1607 · Psalm 107:23–24, 30–31; Matthew 28:19", "The settlers of Jamestown held Anglican worship from their arrival in Virginia in 1607. This brick church tower dates from the seventeenth century."],
+    "church-history-arch-massachusetts-bay.jpg": ["John Winthrop", "1630 · Matthew 5:14–16", "John Winthrop led the Puritan settlers of Massachusetts Bay in 1630 and spoke of their community as a city upon a hill."],
+    "church-history-arch-roger-williams.jpg": ["The Landing of Roger Williams", "1636 · Romans 14:4–5; James 4:12", "Banished from Massachusetts Bay, Roger Williams founded Providence in 1636 as a place of religious liberty."],
+    "church-history-arch-jonathan-edwards.jpg": ["Jonathan Edwards", "1734–1741 · Habakkuk 3:2; Acts 2:37", "The preaching of Jonathan Edwards at Northampton, Massachusetts, accompanied the revival of the 1730s."],
+    "church-history-arch-cane-ridge.jpg": ["The Cane Ridge Meeting House", "1801 · Joel 2:28–29; Acts 2:17", "The Cane Ridge meeting house in Kentucky was the center of a great camp meeting revival in August 1801."],
+    "church-history-arch-haystack.jpg": ["The Haystack Monument", "1806 · Matthew 28:19–20; Isaiah 6:8", "This monument at Williams College commemorates the student prayer meeting of 1806 that helped begin the American foreign missionary movement."],
+    "church-history-arch-nez-perce-delegation.jpg": ["A Nez Perce Gathering", "1831 · Romans 10:14–15", "In 1831 members of the Nez Perce and Flathead peoples traveled to St. Louis seeking knowledge of the Christian faith."],
+    "church-history-arch-jason-lee.jpg": ["Jason Lee", "1834 · Isaiah 52:7", "Jason Lee, a Methodist missionary, established a mission in the Willamette Valley of Oregon in 1834."],
+    "church-history-arch-whitman-mission.jpg": ["The Site of the Whitman Mission", "1836–1847 · John 12:24; Isaiah 6:8", "Marcus and Narcissa Whitman established their mission at Waiilatpu among the Cayuse people in 1836."],
+    "church-history-arch-lapwai-printing.jpg": ["Henry Harmon Spalding", "1836–1847 · Romans 10:17; Psalm 119:130", "Henry and Eliza Spalding established the Lapwai mission among the Nez Perce, where the first printing press in the Pacific Northwest was used."],
+    "church-history-arch-moody.jpg": ["D. L. Moody", "1873–1889 · John 3:16; 2 Timothy 2:15", "D. L. Moody led urban revival meetings and founded the Bible institute in Chicago that later bore his name."],
+    "church-history-arch-justinian.jpg": ["Emperor Justinian I", "AD 529–534 · Romans 13:1–4; Romans 2:14–15", "Justinian ordered the collection and reform of Roman law, producing the Corpus Juris Civilis in the sixth century."],
+    "church-history-arch-alfred-law.jpg": ["The Laws of King Alfred", "c. AD 893 · Exodus 20–23; Matthew 7:12", "Alfred's law code began with laws drawn from the Ten Commandments and the book of Exodus."],
+    "church-history-arch-leiden-pilgrims.jpg": ["The Pieterskerk in Leiden", "1609–1620 · Hebrews 11:13–16; Exodus 19:8", "English Separatists lived at Leiden from 1609 before some of them sailed for America in 1620. Their pastor, John Robinson, was buried in this church."],
+    "church-history-arch-blackstone.jpg": ["Commentaries on the Laws of England", "1765–1769 · Romans 2:14–15; Psalm 19:7", "Published from 1765 to 1769, these commentaries described the laws of England and recognized the law of God as superior to human law."],
+    "church-history-arch-fundamental-orders.jpg": ["The Fundamental Orders of Connecticut", "January 14, 1639 · Deuteronomy 1:13; Exodus 18:21", "In 1639 the towns of Hartford, Windsor, and Wethersfield adopted the Fundamental Orders, an early written framework of government."],
+    "church-history-arch-body-of-liberties.jpg": ["The Seal of the Massachusetts Bay Colony", "December 1641 · Exodus 21–22; Leviticus 24:22; Deuteronomy 19:15", "The Massachusetts General Court adopted the Body of Liberties in December 1641, setting out the rights of the colony's inhabitants."],
+    "church-history-arch-harvard-law.jpg": ["Harvard Law School", "1870 · Isaiah 33:22; Malachi 3:6", "Harvard Law School introduced the case method of studying law under its dean in 1870."],
+    "church-history-arch-holmes.jpg": ["Oliver Wendell Holmes Jr.", "1881–1932 · Psalm 119:89; Isaiah 5:20", "Oliver Wendell Holmes Jr. published The Common Law in 1881 and served on the United States Supreme Court from 1902 to 1932."],
+    "church-history-arch-azusa.jpg": ["The Azusa Street Mission", "AD 1906 · Acts 2:4, 17", "The revival that began at the Azusa Street mission in Los Angeles in 1906 helped spread the Pentecostal movement around the world."],
+    "church-history-arch-edinburgh-1910.jpg": ["The World Missionary Conference at Edinburgh", "AD 1910 · Matthew 24:14; Mark 16:15", "Delegates from Protestant missionary societies met at Edinburgh in June 1910 to discuss the worldwide spread of the gospel."],
+    "church-history-arch-bonhoeffer.jpg": ["Dietrich Bonhoeffer", "AD 1934–1945 · John 14:6; Acts 5:29", "Dietrich Bonhoeffer opposed the Nazi regime and was associated with the Confessing Church in Germany. He was executed at Flossenbürg in 1945."],
+    "church-history-arch-israel-1948.jpg": ["The Declaration of the State of Israel", "AD 1948 · Ezekiel 37:21; Jeremiah 31:10", "On May 14, 1948, David Ben-Gurion proclaimed the establishment of the State of Israel in Tel Aviv."],
+    "church-history-arch-billy-graham.jpg": ["Billy Graham", "AD 1949–2005 · John 3:16; 2 Corinthians 5:20", "Billy Graham preached to large crowds around the world, beginning to gain wide attention with his Los Angeles meetings in 1949."],
+    "church-history-arch-wycliffe-translators.jpg": ["Cameron Townsend", "AD 1942–Present · Revelation 7:9; Romans 10:17", "Cameron Townsend began Bible translation work in Guatemala and founded the movement that became Wycliffe Bible Translators."],
+    "church-history-arch-chinese-church.jpg": ["Christian Worship in China", "AD 1949–Present · Matthew 16:18; Acts 2:46", "Christian congregations have continued to grow in China, including many unregistered house churches."],
+    "church-history-arch-korean-church.jpg": ["Yoido Full Gospel Church in Seoul", "AD 1953–Present · Acts 1:8; Acts 12:24", "The large congregations of Seoul reflect the rapid growth of the Korean church after the Korean War."],
+    "church-history-arch-african-church.jpg": ["A Christian Congregation in Nigeria", "AD 1960–Present · Psalm 68:31; Revelation 7:9", "Christians gather outside a church in Nigeria. Christianity grew rapidly across Sub-Saharan Africa during the second half of the twentieth century."],
+    "church-history-arch-latin-american-church.jpg": ["A Large Evangelical Church in São Paulo", "AD 1970–Present · Acts 1:8; Romans 10:15", "This church in São Paulo reflects the rapid growth of evangelical and Pentecostal churches in Brazil and throughout Latin America."],
+    "church-history-arch-african-church-nairobi.jpg": ["Nairobi Baptist Church", "AD 1960–Present · Revelation 7:9; Psalm 68:31", "Churches in Nairobi and across Kenya took part in the rapid growth of Christianity in Sub-Saharan Africa."],
+    "church-history-arch-latin-american-congregation.jpg": ["A Protestant Church in Brazil", "AD 1970–Present · Acts 1:8; Romans 10:14–15", "Protestant and evangelical churches expanded throughout Latin America, including Brazil and Guatemala."],
+    "church-history-arch-tel-dan.jpg": ["The Tel Dan Stele", "c. 841–835 BC (Discovered 1993) · 2 Kgs 8:28-29; 2 Kgs 9:15-27", "This Aramaic victory inscription contains the earliest known reference outside the Bible to the House of David."],
+    "church-history-arch-mesha.jpg": ["The Mesha Stele", "c. 840 BC (Discovered 1868) · 2 Kgs 3:4-27", "King Mesha of Moab recorded his rebellion against Israel on this stone, which also names the God of Israel."],
+    "church-history-arch-cyrus-cylinder.jpg": ["The Cyrus Cylinder", "539–538 BC (Discovered 1879) · Ezra 1:1-4; 2 Chr 36:22-23; Isa 44:28", "This clay cylinder records the conquest of Babylon by Cyrus the Great and his restoration of peoples and sanctuaries."],
+    "church-history-arch-siloam-inscription.jpg": ["The Siloam Inscription", "c. 701 BC (Discovered 1880) · 2 Kgs 20:20; 2 Chr 32:30", "This Hebrew inscription describes the digging of the tunnel that brought water into Jerusalem."],
+    "church-history-arch-merneptah.jpg": ["The Merneptah Stele", "c. 1208 BC (Discovered 1896) · Judg 1:1; Josh 24:1", "The victory stele of Pharaoh Merneptah contains the earliest known mention of Israel in an Egyptian inscription."],
+    "church-history-arch-lachish-letters.jpg": ["The Lachish Letters", "589–588 BC (Discovered 1935) · Jer 34:7", "These inscribed pottery fragments preserve messages sent to the commander at Lachish shortly before the Babylonian destruction of Jerusalem."],
+    "church-history-arch-ketef-hinnom.jpg": ["The Ketef Hinnom Silver Scrolls", "c. 650–600 BC (Discovered 1979) · Num 6:24-26", "These small silver scrolls bear the priestly blessing of Numbers 6 and are among the oldest known texts from the Hebrew Bible."],
+    "church-history-arch-black-obelisk.jpg": ["The Black Obelisk of Shalmaneser III", "c. 841–825 BC (Discovered 1846) · 2 Kgs 9:1-10:36", "This Assyrian monument depicts tribute brought by nations, including tribute associated with Jehu of Israel."],
+    "church-history-arch-taylor-prism.jpg": ["The Annals of Sennacherib", "c. 691 BC (Discovered 1830) · 2 Kgs 18:13–19:36; Isa 36–37", "Sennacherib's clay prism records his campaign in Judah and his claim to have shut up Hezekiah in Jerusalem."],
+    "church-history-arch-lachish-reliefs.jpg": ["The Lachish Reliefs", "c. 700–692 BC (Discovered 1847) · 2 Kgs 18:14-17; 2 Chr 32:9", "These Assyrian palace reliefs depict Sennacherib's siege and capture of the Judean city of Lachish."],
+    "church-history-arch-nabonidus.jpg": ["The Cylinder of Nabonidus", "c. 550–540 BC (Discovered 1854) · Dan 5:1-30", "In this cylinder Nabonidus prays for his eldest son Belshazzar, who is also named in the book of Daniel."],
+    "church-history-arch-hezekiah-bulla.jpg": ["Ancient Seals Associated with King Hezekiah", "c. 727–698 BC (Discovered 2009) · 2 Kgs 18:1-5; Isa 38:1", "Ancient seal impressions from Judah associated with the reign of Hezekiah, king of Judah."],
+    "church-history-arch-isaiah-bulla.jpg": ["The Ophel Excavations in Jerusalem", "c. 725–698 BC (Discovered 2009) · Isa 1:1; 2 Kgs 19:2", "Excavations in the Ophel area of Jerusalem uncovered ancient clay seals, including one bearing the name Isaiah."],
+    "church-history-arch-galilee-boat.jpg": ["The Ancient Boat from the Sea of Galilee", "c. 40 BC – AD 50 (Discovered 1986) · Mark 4:35-41; Luke 5:1-11", "This wooden fishing boat, discovered in 1986, dates to around the time of Jesus and his disciples."],
+    "church-history-arch-sergius-paulus.jpg": ["Paul before Sergius Paulus", "c. AD 45–50 (Discovered 1877+) · Acts 13:7-12", "At Paphos on Cyprus, the proconsul Sergius Paulus believed after hearing the word of God."],
+    "church-history-arch-temple-warning.jpg": ["The Temple Warning Inscription", "c. 20 BC – AD 70 (Discovered 1871) · Acts 21:28-29; Eph 2:14", "This Greek inscription warned Gentiles not to enter the inner courts of the Temple in Jerusalem."],
+    "church-history-arch-megiddo-gate.jpg": ["The Ancient Gate of Megiddo", "c. 970–931 BC (Excavated 1930s–1960s) · 1 Kgs 9:15", "The remains of the city gate at Megiddo recall the fortified royal city mentioned in the reign of Solomon."],
+    "church-history-arch-gezer-calendar.jpg": ["The Gezer Calendar", "c. 950–925 BC (Discovered 1908) · 1 Kgs 9:15-17", "This small limestone tablet lists the seasons of the agricultural year in an early Hebrew script."],
+    "church-history-arch-qeiyafa.jpg": ["The Khirbet Qeiyafa Ostracon", "c. 1020–980 BC (Discovered 2008) · 1 Sam 17:1-52", "This inscribed pottery fragment was found at Khirbet Qeiyafa, a fortified city overlooking the Valley of Elah."],
+    "church-history-arch-deir-alla.jpg": ["The Deir Alla Inscription", "c. 840–760 BC (Discovered 1967) · Num 22:5; Num 24:1-25", "This plaster inscription from Deir Alla in Jordan names Balaam son of Beor as a seer."],
+    "church-history-arch-jehoiachin.jpg": ["The Ration Tablet of King Jehoiachin", "592–569 BC (Discovered 1899–1917) · 2 Kgs 25:27-30; Jer 52:31-34", "This Babylonian tablet records rations for Jehoiachin, the captive king of Judah, and his sons."],
+    "church-history-arch-table-of-nations.jpg": ["The World as Peopled by the Descendants of Noah", "c. 2300–2000 BC (Genesis 10:21-31) · Gen 10:21-31; Gen 11:10-26", "An old map showing the lands associated with the descendants of Shem, Ham, and Japheth, as listed in Genesis 10."],
+    "church-history-arch-egyptian-pyramids.jpg": ["The Pyramids of Egypt", "c. 2300–2000 BC (Genesis 10:6-20) · Gen 10:6-20; Ps 105:23", "The pyramids of Giza stand in Egypt, the land called Mizraim in the Table of Nations."],
+    "church-history-arch-mycenae.jpg": ["The Lion Gate of Mycenae", "c. 2300–2000 BC (Genesis 10:2-5) · Gen 10:2-5; Ezek 38:2-6", "Ancient Mycenae was a major center of early Greece, among the Aegean lands associated with Javan."],
+    "church-history-arch-elam.jpg": ["An Inscribed Plaque from Ancient Elam", "c. 2300–2000 BC · Gen 10:22; Gen 14:1", "This glazed plaque comes from Chogha Zanbil and bears an inscription of an Elamite king."],
+    "church-history-arch-kition.jpg": ["Ancient Kition on Cyprus", "c. 2300–2000 BC · Gen 10:4; Num 24:24", "The archaeological remains of Kition on Cyprus preserve a city whose name is associated with Kittim."],
+    "church-history-arch-abram-egypt.jpg": ["Abram and Sarai on the Way to Egypt", "c. 2090 BC · Gen 12:10", "When famine struck Canaan, Abram and Sarai went down to Egypt, and Abram asked Sarai to say that she was his sister."],
+    "church-history-arch-isaac-gerber.jpg": ["Map of the Region of Gerar", "c. 1990 BC · Gen 26:1-12", "During a famine in the land, Isaac went to Gerar, where God blessed him and he reaped a hundredfold."],
+    "church-history-arch-joseph-granaries.jpg": ["Joseph Overseeing the Granaries of Egypt", "c. 1878–1871 BC · Gen 41:53-57; Gen 47:13", "Joseph gathered grain during the seven years of plenty to prepare Egypt for the seven years of famine."],
+    "church-history-arch-philistine-ark.jpg": ["The Ark of the Covenant among the Philistines", "c. 1080 BC · 1 Sam 5:6–6:5", "The Philistines captured the ark and placed it in the temple of Dagon, and the hand of the LORD came heavily upon their cities."],
+    "church-history-arch-michmash.jpg": ["Jonathan's Attack at Michmash", "c. 1040 BC · 1 Sam 14:15", "Jonathan and his armor bearer attacked the Philistine garrison at Michmash, and the earth quaked, throwing the Philistines into panic."],
+    "church-history-arch-david-famine.jpg": ["Rizpah and the Famine in David's Reign", "c. 990–987 BC · 2 Sam 21:1", "During David's reign a famine lasted three years because Saul had broken Israel's oath to the Gibeonites. Rizpah watched over the bodies of Saul's descendants."],
+    "church-history-arch-samaria-famine.jpg": ["The Famine during the Siege of Samaria", "c. 848 BC · 2 Kgs 6:24–7:20", "The Aramean siege brought severe famine to Samaria, until the LORD caused the besieging army to flee."],
+    "church-history-arch-solar-eclipse.jpg": ["A Total Solar Eclipse", "June 15, 763 BC · Jonah 3:1-10; Amos 8:9", "The Assyrian records note a solar eclipse in the year associated with Bur-Sagale, identified with the eclipse of June 15, 763 BC."],
+    "church-history-arch-amos-earthquake.jpg": ["The Ancient City of Hazor", "c. 760–750 BC (Est. Mw ~8.0) · Amos 1:1; Zech 14:5", "Hazor is among the sites where archaeologists have identified destruction associated with the great earthquake in the days of Uzziah and Amos."],
+    "church-history-arch-hezekiah-sundial.jpg": ["The Shadow Returns as a Sign to Hezekiah", "c. 702 BC · 2 Kgs 20:8-11; Isa 38:7-8", "As a sign that Hezekiah would recover, the LORD brought the shadow back ten steps on the dial of Ahaz."],
+    "church-history-arch-qumran-earthquake.jpg": ["Excavated Ruins at Qumran", "Spring 31 BC · Josephus Ant. 15.121 (Qumran fault)", "The remains of Qumran preserve traces of the earthquake that struck Judea in 31 BC."],
+    "church-history-arch-claudius-famine.jpg": ["The Prophet Agabus", "AD 45–48 · Acts 11:28-30", "Agabus foretold a great famine, which came during the reign of the emperor Claudius."],
+    "church-history-arch-council-ephesus.jpg": ["The Council of Ephesus", "AD 431 · Luke 1:35; Gal 4:4", "The Council of Ephesus in AD 431 affirmed the unity of Christ's person and recognized Mary as the mother of God."],
+    "church-history-arch-clement-rome.jpg": ["Clement of Rome", "AD 96–313 · Rom 1:7; 1 Pet 5:13", "Clement wrote from Rome to the church at Corinth near the end of the first century."],
+    "church-history-arch-edessa-peshitta.jpg": ["A Manuscript of the Syriac Peshitta", "c. AD 150–450 · Matt 28:19", "The Peshitta is the Syriac translation of the Bible used by the churches of Edessa and the wider Syriac-speaking world."],
+    "church-history-arch-etchmiadzin.jpg": ["The Cathedral of Etchmiadzin", "AD 301–405 · Acts 2:9", "Etchmiadzin is the historic center of the Armenian church. Armenia adopted Christianity as the state religion in the early fourth century."],
+    "church-history-arch-aksum-christian.jpg": ["Coins of King Ezana of Aksum", "c. AD 330–480 · Acts 8:26-39; Ps 68:31", "King Ezana of Aksum adopted Christianity in the fourth century, during the ministry of Frumentius."],
+    "church-history-arch-malabar-church.jpg": ["An Ancient Church of the Christians of Malabar", "c. AD 52–350 · John 20:28; Matt 28:19", "The Christians of Malabar in southern India trace their origins to the apostle Thomas."],
+    "church-history-arch-cappadocian-fathers.jpg": ["Basil of Caesarea", "AD 358–395 · 1 Pet 1:1", "Basil of Caesarea, one of the Cappadocian Fathers, helped clarify the church's teaching on the Trinity and organized care for the poor."],
+    "church-history-arch-p52.jpg": ["Papyrus 52", "c. AD 125–150 (Acquired 1920) · John 18:31-33, 37-38", "This small fragment of the Gospel of John is among the earliest surviving New Testament manuscripts."],
+    "church-history-arch-oxyrynchus.jpg": ["Papyrus 1 from Oxyrhynchus", "2nd–4th c. AD (Excavated 1896+) · Matt 1:1-9; Rom 1:1-7; Rev 13:18", "This fragment of the Gospel of Matthew was recovered from Oxyrhynchus in Egypt, where many early biblical papyri were found."],
+    "church-history-arch-chester-beatty.jpg": ["The Chester Beatty Papyrus of the Gospels", "c. AD 200–250 (Discovered 1930) · Rom–Heb; Gospels & Acts; Rev 9–17", "Papyrus 45, one of the Chester Beatty papyri, preserves portions of the four Gospels and Acts."],
+    "church-history-arch-bodmer.jpg": ["The Bodmer Papyrus 66", "c. AD 175–225 (Discovered 1952) · Luke 3–24; John 1–21", "Papyrus 66 preserves most of the Gospel of John and dates to around AD 200."],
+    "church-history-arch-sinaiticus.jpg": ["Codex Sinaiticus", "c. AD 330–360 (Found 1844–1859) · Complete NT + Greek OT (LXX)", "This fourth-century Greek manuscript, found at Saint Catherine's Monastery at Mount Sinai, contains the oldest surviving complete New Testament."],
+    "church-history-arch-vaticanus.jpg": ["Codex Vaticanus", "c. AD 300–350 (Catalogued 1475) · Greek OT (LXX) & NT (Matt–Heb 9)", "Codex Vaticanus is an early fourth-century Greek manuscript of the Bible preserved in the Vatican Library."],
+    "church-history-arch-alexandrinus.jpg": ["Codex Alexandrinus", "c. AD 400–440 (Gifted 1627) · Greek OT & NT (Best witness to Revelation)", "This fifth-century Greek Bible manuscript contains the Old and New Testaments."],
+    "church-history-arch-en-gedi.jpg": ["The En-Gedi Scroll", "1st–3rd c. AD (Virtually Unrolled 2015) · Lev 1:1–2:11", "This charred scroll was found in an ancient synagogue at En-Gedi. Imaging revealed a Hebrew text of Leviticus."],
+    "church-history-arch-nash.jpg": ["The Nash Papyrus", "c. 150–100 BC (Discovered 1902) · Exod 20:2-17; Deut 6:4-5", "This Hebrew papyrus contains the Ten Commandments and the opening of the Shema."],
+    "church-history-arch-aleppo.jpg": ["The Aleppo Codex", "c. AD 920–930 (Tiberias → Aleppo) · Hebrew Old Testament (Ben Asher)", "The Aleppo Codex is a tenth-century manuscript of the Hebrew Bible and an important witness to the Masoretic text."],
+    "church-history-arch-leningrad.jpg": ["The Leningrad Codex", "AD 1008–1009 (Copied in Cairo) · Complete Hebrew Old Testament", "Copied in AD 1008, the Leningrad Codex is the oldest complete manuscript of the Hebrew Bible."],
+    "church-history-arch-cairo-geniza.jpg": ["A Manuscript from the Cairo Geniza", "c. AD 600–1100 (Excavated 1896) · Hebrew OT, Targums & Aquila Greek", "The storeroom of the Ben Ezra Synagogue in Cairo preserved hundreds of thousands of manuscript fragments, including biblical texts."],
+    "church-history-arch-bezae.jpg": ["Codex Bezae", "c. AD 400–450 (Lyon Monastery) · Four Gospels & Acts (Greek + Latin)", "Codex Bezae is a fifth-century manuscript containing the Gospels and Acts in Greek and Latin."],
     // GS-344: Early Church & Revelation (AD 30 – AD 100).
     "early-church-ashdod.jpg": ["The Ancient Fortress of Ashdod-Yam", "Acts 8:40", "Philip was found at Azotus, ancient Ashdod, and preached in all the cities as he traveled to Caesarea."],
     "early-church-aeneas-lydda.jpg": ["Peter Heals Aeneas at Lydda", "Acts 9:32–35", "Peter healed Aeneas, who had been bedridden for eight years, and all who lived in Lydda and Sharon turned to the Lord."],
@@ -606,6 +737,198 @@
   };
 
   var SCENE_KEYS = {
+    "ba-archaeology|Dead Sea Scrolls (Qumran Caves)": ["dead-sea-scrolls-qumran-jar-caves.jpg"],
+    "ba-manuscripts|Qumran Great Isaiah Scroll (1QIsa-a)": ["dead-sea-scrolls-qumran-jar-caves.jpg"],
+    // GS-345: Church History, Archaeology, Languages & Manuscripts.
+    "bch:antioch-ignatius": ["church-history-arch-ignatius.jpg"],
+    "bch:smyrna-polycarp": ["smyrna-polycarp-roman-arena.jpg"],
+    "bch:rome-justin": ["church-history-arch-justin-martyr.jpg"],
+    "bch:lyon-irenaeus": ["church-history-arch-irenaeus.jpg"],
+    "bch:carthage-tertullian-cyprian": ["church-history-arch-tertullian.jpg"],
+    "bch:alexandria-canon": ["church-history-arch-athanasius.jpg"],
+    "bch:antony-monasticism": ["church-history-arch-antony.jpg"],
+    "bch:milan-edict": ["church-history-arch-edict-of-milan.jpg"],
+    "bch:constantinople-council": ["church-history-arch-council-constantinople.jpg"],
+    "bch:bethlehem-jerome": ["church-history-arch-jerome.jpg"],
+    "bch:hippo-augustine": ["church-history-arch-augustine.jpg"],
+    "bch:carthage-pelagian": ["church-history-arch-carthage-basilica.jpg"],
+    "bch:chalcedon-council": ["church-history-arch-chalcedon.jpg"],
+    "bch:armagh-patrick": ["church-history-arch-patrick.jpg"],
+    "bch:gregory-canterbury": ["early-church-gregory-rome.jpg"],
+    "bch:early-christian-world": ["church-history-arch-early-christian-catacombs.jpg"],
+    "bch:celtic-britain-ireland": ["church-history-arch-glendalough.jpg"],
+    "bch:fulda-boniface": ["church-history-arch-boniface.jpg"],
+    "bch:aachen-charlemagne": ["early-church-aachen.jpg"],
+    "bch:winchester-alfred": ["church-history-arch-alfred.jpg"],
+    "bch:great-schism": ["early-church-hagia-sophia.jpg"],
+    "bch:anselm-bernard-francis": ["church-history-arch-francis.jpg"],
+    "bch:paris-aquinas": ["church-history-arch-aquinas.jpg"],
+    "bch:avignon-schism": ["church-history-arch-avignon.jpg"],
+    "bch:prague-hus": ["church-history-arch-hus-preaching.jpg"],
+    "bch:constance-hus": ["church-history-arch-hus-constance.jpg"],
+    "bch:florence-savonarola": ["church-history-arch-savonarola.jpg"],
+    "bch:basel-erasmus": ["church-history-arch-erasmus.jpg"],
+    "bch:medieval-christendom": ["early-church-medieval-christendom.jpg"],
+    "bch:british-isles-medieval": ["church-history-arch-book-of-kells.jpg"],
+    "bch:crusades-conflicts-lands": ["church-history-arch-crusader-kingdoms.jpg"],
+    "bch:worms-diet": ["church-history-arch-diet-of-worms.jpg"],
+    "bch:zurich-zwingli": ["church-history-arch-zwingli.jpg"],
+    "bch:vilvoorde-tyndale": ["wycliffe-tyndale-bible-translation.jpg"],
+    "bch:geneva-calvin": ["church-history-arch-calvin.jpg"],
+    "bch:oxford-martyrs": ["church-history-arch-oxford-martyrs.jpg"],
+    "bch:edinburgh-knox": ["church-history-arch-john-knox.jpg"],
+    "bch:huguenots-nantes": ["church-history-arch-huguenots.jpg"],
+    "bch:thirty-years-war": ["church-history-arch-peace-of-westphalia.jpg"],
+    "bch:bedford-bunyan": ["church-history-arch-john-bunyan.jpg"],
+    "bch:wesley-newton-brainerd": ["church-history-arch-john-wesley.jpg"],
+    "bch:serampore-carey": ["church-history-arch-william-carey.jpg"],
+    "bch:burma-judson": ["church-history-arch-adoniram-judson.jpg"],
+    "bch:livingstone-africa": ["church-history-arch-david-livingstone.jpg"],
+    "bch:china-taylor": ["church-history-arch-hudson-taylor.jpg"],
+    "bch:london-spurgeon": ["church-history-arch-charles-spurgeon.jpg"],
+    "bch:reformation-europe": ["church-history-arch-reformation-wall.jpg"],
+    "bch:atlantic-awakening": ["great-awakening-open-air-preaching.jpg"],
+    "bam:jamestown": ["church-history-arch-jamestown.jpg"],
+    "bam:boston": ["church-history-arch-massachusetts-bay.jpg"],
+    "bam:providence": ["church-history-arch-roger-williams.jpg"],
+    "bam:northampton": ["church-history-arch-jonathan-edwards.jpg"],
+    "bam:black-robe": ["colonial-pastors-preaching-liberty.jpg"],
+    "bam:cane-ridge": ["church-history-arch-cane-ridge.jpg"],
+    "bam:haystack": ["church-history-arch-haystack.jpg"],
+    "bam:nez-perce-delegation": ["church-history-arch-nez-perce-delegation.jpg"],
+    "bam:jason-lee": ["church-history-arch-jason-lee.jpg"],
+    "bam:whitman": ["church-history-arch-whitman-mission.jpg"],
+    "bam:spalding": ["church-history-arch-lapwai-printing.jpg"],
+    "bam:moody": ["church-history-arch-moody.jpg"],
+    "bla:jerusalem": ["solomon-wisdom-judgment-court.jpg"],
+    "bla:constantinople": ["church-history-arch-justinian.jpg"],
+    "bla:winchester": ["church-history-arch-alfred-law.jpg"],
+    "bla:runnymede": ["magna-carta-runnymede.jpg"],
+    "bla:geneva": ["church-history-arch-calvin.jpg"],
+    "bla:scotland": ["lex-rex-law-is-king-1644.jpg"],
+    "bla:leiden": ["church-history-arch-leiden-pilgrims.jpg"],
+    "bla:oxford": ["church-history-arch-blackstone.jpg"],
+    "bla:hartford": ["church-history-arch-fundamental-orders.jpg"],
+    "bla:boston": ["church-history-arch-body-of-liberties.jpg"],
+    "bla:harvard": ["church-history-arch-harvard-law.jpg"],
+    "bla:holmes": ["church-history-arch-holmes.jpg"],
+    "bch:azusa-street": ["church-history-arch-azusa.jpg"],
+    "bch:edinburgh-1910": ["church-history-arch-edinburgh-1910.jpg"],
+    "bch:barmen-bonhoeffer": ["church-history-arch-bonhoeffer.jpg"],
+    "bch:israel-1948": ["church-history-arch-israel-1948.jpg"],
+    "bch:billy-graham": ["church-history-arch-billy-graham.jpg"],
+    "bch:wycliffe-translators": ["church-history-arch-wycliffe-translators.jpg"],
+    "bch:china-house-church": ["church-history-arch-chinese-church.jpg"],
+    "bch:seoul-korea": ["church-history-arch-korean-church.jpg"],
+    "bch:africa-growth": ["church-history-arch-african-church.jpg"],
+    "bch:latin-america-growth": ["church-history-arch-latin-american-church.jpg"],
+    "bch:africa-christianity": ["church-history-arch-african-church-nairobi.jpg"],
+    "bch:latin-america-christianity": ["church-history-arch-latin-american-congregation.jpg"],
+    "ba-archaeology|Tel Dan Stele ('House of David')": ["church-history-arch-tel-dan.jpg"],
+    "ba-archaeology|Mesha Stele (Moabite Stone)": ["church-history-arch-mesha.jpg"],
+    "ba-archaeology|Cyrus Cylinder": ["church-history-arch-cyrus-cylinder.jpg"],
+    "ba-archaeology|Hezekiah's Tunnel & Siloam Inscription": ["church-history-arch-siloam-inscription.jpg"],
+    "ba-archaeology|Pilate Stone": ["life-jesus-pilate-stone.jpg"],
+    "ba-archaeology|Caiaphas Ossuary": ["life-jesus-caiaphas-ossuary.jpg"],
+    "ba-archaeology|Merneptah Stele ('Israel Stele')": ["church-history-arch-merneptah.jpg"],
+    "ba-archaeology|Lachish Letters (Ostraca)": ["church-history-arch-lachish-letters.jpg"],
+    "ba-archaeology|Ketef Hinnom Silver Scrolls": ["church-history-arch-ketef-hinnom.jpg"],
+    "ba-archaeology|Black Obelisk of Shalmaneser III": ["church-history-arch-black-obelisk.jpg"],
+    "ba-archaeology|Taylor Prism of Sennacherib": ["church-history-arch-taylor-prism.jpg"],
+    "ba-archaeology|Lachish Reliefs of Sennacherib": ["church-history-arch-lachish-reliefs.jpg"],
+    "ba-archaeology|Nabonidus Cylinder (Belshazzar)": ["church-history-arch-nabonidus.jpg"],
+    "ba-archaeology|King Hezekiah Royal Bulla": ["church-history-arch-hezekiah-bulla.jpg"],
+    "ba-archaeology|Isaiah the Prophet Bulla": ["church-history-arch-isaiah-bulla.jpg"],
+    "ba-archaeology|Pool of Siloam (Second Temple)": ["life-jesus-pool-of-siloam.jpg"],
+    "ba-archaeology|Pool of Bethesda (Five Porticoes)": ["life-jesus-pool-of-bethesda.jpg"],
+    "ba-archaeology|Capernaum Synagogue & Peter's House": ["life-jesus-capernaum-synagogue.jpg"],
+    "ba-archaeology|Sea of Galilee 1st-Century Boat": ["church-history-arch-galilee-boat.jpg"],
+    "ba-archaeology|Erastus Inscription": ["early-church-erastus-corinth.jpg"],
+    "ba-archaeology|Gallio Inscription (Delphi)": ["early-church-gallio-delphi.jpg"],
+    "ba-archaeology|Politarch Inscription (Thessalonica)": ["early-church-thessalonica-inscription.jpg"],
+    "ba-archaeology|Sergius Paulus Inscriptions": ["church-history-arch-sergius-paulus.jpg"],
+    "ba-archaeology|Temple Warning Inscription (Soreg)": ["church-history-arch-temple-warning.jpg"],
+    "ba-archaeology|Megiddo Six-Chambered Solomonic Gate": ["church-history-arch-megiddo-gate.jpg"],
+    "ba-archaeology|Gezer Calendar": ["church-history-arch-gezer-calendar.jpg"],
+    "ba-archaeology|Khirbet Qeiyafa Ostracon": ["church-history-arch-qeiyafa.jpg"],
+    "ba-archaeology|Deir Alla Balaam Inscription": ["church-history-arch-deir-alla.jpg"],
+    "ba-archaeology|Jehoiachin Ration Tablets": ["church-history-arch-jehoiachin.jpg"],
+    "ba-table-of-nations|Lineage of Shem (Semitic Peoples)": ["church-history-arch-table-of-nations.jpg"],
+    "ba-table-of-nations|Lineage of Ham (Canaan, Egypt, Cush, Put)": ["church-history-arch-egyptian-pyramids.jpg"],
+    "ba-table-of-nations|Lineage of Japheth (Mediterranean, Anatolia & North)": ["church-history-arch-mycenae.jpg"],
+    "ba-table-of-nations|Arphaxad / Ur (Shem)": ["abraham-leaving-ur-caravan.jpg"],
+    "ba-table-of-nations|Asshur / Assyria (Shem)": ["empire-assur-ziggurat-ruins.jpg"],
+    "ba-table-of-nations|Elam / Susa (Shem)": ["church-history-arch-elam.jpg"],
+    "ba-table-of-nations|Aram / Syria (Shem)": ["intertest-damascus.jpg"],
+    "ba-table-of-nations|Mizraim / Egypt (Ham)": ["church-history-arch-egyptian-pyramids.jpg"],
+    "ba-table-of-nations|Cush / Nubia (Ham)": ["intertest-kush-meroe.jpg"],
+    "ba-table-of-nations|Canaan / Sidon to Gaza (Ham)": ["early-church-sidon.jpg"],
+    "ba-table-of-nations|Put / Libya (Ham)": ["early-church-cyrene.jpg"],
+    "ba-table-of-nations|Javan / Ionia & Greece (Japheth)": ["church-history-arch-mycenae.jpg"],
+    "ba-table-of-nations|Kittim / Cyprus (Japheth)": ["church-history-arch-kition.jpg"],
+    "ba-table-of-nations|Madai / Media (Japheth)": ["early-church-media.jpg"],
+    "ba-table-of-nations|Gomer, Tubal & Meshech (Japheth)": ["scythian-cimmerian-steppe-riders.jpg"],
+    "ba-natural-events|Destruction of Sodom & Gomorrah": ["sodom-gomorrah-judgment.jpg"],
+    "ba-natural-events|Famine in Canaan (Abram goes to Egypt)": ["church-history-arch-abram-egypt.jpg"],
+    "ba-natural-events|Famine in Gerar (Isaac)": ["church-history-arch-isaac-gerber.jpg"],
+    "ba-natural-events|Seven-Year Nile Famine (Joseph in Egypt)": ["church-history-arch-joseph-granaries.jpg"],
+    "ba-natural-events|Plague 1–3: Nile Blood, Frogs & Gnats": ["plague-01-nile-blood.jpg"],
+    "ba-natural-events|Plague 4–6: Flies, Livestock Pestilence & Boils": ["plague-05-livestock-egypt.jpg"],
+    "ba-natural-events|Plague 7–8: Fiery Hailstorm & Locust Swarm": ["plague-08-locusts-egypt.jpg"],
+    "ba-natural-events|Plague 9–10: Three Days of Darkness & Passover": ["plague-09-three-days-darkness.jpg"],
+    "ba-natural-events|Mount Sinai Quake & Theophany": ["mount-sinai-ten-commandments.jpg"],
+    "ba-natural-events|Jordan River Dammed at Adam (Landslide)": ["crossing-jordan-ark-gilgal.jpg"],
+    "ba-natural-events|Walls of Jericho Collapse": ["jericho-walls-falling.jpg"],
+    "ba-natural-events|Beth-Horon Hailstorm & Joshua's Long Day": ["joshua-sun-stand-still-gibeon.jpg"],
+    "ba-natural-events|Famine in Bethlehem (Book of Ruth)": ["ruth-and-naomi-bethlehem-fields.jpg"],
+    "ba-natural-events|Plague of the Philistine Cities (Ark Captivity)": ["church-history-arch-philistine-ark.jpg"],
+    "ba-natural-events|Michmash Earthquake (Jonathan's Raid)": ["church-history-arch-michmash.jpg"],
+    "ba-natural-events|Three-Year Famine in David's Reign": ["church-history-arch-david-famine.jpg"],
+    "ba-natural-events|Three-and-a-Half-Year Drought of Elijah": ["elijah-brook-cherith-ravens.jpg"],
+    "ba-natural-events|Samaria Siege Famine": ["church-history-arch-samaria-famine.jpg"],
+    "ba-natural-events|Assyrian Bur-Sagale Total Solar Eclipse": ["church-history-arch-solar-eclipse.jpg"],
+    "ba-natural-events|Amos's Great Earthquake (Uzziah's Reign)": ["church-history-arch-amos-earthquake.jpg"],
+    "ba-natural-events|Hezekiah's Sundial Shadow Reversal": ["church-history-arch-hezekiah-sundial.jpg"],
+    "ba-natural-events|Pestilence in Sennacherib's Camp": ["hezekiah-sennacherib-jerusalem.jpg"],
+    "ba-natural-events|Babylonian Siege Famine of Jerusalem": ["jeremiah-weeping-jerusalem-586bc.jpg"],
+    "ba-natural-events|Judean Earthquake of 31 BC (Herod's Reign)": ["church-history-arch-qumran-earthquake.jpg"],
+    "ba-natural-events|Crucifixion Darkness & Jerusalem Earthquake (AD 31 / AD 33)": ["calvary-three-crosses-golgotha.jpg"],
+    "ba-natural-events|Famine Under Emperor Claudius (Agabus)": ["church-history-arch-claudius-famine.jpg"],
+    "ba-natural-events|Philippi Prison Earthquake": ["paul-silas-philippi-prison-earthquake.jpg"],
+    "ba-natural-events|Laodicea & Colossae Earthquake (AD 60)": ["laodicea-lukewarm-aqueduct-ruins.jpg"],
+    "ba-early-church|First Council of Nicaea": ["council-of-nicaea-ad325.jpg"],
+    "ba-early-church|First Council of Constantinople": ["church-history-arch-council-constantinople.jpg"],
+    "ba-early-church|Council of Ephesus": ["church-history-arch-council-ephesus.jpg"],
+    "ba-early-church|Council of Chalcedon": ["church-history-arch-chalcedon.jpg"],
+    "ba-early-church|Council of Carthage (NT Canon)": ["church-history-arch-carthage-basilica.jpg"],
+    "ba-early-church|Rome (Clement & Early Martyrs)": ["church-history-arch-clement-rome.jpg"],
+    "ba-early-church|Antioch (Ignatius & John Chrysostom)": ["church-history-arch-ignatius.jpg"],
+    "ba-early-church|Alexandria (Athanasius, Clement & Origen)": ["church-history-arch-athanasius.jpg"],
+    "ba-early-church|Smyrna (Martyrdom of Polycarp)": ["smyrna-polycarp-roman-arena.jpg"],
+    "ba-early-church|Lyon, Gaul (Irenaeus)": ["church-history-arch-irenaeus.jpg"],
+    "ba-early-church|Carthage (Tertullian & Cyprian)": ["church-history-arch-tertullian.jpg"],
+    "ba-early-church|Hippo Regius (Augustine)": ["church-history-arch-augustine.jpg"],
+    "ba-early-church|Bethlehem (Jerome & the Latin Vulgate)": ["church-history-arch-jerome.jpg"],
+    "ba-early-church|Caesarea Maritima (Origen & Eusebius)": ["empire-caesarea-maritima-ruins.jpg"],
+    "ba-early-church|Milan (Edict of Milan & Ambrose)": ["church-history-arch-edict-of-milan.jpg"],
+    "ba-early-church|Edessa (Syriac Church & Peshitta)": ["church-history-arch-edessa-peshitta.jpg"],
+    "ba-early-church|Vagharshapat, Armenia (First Christian Nation)": ["church-history-arch-etchmiadzin.jpg"],
+    "ba-early-church|Aksum, Ethiopia (Ezana & Frumentius)": ["church-history-arch-aksum-christian.jpg"],
+    "ba-early-church|Muziris / Malabar Coast, India (St. Thomas)": ["church-history-arch-malabar-church.jpg"],
+    "ba-early-church|Cappadocia (Basil, Gregory of Nazianzus & Nyssa)": ["church-history-arch-cappadocian-fathers.jpg"],
+    "ba-manuscripts|Rylands Library Papyrus P52": ["church-history-arch-p52.jpg"],
+    "ba-manuscripts|Oxyrhynchus Papyri (P1, P13, P15, P115+)": ["church-history-arch-oxyrynchus.jpg"],
+    "ba-manuscripts|Chester Beatty Papyri (P45, P46, P47)": ["church-history-arch-chester-beatty.jpg"],
+    "ba-manuscripts|Bodmer Papyri (P66 & P75)": ["church-history-arch-bodmer.jpg"],
+    "ba-manuscripts|Codex Sinaiticus (Aleph / 01)": ["church-history-arch-sinaiticus.jpg"],
+    "ba-manuscripts|Codex Vaticanus (B / 03)": ["church-history-arch-vaticanus.jpg"],
+    "ba-manuscripts|Codex Alexandrinus (A / 02)": ["church-history-arch-alexandrinus.jpg"],
+    "ba-manuscripts|En-Gedi Leviticus Scroll": ["church-history-arch-en-gedi.jpg"],
+    "ba-manuscripts|Nash Papyrus": ["church-history-arch-nash.jpg"],
+    "ba-manuscripts|Aleppo Codex (Keter Aram Tzova)": ["church-history-arch-aleppo.jpg"],
+    "ba-manuscripts|Leningrad Codex (B19A)": ["church-history-arch-leningrad.jpg"],
+    "ba-manuscripts|Cairo Geniza Biblical Fragments": ["church-history-arch-cairo-geniza.jpg"],
+    "ba-manuscripts|Codex Bezae Cantabrigiensis (D / 05)": ["church-history-arch-bezae.jpg"],
     // GS-344: Early Church & Revelation (AD 30 – AD 100).
     "era:be-apostles|Damascus": ["road-to-damascus-paul.jpg"],
     "era:be-apostles|Samaria": ["early-church-philip-samaria.jpg"],
@@ -2313,6 +2636,576 @@
     "Revelation & First-Century Context (AD 65–96)||Roman Province of Asia & Seven Churches Mail Circuit (c. AD 65–96)": ["early-church-seven-churches.jpg"],
     "Revelation & First-Century Context (AD 65–96)||First-Century Roman Mediterranean / Imperial Cult Sphere (AD 64–96)": ["early-church-imperial-cult.jpg"],
   });
+  // GS-345: Church History & Archaeology pictures for Website View and the globe.
+  Object.assign(AUTO_SELECTED, {
+  "Early Church, Fathers & Councils (AD 100–600)||Antioch — Ignatius & the Apostolic Fathers": [
+    "church-history-arch-ignatius.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Smyrna — Martyrdom of Polycarp": [
+    "smyrna-polycarp-roman-arena.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Rome — Justin Martyr & Early Apologetics": [
+    "church-history-arch-justin-martyr.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Lyon — Irenaeus & the Defense of the Four Gospels": [
+    "church-history-arch-irenaeus.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Carthage — Tertullian & Cyprian": [
+    "church-history-arch-tertullian.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Alexandria — Origen, Athanasius & the New Testament Canon": [
+    "church-history-arch-athanasius.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Egyptian Desert (Mt. Colzim / Wadi El Natrun) — Antony of Egypt & the Birth of Desert Monasticism": [
+    "church-history-arch-antony.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Milan — Edict of Milan Legalizing Christianity": [
+    "church-history-arch-edict-of-milan.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Constantinople — First Council of Constantinople": [
+    "church-history-arch-council-constantinople.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Bethlehem — Jerome Translates the Latin Vulgate": [
+    "church-history-arch-jerome.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Hippo Regius — Augustine of Hippo (Confessions & City of God)": [
+    "church-history-arch-augustine.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Carthage — Pelagian Controversy & Council of Carthage": [
+    "church-history-arch-carthage-basilica.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Chalcedon — Council of Chalcedon": [
+    "church-history-arch-chalcedon.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Armagh, Ireland — Patrick & the Celtic Missions": [
+    "church-history-arch-patrick.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Rome / Canterbury — Pope Gregory the Great & the Mission to Anglo-Saxon England": [
+    "early-church-gregory-rome.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Early Christian World across the Roman Empire (AD 100–600)": [
+    "church-history-arch-early-christian-catacombs.jpg"
+  ],
+  "Early Church, Fathers & Councils (AD 100–600)||Celtic mission lands: Ireland & Britain (c. AD 432–600)": [
+    "church-history-arch-glendalough.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Fulda / Geismar — Boniface & Gospel Missions to Germany": [
+    "church-history-arch-boniface.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Aachen — Charlemagne & Carolingian Biblical Literacy": [
+    "early-church-aachen.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Winchester, Wessex — Alfred the Great & Christian Learning": [
+    "church-history-arch-alfred.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Constantinople & Rome — Great Schism Between East and West": [
+    "early-church-hagia-sophia.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Canterbury / Clairvaux / Assisi — Anselm, Bernard of Clairvaux & Francis of Assisi": [
+    "church-history-arch-francis.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Paris — Thomas Aquinas & Medieval Scholasticism": [
+    "church-history-arch-aquinas.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Avignon, France / Constance — Avignon Papacy & the Great Western Schism": [
+    "church-history-arch-avignon.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Prague — Jan Hus Preaching Scripture in the Vernacular": [
+    "church-history-arch-hus-preaching.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Constance — Trial & Martyrdom of Jan Hus": [
+    "church-history-arch-hus-constance.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Florence — Girolamo Savonarola & Calls for Church Renewal": [
+    "church-history-arch-savonarola.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Rotterdam / Basel — Erasmus Publishes the Greek New Testament": [
+    "church-history-arch-erasmus.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Medieval Christendom & Pre-Reformer Centers (AD 600–1500)": [
+    "early-church-medieval-christendom.jpg"
+  ],
+  "Medieval Church, Monasteries & Pre-Reformers (AD 600–1500)||Britain & Ireland in Medieval Christendom (AD 600–1500)": [
+    "church-history-arch-book-of-kells.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Lands of the Crusades & Christian–Islamic Conflicts (AD 636–1683)": [
+    "church-history-arch-crusader-kingdoms.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Worms — Diet of Worms (“Here I Stand”)": [
+    "church-history-arch-diet-of-worms.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Zurich — Ulrich Zwingli & the Swiss Reformation": [
+    "church-history-arch-zwingli.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Vilvoorde, Belgium — William Tyndale's English New Testament & Martyrdom": [
+    "wycliffe-tyndale-bible-translation.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Geneva — John Calvin, Institutes & the Geneva Bible": [
+    "church-history-arch-calvin.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Oxford, England — English Reformation Martyrs: Cranmer, Latimer & Ridley": [
+    "church-history-arch-oxford-martyrs.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Edinburgh — John Knox & the Scottish Reformation": [
+    "church-history-arch-john-knox.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Paris / Nantes, France — French Huguenots, St. Bartholomew's Day & the Edict of Nantes": [
+    "church-history-arch-huguenots.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Prague / Münster — Thirty Years War & the Peace of Westphalia": [
+    "church-history-arch-peace-of-westphalia.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Bedford, England — John Bunyan & the English Puritans": [
+    "church-history-arch-john-bunyan.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||London / Olney / New Jersey — John Wesley, John Newton & David Brainerd": [
+    "church-history-arch-john-wesley.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Serampore, India — William Carey & Modern Protestant Missions": [
+    "church-history-arch-william-carey.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Rangoon / Ava, Burma — Adoniram Judson & Burmese Bible Translation": [
+    "church-history-arch-adoniram-judson.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Victoria Falls / Chitambo, Africa — David Livingstone & Interior African Missions": [
+    "church-history-arch-david-livingstone.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Shanghai / Inland China — Hudson Taylor & the China Inland Mission": [
+    "church-history-arch-hudson-taylor.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||London — Charles Spurgeon & the Metropolitan Tabernacle": [
+    "church-history-arch-charles-spurgeon.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Reformation Europe (AD 1517–1800)": [
+    "church-history-arch-reformation-wall.jpg"
+  ],
+  "Reformation, Awakenings & Global Missions (AD 1500–1900)||Atlantic Awakening: Puritan New England & the First Great Awakening (AD 1620–1800)": [
+    "great-awakening-open-air-preaching.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Jamestown Church & First Anglican Worship": [
+    "church-history-arch-jamestown.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Massachusetts Bay Colony & “A City Upon a Hill”": [
+    "church-history-arch-massachusetts-bay.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Providence & Religious Liberty — Roger Williams": [
+    "church-history-arch-roger-williams.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||First Great Awakening — Jonathan Edwards at Northampton": [
+    "church-history-arch-jonathan-edwards.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Black Robe Regiment & Roots of the American Republic": [
+    "colonial-pastors-preaching-liberty.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Cane Ridge Revival & the Second Great Awakening": [
+    "church-history-arch-cane-ridge.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Haystack Prayer Meeting & the Birth of American Foreign Missions": [
+    "church-history-arch-haystack.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Nez Perce & Flathead Delegation to St. Louis — Seeking the “Book of Heaven”": [
+    "church-history-arch-nez-perce-delegation.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Jason Lee's Willamette Valley Mission": [
+    "church-history-arch-jason-lee.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Marcus & Narcissa Whitman — Waiilatpu Mission": [
+    "church-history-arch-whitman-mission.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||Henry & Eliza Spalding — Lapwai Mission & the First Printing Press in the Pacific Northwest": [
+    "church-history-arch-lapwai-printing.jpg"
+  ],
+  "American & Frontier Missions (1607–1900)||D. L. Moody & Urban Revival / the Bible Institute": [
+    "church-history-arch-moody.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Jerusalem — Biblical Jurisprudence, Courts at the Gate & the King under God's Law": [
+    "solomon-wisdom-judgment-court.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Constantinople — Justinian's Corpus Juris Civilis & Christian Roman Law": [
+    "church-history-arch-justinian.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Winchester — Alfred the Great's Doom Book": [
+    "church-history-arch-alfred-law.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Runnymede — Magna Carta & the Higher Law above the King": [
+    "magna-carta-runnymede.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Geneva — John Calvin, Limited Jurisdiction & the Separation of Powers": [
+    "church-history-arch-calvin.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||St. Andrews, Scotland — Samuel Rutherford's Lex, Rex (1644)": [
+    "lex-rex-law-is-king-1644.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Leiden — The Pilgrims' Covenant Community before the Mayflower": [
+    "church-history-arch-leiden-pilgrims.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Oxford — Sir William Blackstone's Commentaries on the Laws of England": [
+    "church-history-arch-blackstone.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Hartford — Fundamental Orders of Connecticut": [
+    "church-history-arch-fundamental-orders.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Boston — Massachusetts Body of Liberties": [
+    "church-history-arch-body-of-liberties.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Harvard Law School, Cambridge — Christopher Columbus Langdell & the Case Method": [
+    "church-history-arch-harvard-law.jpg"
+  ],
+  "Law & Legal Theory in America (c. 1446 BC–Present)||Washington, D.C. — Oliver Wendell Holmes Jr., Legal Positivism & Realism": [
+    "church-history-arch-holmes.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Los Angeles — Azusa Street Revival & Global Pentecostal Movement": [
+    "church-history-arch-azusa.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Edinburgh — World Missionary Conference": [
+    "church-history-arch-edinburgh-1910.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Barmen / Flossenbürg, Germany — Confessing Church & Dietrich Bonhoeffer": [
+    "church-history-arch-bonhoeffer.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Tel Aviv / Jerusalem — Establishment of the Modern State of Israel": [
+    "church-history-arch-israel-1948.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Los Angeles / London / Worldwide — Billy Graham Crusades": [
+    "church-history-arch-billy-graham.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Guatemala / Dallas / Worldwide — Wycliffe Bible Translators & 3,700+ Language Translations": [
+    "church-history-arch-wycliffe-translators.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Beijing / Henan, China — Growth of the Chinese House Church Movement": [
+    "church-history-arch-chinese-church.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Seoul, South Korea — Korean Church Revival & Global Mission Sending": [
+    "church-history-arch-korean-church.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Lagos / Nairobi, Africa — Rapid Growth of Sub-Saharan African Christianity": [
+    "church-history-arch-african-church.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||São Paulo / Latin America — Evangelical Growth Across Latin America": [
+    "church-history-arch-latin-american-church.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Sub-Saharan African Christianity (AD 1960–Present)": [
+    "church-history-arch-african-church-nairobi.jpg"
+  ],
+  "Modern Church, Bible Translation & Israel (AD 1900–Present)||Evangelical Growth Across Latin America (AD 1970–Present)": [
+    "church-history-arch-latin-american-congregation.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Tel Dan Stele ('House of David')": [
+    "church-history-arch-tel-dan.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Mesha Stele (Moabite Stone)": [
+    "church-history-arch-mesha.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Cyrus Cylinder": [
+    "church-history-arch-cyrus-cylinder.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Hezekiah's Tunnel & Siloam Inscription": [
+    "church-history-arch-siloam-inscription.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Pilate Stone": [
+    "life-jesus-pilate-stone.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Caiaphas Ossuary": [
+    "life-jesus-caiaphas-ossuary.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Merneptah Stele ('Israel Stele')": [
+    "church-history-arch-merneptah.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Lachish Letters (Ostraca)": [
+    "church-history-arch-lachish-letters.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Ketef Hinnom Silver Scrolls": [
+    "church-history-arch-ketef-hinnom.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Black Obelisk of Shalmaneser III": [
+    "church-history-arch-black-obelisk.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Taylor Prism of Sennacherib": [
+    "church-history-arch-taylor-prism.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Lachish Reliefs of Sennacherib": [
+    "church-history-arch-lachish-reliefs.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Nabonidus Cylinder (Belshazzar)": [
+    "church-history-arch-nabonidus.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||King Hezekiah Royal Bulla": [
+    "church-history-arch-hezekiah-bulla.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Isaiah the Prophet Bulla": [
+    "church-history-arch-isaiah-bulla.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Pool of Siloam (Second Temple)": [
+    "life-jesus-pool-of-siloam.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Pool of Bethesda (Five Porticoes)": [
+    "life-jesus-pool-of-bethesda.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Capernaum Synagogue & Peter's House": [
+    "life-jesus-capernaum-synagogue.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Sea of Galilee 1st-Century Boat": [
+    "church-history-arch-galilee-boat.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Erastus Inscription": [
+    "early-church-erastus-corinth.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Gallio Inscription (Delphi)": [
+    "early-church-gallio-delphi.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Politarch Inscription (Thessalonica)": [
+    "early-church-thessalonica-inscription.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Sergius Paulus Inscriptions": [
+    "church-history-arch-sergius-paulus.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Temple Warning Inscription (Soreg)": [
+    "church-history-arch-temple-warning.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Megiddo Six-Chambered Solomonic Gate": [
+    "church-history-arch-megiddo-gate.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Gezer Calendar": [
+    "church-history-arch-gezer-calendar.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Khirbet Qeiyafa Ostracon": [
+    "church-history-arch-qeiyafa.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Deir Alla Balaam Inscription": [
+    "church-history-arch-deir-alla.jpg"
+  ],
+  "Archaeological Discoveries & Inscriptions (30)||Jehoiachin Ration Tablets": [
+    "church-history-arch-jehoiachin.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Lineage of Shem (Semitic Peoples)": [
+    "church-history-arch-table-of-nations.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Lineage of Ham (Canaan, Egypt, Cush, Put)": [
+    "church-history-arch-egyptian-pyramids.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Lineage of Japheth (Mediterranean, Anatolia & North)": [
+    "church-history-arch-mycenae.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Arphaxad / Ur (Shem)": [
+    "abraham-leaving-ur-caravan.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Asshur / Assyria (Shem)": [
+    "empire-assur-ziggurat-ruins.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Elam / Susa (Shem)": [
+    "church-history-arch-elam.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Aram / Syria (Shem)": [
+    "intertest-damascus.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Mizraim / Egypt (Ham)": [
+    "church-history-arch-egyptian-pyramids.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Cush / Nubia (Ham)": [
+    "intertest-kush-meroe.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Canaan / Sidon to Gaza (Ham)": [
+    "early-church-sidon.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Put / Libya (Ham)": [
+    "early-church-cyrene.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Javan / Ionia & Greece (Japheth)": [
+    "church-history-arch-mycenae.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Kittim / Cyprus (Japheth)": [
+    "church-history-arch-kition.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Madai / Media (Japheth)": [
+    "early-church-media.jpg"
+  ],
+  "Table of Nations (Genesis 10)||Gomer, Tubal & Meshech (Japheth)": [
+    "scythian-cimmerian-steppe-riders.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Destruction of Sodom & Gomorrah": [
+    "sodom-gomorrah-judgment.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Famine in Canaan (Abram goes to Egypt)": [
+    "church-history-arch-abram-egypt.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Famine in Gerar (Isaac)": [
+    "church-history-arch-isaac-gerber.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Seven-Year Nile Famine (Joseph in Egypt)": [
+    "church-history-arch-joseph-granaries.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Plague 1–3: Nile Blood, Frogs & Gnats": [
+    "plague-01-nile-blood.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Plague 4–6: Flies, Livestock Pestilence & Boils": [
+    "plague-05-livestock-egypt.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Plague 7–8: Fiery Hailstorm & Locust Swarm": [
+    "plague-08-locusts-egypt.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Plague 9–10: Three Days of Darkness & Passover": [
+    "plague-09-three-days-darkness.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Mount Sinai Quake & Theophany": [
+    "mount-sinai-ten-commandments.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Jordan River Dammed at Adam (Landslide)": [
+    "crossing-jordan-ark-gilgal.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Walls of Jericho Collapse": [
+    "jericho-walls-falling.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Beth-Horon Hailstorm & Joshua's Long Day": [
+    "joshua-sun-stand-still-gibeon.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Famine in Bethlehem (Book of Ruth)": [
+    "ruth-and-naomi-bethlehem-fields.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Plague of the Philistine Cities (Ark Captivity)": [
+    "church-history-arch-philistine-ark.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Michmash Earthquake (Jonathan's Raid)": [
+    "church-history-arch-michmash.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Three-Year Famine in David's Reign": [
+    "church-history-arch-david-famine.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Three-and-a-Half-Year Drought of Elijah": [
+    "elijah-brook-cherith-ravens.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Samaria Siege Famine": [
+    "church-history-arch-samaria-famine.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Assyrian Bur-Sagale Total Solar Eclipse": [
+    "church-history-arch-solar-eclipse.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Amos's Great Earthquake (Uzziah's Reign)": [
+    "church-history-arch-amos-earthquake.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Hezekiah's Sundial Shadow Reversal": [
+    "church-history-arch-hezekiah-sundial.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Pestilence in Sennacherib's Camp": [
+    "hezekiah-sennacherib-jerusalem.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Babylonian Siege Famine of Jerusalem": [
+    "jeremiah-weeping-jerusalem-586bc.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Judean Earthquake of 31 BC (Herod's Reign)": [
+    "church-history-arch-qumran-earthquake.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Crucifixion Darkness & Jerusalem Earthquake (AD 31 / AD 33)": [
+    "calvary-three-crosses-golgotha.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Famine Under Emperor Claudius (Agabus)": [
+    "church-history-arch-claudius-famine.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Philippi Prison Earthquake": [
+    "paul-silas-philippi-prison-earthquake.jpg"
+  ],
+  "Earthquakes, Eclipses, Plagues & Famines||Laodicea & Colossae Earthquake (AD 60)": [
+    "laodicea-lukewarm-aqueduct-ruins.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||First Council of Nicaea": [
+    "council-of-nicaea-ad325.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||First Council of Constantinople": [
+    "church-history-arch-council-constantinople.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Council of Ephesus": [
+    "church-history-arch-council-ephesus.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Council of Chalcedon": [
+    "church-history-arch-chalcedon.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Council of Carthage (NT Canon)": [
+    "church-history-arch-carthage-basilica.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Rome (Clement & Early Martyrs)": [
+    "church-history-arch-clement-rome.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Antioch (Ignatius & John Chrysostom)": [
+    "church-history-arch-ignatius.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Alexandria (Athanasius, Clement & Origen)": [
+    "church-history-arch-athanasius.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Smyrna (Martyrdom of Polycarp)": [
+    "smyrna-polycarp-roman-arena.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Lyon, Gaul (Irenaeus)": [
+    "church-history-arch-irenaeus.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Carthage (Tertullian & Cyprian)": [
+    "church-history-arch-tertullian.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Hippo Regius (Augustine)": [
+    "church-history-arch-augustine.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Bethlehem (Jerome & the Latin Vulgate)": [
+    "church-history-arch-jerome.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Caesarea Maritima (Origen & Eusebius)": [
+    "empire-caesarea-maritima-ruins.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Milan (Edict of Milan & Ambrose)": [
+    "church-history-arch-edict-of-milan.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Edessa (Syriac Church & Peshitta)": [
+    "church-history-arch-edessa-peshitta.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Vagharshapat, Armenia (First Christian Nation)": [
+    "church-history-arch-etchmiadzin.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Aksum, Ethiopia (Ezana & Frumentius)": [
+    "church-history-arch-aksum-christian.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Muziris / Malabar Coast, India (St. Thomas)": [
+    "church-history-arch-malabar-church.jpg"
+  ],
+  "Early Church, Councils & Fathers (AD 100–500)||Cappadocia (Basil, Gregory of Nazianzus & Nyssa)": [
+    "church-history-arch-cappadocian-fathers.jpg"
+  ],
+  "Bible Manuscript Discoveries||Rylands Library Papyrus P52": [
+    "church-history-arch-p52.jpg"
+  ],
+  "Bible Manuscript Discoveries||Oxyrhynchus Papyri (P1, P13, P15, P115+)": [
+    "church-history-arch-oxyrynchus.jpg"
+  ],
+  "Bible Manuscript Discoveries||Chester Beatty Papyri (P45, P46, P47)": [
+    "church-history-arch-chester-beatty.jpg"
+  ],
+  "Bible Manuscript Discoveries||Bodmer Papyri (P66 & P75)": [
+    "church-history-arch-bodmer.jpg"
+  ],
+  "Bible Manuscript Discoveries||Codex Sinaiticus (Aleph / 01)": [
+    "church-history-arch-sinaiticus.jpg"
+  ],
+  "Bible Manuscript Discoveries||Codex Vaticanus (B / 03)": [
+    "church-history-arch-vaticanus.jpg"
+  ],
+  "Bible Manuscript Discoveries||Codex Alexandrinus (A / 02)": [
+    "church-history-arch-alexandrinus.jpg"
+  ],
+  "Bible Manuscript Discoveries||En-Gedi Leviticus Scroll": [
+    "church-history-arch-en-gedi.jpg"
+  ],
+  "Bible Manuscript Discoveries||Nash Papyrus": [
+    "church-history-arch-nash.jpg"
+  ],
+  "Bible Manuscript Discoveries||Aleppo Codex (Keter Aram Tzova)": [
+    "church-history-arch-aleppo.jpg"
+  ],
+  "Bible Manuscript Discoveries||Leningrad Codex (B19A)": [
+    "church-history-arch-leningrad.jpg"
+  ],
+  "Bible Manuscript Discoveries||Cairo Geniza Biblical Fragments": [
+    "church-history-arch-cairo-geniza.jpg"
+  ],
+  "Bible Manuscript Discoveries||Codex Bezae Cantabrigiensis (D / 05)": [
+    "church-history-arch-bezae.jpg"
+  ]
+});
   var AUTO_PANELS = [["#br5-panel-bp-daniel-70-weeks .br5-body", ["daniel-70-weeks-jerusalem-decree.jpg"]], ["#br5-panel-bp-nebuchadnezzar-kingdoms .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-age-babylon-persia .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-levitical-cities .br5-body", ["cities-of-refuge-levitical-gates.jpg"]], ["#br3-panel-btl-weights-feasts .btl-body", ["hebrew-feasts-menorah-shofar.jpg", "ancient-biblical-coins-weights-shekel.jpg"]], ["#btl-panel-btl-parallel-timeline .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-panel-btl-genealogy .btl-body", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-kings-prophets .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-popup .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#bmt-panel .bmt-body", ["twelve-tribes-camp-banners-wilderness.jpg", "scythian-cimmerian-steppe-riders.jpg"]], ["#bcf-longevity-panel", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-tabernacle-priesthood .btl-body", ["wilderness-tabernacle-camp-sinai.jpg"]], ["#btl-panel-btl-revelation-ot-roots .btl-body", ["john-writing-revelation-patmos.jpg"]]];
 
   function normText(t) {
