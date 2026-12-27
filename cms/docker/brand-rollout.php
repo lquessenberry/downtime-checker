@@ -72,6 +72,11 @@ $clearOrphanConfig = static function (string $module) use ($log): void {
   foreach (['/config/install', '/config/optional'] as $suffix) {
     foreach (glob($base . $suffix . '/*.yml') ?: [] as $file) {
       $name = basename($file, '.yml');
+      // Field storage and field config can still hold content. Leave those
+      // in place; Drupal reuses them when the module is installed again.
+      if (str_starts_with($name, 'field.storage.') || str_starts_with($name, 'field.field.')) {
+        continue;
+      }
       $config = \Drupal::configFactory()->getEditable($name);
       if (!$config->isNew()) {
         $config->delete();
