@@ -130,7 +130,23 @@
         "verseRef": "Luke 21:20-21 (KJV)",
         "verseText": "“And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. Then let them which are in Judæa flee to the mountains; and let them which are in the midst of it depart out; and let not them that are in the countries enter thereinto.”",
         "yearEnd": 66,
-        "step": 1
+        "step": 1,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/eagle.webp",
+            "caption": "Roman golden eagle standard ornament, AD 100–200",
+            "kind": "art",
+            "width": 571,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/nero.webp",
+            "caption": "Bust of Nero",
+            "kind": "bust",
+            "width": 558,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "fc-galilee",
@@ -176,7 +192,23 @@
         "verseRef": "Revelation 11:2 (KJV)",
         "verseText": "“But the court which is without the temple leave out, and measure it not; for it is given unto the Gentiles: and the holy city shall they tread under foot forty and two months.”",
         "yearEnd": 67,
-        "step": 2
+        "step": 2,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/vespasian.webp",
+            "caption": "Bust of Vespasian",
+            "kind": "bust",
+            "width": 380,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/eagle.webp",
+            "caption": "Roman golden eagle standard ornament, AD 100–200",
+            "kind": "art",
+            "width": 571,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "fc-daily-sacrifice",
@@ -215,7 +247,23 @@
         "verseRef": "Daniel 12:11 (KJV)",
         "verseText": "“And from the time that the daily sacrifice shall be taken away, and the abomination that maketh desolate set up, there shall be a thousand two hundred and ninety days.”",
         "yearEnd": 70,
-        "step": 3
+        "step": 3,
+        "historicalVisuals": [
+          {
+            "src": "/bible-pictures/img/herod-rebuilding-second-temple.jpg",
+            "caption": "Herod’s Temple under construction",
+            "kind": "art",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "/bible-release5/img/titus.webp",
+            "caption": "Bust of Titus",
+            "kind": "bust",
+            "width": 507,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "fc-temple-burned",
@@ -255,7 +303,23 @@
         "verseRef": "Daniel 12:7 (KJV)",
         "verseText": "“And I heard the man clothed in linen, which was upon the waters of the river, when he held up his right hand and his left hand unto heaven, and sware by him that liveth for ever that it shall be for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these things shall be finished.”",
         "yearEnd": 70,
-        "step": 4
+        "step": 4,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/jerusalem.webp",
+            "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+            "kind": "art",
+            "width": 720,
+            "height": 518
+          },
+          {
+            "src": "/bible-release5/img/menorah.webp",
+            "caption": "Temple menorah carried in triumph — Arch of Titus",
+            "kind": "art",
+            "width": 455,
+            "height": 694
+          }
+        ]
       },
       {
         "id": "fc-upper-city",
@@ -294,7 +358,23 @@
         "verseRef": "Luke 21:24 (KJV)",
         "verseText": "“And they shall fall by the edge of the sword, and shall be led away captive into all nations: and Jerusalem shall be trodden down of the Gentiles, until the times of the Gentiles be fulfilled.”",
         "yearEnd": 70,
-        "step": 5
+        "step": 5,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/titus.webp",
+            "caption": "Bust of Titus",
+            "kind": "bust",
+            "width": 507,
+            "height": 760
+          },
+          {
+            "src": "/bible-pictures/img/antonia-retaining-wall.jpg",
+            "caption": "Temple platform retaining wall and the Antonia Fortress",
+            "kind": "art",
+            "width": 1280,
+            "height": 720
+          }
+        ]
       },
       {
         "id": "fc-aftermath",
@@ -352,7 +432,23 @@
         "verseRef": "Daniel 12:12 (KJV)",
         "verseText": "“Blessed is he that waiteth, and cometh to the thousand three hundred and five and thirty days.”",
         "yearEnd": 70,
-        "step": 6
+        "step": 6,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/judea-capta.jpg",
+            "caption": "Judea Capta coin of Vespasian — Münzkabinett, Berlin",
+            "kind": "coin",
+            "width": 720,
+            "height": 344
+          },
+          {
+            "src": "/bible-release5/img/arch-titus.jpg",
+            "caption": "The Arch of Titus in Rome — historical photograph, Library of Congress",
+            "kind": "art",
+            "width": 720,
+            "height": 452
+          }
+        ]
       }
     ],
     "routes": [
@@ -657,7 +753,23 @@
         "verseRef": "Ezekiel 4:6 (KJV)",
         "verseText": "“And when thou hast accomplished them, lie again on thy right side, and thou shalt bear the iniquity of the house of Judah forty days: I have appointed thee each day for a year.”",
         "yearEnd": 508,
-        "step": 1
+        "step": 1,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/clovis.webp",
+            "caption": "Baptism of Clovis, king of the Franks — medieval manuscript",
+            "kind": "art",
+            "width": 720,
+            "height": 719
+          },
+          {
+            "src": "/bible-release5/img/tolbiac.webp",
+            "caption": "Battle of Tolbiac, AD 496 — Ary Scheffer",
+            "kind": "art",
+            "width": 720,
+            "height": 642
+          }
+        ]
       },
       {
         "id": "hist-538",
@@ -694,7 +806,23 @@
         "verseRef": "Daniel 7:25 (KJV)",
         "verseText": "“And he shall speak great words against the most High, and shall wear out the saints of the most High, and think to change times and laws: and they shall be given into his hand until a time and times and the dividing of time.”",
         "yearEnd": 538,
-        "step": 2
+        "step": 2,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/justinian.jpg",
+            "caption": "Emperor Justinian I and his court — sixth-century mosaic, San Vitale, Ravenna",
+            "kind": "art",
+            "width": 720,
+            "height": 529
+          },
+          {
+            "src": "/bible-release5/img/belisarius.jpg",
+            "caption": "Belisarius refusing the crown of Italy offered by the Goths — woodcut, 1830",
+            "kind": "art",
+            "width": 720,
+            "height": 509
+          }
+        ]
       },
       {
         "id": "hist-1798",
@@ -740,7 +868,23 @@
         "verseRef": "Revelation 13:3 (KJV)",
         "verseText": "“And I saw one of his heads as it were wounded to death; and his deadly wound was healed: and all the world wondered after the beast.”",
         "yearEnd": 1798,
-        "step": 3
+        "step": 3,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/berthier.jpg",
+            "caption": "Marshal Louis-Alexandre Berthier — after Jacques Augustin Catherine Pajou",
+            "kind": "art",
+            "width": 517,
+            "height": 800
+          },
+          {
+            "src": "/bible-release5/img/rome-1798.jpg",
+            "caption": "Entry of the French Army into Rome, 15 February 1798 — Hippolyte Lecomte",
+            "kind": "art",
+            "width": 720,
+            "height": 556
+          }
+        ]
       },
       {
         "id": "hist-1843",
@@ -785,7 +929,30 @@
         "verseLabel": "Daniel 12:12",
         "verseRef": "Daniel 12:12 (KJV)",
         "verseText": "“Blessed is he that waiteth, and cometh to the thousand three hundred and five and thirty days.”",
-        "step": 4
+        "step": 4,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/chart-1843.jpg",
+            "caption": "Prophetic chart of Daniel and Revelation published during the 1843 revival",
+            "kind": "art",
+            "width": 618,
+            "height": 800
+          },
+          {
+            "src": "/bible-release5/img/william-miller.jpg",
+            "caption": "William Miller, preacher during the 1843–1844 revival — Horace Bundy",
+            "kind": "bust",
+            "width": 631,
+            "height": 800
+          },
+          {
+            "src": "/bible-release5/img/edward-irving.jpg",
+            "caption": "Edward Irving, London preacher on the return of Christ — historical portrait",
+            "kind": "art",
+            "width": 366,
+            "height": 500
+          }
+        ]
       }
     ],
     "routes": [

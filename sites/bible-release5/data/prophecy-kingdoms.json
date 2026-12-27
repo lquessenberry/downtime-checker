@@ -1811,7 +1811,16 @@
       "ref": "Revelation 1:9-11",
       "meaning": "Island of Patmos",
       "summary": "Apostle John exiled to Patmos receives the Revelation of Jesus Christ for the seven churches of Asia.",
-      "detail": "Study notes: John was “in the Spirit on the Lord’s day” and heard behind him a great voice as of a trumpet (Rev 1:10). The seven stars are the angels, or messengers, of the seven churches, and the seven golden candlesticks are the seven churches (Rev 1:20), so the church is the lampstand through which Christ gives His light. The letters follow the old postal route: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, Laodicea, the same order in which they are named. Revelation 1:19 speaks of “the things which thou hast seen, and the things which are, and the things which shall be hereafter.”"
+      "detail": "Study notes: John was “in the Spirit on the Lord’s day” and heard behind him a great voice as of a trumpet (Rev 1:10). The seven stars are the angels, or messengers, of the seven churches, and the seven golden candlesticks are the seven churches (Rev 1:20), so the church is the lampstand through which Christ gives His light. The letters follow the old postal route: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, Laodicea, the same order in which they are named. Revelation 1:19 speaks of “the things which thou hast seen, and the things which are, and the things which shall be hereafter.”",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/john-writing-revelation-patmos.jpg",
+          "caption": "John writing the Revelation on Patmos",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "name": "1. Ephesus",
@@ -1824,7 +1833,23 @@
       "ref": "Revelation 2:1-7",
       "meaning": "Desirable",
       "summary": "Pure apostolic doctrine and missionary zeal, though warned against leaving its first love.",
-      "detail": "City and name: a prosperous harbor city, home of the great temple of Artemis (Diana); the silversmiths rioted against Paul’s preaching in the great theater (Acts 19). The letter: commended for works, labor, patience, testing false apostles, and hating the deeds of the Nicolaitans; reproved for leaving its first love; promised the tree of life. Lesson: hard work for God is good, but Jesus wants our first love for Him."
+      "detail": "City and name: a prosperous harbor city, home of the great temple of Artemis (Diana); the silversmiths rioted against Paul’s preaching in the great theater (Acts 19). The letter: commended for works, labor, patience, testing false apostles, and hating the deeds of the Nicolaitans; reproved for leaving its first love; promised the tree of life. Lesson: hard work for God is good, but Jesus wants our first love for Him.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/ephesus-1838.jpg",
+          "caption": "Panorama of Ephesus — Léon de Laborde, 1838",
+          "kind": "art",
+          "width": 720,
+          "height": 501
+        },
+        {
+          "src": "/bible-pictures/img/pentecost-upper-room.jpg",
+          "caption": "The Day of Pentecost",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "name": "2. Smyrna",
@@ -1837,7 +1862,16 @@
       "ref": "Revelation 2:8-11",
       "meaning": "Myrrh (Sweet Savour)",
       "summary": "Ten imperial persecutions ending with Diocletian's 10-year edict (AD 303–313); no rebuke given.",
-      "detail": "City and name: linked with myrrh, a sweet-smelling spice used for burial, suggesting a fragrant offering; Polycarp, bishop of Smyrna, was martyred there about AD 155. The letter: poor yet rich; warned of prison and “tribulation ten days”; told “be thou faithful unto death, and I will give thee a crown of life.” No reproof is given. Lesson: those who stand firm in trouble need to know what they believe and why."
+      "detail": "City and name: linked with myrrh, a sweet-smelling spice used for burial, suggesting a fragrant offering; Polycarp, bishop of Smyrna, was martyred there about AD 155. The letter: poor yet rich; warned of prison and “tribulation ten days”; told “be thou faithful unto death, and I will give thee a crown of life.” No reproof is given. Lesson: those who stand firm in trouble need to know what they believe and why.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/smyrna-bruyn.jpg",
+          "caption": "View of Smyrna — Cornelis de Bruyn",
+          "kind": "art",
+          "width": 720,
+          "height": 354
+        }
+      ]
     },
     {
       "name": "3. Pergamos",
@@ -1850,7 +1884,23 @@
       "ref": "Revelation 2:12-17",
       "meaning": "Exaltation / Elevation",
       "summary": "Church legalized and elevated under Constantine; pagan customs gradually enter Christian worship.",
-      "detail": "City and name: the old royal capital, with the Great Altar of Zeus and the healing shrine of Asclepius, whose sign was a serpent on a pole; Christ calls it the place “where Satan’s seat is.” The letter: commended for holding fast Christ’s name even when Antipas was killed; reproved because some held the doctrine of Balaam and of the Nicolaitans; promised hidden manna, a white stone, and a new name. Lesson: beware of compromise that mixes God’s truth with the ways of the world."
+      "detail": "City and name: the old royal capital, with the Great Altar of Zeus and the healing shrine of Asclepius, whose sign was a serpent on a pole; Christ calls it the place “where Satan’s seat is.” The letter: commended for holding fast Christ’s name even when Antipas was killed; reproved because some held the doctrine of Balaam and of the Nicolaitans; promised hidden manna, a white stone, and a new name. Lesson: beware of compromise that mixes God’s truth with the ways of the world.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/pergamon-1882.jpg",
+          "caption": "Reconstructed view of the Acropolis of Pergamon — Friedrich Thiersch, 1882",
+          "kind": "art",
+          "width": 720,
+          "height": 406
+        },
+        {
+          "src": "/bible-release5/img/constantine-milvian.jpg",
+          "caption": "Constantine’s Battle at the Milvian Bridge — Georg Philipp Rugendas",
+          "kind": "art",
+          "width": 487,
+          "height": 800
+        }
+      ]
     },
     {
       "name": "4. Thyatira",
@@ -1863,7 +1913,23 @@
       "ref": "Revelation 2:18-29",
       "meaning": "Sweet Savour of Labour",
       "summary": "Longest church era spanning the Middle Ages, Waldensian witness, and early Reformation.",
-      "detail": "City and name: a trade city known for its guilds and purple dye; Lydia, a seller of purple, came from Thyatira (Acts 16:14). The letter: commended for love, service, faith, patience, and growing works; rebuked for tolerating “that woman Jezebel”; told “hold fast till I come,” the first letter to point ahead to Christ’s coming; promised the morning star. Lesson: love and service do not excuse tolerating teaching that leads people away from God."
+      "detail": "City and name: a trade city known for its guilds and purple dye; Lydia, a seller of purple, came from Thyatira (Acts 16:14). The letter: commended for love, service, faith, patience, and growing works; rebuked for tolerating “that woman Jezebel”; told “hold fast till I come,” the first letter to point ahead to Christ’s coming; promised the morning star. Lesson: love and service do not excuse tolerating teaching that leads people away from God.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/thyatira-ruins.jpg",
+          "caption": "Ruins of ancient Thyatira",
+          "kind": "art",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "src": "/bible-pictures/img/waldensians-alpine-valley-preachers.jpg",
+          "caption": "Waldensian preachers in the Alpine valleys",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "name": "5. Sardis",
@@ -1876,7 +1942,23 @@
       "ref": "Revelation 3:1-6",
       "meaning": "That Which Remains",
       "summary": "Reformation churches called to strengthen the things that remain and stay watchful.",
-      "detail": "City and name: its steep acropolis seemed impossible to capture, yet it was taken more than once when its watch failed. The letter: “thou hast a name that thou livest, and art dead”; told to be watchful, strengthen what remains, and repent; a few names had not defiled their garments; promised white raiment and a name not blotted out of the book of life. Lesson: a good reputation is not the same as a living faith."
+      "detail": "City and name: its steep acropolis seemed impossible to capture, yet it was taken more than once when its watch failed. The letter: “thou hast a name that thou livest, and art dead”; told to be watchful, strengthen what remains, and repent; a few names had not defiled their garments; promised white raiment and a name not blotted out of the book of life. Lesson: a good reputation is not the same as a living faith.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/sardis-met.jpg",
+          "caption": "Temple columns at Sardis — historical photograph, Metropolitan Museum of Art",
+          "kind": "art",
+          "width": 720,
+          "height": 571
+        },
+        {
+          "src": "/bible-pictures/img/martin-luther-wittenberg-1517.jpg",
+          "caption": "Martin Luther at Wittenberg, 1517",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "name": "6. Philadelphia",
@@ -1889,7 +1971,23 @@
       "ref": "Revelation 3:7-13",
       "meaning": "Brotherly Love",
       "summary": "Global Bible societies, revivals, and prophetic awakening; open door set before the faithful.",
-      "detail": "City and name: “brotherly love”; founded by Attalus II of Pergamum, known for love of his brother Eumenes, and set at a gateway through the mountains, like an open door. The letter: “I have set before thee an open door”; little strength, yet kept Christ’s word; no reproof; promised to be kept from the hour of temptation and made a pillar in the temple of God. Lesson: little strength is no barrier when a church keeps Christ’s word."
+      "detail": "City and name: “brotherly love”; founded by Attalus II of Pergamum, known for love of his brother Eumenes, and set at a gateway through the mountains, like an open door. The letter: “I have set before thee an open door”; little strength, yet kept Christ’s word; no reproof; promised to be kept from the hour of temptation and made a pillar in the temple of God. Lesson: little strength is no barrier when a church keeps Christ’s word.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/philadelphia-1836.jpg",
+          "caption": "Philadelphia in Asia Minor — Robert Walsh and Thomas Allom, 1836",
+          "kind": "art",
+          "width": 720,
+          "height": 563
+        },
+        {
+          "src": "/bible-pictures/img/great-awakening-open-air-preaching.jpg",
+          "caption": "Open-air preaching during a Christian revival",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "name": "7. Laodicea",
@@ -1902,7 +2000,23 @@
       "ref": "Revelation 3:14-22",
       "meaning": "Judging of the People",
       "summary": "Call to buy gold tried in the fire, white raiment, and eyesalve; Christ stands at the door and knocks.",
-      "detail": "City and name: a wealthy banking city with a medical school known for an eye salve; destroyed by an earthquake in AD 60 and rebuilt with its own money. Its piped water arrived lukewarm, while nearby Hierapolis had hot springs and Colossae cold water. The letter: lukewarm, neither cold nor hot; the only church with no commendation; rich in its own eyes but “wretched, and miserable, and poor, and blind, and naked”; counseled to buy gold tried in the fire, white raiment, and eyesalve; “Behold, I stand at the door, and knock.” Lesson: having much or knowing much is not the same as having Jesus at the center."
+      "detail": "City and name: a wealthy banking city with a medical school known for an eye salve; destroyed by an earthquake in AD 60 and rebuilt with its own money. Its piped water arrived lukewarm, while nearby Hierapolis had hot springs and Colossae cold water. The letter: lukewarm, neither cold nor hot; the only church with no commendation; rich in its own eyes but “wretched, and miserable, and poor, and blind, and naked”; counseled to buy gold tried in the fire, white raiment, and eyesalve; “Behold, I stand at the door, and knock.” Lesson: having much or knowing much is not the same as having Jesus at the center.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/laodicea-1838.jpg",
+          "caption": "Ruins of Laodicea — Léon de Laborde, 1838",
+          "kind": "art",
+          "width": 720,
+          "height": 534
+        },
+        {
+          "src": "/bible-release5/img/light-of-world.jpg",
+          "caption": "The Light of the World — Christ knocking at the door, after William Holman Hunt",
+          "kind": "art",
+          "width": 540,
+          "height": 800
+        }
+      ]
     }
   ]
 }

@@ -143,7 +143,23 @@
       "verseLabel": "Daniel 9:25a · The Starting Decree",
       "verseRef": "Daniel 9:25a; Ezra 7:11–26",
       "verseText": "“Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem…” (Daniel 9:25a, KJV)",
-      "verseExplain": "The 490-year prophetic clock starts with the commandment to restore and to build Jerusalem. King Artaxerxes I gave that decree in his 7th year, 457 BC (Ezra 7:11–26), authorizing Ezra to restore Jerusalem's government, judges and Temple worship. This is Step 1: the going forth of the commandment."
+      "verseExplain": "The 490-year prophetic clock starts with the commandment to restore and to build Jerusalem. King Artaxerxes I gave that decree in his 7th year, 457 BC (Ezra 7:11–26), authorizing Ezra to restore Jerusalem's government, judges and Temple worship. This is Step 1: the going forth of the commandment.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/artaxerxes-ezra.jpg",
+          "caption": "Artaxerxes I gives his letter to Ezra — historical engraving",
+          "kind": "art",
+          "width": 720,
+          "height": 543
+        },
+        {
+          "src": "/bible-release5/img/xerxes.webp",
+          "caption": "Darius I and Xerxes I — relief at Persepolis",
+          "kind": "art",
+          "width": 297,
+          "height": 676
+        }
+      ]
     },
     {
       "id": "temple-wall-ready",
@@ -168,7 +184,23 @@
       "verseLabel": "Daniel 9:25b · Seven Weeks (49 Years)",
       "verseRef": "Daniel 9:25b; Nehemiah 2:17–18; 6:15",
       "verseText": "“…seven weeks: the street shall be built again, and the wall, even in troublous times.” (Daniel 9:25b, KJV)",
-      "verseExplain": "The first 7 prophetic weeks are 49 years. From 457 BC they run to about 408 BC, when Jerusalem's street and wall had been rebuilt under Ezra and Nehemiah “in troublous times,” and the restored city and Temple worship were fully in place."
+      "verseExplain": "The first 7 prophetic weeks are 49 years. From 457 BC they run to about 408 BC, when Jerusalem's street and wall had been rebuilt under Ezra and Nehemiah “in troublous times,” and the restored city and Temple worship were fully in place.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/nehemiah-wall.jpg",
+          "caption": "Building the Wall of Jerusalem under Nehemiah — historical illustration",
+          "kind": "art",
+          "width": 704,
+          "height": 800
+        },
+        {
+          "src": "/bible-pictures/img/ezra-reading-law-water-gate.jpg",
+          "caption": "Ezra reads the Law at the Water Gate",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "id": "jesus-baptized",
@@ -262,7 +294,16 @@
         "title": "Jesus Baptized at the Jordan River · AD 27 · Start of the 70th Week",
         "ref": "Matthew 3:13–17; Luke 3:21–22; Daniel 9:25, 27",
         "caption": "At His baptism the Spirit descended like a dove and the Father's voice declared Him the beloved Son. Messiah the Prince began His ministry and confirmed the covenant with many for one week."
-      }
+      },
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/baptism-piero.jpg",
+          "caption": "The Baptism of Christ — Piero della Francesca",
+          "kind": "art",
+          "width": 548,
+          "height": 800
+        }
+      ]
     },
     {
       "id": "jesus-crucified",
@@ -328,7 +369,16 @@
         "title": "The Temple Veil Torn at the Crucifixion · AD 31",
         "ref": "Matthew 27:50–51; Daniel 9:26–27; Hebrews 10:19–20",
         "caption": "In the midst of the 70th week Messiah was cut off, and the veil of the Temple was torn in two from the top to the bottom, ending the Old Covenant sacrifices before God."
-      }
+      },
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/crucifixion-dore.jpg",
+          "caption": "The Crucifixion of Jesus — Gustave Doré, 1866",
+          "kind": "art",
+          "width": 629,
+          "height": 800
+        }
+      ]
     },
     {
       "id": "stephen-stoned",
@@ -353,7 +403,16 @@
       "verseLabel": "Daniel 9:24 · Seventy Weeks Determined",
       "verseRef": "Daniel 9:24; Acts 7:54–60; 8:1–4",
       "verseText": "“Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy.” (Daniel 9:24, KJV)",
-      "verseExplain": "The 70 weeks (490 years) were determined upon Daniel's people and the holy city. The final 3½ years after the Cross closed that covenant window in AD 34, when the Sanhedrin stoned Stephen. The believers were scattered, and the Gospel turned outward to Samaria and the Gentiles (Acts 8:1–4)."
+      "verseExplain": "The 70 weeks (490 years) were determined upon Daniel's people and the holy city. The final 3½ years after the Cross closed that covenant window in AD 34, when the Sanhedrin stoned Stephen. The believers were scattered, and the Gospel turned outward to Samaria and the Gentiles (Acts 8:1–4).",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/stephen-rembrandt.jpg",
+          "caption": "The Stoning of Saint Stephen — etching by Rembrandt",
+          "kind": "art",
+          "width": 720,
+          "height": 789
+        }
+      ]
     },
     {
       "id": "flight-to-pella",
@@ -385,7 +444,23 @@
         "caption": "When the Roman army surrounding Jerusalem suddenly withdrew in AD 66, Jerusalem's Christians fled across the Jordan to Pella, as Jesus had warned."
       },
       "yearStart": 66,
-      "yearEnd": 66
+      "yearEnd": 66,
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/eagle.webp",
+          "caption": "Roman golden eagle standard ornament, AD 100–200",
+          "kind": "art",
+          "width": 571,
+          "height": 760
+        },
+        {
+          "src": "/bible-release5/img/nero.webp",
+          "caption": "Bust of Nero",
+          "kind": "bust",
+          "width": 558,
+          "height": 760
+        }
+      ]
     },
     {
       "id": "titus-destroys-temple",
@@ -418,7 +493,30 @@
         "caption": "In August AD 70 the walls were breached and the Temple was set on fire and destroyed, fulfilling Daniel 9 and Jesus's words that not one stone would be left upon another."
       },
       "yearStart": 70,
-      "yearEnd": 70
+      "yearEnd": 70,
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/jerusalem.webp",
+          "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+          "kind": "art",
+          "width": 720,
+          "height": 518
+        },
+        {
+          "src": "/bible-release5/img/menorah.webp",
+          "caption": "Temple menorah carried in triumph — Arch of Titus",
+          "kind": "art",
+          "width": 455,
+          "height": 694
+        },
+        {
+          "src": "/bible-release5/img/titus.webp",
+          "caption": "Bust of Titus",
+          "kind": "bust",
+          "width": 507,
+          "height": 760
+        }
+      ]
     }
   ],
   "comparisons": [
@@ -431,7 +529,16 @@
       ],
       "matthewQuote": "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down. (Matthew 24:2, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews 6.4.5–7 & 7.1.1 (c. AD 75)",
-      "josephusText": "Though Titus initially wished to spare the sanctuary, a Roman soldier hurled a burning brand through the golden window; fire consumed the Temple and melted its gold into the crevices between the massive stones. Afterward, Titus ordered soldiers to dig up the foundations of both the city and the Temple — leaving it so thoroughly leveled that visitors could scarcely believe it had ever been inhabited."
+      "josephusText": "Though Titus initially wished to spare the sanctuary, a Roman soldier hurled a burning brand through the golden window; fire consumed the Temple and melted its gold into the crevices between the massive stones. Afterward, Titus ordered soldiers to dig up the foundations of both the city and the Temple — leaving it so thoroughly leveled that visitors could scarcely believe it had ever been inhabited.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/antonia-retaining-wall.jpg",
+          "caption": "Temple platform retaining wall and the Antonia Fortress",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "topic": "2. Signs of God in the Sky & Temple",
@@ -443,7 +550,16 @@
       ],
       "matthewQuote": "And then shall appear the sign of the Son of man in heaven... (Matthew 24:30, KJV) · And fearful sights and great signs shall there be from heaven. (Luke 21:11, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews 6.5.3",
-      "josephusText": "Josephus records seven astonishing signs before the fall: (1) a star resembling a sword / comet stood over Jerusalem for a whole year; (2) at 3 AM a dazzling light shone around the altar and Temple for half an hour as bright as day; (3) the massive eastern bronze gate — requiring 20 men to shut — swung open on its own at midnight; (4) before sunset across the whole country, 'chariots and troops of soldiers in their armour were seen running about among the clouds, and surrounding of cities'; and (5) at Pentecost, priests in the inner court heard a great quake and a multitude of voices declaring, 'Let us remove hence.'"
+      "josephusText": "Josephus records seven astonishing signs before the fall: (1) a star resembling a sword / comet stood over Jerusalem for a whole year; (2) at 3 AM a dazzling light shone around the altar and Temple for half an hour as bright as day; (3) the massive eastern bronze gate — requiring 20 men to shut — swung open on its own at midnight; (4) before sunset across the whole country, 'chariots and troops of soldiers in their armour were seen running about among the clouds, and surrounding of cities'; and (5) at Pentecost, priests in the inner court heard a great quake and a multitude of voices declaring, 'Let us remove hence.'",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/durer18.webp",
+          "caption": "Burning city and the angel with the key — Albrecht Dürer, 1498",
+          "kind": "art",
+          "width": 562,
+          "height": 760
+        }
+      ]
     },
     {
       "topic": "3. Armies Surrounding Jerusalem — Christians See the Sign & Flee to the Mountains",
@@ -455,7 +571,16 @@
       ],
       "matthewQuote": "When ye therefore shall see the abomination of desolation, spoken of by Daniel the prophet, stand in the holy place... Then let them which be in Judaea flee into the mountains. (Matthew 24:15–16, KJV) · And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. (Luke 21:20, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews 2.19.7 & Eusebius, Church History 3.5.3",
-      "josephusText": "In Autumn AD 66, Roman general Cestius Gallus surrounded Jerusalem and was on the verge of taking the city when he suddenly recalled his legions 'without any reason in the world.' Christians recognized this exact sign from Jesus, remembered His command to flee into the mountains, and escaped across the Jordan to Pella in the Decapolis (Eusebius, Church History 3.5.3) — every believer who fled was saved before Titus sealed the city in AD 70."
+      "josephusText": "In Autumn AD 66, Roman general Cestius Gallus surrounded Jerusalem and was on the verge of taking the city when he suddenly recalled his legions 'without any reason in the world.' Christians recognized this exact sign from Jesus, remembered His command to flee into the mountains, and escaped across the Jordan to Pella in the Decapolis (Eusebius, Church History 3.5.3) — every believer who fled was saved before Titus sealed the city in AD 70.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/cestius-gallus-retreat-pella.jpg",
+          "caption": "Cestius Gallus withdraws and Christians flee to Pella",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "topic": "4. Woe to Pregnant & Nursing Mothers — Terrible Siege, Famine & Eating Children",
@@ -466,7 +591,16 @@
       ],
       "matthewQuote": "And woe unto them that are with child, and to them that give suck in those days! (Matthew 24:19, KJV) · And thou shalt eat the fruit of thine own body, the flesh of thy sons and of thy daughters... in the siege, and in the straitness. (Deuteronomy 28:53, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews 5.10.2–3 & 6.3.4",
-      "josephusText": "During Titus's encirclement, starvation grew so horrific that rebels tore food from dying mouths and people chewed shoe leather and belt straps. In Wars 6.3.4, Josephus gives his chilling eyewitness account of Mary of Bethezuba, a noblewoman whose food was plundered daily; driven mad by famine, she killed her own nursing infant, roasted him, ate half, and hid the rest — shocking even the hardened rebels when they smelled the roasted flesh."
+      "josephusText": "During Titus's encirclement, starvation grew so horrific that rebels tore food from dying mouths and people chewed shoe leather and belt straps. In Wars 6.3.4, Josephus gives his chilling eyewitness account of Mary of Bethezuba, a noblewoman whose food was plundered daily; driven mad by famine, she killed her own nursing infant, roasted him, ate half, and hid the rest — shocking even the hardened rebels when they smelled the roasted flesh.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg",
+          "caption": "The fall of Jerusalem in AD 70",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     },
     {
       "topic": "5. Great Tribulation Unmatched in History",
@@ -476,7 +610,16 @@
       ],
       "matthewQuote": "For then shall be great tribulation, such as was not since the beginning of the world to this time, no, nor ever shall be. (Matthew 24:21, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews, Preface §4 & 6.9.3",
-      "josephusText": "Without quoting Matthew, Josephus independently writes in his Preface: 'the misfortunes of all men, from the beginning of the world, if they be compared to these of the Jews, are not so considerable as they were.' He records 1,100,000 perished during the siege (trapped during Passover) and 97,000 were carried away captive."
+      "josephusText": "Without quoting Matthew, Josephus independently writes in his Preface: 'the misfortunes of all men, from the beginning of the world, if they be compared to these of the Jews, are not so considerable as they were.' He records 1,100,000 perished during the siege (trapped during Passover) and 97,000 were carried away captive.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/jerusalem.webp",
+          "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+          "kind": "art",
+          "width": 720,
+          "height": 518
+        }
+      ]
     },
     {
       "topic": "6. False Prophets & False Christs",
@@ -488,7 +631,16 @@
       ],
       "matthewQuote": "And many false prophets shall rise, and shall deceive many... For there shall arise false Christs, and false prophets, and shall shew great signs and wonders. (Matthew 24:11, 24, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews 6.5.2",
-      "josephusText": "Josephus describes a multitude of false prophets hired to keep the populace from surrendering. Even on the final day, a false prophet proclaimed that God commanded the people to go up to the Temple portico to receive 'signs of their deliverance' — luring 6,000 women and children onto the cloister where they perished in the flames."
+      "josephusText": "Josephus describes a multitude of false prophets hired to keep the populace from surrendering. Even on the final day, a false prophet proclaimed that God commanded the people to go up to the Temple portico to receive 'signs of their deliverance' — luring 6,000 women and children onto the cloister where they perished in the flames.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/nero.webp",
+          "caption": "Bust of Nero",
+          "kind": "bust",
+          "width": 558,
+          "height": 760
+        }
+      ]
     },
     {
       "topic": "7. The Desolate House & End of the Sacrificial System",
@@ -501,7 +653,16 @@
       ],
       "matthewQuote": "Behold, your house is left unto you desolate. (Matthew 23:38, KJV) · And, behold, the veil of the temple was rent in twain from the top to the bottom. (Matthew 27:51, KJV) · And in the midst of the week he shall cause the sacrifice and the oblation to cease. (Daniel 9:27, KJV)",
       "josephusCitation": "Flavius Josephus, Wars of the Jews 6.2.1",
-      "josephusText": "At the Cross in AD 31, Jesus brought in the New Covenant and made the old Temple sacrificial system spiritually desolate because animal offerings were no longer heard by God. In Wars 6.2.1, Josephus records the physical end: on the 17th day of Panemus (Tammuz), AD 70, the daily continual sacrifice failed permanently for want of men and lambs — never to be offered in the Temple again."
+      "josephusText": "At the Cross in AD 31, Jesus brought in the New Covenant and made the old Temple sacrificial system spiritually desolate because animal offerings were no longer heard by God. In Wars 6.2.1, Josephus records the physical end: on the 17th day of Panemus (Tammuz), AD 70, the daily continual sacrifice failed permanently for want of men and lambs — never to be offered in the Temple again.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/menorah.webp",
+          "caption": "Temple menorah carried in triumph — Arch of Titus",
+          "kind": "art",
+          "width": 455,
+          "height": 694
+        }
+      ]
     }
   ]
 }

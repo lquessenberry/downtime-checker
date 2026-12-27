@@ -562,7 +562,7 @@
     var p = createPanel(key, "Revelation: 7 Churches by Prophetic Era (AD 31–Present)", {
       onClose: function () { clearEntities(key); }
     });
-    return fetchJson("/bible-release5/data/prophecy-kingdoms.json").then(function (data) {
+    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227h-334").then(function (data) {
       var list = data.sevenChurchesEras || [];
       clearEntities(key);
       var Cesium = root.Cesium;
@@ -607,7 +607,7 @@
 
       p.body.innerHTML =
         '<div class="br5-note">Historicist prophetic church-history eras across Asia Minor (Revelation 1–3). Click any church to fly to it or open its KJV letter.</div>' +
-        '<div class="br5-list" style="max-height:360px;">' +
+        '<div class="br5-list brp-churches">' +
           list.map(function (c, i) {
             return '<div class="br5-item" data-ci="' + i + '">' +
               '<div class="br5-row" style="justify-content:space-between;">' +
@@ -615,6 +615,7 @@
                 '<span class="br5-badge is-purple">' + esc(c.dates) + '</span>' +
               '</div>' +
               '<div class="br5-note">Meaning: <i>' + esc(c.meaning) + '</i> · ' + esc(c.summary) + '</div>' +
+              buildHistoricalVisuals(c) +
               (c.detail ? '<div class="br5-note br5-seven-detail">' + esc(c.detail) + '</div>' : '') +
               '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">Read ' + esc(c.ref) + ' (KJV)</button></div>' +
             '</div>';
@@ -1616,6 +1617,17 @@
     '</div>';
   }
 
+  function buildHistoricalVisuals(m) {
+    return m && m.historicalVisuals ? prophecyGallery(m.historicalVisuals, "brp-history") : "";
+  }
+
+  function buildHistoricalThumb(m) {
+    var im = m && m.historicalVisuals && m.historicalVisuals[0];
+    if (!im) return "";
+    return '<img class="brp-thumb brp-' + esc(im.kind || "art") + '" src="' + esc(im.src) + '" alt="' + esc(im.caption) +
+      '" title="' + esc(im.caption) + '" width="42" height="42" loading="lazy" decoding="async">';
+  }
+
   function buildStepPic70w(m) {
     var one = root.GsaBibleScenePicHtml;
     if (!one || !m || !m.scenePic) return "";
@@ -1726,7 +1738,7 @@
   function openDaniel70Weeks() {
     var key = "bp-daniel-70-weeks";
     var p = createPanel(key, "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", { wide: true });
-    return fetchJson("/bible-release5/data/daniel-70-weeks.json").then(function (data) {
+    return fetchJson("/bible-release5/data/daniel-70-weeks.json?v=bh20261227h-334").then(function (data) {
       var activeTab = "timeline";
       var activeIdx = 0;
       var prevIdx = 0; // GS-270: where the chart progress rail animates from
@@ -1831,6 +1843,7 @@
                 '<strong style="color:#f8fafc;font-size:13.5px;">' + esc(m.dateLabel + " — " + m.name) + '</strong>' +
                 '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
               '</div>' +
+              buildHistoricalVisuals(m) +
               buildStepVerse70w(m) +
               (m.covenantNote ? '<div class="br5-70w-covenant">' + esc(m.covenantNote) + '</div>' : '') +
               '<div class="br5-note" style="color:#fde68a;margin-top:4px;"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
@@ -1864,7 +1877,7 @@
                 '<div><span class="br5-swatch" style="background:' + esc(item.color) + ';margin-right:6px;"></span><strong>' + esc(item.dateLabel + " · " + item.shortLabel) + '</strong></div>' +
                 '<span class="br5-badge">' + esc(item.mathBadge) + '</span>' +
               '</div>' +
-              '<div class="br5-note">' + esc(item.place) + ' · ' + esc((item.refs || []).slice(0, 3).join(", ")) + '</div>' +
+              '<div class="brp-table-cell">' + buildHistoricalThumb(item) + '<div class="br5-note">' + esc(item.place) + ' · ' + esc((item.refs || []).slice(0, 3).join(", ")) + '</div></div>' +
               (item.covenantNote ? '<div class="br5-70w-covenant is-compact">' + esc(item.covenantNote) + '</div>' : '') +
             '</div>';
           }).join("") + '</div>';
@@ -1883,6 +1896,7 @@
                 '<strong style="color:#f8fafc;font-size:13px;">' + esc(c.topic) + '</strong>' +
                 '<span class="br5-badge is-amber">' + esc(c.badge) + '</span>' +
               '</div>' +
+              buildHistoricalVisuals(c) +
               '<div class="br5-compare-grid">' +
                 '<div class="br5-col-scripture">' +
                   '<div class="br5-col-label" style="color:#7dd3fc;">What Matthew 24 Said (KJV)</div>' +
@@ -2161,7 +2175,7 @@
       }
     });
 
-    return fetchJson((key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json" : "/bible-release5/data/prophecy-1260.json") + "?v=" + UNIFIED_VERSION).then(function (all) {
+    return fetchJson((key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json?v=" + UNIFIED_VERSION : "/bible-release5/data/prophecy-1260.json?v=bh20261227h-334")).then(function (all) {
       if (state.closed) return { count: 0 };
       var data = all[key];
       var activeIdx = 0;
@@ -2314,6 +2328,7 @@
               '<strong style="color:#f8fafc;font-size:13.5px;">' + esc(m.dateLabel + " — " + m.name) + '</strong>' +
               '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
             '</div>' +
+            buildHistoricalVisuals(m) +
             buildStepVerse70w(m) +
             '<div class="br5-note" style="color:#fde68a;margin-top:4px;"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
             '<div class="br5-note" style="color:#94a3b8;margin-top:2px;"><b>Location:</b> ' + esc(m.place) + '</div>' +
@@ -3009,7 +3024,7 @@
   }
   function openUnified1260(key) {
     var shell = openUnifiedShell(key), p = shell.p, state = shell.state;
-    return fetchJson("/bible-release5/data/prophecy-1260.json?v=" + UNIFIED_VERSION).then(function (all) {
+    return fetchJson("/bible-release5/data/prophecy-1260.json?v=bh20261227h-334").then(function (all) {
       if (state.closed) return { count: 0 };
       var sets = { first: all["bp-1260-days-first-century"], historicist: all["bp-1260-years-historicist"] };
       var view = "first", idx = { first: 0, historicist: 0 }, lastView = "first";
@@ -3061,6 +3076,7 @@
         return '<div class="bru-entry bru-1260-detail" style="border-left:3px solid ' + esc(color) + '">' +
           '<div class="bru-entry-head"><strong>' + esc(m.dateLabel + " — " + m.name) + '</strong></div>' +
           '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
+          buildHistoricalVisuals(m) +
           buildStepVerse70w(m) +
           '<div class="br5-note"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
           '<div class="br5-note"><b>Location:</b> ' + esc(m.place) + '</div>' +
@@ -3089,7 +3105,7 @@
         html += '<div class="bru-timeline">' + data.milestones.map(function (m, i) {
           var c = view === "both" ? color : m.color;
           return '<button type="button" class="bru-stop' + (idx[v] === i ? ' is-selected' : '') + '" style="--stop:' + esc(c) +
-            '" data-u="pick:' + v + ':' + i + '" aria-pressed="' + (idx[v] === i) + '"><span class="bru-dot"></span><span><strong>' +
+            '" data-u="pick:' + v + ':' + i + '" aria-pressed="' + (idx[v] === i) + '"><span class="bru-dot"></span>' + buildHistoricalThumb(m) + '<span><strong>' +
             esc(m.step + ". " + m.dateLabel + " · " + m.shortLabel) + '</strong><small>' + esc(m.place) + ' · ' + esc(m.mathBadge) + '</small></span></button>';
         }).join("") + '</div>';
         html += milestoneDetail(v);
