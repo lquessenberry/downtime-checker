@@ -30,6 +30,9 @@ function _gs_brand_base_context(): array {
     'action_label' => 'Sign in',
     'action_url' => '/user/login',
     'nav_links' => [
+      ['title' => 'Live layers', 'url' => '/#layers', 'active' => FALSE],
+      ['title' => 'Tools and sims', 'url' => '/#tools', 'active' => FALSE],
+      ['title' => 'Radio and mesh', 'url' => '/#radio', 'active' => FALSE],
       ['title' => 'News', 'url' => '/news', 'active' => FALSE],
       ['title' => 'Wiki', 'url' => '/wiki', 'active' => FALSE],
     ],

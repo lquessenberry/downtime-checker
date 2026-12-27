@@ -1,8 +1,28 @@
 /* Opt-in visual system for Drupal brand pages. Off until GS_DAM_VISUAL=1. */
 html[data-gs-visual="1"] body,
-html[data-gs-visual="1"] main {
-  background: #eef6fb;
-  color: #142033;
+html[data-gs-visual="1"] main,
+html[data-gs-visual="1"] .gsb-main {
+  background:
+    radial-gradient(48rem 24rem at 86% -10%, color-mix(in srgb, var(--accent-line) 42%, transparent), transparent 64%),
+    radial-gradient(36rem 20rem at -6% 18%, var(--glow), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 72%, var(--gs-canvas)), var(--gs-canvas) 42%);
+  color: var(--text);
+}
+html[data-gs-visual="1"] .gsb-header {
+  border-bottom-color: color-mix(in srgb, var(--accent-line) 55%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent-line) 18%, transparent);
+}
+html[data-gs-visual="1"] .gs-digest__card,
+html[data-gs-visual="1"] .gs-wiki-ref-card,
+html[data-gs-visual="1"] .gs-digest__filter-form,
+html[data-gs-visual="1"] .gs-digest__tab {
+  background: var(--gs-card-bg);
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent-line) 42%, var(--line-strong));
+}
+html[data-gs-visual="1"] .gs-digest__title,
+html[data-gs-visual="1"] h1 {
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
 }
 .gs-hero { display: none; }
 html[data-gs-visual="1"] .gs-hero { display: block; }

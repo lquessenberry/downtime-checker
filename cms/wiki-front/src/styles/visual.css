@@ -1,52 +1,52 @@
-/* Staging Astro visual system. Bright full-bleed heroes, vivid section patterns. */
-:root,
-[data-gs-brand] {
-  color-scheme: light;
-  --bg: #f4f7fb;
-  --gs-canvas: #eef3f8;
-  --surface: #ffffff;
-  --gs-card-bg: #ffffff;
-  --gs-card-hover: #f7fbff;
-  --text: #142033;
-  --muted: #3d4d63;
-  --line: rgba(20, 32, 51, 0.14);
-  --line-strong: rgba(20, 32, 51, 0.28);
-  --glass: rgba(255, 255, 255, 0.78);
-}
-[data-gs-brand="globalstatus.app"] { --bg: #e7f6ff; --gs-canvas: #d7f0fb; --accent-line: #0b6f8a; }
-[data-gs-brand="globalbiblehistory.app"] { --bg: #f7efe3; --gs-canvas: #f3e4cf; --accent-line: #8a5428; --text: #2a2118; --muted: #5c4a38; }
-[data-gs-brand="noglobe.app"] { --bg: #f4fbe8; --gs-canvas: #e7f6c9; --accent-line: #3f6b12; --text: #17240c; --muted: #3d5228; }
-[data-gs-brand="globalsims.app"] { --bg: #e7f7f4; --gs-canvas: #d3f1ea; --accent-line: #0f6f68; }
-[data-gs-brand="sdr-mesh.app"] { --bg: #fff6e8; --gs-canvas: #ffe8c8; --accent-line: #9a5b08; }
-[data-gs-brand="quietearth.app"] { --bg: #eef8f1; --gs-canvas: #d9f0e0; --accent-line: #146c38; }
-[data-gs-brand="globalhistory.app"] { --bg: #f7f1e8; --gs-canvas: #efe2d0; --accent-line: #8a4310; --text: #2a2118; --muted: #5c4a38; }
-[data-gs-brand="globalwarhistory.app"] { --bg: #f4efe8; --gs-canvas: #e7ddd2; --accent-line: #7a3e22; --text: #241c16; --muted: #56483c; }
-[data-gs-brand="globalbigfootsightings.app"] { --bg: #eef6ea; --gs-canvas: #dcecd4; --accent-line: #9a3d08; --text: #1b2414; --muted: #3f5134; }
-html { color-scheme: light; background: var(--gs-canvas); }
+/* Staging Astro visual system. Original dark brand tokens, bolder type, glow, and imagery. */
+html { color-scheme: dark; background: var(--gs-canvas); }
 body,
 main {
   background:
-    radial-gradient(48rem 22rem at 88% -4%, color-mix(in srgb, var(--accent-line) 28%, transparent), transparent 62%),
-    radial-gradient(36rem 18rem at 0% 12%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 58%),
-    var(--bg);
+    radial-gradient(48rem 24rem at 86% -10%, color-mix(in srgb, var(--accent-line) 42%, transparent), transparent 64%),
+    radial-gradient(36rem 20rem at -6% 18%, var(--glow), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 72%, var(--gs-canvas)), var(--gs-canvas) 42%);
   color: var(--text);
 }
-.gsb-header { background: color-mix(in srgb, var(--bg) 88%, white); border-bottom-color: var(--line); }
-.gsb-header .links a { color: var(--muted); }
+.gsb-header {
+  background: rgba(5, 7, 13, 0.88);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-line) 55%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent-line) 18%, transparent);
+}
 .gsb-header .links a.is-active,
-.gsb-header .links a:hover,
-.brand,
-.signin,
-.open { color: var(--text); }
-.wiki-search input[type="search"] { background: #fff; color: var(--text); border-color: var(--line-strong); }
-.wiki-lede, .wiki-body { color: var(--text); }
-.brand-foot, .gsb-preview-bar { background: color-mix(in srgb, var(--bg) 80%, white); color: var(--text); }
+.gsb-header .links a:hover { color: var(--accent-line); }
+.wiki-search input[type="search"],
+.wiki-card,
+.wiki-ref,
+.wiki-cta,
+.wiki-chips a {
+  background: var(--gs-card-bg);
+  color: var(--text);
+}
+.wiki-lede, .wiki-body { color: color-mix(in srgb, var(--text) 90%, var(--muted)); font-size: 1.08rem; }
+.gsb-shell--visual h1,
+.gs-hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  letter-spacing: -0.03em;
+}
+.wiki-group h2,
+.wiki-map h2 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  border-bottom: 2px solid var(--accent-line);
+  color: var(--text);
+}
+.wiki-card {
+  border-color: color-mix(in srgb, var(--accent-line) 42%, var(--line-strong));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-line) 18%, transparent), 0 16px 36px rgba(0, 0, 0, .38);
+}
+.wiki-card span { font-size: 1.05rem; }
+.wiki-eyebrow { color: var(--accent-line); }
 .gs-hero {
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  height: min(74vh, 44rem);
-  min-height: 26rem;
+  height: min(82vh, 50rem);
+  min-height: 30rem;
   overflow: hidden;
   background:
     radial-gradient(40rem 18rem at 80% 10%, color-mix(in srgb, var(--accent-line) 45%, transparent), transparent 60%),
@@ -101,8 +101,8 @@ main {
   color: #f8fafc;
 }
 .gs-hero h1 {
-  max-width: 18ch;
-  text-shadow: 0 2px 22px rgba(0,0,0,.55);
+  max-width: 16ch;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent-line) 45%, transparent), 0 2px 22px rgba(0,0,0,.55);
 }
 .gs-hero .wiki-lede {
   max-width: 42rem;
@@ -148,10 +148,10 @@ main {
 .wiki-index[data-gs-section="wiki-index"]::before,
 .wiki-article[data-gs-section="wiki"]::before {
   background:
-    radial-gradient(50rem 22rem at 100% -6%, rgba(250, 204, 21, .34), transparent 58%),
-    radial-gradient(32rem 18rem at 0% 12%, rgba(14, 165, 233, .28), transparent 55%),
-    repeating-linear-gradient(90deg, transparent 0 22px, rgba(250,204,21,.16) 22px 23px),
-    repeating-linear-gradient(0deg, transparent 0 22px, rgba(14,165,233,.12) 22px 23px);
+    radial-gradient(54rem 26rem at 100% -6%, color-mix(in srgb, var(--accent-line) 46%, transparent), transparent 58%),
+    radial-gradient(36rem 20rem at 0% 12%, color-mix(in srgb, var(--primary) 38%, transparent), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--accent-line) 22%, transparent) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, color-mix(in srgb, var(--primary) 16%, transparent) 22px 23px);
 }
 .wiki-article[data-gs-section="place"]::before {
   background:
@@ -217,13 +217,13 @@ main {
 .wiki-card {
   display: grid;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid color-mix(in srgb, var(--accent-line) 48%, var(--line-strong));
   border-radius: var(--radius);
   background: var(--gs-card-bg);
   color: var(--text);
   text-decoration: none;
   min-height: 100%;
-  box-shadow: 0 10px 24px rgba(20, 32, 51, .10);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent-line) 22%, transparent), 0 16px 36px rgba(0, 0, 0, .38);
 }
 .wiki-card img,
 .wiki-card__people {
