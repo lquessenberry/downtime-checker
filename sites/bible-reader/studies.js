@@ -304,32 +304,50 @@ function gazPoint(p){return {name:p.n,lat:p.la,lon:p.lo,dateLabel:p.dl||'',desc:
 async function tools(id){
  const m=newModel();
  let d;
+ if(id.startsWith('btl-')||id==='bp-battles-animated'){
+   await R.loadStudyPictures();
+   R.studyPictureLayer=id;
+ }else R.studyPictureLayer=null;
+ const SP=(key,layer=id)=>R.studyHtml(layer,key);
+ const routePic=p=>{
+   const e=R.studyPic('btl-elevation',p.name);
+   if(e)return e;
+   const exact=R.studyPlace(p.name,p.lat,p.lon);
+   if(exact)return exact;
+   const d=R.studyPictures;
+   let best=null,bd=Infinity;
+   for(const q of d.geo.places){
+     const dd=(q[1]-p.lat)**2+((q[2]-p.lon)*Math.cos(p.lat*Math.PI/180))**2;
+     if(dd<bd){bd=dd;best=q;}
+   }
+   return best?R.studyPlace(best[0],best[1],best[2]):null;
+ };
  if(id==='btl-kings-prophets'){
    d=await get(T+'kings-prophets.json');
    for(const [k,name] of [['united','United Kingdom'],['israel','Kingdom of Israel'],['judah','Kingdom of Judah'],['prophets','Prophets']]){
      for(const e of d[k]||[]){const c=d.capitals[e.capital];addEntry(m,e,{section:name,coords:c||null});}
    }
    m.custom=['United Kingdom','Kingdom of Israel','Kingdom of Judah','Prophets'].map(name=>section(name,table(['Name','Date','Kingdom / Target','Capital','Rating','Scripture','Notes'],m.entries.map((e,i)=>({e,i})).filter(x=>x.e.section===name).map(({e,i})=>[
-     '<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b></span>',esc(e.date),esc(e.raw.kingdom||e.raw.target||''),esc(e.raw.capital||''),esc(e.raw.rating||''),esc(e.raw.ref||''),esc(e.raw.note||'')+(valid(e.lat,e.lon)?'<div>'+globeButton(e)+'</div>':'')
+     '<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b>'+SP(e.title)+'</span>',esc(e.date),esc(e.raw.kingdom||e.raw.target||''),esc(e.raw.capital||''),esc(e.raw.rating||''),esc(e.raw.ref||''),esc(e.raw.note||'')+(valid(e.lat,e.lon)?'<div>'+globeButton(e)+'</div>':'')
    ])))).join('');
  }
  else if(id==='btl-parallel-timeline'){
    d=await get(T+'parallel-timeline.json');
    const names={eras:'Biblical Eras',reigns:'Reigns',books:'Bible Books Written',world:'World History'};
    for(const [k,arr] of Object.entries(d.tracks))for(const e of arr)addEntry(m,e,{section:names[k]||k});
-   m.custom='<div class="parallel">'+Object.entries(d.tracks).map(([k])=>'<section class="panel"><h2>'+esc(names[k]||k)+'</h2><div class="stack">'+m.entries.map((e,i)=>({e,i})).filter(x=>x.e.section===(names[k]||k)).map(({e,i})=>'<article class="mini-card" id="entry-'+i+'" tabindex="-1"><span class="date">'+esc(e.date)+'</span><h3>'+esc(e.title)+'</h3>'+para(e.raw.summary)+'<p class="scripture">'+esc(e.raw.ref||'')+'</p>'+(valid(e.lat,e.lon)?globeButton(e):'')+'</article>').join('')+'</div></section>').join('')+'</div>';
-   m.after=section('Church History Periods',table(['Period','Start','End'],(d.churchBands||[]).map(b=>[esc(b.label),esc(R.year(b.ys)),esc(R.year(b.ye))])));
+   m.custom='<div class="parallel">'+Object.entries(d.tracks).map(([k])=>'<section class="panel"><h2>'+esc(names[k]||k)+'</h2><div class="stack">'+m.entries.map((e,i)=>({e,i})).filter(x=>x.e.section===(names[k]||k)).map(({e,i})=>'<article class="mini-card" id="entry-'+i+'" tabindex="-1"><span class="date">'+esc(e.date)+'</span><h3>'+esc(e.title)+'</h3>'+gallery([R.studyPic(id,e.title)].filter(Boolean))+para(e.raw.summary)+'<p class="scripture">'+esc(e.raw.ref||'')+'</p>'+(valid(e.lat,e.lon)?globeButton(e):'')+'</article>').join('')+'</div></section>').join('')+'</div>';
+   m.after=section('Church History Periods',table(['Period','Start','End'],(d.churchBands||[]).map(b=>[esc(b.label)+SP(b.label,'btl-parallel-church'),esc(R.year(b.ys)),esc(R.year(b.ye))])));
  }
  else if(id==='btl-genealogy'){
    d=await get(T+'genealogy.json');
-   m.custom=section('Biblical Lineages',d.lineages.map(l=>'<details class="lineage" '+(l===d.lineages[0]?'open':'')+'><summary>'+esc(l.title)+' <span class="date">'+esc(l.dateLabel)+'</span></summary>'+para(l.summary)+'<p class="scripture">'+esc(l.ref)+'</p>'+(l.branches||[]).map(b=>'<h3>'+esc(b.label)+'</h3><div class="genealogy-chain">'+(b.nodes||[]).map(n=>'<div><b>'+esc(n.name)+'</b><small>'+esc(n.date||'')+'</small>'+(n.note?'<span>'+esc(n.note)+'</span>':'')+'</div>').join('')+'</div>').join('')+'</details>').join(''))+
+   m.custom=section('Biblical Lineages',d.lineages.map(l=>'<details class="lineage" '+(l===d.lineages[0]?'open':'')+'><summary>'+esc(l.title)+' <span class="date">'+esc(l.dateLabel)+'</span></summary>'+para(l.summary)+'<p class="scripture">'+esc(l.ref)+'</p>'+SP(l.title)+(l.branches||[]).map(b=>'<h3>'+esc(b.label)+'</h3><div class="genealogy-chain">'+(b.nodes||[]).map(n=>'<div><b>'+esc(n.name)+'</b><small>'+esc(n.date||'')+'</small>'+(n.note?'<span>'+esc(n.note)+'</span>':'')+'</div>').join('')+'</div>').join('')+'</details>').join(''))+
    section('Find a Biblical Person','<input type="search" id="person-search" class="wide-input" placeholder="Search '+d.people.length.toLocaleString()+' people…" aria-label="Search Biblical people"><div id="person-results"></div>')+
    section('Genesis Lifespans',lifespans(d.lifespans));
    m.mount=()=>{
      const render=()=>{
        const q=$('#person-search').value.toLowerCase().trim();
        const list=d.people.map((p,i)=>({p,i})).filter(({p})=>!q||(p[1]+' '+p[4]+' '+(Array.isArray(p[2])?p[2].join(' '):'')).toLowerCase().includes(q));
-       $('#person-results').innerHTML='<p class="muted">'+list.length+' people'+(list.length>40?' — showing the first 40':'')+'</p><div class="cards">'+list.slice(0,40).map(({p,i})=>'<article class="mini-card"><h3>'+esc(p[1])+'</h3>'+para(p[4])+'<details><summary>Family connections</summary>'+(d.edges[i]||[]).map(e=>'<div>'+esc(e[1])+': <button type="button" class="text-button" data-person="'+e[0]+'">'+esc(d.people[e[0]]?.[1]||'')+'</button> <span class="scripture">'+esc(e[2])+'</span></div>').join('')+'</details></article>').join('')+'</div>';
+       $('#person-results').innerHTML='<p class="muted">'+list.length+' people'+(list.length>40?' — showing the first 40':'')+'</p><div class="cards">'+list.slice(0,40).map(({p,i})=>'<article class="mini-card"><h3>'+esc(p[1])+'</h3>'+R.studyPerson(i)+para(p[4])+'<details><summary>Family connections</summary>'+(d.edges[i]||[]).map(e=>'<div>'+esc(e[1])+': <button type="button" class="text-button" data-person="'+e[0]+'">'+esc(d.people[e[0]]?.[1]||'')+'</button> <span class="scripture">'+esc(e[2])+'</span></div>').join('')+'</details></article>').join('')+'</div>';
        $$('[data-person]',$('#person-results')).forEach(b=>b.onclick=()=>{$('#person-search').value=d.people[Number(b.dataset.person)][1];render();});
      };
      $('#person-search').addEventListener('input',render);render();
@@ -337,7 +355,7 @@ async function tools(id){
  }
  else if(id==='btl-jesus-genealogy'){
    d=await get('/bible-reader/data/tools.json');const g=d.tools.JESUS_GENEALOGY;
-   const list=arr=>'<ol class="gene-list">'+(arr||[]).map(n=>'<li><b>'+esc(n.name)+'</b> <span class="scripture">'+esc(n.ref||'')+'</span>'+(n.luke&&n.luke!==n.ref?' <span class="scripture">· '+esc(n.luke)+'</span>':'')+(n.note?'<p>'+esc(n.note)+'</p>':'')+'</li>').join('')+'</ol>';
+   const list=arr=>'<ol class="gene-list">'+(arr||[]).map(n=>'<li><b>'+esc(n.name)+'</b> <span class="scripture">'+esc(n.ref||'')+'</span>'+R.studyHtml('btl-jesus-genealogy',n.name+'|'+n.ref)+(n.luke&&n.luke!==n.ref?' <span class="scripture">· '+esc(n.luke)+'</span>':'')+(n.note?'<p>'+esc(n.note)+'</p>':'')+'</li>').join('')+'</ol>';
    m.custom=section('Shared Ancestry',list(g.shared))+'<div class="compare">'+section('Matthew 1',list(g.left))+section('Luke 3',list(g.right))+'</div>';
    const rest=Object.fromEntries(Object.entries(g).filter(([k])=>!['shared','left','right'].includes(k)));
    if(Object.keys(rest).length)m.after=section('Comparing the Two Genealogies',valueHtml(rest));
@@ -348,22 +366,23 @@ async function tools(id){
    const ti=Math.min(Number(R.state.tour)||0,d.tours.length-1),tour=d.tours[ti];
    m.controls=switcher(d.tours.map((t,i)=>[String(i),t.title]),String(ti),'tour');
    m.intro='<h2>'+esc(tour.title)+'</h2>'+para(tour.subtitle);
-   for(const s of tour.stops)addEntry(m,s);
+   for(const s of tour.stops){const p=R.studyPic(id,s.name);addEntry(m,s,p?{images:[p]}:{});}
    connect(m);
  }
  else if(id==='btl-tabernacle-priesthood'){
    d=await get(T+'tabernacle-priesthood.json');m.intro=para(d.intro);
-   for(const z of d.zones)addEntry(m,z,{html:'<p class="scripture">'+esc(z.ref)+'</p>'+para(z.summary)+valueHtml(z.items)});
-   m.after=section(d.priest.name,valueHtml(d.priest.points)+para(d.priest.lesson));
+   for(const z of d.zones)addEntry(m,z,{images:[R.studyPic(id,z.id)].filter(Boolean),html:gallery([R.studyPic(id,z.id)].filter(Boolean))+'<p class="scripture">'+esc(z.ref)+'</p>'+para(z.summary)+
+     (z.items||[]).map(it=>'<div class="study-subcard"><h4>'+esc(it.name)+'</h4>'+SP(it.id)+details(it,['name'])+'</div>').join('')});
+   m.after=section(d.priest.name,(d.priest.points||[]).map((p,i)=>'<div class="study-subcard"><h4>'+esc(p.title)+'</h4>'+SP('priest-'+i)+details(p,['title'])+'</div>').join('')+para(d.priest.lesson));
  }
  else if(id==='btl-messianic-prophecies'){
    d=await get(T+'messianic-prophecies.json');
-   m.custom=section('Messianic Prophecies',table(['Category','Prophecy','Old Testament','Date','New Testament','Takeaway'],d.items.map(e=>[esc(e.category),esc(e.topic),esc(e.ot),esc(e.otDate),esc(e.nt),esc(e.takeaway)])))+
+   m.custom=section('Messianic Prophecies',table(['Category','Prophecy','Old Testament','Date','New Testament','Takeaway'],d.items.map(e=>[esc(e.category),esc(e.topic)+SP(e.topic),esc(e.ot),esc(e.otDate),esc(e.nt),esc(e.takeaway)])))+
    '<p><a class="btn gold" href="#layer=bp-jesus-fulfilled-prophecies">Explore all 365 Prophecies Fulfilled by Jesus →</a></p>';
  }
  else if(id==='btl-revelation-ot-roots'){
    d=await get(T+'revelation-ot-roots.json');m.intro=para(d.intro);
-   m.custom=d.categories.map(c=>section(c,table(['Symbol','Revelation','Old Testament','Explanation'],d.items.filter(e=>e.category===c).map(e=>[esc(e.symbol),esc(typeof e.rev==='object'?JSON.stringify(e.rev):e.rev),esc(typeof e.ot==='object'?JSON.stringify(e.ot):e.ot),esc(e.note)])))).join('');
+   m.custom=d.categories.map(c=>section(c,table(['Symbol','Revelation','Old Testament','Explanation'],d.items.filter(e=>e.category===c).map(e=>[esc(e.symbol)+SP(e.symbol),esc(typeof e.rev==='object'?JSON.stringify(e.rev):e.rev),esc(typeof e.ot==='object'?JSON.stringify(e.ot):e.ot),esc(e.note)])))).join('');
  }
  else if(id==='btl-image-gallery'||id==='btl-presentation-mode'){
    d=await get('/bible-reader/data/tools.json');
@@ -385,12 +404,12 @@ async function tools(id){
  else if(id==='btl-weights-feasts'){
    d=await get('/bible-reader/data/tools.json');const t=d.release3;
    m.custom=section('Weights, Measures & Coins','<div class="form-row"><label>Category<select id="unit-category">'+Object.keys(t.UNITS).map(k=>'<option value="'+esc(k)+'">'+esc(R.label(k))+'</option>').join('')+'</select></label><label>Unit<select id="unit-select"></select></label><label>Quantity<input id="unit-quantity" type="number" min="0" step="any" value="1"></label></div><div id="unit-result" class="callout"></div>')+
-   Object.entries(t.UNITS).map(([k,arr])=>section(R.label(k),table(['Unit','Metric','US','Wages','Scripture','Notes'],arr.map(u=>[esc(u.name),esc(u.metric+' '+(u.mUnit||'')),esc(u.us+' '+(u.usUnit||'')),esc(u.wages||''),esc(u.ref||''),esc(u.note||'')])))).join('')+
-   section('Hebrew Months',table(['Month','Modern Months','Season','Feasts'],t.HEBREW_MONTHS.map(x=>[esc(x.num),esc(x.greg),esc(x.season),esc(Array.isArray(x.feasts)?x.feasts.join(', '):x.feasts)])))+
-   section('Biblical Feasts',table(['Feast','Month','Date','Old Testament','New Testament'],t.FEASTS.map(x=>[esc(x.name),esc(x.month),esc(x.date),esc(x.ot),esc(x.nt)])));
+   Object.entries(t.UNITS).map(([k,arr])=>section(R.label(k),table(['Unit','Metric','US','Wages','Scripture','Notes'],arr.map(u=>[esc(u.name)+SP('unit|'+u.name),esc(u.metric+' '+(u.mUnit||'')),esc(u.us+' '+(u.usUnit||'')),esc(u.wages||''),esc(u.ref||''),esc(u.note||'')])))).join('')+
+   section('Hebrew Months',table(['Month','Modern Months','Season','Feasts'],t.HEBREW_MONTHS.map(x=>[esc(x.num)+SP('month|'+String(x.num)),esc(x.greg),esc(x.season),esc(Array.isArray(x.feasts)?x.feasts.join(', '):x.feasts)])))+
+   section('Biblical Feasts',table(['Feast','Month','Date','Old Testament','New Testament'],t.FEASTS.map(x=>[esc(x.name)+SP('feast|'+x.name),esc(x.month),esc(x.date),esc(x.ot),esc(x.nt)])));
    m.mount=()=>{
      const c=$('#unit-category'),u=$('#unit-select'),q=$('#unit-quantity');
-     const calc=()=>{const x=t.UNITS[c.value][Number(u.value)||0],n=Number(q.value)||0;if(x)$('#unit-result').innerHTML='<strong>'+esc(n+' × '+x.name)+'</strong><p>'+esc(Number((n*Number(x.metric)).toFixed(4))+' '+x.mUnit)+' · '+esc(Number((n*Number(x.us)).toFixed(4))+' '+x.usUnit)+'</p>';};
+     const calc=()=>{const x=t.UNITS[c.value][Number(u.value)||0],n=Number(q.value)||0;if(x)$('#unit-result').innerHTML='<strong>'+esc(n+' × '+x.name)+'</strong>'+SP('unit|'+x.name)+'<p>'+esc(Number((n*Number(x.metric)).toFixed(4))+' '+x.mUnit)+' · '+esc(Number((n*Number(x.us)).toFixed(4))+' '+x.usUnit)+'</p>';};
      const fill=()=>{u.innerHTML=t.UNITS[c.value].map((x,i)=>'<option value="'+i+'">'+esc(x.name)+'</option>').join('');calc();};
      c.onchange=fill;u.onchange=calc;q.oninput=calc;fill();
    };
@@ -407,7 +426,7 @@ async function tools(id){
      const render=()=>{
        b.value=String(bi);
        c.innerHTML=books[bi][2].map((_,i)=>'<option value="'+i+'" '+(i===ci?'selected':'')+'>'+(i+1)+'</option>').join('');
-       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(v)+'</p>').join('');
+       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+SP(String(bi),'kjv-book')+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(v)+'</p>').join('');
      };
      b.onchange=()=>{bi=Number(b.value);ci=0;render();};
      c.onchange=()=>{ci=Number(c.value);render();};
@@ -430,12 +449,12 @@ async function tools(id){
    const g=await R.gazetteer();
    const extra=id==='btl-elevation'?await get('/bible-reader/data/tools.json'):null;
    const a=Math.max(0,findPlace(g,'Jerusalem')),b=Math.max(0,findPlace(g,'Jericho'));
-   for(const i of [a,b])addEntry(m,gazPoint(g.places[i]));
+   for(const i of [a,b]){const p=gazPoint(g.places[i]),pic=routePic(p);addEntry(m,p,{images:pic?[pic]:[]});}
    connect(m);
    m.custom=section(id==='btl-distance'?'Distance & Travel-Time Calculator':'Elevation Cross-Section',
     (extra?'<div class="filters">'+extra.tools.ELEV_PRESETS.map((p,i)=>'<button type="button" class="chip" data-elev="'+i+'">'+esc(p.name)+'</button>').join('')+'</div>':'')+
     '<div class="form-row"><label>From<select id="place-from">'+placeOptions(g,g.places[a].n)+'</select></label><label>To<select id="place-to">'+placeOptions(g,g.places[b].n)+'</select></label></div><div id="distance-result"></div>')+
-    (extra?section('Recorded Elevations',table(['Place','Elevation (m)','Elevation (ft)'],extra.tools.ELEV_ANCHORS.map(p=>[esc(p.name),esc(p.m),esc(Math.round(p.m*3.28084))]))):'');
+    (extra?section('Recorded Elevations',table(['Place','Elevation (m)','Elevation (ft)'],extra.tools.ELEV_ANCHORS.map(p=>[esc(p.name)+SP(p.name,'btl-elevation'),esc(p.m),esc(Math.round(p.m*3.28084))]))):'');
    m.mount=()=>{
      const from=$('#place-from'),to=$('#place-to');
      const anchors=extra?extra.tools.ELEV_ANCHORS:[];
@@ -449,9 +468,10 @@ async function tools(id){
      function update(custom){
        const pts=custom||[gazPoint(g.places[Number(from.value)]),gazPoint(g.places[Number(to.value)])];
        m.entries=[];m.pins=[];m.lines=[];
-       pts.forEach(p=>addEntry(m,p));connect(m);
+       pts.forEach(p=>{const pic=routePic(p);addEntry(m,p,{images:pic?[pic]:[]});});connect(m);
        let km=0;for(let i=1;i<pts.length;i++)km+=distance(pts[i-1],pts[i]);
-       let h='<div class="stat-row"><div><b>'+km.toFixed(1)+' km</b><span>Straight-line distance</span></div><div><b>'+(km*.621371).toFixed(1)+' mi</b><span>Miles</span></div><div><b>'+(km*1.25).toFixed(1)+' km</b><span>Estimated ancient road distance</span></div></div>';
+       let h='<div class="study-route-pictures">'+pts.map(p=>'<div><b>'+esc(p.name)+'</b>'+R.studyThumb(routePic(p))+'</div>').join('')+'</div>';
+       h+='<div class="stat-row"><div><b>'+km.toFixed(1)+' km</b><span>Straight-line distance</span></div><div><b>'+(km*.621371).toFixed(1)+' mi</b><span>Miles</span></div><div><b>'+(km*1.25).toFixed(1)+' km</b><span>Estimated ancient road distance</span></div></div>';
        if(id==='btl-distance'){
          h+=table(['Travel method','Assumed daily distance','Estimated travel time'],[['On foot',30],['Donkey / caravan',25],['Mounted',50],['Ship',100]].map(([n,v])=>[esc(n),esc(v+' km / day'),esc(((n==='Ship'?km:km*1.25)/v).toFixed(1)+' days')]))+'<p class="muted">Travel times are approximate and depend on terrain, weather, and route.</p>';
        }else{
@@ -548,7 +568,7 @@ async function tools(id){
  }
  else if(id==='bp-battles-animated'){
    d=await get(R5+'battles-campaigns.json');
-   for(const b of d.battles)addEntry(m,b,{section:b.era||''});
+   for(const b of d.battles){const p=R.studyPic(id,b.name);addEntry(m,b,{section:b.era||'',...(p?{images:[p]}:{})});}
    for(const c of d.campaigns||[]){
      const pts=[];
      for(const s of c.steps||[]){
@@ -558,7 +578,8 @@ async function tools(id){
        }
      }
      const p=pts[0];
-     addEntry(m,{name:c.name,dateLabel:c.dateLabel,ref:c.ref,steps:(c.steps||[]).map(s=>({name:s.label,ref:s.ref,note:s.note}))},{section:'Military Campaign',coords:p?[p[1],p[0]]:null});
+     const cp=R.studyPic(id,'campaign|'+c.name)||R.studyPic(id,c.name);
+     addEntry(m,{name:c.name,dateLabel:c.dateLabel,ref:c.ref,steps:(c.steps||[]).map(s=>({name:s.label,ref:s.ref,note:s.note}))},{section:'Military Campaign',coords:p?[p[1],p[0]]:null,...(cp?{images:[cp]}:{})});
    }
  }
  else return null;
@@ -567,12 +588,12 @@ async function tools(id){
 }
 function lifespans(arr){
  const max=Math.max(...arr.map(x=>Number(x.deathAM)||0),1);
- return '<div class="lifespans">'+arr.map(x=>'<div class="lifespan"><div><b>'+esc(x.name)+'</b><small>'+esc(x.dateLabel||'')+'</small></div><div class="life-track"><span style="left:'+(100*x.birthAM/max)+'%;width:'+(100*(x.deathAM-x.birthAM)/max)+'%"></span></div><small>'+esc(x.lifespan)+' years · '+esc(x.ref)+'</small></div>').join('')+'</div>';
+ return '<div class="lifespans">'+arr.map(x=>'<div class="lifespan"><div><b>'+esc(x.name)+'</b>'+R.studyHtml('btl-genealogy-lifespans',x.name)+'<small>'+esc(x.dateLabel||'')+'</small></div><div class="life-track"><span style="left:'+(100*x.birthAM/max)+'%;width:'+(100*(x.deathAM-x.birthAM)/max)+'%"></span></div><small>'+esc(x.lifespan)+' years · '+esc(x.ref)+'</small></div>').join('')+'</div>';
 }
 function placeResults(m){
  if(!m.entries.length)return '<p class="muted">No places selected or found.</p>';
  return '<p class="muted">'+m.entries.length+' places</p>'+table(['#','Place','Date','Details','3D Globe'],m.entries.map((e,i)=>[
- String(i+1),'<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b></span>',esc(e.date),esc(e.desc)+(e.raw.scripture?'<div class="scripture">'+esc(e.raw.scripture)+'</div>':''),globeButton(e)
+ String(i+1),'<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b>'+(['btl-smart-search','btl-map-builder'].includes(R.state.id)||['btl-smart-search','btl-map-builder'].includes(R.studyPictureLayer)?R.studyThumb(e.images[0]):'')+'</span>',esc(e.date),esc(e.desc)+(e.raw.scripture?'<div class="scripture">'+esc(e.raw.scripture)+'</div>':''),globeButton(e)
  ]));
 }
 function ensureMap(){

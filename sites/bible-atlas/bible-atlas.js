@@ -879,6 +879,11 @@
       var harmonyPic = root.GsaBibleScenesHtml((item.baLayer || item.xlKey) + "|" + item.name);
       if (harmonyPic) out.splice(1, 0, harmonyPic);
     }
+    var eventLayer = item.baLayer || item.xlKey;
+    if (["ba-ev-covenants", "ba-ev-prophecies", "ba-ev-visions", "ba-ev-judgments", "ba-ev-miracles-battles"].indexOf(eventLayer) >= 0 && root.GsaBibleStudyPic) {
+      var eventPic = root.GsaBibleStudyPic.eventHtml(eventLayer, item.name, false);
+      if (eventPic) out.splice(1, 0, eventPic);
+    }
     if (item.name === "Phase 1: Birth in Bethlehem" && root.GsaRev12BirthSkyHtml) out.push(root.GsaRev12BirthSkyHtml());
     if (def.credit) out.push('<span class="gsx-card-credit">' + esc(def.credit) + "</span>");
     return out.map(function (x) { return "<br>" + x; }).join("");
