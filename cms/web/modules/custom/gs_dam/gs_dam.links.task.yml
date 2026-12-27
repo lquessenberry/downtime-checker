@@ -1,0 +1,4 @@
+gs_dam.library:
+  title: 'Media library'
+  route_name: gs_dam.library
+  base_route: system.admin_content

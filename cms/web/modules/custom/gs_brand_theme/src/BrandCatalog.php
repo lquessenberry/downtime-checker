@@ -69,7 +69,7 @@ final class BrandCatalog {
       'action_path' => '/user/login',
       'tagline' => 'Airline routes, southern flight times, and daylight on The Flat Earth, compared with the real globe.',
       'live_links' => [
-        ['title' => 'The tests', 'hash' => '#layers'],
+        ['title' => '19 tests', 'hash' => '#layers'],
         ['title' => 'Message board', 'hash' => '#board'],
         ['title' => 'Questions', 'hash' => '#faq'],
       ],
@@ -101,7 +101,7 @@ final class BrandCatalog {
       'action_path' => '/user/login',
       'tagline' => 'Recovery models for coastlines, biomes, and civil-defense memory.',
       'live_links' => [
-        ['title' => 'The catalog', 'hash' => '#layers'],
+        ['title' => '460 layers', 'hash' => '#layers'],
         ['title' => 'Recovery', 'hash' => '#recovery'],
         ['title' => 'Darker tools', 'hash' => '#dark'],
       ],
@@ -133,7 +133,7 @@ final class BrandCatalog {
       'action_path' => '#ask',
       'tagline' => 'Your SDR waterfall and your Meshtastic or MeshCore node, on one map.',
       'live_links' => [
-        ['title' => 'The 44 layers', 'hash' => '#layers'],
+        ['title' => '44 layers', 'hash' => '#layers'],
         ['title' => 'Mesh relay', 'hash' => '#mesh'],
         ['title' => 'Questions', 'hash' => '#faq'],
       ],
@@ -197,7 +197,7 @@ final class BrandCatalog {
       'action_path' => '/user/login',
       'tagline' => 'Ruins, wrecks, battles, and journeys, in date order.',
       'live_links' => [
-        ['title' => 'The 90 layers', 'hash' => '#layers'],
+        ['title' => '90 layers', 'hash' => '#layers'],
         ['title' => 'The span', 'hash' => '#span'],
         ['title' => 'Questions', 'hash' => '#faq'],
       ],
@@ -229,7 +229,7 @@ final class BrandCatalog {
       'action_path' => '#ask',
       'tagline' => 'Routes, territories, and kingdoms, on the map.',
       'live_links' => [
-        ['title' => 'The 106 layers', 'hash' => '#layers'],
+        ['title' => 'The 131 layers', 'hash' => '#layers'],
         ['title' => 'Timeline', 'hash' => '#timeline'],
         ['title' => 'Study tools', 'hash' => '#study'],
       ],

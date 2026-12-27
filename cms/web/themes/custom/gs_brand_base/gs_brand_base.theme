@@ -30,6 +30,9 @@ function _gs_brand_base_context(): array {
     'action_label' => 'Sign in',
     'action_url' => '/user/login',
     'nav_links' => [
+      ['title' => 'Live layers', 'url' => '/#layers', 'active' => FALSE],
+      ['title' => 'Tools and sims', 'url' => '/#tools', 'active' => FALSE],
+      ['title' => 'Radio and mesh', 'url' => '/#radio', 'active' => FALSE],
       ['title' => 'News', 'url' => '/news', 'active' => FALSE],
       ['title' => 'Wiki', 'url' => '/wiki', 'active' => FALSE],
     ],
@@ -59,6 +62,9 @@ function gs_brand_base_preprocess_html(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
   $variables['attributes']['data-gs-brand'] = $brand['domain'];
+  if (function_exists('gs_dam_visual_enabled') && gs_dam_visual_enabled()) {
+    $variables['attributes']['data-gs-visual'] = '1';
+  }
   // gs_ads appends its generic gs-legal-foot footer through page_bottom. Brand
   // themes render one branded .brand-foot that now carries those legal links,
   // so drop the duplicate here (theme alter hooks are not reliable for page_bottom).
@@ -152,6 +158,11 @@ function gs_brand_base_preprocess_html(array &$variables): void {
 function gs_brand_base_preprocess_page(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'wiki');
+  $shot = _gs_brand_base_visual_shot($brand, 'wiki');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'wiki';
   $path = \Drupal::request()->getPathInfo();
   $variables['current_path'] = $path;
   $route = (string) \Drupal::routeMatch()->getRouteName();
@@ -274,4 +285,117 @@ function gs_brand_base_preprocess_block(array &$variables): void {
  */
 function gs_brand_base_page_bottom_alter(array &$page_bottom): void {
   unset($page_bottom['gs_ads_footer']);
+}
+
+/**
+ * Hero URL for the opt-in visual system. Empty when the flag is off.
+ *
+ * @param array<string, mixed> $brand
+ */
+function _gs_brand_base_visual_hero(array $brand, string $section = 'wiki'): string {
+  if (!function_exists('gs_dam_visual_enabled') || !gs_dam_visual_enabled()) {
+    return '';
+  }
+  return _gs_brand_base_visual_shot($brand, $section)['webp'];
+}
+
+/**
+ * Subject-matched beauty shot. New files land in shots.json.
+ *
+ * @param array<string, mixed> $brand
+ * @return array{webp:string,alt:string,crop:string}
+ */
+function _gs_brand_base_visual_shot(array $brand, string $section = 'wiki'): array {
+  $domain = (string) ($brand['domain'] ?? 'globalstatus.app');
+  $path = DRUPAL_ROOT . '/modules/custom/gs_dam/shots.json';
+  $map = is_file($path) ? json_decode((string) file_get_contents($path), TRUE) : [];
+  $sections = is_array($map['sections'] ?? NULL) ? $map['sections'] : [];
+  $domains = is_array($map['domains'] ?? NULL) ? $map['domains'] : [];
+  $row = $sections[$section] ?? $sections['wiki'] ?? [];
+  if (($section === 'wiki' || $section === 'wiki-index') && isset($domains[$domain])) {
+    $rule = $domains[$domain];
+    if (is_string($rule) && isset($sections[$rule])) {
+      $row = $sections[$rule];
+    }
+    elseif (is_array($rule)) {
+      $row = $rule;
+    }
+  }
+  if ($domain === 'quietearth.app' && isset($domains['quietearth.app']) && is_array($domains['quietearth.app'])) {
+    $row = $domains['quietearth.app'];
+  }
+  $base = (string) ($map['base'] ?? '/modules/custom/gs_dam/assets/beauty/');
+  $file = (string) ($row['file'] ?? '');
+  $stem = (string) ($row['stem'] ?? '');
+  $webp = $file !== '' ? $base . $file : ($stem !== '' ? $base . $stem . '-wide.webp' : '');
+  return [
+    'webp' => $webp,
+    'alt' => (string) ($row['alt'] ?? (($brand['label'] ?? 'Global Status') . ' live map')),
+    'crop' => (string) ($row['crop'] ?? 'map'),
+  ];
+}
+
+/**
+ * Map a wiki entry type onto a visual section.
+ */
+function _gs_brand_base_visual_section(string $entryType, string $space = ''): string {
+  $type = strtolower($entryType);
+  return match (TRUE) {
+    str_contains($type, 'person') => 'person',
+    str_contains($type, 'place') => 'place',
+    str_contains($type, 'layer') || str_contains($type, 'feature') => 'layer',
+    str_contains($type, 'event') || str_contains(strtolower($space), 'sim') => 'simulation',
+    str_contains(strtolower($space), 'news') => 'news',
+    default => 'wiki',
+  };
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for digest wiki templates.
+ */
+function gs_brand_base_preprocess_gs_digest_wiki_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $section = _gs_brand_base_visual_section((string) ($variables['entry_type_label'] ?? ''), (string) ($variables['space_label'] ?? ''));
+  $shot = _gs_brand_base_visual_shot($brand, $section);
+  $hero = '';
+  foreach ($variables['map_references'] ?? [] as $ref) {
+    if (!empty($ref['screenshot_url'])) {
+      $hero = (string) $ref['screenshot_url'];
+      $shot['alt'] = (string) ($ref['screenshot_alt'] ?? $shot['alt']);
+      $shot['crop'] = 'map';
+      break;
+    }
+  }
+  if ($section === 'simulation' && $hero !== '' && !preg_match('/quake|earthquake|seismic|hazard|globalsims|simulator/i', $hero . ' ' . $shot['alt'])) {
+    $hero = '';
+    $shot = _gs_brand_base_visual_shot($brand, 'simulation');
+  }
+  $variables['gs_visual_hero'] = (function_exists('gs_dam_visual_enabled') && gs_dam_visual_enabled()) ? ($hero !== '' ? $hero : $shot['webp']) : '';
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = $section;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for the wiki index.
+ */
+function gs_brand_base_preprocess_gs_digest_wiki_index(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $shot = _gs_brand_base_visual_shot($brand, 'wiki');
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'wiki');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'wiki-index';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for news pages.
+ */
+function gs_brand_base_preprocess_gs_digest_news_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $shot = _gs_brand_base_visual_shot($brand, 'news');
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'news');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'news';
 }

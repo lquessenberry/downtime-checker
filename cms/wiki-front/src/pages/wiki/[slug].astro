@@ -37,6 +37,6 @@ for (const [key, value] of Object.entries(withSecurityHeaders({}, host, !fragmen
   Astro.response.headers.set(key, value);
 }
 ---
-<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)} description={fragment.data.description || ''}>
+<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)} description={fragment.data.description || ''} ogImage={fragment.data.og_image || ''} ogImageAlt={fragment.data.og_image_alt || ''}>
   <Fragment set:html={fragment.data.html} />
 </WikiLayout>

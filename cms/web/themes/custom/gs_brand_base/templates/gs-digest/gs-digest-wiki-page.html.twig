@@ -1,14 +1,31 @@
-<div class="gs-wiki-v2">
-  <header class="gs-digest__header">
-    <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> · {{ space_label }}</p>
-    <h1 class="gs-digest__title">{{ title }}</h1>
+<div class="gs-wiki-v2" data-gs-section="{{ gs_visual_section|default(entry_type_label|default('wiki')|lower) }}">
+  {% if gs_visual_hero %}
+    <div class="gs-hero gs-pattern--{{ gs_visual_section|default('wiki') }}" data-crop="{{ gs_visual_crop|default('map') }}">
+      <img src="{{ gs_visual_hero }}" alt="{{ gs_visual_hero_alt|default('') }}" width="1600" height="900" fetchpriority="high">
+      <div class="gs-hero__shade" aria-hidden="true"></div>
+      <div class="gs-hero__copy">
+        <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> · {{ space_label }}</p>
+        <h1 class="gs-digest__title">{{ title }}</h1>
+      </div>
+    </div>
     <div class="gs-digest__pills">
       {% if entry_type_label %}<span class="gs-badge gs-badge--type">{{ entry_type_label }}</span>{% endif %}
       {% for d in domains %}
         <a class="gs-badge gs-badge--domain" href="{{ d.url }}">{{ d.label }}</a>
       {% endfor %}
     </div>
-  </header>
+  {% else %}
+    <header class="gs-digest__header">
+      <p class="gs-digest__eyebrow"><a href="{{ wiki_index_url }}">{{ 'Wiki'|t }}</a> · {{ space_label }}</p>
+      <h1 class="gs-digest__title">{{ title }}</h1>
+      <div class="gs-digest__pills">
+        {% if entry_type_label %}<span class="gs-badge gs-badge--type">{{ entry_type_label }}</span>{% endif %}
+        {% for d in domains %}
+          <a class="gs-badge gs-badge--domain" href="{{ d.url }}">{{ d.label }}</a>
+        {% endfor %}
+      </div>
+    </header>
+  {% endif %}
 
   <section class="gs-digest__section gs-digest__prose">
     {{ body_html }}

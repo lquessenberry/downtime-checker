@@ -21,7 +21,7 @@ export const BRANDS = {
     actionLabel: 'Sign in',
     actionUrl: '/user/login',
     liveLinks: [
-      { title: 'The tests', hash: '#layers' },
+      { title: '19 tests', hash: '#layers' },
       { title: 'Message board', hash: '#board' },
       { title: 'Questions', hash: '#faq' },
     ],
@@ -35,7 +35,7 @@ export const BRANDS = {
     actionLabel: 'Sign in',
     actionUrl: '/user/login',
     liveLinks: [
-      { title: 'The catalog', hash: '#layers' },
+      { title: '460 layers', hash: '#layers' },
       { title: 'Recovery', hash: '#recovery' },
       { title: 'Darker tools', hash: '#dark' },
     ],
@@ -49,7 +49,7 @@ export const BRANDS = {
     actionLabel: 'Request preview',
     actionUrl: 'https://sdr-mesh.app/#ask',
     liveLinks: [
-      { title: 'The 44 layers', hash: '#layers' },
+      { title: '44 layers', hash: '#layers' },
       { title: 'Mesh relay', hash: '#mesh' },
       { title: 'Questions', hash: '#faq' },
     ],
@@ -77,7 +77,7 @@ export const BRANDS = {
     actionLabel: 'Sign in',
     actionUrl: '/user/login',
     liveLinks: [
-      { title: 'The 90 layers', hash: '#layers' },
+      { title: '90 layers', hash: '#layers' },
       { title: 'The span', hash: '#span' },
       { title: 'Questions', hash: '#faq' },
     ],
@@ -91,7 +91,7 @@ export const BRANDS = {
     actionLabel: 'Request preview',
     actionUrl: 'https://globalbiblehistory.app/#ask',
     liveLinks: [
-      { title: 'The 106 layers', hash: '#layers' },
+      { title: 'The 131 layers', hash: '#layers' },
       { title: 'Timeline', hash: '#timeline' },
       { title: 'Study tools', hash: '#study' },
     ],

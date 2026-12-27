@@ -1,0 +1,6 @@
+gs_dam.library:
+  title: 'Media library'
+  description: 'Indexed screenshots, hero shots, videos, audio, icons, and reusable files.'
+  route_name: gs_dam.library
+  parent: system.admin_content
+  weight: -5

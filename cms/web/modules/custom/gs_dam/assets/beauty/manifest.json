@@ -1,0 +1,2488 @@
+{
+  "project": "Global Status beauty shots",
+  "generated_at": "2026-12-26T20:55:49-06:00",
+  "root": "/workspace/beauty-shots",
+  "phrasing_note": "Alt text and section labels written for SEO are new marketing phrasing and are pending review with WOPR (Lee's Gemini assistant).",
+  "counts_by_domain_captures": {
+    "globalbiblehistory.app": 3,
+    "globalbigfootsightings.app": 1,
+    "globalhistory.app": 2,
+    "globalsims.app": 4,
+    "globalstatus.app": 3,
+    "globalwarhistory.app": 2,
+    "noglobe.app": 3,
+    "quietearth.app": 3,
+    "sdr-mesh.app": 3
+  },
+  "totals": {
+    "capture": 24,
+    "composed": 7,
+    "will-asset": 66
+  },
+  "assets": [
+    {
+      "file": "captures/globalbiblehistory-nebuchadnezzar-kingdoms-panel-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalbiblehistory.app",
+      "section": "layers",
+      "feature": "bp-nebuchadnezzar-kingdoms",
+      "description": "Global Bible History with the Nebuchadnezzar's Kingdoms panel open: Daniel's vision illustration, the Expanding Kingdoms Map playback controls and the Neo-Babylonian timeline, beside the Babylon region highlighted on the map.",
+      "alt": "Global Bible History Nebuchadnezzar's Kingdoms panel with Daniel's vision illustration, kingdom expansion playback controls and timeline beside a highlighted Babylon region",
+      "source_url": "https://globalbiblehistory.app/index.html?splash=0&welcome=0&lat=31.9&lon=35.2&z=5.5",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "nebuchadnezzar",
+        "panel",
+        "interactive",
+        "will-casey-art"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "f638887dc60693c160f8d780dbfd350376e06b5d2dddb2c1381a3af8891c8968",
+      "bytes": 1596828
+    },
+    {
+      "file": "captures/globalbiblehistory-paul-journeys-mediterranean-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalbiblehistory.app",
+      "section": "layers",
+      "feature": "be-paul",
+      "description": "Global Bible History map of the Mediterranean with the Apostle Paul's journeys layer: coloured route lines linking cities from the Levant to Greece and Italy.",
+      "alt": "Global Bible History map of the Mediterranean with coloured lines tracing the Apostle Paul's missionary journeys",
+      "source_url": "https://globalbiblehistory.app/index.html?splash=0&welcome=0&lat=31.9&lon=35.2&z=5.5",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "paul",
+        "journeys",
+        "bible-history"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "ac7a930097b47b18b748a34de5d14d0b4142a829ac4c7a171c334e408793a242",
+      "bytes": 2852052
+    },
+    {
+      "file": "captures/globalbiblehistory-twelve-tribes-territories-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalbiblehistory.app",
+      "section": "layers",
+      "feature": "bt-terr-tribes",
+      "description": "Global Bible History map of the Levant with the twelve tribes territories layer: coloured tribal regions along the Jordan and the coast.",
+      "alt": "Global Bible History map of the Levant with the twelve tribes of Israel territories shown as coloured regions",
+      "source_url": "https://globalbiblehistory.app/index.html?splash=0&welcome=0&lat=31.9&lon=35.2&z=5.5",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "twelve-tribes",
+        "bible-history",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "a500fea4784d5ae0fa7c2d58567d4021ef3dc75616ca8e10b7cedbc450ff4ff0",
+      "bytes": 2108469
+    },
+    {
+      "file": "captures/globalbigfootsightings-pacific-northwest-sightings-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalbigfootsightings.app",
+      "section": "hero",
+      "feature": "crbigfoot",
+      "description": "Global Bigfoot Sightings satellite view of the Pacific Northwest coast with dense clusters of sighting icons along the coast and inland.",
+      "alt": "Global Bigfoot Sightings satellite map of the Pacific Northwest coast covered with dense clusters of Bigfoot sighting icons",
+      "source_url": "https://globalbigfootsightings.app/index.html?splash=0&welcome=0&lat=44.5&lon=-118.5&z=4.2",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "bigfoot",
+        "sightings",
+        "pacific-northwest"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "2549c28b2cfc78a2ef0f40fd4ec3d86589e61d98ac4a8ff840076f2756c7c7c9",
+      "bytes": 1367591
+    },
+    {
+      "file": "captures/globalhistory-eastern-front-europe-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalhistory.app",
+      "section": "layers",
+      "feature": "eastfront",
+      "description": "Global History satellite map of Eastern Europe with the Eastern Front layer: scattered orange markers. Markers are small at this zoom.",
+      "alt": "Global History satellite map of Eastern Europe with orange Eastern Front history markers",
+      "source_url": "https://globalhistory.app/index.html?splash=0&welcome=0&lat=48&lon=14&z=3.6",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "eastern-front",
+        "history",
+        "layers",
+        "weak"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "f7b5798aa3644e87650ee045c65980a9bf9b7f7f63991b9c5ba7ba92a1955f50",
+      "bytes": 3169292
+    },
+    {
+      "file": "captures/globalhistory-napoleonic-battles-europe-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalhistory.app",
+      "section": "layers",
+      "feature": "napoleonic",
+      "description": "Global History satellite map of Europe with the Napoleonic layer: orange battle markers across France, Spain, Italy, Germany and Russia.",
+      "alt": "Global History satellite map of Europe with orange Napoleonic battle markers across France, Spain, Italy, Germany and Eastern Europe",
+      "source_url": "https://globalhistory.app/index.html?splash=0&welcome=0&lat=48&lon=14&z=3.6",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "napoleonic",
+        "history",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "4d37f0dba53a7b78d6e38d84aad4626629225f01845ae6b2c243e0bece5a2079",
+      "bytes": 3042111
+    },
+    {
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalsims.app",
+      "section": "simulations",
+      "feature": "earthquake",
+      "description": "Global Sims earthquake simulator at full effect: nested intensity rings from red at the epicentre out to green and white, over satellite terrain.",
+      "alt": "Global Sims earthquake simulator showing nested shaking intensity rings in red, orange, yellow and green around the epicentre on satellite terrain",
+      "source_url": "https://globalsims.app/",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "simulation",
+        "earthquake",
+        "full-effect",
+        "interactive"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "14751cd221bddd108de57b0534cd76049f7c67936cd9fd4ac1a56a474f5d6c9f",
+      "bytes": 3220017
+    },
+    {
+      "file": "captures/globalsims-hurricane-cat5-spiral-gulf-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalsims.app",
+      "section": "simulations",
+      "feature": "hurricane",
+      "description": "Global Sims hurricane simulator: a Category 5 spiral storm with a clear eye over the Gulf coast.",
+      "alt": "Global Sims hurricane simulator showing a Category 5 spiral storm with a clear eye over the Gulf of Mexico coast",
+      "source_url": "https://globalsims.app/",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "simulation",
+        "hurricane",
+        "full-effect",
+        "interactive"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "b81357e7384d2b417210736af74f6cb5ed8b80fff89977a3f75310cc0ed01b3f",
+      "bytes": 2200196
+    },
+    {
+      "file": "captures/globalsims-volcano-vesuvius-ash-rings-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalsims.app",
+      "section": "simulations",
+      "feature": "volcano",
+      "description": "Global Sims volcano simulator: Vesuvius eruption with concentric ash and hazard rings over the Bay of Naples.",
+      "alt": "Global Sims volcano simulator showing a Vesuvius eruption with concentric ash and hazard rings over the Bay of Naples, Italy",
+      "source_url": "https://globalsims.app/",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "simulation",
+        "volcano",
+        "full-effect",
+        "interactive"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "96c8f832e729f5f9b865aa68e7b5b78c534f4424395e63f62413ea61dbd96072",
+      "bytes": 1850875
+    },
+    {
+      "file": "captures/globalsims-wildfire-burn-scar-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalsims.app",
+      "section": "simulations",
+      "feature": "wildfire",
+      "description": "Global Sims wildfire simulator at full effect: an elongated burn scar with a bright flame front spreading across dry hills.",
+      "alt": "Global Sims wildfire simulator showing an elongated burn scar with an active orange flame front spreading across dry hills",
+      "source_url": "https://globalsims.app/",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "simulation",
+        "wildfire",
+        "full-effect",
+        "interactive"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "f0a4d9517771d6f37cfd090051558a6d2aec26d1ca292b434a0643dd9a035f3c",
+      "bytes": 2861242
+    },
+    {
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalstatus.app",
+      "section": "hero",
+      "feature": "flight-paths",
+      "description": "Global Status live globe over the Atlantic with the flight-paths layer: coloured great-circle routes fanning between North America, Europe and Africa.",
+      "alt": "Global Status 3D globe showing live flight paths arcing across the Atlantic between North America, Europe and Africa",
+      "source_url": "https://globalstatus.app/index.html?splash=0&welcome=0&lat=28&lon=-28&z=2.1",
+      "source_path": "_work/apps/globalstatus.app--flight-paths.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "flight-paths",
+        "globe",
+        "interactive"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "e6e5b8fdec14ac366107fc6cba3aa7700a1b6e0605fd52f9a14bf008d5fa5ba6",
+      "bytes": 2203350
+    },
+    {
+      "file": "captures/globalstatus-ships-atlantic-africa-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalstatus.app",
+      "section": "layers",
+      "feature": "ships",
+      "description": "Global Status globe centred on the Atlantic and Africa with the ships layer: turquoise vessel markers along shipping lanes.",
+      "alt": "Global Status globe with the ships layer showing turquoise vessel markers across the Atlantic, Mediterranean and around Africa",
+      "source_url": "https://globalstatus.app/index.html?splash=0&welcome=0&lat=28&lon=-28&z=2.1",
+      "source_path": "_work/apps/globalstatus.app--ships.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "ships",
+        "layers",
+        "globe"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "5a26f102cfa9bb69a7edf6332fd58d08404635f05321b6223d2f6cc8f85d1a4a",
+      "bytes": 1780328
+    },
+    {
+      "file": "captures/globalstatus-wildfires-earthquakes-africa-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalstatus.app",
+      "section": "layers",
+      "feature": "wildfires+quakes",
+      "description": "Global Status globe over Africa with wildfire and earthquake layers on, showing clusters of fire detections and seismic events.",
+      "alt": "Global Status globe over Africa with wildfire and earthquake map layers showing clusters of active fires and seismic events",
+      "source_url": "https://globalstatus.app/index.html?splash=0&welcome=0&lat=28&lon=-28&z=2.1",
+      "source_path": "_work/apps/globalstatus.app--wildfires-quakes.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "wildfires",
+        "earthquakes",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "661c418a39b00e971cfe21f9fed691de83ce0d8124d0397c30d773eca0add733",
+      "bytes": 1803338
+    },
+    {
+      "file": "captures/globalwarhistory-military-bases-europe-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalwarhistory.app",
+      "section": "hero",
+      "feature": "bases",
+      "description": "Global War History globe over Europe and Africa with the military bases layer: dense coloured base markers across Europe.",
+      "alt": "Global War History globe over Europe and Africa with coloured military base markers across Europe",
+      "source_url": "https://globalwarhistory.app/index.html?splash=0&welcome=0&lat=45&lon=15&z=2.8",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "military-bases",
+        "war-history"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "1fe31e658b01c1275d4ed3664ac2304d382b9fbaaa66bb2c4b894e291dbc7e1a",
+      "bytes": 1990204
+    },
+    {
+      "file": "captures/globalwarhistory-western-front-france-belgium-1920x1080.png",
+      "kind": "capture",
+      "domain": "globalwarhistory.app",
+      "section": "layers",
+      "feature": "westfront",
+      "description": "Global War History satellite map of France and Belgium with the Western Front layer: a cluster of blue battle markers.",
+      "alt": "Global War History satellite map of France and Belgium with blue Western Front battle markers clustered in northern France",
+      "source_url": "https://globalwarhistory.app/index.html?splash=0&welcome=0&lat=45&lon=15&z=2.8",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "western-front",
+        "war-history"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "036a90651f4d1fec7dd8b3c0b0ada1fb29ad1fac3066c24e8e6cd3fa54a876aa",
+      "bytes": 2677231
+    },
+    {
+      "file": "captures/noglobe-flight-paths-flat-disk-1920x1080.png",
+      "kind": "capture",
+      "domain": "noglobe.app",
+      "section": "hero",
+      "feature": "flight-paths",
+      "description": "NoGlobe flat-disk map with the flight-paths layer: bright cyan, magenta and yellow routes swirling across the disk.",
+      "alt": "NoGlobe flat earth disk map with colourful flight path arcs swirling across the oceans and continents",
+      "source_url": "https://noglobe.app/index.html?splash=0&welcome=0",
+      "source_path": "_work/apps/noglobe.app--flight-paths.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "flight-paths",
+        "flat-map"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "4868fa9d5ab77008055104c6b52816da9526ef0baf03669d9bd7dea7ed96fb13",
+      "bytes": 1229981
+    },
+    {
+      "file": "captures/noglobe-gleason-map-flat-disk-1920x1080.png",
+      "kind": "capture",
+      "domain": "noglobe.app",
+      "section": "layers",
+      "feature": "fe-gleason",
+      "description": "NoGlobe flat-disk view with the Gleason map overlay, a circular world map with coloured countries.",
+      "alt": "NoGlobe app showing the circular Gleason flat earth world map with coloured countries on a disk projection",
+      "source_url": "https://noglobe.app/index.html?splash=0&welcome=0",
+      "source_path": "_work/apps/noglobe.app--gleason.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "gleason",
+        "flat-map",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "264ff13d270cfc0a114289bee0b4f63ab4aa691e5f0e31dd617dee63f6ed09b7",
+      "bytes": 1268426
+    },
+    {
+      "file": "captures/noglobe-star-trails-flat-disk-1920x1080.png",
+      "kind": "capture",
+      "domain": "noglobe.app",
+      "section": "layers",
+      "feature": "fe-stars",
+      "description": "NoGlobe flat-disk satellite view with the Star Trails panel open, comparing globe-model and flat-model star trail photos.",
+      "alt": "NoGlobe flat disk satellite map with the Star Trails panel comparing globe model and flat model long-exposure star trail photos",
+      "source_url": "https://noglobe.app/index.html?splash=0&welcome=0",
+      "source_path": "_work/apps/noglobe.app--stars.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "star-trails",
+        "flat-map",
+        "panel"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "47d1158d96082201791f57eadb7af539eedbbd4f482bd1db7c06e2e55f3e89ff",
+      "bytes": 1503528
+    },
+    {
+      "file": "captures/quietearth-power-plants-europe-1920x1080.png",
+      "kind": "capture",
+      "domain": "quietearth.app",
+      "section": "layers",
+      "feature": "powerplants",
+      "description": "Quiet Earth globe over Europe and Africa with the power plants layer: small coloured markers spread across the continents.",
+      "alt": "Quiet Earth globe over Europe and Africa with the power plants layer showing coloured markers across the continents",
+      "source_url": "https://quietearth.app/index.html?splash=0&welcome=0&lat=22&lon=0&z=2.1",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "power-plants",
+        "layers",
+        "globe"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "ae8a4e0a56a006dfec8b72dcb4185f539315a6a853df184095d608ef53b8a6d3",
+      "bytes": 2319408
+    },
+    {
+      "file": "captures/quietearth-ships-atlantic-africa-1920x1080.png",
+      "kind": "capture",
+      "domain": "quietearth.app",
+      "section": "hero",
+      "feature": "ships",
+      "description": "Quiet Earth globe over the Atlantic and Africa with the ships layer: turquoise vessel markers along the coasts and shipping lanes.",
+      "alt": "Quiet Earth globe over Africa and the Atlantic with turquoise ship markers along the coasts and shipping lanes",
+      "source_url": "https://quietearth.app/index.html?splash=0&welcome=0&lat=22&lon=0&z=2.1",
+      "source_path": "_work/apps/quietearth.app--ships.png",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "ships",
+        "globe"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "1b84aad07b16323bf7db15cdc8fcbf6c96bd1a5bd363c1f519af7c459478c121",
+      "bytes": 1710201
+    },
+    {
+      "file": "captures/quietearth-world-population-1920x1080.png",
+      "kind": "capture",
+      "domain": "quietearth.app",
+      "section": "layers",
+      "feature": "worldpop",
+      "description": "Quiet Earth globe over Asia and Africa with the world population layer: purple, pink and green density shading across India, China and Southeast Asia.",
+      "alt": "Quiet Earth globe over Asia with the world population layer shading India, China and Southeast Asia in purple, pink and green by population density",
+      "source_url": "https://quietearth.app/index.html?splash=0&welcome=0&lat=22&lon=0&z=2.1",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "population",
+        "layers",
+        "globe"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "9f179622f3b6454852ae170f9cddda729b4d368a0854699128781025aa48e2bc",
+      "bytes": 1662743
+    },
+    {
+      "file": "captures/sdr-mesh-amfm-stations-europe-africa-1920x1080.png",
+      "kind": "capture",
+      "domain": "sdr-mesh.app",
+      "section": "hero",
+      "feature": "amfm",
+      "description": "SDR Mesh globe over Europe and Africa with the AM/FM radio layer: dense blue station markers across Europe.",
+      "alt": "SDR Mesh globe over Europe and Africa with blue AM and FM radio station markers clustered across Europe",
+      "source_url": "https://sdr-mesh.app/index.html?splash=0&welcome=0&lat=38&lon=8&z=2.4",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "radio",
+        "am-fm",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "6ad7ee610333577cf26d6837579018c506c162b6bd252e11fcbe8426a3f3452a",
+      "bytes": 1922513
+    },
+    {
+      "file": "captures/sdr-mesh-amfm-stations-europe-close-1920x1080.png",
+      "kind": "capture",
+      "domain": "sdr-mesh.app",
+      "section": "layers",
+      "feature": "amfm",
+      "description": "Closer SDR Mesh satellite view of Europe with the AM/FM layer: blue station markers from Spain to Turkey.",
+      "alt": "SDR Mesh satellite view of Europe with blue AM and FM radio station markers from Spain and France to Italy and Turkey",
+      "source_url": "https://sdr-mesh.app/index.html?splash=0&welcome=0&lat=38&lon=8&z=2.4",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "radio",
+        "am-fm",
+        "europe"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "07790eadbf8f8d81a31d575794b8aae0ff1ac108aa4703c28d042d7104f0b39a",
+      "bytes": 3038796
+    },
+    {
+      "file": "captures/sdr-mesh-streaming-stations-north-america-1920x1080.png",
+      "kind": "capture",
+      "domain": "sdr-mesh.app",
+      "section": "layers",
+      "feature": "stream",
+      "description": "SDR Mesh globe over North America with the streaming radio layer: purple station markers across the United States and Canada.",
+      "alt": "SDR Mesh globe over North America with purple streaming radio station markers across the United States and Canada",
+      "source_url": "https://sdr-mesh.app/index.html?splash=0&welcome=0&lat=38&lon=8&z=2.4",
+      "source_path": "",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "tags": [
+        "beauty-shot",
+        "radio",
+        "streaming",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "332311f33cad37908d08645a63af8d80c3ed14e48bc75522cc26ff30b266533f",
+      "bytes": 2075022
+    },
+    {
+      "file": "composed/section-hero-landing-flight-paths-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "hero",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for hero: bright gradient pattern blended with a Global Status app beauty shot",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "hero"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "a6750de8e8cba795fa5a2699a1bbdfbf37dba5ef0e03de90288977a3daa047f4",
+      "bytes": 700412
+    },
+    {
+      "file": "composed/section-layers-ships-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "layers",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for layers: bright gradient pattern blended with a Global Status app beauty shot",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "layers"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "2a5ff305a0231e5537ffb22d1eabbad41609edeac6ba07ec604fd8b001f3221f",
+      "bytes": 412960
+    },
+    {
+      "file": "composed/section-locations-world-population-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "locations",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for locations: bright gradient pattern blended with a Global Status app beauty shot",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "locations"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "b8a418058f65f8070d394024acbb1e68a5a269a12951d5e01772358665a11e58",
+      "bytes": 403320
+    },
+    {
+      "file": "composed/section-news-wildfires-earthquakes-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "news",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for news: bright gradient pattern blended with a Global Status app beauty shot",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "news"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "ca9a2b3b4439d9b8b8ddd1cb0970159ffc7b811dafdc56aee489a38e1bbd9f9a",
+      "bytes": 439491
+    },
+    {
+      "file": "composed/section-people-bible-paintings-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "people",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for people: bright gradient pattern blended with a Will Casey Bible illustration",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Illustration by Will Casey for Global Bible History; composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "people"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "e1b24be66d502487a1e547b7e9986992529cc019dae9cb62ca3ae987a77e4d40",
+      "bytes": 508623
+    },
+    {
+      "file": "composed/section-simulations-earthquake-rings-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "simulations",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for simulations: bright gradient pattern blended with a Global Status app beauty shot",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "simulations"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "f5ab0b39dfb76bff474cd9c4ad6d36eebed18fd2fb3ad8bd733125e91d70b0e9",
+      "bytes": 677075
+    },
+    {
+      "file": "composed/section-wiki-wildfire-2560x1080.jpg",
+      "kind": "composed",
+      "domain": "globalstatus.app",
+      "section": "wiki",
+      "feature": "",
+      "description": "Full-width 2560x1080 section banner: vivid gradient blended with a beauty shot, decorative pattern and section label.",
+      "alt": "Section banner for wiki: bright gradient pattern blended with a Global Status app beauty shot",
+      "source_url": "",
+      "source_path": "_work/compose-config.json",
+      "credits": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "dimensions": [
+        2560,
+        1080
+      ],
+      "tags": [
+        "composed",
+        "section-banner",
+        "gradient",
+        "wiki"
+      ],
+      "phrasing_status": "pending review with WOPR (Lee's Gemini assistant) (section labels are new marketing text)",
+      "visibility": "public",
+      "sha256": "e83169fe9405e80765399a573a955c47bf26ec521a9740fc1b5a53191ee4593e",
+      "bytes": 581148
+    },
+    {
+      "file": "will-assets/bible-migrations/country-celtic-britain.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country celtic britain",
+      "alt": "Bible Migrations emblem by Will Casey: country celtic britain",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-celtic-britain.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "ee3942a7c6da310a442863adfd5521652db0834c77c92aa859d8d4051b3a3486",
+      "bytes": 3399
+    },
+    {
+      "file": "will-assets/bible-migrations/country-denmark.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country denmark",
+      "alt": "Bible Migrations emblem by Will Casey: country denmark",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-denmark.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        343,
+        600
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "c85ea1a6b6c759890669d4f4f0939ef354e4cf55db0af0c5b16ae88883390360",
+      "bytes": 221846
+    },
+    {
+      "file": "will-assets/bible-migrations/country-europe-stag.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country europe stag",
+      "alt": "Bible Migrations emblem by Will Casey: country europe stag",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-europe-stag.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "0b00d2dbd451565758e051bd40dc774c4b77c89047a17ed31f3ef63656fb64bb",
+      "bytes": 3099
+    },
+    {
+      "file": "will-assets/bible-migrations/country-france.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country france",
+      "alt": "Bible Migrations emblem by Will Casey: country france",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-france.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        1000,
+        1532
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "1f7606b8e65a79a1f0cd79180fec11a5aeab7798cb895990bded814a46ec8a72",
+      "bytes": 670517
+    },
+    {
+      "file": "will-assets/bible-migrations/country-germany.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country germany",
+      "alt": "Bible Migrations emblem by Will Casey: country germany",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-germany.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        428
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "bbf75eff7477c97fdab615bb9ea00fcb1c2abf1d1a87fcfc2ad57aa102297d17",
+      "bytes": 26796
+    },
+    {
+      "file": "will-assets/bible-migrations/country-holland.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country holland",
+      "alt": "Bible Migrations emblem by Will Casey: country holland",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-holland.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        545,
+        600
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "92bef2afd003b90d93d9f43239529f9a9f05569e91b2db971f7d5ed8824d61ca",
+      "bytes": 107321
+    },
+    {
+      "file": "will-assets/bible-migrations/country-iberia-castile.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country iberia castile",
+      "alt": "Bible Migrations emblem by Will Casey: country iberia castile",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-iberia-castile.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "9cafb649618daef6fd7221e889c096c6899d5f7bdba4804b3302160a2f0ed0da",
+      "bytes": 3238
+    },
+    {
+      "file": "will-assets/bible-migrations/country-ireland-harp.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country ireland harp",
+      "alt": "Bible Migrations emblem by Will Casey: country ireland harp",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-ireland-harp.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        428
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "bd95ae0d7b2781c7c4cc07a434fd439298506e8327c91acbe27de811d9810ecb",
+      "bytes": 64281
+    },
+    {
+      "file": "will-assets/bible-migrations/country-lithuania.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country lithuania",
+      "alt": "Bible Migrations emblem by Will Casey: country lithuania",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-lithuania.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        375
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "8ca8def0ce609eee2307f67d6418c995142a921369cf9e38437ba27737dbfdb6",
+      "bytes": 71368
+    },
+    {
+      "file": "will-assets/bible-migrations/country-norway.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country norway",
+      "alt": "Bible Migrations emblem by Will Casey: country norway",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-norway.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        262,
+        467
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "1269a0fc6031ba176d0355ad687cbdf71d2482c8ec1872dec8faf634d8e0f838",
+      "bytes": 58230
+    },
+    {
+      "file": "will-assets/bible-migrations/country-scotland-unicorn.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country scotland unicorn",
+      "alt": "Bible Migrations emblem by Will Casey: country scotland unicorn",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-scotland-unicorn.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        320
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "2bdecf59f28527ca7bb3fed31acd3e672f7b7715bd410d3a8cec9680c375e324",
+      "bytes": 163130
+    },
+    {
+      "file": "will-assets/bible-migrations/country-sweden.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country sweden",
+      "alt": "Bible Migrations emblem by Will Casey: country sweden",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-sweden.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        362
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "18b6b7841dc794007cea93628f3f89eba5fad61b44c4909c4e44ee0f2a30b307",
+      "bytes": 140832
+    },
+    {
+      "file": "will-assets/bible-migrations/country-uk-royal.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country uk royal",
+      "alt": "Bible Migrations emblem by Will Casey: country uk royal",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-uk-royal.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        320
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "b3f8add36e1d171fc13c2d3bc561c036cc6ffa9c9c7a2c88dc88b4d90b878d95",
+      "bytes": 148785
+    },
+    {
+      "file": "will-assets/bible-migrations/country-usa.png",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: country usa",
+      "alt": "Bible Migrations emblem by Will Casey: country usa",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/country-usa.png",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        330,
+        330
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "769624c00d9c5f4f127f382116b4bd09e7acbbe297b7735bdcb11888c83466c6",
+      "bytes": 114869
+    },
+    {
+      "file": "will-assets/bible-migrations/doc-arbroath.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: doc arbroath",
+      "alt": "Bible Migrations emblem by Will Casey: doc arbroath",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/doc-arbroath.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "9b4a2594dfdbcb1c407a97e44de050421b298441bbb666a36e2ec04ed78b9166",
+      "bytes": 2333
+    },
+    {
+      "file": "will-assets/bible-migrations/doc-scone.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: doc scone",
+      "alt": "Bible Migrations emblem by Will Casey: doc scone",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/doc-scone.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "c3850256e4563e71211dca7e35be975528c4fa00b3bf9627ebbffd42d34b94a4",
+      "bytes": 2054
+    },
+    {
+      "file": "will-assets/bible-migrations/doc-spartans.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: doc spartans",
+      "alt": "Bible Migrations emblem by Will Casey: doc spartans",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/doc-spartans.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "68b7004285e64a9d133aa03847c15dbf99314f766b1a7f9ece5ac9eea4b94cbd",
+      "bytes": 1854
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-australia.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward australia",
+      "alt": "Bible Migrations emblem by Will Casey: onward australia",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-australia.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "007a9a87039b8b9cbad82ecfdc9f071bb5474f973ff445491d65a508bbabc9a5",
+      "bytes": 2939
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-canada.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward canada",
+      "alt": "Bible Migrations emblem by Will Casey: onward canada",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-canada.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "89b15bebc04533d0c5970d67ff3bef23d2cc6b1a926dd81e60269388afb56d13",
+      "bytes": 1661
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-latinamerica.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward latinamerica",
+      "alt": "Bible Migrations emblem by Will Casey: onward latinamerica",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-latinamerica.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "132ccb83cf4ab78f36a3a53300382abf440746c46590aa4d238f159edcf01aca",
+      "bytes": 1680
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-newzealand.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward newzealand",
+      "alt": "Bible Migrations emblem by Will Casey: onward newzealand",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-newzealand.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "5724743e66d8826806156dfa801c3c846ad5bc227874c32b858d7a672611df50",
+      "bytes": 3076
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-russia.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward russia",
+      "alt": "Bible Migrations emblem by Will Casey: onward russia",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-russia.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "4801b3fdfdf3996e6eefde33d30c44d14b5644c1c54bee4dbc96af97d1782c91",
+      "bytes": 2153
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-southafrica.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward southafrica",
+      "alt": "Bible Migrations emblem by Will Casey: onward southafrica",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-southafrica.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "5d1077ffab769c8d1136df545c618e2cba7a913f50653ecfcfc2883b18cad643",
+      "bytes": 1734
+    },
+    {
+      "file": "will-assets/bible-migrations/onward-usa.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: onward usa",
+      "alt": "Bible Migrations emblem by Will Casey: onward usa",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/onward-usa.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "6dc2e52dc283762cd46294894285fdf4949d387100e0116121f2d83c60bf4162",
+      "bytes": 4927
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-asher.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe asher",
+      "alt": "Bible Migrations emblem by Will Casey: tribe asher",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-asher.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "abe716f6e03abdca9c167105a128d7ba07fe12c01914cee8b858c32b2f0cb89c",
+      "bytes": 3017
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-benjamin.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe benjamin",
+      "alt": "Bible Migrations emblem by Will Casey: tribe benjamin",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-benjamin.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "88142c9c982a0f5e0781ee611d4375a9b32859d2673d46a4a342c402eaafe548",
+      "bytes": 2967
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-dan.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe dan",
+      "alt": "Bible Migrations emblem by Will Casey: tribe dan",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-dan.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "21cf17ceb05c4c0f09278182a0b7a84897d715d29b63ca0250f66bb74bc90c8b",
+      "bytes": 3544
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-ephraim.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe ephraim",
+      "alt": "Bible Migrations emblem by Will Casey: tribe ephraim",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-ephraim.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "7d8dd8b6d54655569d5879353d49a295d4823541f555486b9fb60f68a913946b",
+      "bytes": 3200
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-gad.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe gad",
+      "alt": "Bible Migrations emblem by Will Casey: tribe gad",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-gad.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "f509a46ee6dbfe28850e2e3e2cb5a0162c8a2ad408740e1722e8c53f3e1602a9",
+      "bytes": 3277
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-issachar.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe issachar",
+      "alt": "Bible Migrations emblem by Will Casey: tribe issachar",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-issachar.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "e85da2c7114048db11cb0c60b8d523feba8f6f38e9dc21c310d53ebd2e3f383f",
+      "bytes": 4653
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-judah.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe judah",
+      "alt": "Bible Migrations emblem by Will Casey: tribe judah",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-judah.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "b5960fc8743d877279f10f60941b5ea8967124475645b198a15960971427a38f",
+      "bytes": 3327
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-levi.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe levi",
+      "alt": "Bible Migrations emblem by Will Casey: tribe levi",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-levi.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "287231cfb8098a34369c3b29fbfb508c09adbca4cf55440492871fab8921db52",
+      "bytes": 4838
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-manasseh.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe manasseh",
+      "alt": "Bible Migrations emblem by Will Casey: tribe manasseh",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-manasseh.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "a85537b119ab7b0d0907d92386b9cd454f2b6f2c45c6a1a4abdbe723ad684de3",
+      "bytes": 4367
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-naphtali.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe naphtali",
+      "alt": "Bible Migrations emblem by Will Casey: tribe naphtali",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-naphtali.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "ae63bdda236d74560984554aa85fe8a928adb8387a391a909db9bc256998ea46",
+      "bytes": 3053
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-reuben.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe reuben",
+      "alt": "Bible Migrations emblem by Will Casey: tribe reuben",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-reuben.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "0243495cc1b1d46d54f0138f7e227cfdaee27ee805ad25e7d0e0e3e51c020741",
+      "bytes": 3506
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-simeon.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe simeon",
+      "alt": "Bible Migrations emblem by Will Casey: tribe simeon",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-simeon.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "fe61f5db6c1080a7ffadbc7afe68b215c92a0baf7b97d4f854a635e6d6597010",
+      "bytes": 3590
+    },
+    {
+      "file": "will-assets/bible-migrations/tribe-zebulun.svg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "migrations",
+      "feature": "bible-migrations",
+      "description": "Will Casey artwork: tribe zebulun",
+      "alt": "Bible Migrations emblem by Will Casey: tribe zebulun",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-migrations/img/tribe-zebulun.svg",
+      "credits": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "dimensions": [
+        null,
+        null
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-migrations"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "a05134e736de2f7fb9cfe90e34e7d844c102b7623abbdabb2a6047fcb5d80e54",
+      "bytes": 3280
+    },
+    {
+      "file": "will-assets/bible-pictures/battle-of-lepanto-1571.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: battle of lepanto 1571",
+      "alt": "Bible illustration by Will Casey: battle of lepanto 1571",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/battle-of-lepanto-1571.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "e64b1acd24076a607befac3c654ed93c79003817454a53ddbc092c261f16256a",
+      "bytes": 241077
+    },
+    {
+      "file": "will-assets/bible-pictures/bible-timeline-eras-panorama.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: bible timeline eras panorama",
+      "alt": "Bible illustration by Will Casey: bible timeline eras panorama",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/bible-timeline-eras-panorama.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "bc6833a6ea810358b11d980ebc1c5b76a1efad6c0bcdf5a904e0e11534ab7050",
+      "bytes": 388284
+    },
+    {
+      "file": "will-assets/bible-pictures/daniel-in-the-lions-den.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: daniel in the lions den",
+      "alt": "Bible illustration by Will Casey: daniel in the lions den",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/daniel-in-the-lions-den.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "bca523a343151b1580f68b2a8d52550cf3bac34767a945568c83308f47e019f4",
+      "bytes": 288378
+    },
+    {
+      "file": "will-assets/bible-pictures/david-and-goliath-elah-valley.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: david and goliath elah valley",
+      "alt": "Bible illustration by Will Casey: david and goliath elah valley",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/david-and-goliath-elah-valley.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "c2e06ca6180a8b873f054c63abead97e044aceea2ce81ffd2c29935131cfcbaa",
+      "bytes": 382313
+    },
+    {
+      "file": "will-assets/bible-pictures/elijah-mount-carmel-fire.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: elijah mount carmel fire",
+      "alt": "Bible illustration by Will Casey: elijah mount carmel fire",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/elijah-mount-carmel-fire.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "888518027f78633d49dfb2803aaf532a7ca78e722c454a5080c4c8cc3b00c413",
+      "bytes": 208947
+    },
+    {
+      "file": "will-assets/bible-pictures/empire-babylon-ishtar-gate.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: empire babylon ishtar gate",
+      "alt": "Bible illustration by Will Casey: empire babylon ishtar gate",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/empire-babylon-ishtar-gate.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "8380b2d00b57548549575bab314af5b70a846980d342b645046c626332db615e",
+      "bytes": 246754
+    },
+    {
+      "file": "will-assets/bible-pictures/empire-persepolis-gate-of-all-nations.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: empire persepolis gate of all nations",
+      "alt": "Bible illustration by Will Casey: empire persepolis gate of all nations",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/empire-persepolis-gate-of-all-nations.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "e21916321fa217d9aebe2f62817a9d662b9213e364974a6cc0ceb139a00ec2f1",
+      "bytes": 166166
+    },
+    {
+      "file": "will-assets/bible-pictures/empty-tomb-resurrection-morning.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: empty tomb resurrection morning",
+      "alt": "Bible illustration by Will Casey: empty tomb resurrection morning",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/empty-tomb-resurrection-morning.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "b2434f5752278573c5ffbdc31b94fe61d45b68ad4acc7d05f515982f5f2b1ba8",
+      "bytes": 393652
+    },
+    {
+      "file": "will-assets/bible-pictures/gutenberg-bible-printing-press-1455.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: gutenberg bible printing press 1455",
+      "alt": "Bible illustration by Will Casey: gutenberg bible printing press 1455",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/gutenberg-bible-printing-press-1455.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "bd830683999b475ee0148bf82e82a9722565c7fc0bd3b45b9f4fb7991ec41c16",
+      "bytes": 172521
+    },
+    {
+      "file": "will-assets/bible-pictures/jesus-calming-storm-galilee.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: jesus calming storm galilee",
+      "alt": "Bible illustration by Will Casey: jesus calming storm galilee",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/jesus-calming-storm-galilee.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "8caecb4084dd450d14f0e203f7cadb3264f7838a47f53a7505d9bf587618cd5c",
+      "bytes": 173661
+    },
+    {
+      "file": "will-assets/bible-pictures/john-patmos-revelation.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: john patmos revelation",
+      "alt": "Bible illustration by Will Casey: john patmos revelation",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/john-patmos-revelation.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "4990348a502bd5ababb4789d4d3292063f3739b0ad3a2df719de1bef74407f44",
+      "bytes": 203047
+    },
+    {
+      "file": "will-assets/bible-pictures/mount-sinai-ten-commandments.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: mount sinai ten commandments",
+      "alt": "Bible illustration by Will Casey: mount sinai ten commandments",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/mount-sinai-ten-commandments.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "15b7a1eb1c8a0fb6283b9606374a54b94b69db215dce8095f75cb751eaab2705",
+      "bytes": 185237
+    },
+    {
+      "file": "will-assets/bible-pictures/nativity-bethlehem-shepherds.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: nativity bethlehem shepherds",
+      "alt": "Bible illustration by Will Casey: nativity bethlehem shepherds",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/nativity-bethlehem-shepherds.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "5b49f5a29d544c0125b8fc3e5f4685ca4b354b4cd9b76228abddf9e20954b905",
+      "bytes": 190913
+    },
+    {
+      "file": "will-assets/bible-pictures/new-jerusalem-revelation-vision.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: new jerusalem revelation vision",
+      "alt": "Bible illustration by Will Casey: new jerusalem revelation vision",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/new-jerusalem-revelation-vision.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "c1c934a88b94bb1f9b23dac34e2cae226fa74d6ec942b559b0b6eaab2006aecd",
+      "bytes": 395016
+    },
+    {
+      "file": "will-assets/bible-pictures/noahs-ark-mount-ararat-rainbow.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: noahs ark mount ararat rainbow",
+      "alt": "Bible illustration by Will Casey: noahs ark mount ararat rainbow",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/noahs-ark-mount-ararat-rainbow.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "24f2d7c9fd67f602e4afd61b9490bd234a9195460ff316440a990c58b6d5795b",
+      "bytes": 310196
+    },
+    {
+      "file": "will-assets/bible-pictures/parting-of-the-red-sea-exodus.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: parting of the red sea exodus",
+      "alt": "Bible illustration by Will Casey: parting of the red sea exodus",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/parting-of-the-red-sea-exodus.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "d59c505870a16c0e5a65583d7c35d9ded60a8422f8115364612f5eeae6c84fc1",
+      "bytes": 352399
+    },
+    {
+      "file": "will-assets/bible-pictures/paul-mars-hill-athens.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: paul mars hill athens",
+      "alt": "Bible illustration by Will Casey: paul mars hill athens",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/paul-mars-hill-athens.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "4e8b2e8d7e8064fcaeae0d8a4067e4ace645c57290a14862ffcff5f9f3bb7b8d",
+      "bytes": 213243
+    },
+    {
+      "file": "will-assets/bible-pictures/paul-shipwreck-malta.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: paul shipwreck malta",
+      "alt": "Bible illustration by Will Casey: paul shipwreck malta",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/paul-shipwreck-malta.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "59fa917590b34c62a5376c25e61ca9e6ca3da65ccf12be13421df8f27081e1ec",
+      "bytes": 242927
+    },
+    {
+      "file": "will-assets/bible-pictures/pentecost-upper-room.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: pentecost upper room",
+      "alt": "Bible illustration by Will Casey: pentecost upper room",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/pentecost-upper-room.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "f7af70587b810e9acfb9b2c2cb429666fbdfbfdf53e571653252ff5b92c36b8e",
+      "bytes": 196165
+    },
+    {
+      "file": "will-assets/bible-pictures/plague-07-hail-and-fire.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: plague 07 hail and fire",
+      "alt": "Bible illustration by Will Casey: plague 07 hail and fire",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/plague-07-hail-and-fire.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "be4a6176375746c646de69fe0464a272dba675e534e21ac1ecd09fad94e317a2",
+      "bytes": 239677
+    },
+    {
+      "file": "will-assets/bible-pictures/promised-land-covenant-borders-vista.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: promised land covenant borders vista",
+      "alt": "Bible illustration by Will Casey: promised land covenant borders vista",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/promised-land-covenant-borders-vista.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "0dbd0505d36a61af6014d6c81bc380e2ddb1c0fd5a5850abc90718a0c540591c",
+      "bytes": 302732
+    },
+    {
+      "file": "will-assets/bible-pictures/queen-of-sheba-solomon-jerusalem.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: queen of sheba solomon jerusalem",
+      "alt": "Bible illustration by Will Casey: queen of sheba solomon jerusalem",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/queen-of-sheba-solomon-jerusalem.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "a46a24af4b35e2d318dde20733d61a6c9593bee302b777e2a8c1bb922d371625",
+      "bytes": 398052
+    },
+    {
+      "file": "will-assets/bible-pictures/road-to-emmaus-sunset.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: road to emmaus sunset",
+      "alt": "Bible illustration by Will Casey: road to emmaus sunset",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/road-to-emmaus-sunset.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "243eebec1689eb46c2230df4b4ef7f8ed0d0057344c1b3e0d265ce5ca9ac01b1",
+      "bytes": 350909
+    },
+    {
+      "file": "will-assets/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: ruth and naomi bethlehem fields",
+      "alt": "Bible illustration by Will Casey: ruth and naomi bethlehem fields",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/ruth-and-naomi-bethlehem-fields.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "a2cc0c72054c40ad0816da23fbfb19e60ddd0681042f37c2987699e0f6774a82",
+      "bytes": 239753
+    },
+    {
+      "file": "will-assets/bible-pictures/sermon-on-the-mount-galilee.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: sermon on the mount galilee",
+      "alt": "Bible illustration by Will Casey: sermon on the mount galilee",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/sermon-on-the-mount-galilee.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "3204f52dd9af6cb0aa467eac3aa2190202d7ff34f0f2f88051559e9f1201fad5",
+      "bytes": 212620
+    },
+    {
+      "file": "will-assets/bible-pictures/solomons-temple-jerusalem.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: solomons temple jerusalem",
+      "alt": "Bible illustration by Will Casey: solomons temple jerusalem",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/solomons-temple-jerusalem.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "9e82fad7f365fb95df845da0a882167abf2fe8e268dfa47223889be882d5d2ac",
+      "bytes": 244252
+    },
+    {
+      "file": "will-assets/bible-pictures/tower-of-babel-shinar-plain.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: tower of babel shinar plain",
+      "alt": "Bible illustration by Will Casey: tower of babel shinar plain",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/tower-of-babel-shinar-plain.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "df5e3e3b2c2c238c6e1e503e09f7f9d807c8bd87e09ee60341cbf057ef8572ab",
+      "bytes": 316253
+    },
+    {
+      "file": "will-assets/bible-pictures/twelve-tribes-camp-banners-wilderness.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: twelve tribes camp banners wilderness",
+      "alt": "Bible illustration by Will Casey: twelve tribes camp banners wilderness",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/twelve-tribes-camp-banners-wilderness.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "181ba9ca82ba5ddd0842f082e684a100b4467bcb05761a640e59085590fc8748",
+      "bytes": 375079
+    },
+    {
+      "file": "will-assets/bible-pictures/walls-of-jericho-joshua-trumpets.jpg",
+      "kind": "will-asset",
+      "domain": "globalbiblehistory.app",
+      "section": "people",
+      "feature": "bible-pictures",
+      "description": "Will Casey artwork: walls of jericho joshua trumpets",
+      "alt": "Bible illustration by Will Casey: walls of jericho joshua trumpets",
+      "source_url": "",
+      "source_path": "/workspace/dc-franken-live/sites/bible-pictures/img/walls-of-jericho-joshua-trumpets.jpg",
+      "credits": "Illustration by Will Casey for Global Bible History (original, described in the app as copyright-free; confirm terms with Will).",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "tags": [
+        "will-casey",
+        "artwork",
+        "bible-pictures"
+      ],
+      "phrasing_status": "existing artwork; any new caption pending review with WOPR (Lee's Gemini assistant)",
+      "visibility": "public",
+      "sha256": "1e3b0a40c7c9dd5c4308a22713729fba4974e1dfde24f972b9162c0784a99d9a",
+      "bytes": 327871
+    }
+  ]
+}

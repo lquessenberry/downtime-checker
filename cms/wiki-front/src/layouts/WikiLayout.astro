@@ -1,11 +1,12 @@
 ---
 import '../styles/wiki.css';
 import '../styles/brands.css';
+import '../styles/visual.css';
 import { brandFor } from '../brands.mjs';
 import { DOMAINS, isStagingHost } from '../lib/domain.mjs';
 import { jsonLdSafe } from '../lib/jsonld.mjs';
 
-const { title, domain, canonical, preview = false, description = '' } = Astro.props;
+const { title, domain, canonical, preview = false, description = '', ogImage = '', ogImageAlt = '' } = Astro.props;
 const brand = brandFor(domain);
 const previewQ = preview ? `brand_preview=${encodeURIComponent(domain)}` : '';
 const withPreview = (path) => preview ? `${path}${path.includes('?') ? '&' : '?'}${previewQ}` : path;
@@ -17,6 +18,9 @@ const host = Astro.request.headers.get('host') || '';
 const staging = isStagingHost(host) || preview;
 const robots = staging ? 'noindex, nofollow' : 'index, follow';
 const metaDescription = description || brand.tagline || title;
+const sharePath = ogImage || '/modules/custom/gs_dam/assets/beauty/captures/globalstatus-flight-paths-atlantic-1920x1080.webp';
+const shareImage = sharePath.startsWith('http') ? sharePath : new URL(sharePath, canonical || Astro.url).href;
+const shareAlt = ogImageAlt || `${title} on ${brand.label}`;
 const navLinks = [
   ...brand.liveLinks.map((link) => ({ title: link.title, url: liveHost ? `${liveHost}${link.hash}` : `/${link.hash}` })),
   { title: 'News', url: news },
@@ -75,9 +79,13 @@ const jsonLd = {
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="article" />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | ${brand.label}`} />
     <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
     <script type="application/ld+json" set:html={jsonLdSafe(jsonLd)} />
   </head>
   <body data-gs-brand={domain}>
@@ -134,10 +142,14 @@ const jsonLd = {
       </nav>
     </header>
     <main id="main-content">
-      <div class="gsb-shell">
+      <div class="gsb-shell gsb-shell--visual">
         <slot />
       </div>
     </main>
+    <dialog class="gs-demo-modal" data-gs-demo-modal>
+      <form method="dialog"><button type="submit">Close</button></form>
+      <video controls playsinline preload="none"></video>
+    </dialog>
     <footer class="brand-foot" role="contentinfo">
       <div class="wrap">
         <div>
@@ -179,6 +191,17 @@ const jsonLd = {
             window.location.href = u.toString();
           });
         }
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-gs-demo]');
+          if (!btn) return;
+          ev.preventDefault();
+          var dialog = document.querySelector('[data-gs-demo-modal]');
+          if (!dialog) return;
+          var video = dialog.querySelector('video');
+          video.removeAttribute('autoplay');
+          video.src = btn.getAttribute('data-gs-demo') || '';
+          dialog.showModal();
+        });
         var form = document.querySelector('[data-wiki-search]');
         if (!form) return;
         var input = form.querySelector('input[type="search"]');

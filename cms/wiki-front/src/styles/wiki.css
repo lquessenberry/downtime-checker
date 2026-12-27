@@ -60,15 +60,17 @@ a { color: var(--accent-line); }
 .gsb-preview-bar__right { display: flex; gap: .65rem; align-items: center; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .foot-brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); text-decoration: none; font-weight: 650; }
-main { flex: 1; background: var(--bg); }
+main { flex: 1; background: var(--gs-canvas); }
 .gsb-shell { max-width: 68rem; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.gsb-shell--visual { max-width: none; padding: 0 1.25rem 3.5rem; }
 h1 { margin: 0 0 .55rem; font-family: Georgia, "Iowan Old Style", Palatino, serif; font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; }
 .wiki-eyebrow { font-size: .78rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .45rem; }
 .wiki-lede, .wiki-body { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
 .wiki-group, .wiki-map, .wiki-digests { margin-top: 2rem; }
 .wiki-group h2, .wiki-map h2, .wiki-digests h2 { font-size: 1.18rem; border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
-.wiki-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .7rem; }
+.wiki-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1rem; }
 .wiki-list a { display: block; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--gs-card-bg); color: var(--text); text-decoration: none; }
+.wiki-list a.wiki-card { padding: 0; overflow: hidden; }
 .wiki-chips ul { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
 .wiki-chips a { display: inline-flex; padding: .3rem .78rem; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .wiki-chips a[aria-current="page"] { background: var(--gs-btn-bg); color: var(--gs-btn-text); }

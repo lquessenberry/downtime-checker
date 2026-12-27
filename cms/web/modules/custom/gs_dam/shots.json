@@ -1,0 +1,210 @@
+{
+  "format": "gs-dam-shots-v1",
+  "note": "Add a new beauty shot under cms/web/modules/custom/gs_dam/assets/beauty/, point a section, domain, or simulation type at that file, then run drush gs:dam-rescan. Alt text here is pending WOPR review.",
+  "base": "/modules/custom/gs_dam/assets/beauty/",
+  "sections": {
+    "wiki": {
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 42%",
+      "alt": "Global Status globe over the Atlantic, yellow and pink flight paths arcing between North America, Europe, and Africa"
+    },
+    "wiki-index": {
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 42%",
+      "alt": "Global Status globe over the Atlantic, yellow and pink flight paths arcing between North America, Europe, and Africa"
+    },
+    "place": {
+      "file": "captures/quietearth-world-population-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 44%",
+      "alt": "World population layer on a globe, bright clusters across India, China, and Southeast Asia"
+    },
+    "person": {
+      "file": "",
+      "crop": "people-fallback",
+      "position": "center",
+      "alt": "People section design with warm portrait rings and a gold-to-coral gradient"
+    },
+    "layer": {
+      "file": "captures/globalstatus-ships-atlantic-africa-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 44%",
+      "alt": "Ships layer on Global Status, turquoise vessel markers across the Atlantic and African coast"
+    },
+    "simulation": {
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "42% 48%",
+      "alt": "Earthquake simulator on Global Sims, nested shaking-intensity rings in red, orange, yellow, and green over terrain"
+    },
+    "news": {
+      "file": "captures/globalstatus-wildfires-earthquakes-africa-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 42%",
+      "alt": "Global Status globe over Africa, wildfire and earthquake markers clustered along the coasts"
+    },
+    "help": {
+      "file": "captures/sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "SDR Mesh satellite view of Europe, blue AM and FM station markers from Spain to the Black Sea"
+    }
+  },
+  "simulations": {
+    "earthquake": {
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "42% 48%",
+      "alt": "Earthquake simulator on Global Sims, nested shaking-intensity rings in red, orange, yellow, and green over terrain"
+    },
+    "hurricane": {
+      "file": "captures/globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp",
+      "crop": "sim",
+      "position": "48% 55%",
+      "alt": "Hurricane simulator on Global Sims, Category 5 spiral storm with a clear eye over the Gulf"
+    },
+    "volcano": {
+      "file": "captures/globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Volcano simulator on Global Sims, Vesuvius eruption with concentric ash and hazard rings"
+    },
+    "wildfire": {
+      "file": "captures/globalsims-wildfire-burn-scar-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Wildfire simulator on Global Sims, elongated burn scar with an active orange flame front"
+    }
+  },
+  "people": {
+    "globalbiblehistory.app": {
+      "file": "",
+      "crop": "people-fallback",
+      "position": "center",
+      "alt": "People section design with warm portrait rings and a gold-to-coral gradient"
+    }
+  },
+  "people_art": {
+    "paul": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/paul-mars-hill-athens.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a speaker addressing seated listeners on a rocky hill below the Acropolis",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "daniel": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/daniel-in-the-lions-den.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a man standing among lions in a stone den",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "elijah": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/elijah-mount-carmel-fire.jpg",
+      "crop": "painting",
+      "position": "center 40%",
+      "alt": "Illustration by Will Casey for Global Bible History, fire falling on a stone altar on a mountain",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "noah": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/noahs-ark-mount-ararat-rainbow.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a wooden ark resting on a mountain under a rainbow",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "ruth": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, two women walking through grain fields toward a town",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "naomi": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, two women walking through grain fields toward a town",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "solomon": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/solomons-temple-jerusalem.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a stone temple on a hill above an ancient city",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "david": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/david-and-goliath-elah-valley.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a young shepherd facing a tall warrior in a valley",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "jesus": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/sermon-on-the-mount-galilee.jpg",
+      "crop": "painting",
+      "position": "center 46%",
+      "alt": "Illustration by Will Casey for Global Bible History, a teacher seated on a grassy hillside speaking to a crowd beside a lake",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    }
+  },
+  "domains": {
+    "globalstatus.app": {
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 42%",
+      "alt": "Global Status globe over the Atlantic, yellow and pink flight paths arcing between North America, Europe, and Africa"
+    },
+    "noglobe.app": {
+      "file": "captures/noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "crop": "disk-fill",
+      "position": "center 46%",
+      "alt": "No Globe flat disk map, colourful flight-path arcs swirling across the oceans"
+    },
+    "quietearth.app": {
+      "file": "captures/quietearth-ships-atlantic-africa-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 44%",
+      "alt": "QuietEarth globe over Africa and the Atlantic, turquoise ship markers along the coast"
+    },
+    "sdr-mesh.app": {
+      "file": "captures/sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "SDR Mesh satellite view of Europe, blue AM and FM station markers from Spain to the Black Sea"
+    },
+    "globalsims.app": {
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "42% 48%",
+      "alt": "Earthquake simulator on Global Sims, nested shaking-intensity rings in red, orange, yellow, and green over terrain"
+    },
+    "globalhistory.app": {
+      "file": "captures/globalhistory-napoleonic-battles-europe-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Global History satellite map of Europe, orange Napoleonic battle markers across France and neighbouring lands"
+    },
+    "globalbiblehistory.app": {
+      "file": "captures/globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+      "crop": "map",
+      "position": "center 48%",
+      "alt": "Global Bible History map of the Mediterranean, coloured lines tracing the Apostle Paul's journeys"
+    },
+    "globalwarhistory.app": {
+      "file": "captures/globalwarhistory-western-front-france-belgium-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Global War History satellite map of France and Belgium, blue Western Front battle markers"
+    },
+    "globalbigfootsightings.app": {
+      "file": "captures/globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Global Bigfoot Sightings satellite map of the Pacific Northwest coast with mapped sighting markers"
+    }
+  }
+}

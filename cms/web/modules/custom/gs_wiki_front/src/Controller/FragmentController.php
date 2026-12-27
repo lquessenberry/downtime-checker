@@ -70,6 +70,31 @@ final class FragmentController extends ControllerBase {
     $domain = $this->resolveDomain($request);
     $view = $this->buildPageView($page, $preview);
     $html = $this->builder->pageHtml($view);
+    $section = 'wiki';
+    $type = strtolower((string) ($page['entry_type_label'] ?? ''));
+    if (str_contains($type, 'person')) {
+      $section = 'person';
+    }
+    elseif (str_contains($type, 'place')) {
+      $section = 'place';
+    }
+    elseif (str_contains($type, 'layer') || str_contains($type, 'feature')) {
+      $section = 'layer';
+    }
+    elseif (str_contains($type, 'event')) {
+      $section = 'simulation';
+    }
+    $shot = $this->builder->fallbackShot($domain ?: 'globalstatus.app', $section, (string) ($page['title'] ?? ''));
+    $og = (string) (($page['map_references'][0]['screenshot_url'] ?? '') ?: $shot['webp']);
+    if ($section === 'simulation' && !preg_match('/quake|earthquake|seismic|hurricane|volcano|wildfire|globalsims|simulator|intensity-rings/i', $og . ' ' . (string) ($page['map_references'][0]['screenshot_alt'] ?? ''))) {
+      $og = $shot['webp'];
+    }
+    if ($section === 'person' && !preg_match('/will casey|bible history|painting|illustration/i', $og . ' ' . (string) ($page['map_references'][0]['screenshot_alt'] ?? ''))) {
+      $og = $shot['webp'] !== '' ? $shot['webp'] : $this->builder->fallbackShot($domain ?: 'globalstatus.app', 'wiki')['webp'];
+    }
+    if ($og === '') {
+      $og = $this->builder->fallbackShot($domain ?: 'globalstatus.app', 'wiki')['webp'];
+    }
     $cacheable = $this->isAnonymousPublic($request) && !$this->isRestricted($page);
     return $this->json([
       'ok' => TRUE,
@@ -79,6 +104,8 @@ final class FragmentController extends ControllerBase {
       'kind' => 'page',
       'slug' => (string) $page['slug'],
       'title' => (string) $page['title'],
+      'og_image' => $og,
+      'og_image_alt' => $shot['alt'],
       'domain' => $domain,
       'canonical_path' => '/wiki/' . rawurlencode((string) $page['slug']),
       'canonical_url' => \Drupal\gs_digest\PublicSeo::wikiCanonical($page),
@@ -112,15 +139,23 @@ final class FragmentController extends ControllerBase {
         'active' => $typeFilter === $slug,
       ];
     }
+    $shotNids = [];
+    foreach (array_merge($appEntries, $pyrateRows) as $shotRow) {
+      $shotNids[] = (int) ($shotRow['nid'] ?? 0);
+    }
+    $listingShots = $this->reader->wikiListingShots($shotNids);
     $grouped = [];
     foreach ($appEntries as $row) {
       if ($this->isRestricted($row) && !$this->canSeeRestricted()) {
         continue;
       }
       $g = (string) ($row['entry_type_label'] ?: 'Reference');
+      $shot = $listingShots[(int) ($row['nid'] ?? 0)] ?? [];
       $grouped[$g][] = [
         'title' => (string) $row['title'],
         'url' => $this->withPreview('/wiki/' . $row['slug'], $preview),
+        'screenshot_url' => (string) ($shot['screenshot_url'] ?? ''),
+        'screenshot_alt' => (string) ($shot['screenshot_alt'] ?? ''),
       ];
     }
     ksort($grouped);
@@ -142,7 +177,15 @@ final class FragmentController extends ControllerBase {
       'search_domain' => $activeDomain ?: 'globalstatus.app',
       'type_chips' => $typeChips,
       'groups' => $groups,
-      'pyrate' => array_map(fn ($r) => ['title' => (string) $r['title'], 'url' => $this->withPreview('/wiki/' . $r['slug'], $preview)], $pyrateRows),
+      'pyrate' => array_map(function ($r) use ($preview, $listingShots) {
+        $shot = $listingShots[(int) ($r['nid'] ?? 0)] ?? [];
+        return [
+          'title' => (string) $r['title'],
+          'url' => $this->withPreview('/wiki/' . $r['slug'], $preview),
+          'screenshot_url' => (string) ($shot['screenshot_url'] ?? ''),
+          'screenshot_alt' => (string) ($shot['screenshot_alt'] ?? ''),
+        ];
+      }, $pyrateRows),
       'ops' => array_map(fn ($r) => ['title' => (string) $r['title'], 'url' => $this->withPreview('/wiki/' . $r['slug'], $preview)], $opsRows),
     ];
     $cacheable = $this->isAnonymousPublic(\Drupal::request()) && $opsRows === [];
@@ -153,6 +196,8 @@ final class FragmentController extends ControllerBase {
       'private' => !$cacheable,
       'kind' => 'index',
       'title' => $title,
+      'og_image' => $this->builder->fallbackShot($activeDomain ?: 'globalstatus.app', 'wiki')['webp'],
+      'og_image_alt' => $this->builder->fallbackShot($activeDomain ?: 'globalstatus.app', 'wiki')['alt'],
       'domain' => $activeDomain ?: 'globalstatus.app',
       'canonical_path' => $activeDomain && $preview !== '' ? ('/wiki/domain/' . $activeDomain) : '/wiki',
       'description' => (string) $index['lede'],
@@ -224,6 +269,7 @@ final class FragmentController extends ControllerBase {
     $spaceLabel = $space === 'app_reference' ? 'App reference' : ($space === 'pyrateradio' ? 'PyrateRadio' : 'Operations');
     return [
       'title' => (string) $page['title'],
+      'domain' => $this->resolveDomain(\Drupal::request()) ?: 'globalstatus.app',
       'space_label' => $spaceLabel,
       'entry_type_label' => (string) ($page['entry_type_label'] ?? ''),
       'domains' => $domains,

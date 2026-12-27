@@ -1,9 +1,21 @@
-<div class="gs-wiki-v2">
-  <header class="gs-digest__header">
-    <p class="gs-digest__eyebrow">{{ eyebrow }}</p>
-    <h1 class="gs-digest__title">{{ title }}</h1>
-    <p class="gs-digest__lede">{{ 'Reference entries for people, organizations, places, events, and map layers across every app — plus the PyrateRadio analog radio reference.'|t }}</p>
-  </header>
+<div class="gs-wiki-v2" data-gs-section="wiki-index">
+  {% if gs_visual_hero %}
+    <div class="gs-hero gs-pattern--wiki" data-crop="{{ gs_visual_crop|default('map') }}">
+      <img src="{{ gs_visual_hero }}" alt="{{ gs_visual_hero_alt|default('') }}" width="1600" height="900" fetchpriority="high">
+      <div class="gs-hero__shade" aria-hidden="true"></div>
+      <div class="gs-hero__copy">
+        <p class="gs-digest__eyebrow">{{ eyebrow }}</p>
+        <h1 class="gs-digest__title">{{ title }}</h1>
+        <p class="gs-digest__lede">{{ 'Reference entries for people, organizations, places, events, and map layers across every app — plus the PyrateRadio analog radio reference.'|t }}</p>
+      </div>
+    </div>
+  {% else %}
+    <header class="gs-digest__header">
+      <p class="gs-digest__eyebrow">{{ eyebrow }}</p>
+      <h1 class="gs-digest__title">{{ title }}</h1>
+      <p class="gs-digest__lede">{{ 'Reference entries for people, organizations, places, events, and map layers across every app — plus the PyrateRadio analog radio reference.'|t }}</p>
+    </header>
+  {% endif %}
 
   {% if show_switcher and tabs %}
     <nav class="gs-digest__tabs" aria-label="{{ 'Filter by app domain'|t }}">

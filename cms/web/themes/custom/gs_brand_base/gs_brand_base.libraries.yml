@@ -6,6 +6,7 @@ global:
     component:
       css/components.css: {}
       css/digest.css: {}
+      css/visual.css: {}
       css/auth.css: {}
     theme:
       css/drupal-compat.css: {}

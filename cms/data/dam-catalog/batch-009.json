@@ -1,0 +1,3162 @@
+{
+  "format": "gs-dam-catalog-v1",
+  "generated_at": "2026-12-27T03:23:24Z",
+  "batch": {
+    "index": 9,
+    "size": 80,
+    "total_batches": 14,
+    "total_assets": 1103
+  },
+  "assets": [
+    {
+      "id": "sha256:f43cc4b57c3712ef3b3371c9f2415ee1889ab12c6308f92cf6bdcb46357eb2fa",
+      "path": "cms/docs/walkthrough/shots/tours/gs_marketing-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 30629,
+      "sha256": "f43cc4b57c3712ef3b3371c9f2415ee1889ab12c6308f92cf6bdcb46357eb2fa",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs marketing tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bf144b05a6dbb69c05bc85962fe55fa2cfbf7f9d0fe137a4cd34e851882fddb7",
+      "path": "cms/docs/walkthrough/shots/tours/gs_marketing-tip03.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26969,
+      "sha256": "bf144b05a6dbb69c05bc85962fe55fa2cfbf7f9d0fe137a4cd34e851882fddb7",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs marketing tip03",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6bf9c2d049775a94b03872d0208c6e6ed1d022a9a85b5a7a6f99eba63086ac4d",
+      "path": "cms/docs/walkthrough/shots/tours/gs_marketing-tip04.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 33820,
+      "sha256": "6bf9c2d049775a94b03872d0208c6e6ed1d022a9a85b5a7a6f99eba63086ac4d",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs marketing tip04",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1e4fbb29a877214d2485f1c414a64e795b8fec2dd76c5f8d909bf55234f7a517",
+      "path": "cms/docs/walkthrough/shots/tours/gs_marketing-tip05.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36456,
+      "sha256": "1e4fbb29a877214d2485f1c414a64e795b8fec2dd76c5f8d909bf55234f7a517",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs marketing tip05",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:11f9bd7a70fb0c81b418496189eb6f1c4bce8696d09b7610c973c62aa7e8c915",
+      "path": "cms/docs/walkthrough/shots/tours/gs_people-tip01.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 31063,
+      "sha256": "11f9bd7a70fb0c81b418496189eb6f1c4bce8696d09b7610c973c62aa7e8c915",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs people tip01",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:71d009bd8ad1f36501ef211e78bd413ba830ff90234f5630e5165b8b3f50ba8c",
+      "path": "cms/docs/walkthrough/shots/tours/gs_people-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 31150,
+      "sha256": "71d009bd8ad1f36501ef211e78bd413ba830ff90234f5630e5165b8b3f50ba8c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs people tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0f9d7e259c439880672e573ac1d7831cce411727e69ffa419736136da681f820",
+      "path": "cms/docs/walkthrough/shots/tours/gs_people-tip03.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 28367,
+      "sha256": "0f9d7e259c439880672e573ac1d7831cce411727e69ffa419736136da681f820",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs people tip03",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:25923b0109198405390367df5a270ab5d7238836f3a113326cb72ebfdc9df01e",
+      "path": "cms/docs/walkthrough/shots/tours/gs_people-tip04.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 31147,
+      "sha256": "25923b0109198405390367df5a270ab5d7238836f3a113326cb72ebfdc9df01e",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs people tip04",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9ff567a524e9b4f82733a264d8efab41d7abaf84c9e9ff5368e4825dfb4d08c8",
+      "path": "cms/docs/walkthrough/shots/tours/gs_people-tip05.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 38145,
+      "sha256": "9ff567a524e9b4f82733a264d8efab41d7abaf84c9e9ff5368e4825dfb4d08c8",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs people tip05",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ccaf6eff42a1304f022bfb4116e1820862b96c7b6933d3ff7cc8a2f43409225a",
+      "path": "cms/docs/walkthrough/shots/tours/gs_pins-tip01.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 68989,
+      "sha256": "ccaf6eff42a1304f022bfb4116e1820862b96c7b6933d3ff7cc8a2f43409225a",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs pins tip01",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bbb6d7beafcde07aa516cbe506de45ad409294f67dc40aff472c4f9961ee70ff",
+      "path": "cms/docs/walkthrough/shots/tours/gs_pins-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 51261,
+      "sha256": "bbb6d7beafcde07aa516cbe506de45ad409294f67dc40aff472c4f9961ee70ff",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs pins tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8b6255b4c6c9667a4a6bc2f555fb2588d9b4ecc3fde695e53825146bb7c62e15",
+      "path": "cms/docs/walkthrough/shots/tours/gs_pins-tip03.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 54462,
+      "sha256": "8b6255b4c6c9667a4a6bc2f555fb2588d9b4ecc3fde695e53825146bb7c62e15",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs pins tip03",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:dd905b872c0cc043de0bff776d77543961c907059eac6ca9e6c9f99b5bd18539",
+      "path": "cms/docs/walkthrough/shots/tours/gs_pins-tip04.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 73053,
+      "sha256": "dd905b872c0cc043de0bff776d77543961c907059eac6ca9e6c9f99b5bd18539",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs pins tip04",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b3aed5b3e090962c9b3d20b768ef5b74ac8fcc83cd249bb7d890c3fb64658a23",
+      "path": "cms/docs/walkthrough/shots/tours/gs_reports-tip01.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 46322,
+      "sha256": "b3aed5b3e090962c9b3d20b768ef5b74ac8fcc83cd249bb7d890c3fb64658a23",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs reports tip01",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e5da6e9032f080330862052d32be731cde3de04dd3392172db464670700ecc51",
+      "path": "cms/docs/walkthrough/shots/tours/gs_reports-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 49218,
+      "sha256": "e5da6e9032f080330862052d32be731cde3de04dd3392172db464670700ecc51",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs reports tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b7bcba9da9994e8c39288c34df0bd003cf3bc1c8e93875f0bd6d0d66a7f43aca",
+      "path": "cms/docs/walkthrough/shots/tours/gs_runtime-tip01.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 69717,
+      "sha256": "b7bcba9da9994e8c39288c34df0bd003cf3bc1c8e93875f0bd6d0d66a7f43aca",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs runtime tip01",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0a9b3d3bdeac8aa554b619ffe4ead7248914932172004ed9f30ee8ef67afbfa6",
+      "path": "cms/docs/walkthrough/shots/tours/gs_runtime-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 56052,
+      "sha256": "0a9b3d3bdeac8aa554b619ffe4ead7248914932172004ed9f30ee8ef67afbfa6",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs runtime tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:00bd6a5562f90506bfd57d5d4702e9d7d40d3f30928c13c3354ca7dd4c0c019c",
+      "path": "cms/docs/walkthrough/shots/tours/gs_runtime-tip03.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 50799,
+      "sha256": "00bd6a5562f90506bfd57d5d4702e9d7d40d3f30928c13c3354ca7dd4c0c019c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs runtime tip03",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:13a2640adc66b6d8e08167fadf1a71b7dd247b4de8194431890bbbca980236a7",
+      "path": "cms/docs/walkthrough/shots/tours/gs_runtime-tip04.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 64161,
+      "sha256": "13a2640adc66b6d8e08167fadf1a71b7dd247b4de8194431890bbbca980236a7",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs runtime tip04",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a26c3a3bd6241ddfdb5c88c402d4cbd968d35dec865aafa1e403337a8a9458b8",
+      "path": "cms/docs/walkthrough/shots/tours/gs_sources-tip01.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 64841,
+      "sha256": "a26c3a3bd6241ddfdb5c88c402d4cbd968d35dec865aafa1e403337a8a9458b8",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs sources tip01",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:467ca814c4a0420e136fa54705eee40cd0c070dfbb0ef836af60fa5bc2b04421",
+      "path": "cms/docs/walkthrough/shots/tours/gs_sources-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 55375,
+      "sha256": "467ca814c4a0420e136fa54705eee40cd0c070dfbb0ef836af60fa5bc2b04421",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs sources tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9147ab2c4da4460ec0d49121ec81107909325f5bfba73e6c01b951a363f977c3",
+      "path": "cms/docs/walkthrough/shots/tours/gs_sources-tip03.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 57202,
+      "sha256": "9147ab2c4da4460ec0d49121ec81107909325f5bfba73e6c01b951a363f977c3",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs sources tip03",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:65e0b064b07e4917495cfcdbf550c6b353ca0b4e6f4881d7f8f729ba336d01d9",
+      "path": "cms/docs/walkthrough/shots/tours/gs_sources-tip04.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 87600,
+      "sha256": "65e0b064b07e4917495cfcdbf550c6b353ca0b4e6f4881d7f8f729ba336d01d9",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs sources tip04",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d6602cde7b081938089ce982dec24d5a08d1a934c9b02b3bc86fa8a725f65e10",
+      "path": "cms/docs/walkthrough/shots/tours/gs_support-tip01.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 67367,
+      "sha256": "d6602cde7b081938089ce982dec24d5a08d1a934c9b02b3bc86fa8a725f65e10",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs support tip01",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:242f6389c83458b88c73ff38134d6a6f35233d0259ea5688771ede1424793030",
+      "path": "cms/docs/walkthrough/shots/tours/gs_support-tip02.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 64586,
+      "sha256": "242f6389c83458b88c73ff38134d6a6f35233d0259ea5688771ede1424793030",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs support tip02",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:87966bc5d9d8da2b2918514e27106f6d9fee485e256dacf566ac42ab46ce29c5",
+      "path": "cms/docs/walkthrough/shots/tours/gs_support-tip03.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 52850,
+      "sha256": "87966bc5d9d8da2b2918514e27106f6d9fee485e256dacf566ac42ab46ce29c5",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs support tip03",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a6ae4304112aee790e6e8048d41725d21ab11b9ad0e411bb22f1c090287c1919",
+      "path": "cms/docs/walkthrough/shots/tours/gs_support-tip04.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 62754,
+      "sha256": "a6ae4304112aee790e6e8048d41725d21ab11b9ad0e411bb22f1c090287c1919",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "gs support tip04",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a6135e85b8e30c617d2a97071ddcf344cda0568d6c64b03fc0d33b7dede000db",
+      "path": "cms/docs/walkthrough/shots/user-1-edit.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 43133,
+      "sha256": "a6135e85b8e30c617d2a97071ddcf344cda0568d6c64b03fc0d33b7dede000db",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1363,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "user 1 edit",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:184ee4218f85eba6a49c2e9ed35de4c46b8c3265f44ea19a704ab5f27cfbe4c3",
+      "path": "cms/docs/walkthrough/shots/user-1.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 21527,
+      "sha256": "184ee4218f85eba6a49c2e9ed35de4c46b8c3265f44ea19a704ab5f27cfbe4c3",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "private-admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "user 1",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/root.png"
+    },
+    {
+      "id": "sha256:184ee4218f85eba6a49c2e9ed35de4c46b8c3265f44ea19a704ab5f27cfbe4c3",
+      "path": "cms/docs/walkthrough/shots/user.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 21527,
+      "sha256": "184ee4218f85eba6a49c2e9ed35de4c46b8c3265f44ea19a704ab5f27cfbe4c3",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 901,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "duplicate-bytes",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "user",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/docs/walkthrough/shots/root.png"
+    },
+    {
+      "id": "sha256:445d64f5f9579dec2d61242708b8d9aad692409087245ca384d107eadbb9590b",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-admin-theme.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 177893,
+      "sha256": "445d64f5f9579dec2d61242708b8d9aad692409087245ca384d107eadbb9590b",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 3328,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops admin theme",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:436854e3c281a9bd0881724ff7593493894089e064f8bf3b41c26d5136636455",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-app-api.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 219431,
+      "sha256": "436854e3c281a9bd0881724ff7593493894089e064f8bf3b41c26d5136636455",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 4626,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops app api",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:20fa89dbe2e9fb27b3fea2a159eacdfaa27ee8ad7d572c531d310aa060bbb91b",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-automation.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 129765,
+      "sha256": "20fa89dbe2e9fb27b3fea2a159eacdfaa27ee8ad7d572c531d310aa060bbb91b",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 3068,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops automation",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4c497281e523334c5b133d30c32da44f8e528d849a9d0353f823d61da59a0456",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-contributing-will.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 123119,
+      "sha256": "4c497281e523334c5b133d30c32da44f8e528d849a9d0353f823d61da59a0456",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 2730,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops contributing will",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0365833f498892f003a3a997db08ca533004dbcaf7b22c6f01934fa624efb408",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-data-model.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 393157,
+      "sha256": "0365833f498892f003a3a997db08ca533004dbcaf7b22c6f01934fa624efb408",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 8123,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops data model",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:705c1f41ae153cad4322a09120df9968d9b8e9703c952b1d18da132075add4ed",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-data-sources.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 256653,
+      "sha256": "705c1f41ae153cad4322a09120df9968d9b8e9703c952b1d18da132075add4ed",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 4224,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops data sources",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:71c78f2da65df8a02aa42525adc7c99c3e714016d77172998744fc21ce9d65a0",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-fly-deploy.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 326918,
+      "sha256": "71c78f2da65df8a02aa42525adc7c99c3e714016d77172998744fc21ce9d65a0",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 6425,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops fly deploy",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e4c1c2ac0403c8dc7e9ed1b1e70cea8ea83c0e99674b15416a8dc4334bd2b6e7",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-gsa-cycle.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 293946,
+      "sha256": "e4c1c2ac0403c8dc7e9ed1b1e70cea8ea83c0e99674b15416a8dc4334bd2b6e7",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 4945,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops gsa cycle",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:12eb5d203be5fb7d444fbd6c80925fbea19f04f1327fcfcd3b225f32b02a2ee8",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-load-and-freshness.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 107920,
+      "sha256": "12eb5d203be5fb7d444fbd6c80925fbea19f04f1327fcfcd3b225f32b02a2ee8",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 2460,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops load and freshness",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ae340d2d593abc900e1b606376217105b85795ecdb695b4c34f7bf6770327376",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-no-paid-licenses.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 81515,
+      "sha256": "ae340d2d593abc900e1b606376217105b85795ecdb695b4c34f7bf6770327376",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1736,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops no paid licenses",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:867dd9d968cb7a20699d1983fe9407aca94bb9eb5ad5dde311f163689e9526d5",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-rust-arsenal.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 113444,
+      "sha256": "867dd9d968cb7a20699d1983fe9407aca94bb9eb5ad5dde311f163689e9526d5",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 2277,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops rust arsenal",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:166c6217d9922a8b9416920765ea01c47b1ff7faee29923c09ba8ece07664f78",
+      "path": "cms/docs/walkthrough/shots/wiki-ops-wiring-inventory.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 241264,
+      "sha256": "166c6217d9922a8b9416920765ea01c47b1ff7faee29923c09ba8ece07664f78",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 3787,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki ops wiring inventory",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2d8f3d48fdd4c52b7941f124a68e775382d2ad9612f1420d410ec6a46d203864",
+      "path": "cms/docs/walkthrough/shots/wiki.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 27908,
+      "sha256": "2d8f3d48fdd4c52b7941f124a68e775382d2ad9612f1420d410ec6a46d203864",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1273,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "admin-walkthrough",
+      "feature": "",
+      "tags": [
+        "admin",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "staff",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a822a3b65f7d222d707160232c62e48c5a88844e6b831e45ce70cf72e3ad8ab3",
+      "path": "globalstatus/media/globalstatus-end-v4-16x9-1440.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 187496,
+      "sha256": "a822a3b65f7d222d707160232c62e48c5a88844e6b831e45ce70cf72e3ad8ab3",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1440,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 16x9 1440",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:76feb1da527acafd8c99ba35ce3ab8ee8f100615e7c4a2f091525cf6bb74f100",
+      "path": "globalstatus/media/globalstatus-end-v4-16x9.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 60781,
+      "sha256": "76feb1da527acafd8c99ba35ce3ab8ee8f100615e7c4a2f091525cf6bb74f100",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 16x9",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ccc43036ac5d405ec08c4c8e1da8038fccca4587421a36a8ba7242eeccd4cba8",
+      "path": "globalstatus/media/globalstatus-end-v4-9x16.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 63969,
+      "sha256": "ccc43036ac5d405ec08c4c8e1da8038fccca4587421a36a8ba7242eeccd4cba8",
+      "checksum_kind": "sha256",
+      "width": 720,
+      "height": 1280,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 9x16",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9b61a86c53cc7c3c9a4e3e4e33d14b412cc36dfe71c4a014b24c81b3c9760aec",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-desktop-1080-poster.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 116420,
+      "sha256": "9b61a86c53cc7c3c9a4e3e4e33d14b412cc36dfe71c4a014b24c81b3c9760aec",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop desktop 1080 poster",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b7cce4abb9de2f239d3dc91837a8da7b17ccf3ec01e0bf27d415b7a3d39dcf96",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-desktop-1080.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 1594065,
+      "sha256": "b7cce4abb9de2f239d3dc91837a8da7b17ccf3ec01e0bf27d415b7a3d39dcf96",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop desktop 1080",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c7f2e3f95a5756f23c8d7092f2b6615ad3d81c643928dee19497fe2ed0273507",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-desktop-1440-poster.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 169632,
+      "sha256": "c7f2e3f95a5756f23c8d7092f2b6615ad3d81c643928dee19497fe2ed0273507",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1440,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop desktop 1440 poster",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8d3fe631c7286b7bd053a725455378e2372f1fd0dad42f7b4e0c2b6f86ed3187",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-desktop-1440.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 2610979,
+      "sha256": "8d3fe631c7286b7bd053a725455378e2372f1fd0dad42f7b4e0c2b6f86ed3187",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop desktop 1440",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:30dc007c3ca55a3c3d334d2a32b0778d4803b5fd44c87e1193df1fcdd7b01e58",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-mobile-1080-poster.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 142988,
+      "sha256": "30dc007c3ca55a3c3d334d2a32b0778d4803b5fd44c87e1193df1fcdd7b01e58",
+      "checksum_kind": "sha256",
+      "width": 1080,
+      "height": 1920,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop mobile 1080 poster",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8b400366f8c687d3ea3359992d2ebfc165f1b5a781148759a58ad6f9ff152f73",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-mobile-1080.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 2308944,
+      "sha256": "8b400366f8c687d3ea3359992d2ebfc165f1b5a781148759a58ad6f9ff152f73",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop mobile 1080",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d0b873bc024cb71529dd74e3dab6c3cd4f8e177f2c99ef13d0fa9728b2a763ab",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-mobile-720-poster.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 77050,
+      "sha256": "d0b873bc024cb71529dd74e3dab6c3cd4f8e177f2c99ef13d0fa9728b2a763ab",
+      "checksum_kind": "sha256",
+      "width": 720,
+      "height": 1280,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop mobile 720 poster",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:68c39aa0a7c34f2b81d36421016b02fd6c57df5dda908b9a3044662da890aa3f",
+      "path": "globalstatus/media/globalstatus-end-v4-loop-mobile-720.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 1209097,
+      "sha256": "68c39aa0a7c34f2b81d36421016b02fd6c57df5dda908b9a3044662da890aa3f",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus end v4 loop mobile 720",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:54989c34a0418c93687a6ca2af5286b69e277d3734e3dcb7b50aabb18813ec8d",
+      "path": "globalstatus/media/globalstatus-loading-1080.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 9919937,
+      "sha256": "54989c34a0418c93687a6ca2af5286b69e277d3734e3dcb7b50aabb18813ec8d",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading 1080",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:571bf8e0e2edc14650ccdac64e47c83f7ef2643a926fe7837dd366fc390bffda",
+      "path": "globalstatus/media/globalstatus-loading-720.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 5810956,
+      "sha256": "571bf8e0e2edc14650ccdac64e47c83f7ef2643a926fe7837dd366fc390bffda",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading 720",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:cabea90dd44cfc010592c64e40ce0a1cf42c27ee3aef91d8ed6e360aa4e265c1",
+      "path": "globalstatus/media/globalstatus-loading-poster.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 266531,
+      "sha256": "cabea90dd44cfc010592c64e40ce0a1cf42c27ee3aef91d8ed6e360aa4e265c1",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading poster",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6d4e8bd9efd220649789964060701a2dc5bc404a9c2b9d65576a48570b868353",
+      "path": "globalstatus/media/globalstatus-loading-v4-1080.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 18580303,
+      "sha256": "6d4e8bd9efd220649789964060701a2dc5bc404a9c2b9d65576a48570b868353",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 1080",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0809724c4bcf07a3c885f47cbefc5348877f00e4c67109e262514860e3f7a242",
+      "path": "globalstatus/media/globalstatus-loading-v4-1440.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 24219096,
+      "sha256": "0809724c4bcf07a3c885f47cbefc5348877f00e4c67109e262514860e3f7a242",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 1440",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:34a1c2e048b0c489fa70838b59c79ed8651034181a91e6c6c4439864582dabb3",
+      "path": "globalstatus/media/globalstatus-loading-v4-720.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 4759695,
+      "sha256": "34a1c2e048b0c489fa70838b59c79ed8651034181a91e6c6c4439864582dabb3",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 720",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7307af705d4cbafcb42ec4e34585105be5fda95692f88234f864c2d3ce7fc021",
+      "path": "globalstatus/media/globalstatus-loading-v4-frame0-1080.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 71145,
+      "sha256": "7307af705d4cbafcb42ec4e34585105be5fda95692f88234f864c2d3ce7fc021",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 frame0 1080",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b99c4d55a9ab4b1b695da24e385bab9d132ae620fd5dbcecf443bbf66d636db4",
+      "path": "globalstatus/media/globalstatus-loading-v4-frame0-1440.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 100654,
+      "sha256": "b99c4d55a9ab4b1b695da24e385bab9d132ae620fd5dbcecf443bbf66d636db4",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1440,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 frame0 1440",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5482f154c57ad893fd6e645bf42d889cfd82f85b135f9a89fc1440601045113f",
+      "path": "globalstatus/media/globalstatus-loading-v4-frame0.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 39788,
+      "sha256": "5482f154c57ad893fd6e645bf42d889cfd82f85b135f9a89fc1440601045113f",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 frame0",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5808f983e91a5dde940cb4f1781e95af7998a0dede6d4b88943d3385b9b21c7f",
+      "path": "globalstatus/media/globalstatus-loading-v4-poster-1080.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 127715,
+      "sha256": "5808f983e91a5dde940cb4f1781e95af7998a0dede6d4b88943d3385b9b21c7f",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 poster 1080",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0bc4a7a50250c8f5b2c85e2a6cb4c6a43b515f40a2723407e0cbd205ef58bca0",
+      "path": "globalstatus/media/globalstatus-loading-v4-poster-1440.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 187699,
+      "sha256": "0bc4a7a50250c8f5b2c85e2a6cb4c6a43b515f40a2723407e0cbd205ef58bca0",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1440,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 poster 1440",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:578751af088049f74b61a87b892862619ebf2ec245c08821b8f3e4130ded0bc1",
+      "path": "globalstatus/media/globalstatus-loading-v4-poster.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 46090,
+      "sha256": "578751af088049f74b61a87b892862619ebf2ec245c08821b8f3e4130ded0bc1",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "app-media",
+      "feature": "",
+      "tags": [
+        "app",
+        "beauty-shot",
+        "motion-poster"
+      ],
+      "alt": "globalstatus loading v4 poster",
+      "credit": "Will Casey / Global Status app media",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus.app",
+          "role": "app-media"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ee3942a7c6da310a442863adfd5521652db0834c77c92aa859d8d4051b3a3486",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-celtic-britain.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3399,
+      "sha256": "ee3942a7c6da310a442863adfd5521652db0834c77c92aa859d8d4051b3a3486",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-celtic-britain",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country celtic britain",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c85ea1a6b6c759890669d4f4f0939ef354e4cf55db0af0c5b16ae88883390360",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-denmark.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 221846,
+      "sha256": "c85ea1a6b6c759890669d4f4f0939ef354e4cf55db0af0c5b16ae88883390360",
+      "checksum_kind": "sha256",
+      "width": 343,
+      "height": 600,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-denmark",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country denmark",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0b00d2dbd451565758e051bd40dc774c4b77c89047a17ed31f3ef63656fb64bb",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-europe-stag.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3099,
+      "sha256": "0b00d2dbd451565758e051bd40dc774c4b77c89047a17ed31f3ef63656fb64bb",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-europe-stag",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country europe stag",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1f7606b8e65a79a1f0cd79180fec11a5aeab7798cb895990bded814a46ec8a72",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-france.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 670517,
+      "sha256": "1f7606b8e65a79a1f0cd79180fec11a5aeab7798cb895990bded814a46ec8a72",
+      "checksum_kind": "sha256",
+      "width": 1000,
+      "height": 1532,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-france",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country france",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bbf75eff7477c97fdab615bb9ea00fcb1c2abf1d1a87fcfc2ad57aa102297d17",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-germany.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26796,
+      "sha256": "bbf75eff7477c97fdab615bb9ea00fcb1c2abf1d1a87fcfc2ad57aa102297d17",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 428,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-germany",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country germany",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:92bef2afd003b90d93d9f43239529f9a9f05569e91b2db971f7d5ed8824d61ca",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-holland.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 107321,
+      "sha256": "92bef2afd003b90d93d9f43239529f9a9f05569e91b2db971f7d5ed8824d61ca",
+      "checksum_kind": "sha256",
+      "width": 545,
+      "height": 600,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-holland",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country holland",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9cafb649618daef6fd7221e889c096c6899d5f7bdba4804b3302160a2f0ed0da",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-iberia-castile.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3238,
+      "sha256": "9cafb649618daef6fd7221e889c096c6899d5f7bdba4804b3302160a2f0ed0da",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-iberia-castile",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country iberia castile",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bd95ae0d7b2781c7c4cc07a434fd439298506e8327c91acbe27de811d9810ecb",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-ireland-harp.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 64281,
+      "sha256": "bd95ae0d7b2781c7c4cc07a434fd439298506e8327c91acbe27de811d9810ecb",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 428,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-ireland-harp",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country ireland harp",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8ca8def0ce609eee2307f67d6418c995142a921369cf9e38437ba27737dbfdb6",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-lithuania.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 71368,
+      "sha256": "8ca8def0ce609eee2307f67d6418c995142a921369cf9e38437ba27737dbfdb6",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 375,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-lithuania",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country lithuania",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1269a0fc6031ba176d0355ad687cbdf71d2482c8ec1872dec8faf634d8e0f838",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-norway.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 58230,
+      "sha256": "1269a0fc6031ba176d0355ad687cbdf71d2482c8ec1872dec8faf634d8e0f838",
+      "checksum_kind": "sha256",
+      "width": 262,
+      "height": 467,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-norway",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country norway",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2bdecf59f28527ca7bb3fed31acd3e672f7b7715bd410d3a8cec9680c375e324",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-scotland-unicorn.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 163130,
+      "sha256": "2bdecf59f28527ca7bb3fed31acd3e672f7b7715bd410d3a8cec9680c375e324",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 320,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-scotland-unicorn",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country scotland unicorn",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:18b6b7841dc794007cea93628f3f89eba5fad61b44c4909c4e44ee0f2a30b307",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-sweden.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 140832,
+      "sha256": "18b6b7841dc794007cea93628f3f89eba5fad61b44c4909c4e44ee0f2a30b307",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 362,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-sweden",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country sweden",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b3f8add36e1d171fc13c2d3bc561c036cc6ffa9c9c7a2c88dc88b4d90b878d95",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-uk-royal.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 148785,
+      "sha256": "b3f8add36e1d171fc13c2d3bc561c036cc6ffa9c9c7a2c88dc88b4d90b878d95",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 320,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-uk-royal",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country uk royal",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:769624c00d9c5f4f127f382116b4bd09e7acbbe297b7735bdcb11888c83466c6",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-usa.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 114869,
+      "sha256": "769624c00d9c5f4f127f382116b4bd09e7acbbe297b7735bdcb11888c83466c6",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 330,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-usa",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country usa",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    }
+  ]
+}

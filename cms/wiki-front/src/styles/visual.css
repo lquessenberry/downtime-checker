@@ -1,0 +1,300 @@
+/* Staging Astro visual system. Original dark brand tokens, bolder type, glow, and imagery. */
+html { color-scheme: dark; background: var(--gs-canvas); }
+body,
+main {
+  background:
+    radial-gradient(48rem 24rem at 86% -10%, color-mix(in srgb, var(--accent-line) 42%, transparent), transparent 64%),
+    radial-gradient(36rem 20rem at -6% 18%, var(--glow), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 72%, var(--gs-canvas)), var(--gs-canvas) 42%);
+  color: var(--text);
+}
+.gsb-header {
+  background: rgba(5, 7, 13, 0.88);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-line) 55%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent-line) 18%, transparent);
+}
+.gsb-header .links a.is-active,
+.gsb-header .links a:hover { color: var(--accent-line); }
+.wiki-search input[type="search"],
+.wiki-card,
+.wiki-ref,
+.wiki-cta,
+.wiki-chips a {
+  background: var(--gs-card-bg);
+  color: var(--text);
+}
+.wiki-lede, .wiki-body { color: color-mix(in srgb, var(--text) 90%, var(--muted)); font-size: 1.08rem; }
+.gsb-shell--visual h1,
+.gs-hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  letter-spacing: -0.03em;
+}
+.wiki-group h2,
+.wiki-map h2 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  border-bottom: 2px solid var(--accent-line);
+  color: var(--text);
+}
+.wiki-card {
+  border-color: color-mix(in srgb, var(--accent-line) 42%, var(--line-strong));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-line) 18%, transparent), 0 16px 36px rgba(0, 0, 0, .38);
+}
+.wiki-card span { font-size: 1.05rem; }
+.wiki-eyebrow { color: var(--accent-line); }
+.gs-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: min(82vh, 50rem);
+  min-height: 30rem;
+  overflow: hidden;
+  background:
+    radial-gradient(40rem 18rem at 80% 10%, color-mix(in srgb, var(--accent-line) 45%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, #102038), #0b1730 55%, #13263a);
+}
+.gs-hero picture,
+.gs-hero img,
+.gs-hero__people {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gs-hero img {
+  object-fit: cover;
+  object-position: var(--gs-hero-pos, center);
+}
+.gs-hero[data-crop="globe-fill"] img { transform: scale(2.15); object-position: center 40%; }
+.gs-hero[data-crop="disk-fill"] img { transform: scale(1.95); object-position: center 46%; }
+.gs-hero[data-crop="sim"] img { transform: scale(1.18); object-position: var(--gs-hero-pos, 42% 48%); }
+.gs-hero[data-crop="map"] img { transform: scale(1.08); object-position: var(--gs-hero-pos, center 46%); }
+.gs-hero[data-crop="banner"] img { transform: scale(1.04); object-position: var(--gs-hero-pos, 70% center); }
+.gs-hero[data-crop="painting"] img { transform: none; object-position: center 42%; }
+.gs-hero__people {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(255, 214, 140, .55), transparent 18%),
+    radial-gradient(circle at 72% 42%, transparent 0 7rem, rgba(255,255,255,.18) 7rem 7.2rem, transparent 7.3rem),
+    radial-gradient(circle at 72% 42%, transparent 0 11rem, rgba(255,255,255,.12) 11rem 11.2rem, transparent 11.3rem),
+    linear-gradient(115deg, #f59e0b 0%, #fb7185 38%, #7c3aed 72%, #0ea5e9 100%);
+}
+.gs-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8,16,28,.04) 0%, rgba(8,16,28,.08) 42%, rgba(8,16,28,.46) 74%, rgba(10,18,32,.78) 100%),
+    linear-gradient(90deg, rgba(8,16,28,.38), transparent 48%);
+  pointer-events: none;
+}
+.gs-hero__copy {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(72rem, calc(100% - 2.5rem));
+  padding: 0 0 2.4rem;
+}
+.gs-hero h1,
+.gs-hero .wiki-eyebrow,
+.gs-hero .wiki-eyebrow a {
+  color: #f8fafc;
+}
+.gs-hero h1 {
+  max-width: 16ch;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent-line) 45%, transparent), 0 2px 22px rgba(0,0,0,.55);
+}
+.gs-hero .wiki-lede {
+  max-width: 42rem;
+  color: #f8fafc;
+}
+.wiki-credit {
+  max-width: 72rem;
+  margin: .7rem auto 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.wiki-index,
+.wiki-article {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 1rem;
+}
+.wiki-index > .wiki-search,
+.wiki-index > .wiki-chips,
+.wiki-index > .wiki-group,
+.wiki-index > .wiki-cta,
+.wiki-index > .wiki-empty,
+.wiki-article > .wiki-body,
+.wiki-article > .wiki-map,
+.wiki-article > .wiki-digests,
+.wiki-article > .wiki-cta,
+.wiki-article > .wiki-foot,
+.wiki-article > .wiki-note,
+.wiki-article > .wiki-pills,
+.wiki-article > .wiki-credit {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.wiki-index::before,
+.wiki-article::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.wiki-index[data-gs-section="wiki-index"]::before,
+.wiki-article[data-gs-section="wiki"]::before {
+  background:
+    radial-gradient(54rem 26rem at 100% -6%, color-mix(in srgb, var(--accent-line) 46%, transparent), transparent 58%),
+    radial-gradient(36rem 20rem at 0% 12%, color-mix(in srgb, var(--primary) 38%, transparent), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--accent-line) 22%, transparent) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, color-mix(in srgb, var(--primary) 16%, transparent) 22px 23px);
+}
+.wiki-article[data-gs-section="place"]::before {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(217, 70, 239, .34), transparent 26%),
+    repeating-radial-gradient(circle at 84% 10%, transparent 0 14px, rgba(217,70,239,.22) 14px 15px),
+    repeating-radial-gradient(circle at 16% 80%, transparent 0 20px, rgba(56,189,248,.16) 20px 21px);
+}
+.wiki-article[data-gs-section="person"]::before {
+  background:
+    linear-gradient(120deg, rgba(245, 158, 11, .34), transparent 36%),
+    linear-gradient(200deg, rgba(251, 113, 133, .22), transparent 40%),
+    repeating-linear-gradient(120deg, transparent 0 12px, rgba(245,158,11,.20) 12px 13px);
+}
+.wiki-article[data-gs-section="layer"]::before {
+  background:
+    repeating-linear-gradient(-18deg, transparent 0 11px, rgba(45, 212, 191, .24) 11px 12px),
+    repeating-linear-gradient(18deg, transparent 0 26px, rgba(255,255,255,.07) 26px 27px),
+    radial-gradient(circle at 92% 8%, rgba(14, 165, 233, .36), transparent 28%);
+}
+.wiki-article[data-gs-section="simulation"]::before {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(249, 115, 22, .42), transparent 24%),
+    repeating-radial-gradient(circle at 18% 8%, transparent 0 16px, rgba(249,115,22,.28) 16px 17px),
+    repeating-radial-gradient(circle at 86% 72%, transparent 0 24px, rgba(250,204,21,.18) 24px 25px);
+}
+.wiki-article[data-gs-section="news"]::before,
+.wiki-index[data-gs-section="news"]::before {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(251, 146, 60, .34), transparent 30%),
+    repeating-radial-gradient(circle at 80% 0%, transparent 0 18px, rgba(251,146,60,.20) 18px 19px),
+    linear-gradient(180deg, rgba(14, 165, 233, .22), transparent 30%);
+}
+[data-gs-brand="globalbiblehistory.app"] .wiki-index::before,
+[data-gs-brand="globalbiblehistory.app"] .wiki-article::before {
+  background:
+    radial-gradient(40rem 18rem at 90% 0%, rgba(194, 142, 92, .38), transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 16px, rgba(194,142,92,.18) 16px 17px);
+}
+[data-gs-brand="noglobe.app"] .wiki-index::before,
+[data-gs-brand="noglobe.app"] .wiki-article::before {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, .28), transparent 34%),
+    repeating-radial-gradient(circle at 50% 0%, transparent 0 18px, rgba(56,189,248,.16) 18px 19px);
+}
+[data-gs-brand="sdr-mesh.app"] .wiki-index::before,
+[data-gs-brand="sdr-mesh.app"] .wiki-article::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(96, 165, 250, .18) 18px 19px),
+    radial-gradient(circle at 10% 0%, rgba(59, 130, 246, .30), transparent 28%);
+}
+[data-gs-brand="globalsims.app"] .wiki-index::before {
+  background:
+    repeating-radial-gradient(circle at 20% 0%, transparent 0 16px, rgba(249,115,22,.24) 16px 17px),
+    radial-gradient(circle at 20% 0%, rgba(249,115,22,.32), transparent 26%);
+}
+.wiki-group { margin-top: 2rem; }
+.wiki-cards,
+.wiki-list.wiki-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1rem;
+}
+.wiki-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-line) 48%, var(--line-strong));
+  border-radius: var(--radius);
+  background: var(--gs-card-bg);
+  color: var(--text);
+  text-decoration: none;
+  min-height: 100%;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent-line) 22%, transparent), 0 16px 36px rgba(0, 0, 0, .38);
+}
+.wiki-card img,
+.wiki-card__people {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.wiki-card__people {
+  background:
+    radial-gradient(circle at 70% 42%, rgba(255, 255, 255, .55), transparent 24%),
+    linear-gradient(115deg, hsl(var(--card-hue, 28) 82% 58%), hsl(calc(var(--card-hue, 28) + 46) 78% 52%) 48%, hsl(calc(var(--card-hue, 28) + 120) 70% 46%));
+}
+.wiki-card span { display: block; padding: .85rem 1rem 1rem; font-weight: 650; }
+.wiki-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem auto 0; }
+.wiki-cta {
+  margin-top: 2.4rem;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-line) 22%, transparent), transparent 55%),
+    var(--gs-card-bg);
+}
+.wiki-cta__btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  background: var(--gs-btn-bg);
+  color: var(--gs-btn-text);
+  text-decoration: none;
+  font-weight: 650;
+}
+.wiki-cta__links { color: var(--muted); }
+.wiki-ref img { aspect-ratio: 16/9; object-fit: cover; }
+.gs-demo-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 1rem 0 0;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+dialog.gs-demo-modal {
+  width: min(64rem, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+dialog.gs-demo-modal video { display: block; width: 100%; background: #000; }
+dialog.gs-demo-modal form { display: flex; justify-content: flex-end; padding: .6rem .8rem; }
+@media (max-width: 720px) {
+  .gs-hero { min-height: 22rem; height: min(68vh, 32rem); }
+  .gs-hero[data-crop="globe-fill"] img { transform: scale(2.2); }
+  .gs-hero[data-crop="painting"] img { object-position: center 40%; }
+  .gs-hero__copy { width: calc(100% - 1.5rem); padding-bottom: 1.5rem; }
+  .gs-hero h1 { max-width: none; }
+  .wiki-cards,
+  .wiki-list.wiki-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .wiki-cards,
+  .wiki-list.wiki-cards { grid-template-columns: 1fr; }
+}
