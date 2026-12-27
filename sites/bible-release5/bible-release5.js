@@ -3366,13 +3366,30 @@
             } catch (_) {}
           }
           var jerusalem = l.flyHeight < 10000;
+          if (ent.label && Cesium.HorizontalOrigin) {
+            var overviewLabels = {
+              galilee: ["right", 12, -14],
+              nazareth: ["left", -12, -4],
+              samaria: ["left", -12, 0],
+              jordan: ["right", 12, -8],
+              golgotha: ["left", -12, -12],
+              bethlehem: ["right", 12, 14],
+              egypt: ["right", 12, 0]
+            };
+            var placement = overviewLabels[l.id];
+            if (placement) {
+              ent.label.horizontalOrigin = placement[0] === "left" ? Cesium.HorizontalOrigin.RIGHT : Cesium.HorizontalOrigin.LEFT;
+              ent.label.verticalOrigin = Cesium.VerticalOrigin.CENTER;
+              ent.label.pixelOffset = new Cesium.Cartesian2(placement[1], placement[2]);
+            }
+          }
           if (ent.label && Cesium.DistanceDisplayCondition) {
             if (active) {
               // Keep the selected location visible at every distance.
             } else if (jerusalem && l.id !== "golgotha") {
               ent.label.distanceDisplayCondition = new Cesium.DistanceDisplayCondition(0, 7000);
             } else if (l.id === "golgotha") {
-              ent.label.text = "Jerusalem · Passion, Resurrection & Ascension (AD 31)";
+              ent.label.text = "Jerusalem (AD 31)";
             }
           }
           if (location && !active && ent.point) {
@@ -3394,7 +3411,7 @@
             var l = locs.golgotha;
             var txt = height < 12000 || location === "golgotha"
               ? maybeHebrew(l.name) + " (" + l.dateLabel + ")"
-              : "Jerusalem · Passion, Resurrection & Ascension (AD 31)";
+              : "Jerusalem (AD 31)";
             if (!ent._brjLabel || ent._brjLabel !== txt) {
               ent.label.text = txt;
               ent._brjLabel = txt;
@@ -3403,8 +3420,13 @@
         });
       }
 
+      function flyJesus(lat, lon, height, dur) {
+        try { if (root.GsaWelcome && root.GsaWelcome.releaseCamera) root.GsaWelcome.releaseCamera(); } catch (_) {}
+        flyTo(lat, lon, height, dur);
+      }
+
       function overview() {
-        flyTo(31.65, 33.65, 1450000, 1.2);
+        flyJesus(31.65, 33.65, 1450000, 1.2);
       }
 
       function showSelected() {
@@ -3431,7 +3453,7 @@
         query = "";
         search.value = "";
         var l = locs[id];
-        flyTo(l.lat, l.lon, l.flyHeight, 1.15);
+        flyJesus(l.lat, l.lon, l.flyHeight, 1.15);
         renderMap();
         updateJerusalemLabel();
         showSelected();
@@ -3459,7 +3481,7 @@
           renderList();
         } else if (action === "map") {
           var l = locs[location];
-          if (l) flyTo(l.lat, l.lon, l.flyHeight, 1.0);
+          if (l) flyJesus(l.lat, l.lon, l.flyHeight, 1.0);
           p.root.classList.remove("is-full");
           p.root.classList.add("is-min");
         }

@@ -797,7 +797,7 @@
 .layer.on[data-xl-toggle="bp-jesus-fulfilled-prophecies"] svg { color: #12b76a !important; stroke: #12b76a; }
 .brj { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .brj [hidden] { display: none !important; }
-.brj-hero { position: relative; min-height: 112px; border-radius: 10px; overflow: hidden; display: flex; align-items: flex-end; background: #172033; }
+.brj-hero { position: relative; min-height: 150px; border-radius: 10px; overflow: hidden; display: flex; align-items: flex-end; background: #172033; }
 .brj-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .brj-hero > div { position: relative; width: 100%; padding: 38px 14px 12px; background: linear-gradient(transparent, rgba(5,10,20,.92)); }
 .brj-eyebrow { font-size: 16px; font-weight: 800; color: #fde68a; }
@@ -839,7 +839,7 @@
 .brj-th, .brj-tr { display: grid; grid-template-columns: 42px minmax(0,1fr) minmax(0,1.15fr); }
 .brj-th { background: #1e293b; color: #f8fafc; font-weight: 800; font-size: 12px; }
 .brj-th > div { padding: 8px; }
-.brj-tr { border-top: 1px solid rgba(148,163,184,.18); content-visibility: auto; contain-intrinsic-size: auto 155px; }
+.brj-tr { border-top: 1px solid rgba(148,163,184,.18); }
 .brj-tr:nth-child(even) { background: rgba(148,163,184,.045); }
 .brj-tr > div { padding: 9px 8px; min-width: 0; overflow-wrap: anywhere; }
 .brj-num { border-left: 3px solid var(--brj-color); color: var(--brj-color); font-weight: 800; text-align: center; padding-left: 3px; padding-right: 3px; }
