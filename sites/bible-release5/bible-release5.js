@@ -246,7 +246,7 @@
         "<div style='font-family:sans-serif;line-height:1.45'>" +
         "<b>" + esc(pin.name) + "</b>" +
         (pin.dateLabel ? " (" + esc(pin.dateLabel) + ")" : "") + "<br/>" +
-        (key === "bp-age-greece-diadochi" && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + pin.name) : "") +
+        ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
         (pin.scripture || pin.ref ? "Scripture: <b>" + esc(pin.scripture || pin.ref) + "</b><br/>" : "") +
         esc(pin.desc || pin.reason || pin.summary || "") + "</div>"
     });
@@ -441,7 +441,7 @@
             '<span class="br5-badge is-amber">' + esc(st.statue) + '</span>' +
             '<span class="br5-badge">' + esc(st.beast) + '</span>' +
           '</div>' +
-          (key === "bp-age-greece-diadochi" && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + st.title) : "") +
+          ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + st.title) : "") +
           '<div class="br5-note" style="color:#e2e8f0;margin:4px 0 8px;">' + esc(st.summary) + '</div>' +
           '<div class="br5-row">' +
             st.scripture.split(";").map(function (ref) {
@@ -471,7 +471,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(pin.color) + ';margin-right:6px;"></span><b>' + esc(maybeHebrew(pin.name)) + '</b></span>' +
               '<span class="br5-badge is-green">' + esc(pin.dateLabel) + '</span>' +
             '</div>' +
-            (key === "bp-age-greece-diadochi" && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + pin.name) : "") +
+            ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
             '<div class="br5-note">' + esc(pin.desc) + '</div>' +
             (pin.scripture ? '<div class="br5-row">' +
               '<button type="button" class="br5-ref-btn" data-ref="' + esc(pin.scripture) + '">' + esc(pin.scripture) + '</button>' +
@@ -1283,7 +1283,7 @@
       clearEntities(key);
       var Cesium = root.Cesium;
       data.romanLegions.forEach(function (lg) {
-        drawPin(key, { name: lg.name + " · " + lg.base, lat: lg.lat, lon: lg.lon, dateLabel: lg.dateLabel, color: lg.color, ref: lg.ref, desc: lg.desc }, 12);
+        drawPin(key, { name: lg.name + " · " + lg.base, pictureName: lg.name, lat: lg.lat, lon: lg.lon, dateLabel: lg.dateLabel, color: lg.color, ref: lg.ref, desc: lg.desc }, 12);
         if (Cesium) {
           var col = Cesium.Color.fromCssColorString(lg.color);
           addEntity(key, {
@@ -1302,6 +1302,7 @@
           data.romanLegions.map(function (lg, i) {
             return '<div class="br5-item" data-lgi="' + i + '">' +
               '<div class="br5-row" style="justify-content:space-between;"><span><span class="br5-swatch" style="background:' + esc(lg.color) + ';margin-right:6px;"></span><b>' + esc(lg.name) + '</b></span><span class="br5-badge is-red">' + esc(lg.dateLabel) + '</span></div>' +
+              (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + lg.name) : "") +
               '<div class="br5-note">Base: ' + esc(lg.base) + ' · ' + esc(lg.desc) + '</div>' +
               '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(lg.ref) + '">Read ' + esc(lg.ref) + ' (KJV)</button></div>' +
             '</div>';

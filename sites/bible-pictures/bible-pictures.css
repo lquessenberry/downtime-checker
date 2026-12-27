@@ -73,3 +73,6 @@
 
 /* GS-343: show complete paintings, artifacts, and monuments of the Life of Jesus. */
 .bsp-img[src*="/life-jesus-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-344: show complete paintings, artifacts, and monuments of the Early Church & Revelation. */
+.bsp-img[src*="/early-church-"] { object-fit: contain; background: #080e1b; }

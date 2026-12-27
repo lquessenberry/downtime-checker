@@ -875,8 +875,8 @@
       if (item.ref) out.push('<span class="bf-ref">Scripture: ' + esc(item.ref) + "</span>");
     }
 
-    if ((item.baLayer || item.xlKey) === "ba-jrn-gospel-harmony" && root.GsaBibleScenesHtml) {
-      var harmonyPic = root.GsaBibleScenesHtml("ba-jrn-gospel-harmony|" + item.name);
+    if (((item.baLayer || item.xlKey) === "ba-jrn-gospel-harmony" || (item.baLayer || item.xlKey) === "ba-jrn-peter") && root.GsaBibleScenesHtml) {
+      var harmonyPic = root.GsaBibleScenesHtml((item.baLayer || item.xlKey) + "|" + item.name);
       if (harmonyPic) out.splice(1, 0, harmonyPic);
     }
     if (item.name === "Phase 1: Birth in Bethlehem" && root.GsaRev12BirthSkyHtml) out.push(root.GsaRev12BirthSkyHtml());

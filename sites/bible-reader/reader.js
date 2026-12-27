@@ -571,7 +571,7 @@ async function generic(id){
  }
  if(d&&d.credit)m.credit=d.credit;
  // Add catalog illustrations to JSON-backed entries as well.
- if(m.entries.length&&(!id.startsWith('bt-')||id==='bt-wk-era-5'||id==='bt-wk-jesus'||id==='bt-terr-jesus')){
+ if(m.entries.length&&(!id.startsWith('bt-')||id==='bt-wk-era-5'||id==='bt-wk-jesus'||id==='bt-terr-jesus'||id==='bt-wk-era-6'||id==='bt-terr-roman')){
    const tools=await get('/bible-reader/data/tools.json');
    const byFile=new Map(tools.catalog.map(p=>[p.file||String(p.src||'').split('?')[0].split('/').pop(),p]));
    for(const e of m.entries){
