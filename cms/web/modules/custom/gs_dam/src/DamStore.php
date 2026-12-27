@@ -51,12 +51,17 @@ final class DamStore {
       'changed' => $now,
     ];
     if ($existing) {
-      // A rescan rebuilds the catalog from files. Keep editorial values that
-      // the file scan cannot rediscover.
+      // A rescan rebuilds the catalog from files and fills defaults. Keep any
+      // editorial value already stored, even when the scan also has a value.
       foreach (['feature', 'credit', 'alt', 'license', 'source', 'section'] as $keep) {
-        if (($fields[$keep] ?? '') === '' && trim((string) ($existing[$keep] ?? '')) !== '') {
+        if (trim((string) ($existing[$keep] ?? '')) !== '') {
           $fields[$keep] = $existing[$keep];
         }
+      }
+      // Duplicate files share a checksum. Keep the stored canonical path and
+      // record the other path as an alias.
+      if (trim((string) ($existing['path'] ?? '')) !== '') {
+        $fields['path'] = $existing['path'];
       }
       $this->db->update('gs_dam_asset')->fields($fields)->condition('id', $existing['id'])->execute();
       $this->addAlias((int) $existing['id'], (string) $asset['path'], (string) $asset['remote_url']);
