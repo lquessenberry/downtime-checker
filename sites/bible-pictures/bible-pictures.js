@@ -116,6 +116,93 @@
   // GS-309: Batches 3, 4 & 5 of Will's original illustrations (copyright-free).
   // Catalog of scene pictures + lookup by "<module>:<pin id>" or "<era layer>|<pin name>".
   var SCENE_CATALOG = {
+    // GS-342: Return, Empires & Maccabees (586–5 BC).
+    "intertest-pella-lion-hunt.jpg": ["The Lion Hunt Mosaic of Pella", "Daniel 8:5–8, 21", "This pebble mosaic from ancient Pella, the capital of Macedon, depicts a lion hunt. Alexander the Great began his reign from Macedon in 336 BC."],
+    "intertest-battle-of-ipsus.jpg": ["The Battle of Ipsus · 301 BC", "Daniel 8:8, 22; Daniel 11:4", "The Battle of Ipsus in 301 BC ended the struggle among Alexander's leading successors and confirmed the division of his empire into separate kingdoms."],
+    "intertest-banias-temple-of-pan.jpg": ["The Sanctuary of Pan at Banias", "Daniel 11:13–16", "Antiochus III defeated the Ptolemaic army at Panium in 200 BC, bringing Judea under Seleucid rule. Herod later built a temple here, and his son Philip founded Caesarea Philippi at the site."],
+    "intertest-antiochus-iv.jpg": ["Antiochus IV Epiphanes", "Daniel 8:9–12; Daniel 11:31", "Antiochus IV Epiphanes profaned the Temple in Jerusalem in 167 BC, stopping the daily sacrifices and setting up a pagan altar."],
+    "intertest-hasmonean-coin.jpg": ["A Hasmonean Coin of Judea", "John 10:22; Hasmonean Judea · 142–63 BC", "A bronze coin issued by the last Hasmonean ruler, Mattathias Antigonus. The Hasmonean kingdom remained independent from 142 BC until Pompey captured Jerusalem in 63 BC."],
+    "intertest-great-isaiah-scroll.jpg": ["The Great Isaiah Scroll from Qumran", "Isaiah 40:3; Isaiah 53", "Columns of the Great Isaiah Scroll, discovered among the Dead Sea Scrolls near Qumran. It preserves the book of Isaiah in a copy made more than a century before the birth of Jesus."],
+    "intertest-pompey-jerusalem.jpg": ["Pompey in the Temple at Jerusalem · 63 BC", "Josephus, Antiquities 14.4", "After capturing Jerusalem in 63 BC, the Roman general Pompey entered the Temple, ending the independence of the Hasmonean kingdom."],
+    "intertest-antioch-tyche.jpg": ["The Tyche of Antioch", "Daniel 11:5–6", "An ancient statue representing the city of Antioch on the Orontes, founded about 300 BC as the principal capital of the Seleucid Empire."],
+    "intertest-maresha.jpg": ["Tel Maresha in Hellenistic Judea", "Daniel 11:5–16", "Maresha in the Judean lowlands was an important town while Judea and its neighboring lands were ruled first by the Ptolemies and then by the Seleucids."],
+    "intertest-alexander-jannaeus-coin.jpg": ["Coin of Alexander Jannaeus", "Hasmonean Judea · 103–76 BC", "A bronze coin of Alexander Jannaeus, the Hasmonean king and high priest under whom the kingdom reached its greatest extent."],
+    "intertest-malachi.jpg": ["The Prophet Malachi", "Malachi 1:1; Malachi 4:5–6", "Malachi called the people to honor God in worship and announced the coming messenger. His book closes the Old Testament in the traditional Christian order."],
+    "intertest-mount-gerizim.jpg": ["Ruins on Mount Gerizim", "John 4:20; Deuteronomy 11:29", "Ruins on the summit of Mount Gerizim, above Shechem, where the Samaritans maintained their own temple and place of worship."],
+    "intertest-alexander-babylon.jpg": ["Alexander the Great at the End of His Life", "Daniel 8:8; Daniel 11:4", "Alexander the Great died in Babylon in 323 BC. His generals soon divided the empire among themselves."],
+    "intertest-essene-qumran-quarters.jpg": ["Communal Buildings at Qumran", "Hasmonean Judea · 142–63 BC", "Remains of the communal settlement at Qumran, commonly associated with the Essenes. During the Hasmonean period the Pharisees, Sadducees, and Essenes became distinct groups within Judaism."],
+    "intertest-euphrates-babylonia.jpg": ["The Euphrates Valley", "Ezra 8:15, 21–23, 31", "The Euphrates valley of Mesopotamia, where waterways and canals connected the lands of the exiles. Ezra gathered the returning company beside the river that runs to Ahava."],
+    "intertest-ecbatana-gold.jpg": ["Achaemenid Gold Ornament from Ecbatana", "Ezra 6:1–5", "A Persian gold ornament reported to have been found at Ecbatana, the Median capital where the scroll recording Cyrus's decree to rebuild the Temple was discovered."],
+    "intertest-damascus.jpg": ["Historical View of Damascus", "Nehemiah 2:7–9", "An early photograph of Damascus, a principal city of Syria in the Persian province Beyond the River. Nehemiah carried royal letters to the governors of this province."],
+    "intertest-samaria-ostraca.jpg": ["Ancient Ivory Inlays from Samaria", "Ezra 4:1–5; Nehemiah 4:1–3", "Carved ivory furniture inlays excavated at Samaria, the center of the district whose inhabitants and officials later opposed the rebuilding of Jerusalem's Temple and walls."],
+    "intertest-sebaste-columns.jpg": ["The Colonnaded Street of Sebaste", "Samaria · rebuilt by Herod c. 27 BC", "The colonnaded street among the ruins of Samaria, which Herod the Great rebuilt as Sebaste in honor of Augustus."],
+    "intertest-zerubbabel-temple.jpg": ["The Second Temple under Zerubbabel", "Ezra 3:8–13; Ezra 6:14–16", "A historical illustration of the Temple rebuilt by the exiles under Zerubbabel. Its foundation was laid after the first return, and it was completed in 516 BC."],
+    "intertest-elephantine-papyrus.jpg": ["Aramaic Papyrus from Elephantine · 449 BC", "Elephantine, Egypt · 5th century BC", "An Aramaic marriage document from the Jewish community at Elephantine in southern Egypt, where a garrison lived under Persian rule."],
+    "intertest-persian-daric.jpg": ["Persian Gold Daric", "Esther 3:13; Esther 8:10–14", "A gold daric of the Achaemenid Persian Empire. The Royal Road linked Susa with Sardis and carried the king's couriers and trade across the empire."],
+    "intertest-battle-of-gaugamela.jpg": ["The Battle of Gaugamela · 331 BC", "Daniel 8:5–7, 20–21", "Alexander the Great defeated Darius III at Gaugamela, near Arbela, in 331 BC, bringing the Achaemenid Persian Empire to its end."],
+    "intertest-masada-northern-palace.jpg": ["Model of Herod's Northern Palace at Masada", "Masada · c. 37–31 BC", "A model of the terraced northern palace that Herod the Great built on the desert fortress of Masada above the Dead Sea."],
+    "intertest-herodium.jpg": ["Herodium · Herod's Fortress and Tomb", "Herodium · c. 23–4 BC", "Herod the Great built this fortified palace on a raised hill south of Bethlehem and was buried at Herodium."],
+    "intertest-jericho-herodian.jpg": ["Herod's Winter Palaces at Jericho", "Jericho · c. 30–4 BC", "Remains of the winter palace complex at Jericho, where Herod the Great maintained his residence in the warm Jordan Valley."],
+    "intertest-alexandria-pharos.jpg": ["Alexandria and Its Lighthouse", "Daniel 11:5; Acts 18:24", "An old view of Alexandria and its lighthouse. Alexander founded the city in 331 BC, and it became the capital of Ptolemaic Egypt."],
+    "intertest-cassander-coin.jpg": ["Coin of Cassander, King of Macedon", "Daniel 8:8, 22", "A coin of Cassander, who ruled Macedon and Greece after Alexander's death and founded Thessalonica about 315 BC."],
+    "intertest-lysimachus-coin.jpg": ["Coin of Lysimachus", "Daniel 8:8, 22", "A silver tetradrachm of Lysimachus, who took Thrace and later parts of Asia Minor, including Pergamum, after the division of Alexander's empire."],
+    "intertest-yehud-coins.jpg": ["Coins of Yehud, the Persian Province of Judah", "Ezra 5:1–2; Nehemiah 1:2–3", "Small coins inscribed YHD, issued in the Persian province of Yehud, where the returned exiles rebuilt the Temple and the walls of Jerusalem."],
+    "intertest-adena-mound.jpg": ["The Adena Mound in Ohio", "Adena culture · North America", "The Adena Mound near Chillicothe, Ohio. The Adena people built earthen burial mounds and ceremonial earthworks in the Ohio Valley."],
+    "intertest-ainu-ceremony.jpg": ["Ainu Ceremony in Northern Japan", "Ainu · Hokkaido and northern Japan", "A historical painting of an Ainu ceremony. The Ainu are the indigenous people of Hokkaido and the neighboring northern islands."],
+    "intertest-tayma-stele.jpg": ["Stele from the Oasis of Tayma", "Isaiah 21:13–14; Ezekiel 27:21", "An ancient inscribed stele from Tayma, an oasis in northern Arabia on the caravan routes used by Arab tribes."],
+    "intertest-bactria-ai-khanoum.jpg": ["Decorated Plate from Ai Khanoum", "Bactria · 3rd century BC", "A plate from Ai Khanoum in Bactria, where Greek and Central Asian artistic traditions met in the Hellenistic kingdoms."],
+    "intertest-bosporan-panticapaeum.jpg": ["Panticapaeum, Capital of the Bosporan Kingdom", "Bosporan Kingdom · northern Black Sea", "Ruins at Panticapaeum, the capital of the Bosporan Kingdom, which controlled the strait between the Black Sea and the Sea of Azov."],
+    "intertest-carthage-tophet.jpg": ["Punic Stele at Carthage", "Carthaginian Empire · North Africa", "A carved stele from the Tophet of Carthage, the Phoenician city in North Africa that became Rome's great rival in the western Mediterranean."],
+    "intertest-celtic-gundestrup.jpg": ["The Celtic Gundestrup Cauldron", "Celts · Iron Age Europe", "A decorated silver panel of the Gundestrup Cauldron, one of the best-known works associated with the Iron Age Celts of Europe."],
+    "intertest-chavin-vessel.jpg": ["Chavín Ceramic Vessel", "Chavín culture · Peru", "A ceramic vessel of the Chavín culture, centered at Chavín de Huántar in the highlands of Peru."],
+    "intertest-chorrera-figurine.jpg": ["Chorrera Ceramic Figurine", "Chorrera culture · Ecuador", "A ceramic figurine of the Chorrera culture of ancient Ecuador."],
+    "intertest-glades-southern-florida-mask.jpg": ["Ancient Wooden Mask from Southern Florida", "Glades culture · southern Florida", "A carved wooden mask preserved in southern Florida, where the peoples of the Glades region lived by fishing, hunting, and gathering among coastal wetlands."],
+    "intertest-guanches.jpg": ["Guanches of Gran Canaria", "Guanches · Canary Islands", "A sixteenth-century depiction of the indigenous people of Gran Canaria, the Guanches of the Canary Islands."],
+    "intertest-hadramaut-shabwa.jpg": ["Capital from the Royal Palace of Shabwa", "Hadramaut · southern Arabia", "A decorated architectural capital from the royal palace at Shabwa, capital of the ancient incense-trading kingdom of Hadramaut."],
+    "intertest-han-pottery-manor.jpg": ["Han Dynasty Pottery Manor", "Han dynasty · 206 BC–AD 220", "A ceramic model of a manor house from Han dynasty China, whose empire connected East Asia with Central Asia."],
+    "intertest-san-rock-paintings.jpg": ["San Rock Paintings", "Khoisan · southern Africa", "Rock paintings made by San artists in southern Africa, preserving scenes from the lives and beliefs of Khoisan hunter-gatherers."],
+    "intertest-masinissa.jpg": ["Masinissa, Son of Gala of Numidia", "Numidia · 3rd–2nd century BC", "An ancient bust identified as Masinissa, son of Gala, king of the eastern Numidian Massylii. Masinissa later united the Numidian kingdoms."],
+    "intertest-syphax.jpg": ["Syphax, King of Western Numidia", "Western Numidia · died 203 BC", "A historical tapestry depicting the death of Syphax, king of the western Numidian Masaesyli, who allied with Carthage during the Second Punic War."],
+    "intertest-mauretania-mausoleum.jpg": ["Royal Mausoleum of Mauretania", "Mauretania · North Africa", "The great circular royal tomb of the kings of ancient Mauretania, west of Numidia in North Africa."],
+    "intertest-maurya-lion-capital.jpg": ["Lion Capital of Ashoka at Sarnath", "Mauryan Empire · 3rd century BC", "The Lion Capital erected by the Mauryan emperor Ashoka at Sarnath, a symbol of the empire that united much of the Indian subcontinent."],
+    "intertest-maya-el-mirador.jpg": ["La Danta Pyramid at El Mirador", "Maya civilization · Mesoamerica", "La Danta, a monumental pyramid at El Mirador, one of the largest cities of the early Maya civilization."],
+    "intertest-minyue-palace.jpg": ["Model of a Minyue Palace", "Minyue · southeastern China", "A museum model of a palace of the Minyue kingdom, which ruled in present-day Fujian in southeastern China."],
+    "intertest-monte-alban.jpg": ["Carved Stele at Monte Albán", "Monte Albán · Oaxaca, Mexico", "A carved stone stele at Monte Albán, the hilltop Zapotec capital overlooking the Valley of Oaxaca."],
+    "intertest-nabataean-petra.jpg": ["Petra, Capital of the Nabataeans", "Galatians 1:17", "The rock-cut monument of Ad Deir at Petra, capital of the Nabataean Kingdom, which controlled the incense trade routes through Arabia."],
+    "intertest-nanyue-jade.jpg": ["Jade from the Tomb of a Nanyue King", "Nanyue · 204–111 BC", "A jade carving from the tomb of a king of Nanyue, the kingdom that ruled southern China and northern Vietnam."],
+    "intertest-paracas-textile.jpg": ["Embroidered Paracas Textile", "Paracas culture · coastal Peru", "Detail of an embroidered mantle of the Paracas culture, known for its richly colored textiles on the southern coast of Peru."],
+    "intertest-parthian-cataphract.jpg": ["Parthian Armored Horseman", "Acts 2:9", "A Parthian armored horseman fighting a lion. The Parthian Empire stretched across Iran and Mesopotamia and was Rome's principal eastern rival."],
+    "intertest-pergamon-acropolis.jpg": ["The Acropolis of Pergamon", "Revelation 2:12–13", "A reconstruction of the acropolis of Pergamon, capital of the Attalid kingdom in western Asia Minor."],
+    "intertest-pomeranian-face-urn.jpg": ["Pomeranian Face Urn", "Pomeranian culture · 500–400 BC", "A face urn of the Pomeranian culture, an Iron Age culture of northern and central Poland."],
+    "intertest-qataban-inscription.jpg": ["Qatabanian Inscription", "Qataban · southern Arabia", "An inscription in the script of Qataban, an ancient kingdom of southern Arabia that prospered through the incense trade."],
+    "intertest-roman-forum.jpg": ["The Roman Forum", "Roman Republic · Italy", "The Roman Forum, the political and public center of Rome during the Roman Republic."],
+    "intertest-saami-lavvu.jpg": ["Saami Tents in Northern Scandinavia", "Saami · northern Scandinavia", "A historical photograph of Saami people beside their lavvu tents in northern Scandinavia."],
+    "intertest-saba-inscription.jpg": ["Sabaean Inscription", "1 Kings 10:1–2; Ezekiel 27:22–23", "An inscription in the ancient South Arabian script of Saba, the kingdom of southwestern Arabia associated with biblical Sheba."],
+    "intertest-scythian-pectoral.jpg": ["Scythian Gold Pectoral", "Colossians 3:11", "A gold neck ornament of the Scythians, nomadic horse-riding peoples of the Eurasian steppe."],
+    "intertest-teotihuacan-moon.jpg": ["Pyramid of the Moon at Teotihuacan", "Teotihuacan · Valley of Mexico", "The Pyramid of the Moon at Teotihuacan, the great city in the Valley of Mexico whose earliest monumental buildings date to the centuries around the beginning of the common era."],
+    "intertest-tungus-evenk.jpg": ["Evenk Family of Siberia", "Tungusic peoples · Siberia and the Amur", "An early twentieth-century photograph of an Evenk family, one of the Tungusic peoples of Siberia and northeastern Asia."],
+    "intertest-pazyryk-carpet.jpg": ["The Pazyryk Carpet", "Altai Mountains · 5th–3rd century BC", "A woolen carpet preserved in a frozen burial mound of the Pazyryk culture in the Altai region of southern Siberia and Central Asia."],
+    "intertest-xiongnu-buckle.jpg": ["Bronze Belt Buckle from Mongolia or Southern Siberia", "Xiongnu · 2nd–1st century BC", "A bronze belt buckle from Mongolia or southern Siberia, the homeland of the Xiongnu, the nomadic confederation north of Han China."],
+    "intertest-papuan-kuk.jpg": ["Ancient Agricultural Site of Kuk", "Papuan highlands · New Guinea", "The Kuk agricultural site in the highlands of New Guinea, where people cultivated drained fields for thousands of years."],
+    "intertest-pampas-querandi.jpg": ["Querandí People of the Pampas", "Pampas · South America", "A historical depiction of the Querandí, indigenous inhabitants of the Pampas grasslands of South America."],
+    "intertest-simhala-anuradhapura.jpg": ["Ruwanwelisaya at Anuradhapura", "Sri Lanka · 2nd century BC", "The great stupa of Ruwanwelisaya at Anuradhapura, begun under King Dutugamunu in the second century BC."],
+    "intertest-malay-people.jpg": ["Malay Women of Sumatra", "Malay peoples · Southeast Asia", "A historical photograph of Malay women in Sumatra, part of the maritime peoples of the Southeast Asian islands."],
+    "intertest-sa-huynh.jpg": ["Sa Huỳnh Pottery of Mainland Southeast Asia", "Sa Huỳnh culture · Southeast Asia", "A pottery vase of the Sa Huỳnh culture, an Iron Age culture of mainland Southeast Asia. Early Mon-Khmer-speaking communities lived in this region during the same broad period."],
+    "intertest-carchemish-euphrates.jpg": ["The Euphrates at Carchemish", "Ezra 7:9; Jeremiah 46:2", "The Euphrates seen from the mound of Carchemish, an ancient crossing point on the upper Euphrates along the route between Mesopotamia and the lands to the west."],
+    "intertest-gamla.jpg": ["Ancient Gamla", "Luke 4:16–17; Acts 15:21", "The site of ancient Gamla, east of the Sea of Galilee, where an early synagogue from the Second Temple period was excavated. Synagogues became centers of Scripture reading and teaching in Galilee and throughout the Diaspora."],
+    "intertest-arakan-coins.jpg": ["Coins of Arakan", "Arakan · Bay of Bengal", "Coins from the early kingdom of Arakan, on the eastern coast of the Bay of Bengal in present-day western Myanmar."],
+    "intertest-beja-shield.jpg": ["Shield of the Beja People", "Blemmyes · Eastern Desert", "A shield of the Beja people of the Eastern Desert between the Nile and the Red Sea. The ancient Blemmyes of this region are generally regarded as ancestors of the Beja."],
+    "intertest-curonian-apuole.jpg": ["The Curonian Fortress of Apuolė", "Curonians · eastern Baltic coast", "A reconstruction of part of the fortified settlement of Apuolė in Lithuania, later a stronghold of the Curonians, a Baltic people of the eastern Baltic coast."],
+    "intertest-dardanian-coin.jpg": ["Coin of King Monunius", "Dardania · 3rd century BC", "A silver coin of Monunius, a king associated with the Dardanians and Illyrians of the central Balkans."],
+    "intertest-adichanallur.jpg": ["Iron Age Finds from Adichanallur", "Iron Age · southern India", "Objects excavated at Adichanallur in southern India, an important burial site of the South Indian Iron Age."],
+    "intertest-kush-meroe.jpg": ["Pyramid of Meroe", "Acts 8:27", "A royal pyramid at Meroe, capital of the Kingdom of Kush in Nubia, drawn in 1821."],
+    "intertest-minaean-stele.jpg": ["Minaean Inscribed Stele", "Maʽin · southern Arabia", "A stele inscribed in the language of Maʽin, found at al-Ula. The Minaean kingdom of southern Arabia traded incense along caravan routes through Arabia."],
+    "intertest-milograd-vessel.jpg": ["Milograd Culture Pottery", "Milograd culture · 6th–5th century BC", "A clay vessel of the Milograd culture, an Iron Age culture of the forest and river regions of present-day Belarus and northern Ukraine."],
+    "intertest-scandinavian-iron-age.jpg": ["The Hjortspring Boat", "Scandinavia · c. 350 BC", "The Hjortspring boat, a wooden war canoe deposited in Denmark during the early Iron Age, before the later Viking Age of the Norse peoples."],
+    "intertest-tai-dai.jpg": ["Dai People of Yunnan", "Tai peoples · 1935", "Members of the Dai ethnic group in Dehong, Yunnan. The Dai are a Tai-speaking people of southwestern China and neighboring Southeast Asia."],
+    "intertest-wankarani-llama.jpg": ["Wankarani Stone Llama Head", "Wankarani culture · Bolivian Altiplano", "A carved stone llama head attributed to the Wankarani culture, whose herding villages occupied the high plains of Bolivia."],
+    "intertest-yuezhi-coin.jpg": ["Coin of the Yuezhi", "Yuezhi · 1st century BC", "A coin issued by the Yuezhi, a people who migrated from the borders of China into Central Asia and Bactria."],
+    "intertest-zhangzhung-kailash.jpg": ["Mount Kailash in Western Tibet", "Zhangzhung · western Tibet", "Mount Kailash in western Tibet, a sacred mountain in the region associated with the ancient kingdom of Zhangzhung."],
     // GS-340: pictures for every parable in Parables of Jesus.
     "parable-wheat-and-tares.jpg": ["The Wheat and the Tares", "Matthew 13:24–30, 36–43", "While men slept, an enemy sowed tares among the wheat. Both grow together until the harvest, when the tares are gathered to be burned and the wheat gathered into the barn."],
     "parable-mustard-seed.jpg": ["The Mustard Seed", "Matthew 13:31–32; Mark 4:30–32; Luke 13:18–19", "The Kingdom of Heaven is like a grain of mustard seed, the least of all seeds, which grows into a tree so that the birds of the air lodge in its branches."],
@@ -368,6 +455,122 @@
   };
 
   var SCENE_KEYS = {
+    // GS-342: Return, Empires & Maccabees (586–5 BC).
+    "bgr:pella-alexander": ["empire-alexander-the-great-bust.jpg"],
+    "bgr:issus-tyre": ["empire-battle-of-issus-alexander-mosaic.jpg", "empire-tyre-causeway-ruins.jpg"],
+    "bgr:diadochi-ipsus": ["intertest-battle-of-ipsus.jpg"],
+    "bgr:panium-syrian-wars": ["intertest-banias-temple-of-pan.jpg"],
+    "bgr:antiochus-desecration": ["intertest-antiochus-iv.jpg"],
+    "bgr:hanukkah": ["maccabees-temple-hanukkah.jpg"],
+    "bgr:hasmonean-independence": ["intertest-hasmonean-coin.jpg"],
+    "bgr:qumran-scrolls": ["intertest-great-isaiah-scroll.jpg"],
+    "bgr:pompey-jerusalem": ["intertest-pompey-jerusalem.jpg"],
+    "bgr:antioch-seleucid": ["intertest-antioch-tyche.jpg"],
+    "bgr:hellenistic-judea": ["intertest-maresha.jpg"],
+    "bgr:hasmonean": ["intertest-alexander-jannaeus-coin.jpg"],
+    "bsy:malachi": ["intertest-malachi.jpg"],
+    "bsy:gerizim": ["intertest-mount-gerizim.jpg"],
+    "bsy:alexander": ["empire-tyre-causeway-ruins.jpg", "empire-battle-of-issus-alexander-mosaic.jpg"],
+    "bsy:diadochi": ["intertest-battle-of-ipsus.jpg"],
+    "bsy:synagogue": ["intertest-gamla.jpg"],
+    "bsy:panium": ["intertest-banias-temple-of-pan.jpg"],
+    "bsy:antiochus": ["intertest-antiochus-iv.jpg"],
+    "bsy:hanukkah": ["maccabees-temple-hanukkah.jpg"],
+    "bsy:hasmonean": ["intertest-hasmonean-coin.jpg", "intertest-essene-qumran-quarters.jpg"],
+    "bsy:pompey": ["intertest-pompey-jerusalem.jpg"],
+    "bsy:pax-romana": ["empire-augustus-prima-porta-rome.jpg"],
+    "era:be-return-exile|Ahava Canal": ["intertest-euphrates-babylonia.jpg"],
+    "era:be-return-exile|Ecbatana (Achmetha)": ["intertest-ecbatana-gold.jpg"],
+    "era:be-return-exile|Carchemish (Euphrates Crossing)": ["intertest-carchemish-euphrates.jpg"],
+    "era:be-return-exile|Damascus (Province Beyond the River)": ["intertest-damascus.jpg"],
+    "era:be-return-exile|Samaria (Opposition to Rebuilding)": ["intertest-samaria-ostraca.jpg"],
+    "bec:second-temple": ["intertest-zerubbabel-temple.jpg"],
+    "bec:persepolis": ["empire-persepolis-gate-of-all-nations.jpg"],
+    "bec:elephantine": ["intertest-elephantine-papyrus.jpg"],
+    "bec:royal-road": ["intertest-persian-daric.jpg"],
+    "bec:gaugamela": ["intertest-battle-of-gaugamela.jpg"],
+    "bec:ecbatana": ["intertest-ecbatana-gold.jpg"],
+    "bec:achaemenid": ["empire-persepolis-gate-of-all-nations.jpg", "empire-susa-palace-darius-ruins.jpg"],
+    "era:be-maccabees-herod|Masada (Herod's Desert Fortress)": ["intertest-masada-northern-palace.jpg"],
+    "era:be-maccabees-herod|Sebaste (Herod's Rebuilt Samaria)": ["intertest-sebaste-columns.jpg"],
+    "era:be-maccabees-herod|Herodium (Herod's Fortress & Tomb)": ["intertest-herodium.jpg"],
+    "era:be-maccabees-herod|Caesarea Maritima (Herod's Harbor City)": ["empire-caesarea-maritima-ruins.jpg"],
+    "era:be-maccabees-herod|Jericho (Herod's Winter Palace)": ["intertest-jericho-herodian.jpg"],
+    "era:be-maccabees-herod|Caesarea Philippi (Tetrarchy of Philip)": ["intertest-banias-temple-of-pan.jpg"],
+    "bp-age-greece-diadochi|Macedonian Empire — Alexander's Swift Conquest": ["empire-alexander-the-great-bust.jpg"],
+    "bp-age-greece-diadochi|Pella (Macedon — Origin of the He-Goat)": ["intertest-pella-lion-hunt.jpg"],
+    "bp-age-greece-diadochi|Gaugamela / Arbela (Decisive Victory)": ["intertest-battle-of-gaugamela.jpg"],
+    "bp-age-greece-diadochi|Alexandria (Founded by Alexander)": ["intertest-alexandria-pharos.jpg"],
+    "bp-age-greece-diadochi|Babylon (Death of Alexander)": ["empire-babylon-ishtar-gate.jpg", "intertest-alexander-babylon.jpg"],
+    "bp-age-greece-diadochi|The 4 Greek Diadochi Kingdoms (4 Heads / 4 Horns)": ["intertest-battle-of-ipsus.jpg"],
+    "bp-age-greece-diadochi|Thessalonica (Cassander)": ["intertest-cassander-coin.jpg"],
+    "bp-age-greece-diadochi|Pergamum / Thrace (Lysimachus)": ["intertest-lysimachus-coin.jpg"],
+    "bp-age-greece-diadochi|Alexandria (Ptolemy — King of the South)": ["empire-alexandria-ptolemy-bust-ruins.jpg"],
+    "bp-age-greece-diadochi|Antioch (Seleucus — King of the North)": ["empire-seleucus-i-nicator-bust.jpg", "intertest-antioch-tyche.jpg"],
+    "bt-terr-empires|Achaemenid Persian Empire": ["empire-persepolis-gate-of-all-nations.jpg"],
+    "bt-terr-empires|Macedonian / Greek Empire (Alexander)": ["empire-alexander-the-great-bust.jpg"],
+    "bt-terr-empires|Seleucid Empire (Syria & Mesopotamia)": ["empire-seleucus-i-nicator-bust.jpg"],
+    "bt-terr-empires|Ptolemaic Kingdom (Egypt & Judea)": ["empire-alexandria-ptolemy-bust-ruins.jpg"],
+    "bt-terr-empires|Hasmonean (Maccabean) Kingdom": ["intertest-hasmonean-coin.jpg"],
+    "bt-terr-empires|Kingdom of Herod the Great": ["herod-rebuilding-second-temple.jpg"],
+    "bt-terr-empires|Yehud Medinata (Persian Province of Judah)": ["intertest-yehud-coins.jpg"],
+    "bt-wk-era-5|Adena Culture": ["intertest-adena-mound.jpg"],
+    "bt-wk-era-5|Ainu": ["intertest-ainu-ceremony.jpg"],
+    "bt-wk-era-5|Arabs": ["intertest-tayma-stele.jpg"],
+    "bt-wk-era-5|Arakan": ["intertest-arakan-coins.jpg"],
+    "bt-wk-era-5|Bactria": ["intertest-bactria-ai-khanoum.jpg"],
+    "bt-wk-era-5|Blemmyes": ["intertest-beja-shield.jpg"],
+    "bt-wk-era-5|Bosporan Kingdom": ["intertest-bosporan-panticapaeum.jpg"],
+    "bt-wk-era-5|Carthaginian Empire": ["intertest-carthage-tophet.jpg"],
+    "bt-wk-era-5|Celts": ["intertest-celtic-gundestrup.jpg"],
+    "bt-wk-era-5|Chavin Culture": ["intertest-chavin-vessel.jpg"],
+    "bt-wk-era-5|Chorrera": ["intertest-chorrera-figurine.jpg"],
+    "bt-wk-era-5|Curonians": ["intertest-curonian-apuole.jpg"],
+    "bt-wk-era-5|Dardania": ["intertest-dardanian-coin.jpg"],
+    "bt-wk-era-5|Glades Culture": ["intertest-glades-southern-florida-mask.jpg"],
+    "bt-wk-era-5|Guanches": ["intertest-guanches.jpg"],
+    "bt-wk-era-5|Hadramaut": ["intertest-hadramaut-shabwa.jpg"],
+    "bt-wk-era-5|Han Dynasty China": ["intertest-han-pottery-manor.jpg"],
+    "bt-wk-era-5|Iron Age chieftainships": ["intertest-adichanallur.jpg"],
+    "bt-wk-era-5|Khoisan": ["intertest-san-rock-paintings.jpg"],
+    "bt-wk-era-5|Kingdom of Gala": ["intertest-masinissa.jpg"],
+    "bt-wk-era-5|Kingdom of Kush (Meroe)": ["intertest-kush-meroe.jpg"],
+    "bt-wk-era-5|Kingdom of Syphax": ["intertest-syphax.jpg"],
+    "bt-wk-era-5|Maan": ["intertest-minaean-stele.jpg"],
+    "bt-wk-era-5|Macedon & Greece": ["intertest-pella-lion-hunt.jpg"],
+    "bt-wk-era-5|Malays": ["intertest-malay-people.jpg"],
+    "bt-wk-era-5|Mauretania": ["intertest-mauretania-mausoleum.jpg"],
+    "bt-wk-era-5|Mauryan Empire": ["intertest-maurya-lion-capital.jpg"],
+    "bt-wk-era-5|Maya Civilization": ["intertest-maya-el-mirador.jpg"],
+    "bt-wk-era-5|Milograd culture": ["intertest-milograd-vessel.jpg"],
+    "bt-wk-era-5|Min-Yue": ["intertest-minyue-palace.jpg"],
+    "bt-wk-era-5|Mon-Khmer": ["intertest-sa-huynh.jpg"],
+    "bt-wk-era-5|Monte Albán": ["intertest-monte-alban.jpg"],
+    "bt-wk-era-5|Nabataean Kingdom": ["intertest-nabataean-petra.jpg"],
+    "bt-wk-era-5|Nan-Yue": ["intertest-nanyue-jade.jpg"],
+    "bt-wk-era-5|Norsemen": ["intertest-scandinavian-iron-age.jpg"],
+    "bt-wk-era-5|Pampas cultures": ["intertest-pampas-querandi.jpg"],
+    "bt-wk-era-5|Papuan": ["intertest-papuan-kuk.jpg"],
+    "bt-wk-era-5|Paracas": ["intertest-paracas-textile.jpg"],
+    "bt-wk-era-5|Parthian Empire": ["intertest-parthian-cataphract.jpg"],
+    "bt-wk-era-5|Pergamon": ["intertest-pergamon-acropolis.jpg"],
+    "bt-wk-era-5|Pomeranian culture": ["intertest-pomeranian-face-urn.jpg"],
+    "bt-wk-era-5|Ptolemaic Kingdom": ["empire-alexandria-ptolemy-bust-ruins.jpg"],
+    "bt-wk-era-5|Qataban": ["intertest-qataban-inscription.jpg"],
+    "bt-wk-era-5|Roman Republic": ["intertest-roman-forum.jpg"],
+    "bt-wk-era-5|Saami": ["intertest-saami-lavvu.jpg"],
+    "bt-wk-era-5|Saba": ["intertest-saba-inscription.jpg"],
+    "bt-wk-era-5|Scythians": ["intertest-scythian-pectoral.jpg"],
+    "bt-wk-era-5|Seleucid Kingdom": ["empire-seleucus-i-nicator-bust.jpg"],
+    "bt-wk-era-5|Simhala": ["intertest-simhala-anuradhapura.jpg"],
+    "bt-wk-era-5|Teotihuacan": ["intertest-teotihuacan-moon.jpg"],
+    "bt-wk-era-5|Thai": ["intertest-tai-dai.jpg"],
+    "bt-wk-era-5|Tungus": ["intertest-tungus-evenk.jpg"],
+    "bt-wk-era-5|Turkic Tribes": ["intertest-pazyryk-carpet.jpg"],
+    "bt-wk-era-5|Wankarani": ["intertest-wankarani-llama.jpg"],
+    "bt-wk-era-5|Xiongnu": ["intertest-xiongnu-buckle.jpg"],
+    "bt-wk-era-5|Yuezhi": ["intertest-yuezhi-coin.jpg"],
+    "bt-wk-era-5|Zhangzhung Kingdom": ["intertest-zhangzhung-kailash.jpg"],
     // Creation & Flood
     "bcf:eden-rivers": ["garden-of-eden-creation.jpg"],
     "era:be-creation-eden|Garden of Eden (traditional region)": ["garden-of-eden-creation.jpg"],
@@ -996,6 +1199,360 @@
   // (Bible Atlas, Archaeology & Languages, prophecy and study-tool panels, Jesus footsteps,
   // the Play Timeline player, Adam to Jesus lifespans, tribe migration timeline).
   var AUTO_SELECTED = {"Ancient OT/NT & Roman Roads||Via Maris (Way of the Sea)": ["ancient-roman-road-via-maris.jpg"], "The King's Highway & Biblical Mountains / Rivers||Megiddo (Via Maris Pass)": ["ancient-roman-road-via-maris.jpg"], "Biblical Rivers, Seas & Waters||Jordan": ["jordan-river-sea-of-galilee-waters.jpg"], "Biblical Rivers, Seas & Waters||Sea of Galilee": ["jordan-river-sea-of-galilee-waters.jpg"], "Promised Land Covenant Boundaries||*": ["promised-land-covenant-borders-vista.jpg"], "Parables of Jesus||The Sower & the Four Soils": ["parable-of-the-sower-galilee.jpg"], "Parables of Jesus||Wheat and Tares (Weeds)": ["parable-wheat-and-tares.jpg"], "Parables of Jesus||Mustard Seed & Leaven": ["parable-mustard-seed.jpg", "parable-leaven.jpg"], "Parables of Jesus||Hidden Treasure & Pearl of Great Price": ["parable-hidden-treasure.jpg", "parable-pearl-of-great-price.jpg"], "Parables of Jesus||The Dragnet": ["parable-dragnet.jpg"], "Parables of Jesus||Two Debtors": ["parable-two-debtors.jpg"], "Parables of Jesus||The Unforgiving Servant": ["parable-unforgiving-servant.jpg"], "Parables of Jesus||The Good Samaritan": ["good-samaritan-jericho-road.jpg"], "Parables of Jesus||Friend at Midnight": ["parable-friend-at-midnight.jpg"], "Parables of Jesus||The Rich Fool": ["parable-rich-fool.jpg"], "Parables of Jesus||The Barren Fig Tree": ["parable-barren-fig-tree.jpg"], "Parables of Jesus||The Great Banquet": ["parable-great-banquet.jpg"], "Parables of Jesus||Lost Sheep, Lost Coin & Prodigal Son": ["parable-of-the-lost-sheep-shepherd.jpg", "parable-lost-coin.jpg", "prodigal-son-father-embrace.jpg"], "Parables of Jesus||The Shrewd Manager": ["parable-shrewd-manager.jpg"], "Parables of Jesus||Rich Man and Lazarus": ["parable-rich-man-and-lazarus.jpg"], "Parables of Jesus||Persistent Widow & Unjust Judge": ["parable-persistent-widow.jpg"], "Parables of Jesus||Pharisee and Tax Collector": ["parable-pharisee-and-tax-collector.jpg"], "Parables of Jesus||Workers in the Vineyard": ["parable-workers-in-the-vineyard.jpg"], "Parables of Jesus||The Ten Minas": ["parable-ten-minas.jpg"], "Parables of Jesus||Two Sons & Wicked Tenants": ["parable-two-sons.jpg", "parable-wicked-tenants.jpg"], "Parables of Jesus||The Wedding Feast": ["parable-wedding-feast.jpg"], "Parables of Jesus||Ten Virgins & The Talents": ["parable-ten-virgins.jpg", "parable-talents.jpg"], "Parables of Jesus||Sheep and the Goats": ["parable-sheep-and-goats.jpg"], "Biblical Covenants||Noahic Covenant (The Rainbow)": ["covenant-rainbow-altar-stones.jpg"], "Major Prophecies||Daniel: Seventy Weeks (Messiah the Prince)": ["daniel-70-weeks-jerusalem-decree.jpg"], "Visions & Dreams||Daniel's Vision of the Four Beasts & Son of Man": ["four-beasts-daniel-7-vision.jpg"], "Divine Judgments||Fall of Jerusalem to Rome (Prophesied Judgment)": ["fall-of-jerusalem-ad70-temple.jpg"], "Divine Judgments||The Great Flood": ["noahs-ark-mount-ararat-rainbow.jpg"], "Divine Judgments||Confusion of Languages at Babel": ["tower-of-babel-shinar-plain.jpg"], "OT Miracles & Expanded Biblical Battles||Parting of the Red Sea": ["parting-of-the-red-sea-exodus.jpg"], "OT Miracles & Expanded Biblical Battles||Naaman Healed of Leprosy in the Jordan": ["naaman-healed-jordan-river.jpg"], "OT Miracles & Expanded Biblical Battles||Daniel Delivered from the Lions' Den": ["daniel-in-the-lions-den.jpg"], "OT Miracles & Expanded Biblical Battles||Deborah & Barak at Mount Tabor / Kishon": ["deborah-palm-tree-ephraim.jpg"], "Archaeological Discoveries & Inscriptions (30)||Dead Sea Scrolls (Qumran Caves)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Bible Manuscript Discoveries||Qumran Great Isaiah Scroll (1QIsa-a)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Biblical Languages (Hebrew, Aramaic, Greek)||*": ["biblical-languages-hebrew-greek-scroll.jpg"], "Jesus||East (Journey of the Magi)": ["wise-men-magi-star-bethlehem.jpg"], "Jesus||Cana": ["wedding-at-cana-water-to-wine.jpg"], "Jesus||Sychar": ["jesus-woman-at-jacobs-well.jpg"], "Jesus||Sea of Galilee": ["jesus-calling-fishermen-galilee.jpg", "jesus-walking-on-water-galilee.jpg"], "Jesus||Bethany": ["raising-of-lazarus-bethany.jpg"], "Jesus||Emmaus": ["road-to-emmaus-sunset.jpg"], "Jesus||Nazareth": ["boy-jesus-in-the-temple.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 4: Early Judean Ministry & Cana": ["wedding-at-cana-water-to-wine.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 9: Later Perean Ministry & Raising Lazarus": ["raising-of-lazarus-bethany.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 11: Crucifixion & Resurrection": ["empty-tomb-resurrection-morning.jpg"], "David Fleeing Saul (c. 1020\u20131010 BC)||5. Cave of Adullam": ["david-cave-of-adullam-judea.jpg"], "All Bible Places (1,335 \u00b7 Confidence)||Jericho": ["walls-of-jericho-joshua-trumpets.jpg"], "Where Books of the Bible Were Written||Jerusalem (Psalms, Proverbs, Isaiah & James)": ["where-bible-books-were-written-scrolls.jpg"], "Women of God Who Shaped History (AD 326\u20131940)||*": ["women-of-god-faith-history.jpg"], "Twelve Tribes & Cities of Refuge||*": ["twelve-tribes-camp-banners-wilderness.jpg"]};
+  // GS-342: Website View pictures for the same stops.
+  Object.assign(AUTO_SELECTED, {
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Pella & the Rise of Alexander the Great": [
+      "empire-alexander-the-great-bust.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Battle of Issus & the Siege of Tyre": [
+      "empire-battle-of-issus-alexander-mosaic.jpg",
+      "empire-tyre-causeway-ruins.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Fourfold Division of Alexander's Empire — the Diadochi": [
+      "intertest-battle-of-ipsus.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Ptolemaic vs. Seleucid Wars — King of the South vs. King of the North": [
+      "intertest-banias-temple-of-pan.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Antiochus IV Epiphanes & the Desecration of the Temple": [
+      "intertest-antiochus-iv.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Rededication of the Temple — Hanukkah": [
+      "maccabees-temple-hanukkah.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Hasmonean Independence & Expansion": [
+      "intertest-hasmonean-coin.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Qumran & the Dead Sea Scrolls — the Great Isaiah Scroll": [
+      "intertest-great-isaiah-scroll.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Pompey Captures Jerusalem & Ends Hasmonean Independence": [
+      "intertest-pompey-jerusalem.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Antioch on the Orontes — Seleucid Capital & King of the North": [
+      "intertest-antioch-tyche.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Hellenistic Judea under the Ptolemies & Seleucids (332–167 BC)": [
+      "intertest-maresha.jpg"
+    ],
+    "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Hasmonean kingdom at its height under Alexander Jannaeus (142–63 BC)": [
+      "intertest-alexander-jannaeus-coin.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Jerusalem — Malachi and the Close of the Old Testament Canon": [
+      "intertest-malachi.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Shechem / Mount Gerizim — The Samaritan Temple and the Jewish–Samaritan Rift": [
+      "intertest-mount-gerizim.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Issus, Tyre, Gaza & Jerusalem — Alexander the Great Conquers the Persian Empire": [
+      "empire-tyre-causeway-ruins.jpg",
+      "empire-battle-of-issus-alexander-mosaic.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Babylon & Ipsus — Alexander's Empire Divided among Four Generals": [
+      "intertest-battle-of-ipsus.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Galilee & the Diaspora — The Rise of the Synagogue and the Scribal Tradition": [
+      "intertest-gamla.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Banias (Caesarea Philippi) — Battle of Panium: The Seleucids Take Judea": [
+      "intertest-banias-temple-of-pan.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Jerusalem — Antiochus IV Epiphanes and the Abomination of Desolation": [
+      "intertest-antiochus-iv.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Jerusalem — Rededication of the Temple, the First Hanukkah": [
+      "maccabees-temple-hanukkah.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Jerusalem & Judea — The Hasmonean Kingdom and the Rise of the Pharisees, Sadducees and Essenes": [
+      "intertest-hasmonean-coin.jpg",
+      "intertest-essene-qumran-quarters.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Jerusalem — Pompey Captures Jerusalem and Rome Enters Judea": [
+      "intertest-pompey-jerusalem.jpg"
+    ],
+    "400 Silent Years / Intertestamental Period (c. 430–5 BC)||Rome & the Mediterranean — The Pax Romana, Roman Roads and the “Fullness of Time”": [
+      "empire-augustus-prima-porta-rome.jpg"
+    ],
+    "Return from Exile (Ezra, Nehemiah & Esther)||Ahava Canal": [
+      "intertest-euphrates-babylonia.jpg"
+    ],
+    "Return from Exile (Ezra, Nehemiah & Esther)||Ecbatana (Achmetha)": [
+      "intertest-ecbatana-gold.jpg"
+    ],
+    "Return from Exile (Ezra, Nehemiah & Esther)||Carchemish (Euphrates Crossing)": [
+      "intertest-carchemish-euphrates.jpg"
+    ],
+    "Return from Exile (Ezra, Nehemiah & Esther)||Damascus (Province Beyond the River)": [
+      "intertest-damascus.jpg"
+    ],
+    "Return from Exile (Ezra, Nehemiah & Esther)||Samaria (Opposition to Rebuilding)": [
+      "intertest-samaria-ostraca.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||First Return under Zerubbabel & the Foundation of the Second Temple": [
+      "intertest-zerubbabel-temple.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Persepolis — Ceremonial Capital of Persia": [
+      "empire-persepolis-gate-of-all-nations.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Elephantine Jewish Garrison & Papyri in Egypt": [
+      "intertest-elephantine-papyrus.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Persian Royal Road — Susa to Sardis": [
+      "intertest-persian-daric.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Battle of Gaugamela & the End of Persian Rule": [
+      "intertest-battle-of-gaugamela.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Ecbatana (Achmetha) — Where Cyrus's Decree Was Found": [
+      "intertest-ecbatana-gold.jpg"
+    ],
+    "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Achaemenid Persian Empire (c. 539–330 BC)": [
+      "empire-persepolis-gate-of-all-nations.jpg",
+      "empire-susa-palace-darius-ruins.jpg"
+    ],
+    "Maccabees & Israel under Herod the Great||Masada (Herod's Desert Fortress)": [
+      "intertest-masada-northern-palace.jpg"
+    ],
+    "Maccabees & Israel under Herod the Great||Sebaste (Herod's Rebuilt Samaria)": [
+      "intertest-sebaste-columns.jpg"
+    ],
+    "Maccabees & Israel under Herod the Great||Herodium (Herod's Fortress & Tomb)": [
+      "intertest-herodium.jpg"
+    ],
+    "Maccabees & Israel under Herod the Great||Caesarea Maritima (Herod's Harbor City)": [
+      "empire-caesarea-maritima-ruins.jpg"
+    ],
+    "Maccabees & Israel under Herod the Great||Jericho (Herod's Winter Palace)": [
+      "intertest-jericho-herodian.jpg"
+    ],
+    "Maccabees & Israel under Herod the Great||Caesarea Philippi (Tetrarchy of Philip)": [
+      "intertest-banias-temple-of-pan.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Macedonian Empire — Alexander's Swift Conquest": [
+      "empire-alexander-the-great-bust.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Pella (Macedon — Origin of the He-Goat)": [
+      "intertest-pella-lion-hunt.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Gaugamela / Arbela (Decisive Victory)": [
+      "intertest-battle-of-gaugamela.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Alexandria (Founded by Alexander)": [
+      "intertest-alexandria-pharos.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Babylon (Death of Alexander)": [
+      "empire-babylon-ishtar-gate.jpg",
+      "intertest-alexander-babylon.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||The 4 Greek Diadochi Kingdoms (4 Heads / 4 Horns)": [
+      "intertest-battle-of-ipsus.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Thessalonica (Cassander)": [
+      "intertest-cassander-coin.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Pergamum / Thrace (Lysimachus)": [
+      "intertest-lysimachus-coin.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Alexandria (Ptolemy — King of the South)": [
+      "empire-alexandria-ptolemy-bust-ruins.jpg"
+    ],
+    "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)||Antioch (Seleucus — King of the North)": [
+      "empire-seleucus-i-nicator-bust.jpg",
+      "intertest-antioch-tyche.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Achaemenid Persian Empire": [
+      "empire-persepolis-gate-of-all-nations.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Macedonian / Greek Empire (Alexander)": [
+      "empire-alexander-the-great-bust.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Seleucid Empire (Syria & Mesopotamia)": [
+      "empire-seleucus-i-nicator-bust.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Ptolemaic Kingdom (Egypt & Judea)": [
+      "empire-alexandria-ptolemy-bust-ruins.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Hasmonean (Maccabean) Kingdom": [
+      "intertest-hasmonean-coin.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Kingdom of Herod the Great": [
+      "herod-rebuilding-second-temple.jpg"
+    ],
+    "Territories: Persian, Greek & Hasmonean Lands||Yehud Medinata (Persian Province of Judah)": [
+      "intertest-yehud-coins.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Adena Culture": [
+      "intertest-adena-mound.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Ainu": [
+      "intertest-ainu-ceremony.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Arabs": [
+      "intertest-tayma-stele.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Arakan": [
+      "intertest-arakan-coins.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Bactria": [
+      "intertest-bactria-ai-khanoum.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Blemmyes": [
+      "intertest-beja-shield.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Bosporan Kingdom": [
+      "intertest-bosporan-panticapaeum.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Carthaginian Empire": [
+      "intertest-carthage-tophet.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Celts": [
+      "intertest-celtic-gundestrup.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Chavin Culture": [
+      "intertest-chavin-vessel.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Chorrera": [
+      "intertest-chorrera-figurine.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Curonians": [
+      "intertest-curonian-apuole.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Dardania": [
+      "intertest-dardanian-coin.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Glades Culture": [
+      "intertest-glades-southern-florida-mask.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Guanches": [
+      "intertest-guanches.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Hadramaut": [
+      "intertest-hadramaut-shabwa.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Han Dynasty China": [
+      "intertest-han-pottery-manor.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Iron Age chieftainships": [
+      "intertest-adichanallur.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Khoisan": [
+      "intertest-san-rock-paintings.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Kingdom of Gala": [
+      "intertest-masinissa.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Kingdom of Kush (Meroe)": [
+      "intertest-kush-meroe.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Kingdom of Syphax": [
+      "intertest-syphax.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Maan": [
+      "intertest-minaean-stele.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Macedon & Greece": [
+      "intertest-pella-lion-hunt.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Malays": [
+      "intertest-malay-people.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Mauretania": [
+      "intertest-mauretania-mausoleum.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Mauryan Empire": [
+      "intertest-maurya-lion-capital.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Maya Civilization": [
+      "intertest-maya-el-mirador.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Milograd culture": [
+      "intertest-milograd-vessel.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Min-Yue": [
+      "intertest-minyue-palace.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Mon-Khmer": [
+      "intertest-sa-huynh.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Monte Albán": [
+      "intertest-monte-alban.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Nabataean Kingdom": [
+      "intertest-nabataean-petra.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Nan-Yue": [
+      "intertest-nanyue-jade.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Norsemen": [
+      "intertest-scandinavian-iron-age.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Pampas cultures": [
+      "intertest-pampas-querandi.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Papuan": [
+      "intertest-papuan-kuk.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Paracas": [
+      "intertest-paracas-textile.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Parthian Empire": [
+      "intertest-parthian-cataphract.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Pergamon": [
+      "intertest-pergamon-acropolis.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Pomeranian culture": [
+      "intertest-pomeranian-face-urn.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Ptolemaic Kingdom": [
+      "empire-alexandria-ptolemy-bust-ruins.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Qataban": [
+      "intertest-qataban-inscription.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Roman Republic": [
+      "intertest-roman-forum.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Saami": [
+      "intertest-saami-lavvu.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Saba": [
+      "intertest-saba-inscription.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Scythians": [
+      "intertest-scythian-pectoral.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Seleucid Kingdom": [
+      "empire-seleucus-i-nicator-bust.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Simhala": [
+      "intertest-simhala-anuradhapura.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Teotihuacan": [
+      "intertest-teotihuacan-moon.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Thai": [
+      "intertest-tai-dai.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Tungus": [
+      "intertest-tungus-evenk.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Turkic Tribes": [
+      "intertest-pazyryk-carpet.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Wankarani": [
+      "intertest-wankarani-llama.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Xiongnu": [
+      "intertest-xiongnu-buckle.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Yuezhi": [
+      "intertest-yuezhi-coin.jpg"
+    ],
+    "World Kingdoms: 586–5 BC||Zhangzhung Kingdom": [
+      "intertest-zhangzhung-kailash.jpg"
+    ]
+  });
   var AUTO_PANELS = [["#br5-panel-bp-daniel-70-weeks .br5-body", ["daniel-70-weeks-jerusalem-decree.jpg"]], ["#br5-panel-bp-nebuchadnezzar-kingdoms .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-age-babylon-persia .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-levitical-cities .br5-body", ["cities-of-refuge-levitical-gates.jpg"]], ["#br3-panel-btl-weights-feasts .btl-body", ["hebrew-feasts-menorah-shofar.jpg", "ancient-biblical-coins-weights-shekel.jpg"]], ["#btl-panel-btl-parallel-timeline .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-panel-btl-genealogy .btl-body", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-kings-prophets .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-popup .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#bmt-panel .bmt-body", ["twelve-tribes-camp-banners-wilderness.jpg", "scythian-cimmerian-steppe-riders.jpg"]], ["#bcf-longevity-panel", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-tabernacle-priesthood .btl-body", ["wilderness-tabernacle-camp-sinai.jpg"]], ["#btl-panel-btl-revelation-ot-roots .btl-body", ["john-writing-revelation-patmos.jpg"]]];
 
   function normText(t) {

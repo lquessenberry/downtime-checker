@@ -246,6 +246,7 @@
         "<div style='font-family:sans-serif;line-height:1.45'>" +
         "<b>" + esc(pin.name) + "</b>" +
         (pin.dateLabel ? " (" + esc(pin.dateLabel) + ")" : "") + "<br/>" +
+        (key === "bp-age-greece-diadochi" && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + pin.name) : "") +
         (pin.scripture || pin.ref ? "Scripture: <b>" + esc(pin.scripture || pin.ref) + "</b><br/>" : "") +
         esc(pin.desc || pin.reason || pin.summary || "") + "</div>"
     });
@@ -440,6 +441,7 @@
             '<span class="br5-badge is-amber">' + esc(st.statue) + '</span>' +
             '<span class="br5-badge">' + esc(st.beast) + '</span>' +
           '</div>' +
+          (key === "bp-age-greece-diadochi" && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + st.title) : "") +
           '<div class="br5-note" style="color:#e2e8f0;margin:4px 0 8px;">' + esc(st.summary) + '</div>' +
           '<div class="br5-row">' +
             st.scripture.split(";").map(function (ref) {
@@ -469,6 +471,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(pin.color) + ';margin-right:6px;"></span><b>' + esc(maybeHebrew(pin.name)) + '</b></span>' +
               '<span class="br5-badge is-green">' + esc(pin.dateLabel) + '</span>' +
             '</div>' +
+            (key === "bp-age-greece-diadochi" && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + pin.name) : "") +
             '<div class="br5-note">' + esc(pin.desc) + '</div>' +
             (pin.scripture ? '<div class="br5-row">' +
               '<button type="button" class="br5-ref-btn" data-ref="' + esc(pin.scripture) + '">' + esc(pin.scripture) + '</button>' +
