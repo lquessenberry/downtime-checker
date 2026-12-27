@@ -267,6 +267,39 @@ $transport = static function (string $method, string $path, array $fields) use (
   if ($path === '/billing_portal/sessions') {
     return ['id' => 'bps_test_abc', 'url' => 'https://billing.stripe.com/p/session/test_abc'];
   }
+  if ($path === '/charges/ch_donate_late') {
+    return ['id' => 'ch_donate_late', 'payment_intent' => 'pi_donate_late', 'metadata' => ['checkout_session' => 'cs_donate_late']];
+  }
+  if ($path === '/charges/ch_refund_only') {
+    return ['id' => 'ch_refund_only', 'payment_intent' => 'pi_refund_only', 'invoice' => 'in_refund_only', 'metadata' => ['subscription_nid' => '']];
+  }
+  if ($path === '/charges/ch_early_refund') {
+    return ['id' => 'ch_early_refund', 'payment_intent' => 'pi_early_refund', 'metadata' => ['checkout_session' => 'cs_early_refund']];
+  }
+  if ($path === '/payment_intents/pi_refund_only' || $path === '/payment_intents/pi_early_refund' || $path === '/payment_intents/pi_donate_late') {
+    return ['id' => substr($path, strlen('/payment_intents/')), 'metadata' => []];
+  }
+  if ($path === '/checkout/sessions/cs_early_refund') {
+    return ['id' => 'cs_early_refund', 'payment_intent' => 'pi_early_refund'];
+  }
+  if ($path === '/charges/ch_no_intent') {
+    return ['id' => 'ch_no_intent', 'payment_intent' => 'pi_no_intent', 'metadata' => []];
+  }
+  if ($path === '/payment_intents/pi_no_intent') {
+    return ['id' => 'pi_no_intent', 'metadata' => []];
+  }
+  if ($path === '/checkout/sessions/cs_no_intent') {
+    return ['id' => 'cs_no_intent', 'payment_intent' => 'pi_no_intent', 'latest_charge' => 'ch_no_intent'];
+  }
+  if ($path === '/charges/ch_scan_only') {
+    return ['id' => 'ch_scan_only', 'payment_intent' => 'pi_scan_only', 'metadata' => []];
+  }
+  if ($path === '/payment_intents/pi_scan_only') {
+    return ['id' => 'pi_scan_only', 'metadata' => []];
+  }
+  if ($path === '/checkout/sessions/cs_scan_only') {
+    return ['id' => 'cs_scan_only', 'payment_intent' => 'pi_scan_only', 'latest_charge' => 'ch_scan_only'];
+  }
   return ['_error' => 'unexpected ' . $path];
 };
 $gw = new StripeGateway('sk_test_12345678901234567890', 'whsec_testsecret_123456', NULL, $transport);
@@ -475,12 +508,105 @@ $billing->handleStripeEvent([
     'id' => 'ch_donate_late',
     'payment_intent' => 'pi_donate_late',
     'receipt_email' => 'late-donor@example-x.org',
+    'metadata' => ['checkout_session' => 'cs_donate_late'],
   ]],
 ], $t0);
 $ok('donation refund matches a charge attached after checkout', $billing->handleStripeEvent([
   'type' => 'charge.refunded',
   'data' => ['object' => ['id' => 'ch_donate_late', 'refunded' => TRUE]],
 ], $t0) === 'donation_refunded');
+$billing->handleStripeEvent([
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_same_email_a',
+    'mode' => 'payment',
+    'payment_status' => 'paid',
+    'amount_total' => 1100,
+    'payment_intent' => 'pi_same_email_a',
+    'customer_email' => 'same-donor@example-x.org',
+    'metadata' => ['donation' => '1'],
+  ]],
+], $t0);
+$billing->handleStripeEvent([
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_same_email_b',
+    'mode' => 'payment',
+    'payment_status' => 'paid',
+    'amount_total' => 1200,
+    'payment_intent' => 'pi_same_email_b',
+    'customer_email' => 'same-donor@example-x.org',
+    'metadata' => ['donation' => '1'],
+  ]],
+], $t0);
+$billing->handleStripeEvent([
+  'type' => 'charge.succeeded',
+  'data' => ['object' => [
+    'id' => 'ch_unrelated',
+    'payment_intent' => 'pi_unrelated',
+    'receipt_email' => 'same-donor@example-x.org',
+  ]],
+], $t0);
+$billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_same_email_b', 'payment_intent' => 'pi_same_email_b', 'refunded' => TRUE]],
+], $t0);
+$donations = \Drupal::keyValue('gs_billing_donations');
+$ok('refunding one donation leaves the other donation from the same email untouched', ($donations->get('cs_same_email_a')['status'] ?? '') !== 'refunded' && ($donations->get('cs_same_email_a')['payment_intent'] ?? '') === 'pi_same_email_a' && ($donations->get('cs_same_email_b')['status'] ?? '') === 'refunded');
+$refundSub = $billing->subscribe($trialPlan, 'charge-only-refund@example-x.org');
+$billing->handleStripeEvent([
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_refund_only',
+    'amount_paid' => 700,
+    'payment_intent' => 'pi_refund_only',
+    'parent' => ['subscription_details' => ['metadata' => ['subscription_nid' => (string) $refundSub['subscription']->id()]]],
+  ]],
+], $t0);
+$ok('charge-only refund retrieves the charge and cancels that subscription', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_refund_only', 'refunded' => TRUE]],
+], $t0) === 'refunded' && $reload($refundSub['subscription'])->get('field_sub_status')->value === 'canceled');
+foreach (['cs_early_refund', 'pi_early_refund', 'ch_early_refund', 'cs_no_intent', 'pi_no_intent', 'ch_no_intent', 'cs_scan_only', 'pi_scan_only', 'ch_scan_only'] as $stale) {
+  \Drupal::keyValue('gs_billing_donations')->delete($stale);
+  \Drupal::keyValue('gs_billing_unmatched_refunds')->delete($stale);
+}
+$ok('refund before the donation is linked stays unmatched', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_early_refund', 'refunded' => TRUE]],
+], $t0) === 'unknown');
+$billing->handleStripeEvent([
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_early_refund',
+    'mode' => 'payment',
+    'payment_status' => 'paid',
+    'amount_total' => 900,
+    'customer_email' => 'early-refund@example-x.org',
+    'metadata' => ['donation' => '1'],
+  ]],
+], $t0);
+$ok('stored refund applies when the donation checkout is recorded', ($donations->get('cs_early_refund')['status'] ?? '') === 'refunded');
+$billing->handleStripeEvent([
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_no_intent',
+    'mode' => 'payment',
+    'payment_status' => 'paid',
+    'amount_total' => 800,
+    'customer_email' => 'no-intent@example-x.org',
+    'metadata' => ['donation' => '1'],
+  ]],
+], $t0);
+$ok('charge-only refund retrieves the checkout session when the donation had no payment intent', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_no_intent', 'refunded' => TRUE]],
+], $t0) === 'donation_refunded' && ($donations->get('cs_no_intent')['status'] ?? '') === 'refunded' && ($donations->get('cs_same_email_a')['status'] ?? '') !== 'refunded');
+$donations->set('cs_scan_only', ['session' => 'cs_scan_only', 'email' => 'scan-only@example-x.org', 'amount_cents' => 500]);
+$ok('refund retrieves a stored checkout session that never received a payment intent', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_scan_only', 'refunded' => TRUE]],
+], $t0) === 'donation_refunded' && ($donations->get('cs_scan_only')['payment_intent'] ?? '') === 'pi_scan_only');
 $trialCheckout = [
   'type' => 'checkout.session.completed',
   'data' => ['object' => [

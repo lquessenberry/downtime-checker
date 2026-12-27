@@ -88,7 +88,31 @@ $clearOrphanConfig = static function (string $module) use ($log): void {
     $log("Removed {$removed} leftover {$module} config objects so the module can install.");
   }
 };
+$billingInstall = \Drupal::service('extension.list.module')->getPath('gs_billing') . '/gs_billing.install';
+if (is_file($billingInstall)) {
+  require_once $billingInstall;
+  if (function_exists('gs_billing_repair_dependencies')) {
+    try {
+      $repaired = gs_billing_repair_dependencies();
+      $log($repaired ? 'Repaired missing dependencies: ' . implode(', ', $repaired) . '.' : 'CRM, billing, and persona dependencies already present.');
+    }
+    catch (\Throwable $e) {
+      $fail = TRUE;
+      $log('Failed to repair dependencies: ' . $e->getMessage());
+    }
+  }
+}
+
 foreach ($modules as $module) {
+  if (function_exists('gs_billing_repair_dependencies')) {
+    try {
+      gs_billing_repair_dependencies();
+    }
+    catch (\Throwable $e) {
+      $fail = TRUE;
+      $log('Failed to repair dependencies: ' . $e->getMessage());
+    }
+  }
   if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
     \Drupal::moduleHandler()->loadInclude('gs_billing', 'install');
     if (function_exists('gs_billing_ensure_subscription_fields')) {

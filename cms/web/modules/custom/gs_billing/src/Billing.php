@@ -575,6 +575,15 @@ final class Billing {
       $intent = (string) ($obj['payment_intent']['id'] ?? '');
     }
     $charge = (string) ($obj['charge'] ?? '');
+    if (($intent === '' || $charge === '') && str_starts_with($session, 'cs_')) {
+      $remote = $this->stripeGateway()->retrieve('/checkout/sessions/' . rawurlencode($session));
+      if ($intent === '') {
+        $intent = $this->stripeObjectId($remote['payment_intent'] ?? '');
+      }
+      if ($charge === '') {
+        $charge = $this->stripeObjectId($remote['latest_charge'] ?? $remote['charge'] ?? '');
+      }
+    }
     if ($intent !== '') {
       $row['payment_intent'] = $intent;
     }
@@ -590,6 +599,7 @@ final class Billing {
     if ($charge !== '') {
       $store->set($charge, $row);
     }
+    $this->applyUnmatchedRefunds(array_values(array_filter([$session, $intent, $charge])), $now);
     if ($email !== '') {
       try {
         $contact = $this->crm->upsertContact($email, ['source' => 'donation']);
@@ -824,6 +834,7 @@ final class Billing {
    * @param array<string, mixed> $obj
    */
   private function stripeChargeRefunded(array $obj, int $now): string {
+    $obj = $this->enrichRefundObject($obj);
     $refs = $this->stripeRefundRefs($obj);
     $refundKey = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     if ($refundKey !== '') {
@@ -850,11 +861,105 @@ final class Billing {
     if ($sub) {
       return 'already_refunded';
     }
-    $donation = $this->donationForRefund($refs);
+    $donation = $this->donationForRefund($refs) ?? $this->donationFromRetrievedSession($refs);
     if ($donation) {
       return 'donation_refunded';
     }
+    if (!$payment) {
+      $this->rememberUnmatchedRefund($obj, $refs, $now);
+    }
     return $payment ? 'refunded' : 'unknown';
+  }
+
+  /**
+   * Fill missing payment intent, charge, session, and invoice ids from Stripe.
+   *
+   * @param array<string, mixed> $obj
+   *
+   * @return array<string, mixed>
+   */
+  private function enrichRefundObject(array $obj): array {
+    $chargeId = $this->stripeObjectId($obj['charge'] ?? '');
+    if ($chargeId === '' && str_starts_with((string) ($obj['id'] ?? ''), 'ch_')) {
+      $chargeId = (string) $obj['id'];
+    }
+    if ($chargeId !== '' && ($this->stripeObjectId($obj['payment_intent'] ?? '') === '' || empty($obj['metadata']))) {
+      $charge = $this->stripeGateway()->retrieve('/charges/' . rawurlencode($chargeId));
+      if ($charge) {
+        $obj['charge'] = $chargeId;
+        if ($this->stripeObjectId($obj['payment_intent'] ?? '') === '') {
+          $obj['payment_intent'] = $this->stripeObjectId($charge['payment_intent'] ?? '');
+        }
+        if (empty($obj['invoice'])) {
+          $obj['invoice'] = $this->stripeObjectId($charge['invoice'] ?? '');
+        }
+        if (empty($obj['metadata']) && is_array($charge['metadata'] ?? NULL)) {
+          $obj['metadata'] = $charge['metadata'];
+        }
+      }
+    }
+    $intent = $this->stripeObjectId($obj['payment_intent'] ?? '');
+    if ($intent !== '' && empty($obj['metadata']['checkout_session'])) {
+      $remote = $this->stripeGateway()->retrieve('/payment_intents/' . rawurlencode($intent));
+      if (is_array($remote['metadata'] ?? NULL)) {
+        $obj['metadata'] = ($obj['metadata'] ?? []) + $remote['metadata'];
+      }
+    }
+    $session = (string) (($obj['metadata']['checkout_session'] ?? '') ?: ($obj['metadata']['session'] ?? ''));
+    if (str_starts_with($session, 'cs_')) {
+      $obj['checkout_session'] = $session;
+    }
+    return $obj;
+  }
+
+  /**
+   * @param array<string, mixed> $value
+   */
+  private function stripeObjectId(mixed $value): string {
+    if (is_array($value)) {
+      return (string) ($value['id'] ?? '');
+    }
+    return is_string($value) ? $value : '';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   * @param string[] $refs
+   */
+  private function rememberUnmatchedRefund(array $obj, array $refs, int $now): void {
+    $key = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
+    if ($key === '') {
+      return;
+    }
+    \Drupal::keyValue('gs_billing_unmatched_refunds')->set($key, [
+      'object' => $obj,
+      'refs' => $refs,
+      'at' => $now,
+      'review' => TRUE,
+    ]);
+    \Drupal::logger('gs_billing')->warning('Unmatched Stripe refund @id needs review.', ['@id' => $key]);
+  }
+
+  /**
+   * @param string[] $refs
+   */
+  private function applyUnmatchedRefunds(array $refs, int $now): void {
+    $refs = array_values(array_filter($refs));
+    if ($refs === []) {
+      return;
+    }
+    $store = \Drupal::keyValue('gs_billing_unmatched_refunds');
+    foreach ($store->getAll() as $key => $row) {
+      if (!is_array($row)) {
+        continue;
+      }
+      $known = array_map('strval', $row['refs'] ?? []);
+      if (!array_intersect($refs, $known)) {
+        continue;
+      }
+      $store->delete((string) $key);
+      $this->stripeChargeRefunded(is_array($row['object'] ?? NULL) ? $row['object'] : [], $now);
+    }
   }
 
   /**
@@ -864,7 +969,7 @@ final class Billing {
    */
   private function stripeRefundRefs(array $obj): array {
     $refs = [];
-    foreach (['payment_intent', 'id', 'invoice', 'charge', 'latest_charge'] as $key) {
+    foreach (['payment_intent', 'id', 'invoice', 'charge', 'latest_charge', 'checkout_session'] as $key) {
       $val = $obj[$key] ?? '';
       if (is_array($val)) {
         $val = (string) ($val['id'] ?? '');
@@ -997,44 +1102,122 @@ final class Billing {
    * @param array<string, mixed> $obj
    */
   private function stripeDonationRefs(array $obj): string {
-    $email = strtolower(trim((string) ($obj['receipt_email'] ?? $obj['billing_details']['email'] ?? $obj['metadata']['email'] ?? '')));
-    $intent = (string) ($obj['payment_intent'] ?? '');
-    if (is_array($obj['payment_intent'] ?? NULL)) {
-      $intent = (string) ($obj['payment_intent']['id'] ?? '');
-    }
+    $obj = $this->enrichRefundObject($obj);
+    $intent = $this->stripeObjectId($obj['payment_intent'] ?? '');
     if ($intent === '' && str_starts_with((string) ($obj['id'] ?? ''), 'pi_')) {
       $intent = (string) $obj['id'];
     }
-    $charge = str_starts_with((string) ($obj['id'] ?? ''), 'ch_') ? (string) $obj['id'] : (string) ($obj['latest_charge'] ?? '');
-    if (is_array($obj['latest_charge'] ?? NULL)) {
-      $charge = (string) ($obj['latest_charge']['id'] ?? '');
+    $charge = str_starts_with((string) ($obj['id'] ?? ''), 'ch_') ? (string) $obj['id'] : $this->stripeObjectId($obj['latest_charge'] ?? $obj['charge'] ?? '');
+    $session = (string) ($obj['checkout_session'] ?? $obj['metadata']['checkout_session'] ?? $obj['metadata']['session'] ?? '');
+    if ($session === '' && str_starts_with((string) ($obj['id'] ?? ''), 'cs_')) {
+      $session = (string) $obj['id'];
     }
-    if ($email === '' || ($intent === '' && $charge === '')) {
+    $refs = array_values(array_filter([$session, $intent, $charge]));
+    if ($refs === []) {
       return 'ignored';
     }
     $donations = \Drupal::keyValue('gs_billing_donations');
-    $matched = FALSE;
-    foreach ($donations->getAll() as $key => $row) {
-      if (!is_array($row) || strtolower((string) ($row['email'] ?? '')) !== $email) {
+    $matches = [];
+    foreach ($refs as $ref) {
+      $row = $donations->get($ref);
+      if (is_array($row)) {
+        $matches[(string) ($row['session'] ?? $ref)] = $row;
+      }
+    }
+    if (count($matches) !== 1) {
+      if (count($matches) > 1) {
+        \Drupal::keyValue('gs_billing_review')->set('donation:' . ($charge ?: $intent ?: $session), ['refs' => $refs, 'reason' => 'ambiguous']);
+      }
+      return 'ignored';
+    }
+    $row = reset($matches);
+    $existingIntent = (string) ($row['payment_intent'] ?? '');
+    if ($existingIntent !== '' && $intent !== '' && $existingIntent !== $intent) {
+      \Drupal::keyValue('gs_billing_review')->set('donation:' . ($row['session'] ?? $intent), ['reason' => 'payment_intent_mismatch', 'existing' => $existingIntent, 'incoming' => $intent]);
+      return 'ignored';
+    }
+    if ($intent !== '' && $existingIntent === '') {
+      $row['payment_intent'] = $intent;
+    }
+    if ($charge !== '' && empty($row['charge'])) {
+      $row['charge'] = $charge;
+    }
+    $sessionKey = (string) ($row['session'] ?? $session);
+    if ($sessionKey !== '') {
+      $donations->set($sessionKey, $row);
+    }
+    if (!empty($row['payment_intent'])) {
+      $donations->set((string) $row['payment_intent'], $row);
+    }
+    if (!empty($row['charge'])) {
+      $donations->set((string) $row['charge'], $row);
+    }
+    $this->applyUnmatchedRefunds(array_values(array_filter([$sessionKey, (string) ($row['payment_intent'] ?? ''), (string) ($row['charge'] ?? '')])), \Drupal::time()->getRequestTime());
+    return 'donation_linked';
+  }
+
+  /**
+   * Match a donation whose checkout stored no payment intent by retrieving
+   * that Checkout Session from Stripe and comparing the returned ids.
+   *
+   * @param string[] $refs
+   *
+   * @return array<string, mixed>|null
+   */
+  private function donationFromRetrievedSession(array $refs): ?array {
+    $donations = \Drupal::keyValue('gs_billing_donations');
+    $hits = [];
+    $seen = [];
+    foreach ($donations->getAll() as $row) {
+      if (!is_array($row)) {
         continue;
       }
-      if ($intent !== '') {
+      $session = (string) ($row['session'] ?? '');
+      if ($session === '' || isset($seen[$session]) || !str_starts_with($session, 'cs_')) {
+        continue;
+      }
+      $seen[$session] = TRUE;
+      if (!empty($row['payment_intent']) && !empty($row['charge'])) {
+        continue;
+      }
+      $remote = $this->stripeGateway()->retrieve('/checkout/sessions/' . rawurlencode($session));
+      if ($remote === []) {
+        continue;
+      }
+      $intent = $this->stripeObjectId($remote['payment_intent'] ?? '');
+      $charge = $this->stripeObjectId($remote['latest_charge'] ?? $remote['charge'] ?? '');
+      if ($charge === '' && is_array($remote['payment_intent'] ?? NULL)) {
+        $charge = $this->stripeObjectId($remote['payment_intent']['latest_charge'] ?? '');
+      }
+      $ids = array_values(array_filter([$session, $intent, $charge]));
+      if (!array_intersect($refs, $ids)) {
+        continue;
+      }
+      if ($intent !== '' && empty($row['payment_intent'])) {
         $row['payment_intent'] = $intent;
       }
-      if ($charge !== '') {
+      if ($charge !== '' && empty($row['charge'])) {
         $row['charge'] = $charge;
       }
-      $session = (string) ($row['session'] ?? $key);
-      $donations->set($session, $row);
-      if ($intent !== '') {
-        $donations->set($intent, $row);
-      }
-      if ($charge !== '') {
-        $donations->set($charge, $row);
-      }
-      $matched = TRUE;
+      $hits[$session] = $row;
     }
-    return $matched ? 'donation_linked' : 'ignored';
+    if (count($hits) !== 1) {
+      if (count($hits) > 1) {
+        \Drupal::keyValue('gs_billing_review')->set('refund:' . implode(',', $refs), ['reason' => 'ambiguous_donation', 'refs' => $refs]);
+      }
+      return NULL;
+    }
+    $row = reset($hits);
+    $row['status'] = 'refunded';
+    $session = (string) $row['session'];
+    $donations->set($session, $row);
+    if (!empty($row['payment_intent'])) {
+      $donations->set((string) $row['payment_intent'], $row);
+    }
+    if (!empty($row['charge'])) {
+      $donations->set((string) $row['charge'], $row);
+    }
+    return $row;
   }
 
   /**
@@ -1100,9 +1283,11 @@ final class Billing {
     $nid = (int) reset($ids);
     $map = \Drupal::keyValue('gs_billing_payment_refs');
     $map->set($primary, $nid);
-    foreach ($this->stripeRefundRefs($obj) as $ref) {
+    $refs = $this->stripeRefundRefs($obj);
+    foreach ($refs as $ref) {
       $map->set($ref, $nid);
     }
+    $this->applyUnmatchedRefunds(array_merge([$primary], $refs), \Drupal::time()->getRequestTime());
   }
 
   /**

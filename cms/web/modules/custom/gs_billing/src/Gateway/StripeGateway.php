@@ -247,6 +247,21 @@ final class StripeGateway implements GatewayInterface {
    *
    * @return string[]
    */
+  /**
+   * @return array<string, mixed>
+   */
+  public function retrieve(string $path): array {
+    if ($path === '' || (!$this->transport && !$this->isConfigured())) {
+      return [];
+    }
+    try {
+      return $this->request('GET', $path, []);
+    }
+    catch (\Throwable) {
+      return [];
+    }
+  }
+
   public function invoicePaymentRefs(string $invoiceId): array {
     if ($invoiceId === '' || !$this->isConfigured()) {
       return [];

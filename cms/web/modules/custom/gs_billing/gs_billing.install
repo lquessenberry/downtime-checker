@@ -155,7 +155,7 @@ function gs_billing_update_11006(): string {
  * Install missing gs_subscription storage and fields without overwriting edits.
  */
 function gs_billing_ensure_subscription_fields(): string {
-  $made = gs_billing_ensure_crm_dependencies();
+  $made = gs_billing_repair_dependencies();
   $dir = dirname(__FILE__) . '/config/install';
   $fs = new FileStorage($dir);
   $etm = \Drupal::entityTypeManager();
@@ -189,6 +189,10 @@ function gs_billing_ensure_subscription_fields(): string {
     if ($field === '' || \Drupal\field\Entity\FieldConfig::loadByName('node', 'gs_subscription', $field)) {
       continue;
     }
+    if (!\Drupal\field\Entity\FieldStorageConfig::loadByName('node', $field)) {
+      continue;
+    }
+    unset($data['uuid'], $data['_core']);
     \Drupal\field\Entity\FieldConfig::create($data)->save();
     $made[] = $name;
   }
@@ -198,40 +202,121 @@ function gs_billing_ensure_subscription_fields(): string {
 }
 
 /**
- * Recreate CRM types and shared fields that billing and personas require.
+ * Recreate missing CRM, billing, and persona config from each module's install files.
  *
- * A partial module install can leave gs_crm enabled while field storage or
- * node types are missing. Later updates and gs_persona then fail. This only
- * creates absent config and never rewrites existing fields.
+ * A partial update can leave a module enabled while its field storage or
+ * content type is gone. Later steps then fail, including
+ * gs_subscription.field_starts_on when gs_crm never created that storage.
+ * The pass repeats until nothing new can be created, so a field instance
+ * waits for its storage and bundle. Existing config is left unchanged.
+ *
+ * @return string[]
+ */
+function gs_billing_repair_dependencies(): array {
+  foreach (['datetime', 'options', 'text', 'link'] as $module) {
+    if (!\Drupal::moduleHandler()->moduleExists($module)) {
+      try {
+        \Drupal::service('module_installer')->install([$module], FALSE);
+      }
+      catch (\Throwable) {
+        // The storage create below retries after this.
+      }
+    }
+  }
+  $made = [];
+  for ($pass = 0; $pass < 6; $pass++) {
+    $before = count($made);
+    foreach (['gs_support', 'gs_crm', 'gs_billing', 'gs_persona', 'gs_marketing'] as $module) {
+      $made = array_merge($made, gs_billing_install_missing_config($module));
+    }
+    if (count($made) === $before) {
+      break;
+    }
+  }
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  return array_values(array_unique($made));
+}
+
+/**
+ * @return string[]
+ */
+function gs_billing_install_missing_config(string $module): array {
+  $made = [];
+  try {
+    $base = \Drupal::service('extension.list.module')->getPath($module);
+  }
+  catch (\Throwable) {
+    return $made;
+  }
+  if ($base === '' || !is_dir($base . '/config/install')) {
+    return $made;
+  }
+  $fs = new FileStorage($base . '/config/install');
+  $etm = \Drupal::entityTypeManager();
+  foreach ($fs->listAll('node.type.') as $name) {
+    $bundle = substr($name, strlen('node.type.'));
+    if ($bundle === '' || $etm->getStorage('node_type')->load($bundle)) {
+      continue;
+    }
+    $data = $fs->read($name);
+    if (!$data) {
+      continue;
+    }
+    unset($data['uuid'], $data['_core']);
+    $etm->getStorage('node_type')->create($data)->save();
+    $made[] = $name;
+  }
+  foreach ($fs->listAll('field.storage.') as $name) {
+    $data = $fs->read($name);
+    $entityType = (string) ($data['entity_type'] ?? '');
+    $field = (string) ($data['field_name'] ?? '');
+    if ($entityType === '' || $field === '' || \Drupal\field\Entity\FieldStorageConfig::loadByName($entityType, $field)) {
+      continue;
+    }
+    try {
+      \Drupal\field\Entity\FieldStorageConfig::create(gs_billing_field_storage_values($data))->save();
+      $made[] = $name;
+    }
+    catch (\Throwable) {
+      // A later pass retries after the field type module is available.
+    }
+  }
+  foreach ($fs->listAll('field.field.') as $name) {
+    $data = $fs->read($name);
+    $entityType = (string) ($data['entity_type'] ?? '');
+    $bundle = (string) ($data['bundle'] ?? '');
+    $field = (string) ($data['field_name'] ?? '');
+    if ($entityType === '' || $bundle === '' || $field === '') {
+      continue;
+    }
+    if (\Drupal\field\Entity\FieldConfig::loadByName($entityType, $bundle, $field)) {
+      continue;
+    }
+    if (!\Drupal\field\Entity\FieldStorageConfig::loadByName($entityType, $field)) {
+      continue;
+    }
+    if ($entityType === 'node' && !$etm->getStorage('node_type')->load($bundle)) {
+      continue;
+    }
+    try {
+      unset($data['uuid'], $data['_core']);
+      \Drupal\field\Entity\FieldConfig::create($data)->save();
+      $made[] = $name;
+    }
+    catch (\Throwable) {
+      // Retry on the next pass.
+    }
+  }
+  return $made;
+}
+
+/**
+ * Kept for callers that still ask for the older CRM repair.
  *
  * @return string[]
  */
 function gs_billing_ensure_crm_dependencies(): array {
-  $made = [];
-  $crm = \Drupal::service('extension.list.module')->getPath('gs_crm');
-  if ($crm === '' || !is_dir($crm . '/config/install')) {
-    return $made;
-  }
-  $fs = new FileStorage($crm . '/config/install');
-  $etm = \Drupal::entityTypeManager();
-  foreach (['gs_contact', 'gs_campaign', 'gs_organization'] as $bundle) {
-    $name = 'node.type.' . $bundle;
-    if (!$etm->getStorage('node_type')->load($bundle) && ($data = $fs->read($name))) {
-      unset($data['uuid'], $data['_core']);
-      $etm->getStorage('node_type')->create($data)->save();
-      $made[] = $name;
-    }
-  }
-  foreach (['field.storage.node.field_contact', 'field.storage.node.field_industry'] as $name) {
-    $data = $fs->read($name);
-    $field = (string) ($data['field_name'] ?? '');
-    if ($field === '' || \Drupal\field\Entity\FieldStorageConfig::loadByName('node', $field)) {
-      continue;
-    }
-    \Drupal\field\Entity\FieldStorageConfig::create(gs_billing_field_storage_values($data))->save();
-    $made[] = $name;
-  }
-  return $made;
+  return gs_billing_repair_dependencies();
 }
 
 /**
@@ -322,7 +407,9 @@ function gs_billing_field_storage_values(array $data): array {
  * Repair brand databases that enabled gs_auth before subscription fields existed.
  */
 function gs_billing_update_11007(): string {
-  return gs_billing_ensure_subscription_fields();
+  $repaired = gs_billing_repair_dependencies();
+  $fields = gs_billing_ensure_subscription_fields();
+  return $repaired ? 'Repaired missing dependencies: ' . implode(', ', $repaired) . '. ' . $fields : $fields;
 }
 
 /**
@@ -336,5 +423,12 @@ function gs_billing_update_11008(): string {
  * Repair CRM and plan dependencies on databases left partly updated.
  */
 function gs_billing_update_11009(): string {
+  return gs_billing_ensure_subscription_fields();
+}
+
+/**
+ * Re-run the generic dependency repair on sites that already passed 11009.
+ */
+function gs_billing_update_11010(): string {
   return gs_billing_ensure_subscription_fields();
 }
