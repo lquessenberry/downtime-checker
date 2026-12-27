@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * @file
+ * Invalidates the Astro wiki page cache when Drupal wiki content changes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_wiki_front_entity_insert(EntityInterface $entity): void {
+  _gs_wiki_front_invalidate_entity($entity, 'insert');
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_wiki_front_entity_update(EntityInterface $entity): void {
+  _gs_wiki_front_invalidate_entity($entity, 'update');
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_wiki_front_entity_delete(EntityInterface $entity): void {
+  _gs_wiki_front_invalidate_entity($entity, 'delete');
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Daily digest writes happen on cron; drop the finished-page cache afterwards.
+ */
+function gs_wiki_front_cron(): void {
+  if (!\Drupal::hasService('gs_wiki_front.cache_invalidator')) {
+    return;
+  }
+  \Drupal::service('gs_wiki_front.cache_invalidator')->purge([], 'digest_cron');
+}
+
+/**
+ * Purge wiki cache entries related to a changed node.
+ */
+function _gs_wiki_front_invalidate_entity(EntityInterface $entity, string $op): void {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return;
+  }
+  $bundle = $entity->bundle();
+  if (!in_array($bundle, ['gs_wiki_page', 'gs_wiki_reference', 'gs_news_digest', 'gs_digest_entry'], TRUE)) {
+    return;
+  }
+  if (!\Drupal::hasService('gs_wiki_front.cache_invalidator')) {
+    return;
+  }
+  $paths = ['/wiki'];
+  if ($bundle === 'gs_wiki_page' && $entity->hasField('field_machine_name') && !$entity->get('field_machine_name')->isEmpty()) {
+    $paths[] = '/wiki/' . $entity->get('field_machine_name')->value;
+  }
+  if ($bundle === 'gs_wiki_reference' && $entity->hasField('field_wiki_slug') && !$entity->get('field_wiki_slug')->isEmpty()) {
+    $paths[] = '/wiki/' . $entity->get('field_wiki_slug')->value;
+  }
+  \Drupal::service('gs_wiki_front.cache_invalidator')->purge($paths, $bundle . ':' . $op);
+}

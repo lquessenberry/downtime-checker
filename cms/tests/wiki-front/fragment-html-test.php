@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+require_once dirname(__DIR__, 2) . '/web/modules/custom/gs_wiki_front/src/WikiFragmentBuilder.php';
+
+use Drupal\gs_wiki_front\WikiFragmentBuilder;
+
+$fail = 0;
+$ok = static function (string $label, bool $cond) use (&$fail): void {
+  echo ($cond ? 'PASS' : 'FAIL') . "  $label\n";
+  if (!$cond) {
+    $fail++;
+  }
+};
+
+$builder = new WikiFragmentBuilder();
+$index = $builder->indexHtml([
+  'title' => 'Global Status Wiki',
+  'eyebrow' => 'globalstatus.app · Reference Wiki',
+  'form_action' => '/wiki',
+  'search_domain' => 'globalstatus.app',
+  'type_chips' => [['label' => 'All types', 'url' => '/wiki', 'active' => TRUE]],
+  'groups' => [[
+    'label' => 'Place',
+    'items' => [['title' => 'Chicago', 'url' => '/wiki/chicago']],
+  ]],
+  'pyrate' => [['title' => 'Home', 'url' => '/wiki/pyrateradio-home']],
+  'ops' => [],
+]);
+$ok('index has one h1', substr_count(strtolower($index), '<h1') === 1);
+$ok('index keeps PyrateRadio', str_contains($index, 'PyrateRadio') && str_contains($index, '/wiki/pyrateradio-home'));
+$ok('index search posts to wiki and names Meilisearch hook', str_contains($index, 'data-wiki-search') && str_contains($index, '/wiki'));
+$ok('index has no Cesium', !preg_match('/cesium/i', $index));
+$ok('index has no duplicate title heading', !str_contains($index, '<h1>Global Status Wiki</h1><h1>'));
+
+$page = $builder->pageHtml([
+  'title' => 'Chicago',
+  'space_label' => 'App reference',
+  'entry_type_label' => 'Place',
+  'domains' => [['label' => 'noglobe.app', 'url' => '/wiki/domain/noglobe.app']],
+  'body_html' => '<p>Chicago is a geographic location.</p>',
+  'map_references' => [[
+    'globe_url' => '/go/wiki/chicago?kind=ref',
+    'app_domain' => 'noglobe.app',
+    'link_title' => 'View Chicago on No Globe',
+    'screenshot_url' => '/sites/default/files/wiki-refs/example.webp',
+    'screenshot_alt' => 'Chicago on noglobe.app',
+  ]],
+  'globe_links' => [],
+  'coords' => '41.8781, -87.6298',
+  'news_digests' => [],
+  'wiki_index_url' => '/wiki',
+  'news_index_url' => '/news',
+]);
+$ok('article has one h1', substr_count(strtolower($page), '<h1') === 1);
+$ok('article h1 is the page title', str_contains($page, '<h1>Chicago</h1>'));
+$ok('article keeps map screenshot', str_contains($page, '/sites/default/files/wiki-refs/example.webp') && str_contains($page, 'Chicago on noglobe.app'));
+$ok('article keeps Drupal map wrapper', str_contains($page, '/go/wiki/chicago?kind=ref'));
+$ok('article uses semantic figure', str_contains($page, '<figure') && str_contains($page, '<figcaption>'));
+$ok('article has no Cesium', !preg_match('/cesium/i', $page));
+$ok('article has no second title', substr_count($page, '<h1>') === 1);
+
+$escaped = $builder->pageHtml([
+  'title' => '<script>alert(1)</script>',
+  'body_html' => '<p>Safe body</p>',
+  'wiki_index_url' => '/wiki',
+  'news_index_url' => '/news',
+]);
+$ok('titles are escaped', !str_contains($escaped, '<script>alert(1)</script>') && str_contains($escaped, '&lt;script&gt;'));
+
+exit($fail === 0 ? 0 : 1);

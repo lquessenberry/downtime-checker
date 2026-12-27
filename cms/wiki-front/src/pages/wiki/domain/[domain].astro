@@ -1,0 +1,29 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import { fetchFragment } from '../../../lib/fragment.mjs';
+import { canonicalUrl } from '../../../lib/canonical.mjs';
+
+const domain = Astro.params.domain;
+if (domain !== 'globalstatus.app') {
+  return new Response('Not in this pilot.', { status: 404 });
+}
+const host = Astro.request.headers.get('host') || 'localhost';
+const preview = Astro.url.searchParams.get('brand_preview') || '';
+const search = new URLSearchParams(Astro.url.searchParams);
+search.set('domain', domain);
+const fragment = await fetchFragment('index', {
+  search: `?${search.toString()}`,
+  cookie: Astro.request.headers.get('cookie') || '',
+  host,
+  path: Astro.url.pathname,
+});
+if (!fragment.data?.ok) {
+  return new Response('Wiki is unavailable.', { status: fragment.status || 502 });
+}
+const origin = `${Astro.url.protocol}//${host}`;
+const canonical = canonicalUrl(origin, Astro.url.pathname, Astro.url.searchParams.toString());
+Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
+---
+<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)}>
+  <Fragment set:html={fragment.data.html} />
+</WikiLayout>

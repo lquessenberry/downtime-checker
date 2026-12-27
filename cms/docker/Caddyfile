@@ -60,7 +60,7 @@
 		path /api/* /cms/v1/* /assets/* /geo/* /icons/* /images/* /infra/* /layers-data/* /sims/* /sky/* /sounds/* /vendor/* /media/globalstatus-* /media/nuclear/*
 		not path /api/v1/*
 		# CMS feature-drop & digest endpoints are Drupal's, not the globe app's.
-		not path /api/feature-drops /api/feature-drops/* /api/digest /api/digest/*
+		not path /api/feature-drops /api/feature-drops/* /api/digest /api/digest/* /api/gs-search /api/gs-search/*
 	}
 	# Brand preview: brand-only root scripts/styles (tagged gs_brand=<brand> by
 	# globe-shell.php) and brand data/image folders (gs_brand cookie) come from the
@@ -279,5 +279,44 @@
 
 	header /jsonapi/* Cache-Control "public, max-age=300, stale-while-revalidate=600"
 
+	# Local-only Drupal fragments for the Astro wiki pilot.
+	@wikiFragments path /gs-wiki-front/*
+	handle @wikiFragments {
+		@wikiFragLocal remote_ip 127.0.0.1 ::1
+		handle @wikiFragLocal {
+			php_server
+		}
+		respond 404
+	}
+
+	# globalstatus.app wiki listing and articles. Other domains stay on Drupal.
+	# Kill switch: GS_WIKI_ASTRO=0, or create /data/wiki-front.off (Astro then
+	# proxies the same URLs back to Drupal). If Astro is down, Caddy falls
+	# through to php_server below via handle_errors.
+	@wikiAstro {
+		expression `{env.GS_WIKI_ASTRO} == "1"`
+		path /wiki /wiki/ /wiki/domain/globalstatus.app
+		path_regexp ^/wiki/[a-z0-9][a-z0-9\-]{0,160}$
+	}
+	handle @wikiAstro {
+		reverse_proxy 127.0.0.1:4321 {
+			transport http {
+				dial_timeout 1s
+				response_header_timeout 20s
+			}
+		}
+	}
+
 	php_server
+
+	handle_errors {
+		@wikiFallback {
+			expression `{env.GS_WIKI_ASTRO} == "1"`
+			path /wiki /wiki/ /wiki/domain/globalstatus.app
+			path_regexp ^/wiki/[a-z0-9][a-z0-9\-]{0,160}$
+		}
+		handle @wikiFallback {
+			php_server
+		}
+	}
 }

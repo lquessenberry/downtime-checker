@@ -35,4 +35,9 @@
 /.editorconfig
 /.gitattributes# Next.js admin panels: static build copied in by admin-ui/scripts/install-into-drupal.mjs.
 /web/admin-ui/
+# Astro wiki front build artifacts stay local; the Docker image builds them.
+/wiki-front/node_modules/
+/wiki-front/dist/
+/wiki-front/.astro/
+/wiki-front/.cache/
 .stub-local/

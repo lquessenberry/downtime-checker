@@ -1,0 +1,115 @@
+---
+import '../styles/wiki.css';
+import '../styles/brands.css';
+import { brandFor } from '../brands.mjs';
+
+const { title, domain, canonical, preview = false } = Astro.props;
+const brand = brandFor(domain);
+const home = preview ? `/?brand_preview=${encodeURIComponent(domain)}` : '/';
+const wiki = preview ? `/wiki?brand_preview=${encodeURIComponent(domain)}` : '/wiki';
+const news = preview ? `/news?brand_preview=${encodeURIComponent(domain)}` : '/news';
+const liveHost = domain === 'globalstatus.app' ? '' : `https://${domain}/`;
+---
+<!DOCTYPE html>
+<html lang="en" data-gs-brand={domain}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {brand.label}</title>
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body data-gs-brand={domain}>
+    <a href="#main-content" class="gsb-skip">Skip to main content</a>
+    {preview && (
+      <div class="gsb-preview-bar" role="region" aria-label="Brand theme preview">
+        Staging preview of {brand.label} ({domain})
+      </div>
+    )}
+    <header class="gsb-header">
+      <div class="nav">
+        <a class="brand" href={home}>
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+            <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"></circle>
+            <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"></path>
+          </svg>
+          <span>{brand.label}</span>
+        </a>
+        <nav class="links" aria-label="Primary">
+          {brand.liveLinks.map((link) => (
+            <a href={liveHost ? `${liveHost}${link.hash}` : `/${link.hash}`}>{link.title}</a>
+          ))}
+          <a href={news}>News</a>
+          <a href={wiki} class="is-active" aria-current="page">Wiki</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="signin" href={brand.actionUrl}>{brand.actionLabel}</a>
+          <a class="open" href={domain === 'globalstatus.app' ? '/globe' : brand.mapUrl}>{brand.mapCta}</a>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <div class="gsb-shell">
+        <slot />
+      </div>
+    </main>
+    <footer class="brand-foot" role="contentinfo">
+      <div class="wrap">
+        <p class="foot-brand">{brand.label}</p>
+        {brand.tagline && <p class="foot-line">{brand.tagline}</p>}
+        <ul class="foot-links">
+          <li><a href={domain === 'globalstatus.app' ? '/globe' : brand.mapUrl}>{brand.mapCta}</a></li>
+          <li><a href={news}>News</a></li>
+          <li><a href={wiki}>Wiki</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+        {brand.footerNote && <p class="foot-note">{brand.footerNote}</p>}
+      </div>
+    </footer>
+    <script is:inline>
+      (function () {
+        var form = document.querySelector('[data-wiki-search]');
+        if (!form) return;
+        var input = form.querySelector('input[type="search"]');
+        var status = form.querySelector('[data-wiki-search-status]');
+        var results = form.querySelector('[data-wiki-search-results]');
+        var domain = form.getAttribute('data-search-domain') || 'globalstatus.app';
+        function show(msg) { status.hidden = false; status.textContent = msg; }
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var q = (input.value || '').trim();
+          results.hidden = true;
+          results.innerHTML = '';
+          if (!q) { show('Enter a search term.'); return; }
+          show('Searching…');
+          fetch('/api/gs-search?q=' + encodeURIComponent(q) + '&type=gs_wiki_page&domain=' + encodeURIComponent(domain) + '&limit=20', { headers: { Accept: 'application/json' } })
+            .then(function (res) { if (!res.ok) throw new Error('unavailable'); return res.json(); })
+            .then(function (data) {
+              var hits = Array.isArray(data.hits) ? data.hits : [];
+              if (!hits.length) { show('No wiki pages matched that search.'); return; }
+              status.hidden = true;
+              results.hidden = false;
+              var ul = document.createElement('ul');
+              ul.className = 'wiki-list';
+              hits.forEach(function (hit) {
+                var slug = hit.machine_name || '';
+                if (!slug) return;
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '/wiki/' + encodeURIComponent(slug);
+                a.textContent = hit.title || slug;
+                li.appendChild(a);
+                ul.appendChild(li);
+              });
+              results.appendChild(ul);
+            })
+            .catch(function () {
+              show('Search is unavailable right now. The wiki list below is still complete.');
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>

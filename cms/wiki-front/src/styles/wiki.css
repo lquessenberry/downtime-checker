@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0F172A;
+  --gs-card-bg: #0d1424;
+  --gs-card-hover: #131d33;
+  --primary: #0EA5E9;
+  --accent: #10B981;
+  --accent-line: #10B981;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(15, 23, 42, 0.45);
+  --glow: rgba(14, 165, 233, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #0EA5E9;
+  --gs-btn-text: #05070d;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; background: var(--gs-canvas); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(60rem 28rem at 82% -6%, var(--glow), transparent 62%), var(--gs-canvas);
+  color: var(--text);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.gsb-skip { position: absolute; left: -9999px; }
+.gsb-skip:focus { left: 0; padding: .65rem 1rem; background: var(--gs-btn-bg); color: var(--gs-btn-text); }
+a { color: var(--accent-line); }
+.gsb-header { position: sticky; top: 0; z-index: 30; background: rgba(5,7,13,.82); border-bottom: 1px solid var(--line); }
+.nav { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; max-width: 92rem; margin: 0 auto; padding: 1rem 2.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); text-decoration: none; font-weight: 650; }
+.mark { width: 26px; height: 26px; }
+.links { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.links a { color: var(--muted); text-decoration: none; }
+.links a.is-active, .links a:hover { color: var(--text); }
+.nav-actions { display: flex; gap: .45rem; align-items: center; }
+.signin, .open { color: var(--text); text-decoration: none; }
+.open { padding: .48rem .95rem; border-radius: 999px; border: 1px solid var(--line); }
+.gsb-menu-btn { display: none; }
+.gsb-mobile-drawer { display: none; }
+main { flex: 1; background: var(--bg); }
+.gsb-shell { max-width: 68rem; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+h1 { margin: 0 0 .55rem; font-family: Georgia, "Iowan Old Style", Palatino, serif; font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; }
+.wiki-eyebrow { font-size: .78rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .45rem; }
+.wiki-lede, .wiki-body { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
+.wiki-group, .wiki-map, .wiki-digests { margin-top: 2rem; }
+.wiki-group h2, .wiki-map h2, .wiki-digests h2 { font-size: 1.18rem; border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
+.wiki-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .7rem; }
+.wiki-list a { display: block; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--gs-card-bg); color: var(--text); text-decoration: none; }
+.wiki-chips ul { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
+.wiki-chips a { display: inline-flex; padding: .3rem .78rem; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.wiki-chips a[aria-current="page"] { background: var(--gs-btn-bg); color: var(--gs-btn-text); }
+.wiki-search { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; align-items: end; }
+.wiki-search label { width: 100%; font-size: .9rem; color: var(--muted); }
+.wiki-search input[type="search"] { flex: 1 1 16rem; min-height: 2.75rem; padding: .55rem .9rem; border-radius: var(--radius-btn); border: 1px solid var(--line-strong); background: rgba(5,7,13,.65); color: var(--text); font: inherit; }
+.wiki-search button { min-height: 2.75rem; padding: .55rem 1.2rem; border: 0; border-radius: var(--radius-btn); background: var(--gs-btn-bg); color: var(--gs-btn-text); font: inherit; font-weight: 650; }
+.wiki-search-status, .wiki-search-results { width: 100%; }
+.wiki-badge { display: inline-flex; padding: .16rem .56rem; border-radius: 999px; border: 1px solid var(--line); font-size: .72rem; text-decoration: none; color: var(--text); }
+.wiki-refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.25rem; }
+.wiki-ref { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-btn); overflow: hidden; background: var(--gs-card-bg); }
+.wiki-ref a { color: inherit; text-decoration: none; display: block; }
+.wiki-ref img { display: block; width: 100%; height: auto; }
+.wiki-ref figcaption { padding: .85rem 1rem; }
+.wiki-ref-pending { display: flex; align-items: center; justify-content: center; aspect-ratio: 16/9; color: var(--muted); }
+.wiki-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.brand-foot { background: var(--bg); border-top: 1px solid var(--line); padding: 1.5rem 1.25rem 2rem; }
+.brand-foot .wrap { max-width: 68rem; margin: 0 auto; display: grid; gap: 1rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; list-style: none; padding: 0; }
+.foot-note { color: var(--muted); font-size: .9rem; }
+@media (max-width: 720px) {
+  .nav { grid-template-columns: 1fr auto; padding: 1rem; }
+  .links { display: none; }
+  .gsb-menu-btn { display: inline-flex; }
+  .gsb-mobile-drawer.is-open { display: block; padding: .75rem 1rem 1rem; }
+}

@@ -17,5 +17,9 @@ tests
 admin-ui/node_modules
 admin-ui/.next
 admin-ui/out
+wiki-front/node_modules
+wiki-front/dist
+wiki-front/.astro
+wiki-front/.cache
 web/admin-ui
 .stub-local
