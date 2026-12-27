@@ -199,7 +199,11 @@ function polygon(m,arr,order='lonlat',color=''){
 }
 function midpoint(pts){return pts&&pts.length?pts[Math.floor(pts.length/2)]:null;}
 function card(e,i){
- const body=e.html!=null?e.html:details(e.raw)+gallery(e.images);
+ let images=e.images;
+ if(['bm-play-tribe-migrations','bt-play-tribe-migrations'].includes(R.state.id)&&e.raw&&e.raw.id==='vouille'){
+   images=[...e.images,{src:'/bible-migrations/img/tribe-reuben.png',caption:'Tribe of Reuben — Flowering mandrake on a red field'}];
+ }
+ const body=e.html!=null?e.html:details(e.raw)+gallery(images);
  return '<article class="card" id="entry-'+i+'" data-entry="'+i+'" tabindex="-1"><div class="card-head"><div><div class="card-meta"><span class="number">'+(i+1)+'</span>'+(e.date?'<span class="date">'+esc(e.date)+'</span>':'')+(e.section?'<span class="section-tag">'+esc(e.section)+'</span>':'')+'</div><h3>'+esc(e.title)+'</h3></div></div><div class="card-body">'+body+'</div>'+
  (valid(e.lat,e.lon)?'<div class="card-actions">'+globeButton(e)+'<button type="button" class="btn small ghost" data-show-entry="'+i+'">'+(R.state.id==='bp-daniel-70-weeks'?'✝ Show on Cross Timeline':'Show on 2D map')+'</button></div>':'')+'</article>';
 }

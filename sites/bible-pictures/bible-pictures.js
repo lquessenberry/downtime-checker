@@ -18,6 +18,7 @@
 
   function srcOf(src) {
     src = String(src || "");
+    if (src === "/bible-migrations/img/tribe-reuben.png") return src + "?v=reuben-mandrake-20261227";
     if (src.charAt(0) === "/") return src;
     return BASE + src;
   }
@@ -256,7 +257,7 @@
     "/bible-migrations/img/tribe-ephraim.png": ["Shield of the Tribe of Ephraim", "Joshua 16:5–10", "Traditional heraldic shield of the tribe of Ephraim: red ox on a gold and white field."],
     "/bible-migrations/img/tribe-benjamin.png": ["Shield of the Tribe of Benjamin", "Joshua 18:11–28", "Traditional heraldic shield of the tribe of Benjamin: black wolf on blue and gold stripes."],
     "/bible-migrations/img/tribe-gad.png": ["Shield of the Tribe of Gad", "Joshua 13:24–28", "Traditional heraldic shield of the tribe of Gad: armed troop with spears and banners."],
-    "/bible-migrations/img/tribe-reuben.png": ["Shield of the Tribe of Reuben", "Joshua 13:15–23", "Traditional heraldic shield of the tribe of Reuben: kneeling figure with a staff on a red field."],
+    "/bible-migrations/img/tribe-reuben.png": ["Shield of the Tribe of Reuben", "Joshua 13:15–23", "Traditional heraldic shield of the tribe of Reuben: flowering mandrake on a red field."],
     "/bible-migrations/img/tribe-judah.png": ["Shield of the Tribe of Judah", "Joshua 15:1–12", "Traditional heraldic shield of the tribe of Judah: golden lion rampant on a blue field."],
     "/bible-migrations/img/tribe-simeon.png": ["Shield of the Tribe of Simeon", "Joshua 19:1–9", "Traditional heraldic shield of the tribe of Simeon: red towered castle on a gold field."],
     "exodus-judges-ammon.jpg": ["Statue of an Ammonite King", "Judges 10:6–9; Judges 11:32–33", "This ancient statue represents a king of Ammon, the kingdom east of the Jordan whose people fought against Israel in the days of Jephthah."],
