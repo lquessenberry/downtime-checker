@@ -15,7 +15,7 @@ function proxyDrupal(req, res) {
   const headers = { ...req.headers, host: req.headers.host, 'x-gs-wiki-front-bypass': '1' };
   return new Promise((resolve, reject) => {
     const upstream = http.request(target, { method: req.method, headers }, (up) => {
-      res.writeHead(up.statusCode || 502, withSecurityHeaders(up.headers));
+      res.writeHead(up.statusCode || 502, withSecurityHeaders(up.headers, req.headers.host || ''));
       up.pipe(res);
       up.on('end', resolve);
     });
@@ -55,13 +55,13 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', 'http://wiki-front.internal');
     if (url.pathname === '/_wiki-cache/health') {
-      res.writeHead(200, withSecurityHeaders({ 'content-type': 'application/json', 'cache-control': 'no-store' }));
+      res.writeHead(200, withSecurityHeaders({ 'content-type': 'application/json', 'cache-control': 'no-store' }, req.headers.host || '', true));
       res.end(JSON.stringify({ ok: true, cache: cache.stats() }));
       return;
     }
     if (url.pathname === '/_wiki-cache/purge' && req.method === 'POST') {
       if (!authorizeInternal(req)) {
-        res.writeHead(403, withSecurityHeaders({ 'cache-control': 'no-store' }));
+        res.writeHead(403, withSecurityHeaders({ 'cache-control': 'no-store' }, req.headers.host || '', true));
         res.end('forbidden');
         return;
       }
@@ -73,7 +73,7 @@ const server = http.createServer(async (req, res) => {
       let payload = {};
       try { payload = JSON.parse(raw || '{}'); } catch { payload = {}; }
       const removed = cache.purge(payload.all ? [] : (payload.paths || []));
-      res.writeHead(200, withSecurityHeaders({ 'content-type': 'application/json', 'cache-control': 'no-store' }));
+      res.writeHead(200, withSecurityHeaders({ 'content-type': 'application/json', 'cache-control': 'no-store' }, req.headers.host || '', true));
       res.end(JSON.stringify({ ok: true, removed }));
       return;
     }
@@ -97,7 +97,7 @@ const server = http.createServer(async (req, res) => {
           'content-type': 'text/html; charset=utf-8',
           'cache-control': 'public, max-age=60',
           'x-gs-wiki-cache': 'HIT',
-        }));
+        }, host));
         res.end(hit.body);
         return;
       }
@@ -112,7 +112,7 @@ const server = http.createServer(async (req, res) => {
       ...rendered.headers,
       'x-gs-wiki-cache': bypass ? 'BYPASS' : 'MISS',
       'cache-control': bypass || !cacheable || !mayStore({ cacheable: true, status: 200, cookie: '', privateFlag: false, search: url.search }) ? 'private, no-store' : 'public, max-age=60',
-    }));
+    }, host, bypass || !cacheable));
     res.end(rendered.body);
   }
   catch (err) {
@@ -120,7 +120,7 @@ const server = http.createServer(async (req, res) => {
       await proxyDrupal(req, res);
     }
     catch {
-      res.writeHead(502, withSecurityHeaders({ 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }));
+      res.writeHead(502, withSecurityHeaders({ 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }, req.headers.host || '', true));
       res.end('Wiki front is unavailable.');
     }
   }

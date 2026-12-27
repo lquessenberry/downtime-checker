@@ -63,6 +63,6 @@ ENV PORT=8080 \
     DRUPAL_PRIVATE_PATH=/data/private \
     DRUPAL_TRUSTED_HOSTS='^localhost$,^127\.0\.0\.1$'
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=8s CMD wget -qO- http://127.0.0.1:8080/readyz.php || exit 1
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:8080/healthz.php || exit 1
 # Starts as root only to create/chown /data on a fresh volume, then drops to user app.
 CMD ["gs-cms-start"]

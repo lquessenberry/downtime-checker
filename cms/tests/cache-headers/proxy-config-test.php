@@ -27,6 +27,7 @@ $proxy = file_get_contents($repo . '/scripts/gs-cms-proxy.conf');
 $private = file_get_contents($repo . '/scripts/gs-cms-proxy-private.conf');
 
 $ok('Caddy marks login/start/go/search private', str_contains($caddy, '@gsPrivateCms') && str_contains($caddy, 'Cache-Control "private, no-store"'));
+$ok('Caddy private headers stay host-gated to staging', str_contains($caddy, 'host globalstatus-cms-stage.fly.dev localhost 127.0.0.1'));
 $ok('Caddy private matcher includes /user/login', str_contains($caddy, '/user/login'));
 $ok('Caddy private matcher includes /start', str_contains($caddy, 'path /user/login /user/login/* /start /go/map'));
 $ok('Caddy private matcher includes /go/wiki', str_contains($caddy, '/go/wiki/*'));

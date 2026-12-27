@@ -283,7 +283,12 @@
 	# stored by shared caches. Drupal also marks these private; this keeps the
 	# header if a later handler would otherwise leave the anonymous page-cache
 	# value (max-age=300, public). 400/302 responses are not cached here.
-	@gsPrivateCms path /user/login /user/login/* /start /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
+	# Host-gated to match PrivateCacheSubscriber: live domains keep their
+	# current cache headers until Lee approves applying private headers there.
+	@gsPrivateCms {
+		host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
+		path /user/login /user/login/* /start /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
+	}
 	header @gsPrivateCms {
 		Cache-Control "private, no-store"
 		Vary Cookie

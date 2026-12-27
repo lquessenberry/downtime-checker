@@ -1,8 +1,8 @@
 FROM php:8.3-fpm-bookworm
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends nginx libcurl4-openssl-dev libxml2-dev libsqlite3-dev iputils-ping cron \
-  && docker-php-ext-install curl ctype xml sqlite3 \
+  && apt-get install -y --no-install-recommends nginx libcurl4-openssl-dev iputils-ping \
+  && docker-php-ext-install curl \
   && rm -rf /var/lib/apt/lists/* \
   && rm -f /etc/nginx/sites-enabled/default \
   && { echo 'opcache.enable=1'; echo 'opcache.memory_consumption=64'; } \
@@ -15,10 +15,7 @@ COPY scripts/gs-cms-proxy.conf /etc/nginx/gs-cms-proxy.conf
 COPY scripts/gs-cms-proxy-private.conf /etc/nginx/gs-cms-proxy-private.conf
 COPY scripts/gsa-php-fpm.conf /usr/local/etc/php-fpm.d/zz-gsa.conf
 COPY scripts/gsa-start.sh /usr/local/bin/gsa-start.sh
-RUN mkdir -p /app/data \
-  && chmod -R a+rwX /app/data \
-  && touch /app/data/mesh.lock \
-  && chmod 0666 /app/data/mesh.lock \
+RUN chmod -R a+rwX /app/data \
   && chmod +x /usr/local/bin/gsa-start.sh \
   && sed -i 's/^user /# user /' /etc/nginx/nginx.conf \
   && sed -i 's/worker_processes .*/worker_processes auto;/' /etc/nginx/nginx.conf

@@ -415,7 +415,7 @@ final class DigestController extends ControllerBase {
       '#source_commits' => array_map('strval', $page['source_commits'] ?? []),
       '#wiki_index_url' => $this->withPreview('/wiki', $preview),
       '#news_index_url' => $this->withPreview('/news', $preview),
-    ], ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_wiki_reference', 'node_list:gs_news_digest']);
+    ], ['node:' . $page['nid'], 'node_list:gs_wiki_page', 'node_list:gs_wiki_reference', 'node_list:gs_news_digest'], $space === 'operations' || (($page['audience'] ?? '') === 'staff'));
   }
 
   private function digestCardData(array $d, string $preview): array {
@@ -507,9 +507,10 @@ final class DigestController extends ControllerBase {
     return $esc;
   }
 
-  private function themedBuild(array $build, array $tags): array {
+  private function themedBuild(array $build, array $tags, bool $private = FALSE): array {
     $build['#attached']['library'][] = 'gs_digest/digest';
-    $build['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
+    $host = \Drupal::request()->getHost();
+    $build['#attached']['http_header'][] = ['X-Robots-Tag', \Drupal\gs_digest\PublicSeo::robots($host, $private)];
     $build['#cache'] = [
       'tags' => $tags,
       'contexts' => ['url.site', 'theme', 'url.query_args', 'user.permissions'],

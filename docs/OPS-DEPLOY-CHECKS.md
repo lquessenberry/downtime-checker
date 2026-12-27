@@ -7,39 +7,54 @@ until Lee asks. Nothing in this document deploys by itself.
 
 ```bash
 cd cms && composer install --no-dev
-php scripts/predeploy-cms-check.php
+DRUPAL_SQLITE_PATH=/path/to/gs.sqlite php scripts/predeploy-cms-check.php
 php cms/tests/ops/readiness-config-test.php
+php cms/tests/ops/public-seo-test.php
+DRUPAL_SQLITE_PATH=/path/to/gs.sqlite php cms/tests/ops/readyz-boot-test.php
 php cms/tests/cache-headers/proxy-config-test.php
 php cms/tests/go-redirect/redirect-unit.php
 cd cms/wiki-front && npm ci && npm test && npm run build
 python3 scripts/smoke-live-domains.py --offline-config
+python3 scripts/persist-gsapp-machine.py --all
 ```
 
-`scripts/predeploy-cms-check.php` fails if `PrivateCacheSubscriber` imports the
-nonexistent `RequestPolicy\KillSwitch` class. When `DRUPAL_SQLITE_PATH` points at
-an installed database, it also boots Drupal through `/readyz.php`.
+Fly's repeating CMS check stays on `/healthz.php`. `/readyz.php` boots Drupal and
+is for the pre-deploy step only. It fails if the expected database is missing
+and logs exception details instead of returning them.
 
 ## After an approved deploy
 
 ```bash
-python3 scripts/smoke-live-domains.py
-curl -fsS https://globalstatus-cms-stage.fly.dev/readyz.php
+python3 scripts/smoke-live-domains.py --live
+curl -fsS https://globalstatus-cms-stage.fly.dev/healthz.php
+DRUPAL_SQLITE_PATH=/data/db/gs.sqlite php /app/web/readyz.php
 ```
 
-`/healthz.php` only checks PHP and SQLite. Fly should check `/readyz.php`, which
-boots Drupal and instantiates `gs_auth.private_cache_subscriber`.
+## Live gsapp machines
 
-## Landing persistence
-
-Live landing and methodology pages currently live in Fly machine files. After
-editing `deploy/gsapp-landings/<domain>/`:
+Live apps are Alpine/nginx, root `/usr/share/nginx/html`, `/entrypoint.sh`,
+`php83`. Persist nginx and landings with:
 
 ```bash
-python3 scripts/persist-landing-files.py globalstatus.app
+python3 scripts/persist-gsapp-machine.py globalstatus.app
+# only after Lee approves:
+GS_ALLOW_FLY_UPDATE=1 python3 scripts/persist-gsapp-machine.py globalstatus.app --apply
 ```
 
-Pass those `--file-local` paths on the next approved machine update, or bake the
-same files into the image. Do not copy them only onto the ephemeral root disk.
+The script is dry-run by default and preserves machine files it is not replacing.
+Keep BusyBox `crond` and the existing crontabs on globalstatus, noglobe, and
+bigfoot. `nginx.gsa.conf` is for `globalstatus-stage` only.
+
+## Indexing switch
+
+`GS_PUBLIC_INDEX` defaults to `0`. Staging hosts, login, and staff pages stay
+noindex. Set `GS_PUBLIC_INDEX=1` only after Lee approves live wiki/news indexing.
+
+## Cost
+
+Keeping `globalstatus-cms-stage` always on uses the existing 512 MB machine.
+`cms/docs/FLY-DEPLOY.md` estimates about $3.90/month always-on versus about
+$0.60/month with auto-stop. No new machine, volume, IP, or RAM is added.
 
 ## Rollback
 
@@ -48,13 +63,3 @@ scripts/rollback-fly.sh globalstatus-cms-stage
 # only after Lee approves:
 GS_ALLOW_ROLLBACK=1 scripts/rollback-fly.sh globalstatus-cms-stage
 ```
-
-## Risks
-
-- `globalstatus-cms-stage` still serves all nine live domains. Keeping that
-  machine awake reduces idle 502s and uses the existing 512 MB machine.
-- Live nginx on the nine apps is still the currently deployed config until an
-  approved machine/image update. Repo config alone does not change production.
-- `/news` and `/api/gs-search` stay broken on live hosts until that nginx update.
-- Brand sitemap 500s need the Drupal field-safety and digest sitemap hooks on
-  the CMS image, plus nginx proxying `/sitemap.xml`.

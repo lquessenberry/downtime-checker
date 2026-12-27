@@ -55,14 +55,13 @@ $ok('readyz boots DrupalKernel', str_contains($readyz, 'DrupalKernel::createFrom
 $ok('readyz instantiates private_cache_subscriber', str_contains($readyz, 'gs_auth.private_cache_subscriber'));
 
 $sqlite = getenv('DRUPAL_SQLITE_PATH') ?: '';
+$ok('predeploy requires DRUPAL_SQLITE_PATH for a real Drupal boot', $sqlite !== '' && is_file($sqlite), 'set DRUPAL_SQLITE_PATH to an installed CMS database');
 if ($sqlite !== '' && is_file($sqlite) && filesize($sqlite) > 0 && is_file($autoload)) {
   $cmd = 'DRUPAL_SQLITE_PATH=' . escapeshellarg($sqlite) . ' php ' . escapeshellarg($cms . '/docker/readyz.php');
-  exec($cmd . ' 2>&1', $bootOut, $bootCode);
+  exec($cmd . ' 2>/tmp/gs-predeploy-readyz.err', $bootOut, $bootCode);
   $body = implode("\n", $bootOut);
   $ok('readyz boots the configured Drupal database', $bootCode === 0 && str_contains($body, '"container":"ok"'), $body);
-}
-else {
-  echo "ok " . (++$count) . " - skipped live Drupal boot (no DRUPAL_SQLITE_PATH)\n";
+  $ok('readyz public JSON does not include exception text', !str_contains($body, 'Argument #1'));
 }
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";

@@ -90,6 +90,7 @@ test('security headers are consistent', () => {
   assert.equal(headers['x-content-type-options'], SECURITY_HEADERS['x-content-type-options']);
   assert.equal(headers['x-frame-options'], 'SAMEORIGIN');
   assert.equal(headers['x-robots-tag'], 'noindex');
+  assert.equal(withSecurityHeaders({}, 'globalstatus.app')['x-robots-tag'], 'noindex');
 });
 
 test('kill switch returns Drupal when disabled or flagged off', () => {

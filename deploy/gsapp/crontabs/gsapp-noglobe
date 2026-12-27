@@ -1,0 +1,4 @@
+# gsapp-noglobe keeps its existing BusyBox crontab, including the daily
+# SQLite board backup already installed on the live machine.
+# Do not replace /etc/crontabs/root from this repo unless Lee supplies
+# the current live file. The entrypoint starts crond only when that file exists.

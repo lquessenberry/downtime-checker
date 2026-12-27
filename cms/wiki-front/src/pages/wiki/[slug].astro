@@ -30,10 +30,10 @@ if (fragment.status === 403) {
 if (!fragment.data?.ok) {
   return new Response('Wiki is unavailable.', { status: 502, headers: withSecurityHeaders({ 'Cache-Control': 'private, no-store' }) });
 }
-const canonical = canonicalUrl(host, `/wiki/${slug}`, Astro.url.searchParams.toString());
+const canonical = fragment.data.canonical_url || canonicalUrl(host, `/wiki/${slug}`, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 Astro.response.headers.set('Cache-Control', fragment.data.cacheable ? 'public, max-age=60' : 'private, no-store');
-for (const [key, value] of Object.entries(withSecurityHeaders())) {
+for (const [key, value] of Object.entries(withSecurityHeaders({}, host, !fragment.data.cacheable))) {
   Astro.response.headers.set(key, value);
 }
 ---

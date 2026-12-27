@@ -84,6 +84,51 @@ function gs_brand_base_preprocess_html(array &$variables): void {
     'gs_brand_theme_color',
   ];
 
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $path = \Drupal::request()->getPathInfo();
+  $host = \Drupal::request()->getHost();
+  $domain = \Drupal\gs_digest\DomainRegistry::domainFromHost($host) ?: (string) ($brand['domain'] ?? 'globalstatus.app');
+  $title = is_array($variables['head_title'] ?? NULL) ? implode(' | ', array_filter($variables['head_title'])) : (string) ($brand['label'] ?? 'Wiki');
+  $canonical = '';
+  $description = (string) ($brand['tagline'] ?? $title);
+  $ogType = 'website';
+  if (str_starts_with($path, '/wiki')) {
+    $canonical = 'https://' . $domain . $path;
+    $ogType = 'article';
+    if (preg_match('#^/wiki/([a-z0-9][a-z0-9\-]{0,160})$#', $path, $m) && \Drupal::hasService('gs_digest.reader')) {
+      $page = \Drupal::service('gs_digest.reader')->loadWikiPage($m[1]);
+      if (is_array($page)) {
+        $canonical = \Drupal\gs_digest\PublicSeo::wikiCanonical($page);
+        $description = \Drupal\gs_digest\PublicSeo::description((string) (($page['framing_note'] ?? '') ?: ($page['body_md'] ?? '')), (string) $page['title']);
+        $title = (string) $page['title'] . ' | ' . ($brand['label'] ?? $domain);
+      }
+    }
+  }
+  elseif (str_starts_with($path, '/news')) {
+    $canonical = 'https://' . $domain . $path;
+    $ogType = 'article';
+    $description = \Drupal\gs_digest\PublicSeo::description($description, $title);
+  }
+  if ($canonical !== '') {
+    $variables['gs_seo_canonical'] = $canonical;
+    $variables['gs_seo_description'] = $description;
+    $variables['gs_seo_og_type'] = $ogType;
+    $variables['gs_seo_jsonld'] = json_encode([
+      '@context' => 'https://schema.org',
+      '@graph' => [
+        ['@type' => 'WebSite', 'name' => $brand['label'] ?? $domain, 'url' => 'https://' . $domain . '/'],
+        ['@type' => $ogType === 'article' ? 'Article' : 'WebPage', 'headline' => $title, 'description' => $description, 'url' => $canonical],
+        ['@type' => 'BreadcrumbList', 'itemListElement' => [
+          ['@type' => 'ListItem', 'position' => 1, 'name' => $brand['label'] ?? $domain, 'item' => 'https://' . $domain . '/'],
+          ['@type' => 'ListItem', 'position' => 2, 'name' => str_starts_with($path, '/news') ? 'News' : 'Wiki', 'item' => 'https://' . $domain . (str_starts_with($path, '/news') ? '/news' : '/wiki')],
+          ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => $canonical],
+        ]],
+      ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $variables['#cache']['contexts'][] = 'url.path';
+  }
+  unset($route);
+
   // Use each domain's own favicon (No Globe carries its custom favicon on live).
   $favicon = $brand['domain'] === 'noglobe.app'
     ? 'https://gsapp-noglobe.fly.dev/favicon.png?v=ng20261225a'

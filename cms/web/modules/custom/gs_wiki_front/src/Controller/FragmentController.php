@@ -81,6 +81,7 @@ final class FragmentController extends ControllerBase {
       'title' => (string) $page['title'],
       'domain' => $domain,
       'canonical_path' => '/wiki/' . rawurlencode((string) $page['slug']),
+      'canonical_url' => \Drupal\gs_digest\PublicSeo::wikiCanonical($page),
       'description' => $this->pageDescription($page),
       'html' => $html,
     ], $request, 200);

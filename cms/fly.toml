@@ -30,6 +30,8 @@ kill_timeout = '20s'
   GS_WIKI_ASTRO = '1'
   GS_WIKI_FRONT_UPSTREAM = 'globalstatus-wiki-front-stage.internal:4321'
   GS_WIKI_ASTRO_ORIGIN = 'http://globalstatus-wiki-front-stage.internal:4321'
+  # Live wiki/news indexing stays off until Lee sets this to 1.
+  GS_PUBLIC_INDEX = '0'
   # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT,
   # GS_WIKI_FRONT_SECRET, and DATABASE_URL if DB_DRIVER=pgsql.
 
@@ -52,9 +54,9 @@ kill_timeout = '20s'
   [[http_service.checks]]
     grace_period = '30s'
     interval = '30s'
-    timeout = '8s'
+    timeout = '5s'
     method = 'GET'
-    path = '/readyz.php'
+    path = '/healthz.php'
 
 # One volume = one machine. SQLite and public/private files live here.
 # Daily Fly snapshots, kept 14 days (first 10 GB of snapshots are free).
