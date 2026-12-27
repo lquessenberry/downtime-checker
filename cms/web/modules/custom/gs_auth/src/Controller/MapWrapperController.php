@@ -297,9 +297,23 @@ final class MapWrapperController extends ControllerBase {
       if (!$ids) {
         return [];
       }
+      // Match the wiki page order (ControlPlaneReader::fetchWikiReferences):
+      // field_sort_delta (missing = 0), then node id.
+      $refs = [];
       foreach ($storage->loadMultiple($ids) as $ref) {
+        $delta = 0;
+        if ($ref->hasField('field_sort_delta') && !$ref->get('field_sort_delta')->isEmpty()) {
+          $delta = (int) $ref->get('field_sort_delta')->value;
+        }
+        $refs[] = [$delta, (int) $ref->id(), $ref];
+      }
+      usort($refs, static fn(array $a, array $b): int => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
+      foreach ($refs as [, , $ref]) {
         $url = $ref->hasField('field_globe_url') ? trim((string) ($ref->get('field_globe_url')->uri ?? '')) : '';
         if ($url === '') {
+          // The wiki page skips empty links but still counts them in ?ref=,
+          // so keep the slot to keep indexes aligned.
+          $out[] = ['url' => '', 'domain' => ''];
           continue;
         }
         $domain = '';

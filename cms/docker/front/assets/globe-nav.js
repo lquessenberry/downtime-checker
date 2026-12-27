@@ -72,9 +72,64 @@
     }
     return hit;
   }
+  // Wrapped wiki visits (/go/wiki/..., data-gs-sg="1"): remember the layers named in the
+  // original request URL (map-link.js later rewrites the address bar). Package gating and
+  // Drupal rules still decide whether a layer may turn on; this only lets the globe show the
+  // existing unlock prompt for a requested layer that gating keeps off.
+  var wikiWanted = null;
+  function isWikiVisit() {
+    var sc = d.querySelector('script[src*="/gs-front/globe-nav.js"]');
+    return !!(sc && sc.getAttribute("data-gs-sg") === "1");
+  }
+  function wikiRequested() {
+    if (!wikiWanted) {
+      wikiWanted = [];
+      var search = location.search;
+      try { var nav = performance.getEntriesByType("navigation")[0]; if (nav && nav.name) search = new URL(nav.name).search; } catch (e) { /* use current */ }
+      var on = new URLSearchParams(search).get("on") || "";
+      on.split(",").forEach(function (tok) {
+        tok = tok.trim();
+        if (tok.length > 2 && tok.charAt(1) === ":") tok = tok.slice(2);
+        if (tok && wikiWanted.indexOf(tok) < 0) wikiWanted.push(tok);
+      });
+    }
+    return wikiWanted;
+  }
+  function licenceOpen() {
+    var el = d.getElementById("licence-ack");
+    if (!el || el.hidden || el.getAttribute("aria-hidden") === "true") return false;
+    try { var st = w.getComputedStyle(el); if (st.display === "none" || st.visibility === "hidden") return false; } catch (e) {}
+    return true;
+  }
+  function promptLockedWikiLayers() {
+    if (!isWikiVisit()) return;
+    var locked = wikiRequested().filter(function (k) { return lockedBy(k).length > 0; });
+    if (!locked.length) return;
+    var key = locked[0], pk = lockedBy(key);
+    var tries = 0;
+    (function show() {
+      tries += 1;
+      if (licenceOpen()) { if (tries < 600) setTimeout(show, 500); return; }
+      if (d.querySelector(".gs-unlock")) return;
+      var el = d.querySelector('[data-xl-toggle="' + key + '"],[data-layer-toggle="' + key + '"],[data-cf-toggle="' + key + '"]');
+      prompt(key, pk, el ? labelOf(el, key) : key);
+    })();
+  }
   function keyOf(el) { return el.getAttribute("data-layer-toggle") || el.getAttribute("data-xl-toggle") || el.getAttribute("data-cf-toggle") || el.getAttribute("data-sdr-toggle") || ""; }
   function isOn(el) { return el.classList.contains("on") || el.getAttribute("aria-pressed") === "true" || el.checked === true; }
-  function labelOf(el, key) { var t = (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " "); return t ? t.slice(0, 80) : key; }
+  function labelOf(el, key) {
+    // Use the layer name only: the button text also holds the pin-count badge ("20"), which
+    // used to run into the name ("Unlock Ancient Ruins of Asia20").
+    var t = el.getAttribute("aria-label") || "";
+    if (!t.trim()) { var nm = el.querySelector(".layer-name"); t = nm ? nm.textContent : ""; }
+    if (!t.trim()) {
+      var c = el.cloneNode(true), badges = c.querySelectorAll(".layer-meta, [data-xl-count], em");
+      for (var i = 0; i < badges.length; i += 1) badges[i].remove();
+      t = c.textContent || "";
+    }
+    t = t.trim().replace(/\s+/g, " ");
+    return t ? t.slice(0, 80) : key;
+  }
 
   function prompt(key, pk, label) {
     var old = d.querySelector(".gs-unlock"); if (old) old.remove();
@@ -160,7 +215,7 @@
         });
       })
       .catch(function () { /* CMS asleep or down: stay open, signed out */ })
-      .then(function () { render(); mark(); });
+      .then(function () { render(); mark(); promptLockedWikiLayers(); });
   }
   load();
 
