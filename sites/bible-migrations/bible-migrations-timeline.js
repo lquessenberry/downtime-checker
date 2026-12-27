@@ -867,7 +867,8 @@
       var who = S.tribe === "all" ? "All Tribes" : META[S.tribe].label;
       era.innerHTML = '<div class="bmt-era-date">' + esc(yearLabel(yearAt(S.t))) + ' · ' + Math.round(S.t * 100) + '%</div>' +
         '<div class="bmt-era-title">' + esc(stage.title) + '</div>' +
-        '<div class="bmt-era-text"><b>' + esc(who) + ':</b> ' + esc(stage.text) + '</div>';
+        '<div class="bmt-era-text"><b>' + esc(who) + ':</b> ' + esc(stage.text) + '</div>' +
+        (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("migration-stage|" + STAGES.indexOf(stage), true) : "");
     }
     var bl = el.querySelector("#bmt-battle-list");
     if (bl) {
@@ -920,6 +921,7 @@
     S.card.querySelector(".bmt-body").innerHTML =
       '<div class="bmt-battle-card">' +
         '<div class="bmt-battle-head"><img class="bmt-battle-icon" src="' + swordIcon(S.tribe === "all" ? "#f3c969" : css(S.tribe)) + '" alt="Crossed swords" /><div><div class="bmt-battle-name">' + esc(b.name) + '</div><div class="bmt-battle-date">' + esc(b.date) + '</div></div></div>' +
+        (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("bm-play-tribe-migrations|" + b.name, false) : "") +
         '<dl>' +
           '<dt>Date</dt><dd>' + esc(b.date) + '</dd>' +
           '<dt>Tribe(s) / Migrating People</dt><dd>' + cols + ' ' + esc(names.join(", ")) + '</dd>' +

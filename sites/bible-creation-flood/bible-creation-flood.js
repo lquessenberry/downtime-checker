@@ -455,6 +455,7 @@
               '<span class="bcfl-badge bcfl-badge-cyan">' + esc(jb.dateAM) + '</span>' +
             '</div>' +
           '</div>' +
+          (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("bcf-adam-to-jesus|jesus-birth", false) : "") +
           '<div class="bcfl-detail-grid">' +
             '<div class="bcfl-detail-col"><div class="bcfl-detail-label">How Scripture &amp; Chronology Confirm It (' + esc(jb.ref) + ')</div>' + esc(jb.math) + '</div>' +
             '<div class="bcfl-detail-col"><div class="bcfl-detail-label">Revelation 12:1–5 Astronomical Sign</div>' + esc(jb.overlaps) + '</div>' +
@@ -494,6 +495,7 @@
             '<span class="bcfl-badge bcfl-badge-gold">Lifespan: ' + p.lifespan + ' yrs</span>' +
           '</div>' +
         '</div>' +
+        (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("bcf-adam-to-jesus|" + p.name, false) : "") +
         '<div class="bcfl-detail-grid">' +
           '<div class="bcfl-detail-col"><div class="bcfl-detail-label">How the Bible Confirms It (' + esc(p.ref) + ')</div>' + esc(p.math) + '</div>' +
           '<div class="bcfl-detail-col"><div class="bcfl-detail-label">Notable Overlaps &amp; Context</div>' + esc(p.overlaps) + '</div>' +

@@ -471,8 +471,53 @@ function gazetteerEntry(p,g){
 }
 async function gazetteer(){return get(A+'gazetteer.json');}
 function addGaz(m,p,g){
- const e=gazetteerEntry(p,g);const d=e._desc;delete e._desc;return addEntry(m,e,{desc:d});
+ const e=gazetteerEntry(p,g);const d=e._desc;delete e._desc;
+ const i=addEntry(m,e,{desc:d});
+ if(R.studyPictures&&['btl-smart-search','btl-map-builder','btl-distance','btl-elevation'].includes(R.studyPictureLayer)){
+   const pic=R.studyPlace(p.n,p.la,p.lo);
+   if(pic){m.entries[i].images=[pic];const pin=m.pins.find(x=>x.entry===i);if(pin)pin.image=pic;}
+ }
+ return i;
 }
+let studyPlaceIndex=null;
+R.loadStudyPictures=async function(){
+ R.studyPictures=await get('/bible-reader/data/study-pictures.json');
+ return R.studyPictures;
+};
+R.studyPic=function(layer,key){
+ const d=R.studyPictures;if(!d)return null;
+ const f=d.map[layer+'|'+key];return f?d.catalog[f]||null:null;
+};
+R.studyThumb=function(p){
+ if(!p)return '';
+ return '<span class="study-picture">'+img(p.src,p.title||p.caption||'Bible history illustration')+
+ '<span class="study-picture-caption">'+esc(p.title||'')+'</span></span>';
+};
+R.studyHtml=function(layer,key){return R.studyThumb(R.studyPic(layer,key));};
+R.studyPlace=function(name,lat,lon){
+ const d=R.studyPictures;if(!d)return null;
+ if(!studyPlaceIndex){
+   studyPlaceIndex=new Map();
+   for(const p of d.geo.places){
+     const n=p[0].toLowerCase(),b=n.replace(/ \d+$/,'');
+     for(const k of new Set([n,b])){if(!studyPlaceIndex.has(k))studyPlaceIndex.set(k,[]);studyPlaceIndex.get(k).push(p);}
+   }
+ }
+ const list=studyPlaceIndex.get(String(name||'').toLowerCase().trim());
+ if(!list||!list.length)return null;
+ let best=list[0];
+ if(valid(lat,lon)){
+   let bd=Infinity;
+   for(const p of list){const dd=(p[1]-lat)**2+(p[2]-lon)**2;if(dd<bd){bd=dd;best=p;}}
+ }
+ const c=d.catalog[d.geo.files[best[3]]];
+ if(!c)return null;
+ return best[4]?c:{...c,caption:'Nearby region: '+c.caption};
+};
+R.studyPerson=function(i){
+ const d=R.studyPictures;if(!d)return '';
+ return R.studyThumb(d.catalog[d.geo.files[d.geo.people[i]]]);
+};
 function addGeometryEntries(m,arr,opts={}){
  for(const e of arr||[]){
    let collected=[];
@@ -568,6 +613,16 @@ async function generic(id){
    }
    if(['be-paul','be-churches','fj-play-fall-jerusalem','fj-era6-fall-jerusalem','bg-play-life-of-jesus'].includes(id)&&!m.lines.length)connect(m);
    if(id.startsWith('bt-')||id.includes('-play-'))m.timeline=true;
+ }
+ if(['ba-ev-covenants','ba-ev-prophecies','ba-ev-visions','ba-ev-judgments','ba-ev-miracles-battles'].includes(id)){
+   await R.loadStudyPictures();
+   for(const e of m.entries){
+     if(!e.images.length){const p=R.studyPic(id,e.title);if(p)e.images.push(p);}
+   }
+   for(const p of m.pins)if(!p.image)p.image=m.entries[p.entry]?.images[0]||null;
+ }
+ if(id==='bcf-adam-to-jesus'&&d&&d.extra&&d.extra.jesusBirth){
+   m.after+='<section class="panel">'+gallery(imagesOf(d.extra.jesusBirth))+'</section>';
  }
  if(d&&d.credit)m.credit=d.credit;
  // Add catalog illustrations to JSON-backed entries as well.

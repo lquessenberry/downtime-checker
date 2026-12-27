@@ -190,6 +190,23 @@ for(const [sel,files] of (priv['bible-pictures']||{}).AUTO_PANELS||[]){
  }
 }
 
+// Add study illustrations only to the requested globalbiblehistory categories.
+const study=pics.getStudyPictures();
+function studyPicture(f){return catalog[f]||null;}
+const studyMap={};
+for(const [k,fs] of Object.entries(study.keys))if(studyPicture(fs[0]))studyMap[k]=fs[0];
+for(const [id,item] of Object.entries(layers)){
+ if(!['bm-play-tribe-migrations','bt-play-tribe-migrations','bcf-adam-to-jesus','bg-play-life-of-jesus','be-tribes'].includes(id))continue;
+ for(const e of item.entries||[]){
+   if(e.sceneImages&&e.sceneImages.length)continue;
+   const f=studyMap[id+'|'+(e.name||e.title)];
+   if(f)e.sceneImages=[studyPicture(f)];
+ }
+ if(id==='bcf-adam-to-jesus'&&item.extra&&item.extra.jesusBirth){
+   item.extra.jesusBirth={...item.extra.jesusBirth,sceneImages:[studyPicture(studyMap['bcf-adam-to-jesus|jesus-birth'])]};
+ }
+}
+
 // Write per-layer files so the reader only downloads the selected study.
 const write=(name,data)=>fs.writeFileSync(path.join(outRoot,'data',name),JSON.stringify(data));
 for(const [id,item] of Object.entries(layers))write(id+'.json',item);
@@ -211,6 +228,12 @@ for(const [id,r] of wanted){
  meta[id]={id,name:r.name,category:r.group,sub:reg.sub||'',desc:reg.desc||'',color:reg.color||'#e8c477',credit:reg.credit||'',kind:reg.kind||''};
 }
 write('catalog.json',{version:process.argv[4],categories,layers:meta,panelImages});
+const studyFiles=new Set([...Object.values(studyMap),...study.geo.files]);
+write('study-pictures.json',{
+ map:studyMap,
+ geo:study.geo,
+ catalog:Object.fromEntries([...studyFiles].filter(f=>catalog[f]).map(f=>[f,catalog[f]]))
+});
 write('tools.json',{
  catalog:Object.values(catalog),
  auto,

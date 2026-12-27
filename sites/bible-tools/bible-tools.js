@@ -290,6 +290,21 @@
    * TOOL 1: Kings & Prophets Side-by-Side Synchronism (1050–586 BC)
    * ========================================================================= */
   var kpTimer = null;
+  function studyPic(key, compact) {
+    return root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html(key, compact !== false) : "";
+  }
+  function studyPlacePic(name, lat, lon) {
+    return root.GsaBibleStudyPic ? root.GsaBibleStudyPic.placeHtml(name, lat, lon, true) : "";
+  }
+  function searchPic(rec) {
+    if (!root.GsaBibleStudyPic) return "";
+    if (rec.picLayer) {
+      var h = root.GsaBibleStudyPic.eventHtml(rec.picLayer, rec.name, true);
+      if (h) return h;
+    }
+    return studyPlacePic(rec.kind === "Place" ? rec.name : "", rec.lat, rec.lon);
+  }
+
   function openKingsProphets() {
     var key = "btl-kings-prophets";
     var p = createPanel(key, "Kings & Prophets Synchronism (1050–586 BC)", { wide: true });
@@ -390,6 +405,13 @@
             return '<span class="btl-badge btl-badge-prophet" title="' + esc(pr.note + " (" + pr.ref + ")") + '">Prophet ' + esc(pr.name) + ' (' + esc(pr.dateLabel) + ')</span>';
           }).join("") + '</div>';
         }
+        var activePictures = actUnited.concat(actIsr, actJud, actPro);
+        var seenPictures = {};
+        html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + activePictures.map(function (k) {
+          if (seenPictures[k.name]) return "";
+          seenPictures[k.name] = true;
+          return '<div style="flex:1 1 120px;min-width:0;"><strong>' + esc(k.name) + '</strong>' + studyPic("btl-kings-prophets|" + k.name) + '</div>';
+        }).join("") + '</div>';
         activeBox.innerHTML = html;
 
         function renderCol(list, el, accent) {
@@ -402,6 +424,7 @@
               '</div>' +
               '<div class="btl-meta">' + esc(k.dateLabel) + ' · ' + esc(k.dynasty) + ' · Capital: ' + esc(k.capital) + '</div>' +
               (k.coreg ? '<div class="btl-meta" style="color:#fcd34d;">Co-regency / Rival: ' + esc(k.coreg) + '</div>' : '') +
+              studyPic("btl-kings-prophets|" + k.name) +
               '<div class="btl-note">' + esc(k.note) + '</div>' +
               '<div class="btl-ref">' + esc(k.ref) + '</div>' +
             '</button>';
@@ -476,7 +499,7 @@
           '</div>' +
         '</div>' +
         '<div class="btl-pt-band-legend" aria-label="Church History era bands, AD 100 to Present">' + (Array.isArray(data.churchBands) ? data.churchBands : []).map(function (b) {
-          return '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + '</span>';
+          return '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + studyPic("btl-parallel-church|" + b.label) + '</span>';
         }).join("") + '</div>' +
         '<div class="btl-pt-wrap"></div>' +
         '<div class="btl-card btl-pt-detail"><div class="btl-meta">Click any timeline bar to fly the 3D globe to its region and view dated details.</div></div>' +
@@ -505,6 +528,7 @@
             '<span class="btl-badge ' + badgeCls(it.badge) + '">' + esc(it.badge) + '</span>' +
           '</div>' +
           '<div class="btl-meta">' + esc(it.dl) + ' · ' + esc(it.region) + '</div>' +
+          studyPic("btl-parallel-timeline|" + it.name, false) +
           '<div class="btl-note">' + esc(it.summary) + '</div>' +
           (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '') +
           (it.name === "Birth of Jesus in Bethlehem" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
@@ -739,6 +763,7 @@
           '</div>' +
           '<div class="btl-card">' +
             '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lin.title) + ' <span class="btl-badge btl-badge-chron">' + esc(lin.dateLabel) + '</span></div>' +
+            studyPic("btl-genealogy|" + lin.title, false) +
             '<div class="btl-note">' + esc(lin.summary) + '</div>' +
             '<div class="btl-ref">' + esc(lin.ref) + '</div>' +
             lin.branches.map(function (br) {
@@ -774,7 +799,7 @@
             if (idx > 0) {
               html += '<span class="btl-gen-edge">&rarr; ' + esc(step.rel) + (step.ref ? ' (' + esc(step.ref) + ')' : '') + ' &rarr;</span>';
             }
-            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + '</span>';
+            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.personHtml(step.idx) : "") + '</span>';
           });
           html += '</div>';
           resEl.innerHTML = html;
@@ -829,6 +854,7 @@
           });
           det.innerHTML =
             '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lf.name) + ' — ' + lf.lifespan + ' years <span class="btl-badge btl-badge-chron">' + esc(lf.dateLabel) + '</span></div>' +
+            studyPic("btl-genealogy-lifespans|" + lf.name, false) +
             '<div class="btl-note">' + esc(lf.note) + ' (' + esc(lf.ref) + ')</div>' +
             '<div class="btl-meta" style="margin-top:4px;"><strong>Lived at the same time as (' + ov.length + '):</strong> ' + esc(ov.join(", ")) + '</div>';
         }
@@ -942,7 +968,7 @@
           ? '<div style="font-size:11.5px;font-weight:700;color:#93c5fd;margin-bottom:4px;">Route Waypoints (' + waypoints.length + ')</div>' +
             waypoints.map(function (w, idx) {
               return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:2px 0;">' +
-                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span></span>' +
+                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span>' + studyPlacePic(w.name, w.lat, w.lon) + '</span>' +
                 '<button type="button" class="btl-btn is-muted" style="padding:2px 6px;font-size:10.5px;" data-rm="' + idx + '">&times;</button>' +
               '</div>';
             }).join("")
@@ -1249,6 +1275,10 @@
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Distance</div><div class="btl-stat-val">' + totalMi.toFixed(1) + ' mi</div><div class="btl-stat-sub">' + totalKm.toFixed(1) + ' km</div></div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Elevation Range</div><div class="btl-stat-val">' + minM + ' m to ' + maxM + ' m</div><div class="btl-stat-sub">' + Math.round(minM * 3.28084) + ' ft to ' + Math.round(maxM * 3.28084) + ' ft</div></div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Ascent</div><div class="btl-stat-val">+' + Math.round(ascent) + ' m</div><div class="btl-stat-sub">+' + Math.round(ascent * 3.28084) + ' ft climb</div></div>' +
+        '<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;">' + pts.map(function (pt) {
+        var h = studyPic("btl-elevation|" + pt.name) || studyPlacePic(pt.name || "", pt.lat, pt.lon);
+        return '<div style="flex:1 1 140px;min-width:0;"><strong>' + esc(pt.name || "") + '</strong>' + h + '</div>';
+      }).join("") + '</div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Descent</div><div class="btl-stat-val">−' + Math.round(descent) + ' m</div><div class="btl-stat-sub">−' + Math.round(descent * 3.28084) + ' ft drop</div></div>';
     }
 
@@ -1328,6 +1358,7 @@
         var lay = evData.layers[lk];
         (lay.pins || []).forEach(function (pin) {
           records.push({
+            picLayer: lk,
             kind: "Event",
             name: pin.name,
             modern: pin.place || "",
@@ -1350,6 +1381,7 @@
         var j = jrnData.journeys[jk];
         (j.stops || []).forEach(function (st) {
           records.push({
+            picLayer: jk,
             kind: "Journey Stop",
             name: st.name,
             modern: j.name || "",
@@ -1432,6 +1464,7 @@
           '</div>' +
           '<div class="btl-meta">' + esc(rec.dl) + ' · ' + esc(rec.kind) + ' (' + esc(rec.type) + ')' + (rec.modern ? ' · <strong>Modern:</strong> ' + esc(rec.modern) : '') + '</div>' +
           (rec.alts && rec.alts.length ? '<div class="btl-meta"><strong>Alternate Spellings:</strong> ' + esc(rec.alts.join(", ")) + '</div>' : '') +
+          searchPic(rec) +
           (rec.desc ? '<div class="btl-note">' + esc(rec.desc) + '</div>' : '') +
           (rec.verses && rec.verses.length ? '<div class="btl-ref">Scripture (' + rec.vc + '): ' + esc(rec.verses.slice(0, 8).join(", ")) + (rec.vc > 8 ? " (+" + (rec.vc - 8) + " more)" : "") + '</div>' : '') +
           '<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.2);">' +
@@ -1463,6 +1496,7 @@
               '<strong style="font-size:12.5px;color:#f8fafc;">' + esc(r.name) + '</strong>' +
               '<span class="btl-badge ' + confBadge(r.conf) + '">' + esc(r.kind) + ' · ' + esc(r.conf) + '</span>' +
             '</div>' +
+            searchPic(r) +
             '<div class="btl-meta">' + esc(r.dl) + (r.modern ? ' · Modern: ' + esc(r.modern) : '') + '</div>' +
             (r.verses && r.verses.length ? '<div class="btl-ref">' + esc(r.verses.slice(0, 4).join(", ")) + '</div>' : '') +
           '</button>';
@@ -1561,6 +1595,7 @@
           '</div>' +
           '<div style="font-size:14px;font-weight:800;color:#f8fafc;margin-top:6px;">' + esc(st.name) + '</div>' +
           '<div class="btl-meta">' + esc(st.place) + '</div>' +
+          studyPic("btl-guided-stories|" + st.name, false) +
           '<div class="btl-note" style="font-size:12.5px;color:#e2e8f0;margin-top:6px;">' + esc(st.story) + '</div>' +
           '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>' +
           (/Birth in Bethlehem|Born in Bethlehem/.test(st.name || "") && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
@@ -1760,9 +1795,10 @@
           var pr = data.priest || {};
           detail.innerHTML =
             '<div style="font-size:15px;font-weight:800;color:#f8fafc;">' + esc(pr.name) + '</div>' +
-            (pr.points || []).map(function (pt) {
+            (pr.points || []).map(function (pt, pi) {
               return '<div class="btl-card" style="margin-top:7px;">' +
                 '<div style="font-weight:700;color:#fde68a;">' + esc(pt.title) + '</div>' +
+                studyPic("btl-tabernacle-priesthood|priest-" + pi, false) +
                 '<div class="btl-note">' + esc(pt.text) + '</div>' +
                 '<div class="btl-row" style="margin-top:5px;">' + refButtons(pt.ref) + '</div>' +
               '</div>';
@@ -1789,6 +1825,7 @@
           '</div>' +
           '<div class="btl-card" style="margin-top:8px;">' +
             '<div style="font-weight:800;color:#f8fafc;">' + esc(it.name) + '</div>' +
+            studyPic("btl-tabernacle-priesthood|" + it.id, false) +
             '<div class="btl-note">' + esc(it.desc) + '</div>' +
             '<div class="btl-row" style="margin-top:5px;">' + refButtons(it.ref) + '</div>' +
             '<div class="btl-note" style="margin-top:8px;"><b style="color:#86efac;">How it points to Jesus:</b> ' + esc(it.christ) + '</div>' +
@@ -1909,7 +1946,7 @@
           }
           shown += 1;
           html += '<tr>' +
-            '<td data-label="Prophecy Topic"><b>' + esc(it.topic) + '</b></td>' +
+            '<td data-label="Prophecy Topic"><b>' + esc(it.topic) + '</b>' + studyPic("btl-messianic-prophecies|" + it.topic) + '</td>' +
             '<td data-label="Old Testament Prophecy"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-meta">' + esc(it.otDate) + '</div><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
             '<td data-label="New Testament Fulfillment"><span class="btl-ref">' + esc(it.nt) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.nt) + '</div></td>' +
             '<td data-label="Sunday-School Takeaway">' + esc(it.takeaway) + '</td>' +
@@ -1980,7 +2017,7 @@
           }
           shown += 1;
           html += '<tr>' +
-            '<td data-label="Revelation Symbol"><b>' + esc(it.symbol) + '</b></td>' +
+            '<td data-label="Revelation Symbol"><b>' + esc(it.symbol) + '</b>' + studyPic("btl-revelation-ot-roots|" + it.symbol) + '</td>' +
             '<td data-label="In Revelation"><span class="btl-ref">' + esc(it.rev) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.rev) + '</div></td>' +
             '<td data-label="Old Testament Roots"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
             '<td data-label="Teaching Note">' + esc(it.note) + '</td>' +
@@ -2857,6 +2894,7 @@
     function node(x, cls) {
       return '<button type="button" class="btl-jg-node ' + (cls || "") + (x.inferred ? " is-inferred" : "") + '" data-jg-ref="' + esc(x.ref) + '" title="Read ' + esc(x.ref) + '">' +
         '<span class="btl-jg-name">' + esc(x.name) + '</span>' +
+        studyPic(cls === "is-woman" ? "btl-jesus-genealogy|woman|" + x.name : "btl-jesus-genealogy|" + x.name + "|" + x.ref) +
         '<span class="btl-jg-ref">' + esc(x.ref) + (x.luke ? ' · ' + esc(x.luke) : '') + '</span>' +
         (x.note ? '<span class="btl-jg-note">' + esc(x.note) + '</span>' : '') + '</button>';
     }
@@ -2927,7 +2965,7 @@
           '</tbody></table></div></div>';
         if (rootList.length) {
           html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>Name</th><th>Scripture</th></tr></thead><tbody>' +
-            (filteringNow ? rootList : D.shared).map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.ref) + ' · ' + esc(x.luke) + '</td></tr>'; }).join("") +
+            (filteringNow ? rootList : D.shared).map(function (x) { return '<tr><td>' + esc(x.name) + studyPic("btl-jesus-genealogy|" + x.name + "|" + x.ref) + '</td><td>' + esc(x.ref) + ' · ' + esc(x.luke) + '</td></tr>'; }).join("") +
             '</tbody></table></div></div>';
         }
         var L = D.left.filter(match), R = D.right.filter(match);

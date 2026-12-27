@@ -601,7 +601,7 @@
         var bName = books[curBook][0];
         var verses = books[curBook][2][curCh - 1] || [];
         statusEl.textContent = bName + " " + curCh + " (" + verses.length + " verses)" + (hlStart ? " · Highlighted v." + hlStart + (hlEnd > hlStart ? "–" + hlEnd : "") : "");
-        var html = '<div class="br3-kjv-chapter">';
+        var html = '<div class="br3-kjv-chapter">' + (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("kjv-book|" + curBook, true) : "");
         for (var i = 0; i < verses.length; i += 1) {
           var vNum = i + 1;
           var isHit = hlStart > 0 && vNum >= hlStart && vNum <= (hlEnd || hlStart);
@@ -991,6 +991,7 @@
           return '<div class="br3-card">' +
             '<div class="br3-stop-head"><strong>' + (i + 1) + ". " + esc(st.name) + '</strong>' +
             '<button type="button" class="br3-mini-btn" data-fly="' + i + '">Fly To</button></div>' +
+            (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.placeHtml(st.name, st.lat, st.lon, true) : "") +
             '<div style="color:#94a3b8;font-size:11px;">' + esc(st.dateLabel) + ' · ' + esc(st.conf) + (st.modern ? ' · Modern: ' + esc(st.modern) : '') + ' · ' + esc(st.note) + '</div>' +
           '</div>';
         }).join("");
@@ -1014,6 +1015,7 @@
           return '<div class="br3-card" data-idx="' + i + '">' +
             '<div class="br3-stop-head">' +
               '<strong>' + (i + 1) + ". " + esc(st.name) + ' <span style="font-weight:400;color:#7dd3fc;">(' + esc(st.dateLabel || "Dated") + ')</span></strong>' +
+              (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.placeHtml(st.name, st.lat, st.lon, true) : "") +
               '<span class="br3-stop-actions">' +
                 '<button type="button" class="br3-mini-btn" data-act="up">&uarr;</button>' +
                 '<button type="button" class="br3-mini-btn" data-act="down">&darr;</button>' +
@@ -1366,6 +1368,7 @@
           wageHtml +
         '</div>' +
         '<div class="br3-card">' +
+          (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("btl-weights-feasts|unit|" + u.name, true) : "") +
           '<div style="margin-bottom:5px;"><strong>Biblical Context:</strong> ' + esc(u.note) + '</div>' +
           '<div><strong>Scripture:</strong> ' + linkifyRefsHtml(u.ref) + '</div>' +
         '</div>';
@@ -1390,6 +1393,7 @@
       feastsList.innerHTML = items.map(function (f) {
         return '<div class="br3-feast-card">' +
           '<div class="br3-feast-head"><span class="br3-feast-name">' + esc(f.name) + '</span><span class="br3-feast-date">' + esc(f.date) + '</span></div>' +
+          (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("btl-weights-feasts|feast|" + f.name, true) : "") +
           '<div><strong>OT Meaning:</strong> ' + esc(f.ot) + '</div>' +
           '<div><strong>NT Fulfillment:</strong> ' + esc(f.nt) + '</div>' +
           '<div style="margin-top:3px;"><strong>Scripture:</strong> ' + linkifyRefsHtml(f.ref) + '</div>' +
@@ -1400,7 +1404,7 @@
     monthStrip.innerHTML = HEBREW_MONTHS.map(function (m) {
       return '<button type="button" class="br3-month-btn' + (m.feasts ? ' has-feast' : '') + '" data-m="' + m.num + '">' +
         '<strong>' + m.num + ". " + esc(m.name.split(" ")[0]) + '</strong>' +
-        '<span class="br3-month-sub">' + esc(m.greg) + '</span></button>';
+        '<span class="br3-month-sub">' + esc(m.greg) + '</span>' + (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("btl-weights-feasts|month|" + m.num, true) : "") + '</button>';
     }).join("");
 
     monthStrip.addEventListener("click", function (ev) {

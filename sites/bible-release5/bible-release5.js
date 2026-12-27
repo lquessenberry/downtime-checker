@@ -248,6 +248,7 @@
         "<b>" + esc(pin.name) + "</b>" +
         (pin.dateLabel ? " (" + esc(pin.dateLabel) + ")" : "") + "<br/>" +
         ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities" || key === "bp-age-babylon-persia" || key === "bp-solomon-districts" || key === "bp-deportations") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
+        (key === "bp-battles-animated" && root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("bp-battles-animated|" + (pin.pictureCampaign ? "campaign|" + pin.pictureCampaign : pin.name), false) || (pin.pictureCampaign ? root.GsaBibleStudyPic.html("bp-battles-animated|" + pin.pictureCampaign, false) : "") : "") +
         (pin.scripture || pin.ref ? "Scripture: <b>" + esc(pin.scripture || pin.ref) + "</b><br/>" : "") +
         esc(pin.desc || pin.reason || pin.summary || "") + "</div>"
     });
@@ -944,6 +945,7 @@
         cStatus.textContent = "Step " + (stepIdx + 1) + " / " + camp.steps.length + " · " + camp.dateLabel;
         cDetail.innerHTML =
           '<div style="font-weight:800;font-size:14px;color:#f8fafc;">' + esc(camp.name) + ' (' + esc(camp.dateLabel) + ')</div>' +
+          (root.GsaBibleStudyPic ? (root.GsaBibleStudyPic.html("bp-battles-animated|campaign|" + camp.name, false) || root.GsaBibleStudyPic.html("bp-battles-animated|" + camp.name, false)) : "") +
           '<div class="br5-row" style="margin:5px 0;">' +
             '<span class="br5-badge ' + (st.type === "retreat" ? 'is-purple' : 'is-red') + '">' + (st.type === "retreat" ? "RETREAT VECTOR" : "ATTACK VECTOR") + '</span>' +
             '<b style="color:#fcd34d;">' + esc(st.label) + '</b>' +
@@ -978,7 +980,7 @@
                 material: new Cesium.PolylineArrowMaterialProperty(isCur ? col : col.withAlpha(0.55))
               }
             });
-            drawPin(key, { name: s.label.replace(/^Step \d+:\s*/, ""), lat: s.to[1], lon: s.to[0], dateLabel: camp.dateLabel, color: s.color, ref: s.ref, desc: s.note }, isCur ? 13 : 9);
+            drawPin(key, { pictureCampaign: camp.name, name: s.label.replace(/^Step \d+:\s*/, ""), lat: s.to[1], lon: s.to[0], dateLabel: camp.dateLabel, color: s.color, ref: s.ref, desc: s.note }, isCur ? 13 : 9);
           }
         }
         if (doFly && camp.camera) {
@@ -998,6 +1000,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(b.color) + ';margin-right:6px;"></span><b>' + esc(b.name) + '</b></span>' +
               '<span class="br5-badge is-red">' + esc(b.dateLabel) + '</span>' +
             '</div>' +
+            (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("bp-battles-animated|" + b.name, true) : "") +
             '<div class="br5-note">' + esc(b.era) + ' · ' + esc(b.summary) + '</div>' +
             '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(b.ref) + '">Read ' + esc(b.ref) + ' (KJV)</button></div>' +
           '</div>';
