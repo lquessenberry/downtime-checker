@@ -893,7 +893,7 @@ BIBLE_EGYPT_JUDGES_DIR = os.path.join(OUT, "bible-egypt-judges")
 
 
 def add_bible_egypt_judges(site, dest):
-    """Bruce Gore Step 1 (GS-276), globalbiblehistory only: Joseph & the Hyksos Pharaohs (2100-1500 BC),
+    """Step 1 (GS-276), globalbiblehistory only: Joseph & the Hyksos Pharaohs (2100-1500 BC),
     Israel's Slavery & the 18th Dynasty Exodus and Egypt, Hittites & the Judges World (1500-1050 BC).
     Loads after bible-fall-jerusalem and before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -912,7 +912,7 @@ BIBLE_GENESIS_CONTEXT_DIR = os.path.join(OUT, "bible-genesis-context")
 
 
 def add_bible_genesis_context(site, dest):
-    """Bruce Gore Step 2 (GS-278), globalbiblehistory only: Ancient Near East & Genesis Context (c. 4000-1750 BC)
+    """Step 2 (GS-278), globalbiblehistory only: Ancient Near East & Genesis Context (c. 4000-1750 BC)
     in c. 4000-2100 BC Creation, Flood & Babel. Loads after bible-egypt-judges and before extra-layers.js.
     Zero outbound links."""
     v = site["v"]
@@ -929,7 +929,7 @@ BIBLE_EMPIRES_CONTEXT_DIR = os.path.join(OUT, "bible-empires-context")
 
 
 def add_bible_empires_context(site, dest):
-    """Bruce Gore Step 3 (GS-279), globalbiblehistory only: Assyrian Empire & Fall of Samaria and Babylonian Exile &
+    """Step 3 (GS-279), globalbiblehistory only: Assyrian Empire & Fall of Samaria and Babylonian Exile &
     Fall of Jerusalem (930-586 BC Divided Kingdom & Exile), and Persian Empire, Cyrus & Return from Exile
     (586-5 BC Return, Empires & Maccabees). Loads after bible-genesis-context and before extra-layers.js.
     Zero outbound links."""
@@ -947,7 +947,7 @@ BIBLE_GREECE_ROME_CONTEXT_DIR = os.path.join(OUT, "bible-greece-rome-context")
 
 
 def add_bible_greece_rome_context(site, dest):
-    """Bruce Gore Step 4 (GS-280), globalbiblehistory only: Alexander, Septuagint & Intertestamental Judea
+    """Step 4 (GS-280), globalbiblehistory only: Alexander, Septuagint & Intertestamental Judea
     (586-5 BC Return, Empires & Maccabees), Herod the Great & Roman Judea (5 BC - AD 33 Life of Jesus), and
     Rome, Paul & Nero's Persecution (AD 30 - AD 100 Early Church & Revelation). Loads after
     bible-empires-context and before extra-layers.js. Zero outbound links."""
@@ -965,7 +965,7 @@ BIBLE_CHURCH_HISTORY_DIR = os.path.join(OUT, "bible-church-history")
 
 
 def add_bible_church_history(site, dest):
-    """Bruce Gore Step 5 (GS-281), globalbiblehistory only: the AD 100 - Present Church History category
+    """Step 5 (GS-281), globalbiblehistory only: the AD 100 - Present Church History category
     (bible-era-7) right after AD 30 - AD 100 Early Church & Revelation, with Early Church, Fathers & Councils;
     Medieval Church, Monasteries & Pre-Reformers; Reformation, Awakenings & Global Missions; and Modern Church,
     Bible Translation & Israel. Loads after bible-greece-rome-context and before extra-layers.js. Zero outbound links."""
@@ -996,7 +996,7 @@ BIBLE_REVELATION_CONTEXT_DIR = os.path.join(OUT, "bible-revelation-context")
 
 
 def add_bible_revelation_context(site, dest):
-    """Bruce Gore Revelation additions (GS-284), globalbiblehistory only: Revelation & First-Century Context
+    """Revelation additions (GS-284), globalbiblehistory only: Revelation & First-Century Context
     (AD 65-96) under AD 30 - AD 100 Early Church & Revelation (bible-era-6), with the Patmos Nero vs. Domitian
     date comparison. Loads after bible-church-history and before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -1014,7 +1014,7 @@ BIBLE_AMERICAN_MISSIONS_DIR = os.path.join(OUT, "bible-american-missions")
 
 
 def add_bible_american_missions(site, dest):
-    """Bruce Gore Item 5 (GS-291), globalbiblehistory only: American & Frontier Missions (1607-1900)
+    """Item 5 (GS-291), globalbiblehistory only: American & Frontier Missions (1607-1900)
     under AD 100 - Present Church History (bible-era-7), 16 dated pins and the Oregon Trail / Whitman &
     Spalding Frontier Mission Route (1836). Loads after bible-revelation-context and before extra-layers.js.
     Zero outbound links."""
@@ -1033,8 +1033,8 @@ BIBLE_WOMEN_OF_GOD_DIR = os.path.join(OUT, "bible-women-of-god")
 
 
 def add_bible_women_of_god(site, dest):
-    """Bruce Gore list Item 4 (GS-290), globalbiblehistory only: Women of God Who Shaped History (AD 326-1940),
-    12 dated pins following Bruce Gore's 12-part series, under AD 100 - Present Church History (bible-era-7).
+    """List Item 4 (GS-290), globalbiblehistory only: Women of God Who Shaped History (AD 326-1940),
+    12 dated pins following a 12-part series, under AD 100 - Present Church History (bible-era-7).
     Loads after bible-revelation-context and before extra-layers.js. Zero outbound links."""
     v = site["v"]
     for name in ("bible-women-of-god.js", "bible-women-of-god.css"):
@@ -1085,7 +1085,7 @@ BIBLE_LAW_AMERICA_DIR = os.path.join(OUT, "bible-law-america")
 
 
 def add_bible_law_america(site, dest):
-    """Bruce Gore "Law and Legal Theory in America" (GS-299), globalbiblehistory only: Law & Legal Theory in America
+    """"Law and Legal Theory in America" (GS-299), globalbiblehistory only: Law & Legal Theory in America
     (c. 1446 BC-Present), 17 dated pins from Sinai to Washington, D.C. with lineage arcs, under AD 100 - Present
     Church History (bible-era-7). Loads before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -1198,7 +1198,7 @@ BIBLE_LIFE_OF_DAVID_DIR = os.path.join(OUT, "bible-life-of-david")
 
 def add_bible_life_of_david(site, dest):
     """The Life of David & United Kingdom (c. 1040-930 BC) (GS-295), globalbiblehistory only:
-    18 dated pins following Bruce Gore's Life of David series plus Solomon and the Tel Dan Stele,
+    18 dated pins following the Life of David series plus Solomon and the Tel Dan Stele,
     under 1050-930 BC United Kingdom (bible-era-3). Loads before extra-layers.js. Zero outbound links."""
     v = site["v"]
     for name in ("bible-life-of-david.js", "bible-life-of-david.css"):

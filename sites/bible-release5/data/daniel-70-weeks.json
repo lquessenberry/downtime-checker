@@ -298,7 +298,7 @@
       "historicalVisuals": [
         {
           "src": "/bible-release5/img/baptism-piero.jpg",
-          "caption": "The Baptism of Christ — Piero della Francesca",
+          "caption": "The Baptism of Christ",
           "kind": "art",
           "width": 548,
           "height": 800
@@ -373,7 +373,7 @@
       "historicalVisuals": [
         {
           "src": "/bible-release5/img/crucifixion-dore.jpg",
-          "caption": "The Crucifixion of Jesus — Gustave Doré, 1866",
+          "caption": "The Crucifixion of Jesus",
           "kind": "art",
           "width": 629,
           "height": 800
@@ -407,7 +407,7 @@
       "historicalVisuals": [
         {
           "src": "/bible-release5/img/stephen-rembrandt.jpg",
-          "caption": "The Stoning of Saint Stephen — etching by Rembrandt",
+          "caption": "The stoning of Saint Stephen",
           "kind": "art",
           "width": 720,
           "height": 789
@@ -497,7 +497,7 @@
       "historicalVisuals": [
         {
           "src": "/bible-release5/img/jerusalem.webp",
-          "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+          "caption": "The destruction of the Temple of Jerusalem",
           "kind": "art",
           "width": 720,
           "height": 518
@@ -554,7 +554,7 @@
       "historicalVisuals": [
         {
           "src": "/bible-release5/img/durer18.webp",
-          "caption": "Burning city and the angel with the key — Albrecht Dürer, 1498",
+          "caption": "Burning city and the angel with the key — Revelation",
           "kind": "art",
           "width": 562,
           "height": 760
@@ -614,7 +614,7 @@
       "historicalVisuals": [
         {
           "src": "/bible-release5/img/jerusalem.webp",
-          "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+          "caption": "The destruction of the Temple of Jerusalem",
           "kind": "art",
           "width": 720,
           "height": 518

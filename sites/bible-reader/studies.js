@@ -55,7 +55,7 @@ async function churches(id){
    m.lines.push({pts:[[pat.lat,pat.lon],...m.pins.map(x=>[x.lat,x.lon])],color:'#e2b857',name:'Patmos and the seven churches postal route'});
    m.pins.push(pat);
  }
- const g=ages.gore;
+ const g=ages.pattern;
  let before='';
  if(view!=='first'){
    const pts=ages.ages.map((a,i)=>[45+i*100,112-Number(a.level)]);

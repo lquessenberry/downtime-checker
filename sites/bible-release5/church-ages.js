@@ -33,10 +33,10 @@
       return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
     }).join("") + '</details>';
   }
-  function gore(data) {
-    var g = data.gore;
-    return '<section class="gca-gore"><div class="gca-heading">' + esc(g.title) + '</div><p>' + esc(g.intro) + '</p>' +
-      '<div class="gca-gore-grid">' + g.groups.map(function (x) {
+  function pattern(data) {
+    var g = data.pattern;
+    return '<section class="gca-pattern"><div class="gca-heading">' + esc(g.title) + '</div><p>' + esc(g.intro) + '</p>' +
+      '<div class="gca-pattern-grid">' + g.groups.map(function (x) {
         return '<div class="gca-group gca-' + esc(x.kind) + '"><b>' + esc(x.title) + '</b><div>' + esc(x.text) + '</div></div>';
       }).join("") + '</div>' +
       '<div class="gca-focus-title">' + esc(g.focusIntro) + '</div><div class="gca-focus-list">' +
@@ -130,7 +130,7 @@
     if (b) { try { b.focus({ preventScroll: true }); } catch (_) {} }
   }
   root.GsaChurchAges = {
-    find:find, switcher:switcher, ref:ref, gore:gore, assessment:assessment,
+    find:find, switcher:switcher, ref:ref, pattern:pattern, assessment:assessment,
     decline:decline, age:ageCard, pair:pair, jump:jump, restoreFocus:restoreFocus
   };
 })(window);

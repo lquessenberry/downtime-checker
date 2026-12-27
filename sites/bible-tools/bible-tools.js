@@ -2032,7 +2032,7 @@
           '<div class="btl-scc-city-fact"><b>' + esc(h.title) + '</b><div>' + esc(h.history) + '</div></div></div>';
       }).join("") + '</div>' +
       sccCityGallery(c, false) +
-      (visuals.length ? '<details class="btl-scc-city-credits"><summary>Image credits</summary>' + visuals.map(function (v) {
+      (visuals.some(function (v) { return v.credit; }) ? '<details class="btl-scc-city-credits"><summary>Image credits</summary>' + visuals.filter(function (v) { return v.credit; }).map(function (v) {
         return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
       }).join("") + '</details>' : '') +
     '</section>';
@@ -2044,7 +2044,7 @@
     p.root.classList.add("btl-scc-panel");
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
-    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227n-337").then(function (data) {
+    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227n-338").then(function (data) {
       p.inited = true;
       var churches = data.churches || [];
       var cols = data.columns || [];
@@ -2113,7 +2113,7 @@
       }
       function render() {
         switchHost.innerHTML = G.switcher(view);
-        overview.innerHTML = view === "first" ? G.gore(ages) : G.decline(ages);
+        overview.innerHTML = view === "first" ? G.pattern(ages) : G.decline(ages);
         wireShared(overview);
         if (view !== "first") {
           var term = q.trim().toLowerCase();

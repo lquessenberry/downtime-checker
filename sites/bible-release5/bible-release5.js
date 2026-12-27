@@ -30,7 +30,7 @@
     { key: "bp-1260-prophecy", name: "The 1,260 Prophecy (Days vs. Years)", group: PROPHECY_GROUP, sub: "Daniel 12 · Revelation 11–13 · Days vs. Years", color: "#f97316", yearStart: 66, yearEnd: 1844,
       desc: "Compare the First-Century literal days (AD 67–70) and the Historicist day-year interpretation (AD 508–1843), individually or side by side. Separate from Daniel 9's 70 Weeks." },
     { key: "bp-jesus-fulfilled-prophecies", name: "Prophecies Fulfilled by Jesus", group: PROPHECY_GROUP, sub: "365 Old Testament Prophecies · New Testament Fulfillments", color: "#facc15", yearStart: -3, yearEnd: 2026,
-      desc: "365 Old Testament prophecies and foreshadowings with their New Testament fulfillments, dated locations from Bethlehem to the ascension, and Peter Stoner's probability estimates." },
+      desc: "365 Old Testament prophecies and foreshadowings with their New Testament fulfillments, dated locations from Bethlehem to the ascension, and classic mathematical probability estimates." },
     { key: "bp-rev-seven-eras", name: "Seven Churches: Historical Cities & Church Ages", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 30–Present", color: "#a855f7",
       desc: "All 7 Churches of Asia Minor & Patmos mapped. Compare the first-century cities and letters with the Church Ages of progressive decline, individually or side by side, with pictures and clickable KJV Scripture." },
     { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
@@ -571,7 +571,7 @@
         }).join("") +
       '</div>' +
       prophecyGallery(visuals, "brp-history brp-city-gallery") +
-      (visuals.length ? '<details class="brp-city-credits"><summary>Image credits</summary>' + visuals.map(function (v) {
+      (visuals.some(function (v) { return v.credit; }) ? '<details class="brp-city-credits"><summary>Image credits</summary>' + visuals.filter(function (v) { return v.credit; }).map(function (v) {
         return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
       }).join("") + '</details>' : '') +
     '</section>';
@@ -584,7 +584,7 @@
       onClose: function () { clearEntities(key); }
     });
     p.root.classList.add("gca-panel");
-    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227n-337").then(function (data) {
+    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227n-338").then(function (data) {
       var list = data.sevenChurchesEras || [];
       var ages = data.churchAges;
       var G = root.GsaChurchAges;
@@ -636,7 +636,7 @@
         var html = '<div class="gca-root">' + G.switcher(view);
         if (view === "first") {
           html += '<div class="br5-note" style="margin-bottom:10px;">The seven churches of Asia Minor in the first century (Revelation 1–3). Click any church to fly to it or open its KJV letter.</div>' +
-            G.gore(ages) +
+            G.pattern(ages) +
             '<div class="br5-list brp-churches">' +
             list.map(function (c, i) {
               var a = G.find(ages, c.name);
@@ -1803,7 +1803,7 @@
         '<li><strong>Mathematical Odds Against Chance:</strong>' +
           '<ul style="margin:5px 0 0;padding-left:20px;">' +
             '<li><strong>Daniel 9\'s timing alone:</strong> An illustrative estimate considers the timing of Messiah\'s appearance within a 500-year window, His death at the 3½-year midpoint, and the permanent destruction of the Temple afterward. Treating these as independent, it suggests odds by pure chance of roughly <strong>1 in 10,000 to 1 in 100,000</strong>. This range is an approximation, not a formal calculation.</li>' +
-            '<li><strong>Combined with other Old Testament Messianic prophecies — Peter Stoner\'s classic apologetic estimate:</strong> In <em>Science Speaks</em>, mathematician Peter Stoner estimated the odds of one man fulfilling just <strong>8 specific Messianic prophecies</strong> by chance (including birth in Bethlehem, 30 pieces of silver, and pierced hands and feet) at <strong>1 in 10<sup>17</sup> (1 in 100 quadrillion)</strong>. He illustrated this as covering the entire state of Texas two feet deep in silver dollars, marking one coin, and picking that coin blindfolded on the first try.</li>' +
+            '<li><strong>Combined with other Old Testament Messianic prophecies — a classic mathematical probability estimate:</strong> A classic probability calculation estimated the odds of one man fulfilling just <strong>8 specific Messianic prophecies</strong> by chance (including birth in Bethlehem, 30 pieces of silver, and pierced hands and feet) at <strong>1 in 10<sup>17</sup> (1 in 100 quadrillion)</strong>. He illustrated this as covering the entire state of Texas two feet deep in silver dollars, marking one coin, and picking that coin blindfolded on the first try.</li>' +
           '</ul>' +
         '</li>' +
       '</ol></aside>';

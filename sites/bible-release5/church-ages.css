@@ -9,8 +9,8 @@
 .gca-views .gca-view.bru-historicist.is-active { background: #7e22ce; border-color: #c084fc; box-shadow: none; }
 .gca-root p { margin: 6px 0; font-size: 12.5px; line-height: 1.55; }
 .gca-heading { color: #fde68a; font-size: 14px; font-weight: 800; margin-bottom: 6px; }
-.gca-gore, .gca-decline { margin: 0 0 10px; padding: 11px; border: 1px solid rgba(234,179,8,.35); border-radius: 9px; background: rgba(15,23,42,.8); }
-.gca-gore-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 8px 0; }
+.gca-pattern, .gca-decline { margin: 0 0 10px; padding: 11px; border: 1px solid rgba(234,179,8,.35); border-radius: 9px; background: rgba(15,23,42,.8); }
+.gca-pattern-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 8px 0; }
 .gca-group, .gca-assessment { padding: 8px; border-radius: 6px; background: rgba(30,41,59,.8); border-left: 3px solid #fbbf24; font-size: 12px; line-height: 1.45; }
 .gca-group b { display: block; margin-bottom: 3px; }
 .gca-praise { border-left-color: #4ade80; }
@@ -74,7 +74,7 @@
 .gca-root [data-gca-church] { scroll-margin-top: 52px; }
 .btl-scc-large .gca-root p, .btl-scc-large .gca-quote, .btl-scc-large .gca-parallel, .btl-scc-large .gca-remnant, .btl-scc-large .gca-prosperity, .btl-scc-large .gca-cure, .btl-scc-large .gca-letter, .btl-scc-large .gca-matches > div, .btl-scc-large .gca-assessment, .btl-scc-large .gca-group { font-size: 17px; }
 @container (max-width: 620px) {
- .gca-gore-grid { grid-template-columns: minmax(0,1fr); }
+ .gca-pattern-grid { grid-template-columns: minmax(0,1fr); }
  .gca-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
  .gca-pair { grid-template-columns: minmax(0,1fr); }
  .gca-gallery img { height: 230px; }
@@ -82,7 +82,7 @@
 @container (max-width: 420px) {
  .gca-views { position: static; }
  .gca-views .gca-view { font-size: 11px; padding: 7px 3px; }
- .gca-card, .gca-gore, .gca-decline { padding: 8px; }
+ .gca-card, .gca-pattern, .gca-decline { padding: 8px; }
  .gca-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .gca-gallery img { height: 200px; }
  .gca-root [data-gca-church] { scroll-margin-top: 0; }

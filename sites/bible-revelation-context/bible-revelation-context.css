@@ -1,4 +1,4 @@
-/* globalbiblehistory.app only — Bruce Gore Revelation additions (GS-284): Revelation & First-Century Context (AD 65–96) cards, with the Nero vs. Domitian date comparison. Zero outbound links. */
+/* globalbiblehistory.app only — Revelation additions (GS-284): Revelation & First-Century Context (AD 65–96) cards, with the Nero vs. Domitian date comparison. Zero outbound links. */
 .brc-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; container-type: inline-size; }
 .brc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .brc-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
