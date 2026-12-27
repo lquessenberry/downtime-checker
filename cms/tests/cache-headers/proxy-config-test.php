@@ -27,9 +27,14 @@ $proxy = file_get_contents($repo . '/scripts/gs-cms-proxy.conf');
 $private = file_get_contents($repo . '/scripts/gs-cms-proxy-private.conf');
 
 $ok('Caddy marks login/start/go/search private', str_contains($caddy, '@gsPrivateCms') && str_contains($caddy, 'Cache-Control "private, no-store"'));
-$ok('Caddy private headers stay host-gated to staging', str_contains($caddy, 'host globalstatus-cms-stage.fly.dev localhost 127.0.0.1'));
+$privateBlock = '';
+if (preg_match('/@gsPrivateCms \{([^}]+)\}/', $caddy, $m)) {
+  $privateBlock = $m[1];
+}
+$ok('Caddy private headers apply on every domain', $privateBlock !== '' && !str_contains($privateBlock, 'host '));
 $ok('Caddy private matcher includes /user/login', str_contains($caddy, '/user/login'));
-$ok('Caddy private matcher includes /start', str_contains($caddy, 'path /user/login /user/login/* /start /go/map'));
+$ok('Caddy private matcher includes /start', str_contains($caddy, '/start'));
+$ok('Caddy private matcher includes billing and donation paths', str_contains($caddy, '/subscribe/*') && str_contains($caddy, '/donate') && str_contains($caddy, '/billing/*') && str_contains($caddy, '/account'));
 $ok('Caddy private matcher includes /go/wiki', str_contains($caddy, '/go/wiki/*'));
 $ok('Caddy still routes /api/gs-search to Drupal', str_contains($caddy, '/api/gs-search'));
 $ok('Caddy does not enable a cache handler', !preg_match('/\bcache\b/', $caddy) || !str_contains($caddy, 'cache {') && !str_contains($caddy, 'souin'));

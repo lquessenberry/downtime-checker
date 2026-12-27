@@ -96,7 +96,10 @@ function gs_marketing_seed_landings(): string {
       continue;
     }
     $existing = $storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id]);
-    $node = $existing ? reset($existing) : $storage->create(['type' => 'gs_landing_page']);
+    if ($existing) {
+      continue;
+    }
+    $node = $storage->create(['type' => 'gs_landing_page']);
     $node->setTitle((string) $item['label']);
     $node->set('field_machine_name', $id);
     $node->set('field_headline', (string) $item['headline']);
@@ -110,9 +113,16 @@ function gs_marketing_seed_landings(): string {
     $node->setPublished();
     $node->setOwnerId(1);
     $node->save();
-    $existing ? $updated++ : $created++;
+    $created++;
   }
   return "Landing pages: $created created, $updated updated.";
+}
+
+/**
+ * Create missing product landings only. Existing pages and editor changes stay.
+ */
+function gs_marketing_seed_missing_landings(): string {
+  return gs_marketing_seed_landings();
 }
 
 /**

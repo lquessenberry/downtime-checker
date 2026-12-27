@@ -120,16 +120,84 @@ function gs_billing_seed_plans_if_empty(): string {
 }
 
 /**
- * Point the soft-gate Donate button at /donate when no URL is configured.
+ * Seed missing test plans. Soft-gate Donate URL is left alone on brand
+ * databases during a normal boot; the controlled brand rollout sets an empty
+ * Donate link to /donate without overwriting an admin value.
  */
 function gs_billing_update_11006(): string {
   gs_billing_seed_plans_if_empty();
-  if (\Drupal::moduleHandler()->moduleExists('gs_auth')) {
+  $host = '';
+  try {
+    $host = strtolower((string) \Drupal::request()->getHost());
+  }
+  catch (\Throwable) {
+  }
+  $control = $host === '' || in_array($host, [
+    'globalstatus.app',
+    'www.globalstatus.app',
+    'globalstatus-cms-stage.fly.dev',
+    'localhost',
+    '127.0.0.1',
+  ], TRUE);
+  $bootstrap = in_array(strtolower(trim((string) (getenv('GS_BRAND_BOOTSTRAP') ?: ''))), ['1', 'true', 'yes', 'on'], TRUE);
+  if (($control || $bootstrap) && \Drupal::moduleHandler()->moduleExists('gs_auth')) {
     $cfg = \Drupal::configFactory()->getEditable('gs_auth.soft_gate');
-    if (trim((string) $cfg->get('donate_url')) === '') {
+    if (!$cfg->isNew() && trim((string) $cfg->get('donate_url')) === '') {
       $cfg->set('donate_url', '/donate')->save();
-      return (string) t('Seeded plans if needed and set the Donate link to /donate.');
+      return (string) t('Seeded plans if needed and set the empty Donate link to /donate.');
     }
   }
-  return (string) t('Seeded plans if needed. Donate link was already set.');
+  return (string) t('Seeded plans if needed. Donate link was left unchanged.');
+}
+
+/**
+ * Install missing gs_subscription storage and fields without overwriting edits.
+ */
+function gs_billing_ensure_subscription_fields(): string {
+  $dir = dirname(__FILE__) . '/config/install';
+  $fs = new FileStorage($dir);
+  $made = [];
+  $etm = \Drupal::entityTypeManager();
+  if (!$etm->getStorage('node_type')->load('gs_subscription') && ($data = $fs->read('node.type.gs_subscription'))) {
+    $etm->getStorage('node_type')->create($data)->save();
+    $made[] = 'node.type.gs_subscription';
+  }
+  foreach ($fs->listAll('field.storage.node.') as $name) {
+    $data = $fs->read($name);
+    $field = (string) ($data['field_name'] ?? '');
+    if ($field === '' || \Drupal\field\Entity\FieldStorageConfig::loadByName('node', $field)) {
+      continue;
+    }
+    // Only add storages that gs_subscription needs. Shared storages already
+    // present on the site are left untouched.
+    $needed = FALSE;
+    foreach ($fs->listAll('field.field.node.gs_subscription.') as $instance) {
+      if (str_ends_with($instance, '.' . $field)) {
+        $needed = TRUE;
+        break;
+      }
+    }
+    if ($needed || $field === 'field_account') {
+      \Drupal\field\Entity\FieldStorageConfig::create($data)->save();
+      $made[] = $name;
+    }
+  }
+  foreach ($fs->listAll('field.field.node.gs_subscription.') as $name) {
+    $data = $fs->read($name);
+    $field = (string) ($data['field_name'] ?? '');
+    if ($field === '' || \Drupal\field\Entity\FieldConfig::loadByName('node', 'gs_subscription', $field)) {
+      continue;
+    }
+    \Drupal\field\Entity\FieldConfig::create($data)->save();
+    $made[] = $name;
+  }
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  return $made ? 'Installed missing billing fields: ' . implode(', ', $made) . '.' : 'Billing subscription fields already present.';
+}
+
+/**
+ * Repair brand databases that enabled gs_auth before subscription fields existed.
+ */
+function gs_billing_update_11007(): string {
+  return gs_billing_ensure_subscription_fields();
 }

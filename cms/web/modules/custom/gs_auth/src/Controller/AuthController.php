@@ -124,7 +124,15 @@ final class AuthController extends ControllerBase {
     }
     $h .= '<h2>' . $this->t('Billing') . '</h2>';
     $nodes = $this->entityTypeManager()->getStorage('node');
-    $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')->condition('field_account', $account->id())->sort('changed', 'DESC')->range(0, 20)->execute();
+    $ids = [];
+    try {
+      if ($this->entityTypeManager()->getStorage('node_type')->load('gs_subscription')) {
+        $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')->condition('field_account', $account->id())->sort('changed', 'DESC')->range(0, 20)->execute();
+      }
+    }
+    catch (\Throwable) {
+      $ids = [];
+    }
     if (!$ids) {
       $h .= '<p>' . $this->t('No subscriptions yet.') . ' <a href="/pricing">' . $this->t('See plans and packages') . '</a></p>';
     }

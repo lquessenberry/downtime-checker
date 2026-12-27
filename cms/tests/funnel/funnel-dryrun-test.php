@@ -134,9 +134,9 @@ final class FakeCrm implements CrmBridge {
   public int $seq = 100;
   public int $records = 0;
   public function recordLead(array $lead, int $now): ?int { $this->records++; return ++$this->seq; }
-  public function isUnsubscribed(int $contactNid): bool { return $this->unsub[$contactNid] ?? FALSE; }
-  public function unsubscribeUrl(int $contactNid, string $email, string $siteUrl): string {
-    return $siteUrl . '/unsubscribe/' . $contactNid . '/' . substr(hash('sha256', $contactNid . $email), 0, 32);
+  public function isUnsubscribed(int $contactNid, string $list = ''): bool { return $this->unsub[$contactNid] ?? FALSE; }
+  public function unsubscribeUrl(int $contactNid, string $email, string $siteUrl, string $list = ''): string {
+    return $siteUrl . '/unsubscribe/' . $contactNid . '/' . substr(hash('sha256', $contactNid . $email . $list), 0, 32);
   }
 }
 

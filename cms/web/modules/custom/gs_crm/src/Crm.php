@@ -79,8 +79,20 @@ final class Crm {
     return mb_substr(mb_strtolower($host), 0, 255);
   }
 
-  public static function unsubscribeToken(int $nid, string $email): string {
-    return substr(hash_hmac('sha256', $nid . '|' . self::normalizeEmail($email), Settings::getHashSalt() . 'gs_crm.unsubscribe'), 0, 32);
+  public static function unsubscribeToken(int $nid, string $email, string $list = ''): string {
+    $payload = $nid . '|' . self::normalizeEmail($email);
+    if ($list === 'quietearth' || $list === 'globalstatus') {
+      $payload .= '|' . $list;
+    }
+    return substr(hash_hmac('sha256', $payload, Settings::getHashSalt() . 'gs_crm.unsubscribe'), 0, 32);
+  }
+
+  /**
+   * Marks one list unsubscribed without touching the other list.
+   */
+  public static function markListUnsubscribed(string $email, string $list): void {
+    $list = $list === 'quietearth' ? 'quietearth' : 'globalstatus';
+    \Drupal::keyValue('gs_list_unsub')->set(self::normalizeEmail($email) . '|' . $list, 1);
   }
 
   public function findOne(string $bundle, string $field, string $value): ?NodeInterface {

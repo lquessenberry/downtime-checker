@@ -45,6 +45,7 @@
         body[key] = value;
       });
       body.consent = form.elements.consent && form.elements.consent.checked ? '1' : '';
+      body.also_consent = form.elements.also_consent && form.elements.also_consent.checked ? '1' : '';
       if (button) {
         button.disabled = true;
       }

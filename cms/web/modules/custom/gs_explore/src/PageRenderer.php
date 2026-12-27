@@ -434,12 +434,9 @@ final class PageRenderer {
   private function leadForm(array $c, string $kind, string $persona, string $list, string $campaign, string $source): string {
     $copy = (array) (($c['forms'][$kind] ?? $c['forms']['article'] ?? []));
     $consent = (string) ($copy['consent'] ?? '');
-    $requireList = $kind === 'results' || $list === '';
-    $gsChecked = !$requireList && $list !== 'quietearth' ? ' checked' : '';
-    $qeChecked = !$requireList && $list === 'quietearth' ? ' checked' : '';
     $listField = '<fieldset class="gsx-listpick"><legend>Inbox</legend>'
-      . '<label><input type="checkbox" name="list_globalstatus" value="1"' . $gsChecked . '> Global Status daily brief</label>'
-      . '<label><input type="checkbox" name="list_quietearth" value="1"' . $qeChecked . '> QuietEarth dispatches</label>'
+      . '<label><input type="checkbox" name="list_globalstatus" value="1"> Global Status daily brief</label>'
+      . '<label><input type="checkbox" name="list_quietearth" value="1"> QuietEarth dispatches</label>'
       . '</fieldset>'
       . '<input type="hidden" name="list_choice" value="1">';
     $button = $list === 'quietearth' ? (string) (($c['quietearth']['signup'] ?? 'Request QuietEarth Dispatches')) : (string) ($copy['button'] ?? 'Send my quick-start');

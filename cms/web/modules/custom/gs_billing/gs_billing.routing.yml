@@ -6,6 +6,7 @@ gs_billing.donate:
   requirements:
     _permission: 'access content'
   options:
+    no_cache: TRUE
     _gs_admin_theme: landing
 gs_billing.donate_thanks:
   path: '/donate/thanks'
@@ -15,6 +16,7 @@ gs_billing.donate_thanks:
   requirements:
     _permission: 'access content'
   options:
+    no_cache: TRUE
     _gs_admin_theme: landing
 gs_billing.pricing:
   path: '/pricing'
@@ -24,6 +26,7 @@ gs_billing.pricing:
   requirements:
     _permission: 'access content'
   options:
+    no_cache: TRUE
     _gs_admin_theme: landing
 gs_billing.subscribe:
   path: '/subscribe/{slug}'
@@ -34,6 +37,7 @@ gs_billing.subscribe:
     _permission: 'access content'
     slug: '[a-z0-9][a-z0-9\-]{0,120}'
   options:
+    no_cache: TRUE
     _gs_admin_theme: landing
 gs_billing.cancel:
   path: '/billing/cancel/{nid}/{token}'
@@ -44,6 +48,8 @@ gs_billing.cancel:
     _permission: 'access content'
     nid: '\d+'
     token: '[a-f0-9]{32}'
+  options:
+    no_cache: TRUE
 gs_billing.revenue:
   path: '/admin/reports/gs-revenue'
   defaults:
@@ -75,6 +81,8 @@ gs_billing.stripe_success:
     _title: 'Checkout complete'
   requirements:
     _permission: 'access content'
+  options:
+    no_cache: TRUE
 gs_billing.stripe_portal:
   path: '/billing/portal/{nid}/{token}'
   defaults:

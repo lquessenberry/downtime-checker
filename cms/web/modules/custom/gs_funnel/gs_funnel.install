@@ -43,7 +43,34 @@ function gs_funnel_schema(): array {
         'created' => ['created'],
       ],
     ],
+    'gs_funnel_cron_replay' => [
+      'description' => 'One-time HMAC cron signatures. Insert is the replay claim.',
+      'fields' => [
+        'id' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+        'expires' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'indexes' => ['expires' => ['expires']],
+    ],
   ];
+}
+
+/**
+ * Add the atomic cron replay table on sites that already have gs_funnel.
+ */
+function gs_funnel_update_11002(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('gs_funnel_cron_replay')) {
+    return;
+  }
+  $schema->createTable('gs_funnel_cron_replay', [
+    'fields' => [
+      'id' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+      'expires' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['expires' => ['expires']],
+  ]);
 }
 
 /**

@@ -278,6 +278,7 @@ $session = $gw->createCheckoutSession([
 ]);
 $ok('Stubbed Checkout returns a test session URL', ($session['url'] ?? '') === 'https://checkout.stripe.com/c/pay/cs_test_abc' && ($session['id'] ?? '') === 'cs_test_abc');
 $ok('Checkout session is a subscription with test metadata', ($calls[0][2]['mode'] ?? '') === 'subscription' && ($calls[0][2]['metadata']['gs_test'] ?? '') === '1');
+$ok('Checkout copies Drupal metadata onto the Stripe subscription', ($calls[0][2]['subscription_data']['metadata']['subscription_nid'] ?? '') === '42');
 $portal = $gw->createPortalSession('cus_test_1', 'https://example.test/pricing');
 $ok('Stubbed customer portal returns a test URL', ($portal['url'] ?? '') === 'https://billing.stripe.com/p/session/test_abc');
 
@@ -321,6 +322,99 @@ $event = [
     'metadata' => ['subscription_nid' => (string) $r['subscription']->id()],
   ]],
 ];
+$early = $billing->subscribe($member, 'early-invoice@example-x.org');
+$billing->startStripeCheckout($early['subscription'], $success, 'https://example.test/canceled');
+$earlyInvoice = [
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_early_1',
+    'amount_paid' => 700,
+    'parent' => ['subscription_details' => ['metadata' => ['subscription_nid' => (string) $early['subscription']->id()], 'subscription' => 'sub_early_1']],
+  ]],
+];
+$ok('invoice.paid before checkout.session.completed still records the payment from parent metadata', $billing->handleStripeEvent($earlyInvoice, $t0) === 'paid');
+$ok('early invoice.paid is idempotent', $billing->handleStripeEvent($earlyInvoice, $t0) === 'duplicate');
+$earlyCheckout = [
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_test_abc',
+    'customer' => 'cus_early_1',
+    'subscription' => 'sub_early_1',
+    'metadata' => ['subscription_nid' => (string) $early['subscription']->id()],
+  ]],
+];
+$ok('checkout.session.completed after an early invoice still links the subscription', $billing->handleStripeEvent($earlyCheckout, $t0) === 'completed');
+
+$pending = $billing->subscribe($member, 'pending-invoice@example-x.org');
+$billing->startStripeCheckout($pending['subscription'], $success, 'https://example.test/canceled');
+$orphan = [
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_pending_1',
+    'amount_paid' => 700,
+    'subscription' => 'sub_pending_1',
+    'customer' => 'cus_pending_1',
+  ]],
+];
+$ok('invoice.paid with no metadata is stored until Checkout links the subscription', $billing->handleStripeEvent($orphan, $t0) === 'pending_link');
+$pendingCheckout = [
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_test_abc',
+    'customer' => 'cus_pending_1',
+    'subscription' => 'sub_pending_1',
+    'metadata' => ['subscription_nid' => (string) $pending['subscription']->id()],
+  ]],
+];
+$ok('stored invoice.paid is replayed after checkout.session.completed', $billing->handleStripeEvent($pendingCheckout, $t0) === 'completed' && (int) $q('gs_payment')->condition('field_gateway_ref', 'in_pending_1')->count()->execute() === 1);
+
+$trialPlan = $billing->plan('supporter-monthly');
+$trial = $billing->subscribe($trialPlan, 'trial-checkout@example-x.org');
+$billing->startStripeCheckout($trial['subscription'], $success, 'https://example.test/canceled');
+$trialEnd = $t0 + 14 * 86400;
+$trialInvoice = [
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_trial_0',
+    'object' => 'invoice',
+    'amount_paid' => 0,
+    'amount_due' => 0,
+    'billing_reason' => 'subscription_create',
+    'period_start' => $t0,
+    'period_end' => $trialEnd,
+    'lines' => ['data' => [['amount' => 0, 'period' => ['start' => $t0, 'end' => $trialEnd]]]],
+    'parent' => ['subscription_details' => [
+      'subscription' => 'sub_trial_1',
+      'metadata' => ['subscription_nid' => (string) $trial['subscription']->id(), 'plan' => 'supporter-monthly'],
+    ]],
+  ]],
+];
+$ok('a $0 trial invoice.paid keeps the subscription in trial', $billing->handleStripeEvent($trialInvoice, $t0) === 'trial' && $reload($trial['subscription'])->get('field_sub_status')->value === 'trial');
+$ok('a $0 trial invoice records no 700-cent revenue', (int) $q('gs_payment')->condition('field_gateway_ref', 'in_trial_0')->count()->execute() === 1 && (int) $nodes->load((int) reset($q('gs_payment')->condition('field_gateway_ref', 'in_trial_0')->execute()))->get('field_amount_cents')->value === 0);
+$ok('a $0 trial invoice uses the Stripe trial end, not one extra month', substr((string) $reload($trial['subscription'])->get('field_period_end')->value, 0, 10) === gmdate('Y-m-d', $trialEnd));
+$ok('a $0 trial invoice.paid is idempotent', $billing->handleStripeEvent($trialInvoice, $t0) === 'duplicate' && $reload($trial['subscription'])->get('field_sub_status')->value === 'trial');
+$trialCheckout = [
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_test_abc',
+    'amount_total' => 0,
+    'customer' => 'cus_trial_1',
+    'subscription' => 'sub_trial_1',
+    'metadata' => ['subscription_nid' => (string) $trial['subscription']->id()],
+  ]],
+];
+$ok('trial checkout.session.completed leaves the subscription in trial', $billing->handleStripeEvent($trialCheckout, $t0) === 'trial' && $reload($trial['subscription'])->get('field_sub_status')->value === 'trial');
+$trialing = [
+  'type' => 'customer.subscription.updated',
+  'data' => ['object' => [
+    'id' => 'sub_trial_1',
+    'status' => 'trialing',
+    'trial_end' => $trialEnd,
+    'metadata' => ['subscription_nid' => (string) $trial['subscription']->id()],
+  ]],
+];
+$ok('customer.subscription.updated trialing keeps trial and Stripe trial_end', $billing->handleStripeEvent($trialing, $t0) === 'trial' && $reload($trial['subscription'])->get('field_sub_status')->value === 'trial');
+
 $ok('checkout.session.completed marks the test payment paid', $billing->handleStripeEvent($event, $t0) === 'completed');
 $ssub = $reload($r['subscription']);
 $ok('Webhook activates the subscription and stores cus_/sub_ refs', $ssub->get('field_sub_status')->value === 'active'

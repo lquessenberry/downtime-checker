@@ -19,7 +19,7 @@ RUN NEXT_TELEMETRY_DISABLED=1 npx vitest run && NEXT_TELEMETRY_DISABLED=1 npx ne
 FROM dunglas/frankenphp:1-php8.4-alpine
 
 RUN apk add --no-cache su-exec git unzip sqlite \
- && install-php-extensions gd intl opcache pdo_sqlite pdo_pgsql zip apcu \
+ && install-php-extensions gd intl opcache pdo_sqlite pdo_pgsql zip apcu bcmath \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

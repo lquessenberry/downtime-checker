@@ -4,13 +4,16 @@ Lee, Dec 13, 2026: "stub out stripe for the moment. We'll do test transactions l
 
 ## The switch
 
-| STRIPE_SECRET_KEY | GS_STRIPE_STUB | Result |
-|---|---|---|
-| none | unset or 1 | **stub on** (the default) |
-| none | 0 / false / no / off | stub off, Stripe "not configured" |
-| sk_test_... | unset or 1 | real Stripe test mode, stub off |
-| sk_test_... | force | stub on anyway |
-| sk_live_... | anything | refused, stub never runs |
+| DRUPAL_ENV | STRIPE_SECRET_KEY | GS_STRIPE_STUB | Result |
+|---|---|---|---|
+| local / test / dev | none | unset or 1 | **stub on** |
+| local / test / dev | none | 0 / false / no / off | stub off, Stripe "not configured" |
+| local / test / dev | sk_test_... | unset or 1 | real Stripe test mode, stub off |
+| local / test / dev | sk_test_... | force | stub on anyway |
+| stage / prod / unset | anything except a test key | anything | stub off, checkout fails closed |
+| any | sk_live_... | anything | refused, stub never runs |
+
+Simulated checkout never grants paid access on staging or any public site.
 
 With the stub on, update 11004 switches new sign-ups from the "Test" payment method to Stripe (the stub).
 

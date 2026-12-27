@@ -42,8 +42,16 @@ final class Entitlements {
       }
     }
     $nodes = $this->etm->getStorage('node');
-    $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
-      ->condition('field_account', $account->id())->condition('field_sub_status', Billing::LIVE, 'IN')->execute();
+    try {
+      if (!$this->etm->getStorage('node_type')->load('gs_subscription')) {
+        return array_values(array_filter(array_keys($catalog), fn ($k) => isset($own[$k])));
+      }
+      $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
+        ->condition('field_account', $account->id())->condition('field_sub_status', Billing::LIVE, 'IN')->execute();
+    }
+    catch (\Throwable) {
+      return array_values(array_filter(array_keys($catalog), fn ($k) => isset($own[$k])));
+    }
     foreach ($nodes->loadMultiple($ids) as $sub) {
       $plan = $sub->get('field_plan')->entity;
       $m = (string) ($plan?->get('field_machine_name')->value ?? '');
@@ -52,6 +60,13 @@ final class Entitlements {
       }
       if (isset($byPlan[$m])) {
         $own[$byPlan[$m]] = TRUE;
+      }
+    }
+    if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && class_exists('\Drupal\gs_commerce\Flag') && \Drupal\gs_commerce\Flag::enabled()) {
+      foreach (\Drupal::service('gs_commerce.entitlements')->bonusPackages($account) as $key) {
+        if (isset($catalog[$key])) {
+          $own[$key] = TRUE;
+        }
       }
     }
     return array_values(array_filter(array_keys($catalog), fn ($k) => isset($own[$k])));

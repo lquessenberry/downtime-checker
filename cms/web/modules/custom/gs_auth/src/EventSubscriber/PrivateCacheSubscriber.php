@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\gs_auth\EventSubscriber;
 
 use Drupal\Core\PageCache\ResponsePolicy\KillSwitch;
-use Drupal\gs_auth\MapRedirector;
 use Drupal\gs_auth\PrivateResponseHeaders;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -13,7 +12,8 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
- * Keeps login, /start, map wrappers, and search off shared caches.
+ * Keeps login, /start, account, billing, checkout, donation, map wrappers,
+ * and search off shared caches on every domain.
  */
 final class PrivateCacheSubscriber implements EventSubscriberInterface {
 
@@ -32,7 +32,7 @@ final class PrivateCacheSubscriber implements EventSubscriberInterface {
     if (!$event->isMainRequest()) {
       return;
     }
-    if (MapRedirector::isControlHost($event->getRequest()->getHost()) && PrivateResponseHeaders::matches($event->getRequest()->getPathInfo())) {
+    if (PrivateResponseHeaders::matches($event->getRequest()->getPathInfo())) {
       $this->pageCacheKillSwitch->trigger();
     }
   }
@@ -41,7 +41,7 @@ final class PrivateCacheSubscriber implements EventSubscriberInterface {
     if (!$event->isMainRequest()) {
       return;
     }
-    if (!MapRedirector::isControlHost($event->getRequest()->getHost()) || !PrivateResponseHeaders::matches($event->getRequest()->getPathInfo())) {
+    if (!PrivateResponseHeaders::matches($event->getRequest()->getPathInfo())) {
       return;
     }
     $response = $event->getResponse();

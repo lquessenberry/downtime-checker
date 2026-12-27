@@ -265,6 +265,15 @@ final class Billing {
 
   private function markPaid(NodeInterface $sub, NodeInterface $invoice, int $amount, int $at): void {
     $end = self::ts($invoice->get('field_period_end')->value);
+    if ($amount === 0 && $sub->get('field_sub_status')->value === 'trial') {
+      // A $0 trial invoice must not start paid access or invent a later period.
+      if ($end > 0 && $end !== self::ts($sub->get('field_period_end')->value)) {
+        $sub->set('field_period_end', self::iso($end));
+        $sub->set('field_trial_ends_on', self::iso($end));
+      }
+      $sub->save();
+      return;
+    }
     if ($end > self::ts($sub->get('field_period_end')->value)) {
       $sub->set('field_period_end', self::iso($end));
     }
@@ -475,6 +484,8 @@ final class Billing {
       'invoice.payment_failed' => $this->stripeInvoiceFailed($obj, $now),
       'customer.subscription.deleted' => $this->stripeSubscriptionCanceled($obj, $now),
       'customer.subscription.updated' => $this->stripeSubscriptionUpdated($obj, $now),
+      'charge.refunded', 'charge.refund.updated' => $this->stripeChargeRefunded($obj, $now),
+      'refund.created', 'refund.updated' => $this->stripeRefundObject($obj, $now),
       default => 'ignored',
     };
   }
@@ -501,6 +512,19 @@ final class Billing {
       $sub->set('field_account', $uid);
     }
     $sub->save();
+    $this->replayPendingInvoices($sub, $now);
+    $amountTotal = array_key_exists('amount_total', $obj) ? (int) $obj['amount_total'] : NULL;
+    $trialCheckout = $amountTotal === 0
+      || ((int) $sub->get('field_plan')->entity?->get('field_trial_days')->value > 0
+        && $sub->get('field_sub_status')->value === 'trial'
+        && ($amountTotal === NULL || $amountTotal === 0));
+    if ($trialCheckout) {
+      // A $0 Checkout starts the trial. Do not mark the plan price paid.
+      if ($sub->get('field_sub_status')->value !== 'trial') {
+        $sub->set('field_sub_status', 'trial')->save();
+      }
+      return 'trial';
+    }
     $invoice = $this->openInvoice($sub);
     if ($invoice && $invoice->get('field_invoice_status')->value !== 'paid') {
       if (!$this->paymentWithRef($session ?: $stripe_sub)) {
@@ -587,11 +611,18 @@ final class Billing {
   private function stripeInvoicePaid(array $obj, int $now): string {
     $sub = $this->subscriptionFromStripe($obj);
     if (!$sub) {
-      return 'unknown';
+      $this->storePendingInvoice($obj, $now);
+      return 'pending_link';
     }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     if ($ref !== '' && $this->paymentWithRef($ref)) {
       return 'duplicate';
+    }
+    $amountPaid = array_key_exists('amount_paid', $obj) ? (int) $obj['amount_paid'] : NULL;
+    $trialDays = (int) ($sub->get('field_plan')->entity?->get('field_trial_days')->value ?? 0);
+    $zeroTrial = $amountPaid === 0 && ($sub->get('field_sub_status')->value === 'trial' || $trialDays > 0 || (($obj['billing_reason'] ?? '') === 'subscription_create' && (int) ($obj['amount_due'] ?? 0) === 0));
+    if ($zeroTrial) {
+      return $this->stripeTrialInvoicePaid($sub, $obj, $now, $ref);
     }
     $invoice = $this->openInvoice($sub);
     if (!$invoice) {
@@ -602,7 +633,7 @@ final class Billing {
     if ($invoice->get('field_invoice_status')->value === 'paid') {
       return 'already_paid';
     }
-    $amount = (int) ($obj['amount_paid'] ?? $invoice->get('field_amount_cents')->value);
+    $amount = $amountPaid ?? (int) $invoice->get('field_amount_cents')->value;
     $this->nodes()->create([
       'type' => 'gs_payment', 'uid' => 0, 'status' => 1,
       'title' => mb_substr('Stripe test payment · ' . $invoice->label(), 0, 255),
@@ -614,6 +645,57 @@ final class Billing {
       'field_occurred_on' => self::iso($now),
     ])->save();
     return 'paid';
+  }
+
+  /**
+   * A $0 trial invoice keeps the subscription in trial and records no revenue.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function stripeTrialInvoicePaid(\Drupal\node\NodeInterface $sub, array $obj, int $now, string $ref): string {
+    [$start, $end] = $this->stripePeriod($obj, $now);
+    if ($end > 0) {
+      $sub->set('field_period_end', self::iso($end));
+      $sub->set('field_trial_ends_on', self::iso($end));
+    }
+    $sub->set('field_sub_status', 'trial')->save();
+    $invoice = $this->nodes()->create([
+      'type' => 'gs_invoice', 'uid' => 0, 'status' => 1,
+      'title' => mb_substr('Stripe trial invoice · ' . $sub->label(), 0, 255),
+      'field_subscription' => $sub,
+      'field_contact' => $sub->get('field_contact')->target_id,
+      'field_amount_cents' => 0,
+      'field_invoice_status' => 'paid',
+      'field_period_start' => self::iso($start),
+      'field_period_end' => self::iso($end ?: $now),
+      'field_due_on' => self::iso($start),
+      'field_paid_on' => self::iso($now),
+    ]);
+    $invoice->save();
+    $this->nodes()->create([
+      'type' => 'gs_payment', 'uid' => 0, 'status' => 1,
+      'title' => mb_substr('Stripe trial · ' . $invoice->label(), 0, 255),
+      'field_invoice' => $invoice,
+      'field_amount_cents' => 0,
+      'field_gateway' => 'stripe',
+      'field_payment_status' => 'completed',
+      'field_gateway_ref' => $ref ?: ('in_trial_' . $invoice->id()),
+      'field_occurred_on' => self::iso($now),
+    ])->save();
+    return 'trial';
+  }
+
+  /**
+   * Stripe invoice periods, including line-item periods on newer API versions.
+   *
+   * @param array<string, mixed> $obj
+   *
+   * @return array{0: int, 1: int}
+   */
+  private function stripePeriod(array $obj, int $now): array {
+    $start = (int) ($obj['period_start'] ?? $obj['lines']['data'][0]['period']['start'] ?? $now);
+    $end = (int) ($obj['period_end'] ?? $obj['lines']['data'][0]['period']['end'] ?? $obj['trial_end'] ?? 0);
+    return [$start > 0 ? $start : $now, $end];
   }
 
   /**
@@ -663,6 +745,14 @@ final class Billing {
       return 'plan_changed';
     }
     $status = (string) ($obj['status'] ?? '');
+    if ($status === 'trialing') {
+      $end = (int) ($obj['trial_end'] ?? $obj['current_period_end'] ?? 0);
+      if ($end > 0) {
+        $sub->set('field_period_end', self::iso($end))->set('field_trial_ends_on', self::iso($end));
+      }
+      $sub->set('field_sub_status', 'trial')->save();
+      return 'trial';
+    }
     if ($status === 'past_due' && $sub->get('field_sub_status')->value !== 'past_due') {
       $sub->set('field_sub_status', 'past_due')->save();
       return 'past_due';
@@ -671,10 +761,86 @@ final class Billing {
   }
 
   /**
+   * Stripe refund objects point at a charge or payment intent.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function stripeRefundObject(array $obj, int $now): string {
+    $charge = [
+      'id' => (string) ($obj['charge'] ?? ''),
+      'payment_intent' => (string) ($obj['payment_intent'] ?? ''),
+      'invoice' => (string) ($obj['invoice'] ?? ''),
+      'metadata' => is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [],
+    ];
+    return $this->stripeChargeRefunded($charge, $now);
+  }
+
+  /**
+   * Marks a matching payment refunded and ends the linked subscription.
+   * Safe to run twice: an already refunded payment stays refunded.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function stripeChargeRefunded(array $obj, int $now): string {
+    $refs = [];
+    foreach (['payment_intent', 'id', 'invoice'] as $key) {
+      $val = (string) ($obj[$key] ?? '');
+      if ($val !== '') {
+        $refs[] = $val;
+      }
+    }
+    $refundKey = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
+    if ($refundKey !== '') {
+      $seen = \Drupal::keyValue('gs_billing_refunds');
+      if ($seen->get($refundKey) && empty($obj['force'])) {
+        // Continue so a second webhook can still repair a missed revoke.
+      }
+      $seen->set($refundKey, ['at' => $now]);
+    }
+    $payment = NULL;
+    foreach ($refs as $ref) {
+      $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_payment')
+        ->condition('field_gateway_ref', $ref)
+        ->range(0, 1)->execute();
+      if ($ids) {
+        $payment = $this->nodes()->load(reset($ids));
+        break;
+      }
+    }
+    if ($payment && $payment->get('field_payment_status')->value !== 'refunded') {
+      $payment->set('field_payment_status', 'refunded')->save();
+    }
+    $sub = $this->subscriptionFromStripe($obj);
+    if (!$sub && $payment) {
+      $invoice = $payment->get('field_invoice')->entity;
+      $sub = $invoice?->get('field_subscription')->entity;
+    }
+    if ($sub && !in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
+      $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($now))->save();
+      return 'refunded';
+    }
+    if ($sub) {
+      return 'already_refunded';
+    }
+    $session = (string) ($obj['id'] ?? '');
+    if ($session !== '') {
+      $donations = \Drupal::keyValue('gs_billing_donations');
+      $row = $donations->get($session);
+      if (is_array($row)) {
+        $row['status'] = 'refunded';
+        $donations->set($session, $row);
+        return 'donation_refunded';
+      }
+    }
+    return $payment ? 'refunded' : 'unknown';
+  }
+
+  /**
    * @param array<string, mixed> $obj
    */
   private function subscriptionFromStripe(array $obj): ?\Drupal\node\NodeInterface {
-    $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
+    $meta = $this->stripeMetadata($obj);
     $nid = (int) ($meta['subscription_nid'] ?? 0);
     if (!$nid && is_string($obj['client_reference_id'] ?? NULL) && preg_match('/^sub-(\d+)$/', $obj['client_reference_id'], $m)) {
       $nid = (int) $m[1];
@@ -687,14 +853,27 @@ final class Billing {
     }
     $ids = [];
     foreach (['customer' => 'cus_', 'subscription' => 'sub_', 'id' => 'cs_'] as $key => $prefix) {
-      $val = (string) ($obj[$key] ?? '');
+      $val = $obj[$key] ?? '';
+      if (is_array($val)) {
+        $val = (string) ($val['id'] ?? '');
+      }
+      $val = (string) $val;
       if (str_starts_with($val, $prefix)) {
         $ids[] = $val;
       }
     }
-    // Invoice objects nest the subscription / customer.
-    if (empty($ids) && is_string($obj['subscription'] ?? NULL)) {
-      $ids[] = (string) $obj['subscription'];
+    // Older invoices keep subscription on the object. Newer APIs nest it.
+    foreach ([
+      $obj['subscription'] ?? NULL,
+      $obj['subscription_details']['subscription'] ?? NULL,
+      $obj['parent']['subscription_details']['subscription'] ?? NULL,
+    ] as $nested) {
+      if (is_string($nested) && $nested !== '') {
+        $ids[] = $nested;
+      }
+      elseif (is_array($nested) && !empty($nested['id'])) {
+        $ids[] = (string) $nested['id'];
+      }
     }
     foreach ($ids as $ref) {
       $found = $this->nodes()->getQuery()->accessCheck(FALSE)
@@ -706,6 +885,63 @@ final class Billing {
       }
     }
     return NULL;
+  }
+
+  /**
+   * Collect Checkout / subscription metadata from current and older invoice shapes.
+   *
+   * @param array<string, mixed> $obj
+   *
+   * @return array<string, string>
+   */
+  private function stripeMetadata(array $obj): array {
+    $bags = [];
+    foreach ([
+      $obj['metadata'] ?? NULL,
+      $obj['subscription_details']['metadata'] ?? NULL,
+      $obj['parent']['subscription_details']['metadata'] ?? NULL,
+    ] as $bag) {
+      if (is_array($bag)) {
+        $bags[] = $bag;
+      }
+    }
+    $out = [];
+    foreach ($bags as $bag) {
+      foreach ($bag as $key => $value) {
+        if (!isset($out[$key]) && is_scalar($value) && (string) $value !== '') {
+          $out[(string) $key] = (string) $value;
+        }
+      }
+    }
+    return $out;
+  }
+
+  /**
+   * Keep an invoice that arrived before Checkout linked the Stripe subscription.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function storePendingInvoice(array $obj, int $now): void {
+    $id = (string) ($obj['id'] ?? '');
+    if ($id === '') {
+      return;
+    }
+    \Drupal::keyValue('gs_billing_pending_invoices')->set($id, ['obj' => $obj, 'at' => $now]);
+  }
+
+  /**
+   * Apply invoices that were stored before the subscription refs existed.
+   */
+  private function replayPendingInvoices(\Drupal\node\NodeInterface $sub, int $now): void {
+    $store = \Drupal::keyValue('gs_billing_pending_invoices');
+    foreach ($store->getAll() as $id => $row) {
+      $obj = is_array($row['obj'] ?? NULL) ? $row['obj'] : [];
+      $found = $this->subscriptionFromStripe($obj);
+      if ($found && (int) $found->id() === (int) $sub->id()) {
+        $this->stripeInvoicePaid($obj, (int) ($row['at'] ?? $now));
+        $store->delete((string) $id);
+      }
+    }
   }
 
   /**

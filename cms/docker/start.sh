@@ -33,6 +33,27 @@ if [ "${DB_DRIVER:-sqlite}" = "sqlite" ] && [ ! -s "${DRUPAL_SQLITE_PATH:-/data/
 marker=/data/.gs-booted-image
 image="${FLY_IMAGE_REF:-}"
 brand_domains="noglobe.app quietearth.app sdr-mesh.app globalsims.app globalhistory.app globalbiblehistory.app globalwarhistory.app globalbigfootsightings.app"
+brand_flag=$(printf '%s' "${GS_BRAND_BOOTSTRAP:-}" | tr '[:upper:]' '[:lower:]')
+commerce_flag=$(printf '%s' "${GS_COMMERCE_ENABLED:-0}" | tr '[:upper:]' '[:lower:]')
+
+# Run a drush command and keep the real error in the boot log. A skipped
+# enable used to hide missing dependencies on brand databases.
+drush_logged() {
+  uri=$1
+  shift
+  if [ -n "$uri" ]; then
+    if su-exec app drush --uri="$uri" "$@"; then
+      return 0
+    fi
+  else
+    if su-exec app drush "$@"; then
+      return 0
+    fi
+  fi
+  echo "gs-cms: drush ${uri:-default} $* failed" >&2
+  return 1
+}
+
 if [ -n "$image" ] && [ -f "$marker" ] && [ "$(cat "$marker")" = "$image" ] && [ "${DRUPAL_FORCE_UPDATES:-0}" != "1" ]; then
   echo "gs-cms: same image as last boot, skipping backup/updatedb (fast wake)"
 elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec app drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
@@ -61,29 +82,38 @@ elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec a
 fi
 
 # Staging pilot only: enable preview modules on the control-plane database.
-# Brand multisite databases stay on the live module set unless
-# GS_BRAND_BOOTSTRAP=1. The CMS staging host can still preview the new routes.
+# Brand multisite databases stay on their current module set unless
+# GS_BRAND_BOOTSTRAP=1. A normal boot must not enable gs_search or rewrite
+# brand config. The CMS staging host can still preview the new routes.
 if [ "$installed" = "1" ]; then
-  su-exec app drush en gs_wiki_front -y >/dev/null 2>&1 || echo "gs-cms: gs_wiki_front enable skipped"
-  su-exec app drush en gs_search -y >/dev/null 2>&1 || echo "gs-cms: gs_search enable skipped"
-  su-exec app drush en gs_dam -y >/dev/null 2>&1 || echo "gs-cms: gs_dam enable skipped"
-  su-exec app drush en gs_explore -y >/dev/null 2>&1 || echo "gs-cms: gs_explore enable skipped"
-  su-exec app drush en gs_crm gs_billing gs_marketing gs_funnel gs_tools gs_digest gs_ma -y >/dev/null 2>&1 || echo "gs-cms: funnel modules enable skipped"
+  drush_logged "" en gs_wiki_front -y >/dev/null || echo "gs-cms: gs_wiki_front enable failed"
+  drush_logged "" en gs_search -y >/dev/null || echo "gs-cms: gs_search enable failed"
+  drush_logged "" en gs_dam -y >/dev/null || echo "gs-cms: gs_dam enable failed"
+  drush_logged "" en gs_explore -y >/dev/null || echo "gs-cms: gs_explore enable failed"
+  drush_logged "" en gs_crm gs_billing gs_marketing gs_funnel gs_tools gs_digest gs_ma -y >/dev/null || echo "gs-cms: funnel modules enable failed"
+  # Commerce stays off unless Lee sets GS_COMMERCE_ENABLED=1.
+  case "$commerce_flag" in
+    1|true|yes|on)
+      drush_logged "" en gs_commerce -y >/dev/null || echo "gs-cms: commerce enable failed"
+      ;;
+  esac
 fi
 
 # Brand sites keep their own SQLite router caches. After an image update they
-# otherwise keep serving 404 for new gs_auth routes such as /go/wiki and
-# /gs-auth/soft-gate even though /wiki and /gs-auth/session already work.
-# Live brand sites keep the #823 module set (gs_auth, gs_search) by default.
+# otherwise keep serving 404 for new routes even though /wiki already works.
+# Default boot: cache rebuild only. No module enable, no seed, no config write.
 if [ "$installed" = "1" ]; then
-  brand_flag=$(printf '%s' "${GS_BRAND_BOOTSTRAP:-}" | tr '[:upper:]' '[:lower:]')
   for domain in $brand_domains; do
     if su-exec app drush --uri="https://${domain}" status --field=bootstrap 2>/dev/null | grep -q Successful; then
-      su-exec app drush --uri="https://${domain}" en gs_auth gs_search -y >/dev/null 2>&1 || echo "gs-cms: ${domain} module enable skipped"
       case "$brand_flag" in
         1|true|yes|on)
-          su-exec app drush --uri="https://${domain}" en gs_crm gs_billing gs_marketing gs_funnel gs_tools gs_digest gs_explore gs_ma -y >/dev/null 2>&1 || echo "gs-cms: ${domain} preview modules skipped"
-          su-exec app drush --uri="https://${domain}" php:eval 'if (function_exists("gs_billing_seed_plans_if_empty")) { gs_billing_seed_plans_if_empty(); } if (function_exists("gs_marketing_seed_landings")) { gs_marketing_seed_landings(); }' >/dev/null 2>&1 || echo "gs-cms: ${domain} funnel seed skipped"
+          if [ -f /app/docker/brand-rollout.php ]; then
+            su-exec app drush --uri="https://${domain}" php:script /app/docker/brand-rollout.php || {
+              echo "gs-cms: ${domain} brand rollout failed"
+            }
+          else
+            echo "gs-cms: ${domain} brand rollout script missing"
+          fi
           ;;
       esac
       su-exec app drush --uri="https://${domain}" cr >/dev/null 2>&1 || echo "gs-cms: ${domain} cache rebuild skipped"

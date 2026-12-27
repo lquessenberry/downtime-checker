@@ -42,7 +42,7 @@ Conflict resolution kept the #823 `PrivateCacheSubscriber` host gate, robots gat
 
 ## Drupal Commerce
 
-Lee wants Drupal Commerce with Stripe for layer packages. This branch does not install Commerce and does not replace `gs_billing`. Commerce remains the later package-checkout plan.
+Lee wants Drupal Commerce with Stripe for layer packages. The follow-up branch `cursor/globalstatus-drupal-commerce-stripe-64a2` installs Commerce behind `GS_COMMERCE_ENABLED` (default off) and keeps `gs_billing` data. See `cms/docs/COMMERCE.md`.
 
 ## Overlap with marketing automation
 

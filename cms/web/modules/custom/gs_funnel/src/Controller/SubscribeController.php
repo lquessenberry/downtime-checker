@@ -50,7 +50,7 @@ final class SubscribeController extends ControllerBase {
     foreach ($lists as $list) {
       $payload = $in;
       $payload['list'] = $list;
-      $payload['consent'] = $in['consent'] ?? '';
+      $payload['consent'] = '1';
       $one = $this->leads->capture($payload, $client, $now);
       if (($one['http'] ?? 200) >= 400) {
         $result = $one;

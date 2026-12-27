@@ -65,7 +65,7 @@ final class LeadService {
       return ['http' => 200, 'body' => ['ok' => TRUE], 'lead_id' => NULL];
     }
     $nid = $this->crm->recordLead($lead, $now);
-    $suppressed = $nid !== NULL && $this->crm->isUnsubscribed($nid);
+    $suppressed = $nid !== NULL && $this->crm->isUnsubscribed($nid, $list);
     $id = $this->repo->insert([
       'email' => $lead['email'],
       'persona_slug' => $lead['persona_slug'],

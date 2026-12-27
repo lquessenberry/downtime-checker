@@ -10,7 +10,6 @@ dependencies:
   - gs_support
   - node
   - system
-  - tour
 id: gs_support_agent
 label: Support agent
 weight: 5
@@ -18,7 +17,6 @@ is_admin: false
 permissions:
 - access content overview
 - view the administration theme
-- access tour
 - view gs staff pages
 - view gs private support
 - edit gs private support

@@ -91,7 +91,7 @@ final class WelcomeProcessor {
     if ($step > 3 || $due === NULL || $due > $now) {
       return 'skipped';
     }
-    if (!empty($lead['crm_nid']) && $this->crm->isUnsubscribed((int) $lead['crm_nid'])) {
+    if (!empty($lead['crm_nid']) && $this->crm->isUnsubscribed((int) $lead['crm_nid'], (string) ($lead['list'] ?? ''))) {
       $this->repo->setStatus($id, 'unsubscribed');
       return 'skipped';
     }
@@ -101,7 +101,7 @@ final class WelcomeProcessor {
     }
     $urls = (array) ($this->siteUrls)();
     $site = (string) ($urls['site'] ?? '');
-    $unsub = !empty($lead['crm_nid']) ? $this->crm->unsubscribeUrl((int) $lead['crm_nid'], (string) $lead['email'], $site) : '';
+    $unsub = !empty($lead['crm_nid']) ? $this->crm->unsubscribeUrl((int) $lead['crm_nid'], (string) $lead['email'], $site, (string) ($lead['list'] ?? '')) : '';
     $msg = $this->composer->compose($step, $lead, $settings, ['site' => $site, 'app' => (string) ($urls['app'] ?? ''), 'unsubscribe' => $unsub]);
     $from = $config->fromLine() !== '' ? $config->fromLine() : 'Global Status <noreply@globalstatus.app>';
     $payload = ResendPayloadBuilder::build($from, (string) $lead['email'], $msg, $step, (string) $lead['persona_slug'], $id);

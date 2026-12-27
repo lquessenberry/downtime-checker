@@ -1,0 +1,256 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_commerce;
+
+use Drupal\commerce_order\Entity\Order;
+use Drupal\commerce_order\Entity\OrderItem;
+use Drupal\commerce_price\Price;
+use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Url;
+use Drupal\gs_billing\Billing;
+
+/**
+ * Creates Commerce orders and starts Stripe Checkout in test mode.
+ */
+final class Checkout {
+
+  public function __construct(
+    private readonly EntityTypeManagerInterface $etm,
+    private readonly Billing $billing,
+    private readonly Catalog $catalog,
+    private readonly EntitlementBridge $entitlements,
+    private readonly StripeGuard $stripe,
+    private readonly Installer $installer,
+    private readonly TimeInterface $time,
+  ) {}
+
+  /**
+   * @return array{url?: string, id?: string, error?: string, order_id?: int, granted?: string}
+   */
+  public function start(string $sku, string $email, string $kind, int $amount_cents = 0, int $uid = 0): array {
+    if (!Flag::enabled()) {
+      return ['error' => 'disabled'];
+    }
+    if ($this->stripe->liveKeyPresent()) {
+      return ['error' => 'live_key_blocked'];
+    }
+    $this->installer->enableStack();
+    $offer = $this->resolveOffer($sku, $kind, $amount_cents);
+    if (!$offer) {
+      return ['error' => 'unknown_sku'];
+    }
+    $order = $this->createOrder($offer, $email, $uid);
+    $success = Url::fromRoute('gs_commerce.thanks', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
+    $cancel = Url::fromRoute('gs_commerce.store', [], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();
+    $gw = $this->billing->stripeGateway();
+    if ($gw->blockedLiveKey()) {
+      return ['error' => 'live_key_blocked'];
+    }
+    if ($gw->isStub()) {
+      if (!\Drupal\gs_billing\Gateway\StripeGateway::stubEnvironmentAllowed()) {
+        return ['error' => 'not_configured'];
+      }
+      $ref = 'stub-' . $order->id() . '-' . bin2hex(random_bytes(4));
+      $granted = $this->completePaid($order, $ref, $offer, $email, $uid);
+      return ['id' => $ref, 'order_id' => (int) $order->id(), 'granted' => $granted, 'url' => Url::fromRoute('gs_commerce.thanks')->toString()];
+    }
+    if (!$gw->isConfigured()) {
+      return ['error' => 'not_configured'];
+    }
+    $meta = [
+      'commerce_order_id' => (string) $order->id(),
+      'gs_kind' => (string) $offer['kind'],
+      'gs_sku' => (string) $offer['sku'],
+      'drupal_uid' => (string) $uid,
+    ];
+    if (($offer['kind'] ?? '') === 'subscription' || ($offer['kind'] ?? '') === 'package') {
+      $session = $gw->createCheckoutSession([
+        'amount_cents' => (int) $offer['price_cents'],
+        'interval' => (string) ($offer['interval'] ?? 'month'),
+        'email' => $email,
+        'plan_name' => (string) $offer['label'],
+        'success_url' => $success,
+        'cancel_url' => $cancel,
+        'reference' => 'commerce-' . $order->id(),
+        'trial_days' => (int) ($offer['trial_days'] ?? 0),
+        'metadata' => $meta,
+      ]);
+    }
+    else {
+      $session = $gw->createDonationSession([
+        'amount_cents' => (int) $offer['price_cents'],
+        'email' => $email,
+        'success_url' => $success,
+        'cancel_url' => $kind === 'donation' ? Url::fromRoute('gs_commerce.donate', [], ['absolute' => TRUE])->toString() : $cancel,
+        'reference' => 'commerce-' . $order->id(),
+        'metadata' => $meta,
+      ]);
+    }
+    if (!empty($session['id'])) {
+      $order->set('data', ['stripe_session' => $session['id'], 'offer' => $offer, 'email' => $email, 'uid' => $uid]);
+      $order->save();
+    }
+    $session['order_id'] = (int) $order->id();
+    return $session;
+  }
+
+  /**
+   * Completes a paid Commerce order and grants entitlements.
+   *
+   * @param array<string, mixed> $offer
+   */
+  public function completePaid(object $order, string $ref, array $offer, string $email, int $uid): string {
+    if (method_exists($order, 'set')) {
+      $order->set('state', 'completed');
+      $order->save();
+    }
+    return $this->entitlements->grantPaid([
+      'sku' => (string) ($offer['sku'] ?? ''),
+      'source_sku' => (string) ($offer['source_sku'] ?? $offer['sku'] ?? ''),
+      'email' => $email,
+      'uid' => $uid,
+      'amount_cents' => (int) ($offer['price_cents'] ?? 0),
+      'kind' => (string) ($offer['kind'] ?? 'subscription'),
+      'gateway_ref' => $ref,
+      'interval' => (string) ($offer['interval'] ?? 'month'),
+    ]);
+  }
+
+  /**
+   * @param array<string, mixed> $event
+   */
+  public function handleStripeEvent(array $event): string {
+    if ($this->stripe->refuseLiveEvent($event) || $this->stripe->liveKeyPresent()) {
+      return 'live_blocked';
+    }
+    $type = (string) ($event['type'] ?? '');
+    $obj = is_array($event['data']['object'] ?? NULL) ? $event['data']['object'] : [];
+    if ($type === 'checkout.session.completed') {
+      return $this->sessionCompleted($obj);
+    }
+    if (in_array($type, ['charge.refunded', 'charge.refund.updated', 'refund.created', 'refund.updated'], TRUE)) {
+      $ref = (string) ($obj['payment_intent'] ?? $obj['charge'] ?? $obj['id'] ?? '');
+      $commerce = $this->entitlements->refundByRef($ref);
+      if ($commerce === 'unknown' && !empty($obj['charge'])) {
+        $commerce = $this->entitlements->refundByRef((string) $obj['charge']);
+      }
+      $billing = $this->billing->handleStripeEvent($event);
+      if (in_array($commerce, ['refunded', 'already_refunded'], TRUE) || in_array($billing, ['refunded', 'already_refunded', 'donation_refunded'], TRUE)) {
+        return 'refunded';
+      }
+      return $commerce !== 'unknown' ? $commerce : $billing;
+    }
+    if (in_array($type, ['customer.subscription.deleted', 'customer.subscription.updated', 'invoice.paid', 'invoice.payment_failed'], TRUE)) {
+      return $this->billing->handleStripeEvent($event);
+    }
+    return 'ignored';
+  }
+
+  /**
+   * @param array<string, mixed> $obj
+   */
+  private function sessionCompleted(array $obj): string {
+    $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
+    $order_id = (int) ($meta['commerce_order_id'] ?? 0);
+    $order = $order_id ? $this->etm->getStorage('commerce_order')->load($order_id) : NULL;
+    $data = $order && method_exists($order, 'get') ? (array) $order->get('data')->first()?->getValue() : [];
+    // Order data field may be a map.
+    if ($order && method_exists($order, 'getData')) {
+      $data = [
+        'offer' => $order->getData('offer'),
+        'email' => $order->getData('email'),
+        'uid' => $order->getData('uid'),
+      ];
+    }
+    $offer = is_array($data['offer'] ?? NULL) ? $data['offer'] : [
+      'sku' => (string) ($meta['gs_sku'] ?? ''),
+      'kind' => (string) ($meta['gs_kind'] ?? 'subscription'),
+      'price_cents' => (int) ($obj['amount_total'] ?? 0),
+    ];
+    $email = (string) ($data['email'] ?? $obj['customer_email'] ?? $obj['customer_details']['email'] ?? '');
+    $uid = (int) ($data['uid'] ?? $meta['drupal_uid'] ?? 0);
+    if (!$uid && $email !== '') {
+      $found = $this->etm->getStorage('user')->getQuery()->accessCheck(FALSE)->condition('mail', $email)->range(0, 1)->execute();
+      $uid = $found ? (int) reset($found) : 0;
+    }
+    $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
+    if ($order) {
+      return $this->completePaid($order, $ref, $offer, $email, $uid);
+    }
+    return $this->entitlements->grantPaid([
+      'sku' => (string) ($offer['sku'] ?? ''),
+      'source_sku' => (string) ($offer['source_sku'] ?? $offer['sku'] ?? ''),
+      'email' => $email,
+      'uid' => $uid,
+      'amount_cents' => (int) ($offer['price_cents'] ?? $obj['amount_total'] ?? 0),
+      'kind' => (string) ($offer['kind'] ?? 'subscription'),
+      'gateway_ref' => $ref,
+    ]);
+  }
+
+  /**
+   * @return array<string, mixed>|null
+   */
+  private function resolveOffer(string $sku, string $kind, int $amount_cents): ?array {
+    if ($kind === 'donation') {
+      if ($amount_cents < 100) {
+        return NULL;
+      }
+      return [
+        'sku' => 'donation',
+        'label' => 'Donation',
+        'price_cents' => $amount_cents,
+        'kind' => 'donation',
+        'interval' => 'month',
+      ];
+    }
+    if ($kind === 'one_time') {
+      $base = str_ends_with($sku, '-once') ? substr($sku, 0, -5) : $sku;
+      return $this->catalog->oneTimeOffer($base);
+    }
+    $plan = $this->catalog->plan($sku);
+    if (!$plan) {
+      return NULL;
+    }
+    $plan['kind'] = $plan['kind'] === 'package' ? 'package' : 'subscription';
+    return $plan;
+  }
+
+  /**
+   * @param array<string, mixed> $offer
+   */
+  private function createOrder(array $offer, string $email, int $uid): object {
+    $store = $this->etm->getStorage('commerce_store')->loadMultiple();
+    $store = $store ? reset($store) : NULL;
+    $variations = $this->etm->getStorage('commerce_product_variation')->loadByProperties(['sku' => $offer['sku']]);
+    $variation = $variations ? reset($variations) : NULL;
+    $price = new Price(number_format(((int) $offer['price_cents']) / 100, 2, '.', ''), 'USD');
+    $item = OrderItem::create([
+      'type' => !empty($variation) && method_exists($variation, 'get') && $variation->hasField('billing_schedule') && !$variation->get('billing_schedule')->isEmpty()
+        ? 'recurring_product_variation'
+        : 'default',
+      'purchased_entity' => $variation,
+      'quantity' => 1,
+      'unit_price' => $price,
+      'title' => (string) $offer['label'],
+    ]);
+    $item->save();
+    $order = Order::create([
+      'type' => ($item->bundle() === 'recurring_product_variation') ? 'recurring' : 'default',
+      'store_id' => $store?->id(),
+      'uid' => $uid ?: 0,
+      'mail' => $email,
+      'order_items' => [$item],
+      'state' => 'draft',
+    ]);
+    $order->setData('offer', $offer);
+    $order->setData('email', $email);
+    $order->setData('uid', $uid);
+    $order->save();
+    return $order;
+  }
+
+}

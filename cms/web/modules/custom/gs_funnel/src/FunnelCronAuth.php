@@ -50,4 +50,31 @@ final class FunnelCronAuth {
     return hash('sha256', $timestamp . '|' . trim($header));
   }
 
+  /**
+   * Records this signature once. A second insert of the same key fails, so
+   * two simultaneous replays cannot both pass.
+   */
+  public static function claimReplay(string $key, int $now, int $ttl = self::MAX_SKEW): bool {
+    $db = \Drupal::database();
+    $schema = $db->schema();
+    if (!$schema->tableExists('gs_funnel_cron_replay')) {
+      return FALSE;
+    }
+    $db->delete('gs_funnel_cron_replay')
+      ->condition('expires', $now, '<')
+      ->execute();
+    try {
+      $db->insert('gs_funnel_cron_replay')
+        ->fields([
+          'id' => $key,
+          'expires' => $now + $ttl,
+        ])
+        ->execute();
+      return TRUE;
+    }
+    catch (\Throwable) {
+      return FALSE;
+    }
+  }
+
 }

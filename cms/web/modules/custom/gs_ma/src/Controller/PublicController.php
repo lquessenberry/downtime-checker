@@ -77,15 +77,23 @@ final class PublicController extends ControllerBase {
     $in['domain'] = $form['domain'];
     $in['list'] = $form['list'];
     $now = \Drupal::time()->getRequestTime();
-    $result = $this->engine->signup($in, $now);
-    $this->syncCrm($in, $result);
+    $primary = !empty($in['consent']);
     $also = strtolower(trim((string) ($in['also_list'] ?? '')));
-    if (!empty($in['also_consent']) && in_array($also, ['globalstatus', 'quietearth'], TRUE) && $also !== $form['list']) {
+    $alsoOn = !empty($in['also_consent']) && in_array($also, ['globalstatus', 'quietearth'], TRUE) && $also !== $form['list'];
+    $result = ['ok' => FALSE, 'error' => 'consent'];
+    if ($primary) {
+      $result = $this->engine->signup($in, $now);
+      $this->syncCrm($in, $result);
+    }
+    if ($alsoOn) {
       $second = $in;
       $second['list'] = $also;
       $second['consent'] = 1;
       $other = $this->engine->signup($second, $now);
       $this->syncCrm($second, $other);
+      if (!$primary) {
+        $result = $other;
+      }
     }
     if ($request->headers->get('Accept') === 'application/json' || str_contains((string) $request->headers->get('Content-Type'), 'json')) {
       $r = new JsonResponse($result, !empty($result['ok']) ? 200 : 422);
@@ -118,7 +126,7 @@ final class PublicController extends ControllerBase {
       . '<p>Read the wiki, open the map, and ask for the digest if you want the notes by email.</p>'
       . '<form method="post" action="/gs/ma/form/' . htmlspecialchars($formId, ENT_QUOTES) . '">'
       . '<label>Email <input type="email" name="email" required></label>'
-      . '<label><input type="checkbox" name="consent" value="1" required> '
+      . '<label><input type="checkbox" name="consent" value="1"> '
       . htmlspecialchars($primaryConsent, ENT_QUOTES)
       . '</label>'
       . '<label><input type="checkbox" name="also_consent" value="1"> '

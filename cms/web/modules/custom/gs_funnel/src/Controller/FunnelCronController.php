@@ -39,11 +39,9 @@ final class FunnelCronController extends ControllerBase {
       return self::json(['error' => 'bad signature'], 401);
     }
     $replay = FunnelCronAuth::replayKey($timestamp, $signature);
-    $store = \Drupal::keyValueExpirable('gs_funnel_cron');
-    if ($store->get($replay)) {
+    if (!FunnelCronAuth::claimReplay($replay, $now)) {
       return self::json(['error' => 'replay'], 409);
     }
-    $store->setWithExpire($replay, 1, FunnelCronAuth::MAX_SKEW);
     $counts = $this->processor->processDue($now, 50);
     $ma = NULL;
     if (\Drupal::moduleHandler()->moduleExists('gs_ma')) {

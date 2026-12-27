@@ -1,0 +1,4 @@
+administer gs commerce:
+  title: 'Administer Global Status Commerce'
+  description: 'Manage Commerce products, patron bonus add-ons, and the default-off Commerce flag.'
+  restrict access: true

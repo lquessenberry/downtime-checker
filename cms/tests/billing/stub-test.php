@@ -20,11 +20,12 @@ $ok = function (string $name, bool $cond) use (&$n, &$failed): void { $n++; if (
 
 // Switch rules.
 $key = 'sk_test_' . str_repeat('x', 24);
-$ok('stub on by default with no key', StripeGateway::stubWanted('', ''));
-$ok('stub off with GS_STRIPE_STUB=0', !StripeGateway::stubWanted('', '0'));
-$ok('stub off when a test key is set', !StripeGateway::stubWanted($key, '1'));
-$ok('stub forced with a test key and force', StripeGateway::stubWanted($key, 'force'));
-$ok('never with sk_live_, even forced', !StripeGateway::stubWanted('sk_live_' . str_repeat('x', 24), 'force'));
+$ok('stub stays off on staging even with no key', !StripeGateway::stubWanted('', '', 'stage'));
+$ok('stub on in local with no key', StripeGateway::stubWanted('', '', 'local'));
+$ok('stub off with GS_STRIPE_STUB=0', !StripeGateway::stubWanted('', '0', 'local'));
+$ok('stub off when a test key is set', !StripeGateway::stubWanted($key, '1', 'local'));
+$ok('stub forced with a test key and force', StripeGateway::stubWanted($key, 'force', 'local'));
+$ok('never with sk_live_, even forced', !StripeGateway::stubWanted('sk_live_' . str_repeat('x', 24), 'force', 'local'));
 
 putenv('STRIPE_SECRET_KEY'); putenv('GS_STRIPE_STUB');
 $billing = \Drupal::service('gs_billing.billing');

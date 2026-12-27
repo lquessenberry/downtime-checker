@@ -12,7 +12,7 @@ docker build -q -t gs-cms-stub:local . >/dev/null
 docker rm -f gs-cms-stub >/dev/null 2>&1 || true
 docker run -d --name gs-cms-stub -p "$PORT:8080" -v "$DATA:/data" \
   -e DRUPAL_HASH_SALT="local-stub-$(hostname)-salt-not-secret" \
-  -e GS_STRIPE_STUB=1 -e GS_RESEND_DRY_RUN=1 -e GS_GATING_ENFORCED=1 -e GS_AUTH_KEY_DIR=/data/keys \
+  -e DRUPAL_ENV=local -e GS_STRIPE_STUB=1 -e GS_RESEND_DRY_RUN=1 -e GS_GATING_ENFORCED=1 -e GS_AUTH_KEY_DIR=/data/keys \
   gs-cms-stub:local >/dev/null
 i=0; until curl -s -o /dev/null "http://localhost:$PORT/healthz.php"; do i=$((i+1)); [ $i -gt 60 ] && { echo "did not start"; exit 1; }; sleep 2; done
 docker exec gs-cms-stub su-exec app drush state:set system.maintenance_mode 0 --input-format=integer >/dev/null 2>&1 || true

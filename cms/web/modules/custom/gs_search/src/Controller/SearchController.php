@@ -6,10 +6,13 @@ namespace Drupal\gs_search\Controller;
 
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Flood\FloodInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\gs_search\MeiliClient;
 use Drupal\gs_search\SearchAccessFilter;
 use Drupal\gs_search\SearchHitPresenter;
 use Drupal\gs_search\SearchIndexer;
+use Drupal\gs_search\SearchLimits;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,6 +30,7 @@ final class SearchController extends ControllerBase {
     private readonly MeiliClient $client,
     private readonly SearchAccessFilter $accessFilter,
     private readonly SearchIndexer $indexer,
+    private readonly FloodInterface $flood,
   ) {}
 
   public static function create(ContainerInterface $container): self {
@@ -34,6 +38,7 @@ final class SearchController extends ControllerBase {
       $container->get('gs_search.meili_client'),
       $container->get('gs_search.access_filter'),
       $container->get('gs_search.indexer'),
+      $container->get('flood'),
     );
   }
 
@@ -41,7 +46,20 @@ final class SearchController extends ControllerBase {
     if (!$this->client->isConfigured()) {
       return new JsonResponse(['error' => 'Search service is not configured.'], 503);
     }
-    $q = trim((string) $request->query->get('q', ''));
+    $floodId = 'h:' . substr(hash('sha256', Settings::getHashSalt() . gmdate('Y-m-d') . '|' . (string) $request->getClientIp()), 0, 32);
+    if (!$this->flood->isAllowed(SearchLimits::FLOOD_NAME, SearchLimits::FLOOD_LIMIT, SearchLimits::FLOOD_WINDOW, $floodId)) {
+      $limited = new JsonResponse(['error' => 'Too many search requests. Please try again shortly.'], 429);
+      $limited->headers->set('Cache-Control', 'private, no-store');
+      $limited->headers->set('Retry-After', (string) SearchLimits::FLOOD_WINDOW);
+      return $limited;
+    }
+    $this->flood->register(SearchLimits::FLOOD_NAME, SearchLimits::FLOOD_WINDOW, $floodId);
+    $q = SearchLimits::normalizeQuery((string) $request->query->get('q', ''));
+    if (SearchLimits::queryTooLong($q)) {
+      $tooLong = new JsonResponse(['error' => 'Search query is too long.'], 400);
+      $tooLong->headers->set('Cache-Control', 'private, no-store');
+      return $tooLong;
+    }
     $limit = max(1, min(100, (int) $request->query->get('limit', 20)));
     $offset = max(0, (int) $request->query->get('offset', 0));
     $index = $request->query->get('index') === 'site_pages'

@@ -23,15 +23,42 @@ final class CrmController extends ControllerBase {
 
   public function unsubscribe(int $nid, string $token): array {
     $c = $this->entityTypeManager()->getStorage('node')->load($nid);
-    if (!$c || $c->bundle() !== 'gs_contact' || !hash_equals(Crm::unsubscribeToken($nid, (string) $c->get('field_email')->value), $token)) {
+    $email = $c ? (string) $c->get('field_email')->value : '';
+    $list = strtolower(trim((string) \Drupal::request()->query->get('list', '')));
+    $list = in_array($list, ['globalstatus', 'quietearth'], TRUE) ? $list : '';
+    if (!$c || $c->bundle() !== 'gs_contact' || !hash_equals(Crm::unsubscribeToken($nid, $email, $list), $token)) {
       throw new NotFoundHttpException();
     }
-    if (!$c->get('field_unsubscribed')->value) {
-      $c->set('field_unsubscribed', TRUE)->set('field_consent_marketing', FALSE)->save();
-      $this->getLogger('gs_crm')->notice('Contact @id unsubscribed by link.', ['@id' => $nid]);
+    if ($list !== '') {
+      Crm::markListUnsubscribed($email, $list);
+      if (\Drupal::database()->schema()->tableExists('gs_funnel_lead')) {
+        \Drupal::database()->update('gs_funnel_lead')
+          ->fields(['status' => 'unsubscribed', 'next_send_at' => NULL])
+          ->condition('email', Crm::normalizeEmail($email))
+          ->condition('list', $list)
+          ->execute();
+      }
+      if (\Drupal::moduleHandler()->moduleExists('gs_ma')) {
+        try {
+          \Drupal::service('gs_ma.engine')->unsubscribe($email, \Drupal::time()->getRequestTime(), $list);
+        }
+        catch (\Throwable) {
+        }
+      }
+      $this->getLogger('gs_crm')->notice('Contact @id unsubscribed from the @list list.', ['@id' => $nid, '@list' => $list]);
+      $msg = $list === 'quietearth'
+        ? 'You are unsubscribed from QuietEarth dispatches. Global Status email is unchanged unless you unsubscribe from that list too.'
+        : 'You are unsubscribed from Global Status email. QuietEarth dispatches are unchanged unless you unsubscribe from that list too.';
+    }
+    else {
+      if (!$c->get('field_unsubscribed')->value) {
+        $c->set('field_unsubscribed', TRUE)->set('field_consent_marketing', FALSE)->save();
+        $this->getLogger('gs_crm')->notice('Contact @id unsubscribed by link.', ['@id' => $nid]);
+      }
+      $msg = 'You are unsubscribed. We will not send you marketing email again.';
     }
     return [
-      '#markup' => '<div class="gs-portal"><p>' . $this->t('You are unsubscribed. We will not send you marketing email again.') . '</p></div>',
+      '#markup' => '<div class="gs-portal"><p>' . $this->t($msg) . '</p></div>',
       '#attached' => ['library' => ['gs_support/portal']],
       '#cache' => ['max-age' => 0],
     ];

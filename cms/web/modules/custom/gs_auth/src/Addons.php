@@ -30,8 +30,16 @@ final class Addons {
       return FALSE;
     }
     $nodes = \Drupal::entityTypeManager()->getStorage('node');
-    $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
-      ->condition('field_account', $account->id())->condition('field_sub_status', Billing::LIVE, 'IN')->execute();
+    try {
+      if (!\Drupal::entityTypeManager()->getStorage('node_type')->load('gs_subscription')) {
+        return FALSE;
+      }
+      $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
+        ->condition('field_account', $account->id())->condition('field_sub_status', Billing::LIVE, 'IN')->execute();
+    }
+    catch (\Throwable) {
+      return FALSE;
+    }
     foreach ($nodes->loadMultiple($ids) as $sub) {
       if ((int) ($sub->get('field_plan')->entity?->get('field_price_cents')->value ?? 0) > 0) {
         return TRUE;

@@ -7,9 +7,10 @@ namespace Drupal\gs_auth;
 /**
  * Paths whose responses must not be stored by shared caches.
  *
- * Login, the /start homepage, permission-checked map wrappers, and search
- * vary by session or permission and previously leaked Drupal's anonymous
- * page-cache headers (Cache-Control: max-age=300, public).
+ * Login, the /start homepage, account, billing, checkout, donation,
+ * permission-checked map wrappers, and search vary by session or token and
+ * must not use Drupal's anonymous page-cache headers
+ * (Cache-Control: max-age=300, public).
  */
 final class PrivateResponseHeaders {
 
@@ -30,6 +31,21 @@ final class PrivateResponseHeaders {
       return TRUE;
     }
     if ($path === '/api/gs-search' || str_starts_with($path, '/api/gs-search/')) {
+      return TRUE;
+    }
+    if ($path === '/account' || $path === '/pricing') {
+      return TRUE;
+    }
+    if ($path === '/subscribe' || str_starts_with($path, '/subscribe/')) {
+      return TRUE;
+    }
+    if ($path === '/donate' || str_starts_with($path, '/donate/')) {
+      return TRUE;
+    }
+    if ($path === '/billing' || str_starts_with($path, '/billing/')) {
+      return TRUE;
+    }
+    if ($path === '/store' || str_starts_with($path, '/store/')) {
       return TRUE;
     }
     return FALSE;

@@ -86,13 +86,14 @@ final class SoftGateEvaluator {
    * Strictly validates and normalizes a redirect target for /go/wiki & /go/map.
    *
    * Allows ONLY relative map URLs or https://<one-of-9-domains>/[map].
-   * Live domains serve the same Cesium app at /globe, /app, and /index.html;
-   * those paths are accepted and normalized to /globe.
+   * The nine live domains serve the same Cesium app at /globe, /app, and
+   * /index.html; those paths are accepted and normalized to /globe.
+   * www. is stripped only when the apex host is on the allowlist.
    * Returns NULL on any invalid, external, or unsafe input (prevents open redirects).
    *
    * @return array{url: string, domain: string, query: string, is_relative: bool}|null
    */
-  public static function validateTargetUrl(string $raw, bool $allowAltMapPaths = FALSE): ?array {
+  public static function validateTargetUrl(string $raw, bool $allowAltMapPaths = TRUE): ?array {
     $raw = trim($raw);
     if ($raw === '' || strlen($raw) > 2048) {
       return NULL;
@@ -141,11 +142,14 @@ final class SoftGateEvaluator {
       ];
     }
 
-    $extRe = $allowAltMapPaths ? '#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?|app/?|index\.html)?)?$#i' : '#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?)?)?$#i';
+    $extRe = $allowAltMapPaths ? '#^https://((?:www\.)?[a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?|app/?|index\.html)?)?$#i' : '#^https://((?:www\.)?[a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?)?)?$#i';
     if (!preg_match($extRe, $pathPart, $m)) {
       return NULL;
     }
     $domain = strtolower($m[1]);
+    if (str_starts_with($domain, 'www.')) {
+      $domain = substr($domain, 4);
+    }
     if (!in_array($domain, self::ALL_DOMAINS, TRUE)) {
       return NULL;
     }

@@ -21,11 +21,11 @@ interface CrmBridge {
    */
   public function recordLead(array $lead, int $now): ?int;
 
-  public function isUnsubscribed(int $contactNid): bool;
+  public function isUnsubscribed(int $contactNid, string $list = ''): bool;
 
   /**
    * Absolute one-click unsubscribe URL for a contact, or '' when unknown.
    */
-  public function unsubscribeUrl(int $contactNid, string $email, string $siteUrl): string;
+  public function unsubscribeUrl(int $contactNid, string $email, string $siteUrl, string $list = ''): string;
 
 }

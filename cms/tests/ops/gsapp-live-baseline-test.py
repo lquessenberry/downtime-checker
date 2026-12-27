@@ -88,7 +88,7 @@ for app in APPS:
     ok(f"{app} keeps landing at /", "try_files /brand-home.html =404;" in new_conf)
     ok(f"{app} keeps CMS prefixes", "big_pipe|entity_reference_autocomplete" in new_conf and "|quietearth|" in new_conf)
     ok(f"{app} routes campaign, donate, and funnel cron to Drupal", all(token in new_conf for token in (
-        "|explore|articles|terminal|puzzles|donate)",
+        "|explore|articles|terminal|puzzles|donate|ma)",
         "location ^~ /api/funnel/",
     )))
     ok(f"{app} keeps robots/sitemap/llms", all(token in new_conf for token in (
@@ -117,7 +117,7 @@ for app in APPS:
         "",
         1,
     )
-    stripped = stripped.replace("|about|quietearth|explore|articles|terminal|puzzles|donate)(/|$)", "|about|quietearth)(/|$)", 1)
+    stripped = stripped.replace("|about|quietearth|explore|articles|terminal|puzzles|donate|ma)(/|$)", "|about|quietearth)(/|$)", 1)
     ok(f"{app} live body is preserved", stripped.strip() == live_conf.strip(), "additive routes changed more than campaign, news, search, and funnel cron")
     if app in HTTPS_CMS:
         ok(f"{app} keeps HTTPS CMS upstream", "proxy_pass https://$gs_cms_upstream;" in new_proxy)

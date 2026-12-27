@@ -44,13 +44,24 @@ final class StripeGateway implements GatewayInterface {
   }
 
   /**
-   * The Stripe stub (local test checkout, no Stripe account) is on by default when
-   * there is no sk_test_ key. With a real test key it runs only when GS_STRIPE_STUB
-   * is "force". GS_STRIPE_STUB=0 (or false/no/off) turns it off. Never with sk_live_.
+   * Simulated checkout may grant access only in an explicit local or test
+   * environment. Staging, production, and any public deploy fail closed.
    */
-  public static function stubWanted(string $secret, string $flag): bool {
+  public static function stubEnvironmentAllowed(?string $env = NULL): bool {
+    $env = strtolower(trim($env ?? (string) (getenv('DRUPAL_ENV') ?: '')));
+    return in_array($env, ['local', 'test', 'dev'], TRUE);
+  }
+
+  /**
+   * The Stripe stub (local test checkout, no Stripe account) runs only when
+   * DRUPAL_ENV is local, test, or dev. With a real test key it also needs
+   * GS_STRIPE_STUB=force. GS_STRIPE_STUB=0 turns it off. Never with sk_live_.
+   * On staging or any other deployed environment the stub stays off, even
+   * when no Stripe key is set.
+   */
+  public static function stubWanted(string $secret, string $flag, ?string $env = NULL): bool {
     $flag = strtolower(trim($flag));
-    if (str_starts_with($secret, 'sk_live_') || in_array($flag, ['0', 'false', 'no', 'off'], TRUE)) {
+    if (!self::stubEnvironmentAllowed($env) || str_starts_with($secret, 'sk_live_') || in_array($flag, ['0', 'false', 'no', 'off'], TRUE)) {
       return FALSE;
     }
     $hasKey = str_starts_with($secret, 'sk_test_') && strlen($secret) >= 20;
@@ -147,8 +158,11 @@ final class StripeGateway implements GatewayInterface {
       'metadata' => array_merge(['gs_test' => '1'], $params['metadata'] ?? []),
     ];
     $trial = (int) ($params['trial_days'] ?? 0);
+    $fields['subscription_data'] = [
+      'metadata' => array_merge(['gs_test' => '1'], $params['metadata'] ?? []),
+    ];
     if ($trial > 0) {
-      $fields['subscription_data'] = ['trial_period_days' => $trial];
+      $fields['subscription_data']['trial_period_days'] = $trial;
     }
     try {
       $res = $this->request('POST', '/checkout/sessions', $fields);

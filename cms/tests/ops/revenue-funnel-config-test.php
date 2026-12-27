@@ -30,13 +30,15 @@ foreach ($apps as $app) {
 
 $caddy = file_get_contents($repo . '/cms/docker/Caddyfile');
 $ok('Caddy keeps funnel cron on Drupal', str_contains($caddy, '/api/funnel /api/funnel/*'));
-$ok('Caddy private headers stay host-gated', str_contains($caddy, 'host globalstatus-cms-stage.fly.dev localhost 127.0.0.1'));
+$ok('Caddy private headers apply on every domain', !str_contains($caddy, '@gsPrivateCms {
+		host globalstatus-cms-stage.fly.dev'));
 
 $start = file_get_contents($repo . '/cms/docker/start.sh');
 $ok('CMS boot still restores /data/multisite', str_contains($start, '/data/multisite/restore.sh --from-start'));
 $ok('Control-plane boot can preview billing, marketing, funnel, tools, digest, and gs_ma', str_contains($start, 'gs_billing gs_marketing gs_funnel gs_tools gs_digest gs_ma'));
-$ok('Brand boot keeps live gs_auth and gs_search unless GS_BRAND_BOOTSTRAP is set', str_contains($start, 'en gs_auth gs_search') && str_contains($start, 'GS_BRAND_BOOTSTRAP'));
-$ok('Brand boot does not seed plans unless the bootstrap flag is on', str_contains($start, 'GS_BRAND_BOOTSTRAP') && str_contains($start, 'gs_billing_seed_plans_if_empty'));
+$ok('Default brand boot does not enable modules', !str_contains($start, 'en gs_auth gs_search') && str_contains($start, 'GS_BRAND_BOOTSTRAP'));
+$ok('Controlled brand rollout uses brand-rollout.php and does not seed on every boot', str_contains($start, 'brand-rollout.php') && str_contains($start, 'GS_BRAND_BOOTSTRAP'));
+$ok('Brand rollout script repairs the support role and enables discovery modules', str_contains(file_get_contents($repo . '/cms/docker/brand-rollout.php'), 'gs_support_agent') && str_contains(file_get_contents($repo . '/cms/docker/brand-rollout.php'), 'gs_tools') && str_contains(file_get_contents($repo . '/cms/docker/brand-rollout.php'), 'gs_marketing'));
 $ok('Brand databases run updatedb on image change', str_contains($start, 'drush --uri="https://${domain}" updatedb -y'));
 $donate = file_get_contents($repo . '/cms/web/modules/custom/gs_billing/src/Form/DonateForm.php');
 $ok('Donate form rate-limits checkout attempts', str_contains($donate, 'gs_billing.donate') && str_contains($donate, 'flood->isAllowed'));

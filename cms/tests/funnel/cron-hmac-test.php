@@ -37,6 +37,7 @@ $ok('timestamped HMAC is accepted inside the skew window', FunnelCronAuth::verif
 $ok('stale timestamp is refused', FunnelCronAuth::verifyTimedHmac($body, $timed, $ts, $secret, $now + 301) === FALSE);
 $ok('body-only signature is refused for timed cron', FunnelCronAuth::verifyTimedHmac($body, $good, $ts, $secret, $now) === FALSE);
 $ok('replay key is stable for the same timestamp and signature', FunnelCronAuth::replayKey($ts, $timed) === FunnelCronAuth::replayKey($ts, $timed));
+$ok('replay claim uses an insert, not a check-then-set', str_contains(file_get_contents(dirname(__DIR__, 2) . '/web/modules/custom/gs_funnel/src/FunnelCronAuth.php'), 'insert(\'gs_funnel_cron_replay\')'));
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);

@@ -34,8 +34,11 @@ final class LeadValidator {
     if ($email === '') {
       $errors[] = 'email';
     }
-    $consent = self::truthy($in['consent'] ?? FALSE);
-    if (!$consent) {
+    $consent = self::truthy($in['consent'] ?? FALSE) || self::truthy($in['also_consent'] ?? FALSE);
+    if (!$consent && empty($in['list_choice'])) {
+      $errors[] = 'consent';
+    }
+    if (!empty($in['list_choice']) && self::requestedLists($in) === []) {
       $errors[] = 'consent';
     }
     $path = self::localPath((string) ($in['source_path'] ?? ''));
@@ -83,21 +86,25 @@ final class LeadValidator {
    */
   public static function requestedLists(array $in): array {
     $out = [];
-    if (!empty($in['list_globalstatus']) || (($in['list'] ?? '') === 'globalstatus')) {
-      $out[] = 'globalstatus';
+    $primaryConsent = self::truthy($in['consent'] ?? FALSE);
+    if (!empty($in['list_choice'])) {
+      if (!empty($in['list_globalstatus'])) {
+        $out[] = 'globalstatus';
+      }
+      if (!empty($in['list_quietearth'])) {
+        $out[] = 'quietearth';
+      }
+      return array_values(array_unique($out));
     }
-    if (!empty($in['list_quietearth']) || (($in['list'] ?? '') === 'quietearth')) {
+    if ($primaryConsent && (!empty($in['list_globalstatus']) || (($in['list'] ?? '') === 'globalstatus') || trim((string) ($in['list'] ?? $in['list_id'] ?? '')) === '')) {
+      $out[] = (($in['list'] ?? '') === 'quietearth') ? 'quietearth' : 'globalstatus';
+    }
+    if ($primaryConsent && (($in['list'] ?? '') === 'quietearth') && !in_array('quietearth', $out, TRUE)) {
       $out[] = 'quietearth';
     }
     $also = strtolower(trim((string) ($in['also_list'] ?? '')));
-    if (!empty($in['also_consent']) && in_array($also, ['globalstatus', 'quietearth'], TRUE) && !in_array($also, $out, TRUE)) {
+    if (self::truthy($in['also_consent'] ?? FALSE) && in_array($also, ['globalstatus', 'quietearth'], TRUE) && !in_array($also, $out, TRUE)) {
       $out[] = $also;
-    }
-    if ($out === [] && empty($in['list_choice']) && trim((string) ($in['list'] ?? $in['list_id'] ?? '')) === '') {
-      // Persona and other existing forms stay on the Global Status list when
-      // the visitor ticks the Global Status consent box. That is an explicit
-      // opt-in to that list, not a silent join of QuietEarth.
-      $out[] = 'globalstatus';
     }
     return array_values(array_unique($out));
   }

@@ -46,16 +46,31 @@ final class DrupalCrmBridge implements CrmBridge {
     }
   }
 
-  public function isUnsubscribed(int $contactNid): bool {
+  public function isUnsubscribed(int $contactNid, string $list = ''): bool {
     $n = $this->etm->getStorage('node')->load($contactNid);
-    return !$n || $n->bundle() !== 'gs_contact' || (bool) $n->get('field_unsubscribed')->value;
+    if (!$n || $n->bundle() !== 'gs_contact') {
+      return TRUE;
+    }
+    if ((bool) $n->get('field_unsubscribed')->value) {
+      return TRUE;
+    }
+    $list = $list === 'quietearth' ? 'quietearth' : ($list === 'globalstatus' ? 'globalstatus' : '');
+    if ($list === '') {
+      return FALSE;
+    }
+    $email = Crm::normalizeEmail((string) $n->get('field_email')->value);
+    return (bool) \Drupal::keyValue('gs_list_unsub')->get($email . '|' . $list);
   }
 
-  public function unsubscribeUrl(int $contactNid, string $email, string $siteUrl): string {
+  public function unsubscribeUrl(int $contactNid, string $email, string $siteUrl, string $list = ''): string {
     if ($siteUrl === '') {
       return '';
     }
-    return rtrim($siteUrl, '/') . '/unsubscribe/' . $contactNid . '/' . Crm::unsubscribeToken($contactNid, $email);
+    $url = rtrim($siteUrl, '/') . '/unsubscribe/' . $contactNid . '/' . Crm::unsubscribeToken($contactNid, $email, $list);
+    if ($list === 'quietearth' || $list === 'globalstatus') {
+      $url .= '?list=' . $list;
+    }
+    return $url;
   }
 
 }

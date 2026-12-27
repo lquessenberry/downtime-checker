@@ -66,7 +66,7 @@ final class MapWrapperController extends ControllerBase {
     }
 
     if ($explicitUrl !== '') {
-      $validated = SoftGateEvaluator::validateTargetUrl($explicitUrl, MapRedirector::isControlHost($request->getHost()));
+      $validated = SoftGateEvaluator::validateTargetUrl($explicitUrl, TRUE);
       if (!$validated) {
         return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
       }
@@ -99,7 +99,7 @@ final class MapWrapperController extends ControllerBase {
       return new Response('No map link configured for this wiki page.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 
-    $target = SoftGateEvaluator::validateTargetUrl($chosenRaw, MapRedirector::isControlHost($request->getHost()));
+    $target = SoftGateEvaluator::validateTargetUrl($chosenRaw, TRUE);
     if (!$target) {
       return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
@@ -142,7 +142,7 @@ final class MapWrapperController extends ControllerBase {
    */
   public function map(Request $request): Response {
     $raw = trim((string) $request->query->get('u', ''));
-    $target = SoftGateEvaluator::validateTargetUrl($raw, MapRedirector::isControlHost($request->getHost()));
+    $target = SoftGateEvaluator::validateTargetUrl($raw, TRUE);
     if (!$target) {
       return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
@@ -237,11 +237,10 @@ final class MapWrapperController extends ControllerBase {
       'Vary' => 'Cookie',
     ];
     // Drupal rejects absolute RedirectResponse unless it is trusted.
-    // Host-gate staging rollout: live domains keep existing RedirectResponse until approved for live.
-    $isControl = MapRedirector::isControlHost($request->getHost());
-    $response = ($isControl && !empty($built['external']))
+    // Cross-brand hops stay on the nine-domain allowlist checked above.
+    $response = !empty($built['external'])
       ? new TrustedRedirectResponse($dest, 302, $headers)
-      : new RedirectResponse($isControl ? $dest : (!empty($built['external']) ? ('https://' . $domain . '/globe?' . $query) : $dest), 302, $headers);
+      : new RedirectResponse($dest, 302, $headers);
     $secure = $request->isSecure() || $request->headers->get('X-Forwarded-Proto') === 'https';
     $response->headers->setCookie(Cookie::create(
       SoftGateEvaluator::COOKIE,
@@ -259,30 +258,46 @@ final class MapWrapperController extends ControllerBase {
 
   private function loadWikiNode(string $slug) {
     $storage = $this->etm->getStorage('node');
-    $ids = $storage->getQuery()
-      ->accessCheck(FALSE)
-      ->condition('type', 'gs_wiki_page')
-      ->condition('status', 1)
-      ->condition('field_machine_name', $slug)
-      ->range(0, 1)
-      ->execute();
-    if ($ids) {
-      return $storage->load((int) reset($ids));
+    $fields = [];
+    try {
+      $fields = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('node');
     }
-    // Fallback: match path alias /wiki/{slug}.
-    $aliases = $this->etm->getStorage('path_alias')->getQuery()
-      ->accessCheck(FALSE)
-      ->condition('alias', '/wiki/' . $slug)
-      ->range(0, 1)
-      ->execute();
-    if ($aliases) {
-      $alias = $this->etm->getStorage('path_alias')->load((int) reset($aliases));
-      if ($alias && preg_match('#^/node/(\d+)$#', (string) $alias->getPath(), $m)) {
-        $node = $storage->load((int) $m[1]);
-        if ($node && $node->bundle() === 'gs_wiki_page' && $node->isPublished()) {
-          return $node;
+    catch (\Throwable) {
+    }
+    if (isset($fields['field_machine_name']) && $this->etm->getStorage('node_type')->load('gs_wiki_page')) {
+      try {
+        $ids = $storage->getQuery()
+          ->accessCheck(FALSE)
+          ->condition('type', 'gs_wiki_page')
+          ->condition('status', 1)
+          ->condition('field_machine_name', $slug)
+          ->range(0, 1)
+          ->execute();
+        if ($ids) {
+          return $storage->load((int) reset($ids));
         }
       }
+      catch (\Throwable) {
+      }
+    }
+    // Fallback: match path alias /wiki/{slug}.
+    try {
+      $aliases = $this->etm->getStorage('path_alias')->getQuery()
+        ->accessCheck(FALSE)
+        ->condition('alias', '/wiki/' . $slug)
+        ->range(0, 1)
+        ->execute();
+      if ($aliases) {
+        $alias = $this->etm->getStorage('path_alias')->load((int) reset($aliases));
+        if ($alias && preg_match('#^/node/(\d+)$#', (string) $alias->getPath(), $m)) {
+          $node = $storage->load((int) $m[1]);
+          if ($node && $node->bundle() === 'gs_wiki_page' && $node->isPublished()) {
+            return $node;
+          }
+        }
+      }
+    }
+    catch (\Throwable) {
     }
     return NULL;
   }

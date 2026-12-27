@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Global Status Commerce: default-off flag, entitlement expiry, admin theme.
+ */
+
+declare(strict_types=1);
+
+use Drupal\gs_commerce\Flag;
+
+/**
+ * Implements hook_cron().
+ */
+function gs_commerce_cron(): void {
+  if (!Flag::enabled() || !\Drupal::hasService('gs_commerce.entitlements')) {
+    return;
+  }
+  \Drupal::service('gs_commerce.entitlements')->expireDue();
+}
+
+/**
+ * Implements hook_help().
+ */
+function gs_commerce_help(string $route_name): ?string {
+  if ($route_name === 'gs_commerce.dashboard') {
+    return '<p>Commerce stays off until GS_COMMERCE_ENABLED=1. Existing gs_billing subscriptions are kept. Stripe live keys are refused.</p>';
+  }
+  return NULL;
+}

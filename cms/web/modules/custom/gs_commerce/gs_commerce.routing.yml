@@ -1,0 +1,68 @@
+gs_commerce.settings:
+  path: '/admin/config/services/gs-commerce'
+  defaults:
+    _form: '\Drupal\gs_commerce\Form\SettingsForm'
+    _title: 'Commerce settings'
+  requirements:
+    _permission: 'administer gs commerce'
+
+gs_commerce.dashboard:
+  path: '/admin/gs-commerce'
+  defaults:
+    _controller: '\Drupal\gs_commerce\Controller\AdminController::dashboard'
+    _title: 'Commerce'
+  requirements:
+    _permission: 'administer gs commerce'
+
+gs_commerce.addons:
+  path: '/admin/gs-commerce/addons'
+  defaults:
+    _form: '\Drupal\gs_commerce\Form\AddonAdminForm'
+    _title: 'Patron bonus add-ons'
+  requirements:
+    _permission: 'administer gs commerce'
+
+gs_commerce.store:
+  path: '/store'
+  defaults:
+    _controller: '\Drupal\gs_commerce\Controller\StoreController::store'
+    _title: 'Plans and packages'
+  requirements:
+    _permission: 'access content'
+    _gs_commerce_enabled: 'TRUE'
+
+gs_commerce.buy:
+  path: '/store/buy/{sku}'
+  defaults:
+    _form: '\Drupal\gs_commerce\Form\BuyForm'
+    _title: 'Checkout'
+  requirements:
+    _permission: 'access content'
+    _gs_commerce_enabled: 'TRUE'
+    sku: '[a-z0-9_\-]+'
+
+gs_commerce.donate:
+  path: '/store/donate'
+  defaults:
+    _form: '\Drupal\gs_commerce\Form\DonateForm'
+    _title: 'Donate'
+  requirements:
+    _permission: 'access content'
+    _gs_commerce_enabled: 'TRUE'
+
+gs_commerce.thanks:
+  path: '/store/thanks'
+  defaults:
+    _controller: '\Drupal\gs_commerce\Controller\StoreController::thanks'
+    _title: 'Thank you'
+  requirements:
+    _permission: 'access content'
+    _gs_commerce_enabled: 'TRUE'
+
+gs_commerce.webhook:
+  path: '/commerce/stripe/webhook'
+  defaults:
+    _controller: '\Drupal\gs_commerce\Controller\WebhookController::webhook'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]

@@ -46,6 +46,8 @@ $ok('explore results with no list chosen subscribe nobody', LeadValidator::reque
 $ok('explore can request both lists independently', LeadValidator::requestedLists(['consent' => '1', 'list_choice' => '1', 'list_globalstatus' => '1', 'list_quietearth' => '1']) === ['globalstatus', 'quietearth']);
 $ok('optional second-list consent is honored', LeadValidator::requestedLists(['consent' => '1', 'list' => 'globalstatus', 'also_consent' => '1', 'also_list' => 'quietearth']) === ['globalstatus', 'quietearth']);
 $ok('second list without also_consent is ignored', LeadValidator::requestedLists(['consent' => '1', 'list' => 'globalstatus', 'also_list' => 'quietearth']) === ['globalstatus']);
+$ok('second list can be chosen without the main consent', LeadValidator::requestedLists(['also_consent' => '1', 'also_list' => 'quietearth', 'list' => 'globalstatus']) === ['quietearth']);
+$ok('tour and article forms do not pre-tick a list', !str_contains(file_get_contents(dirname(__DIR__, 2) . '/web/modules/custom/gs_explore/src/PageRenderer.php'), "checked"));
 
 $pdo = new PDO('sqlite::memory:');
 $sql = new PdoSql($pdo);
