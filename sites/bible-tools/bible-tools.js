@@ -33,7 +33,11 @@
     { key: "btl-tabernacle-priesthood", name: "Tabernacle & Priesthood Study Tool", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f59e0b",
       desc: "Walk through the Tabernacle built at Mount Sinai (c. 1445 BC): Outer Court (Gate, Brazen Altar, Laver), Holy Place (Lampstand, Showbread, Incense Altar), and Most Holy Place (Veil, Ark, Mercy Seat, Day of Atonement), with how each points to Christ as Great High Priest (Hebrews 4–10)." },
     { key: "btl-messianic-prophecies", name: "Messianic Prophecies Fulfilled", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
-      desc: "27 classic Old Testament prophecies of the Messiah side by side with their New Testament fulfillments, grouped by Lineage & Birth, Ministry & Character, Betrayal & Trial, Crucifixion & Burial, and Resurrection & Ascension. Filterable and searchable, with KJV reading buttons." }
+      desc: "27 classic Old Testament prophecies of the Messiah side by side with their New Testament fulfillments, grouped by Lineage & Birth, Ministry & Character, Betrayal & Trial, Crucifixion & Burial, and Resurrection & Ascension. Filterable and searchable, with KJV reading buttons." },
+    { key: "btl-revelation-ot-roots", name: "Old Testament Roots of Revelation", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f97316",
+      desc: "32 Revelation symbols set beside their Old Testament roots, grouped by Sanctuary & Worship, Creation & Eden, Exodus & Plagues, Prophets & Kingdoms, and New Jerusalem: lampstands, living creatures, the slain Lamb, hidden manna, the tree of life, the plagues, Daniel's beasts, Babylon, and the river of life. Scripture-to-Scripture study with category filters, search and KJV reading buttons." },
+    { key: "btl-seven-churches-compare", name: "Seven Churches Side-by-Side Study Table", group: CAT_ID, sub: "Study Tools & Timelines", color: "#eab308",
+      desc: "Revelation 2–3 side by side: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea compared by city and first-century setting, Christ's title, commendation, warning or reproof, call to action, and promise to overcomers. Focus on one church for class, with search and KJV reading buttons." }
   ];
 
   var defByKey = {};
@@ -1919,6 +1923,200 @@
   }
 
   /* =========================================================================
+   * TOOL 10: Old Testament Roots of Revelation (GS-325)
+   * Scripture-to-Scripture cross-references only; no end-times timeline claims.
+   * ========================================================================= */
+  function openRevOtRoots() {
+    var key = "btl-revelation-ot-roots";
+    var p = createPanel(key, "Old Testament Roots of Revelation (Scripture interprets Scripture)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading Old Testament roots of Revelation...</div>';
+    return fetchJson("/bible-tools/data/revelation-ot-roots.json").then(function (data) {
+      p.inited = true;
+      var items = data.items || [];
+      var cats = data.categories || [];
+      var cat = "all";
+      var q = "";
+      p.body.innerHTML =
+        '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="btl-row btl-ror-chips" role="group" aria-label="Filter by category">' +
+          '<button type="button" class="btl-btn btl-ror-chip is-active" data-cat="all">All (' + items.length + ')</button>' +
+          cats.map(function (c) { return '<button type="button" class="btl-btn is-muted btl-ror-chip" data-cat="' + esc(c) + '">' + esc(c) + ' (' + items.filter(function (x) { return x.category === c; }).length + ')</button>'; }).join("") +
+        '</div>' +
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-ror-search" placeholder="Search symbol, passage or note (e.g. lampstand, manna, Ezekiel 47)" aria-label="Search Old Testament roots of Revelation" />' +
+        '</div>' +
+        '<div class="btl-meta btl-ror-count"></div>' +
+        '<div class="btl-mp-table-wrap"><table class="btl-mp-table btl-ror-table">' +
+          '<thead><tr><th>Revelation Symbol</th><th>In Revelation</th><th>Old Testament Roots</th><th>Teaching Note</th></tr></thead>' +
+          '<tbody class="btl-ror-body"></tbody>' +
+        '</table></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+      var search = p.body.querySelector(".btl-ror-search");
+      var tbody = p.body.querySelector(".btl-ror-body");
+      var count = p.body.querySelector(".btl-ror-count");
+      var chips = p.body.querySelectorAll(".btl-ror-chip");
+
+      function render() {
+        var needle = q.trim().toLowerCase();
+        var shown = 0;
+        var html = "";
+        var lastCat = null;
+        items.forEach(function (it) {
+          if (cat !== "all" && it.category !== cat) return;
+          if (needle) {
+            var hay = [it.symbol, it.category, it.rev, it.ot, it.note].join(" ").toLowerCase();
+            if (hay.indexOf(needle) === -1) return;
+          }
+          if (it.category !== lastCat) {
+            html += '<tr class="btl-mp-group"><td colspan="4">' + esc(it.category) + '</td></tr>';
+            lastCat = it.category;
+          }
+          shown += 1;
+          html += '<tr>' +
+            '<td data-label="Revelation Symbol"><b>' + esc(it.symbol) + '</b></td>' +
+            '<td data-label="In Revelation"><span class="btl-ref">' + esc(it.rev) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.rev) + '</div></td>' +
+            '<td data-label="Old Testament Roots"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
+            '<td data-label="Teaching Note">' + esc(it.note) + '</td>' +
+          '</tr>';
+        });
+        if (!shown) html = '<tr><td colspan="4" class="btl-meta">No symbols match that search.</td></tr>';
+        tbody.innerHTML = html;
+        count.textContent = "Showing " + shown + " of " + items.length + " symbols" + (cat !== "all" ? " · " + cat : "");
+        wireRefButtons(tbody);
+      }
+      search.addEventListener("input", function () { q = search.value; render(); });
+      chips.forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.getAttribute("data-cat");
+          chips.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            x.classList.toggle("is-muted", !on);
+          });
+          render();
+        });
+      });
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the study.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 11: Seven Churches Side-by-Side Study Table (GS-325)
+   * The text of Revelation 2–3 plus first-century city settings; no era claims.
+   * ========================================================================= */
+  function openSevenChurchesCompare() {
+    var key = "btl-seven-churches-compare";
+    var p = createPanel(key, "Seven Churches Side-by-Side Study Table (Revelation 2–3)", { wide: true });
+    p.root.classList.add("btl-scc-panel");
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
+    return fetchJson("/bible-tools/data/seven-churches-compare.json").then(function (data) {
+      p.inited = true;
+      var churches = data.churches || [];
+      var cols = data.columns || [];
+      var focus = "all";
+      var q = "";
+      var big = false;
+      p.body.innerHTML =
+        '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="btl-row btl-scc-chips" role="group" aria-label="Focus on one church">' +
+          '<button type="button" class="btl-btn btl-scc-chip is-active" data-church="all">All 7 churches</button>' +
+          churches.map(function (c, i) { return '<button type="button" class="btl-btn is-muted btl-scc-chip" data-church="' + esc(c.id) + '">' + (i + 1) + '. ' + esc(c.name) + '</button>'; }).join("") +
+        '</div>' +
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-scc-search" placeholder="Search a word or phrase (e.g. morning star, lukewarm, repent)" aria-label="Search the seven churches table" />' +
+          '<button type="button" class="btl-btn is-muted btl-scc-prev" title="Previous church">&larr; Previous</button>' +
+          '<button type="button" class="btl-btn is-muted btl-scc-next" title="Next church">Next &rarr;</button>' +
+          '<button type="button" class="btl-btn is-amber btl-scc-big" title="Larger text for projecting in class">Large text</button>' +
+        '</div>' +
+        '<div class="btl-meta btl-scc-count"></div>' +
+        '<div class="btl-mp-table-wrap"><table class="btl-mp-table btl-scc-table">' +
+          '<thead><tr><th>Church</th>' + cols.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join("") + '</tr></thead>' +
+          '<tbody class="btl-scc-body"></tbody>' +
+        '</table></div>' +
+        '<div class="btl-scc-cards"></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+      var search = p.body.querySelector(".btl-scc-search");
+      var tbody = p.body.querySelector(".btl-scc-body");
+      var cards = p.body.querySelector(".btl-scc-cards");
+      var wrap = p.body.querySelector(".btl-mp-table-wrap");
+      var count = p.body.querySelector(".btl-scc-count");
+      var chips = p.body.querySelectorAll(".btl-scc-chip");
+      var bigBtn = p.body.querySelector(".btl-scc-big");
+
+      function setFocus(id) {
+        focus = id;
+        chips.forEach(function (x) {
+          var on = x.getAttribute("data-church") === focus;
+          x.classList.toggle("is-active", on);
+          x.classList.toggle("is-muted", !on);
+        });
+        render();
+      }
+      function step(dir) {
+        var idx = -1;
+        churches.forEach(function (c, i) { if (c.id === focus) idx = i; });
+        var next = idx < 0 ? (dir > 0 ? 0 : churches.length - 1) : (idx + dir + churches.length) % churches.length;
+        setFocus(churches[next].id);
+      }
+      function matches(c, needle) {
+        if (!needle) return true;
+        var hay = [c.name, c.ref].concat(cols.map(function (col) { return c[col.key]; })).join(" ").toLowerCase();
+        return hay.indexOf(needle) !== -1;
+      }
+      function render() {
+        var needle = q.trim().toLowerCase();
+        var shown = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, needle); });
+        var one = focus !== "all";
+        wrap.style.display = one ? "none" : "";
+        cards.style.display = one ? "" : "none";
+        if (one) {
+          var c = shown[0];
+          cards.innerHTML = c ?
+            '<div class="btl-card btl-scc-focus">' +
+              '<div class="btl-scc-focus-head"><span class="btl-scc-focus-name">' + c_n(c) + '. ' + esc(c.name) + '</span><span class="btl-ref">' + esc(c.ref) + '</span></div>' +
+              '<div class="btl-row">' + refButtons(c.ref) + '<button type="button" class="btl-btn is-green btl-scc-fly" data-lat="' + c.lat + '" data-lon="' + c.lon + '">Show ' + esc(c.name) + ' on the globe</button></div>' +
+              '<div class="btl-scc-focus-grid">' + cols.map(function (col) {
+                return '<div class="btl-scc-cell btl-scc-' + esc(col.key) + '"><div class="btl-scc-cell-label">' + esc(col.label) + '</div><div>' + esc(c[col.key]) + '</div></div>';
+              }).join("") + '</div>' +
+            '</div>'
+            : '<div class="btl-meta">This church does not match that search.</div>';
+          var fb = cards.querySelector(".btl-scc-fly");
+          if (fb) fb.addEventListener("click", function () { flyTo(Number(fb.getAttribute("data-lat")), Number(fb.getAttribute("data-lon")), 120000); });
+          wireRefButtons(cards);
+        } else {
+          var html = shown.map(function (c) {
+            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div></td>' +
+              cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>';
+          }).join("");
+          if (!shown.length) html = '<tr><td colspan="' + (cols.length + 1) + '" class="btl-meta">No churches match that search.</td></tr>';
+          tbody.innerHTML = html;
+          tbody.querySelectorAll(".btl-scc-name").forEach(function (b) {
+            b.addEventListener("click", function () { setFocus(b.getAttribute("data-church")); });
+          });
+        }
+        count.textContent = one ? "Focused on " + (churches.filter(function (c) { return c.id === focus; })[0] || {}).name + " · use Previous / Next to move through the seven" : "Showing " + shown.length + " of " + churches.length + " churches · click a church name to focus on it";
+      }
+      function c_n(c) { return churches.indexOf(c) + 1; }
+      search.addEventListener("input", function () { q = search.value; render(); });
+      chips.forEach(function (b) { b.addEventListener("click", function () { setFocus(b.getAttribute("data-church")); }); });
+      p.body.querySelector(".btl-scc-prev").addEventListener("click", function () { step(-1); });
+      p.body.querySelector(".btl-scc-next").addEventListener("click", function () { step(1); });
+      bigBtn.addEventListener("click", function () {
+        big = !big;
+        p.root.classList.toggle("btl-scc-large", big);
+        bigBtn.classList.toggle("is-active", big);
+      });
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the study table.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
    * ExtraLayers Loader Integration
    * ========================================================================= */
   function addLayer(Lr, s, api) {
@@ -1934,6 +2132,8 @@
     else if (key === "btl-guided-stories") prom = openGuidedStories();
     else if (key === "btl-tabernacle-priesthood") prom = openTabernacle();
     else if (key === "btl-messianic-prophecies") prom = openMessianic();
+    else if (key === "btl-revelation-ot-roots") prom = openRevOtRoots();
+    else if (key === "btl-seven-churches-compare") prom = openSevenChurchesCompare();
     else prom = Promise.resolve();
 
     return prom.then(function () {

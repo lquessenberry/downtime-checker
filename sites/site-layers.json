@@ -471,6 +471,16 @@
       "attrs": "data-xl-toggle=btl-messianic-prophecies data-xl-sub=Study Tools & Timelines"
     },
     {
+      "group": "bible-study-tools",
+      "name": "Old Testament Roots of Revelation",
+      "attrs": "data-xl-toggle=btl-revelation-ot-roots data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Seven Churches Side-by-Side Study Table",
+      "attrs": "data-xl-toggle=btl-seven-churches-compare data-xl-sub=Study Tools & Timelines"
+    },
+    {
       "group": "bible-archaeology",
       "name": "Archaeological Discoveries & Inscriptions (30)",
       "attrs": "data-xl-toggle=ba-archaeology data-xl-sub=Archaeology & History"
