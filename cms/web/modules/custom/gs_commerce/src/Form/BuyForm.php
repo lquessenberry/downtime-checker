@@ -60,8 +60,12 @@ final class BuyForm extends FormBase {
       0,
       (int) $this->currentUser()->id(),
     );
-    if (!empty($result['url'])) {
-      $form_state->setResponse(new RedirectResponse($result['url']));
+    if (!empty($result['url']) && \Drupal\gs_billing\StripeRedirect::allowed((string) $result['url'])) {
+      $form_state->setResponse(\Drupal\gs_billing\StripeRedirect::response((string) $result['url']));
+      return;
+    }
+    if (!empty($result['url']) && str_starts_with((string) $result['url'], '/')) {
+      $form_state->setResponse(new RedirectResponse((string) $result['url']));
       return;
     }
     $this->messenger()->addError($this->t('Checkout could not be started. You have not been charged.'));

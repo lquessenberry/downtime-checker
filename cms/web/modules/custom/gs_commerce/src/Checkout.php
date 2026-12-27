@@ -43,8 +43,8 @@ final class Checkout {
       return ['error' => 'unknown_sku'];
     }
     $order = $this->createOrder($offer, $email, $uid);
-    $success = Url::fromRoute('gs_commerce.thanks', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
-    $cancel = Url::fromRoute('gs_commerce.store', [], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();
+    $success = \Drupal\gs_billing\StripeRedirect::route('gs_commerce.thanks') . '?session_id={CHECKOUT_SESSION_ID}';
+    $cancel = \Drupal\gs_billing\StripeRedirect::route('gs_commerce.store', [], ['query' => ['canceled' => '1']]);
     $gw = $this->billing->stripeGateway();
     if ($gw->blockedLiveKey()) {
       return ['error' => 'live_key_blocked'];
@@ -84,7 +84,7 @@ final class Checkout {
         'amount_cents' => (int) $offer['price_cents'],
         'email' => $email,
         'success_url' => $success,
-        'cancel_url' => $kind === 'donation' ? Url::fromRoute('gs_commerce.donate', [], ['absolute' => TRUE])->toString() : $cancel,
+        'cancel_url' => $kind === 'donation' ? \Drupal\gs_billing\StripeRedirect::route('gs_commerce.donate') : $cancel,
         'reference' => 'commerce-' . $order->id(),
         'metadata' => $meta,
       ]);

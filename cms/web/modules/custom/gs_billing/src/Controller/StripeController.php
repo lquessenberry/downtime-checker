@@ -66,13 +66,13 @@ final class StripeController extends ControllerBase {
       return new RedirectResponse(Url::fromRoute('gs_billing.stub_portal', ['nid' => $nid, 'token' => $token])->toString());
     }
     $customer = StripeGateway::parseRef((string) $node->get('field_gateway_ref')->value)['customer'];
-    $return = Url::fromRoute('gs_billing.pricing', [], ['absolute' => TRUE])->toString();
+    $return = \Drupal\gs_billing\StripeRedirect::route('gs_billing.pricing');
     $session = $this->billing->stripeGateway()->createPortalSession($customer, $return);
-    if (empty($session['url'])) {
+    if (empty($session['url']) || !\Drupal\gs_billing\StripeRedirect::allowed((string) $session['url'])) {
       $this->messenger()->addError($this->t('The billing portal is not available right now (Stripe is not configured or this subscription has no Stripe customer).'));
       return new RedirectResponse(Url::fromRoute('gs_billing.pricing')->toString());
     }
-    return new RedirectResponse($session['url']);
+    return \Drupal\gs_billing\StripeRedirect::response((string) $session['url']);
   }
 
 }

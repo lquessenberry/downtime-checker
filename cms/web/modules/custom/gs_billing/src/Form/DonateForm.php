@@ -81,8 +81,8 @@ final class DonateForm extends FormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->flood->register(self::FLOOD, 3600, SupportRequestForm::floodId($this->getRequest()->getClientIp()));
     $cents = (int) round(((float) $form_state->getValue('amount')) * 100);
-    $success = Url::fromRoute('gs_billing.donate_thanks', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
-    $cancel = Url::fromRoute('gs_billing.donate', [], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();
+    $success = \Drupal\gs_billing\StripeRedirect::route('gs_billing.donate_thanks') . '?session_id={CHECKOUT_SESSION_ID}';
+    $cancel = \Drupal\gs_billing\StripeRedirect::route('gs_billing.donate', [], ['query' => ['canceled' => '1']]);
     $session = $this->billing->stripeGateway()->createDonationSession([
       'amount_cents' => $cents,
       'email' => (string) $form_state->getValue('email'),
@@ -92,8 +92,8 @@ final class DonateForm extends FormBase {
       'reference' => 'donate-' . bin2hex(random_bytes(8)),
       'metadata' => ['gs_kind' => 'donation'],
     ]);
-    if (!empty($session['url'])) {
-      $form_state->setResponse(new RedirectResponse($session['url']));
+    if (!empty($session['url']) && \Drupal\gs_billing\StripeRedirect::allowed((string) $session['url'])) {
+      $form_state->setResponse(\Drupal\gs_billing\StripeRedirect::response((string) $session['url']));
       return;
     }
     if (($session['error'] ?? '') === 'live_key_blocked') {

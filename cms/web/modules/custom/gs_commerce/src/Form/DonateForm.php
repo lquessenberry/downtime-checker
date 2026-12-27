@@ -50,8 +50,12 @@ final class DonateForm extends FormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $cents = (int) round(((float) $form_state->getValue('amount')) * 100);
     $result = $this->checkout->start('donation', (string) $form_state->getValue('email'), 'donation', $cents, (int) $this->currentUser()->id());
-    if (!empty($result['url'])) {
-      $form_state->setResponse(new RedirectResponse($result['url']));
+    if (!empty($result['url']) && \Drupal\gs_billing\StripeRedirect::allowed((string) $result['url'])) {
+      $form_state->setResponse(\Drupal\gs_billing\StripeRedirect::response((string) $result['url']));
+      return;
+    }
+    if (!empty($result['url']) && str_starts_with((string) $result['url'], '/')) {
+      $form_state->setResponse(new RedirectResponse((string) $result['url']));
       return;
     }
     $this->messenger()->addError($this->t('Checkout could not be started. You have not been charged.'));

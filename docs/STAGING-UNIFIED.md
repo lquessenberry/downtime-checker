@@ -40,6 +40,10 @@ Marketing welcome, digest, and campaign email waits during quiet hours, 9 PM to 
 
 Simulated checkout grants access only when `DRUPAL_ENV` is `local`, `test`, or `dev`. Staging and any public deploy fail closed when no test key is set.
 
+Subscription checkout, donations, the customer portal, and Drupal Commerce Stripe checkout redirect with `TrustedRedirectResponse` only when the destination is an HTTPS URL on `checkout.stripe.com` or `billing.stripe.com`. Other external redirects stay blocked.
+
+Success, cancel, and portal return URLs use the request `Host` header. A local port such as 18087 is kept. The nine brand hosts return on https. `X-Forwarded-Host` is ignored, so a caller cannot choose the return host.
+
 Checkout now sends `subscription_data.metadata`, including `subscription_nid`, so the Stripe subscription and its invoices can be linked if `invoice.paid` arrives before `checkout.session.completed`. Early invoices with no link yet are stored and replayed after Checkout links the subscription. Replay stays idempotent.
 
 A $0 trial invoice keeps the subscription in trial, records a 0-cent payment, and uses Stripe's trial period. It does not mark a 700-cent invoice paid and does not move `period_end` one month past the trial end.
@@ -103,6 +107,9 @@ On every start, the staging volume copies `/data/multisite/overlay/gs_marketing/
 ```bash
 cd cms
 php tests/billing/donation-unit.php
+php tests/billing/stripe-redirect-unit.php
+php tests/billing/stripe-redirect-http-test.php
+# vendor/bin/drush php:script tests/billing/stripe-return-url-test.php
 php tests/funnel/funnel-dryrun-test.php
 php tests/funnel/cron-hmac-test.php
 php tests/ma/combined-loop-test.php

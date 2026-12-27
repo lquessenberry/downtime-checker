@@ -154,12 +154,12 @@ final class SubscribeForm extends FormBase {
     $price = Billing::priceFor($plan, $r['subscription']->get('field_coupon')->entity);
     if ($gw === 'stripe' && $price > 0) {
       // Stripe replaces {CHECKOUT_SESSION_ID}; Drupal would encode the braces.
-      $success = Url::fromRoute('gs_billing.stripe_success', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
-      $cancel = Url::fromRoute('gs_billing.subscribe', ['slug' => $plan->get('field_machine_name')->value], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();
+      $success = \Drupal\gs_billing\StripeRedirect::route('gs_billing.stripe_success') . '?session_id={CHECKOUT_SESSION_ID}';
+      $cancel = \Drupal\gs_billing\StripeRedirect::route('gs_billing.subscribe', ['slug' => $plan->get('field_machine_name')->value], ['query' => ['canceled' => '1']]);
       $session = $this->billing->startStripeCheckout($r['subscription'], $success, $cancel);
-      if (!empty($session['url'])) {
+      if (!empty($session['url']) && \Drupal\gs_billing\StripeRedirect::allowed((string) $session['url'])) {
         $form_state->set('result', 'checkout');
-        $form_state->setRedirectUrl(Url::fromUri($session['url']));
+        $form_state->setResponse(\Drupal\gs_billing\StripeRedirect::response((string) $session['url']));
         return;
       }
       if (($session['error'] ?? '') === 'not_configured') {
