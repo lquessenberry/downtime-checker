@@ -833,8 +833,8 @@
     ],
     "beth-horon": [
       {
-        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
-        "caption": "Ancient Roman road through the land",
+        "src": "/bible-pictures/img/judas-maccabeus-beth-horon-166bc.jpg",
+        "caption": "The Pass of Beth-horon, where Jewish forces had defeated invading armies before the ambush of Cestius Gallus",
         "kind": "art",
         "width": 1280,
         "height": 720
@@ -849,8 +849,8 @@
     ],
     "escape": [
       {
-        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
-        "caption": "Ancient road through the land — the routes taken by Christians fleeing Judea",
+        "src": "/bible-pictures/img/cestius-gallus-retreat-pella.jpg",
+        "caption": "Christians leave Jerusalem after the withdrawal of Cestius Gallus and flee to Pella (Luke 21:20–21)",
         "kind": "art",
         "width": 1280,
         "height": 720
@@ -890,11 +890,11 @@
     ],
     "jotapata": [
       {
-        "src": "/bible-release5/img/vespasian.webp",
-        "caption": "Bust of Vespasian",
-        "kind": "bust",
-        "width": 380,
-        "height": 760
+        "src": "/bible-pictures/img/jerusalem-jotapata.jpg",
+        "caption": "Ruins of ancient Jotapata in Galilee, besieged by Vespasian in AD 67",
+        "kind": "art",
+        "width": 800,
+        "height": 578
       },
       {
         "src": "/bible-release5/img/josephus-title.jpg",
@@ -931,11 +931,11 @@
     ],
     "gamla": [
       {
-        "src": "/bible-release5/img/vespasian.webp",
-        "caption": "Bust of Vespasian",
-        "kind": "bust",
-        "width": 380,
-        "height": 760
+        "src": "/bible-pictures/img/intertest-gamla.jpg",
+        "caption": "Ancient Gamla, the fortified town on a ridge of the Golan",
+        "kind": "art",
+        "width": 800,
+        "height": 598
       },
       {
         "src": "/bible-release5/img/titus.webp",

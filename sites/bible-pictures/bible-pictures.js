@@ -3775,7 +3775,7 @@
     "ba-jrn-peter|10. Corinth (Cephas Party Mentioned)": ["early-church-corinth.jpg"],
     "ba-jrn-peter|11. Rome ('Babylon' — 1 & 2 Peter, Martyrdom)": ["early-church-peter-martyrdom.jpg"]
   };
-  var STUDY_GEO = {"files":["intertest-damascus.jpg","exodus-judges-madaba.jpg","exodus-judges-upper-galilee.jpg","creation-patriarchs-dan.jpg","creation-patriarchs-syrian-desert.jpg","naaman-healed-jordan-river.jpg","jesus-baptism-jordan.jpg","exodus-judges-jordan-valley.jpg","deborah-barak-kishon-river.jpg","exodus-judges-jabbok.jpg","exodus-judges-arabah.jpg","creation-patriarchs-tigris.jpg","exodus-judges-achziv.jpg","early-church-gallio-delphi.jpg","david-and-goliath-elah-valley.jpg","creation-patriarchs-negev.jpg","jordan-river-sea-of-galilee-waters.jpg","life-jesus-galilee-landscape.jpg","exodus-judges-mizpah.jpg","exodus-judges-zin.jpg","tower-of-babel-shinar-plain.jpg","exodus-judges-gezer.jpg","creation-patriarchs-siddim.jpg","exodus-judges-judea.jpg","pergamum-acropolis-altar-hill.jpg","battle-of-lepanto-1571.jpg","church-history-arch-aksum-christian.jpg","david-cave-of-adullam-judea.jpg","good-samaritan-jericho-road.jpg","empire-tyre-causeway-ruins.jpg","creation-patriarchs-numeira.jpg","exodus-judges-aijalon.jpg","creation-patriarchs-beersheba.jpg","life-jesus-kidron-valley.jpg","life-jesus-judean-hills.jpg","church-history-arch-athanasius.jpg","exodus-judges-jezreel.jpg","life-jesus-mount-tabor.jpg","exodus-judges-serbal.jpg","queen-esther-before-king-susa.jpg","elijah-mount-carmel-fire.jpg","intertest-carchemish-euphrates.jpg","lydia-by-river-philippi.jpg","exodus-judges-yattir.jpg","ascension-mount-of-olives.jpg","exodus-judges-anathoth.jpg","early-church-sidon.jpg","abraham-isaac-moriah.jpg","intertest-antioch-tyche.jpg","early-church-pisidian-antioch.jpg","kingdoms-aphek.jpg","jesus-calling-fishermen-galilee.jpg","exodus-judges-beirut.jpg","exodus-judges-arnon.jpg","creation-patriarchs-havilah.jpg","exodus-judges-dana.jpg","kingdoms-hazael.jpg","creation-patriarchs-harran.jpg","noahs-ark-ararat.jpg","paul-mars-hill-athens.jpg","exodus-judges-ebal.jpg","church-history-arch-megiddo-gate.jpg","exodus-judges-bitter-lakes.jpg","exodus-judges-samaria.jpg","intertest-mount-gerizim.jpg","intertest-battle-of-ipsus.jpg","early-church-ashdod.jpg","exodus-judges-samson-ashkelon.jpg","kingdoms-dnieper.jpg","early-church-seven-churches.jpg","empire-assur-ziggurat-ruins.jpg","early-church-troas.jpg","life-jesus-machaerus.jpg","exodus-judges-libnah.jpg","events-tools-parthenon.jpg","early-church-attalia.jpg","exodus-judges-mount-hor.jpg","exodus-judges-kadesh-battle.jpg","exodus-judges-daberath.jpg","transfiguration-mount-hermon.jpg","promised-land-covenant-borders-vista.jpg","kingdoms-rephaim.jpg","kingdoms-tahpanhes.jpg","empire-babylon-ishtar-gate.jpg","early-church-mamertine-prison.jpg","life-jesus-olivet-discourse.jpg","creation-patriarchs-hagar.jpg","exodus-judges-sharon.jpg","early-church-berea.jpg","creation-patriarchs-gerar.jpg","exodus-judges-lebanon.jpg","life-jesus-anointing-at-bethany.jpg","exodus-judges-gilead.jpg","kingdoms-gilboa.jpg","creation-patriarchs-bethel-return.jpg","kingdoms-maon.jpg","life-jesus-pool-of-bethesda.jpg","judas-maccabeus-beth-horon-166bc.jpg","micah-bethlehem-prophecy-hills.jpg","creation-patriarchs-shechem.jpg","exodus-judges-beth-shan.jpg","kingdoms-hazor.jpg","noahs-ark-mount-ararat-rainbow.jpg","constantine-milvian-bridge-ad312.jpg","exodus-judges-bozrah.jpg","exodus-judges-bardawil.jpg","belshazzar-handwriting-on-wall.jpg","life-jesus-pilate-stone.jpg","church-history-arch-black-obelisk.jpg","ezekiel-valley-dry-bones.jpg","wedding-at-cana-water-to-wine.jpg","life-jesus-capernaum-synagogue.jpg","early-church-crete-gortyn.jpg","early-church-cappadocia.jpg","church-history-arch-carthage-basilica.jpg","early-church-fair-havens.jpg","paul-corinth-tentmaking-agora.jpg","abraham-leaving-ur-caravan.jpg","intertest-euphrates-babylonia.jpg","elijah-brook-cherith-ravens.jpg","sermon-on-the-mount-galilee.jpg","biblical-languages-hebrew-greek-scroll.jpg","life-jesus-chorazin.jpg","early-church-tarsus-roman-road.jpg","life-jesus-city-of-david.jpg","exodus-judges-nile.jpg","church-history-arch-qumran-earthquake.jpg","john-patmos-revelation.jpg","laodicea-lukewarm-aqueduct-ruins.jpg","early-church-corinth.jpg","kingdoms-riblah.jpg","intertest-kush-meroe.jpg","wilderness-tabernacle-camp-sinai.jpg","church-history-arch-kition.jpg","early-church-cyrene.jpg","nebuchadnezzar-statue-dream.jpg","church-history-arch-tel-dan.jpg","jesus-walking-on-water-galilee.jpg","early-church-derbe.jpg","exodus-judges-dibon.jpg","manna-quail-wilderness-sin.jpg","elisha-chariots-of-fire-dothan.jpg","exodus-judges-tafila.jpg","intertest-ecbatana-gold.jpg","events-tools-expulsion-eden.jpg","exodus-judges-hula.jpg","exodus-judges-zered.jpg","exodus-judges-ekron.jpg","church-history-arch-elam.jpg","exodus-judges-aqaba.jpg","exodus-judges-elim.jpg","road-to-emmaus-sunset.jpg","david-hiding-en-gedi-caves.jpg","early-church-sebastoi-ephesus.jpg","life-jesus-ephraim-taybeh.jpg","creation-patriarchs-uruk.jpg","creation-patriarchs-sumerian-king-list.jpg","exodus-judges-samson-etam.jpg","empire-augustus-prima-porta-rome.jpg","garden-of-eden-creation.jpg","paul-rome-house-arrest-letters.jpg","early-church-galatia.jpg","exodus-judges-gath.jpg","exodus-judges-gaza.jpg","exodus-judges-geba.jpg","exodus-judges-byblos.jpg","life-jesus-gennesaret-healing.jpg","gethsemane-olive-trees.jpg","exodus-judges-gibeah.jpg","exodus-judges-gibeon.jpg","danite-phoenician-mediterranean-ships.jpg","kingdoms-gihon.jpg","kingdoms-elisha-gilgal.jpg","sardis-acropolis-temple-artemis.jpg","exodus-judges-golan.jpg","calvary-three-crosses-golgotha.jpg","sodom-gomorrah-judgment.jpg","creation-patriarchs-goshen.jpg","exodus-judges-mitanni.jpg","paul-preaching-mars-hill-athens.jpg","behistun-rock-inscription-media.jpg","empire-alexander-the-great-bust.jpg","empire-seleucus-i-nicator-bust.jpg","early-church-legio-xii-fulminata.jpg","church-history-arch-nash.jpg","life-jesus-sepphoris.jpg","creation-patriarchs-hittites.jpg","exodus-judges-sinai-camp.jpg","church-history-arch-amos-earthquake.jpg","creation-patriarchs-hauran.jpg","exodus-judges-hebron.jpg","exodus-judges-jokneam.jpg","exodus-judges-heshbon.jpg","early-church-iconium.jpg","cyrus-decree-return-babylon.jpg","kingdoms-jabesh.jpg","ephesus-seven-churches-revelation.jpg","jericho-walls-falling.jpg","intertest-jericho-herodian.jpg","life-jesus-temptation-in-wilderness.jpg","early-church-peter-vision-joppa.jpg","creation-patriarchs-succoth.jpg","exodus-judges-kedesh.jpg","exodus-judges-negev-acacia.jpg","exodus-judges-sinai-south.jpg","creation-patriarchs-nippur.jpg","exodus-judges-kiriath.jpg","empire-alexandria-ptolemy-bust-ruins.jpg","church-history-arch-lachish-reliefs.jpg","exodus-judges-samson-jawbone.jpg","early-church-myra.jpg","early-church-lystra.jpg","kingdoms-machpelah.jpg","life-jesus-magdala.jpg","creation-patriarchs-mahanaim.jpg","paul-shipwreck-malta.jpg","creation-patriarchs-marah.jpg","mount-sinai-ten-commandments.jpg","kingdoms-memphis.jpg","exodus-judges-mephaath.jpg","scythian-cimmerian-steppe-riders.jpg","church-history-arch-michmash.jpg","dead-sea-scrolls-qumran-caves.jpg","early-church-miletus.jpg","creation-patriarchs-nisir.jpg","exodus-judges-ehud.jpg","exodus-judges-moreh.jpg","events-tools-hermon.jpg","ten-commandments-mount-sinai.jpg","exodus-judges-nebo.jpg","exodus-judges-sinai-mountain.jpg","events-tools-abijah-jeroboam.jpg","council-of-nicaea-ad325.jpg","creation-patriarchs-job-messengers.jpg","life-jesus-raising-son-of-nain.jpg","events-tools-nazareth.jpg","empire-nineveh-lamassu-sennacherib.jpg","kingdoms-nob.jpg","church-history-arch-isaiah-bulla.jpg","early-church-pamphylia.jpg","early-church-paphos.jpg","exodus-judges-paran.jpg","intertest-elephantine-papyrus.jpg","early-church-perga.jpg","philadelphia-open-door-archway.jpg","plague-04-swarms-flies.jpg","early-church-pontus.jpg","early-church-puteoli.jpg","exodus-judges-amman.jpg","exodus-judges-leaving-egypt.jpg","kingdoms-ramoth.jpg","parting-of-the-red-sea-exodus.jpg","events-tools-rephidim.jpg","kingdoms-nimrud.jpg","early-church-syracuse.jpg","intertest-roman-forum.jpg","early-church-salamis-cyprus.jpg","melchizedek-blessing-abraham.jpg","hosea-prophesying-samaria-market.jpg","dead-sea-scrolls-qumran-jar-caves.jpg","early-church-seleucia-pieria.jpg","exodus-judges-shephelah-cave.jpg","hannah-praying-at-shiloh.jpg","creation-patriarchs-shur.jpg","life-jesus-silla.jpg","life-jesus-pool-of-siloam.jpg","smyrna-polycarp-roman-arena.jpg","hattin-third-crusade-levant.jpg","exodus-judges-israel-in-egypt.jpg","exodus-judges-nuweiba.jpg","esther-before-king-susa.jpg","exodus-judges-taanach.jpg","kingdoms-tamar.jpg","creation-patriarchs-tarshish.jpg","amos-tekoa-shepherd-prophet.jpg","creation-patriarchs-middle-kingdom.jpg","early-church-thessalonica-inscription.jpg","thyatira-purple-dye-guild-market.jpg","empire-battle-of-issus-alexander-mosaic.jpg","ezra-reading-law-water-gate.jpg","kingdoms-zarephath.jpg","kingdoms-ziklag.jpg","empire-susa-palace-darius-ruins.jpg","plague-03-gnats-dust.jpg","creation-patriarchs-zoar.jpg","events-tools-aaron-priest.jpg","solomons-temple-jerusalem.jpg","jeremiah-weeping-jerusalem-586bc.jpg","twelve-tribes-camp-banners-wilderness.jpg","gideon-300-midian.jpg","cain-abel-altars.jpg","samuel-anointing-david-bethlehem.jpg","twelve-spies-eschol-grapes.jpg","ark-entering-jerusalem-david.jpg","josiah-rediscovering-book-of-law.jpg","kingdoms-hebron-david.jpg","nehemiah-rebuilding-walls.jpg","church-history-arch-table-of-nations.jpg","abraham-covenant-stars.jpg","jacobs-ladder-bethel.jpg","nativity-bethlehem-shepherds.jpg","solomon-wisdom-judgment-court.jpg","adam-to-jesus-generations-scroll.jpg","jesus-calming-storm-galilee.jpg","day-of-pentecost-upper-room.jpg","kingdoms-zephaniah.jpg","creation-patriarchs-jacob-egypt.jpg","balaam-angel-vineyard-path.jpg","job-restored-land-of-uz.jpg","daniel-lions-den-babylon.jpg","zechariah-golden-lampstand-vision.jpg","ruth-boaz-bethlehem.jpg","raising-of-lazarus-bethany.jpg","creation-patriarchs-preflood.jpg","creation-patriarchs-esau.jpg","events-tools-haman.jpg","hezekiah-sennacherib-jerusalem.jpg","isaiah-temple-vision.jpg","jacob-wrestling-angel-peniel.jpg","intertest-zerubbabel-temple.jpg","kingdoms-joel.jpg","life-jesus-john-lamb-of-god.jpg","jonah-nineveh-gates.jpg","joseph-coat-of-many-colors.jpg","events-tools-joshua-commander.jpg","events-tools-korah.jpg","creation-patriarchs-lot-flight.jpg","events-tools-annunciation.jpg","exodus-judges-finding-moses.jpg","moses-burning-bush-horeb.jpg","events-tools-phinehas.jpg","creation-patriarchs-jacob-harran.jpg","creation-patriarchs-rebekah.jpg","exodus-judges-samson-lion.jpg","events-tools-abimelech-dream.jpg","road-to-damascus-paul.jpg"],"places":[["Abana",33.514,36.305,0,0],["Abarim",31.754,35.715,1,1],["Abdon",33.048,35.162,2,0],["Abel-beth-maacah",33.258,35.581,3,0],["Abel-keramim",31.876,36.005,4,0],["Abel-meholah",32.374,35.561,5,0],["Abel-mizraim",31.915,35.53,6,0],["Abel-shittim",31.84,35.674,7,0],["Abiezer",32.606,35.29,8,0],["Abila",31.906,35.856,9,0],["Abila Lysaniou",33.627,36.106,0,0],["Abilene",33.627,36.106,0,0],["Abronah",29.673,35.014,10,0],["Accad",33.026,44.392,11,0],["Acco",32.921,35.088,12,0],["Achaia",38.72,22.54,13,0],["Achshaph",32.759,35.09,12,0],["Achzib 1",31.642,34.953,14,0],["Achzib 2",33.048,35.103,12,0],["Adadah",31.152,34.979,15,0],["Adam",32.104,35.547,5,0],["Adamah",32.8,35.46,16,0],["Adami-nekeb",32.749,35.459,17,0],["Adasa",31.849,35.164,18,0],["Addar",30.583,34.484,19,0],["Addon",32.543,44.422,20,0],["Adithaim",31.963,34.952,21,0],["Admah",31.209,35.449,22,0],["Adoraim",31.505,35.028,23,0],["Adramyttium",39.501,26.933,24,0],["Adriatic Sea",38.0,19.0,25,0],["Adulis",15.263,39.661,26,0],["Adullam",31.652,35.002,27,1],["Adummim",31.817,35.361,28,1],["Aenon",32.382,35.528,5,0],["Ahava",32.543,44.422,20,0],["Ahlab",33.318,35.243,29,0],["Ai 1",31.917,35.261,18,0],["Ai 2",31.134,35.64,30,0],["Ai 3",31.917,35.261,18,0],["Aiath",31.917,35.261,18,0],["Aija",31.917,35.261,18,0],["Aijalon 1",31.841,35.024,31,1],["Aijalon 2",32.814,35.309,17,0],["Ain 1",32.719,35.668,17,0],["Ain 2",31.383,34.866,32,0],["Ain 3",31.281,34.797,32,0],["Akeldama",31.768,35.233,33,0],["Akrabbim",30.907,35.131,15,0],["Alemeth",31.825,35.273,34,0],["Alexandria",31.183,29.896,35,1],["Allammelech",32.772,35.156,36,0],["Allon",32.721,35.411,37,0],["Allon-bacuth",31.923,35.241,18,0],["Almon",31.825,35.273,34,0],["Almon-diblathaim",31.639,35.827,1,0],["Alush",28.77,33.767,38,0],["Ama",31.782,47.869,39,0],["Amad",32.672,35.023,40,0],["Amalek",30.648,34.422,19,0],["Amam",31.218,34.907,15,0],["Amana",33.689,36.032,0,0],["Amate",31.782,47.869,39,0],["Amaw",36.701,38.087,41,0],["Ammah",31.841,35.279,34,0],["Ammon",31.955,35.934,4,0],["Amphipolis",40.82,23.847,42,0],["Anab",31.412,34.955,43,0],["Anaharath",32.653,35.466,8,0],["Ananiah",31.772,35.256,44,0],["Anathoth",31.808,35.258,45,1],["Anem",32.676,35.547,17,0],["Aner",32.522,35.219,46,0],["Angle",31.777,35.234,47,0],["Anim",31.354,35.063,43,0],["Antioch 1",36.227,36.172,48,1],["Antioch 2",38.306,31.189,49,1],["Aphek 1",32.846,35.112,12,0],["Aphek 2",32.105,34.93,50,1],["Aphek 3",32.784,35.637,51,0],["Aphek 4",34.069,35.886,52,0],["Aphekah",31.456,34.998,43,0],["Aphik",32.846,35.112,12,0],["Apollonia",40.624,23.47,42,0],["Ar",31.36,35.783,53,0],["Arab",31.432,35.03,23,0],["Arabah",30.417,35.151,10,1],["Arabia 1",23.0,46.0,54,0],["Arabia 2",30.07,35.35,55,0],["Arad 1",31.281,35.125,43,0],["Arad 2",31.281,35.125,43,0],["Aram",33.511,36.306,56,1],["Aram-naharaim",36.864,39.033,57,0],["Ararat",39.703,44.3,58,1],["Arbela",32.815,35.484,16,0],["Areopagus",37.972,23.724,59,1],["Argob",32.969,36.455,36,0],["Ariel",31.777,35.234,47,0],["Arimathea",32.028,35.019,60,0],["Armageddon",32.585,35.184,61,0],["Arnon",31.466,35.573,53,1],["Aroer 1",31.471,35.819,53,0],["Aroer 2",31.97,35.871,9,0],["Aroer 3",31.152,34.979,15,0],["Aroer 4",31.152,34.979,15,0],["Arpad",36.472,37.095,48,0],["Arsinoe",30.225,32.469,62,0],["Arubboth",32.407,35.134,63,0],["Arumah",32.148,35.322,64,0],["Arvad",34.856,35.858,65,0],["Ashan",31.281,34.797,32,0],["Ashdod",31.757,34.658,66,1],["Ashkelon",31.664,34.546,67,1],["Ashkenaz",44.943,34.121,68,0],["Ashnah 1",31.785,35.006,31,0],["Ashnah 2",31.559,34.976,23,0],["Ashtaroth",32.804,36.016,36,0],["Ashteroth-karnaim",32.804,36.016,36,0],["Asia",38.4,28.3,69,1],["Asshur",35.457,43.263,70,0],["Assos",39.491,26.337,71,0],["Assyria",36.359,43.153,11,0],["Atad",31.915,35.53,6,0],["Ataroth 1",31.575,35.666,72,0],["Ataroth 2",31.881,35.228,18,0],["Ataroth 3",32.14,35.485,16,0],["Ataroth-addar",31.88,35.218,18,0],["Athach",31.616,34.878,73,0],["Atharim",30.879,34.78,15,0],["Athens",37.972,23.727,74,1],["Atroth-beth-joab",31.704,35.208,34,0],["Atroth-shophan",31.591,35.687,72,0],["Attalia",36.881,30.704,75,1],["Aven",31.923,35.241,18,0],["Avith",30.206,35.602,76,0],["Avva",34.685,36.691,77,0],["Avvim",31.917,35.261,18,0],["Ayyah",31.917,35.261,18,0],["Azal",31.761,35.232,33,0],["Azekah",31.7,34.936,14,0],["Azmaveth",31.835,35.262,34,0],["Azmon",30.688,34.333,19,0],["Aznoth-tabor",32.727,35.384,78,0],["Baalah 1",31.142,34.912,15,0],["Baalah 2",31.809,35.104,31,0],["Baalath 1",31.838,34.782,21,0],["Baalath 2",31.838,34.782,21,0],["Baalath-beer",30.991,34.911,15,0],["Baale-judah",31.809,35.104,31,0],["Baal-gad",33.468,35.748,3,0],["Baal-hamon",31.777,35.234,47,0],["Baal-hazor",31.979,35.286,18,0],["Baal-hermon",33.4,35.85,79,0],["Baal-meon",31.68,35.735,80,0],["Baal-peor",31.777,35.739,80,0],["Baal-perazim",31.742,35.183,81,0],["Baal-shalishah",32.11,35.012,60,0],["Baal-tamar",31.831,35.241,34,0],["Baal-zephon",30.861,32.171,82,0],["Babel",32.543,44.422,20,1],["Babylon 1",32.543,44.422,83,1],["Babylon 2",41.892,12.485,84,0],["Babylon 3",41.892,12.485,84,0],["Babylonia",32.543,44.422,20,0],["Bahurim",31.791,35.257,85,0],["Balah",31.142,34.912,15,0],["Bamoth",31.732,35.741,80,0],["Bamoth-baal",31.732,35.741,80,0],["Bashan",32.781,35.935,36,0],["Batanea",32.852,36.199,36,0],["Bath-rabbim",31.801,35.809,80,0],["Bealoth 1",30.991,34.911,15,0],["Bealoth 2",30.991,34.911,15,0],["Beautiful Gate",31.777,35.234,47,0],["Beer 1",31.572,35.893,1,0],["Beer 2",32.608,35.504,36,0],["Beer-elim",31.572,35.893,1,0],["Beer-lahai-roi",30.688,34.333,86,1],["Beeroth",31.824,35.187,47,0],["Beeroth Bene-jaakan",30.792,34.472,19,0],["Beersheba 1",31.245,34.841,32,1],["Beersheba 2",31.245,34.841,32,1],["Beeshterah",32.804,36.016,36,0],["Belamon",33.258,35.581,3,0],["Bene-berak",32.037,34.828,87,0],["Bene-jaakan",30.792,34.472,19,0],["Benjamin Gate",31.777,35.234,47,0],["Beon",31.68,35.735,80,0],["Berea",40.518,22.2,88,1],["Bered",31.097,34.652,32,0],["Berothah",33.935,36.151,0,0],["Berothai",33.935,36.151,0,0],["Besor",31.464,34.376,89,0],["Beten",32.764,35.107,12,0],["Beth-anath",33.2,35.433,90,0],["Beth-anoth",31.562,35.126,34,0],["Bethany 1",31.772,35.256,91,1],["Bethany 2",31.837,35.55,91,1],["Beth-arabah",31.846,35.502,6,0],["Beth-arbel",32.559,35.848,92,0],["Beth-ashbea",31.456,34.91,43,0],["Beth-aven 1",31.869,35.268,18,0],["Beth-aven 2",31.923,35.241,18,0],["Beth-barah",32.1,35.52,5,0],["Beth-biri",31.007,34.492,19,0],["Beth-car",31.895,35.084,31,0],["Beth-dagon 1",31.984,34.809,87,0],["Beth-dagon 2",32.723,35.091,12,0],["Beth-diblathaim",31.639,35.827,1,0],["Beth-eden",36.701,38.087,41,0],["Beth-eked",32.47,35.356,93,0],["Bethel 1",31.923,35.241,94,1],["Bethel 2",31.345,35.124,95,0],["Bethel 3",31.923,35.241,94,1],["Beth-emek",32.966,35.152,12,0],["Bether 1",31.73,35.136,34,0],["Bether 2",31.73,35.136,34,0],["Bethesda",31.781,35.236,96,1],["Beth-ezel",31.468,34.938,43,0],["Beth-gader",31.704,35.208,34,0],["Beth-gamul",31.483,35.9,53,0],["Beth-gilgal",31.882,35.46,6,0],["Beth-haccherem",31.74,35.217,81,0],["Beth-haggan",32.461,35.299,63,0],["Beth-haram",31.819,35.672,7,0],["Beth-hoglah",31.82,35.501,6,0],["Beth-horon",31.895,35.084,97,1],["Beth-jeshimoth",31.783,35.621,7,0],["Beth-le-aphrah",31.557,35.033,23,0],["Beth-lebaoth",31.007,34.492,19,0],["Bethlehem 1",31.704,35.208,98,1],["Bethlehem 2",32.735,35.186,36,0],["Bethlehem 3",32.735,35.186,36,0],["Beth-marcaboth",31.35,34.929,43,0],["Beth-meon",31.68,35.735,80,0],["Beth-millo",32.214,35.282,99,0],["Beth-nimrah",31.909,35.639,72,0],["Beth-pazzez",32.68,35.486,8,0],["Beth-pelet",31.31,34.908,32,0],["Beth-peor",31.777,35.739,80,0],["Bethphage",31.778,35.251,44,0],["Beth-rehob",34.009,36.145,0,0],["Bethsaida 1",32.91,35.631,51,0],["Bethsaida 2",32.91,35.631,51,0],["Beth-shan",32.504,35.503,100,0],["Beth-shemesh 1",31.751,34.975,14,0],["Beth-shemesh 2",32.688,35.525,17,0],["Beth-shemesh 3",33.041,35.333,101,0],["Beth-shittah",32.539,35.407,93,0],["Beth-tappuah",31.539,35.046,23,0],["Beth-togarmah",40.383,44.95,102,0],["Bethuel",31.327,34.879,32,0],["Bethul",31.327,34.879,32,0],["Beth-zur",31.589,35.094,34,0],["Betonim",32.011,35.711,9,0],["Beyond the River",31.777,35.234,47,0],["Bezek 1",32.369,35.397,63,0],["Bezek 2",32.369,35.397,63,0],["Bezer",31.786,35.902,4,0],["Bileam",32.446,35.292,63,0],["Bilhah",31.142,34.912,15,0],["Bithynia",40.5,31.0,103,0],["Bochim",31.923,35.241,18,0],["Bor-ashan",31.281,34.797,32,0],["Bozez",31.857,35.287,34,0],["Bozkath",31.537,34.913,43,0],["Bozrah 1",30.746,35.604,104,1],["Bozrah 2",31.786,35.902,4,0],["Broad Wall",31.776,35.232,47,0],["Brook of Egypt",31.146,33.806,105,0],["Brook of the Arabah",31.844,35.414,34,0],["Brook of the Willows",31.027,35.485,30,0],["Buz",28.357,38.988,106,0],["Cabbon",31.564,34.928,73,0],["Cabul 1",32.868,35.211,12,0],["Cabul 2",32.868,35.211,12,0],["Caesarea",32.5,34.892,107,1],["Caesarea Philippi",33.246,35.693,3,0],["Calah",36.098,43.329,108,0],["Caleb Ephrathah",31.704,35.208,34,0],["Calneh 1",32.126,45.231,109,0],["Calneh 2",36.248,36.376,48,0],["Cana",32.822,35.303,110,1],["Canaan",32.767,35.333,37,0],["Canneh",36.293,37.206,41,0],["Capernaum",32.881,35.575,111,1],["Caphtor",35.31,24.893,112,0],["Cappadocia",38.671,34.839,113,0],["Carchemish",36.83,38.015,41,1],["Carmel 1",31.423,35.133,95,0],["Carthage",36.853,10.323,114,1],["Casiphia",32.543,44.422,20,0],["Cauda",34.833,24.083,115,0],["Cenchreae",37.884,22.997,116,0],["Chalcis",33.726,35.93,0,0],["Chaldea",30.962,46.104,117,0],["Charmande",33.644,42.823,118,0],["Chebar",32.127,45.231,109,0],["Chephar-ammoni",31.966,35.248,18,0],["Chephirah",31.831,35.107,31,0],["Cherith",32.395,35.591,119,1],["Cherub",32.543,44.422,20,0],["Chesalon",31.781,35.051,31,0],["Chesil",31.327,34.879,32,0],["Chesulloth",32.683,35.324,78,0],["Chezib",31.642,34.953,14,0],["Chilmad",36.386,36.689,48,0],["Chinnereth",32.869,35.538,120,0],["Chios",38.373,26.137,121,0],["Chisloth-tabor",32.683,35.324,78,0],["Chitlish",31.53,34.79,73,0],["Chorazin",32.911,35.564,122,1],["Cilicia",36.913,34.892,123,0],["City of David",31.774,35.236,124,1],["City of Destruction",30.129,31.308,125,0],["City of Palms 1",31.872,35.445,6,0],["City of Palms 2",31.872,35.445,6,0],["City of Salt",31.741,35.459,126,0],["Cnidus",36.686,27.375,127,0],["Colossae",37.787,29.26,128,0],["Corinth",37.906,22.879,129,1],["Corner Gate",31.777,35.234,47,0],["Cos",36.815,27.11,127,0],["Cozeba",31.642,34.953,14,0],["Crete",35.31,24.893,115,1],["Cun",34.26,36.424,130,0],["Cush 1",16.935,33.751,131,0],["Cush 2",32.543,44.422,20,0],["Cushan",28.495,35.012,132,0],["Cuth",32.76,44.613,20,0],["Cyprus",35.0,33.0,133,0],["Cyrene",32.821,21.851,134,1],["Dabbesheth",32.67,35.155,8,0],["Daberath",32.697,35.377,78,1],["Dalmanutha",32.827,35.514,16,0],["Dalmatia",43.813,16.219,135,0],["Damascus",33.511,36.306,0,1],["Dan",33.249,35.652,136,1],["Dannah",31.37,34.995,43,0],["Debir 1",31.432,35.015,43,0],["Debir 2",31.816,35.359,34,0],["Debir 3",32.566,35.612,100,0],["Decapolis",32.717,35.8,137,0],["Dedan",26.65,37.917,106,0],["Derbe",37.349,33.361,138,1],["Dibon 1",31.502,35.777,139,1],["Dibon 2",31.502,35.777,139,1],["Dibon 3",31.502,35.777,139,1],["Dilean",31.503,34.758,73,0],["Dimnah",32.788,35.311,17,0],["Dimonah",31.296,35.156,95,0],["Dinhabah",31.799,35.722,80,0],["Diviners’ Oak",32.214,35.282,99,0],["Dizahab",31.807,36.051,4,0],["Dophkah",29.037,33.459,140,0],["Dor",32.617,34.916,40,0],["Dothan",32.413,35.24,141,1],["Dragon Spring",31.767,35.236,33,0],["Dumah 1",31.431,34.986,43,0],["Dumah 2",30.746,35.604,142,0],["Dung Gate",31.777,35.234,47,0],["Dura",32.32,44.502,118,0],["East",31.955,35.934,72,1],["East Gate",31.777,35.234,47,0],["East Square",31.777,35.234,47,0],["Ebenezer 1",32.105,34.965,87,0],["Ebenezer 2",31.941,35.237,18,0],["Ebez",32.658,35.506,8,0],["Ebron",33.048,35.162,2,0],["Ecbatana",34.806,48.516,143,1],["Eden 1",40.383,44.95,144,1],["Eden 2",36.701,38.087,144,1],["Eder 1",31.707,35.23,34,0],["Eder 2",31.281,35.125,43,0],["Edom",30.746,35.604,55,1],["Edrei 1",32.625,36.106,92,0],["Edrei 2",33.076,35.528,145,0],["Eglaim",31.181,35.713,146,0],["Eglath-shelishiyah",31.037,35.488,30,0],["Eglon",31.492,34.928,43,0],["Egypt",30.129,31.308,125,1],["Ekron",31.777,34.852,147,1],["Elam",32.189,48.258,148,1],["Elath",29.531,35.0,149,0],["El-bethel",31.923,35.241,18,0],["Elealeh",31.819,35.828,80,0],["Elim",29.255,32.916,150,1],["Elishah",35.0,33.0,133,0],["Elkosh",33.121,35.338,29,0],["Ellasar",35.457,43.263,70,0],["Elon",31.746,34.997,14,0],["Elonbeth-hanan",31.746,34.997,14,0],["El-paran",29.531,35.0,149,0],["Eltekeh",31.892,34.768,21,0],["Eltekon",31.69,35.102,34,0],["Eltolad",31.245,34.841,32,0],["Emek-keziz",31.872,35.445,6,0],["Emmaus",31.793,35.164,151,1],["Enaim",31.688,35.012,14,0],["Enam",31.688,35.012,14,0],["En-dor",32.644,35.39,8,0],["Eneglaim",31.281,35.534,22,0],["En-gannim 1",31.748,34.964,14,0],["En-gannim 2",32.714,35.495,17,0],["Engedi",31.45,35.383,152,0],["En-haddah",32.68,35.486,8,0],["En-hakkore",31.749,35.001,14,0],["En-hazor",33.129,35.44,90,0],["En-rimmon",31.383,34.866,32,0],["En-rogel",31.767,35.236,33,0],["En-shemesh",31.774,35.27,44,0],["En-tappuah",32.104,35.23,60,0],["Ephah",28.495,35.012,132,0],["Ephes-dammim",31.684,35.052,23,0],["Ephesus",37.939,27.341,153,1],["Ephraim 1",31.954,35.3,154,1],["Ephraim 2",31.954,35.3,154,1],["Ephraim 3",32.381,35.765,92,0],["Ephraim Gate",31.777,35.234,47,0],["Ephrath",31.704,35.208,34,0],["Ephrathah",31.704,35.208,34,0],["Ephron 1",31.797,35.144,81,0],["Ephron 2",31.954,35.3,18,0],["Erech",31.322,45.636,155,0],["Eridu",30.816,45.996,156,0],["Esek",31.424,34.606,89,0],["Eshan",31.557,35.033,23,0],["Eshtaol",31.798,34.986,31,0],["Eshtemoa",31.401,35.067,23,0],["Etam 1",31.764,35.026,157,1],["Etam 2",31.685,35.179,157,1],["Etam 3",31.685,35.179,157,1],["Etham",30.861,32.352,82,0],["Ether 1",31.616,34.878,73,0],["Ether 2",31.616,34.878,73,0],["Ethiopia",16.935,33.751,131,0],["Eth-kazin",32.746,35.339,37,0],["Etruria",42.228,11.839,158,0],["Euphrates",31.004,47.442,159,0],["Ezel",31.858,35.261,34,0],["Ezem",31.281,34.797,32,0],["Ezion-geber",29.463,34.86,149,0],["Fair Havens",34.93,24.8,115,1],["Fish Gate",31.777,35.234,47,0],["Forum of Appius",41.466,12.998,160,0],["Fountain Gate",31.777,35.234,47,0],["Gaash",32.008,35.107,60,0],["Gabbatha",31.776,35.228,47,0],["Gadara",32.656,35.679,17,0],["Galatia",39.267,32.983,161,1],["Galilee 1",32.76,35.527,17,1],["Galilee 2",32.76,35.527,17,1],["Gallim",31.815,35.251,44,0],["Gamad",33.624,35.821,79,0],["Gareb",31.777,35.234,47,0],["Gate of the Foundation",31.777,35.234,47,0],["Gate of the Guard",31.777,35.234,47,0],["Gate of Yeshanah",31.777,35.234,47,0],["Gath 1",31.7,34.847,162,1],["Gath 2",32.398,35.04,8,0],["Gath 3",31.7,34.847,162,1],["Gath-hepher",32.738,35.32,37,0],["Gath-padalla",32.398,35.04,8,0],["Gath-rimmon 1",32.092,34.807,87,0],["Gath-rimmon 2",32.446,35.292,63,0],["Gaza",31.504,34.464,163,1],["Geba 1",31.858,35.261,164,1],["Geba 2",31.848,35.183,164,1],["Geba 3",31.858,35.261,164,1],["Geba 4",31.858,35.261,164,1],["Gebal 1",34.119,35.646,165,0],["Gebal 2",30.522,35.551,55,0],["Gebim",31.808,35.258,44,0],["Geder",31.633,35.092,23,0],["Gederah 1",31.689,34.996,14,0],["Gederah 2",31.858,35.197,18,0],["Gederah 3",31.689,34.996,14,0],["Gederoth",31.689,34.996,14,0],["Gederothaim",31.689,34.996,14,0],["Gedor 1",31.633,35.092,23,0],["Gedor 2",31.382,34.606,89,0],["Gedor 3",31.633,35.092,23,0],["Gedor 4",31.633,35.092,23,0],["Ge-harashim",31.95,34.9,21,0],["Geliloth",31.791,35.323,34,0],["Gennesaret",32.861,35.507,166,1],["Gerar",31.382,34.606,89,1],["Gerasa",32.272,35.891,92,0],["Gergesa",32.826,35.65,137,0],["Geruth Chimham",31.704,35.208,34,0],["Geshur",32.767,35.7,137,0],["Gethsemane",31.779,35.239,167,1],["Gezer",31.859,34.919,21,1],["Giah",31.841,35.279,34,0],["Gibbar",31.848,35.183,18,0],["Gibbethon",31.856,34.866,21,0],["Gibea",31.675,35.076,23,0],["Gibeah 1",31.823,35.231,168,1],["Gibeah 2",31.45,35.053,168,1],["Gibeah 3",31.985,35.244,168,1],["Gibeah 4",31.823,35.231,168,1],["Gibeath-elohim",31.823,35.231,47,0],["Gibeath-haaraloth",31.882,35.46,6,0],["Gibeon",31.848,35.183,169,1],["Gidom",31.848,35.305,34,0],["Gihon 1",31.465,30.367,170,0],["Gihon 2",31.773,35.236,171,1],["Gilead 1",32.187,35.692,92,1],["Gilead 2",32.187,35.692,92,1],["Gilgal 1",31.882,35.46,172,1],["Gilgal 2",32.031,35.225,172,1],["Gilgal 3",31.791,35.323,172,1],["Gilgal 4",31.882,35.46,172,1],["Giloh",31.432,35.015,43,0],["Gimzo",31.93,34.947,21,0],["Gittaim",31.903,34.89,21,0],["Goah",31.777,35.234,47,0],["Gob",31.859,34.919,21,0],["Gog",38.488,28.04,173,0],["Goiim 1",33.511,36.306,0,0],["Goiim 2",32.76,35.527,17,0],["Golan",32.781,35.935,174,1],["Golgotha",31.778,35.23,175,1],["Gomer",39.0,32.0,65,0],["Gomorrah",31.209,35.449,176,1],["Goshen 1",30.799,31.834,177,1],["Goshen 2",31.408,34.972,43,0],["Goshen 3",31.408,34.972,43,0],["Gozan",36.827,40.04,178,0],["Great Sea",31.805,34.17,67,0],["Greece",37.972,23.727,179,0],["Gulloth-mayim",31.432,35.015,43,0],["Gur",32.444,35.297,63,0],["Gurbaal",30.746,35.604,142,0],["Gutium",34.388,47.132,180,0],["Habor",35.13,40.427,181,0],["Hachilah",31.47,35.223,95,0],["Hadad-rimmon",32.524,35.204,46,0],["Hadashah",31.627,34.846,73,0],["Hadid",31.963,34.952,21,0],["Hadrach",35.905,36.799,182,0],["Haeleph",31.802,35.21,47,0],["Hakkephirim",32.027,34.868,87,0],["Halah",36.432,43.195,11,0],["Halahha",36.432,43.195,11,0],["Halhul",31.577,35.107,34,0],["Hali",32.772,35.156,36,0],["Hall of Judgment",31.777,35.234,47,0],["Hall of Pillars",31.777,35.234,47,0],["Hall of the Throne",31.777,35.234,47,0],["Ham 1",32.514,35.812,92,0],["Ham 2",30.129,31.308,125,0],["Hamath 1",35.136,36.75,183,0],["Hamath 2",35.136,36.75,183,0],["Hamath-zobah",35.136,36.75,183,0],["Hammath 1",32.766,35.551,17,0],["Hammath 2",32.766,35.551,17,0],["Hammon 1",33.128,35.152,29,0],["Hammon 2",32.766,35.551,17,0],["Hammoth-dor",32.766,35.551,17,0],["Hamonah",31.754,35.715,80,0],["Hanes",29.086,30.934,184,0],["Hannathon",32.786,35.257,185,0],["Hapharaim",32.604,35.447,36,0],["Hara",36.827,40.04,178,0],["Haradah",30.507,34.304,19,0],["Haran",36.864,39.033,57,0],["Harhar",35.31,46.999,180,0],["Harim",32.188,34.807,87,0],["Harmon",33.4,35.85,79,0],["Harod 1",32.549,35.356,93,0],["Harod 2",31.733,35.272,44,0],["Harosheth-hagoyim",32.759,35.09,12,0],["Hashmonah",30.669,34.367,19,0],["Hatti",40.02,34.615,186,0],["Hauran",32.73,36.368,36,0],["Havilah 1",32.543,44.422,20,0],["Havilah 2",23.0,46.0,54,0],["Havilah 3",23.0,46.0,54,0],["Havvoth-jair",32.588,35.726,100,0],["Hazar-addar",30.583,34.484,19,0],["Hazar-enan",34.229,37.241,130,0],["Hazar-gaddah",31.245,34.841,32,0],["Hazar-shual",31.245,34.841,32,0],["Hazar-susah",31.345,34.901,32,0],["Hazazon-tamar 1",30.809,35.246,55,0],["Hazazon-tamar 2",31.45,35.383,152,0],["Hazer-hatticon",34.229,37.241,130,0],["Hazeroth",28.897,34.422,187,0],["Hazor 1",33.018,35.569,101,1],["Hazor 2",30.723,34.645,19,0],["Hazor 3",31.345,35.124,188,1],["Hazor 4",31.832,35.196,188,1],["Hazor 5",29.811,39.868,189,0],["Hazor-hadattah",31.373,35.234,95,0],["Hebron",31.525,35.102,190,1],["Helam",32.75,36.241,36,0],["Helbah",33.318,35.243,29,0],["Helbon",33.667,36.25,0,0],["Helech",36.913,34.892,123,0],["Heleph",32.725,35.414,37,0],["Heliopolis",30.129,31.308,125,0],["Helkath",32.685,35.11,191,0],["Helkath-hazzurim",31.848,35.183,18,0],["Hena",34.369,41.982,4,0],["Hepher",32.443,35.218,63,0],["Heracleopolis Magna",29.086,30.934,184,0],["Heracleopolis Parva",30.978,32.176,82,0],["Heres",31.955,35.934,4,0],["Hereth",31.614,35.043,23,0],["Herod’s palace",31.776,35.228,47,0],["Heshbon",31.801,35.809,192,1],["Heshmon",31.31,34.908,32,0],["Hethlon",34.603,36.134,77,0],["Hezron",30.648,34.422,19,0],["Hierapolis",37.927,29.127,128,0],["Hilakku",36.913,34.892,123,0],["Hobah",34.25,37.067,130,0],["Holon 1",31.662,35.031,23,0],["Holon 2",31.181,35.701,146,0],["Holy Place 2",31.778,35.236,47,0],["Horem",33.175,35.377,90,0],["Horesh",31.45,35.127,34,0],["Hor-haggidgad",30.114,34.712,15,0],["Hormah",31.212,34.958,15,0],["Horonaim 1",31.09,35.642,30,0],["Horonaim 2",31.895,35.084,31,0],["Horse Gate",31.777,35.234,47,0],["Hosah",33.237,35.215,29,0],["House of the Forest of Lebanon",31.777,35.234,47,0],["Hukkok",32.864,35.263,17,0],["Hukok",32.759,35.09,12,0],["Humtah",31.525,35.102,34,0],["Hushah",31.712,35.132,34,0],["Ibleam",32.446,35.292,63,0],["Iconium",37.872,32.492,193,1],["Idalah",32.726,35.183,36,0],["Idumea",31.525,35.102,34,0],["Iim",31.365,34.921,43,0],["Ijon",33.345,35.59,3,0],["Illyricum",43.539,16.483,135,0],["Immer",32.543,44.422,20,0],["India",23.994,67.431,194,0],["Iphtah",31.575,35.012,23,0],["Ir-moab",31.281,35.76,53,0],["Ir-nahash",31.616,34.922,73,0],["Irpeel",31.871,35.192,18,0],["Ir-shemesh",31.751,34.975,14,0],["Italy",41.892,12.485,84,0],["Ithlah",31.841,35.024,31,0],["Ithnan",30.613,34.733,19,0],["Ituraea",33.4,35.85,79,0],["Ivvah",34.685,36.691,77,0],["Iye-abarim",30.956,35.779,146,0],["Jaar",31.809,35.104,31,0],["Jabbok",32.115,35.543,9,1],["Jabesh-gilead",32.402,35.682,195,1],["Jabez",31.704,35.208,34,0],["Jabneel 1",31.866,34.746,21,0],["Jabneel 2",32.713,35.513,17,0],["Jagur",31.233,34.987,15,0],["Jahaz",31.588,35.908,1,0],["Janim",31.516,35.164,34,0],["Janoah 1",32.158,35.361,64,0],["Janoah 2",33.26,35.303,29,0],["Janua",32.486,35.235,63,0],["Japhia",32.687,35.275,185,0],["Jarmuth 1",31.708,34.975,14,0],["Jarmuth 2",32.596,35.521,36,0],["Jattir",31.352,35.016,43,1],["Javan",38.2,27.5,196,0],["Jazer",31.945,35.83,9,0],["Jebus",31.777,35.234,47,0],["Jehud",32.031,34.89,87,0],["Jericho 1",31.872,35.445,197,1],["Jericho 2",31.852,35.436,198,1],["Jeruel",31.58,35.309,199,0],["Jerusalem",31.777,35.234,85,1],["Jeshanah",31.999,35.26,60,0],["Jeshimon",31.47,35.223,95,0],["Jeshua",31.276,34.99,43,0],["Jezreel 1",31.448,35.09,34,0],["Jezreel 2",32.558,35.328,36,1],["Jezreel 3",31.448,35.09,34,0],["Jogbehah",32.014,35.856,9,0],["Jokdeam",31.462,35.118,34,0],["Jokmeam 1",32.664,35.108,191,0],["Jokmeam 2",32.14,35.485,16,0],["Jokneam",32.664,35.108,191,0],["Joktheel 1",31.565,34.849,73,0],["Joppa",32.054,34.753,200,1],["Jordan",31.761,35.558,6,1],["Jordan Valley",32.317,35.57,201,1],["Jorkeam",31.462,35.118,34,0],["Jotbah",32.832,35.278,17,0],["Jotbathah",29.492,34.897,149,0],["Judea 1",31.777,35.234,34,1],["Judea 2",31.777,35.234,34,1],["Juttah",31.448,35.09,34,0],["Kabzeel",31.286,34.932,32,0],["Kadesh 2",34.558,36.52,77,1],["Kadesh-barnea",30.648,34.422,19,0],["Kain",31.496,35.151,34,0],["Kamon",32.588,35.726,100,0],["Kanah 1",32.127,34.895,87,0],["Kanah 2",33.209,35.299,29,0],["Karka",30.667,34.367,19,0],["Karkor",31.363,37.543,4,0],["Karnaim",32.836,36.035,36,0],["Kartah",33.112,35.462,145,0],["Kartan",33.112,35.462,145,0],["Kattath",32.626,35.032,191,0],["Kedar",29.811,39.868,189,0],["Kedemoth",31.532,35.88,53,0],["Kedesh 1",33.112,35.529,202,1],["Kedesh 2",30.648,34.422,19,0],["Kedesh 3",32.559,35.216,46,0],["Kedesh 4",32.735,35.556,202,1],["Kedesh 5",33.112,35.529,202,1],["Kedesh-naphtali",32.735,35.556,17,0],["Kehelathah",30.193,34.421,203,0],["Keilah",31.614,35.004,23,0],["Kenath",32.756,36.619,36,0],["Kerioth",31.541,35.686,72,0],["Kerioth-hezron",31.345,35.124,95,0],["Kibroth-hattaavah",28.789,34.275,204,0],["Kibzaim",32.14,35.485,16,0],["Kidron",31.78,35.24,33,1],["Kinah",31.209,35.166,15,0],["King’s Highway",31.955,35.934,4,0],["King’s Valley",31.767,35.236,33,0],["Kir 1",33.124,45.931,205,0],["Kir 2",31.181,35.701,146,0],["Kir-hareseth",31.181,35.701,146,0],["Kiriathaim 1",31.749,35.744,80,0],["Kiriathaim 2",33.112,35.462,145,0],["Kiriath-huzoth",31.502,35.777,53,0],["Kiriath-jearim",31.809,35.104,206,1],["Kishion",32.661,35.393,8,0],["Kishon",32.817,35.033,8,1],["Kitron",32.626,35.032,191,0],["Kittim",35.0,33.0,133,0],["Koa",34.388,47.132,180,0],["Kue",37.0,35.325,123,0],["Kumidi",33.624,35.821,79,0],["Laash",35.136,36.75,183,0],["Laban",31.232,34.107,207,0],["Lachish",31.565,34.849,208,1],["Lahmam",31.572,34.896,73,0],["Laishah",31.799,35.248,44,0],["Lakkum",32.698,35.552,17,0],["Laodicea",37.836,29.108,128,1],["Lasea",34.941,24.811,115,0],["Lasha",31.597,35.559,72,0],["Lasharon",32.4,34.883,107,0],["Lebanon",33.54,35.584,90,1],["Lebaoth",31.007,34.492,19,0],["Leb-kamai",30.962,46.104,117,0],["Lebo-hamath",34.195,36.35,130,0],["Lebonah",32.059,35.25,60,0],["Lehem",31.704,35.208,34,0],["Lehi",31.749,35.001,209,1],["Libnah 1",31.63,34.873,73,1],["Libnah 2",29.993,34.704,15,0],["Libya",32.821,21.851,134,0],["Lod",31.95,34.9,21,0],["Lo-debar",32.684,35.63,17,0],["Lower Beth-horon",31.895,35.084,31,0],["Lower Gulloth",31.432,35.015,43,0],["Lower Pool",31.777,35.234,47,0],["Lud 1",38.488,28.04,173,0],["Lud 2",38.488,28.04,173,0],["Luhith",31.138,35.622,30,0],["Luz 1",31.923,35.241,18,0],["Luz 2",33.46,35.536,29,0],["Lycaonia",38.0,33.0,193,0],["Lycia",36.733,29.9,210,0],["Lydia",38.488,28.04,173,0],["Lystra",37.602,32.338,211,1],["Maacah",33.258,35.581,3,0],["Maarath",31.621,35.114,23,0],["Maareh-geba",31.823,35.231,47,0],["Macedonia",41.6,22.54,181,0],["Machbenah",31.554,34.897,73,0],["Machpelah",31.525,35.111,212,1],["Madiama",28.495,35.012,132,0],["Madmannah",31.35,34.929,43,0],["Madmen",31.292,35.705,53,0],["Madmenah",31.82,35.223,47,0],["Madon",33.077,35.432,145,0],["Magadan",32.827,35.514,16,0],["Magbish",31.638,34.953,14,0],["Magdala",32.827,35.514,213,1],["Magdalsenna",31.966,35.472,6,0],["Magdolum",30.965,32.493,82,0],["Magog",38.488,28.04,173,0],["Mahalab",33.318,35.243,29,0],["Mahanaim",32.186,35.687,214,1],["Mahaneh-dan 1",31.778,34.999,31,0],["Mahaneh-dan 2",31.778,34.999,31,0],["Makaz",31.827,34.932,21,0],["Makheloth",30.193,34.421,203,0],["Makkedah",31.535,34.967,23,0],["Malta",35.934,14.412,215,1],["Mamre",31.556,35.105,34,0],["Manahath",31.754,35.189,81,0],["Maon",31.409,35.134,95,1],["Marah",29.346,32.943,216,1],["Mareal",32.654,35.169,8,0],["Mareshah",31.593,34.898,73,0],["Maroth",31.621,35.114,23,0],["Masrekah",29.947,35.464,55,0],["Massah",28.623,33.88,217,0],["Mattanah",31.588,35.908,1,0],["Mearah",33.54,35.584,29,0],["Meconah",31.35,34.929,43,0],["Medeba",31.716,35.795,80,0],["Media",34.806,48.516,143,0],["Megiddo",32.585,35.184,61,1],["Me-jarkon",32.104,34.776,87,0],["Memphis",29.849,31.253,218,1],["Mephaath",31.5,35.92,219,1],["Merathaim",32.543,44.422,20,0],["Meribah 1",30.648,34.422,19,0],["Meribah 2",28.623,33.88,217,0],["Merom",33.077,35.432,145,0],["Meronoth",31.885,35.216,18,0],["Meroz",33.032,35.53,101,0],["Mesha",29.611,41.552,189,0],["Meshech",39.655,31.994,220,0],["Mesopotamia",36.864,39.033,57,1],["Metheg-ammah",31.7,34.847,162,0],["Mezahab",31.807,36.051,4,0],["Michmash",31.873,35.277,221,1],["Michmethath",32.177,35.267,64,0],["Middin",31.741,35.406,222,0],["Middle Gate",31.777,35.234,47,0],["Midian",28.495,35.012,132,0],["Migdal-el",33.222,35.464,90,0],["Migdal-gad",31.537,34.902,73,0],["Migdol 1",30.965,32.493,82,0],["Migdol 2",30.965,32.493,82,0],["Migdol 3",30.965,32.493,82,0],["Migron 1",31.869,35.268,18,0],["Migron 2",31.89,35.271,18,0],["Miletus",37.531,27.276,223,1],["Millo",31.777,35.234,47,0],["Minni",36.57,46.275,224,0],["Minnith",31.82,35.875,4,0],["Misgab",31.181,35.701,146,0],["Mishal",32.873,35.151,12,0],["Misrephoth-maim",33.338,35.245,29,0],["Mithkah",30.641,34.411,19,0],["Mitylene",39.111,26.547,24,0],["Mizpah 1",32.118,35.777,201,0],["Mizpah 2",33.4,35.85,79,0],["Mizpah 3",31.885,35.216,18,1],["Mizpah 4",32.118,35.777,201,0],["Mizpeh 1",31.885,35.216,18,0],["Mizpeh 2",31.503,34.758,73,0],["Mizpeh 3",31.181,35.701,146,0],["Moab 1",31.181,35.701,146,0],["Moab 2",31.84,35.674,225,1],["Moladah",31.257,34.921,32,0],["Moreh 1",32.214,35.282,226,1],["Moreh 2",32.618,35.349,226,1],["Moresheth-gath",31.633,34.917,73,0],["Moriah",31.778,35.236,47,1],["Mortar",31.777,35.234,47,0],["Moseroth",30.832,35.057,15,0],["Most Holy Place 2",31.778,35.236,47,0],["Mount Baalah",31.841,34.786,21,0],["Mount Baal-hermon",33.4,35.85,79,0],["Mount Bashan",32.667,36.733,36,0],["Mount Carmel",32.672,35.023,40,1],["Mount Ebal",32.234,35.273,60,1],["Mount Ephraim",31.923,35.241,18,0],["Mount Ephron",31.797,35.144,81,0],["Mount Esau",30.184,35.317,55,0],["Mount Gerizim",32.199,35.273,64,1],["Mount Gilboa",32.434,35.414,93,1],["Mount Gilead",32.434,35.414,93,0],["Mount Halak",30.914,34.829,15,0],["Mount Heres",31.751,34.975,14,0],["Mount Hermon",33.4,35.85,227,1],["Mount Hor 1",30.832,35.057,15,0],["Mount Hor 2",33.4,35.85,79,0],["Mount Horeb",28.54,33.973,228,0],["Mount Jearim",31.781,35.051,31,0],["Mount Lebanon",34.3,36.116,130,0],["Mount Mizar",33.4,35.85,79,0],["Mount Moriah",31.778,35.236,47,1],["Mount Nebo",31.767,35.75,229,1],["Mount of Olives",31.778,35.246,85,1],["Mount Paran",28.54,33.973,228,0],["Mount Perazim",31.785,35.205,47,0],["Mount Seir 1",30.184,35.317,55,0],["Mount Seir 2",31.797,35.065,31,0],["Mount Shepher",30.507,34.304,19,0],["Mount Sinai",28.54,33.973,230,1],["Mount Tabor",32.686,35.393,37,1],["Mount Zalmon",32.234,35.273,60,0],["Mount Zemaraim",31.909,35.212,231,1],["Mount Zion",31.772,35.229,47,0],["Mozah",31.793,35.164,81,0],["Muster Gate",31.777,35.234,47,0],["Myra",36.259,29.985,210,1],["Mysia",40.0,28.5,232,0],["Naamah 1",31.565,34.849,73,0],["Naamah 2",15.348,44.206,233,0],["Naarah",31.893,35.425,6,0],["Naaran",31.893,35.425,6,0],["Nahalal",32.679,35.197,36,0],["Nahaliel",31.618,35.567,72,0],["Nahor",36.864,39.033,57,0],["Nahuru",36.864,39.033,57,0],["Nain",32.631,35.35,234,1],["Naioth",31.854,35.232,18,0],["Naphoth-dor",32.617,34.916,40,0],["Nazareth",32.702,35.298,235,1],["Neah",32.804,35.423,16,0],["Neapolis",40.935,24.415,42,0],["Neballat",31.986,34.959,21,0],["Nebo 1",31.749,35.744,229,1],["Nebo 2",31.607,35.037,23,0],["Nebo 3",31.607,35.037,23,0],["Negeb",31.245,34.841,32,0],["Nehelam",32.75,36.241,36,0],["Neiel",32.893,35.222,12,0],["Nephtoah",31.794,35.197,47,0],["Netaim",31.679,34.934,14,0],["Netophah",31.668,35.221,188,0],["New Gate",31.777,35.234,47,0],["Nezib",31.586,35.01,23,0],["Nibshan",31.699,35.381,199,0],["Nicopolis",39.023,20.737,25,0],["Nile",31.465,30.367,170,0],["Nimrah",31.909,35.639,72,0],["Nimrim",31.134,35.527,30,0],["Nimrod",36.359,43.153,11,0],["Nineveh",36.359,43.153,236,1],["Nob",31.793,35.244,237,1],["Nobah 1",32.756,36.619,36,0],["Nobah 2",32.756,36.619,36,0],["Nophah",31.181,35.701,146,0],["North",36.227,36.172,48,0],["North Gate",31.777,35.234,47,0],["Nuhashe",35.741,37.047,108,0],["Oboth",30.617,35.19,55,0],["Old Pool",31.777,35.234,47,0],["Ono",32.027,34.868,87,0],["Ophel",31.775,35.236,238,1],["Ophir",18.217,42.5,233,0],["Ophni",31.962,35.216,18,0],["Ophrah 1",31.954,35.3,18,0],["Ophrah 2",32.606,35.29,8,0],["Paddan-aram",36.864,39.033,57,0],["Pamphylia",37.0,31.0,239,1],["Paphos",34.756,32.404,240,1],["Parah",31.835,35.31,34,0],["Paran",30.303,34.777,241,1],["Parbar",31.777,35.234,47,0],["Parvaim",16.872,43.711,233,0],["Patara",36.26,29.314,210,0],["Pathros",24.1,32.7,242,0],["Patmos",37.325,26.542,127,1],["Pau",31.121,35.19,22,0],["Pekod",31.361,47.45,159,0],["Pelusium",31.043,32.546,105,0],["Penuel",32.187,35.692,201,0],["People’s Gate",31.777,35.234,47,0],["Peor",31.777,35.739,80,0],["Perez-uzzah",31.777,35.234,47,0],["Perga",36.96,30.854,243,1],["Pergamum",39.132,27.184,24,1],["Persia",34.806,48.516,143,0],["Pethor",36.701,38.087,41,0],["Pharpar",33.314,36.056,0,0],["Philadelphia",38.35,28.517,244,1],["Philippi",41.012,24.285,42,1],["Philistia",31.664,34.546,67,0],["Phoenicia",33.271,35.196,29,0],["Phoenix",35.2,24.072,115,0],["Phrygia",39.0,31.0,65,0],["Pi-beseth",30.573,31.51,245,0],["Pi-hahiroth",30.225,32.469,62,0],["Pirathon",32.191,35.166,64,0],["Pisgah",31.768,35.726,80,0],["Pishon",17.12,42.416,233,0],["Pisidia",38.306,31.189,49,0],["Pithom",30.547,31.964,177,0],["Pitru",36.701,38.087,41,0],["Pontus",40.68,37.83,246,0],["Potsherd Gate",31.777,35.234,47,0],["Ptolemais",32.921,35.069,12,0],["Punon",30.628,35.494,55,0],["Punt",11.595,43.148,233,0],["Put",32.821,21.851,134,0],["Puteoli",40.826,14.121,247,1],["Raamah",17.477,44.179,233,0],["Rabbah 1",31.955,35.934,248,1],["Rabbah 2",31.827,34.988,31,0],["Rabbith",32.697,35.377,78,0],["Racal",31.423,35.133,95,0],["Ragmat",17.477,44.179,233,0],["Rakkath",32.806,35.526,16,0],["Rakkon",32.131,34.787,87,0],["Ramah 1",31.854,35.232,18,0],["Ramah 2",33.111,35.311,29,0],["Ramah 3",32.926,35.401,166,0],["Ramah 4",31.854,35.232,18,0],["Ramah 5",32.5,36.015,92,0],["Ramah 6",31.233,34.987,15,0],["Ramah 7",31.854,35.232,18,0],["Ramah 8",31.823,35.231,47,0],["Ramah 9",31.854,35.232,18,0],["Ramathaim-zophim",31.854,35.232,18,0],["Ramath-lehi",31.749,35.001,14,0],["Ramath-mizpeh",32.118,35.777,201,0],["Rameses",30.799,31.834,249,0],["Ramoth 1",32.596,35.521,36,0],["Ramoth 2",31.209,35.166,15,0],["Ramoth 3",32.5,36.015,250,1],["Ramoth-gilead",32.5,36.015,250,1],["Recah",31.704,35.208,34,0],["Red Sea 1",28.75,33.0,251,1],["Red Sea 2",28.75,34.75,251,1],["Red Sea 3",28.75,33.0,251,1],["Rehob 1",34.009,36.145,0,0],["Rehob 2",33.114,35.291,29,0],["Rehob 3",32.901,35.169,12,0],["Rehoboth 1",31.031,34.566,32,0],["Rehoboth 2",30.933,35.611,142,0],["Rehoboth-Ir",36.359,43.153,11,0],["Rekem",31.811,35.174,47,0],["Remeth",32.596,35.521,36,0],["Rephidim",28.623,33.88,252,1],["Resen",36.144,43.315,253,0],["Rezeph",35.628,38.756,41,0],["Rhegium",38.109,15.644,254,0],["Rhodes 1",36.44,28.211,223,0],["Rhodes 2",36.44,28.211,223,0],["Riblah 1",34.459,36.573,130,0],["Riblah 2",33.537,36.366,0,0],["Rimmon 1",31.848,35.305,34,0],["Rimmon 2",31.383,34.866,32,0],["Rimmon 3",32.788,35.311,17,0],["Rimmono",32.788,35.311,17,0],["Rimmon-perez",29.54,34.654,241,0],["Rissah",28.026,35.248,132,0],["Rithmah",29.034,34.126,204,0],["River 2",31.004,47.442,159,0],["River 3",31.027,35.485,30,0],["Rock of Escape",31.451,35.233,95,0],["Rogelim",32.528,35.781,92,0],["Rome",41.892,12.485,255,1],["Rumah",32.789,35.293,17,0],["Sahar",33.551,36.14,0,0],["Salamis",35.185,33.902,256,1],["Salecah",32.494,36.711,92,0],["Salem",31.777,35.234,257,1],["Salim",32.399,35.526,5,0],["Salmone",35.316,26.312,112,0],["Salona",43.539,16.483,135,0],["Salt Sea",31.5,35.5,22,1],["Samaria 1",32.276,35.195,258,1],["Samaria 2",32.276,35.195,258,1],["Samos",37.75,26.833,121,0],["Samothrace",40.45,25.583,71,0],["Sansannah",31.345,34.901,32,0],["Saparda",39.0,32.0,65,0],["Saparre",32.126,45.231,109,0],["Sardis",38.488,28.04,173,1],["Sarid",32.66,35.234,36,0],["Scythia",44.943,34.121,68,0],["Sea of Egypt",30.338,32.378,62,0],["Sea of Galilee",32.819,35.59,51,1],["Sea of Jazer",32.006,35.735,9,0],["Secacah",31.717,35.392,259,0],["Second Quarter",31.777,35.234,47,0],["Secu",31.937,35.145,18,0],["Seirah",31.988,35.333,18,0],["Sela 1",30.781,35.575,142,0],["Sela 2",30.781,35.575,142,0],["Sela 3",30.781,35.575,142,0],["Seleucia",36.124,35.922,260,1],["Senaah",31.947,35.4,34,0],["Seneh",31.853,35.286,34,0],["Senir",33.4,35.85,79,0],["Sephar",14.214,44.403,233,0],["Sepharad",38.488,28.04,173,0],["Sepharvaim",34.401,36.636,130,0],["Serpent’s Stone",31.767,35.236,33,0],["Shaalbim",31.87,34.987,31,0],["Shaalbon",31.87,34.987,31,0],["Shaalim",31.87,34.987,31,0],["Shaaraim 1",31.735,35.028,14,0],["Shaaraim 2",31.467,34.404,89,0],["Shahazumah",32.542,35.367,93,0],["Shalishah",32.153,35.044,60,0],["Shallecheth",31.777,35.234,47,0],["Shamir 1",31.418,34.932,43,0],["Shamir 2",32.276,35.195,60,0],["Shaphir",31.713,34.704,162,0],["Sharon 1",32.4,34.883,107,0],["Sharon 2",31.955,35.934,4,0],["Sharuhen",31.467,34.404,89,0],["Shaveh-kiriathaim",31.541,35.686,72,0],["Sheba 1",15.348,44.206,233,0],["Sheba 2",31.245,34.841,32,0],["Shebarim",31.907,35.311,34,0],["Shechem",32.214,35.282,99,1],["Sheep Gate",31.777,35.234,47,0],["Shema",31.245,34.841,32,0],["Shen",31.999,35.26,60,0],["Shepham",34.397,36.387,130,0],["Shephelah",31.692,34.875,261,1],["Sheshach",32.543,44.422,20,0],["Shihor 1",31.043,32.546,105,0],["Shihor 2",31.043,32.546,105,0],["Shihor-libnath",32.817,35.033,40,0],["Shikkeron",31.822,34.812,21,0],["Shilhim",31.467,34.404,89,0],["Shiloah",31.771,35.235,33,0],["Shiloh",32.056,35.289,262,1],["Shimron",32.704,35.213,36,0],["Shimron-meron",32.704,35.213,36,0],["Shinar",32.543,44.422,20,1],["Shion",32.654,35.507,8,0],["Shittim",31.84,35.674,7,0],["Shoa",31.004,47.442,159,0],["Shual",31.954,35.3,18,0],["Shunem",32.606,35.334,8,0],["Shur",30.493,32.957,263,1],["Sibmah",31.782,35.761,80,0],["Sibraim",34.401,36.636,130,0],["Sidon",33.561,35.372,46,1],["Silla",31.777,35.234,264,1],["Siloam",31.771,35.235,265,1],["Sin",29.148,33.537,140,1],["Siphmoth",31.401,35.067,23,0],["Sirah",31.542,35.099,34,0],["Sitnah",31.031,34.572,32,0],["Smyrna",38.419,27.138,266,1],["Socoh 1",31.682,34.975,14,0],["Socoh 2",31.401,35.006,43,0],["Socoh 3",32.342,35.032,60,0],["Sodom",31.209,35.449,176,1],["Solomon’s Portico",31.777,35.234,47,0],["South 1",31.245,34.841,32,0],["South 2",15.348,44.206,233,0],["South 3",31.183,29.896,35,0],["South Gate",31.777,35.234,47,0],["Spain",40.21,-4.35,267,0],["Sparta",37.082,22.424,116,0],["Straight Street",33.509,36.311,0,0],["Succoth 1",32.197,35.621,201,1],["Succoth 2",30.553,32.099,268,0],["Suph",28.75,34.75,269,0],["Suphah",31.666,35.818,1,0],["Sur",31.777,35.234,47,0],["Susa",32.189,48.258,270,1],["Sutu",31.004,47.442,159,0],["Sychar",32.218,35.289,99,0],["Syene",24.089,32.9,242,0],["Syracuse",37.064,15.293,254,1],["Syria 1",33.511,36.306,0,0],["Syria 2",33.511,36.306,0,0],["Syrtis",31.5,18.0,134,0],["Taanach",32.522,35.219,271,1],["Taanath-shiloh",32.176,35.371,99,0],["Tabbath",32.287,35.619,5,0],["Tabbur-erez",32.199,35.273,64,0],["Taberah",28.789,34.275,204,0],["Tabor 2",32.683,35.324,37,1],["Tabor 3",31.923,35.241,18,0],["Tadmor",34.547,38.274,130,0],["Tahath",30.641,34.411,19,0],["Tahpanhes",30.861,32.171,82,1],["Tamar 1",30.809,35.246,272,1],["Tamar 2",30.809,35.246,272,1],["Tappuah 1",32.104,35.23,60,0],["Tappuah 2",31.695,34.996,14,0],["Taralah",31.848,35.236,18,0],["Tarshish 1",37.272,-6.944,273,0],["Tarshish 2",37.272,-6.944,273,0],["Tarsus",36.913,34.892,123,1],["Tartessos",37.272,-6.944,273,0],["Tegarama",38.722,37.278,113,0],["Tekoa",31.633,35.211,274,1],["Tel-abib",32.126,45.231,109,0],["Telassar",36.701,38.087,41,0],["Telem",31.142,34.912,15,0],["Tel-harsha",32.126,45.231,109,0],["Tel-melah",32.126,45.231,109,0],["Tema",27.63,38.552,106,0],["Teman",30.331,35.485,76,0],["Terah",30.641,34.411,19,0],["Thapsacus",35.95,38.167,41,0],["Thebes",25.721,32.61,275,1],["Thebez",32.322,35.369,60,0],["Thelme",31.317,45.283,155,0],["The Lord Is There",31.777,35.234,47,0],["The Lord Will Provide",31.778,35.236,47,0],["Thessalonica",40.638,22.946,276,1],["Thisbe",33.029,35.54,101,0],["Three Taverns",41.562,12.874,160,0],["Thyatira",38.92,27.837,277,1],["Tiberias",32.774,35.544,17,0],["Tibhath",34.364,36.416,130,0],["Tigris",31.004,47.442,159,0],["Timnah 1",31.785,34.91,21,0],["Timnah 2",31.409,35.134,95,0],["Timnah 3",31.785,34.91,21,0],["Timnath-heres",32.008,35.107,60,0],["Tiphsah 1",35.95,38.167,41,0],["Tiphsah 2",32.104,35.23,60,0],["Tirzah",32.287,35.338,60,0],["Tishbe",33.029,35.54,101,0],["Tjaru",30.935,32.367,82,0],["Tob",32.563,36.244,92,0],["Tochen",31.616,34.878,73,0],["Tophel",30.837,35.604,142,0],["Topheth",31.769,35.228,33,0],["Tower of Hananel",31.78,35.234,47,0],["Tower of Shechem",32.214,35.282,99,0],["Tower of the Hundred",31.78,35.234,47,0],["Tower of the Ovens",31.777,35.234,47,0],["Trachonitis",32.969,36.455,36,0],["Troas",39.752,26.159,71,1],["Trogyllium",37.659,27.003,223,0],["Tubal",37.296,36.254,278,0],["Tyre",33.271,35.196,29,1],["Ulai",32.41,48.148,39,0],["Ummah",32.921,35.088,12,0],["Umman Manda",34.806,48.516,143,0],["Uphaz",18.217,42.5,233,0],["Upper Beth-horon",31.886,35.114,18,0],["Upper Gulloth",31.432,35.015,43,0],["Upper Pool",31.777,35.234,47,0],["Upu",33.511,36.306,0,0],["Uqnu",31.782,47.869,39,0],["Ur 1",30.962,46.104,117,0],["Ur 2",30.962,46.104,117,0],["Ura",40.255,40.226,159,0],["Uz",30.746,35.604,142,0],["Uzal",15.355,44.215,233,0],["Uzza",31.777,35.234,47,0],["Uzzen-sheerah",31.895,35.084,31,0],["Valley Gate",31.777,35.234,47,0],["Valley of Achor",31.717,35.383,259,0],["Valley of Aijalon",31.867,34.959,31,1],["Valley of Aven",34.008,36.204,0,0],["Valley of Baca",31.777,35.234,47,0],["Valley of Beracah",31.609,35.172,34,0],["Valley of Decision",31.78,35.24,85,0],["Valley of Elah",31.675,34.998,14,1],["Valley of Eshcol",31.525,35.102,34,0],["Valley of Gerar",31.382,34.606,89,0],["Valley of Gibeon",31.848,35.183,18,0],["Valley of Hamon-gog",31.754,35.715,80,0],["Valley of Hebron",31.525,35.102,34,0],["Valley of Hinnom",31.769,35.228,33,0],["Valley of Iphtahel",32.771,35.143,36,0],["Valley of Jehoshaphat",31.78,35.24,85,0],["Valley of Jericho",31.872,35.445,6,0],["Valley of Jezreel",32.596,35.242,8,0],["Valley of Lebanon",34.009,36.145,0,0],["Valley of Mizpeh",33.4,35.85,79,0],["Valley of Rephaim",31.763,35.219,81,1],["Valley of Salt",31.05,35.406,22,0],["Valley of Shaveh",31.767,35.236,33,0],["Valley of Shittim",31.667,35.449,222,0],["Valley of Siddim",31.209,35.449,22,0],["Valley of Sorek",31.756,35.05,31,0],["Valley of Succoth",32.197,35.621,201,0],["Valley of the Arnon",31.466,35.573,72,0],["Valley of Zeboim",31.835,35.379,34,0],["Valley of Zephathah",31.611,34.953,23,0],["Valley of Zered",31.027,35.485,146,1],["Waheb",31.666,35.818,1,0],["Washer’s Field",31.767,35.236,33,0],["Water Gate",31.777,35.234,279,1],["Waters of Jericho",31.87,35.445,6,0],["Waters of Merom",32.979,35.438,101,0],["Way of Holiness",31.777,35.234,47,0],["Way of the Red Sea",29.727,34.998,10,0],["West Gate",31.777,35.234,47,0],["Wilderness of Maon",31.409,35.134,95,0],["Wilderness of Sinai",28.54,33.973,228,0],["Wilderness of Ziph",31.475,35.135,34,0],["Wildgoats’ Rocks",31.45,35.383,152,0],["Yiron",33.083,35.417,145,0],["Zaanan",31.565,34.849,73,0],["Zaanannim",32.721,35.411,37,0],["Zair",31.037,35.488,30,0],["Zalmon",32.667,36.733,36,0],["Zalmonah",30.812,35.373,55,0],["Zanoah 1",31.719,35.001,14,0],["Zanoah 2",31.45,35.053,34,0],["Zaphon 1",32.268,35.577,201,0],["Zaphon 2",35.953,35.969,182,0],["Zarephath",33.464,35.295,280,1],["Zarethan",32.268,35.577,201,0],["Zeboiim",31.209,35.449,22,0],["Zeboim",32.003,34.895,87,0],["Zedad",34.313,36.924,130,0],["Zela",31.802,35.21,47,0],["Zelzah",31.717,35.183,34,0],["Zemaraim",31.909,35.212,18,0],["Zenan",31.565,34.849,73,0],["Zephath",31.212,34.958,15,0],["Zer",33.271,35.196,29,0],["Zered",31.027,35.485,146,1],["Zeredah 1",32.046,35.097,60,0],["Zeredah 2",32.268,35.577,201,0],["Zererah",32.268,35.577,201,0],["Zereth-shahar",31.597,35.559,72,0],["Ziddim",32.808,35.454,16,0],["Ziklag",31.391,34.682,281,1],["Zimri",32.189,48.258,282,0],["Zin 1",30.971,35.325,22,0],["Zin 2",30.971,35.325,22,0],["Zion",31.777,35.234,47,0],["Zior",31.525,35.102,34,0],["Ziph 1",31.475,35.135,34,0],["Ziph 2",30.997,34.982,15,0],["Ziphron",34.267,37.067,130,0],["Ziz",31.561,35.384,199,0],["Zoan",30.977,31.88,283,0],["Zoar",31.037,35.488,284,1],["Zobah",33.935,36.151,0,0],["Zophim",31.771,35.734,80,0],["Zorah",31.774,34.985,31,0],["Zuph",31.854,35.232,18,0]],"people":[285,286,287,288,194,288,289,288,288,290,141,251,291,117,292,291,288,291,293,292,288,288,294,39,251,288,120,291,286,288,288,295,296,286,297,289,293,291,288,289,292,286,291,286,288,288,288,293,288,291,298,293,197,299,141,120,291,197,288,290,141,288,288,288,294,194,194,296,296,39,159,117,300,288,288,194,295,295,300,194,296,295,293,294,296,194,286,141,291,291,295,301,286,287,288,293,194,141,288,286,294,288,288,288,296,293,288,292,295,292,288,302,286,286,288,288,141,293,286,291,293,286,292,288,291,293,288,286,291,293,293,288,288,292,251,288,293,291,293,288,296,288,295,288,288,288,296,299,293,299,288,288,194,288,288,303,304,288,297,120,299,299,288,299,288,288,295,294,194,296,296,305,293,294,288,296,294,141,288,288,141,292,293,295,292,292,292,293,288,251,295,292,295,293,288,296,141,297,300,141,251,194,288,296,299,296,296,292,297,296,288,296,304,304,289,288,296,120,117,288,300,288,288,291,288,304,288,288,288,194,296,297,117,288,299,197,120,306,288,306,39,39,194,39,297,293,288,306,297,297,286,288,293,294,294,194,288,288,288,141,288,288,288,306,295,306,299,288,297,288,288,194,39,292,288,297,117,251,288,288,194,194,296,141,288,194,194,288,295,294,141,296,295,295,194,296,286,294,294,294,294,294,294,296,287,286,141,288,288,288,288,294,294,294,288,295,295,294,296,288,194,295,194,288,295,194,120,288,295,287,288,288,288,286,288,292,296,287,109,299,288,288,286,286,296,293,293,194,288,288,286,288,194,296,307,141,292,293,288,288,194,194,296,296,296,296,308,289,288,194,303,296,296,296,287,293,299,286,288,293,296,194,295,194,306,292,291,299,288,194,288,288,299,258,299,306,288,309,286,117,286,286,141,288,295,293,194,109,293,288,295,294,294,194,194,194,288,296,299,288,194,295,299,292,295,288,288,288,288,294,296,310,288,306,288,288,295,141,194,296,288,117,288,194,251,194,288,293,194,295,296,296,299,299,288,194,288,288,194,194,194,296,288,288,311,288,197,292,288,295,288,296,296,117,288,109,120,290,288,292,58,297,306,197,297,194,288,288,194,286,288,296,295,299,117,293,311,292,300,312,296,294,300,292,297,302,287,305,39,299,194,288,309,292,14,8,297,117,288,295,296,287,292,285,297,299,299,299,299,297,294,289,295,117,299,289,194,297,288,288,288,296,288,294,288,295,293,306,289,288,288,286,299,286,141,288,288,297,288,295,194,194,194,287,117,288,288,288,288,251,291,293,295,295,194,194,120,293,291,300,292,292,288,295,295,293,286,294,293,141,141,296,120,300,293,293,292,292,288,295,194,194,194,194,296,296,295,292,295,194,288,288,288,295,295,294,288,251,288,295,295,294,194,194,300,286,291,295,295,295,308,288,194,194,311,288,288,288,194,194,296,299,295,293,293,288,288,194,194,141,297,297,292,293,141,288,294,294,251,293,120,300,292,292,251,291,288,288,288,288,295,300,295,141,194,194,194,299,306,289,288,295,295,295,251,292,290,313,290,117,288,288,117,288,288,288,292,306,288,117,306,288,300,292,306,141,314,299,117,288,288,288,288,288,286,288,288,286,288,288,160,144,295,306,288,109,299,288,288,295,296,279,288,295,117,289,296,299,292,292,141,117,194,288,292,295,299,288,288,194,286,141,295,194,287,305,288,288,288,292,287,287,286,306,289,293,288,251,289,194,306,288,297,292,194,288,295,194,289,292,296,292,289,288,286,296,297,296,288,14,297,258,306,288,288,287,296,295,117,299,286,293,299,39,294,297,194,194,86,194,296,306,288,293,295,194,295,296,194,296,313,315,297,39,288,288,299,306,141,287,288,288,295,194,296,296,296,287,286,295,194,296,288,287,287,288,295,194,296,296,262,292,288,117,306,293,296,295,20,288,295,288,296,141,194,295,194,194,296,296,288,288,194,288,296,141,288,288,295,295,194,296,296,296,296,296,296,296,288,194,288,296,288,296,194,288,194,194,288,296,296,297,297,286,296,297,295,117,288,306,289,288,288,251,288,288,295,293,292,288,296,292,299,288,288,299,296,296,292,288,141,288,120,120,120,300,297,316,194,305,286,295,296,306,306,286,141,141,288,288,295,296,289,286,297,288,288,292,288,288,288,288,194,288,288,296,296,296,292,291,299,292,295,258,287,288,141,295,296,288,295,295,297,141,295,306,251,296,288,288,286,299,306,288,288,293,288,288,295,288,291,288,286,288,295,194,194,292,292,293,288,287,293,286,317,288,295,296,288,306,294,288,288,296,306,288,293,293,290,299,288,287,288,47,317,20,293,288,117,293,288,288,288,288,288,117,141,288,294,294,194,295,288,288,288,306,306,291,294,299,295,288,295,295,295,194,251,296,295,293,299,288,293,293,251,288,288,288,194,288,293,288,295,194,141,287,109,109,295,295,290,141,288,288,306,288,295,296,318,120,288,194,296,296,289,288,288,288,295,295,294,295,295,294,194,288,288,288,306,288,306,194,288,292,39,303,301,288,295,299,288,120,120,120,300,306,288,296,288,288,300,313,293,288,313,288,194,288,293,295,194,288,295,297,288,317,297,141,288,288,295,296,296,295,295,295,141,288,288,294,295,295,295,295,295,294,294,194,194,194,194,294,288,141,141,141,194,194,296,296,141,293,141,287,288,295,141,294,296,286,141,294,293,286,286,141,141,141,295,288,319,286,286,288,288,295,288,287,287,288,288,295,295,294,294,194,295,288,288,288,308,306,289,292,288,297,288,295,287,288,194,141,288,295,295,295,287,296,287,288,288,295,295,194,194,194,295,295,288,288,295,295,294,294,288,286,141,291,288,288,295,295,294,296,293,141,288,295,194,194,296,295,288,288,288,295,294,194,194,194,296,296,296,288,311,302,289,288,288,299,117,288,194,299,288,288,295,294,288,286,306,295,296,288,258,117,293,288,194,141,288,295,294,294,300,300,289,286,141,141,288,288,295,308,297,299,288,288,251,300,296,291,296,320,288,288,288,288,295,295,294,194,295,295,292,288,295,141,194,288,288,295,295,295,294,294,321,120,312,304,304,296,296,296,296,296,194,296,296,288,117,297,293,322,300,289,296,296,296,287,291,293,293,293,288,295,194,194,194,288,293,295,300,288,300,323,300,304,292,295,194,296,120,120,300,288,295,295,295,295,293,288,324,319,300,294,310,194,289,141,288,295,295,295,294,194,194,194,296,141,194,290,287,299,299,194,296,296,300,120,120,299,288,194,296,296,141,117,117,288,194,296,117,292,295,313,299,197,288,308,194,117,308,292,309,291,288,295,39,288,297,306,296,287,299,299,325,288,288,294,288,288,117,288,292,288,295,290,313,289,312,299,194,288,297,117,117,299,300,300,251,302,288,258,258,160,326,299,297,297,117,293,286,288,288,288,295,295,194,296,288,295,296,296,296,296,287,294,294,194,194,194,296,300,288,295,296,295,288,292,306,293,194,297,288,194,299,297,296,313,296,299,294,293,288,294,295,292,288,251,288,295,311,287,288,291,306,288,287,288,295,194,194,194,296,296,288,295,288,194,194,296,117,299,306,289,141,194,194,289,291,288,288,288,300,327,300,312,304,297,117,299,287,141,296,288,295,294,194,194,194,194,296,300,300,300,194,194,194,296,120,300,300,288,295,295,194,296,117,299,296,194,288,290,300,300,300,288,141,300,288,293,293,291,296,288,288,296,306,288,194,194,288,288,297,296,296,288,294,288,288,141,194,296,296,296,296,296,296,288,288,288,288,288,294,194,141,313,290,194,299,117,288,299,293,288,288,295,286,141,296,296,287,292,288,288,288,288,295,294,194,291,288,117,295,194,296,288,295,296,20,292,294,296,296,328,288,288,251,296,288,117,288,295,194,297,299,117,296,288,194,39,329,288,288,306,251,288,290,286,306,288,288,291,251,302,288,288,300,291,293,299,294,292,20,20,251,300,311,117,299,297,293,293,286,286,288,194,194,288,288,296,117,286,194,141,288,194,296,141,194,292,251,293,194,291,300,287,194,292,288,295,295,295,296,141,295,294,287,194,297,286,194,102,292,288,288,251,296,296,288,288,288,288,295,295,294,194,297,295,311,288,295,294,295,292,294,306,288,251,299,299,286,288,288,295,292,299,288,306,297,288,288,311,295,197,288,288,293,194,292,194,296,306,292,291,292,39,292,194,296,39,286,288,288,194,296,288,287,287,287,297,292,292,141,288,295,296,296,296,141,141,288,296,296,288,288,296,109,297,288,295,292,288,291,288,288,288,306,295,194,296,296,320,295,300,286,288,120,330,291,117,296,296,299,288,288,39,302,304,289,297,306,304,297,331,288,288,288,311,288,308,194,293,288,292,288,288,194,332,293,141,296,194,288,295,293,296,286,194,296,296,288,141,295,288,288,288,288,296,288,20,299,299,251,288,117,194,286,300,293,293,288,297,288,293,288,295,306,303,311,297,297,295,288,296,296,288,296,296,288,311,292,299,333,292,291,288,293,304,334,288,93,335,297,286,288,299,288,295,300,194,141,295,294,306,287,141,141,288,288,194,296,296,287,306,20,290,292,288,288,194,296,288,141,194,296,296,287,141,288,288,288,288,288,294,194,194,295,289,295,288,299,288,293,288,288,288,292,293,296,288,288,141,287,109,292,286,288,288,295,194,293,141,194,288,299,306,288,194,288,194,300,317,288,297,297,117,293,288,295,296,296,296,288,295,295,288,295,294,194,194,296,296,296,299,292,288,292,288,288,297,306,194,194,296,296,287,287,287,287,297,288,292,285,288,295,294,194,295,295,292,313,288,288,288,296,295,294,294,294,194,194,194,194,296,296,296,288,287,287,288,288,288,288,295,295,295,295,294,194,194,288,288,292,295,294,288,293,288,295,295,194,296,287,299,194,296,288,292,288,194,288,286,306,288,288,288,288,141,251,295,294,294,194,194,194,39,293,288,288,288,288,288,295,194,288,288,288,295,295,294,306,288,292,286,295,293,288,194,299,288,296,293,295,141,288,288,117,288,288,306,295,292,288,194,293,297,292,299,300,137,120,120,312,297,194,288,251,288,292,301,304,288,292,194,286,292,117,288,288,288,286,303,292,293,288,306,293,293,141,286,288,288,297,288,117,295,288,288,288,194,117,194,299,288,20,120,286,141,194,288,303,299,299,304,297,288,288,292,294,296,294,297,291,293,306,289,290,297,194,288,288,295,296,251,286,194,293,194,296,287,288,288,194,297,117,299,296,297,194,293,288,288,288,288,288,288,296,296,288,194,296,251,288,288,295,294,296,39,194,39,292,117,117,299,288,288,295,194,194,194,194,296,194,197,288,295,296,286,194,292,288,295,295,296,296,300,293,141,288,296,296,296,120,294,296,288,194,288,288,288,295,295,295,294,294,194,194,120,141,194,299,141,294,294,294,294,294,294,194,194,194,296,141,296,296,296,317,288,288,295,295,295,295,288,286,288,296,287,287,293,292,288,297,288,141,287,305,310,299,299,299,306,288,288,288,194,288,295,291,286,288,194,300,291,295,288,288,299,299,288,141,251,294,296,296,288,288,288,288,295,295,294,294,194,290,288,295,299,288,288,117,292,288,295,288,288,288,306,292,251,288,294,288,117,306,288,288,292,291,292,288,292,292,309]};
+  var STUDY_GEO = {"files":["intertest-damascus.jpg","exodus-judges-madaba.jpg","exodus-judges-upper-galilee.jpg","creation-patriarchs-dan.jpg","creation-patriarchs-syrian-desert.jpg","naaman-healed-jordan-river.jpg","jesus-baptism-jordan.jpg","exodus-judges-jordan-valley.jpg","deborah-barak-kishon-river.jpg","exodus-judges-jabbok.jpg","exodus-judges-arabah.jpg","creation-patriarchs-tigris.jpg","exodus-judges-achziv.jpg","early-church-gallio-delphi.jpg","david-and-goliath-elah-valley.jpg","creation-patriarchs-negev.jpg","jordan-river-sea-of-galilee-waters.jpg","life-jesus-galilee-landscape.jpg","exodus-judges-mizpah.jpg","exodus-judges-zin.jpg","tower-of-babel-shinar-plain.jpg","exodus-judges-gezer.jpg","creation-patriarchs-siddim.jpg","exodus-judges-judea.jpg","pergamum-acropolis-altar-hill.jpg","battle-of-lepanto-1571.jpg","church-history-arch-aksum-christian.jpg","david-cave-of-adullam-judea.jpg","good-samaritan-jericho-road.jpg","empire-tyre-causeway-ruins.jpg","creation-patriarchs-numeira.jpg","exodus-judges-aijalon.jpg","creation-patriarchs-beersheba.jpg","life-jesus-kidron-valley.jpg","life-jesus-judean-hills.jpg","church-history-arch-athanasius.jpg","exodus-judges-jezreel.jpg","life-jesus-mount-tabor.jpg","exodus-judges-serbal.jpg","queen-esther-before-king-susa.jpg","elijah-mount-carmel-fire.jpg","intertest-carchemish-euphrates.jpg","lydia-by-river-philippi.jpg","exodus-judges-yattir.jpg","ascension-mount-of-olives.jpg","exodus-judges-anathoth.jpg","early-church-sidon.jpg","abraham-isaac-moriah.jpg","intertest-antioch-tyche.jpg","early-church-pisidian-antioch.jpg","kingdoms-aphek.jpg","jesus-calling-fishermen-galilee.jpg","exodus-judges-beirut.jpg","exodus-judges-arnon.jpg","creation-patriarchs-havilah.jpg","exodus-judges-dana.jpg","kingdoms-hazael.jpg","creation-patriarchs-harran.jpg","noahs-ark-ararat.jpg","paul-mars-hill-athens.jpg","exodus-judges-ebal.jpg","church-history-arch-megiddo-gate.jpg","exodus-judges-bitter-lakes.jpg","exodus-judges-samaria.jpg","intertest-mount-gerizim.jpg","intertest-battle-of-ipsus.jpg","early-church-ashdod.jpg","exodus-judges-samson-ashkelon.jpg","kingdoms-dnieper.jpg","early-church-seven-churches.jpg","empire-assur-ziggurat-ruins.jpg","early-church-troas.jpg","life-jesus-machaerus.jpg","exodus-judges-libnah.jpg","events-tools-parthenon.jpg","early-church-attalia.jpg","exodus-judges-mount-hor.jpg","exodus-judges-kadesh-battle.jpg","exodus-judges-daberath.jpg","transfiguration-mount-hermon.jpg","promised-land-covenant-borders-vista.jpg","kingdoms-rephaim.jpg","kingdoms-tahpanhes.jpg","empire-babylon-ishtar-gate.jpg","early-church-mamertine-prison.jpg","life-jesus-olivet-discourse.jpg","creation-patriarchs-hagar.jpg","exodus-judges-sharon.jpg","early-church-berea.jpg","creation-patriarchs-gerar.jpg","exodus-judges-lebanon.jpg","life-jesus-anointing-at-bethany.jpg","exodus-judges-gilead.jpg","kingdoms-gilboa.jpg","creation-patriarchs-bethel-return.jpg","kingdoms-maon.jpg","life-jesus-pool-of-bethesda.jpg","judas-maccabeus-beth-horon-166bc.jpg","micah-bethlehem-prophecy-hills.jpg","creation-patriarchs-shechem.jpg","exodus-judges-beth-shan.jpg","kingdoms-hazor.jpg","noahs-ark-mount-ararat-rainbow.jpg","constantine-milvian-bridge-ad312.jpg","exodus-judges-bozrah.jpg","exodus-judges-bardawil.jpg","belshazzar-handwriting-on-wall.jpg","life-jesus-pilate-stone.jpg","church-history-arch-black-obelisk.jpg","ezekiel-valley-dry-bones.jpg","wedding-at-cana-water-to-wine.jpg","life-jesus-capernaum-synagogue.jpg","early-church-crete-gortyn.jpg","early-church-cappadocia.jpg","church-history-arch-carthage-basilica.jpg","early-church-fair-havens.jpg","paul-corinth-tentmaking-agora.jpg","abraham-leaving-ur-caravan.jpg","intertest-euphrates-babylonia.jpg","elijah-brook-cherith-ravens.jpg","sermon-on-the-mount-galilee.jpg","biblical-languages-hebrew-greek-scroll.jpg","life-jesus-chorazin.jpg","early-church-tarsus-roman-road.jpg","life-jesus-city-of-david.jpg","exodus-judges-nile.jpg","church-history-arch-qumran-earthquake.jpg","john-patmos-revelation.jpg","laodicea-lukewarm-aqueduct-ruins.jpg","early-church-corinth.jpg","kingdoms-riblah.jpg","intertest-kush-meroe.jpg","wilderness-tabernacle-camp-sinai.jpg","church-history-arch-kition.jpg","early-church-cyrene.jpg","nebuchadnezzar-statue-dream.jpg","church-history-arch-tel-dan.jpg","jesus-walking-on-water-galilee.jpg","early-church-derbe.jpg","exodus-judges-dibon.jpg","manna-quail-wilderness-sin.jpg","elisha-chariots-of-fire-dothan.jpg","exodus-judges-tafila.jpg","intertest-ecbatana-gold.jpg","events-tools-expulsion-eden.jpg","exodus-judges-hula.jpg","exodus-judges-zered.jpg","exodus-judges-ekron.jpg","church-history-arch-elam.jpg","exodus-judges-aqaba.jpg","exodus-judges-elim.jpg","road-to-emmaus-sunset.jpg","david-hiding-en-gedi-caves.jpg","early-church-sebastoi-ephesus.jpg","life-jesus-ephraim-taybeh.jpg","creation-patriarchs-uruk.jpg","creation-patriarchs-sumerian-king-list.jpg","exodus-judges-samson-etam.jpg","empire-augustus-prima-porta-rome.jpg","garden-of-eden-creation.jpg","paul-rome-house-arrest-letters.jpg","early-church-galatia.jpg","exodus-judges-gath.jpg","exodus-judges-gaza.jpg","exodus-judges-geba.jpg","exodus-judges-byblos.jpg","life-jesus-gennesaret-healing.jpg","gethsemane-olive-trees.jpg","exodus-judges-gibeah.jpg","exodus-judges-gibeon.jpg","danite-phoenician-mediterranean-ships.jpg","kingdoms-gihon.jpg","kingdoms-elisha-gilgal.jpg","sardis-acropolis-temple-artemis.jpg","exodus-judges-golan.jpg","calvary-three-crosses-golgotha.jpg","sodom-gomorrah-judgment.jpg","creation-patriarchs-goshen.jpg","exodus-judges-mitanni.jpg","paul-preaching-mars-hill-athens.jpg","behistun-rock-inscription-media.jpg","empire-alexander-the-great-bust.jpg","empire-seleucus-i-nicator-bust.jpg","early-church-legio-xii-fulminata.jpg","church-history-arch-nash.jpg","life-jesus-sepphoris.jpg","creation-patriarchs-hittites.jpg","exodus-judges-sinai-camp.jpg","church-history-arch-amos-earthquake.jpg","creation-patriarchs-hauran.jpg","exodus-judges-hebron.jpg","exodus-judges-jokneam.jpg","exodus-judges-heshbon.jpg","early-church-iconium.jpg","cyrus-decree-return-babylon.jpg","kingdoms-jabesh.jpg","ephesus-seven-churches-revelation.jpg","jericho-walls-falling.jpg","intertest-jericho-herodian.jpg","life-jesus-temptation-in-wilderness.jpg","early-church-peter-vision-joppa.jpg","creation-patriarchs-succoth.jpg","exodus-judges-kedesh.jpg","exodus-judges-negev-acacia.jpg","exodus-judges-sinai-south.jpg","creation-patriarchs-nippur.jpg","exodus-judges-kiriath.jpg","empire-alexandria-ptolemy-bust-ruins.jpg","church-history-arch-lachish-reliefs.jpg","exodus-judges-samson-jawbone.jpg","early-church-myra.jpg","early-church-lystra.jpg","kingdoms-machpelah.jpg","life-jesus-magdala.jpg","creation-patriarchs-mahanaim.jpg","paul-shipwreck-malta.jpg","creation-patriarchs-marah.jpg","mount-sinai-ten-commandments.jpg","kingdoms-memphis.jpg","exodus-judges-mephaath.jpg","scythian-cimmerian-steppe-riders.jpg","church-history-arch-michmash.jpg","dead-sea-scrolls-qumran-caves.jpg","early-church-miletus.jpg","creation-patriarchs-nisir.jpg","exodus-judges-ehud.jpg","exodus-judges-moreh.jpg","events-tools-hermon.jpg","ten-commandments-mount-sinai.jpg","exodus-judges-nebo.jpg","exodus-judges-sinai-mountain.jpg","events-tools-abijah-jeroboam.jpg","council-of-nicaea-ad325.jpg","creation-patriarchs-job-messengers.jpg","life-jesus-raising-son-of-nain.jpg","events-tools-nazareth.jpg","empire-nineveh-lamassu-sennacherib.jpg","kingdoms-nob.jpg","church-history-arch-isaiah-bulla.jpg","early-church-pamphylia.jpg","early-church-paphos.jpg","exodus-judges-paran.jpg","intertest-elephantine-papyrus.jpg","early-church-perga.jpg","philadelphia-open-door-archway.jpg","plague-04-swarms-flies.jpg","early-church-pontus.jpg","early-church-puteoli.jpg","exodus-judges-amman.jpg","exodus-judges-leaving-egypt.jpg","kingdoms-ramoth.jpg","parting-of-the-red-sea-exodus.jpg","events-tools-rephidim.jpg","kingdoms-nimrud.jpg","early-church-syracuse.jpg","intertest-roman-forum.jpg","early-church-salamis-cyprus.jpg","melchizedek-blessing-abraham.jpg","hosea-prophesying-samaria-market.jpg","dead-sea-scrolls-qumran-jar-caves.jpg","early-church-seleucia-pieria.jpg","exodus-judges-shephelah-cave.jpg","hannah-praying-at-shiloh.jpg","creation-patriarchs-shur.jpg","life-jesus-silla.jpg","life-jesus-pool-of-siloam.jpg","smyrna-polycarp-roman-arena.jpg","hattin-third-crusade-levant.jpg","exodus-judges-israel-in-egypt.jpg","exodus-judges-nuweiba.jpg","esther-before-king-susa.jpg","exodus-judges-taanach.jpg","kingdoms-tamar.jpg","creation-patriarchs-tarshish.jpg","amos-tekoa-shepherd-prophet.jpg","creation-patriarchs-middle-kingdom.jpg","early-church-thessalonica-inscription.jpg","thyatira-purple-dye-guild-market.jpg","empire-battle-of-issus-alexander-mosaic.jpg","ezra-reading-law-water-gate.jpg","kingdoms-zarephath.jpg","kingdoms-ziklag.jpg","empire-susa-palace-darius-ruins.jpg","plague-03-gnats-dust.jpg","creation-patriarchs-zoar.jpg","events-tools-aaron-priest.jpg","solomons-temple-jerusalem.jpg","jeremiah-weeping-jerusalem-586bc.jpg","twelve-tribes-camp-banners-wilderness.jpg","gideon-300-midian.jpg","cain-abel-altars.jpg","samuel-anointing-david-bethlehem.jpg","twelve-spies-eschol-grapes.jpg","ark-entering-jerusalem-david.jpg","josiah-rediscovering-book-of-law.jpg","kingdoms-hebron-david.jpg","nehemiah-rebuilding-walls.jpg","church-history-arch-table-of-nations.jpg","abraham-covenant-stars.jpg","jacobs-ladder-bethel.jpg","nativity-bethlehem-shepherds.jpg","solomon-wisdom-judgment-court.jpg","adam-to-jesus-generations-scroll.jpg","jesus-calming-storm-galilee.jpg","day-of-pentecost-upper-room.jpg","kingdoms-zephaniah.jpg","creation-patriarchs-jacob-egypt.jpg","balaam-angel-vineyard-path.jpg","job-restored-land-of-uz.jpg","daniel-lions-den-babylon.jpg","zechariah-golden-lampstand-vision.jpg","ruth-boaz-bethlehem.jpg","raising-of-lazarus-bethany.jpg","creation-patriarchs-preflood.jpg","creation-patriarchs-esau.jpg","events-tools-haman.jpg","hezekiah-sennacherib-jerusalem.jpg","isaiah-temple-vision.jpg","jacob-wrestling-angel-peniel.jpg","intertest-zerubbabel-temple.jpg","kingdoms-joel.jpg","life-jesus-john-lamb-of-god.jpg","jonah-nineveh-gates.jpg","joseph-coat-of-many-colors.jpg","events-tools-joshua-commander.jpg","events-tools-korah.jpg","creation-patriarchs-lot-flight.jpg","events-tools-annunciation.jpg","exodus-judges-finding-moses.jpg","moses-burning-bush-horeb.jpg","events-tools-phinehas.jpg","creation-patriarchs-jacob-harran.jpg","creation-patriarchs-rebekah.jpg","exodus-judges-samson-lion.jpg","events-tools-abimelech-dream.jpg","road-to-damascus-paul.jpg","where-bible-books-were-written-scrolls.jpg","creation-patriarchs-jacob-dies.jpg","kingdoms-david-tomb.jpg","wise-men-magi-star-bethlehem.jpg","life-jesus-census-of-bethlehem.jpg","crossing-jordan-ark-gilgal.jpg","walls-of-jericho-joshua-trumpets.jpg","joseph-pharaoh-egypt.jpg","hannah-praying-shiloh-tabernacle.jpg","kingdoms-babylon-exile.jpg","covenant-jeremiah.jpg","atlas-babylon.jpg","exodus-judges-gideon.jpg","deborah-palm-tree-ephraim.jpg","solomons-temple-dedication-jerusalem.jpg","queen-of-sheba-solomon-jerusalem.jpg","hosea-samaria-northern-kingdom.jpg","atlas-samaria-ruins.jpg","daniel-70-weeks-jerusalem-decree.jpg","creation-patriarchs-semites.jpg","cities-of-refuge-levitical-gates.jpg","cyrus-decree-babylon-539bc.jpg","atlas-susa.jpg"],"places":[["Abana",33.514,36.305,0,0],["Abarim",31.754,35.715,1,1],["Abdon",33.048,35.162,2,0],["Abel-beth-maacah",33.258,35.581,3,0],["Abel-keramim",31.876,36.005,4,0],["Abel-meholah",32.374,35.561,5,0],["Abel-mizraim",31.915,35.53,6,0],["Abel-shittim",31.84,35.674,7,0],["Abiezer",32.606,35.29,8,0],["Abila",31.906,35.856,9,0],["Abila Lysaniou",33.627,36.106,0,0],["Abilene",33.627,36.106,0,0],["Abronah",29.673,35.014,10,0],["Accad",33.026,44.392,11,0],["Acco",32.921,35.088,12,0],["Achaia",38.72,22.54,13,0],["Achshaph",32.759,35.09,12,0],["Achzib 1",31.642,34.953,14,0],["Achzib 2",33.048,35.103,12,0],["Adadah",31.152,34.979,15,0],["Adam",32.104,35.547,5,0],["Adamah",32.8,35.46,16,0],["Adami-nekeb",32.749,35.459,17,0],["Adasa",31.849,35.164,18,0],["Addar",30.583,34.484,19,0],["Addon",32.543,44.422,20,0],["Adithaim",31.963,34.952,21,0],["Admah",31.209,35.449,22,0],["Adoraim",31.505,35.028,23,0],["Adramyttium",39.501,26.933,24,0],["Adriatic Sea",38.0,19.0,25,0],["Adulis",15.263,39.661,26,0],["Adullam",31.652,35.002,27,1],["Adummim",31.817,35.361,28,1],["Aenon",32.382,35.528,5,0],["Ahava",32.543,44.422,20,0],["Ahlab",33.318,35.243,29,0],["Ai 1",31.917,35.261,18,0],["Ai 2",31.134,35.64,30,0],["Ai 3",31.917,35.261,18,0],["Aiath",31.917,35.261,18,0],["Aija",31.917,35.261,18,0],["Aijalon 1",31.841,35.024,31,1],["Aijalon 2",32.814,35.309,17,0],["Ain 1",32.719,35.668,17,0],["Ain 2",31.383,34.866,32,0],["Ain 3",31.281,34.797,32,0],["Akeldama",31.768,35.233,33,0],["Akrabbim",30.907,35.131,15,0],["Alemeth",31.825,35.273,34,0],["Alexandria",31.183,29.896,35,1],["Allammelech",32.772,35.156,36,0],["Allon",32.721,35.411,37,0],["Allon-bacuth",31.923,35.241,18,0],["Almon",31.825,35.273,34,0],["Almon-diblathaim",31.639,35.827,1,0],["Alush",28.77,33.767,38,0],["Ama",31.782,47.869,39,0],["Amad",32.672,35.023,40,0],["Amalek",30.648,34.422,19,0],["Amam",31.218,34.907,15,0],["Amana",33.689,36.032,0,0],["Amate",31.782,47.869,39,0],["Amaw",36.701,38.087,41,0],["Ammah",31.841,35.279,34,0],["Ammon",31.955,35.934,4,0],["Amphipolis",40.82,23.847,42,0],["Anab",31.412,34.955,43,0],["Anaharath",32.653,35.466,8,0],["Ananiah",31.772,35.256,44,0],["Anathoth",31.808,35.258,45,1],["Anem",32.676,35.547,17,0],["Aner",32.522,35.219,46,0],["Angle",31.777,35.234,47,0],["Anim",31.354,35.063,43,0],["Antioch 1",36.227,36.172,48,1],["Antioch 2",38.306,31.189,49,1],["Aphek 1",32.846,35.112,12,0],["Aphek 2",32.105,34.93,50,1],["Aphek 3",32.784,35.637,51,0],["Aphek 4",34.069,35.886,52,0],["Aphekah",31.456,34.998,43,0],["Aphik",32.846,35.112,12,0],["Apollonia",40.624,23.47,42,0],["Ar",31.36,35.783,53,0],["Arab",31.432,35.03,23,0],["Arabah",30.417,35.151,10,1],["Arabia 1",23.0,46.0,54,0],["Arabia 2",30.07,35.35,55,0],["Arad 1",31.281,35.125,43,0],["Arad 2",31.281,35.125,43,0],["Aram",33.511,36.306,56,1],["Aram-naharaim",36.864,39.033,57,0],["Ararat",39.703,44.3,58,1],["Arbela",32.815,35.484,16,0],["Areopagus",37.972,23.724,59,1],["Argob",32.969,36.455,36,0],["Ariel",31.777,35.234,47,0],["Arimathea",32.028,35.019,60,0],["Armageddon",32.585,35.184,61,0],["Arnon",31.466,35.573,53,1],["Aroer 1",31.471,35.819,53,0],["Aroer 2",31.97,35.871,9,0],["Aroer 3",31.152,34.979,15,0],["Aroer 4",31.152,34.979,15,0],["Arpad",36.472,37.095,48,0],["Arsinoe",30.225,32.469,62,0],["Arubboth",32.407,35.134,63,0],["Arumah",32.148,35.322,64,0],["Arvad",34.856,35.858,65,0],["Ashan",31.281,34.797,32,0],["Ashdod",31.757,34.658,66,1],["Ashkelon",31.664,34.546,67,1],["Ashkenaz",44.943,34.121,68,0],["Ashnah 1",31.785,35.006,31,0],["Ashnah 2",31.559,34.976,23,0],["Ashtaroth",32.804,36.016,36,0],["Ashteroth-karnaim",32.804,36.016,36,0],["Asia",38.4,28.3,69,1],["Asshur",35.457,43.263,70,0],["Assos",39.491,26.337,71,0],["Assyria",36.359,43.153,11,0],["Atad",31.915,35.53,6,0],["Ataroth 1",31.575,35.666,72,0],["Ataroth 2",31.881,35.228,18,0],["Ataroth 3",32.14,35.485,16,0],["Ataroth-addar",31.88,35.218,18,0],["Athach",31.616,34.878,73,0],["Atharim",30.879,34.78,15,0],["Athens",37.972,23.727,74,1],["Atroth-beth-joab",31.704,35.208,34,0],["Atroth-shophan",31.591,35.687,72,0],["Attalia",36.881,30.704,75,1],["Aven",31.923,35.241,18,0],["Avith",30.206,35.602,76,0],["Avva",34.685,36.691,77,0],["Avvim",31.917,35.261,18,0],["Ayyah",31.917,35.261,18,0],["Azal",31.761,35.232,33,0],["Azekah",31.7,34.936,14,0],["Azmaveth",31.835,35.262,34,0],["Azmon",30.688,34.333,19,0],["Aznoth-tabor",32.727,35.384,78,0],["Baalah 1",31.142,34.912,15,0],["Baalah 2",31.809,35.104,31,0],["Baalath 1",31.838,34.782,21,0],["Baalath 2",31.838,34.782,21,0],["Baalath-beer",30.991,34.911,15,0],["Baale-judah",31.809,35.104,31,0],["Baal-gad",33.468,35.748,3,0],["Baal-hamon",31.777,35.234,47,0],["Baal-hazor",31.979,35.286,18,0],["Baal-hermon",33.4,35.85,79,0],["Baal-meon",31.68,35.735,80,0],["Baal-peor",31.777,35.739,80,0],["Baal-perazim",31.742,35.183,81,0],["Baal-shalishah",32.11,35.012,60,0],["Baal-tamar",31.831,35.241,34,0],["Baal-zephon",30.861,32.171,82,0],["Babel",32.543,44.422,20,1],["Babylon 1",32.543,44.422,83,1],["Babylon 2",41.892,12.485,84,0],["Babylon 3",41.892,12.485,84,0],["Babylonia",32.543,44.422,20,0],["Bahurim",31.791,35.257,85,0],["Balah",31.142,34.912,15,0],["Bamoth",31.732,35.741,80,0],["Bamoth-baal",31.732,35.741,80,0],["Bashan",32.781,35.935,36,0],["Batanea",32.852,36.199,36,0],["Bath-rabbim",31.801,35.809,80,0],["Bealoth 1",30.991,34.911,15,0],["Bealoth 2",30.991,34.911,15,0],["Beautiful Gate",31.777,35.234,47,0],["Beer 1",31.572,35.893,1,0],["Beer 2",32.608,35.504,36,0],["Beer-elim",31.572,35.893,1,0],["Beer-lahai-roi",30.688,34.333,86,1],["Beeroth",31.824,35.187,47,0],["Beeroth Bene-jaakan",30.792,34.472,19,0],["Beersheba 1",31.245,34.841,32,1],["Beersheba 2",31.245,34.841,32,1],["Beeshterah",32.804,36.016,36,0],["Belamon",33.258,35.581,3,0],["Bene-berak",32.037,34.828,87,0],["Bene-jaakan",30.792,34.472,19,0],["Benjamin Gate",31.777,35.234,47,0],["Beon",31.68,35.735,80,0],["Berea",40.518,22.2,88,1],["Bered",31.097,34.652,32,0],["Berothah",33.935,36.151,0,0],["Berothai",33.935,36.151,0,0],["Besor",31.464,34.376,89,0],["Beten",32.764,35.107,12,0],["Beth-anath",33.2,35.433,90,0],["Beth-anoth",31.562,35.126,34,0],["Bethany 1",31.772,35.256,91,1],["Bethany 2",31.837,35.55,91,1],["Beth-arabah",31.846,35.502,6,0],["Beth-arbel",32.559,35.848,92,0],["Beth-ashbea",31.456,34.91,43,0],["Beth-aven 1",31.869,35.268,18,0],["Beth-aven 2",31.923,35.241,18,0],["Beth-barah",32.1,35.52,5,0],["Beth-biri",31.007,34.492,19,0],["Beth-car",31.895,35.084,31,0],["Beth-dagon 1",31.984,34.809,87,0],["Beth-dagon 2",32.723,35.091,12,0],["Beth-diblathaim",31.639,35.827,1,0],["Beth-eden",36.701,38.087,41,0],["Beth-eked",32.47,35.356,93,0],["Bethel 1",31.923,35.241,94,1],["Bethel 2",31.345,35.124,95,0],["Bethel 3",31.923,35.241,94,1],["Beth-emek",32.966,35.152,12,0],["Bether 1",31.73,35.136,34,0],["Bether 2",31.73,35.136,34,0],["Bethesda",31.781,35.236,96,1],["Beth-ezel",31.468,34.938,43,0],["Beth-gader",31.704,35.208,34,0],["Beth-gamul",31.483,35.9,53,0],["Beth-gilgal",31.882,35.46,6,0],["Beth-haccherem",31.74,35.217,81,0],["Beth-haggan",32.461,35.299,63,0],["Beth-haram",31.819,35.672,7,0],["Beth-hoglah",31.82,35.501,6,0],["Beth-horon",31.895,35.084,97,1],["Beth-jeshimoth",31.783,35.621,7,0],["Beth-le-aphrah",31.557,35.033,23,0],["Beth-lebaoth",31.007,34.492,19,0],["Bethlehem 1",31.704,35.208,98,1],["Bethlehem 2",32.735,35.186,36,0],["Bethlehem 3",32.735,35.186,36,0],["Beth-marcaboth",31.35,34.929,43,0],["Beth-meon",31.68,35.735,80,0],["Beth-millo",32.214,35.282,99,0],["Beth-nimrah",31.909,35.639,72,0],["Beth-pazzez",32.68,35.486,8,0],["Beth-pelet",31.31,34.908,32,0],["Beth-peor",31.777,35.739,80,0],["Bethphage",31.778,35.251,44,0],["Beth-rehob",34.009,36.145,0,0],["Bethsaida 1",32.91,35.631,51,0],["Bethsaida 2",32.91,35.631,51,0],["Beth-shan",32.504,35.503,100,0],["Beth-shemesh 1",31.751,34.975,14,0],["Beth-shemesh 2",32.688,35.525,17,0],["Beth-shemesh 3",33.041,35.333,101,0],["Beth-shittah",32.539,35.407,93,0],["Beth-tappuah",31.539,35.046,23,0],["Beth-togarmah",40.383,44.95,102,0],["Bethuel",31.327,34.879,32,0],["Bethul",31.327,34.879,32,0],["Beth-zur",31.589,35.094,34,0],["Betonim",32.011,35.711,9,0],["Beyond the River",31.777,35.234,47,0],["Bezek 1",32.369,35.397,63,0],["Bezek 2",32.369,35.397,63,0],["Bezer",31.786,35.902,4,0],["Bileam",32.446,35.292,63,0],["Bilhah",31.142,34.912,15,0],["Bithynia",40.5,31.0,103,0],["Bochim",31.923,35.241,18,0],["Bor-ashan",31.281,34.797,32,0],["Bozez",31.857,35.287,34,0],["Bozkath",31.537,34.913,43,0],["Bozrah 1",30.746,35.604,104,1],["Bozrah 2",31.786,35.902,4,0],["Broad Wall",31.776,35.232,47,0],["Brook of Egypt",31.146,33.806,105,0],["Brook of the Arabah",31.844,35.414,34,0],["Brook of the Willows",31.027,35.485,30,0],["Buz",28.357,38.988,106,0],["Cabbon",31.564,34.928,73,0],["Cabul 1",32.868,35.211,12,0],["Cabul 2",32.868,35.211,12,0],["Caesarea",32.5,34.892,107,1],["Caesarea Philippi",33.246,35.693,3,0],["Calah",36.098,43.329,108,0],["Caleb Ephrathah",31.704,35.208,34,0],["Calneh 1",32.126,45.231,109,0],["Calneh 2",36.248,36.376,48,0],["Cana",32.822,35.303,110,1],["Canaan",32.767,35.333,37,0],["Canneh",36.293,37.206,41,0],["Capernaum",32.881,35.575,111,1],["Caphtor",35.31,24.893,112,0],["Cappadocia",38.671,34.839,113,0],["Carchemish",36.83,38.015,41,1],["Carmel 1",31.423,35.133,95,0],["Carthage",36.853,10.323,114,1],["Casiphia",32.543,44.422,20,0],["Cauda",34.833,24.083,115,0],["Cenchreae",37.884,22.997,116,0],["Chalcis",33.726,35.93,0,0],["Chaldea",30.962,46.104,117,0],["Charmande",33.644,42.823,118,0],["Chebar",32.127,45.231,109,0],["Chephar-ammoni",31.966,35.248,18,0],["Chephirah",31.831,35.107,31,0],["Cherith",32.395,35.591,119,1],["Cherub",32.543,44.422,20,0],["Chesalon",31.781,35.051,31,0],["Chesil",31.327,34.879,32,0],["Chesulloth",32.683,35.324,78,0],["Chezib",31.642,34.953,14,0],["Chilmad",36.386,36.689,48,0],["Chinnereth",32.869,35.538,120,0],["Chios",38.373,26.137,121,0],["Chisloth-tabor",32.683,35.324,78,0],["Chitlish",31.53,34.79,73,0],["Chorazin",32.911,35.564,122,1],["Cilicia",36.913,34.892,123,0],["City of David",31.774,35.236,124,1],["City of Destruction",30.129,31.308,125,0],["City of Palms 1",31.872,35.445,6,0],["City of Palms 2",31.872,35.445,6,0],["City of Salt",31.741,35.459,126,0],["Cnidus",36.686,27.375,127,0],["Colossae",37.787,29.26,128,0],["Corinth",37.906,22.879,129,1],["Corner Gate",31.777,35.234,47,0],["Cos",36.815,27.11,127,0],["Cozeba",31.642,34.953,14,0],["Crete",35.31,24.893,115,1],["Cun",34.26,36.424,130,0],["Cush 1",16.935,33.751,131,0],["Cush 2",32.543,44.422,20,0],["Cushan",28.495,35.012,132,0],["Cuth",32.76,44.613,20,0],["Cyprus",35.0,33.0,133,0],["Cyrene",32.821,21.851,134,1],["Dabbesheth",32.67,35.155,8,0],["Daberath",32.697,35.377,78,1],["Dalmanutha",32.827,35.514,16,0],["Dalmatia",43.813,16.219,135,0],["Damascus",33.511,36.306,0,1],["Dan",33.249,35.652,136,1],["Dannah",31.37,34.995,43,0],["Debir 1",31.432,35.015,43,0],["Debir 2",31.816,35.359,34,0],["Debir 3",32.566,35.612,100,0],["Decapolis",32.717,35.8,137,0],["Dedan",26.65,37.917,106,0],["Derbe",37.349,33.361,138,1],["Dibon 1",31.502,35.777,139,1],["Dibon 2",31.502,35.777,139,1],["Dibon 3",31.502,35.777,139,1],["Dilean",31.503,34.758,73,0],["Dimnah",32.788,35.311,17,0],["Dimonah",31.296,35.156,95,0],["Dinhabah",31.799,35.722,80,0],["Diviners’ Oak",32.214,35.282,99,0],["Dizahab",31.807,36.051,4,0],["Dophkah",29.037,33.459,140,0],["Dor",32.617,34.916,40,0],["Dothan",32.413,35.24,141,1],["Dragon Spring",31.767,35.236,33,0],["Dumah 1",31.431,34.986,43,0],["Dumah 2",30.746,35.604,142,0],["Dung Gate",31.777,35.234,47,0],["Dura",32.32,44.502,118,0],["East",31.955,35.934,72,1],["East Gate",31.777,35.234,47,0],["East Square",31.777,35.234,47,0],["Ebenezer 1",32.105,34.965,87,0],["Ebenezer 2",31.941,35.237,18,0],["Ebez",32.658,35.506,8,0],["Ebron",33.048,35.162,2,0],["Ecbatana",34.806,48.516,143,1],["Eden 1",40.383,44.95,144,1],["Eden 2",36.701,38.087,144,1],["Eder 1",31.707,35.23,34,0],["Eder 2",31.281,35.125,43,0],["Edom",30.746,35.604,55,1],["Edrei 1",32.625,36.106,92,0],["Edrei 2",33.076,35.528,145,0],["Eglaim",31.181,35.713,146,0],["Eglath-shelishiyah",31.037,35.488,30,0],["Eglon",31.492,34.928,43,0],["Egypt",30.129,31.308,125,1],["Ekron",31.777,34.852,147,1],["Elam",32.189,48.258,148,1],["Elath",29.531,35.0,149,0],["El-bethel",31.923,35.241,18,0],["Elealeh",31.819,35.828,80,0],["Elim",29.255,32.916,150,1],["Elishah",35.0,33.0,133,0],["Elkosh",33.121,35.338,29,0],["Ellasar",35.457,43.263,70,0],["Elon",31.746,34.997,14,0],["Elonbeth-hanan",31.746,34.997,14,0],["El-paran",29.531,35.0,149,0],["Eltekeh",31.892,34.768,21,0],["Eltekon",31.69,35.102,34,0],["Eltolad",31.245,34.841,32,0],["Emek-keziz",31.872,35.445,6,0],["Emmaus",31.793,35.164,151,1],["Enaim",31.688,35.012,14,0],["Enam",31.688,35.012,14,0],["En-dor",32.644,35.39,8,0],["Eneglaim",31.281,35.534,22,0],["En-gannim 1",31.748,34.964,14,0],["En-gannim 2",32.714,35.495,17,0],["Engedi",31.45,35.383,152,0],["En-haddah",32.68,35.486,8,0],["En-hakkore",31.749,35.001,14,0],["En-hazor",33.129,35.44,90,0],["En-rimmon",31.383,34.866,32,0],["En-rogel",31.767,35.236,33,0],["En-shemesh",31.774,35.27,44,0],["En-tappuah",32.104,35.23,60,0],["Ephah",28.495,35.012,132,0],["Ephes-dammim",31.684,35.052,23,0],["Ephesus",37.939,27.341,153,1],["Ephraim 1",31.954,35.3,154,1],["Ephraim 2",31.954,35.3,154,1],["Ephraim 3",32.381,35.765,92,0],["Ephraim Gate",31.777,35.234,47,0],["Ephrath",31.704,35.208,34,0],["Ephrathah",31.704,35.208,34,0],["Ephron 1",31.797,35.144,81,0],["Ephron 2",31.954,35.3,18,0],["Erech",31.322,45.636,155,0],["Eridu",30.816,45.996,156,0],["Esek",31.424,34.606,89,0],["Eshan",31.557,35.033,23,0],["Eshtaol",31.798,34.986,31,0],["Eshtemoa",31.401,35.067,23,0],["Etam 1",31.764,35.026,157,1],["Etam 2",31.685,35.179,157,1],["Etam 3",31.685,35.179,157,1],["Etham",30.861,32.352,82,0],["Ether 1",31.616,34.878,73,0],["Ether 2",31.616,34.878,73,0],["Ethiopia",16.935,33.751,131,0],["Eth-kazin",32.746,35.339,37,0],["Etruria",42.228,11.839,158,0],["Euphrates",31.004,47.442,159,0],["Ezel",31.858,35.261,34,0],["Ezem",31.281,34.797,32,0],["Ezion-geber",29.463,34.86,149,0],["Fair Havens",34.93,24.8,115,1],["Fish Gate",31.777,35.234,47,0],["Forum of Appius",41.466,12.998,160,0],["Fountain Gate",31.777,35.234,47,0],["Gaash",32.008,35.107,60,0],["Gabbatha",31.776,35.228,47,0],["Gadara",32.656,35.679,17,0],["Galatia",39.267,32.983,161,1],["Galilee 1",32.76,35.527,17,1],["Galilee 2",32.76,35.527,17,1],["Gallim",31.815,35.251,44,0],["Gamad",33.624,35.821,79,0],["Gareb",31.777,35.234,47,0],["Gate of the Foundation",31.777,35.234,47,0],["Gate of the Guard",31.777,35.234,47,0],["Gate of Yeshanah",31.777,35.234,47,0],["Gath 1",31.7,34.847,162,1],["Gath 2",32.398,35.04,8,0],["Gath 3",31.7,34.847,162,1],["Gath-hepher",32.738,35.32,37,0],["Gath-padalla",32.398,35.04,8,0],["Gath-rimmon 1",32.092,34.807,87,0],["Gath-rimmon 2",32.446,35.292,63,0],["Gaza",31.504,34.464,163,1],["Geba 1",31.858,35.261,164,1],["Geba 2",31.848,35.183,164,1],["Geba 3",31.858,35.261,164,1],["Geba 4",31.858,35.261,164,1],["Gebal 1",34.119,35.646,165,0],["Gebal 2",30.522,35.551,55,0],["Gebim",31.808,35.258,44,0],["Geder",31.633,35.092,23,0],["Gederah 1",31.689,34.996,14,0],["Gederah 2",31.858,35.197,18,0],["Gederah 3",31.689,34.996,14,0],["Gederoth",31.689,34.996,14,0],["Gederothaim",31.689,34.996,14,0],["Gedor 1",31.633,35.092,23,0],["Gedor 2",31.382,34.606,89,0],["Gedor 3",31.633,35.092,23,0],["Gedor 4",31.633,35.092,23,0],["Ge-harashim",31.95,34.9,21,0],["Geliloth",31.791,35.323,34,0],["Gennesaret",32.861,35.507,166,1],["Gerar",31.382,34.606,89,1],["Gerasa",32.272,35.891,92,0],["Gergesa",32.826,35.65,137,0],["Geruth Chimham",31.704,35.208,34,0],["Geshur",32.767,35.7,137,0],["Gethsemane",31.779,35.239,167,1],["Gezer",31.859,34.919,21,1],["Giah",31.841,35.279,34,0],["Gibbar",31.848,35.183,18,0],["Gibbethon",31.856,34.866,21,0],["Gibea",31.675,35.076,23,0],["Gibeah 1",31.823,35.231,168,1],["Gibeah 2",31.45,35.053,168,1],["Gibeah 3",31.985,35.244,168,1],["Gibeah 4",31.823,35.231,168,1],["Gibeath-elohim",31.823,35.231,47,0],["Gibeath-haaraloth",31.882,35.46,6,0],["Gibeon",31.848,35.183,169,1],["Gidom",31.848,35.305,34,0],["Gihon 1",31.465,30.367,170,0],["Gihon 2",31.773,35.236,171,1],["Gilead 1",32.187,35.692,92,1],["Gilead 2",32.187,35.692,92,1],["Gilgal 1",31.882,35.46,172,1],["Gilgal 2",32.031,35.225,172,1],["Gilgal 3",31.791,35.323,172,1],["Gilgal 4",31.882,35.46,172,1],["Giloh",31.432,35.015,43,0],["Gimzo",31.93,34.947,21,0],["Gittaim",31.903,34.89,21,0],["Goah",31.777,35.234,47,0],["Gob",31.859,34.919,21,0],["Gog",38.488,28.04,173,0],["Goiim 1",33.511,36.306,0,0],["Goiim 2",32.76,35.527,17,0],["Golan",32.781,35.935,174,1],["Golgotha",31.778,35.23,175,1],["Gomer",39.0,32.0,65,0],["Gomorrah",31.209,35.449,176,1],["Goshen 1",30.799,31.834,177,1],["Goshen 2",31.408,34.972,43,0],["Goshen 3",31.408,34.972,43,0],["Gozan",36.827,40.04,178,0],["Great Sea",31.805,34.17,67,0],["Greece",37.972,23.727,179,0],["Gulloth-mayim",31.432,35.015,43,0],["Gur",32.444,35.297,63,0],["Gurbaal",30.746,35.604,142,0],["Gutium",34.388,47.132,180,0],["Habor",35.13,40.427,181,0],["Hachilah",31.47,35.223,95,0],["Hadad-rimmon",32.524,35.204,46,0],["Hadashah",31.627,34.846,73,0],["Hadid",31.963,34.952,21,0],["Hadrach",35.905,36.799,182,0],["Haeleph",31.802,35.21,47,0],["Hakkephirim",32.027,34.868,87,0],["Halah",36.432,43.195,11,0],["Halahha",36.432,43.195,11,0],["Halhul",31.577,35.107,34,0],["Hali",32.772,35.156,36,0],["Hall of Judgment",31.777,35.234,47,0],["Hall of Pillars",31.777,35.234,47,0],["Hall of the Throne",31.777,35.234,47,0],["Ham 1",32.514,35.812,92,0],["Ham 2",30.129,31.308,125,0],["Hamath 1",35.136,36.75,183,0],["Hamath 2",35.136,36.75,183,0],["Hamath-zobah",35.136,36.75,183,0],["Hammath 1",32.766,35.551,17,0],["Hammath 2",32.766,35.551,17,0],["Hammon 1",33.128,35.152,29,0],["Hammon 2",32.766,35.551,17,0],["Hammoth-dor",32.766,35.551,17,0],["Hamonah",31.754,35.715,80,0],["Hanes",29.086,30.934,184,0],["Hannathon",32.786,35.257,185,0],["Hapharaim",32.604,35.447,36,0],["Hara",36.827,40.04,178,0],["Haradah",30.507,34.304,19,0],["Haran",36.864,39.033,57,0],["Harhar",35.31,46.999,180,0],["Harim",32.188,34.807,87,0],["Harmon",33.4,35.85,79,0],["Harod 1",32.549,35.356,93,0],["Harod 2",31.733,35.272,44,0],["Harosheth-hagoyim",32.759,35.09,12,0],["Hashmonah",30.669,34.367,19,0],["Hatti",40.02,34.615,186,0],["Hauran",32.73,36.368,36,0],["Havilah 1",32.543,44.422,20,0],["Havilah 2",23.0,46.0,54,0],["Havilah 3",23.0,46.0,54,0],["Havvoth-jair",32.588,35.726,100,0],["Hazar-addar",30.583,34.484,19,0],["Hazar-enan",34.229,37.241,130,0],["Hazar-gaddah",31.245,34.841,32,0],["Hazar-shual",31.245,34.841,32,0],["Hazar-susah",31.345,34.901,32,0],["Hazazon-tamar 1",30.809,35.246,55,0],["Hazazon-tamar 2",31.45,35.383,152,0],["Hazer-hatticon",34.229,37.241,130,0],["Hazeroth",28.897,34.422,187,0],["Hazor 1",33.018,35.569,101,1],["Hazor 2",30.723,34.645,19,0],["Hazor 3",31.345,35.124,188,1],["Hazor 4",31.832,35.196,188,1],["Hazor 5",29.811,39.868,189,0],["Hazor-hadattah",31.373,35.234,95,0],["Hebron",31.525,35.102,190,1],["Helam",32.75,36.241,36,0],["Helbah",33.318,35.243,29,0],["Helbon",33.667,36.25,0,0],["Helech",36.913,34.892,123,0],["Heleph",32.725,35.414,37,0],["Heliopolis",30.129,31.308,125,0],["Helkath",32.685,35.11,191,0],["Helkath-hazzurim",31.848,35.183,18,0],["Hena",34.369,41.982,4,0],["Hepher",32.443,35.218,63,0],["Heracleopolis Magna",29.086,30.934,184,0],["Heracleopolis Parva",30.978,32.176,82,0],["Heres",31.955,35.934,4,0],["Hereth",31.614,35.043,23,0],["Herod’s palace",31.776,35.228,47,0],["Heshbon",31.801,35.809,192,1],["Heshmon",31.31,34.908,32,0],["Hethlon",34.603,36.134,77,0],["Hezron",30.648,34.422,19,0],["Hierapolis",37.927,29.127,128,0],["Hilakku",36.913,34.892,123,0],["Hobah",34.25,37.067,130,0],["Holon 1",31.662,35.031,23,0],["Holon 2",31.181,35.701,146,0],["Holy Place 2",31.778,35.236,47,0],["Horem",33.175,35.377,90,0],["Horesh",31.45,35.127,34,0],["Hor-haggidgad",30.114,34.712,15,0],["Hormah",31.212,34.958,15,0],["Horonaim 1",31.09,35.642,30,0],["Horonaim 2",31.895,35.084,31,0],["Horse Gate",31.777,35.234,47,0],["Hosah",33.237,35.215,29,0],["House of the Forest of Lebanon",31.777,35.234,47,0],["Hukkok",32.864,35.263,17,0],["Hukok",32.759,35.09,12,0],["Humtah",31.525,35.102,34,0],["Hushah",31.712,35.132,34,0],["Ibleam",32.446,35.292,63,0],["Iconium",37.872,32.492,193,1],["Idalah",32.726,35.183,36,0],["Idumea",31.525,35.102,34,0],["Iim",31.365,34.921,43,0],["Ijon",33.345,35.59,3,0],["Illyricum",43.539,16.483,135,0],["Immer",32.543,44.422,20,0],["India",23.994,67.431,194,0],["Iphtah",31.575,35.012,23,0],["Ir-moab",31.281,35.76,53,0],["Ir-nahash",31.616,34.922,73,0],["Irpeel",31.871,35.192,18,0],["Ir-shemesh",31.751,34.975,14,0],["Italy",41.892,12.485,84,0],["Ithlah",31.841,35.024,31,0],["Ithnan",30.613,34.733,19,0],["Ituraea",33.4,35.85,79,0],["Ivvah",34.685,36.691,77,0],["Iye-abarim",30.956,35.779,146,0],["Jaar",31.809,35.104,31,0],["Jabbok",32.115,35.543,9,1],["Jabesh-gilead",32.402,35.682,195,1],["Jabez",31.704,35.208,34,0],["Jabneel 1",31.866,34.746,21,0],["Jabneel 2",32.713,35.513,17,0],["Jagur",31.233,34.987,15,0],["Jahaz",31.588,35.908,1,0],["Janim",31.516,35.164,34,0],["Janoah 1",32.158,35.361,64,0],["Janoah 2",33.26,35.303,29,0],["Janua",32.486,35.235,63,0],["Japhia",32.687,35.275,185,0],["Jarmuth 1",31.708,34.975,14,0],["Jarmuth 2",32.596,35.521,36,0],["Jattir",31.352,35.016,43,1],["Javan",38.2,27.5,196,0],["Jazer",31.945,35.83,9,0],["Jebus",31.777,35.234,47,0],["Jehud",32.031,34.89,87,0],["Jericho 1",31.872,35.445,197,1],["Jericho 2",31.852,35.436,198,1],["Jeruel",31.58,35.309,199,0],["Jerusalem",31.777,35.234,85,1],["Jeshanah",31.999,35.26,60,0],["Jeshimon",31.47,35.223,95,0],["Jeshua",31.276,34.99,43,0],["Jezreel 1",31.448,35.09,34,0],["Jezreel 2",32.558,35.328,36,1],["Jezreel 3",31.448,35.09,34,0],["Jogbehah",32.014,35.856,9,0],["Jokdeam",31.462,35.118,34,0],["Jokmeam 1",32.664,35.108,191,0],["Jokmeam 2",32.14,35.485,16,0],["Jokneam",32.664,35.108,191,0],["Joktheel 1",31.565,34.849,73,0],["Joppa",32.054,34.753,200,1],["Jordan",31.761,35.558,6,1],["Jordan Valley",32.317,35.57,201,1],["Jorkeam",31.462,35.118,34,0],["Jotbah",32.832,35.278,17,0],["Jotbathah",29.492,34.897,149,0],["Judea 1",31.777,35.234,34,1],["Judea 2",31.777,35.234,34,1],["Juttah",31.448,35.09,34,0],["Kabzeel",31.286,34.932,32,0],["Kadesh 2",34.558,36.52,77,1],["Kadesh-barnea",30.648,34.422,19,0],["Kain",31.496,35.151,34,0],["Kamon",32.588,35.726,100,0],["Kanah 1",32.127,34.895,87,0],["Kanah 2",33.209,35.299,29,0],["Karka",30.667,34.367,19,0],["Karkor",31.363,37.543,4,0],["Karnaim",32.836,36.035,36,0],["Kartah",33.112,35.462,145,0],["Kartan",33.112,35.462,145,0],["Kattath",32.626,35.032,191,0],["Kedar",29.811,39.868,189,0],["Kedemoth",31.532,35.88,53,0],["Kedesh 1",33.112,35.529,202,1],["Kedesh 2",30.648,34.422,19,0],["Kedesh 3",32.559,35.216,46,0],["Kedesh 4",32.735,35.556,202,1],["Kedesh 5",33.112,35.529,202,1],["Kedesh-naphtali",32.735,35.556,17,0],["Kehelathah",30.193,34.421,203,0],["Keilah",31.614,35.004,23,0],["Kenath",32.756,36.619,36,0],["Kerioth",31.541,35.686,72,0],["Kerioth-hezron",31.345,35.124,95,0],["Kibroth-hattaavah",28.789,34.275,204,0],["Kibzaim",32.14,35.485,16,0],["Kidron",31.78,35.24,33,1],["Kinah",31.209,35.166,15,0],["King’s Highway",31.955,35.934,4,0],["King’s Valley",31.767,35.236,33,0],["Kir 1",33.124,45.931,205,0],["Kir 2",31.181,35.701,146,0],["Kir-hareseth",31.181,35.701,146,0],["Kiriathaim 1",31.749,35.744,80,0],["Kiriathaim 2",33.112,35.462,145,0],["Kiriath-huzoth",31.502,35.777,53,0],["Kiriath-jearim",31.809,35.104,206,1],["Kishion",32.661,35.393,8,0],["Kishon",32.817,35.033,8,1],["Kitron",32.626,35.032,191,0],["Kittim",35.0,33.0,133,0],["Koa",34.388,47.132,180,0],["Kue",37.0,35.325,123,0],["Kumidi",33.624,35.821,79,0],["Laash",35.136,36.75,183,0],["Laban",31.232,34.107,207,0],["Lachish",31.565,34.849,208,1],["Lahmam",31.572,34.896,73,0],["Laishah",31.799,35.248,44,0],["Lakkum",32.698,35.552,17,0],["Laodicea",37.836,29.108,128,1],["Lasea",34.941,24.811,115,0],["Lasha",31.597,35.559,72,0],["Lasharon",32.4,34.883,107,0],["Lebanon",33.54,35.584,90,1],["Lebaoth",31.007,34.492,19,0],["Leb-kamai",30.962,46.104,117,0],["Lebo-hamath",34.195,36.35,130,0],["Lebonah",32.059,35.25,60,0],["Lehem",31.704,35.208,34,0],["Lehi",31.749,35.001,209,1],["Libnah 1",31.63,34.873,73,1],["Libnah 2",29.993,34.704,15,0],["Libya",32.821,21.851,134,0],["Lod",31.95,34.9,21,0],["Lo-debar",32.684,35.63,17,0],["Lower Beth-horon",31.895,35.084,31,0],["Lower Gulloth",31.432,35.015,43,0],["Lower Pool",31.777,35.234,47,0],["Lud 1",38.488,28.04,173,0],["Lud 2",38.488,28.04,173,0],["Luhith",31.138,35.622,30,0],["Luz 1",31.923,35.241,18,0],["Luz 2",33.46,35.536,29,0],["Lycaonia",38.0,33.0,193,0],["Lycia",36.733,29.9,210,0],["Lydia",38.488,28.04,173,0],["Lystra",37.602,32.338,211,1],["Maacah",33.258,35.581,3,0],["Maarath",31.621,35.114,23,0],["Maareh-geba",31.823,35.231,47,0],["Macedonia",41.6,22.54,181,0],["Machbenah",31.554,34.897,73,0],["Machpelah",31.525,35.111,212,1],["Madiama",28.495,35.012,132,0],["Madmannah",31.35,34.929,43,0],["Madmen",31.292,35.705,53,0],["Madmenah",31.82,35.223,47,0],["Madon",33.077,35.432,145,0],["Magadan",32.827,35.514,16,0],["Magbish",31.638,34.953,14,0],["Magdala",32.827,35.514,213,1],["Magdalsenna",31.966,35.472,6,0],["Magdolum",30.965,32.493,82,0],["Magog",38.488,28.04,173,0],["Mahalab",33.318,35.243,29,0],["Mahanaim",32.186,35.687,214,1],["Mahaneh-dan 1",31.778,34.999,31,0],["Mahaneh-dan 2",31.778,34.999,31,0],["Makaz",31.827,34.932,21,0],["Makheloth",30.193,34.421,203,0],["Makkedah",31.535,34.967,23,0],["Malta",35.934,14.412,215,1],["Mamre",31.556,35.105,34,0],["Manahath",31.754,35.189,81,0],["Maon",31.409,35.134,95,1],["Marah",29.346,32.943,216,1],["Mareal",32.654,35.169,8,0],["Mareshah",31.593,34.898,73,0],["Maroth",31.621,35.114,23,0],["Masrekah",29.947,35.464,55,0],["Massah",28.623,33.88,217,0],["Mattanah",31.588,35.908,1,0],["Mearah",33.54,35.584,29,0],["Meconah",31.35,34.929,43,0],["Medeba",31.716,35.795,80,0],["Media",34.806,48.516,143,0],["Megiddo",32.585,35.184,61,1],["Me-jarkon",32.104,34.776,87,0],["Memphis",29.849,31.253,218,1],["Mephaath",31.5,35.92,219,1],["Merathaim",32.543,44.422,20,0],["Meribah 1",30.648,34.422,19,0],["Meribah 2",28.623,33.88,217,0],["Merom",33.077,35.432,145,0],["Meronoth",31.885,35.216,18,0],["Meroz",33.032,35.53,101,0],["Mesha",29.611,41.552,189,0],["Meshech",39.655,31.994,220,0],["Mesopotamia",36.864,39.033,57,1],["Metheg-ammah",31.7,34.847,162,0],["Mezahab",31.807,36.051,4,0],["Michmash",31.873,35.277,221,1],["Michmethath",32.177,35.267,64,0],["Middin",31.741,35.406,222,0],["Middle Gate",31.777,35.234,47,0],["Midian",28.495,35.012,132,0],["Migdal-el",33.222,35.464,90,0],["Migdal-gad",31.537,34.902,73,0],["Migdol 1",30.965,32.493,82,0],["Migdol 2",30.965,32.493,82,0],["Migdol 3",30.965,32.493,82,0],["Migron 1",31.869,35.268,18,0],["Migron 2",31.89,35.271,18,0],["Miletus",37.531,27.276,223,1],["Millo",31.777,35.234,47,0],["Minni",36.57,46.275,224,0],["Minnith",31.82,35.875,4,0],["Misgab",31.181,35.701,146,0],["Mishal",32.873,35.151,12,0],["Misrephoth-maim",33.338,35.245,29,0],["Mithkah",30.641,34.411,19,0],["Mitylene",39.111,26.547,24,0],["Mizpah 1",32.118,35.777,201,0],["Mizpah 2",33.4,35.85,79,0],["Mizpah 3",31.885,35.216,18,1],["Mizpah 4",32.118,35.777,201,0],["Mizpeh 1",31.885,35.216,18,0],["Mizpeh 2",31.503,34.758,73,0],["Mizpeh 3",31.181,35.701,146,0],["Moab 1",31.181,35.701,146,0],["Moab 2",31.84,35.674,225,1],["Moladah",31.257,34.921,32,0],["Moreh 1",32.214,35.282,226,1],["Moreh 2",32.618,35.349,226,1],["Moresheth-gath",31.633,34.917,73,0],["Moriah",31.778,35.236,47,1],["Mortar",31.777,35.234,47,0],["Moseroth",30.832,35.057,15,0],["Most Holy Place 2",31.778,35.236,47,0],["Mount Baalah",31.841,34.786,21,0],["Mount Baal-hermon",33.4,35.85,79,0],["Mount Bashan",32.667,36.733,36,0],["Mount Carmel",32.672,35.023,40,1],["Mount Ebal",32.234,35.273,60,1],["Mount Ephraim",31.923,35.241,18,0],["Mount Ephron",31.797,35.144,81,0],["Mount Esau",30.184,35.317,55,0],["Mount Gerizim",32.199,35.273,64,1],["Mount Gilboa",32.434,35.414,93,1],["Mount Gilead",32.434,35.414,93,0],["Mount Halak",30.914,34.829,15,0],["Mount Heres",31.751,34.975,14,0],["Mount Hermon",33.4,35.85,227,1],["Mount Hor 1",30.832,35.057,15,0],["Mount Hor 2",33.4,35.85,79,0],["Mount Horeb",28.54,33.973,228,0],["Mount Jearim",31.781,35.051,31,0],["Mount Lebanon",34.3,36.116,130,0],["Mount Mizar",33.4,35.85,79,0],["Mount Moriah",31.778,35.236,47,1],["Mount Nebo",31.767,35.75,229,1],["Mount of Olives",31.778,35.246,85,1],["Mount Paran",28.54,33.973,228,0],["Mount Perazim",31.785,35.205,47,0],["Mount Seir 1",30.184,35.317,55,0],["Mount Seir 2",31.797,35.065,31,0],["Mount Shepher",30.507,34.304,19,0],["Mount Sinai",28.54,33.973,230,1],["Mount Tabor",32.686,35.393,37,1],["Mount Zalmon",32.234,35.273,60,0],["Mount Zemaraim",31.909,35.212,231,1],["Mount Zion",31.772,35.229,47,0],["Mozah",31.793,35.164,81,0],["Muster Gate",31.777,35.234,47,0],["Myra",36.259,29.985,210,1],["Mysia",40.0,28.5,232,0],["Naamah 1",31.565,34.849,73,0],["Naamah 2",15.348,44.206,233,0],["Naarah",31.893,35.425,6,0],["Naaran",31.893,35.425,6,0],["Nahalal",32.679,35.197,36,0],["Nahaliel",31.618,35.567,72,0],["Nahor",36.864,39.033,57,0],["Nahuru",36.864,39.033,57,0],["Nain",32.631,35.35,234,1],["Naioth",31.854,35.232,18,0],["Naphoth-dor",32.617,34.916,40,0],["Nazareth",32.702,35.298,235,1],["Neah",32.804,35.423,16,0],["Neapolis",40.935,24.415,42,0],["Neballat",31.986,34.959,21,0],["Nebo 1",31.749,35.744,229,1],["Nebo 2",31.607,35.037,23,0],["Nebo 3",31.607,35.037,23,0],["Negeb",31.245,34.841,32,0],["Nehelam",32.75,36.241,36,0],["Neiel",32.893,35.222,12,0],["Nephtoah",31.794,35.197,47,0],["Netaim",31.679,34.934,14,0],["Netophah",31.668,35.221,188,0],["New Gate",31.777,35.234,47,0],["Nezib",31.586,35.01,23,0],["Nibshan",31.699,35.381,199,0],["Nicopolis",39.023,20.737,25,0],["Nile",31.465,30.367,170,0],["Nimrah",31.909,35.639,72,0],["Nimrim",31.134,35.527,30,0],["Nimrod",36.359,43.153,11,0],["Nineveh",36.359,43.153,236,1],["Nob",31.793,35.244,237,1],["Nobah 1",32.756,36.619,36,0],["Nobah 2",32.756,36.619,36,0],["Nophah",31.181,35.701,146,0],["North",36.227,36.172,48,0],["North Gate",31.777,35.234,47,0],["Nuhashe",35.741,37.047,108,0],["Oboth",30.617,35.19,55,0],["Old Pool",31.777,35.234,47,0],["Ono",32.027,34.868,87,0],["Ophel",31.775,35.236,238,1],["Ophir",18.217,42.5,233,0],["Ophni",31.962,35.216,18,0],["Ophrah 1",31.954,35.3,18,0],["Ophrah 2",32.606,35.29,8,0],["Paddan-aram",36.864,39.033,57,0],["Pamphylia",37.0,31.0,239,1],["Paphos",34.756,32.404,240,1],["Parah",31.835,35.31,34,0],["Paran",30.303,34.777,241,1],["Parbar",31.777,35.234,47,0],["Parvaim",16.872,43.711,233,0],["Patara",36.26,29.314,210,0],["Pathros",24.1,32.7,242,0],["Patmos",37.325,26.542,127,1],["Pau",31.121,35.19,22,0],["Pekod",31.361,47.45,159,0],["Pelusium",31.043,32.546,105,0],["Penuel",32.187,35.692,201,0],["People’s Gate",31.777,35.234,47,0],["Peor",31.777,35.739,80,0],["Perez-uzzah",31.777,35.234,47,0],["Perga",36.96,30.854,243,1],["Pergamum",39.132,27.184,24,1],["Persia",34.806,48.516,143,0],["Pethor",36.701,38.087,41,0],["Pharpar",33.314,36.056,0,0],["Philadelphia",38.35,28.517,244,1],["Philippi",41.012,24.285,42,1],["Philistia",31.664,34.546,67,0],["Phoenicia",33.271,35.196,29,0],["Phoenix",35.2,24.072,115,0],["Phrygia",39.0,31.0,65,0],["Pi-beseth",30.573,31.51,245,0],["Pi-hahiroth",30.225,32.469,62,0],["Pirathon",32.191,35.166,64,0],["Pisgah",31.768,35.726,80,0],["Pishon",17.12,42.416,233,0],["Pisidia",38.306,31.189,49,0],["Pithom",30.547,31.964,177,0],["Pitru",36.701,38.087,41,0],["Pontus",40.68,37.83,246,0],["Potsherd Gate",31.777,35.234,47,0],["Ptolemais",32.921,35.069,12,0],["Punon",30.628,35.494,55,0],["Punt",11.595,43.148,233,0],["Put",32.821,21.851,134,0],["Puteoli",40.826,14.121,247,1],["Raamah",17.477,44.179,233,0],["Rabbah 1",31.955,35.934,248,1],["Rabbah 2",31.827,34.988,31,0],["Rabbith",32.697,35.377,78,0],["Racal",31.423,35.133,95,0],["Ragmat",17.477,44.179,233,0],["Rakkath",32.806,35.526,16,0],["Rakkon",32.131,34.787,87,0],["Ramah 1",31.854,35.232,18,0],["Ramah 2",33.111,35.311,29,0],["Ramah 3",32.926,35.401,166,0],["Ramah 4",31.854,35.232,18,0],["Ramah 5",32.5,36.015,92,0],["Ramah 6",31.233,34.987,15,0],["Ramah 7",31.854,35.232,18,0],["Ramah 8",31.823,35.231,47,0],["Ramah 9",31.854,35.232,18,0],["Ramathaim-zophim",31.854,35.232,18,0],["Ramath-lehi",31.749,35.001,14,0],["Ramath-mizpeh",32.118,35.777,201,0],["Rameses",30.799,31.834,249,0],["Ramoth 1",32.596,35.521,36,0],["Ramoth 2",31.209,35.166,15,0],["Ramoth 3",32.5,36.015,250,1],["Ramoth-gilead",32.5,36.015,250,1],["Recah",31.704,35.208,34,0],["Red Sea 1",28.75,33.0,251,1],["Red Sea 2",28.75,34.75,251,1],["Red Sea 3",28.75,33.0,251,1],["Rehob 1",34.009,36.145,0,0],["Rehob 2",33.114,35.291,29,0],["Rehob 3",32.901,35.169,12,0],["Rehoboth 1",31.031,34.566,32,0],["Rehoboth 2",30.933,35.611,142,0],["Rehoboth-Ir",36.359,43.153,11,0],["Rekem",31.811,35.174,47,0],["Remeth",32.596,35.521,36,0],["Rephidim",28.623,33.88,252,1],["Resen",36.144,43.315,253,0],["Rezeph",35.628,38.756,41,0],["Rhegium",38.109,15.644,254,0],["Rhodes 1",36.44,28.211,223,0],["Rhodes 2",36.44,28.211,223,0],["Riblah 1",34.459,36.573,130,0],["Riblah 2",33.537,36.366,0,0],["Rimmon 1",31.848,35.305,34,0],["Rimmon 2",31.383,34.866,32,0],["Rimmon 3",32.788,35.311,17,0],["Rimmono",32.788,35.311,17,0],["Rimmon-perez",29.54,34.654,241,0],["Rissah",28.026,35.248,132,0],["Rithmah",29.034,34.126,204,0],["River 2",31.004,47.442,159,0],["River 3",31.027,35.485,30,0],["Rock of Escape",31.451,35.233,95,0],["Rogelim",32.528,35.781,92,0],["Rome",41.892,12.485,255,1],["Rumah",32.789,35.293,17,0],["Sahar",33.551,36.14,0,0],["Salamis",35.185,33.902,256,1],["Salecah",32.494,36.711,92,0],["Salem",31.777,35.234,257,1],["Salim",32.399,35.526,5,0],["Salmone",35.316,26.312,112,0],["Salona",43.539,16.483,135,0],["Salt Sea",31.5,35.5,22,1],["Samaria 1",32.276,35.195,258,1],["Samaria 2",32.276,35.195,258,1],["Samos",37.75,26.833,121,0],["Samothrace",40.45,25.583,71,0],["Sansannah",31.345,34.901,32,0],["Saparda",39.0,32.0,65,0],["Saparre",32.126,45.231,109,0],["Sardis",38.488,28.04,173,1],["Sarid",32.66,35.234,36,0],["Scythia",44.943,34.121,68,0],["Sea of Egypt",30.338,32.378,62,0],["Sea of Galilee",32.819,35.59,51,1],["Sea of Jazer",32.006,35.735,9,0],["Secacah",31.717,35.392,259,0],["Second Quarter",31.777,35.234,47,0],["Secu",31.937,35.145,18,0],["Seirah",31.988,35.333,18,0],["Sela 1",30.781,35.575,142,0],["Sela 2",30.781,35.575,142,0],["Sela 3",30.781,35.575,142,0],["Seleucia",36.124,35.922,260,1],["Senaah",31.947,35.4,34,0],["Seneh",31.853,35.286,34,0],["Senir",33.4,35.85,79,0],["Sephar",14.214,44.403,233,0],["Sepharad",38.488,28.04,173,0],["Sepharvaim",34.401,36.636,130,0],["Serpent’s Stone",31.767,35.236,33,0],["Shaalbim",31.87,34.987,31,0],["Shaalbon",31.87,34.987,31,0],["Shaalim",31.87,34.987,31,0],["Shaaraim 1",31.735,35.028,14,0],["Shaaraim 2",31.467,34.404,89,0],["Shahazumah",32.542,35.367,93,0],["Shalishah",32.153,35.044,60,0],["Shallecheth",31.777,35.234,47,0],["Shamir 1",31.418,34.932,43,0],["Shamir 2",32.276,35.195,60,0],["Shaphir",31.713,34.704,162,0],["Sharon 1",32.4,34.883,107,0],["Sharon 2",31.955,35.934,4,0],["Sharuhen",31.467,34.404,89,0],["Shaveh-kiriathaim",31.541,35.686,72,0],["Sheba 1",15.348,44.206,233,0],["Sheba 2",31.245,34.841,32,0],["Shebarim",31.907,35.311,34,0],["Shechem",32.214,35.282,99,1],["Sheep Gate",31.777,35.234,47,0],["Shema",31.245,34.841,32,0],["Shen",31.999,35.26,60,0],["Shepham",34.397,36.387,130,0],["Shephelah",31.692,34.875,261,1],["Sheshach",32.543,44.422,20,0],["Shihor 1",31.043,32.546,105,0],["Shihor 2",31.043,32.546,105,0],["Shihor-libnath",32.817,35.033,40,0],["Shikkeron",31.822,34.812,21,0],["Shilhim",31.467,34.404,89,0],["Shiloah",31.771,35.235,33,0],["Shiloh",32.056,35.289,262,1],["Shimron",32.704,35.213,36,0],["Shimron-meron",32.704,35.213,36,0],["Shinar",32.543,44.422,20,1],["Shion",32.654,35.507,8,0],["Shittim",31.84,35.674,7,0],["Shoa",31.004,47.442,159,0],["Shual",31.954,35.3,18,0],["Shunem",32.606,35.334,8,0],["Shur",30.493,32.957,263,1],["Sibmah",31.782,35.761,80,0],["Sibraim",34.401,36.636,130,0],["Sidon",33.561,35.372,46,1],["Silla",31.777,35.234,264,1],["Siloam",31.771,35.235,265,1],["Sin",29.148,33.537,140,1],["Siphmoth",31.401,35.067,23,0],["Sirah",31.542,35.099,34,0],["Sitnah",31.031,34.572,32,0],["Smyrna",38.419,27.138,266,1],["Socoh 1",31.682,34.975,14,0],["Socoh 2",31.401,35.006,43,0],["Socoh 3",32.342,35.032,60,0],["Sodom",31.209,35.449,176,1],["Solomon’s Portico",31.777,35.234,47,0],["South 1",31.245,34.841,32,0],["South 2",15.348,44.206,233,0],["South 3",31.183,29.896,35,0],["South Gate",31.777,35.234,47,0],["Spain",40.21,-4.35,267,0],["Sparta",37.082,22.424,116,0],["Straight Street",33.509,36.311,0,0],["Succoth 1",32.197,35.621,201,1],["Succoth 2",30.553,32.099,268,0],["Suph",28.75,34.75,269,0],["Suphah",31.666,35.818,1,0],["Sur",31.777,35.234,47,0],["Susa",32.189,48.258,270,1],["Sutu",31.004,47.442,159,0],["Sychar",32.218,35.289,99,0],["Syene",24.089,32.9,242,0],["Syracuse",37.064,15.293,254,1],["Syria 1",33.511,36.306,0,0],["Syria 2",33.511,36.306,0,0],["Syrtis",31.5,18.0,134,0],["Taanach",32.522,35.219,271,1],["Taanath-shiloh",32.176,35.371,99,0],["Tabbath",32.287,35.619,5,0],["Tabbur-erez",32.199,35.273,64,0],["Taberah",28.789,34.275,204,0],["Tabor 2",32.683,35.324,37,1],["Tabor 3",31.923,35.241,18,0],["Tadmor",34.547,38.274,130,0],["Tahath",30.641,34.411,19,0],["Tahpanhes",30.861,32.171,82,1],["Tamar 1",30.809,35.246,272,1],["Tamar 2",30.809,35.246,272,1],["Tappuah 1",32.104,35.23,60,0],["Tappuah 2",31.695,34.996,14,0],["Taralah",31.848,35.236,18,0],["Tarshish 1",37.272,-6.944,273,0],["Tarshish 2",37.272,-6.944,273,0],["Tarsus",36.913,34.892,123,1],["Tartessos",37.272,-6.944,273,0],["Tegarama",38.722,37.278,113,0],["Tekoa",31.633,35.211,274,1],["Tel-abib",32.126,45.231,109,0],["Telassar",36.701,38.087,41,0],["Telem",31.142,34.912,15,0],["Tel-harsha",32.126,45.231,109,0],["Tel-melah",32.126,45.231,109,0],["Tema",27.63,38.552,106,0],["Teman",30.331,35.485,76,0],["Terah",30.641,34.411,19,0],["Thapsacus",35.95,38.167,41,0],["Thebes",25.721,32.61,275,1],["Thebez",32.322,35.369,60,0],["Thelme",31.317,45.283,155,0],["The Lord Is There",31.777,35.234,47,0],["The Lord Will Provide",31.778,35.236,47,0],["Thessalonica",40.638,22.946,276,1],["Thisbe",33.029,35.54,101,0],["Three Taverns",41.562,12.874,160,0],["Thyatira",38.92,27.837,277,1],["Tiberias",32.774,35.544,17,0],["Tibhath",34.364,36.416,130,0],["Tigris",31.004,47.442,159,0],["Timnah 1",31.785,34.91,21,0],["Timnah 2",31.409,35.134,95,0],["Timnah 3",31.785,34.91,21,0],["Timnath-heres",32.008,35.107,60,0],["Tiphsah 1",35.95,38.167,41,0],["Tiphsah 2",32.104,35.23,60,0],["Tirzah",32.287,35.338,60,0],["Tishbe",33.029,35.54,101,0],["Tjaru",30.935,32.367,82,0],["Tob",32.563,36.244,92,0],["Tochen",31.616,34.878,73,0],["Tophel",30.837,35.604,142,0],["Topheth",31.769,35.228,33,0],["Tower of Hananel",31.78,35.234,47,0],["Tower of Shechem",32.214,35.282,99,0],["Tower of the Hundred",31.78,35.234,47,0],["Tower of the Ovens",31.777,35.234,47,0],["Trachonitis",32.969,36.455,36,0],["Troas",39.752,26.159,71,1],["Trogyllium",37.659,27.003,223,0],["Tubal",37.296,36.254,278,0],["Tyre",33.271,35.196,29,1],["Ulai",32.41,48.148,39,0],["Ummah",32.921,35.088,12,0],["Umman Manda",34.806,48.516,143,0],["Uphaz",18.217,42.5,233,0],["Upper Beth-horon",31.886,35.114,18,0],["Upper Gulloth",31.432,35.015,43,0],["Upper Pool",31.777,35.234,47,0],["Upu",33.511,36.306,0,0],["Uqnu",31.782,47.869,39,0],["Ur 1",30.962,46.104,117,0],["Ur 2",30.962,46.104,117,0],["Ura",40.255,40.226,159,0],["Uz",30.746,35.604,142,0],["Uzal",15.355,44.215,233,0],["Uzza",31.777,35.234,47,0],["Uzzen-sheerah",31.895,35.084,31,0],["Valley Gate",31.777,35.234,47,0],["Valley of Achor",31.717,35.383,259,0],["Valley of Aijalon",31.867,34.959,31,1],["Valley of Aven",34.008,36.204,0,0],["Valley of Baca",31.777,35.234,47,0],["Valley of Beracah",31.609,35.172,34,0],["Valley of Decision",31.78,35.24,85,0],["Valley of Elah",31.675,34.998,14,1],["Valley of Eshcol",31.525,35.102,34,0],["Valley of Gerar",31.382,34.606,89,0],["Valley of Gibeon",31.848,35.183,18,0],["Valley of Hamon-gog",31.754,35.715,80,0],["Valley of Hebron",31.525,35.102,34,0],["Valley of Hinnom",31.769,35.228,33,0],["Valley of Iphtahel",32.771,35.143,36,0],["Valley of Jehoshaphat",31.78,35.24,85,0],["Valley of Jericho",31.872,35.445,6,0],["Valley of Jezreel",32.596,35.242,8,0],["Valley of Lebanon",34.009,36.145,0,0],["Valley of Mizpeh",33.4,35.85,79,0],["Valley of Rephaim",31.763,35.219,81,1],["Valley of Salt",31.05,35.406,22,0],["Valley of Shaveh",31.767,35.236,33,0],["Valley of Shittim",31.667,35.449,222,0],["Valley of Siddim",31.209,35.449,22,0],["Valley of Sorek",31.756,35.05,31,0],["Valley of Succoth",32.197,35.621,201,0],["Valley of the Arnon",31.466,35.573,72,0],["Valley of Zeboim",31.835,35.379,34,0],["Valley of Zephathah",31.611,34.953,23,0],["Valley of Zered",31.027,35.485,146,1],["Waheb",31.666,35.818,1,0],["Washer’s Field",31.767,35.236,33,0],["Water Gate",31.777,35.234,279,1],["Waters of Jericho",31.87,35.445,6,0],["Waters of Merom",32.979,35.438,101,0],["Way of Holiness",31.777,35.234,47,0],["Way of the Red Sea",29.727,34.998,10,0],["West Gate",31.777,35.234,47,0],["Wilderness of Maon",31.409,35.134,95,0],["Wilderness of Sinai",28.54,33.973,228,0],["Wilderness of Ziph",31.475,35.135,34,0],["Wildgoats’ Rocks",31.45,35.383,152,0],["Yiron",33.083,35.417,145,0],["Zaanan",31.565,34.849,73,0],["Zaanannim",32.721,35.411,37,0],["Zair",31.037,35.488,30,0],["Zalmon",32.667,36.733,36,0],["Zalmonah",30.812,35.373,55,0],["Zanoah 1",31.719,35.001,14,0],["Zanoah 2",31.45,35.053,34,0],["Zaphon 1",32.268,35.577,201,0],["Zaphon 2",35.953,35.969,182,0],["Zarephath",33.464,35.295,280,1],["Zarethan",32.268,35.577,201,0],["Zeboiim",31.209,35.449,22,0],["Zeboim",32.003,34.895,87,0],["Zedad",34.313,36.924,130,0],["Zela",31.802,35.21,47,0],["Zelzah",31.717,35.183,34,0],["Zemaraim",31.909,35.212,18,0],["Zenan",31.565,34.849,73,0],["Zephath",31.212,34.958,15,0],["Zer",33.271,35.196,29,0],["Zered",31.027,35.485,146,1],["Zeredah 1",32.046,35.097,60,0],["Zeredah 2",32.268,35.577,201,0],["Zererah",32.268,35.577,201,0],["Zereth-shahar",31.597,35.559,72,0],["Ziddim",32.808,35.454,16,0],["Ziklag",31.391,34.682,281,1],["Zimri",32.189,48.258,282,0],["Zin 1",30.971,35.325,22,0],["Zin 2",30.971,35.325,22,0],["Zion",31.777,35.234,47,0],["Zior",31.525,35.102,34,0],["Ziph 1",31.475,35.135,34,0],["Ziph 2",30.997,34.982,15,0],["Ziphron",34.267,37.067,130,0],["Ziz",31.561,35.384,199,0],["Zoan",30.977,31.88,283,0],["Zoar",31.037,35.488,284,1],["Zobah",33.935,36.151,0,0],["Zophim",31.771,35.734,80,0],["Zorah",31.774,34.985,31,0],["Zuph",31.854,35.232,18,0]],"people":[285,286,287,288,194,288,289,288,132,290,141,251,291,117,292,291,288,291,293,292,288,356,294,39,251,288,120,291,286,288,23,295,296,286,297,289,293,291,288,289,292,286,291,286,288,356,288,293,288,291,298,293,197,299,141,120,291,197,288,290,141,288,23,288,294,194,357,296,354,39,159,117,300,288,23,194,295,124,300,194,296,295,293,294,296,194,286,141,291,98,295,301,286,287,288,293,194,141,288,286,294,288,23,288,296,293,288,292,295,292,288,302,286,351,288,341,141,293,286,291,293,286,292,288,291,293,288,286,291,293,291,288,132,292,251,288,293,291,293,288,296,288,295,288,132,288,296,299,293,299,288,341,194,288,23,303,304,288,297,120,299,94,288,299,288,356,295,294,194,296,354,305,293,294,288,296,294,141,288,341,141,292,293,295,292,342,292,293,288,251,295,292,295,293,288,296,141,297,300,141,251,194,288,296,299,296,354,292,297,296,288,296,304,302,289,288,296,120,117,288,300,288,23,291,288,304,288,341,288,194,296,297,117,288,299,197,120,306,288,306,39,282,194,39,297,293,288,306,297,20,286,288,293,294,124,194,288,356,288,141,288,356,288,306,295,306,299,288,297,288,23,194,39,292,288,297,117,251,288,341,194,319,296,141,288,194,279,288,295,294,141,296,295,124,194,296,286,294,346,294,286,294,124,296,287,286,141,288,132,288,23,294,286,294,288,295,293,294,296,288,194,295,194,288,295,194,120,288,295,287,288,341,288,286,288,292,296,287,109,299,288,356,286,301,296,293,291,194,288,356,286,288,194,296,307,141,292,293,288,341,194,279,296,279,296,354,308,289,288,194,303,296,279,296,287,293,299,286,288,293,296,194,295,194,306,292,291,299,288,194,288,341,299,258,299,306,288,309,286,117,286,351,141,288,295,293,194,109,293,288,295,294,346,194,357,194,288,296,299,288,194,295,299,292,295,288,23,288,132,294,296,310,288,306,288,341,295,141,194,296,288,117,288,194,251,194,288,293,194,295,296,319,299,306,288,194,288,356,194,357,194,296,288,341,311,288,197,292,288,295,288,296,319,117,288,109,120,290,288,292,58,297,306,197,297,194,288,341,194,286,288,296,295,299,117,293,311,292,300,312,296,294,300,292,297,302,287,305,39,299,194,288,309,292,14,8,297,117,288,295,296,287,292,285,297,299,337,299,306,297,294,289,295,117,299,289,194,297,288,341,288,296,288,294,288,295,293,306,289,288,23,286,299,286,141,288,132,297,288,295,194,357,194,287,117,288,23,288,132,251,291,293,295,338,194,319,120,293,291,300,292,342,288,295,124,293,286,294,293,141,353,296,120,300,293,291,292,341,288,295,194,279,194,357,296,354,295,292,295,194,288,341,288,295,124,294,288,251,288,295,124,294,194,319,300,286,291,295,293,295,308,288,194,357,311,288,132,288,194,357,296,299,295,293,124,288,23,194,357,141,297,20,292,293,141,288,294,286,251,293,120,300,292,341,251,291,288,341,288,356,295,300,295,141,194,357,194,299,306,289,288,295,293,295,251,292,290,313,290,117,288,341,117,288,23,288,292,306,288,117,306,288,300,292,306,141,314,299,117,288,23,288,132,288,286,288,132,286,288,341,160,144,295,306,288,109,299,288,132,295,296,279,288,295,117,289,296,299,292,190,141,117,194,288,292,295,299,288,132,194,286,141,295,194,287,305,288,356,288,292,287,347,286,306,289,293,288,251,289,194,306,288,297,292,194,288,295,194,289,292,296,292,289,288,286,296,297,296,288,14,297,258,306,288,23,287,296,295,117,299,286,293,299,39,294,297,194,357,86,194,296,306,288,293,295,194,295,296,194,296,313,315,297,39,288,356,299,306,141,287,288,341,295,194,296,319,296,287,286,295,194,296,288,287,346,288,295,194,296,279,262,292,288,117,306,293,296,295,20,288,295,288,296,141,194,295,194,357,296,354,288,341,194,288,296,141,288,356,295,338,194,296,279,296,354,296,319,296,288,194,288,296,288,296,194,288,194,357,288,296,279,297,355,286,296,297,295,117,288,306,289,288,132,251,288,341,295,293,292,288,296,292,299,288,132,299,296,279,292,288,141,288,120,17,120,300,297,316,194,305,286,295,296,306,337,286,141,353,288,356,295,296,289,286,297,288,132,292,288,341,288,356,194,288,132,296,279,296,292,291,299,292,295,258,287,288,141,295,296,288,295,338,297,141,295,306,251,296,288,356,286,299,306,288,23,293,288,356,295,288,291,288,286,288,295,194,279,292,341,293,288,287,293,286,317,288,295,296,288,306,294,288,23,296,306,288,293,291,290,299,288,287,288,47,317,20,293,288,117,293,288,356,288,341,288,117,141,288,294,124,194,295,288,356,288,306,177,291,294,299,295,288,295,293,295,194,251,296,295,293,299,288,293,124,251,288,132,288,194,288,293,288,295,194,141,287,109,336,295,338,290,141,288,356,306,288,295,296,318,120,288,194,296,354,289,288,23,288,295,124,294,295,124,294,194,288,132,288,306,288,306,194,288,292,39,303,301,288,295,299,288,120,304,120,300,306,288,296,288,341,300,313,293,288,313,288,194,288,293,295,194,288,295,297,288,317,297,141,288,341,295,296,319,295,338,295,141,288,132,294,295,293,295,338,295,294,286,194,319,194,279,294,288,141,353,141,194,319,296,319,141,293,141,287,288,295,141,294,296,286,141,294,293,286,301,141,352,141,295,288,319,286,350,288,23,295,288,287,345,288,132,295,293,294,286,194,295,288,132,288,308,306,289,292,288,297,288,295,287,288,194,141,288,295,124,295,287,296,287,288,23,295,293,194,357,194,295,338,288,341,295,293,294,286,288,286,141,291,288,356,295,124,294,296,293,141,288,295,194,279,296,295,288,341,288,295,294,194,279,194,296,319,296,288,311,302,289,288,23,299,117,288,194,299,288,356,295,294,288,286,306,295,296,288,258,117,293,288,194,141,288,295,294,286,300,340,289,286,141,352,288,341,295,308,297,299,288,356,251,300,296,291,296,320,288,356,288,341,295,124,294,194,295,338,292,288,295,141,194,288,132,295,338,295,294,286,321,120,312,304,34,296,319,296,279,296,194,296,319,288,117,297,293,322,300,289,296,319,296,287,291,293,338,293,288,295,194,319,194,288,293,295,300,288,300,323,300,304,292,295,194,296,120,17,300,288,295,293,295,338,293,288,324,319,300,294,310,194,289,141,288,295,293,295,294,194,319,194,296,141,194,290,287,299,337,194,296,319,300,120,304,299,288,194,296,279,141,117,298,288,194,296,117,292,295,313,299,197,288,308,194,117,308,292,309,291,288,295,39,288,297,306,296,287,299,306,325,288,132,294,288,341,117,288,292,288,295,290,313,289,312,299,194,288,297,117,298,299,300,327,251,302,288,258,34,160,326,299,297,302,117,293,286,288,132,288,295,338,194,296,288,295,296,279,296,354,287,294,124,194,279,194,296,300,288,295,296,295,288,292,306,293,194,297,288,194,299,297,296,313,296,299,294,293,288,294,295,292,288,251,288,295,311,287,288,291,306,288,287,288,295,194,279,194,296,319,288,295,288,194,357,296,117,299,306,289,141,194,319,289,291,288,23,288,300,327,300,312,304,297,117,299,287,141,296,288,295,294,194,319,194,279,296,300,339,300,194,279,194,296,120,300,327,288,295,338,194,296,117,299,296,194,288,290,300,339,300,288,141,300,288,293,124,291,296,288,132,296,306,288,194,319,288,341,297,296,319,288,294,288,23,141,194,296,279,296,354,296,319,288,132,288,23,288,294,194,141,313,290,194,299,117,288,299,293,288,132,295,286,141,296,279,287,292,288,356,288,341,295,294,194,291,288,117,295,194,296,288,295,296,20,292,294,296,354,328,288,341,251,296,288,117,288,295,194,297,299,117,296,288,194,39,329,288,132,306,251,288,290,286,306,288,132,291,251,302,288,356,300,291,293,299,294,292,20,336,251,300,311,117,299,297,293,338,286,351,288,194,319,288,132,296,117,286,194,141,288,194,296,141,194,292,251,293,194,291,300,287,194,292,288,295,124,295,296,141,295,294,287,194,297,286,194,102,292,288,132,251,296,319,288,356,288,341,295,293,294,194,297,295,311,288,295,294,295,292,294,306,288,251,299,94,286,288,132,295,292,299,288,306,297,288,132,311,295,197,288,356,293,194,292,194,296,306,292,291,292,39,292,194,296,39,286,288,23,194,296,288,287,346,287,297,292,342,141,288,295,296,319,296,141,63,288,296,319,288,132,296,109,297,288,295,292,288,291,288,23,288,306,295,194,296,319,320,295,300,286,288,120,330,291,117,296,279,299,288,23,39,302,304,289,297,306,304,297,331,288,356,288,311,288,308,194,293,288,292,288,341,194,332,293,141,296,194,288,295,293,296,286,194,296,354,288,141,295,288,23,288,132,296,288,20,299,94,251,288,117,194,286,300,293,291,288,297,288,293,288,295,306,303,311,297,20,295,288,296,319,288,296,319,288,311,292,299,333,292,291,288,293,304,334,288,93,335,297,286,288,299,288,295,300,194,141,295,294,306,287,141,352,288,23,194,296,354,287,306,20,290,292,288,132,194,296,288,141,194,296,319,287,141,288,341,288,356,288,294,194,319,295,289,295,288,299,288,293,288,23,288,292,293,296,288,132,141,287,109,292,286,288,341,295,194,293,141,194,288,299,306,288,194,288,194,300,317,288,297,355,117,293,288,295,296,354,296,288,295,338,288,295,294,194,319,296,319,296,299,292,288,292,288,132,297,306,194,357,296,354,287,346,287,345,297,288,292,285,288,295,294,194,295,293,292,313,288,132,288,296,295,294,346,294,194,279,194,357,296,354,296,288,287,345,288,23,288,132,295,338,295,124,294,194,319,288,356,292,295,294,288,293,288,295,338,194,296,287,299,194,296,288,292,288,194,288,286,306,288,132,288,23,141,251,295,294,346,194,357,194,39,293,288,23,288,132,288,295,194,288,356,288,295,338,294,306,288,292,286,295,293,288,194,299,288,296,293,295,141,288,356,117,288,132,306,295,292,288,194,293,297,292,299,300,137,120,17,312,297,194,288,251,288,292,301,304,288,292,194,286,292,117,288,23,288,286,303,292,293,288,306,293,124,141,286,288,341,297,288,117,295,288,356,288,194,117,194,299,288,20,120,286,141,194,288,303,299,306,304,297,288,132,292,294,296,294,297,291,293,306,289,290,297,194,288,23,295,296,251,286,194,293,194,296,287,288,356,194,297,117,299,296,297,194,293,288,341,288,356,288,341,296,279,288,194,296,251,288,341,295,294,296,39,194,39,292,117,298,299,288,341,295,194,357,194,319,296,194,197,288,295,296,286,194,292,288,295,124,296,319,300,293,141,288,296,319,296,120,294,296,288,194,288,132,288,295,338,295,294,286,194,319,120,141,194,299,141,294,286,294,124,294,346,194,357,194,296,141,296,354,296,317,288,23,295,124,295,293,288,286,288,296,287,346,293,292,288,297,288,141,287,305,310,299,306,299,306,288,341,288,194,288,295,291,286,288,194,300,291,295,288,132,299,337,288,141,251,294,296,319,288,23,288,132,295,293,294,286,194,290,288,295,299,288,341,117,292,288,295,288,356,288,306,292,251,288,294,288,117,306,288,132,292,291,292,288,292,341,309],"personAlternatives":{"job-restored-land-of-uz.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"balaam-angel-vineyard-path.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"tower-of-babel-shinar-plain.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"day-of-pentecost-upper-room.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"abraham-isaac-moriah.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"exodus-judges-finding-moses.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"isaiah-temple-vision.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"road-to-damascus-paul.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"noahs-ark-ararat.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"kingdoms-joel.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"jacobs-ladder-bethel.jpg":["creation-patriarchs-jacob-egypt.jpg","creation-patriarchs-jacob-dies.jpg","creation-patriarchs-bethel-return.jpg"],"kingdoms-hebron-david.jpg":["kingdoms-david-tomb.jpg","ark-entering-jerusalem-david.jpg","life-jesus-city-of-david.jpg"],"solomon-wisdom-judgment-court.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"joseph-coat-of-many-colors.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"nativity-bethlehem-shepherds.jpg":["events-tools-annunciation.jpg","wise-men-magi-star-bethlehem.jpg","life-jesus-census-of-bethlehem.jpg"],"adam-to-jesus-generations-scroll.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"zechariah-golden-lampstand-vision.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"events-tools-haman.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"creation-patriarchs-lot-flight.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"events-tools-annunciation.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"kingdoms-gilboa.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"ezekiel-valley-dry-bones.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"hosea-prophesying-samaria-market.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"abraham-leaving-ur-caravan.jpg":["abraham-covenant-stars.jpg","creation-patriarchs-harran.jpg","creation-patriarchs-beersheba.jpg"],"cain-abel-altars.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"twelve-spies-eschol-grapes.jpg":["crossing-jordan-ark-gilgal.jpg","exodus-judges-hebron.jpg","walls-of-jericho-joshua-trumpets.jpg"],"hezekiah-sennacherib-jerusalem.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"events-tools-abimelech-dream.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"creation-patriarchs-rebekah.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"life-jesus-john-lamb-of-god.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"sermon-on-the-mount-galilee.jpg":["life-jesus-galilee-landscape.jpg","day-of-pentecost-upper-room.jpg","jesus-baptism-jordan.jpg"],"creation-patriarchs-jacob-egypt.jpg":["creation-patriarchs-goshen.jpg","joseph-pharaoh-egypt.jpg","creation-patriarchs-jacob-dies.jpg"],"events-tools-expulsion-eden.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"samuel-anointing-david-bethlehem.jpg":["hannah-praying-shiloh-tabernacle.jpg","kingdoms-hebron-david.jpg","micah-bethlehem-prophecy-hills.jpg"],"deborah-barak-kishon-river.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"events-tools-korah.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"jeremiah-weeping-jerusalem-586bc.jpg":["kingdoms-babylon-exile.jpg","covenant-jeremiah.jpg","atlas-babylon.jpg"],"gideon-300-midian.jpg":["exodus-judges-gideon.jpg","deborah-palm-tree-ephraim.jpg","exodus-judges-jezreel.jpg"],"solomons-temple-jerusalem.jpg":["solomons-temple-dedication-jerusalem.jpg","solomon-wisdom-judgment-court.jpg","queen-of-sheba-solomon-jerusalem.jpg"],"elisha-chariots-of-fire-dothan.jpg":["hosea-samaria-northern-kingdom.jpg","exodus-judges-samaria.jpg","atlas-samaria-ruins.jpg"],"ark-entering-jerusalem-david.jpg":["kingdoms-david-tomb.jpg","samuel-anointing-david-bethlehem.jpg","life-jesus-city-of-david.jpg"],"jericho-walls-falling.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"jesus-walking-on-water-galilee.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"jesus-calming-storm-galilee.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"nehemiah-rebuilding-walls.jpg":["ezra-reading-law-water-gate.jpg","intertest-zerubbabel-temple.jpg","daniel-70-weeks-jerusalem-decree.jpg"],"daniel-lions-den-babylon.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"events-tools-phinehas.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"parting-of-the-red-sea-exodus.jpg":["exodus-judges-leaving-egypt.jpg","mount-sinai-ten-commandments.jpg","wilderness-tabernacle-camp-sinai.jpg"],"david-and-goliath-elah-valley.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"moses-burning-bush-horeb.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"creation-patriarchs-jacob-harran.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"creation-patriarchs-esau.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"intertest-zerubbabel-temple.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"church-history-arch-table-of-nations.jpg":["tower-of-babel-shinar-plain.jpg","adam-to-jesus-generations-scroll.jpg","creation-patriarchs-semites.jpg"],"noahs-ark-mount-ararat-rainbow.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"creation-patriarchs-preflood.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"garden-of-eden-creation.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"twelve-tribes-camp-banners-wilderness.jpg":["wilderness-tabernacle-camp-sinai.jpg","cities-of-refuge-levitical-gates.jpg","exodus-judges-judea.jpg","crossing-jordan-ark-gilgal.jpg"],"abraham-covenant-stars.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"ezra-reading-law-water-gate.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"jacob-wrestling-angel-peniel.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"events-tools-joshua-commander.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"paul-rome-house-arrest-letters.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"creation-patriarchs-hagar.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"hannah-praying-at-shiloh.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"ruth-boaz-bethlehem.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"cyrus-decree-return-babylon.jpg":["cyrus-decree-babylon-539bc.jpg","ezra-reading-law-water-gate.jpg","intertest-zerubbabel-temple.jpg"],"events-tools-aaron-priest.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"raising-of-lazarus-bethany.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"josiah-rediscovering-book-of-law.jpg":["solomons-temple-jerusalem.jpg","covenant-jeremiah.jpg","life-jesus-city-of-david.jpg"],"kingdoms-zephaniah.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"exodus-judges-samson-lion.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"],"queen-esther-before-king-susa.jpg":["esther-before-king-susa.jpg","empire-susa-palace-darius-ruins.jpg","atlas-susa.jpg"],"jonah-nineveh-gates.jpg":["adam-to-jesus-generations-scroll.jpg","where-bible-books-were-written-scrolls.jpg","life-jesus-judean-hills.jpg"]}};
   var studyPlaces = null;
   function studyFile(key) {
     var v = STUDY_KEYS[key];
@@ -4152,7 +4152,7 @@
   // GS-317: pictures for layers whose popups and panels do not call the scene lookup
   // (Bible Atlas, Archaeology & Languages, prophecy and study-tool panels, Jesus footsteps,
   // the Play Timeline player, Adam to Jesus lifespans, tribe migration timeline).
-  var AUTO_SELECTED = {"Ancient OT/NT & Roman Roads||Via Maris (Way of the Sea)": ["ancient-roman-road-via-maris.jpg"], "The King's Highway & Biblical Mountains / Rivers||Megiddo (Via Maris Pass)": ["ancient-roman-road-via-maris.jpg"], "Biblical Rivers, Seas & Waters||Jordan": ["jordan-river-sea-of-galilee-waters.jpg"], "Biblical Rivers, Seas & Waters||Sea of Galilee": ["jordan-river-sea-of-galilee-waters.jpg"], "Promised Land Covenant Boundaries||*": ["promised-land-covenant-borders-vista.jpg"], "Parables of Jesus||The Sower & the Four Soils": ["parable-of-the-sower-galilee.jpg"], "Parables of Jesus||Wheat and Tares (Weeds)": ["parable-wheat-and-tares.jpg"], "Parables of Jesus||Mustard Seed & Leaven": ["parable-mustard-seed.jpg", "parable-leaven.jpg"], "Parables of Jesus||Hidden Treasure & Pearl of Great Price": ["parable-hidden-treasure.jpg", "parable-pearl-of-great-price.jpg"], "Parables of Jesus||The Dragnet": ["parable-dragnet.jpg"], "Parables of Jesus||Two Debtors": ["parable-two-debtors.jpg"], "Parables of Jesus||The Unforgiving Servant": ["parable-unforgiving-servant.jpg"], "Parables of Jesus||The Good Samaritan": ["good-samaritan-jericho-road.jpg"], "Parables of Jesus||Friend at Midnight": ["parable-friend-at-midnight.jpg"], "Parables of Jesus||The Rich Fool": ["parable-rich-fool.jpg"], "Parables of Jesus||The Barren Fig Tree": ["parable-barren-fig-tree.jpg"], "Parables of Jesus||The Great Banquet": ["parable-great-banquet.jpg"], "Parables of Jesus||Lost Sheep, Lost Coin & Prodigal Son": ["parable-of-the-lost-sheep-shepherd.jpg", "parable-lost-coin.jpg", "prodigal-son-father-embrace.jpg"], "Parables of Jesus||The Shrewd Manager": ["parable-shrewd-manager.jpg"], "Parables of Jesus||Rich Man and Lazarus": ["parable-rich-man-and-lazarus.jpg"], "Parables of Jesus||Persistent Widow & Unjust Judge": ["parable-persistent-widow.jpg"], "Parables of Jesus||Pharisee and Tax Collector": ["parable-pharisee-and-tax-collector.jpg"], "Parables of Jesus||Workers in the Vineyard": ["parable-workers-in-the-vineyard.jpg"], "Parables of Jesus||The Ten Minas": ["parable-ten-minas.jpg"], "Parables of Jesus||Two Sons & Wicked Tenants": ["parable-two-sons.jpg", "parable-wicked-tenants.jpg"], "Parables of Jesus||The Wedding Feast": ["parable-wedding-feast.jpg"], "Parables of Jesus||Ten Virgins & The Talents": ["parable-ten-virgins.jpg", "parable-talents.jpg"], "Parables of Jesus||Sheep and the Goats": ["parable-sheep-and-goats.jpg"], "Biblical Covenants||Noahic Covenant (The Rainbow)": ["covenant-rainbow-altar-stones.jpg"], "Major Prophecies||Daniel: Seventy Weeks (Messiah the Prince)": ["daniel-70-weeks-jerusalem-decree.jpg"], "Visions & Dreams||Daniel's Vision of the Four Beasts & Son of Man": ["four-beasts-daniel-7-vision.jpg"], "Divine Judgments||Fall of Jerusalem to Rome (Prophesied Judgment)": ["fall-of-jerusalem-ad70-temple.jpg"], "Divine Judgments||The Great Flood": ["noahs-ark-mount-ararat-rainbow.jpg"], "Divine Judgments||Confusion of Languages at Babel": ["tower-of-babel-shinar-plain.jpg"], "OT Miracles & Expanded Biblical Battles||Parting of the Red Sea": ["parting-of-the-red-sea-exodus.jpg"], "OT Miracles & Expanded Biblical Battles||Naaman Healed of Leprosy in the Jordan": ["naaman-healed-jordan-river.jpg"], "OT Miracles & Expanded Biblical Battles||Daniel Delivered from the Lions' Den": ["daniel-in-the-lions-den.jpg"], "OT Miracles & Expanded Biblical Battles||Deborah & Barak at Mount Tabor / Kishon": ["deborah-palm-tree-ephraim.jpg"], "Archaeological Discoveries & Inscriptions (30)||Dead Sea Scrolls (Qumran Caves)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Bible Manuscript Discoveries||Qumran Great Isaiah Scroll (1QIsa-a)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Biblical Languages (Hebrew, Aramaic, Greek)||*": ["biblical-languages-hebrew-greek-scroll.jpg"], "Jesus||East (Journey of the Magi)": ["wise-men-magi-star-bethlehem.jpg"], "Jesus||Cana": ["wedding-at-cana-water-to-wine.jpg"], "Jesus||Sychar": ["jesus-woman-at-jacobs-well.jpg"], "Jesus||Sea of Galilee": ["jesus-calling-fishermen-galilee.jpg", "jesus-walking-on-water-galilee.jpg"], "Jesus||Bethany": ["raising-of-lazarus-bethany.jpg"], "Jesus||Emmaus": ["road-to-emmaus-sunset.jpg"], "Jesus||Nazareth": ["boy-jesus-in-the-temple.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 4: Early Judean Ministry & Cana": ["wedding-at-cana-water-to-wine.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 9: Later Perean Ministry & Raising Lazarus": ["raising-of-lazarus-bethany.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 11: Crucifixion & Resurrection": ["empty-tomb-resurrection-morning.jpg"], "David Fleeing Saul (c. 1020\u20131010 BC)||5. Cave of Adullam": ["david-cave-of-adullam-judea.jpg"], "All Bible Places (1,335 \u00b7 Confidence)||Jericho": ["walls-of-jericho-joshua-trumpets.jpg"], "Where Books of the Bible Were Written||Jerusalem (Psalms, Proverbs, Isaiah & James)": ["where-bible-books-were-written-scrolls.jpg"], "Women of God Who Shaped History (AD 326\u20131940)||*": ["women-of-god-faith-history.jpg"], "Twelve Tribes & Cities of Refuge||*": ["twelve-tribes-camp-banners-wilderness.jpg"]};
+  var AUTO_SELECTED = {"Ancient OT/NT & Roman Roads||Via Maris (Way of the Sea)": ["ancient-roman-road-via-maris.jpg"], "The King's Highway & Biblical Mountains / Rivers||Megiddo (Via Maris Pass)": ["ancient-roman-road-via-maris.jpg"], "Biblical Rivers, Seas & Waters||Jordan": ["jordan-river-sea-of-galilee-waters.jpg"], "Biblical Rivers, Seas & Waters||Sea of Galilee": ["jordan-river-sea-of-galilee-waters.jpg"], "Parables of Jesus||The Sower & the Four Soils": ["parable-of-the-sower-galilee.jpg"], "Parables of Jesus||Wheat and Tares (Weeds)": ["parable-wheat-and-tares.jpg"], "Parables of Jesus||Mustard Seed & Leaven": ["parable-mustard-seed.jpg", "parable-leaven.jpg"], "Parables of Jesus||Hidden Treasure & Pearl of Great Price": ["parable-hidden-treasure.jpg", "parable-pearl-of-great-price.jpg"], "Parables of Jesus||The Dragnet": ["parable-dragnet.jpg"], "Parables of Jesus||Two Debtors": ["parable-two-debtors.jpg"], "Parables of Jesus||The Unforgiving Servant": ["parable-unforgiving-servant.jpg"], "Parables of Jesus||The Good Samaritan": ["good-samaritan-jericho-road.jpg"], "Parables of Jesus||Friend at Midnight": ["parable-friend-at-midnight.jpg"], "Parables of Jesus||The Rich Fool": ["parable-rich-fool.jpg"], "Parables of Jesus||The Barren Fig Tree": ["parable-barren-fig-tree.jpg"], "Parables of Jesus||The Great Banquet": ["parable-great-banquet.jpg"], "Parables of Jesus||Lost Sheep, Lost Coin & Prodigal Son": ["parable-of-the-lost-sheep-shepherd.jpg", "parable-lost-coin.jpg", "prodigal-son-father-embrace.jpg"], "Parables of Jesus||The Shrewd Manager": ["parable-shrewd-manager.jpg"], "Parables of Jesus||Rich Man and Lazarus": ["parable-rich-man-and-lazarus.jpg"], "Parables of Jesus||Persistent Widow & Unjust Judge": ["parable-persistent-widow.jpg"], "Parables of Jesus||Pharisee and Tax Collector": ["parable-pharisee-and-tax-collector.jpg"], "Parables of Jesus||Workers in the Vineyard": ["parable-workers-in-the-vineyard.jpg"], "Parables of Jesus||The Ten Minas": ["parable-ten-minas.jpg"], "Parables of Jesus||Two Sons & Wicked Tenants": ["parable-two-sons.jpg", "parable-wicked-tenants.jpg"], "Parables of Jesus||The Wedding Feast": ["parable-wedding-feast.jpg"], "Parables of Jesus||Ten Virgins & The Talents": ["parable-ten-virgins.jpg", "parable-talents.jpg"], "Parables of Jesus||Sheep and the Goats": ["parable-sheep-and-goats.jpg"], "Biblical Covenants||Noahic Covenant (The Rainbow)": ["covenant-rainbow-altar-stones.jpg"], "Major Prophecies||Daniel: Seventy Weeks (Messiah the Prince)": ["daniel-70-weeks-jerusalem-decree.jpg"], "Visions & Dreams||Daniel's Vision of the Four Beasts & Son of Man": ["four-beasts-daniel-7-vision.jpg"], "Divine Judgments||Fall of Jerusalem to Rome (Prophesied Judgment)": ["fall-of-jerusalem-ad70-temple.jpg"], "Divine Judgments||The Great Flood": ["noahs-ark-mount-ararat-rainbow.jpg"], "Divine Judgments||Confusion of Languages at Babel": ["tower-of-babel-shinar-plain.jpg"], "OT Miracles & Expanded Biblical Battles||Parting of the Red Sea": ["parting-of-the-red-sea-exodus.jpg"], "OT Miracles & Expanded Biblical Battles||Naaman Healed of Leprosy in the Jordan": ["naaman-healed-jordan-river.jpg"], "OT Miracles & Expanded Biblical Battles||Daniel Delivered from the Lions' Den": ["daniel-in-the-lions-den.jpg"], "OT Miracles & Expanded Biblical Battles||Deborah & Barak at Mount Tabor / Kishon": ["deborah-palm-tree-ephraim.jpg"], "Archaeological Discoveries & Inscriptions (30)||Dead Sea Scrolls (Qumran Caves)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Bible Manuscript Discoveries||Qumran Great Isaiah Scroll (1QIsa-a)": ["dead-sea-scrolls-qumran-jar-caves.jpg"], "Jesus||East (Journey of the Magi)": ["wise-men-magi-star-bethlehem.jpg"], "Jesus||Cana": ["wedding-at-cana-water-to-wine.jpg"], "Jesus||Sychar": ["jesus-woman-at-jacobs-well.jpg"], "Jesus||Sea of Galilee": ["jesus-calling-fishermen-galilee.jpg", "jesus-walking-on-water-galilee.jpg"], "Jesus||Bethany": ["raising-of-lazarus-bethany.jpg"], "Jesus||Emmaus": ["road-to-emmaus-sunset.jpg"], "Jesus||Nazareth": ["boy-jesus-in-the-temple.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 4: Early Judean Ministry & Cana": ["wedding-at-cana-water-to-wine.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 9: Later Perean Ministry & Raising Lazarus": ["raising-of-lazarus-bethany.jpg"], "Gospel Harmony: 12 Phases of Jesus' Life||Phase 11: Crucifixion & Resurrection": ["empty-tomb-resurrection-morning.jpg"], "David Fleeing Saul (c. 1020\u20131010 BC)||5. Cave of Adullam": ["david-cave-of-adullam-judea.jpg"], "All Bible Places (1,335 \u00b7 Confidence)||Jericho": ["walls-of-jericho-joshua-trumpets.jpg"], "Where Books of the Bible Were Written||Jerusalem (Psalms, Proverbs, Isaiah & James)": ["where-bible-books-were-written-scrolls.jpg"]};
   // GS-342: Website View pictures for the same stops.
   Object.assign(AUTO_SELECTED, {
     "Alexander, Septuagint & Intertestamental Judea (336–63 BC)||Pella & the Rise of Alexander the Great": [
@@ -6110,6 +6110,1009 @@
     "Divided Kingdom Writing Prophets (930–586 BC)||Jerusalem — Zephaniah, Prophet in the Days of Josiah": ["kingdoms-zephaniah.jpg"],
     "Divided Kingdom Writing Prophets (930–586 BC)||Tahpanhes, Egypt — Jeremiah Carried to Egypt by the Remnant of Judah": ["kingdoms-tahpanhes.jpg"],
   });
+
+
+
+
+
+
+
+
+
+
+  // GS-351: distinct pictures for neighboring cards.
+  Object.assign(SCENE_KEYS, {
+  "bwg:helena": [
+    "women-helena-holy-cross.jpg"
+  ],
+  "bwg:monica": [
+    "women-monica-and-augustine.jpg"
+  ],
+  "bwg:clotilde": [
+    "women-clotilde-queen-of-franks.jpg"
+  ],
+  "bwg:hildegard": [
+    "women-hildegard-of-bingen.jpg"
+  ],
+  "bwg:elizabeth": [
+    "women-elizabeth-of-hungary.jpg"
+  ],
+  "bwg:renee": [
+    "women-renee-duchess-of-ferrara.jpg"
+  ],
+  "bwg:idelette": [
+    "women-idelette-de-bure.jpg"
+  ],
+  "bwg:jeanne": [
+    "women-jeanne-queen-of-navarre.jpg"
+  ],
+  "bwg:sarah-edwards": [
+    "women-sarah-edwards-northampton.jpg"
+  ],
+  "bwg:sarah-osborn": [
+    "women-sarah-osborn-newport.jpg"
+  ],
+  "bwg:abigail": [
+    "women-abigail-adams.jpg"
+  ],
+  "bwg:gladys": [
+    "women-gladys-aylward.jpg"
+  ],
+  "era:be-tribes|Judah": [
+    "exodus-judges-judea.jpg"
+  ],
+  "era:be-tribes|Simeon": [
+    "creation-patriarchs-beersheba.jpg"
+  ],
+  "era:be-tribes|Benjamin": [
+    "exodus-judges-gibeon.jpg"
+  ],
+  "era:be-tribes|Dan": [
+    "creation-patriarchs-dan.jpg"
+  ],
+  "era:be-tribes|Ephraim": [
+    "hannah-praying-shiloh-tabernacle.jpg"
+  ],
+  "era:be-tribes|Manasseh (west)": [
+    "exodus-judges-samaria.jpg"
+  ],
+  "era:be-tribes|Manasseh (east)": [
+    "creation-patriarchs-hauran.jpg"
+  ],
+  "era:be-tribes|Issachar": [
+    "exodus-judges-jezreel.jpg"
+  ],
+  "era:be-tribes|Zebulun": [
+    "tribe-zebulun-lower-galilee.jpg"
+  ],
+  "era:be-tribes|Asher": [
+    "exodus-judges-achziv.jpg"
+  ],
+  "era:be-tribes|Naphtali": [
+    "atlas-lake-hula.jpg"
+  ],
+  "era:be-tribes|Reuben": [
+    "exodus-judges-heshbon.jpg"
+  ],
+  "era:be-tribes|Gad": [
+    "exodus-judges-gilead.jpg"
+  ],
+  "era:be-tribes|Kedesh (City of Refuge)": [
+    "exodus-judges-kedesh.jpg"
+  ],
+  "era:be-tribes|Shechem (City of Refuge)": [
+    "creation-patriarchs-shechem.jpg"
+  ],
+  "era:be-tribes|Hebron (City of Refuge)": [
+    "exodus-judges-hebron.jpg"
+  ],
+  "era:be-tribes|Bezer (City of Refuge)": [
+    "exodus-judges-arnon.jpg"
+  ],
+  "era:be-tribes|Ramoth-gilead (City of Refuge)": [
+    "refuge-ramoth-gilead.jpg"
+  ],
+  "era:be-tribes|Golan (City of Refuge)": [
+    "exodus-judges-golan.jpg"
+  ],
+  "bg:tl-bethlehem-birth": [
+    "nativity-bethlehem-shepherds.jpg",
+    "wise-men-magi-star-bethlehem.jpg"
+  ],
+  "bg:tl-egypt-flight": [
+    "life-jesus-flight-into-egypt.jpg"
+  ],
+  "bgc:susa": [
+    "atlas-susa.jpg"
+  ],
+  "bjb:sabeans": [
+    "intertest-saba-inscription.jpg"
+  ],
+  "bjb:chaldeans": [
+    "intertest-euphrates-babylonia.jpg"
+  ],
+  "era:be-joshua|Hebron (Valley of Eshcol)": [
+    "kingdoms-machpelah.jpg"
+  ],
+  "era:be-judges|Mount Tabor": [
+    "exodus-judges-daberath.jpg"
+  ],
+  "era:be-judges|Kishon River": [
+    "deborah-barak-kishon-river.jpg",
+    "atlas-kishon.jpg"
+  ],
+  "era:be-ruth-samuel|Moab": [
+    "exodus-judges-moab.jpg"
+  ],
+  "era:be-ruth-samuel|Bethlehem": [
+    "ruth-boaz-bethlehem.jpg",
+    "ruth-and-naomi-bethlehem-fields.jpg"
+  ],
+  "era:be-highways-geo|Gaza (Via Maris Coastal Road)": [
+    "exodus-judges-gaza.jpg"
+  ],
+  "era:be-highways-geo|Megiddo (Via Maris Pass)": [
+    "church-history-arch-megiddo-gate.jpg"
+  ],
+  "bt-terr-tribes|East Manasseh (Bashan & Gilead)": [
+    "creation-patriarchs-hauran.jpg",
+    "/bible-migrations/img/tribe-manasseh.png"
+  ],
+  "bt-terr-tribes|West Manasseh": [
+    "exodus-judges-samaria.jpg",
+    "/bible-migrations/img/tribe-manasseh.png"
+  ],
+  "bt-wk-era-3|Arameans": [
+    "intertest-damascus.jpg"
+  ],
+  "bt-wk-era-3|Zhou Dynasty China": [
+    "kingdom-zhou-china.jpg"
+  ],
+  "bt-wk-era-4|Arameans": [
+    "intertest-damascus.jpg"
+  ],
+  "bt-wk-era-4|Zhou Dynasty China": [
+    "kingdom-zhou-china.jpg"
+  ],
+  "bm:reuben": [
+    "migration-france-paris.jpg"
+  ],
+  "bm:levi": [
+    "events-tools-aaron-priest.jpg"
+  ],
+  "bm:judah": [
+    "kingdoms-hebron-david.jpg"
+  ],
+  "bm:ephraim": [
+    "migration-britain.jpg"
+  ],
+  "bm:gw-canada": [
+    "migration-canada-quebec.jpg"
+  ],
+  "bm:gw-australia": [
+    "migration-australia.jpg"
+  ],
+  "bm:gw-newzealand": [
+    "migration-new-zealand.jpg"
+  ],
+  "bm:doc-arbroath": [
+    "declaration-of-arbroath-1320.jpg"
+  ],
+  "bec:cyrus-cylinder": [
+    "church-history-arch-cyrus-cylinder.jpg",
+    "cyrus-decree-babylon-539bc.jpg"
+  ],
+  "ba-jrn-stations42|29. Hor-haggidgad": [
+    "exodus-judges-arabah.jpg"
+  ],
+  "ba-jrn-stations42|36. Punon": [
+    "exodus-judges-bozrah.jpg"
+  ],
+  "bp-levitical-cities|Holon": [
+    "exodus-judges-libnah.jpg"
+  ],
+  "bp-levitical-cities|Kedemoth": [
+    "exodus-judges-arnon.jpg"
+  ],
+  "bch:crus-constantinople-717": [
+    "crusade-constantinople-717.jpg"
+  ],
+  "bch:crus-clermont": [
+    "crusade-council-clermont.jpg"
+  ],
+  "bch:crus-antioch": [
+    "crusade-siege-antioch.jpg"
+  ],
+  "bch:crus-hattin": [
+    "crusade-battle-hattin.jpg"
+  ],
+  "bch:crus-acre-arsuf": [
+    "crusade-siege-acre.jpg"
+  ],
+  "bch:crus-constantinople-1204": [
+    "crusade-fourth-constantinople.jpg"
+  ],
+  "bch:crus-acre-1291": [
+    "crusade-old-city-acre.jpg"
+  ],
+  "bch:crus-reconquista": [
+    "crusade-granada.jpg"
+  ],
+  "blr:lib-geneva": [
+    "church-history-arch-reformation-wall.jpg"
+  ],
+  "blr:lib-hartford": [
+    "church-history-arch-fundamental-orders.jpg"
+  ],
+  "blr:lib-bill-of-rights": [
+    "liberty-bill-of-rights.jpg"
+  ],
+  "era:be-battles-philistines|Michmash (Jonathan's Raid)": [
+    "exodus-judges-geba.jpg"
+  ],
+  "era:be-battles-philistines|Valley of Elah (David & Goliath)": [
+    "david-goliath-elah.jpg"
+  ],
+  "era:be-kings|Damascus": [
+    "intertest-damascus.jpg"
+  ],
+  "era:be-exile|Nineveh": [
+    "atlas-habor.jpg"
+  ],
+  "era:be-world-empires|Nineveh (Neo-Assyrian Capital)": [
+    "atlas-nineveh.jpg"
+  ],
+  "era:be-bible-books|Susa (Book of Esther)": [
+    "events-tools-haman.jpg"
+  ],
+  "era:be-maccabees-herod|Caesarea Maritima (Herod's Harbor City)": [
+    "life-jesus-herod-the-great.jpg"
+  ],
+  "era:be-paul|Antioch (Syria)": [
+    "early-church-antioch-church.jpg"
+  ],
+  "era:be-apostles|Antioch (Syria)": [
+    "church-history-arch-ignatius.jpg"
+  ],
+  "ba-languages|Biblical Hebrew (Canaan & Judah)": [
+    "intertest-great-isaiah-scroll.jpg"
+  ],
+  "ba-languages|Imperial & Biblical Aramaic (Fertile Crescent & Persia)": [
+    "language-aramaic-manuscript.jpg"
+  ],
+  "ba-languages|Koine Greek (Septuagint & New Testament World)": [
+    "language-greek-manuscript.jpg"
+  ]
+});
+  Object.assign(AUTO_SELECTED, {
+  "Women of God Who Shaped History (AD 326–1940)||Helena — Mother of Constantine & the Power of Grace": [
+    "women-helena-holy-cross.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Monica — Mother of Augustine & Stubborn Prayer": [
+    "women-monica-and-augustine.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Clotilde — Queen of the Franks & the Baptism of Clovis": [
+    "women-clotilde-queen-of-franks.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Hildegard of Bingen — Visionary, Preacher & Reformer": [
+    "women-hildegard-of-bingen.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Elizabeth of Hungary — Servant to the Poor": [
+    "women-elizabeth-of-hungary.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Renée of France — Duchess of Ferrara, Protector of Reformers": [
+    "women-renee-duchess-of-ferrara.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Idelette de Bure — Wife of John Calvin & Quiet Encourager": [
+    "women-idelette-de-bure.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Jeanne d'Albret — Queen of Navarre & Defender of the Reformed Faith": [
+    "women-jeanne-queen-of-navarre.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Sarah Pierrepont Edwards — Mother Extraordinaire of the Great Awakening": [
+    "women-sarah-edwards-northampton.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Sarah Osborn — Newport Schoolmistress, Prayer Meetings & Revival": [
+    "women-sarah-osborn-newport.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Abigail Adams — Quiet Counselor of the American Founding": [
+    "women-abigail-adams.jpg"
+  ],
+  "Women of God Who Shaped History (AD 326–1940)||Gladys Aylward — Missionary to China & Unrelenting Love": [
+    "women-gladys-aylward.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Judah": [
+    "exodus-judges-judea.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Simeon": [
+    "creation-patriarchs-beersheba.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Benjamin": [
+    "exodus-judges-gibeon.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Dan": [
+    "creation-patriarchs-dan.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Ephraim": [
+    "hannah-praying-shiloh-tabernacle.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Manasseh (west)": [
+    "exodus-judges-samaria.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Manasseh (east)": [
+    "creation-patriarchs-hauran.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Issachar": [
+    "exodus-judges-jezreel.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Zebulun": [
+    "tribe-zebulun-lower-galilee.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Asher": [
+    "exodus-judges-achziv.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Naphtali": [
+    "atlas-lake-hula.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Reuben": [
+    "exodus-judges-heshbon.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Gad": [
+    "exodus-judges-gilead.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Kedesh (City of Refuge)": [
+    "exodus-judges-kedesh.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Shechem (City of Refuge)": [
+    "creation-patriarchs-shechem.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Hebron (City of Refuge)": [
+    "exodus-judges-hebron.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Bezer (City of Refuge)": [
+    "exodus-judges-arnon.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Ramoth-gilead (City of Refuge)": [
+    "refuge-ramoth-gilead.jpg"
+  ],
+  "Twelve Tribes & Cities of Refuge||Golan (City of Refuge)": [
+    "exodus-judges-golan.jpg"
+  ],
+  "Biblical Languages (Hebrew, Aramaic, Greek)||Biblical Hebrew (Canaan & Judah)": [
+    "intertest-great-isaiah-scroll.jpg"
+  ],
+  "Biblical Languages (Hebrew, Aramaic, Greek)||Imperial & Biblical Aramaic (Fertile Crescent & Persia)": [
+    "language-aramaic-manuscript.jpg"
+  ],
+  "Biblical Languages (Hebrew, Aramaic, Greek)||Koine Greek (Septuagint & New Testament World)": [
+    "language-greek-manuscript.jpg"
+  ],
+  "Promised Land Covenant Boundaries||Abrahamic Land Grant (Nile to Euphrates)": [
+    "intertest-carchemish-euphrates.jpg"
+  ],
+  "Promised Land Covenant Boundaries||Mosaic Boundary of Canaan (Numbers 34)": [
+    "exodus-judges-nebo.jpg"
+  ],
+  "Promised Land Covenant Boundaries||David & Solomon's Maximum Kingdom": [
+    "exodus-judges-judea.jpg"
+  ],
+  "Promised Land Covenant Boundaries||Ezekiel's Restored Land (Ezekiel 47–48)": [
+    "exodus-judges-jordan-valley.jpg"
+  ],
+  "Play Timeline: Tribe Migrations & Heraldry||Battle of Arausio": [
+    "migration-battle-arausio.jpg"
+  ],
+  "Play Timeline: Tribe Migrations & Heraldry||Battle of Aquae Sextiae": [
+    "migration-battle-aquae-sextiae.jpg"
+  ],
+  "Play Tribe Migrations Timeline||Battle of Arausio": [
+    "migration-battle-arausio.jpg"
+  ],
+  "Play Tribe Migrations Timeline||Battle of Aquae Sextiae": [
+    "migration-battle-aquae-sextiae.jpg"
+  ],
+  "Play Timeline: Life of Jesus (3 BC – AD 31)||Bethlehem — Birth of Jesus (Feast of Trumpets / Tishri 1)": [
+    "nativity-bethlehem-shepherds.jpg",
+    "wise-men-magi-star-bethlehem.jpg"
+  ],
+  "Play Timeline: Life of Jesus (3 BC – AD 31)||Egypt (Heliopolis / Memphis) — Flight from Herod & Return to Nazareth": [
+    "life-jesus-flight-into-egypt.jpg"
+  ],
+  "Ancient Near East & Genesis Context (c. 4000–1750 BC)||Susa — Hammurabi's Stele Discovered (1901)": [
+    "atlas-susa.jpg"
+  ],
+  "Ancient Near East & Genesis Context (c. 4000–1750 BC)||Old Babylonian Empire · Hammurabi (c. 1792–1750 BC)": [
+    "atlas-babylon.jpg"
+  ],
+  "Book of Job & Land of Uz (c. 2100–1900 BC)||Sabean Raid from Southern Arabia (Sheba → Uz)": [
+    "intertest-saba-inscription.jpg"
+  ],
+  "Book of Job & Land of Uz (c. 2100–1900 BC)||Chaldean Raid from Lower Euphrates (Chaldea → Uz)": [
+    "intertest-euphrates-babylonia.jpg"
+  ],
+  "Joshua's Campaigns & 12 Spies||Hebron (Valley of Eshcol)": [
+    "kingdoms-machpelah.jpg"
+  ],
+  "Judges (Gideon, Deborah, Ehud, Jephthah, Samson)||Mount Tabor": [
+    "exodus-judges-daberath.jpg"
+  ],
+  "Judges (Gideon, Deborah, Ehud, Jephthah, Samson)||Kishon River": [
+    "deborah-barak-kishon-river.jpg",
+    "atlas-kishon.jpg"
+  ],
+  "Ruth & Samuel||Moab": [
+    "exodus-judges-moab.jpg"
+  ],
+  "Ruth & Samuel||Bethlehem": [
+    "ruth-boaz-bethlehem.jpg",
+    "ruth-and-naomi-bethlehem-fields.jpg"
+  ],
+  "The King's Highway & Biblical Mountains / Rivers||Gaza (Via Maris Coastal Road)": [
+    "exodus-judges-gaza.jpg"
+  ],
+  "The King's Highway & Biblical Mountains / Rivers||Megiddo (Via Maris Pass)": [
+    "church-history-arch-megiddo-gate.jpg"
+  ],
+  "Territories: 12 Tribes of Israel & Neighbors||East Manasseh (Bashan & Gilead)": [
+    "creation-patriarchs-hauran.jpg",
+    "/bible-migrations/img/tribe-manasseh.png"
+  ],
+  "Territories: 12 Tribes of Israel & Neighbors||West Manasseh": [
+    "exodus-judges-samaria.jpg",
+    "/bible-migrations/img/tribe-manasseh.png"
+  ],
+  "Egypt, Hittites & the Judges World (c. 1400–1200 BC)||Egyptian control in Canaan & Syria (c. 1400 BC)": [
+    "exodus-judges-amarna.jpg"
+  ],
+  "World Kingdoms: 1050–930 BC||Arameans": [
+    "intertest-damascus.jpg"
+  ],
+  "World Kingdoms: 1050–930 BC||Zhou Dynasty China": [
+    "kingdom-zhou-china.jpg"
+  ],
+  "World Kingdoms: 930–586 BC||Arameans": [
+    "intertest-damascus.jpg"
+  ],
+  "World Kingdoms: 930–586 BC||Zhou Dynasty China": [
+    "kingdom-zhou-china.jpg"
+  ],
+  "Persian Empire, Cyrus & Return from Exile (c. 539–330 BC)||Cyrus Cylinder & the Decree of Return": [
+    "church-history-arch-cyrus-cylinder.jpg",
+    "cyrus-decree-babylon-539bc.jpg"
+  ],
+  "Biblical Covenants||New Covenant Prophesied": [
+    "covenant-jeremiah.jpg"
+  ],
+  "42 Wilderness Stations (Numbers 33)||29. Hor-haggidgad": [
+    "exodus-judges-arabah.jpg"
+  ],
+  "42 Wilderness Stations (Numbers 33)||36. Punon": [
+    "exodus-judges-bozrah.jpg"
+  ],
+  "48 Levitical Cities & 6 Cities of Refuge (c. 1400 BC)||Holon": [
+    "exodus-judges-libnah.jpg"
+  ],
+  "48 Levitical Cities & 6 Cities of Refuge (c. 1400 BC)||Kedemoth": [
+    "exodus-judges-arnon.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Constantinople — Siege of Constantinople": [
+    "crusade-constantinople-717.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Clermont-Ferrand, France — Council of Clermont & the Call of the First Crusade": [
+    "crusade-council-clermont.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Antioch on the Orontes — Siege of Antioch": [
+    "crusade-siege-antioch.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Horns of Hattin (near Tiberias) — Battle of Hattin & Saladin Retakes Jerusalem": [
+    "crusade-battle-hattin.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Acre & Arsuf — Third Crusade, Siege of Acre & Battle of Arsuf": [
+    "crusade-siege-acre.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Constantinople — Fourth Crusade Sacks Constantinople": [
+    "crusade-fourth-constantinople.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Acre — Fall of Acre & End of the Mainland Crusader States": [
+    "crusade-old-city-acre.jpg"
+  ],
+  "Crusades & Christian–Islamic Conflicts (AD 636–1683)||Granada, Spain — The Reconquista from Covadonga to Granada": [
+    "crusade-granada.jpg"
+  ],
+  "Biblical Roots of American Liberty & the Constitution (1540s–1791)||Geneva — Biblical Covenant Government & Limited Civil Authority": [
+    "church-history-arch-reformation-wall.jpg"
+  ],
+  "Biblical Roots of American Liberty & the Constitution (1540s–1791)||Hartford — The Fundamental Orders of Connecticut": [
+    "church-history-arch-fundamental-orders.jpg"
+  ],
+  "Biblical Roots of American Liberty & the Constitution (1540s–1791)||New York — The Bill of Rights & Freedom of Conscience": [
+    "liberty-bill-of-rights.jpg"
+  ],
+  "Biblical Battles & Philistine Wars||Michmash (Jonathan's Raid)": [
+    "exodus-judges-geba.jpg"
+  ],
+  "Biblical Battles & Philistine Wars||Valley of Elah (David & Goliath)": [
+    "david-goliath-elah.jpg"
+  ],
+  "Kings Saul, David & Solomon||Damascus": [
+    "intertest-damascus.jpg"
+  ],
+  "Divided Kingdom & Exiles||Nineveh": [
+    "atlas-habor.jpg"
+  ],
+  "Biblical World Empires||Nineveh (Neo-Assyrian Capital)": [
+    "atlas-nineveh.jpg"
+  ],
+  "Where Books of the Bible Were Written||Susa (Book of Esther)": [
+    "events-tools-haman.jpg"
+  ],
+  "Maccabees & Israel under Herod the Great||Caesarea Maritima (Herod's Harbor City)": [
+    "life-jesus-herod-the-great.jpg"
+  ],
+  "Paul's Missionary Journeys||Antioch (Syria)": [
+    "early-church-antioch-church.jpg"
+  ],
+  "Peter & Early Apostles||Antioch (Syria)": [
+    "church-history-arch-ignatius.jpg"
+  ]
+});
+  Object.assign(STUDY_KEYS, {
+  "be-tribes|Simeon": [
+    "creation-patriarchs-beersheba.jpg"
+  ],
+  "be-tribes|Benjamin": [
+    "exodus-judges-gibeon.jpg"
+  ],
+  "be-tribes|Dan": [
+    "creation-patriarchs-dan.jpg"
+  ],
+  "be-tribes|Ephraim": [
+    "hannah-praying-shiloh-tabernacle.jpg"
+  ],
+  "be-tribes|Manasseh (west)": [
+    "exodus-judges-samaria.jpg"
+  ],
+  "be-tribes|Manasseh (east)": [
+    "creation-patriarchs-hauran.jpg"
+  ],
+  "be-tribes|Issachar": [
+    "exodus-judges-jezreel.jpg"
+  ],
+  "be-tribes|Zebulun": [
+    "tribe-zebulun-lower-galilee.jpg"
+  ],
+  "be-tribes|Asher": [
+    "exodus-judges-achziv.jpg"
+  ],
+  "be-tribes|Naphtali": [
+    "atlas-lake-hula.jpg"
+  ],
+  "be-tribes|Reuben": [
+    "exodus-judges-heshbon.jpg"
+  ],
+  "be-tribes|Gad": [
+    "exodus-judges-gilead.jpg"
+  ],
+  "bt-play-tribe-migrations|Battle of Arausio": [
+    "migration-battle-arausio.jpg"
+  ],
+  "bt-play-tribe-migrations|Battle of Aquae Sextiae": [
+    "migration-battle-aquae-sextiae.jpg"
+  ],
+  "bm-play-tribe-migrations|Battle of Arausio": [
+    "migration-battle-arausio.jpg"
+  ],
+  "bm-play-tribe-migrations|Battle of Aquae Sextiae": [
+    "migration-battle-aquae-sextiae.jpg"
+  ],
+  "bcf-adam-to-jesus|Methuselah": [
+    "patriarch-methuselah.jpg"
+  ],
+  "bcf-adam-to-jesus|Shem": [
+    "covenant-rainbow-altar-stones.jpg"
+  ],
+  "bcf-adam-to-jesus|Salah": [
+    "creation-patriarchs-uruk.jpg"
+  ],
+  "bcf-adam-to-jesus|Eber": [
+    "creation-patriarchs-semites.jpg"
+  ],
+  "bcf-adam-to-jesus|Terah": [
+    "patriarch-terah.jpg"
+  ],
+  "ba-ev-covenants|New Covenant Prophesied": [
+    "covenant-jeremiah.jpg"
+  ],
+  "ba-jrn-stations42|29. Hor-haggidgad": [
+    "exodus-judges-arabah.jpg"
+  ],
+  "ba-jrn-stations42|36. Punon": [
+    "exodus-judges-bozrah.jpg"
+  ],
+  "btl-kings-prophets|Zimri": [
+    "hosea-samaria-northern-kingdom.jpg"
+  ],
+  "btl-kings-prophets|Jehu": [
+    "church-history-arch-black-obelisk.jpg"
+  ],
+  "btl-kings-prophets|Shallum": [
+    "atlas-samaria-ruins.jpg"
+  ],
+  "btl-kings-prophets|Joash (Jehoash)": [
+    "solomons-temple-jerusalem.jpg"
+  ],
+  "btl-kings-prophets|Amon": [
+    "life-jesus-city-of-david.jpg"
+  ],
+  "btl-messianic-prophecies|Anointed to preach good news": [
+    "intertest-great-isaiah-scroll.jpg"
+  ],
+  "btl-messianic-prophecies|Sold for thirty pieces of silver": [
+    "ancient-biblical-coins-weights-shekel.jpg"
+  ],
+  "btl-messianic-prophecies|Mocked by onlookers": [
+    "life-jesus-trial-before-pilate.jpg"
+  ],
+  "btl-messianic-prophecies|Given gall and vinegar": [
+    "temple-veil-torn.jpg"
+  ],
+  "btl-revelation-ot-roots|Twenty-four elders": [
+    "isaiah-temple-vision.jpg"
+  ],
+  "btl-revelation-ot-roots|The sealed book": [
+    "john-patmos-revelation.jpg"
+  ],
+  "btl-revelation-ot-roots|Woman clothed with the sun, moon and stars": [
+    "events-tools-joseph-dreams.jpg"
+  ],
+  "btl-revelation-ot-roots|New Jerusalem coming down from God": [
+    "john-writing-revelation-patmos.jpg"
+  ],
+  "btl-weights-feasts|unit|Royal / Long Cubit": [
+    "solomons-temple-jerusalem.jpg"
+  ],
+  "btl-weights-feasts|unit|Span (Zeret)": [
+    "events-tools-ark-mercy-seat.jpg"
+  ],
+  "btl-weights-feasts|unit|Handbreadth (Tepach)": [
+    "events-tools-bronze-laver.jpg"
+  ],
+  "btl-weights-feasts|unit|Measuring Reed (Qaneh)": [
+    "new-jerusalem-revelation-vision.jpg"
+  ],
+  "btl-weights-feasts|unit|Bekah (Half-Shekel)": [
+    "intertest-yehud-coins.jpg"
+  ],
+  "btl-weights-feasts|unit|Assarion (Farthing)": [
+    "intertest-hasmonean-coin.jpg"
+  ],
+  "btl-weights-feasts|unit|Stater / Tyrian Shekel": [
+    "parable-lost-coin.jpg"
+  ],
+  "btl-weights-feasts|unit|Silver Talent (6,000 Denarii)": [
+    "intertest-persian-daric.jpg"
+  ],
+  "btl-elevation|Mount Hermon Slope": [
+    "atlas-lake-hula.jpg"
+  ],
+  "btl-elevation|Mount of Olives": [
+    "ascension-mount-of-olives.jpg"
+  ],
+  "btl-tabernacle-priesthood|gate": [
+    "tabernacle-wilderness-sinai.jpg"
+  ],
+  "btl-tabernacle-priesthood|mercy": [
+    "events-tools-uzzah.jpg"
+  ],
+  "btl-jesus-genealogy|Cainan|Genesis 11:10–26": [
+    "creation-patriarchs-nippur.jpg"
+  ],
+  "btl-jesus-genealogy|Esrom (Hezron)|Ruth 4:18–19": [
+    "creation-patriarchs-goshen.jpg"
+  ],
+  "btl-jesus-genealogy|Aram (Ram)|Ruth 4:19": [
+    "exodus-judges-israel-in-egypt.jpg"
+  ],
+  "btl-jesus-genealogy|Aminadab|Ruth 4:19–20": [
+    "parting-of-the-red-sea-exodus.jpg"
+  ],
+  "btl-jesus-genealogy|Naasson (Nahshon)|Ruth 4:20": [
+    "crossing-jordan-ark-gilgal.jpg"
+  ],
+  "btl-jesus-genealogy|Salmon|Ruth 4:20–21": [
+    "exodus-judges-rahab.jpg"
+  ],
+  "btl-jesus-genealogy|Amon|Matthew 1:10": [
+    "life-jesus-city-of-david.jpg"
+  ],
+  "btl-genealogy-lifespans|Methuselah": [
+    "patriarch-methuselah.jpg"
+  ],
+  "btl-genealogy-lifespans|Shem": [
+    "covenant-rainbow-altar-stones.jpg"
+  ],
+  "btl-genealogy-lifespans|Shelah": [
+    "creation-patriarchs-uruk.jpg"
+  ],
+  "btl-genealogy-lifespans|Eber": [
+    "creation-patriarchs-semites.jpg"
+  ],
+  "btl-genealogy-lifespans|Terah": [
+    "patriarch-terah.jpg"
+  ],
+  "btl-jesus-genealogy|Mathusala (Methuselah)|Genesis 5": [
+    "patriarch-methuselah.jpg"
+  ],
+  "btl-jesus-genealogy|Sem (Shem)|Genesis 5:32; 11:10": [
+    "covenant-rainbow-altar-stones.jpg"
+  ],
+  "btl-jesus-genealogy|Sala (Salah)|Genesis 11:10–26": [
+    "creation-patriarchs-uruk.jpg"
+  ],
+  "btl-jesus-genealogy|Heber (Eber)|Genesis 11:10–26": [
+    "creation-patriarchs-semites.jpg"
+  ],
+  "btl-jesus-genealogy|Thara (Terah)|Genesis 11:10–26": [
+    "patriarch-terah.jpg"
+  ],
+  "btl-jesus-genealogy|Obed|Ruth 4:17, 21–22": [
+    "ruth-and-naomi-bethlehem-fields.jpg"
+  ],
+  "btl-jesus-genealogy|Eliakim|Matthew 1:13": [
+    "adam-to-jesus-generations-scroll.jpg"
+  ],
+  "btl-jesus-genealogy|Sadoc (Zadok)|Matthew 1:14": [
+    "nehemiah-rebuilding-walls.jpg"
+  ],
+  "btl-jesus-genealogy|Eliud|Matthew 1:14": [
+    "micah-bethlehem-prophecy-hills.jpg"
+  ],
+  "btl-jesus-genealogy|Matthan|Matthew 1:15": [
+    "life-jesus-judean-hills.jpg"
+  ],
+  "btl-jesus-genealogy|Mattatha|Luke 3:31": [
+    "life-jesus-city-of-david.jpg"
+  ],
+  "btl-jesus-genealogy|Melea|Luke 3:31": [
+    "exodus-judges-judea.jpg"
+  ],
+  "btl-jesus-genealogy|Jonan|Luke 3:30": [
+    "nehemiah-rebuilding-walls.jpg"
+  ],
+  "btl-jesus-genealogy|Juda (Judah)|Luke 3:30": [
+    "micah-bethlehem-prophecy-hills.jpg"
+  ],
+  "btl-jesus-genealogy|Levi|Luke 3:29": [
+    "life-jesus-judean-hills.jpg"
+  ],
+  "btl-jesus-genealogy|Jorim|Luke 3:29": [
+    "where-bible-books-were-written-scrolls.jpg"
+  ],
+  "btl-jesus-genealogy|Jose|Luke 3:29": [
+    "kingdoms-david-tomb.jpg"
+  ],
+  "btl-jesus-genealogy|Elmodam|Luke 3:28": [
+    "events-tools-nazareth.jpg"
+  ],
+  "btl-jesus-genealogy|Addi|Luke 3:28": [
+    "ancient-jerusalem-second-temple-model.jpg"
+  ],
+  "btl-jesus-genealogy|Neri|Luke 3:27": [
+    "church-history-arch-aleppo.jpg"
+  ],
+  "btl-jesus-genealogy|Joanna|Luke 3:27": [
+    "life-jesus-city-of-david.jpg"
+  ],
+  "btl-jesus-genealogy|Joseph|Luke 3:26": [
+    "exodus-judges-judea.jpg"
+  ],
+  "btl-jesus-genealogy|Nagge|Luke 3:25": [
+    "nehemiah-rebuilding-walls.jpg"
+  ],
+  "btl-jesus-genealogy|Naum|Luke 3:25": [
+    "dead-sea-scrolls-qumran-caves.jpg"
+  ],
+  "btl-jesus-genealogy|Mattathias|Luke 3:25": [
+    "dead-sea-scrolls-qumran-caves.jpg"
+  ],
+  "btl-jesus-genealogy|Janna|Luke 3:24": [
+    "micah-bethlehem-prophecy-hills.jpg"
+  ],
+  "btl-jesus-genealogy|Levi|Luke 3:24": [
+    "life-jesus-judean-hills.jpg"
+  ],
+  "btl-jesus-genealogy|Heli|Luke 3:23": [
+    "where-bible-books-were-written-scrolls.jpg"
+  ]
+});
+  Object.assign(SCENE_CATALOG, {
+  "women-helena-holy-cross.jpg": [
+    "Helena, Mother of Constantine",
+    "c. AD 326–328 · 1 Timothy 2:1–4",
+    "Helena traveled to the Holy Land and supported the building of churches at Bethlehem and Jerusalem."
+  ],
+  "women-monica-and-augustine.jpg": [
+    "Monica and Augustine",
+    "AD 386–387 · Luke 18:1; James 5:16",
+    "Monica prayed faithfully for her son Augustine and rejoiced at his conversion to Christ."
+  ],
+  "women-clotilde-queen-of-franks.jpg": [
+    "Clotilde, Queen of the Franks",
+    "c. AD 496–508 · 1 Peter 3:1–4",
+    "Clotilde's Christian faith influenced her husband Clovis, who was baptized at Reims."
+  ],
+  "women-hildegard-of-bingen.jpg": [
+    "Hildegard of Bingen Recording Her Visions",
+    "AD 1150–1179 · Joel 2:28",
+    "Hildegard, abbess at Rupertsberg near Bingen, wrote of her visions and composed hymns of worship."
+  ],
+  "women-elizabeth-of-hungary.jpg": [
+    "Elizabeth of Hungary",
+    "AD 1228–1231 · Matthew 25:35–40",
+    "Elizabeth gave her possessions to care for the poor and sick and founded a hospital at Marburg."
+  ],
+  "women-renee-duchess-of-ferrara.jpg": [
+    "Renée of France, Duchess of Ferrara",
+    "AD 1535–1536 · Hebrews 13:2–3",
+    "Renée sheltered reformers and others seeking refuge at her court in Ferrara."
+  ],
+  "women-idelette-de-bure.jpg": [
+    "Idelette de Bure",
+    "AD 1540–1549 · Proverbs 31:10–12",
+    "Idelette supported her husband John Calvin and welcomed refugees and the sick into their home in Geneva."
+  ],
+  "women-jeanne-queen-of-navarre.jpg": [
+    "Jeanne d'Albret, Queen of Navarre",
+    "AD 1560–1572 · Joshua 24:15",
+    "Jeanne established Reformed worship in her kingdom and supported the translation of the New Testament into Basque."
+  ],
+  "women-sarah-edwards-northampton.jpg": [
+    "Northampton, Home of Sarah Edwards",
+    "AD 1742 · Proverbs 31:26–28",
+    "Northampton, Massachusetts, where Sarah Edwards raised her family and encouraged her husband during the Great Awakening."
+  ],
+  "women-sarah-osborn-newport.jpg": [
+    "Washington Square in Newport",
+    "AD 1766–1767 · Acts 12:12",
+    "Newport, Rhode Island, where Sarah Osborn taught school and led large gatherings for prayer during a revival."
+  ],
+  "women-abigail-adams.jpg": [
+    "Abigail Adams",
+    "AD 1776 · Proverbs 31:26; Micah 6:8",
+    "Abigail Adams counseled her husband John Adams through letters during the American Revolution and urged justice and mercy."
+  ],
+  "women-gladys-aylward.jpg": [
+    "Gladys Aylward, Missionary in China",
+    "AD 1932–1940 · Isaiah 6:8; Mark 10:14",
+    "Gladys Aylward served in Yangcheng, Shanxi, sharing the Gospel and caring for children, whom she led to safety during the war."
+  ],
+  "language-aramaic-manuscript.jpg": [
+    "An Aramaic Targum Manuscript",
+    "Daniel 2:4; Ezra 4:8; Genesis 31:47",
+    "Aramaic was widely used across the ancient Near East. Parts of Daniel and Ezra are written in Aramaic, and the Targums rendered Scripture into Aramaic."
+  ],
+  "language-greek-manuscript.jpg": [
+    "A Greek Papyrus of Paul's Letters",
+    "John 19:20; Acts 21:37",
+    "The New Testament was written in Koine Greek, the common language through which the Gospel spread across the Roman world."
+  ],
+  "tribe-zebulun-lower-galilee.jpg": [
+    "The Hills of Lower Galilee",
+    "Joshua 19:10–16",
+    "Zebulun received land in the hills of Lower Galilee, north of Issachar."
+  ],
+  "refuge-ramoth-gilead.jpg": [
+    "The Highlands of Gilead near Ajlun",
+    "Deuteronomy 4:43; Joshua 20:8",
+    "Ramoth-gilead, in the hills of Gilead east of the Jordan, was the central City of Refuge for the tribes east of the river."
+  ],
+  "patriarch-methuselah.jpg": [
+    "Methuselah",
+    "Genesis 5:25–27",
+    "Methuselah, the son of Enoch and father of Lamech, lived 969 years, the longest life recorded in Scripture."
+  ],
+  "patriarch-terah.jpg": [
+    "Terah and the Departure of Abram",
+    "Genesis 11:26–32",
+    "Terah took his son Abram from Ur of the Chaldees toward Canaan, and the family settled in Haran, where Terah died."
+  ],
+  "crusade-council-clermont.jpg": [
+    "The Council of Clermont",
+    "AD 1095",
+    "At the Council of Clermont in November 1095, Urban II called for the expedition that became the First Crusade."
+  ],
+  "crusade-siege-antioch.jpg": [
+    "The Siege of Antioch",
+    "AD 1097–1098",
+    "The armies of the First Crusade besieged Antioch for many months before capturing the city in June 1098."
+  ],
+  "crusade-battle-hattin.jpg": [
+    "Saladin and Guy of Lusignan after Hattin",
+    "AD 1187",
+    "Saladin defeated the army of the Kingdom of Jerusalem at the Horns of Hattin and captured King Guy of Lusignan."
+  ],
+  "crusade-siege-acre.jpg": [
+    "The Siege of Acre during the Third Crusade",
+    "AD 1189–1191",
+    "Richard I of England and Philip II of France joined the siege of Acre, which ended with the city's surrender in 1191."
+  ],
+  "crusade-fourth-constantinople.jpg": [
+    "The Fourth Crusade Captures Constantinople",
+    "AD 1204",
+    "The Fourth Crusade turned against Constantinople and sacked the Christian city in April 1204."
+  ],
+  "crusade-granada.jpg": [
+    "The Surrender of Granada",
+    "AD 1492",
+    "The surrender of Granada to Ferdinand and Isabella in January 1492 ended the last Muslim kingdom in Spain."
+  ],
+  "crusade-constantinople-717.jpg": [
+    "The Siege of Constantinople, AD 717–718",
+    "AD 717–718",
+    "Constantinople withstood a year-long siege by the armies of the Umayyad Caliphate."
+  ],
+  "crusade-old-city-acre.jpg": [
+    "The Old City of Acre",
+    "AD 1291",
+    "Acre was the last major stronghold of the Crusader Kingdom of Jerusalem on the mainland until the Mamluks captured it in 1291."
+  ],
+  "liberty-bill-of-rights.jpg": [
+    "The United States Bill of Rights",
+    "AD 1791 · Romans 14:5",
+    "The first ten amendments to the Constitution, ratified in 1791, protect freedom of religion, speech, and other liberties."
+  ],
+  "migration-battle-aquae-sextiae.jpg": [
+    "The Battle of Aquae Sextiae",
+    "102 BC",
+    "The Roman army of Marius defeated the Teutones and Ambrones near Aquae Sextiae in southern Gaul."
+  ],
+  "migration-battle-arausio.jpg": [
+    "A Roman Coin Commemorating Marius",
+    "105–101 BC",
+    "After the Roman defeat by the Cimbri at Arausio in 105 BC, Marius led Rome to victory over the Cimbri and Teutones."
+  ],
+  "migration-australia.jpg": [
+    "Botany Bay, Australia",
+    "AD 1788",
+    "The First Fleet from Britain arrived at Botany Bay in January 1788 and established a settlement at Sydney."
+  ],
+  "migration-new-zealand.jpg": [
+    "The Treaty of Waitangi",
+    "AD 1840",
+    "The Treaty of Waitangi was signed in 1840 between representatives of the British Crown and many Māori chiefs."
+  ],
+  "migration-britain.jpg": [
+    "The White Cliffs of Dover",
+    "Great Britain",
+    "The white cliffs of Dover stand on the southeastern coast of England, facing the European continent."
+  ],
+  "migration-canada-quebec.jpg": [
+    "The Habitation at Quebec",
+    "AD 1608",
+    "Samuel de Champlain founded Quebec in 1608, establishing a lasting center of French settlement in Canada."
+  ],
+  "migration-france-paris.jpg": [
+    "Notre-Dame Cathedral in Paris",
+    "France · Medieval period",
+    "Notre-Dame in Paris, begun in the twelfth century, became one of the great churches of medieval France."
+  ],
+  "jerusalem-jotapata.jpg": [
+    "The Ruins of Ancient Jotapata",
+    "AD 67",
+    "Vespasian's army besieged the fortified town of Jotapata in Galilee for forty-seven days before taking it."
+  ],
+  "covenant-jeremiah.jpg": [
+    "Jeremiah and the Promise of a New Covenant",
+    "Jeremiah 31:31–34",
+    "Jeremiah prophesied that the LORD would make a new covenant and write His law in the hearts of His people."
+  ],
+  "kingdom-zhou-china.jpg": [
+    "Bronze Bells of the Zhou Period",
+    "c. 1046–256 BC · China",
+    "Tuned bronze bells were used in ceremonial music during the Zhou dynasty in ancient China."
+  ]
+});
+  // End GS-351.
 
   var AUTO_PANELS = [["#br5-panel-bp-daniel-70-weeks .br5-body", ["daniel-70-weeks-jerusalem-decree.jpg"]], ["#br5-panel-bp-nebuchadnezzar-kingdoms .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-age-babylon-persia .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-levitical-cities .br5-body", ["cities-of-refuge-levitical-gates.jpg"]], ["#br3-panel-btl-weights-feasts .btl-body", ["hebrew-feasts-menorah-shofar.jpg", "ancient-biblical-coins-weights-shekel.jpg"]], ["#btl-panel-btl-parallel-timeline .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-panel-btl-genealogy .btl-body", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-kings-prophets .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-popup .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#bmt-panel .bmt-body", ["twelve-tribes-camp-banners-wilderness.jpg", "scythian-cimmerian-steppe-riders.jpg"]], ["#bcf-longevity-panel", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-tabernacle-priesthood .btl-body", ["wilderness-tabernacle-camp-sinai.jpg"]], ["#btl-panel-btl-revelation-ot-roots .btl-body", ["john-writing-revelation-patmos.jpg"]]];
 
