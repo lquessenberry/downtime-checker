@@ -101,7 +101,7 @@ input[type=search]:not(.search input),input[type=number],select,textarea{backgro
 .hero-stats{display:flex;gap:12px;flex-shrink:0}.hero-stats div{min-width:105px;text-align:center;padding:20px 12px;border:1px solid #344563;border-radius:12px;background:#08101f99}.hero-stats b{display:block;font:600 32px Georgia,serif;color:var(--gold2)}.hero-stats span{font-size:12px;color:var(--muted)}
 .home-section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-head h2{margin:0}.section-head a{font-size:13px}
 .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:15px}.feature,.category-card{display:flex;flex-direction:column;background:linear-gradient(145deg,#101c31,#0c1526);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--text);transition:border-color .15s,transform .15s}.feature:hover,.category-card:hover,.era:hover{border-color:var(--gold);transform:translateY(-2px);text-decoration:none}
-.feature>div{padding:18px;display:flex;flex-direction:column;flex:1}.feature p,.category-card p{font-size:14px;color:var(--muted);flex:1}.feature-img{width:100%;height:170px;object-fit:cover;object-position:center 25%}.read-more{font-size:13px;color:var(--gold2);font-weight:600}
+.feature>div{padding:18px;display:flex;flex-direction:column;flex:1}.feature p,.category-card p{font-size:14px;color:var(--muted);flex:1}.feature-img{width:100%;height:170px;object-fit:cover;object-position:center top}.read-more{font-size:13px;color:var(--gold2);font-weight:600}
 .timeline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.era{position:relative;display:flex;flex-direction:column;padding:18px;border:1px solid var(--line);border-top:2px solid #8d713b;border-radius:10px;background:var(--panel);transition:.15s}.era-num{position:absolute;right:15px;top:12px;font:24px Georgia,serif;color:#34435e}.era h3{font-size:18px;margin:6px 0 12px}.era>.muted{font-size:12px}
 .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.category-card{padding:18px}.category-card>span{font-size:12px;color:var(--gold)}
 .tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tool-link{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:14px}.tool-link:hover{border-color:var(--gold)}
@@ -158,11 +158,11 @@ dialog{width:96vw;min-width:0}
  .nav-link{padding:4px 6px}
 }
 
-.feature-img.prophecy-thumb{display:block;flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#091121}
+.feature-img.prophecy-thumb{display:block;flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center top;background:#091121}
 .feature-img.prophecy-thumb.feature-contain{object-fit:contain}
 @media(max-width:700px){.feature-img.prophecy-thumb{width:100%;height:auto;aspect-ratio:16/9}}
 
-.feature-img.card-thumb{display:block;flex:0 0 auto;width:calc(100% + 36px);max-width:none;margin:-18px -18px 16px;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#091121}
+.feature-img.card-thumb{display:block;flex:0 0 auto;width:calc(100% + 36px);max-width:none;margin:-18px -18px 16px;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center top;background:#091121}
 .era.pictured-card .era-num{top:auto;bottom:12px;right:15px;line-height:1}
 .tool-link.pictured-card{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:15px;overflow:hidden;font-weight:600}
 .tool-link.pictured-card .card-thumb{width:calc(100% + 30px);margin:-15px -15px 13px}
@@ -171,3 +171,9 @@ dialog{width:96vw;min-width:0}
  .category-card.pictured-card{padding:12px}
  .category-card.pictured-card .card-thumb{width:calc(100% + 24px);margin:-12px -12px 10px}
 }
+
+/* Keep heads and the tops of figures visible; show the entire statue and timeline. */
+.feature-img[src*="/nebuchadnezzar-statue-dream.jpg"],
+.feature-img[src*="/daniel2-statue.jpg"],
+.feature-img[src*="/daniel-70-weeks-timeline.svg"]{object-fit:contain;object-position:center top;background:#091121}
+.feature-img.prophecy-thumb.feature-contain,.feature-img.card-thumb.feature-contain{object-fit:contain;object-position:center;background:#091121}

@@ -2044,7 +2044,7 @@
     p.root.classList.add("btl-scc-panel");
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
-    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227m-337").then(function (data) {
+    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227n-337").then(function (data) {
       p.inited = true;
       var churches = data.churches || [];
       var cols = data.columns || [];
