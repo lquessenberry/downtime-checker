@@ -31,8 +31,8 @@
       desc: "Compare the First-Century literal days (AD 67–70) and the Historicist day-year interpretation (AD 508–1843), individually or side by side. Separate from Daniel 9's 70 Weeks." },
     { key: "bp-jesus-fulfilled-prophecies", name: "Prophecies Fulfilled by Jesus", group: PROPHECY_GROUP, sub: "365 Old Testament Prophecies · New Testament Fulfillments", color: "#facc15", yearStart: -3, yearEnd: 2026,
       desc: "365 Old Testament prophecies and foreshadowings with their New Testament fulfillments, dated locations from Bethlehem to the ascension, and Peter Stoner's probability estimates." },
-    { key: "bp-rev-seven-eras", name: "Revelation: 7 Churches by Prophetic Era", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 31–Present", color: "#a855f7",
-      desc: "All 7 Churches of Asia Minor & Patmos mapped with colored church-history era rings (AD 31 to Present), dates, and clickable KJV Scripture." },
+    { key: "bp-rev-seven-eras", name: "Seven Churches: Historical Cities & Church Ages", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 30–Present", color: "#a855f7",
+      desc: "All 7 Churches of Asia Minor & Patmos mapped. Compare the first-century cities and letters with the Church Ages of progressive decline, individually or side by side, with pictures and clickable KJV Scripture." },
     { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
       desc: "Colored expanding territories & Scripture pins for Babylon (Gold Head / Lion) and Medo-Persia (Silver Chest / Bear with 3 ribs: Lydia, Babylon, Egypt)." },
     { key: "bp-age-greece-diadochi", name: "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)", group: "bible-era-5", sub: "Prophetic Empires", color: "#f97316",
@@ -579,11 +579,17 @@
 
   function openRevSevenEras() {
     var key = "bp-rev-seven-eras";
-    var p = createPanel(key, "Revelation: 7 Churches by Prophetic Era (AD 31–Present)", {
+    var p = createPanel(key, "Seven Churches: Historical Cities & Church Ages", {
+      wide: true,
       onClose: function () { clearEntities(key); }
     });
-    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227i-335").then(function (data) {
+    p.root.classList.add("gca-panel");
+    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227j-336").then(function (data) {
       var list = data.sevenChurchesEras || [];
+      var ages = data.churchAges;
+      var G = root.GsaChurchAges;
+      var view = "first";
+      var markers = [];
       clearEntities(key);
       var Cesium = root.Cesium;
       if (Cesium) {
@@ -591,7 +597,7 @@
         list.forEach(function (c) {
           lineFlat.push(c.lon, c.lat);
           var col = Cesium.Color.fromCssColorString(c.color);
-          addEntity(key, {
+          var ent = addEntity(key, {
             name: c.name + " · " + c.era + " (" + c.dates + ")",
             position: Cesium.Cartesian3.fromDegrees(c.lon, c.lat, 80),
             ellipse: {
@@ -614,6 +620,7 @@
               disableDepthTestDistance: Number.POSITIVE_INFINITY
             }
           });
+          markers.push({ ent: ent, c: c });
         });
         addEntity(key, {
           polyline: {
@@ -625,35 +632,80 @@
         });
       }
 
-      p.body.innerHTML =
-        '<div class="br5-note">Historicist prophetic church-history eras across Asia Minor (Revelation 1–3). Click any church to fly to it or open its KJV letter.</div>' +
-        '<div class="br5-list brp-churches">' +
-          list.map(function (c, i) {
-            return '<div class="br5-item" data-ci="' + i + '">' +
-              '<div class="br5-row" style="justify-content:space-between;">' +
-                '<span><span class="br5-swatch" style="background:' + esc(c.color) + ';margin-right:6px;"></span><b>' + esc(c.name) + '</b> — ' + esc(c.era) + '</span>' +
-                '<span class="br5-badge is-purple">' + esc(c.dates) + '</span>' +
-              '</div>' +
-              '<div class="br5-note">Meaning: <i>' + esc(c.meaning) + '</i> · ' + esc(c.summary) + '</div>' +
-              buildHistoricalVisuals(c) +
-              (c.detail ? '<div class="br5-note br5-seven-detail">' + esc(c.detail) + '</div>' : '') +
-              buildCityHistory(c) +
-              '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">Read ' + esc(c.ref) + ' (KJV)</button></div>' +
-            '</div>';
-          }).join("") +
-        '</div>';
+      function render() {
+        var html = '<div class="gca-root">' + G.switcher(view);
+        if (view === "first") {
+          html += '<div class="br5-note" style="margin-bottom:10px;">The seven churches of Asia Minor in the first century (Revelation 1–3). Click any church to fly to it or open its KJV letter.</div>' +
+            G.gore(ages) +
+            '<div class="br5-list brp-churches">' +
+            list.map(function (c, i) {
+              var a = G.find(ages, c.name);
+              return '<div class="br5-item" data-ci="' + i + '">' +
+                '<div class="br5-row" style="justify-content:space-between;">' +
+                  '<span><span class="br5-swatch" style="background:' + esc(c.color) + ';margin-right:6px;"></span><b>' + esc(c.name) + '</b>' + (a ? ' — ' + esc(a.focus) : ' — ' + esc(c.era)) + '</span>' +
+                  '<span class="br5-badge is-purple">' + esc(a ? c.ref : c.dates) + '</span>' +
+                '</div>' +
+                '<div class="br5-note">Meaning: <i>' + esc(c.meaning) + '</i>' + (a ? '' : ' · ' + esc(c.summary)) + '</div>' +
+                G.assessment(a) +
+                buildHistoricalVisuals(c) +
+                (c.detail ? '<div class="br5-note br5-seven-detail">' + esc(c.detail) + '</div>' : '') +
+                buildCityHistory(c) +
+                '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">Read ' + esc(c.ref) + ' (KJV)</button></div>' +
+              '</div>';
+            }).join("") + '</div>';
+        } else {
+          html += G.decline(ages);
+          if (view === "historicist") {
+            html += '<p>' + esc(ages.intro) + '</p><div class="gca-list">' +
+              ages.ages.map(function (a, i) {
+                return '<div data-gca-church="' + esc(a.id) + '">' + G.age(a, i) + '</div>';
+              }).join("") + '</div>';
+          } else {
+            html += '<div class="gca-list">' + list.map(function (c) {
+              var a = G.find(ages, c.name);
+              return a ? G.pair(c, a, ages.ages.indexOf(a)) : '';
+            }).join("") + '</div>';
+          }
+        }
+        html += '</div>';
+        var scroll = p.body.scrollTop;
+        p.body.innerHTML = html;
+        p.body.scrollTop = scroll;
+        markers.forEach(function (m) {
+          if (!m.ent) return;
+          var a = G.find(ages, m.c.name);
+          var historical = view === "first" && a;
+          m.ent.name = historical ? m.c.name + " · 1st-Century Church" : m.c.name + " · " + m.c.era + " (" + m.c.dates + ")";
+          if (m.ent.label) m.ent.label.text = m.c.name + "\n" + (historical ? "1st Century" : m.c.dates);
+        });
+        unifiedRequestRender();
+      }
 
-      p.body.addEventListener("click", function (ev) {
+      if (p.churchClick) p.body.removeEventListener("click", p.churchClick);
+      p.churchClick = function (ev) {
+        var vb = ev.target.closest("[data-gca-view]");
+        if (vb) {
+          ev.stopPropagation();
+          view = vb.getAttribute("data-gca-view");
+          render();
+          p.body.scrollTop = 0;
+          G.restoreFocus(p.body, view);
+          return;
+        }
+        var jb = ev.target.closest("[data-gca-jump]");
+        if (jb) { ev.stopPropagation(); G.jump(p.body, jb.getAttribute("data-gca-jump")); return; }
         var rb = ev.target.closest("[data-ref]");
         if (rb) { ev.stopPropagation(); openVerse(rb.getAttribute("data-ref")); return; }
-        if (ev.target.closest(".brp-city-credits")) { ev.stopPropagation(); return; }
+        if (ev.target.closest(".brp-city-credits, .gca-credits")) { ev.stopPropagation(); return; }
         var it = ev.target.closest("[data-ci]");
         if (it) {
           var c = list[Number(it.getAttribute("data-ci"))];
           if (c) flyTo(c.lat, c.lon, 320000, 1.0);
         }
-      });
+      };
+      p.body.addEventListener("click", p.churchClick);
 
+      render();
       flyTo(38.35, 27.90, 920000, 1.15);
       return { count: list.length };
     });

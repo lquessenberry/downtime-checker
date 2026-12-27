@@ -79,7 +79,7 @@
       "ref": "Revelation 2:8–11",
       "context": "A proud, loyal ally of Rome that built the first temple in Asia to the goddess Roma (195 BC) and a temple to Tiberius (AD 26). Christians who refused to honor the emperor faced slander, prison and death. Destroyed by the Lydians centuries earlier, Smyrna was rebuilt as a thriving city and was known for its “crown” of buildings and its athletic games.",
       "title": "“The first and the last, which was dead, and is alive.” (Rev 2:8)",
-      "commend": "“I know thy works, and tribulation, and poverty, (but thou art rich).” (Rev 2:9)",
+      "commend": "Christ knows their works and poverty: “(but thou art rich).” (Rev 2:9)",
       "warn": "No rebuke is given. Christ warns of coming suffering: “the devil shall cast some of you into prison, that ye may be tried.” (Rev 2:10)",
       "call": "“Fear none of those things which thou shalt suffer… be thou faithful unto death.” (Rev 2:10)",
       "promise": "“I will give thee a crown of life.” “He that overcometh shall not be hurt of the second death.” (Rev 2:10–11)",
@@ -363,6 +363,256 @@
         "width": 720,
         "height": 405,
         "credit": "Stargirl351 / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+      }
+    ]
+  },
+  "churchAges": {
+    "title": "Seven Churches: Historical Cities & Church Ages",
+    "gore": {
+      "title": "Bruce Gore’s historical pattern: persecution, comfort, and faithfulness",
+      "intro": "Bruce Gore observed that the churches under the greatest pressure received Christ’s strongest praise, while the most comfortable churches received His harshest rebuke.",
+      "groups": [
+        {
+          "kind": "praise",
+          "title": "Only praise — Smyrna & Philadelphia",
+          "text": "These two churches were under the heaviest persecution and pressure."
+        },
+        {
+          "kind": "rebuke",
+          "title": "No praise / harshest rebuke — Sardis & Laodicea",
+          "text": "These two churches were comfortable and wealthy and had escaped persecution."
+        },
+        {
+          "kind": "mixed",
+          "title": "Mixed review — Ephesus, Pergamum & Thyatira",
+          "text": "These three churches received both commendation and correction."
+        }
+      ],
+      "focusIntro": "Bruce Gore’s seven areas of spiritual focus"
+    },
+    "intro": "Seven approximate eras of church history, compared with the seven churches of Revelation 2–3. This reading follows the overall decline from the fire of Pentecost to lukewarm self-sufficiency, while recognizing the faithful believers and revivals that God preserved.",
+    "overlap": "Balance note — David Guzik: The boundaries between these eras are approximate, and the eras overlap. In particular, the final four church conditions — Thyatira, Sardis, Philadelphia, and Laodicea — continue alongside one another to the end. Each letter also remains a message to the original church and a lesson for believers in every age.",
+    "ages": [
+      {
+        "id": "ephesus",
+        "name": "Ephesus",
+        "title": "The Apostolic Church",
+        "dates": "AD 30–100",
+        "stage": "Cooling love",
+        "level": 78,
+        "faithful": false,
+        "ref": "Revelation 2:4",
+        "quote": "Nevertheless I have somewhat against thee, because thou hast left thy first love.",
+        "text": "Beginning with the fire of Pentecost, the apostles preached Christ and established churches throughout the Roman world. The early church held strong doctrine and worked tirelessly to spread the gospel, yet by the end of the first century its devotion had begun to cool from its first love into routine.",
+        "parallel": "Like the original Ephesian church, the apostolic generation tested false teaching and labored without fainting, but needed Christ’s call to remember, repent, and do its first works.",
+        "remnant": "Christ calls the church to return to its first love (Revelation 2:5).",
+        "focus": "Love",
+        "verdict": "Mixed review",
+        "note": "Ephesus was praised for its work and sound doctrine, but rebuked for leaving its first love.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-ephesus.jpg",
+            "caption": "Pentecost — Duccio di Buoninsegna, 1308–1311",
+            "kind": "art",
+            "width": 800,
+            "height": 710,
+            "credit": "Duccio di Buoninsegna / Wikimedia Commons, Public domain (resized)"
+          }
+        ]
+      },
+      {
+        "id": "smyrna",
+        "name": "Smyrna",
+        "title": "The Persecuted / Martyr Church",
+        "dates": "AD 100–313",
+        "stage": "Purified by persecution",
+        "level": 88,
+        "faithful": true,
+        "ref": "Revelation 2:10",
+        "quote": "be thou faithful unto death, and I will give thee a crown of life.",
+        "text": "The church was purified by ten waves of Roman imperial persecution, ending with the persecution begun under Diocletian and followed by Constantine’s Edict of Milan (AD 313). Believers faced imprisonment, loss of property, and death for refusing to worship the emperor or the Roman gods. Christ gives this church no rebuke.",
+        "parallel": "Smyrna was poor in the world’s eyes yet spiritually rich. Martyrs such as Polycarp of Smyrna showed the same faithfulness unto death.",
+        "remnant": "Faithful remnant: persecuted believers and martyrs held fast to Christ.",
+        "focus": "Suffering",
+        "verdict": "Only praise",
+        "note": "Smyrna faced heavy persecution and poverty, yet received only praise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-smyrna.jpg",
+            "caption": "The Christian Martyrs’ Last Prayer — Jean-Léon Gérôme, 1863–1883",
+            "kind": "art",
+            "width": 800,
+            "height": 467,
+            "credit": "Jean-Léon Gérôme / Wikimedia Commons, Public domain (resized)"
+          },
+          {
+            "src": "/bible-pictures/img/church-age-smyrna-catacombs.jpg",
+            "caption": "The Catacombs of Rome, burial places of early Christians — Adolphe Rouargue, 1860s",
+            "kind": "art",
+            "width": 540,
+            "height": 800,
+            "credit": "Adolphe Rouargue / Wikimedia Commons, Public domain (resized)"
+          }
+        ]
+      },
+      {
+        "id": "pergamum",
+        "name": "Pergamum",
+        "title": "The Compromising (“Politically Correct”) State-Married Church",
+        "dates": "AD 313–565",
+        "stage": "State compromise",
+        "level": 62,
+        "faithful": false,
+        "ref": "Revelation 2:13",
+        "quote": "I know thy works, and where thou dwellest, even where Satan’s seat is: and thou holdest fast my name, and hast not denied my faith …",
+        "text": "After Constantine legalized Christianity, church and Roman state merged. Imperial favor brought worldly power and social acceptance, and the church increasingly adapted to the surrounding culture. Cultural compromise and pagan customs entered the church, while emperors took a growing role in church affairs, including Constantine’s convening of the Council of Nicaea in AD 325.",
+        "parallel": "Pergamum lived where Satan’s seat was and tolerated teachings that accommodated the surrounding culture. In the same way, this era exchanged much of its separation from the world for political favor.",
+        "remnant": "Some believers continued to hold fast to Christ’s name despite the growing compromise.",
+        "focus": "Truth",
+        "verdict": "Mixed review",
+        "note": "Pergamum held fast to Christ’s name even when Antipas was killed, but tolerated compromise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-pergamum.jpg",
+            "caption": "The First Council of Nicaea (AD 325), convened by Emperor Constantine — Michael Damaskinos, 1591",
+            "kind": "art",
+            "width": 597,
+            "height": 800,
+            "credit": "Michael Damaskinos / Wikimedia Commons, Public domain (resized)"
+          }
+        ]
+      },
+      {
+        "id": "thyatira",
+        "name": "Thyatira",
+        "title": "The Corrupted Medieval Church",
+        "dates": "AD 565–1517",
+        "stage": "Doctrinal corruption",
+        "level": 45,
+        "faithful": false,
+        "ref": "Revelation 2:20",
+        "quote": "Notwithstanding I have a few things against thee, because thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants …",
+        "text": "For nearly a millennium, doctrinal corruption spread from within the church. Pagan rituals, image veneration, and the combination of religious and political control obscured the simplicity of the gospel, while a faithful remnant endured.",
+        "parallel": "Thyatira was commended for love, service, faith, and patience, yet tolerated false teaching and idolatry. The medieval church likewise did many works while tolerating practices contrary to Scripture.",
+        "remnant": "Faithful remnant: believers who held to Scripture, including the Waldensians, endured and held fast (Revelation 2:24–25).",
+        "focus": "Holiness",
+        "verdict": "Mixed review",
+        "note": "Thyatira grew in love and service, but was rebuked for tolerating false teaching.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-thyatira.jpg",
+            "caption": "Choir of Chartres Cathedral, a great medieval church — Sergent-Marceau, 1782",
+            "kind": "art",
+            "width": 548,
+            "height": 800,
+            "credit": "Sergent-Marceau / Wikimedia Commons, Public domain (resized)"
+          }
+        ]
+      },
+      {
+        "id": "sardis",
+        "name": "Sardis",
+        "title": "The Dead Reformation State-Church Era",
+        "dates": "AD 1517–1750",
+        "stage": "Dead formalism",
+        "level": 32,
+        "faithful": false,
+        "ref": "Revelation 3:1",
+        "quote": "I know thy works, that thou hast a name that thou livest, and art dead.",
+        "text": "The Reformation began in 1517 and broke away from medieval corruption, restoring emphasis on Scripture and salvation by faith. Yet Protestant state churches soon hardened into cold, lifeless outward formalism, leaving only a faithful few.",
+        "parallel": "Sardis had a reputation for being alive while it was spiritually dead. The later Reformation churches likewise kept the name and forms of reform while losing living faith.",
+        "remnant": "Faithful remnant: “Thou hast a few names even in Sardis which have not defiled their garments” (Revelation 3:4).",
+        "focus": "Authenticity",
+        "verdict": "No praise / harshest rebuke",
+        "note": "Comfortable Sardis rested on its reputation and received Christ’s harshest rebuke; only a few individuals remained faithful.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-sardis.jpg",
+            "caption": "Martin Luther posting his Ninety-five Theses at Wittenberg — Julius Hübner, 1878",
+            "kind": "art",
+            "width": 800,
+            "height": 460,
+            "credit": "Julius Hübner / Wikimedia Commons, Public domain (resized)"
+          }
+        ]
+      },
+      {
+        "id": "philadelphia",
+        "name": "Philadelphia",
+        "title": "The Faithful Missionary Revival Church",
+        "dates": "AD 1750–1900, remnant continuing",
+        "stage": "Missionary revival",
+        "level": 52,
+        "faithful": true,
+        "ref": "Revelation 3:8",
+        "quote": "behold, I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word, and hast not denied my name.",
+        "text": "The Great Awakenings and worldwide Bible-preaching missions walked through Christ’s “open door.” Preachers called people to repentance, and missionaries and Bible societies carried and translated Scripture across the world. This church receives no rebuke. Toward the end of the era, higher criticism eroded confidence in Scripture.",
+        "parallel": "Philadelphia had little strength but kept Christ’s word and did not deny His name. The revival and missionary churches showed the same brotherly love and faithfulness.",
+        "remnant": "Faithful remnant: the missionary and revival witness continues in believers who keep Christ’s word.",
+        "focus": "Mission",
+        "verdict": "Only praise",
+        "note": "Philadelphia faced pressure despite having little strength, yet received only praise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-philadelphia.jpg",
+            "caption": "An open-air camp meeting revival in North America — J. Milbert and M. Dubourg, 1819",
+            "kind": "art",
+            "width": 800,
+            "height": 538,
+            "credit": "Jacques Gérard Milbert and M. Dubourg / Wikimedia Commons, Public domain (resized)"
+          },
+          {
+            "src": "/bible-pictures/img/church-age-philadelphia-mission.jpg",
+            "caption": "David Livingstone preaching from a wagon — London Missionary Society",
+            "kind": "art",
+            "width": 615,
+            "height": 800,
+            "credit": "London Missionary Society / Wikimedia Commons, Public domain (resized)"
+          }
+        ]
+      },
+      {
+        "id": "laodicea",
+        "name": "Laodicea",
+        "title": "The Lukewarm Modern & Prosperity Gospel Church",
+        "dates": "AD 1900–Present",
+        "stage": "Lukewarm self-sufficiency",
+        "level": 15,
+        "faithful": false,
+        "ref": "Revelation 3:17",
+        "quote": "Because thou sayest, I am rich, and increased with goods, and have need of nothing; and knowest not that thou art wretched, and miserable, and poor, and blind, and naked.",
+        "text": "Modern Christianity has often become affluent, self-sufficient, and lukewarm, neither cold nor hot. Laodicea is the only church with zero commendation.",
+        "parallel": "Wealthy Laodicea prided itself on needing nothing, just as its city rebuilt after an earthquake with its own money. The modern church similarly mistakes material abundance for spiritual health.",
+        "remnant": "Christ still calls individuals to hear His voice, open the door, and repent (Revelation 3:19–20).",
+        "focus": "True worship vs. trusting wealth",
+        "verdict": "No praise / harshest rebuke",
+        "note": "Wealthy Laodicea trusted its riches and received no praise; Christ counseled it to receive true riches from Him.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-laodicea.jpg",
+            "caption": "The Light of the World — William Holman Hunt, 1851–1853. Christ knocks at a door with no outside handle; it must be opened from within (Revelation 3:20).",
+            "kind": "art",
+            "width": 403,
+            "height": 800,
+            "credit": "William Holman Hunt / Wikimedia Commons, Public domain (resized)"
+          }
+        ],
+        "prosperity": "The Prosperity Gospel equates material wealth, status, and comfortable mega-entertainment with God’s blessing. It repeats Laodicea’s boast, “I am rich, and increased with goods, and have need of nothing” (Revelation 3:17), while those who follow it may be spiritually wretched, poor, blind, and naked.",
+        "cure": [
+          {
+            "title": "Gold tried in the fire",
+            "text": "True spiritual riches from Christ, instead of trusting material wealth."
+          },
+          {
+            "title": "White raiment",
+            "text": "The righteousness of Christ, to cover spiritual nakedness."
+          },
+          {
+            "title": "Eyesalve",
+            "text": "Spiritual sight from Christ, to see one’s true condition."
+          }
+        ],
+        "knock": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me."
       }
     ]
   }

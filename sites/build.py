@@ -813,7 +813,7 @@ def add_bible_release5(site, dest):
     Animated Biblical Battles & Bonus Atlas (Release 5) — globalbiblehistory only.
     Loads after bible-release4.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-release5.js", "bible-release5.css"):
+    for name in ("bible-release5.js", "bible-release5.css", "church-ages.js", "church-ages.css"):
         shutil.copyfile(os.path.join(BIBLE_RELEASE5_DIR, name), os.path.join(dest, name))
     data_src = os.path.join(BIBLE_RELEASE5_DIR, "data")
     data_dst = os.path.join(dest, "bible-release5", "data")
@@ -828,13 +828,13 @@ def add_bible_release5(site, dest):
         shutil.copytree(img_src, img_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-release5.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         '  <script src="/church-ages.js?v=%(v)s"></script><script src="/bible-release5.js?v=%(v)s"></script>\n  <script src="/extra-layers.js?' % {'v': v},
          "bible release5 script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" />\n</head>' % v, "bible release5 css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" /><link rel="stylesheet" href="/church-ages.css?v=%s" />\n</head>' % (v, v), "bible release5 css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
-         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Kingdoms of Prophecy in Daniel & Revelation with an interactive statue, timeline & two views to compare, plus the 1,260 Prophecy and Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Kingdoms of Prophecy in Daniel & Revelation with an interactive statue, timeline & two views to compare, plus the 1,260 Prophecy and Seven Churches: Historical Cities & Church Ages", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
          '    { id: "bible-study-tools", group: "group-bible-study-tools",',
          "bible prophecy welcome category"),
     ])

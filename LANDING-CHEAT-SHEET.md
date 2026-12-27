@@ -129,7 +129,7 @@ Site-specific differences:
 
 **Complete Layer & Data Breakdown**
 
-**Prophecy (6):** Kingdoms of Prophecy · Daniel's 70 Weeks (457 BC–AD 34 & AD 70) · Daniel 11: Kings of the North & South (539–164 BC) · The 1,260 Prophecy (Days vs. Years) · Fall of Jerusalem & First Jewish–Roman War (AD 64–74) · Revelation: 7 Churches by Prophetic Era.
+**Prophecy (6):** Kingdoms of Prophecy · Daniel's 70 Weeks (457 BC–AD 34 & AD 70) · Daniel 11: Kings of the North & South (539–164 BC) · The 1,260 Prophecy (Days vs. Years) · Fall of Jerusalem & First Jewish–Roman War (AD 64–74) · Seven Churches: Historical Cities & Church Ages.
 
 **Bible Timeline (14):** Play Full Bible Timeline · Play Timeline: Creation, Flood & Babel · Patriarchs & Egypt · Exodus, Conquest & Judges · United Kingdom · Divided Kingdom & Exile · Tribe Migrations & Heraldry · Return, Empires & Maccabees · Life of Jesus · Life of Jesus (3 BC – AD 31) · Early Church & Revelation · Fall of Jerusalem (AD 64–74) · Church History (AD 100 – Present) · Adam to Jesus Lifespans (4004 BC – 3 BC).
 
