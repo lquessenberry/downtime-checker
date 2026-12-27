@@ -251,6 +251,20 @@
     }
    ],
    "source": "https://github.com/lquessenberry/downtime-checker/blob/stage/cms/cms/docs/EMAIL-AND-ACCOUNTS-TESTING.md"
+  },
+  {
+   "id": "ops-marketing-automation",
+   "label": "Marketing automation",
+   "body": "# Marketing automation\n\nNative Drupal marketing automation inspired by Mautic, in module `gs_ma`. It extends `gs_crm`, `gs_funnel`, `gs_digest`, `gs_billing` and `gs_marketing`. It does not run a Mautic server.\n\nPublic tracking, forms and `/ma/{domain}` landings stay off until `GS_MA_ENABLED=1`. Mail stays in dry run unless `GS_RESEND_DRY_RUN=0`. QuietEarth (`quietearth.app`) uses a separate email list from the other eight domains.\n\nAdmin: `/admin/reports/gs-ma`. Cron or `drush gs:ma-run` advances campaigns in batches. Unique send keys stop duplicate mail.\n\nThe globe stays free and open. Private extras appear only after subscribing. Layers and add-ons remain Will Casey's.\n\nFull notes: `cms/docs/MARKETING-AUTOMATION.md`. Decisions: `cms/docs/MA-DECISIONS.md`. New customer email copy is pending WOPR review.\n",
+   "space": "operations",
+   "audience": "staff",
+   "weight": 6,
+   "tags_ref": [
+    {
+     "id": "infrastructure"
+    }
+   ],
+   "source": "https://github.com/lquessenberry/downtime-checker/blob/stage/cms/cms/docs/MARKETING-AUTOMATION.md"
   }
  ]
 }

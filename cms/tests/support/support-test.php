@@ -35,7 +35,7 @@ $get = static function (string $path) use ($k) {
 $n = static fn (string $bundle, array $cond = []) => (int) array_reduce(array_keys($cond), static fn ($q, $f) => $q->condition($f, $cond[$f]), $nodes->getQuery()->accessCheck(FALSE)->condition('type', $bundle))->count()->execute();
 
 // 1. Seeds.
-$ok('18 wiki pages seeded (5 public PyrateRadio, 13 staff docs)', $n('gs_wiki_page') === 18 && $n('gs_wiki_page', ['field_audience' => 'staff']) === 13);
+$ok('19 wiki pages seeded (5 public PyrateRadio, 14 staff docs)', $n('gs_wiki_page') === 19 && $n('gs_wiki_page', ['field_audience' => 'staff']) === 14);
 $ok('8 help articles seeded', $n('gs_kb_article') === 8);
 
 // 2. Public portal.

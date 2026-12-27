@@ -1,6 +1,8 @@
 # Funnel: email lead capture, persona CTAs and the welcome sequence
 
 Module: `web/modules/custom/gs_funnel` (depends on gs_core, gs_crm, gs_marketing).
+When `gs_ma` is enabled and `GS_MA_ENABLED=1`, a successful funnel signup also
+enters the marketing-automation lists. See `docs/MARKETING-AUTOMATION.md`.
 Everything is managed in Drupal. Resend sends mail, and **dry run is the default**: until
 `GS_RESEND_DRY_RUN=0` is set, the sender only writes each email to the log.
 
