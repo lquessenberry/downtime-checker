@@ -72,47 +72,59 @@ $clearOrphanConfig = static function (string $module) use ($log): void {
   foreach (['/config/install', '/config/optional'] as $suffix) {
     foreach (glob($base . $suffix . '/*.yml') ?: [] as $file) {
       $name = basename($file, '.yml');
-      // Field storage and field config can still hold content. Leave those
-      // in place; Drupal reuses them when the module is installed again.
-      if (str_starts_with($name, 'field.storage.') || str_starts_with($name, 'field.field.')) {
+      if (\Drupal::config($name)->isNew()) {
         continue;
       }
-      $config = \Drupal::configFactory()->getEditable($name);
-      if (!$config->isNew()) {
-        $config->delete();
-        $removed++;
-      }
+      // Delete the config row directly. Loading and deleting a field config
+      // entity marks stored values deleted, which drops tool and contact data.
+      \Drupal::database()->delete('config')->condition('name', $name)->execute();
+      $removed++;
     }
   }
   if ($removed) {
+    \Drupal::configFactory()->reset();
+    \Drupal::cache('config')->deleteAll();
+    foreach (['field_storage_config', 'field_config', 'node_type'] as $entityType) {
+      if (\Drupal::entityTypeManager()->hasDefinition($entityType)) {
+        \Drupal::entityTypeManager()->getStorage($entityType)->resetCache();
+      }
+    }
+    \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
     $log("Removed {$removed} leftover {$module} config objects so the module can install.");
   }
 };
-$billingInstall = \Drupal::service('extension.list.module')->getPath('gs_billing') . '/gs_billing.install';
-if (is_file($billingInstall)) {
-  require_once $billingInstall;
-  if (function_exists('gs_billing_repair_dependencies')) {
-    try {
-      $repaired = gs_billing_repair_dependencies();
-      $log($repaired ? 'Repaired missing dependencies: ' . implode(', ', $repaired) . '.' : 'CRM, billing, and persona dependencies already present.');
+/**
+ * Drop a disabled module's empty schema tables so reinstall can recreate them.
+ * Tables that still hold rows are left in place.
+ */
+function gs_brand_rollout_drop_empty_schema(string $module): void {
+  $install = \Drupal::service('extension.list.module')->getPath($module) . '/' . $module . '.install';
+  if (!is_file($install)) {
+    return;
+  }
+  require_once $install;
+  $hook = $module . '_schema';
+  if (!function_exists($hook)) {
+    return;
+  }
+  $schema = \Drupal::database()->schema();
+  foreach (array_keys($hook()) as $table) {
+    if (!$schema->tableExists($table)) {
+      continue;
     }
-    catch (\Throwable $e) {
-      $fail = TRUE;
-      $log('Failed to repair dependencies: ' . $e->getMessage());
+    $count = (int) \Drupal::database()->select($table)->countQuery()->execute()->fetchField();
+    if ($count === 0) {
+      $schema->dropTable($table);
     }
   }
 }
 
+$billingInstall = \Drupal::service('extension.list.module')->getPath('gs_billing') . '/gs_billing.install';
+if (is_file($billingInstall)) {
+  require_once $billingInstall;
+}
+
 foreach ($modules as $module) {
-  if (function_exists('gs_billing_repair_dependencies')) {
-    try {
-      gs_billing_repair_dependencies();
-    }
-    catch (\Throwable $e) {
-      $fail = TRUE;
-      $log('Failed to repair dependencies: ' . $e->getMessage());
-    }
-  }
   if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
     \Drupal::moduleHandler()->loadInclude('gs_billing', 'install');
     if (function_exists('gs_billing_ensure_subscription_fields')) {
@@ -130,6 +142,7 @@ foreach ($modules as $module) {
   }
   try {
     $clearOrphanConfig($module);
+    gs_brand_rollout_drop_empty_schema($module);
     $installer->install([$module], TRUE);
     $log("Enabled {$module}.");
   }
@@ -141,6 +154,16 @@ foreach ($modules as $module) {
 
 if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
   \Drupal::moduleHandler()->loadInclude('gs_billing', 'install');
+  if (function_exists('gs_billing_repair_dependencies')) {
+    try {
+      $repaired = gs_billing_repair_dependencies();
+      $log($repaired ? 'Repaired missing dependencies: ' . implode(', ', $repaired) . '.' : 'CRM, billing, and persona dependencies already present.');
+    }
+    catch (\Throwable $e) {
+      $fail = TRUE;
+      $log('Failed to repair dependencies: ' . $e->getMessage());
+    }
+  }
   if (function_exists('gs_billing_ensure_subscription_fields')) {
     try {
       $log(gs_billing_ensure_subscription_fields());

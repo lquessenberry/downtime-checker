@@ -227,6 +227,11 @@ function gs_billing_repair_dependencies(): array {
   for ($pass = 0; $pass < 6; $pass++) {
     $before = count($made);
     foreach (['gs_support', 'gs_crm', 'gs_billing', 'gs_persona', 'gs_marketing'] as $module) {
+      // Config for a module that is not installed yet belongs to that
+      // module's installer. Creating it early makes Drupal refuse the install.
+      if (!\Drupal::moduleHandler()->moduleExists($module)) {
+        continue;
+      }
       $made = array_merge($made, gs_billing_install_missing_config($module));
     }
     if (count($made) === $before) {

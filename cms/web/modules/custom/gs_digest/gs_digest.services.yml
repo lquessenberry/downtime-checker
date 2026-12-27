@@ -15,3 +15,7 @@ services:
     class: Drupal\gs_digest\Routing\DigestRouteSubscriber
     tags:
       - { name: event_subscriber }
+  gs_digest.denied_wiki_cache:
+    class: Drupal\gs_digest\EventSubscriber\DeniedWikiCacheSubscriber
+    tags:
+      - { name: event_subscriber }
