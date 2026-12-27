@@ -201,7 +201,7 @@ function midpoint(pts){return pts&&pts.length?pts[Math.floor(pts.length/2)]:null
 function card(e,i){
  const body=e.html!=null?e.html:details(e.raw)+gallery(e.images);
  return '<article class="card" id="entry-'+i+'" data-entry="'+i+'" tabindex="-1"><div class="card-head"><div><div class="card-meta"><span class="number">'+(i+1)+'</span>'+(e.date?'<span class="date">'+esc(e.date)+'</span>':'')+(e.section?'<span class="section-tag">'+esc(e.section)+'</span>':'')+'</div><h3>'+esc(e.title)+'</h3></div></div><div class="card-body">'+body+'</div>'+
- (valid(e.lat,e.lon)?'<div class="card-actions">'+globeButton(e)+'<button type="button" class="btn small ghost" data-show-entry="'+i+'">Show on 2D map</button></div>':'')+'</article>';
+ (valid(e.lat,e.lon)?'<div class="card-actions">'+globeButton(e)+'<button type="button" class="btn small ghost" data-show-entry="'+i+'">'+(R.state.id==='bp-daniel-70-weeks'?'✝ Show on Cross Timeline':'Show on 2D map')+'</button></div>':'')+'</article>';
 }
 function entriesHtml(m){
  if(!m.entries.length)return '';
@@ -265,7 +265,7 @@ function renderNav(){
 }
 const PROPHECY_THUMBNAILS={
  'bp-nebuchadnezzar-kingdoms':{src:'/bible-pictures/img/nebuchadnezzar-statue-dream.jpg',alt:'Nebuchadnezzar’s dream of the great statue and the stone'},
- 'bp-daniel-70-weeks':{src:'/bible-reader/daniel-70-weeks-timeline.svg',alt:"Daniel's 70 Weeks timeline: 457 BC Decree, AD 27 Messiah, AD 31 Cross, AD 34 Gospel to the Gentiles",fit:'contain'},
+ 'bp-daniel-70-weeks':{src:'/bible-reader/daniel-70-weeks-timeline.svg',alt:"Daniel's 70 Weeks Cross Timeline: 457 BC Decree, 408 BC Jerusalem Rebuilt, AD 27 Messiah Baptized, AD 31 Cross in the midst of the 70th week, AD 34 Gospel to the Gentiles",fit:'contain'},
  'bp-daniel-11-north-south':{src:'/bible-pictures/img/empire-battle-of-issus-alexander-mosaic.jpg',alt:'Alexander the Great in the Battle of Issus mosaic'},
  'bp-1260-prophecy':{src:'/bible-pictures/img/waldensians-alpine-valley-preachers.jpg',alt:'Waldensian believers in an Alpine valley'},
  'bp-jesus-fulfilled-prophecies':{src:'/bible-pictures/img/nativity-bethlehem-shepherds.jpg',alt:'The Nativity in Bethlehem with the shepherds'},
@@ -583,9 +583,159 @@ async function generic(id){
  return m;
 }
 
+/* ---------- Daniel's 70 Weeks Cross Timeline (Website View, replaces the 2D map on this layer) ---------- */
+const CROSS70=[
+ {date:'457 BC',l1:'Artaxerxes I Decree',l2:'to Restore Jerusalem',s1:'Artaxerxes',s2:'Decree (Susa)',col:'#f59e0b'},
+ {date:'408 BC',l1:'City & Temple',l2:'Restored',col:'#38bdf8'},
+ {date:'AD 27',l1:'Messiah the Prince',l2:'Baptized · Ministry Begins',s1:'Messiah the Prince',s2:'Baptized',col:'#3b82f6'},
+ {date:'AD 31',l1:'Jesus Cut Off',l2:'Cross · Midst of the Week',s1:'Jesus Cut Off',s2:'(Crucified)',col:'#ef4444',cross:true},
+ {date:'AD 34',l1:'Stephen Stoned',l2:'Gospel to the Gentiles',s1:'Stephen Stoned',s2:'70 Weeks End',col:'#a855f7'},
+ {date:'Nov AD 66',l1:'Abomination',l2:'Warning Sign',col:'#2dd4bf',after:true},
+ {date:'Aug AD 70',l1:'City & Sanctuary',l2:'Destroyed',col:'#2dd4bf',after:true}
+];
+function cross70Svg(active){
+ const nodes=[{x:56},{x:138},{x:356},{x:432},{x:508},{x:604},{x:690}];
+ const y=152;
+ const arc=(d,st,w,dash)=>'<path d="'+d+'" fill="none" stroke="'+st+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ let s='<svg class="c70-svg" viewBox="0 0 740 250" role="group" aria-label="Daniel 9:24–27 Cross Timeline: 457 BC to AD 34, with the AD 66–70 aftermath shown separately">'+
+  arc('M 56 152 A 226 118 0 0 1 508 152','#ef4444','3.2')+
+  '<text x="282" y="22" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="800">490 yrs (70 weeks = 490 prophetic days)</text>'+
+  arc('M 56 152 A 150 68 0 0 1 356 152','#38bdf8','2.8')+
+  '<text x="206" y="75" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">483 yrs (69 weeks)</text>'+
+  arc('M 56 152 A 41 24 0 0 1 138 152','#0ea5e9','1.8','4 2')+
+  '<text x="97" y="122" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700">7 wks (49 yrs)</text>'+
+  arc('M 138 152 A 109 36 0 0 1 356 152','#60a5fa','1.8','4 2')+
+  '<text x="247" y="110" text-anchor="middle" fill="#bfdbfe" font-size="10" font-weight="700">62 wks (434 yrs)</text>'+
+  arc('M 356 152 A 76 54 0 0 1 508 152','#60a5fa','2.8')+
+  '<text x="432" y="90" text-anchor="middle" fill="#93c5fd" font-size="11.5" font-weight="800">7 yrs (1 week)</text>'+
+  arc('M 356 152 A 38 22 0 0 1 432 152','#a855f7','2')+
+  '<text x="394" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>'+
+  arc('M 432 152 A 38 22 0 0 1 508 152','#a855f7','2')+
+  '<text x="470" y="170" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">3½ yrs</text>'+
+  '<g class="c70-cross" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"><line x1="432" y1="103" x2="432" y2="152"/><line x1="418" y1="117" x2="446" y2="117"/></g>'+
+  '<rect x="552" y="8" width="184" height="234" rx="8" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.35)" stroke-dasharray="5 4"/>'+
+  '<line x1="28" y1="'+y+'" x2="508" y2="'+y+'" stroke="rgba(255,255,255,0.16)" stroke-width="4.5" stroke-linecap="round"/>'+
+  (active>=0?'<line class="c70-progress" x1="56" y1="'+y+'" x2="'+Math.min(nodes[Math.min(active,6)].x,508)+'" y2="'+y+'" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round"/>':'')+
+  '<line x1="508" y1="'+y+'" x2="690" y2="'+y+'" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="6 5"/>'+
+  '<line x1="546" y1="8" x2="546" y2="242" stroke="#fde047" stroke-width="2.5"/>'+
+  '<text x="644" y="30" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">After the 70 Weeks</text>'+
+  '<text x="644" y="45" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="700">Dan 9:26–27 Aftermath</text>'+
+  '<text x="644" y="62" text-anchor="middle" fill="#cbd5e1" font-size="10">Separate from 457 BC–AD 34</text>'+
+  '<rect x="558" y="88" width="172" height="43" rx="6" fill="rgba(120,83,14,0.35)" stroke="rgba(250,204,21,0.65)"/>'+
+  '<text x="644" y="104" text-anchor="middle" fill="#fde047" font-size="10" font-weight="800">AD 34: END OF 70 WEEKS</text>'+
+  '<text x="644" y="120" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">490 YEARS COMPLETE</text>';
+ CROSS70.forEach((n,i)=>{
+  const x=nodes[i].x,on=i===active;
+  const tb=n.cross?196:182,ly=n.cross?210:197;
+  s+='<g class="c70-node'+(on?' is-active':(active>=0&&i<active?' is-reached':''))+(n.cross?' is-cross':'')+'" data-cross-step="'+i+'" role="button" tabindex="0" aria-label="'+esc(n.date+' — '+n.l1+' '+n.l2+'. Go to stop '+(i+1))+'">'+
+   '<rect class="c70-hit" x="'+(x-36)+'" y="134" width="72" height="112" fill="transparent"/>'+
+   '<line x1="'+x+'" y1="138" x2="'+x+'" y2="'+tb+'" stroke="'+(on?'#fde047':n.col)+'" stroke-width="'+(on?3:2.2)+'"/>'+
+   (on?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="#fde047" stroke-width="1.8"/>':'')+
+   '<circle cx="'+x+'" cy="'+y+'" r="'+(on?7.5:5.5)+'" fill="'+n.col+'" stroke="'+(on?'#fde047':'#ffffff')+'" stroke-width="2"/>'+
+   '<text x="'+x+'" y="'+ly+'" text-anchor="middle" fill="'+(on?'#fde047':'#f8fafc')+'" font-size="11" font-weight="800">'+esc(n.date)+'</text>'+
+   '<text x="'+x+'" y="'+(ly+13)+'" text-anchor="middle" fill="'+(on?'#fde047':(n.after?'#5eead4':'#fca5a5'))+'" font-size="9.5" font-weight="700">'+esc(n.s1||n.l1)+'</text>'+
+   '<text x="'+x+'" y="'+(ly+24)+'" text-anchor="middle" fill="'+(on?'#fde047':(n.after?'#5eead4':'#fca5a5'))+'" font-size="9.5" font-weight="700">'+esc(n.s2||n.l2)+'</text>'+
+   '</g>';
+ });
+ return s+'</svg>';
+}
+function cross70Mobile(active){
+ const spans={1:'7 Weeks · 49 yrs · 457 BC → 408 BC',2:'62 Weeks · 434 yrs · 408 BC → AD 27 (69 weeks = 483 yrs from 457 BC)',3:'70th Week begins · first 3½ yrs',4:'Midst of the 70th Week · second 3½ yrs → AD 34 (7 yrs, 1 week)',5:'After the 70 Weeks · Dan 9:26–27 aftermath, separate from 457 BC–AD 34'};
+ let s='<ol class="c70-list">';
+ CROSS70.forEach((n,i)=>{
+  if(spans[i])s+='<li class="c70-span'+(i===5?' c70-span-after':'')+'" aria-hidden="true"><span>'+esc(spans[i])+'</span></li>';
+  if(n.cross)s+='<li class="c70-crossline" aria-hidden="true"><span class="c70-crossglyph">✝</span><span>Cross in the midst of the 70th week — “he shall cause the sacrifice and the oblation to cease” (Daniel 9:27)</span></li>';
+  s+='<li><button type="button" class="c70-stop'+(i===active?' is-active':(active>=0&&i<active?' is-reached':''))+(n.cross?' is-cross':'')+(n.after?' is-after':'')+'" data-cross-step="'+i+'" style="--c:'+n.col+'"><span class="c70-dot">'+(n.cross?'✝':String(i+1))+'</span><span class="c70-txt"><b>'+esc(n.date)+'</b><span>'+esc(n.l1)+' · '+esc(n.l2)+'</span></span><span class="c70-go" aria-hidden="true">↓</span></button></li>';
+ });
+ return s+'</ol>';
+}
+function crossControlsHtml(active){
+ const n=CROSS70.length;
+ return '<div class="c70-controls" role="group" aria-label="Cross Timeline playback">'+
+  '<button type="button" class="btn small" data-cross-ctl="prev"'+(active<=0?' disabled':'')+' aria-label="Previous milestone">⏮ Prev</button>'+
+  '<button type="button" class="btn small gold c70-play" data-cross-ctl="play" aria-pressed="'+(R.crossPlaying?'true':'false')+'">'+(R.crossPlaying?'⏸ Pause':'▶ Play')+'</button>'+
+  '<button type="button" class="btn small" data-cross-ctl="next"'+(active>=n-1?' disabled':'')+' aria-label="Next milestone">Next ⏭</button>'+
+  '<button type="button" class="btn small ghost" data-cross-ctl="reset" aria-label="Reset timeline">↺ Reset</button>'+
+  '<span class="c70-indicator" id="c70-indicator">'+(active>=0?'Step '+(active+1)+' of '+n+' · '+esc(CROSS70[active].date):'Step 0 of '+n+' · Press ▶ Play')+'</span></div>'+
+  '<div class="c70-bar" aria-hidden="true"><i style="width:'+(active>=0?((active+1)/n*100).toFixed(1):0)+'%"></i></div>';
+}
+function crossNowHtml(active){
+ const n=CROSS70.length;
+ const e=active>=0?R.state.model?.entries?.[active]:null;
+ const raw=e?.raw||{};
+ let h='<div class="c70-now'+(active>=0&&CROSS70[active].cross?' is-cross':'')+'" id="c70-now" aria-live="polite">';
+ if(active<0)h+='<div class="eyebrow">NOW SHOWING</div><p class="muted">Press ▶ Play to walk through Daniel’s 70 Weeks from the 457 BC decree to the Cross in the midst of the 70th week and the end of the 490 years in AD 34, or tap any milestone.</p>';
+ else{
+  h+='<div class="eyebrow">NOW SHOWING · STEP '+(active+1)+' OF '+n+(CROSS70[active].after?' · AFTER THE 70 WEEKS':'')+'</div>'+
+   '<h3>'+(CROSS70[active].cross?'✝ ':'')+esc(CROSS70[active].date)+' — '+esc(e?.title||CROSS70[active].l1)+'</h3>'+
+   (raw.place?'<p class="muted">📍 '+esc(raw.place)+'</p>':'')+
+   (raw.verseText?'<blockquote>'+esc(raw.verseText)+'</blockquote>':'')+
+   (raw.verseRef?'<p class="scripture">'+esc(raw.verseRef)+'</p>':'')+
+   (raw.summary?'<p>'+esc(raw.summary)+'</p>':'')+
+   (raw.mathFormula?'<div class="c70-nowmath"><b>'+esc(raw.mathBadge||'Chronology')+'</b> '+esc(raw.mathFormula)+'</div>':'')+
+   '<button type="button" class="btn small ghost" data-cross-read="'+active+'">Read Full Stop Card ↓</button>';
+ }
+ return h+'</div>';
+}
+function crossTimelineHtml(){
+ const active=typeof R.crossStep==='number'?R.crossStep:-1;
+ return '<section class="map-panel cross-panel" id="cross-timeline" aria-labelledby="cross-title"><div class="map-toolbar"><h2 id="cross-title">✝ Daniel’s 70 Weeks Cross Timeline <span>— Tap any milestone to jump to its stop</span></h2><div class="actions"><a class="btn small globe" href="'+esc(globe('bp-daniel-70-weeks'))+'">🌐 Open Layer on 3D Globe →</a></div></div>'+
+  '<div class="c70-body">'+crossControlsHtml(active)+'<div class="c70-wide">'+cross70Svg(active)+'</div><div class="c70-narrow">'+cross70Mobile(active)+'</div>'+crossNowHtml(active)+
+  '<p class="c70-note"><b>AD 31 · Cross in the midst of the 70th week:</b> “he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease” (Daniel 9:27). The 490 years run continuously from 457 BC to AD 34.</p>'+
+  '<div class="c70-math"><span><b>7 Weeks</b> 49 yrs · 457 BC → 408 BC</span><span><b>62 Weeks</b> 434 yrs · 408 BC → AD 27</span><span><b>70th Week</b> 7 yrs · AD 27 → AD 31 Cross → AD 34</span><span><b>70 Weeks</b> 490 yrs · 457 BC → AD 34</span></div></div></section>';
+}
+function crossPaint(){
+ const host=$('#cross-timeline');
+ if(!host)return;
+ const fresh=document.createElement('div');fresh.innerHTML=crossTimelineHtml();
+ host.querySelector('.c70-body').replaceWith(fresh.querySelector('.c70-body'));
+}
+function crossMarkCard(i){
+ $$('.card.c70-card-active').forEach(x=>x.classList.remove('c70-card-active'));
+ const el=i>=0&&document.getElementById('entry-'+i);
+ if(el)el.classList.add('c70-card-active');
+}
+function crossStop(){
+ if(R.crossTimer){clearInterval(R.crossTimer);R.crossTimer=null;}
+ R.crossPlaying=false;
+}
+function crossSet(i){
+ R.crossStep=i;
+ crossPaint();
+ crossMarkCard(i);
+}
+function crossGo(i){
+ if(!(i>=0&&i<CROSS70.length))return;
+ crossStop();
+ crossSet(i);
+ jump(i);
+}
+function crossPlay(){
+ if(R.crossPlaying){crossStop();crossPaint();return;}
+ let cur=typeof R.crossStep==='number'?R.crossStep:-1;
+ if(cur>=CROSS70.length-1)cur=-1;
+ R.crossPlaying=true;
+ crossSet(cur+1);
+ R.crossTimer=setInterval(()=>{
+  if(R.state.id!=='bp-daniel-70-weeks'||!$('#cross-timeline')){crossStop();return;}
+  const next=(typeof R.crossStep==='number'?R.crossStep:-1)+1;
+  if(next>=CROSS70.length){crossStop();crossPaint();return;}
+  crossSet(next);
+ },4200);
+}
+function crossCtl(a){
+ const cur=typeof R.crossStep==='number'?R.crossStep:-1;
+ if(a==='play'){crossPlay();return;}
+ crossStop();
+ if(a==='reset'){crossSet(-1);return;}
+ if(a==='next'){crossSet(Math.min(CROSS70.length-1,cur+1));return;}
+ if(a==='prev'){crossSet(Math.max(0,cur<0?0:cur-1));return;}
+}
+
 /* ---------- 2D map ---------- */
 function color(c,fallback='#e2b857'){return typeof c==='string'&&/^#[0-9a-f]{3,8}$/i.test(c)?c:fallback;}
 function mapHtml(m){
+ if(R.state.id==='bp-daniel-70-weeks')return crossTimelineHtml();
  if(!m.pins.length&&!m.shapes.length&&!m.lines.length)return '';
  return '<section class="map-panel" id="map-panel"><div class="map-toolbar"><h2>🗺️ Interactive 2D Layer Map <span>— Click any pin to inspect or jump to 3D</span></h2><div class="actions"><button type="button" class="btn small" id="toggle-map" aria-expanded="'+(!R.mapHidden)+'">'+(R.mapHidden?'Show 2D Map':'Hide 2D Map')+'</button><a class="btn small globe" href="'+esc(globe(R.state.id))+'">🌐 Open Layer on 3D Globe →</a></div></div><div id="map-body" '+(R.mapHidden?'hidden':'')+'><div class="map-stage" id="map-stage"><div id="map-svg"></div><div class="map-controls"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" aria-label="Reset map">↺</button></div></div><div id="pin-popover" class="pin-popover" hidden role="dialog" aria-label="Selected location"></div><div class="map-legend"><span><i class="legend-pin"></i>'+m.pins.length+' locations</span>'+(m.lines.length?'<span><i class="legend-line"></i>Routes and connections</span>':'')+(m.shapes.length?'<span><i class="legend-area"></i>Territories</span>':'')+'<span class="muted">Use + and − to zoom; drag to pan.</span></div></div></section>';
 }
@@ -779,6 +929,7 @@ let sequence=0;
 async function route(){
  closeMenus();$('#search-results').hidden=true;
  const p=parseHash(),token=++sequence;
+ if(p.route!=='layer'||p.id!=='bp-daniel-70-weeks'){crossStop();R.crossStep=-1;}
  R.state={...p,token,view:null,chapter:'all',selected:null,limit:60,filter:''};
  if(p.route==='layer'&&R.catalog.layers[p.id]){
    const l=R.catalog.layers[p.id];
@@ -868,7 +1019,14 @@ function bind(){
      if(!R.mapHidden)drawMap(false);return;
    }
    const z=t.closest('[data-zoom]');if(z){zoom(z.dataset.zoom);return;}
+   const cc=t.closest('[data-cross-ctl]');
+   if(cc){crossCtl(cc.dataset.crossCtl);return;}
+   const cr=t.closest('[data-cross-read]');
+   if(cr){jump(Number(cr.dataset.crossRead));return;}
+   const cs=t.closest('[data-cross-step]');
+   if(cs){crossGo(Number(cs.dataset.crossStep));return;}
    const show=t.closest('[data-show-entry]');
+   if(show&&R.state.id==='bp-daniel-70-weeks'){crossGo(Number(show.dataset.showEntry));$('#cross-timeline')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
    if(show){
      const i=R.state.model.pins.findIndex(p=>p.entry===Number(show.dataset.showEntry));
      if(i>=0){R.mapHidden=false;$('#map-body').hidden=false;$('#toggle-map').textContent='Hide 2D Map';$('#toggle-map').setAttribute('aria-expanded','true');selectPin(i);$('#map-panel').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -911,6 +1069,7 @@ function bind(){
  $('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(liveSearch,100);});
  $('#search').addEventListener('focus',()=>{if($('#search').value.trim())liveSearch();});
  $('#search-form').addEventListener('submit',ev=>{ev.preventDefault();const q=$('#search').value.trim();if(q){location.hash='search='+encodeURIComponent(q);$('#search-results').hidden=true;$('#search').blur();}});
+ document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('.c70-node')){ev.preventDefault();crossGo(Number(ev.target.dataset.crossStep));}});
  document.addEventListener('input',ev=>{if(ev.target.id==='entry-filter'){R.state.filter=ev.target.value;R.state.limit=60;renderEntries();}});
  let drag=null;
  document.addEventListener('pointerdown',ev=>{
