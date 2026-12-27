@@ -40,6 +40,13 @@ foreach (['sdr-mesh.app', 'globalsims.app', 'quietearth.app', 'noglobe.app'] as 
   $ok($brand . ' returns to its own https host', $url === 'https://' . $brand . '/billing/stripe/success', $url);
 }
 
+$stage = Request::create('https://globalstatus-cms-stage.fly.dev/subscribe/supporter-monthly', 'GET', [], [], [], [
+  'HTTP_HOST' => 'globalstatus-cms-stage.fly.dev',
+  'HTTPS' => 'on',
+]);
+$stageUrl = StripeRedirect::absolute('/billing/stripe/success', $stage);
+$ok('CMS staging returns to its own https host', $stageUrl === 'https://globalstatus-cms-stage.fly.dev/billing/stripe/success', $stageUrl);
+
 $bad = Request::create('http://evil.example/subscribe/supporter-monthly', 'GET', [], [], [], [
   'HTTP_HOST' => 'evil.example',
 ]);

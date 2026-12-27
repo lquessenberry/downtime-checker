@@ -4,11 +4,10 @@
  * 1. The baked poster for beat 0 is in the HTML (works without JS).
  * 2. On a wide, capable connection without Save-Data or reduced motion, the
  *    beat's short loop plays over the poster.
- * 3. When the hero is on screen and the browser is idle, the live globe
- *    iframe starts hidden. It only fades in once the embed reports its tiles
- *    have loaded (gs-preview:tiles loaded). Everything else keeps the baked
- *    view: no WebGL, low-end device, Save-Data, reduced motion, a lost GL
- *    context, tile errors, or no answer within TIMEOUT.
+ * 3. The live Cesium globe does not start on its own. It starts only for
+ *    ?gs-hero=live or the play card (gs-play:wake). It fades in once the
+ *    embed reports its tiles have loaded. Everything else keeps the baked
+ *    view.
  *
  * Tour beats (tour.js) arrive as "gs-tour:beat" events. Live: posted to the
  * globe as gs-preview:focus. Baked: the beat's poster/loop is swapped in.
@@ -77,7 +76,7 @@
   function canVideo() {
     try {
       var v = document.createElement("video");
-      return !!(v.canPlayType && (v.canPlayType('video/webm; codecs="vp9"') || v.canPlayType("video/mp4")));
+      return !!(v.canPlayType && (v.canPlayType('video/webm; codecs="vp9"') || v.canPlayType("video/ogg") || v.canPlayType("video/mp4")));
     } catch (e) {
       return false;
     }
@@ -92,14 +91,15 @@
     if (force === "loop") return { loop: !!cap.video, live: false, reason: "forced" };
     if (force === "live") return { loop: false, live: cap.webgl !== "none", reason: cap.webgl === "none" ? "no-webgl" : "forced" };
     var loop = !!cap.video && !cap.reduce && !cap.saveData && !cap.slow && !cap.narrow;
-    var reason = "";
+    var reason = "manual";
     if (cap.webgl === "none") reason = "no-webgl";
     else if (cap.webgl === "software") reason = "software-gl";
     else if (cap.saveData) reason = "save-data";
     else if (cap.slow) reason = "slow-network";
     else if (cap.reduce) reason = "reduced-motion";
     else if (cap.lowEnd) reason = "low-end";
-    return { loop: loop, live: reason === "", reason: reason };
+    // The live globe stays off until ?gs-hero=live or the play card asks.
+    return { loop: loop, live: false, reason: reason };
   }
 
   function boot() {
@@ -163,12 +163,15 @@
     function playLoop(i) {
       if (!video || !p.loop || live) return;
       var loopSrc = steps[i] && steps[i].poster && steps[i].poster.loop;
-      if (!loopSrc || (!loopSrc.webm && !loopSrc.mp4)) {
+      if (!loopSrc || (!loopSrc.webm && !loopSrc.ogg && !loopSrc.mp4)) {
         video.hidden = true;
         video.classList.remove("is-on");
         return;
       }
-      var want = video.canPlayType('video/webm; codecs="vp9"') && loopSrc.webm ? loopSrc.webm : loopSrc.mp4;
+      var want = "";
+      if (video.canPlayType('video/webm; codecs="vp9"') && loopSrc.webm) want = loopSrc.webm;
+      else if (video.canPlayType("video/ogg") && loopSrc.ogg) want = loopSrc.ogg;
+      else if (loopSrc.mp4) want = loopSrc.mp4;
       if (!want) return;
       video.classList.remove("is-on");
       if (video.getAttribute("src") !== want) {

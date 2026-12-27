@@ -33,6 +33,13 @@ final class StripeGateway implements GatewayInterface {
 
   public static function fromEnvironment(?ClientInterface $http = NULL): self {
     $secret = (string) (getenv('STRIPE_SECRET_KEY') ?: '');
+    // Local HTTP tests can mock Checkout without calling Stripe. Never on staging.
+    if (self::stubEnvironmentAllowed() && in_array(strtolower(trim((string) (getenv('GS_STRIPE_MOCK') ?: ''))), ['1', 'true', 'yes', 'on'], TRUE)) {
+      $mock = static function (string $method, string $path, array $fields): array {
+        return ['id' => 'cs_test_mock', 'url' => 'https://checkout.stripe.com/c/pay/cs_test_mock'];
+      };
+      return new self('sk_test_mock_local_only_key', self::stubWebhookSecret(), $http, $mock, FALSE);
+    }
     $stub = self::stubWanted($secret, (string) (getenv('GS_STRIPE_STUB') ?: ''));
     return new self(
       $secret,

@@ -98,7 +98,7 @@ final class StripeRedirect {
     if ($host === 'localhost' || $host === '127.0.0.1') {
       return TRUE;
     }
-    if (in_array($host, self::BRANDS, TRUE)) {
+    if (in_array($host, self::BRANDS, TRUE) || $host === 'globalstatus-cms-stage.fly.dev') {
       return TRUE;
     }
     return str_starts_with($host, 'www.') && in_array(substr($host, 4), self::BRANDS, TRUE);

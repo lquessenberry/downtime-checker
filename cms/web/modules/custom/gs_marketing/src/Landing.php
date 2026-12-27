@@ -446,9 +446,10 @@ final class Landing {
             ];
           }
         }
-        if (!empty($b['loop']['webm']) || !empty($b['loop']['mp4'])) {
+        if (!empty($b['loop']['webm']) || !empty($b['loop']['ogg']) || !empty($b['loop']['mp4'])) {
           $poster['loop'] = [
             'webm' => $url($b['loop']['webm'] ?? NULL),
+            'ogg' => $url($b['loop']['ogg'] ?? NULL),
             'mp4' => $url($b['loop']['mp4'] ?? NULL),
           ];
         }

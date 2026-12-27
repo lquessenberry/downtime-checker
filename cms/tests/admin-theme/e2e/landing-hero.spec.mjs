@@ -154,14 +154,14 @@ test.describe('landing hero fallbacks', () => {
         reduce: p({ reduce: true }), low: p({ lowEnd: true }), slow: p({ slow: true }), narrow: p({ narrow: true }),
       };
     });
-    expect(plans.ok).toMatchObject({ loop: true, live: true });
+    expect(plans.ok).toMatchObject({ loop: true, live: false });
     expect(plans.nogl).toMatchObject({ live: false, reason: 'no-webgl' });
     expect(plans.soft).toMatchObject({ live: false, reason: 'software-gl' });
     expect(plans.save).toMatchObject({ loop: false, live: false, reason: 'save-data' });
     expect(plans.reduce).toMatchObject({ loop: false, live: false, reason: 'reduced-motion' });
     expect(plans.low).toMatchObject({ live: false, reason: 'low-end' });
     expect(plans.slow).toMatchObject({ loop: false, live: false });
-    expect(plans.narrow).toMatchObject({ loop: false, live: true }); // phones skip the loop, not the globe
+    expect(plans.narrow).toMatchObject({ loop: false, live: false }); // the live globe starts only when asked
   });
 });
 

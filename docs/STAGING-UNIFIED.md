@@ -42,7 +42,7 @@ Simulated checkout grants access only when `DRUPAL_ENV` is `local`, `test`, or `
 
 Subscription checkout, donations, the customer portal, and Drupal Commerce Stripe checkout redirect with `TrustedRedirectResponse` only when the destination is an HTTPS URL on `checkout.stripe.com` or `billing.stripe.com`. Other external redirects stay blocked.
 
-Success, cancel, and portal return URLs use the request `Host` header. A local port such as 18087 is kept. The nine brand hosts return on https. `X-Forwarded-Host` is ignored, so a caller cannot choose the return host.
+Success, cancel, and portal return URLs use the request `Host` header. A local port such as 18087 is kept. The nine brand hosts and `globalstatus-cms-stage.fly.dev` return on https. `X-Forwarded-Host` is ignored, so a caller cannot choose the return host.
 
 Checkout now sends `subscription_data.metadata`, including `subscription_nid`, so the Stripe subscription and its invoices can be linked if `invoice.paid` arrives before `checkout.session.completed`. Early invoices with no link yet are stored and replayed after Checkout links the subscription. Replay stays idempotent.
 
@@ -95,12 +95,12 @@ Do not run these without Lee's approval. Staging already serves the nine live do
 - CMS: redeploy the staging image that already includes the staff wiki hotfix from PR #833. That image is `registry.fly.io/globalstatus-cms-stage@sha256:3d09249a9506ec19b008d45341102ad28c8142d6b7ceb870873df547526e3405` (release v76). Do not roll back to `registry.fly.io/globalstatus-cms-stage:pr823-stage-8b4f83ca` (release v75); that older image exposed staff wiki pages.
 - Database: restore the pre-deploy `gs-backup` copies under `/data/backups` for the default site and each brand SQLite file. Module enable and field repair are not undone by an image rollback alone.
 - Leave `/data/multisite` in place. Restore does not rewrite the SQLite files.
-- Overlay rollback: `cms/docker/start.sh` saves this image's `gs_marketing` and `gs_search` before `/data/multisite/restore.sh`, then puts those image copies back after the restore. The older overlay stays under `/data/multisite` and a copy is kept in `/data/backups/multisite-overlay/`. To undo only that step, copy `latest-overlay` back over the two module directories. Do not delete `/data/multisite`.
+- Overlay rollback: `cms/docker/start.sh` saves this image's `gs_marketing` and `gs_search` in temporary storage, then puts those image copies back after `/data/multisite/restore.sh`. The three overlay files are backed up once per unique content under `/data/backups/multisite-overlay/`. Existing backups are kept. To undo only that step, copy the saved overlay file for that content hash back. Do not delete `/data/multisite`.
 - Unset `GS_BRAND_BOOTSTRAP` and `GS_COMMERCE_ENABLED` after rollback.
 
 ## Why the volume overlay must not win
 
-On every start, the staging volume copies `/data/multisite/overlay/gs_marketing/` and `/data/multisite/modules/gs_search` over the image. Those copies are older than this branch: they drop the optional Markdown handling and the search rate and query-length limits. The boot now keeps the image code and leaves the volume files in place for rollback.
+On every start, the staging volume copies `/data/multisite/overlay/gs_marketing/` and `/data/multisite/modules/gs_search` over the image. The Dec 24 overlay also has hero behavior this branch now includes: the live globe stays off until `?gs-hero=live` or the play card, and loop clips may be webm, ogg, or mp4. The image keeps the optional Markdown fallback. Boot keeps the image code, stores its own copy outside the volume, and backs up each overlay file once.
 
 ## Tests
 
