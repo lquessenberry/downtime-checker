@@ -3210,6 +3210,8 @@
         var ntRefs;
         if (/^(All of Revelation|Acts \(whole book\)|New Testament)$/.test(e.nt)) {
           ntRefs = '<span class="brj-general">' + esc(e.nt) + '</span><span class="brj-related">Related:</span>' + unifiedRefs(e.ntRefs);
+        } else if (e.number === 251) {
+          ntRefs = unifiedRefs(e.ntRefs);
         } else {
           ntRefs = refButtons(e.nt, e.ntRefs);
         }
@@ -3289,11 +3291,30 @@
 
       function renderList() {
         var terms = norm(query).split(" ").filter(Boolean);
+        var scriptureQuery = /^((?:[123] )?[a-z]+(?: of [a-z]+)?) (\d+)(?::(\d+))?$/.exec(norm(query));
+        var bookNames = {};
+        data.prophecies.forEach(function (e) {
+          e.otRefs.concat(e.ntRefs).forEach(function (r) {
+            var m = /^(.+?) \d+:/.exec(r);
+            if (m) bookNames[norm(m[1])] = true;
+          });
+        });
         var exact = /^#?\s*\d+$/.test(query.trim()) ? parseInt(query.replace(/\D/g, ""), 10) : null;
         var list = data.prophecies.filter(function (e, i) {
           if (category !== "all" && e.category !== category) return false;
           if (location && e.location !== location) return false;
           if (exact !== null && e.number === exact) return true;
+          if (scriptureQuery && bookNames[scriptureQuery[1]]) {
+            var wanted = scriptureQuery[1] + " " + scriptureQuery[2] + ":";
+            var refs = e.otRefs.concat(e.ntRefs, e.relatedRefs || []).map(norm);
+            return refs.some(function (r) {
+              if (r.indexOf(wanted) !== 0) return false;
+              if (!scriptureQuery[3]) return true;
+              var range = r.slice(wanted.length).split("-").map(Number);
+              var v = Number(scriptureQuery[3]);
+              return v >= range[0] && v <= (range[1] || range[0]);
+            });
+          }
           return terms.every(function (t) {
             // Avoid matching Psalm 2 inside Psalm 22, or Matthew 2 inside Matthew 27.
             if (/\d/.test(t)) {
