@@ -434,6 +434,53 @@ $ok('subscription charge.refunded marks the matched payment refunded', $billing-
   'type' => 'charge.refunded',
   'data' => ['object' => ['id' => 'ch_trial_collapsed', 'payment_intent' => 'pi_trial_collapsed', 'refunded' => TRUE]],
 ], $t0) === 'refunded' && $refundPay && $nodes->load((int) reset($refundPay))->get('field_payment_status')->value === 'refunded');
+$nested = $billing->subscribe($trialPlan, 'nested-refund@example-x.org');
+$other = $billing->subscribe($trialPlan, 'nested-refund@example-x.org');
+$nestedInvoice = [
+  'type' => 'invoice.paid',
+  'data' => ['object' => [
+    'id' => 'in_nested_pay',
+    'created' => $t0,
+    'amount_paid' => 700,
+    'amount_due' => 700,
+    'payments' => ['data' => [['payment' => ['payment_intent' => 'pi_nested_pay']]]],
+    'parent' => ['subscription_details' => [
+      'metadata' => ['subscription_nid' => (string) $nested['subscription']->id()],
+    ]],
+  ]],
+];
+$ok('invoice.paid records a nested payment intent', $billing->handleStripeEvent($nestedInvoice, $t0) === 'paid');
+$nestedPay = $q('gs_payment')->condition('field_gateway_ref', 'in_nested_pay')->range(0, 1)->execute();
+$ok('refund by charge id matches the nested invoice payment and leaves the other subscription', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_nested_pay', 'payment_intent' => 'pi_nested_pay', 'refunded' => TRUE]],
+], $t0) === 'refunded'
+  && $nestedPay && $nodes->load((int) reset($nestedPay))->get('field_payment_status')->value === 'refunded'
+  && $reload($nested['subscription'])->get('field_sub_status')->value === 'canceled'
+  && $reload($other['subscription'])->get('field_sub_status')->value !== 'canceled');
+$billing->handleStripeEvent([
+  'type' => 'checkout.session.completed',
+  'data' => ['object' => [
+    'id' => 'cs_donate_late',
+    'mode' => 'payment',
+    'payment_status' => 'paid',
+    'amount_total' => 1500,
+    'customer_email' => 'late-donor@example-x.org',
+    'metadata' => ['donation' => '1'],
+  ]],
+], $t0);
+$billing->handleStripeEvent([
+  'type' => 'charge.succeeded',
+  'data' => ['object' => [
+    'id' => 'ch_donate_late',
+    'payment_intent' => 'pi_donate_late',
+    'receipt_email' => 'late-donor@example-x.org',
+  ]],
+], $t0);
+$ok('donation refund matches a charge attached after checkout', $billing->handleStripeEvent([
+  'type' => 'charge.refunded',
+  'data' => ['object' => ['id' => 'ch_donate_late', 'refunded' => TRUE]],
+], $t0) === 'donation_refunded');
 $trialCheckout = [
   'type' => 'checkout.session.completed',
   'data' => ['object' => [

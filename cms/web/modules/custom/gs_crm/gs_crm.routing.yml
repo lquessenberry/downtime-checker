@@ -15,6 +15,13 @@ gs_crm.unsubscribe:
     _permission: 'access content'
     nid: '\d+'
     token: '[a-f0-9]{32}'
+gs_crm.leads:
+  path: '/admin/content/gs-leads'
+  defaults:
+    _controller: '\Drupal\gs_crm\Controller\CrmController::leads'
+    _title: 'Leads'
+  requirements:
+    _permission: 'view gs private crm'
 gs_crm.attribution:
   path: '/admin/reports/gs-attribution'
   defaults:

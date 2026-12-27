@@ -236,6 +236,7 @@ function _gs_brand_base_content_has_own_h1(): bool {
     'gs_digest.wiki_page',
     'gs_support.wiki',
     'gs_support.wiki_page',
+    'gs_marketing.landing',
     'gs_brand_theme.home',
     'gs_brand_theme.preview',
     'gs_quietearth.home',

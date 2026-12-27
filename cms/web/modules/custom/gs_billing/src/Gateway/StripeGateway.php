@@ -242,6 +242,44 @@ final class StripeGateway implements GatewayInterface {
   /**
    * @return array{url?: string, id?: string, error?: string}
    */
+  /**
+   * Payment intent and charge ids for an invoice, including newer payment lists.
+   *
+   * @return string[]
+   */
+  public function invoicePaymentRefs(string $invoiceId): array {
+    if ($invoiceId === '' || !$this->isConfigured()) {
+      return [];
+    }
+    $invoice = $this->request('GET', '/invoices/' . rawurlencode($invoiceId), []);
+    $refs = [];
+    foreach (['payment_intent', 'charge'] as $key) {
+      $val = $invoice[$key] ?? '';
+      if (is_array($val)) {
+        $val = (string) ($val['id'] ?? '');
+      }
+      if (is_string($val) && $val !== '') {
+        $refs[] = $val;
+      }
+    }
+    foreach ($invoice['payments']['data'] ?? [] as $payment) {
+      $inner = is_array($payment) ? ($payment['payment'] ?? $payment) : [];
+      if (!is_array($inner)) {
+        continue;
+      }
+      foreach (['payment_intent', 'charge'] as $key) {
+        $val = $inner[$key] ?? '';
+        if (is_array($val)) {
+          $val = (string) ($val['id'] ?? '');
+        }
+        if (is_string($val) && $val !== '') {
+          $refs[] = $val;
+        }
+      }
+    }
+    return array_values(array_unique($refs));
+  }
+
   public function createPortalSession(string $customer_id, string $return_url): array {
     if ($this->blockedLiveKey()) {
       return ['error' => 'live_key_blocked'];

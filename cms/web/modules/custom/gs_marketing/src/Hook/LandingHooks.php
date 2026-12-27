@@ -77,6 +77,17 @@ final class LandingHooks {
     }
   }
 
+  /**
+   * The landing template already prints the headline as its only H1.
+   */
+  #[Hook('preprocess_block')]
+  public function preprocessBlock(array &$variables): void {
+    if (($variables['plugin_id'] ?? '') === 'page_title_block' && $this->routeMatch->getRouteName() === 'gs_marketing.landing') {
+      $variables['content'] = [];
+      $variables['#access'] = FALSE;
+    }
+  }
+
   private function isLandingChrome(): bool {
     $route = $this->routeMatch->getRouteObject();
     return $this->routeMatch->getRouteName() === 'gs_marketing.landing'

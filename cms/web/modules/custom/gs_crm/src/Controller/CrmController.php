@@ -21,6 +21,51 @@ final class CrmController extends ControllerBase {
     return new self($container->get('gs_crm.crm'));
   }
 
+  /**
+   * Individual leads for CRM staff: persona, list stage, and consent.
+   */
+  public function leads(): array {
+    $storage = $this->entityTypeManager()->getStorage('node');
+    $ids = $storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'gs_contact')
+      ->sort('changed', 'DESC')
+      ->range(0, 200)
+      ->execute();
+    $rows = [];
+    foreach ($storage->loadMultiple($ids) as $contact) {
+      if (!$contact->access('view')) {
+        continue;
+      }
+      $personas = [];
+      if ($contact->hasField('field_personas')) {
+        foreach ($contact->get('field_personas') as $item) {
+          if ($item->entity) {
+            $personas[] = $item->entity->label();
+          }
+        }
+      }
+      $consent = $contact->hasField('field_consent_marketing') && !empty($contact->get('field_consent_marketing')->value);
+      $unsubscribed = $contact->hasField('field_unsubscribed') && !empty($contact->get('field_unsubscribed')->value);
+      $rows[] = [
+        $contact->toLink(),
+        $contact->hasField('field_email') ? (string) $contact->get('field_email')->value : '',
+        $personas ? implode(', ', $personas) : (string) $this->t('None'),
+        $contact->hasField('field_lifecycle') ? (string) $contact->get('field_lifecycle')->value : '',
+        $unsubscribed ? $this->t('Unsubscribed') : ($consent ? $this->t('Consented') : $this->t('No consent')),
+      ];
+    }
+    return [
+      'table' => [
+        '#type' => 'table',
+        '#header' => [$this->t('Lead'), $this->t('Email'), $this->t('Persona'), $this->t('Email list'), $this->t('Consent')],
+        '#rows' => $rows,
+        '#empty' => $this->t('No leads yet.'),
+      ],
+      '#cache' => ['max-age' => 0, 'contexts' => ['user.permissions']],
+    ];
+  }
+
   public function unsubscribe(int $nid, string $token): array {
     $c = $this->entityTypeManager()->getStorage('node')->load($nid);
     $email = $c ? (string) $c->get('field_email')->value : '';

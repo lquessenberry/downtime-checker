@@ -89,6 +89,18 @@ $clearOrphanConfig = static function (string $module) use ($log): void {
   }
 };
 foreach ($modules as $module) {
+  if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
+    \Drupal::moduleHandler()->loadInclude('gs_billing', 'install');
+    if (function_exists('gs_billing_ensure_subscription_fields')) {
+      try {
+        $log(gs_billing_ensure_subscription_fields());
+      }
+      catch (\Throwable $e) {
+        $fail = TRUE;
+        $log('Failed to repair billing dependencies: ' . $e->getMessage());
+      }
+    }
+  }
   if (\Drupal::moduleHandler()->moduleExists($module)) {
     continue;
   }
@@ -136,6 +148,16 @@ if (\Drupal::moduleHandler()->moduleExists('gs_support') && \Drupal::moduleHandl
     ->execute() ? 1 : 0;
   if ($wikiCount === 0) {
     try {
+      // gs_support_wiki requires gs_wiring_topics to have imported its terms.
+      // Creating the wiki migration alone reports that dependency as missing.
+      if (\Drupal::moduleHandler()->moduleExists('gs_wiring')) {
+        $topics = \Drupal::service('plugin.manager.migration')->createInstance('gs_wiring_topics');
+        if ($topics && !$topics->allRowsProcessed()) {
+          $topicImport = new \Drupal\migrate_tools\MigrateExecutable($topics, new \Drupal\migrate\MigrateMessage());
+          $topicImport->import();
+          $log('Imported wiki topic terms.');
+        }
+      }
       $migration = \Drupal::service('plugin.manager.migration')->createInstance('gs_support_wiki');
       if ($migration) {
         $executable = new \Drupal\migrate_tools\MigrateExecutable($migration, new \Drupal\migrate\MigrateMessage());

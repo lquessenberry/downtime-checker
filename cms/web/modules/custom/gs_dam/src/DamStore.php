@@ -51,6 +51,13 @@ final class DamStore {
       'changed' => $now,
     ];
     if ($existing) {
+      // A rescan rebuilds the catalog from files. Keep editorial values that
+      // the file scan cannot rediscover.
+      foreach (['feature', 'credit', 'alt', 'license', 'source', 'section'] as $keep) {
+        if (($fields[$keep] ?? '') === '' && trim((string) ($existing[$keep] ?? '')) !== '') {
+          $fields[$keep] = $existing[$keep];
+        }
+      }
       $this->db->update('gs_dam_asset')->fields($fields)->condition('id', $existing['id'])->execute();
       $this->addAlias((int) $existing['id'], (string) $asset['path'], (string) $asset['remote_url']);
       $this->mergeUsage((int) $existing['id'], $asset['usage']);

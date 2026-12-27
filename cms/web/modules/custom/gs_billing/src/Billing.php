@@ -484,6 +484,7 @@ final class Billing {
       'invoice.payment_failed' => $this->stripeInvoiceFailed($obj, $now),
       'customer.subscription.deleted' => $this->stripeSubscriptionCanceled($obj, $now),
       'customer.subscription.updated' => $this->stripeSubscriptionUpdated($obj, $now),
+      'charge.succeeded', 'payment_intent.succeeded' => $this->stripeDonationRefs($obj),
       'charge.refunded', 'charge.refund.updated' => $this->stripeChargeRefunded($obj, $now),
       'refund.created', 'refund.updated' => $this->stripeRefundObject($obj, $now),
       default => 'ignored',
@@ -863,7 +864,7 @@ final class Billing {
    */
   private function stripeRefundRefs(array $obj): array {
     $refs = [];
-    foreach (['payment_intent', 'id', 'invoice', 'charge'] as $key) {
+    foreach (['payment_intent', 'id', 'invoice', 'charge', 'latest_charge'] as $key) {
       $val = $obj[$key] ?? '';
       if (is_array($val)) {
         $val = (string) ($val['id'] ?? '');
@@ -873,7 +874,70 @@ final class Billing {
         $refs[] = $val;
       }
     }
+    // Newer Stripe invoices leave payment_intent off the invoice and put it
+    // on payments.data[].payment.payment_intent.
+    foreach ($obj['payments']['data'] ?? [] as $payment) {
+      if (!is_array($payment)) {
+        continue;
+      }
+      $inner = $payment['payment'] ?? $payment;
+      if (!is_array($inner)) {
+        continue;
+      }
+      foreach (['payment_intent', 'charge'] as $key) {
+        $val = $inner[$key] ?? '';
+        if (is_array($val)) {
+          $val = (string) ($val['id'] ?? '');
+        }
+        $val = (string) $val;
+        if ($val !== '') {
+          $refs[] = $val;
+        }
+      }
+    }
+    foreach ($obj['charges']['data'] ?? [] as $charge) {
+      $val = is_array($charge) ? (string) ($charge['id'] ?? '') : (string) $charge;
+      if ($val !== '') {
+        $refs[] = $val;
+      }
+    }
+    $invoiceId = (string) ($obj['id'] ?? '');
+    if (str_starts_with($invoiceId, 'in_') && !$this->refsHavePaymentIntent($refs)) {
+      foreach ($this->stripeInvoicePaymentRefs($invoiceId) as $ref) {
+        $refs[] = $ref;
+      }
+    }
     return array_values(array_unique($refs));
+  }
+
+  /**
+   * @param string[] $refs
+   */
+  private function refsHavePaymentIntent(array $refs): bool {
+    foreach ($refs as $ref) {
+      if (str_starts_with($ref, 'pi_') || str_starts_with($ref, 'ch_')) {
+        return TRUE;
+      }
+    }
+    return FALSE;
+  }
+
+  /**
+   * Look up invoice payments when the webhook omitted payment_intent.
+   *
+   * @return string[]
+   */
+  private function stripeInvoicePaymentRefs(string $invoiceId): array {
+    try {
+      $gateway = $this->stripeGateway();
+      if (!$gateway->isConfigured() || $gateway->isStub()) {
+        return [];
+      }
+      return $gateway->invoicePaymentRefs($invoiceId);
+    }
+    catch (\Throwable) {
+      return [];
+    }
   }
 
   /**
@@ -927,6 +991,53 @@ final class Billing {
   }
 
   /**
+   * Attach a later payment intent or charge to a donation whose Checkout
+   * session did not include those ids yet.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function stripeDonationRefs(array $obj): string {
+    $email = strtolower(trim((string) ($obj['receipt_email'] ?? $obj['billing_details']['email'] ?? $obj['metadata']['email'] ?? '')));
+    $intent = (string) ($obj['payment_intent'] ?? '');
+    if (is_array($obj['payment_intent'] ?? NULL)) {
+      $intent = (string) ($obj['payment_intent']['id'] ?? '');
+    }
+    if ($intent === '' && str_starts_with((string) ($obj['id'] ?? ''), 'pi_')) {
+      $intent = (string) $obj['id'];
+    }
+    $charge = str_starts_with((string) ($obj['id'] ?? ''), 'ch_') ? (string) $obj['id'] : (string) ($obj['latest_charge'] ?? '');
+    if (is_array($obj['latest_charge'] ?? NULL)) {
+      $charge = (string) ($obj['latest_charge']['id'] ?? '');
+    }
+    if ($email === '' || ($intent === '' && $charge === '')) {
+      return 'ignored';
+    }
+    $donations = \Drupal::keyValue('gs_billing_donations');
+    $matched = FALSE;
+    foreach ($donations->getAll() as $key => $row) {
+      if (!is_array($row) || strtolower((string) ($row['email'] ?? '')) !== $email) {
+        continue;
+      }
+      if ($intent !== '') {
+        $row['payment_intent'] = $intent;
+      }
+      if ($charge !== '') {
+        $row['charge'] = $charge;
+      }
+      $session = (string) ($row['session'] ?? $key);
+      $donations->set($session, $row);
+      if ($intent !== '') {
+        $donations->set($intent, $row);
+      }
+      if ($charge !== '') {
+        $donations->set($charge, $row);
+      }
+      $matched = TRUE;
+    }
+    return $matched ? 'donation_linked' : 'ignored';
+  }
+
+  /**
    * @param string[] $refs
    *
    * @return array<string, mixed>|null
@@ -935,6 +1046,24 @@ final class Billing {
     $donations = \Drupal::keyValue('gs_billing_donations');
     foreach ($refs as $ref) {
       $row = $donations->get($ref);
+      if (!is_array($row)) {
+        // Checkout can finish before Stripe attaches a payment intent. The
+        // donation is then stored only under the session id.
+        foreach ($donations->getAll() as $stored) {
+          if (!is_array($stored)) {
+            continue;
+          }
+          $known = [
+            (string) ($stored['session'] ?? ''),
+            (string) ($stored['payment_intent'] ?? ''),
+            (string) ($stored['charge'] ?? ''),
+          ];
+          if (in_array($ref, $known, TRUE)) {
+            $row = $stored;
+            break;
+          }
+        }
+      }
       if (!is_array($row)) {
         continue;
       }

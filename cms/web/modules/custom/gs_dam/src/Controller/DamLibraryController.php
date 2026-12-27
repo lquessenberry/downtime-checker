@@ -12,6 +12,7 @@ use Drupal\gs_dam\Policy;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Polished DAM library, asset detail, picker, and rescan action.
@@ -55,7 +56,7 @@ final class DamLibraryController extends ControllerBase {
   public function asset(int $id): array {
     $asset = $this->store->load($id);
     if (!$asset) {
-      throw $this->createNotFoundException();
+      throw new NotFoundHttpException();
     }
     return [
       '#theme' => 'gs_dam_asset',

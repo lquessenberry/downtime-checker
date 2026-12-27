@@ -24,7 +24,7 @@ final class MediaFactory {
   public function ensure(array $asset, ?string $localPath): array {
     $bundle = $this->bundleFor((string) $asset['kind']);
     $uri = $this->uriFor($asset, $localPath);
-    $file = $this->ensureFile($uri, (string) $asset['mime'], (int) $asset['bytes']);
+    $file = $this->ensureFile($uri, (string) $asset['mime'], (int) $asset['bytes'], (int) ($asset['file_id'] ?? 0));
     $media = $this->ensureMedia($bundle, $file, $asset);
     $this->applyMetadata($media, $asset);
     return ['media_id' => (int) $media->id(), 'file_id' => (int) $file->id()];
@@ -56,8 +56,14 @@ final class MediaFactory {
     return 'gsdam://missing/' . Policy::hashPrefix((string) $asset['sha256']);
   }
 
-  private function ensureFile(string $uri, string $mime, int $bytes): FileInterface {
+  private function ensureFile(string $uri, string $mime, int $bytes, int $fileId = 0): FileInterface {
     $storage = $this->etm->getStorage('file');
+    if ($fileId > 0) {
+      $loaded = $storage->load($fileId);
+      if ($loaded instanceof FileInterface) {
+        return $loaded;
+      }
+    }
     $existing = $storage->loadByProperties(['uri' => $uri]);
     if ($existing) {
       /** @var \Drupal\file\FileInterface $file */
@@ -133,10 +139,18 @@ final class MediaFactory {
     ];
     $changed = FALSE;
     foreach ($map as $field => $value) {
-      if ($media->hasField($field)) {
-        $media->set($field, $value);
-        $changed = TRUE;
+      if (!$media->hasField($field)) {
+        continue;
       }
+      $current = trim((string) $media->get($field)->value);
+      if ($value === '' && $current !== '') {
+        continue;
+      }
+      if ($current === $value) {
+        continue;
+      }
+      $media->set($field, $value);
+      $changed = TRUE;
     }
     if ($changed) {
       $media->save();
