@@ -3,6 +3,7 @@ import WikiLayout from '../../layouts/WikiLayout.astro';
 import { fetchFragment } from '../../lib/fragment.mjs';
 import { resolveDomain } from '../../lib/domain.mjs';
 import { canonicalUrl } from '../../lib/canonical.mjs';
+import { withSecurityHeaders } from '../../lib/headers.mjs';
 
 const host = Astro.request.headers.get('host') || 'localhost';
 const domain = resolveDomain({ host, pathname: Astro.url.pathname, searchParams: Astro.url.searchParams });
@@ -16,12 +17,12 @@ const fragment = await fetchFragment('index', {
   path: Astro.url.pathname,
 });
 if (!fragment.data?.ok) {
-  return new Response(fragment.data?.reason === 'restricted' ? 'Access denied.' : 'Wiki is unavailable.', { status: fragment.status || 502 });
+  return new Response(fragment.data?.reason === 'restricted' ? 'Access denied.' : 'Wiki is unavailable.', { status: fragment.status || 502, headers: withSecurityHeaders({ 'Cache-Control': 'private, no-store' }) });
 }
 const canonical = canonicalUrl(host, Astro.url.pathname, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 Astro.response.headers.set('Cache-Control', fragment.data.cacheable ? 'public, max-age=60' : 'private, no-store');
 ---
-<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)}>
+<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)} description={fragment.data.description || ''}>
   <Fragment set:html={fragment.data.html} />
 </WikiLayout>

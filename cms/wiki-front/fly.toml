@@ -1,9 +1,6 @@
 # Staging Astro wiki front. Separate from globalstatus-cms-stage.
-# Preferred app name: globalstatus-wiki-front-stage
-# Org: global-status
-# Region: dfw (same as the CMS)
-# No volume. No public HTTP service: CMS Caddy reaches this app over 6PN.
-# Do not deploy from this PR until Lee creates the app.
+# App: globalstatus-wiki-front-stage (org: global-status, region: dfw)
+# No volume. No public HTTP service / no public IPs: CMS Caddy reaches this app over 6PN (.internal).
 app = 'globalstatus-wiki-front-stage'
 primary_region = 'dfw'
 kill_signal = 'SIGTERM'
@@ -21,18 +18,17 @@ kill_timeout = '10s'
   GS_WIKI_CACHE_TTL_MS = '300000'
   # Secret name only: GS_WIKI_FRONT_SECRET (same value as on the CMS app).
 
-# Private TCP only. No [http_service], so Fly should not need public IPs.
-[[services]]
-  protocol = 'tcp'
-  internal_port = 4321
-  auto_stop_machines = 'stop'
-  auto_start_machines = true
-  min_machines_running = 0
-
-  [[services.tcp_checks]]
-    grace_period = '10s'
-    interval = '15s'
-    timeout = '2s'
+# Private 6PN only: no [[services]] / [http_service], so Fly allocates no public IPs.
+# Machine stays running (min 1) because direct .internal connections bypass Fly Proxy auto-start.
+[checks]
+  [checks.health]
+    port = 4321
+    type = 'http'
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '15s'
+    method = 'GET'
+    path = '/_wiki-cache/health'
 
 [[vm]]
   memory = '256mb'

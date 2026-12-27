@@ -2,6 +2,7 @@
 import WikiLayout from '../../../layouts/WikiLayout.astro';
 import { fetchFragment } from '../../../lib/fragment.mjs';
 import { canonicalUrl } from '../../../lib/canonical.mjs';
+import { withSecurityHeaders } from '../../../lib/headers.mjs';
 
 const domain = Astro.params.domain;
 if (domain !== 'globalstatus.app') {
@@ -18,11 +19,11 @@ const fragment = await fetchFragment('index', {
   path: Astro.url.pathname,
 });
 if (!fragment.data?.ok) {
-  return new Response('Wiki is unavailable.', { status: fragment.status || 502 });
+  return new Response('Wiki is unavailable.', { status: fragment.status || 502, headers: withSecurityHeaders({ 'Cache-Control': 'private, no-store' }) });
 }
 const canonical = canonicalUrl(host, Astro.url.pathname, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 ---
-<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)}>
+<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)} description={fragment.data.description || ''}>
   <Fragment set:html={fragment.data.html} />
 </WikiLayout>

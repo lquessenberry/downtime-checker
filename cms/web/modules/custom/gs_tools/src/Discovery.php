@@ -31,8 +31,26 @@ final class Discovery {
   ) {}
 
   public function isPublicHost(string $host): bool {
+    $normalized = strtolower(preg_replace('/:\d+$/', '', trim($host)) ?? '');
+    if (str_starts_with($normalized, 'www.')) {
+      $normalized = substr($normalized, 4);
+    }
+    $live = [
+      'globalstatus.app',
+      'noglobe.app',
+      'quietearth.app',
+      'sdr-mesh.app',
+      'globalsims.app',
+      'globalhistory.app',
+      'globalbiblehistory.app',
+      'globalwarhistory.app',
+      'globalbigfootsightings.app',
+    ];
+    if (in_array($normalized, $live, TRUE)) {
+      return TRUE;
+    }
     $hosts = array_map('strtolower', (array) $this->tools->settings()->get('public_hosts'));
-    return in_array(strtolower($host), $hosts, TRUE);
+    return in_array(strtolower($host), $hosts, TRUE) || in_array($normalized, $hosts, TRUE);
   }
 
   /**

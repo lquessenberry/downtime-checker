@@ -33,7 +33,10 @@ if (!fragment.data?.ok) {
 const canonical = canonicalUrl(host, `/wiki/${slug}`, Astro.url.searchParams.toString());
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 Astro.response.headers.set('Cache-Control', fragment.data.cacheable ? 'public, max-age=60' : 'private, no-store');
+for (const [key, value] of Object.entries(withSecurityHeaders())) {
+  Astro.response.headers.set(key, value);
+}
 ---
-<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)}>
+<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)} description={fragment.data.description || ''}>
   <Fragment set:html={fragment.data.html} />
 </WikiLayout>

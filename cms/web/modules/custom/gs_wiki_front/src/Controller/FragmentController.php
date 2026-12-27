@@ -81,6 +81,7 @@ final class FragmentController extends ControllerBase {
       'title' => (string) $page['title'],
       'domain' => $domain,
       'canonical_path' => '/wiki/' . rawurlencode((string) $page['slug']),
+      'description' => $this->pageDescription($page),
       'html' => $html,
     ], $request, 200);
   }
@@ -153,6 +154,7 @@ final class FragmentController extends ControllerBase {
       'title' => $title,
       'domain' => $activeDomain ?: 'globalstatus.app',
       'canonical_path' => $activeDomain && $preview !== '' ? ('/wiki/domain/' . $activeDomain) : '/wiki',
+      'description' => (string) $index['lede'],
       'html' => $this->builder->indexHtml($index),
     ];
   }
@@ -238,6 +240,22 @@ final class FragmentController extends ControllerBase {
   /**
    * @param array<string, mixed> $row
    */
+  /**
+   * @param array<string, mixed> $page
+   */
+  private function pageDescription(array $page): string {
+    $note = trim((string) ($page['framing_note'] ?? ''));
+    $body = trim(preg_replace('/\s+/', ' ', strip_tags((string) ($page['body_md'] ?? ''))) ?? '');
+    $text = $note !== '' ? $note : $body;
+    if ($text === '') {
+      $text = (string) ($page['title'] ?? 'Wiki');
+    }
+    if (mb_strlen($text) > 155) {
+      $text = rtrim(mb_substr($text, 0, 154)) . '…';
+    }
+    return $text;
+  }
+
   private function isRestricted(array $row): bool {
     $audience = strtolower(trim((string) ($row['audience'] ?? 'public')));
     $space = strtolower(trim((string) ($row['space'] ?? '')));

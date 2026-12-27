@@ -32,11 +32,15 @@ $chicago = SoftGateEvaluator::validateTargetUrl('https://noglobe.app/globe?flat=
 $ok('chicago noglobe URL is allowed', is_array($chicago) && $chicago['domain'] === 'noglobe.app');
 
 $indexHtml = SoftGateEvaluator::validateTargetUrl('https://globalstatus.app/index.html?lat=41.8781&lon=-87.6298&z=120000&on=x:demo');
-$ok('live /index.html map URLs normalize to /globe', is_array($indexHtml) && str_starts_with($indexHtml['url'], 'https://globalstatus.app/globe?'));
-$ok('normalized /index.html keeps camera and layer', is_array($indexHtml) && str_contains($indexHtml['query'], 'lat=41.8781') && str_contains($indexHtml['query'], 'on=x:demo'));
+$ok('live hosts reject /index.html map targets unless alt paths are allowed', $indexHtml === NULL);
+$indexHtmlAllowed = SoftGateEvaluator::validateTargetUrl('https://globalstatus.app/index.html?lat=41.8781&lon=-87.6298&z=120000&on=x:demo', TRUE);
+$ok('control-host /index.html map URLs normalize to /globe', is_array($indexHtmlAllowed) && str_starts_with($indexHtmlAllowed['url'], 'https://globalstatus.app/globe?'));
+$ok('normalized /index.html keeps camera and layer', is_array($indexHtmlAllowed) && str_contains($indexHtmlAllowed['query'], 'lat=41.8781') && str_contains($indexHtmlAllowed['query'], 'on=x:demo'));
 
 $appPath = SoftGateEvaluator::validateTargetUrl('https://noglobe.app/app/?flat=1&lat=1&lon=2');
-$ok('live /app/ map URLs normalize to /globe', is_array($appPath) && $appPath['url'] === 'https://noglobe.app/globe?flat=1&lat=1&lon=2');
+$ok('live hosts reject /app/ map targets unless alt paths are allowed', $appPath === NULL);
+$appPathAllowed = SoftGateEvaluator::validateTargetUrl('https://noglobe.app/app/?flat=1&lat=1&lon=2', TRUE);
+$ok('control-host /app/ map URLs normalize to /globe', is_array($appPathAllowed) && $appPathAllowed['url'] === 'https://noglobe.app/globe?flat=1&lat=1&lon=2');
 
 $ok('arbitrary external URL is rejected', SoftGateEvaluator::validateTargetUrl('https://evil.example/globe') === NULL);
 $ok('protocol-relative URL is rejected', SoftGateEvaluator::validateTargetUrl('//noglobe.app/globe') === NULL);

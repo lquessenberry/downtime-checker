@@ -39,6 +39,9 @@ $ok('Nginx proxies /go/map privately', str_contains($nginx, 'location = /go/map'
 $ok('Nginx proxies /go/wiki privately', str_contains($nginx, 'location /go/wiki/'));
 $ok('Nginx proxies /api/gs-search to CMS before globe /api/', strpos($nginx, 'location = /api/gs-search') < strpos($nginx, 'location /api/'));
 $ok('Nginx preserves /index.html', str_contains($nginx, 'index\\.html'));
+$ok('Nginx proxies /news to the CMS', str_contains($nginx, 'wiki|news|'));
+$ok('Nginx proxies /robots.txt and /sitemap.xml', str_contains($nginx, 'location = /robots.txt') && str_contains($nginx, 'location = /sitemap.xml'));
+$ok('CMS proxy does not use auto-stop .internal DNS', !str_contains($proxy, '.internal:8080'));
 
 $ok('CMS proxy forwards original Host', str_contains($proxy, 'proxy_set_header Host $host;'));
 $ok('CMS proxy forwards session cookies', str_contains($proxy, 'proxy_set_header Cookie $http_cookie;'));

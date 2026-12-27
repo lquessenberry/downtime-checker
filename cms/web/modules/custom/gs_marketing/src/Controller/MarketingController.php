@@ -198,7 +198,12 @@ final class MarketingController extends ControllerBase {
       $add(Url::fromUserInput($globe));
     }
     // Other modules (gs_tools) add their public pages here; entries above stay as they are.
-    $this->moduleHandler()->alter('gs_marketing_sitemap', $urls);
+    try {
+      $this->moduleHandler()->alter('gs_marketing_sitemap', $urls);
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_marketing')->error('Sitemap alter failed: @msg', ['@msg' => $e->getMessage()]);
+    }
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($urls as $u) {
       $xml .= '  <url><loc>' . Html::escape($u['loc']) . '</loc>' . ($u['lastmod'] ? '<lastmod>' . $u['lastmod'] . '</lastmod>' : '') . "</url>\n";

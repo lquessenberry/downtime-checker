@@ -295,7 +295,7 @@
 	# Fly 6PN addresses are unique-local (fc00::/7), covered by private_ranges.
 	@wikiFragments path /gs-wiki-front/*
 	handle @wikiFragments {
-		@wikiFragPrivate remote_ip private_ranges
+		@wikiFragPrivate client_ip private_ranges
 		handle @wikiFragPrivate {
 			php_server
 		}
@@ -307,8 +307,8 @@
 	@wikiAstro {
 		expression `{env.GS_WIKI_ASTRO} == "1"`
 		host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
-		path /wiki /wiki/ /wiki/domain/globalstatus.app
-		path_regexp ^/wiki/[a-z0-9][a-z0-9\-]{0,160}$
+		not header X-GS-Wiki-Front-Bypass 1
+		path_regexp ^/wiki(/|/domain/globalstatus\.app|/[a-z0-9][a-z0-9\-]{0,160})?$
 	}
 	handle @wikiAstro {
 		reverse_proxy {env.GS_WIKI_FRONT_UPSTREAM} {
@@ -325,8 +325,8 @@
 		@wikiFallback {
 			expression `{env.GS_WIKI_ASTRO} == "1"`
 			host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
-			path /wiki /wiki/ /wiki/domain/globalstatus.app
-			path_regexp ^/wiki/[a-z0-9][a-z0-9\-]{0,160}$
+			not header X-GS-Wiki-Front-Bypass 1
+			path_regexp ^/wiki(/|/domain/globalstatus\.app|/[a-z0-9][a-z0-9\-]{0,160})?$
 		}
 		handle @wikiFallback {
 			php_server

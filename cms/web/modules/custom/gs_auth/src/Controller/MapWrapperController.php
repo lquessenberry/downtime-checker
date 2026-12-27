@@ -66,7 +66,7 @@ final class MapWrapperController extends ControllerBase {
     }
 
     if ($explicitUrl !== '') {
-      $validated = SoftGateEvaluator::validateTargetUrl($explicitUrl);
+      $validated = SoftGateEvaluator::validateTargetUrl($explicitUrl, MapRedirector::isControlHost($request->getHost()));
       if (!$validated) {
         return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
       }
@@ -99,7 +99,7 @@ final class MapWrapperController extends ControllerBase {
       return new Response('No map link configured for this wiki page.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 
-    $target = SoftGateEvaluator::validateTargetUrl($chosenRaw);
+    $target = SoftGateEvaluator::validateTargetUrl($chosenRaw, MapRedirector::isControlHost($request->getHost()));
     if (!$target) {
       return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
@@ -142,7 +142,7 @@ final class MapWrapperController extends ControllerBase {
    */
   public function map(Request $request): Response {
     $raw = trim((string) $request->query->get('u', ''));
-    $target = SoftGateEvaluator::validateTargetUrl($raw);
+    $target = SoftGateEvaluator::validateTargetUrl($raw, MapRedirector::isControlHost($request->getHost()));
     if (!$target) {
       return new Response('Invalid map target URL.', 400, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
@@ -237,9 +237,11 @@ final class MapWrapperController extends ControllerBase {
       'Vary' => 'Cookie',
     ];
     // Drupal rejects absolute RedirectResponse unless it is trusted.
-    $response = !empty($built['external'])
+    // Host-gate staging rollout: live domains keep existing RedirectResponse until approved for live.
+    $isControl = MapRedirector::isControlHost($request->getHost());
+    $response = ($isControl && !empty($built['external']))
       ? new TrustedRedirectResponse($dest, 302, $headers)
-      : new RedirectResponse($dest, 302, $headers);
+      : new RedirectResponse($isControl ? $dest : (!empty($built['external']) ? ('https://' . $domain . '/globe?' . $query) : $dest), 302, $headers);
     $secure = $request->isSecure() || $request->headers->get('X-Forwarded-Proto') === 'https';
     $response->headers->setCookie(Cookie::create(
       SoftGateEvaluator::COOKIE,

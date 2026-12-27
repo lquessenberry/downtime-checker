@@ -12,7 +12,7 @@ const cache = createMemoryCache(cacheLimits());
 
 function proxyDrupal(req, res) {
   const target = new URL(req.url || '/', DRUPAL);
-  const headers = { ...req.headers, host: req.headers.host };
+  const headers = { ...req.headers, host: req.headers.host, 'x-gs-wiki-front-bypass': '1' };
   return new Promise((resolve, reject) => {
     const upstream = http.request(target, { method: req.method, headers }, (up) => {
       res.writeHead(up.statusCode || 502, withSecurityHeaders(up.headers));
@@ -111,7 +111,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(rendered.status, withSecurityHeaders({
       ...rendered.headers,
       'x-gs-wiki-cache': bypass ? 'BYPASS' : 'MISS',
-      'cache-control': bypass || !cacheable ? 'private, no-store' : 'public, max-age=60',
+      'cache-control': bypass || !cacheable || !mayStore({ cacheable: true, status: 200, cookie: '', privateFlag: false, search: url.search }) ? 'private, no-store' : 'public, max-age=60',
     }));
     res.end(rendered.body);
   }

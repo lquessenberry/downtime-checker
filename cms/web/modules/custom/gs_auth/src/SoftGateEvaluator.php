@@ -92,7 +92,7 @@ final class SoftGateEvaluator {
    *
    * @return array{url: string, domain: string, query: string, is_relative: bool}|null
    */
-  public static function validateTargetUrl(string $raw): ?array {
+  public static function validateTargetUrl(string $raw, bool $allowAltMapPaths = FALSE): ?array {
     $raw = trim($raw);
     if ($raw === '' || strlen($raw) > 2048) {
       return NULL;
@@ -130,7 +130,7 @@ final class SoftGateEvaluator {
     }
 
     // Live domains and staging all serve the globe at these paths.
-    $mapPath = '#^/(?:globe/?|app/?|index\.html)$#i';
+    $mapPath = $allowAltMapPaths ? '#^/(?:globe/?|app/?|index\.html)$#i' : '#^/globe/?$#i';
 
     if (preg_match($mapPath, $pathPart)) {
       return [
@@ -141,7 +141,8 @@ final class SoftGateEvaluator {
       ];
     }
 
-    if (!preg_match('#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?|app/?|index\.html)?)?$#i', $pathPart, $m)) {
+    $extRe = $allowAltMapPaths ? '#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?|app/?|index\.html)?)?$#i' : '#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?)?)?$#i';
+    if (!preg_match($extRe, $pathPart, $m)) {
       return NULL;
     }
     $domain = strtolower($m[1]);

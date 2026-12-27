@@ -60,7 +60,7 @@ final class Tools {
     $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition('status', 1)->sort('nid')->range(0, 500)->execute();
     $out = [];
     foreach ($storage->loadMultiple($ids) as $n) {
-      if (!self::isLive($n) || ($indexable && $n->get('field_noindex')->value)) {
+      if (!self::isLive($n) || ($indexable && $n->hasField('field_noindex') && $n->get('field_noindex')->value)) {
         continue;
       }
       $out[] = $n;
@@ -260,7 +260,8 @@ final class Tools {
   }
 
   private static function liveAndIndexable(NodeInterface $n): bool {
-    return $n->isPublished() && ((string) $n->get('field_status')->value ?: 'active') === 'active' && !$n->get('field_noindex')->value;
+    $noindex = $n->hasField('field_noindex') && $n->get('field_noindex')->value;
+    return $n->isPublished() && ((string) $n->get('field_status')->value ?: 'active') === 'active' && !$noindex;
   }
 
   /**

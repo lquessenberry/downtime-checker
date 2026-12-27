@@ -2,9 +2,9 @@
 import '../styles/wiki.css';
 import '../styles/brands.css';
 import { brandFor } from '../brands.mjs';
-import { DOMAINS } from '../lib/domain.mjs';
+import { DOMAINS, isStagingHost } from '../lib/domain.mjs';
 
-const { title, domain, canonical, preview = false } = Astro.props;
+const { title, domain, canonical, preview = false, description = '' } = Astro.props;
 const brand = brandFor(domain);
 const previewQ = preview ? `brand_preview=${encodeURIComponent(domain)}` : '';
 const withPreview = (path) => preview ? `${path}${path.includes('?') ? '&' : '?'}${previewQ}` : path;
@@ -12,6 +12,10 @@ const home = withPreview('/');
 const wiki = preview ? `/wiki?${previewQ}` : '/wiki';
 const news = preview ? `/news?${previewQ}` : '/news';
 const liveHost = domain === 'globalstatus.app' ? '' : `https://${domain}/`;
+const host = Astro.request.headers.get('host') || '';
+const staging = isStagingHost(host) || preview;
+const robots = staging ? 'noindex, nofollow' : 'index, follow';
+const metaDescription = description || brand.tagline || title;
 const navLinks = [
   ...brand.liveLinks.map((link) => ({ title: link.title, url: liveHost ? `${liveHost}${link.hash}` : `/${link.hash}` })),
   { title: 'News', url: news },
@@ -29,8 +33,33 @@ const footerLinks = [
   { title: 'Cookies', url: withPreview('/cookies') },
   { title: 'About', url: withPreview('/about') },
   { title: 'Contact', url: withPreview('/contact') },
-  { title: 'All 9 themes', url: '/_theme-preview' },
+  ...(preview ? [{ title: 'All 9 themes', url: '/_theme-preview' }] : []),
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: brand.label,
+      url: `https://${domain}/`,
+    },
+    {
+      '@type': 'Article',
+      headline: title,
+      description: metaDescription,
+      url: canonical,
+      isPartOf: { '@type': 'WebSite', name: brand.label, url: `https://${domain}/` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: brand.label, item: `https://${domain}/` },
+        { '@type': 'ListItem', position: 2, name: 'Wiki', item: `https://${domain}/wiki` },
+        { '@type': 'ListItem', position: 3, name: title, item: canonical },
+      ],
+    },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="en" data-gs-brand={domain}>
@@ -38,8 +67,17 @@ const footerLinks = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {brand.label}</title>
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content={robots} />
+    <meta property="og:title" content={`${title} | ${brand.label}`} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={`${title} | ${brand.label}`} />
+    <meta name="twitter:description" content={metaDescription} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body data-gs-brand={domain}>
     <a href="#main-content" class="gsb-skip">Skip to main content</a>

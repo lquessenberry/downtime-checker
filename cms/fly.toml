@@ -36,10 +36,12 @@ kill_timeout = '20s'
 [http_service]
   internal_port = 8080
   force_https = true
-  # Editors only: sleep when idle, wake on the next request (a few seconds cold start).
-  auto_stop_machines = 'stop'
+  # This staging CMS currently serves wiki/news/search for all nine live domains.
+  # Keep the existing machine running so idle auto-stop cannot 502 those hosts.
+  # Do not add machines, volumes, IPs, or RAM here.
+  auto_stop_machines = 'off'
   auto_start_machines = true
-  min_machines_running = 0
+  min_machines_running = 1
   processes = ['app']
 
   [http_service.concurrency]
@@ -50,9 +52,9 @@ kill_timeout = '20s'
   [[http_service.checks]]
     grace_period = '30s'
     interval = '30s'
-    timeout = '5s'
+    timeout = '8s'
     method = 'GET'
-    path = '/healthz.php'
+    path = '/readyz.php'
 
 # One volume = one machine. SQLite and public/private files live here.
 # Daily Fly snapshots, kept 14 days (first 10 GB of snapshots are free).

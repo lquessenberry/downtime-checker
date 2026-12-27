@@ -43,7 +43,7 @@ final class SearchHitPresenter {
     if ($map === '') {
       return '';
     }
-    $validated = SoftGateEvaluator::validateTargetUrl($map);
+    $validated = SoftGateEvaluator::validateTargetUrl($map, TRUE);
     if (!$validated) {
       return '';
     }

@@ -51,21 +51,36 @@ final class ToolsHooks {
         $urls[] = ['loc' => $loc, 'lastmod' => $changed ? gmdate('Y-m-d', $changed) : NULL];
       }
     };
-    $tools = $this->tools->all(TRUE);
-    $latest = 0;
-    foreach ($tools as $n) {
-      $latest = max($latest, (int) $n->getChangedTime());
+    try {
+      $tools = $this->tools->all(TRUE);
+      $latest = 0;
+      foreach ($tools as $n) {
+        $latest = max($latest, (int) $n->getChangedTime());
+      }
+      $add(Url::fromRoute('gs_tools.index')->setAbsolute()->toString(), $latest ?: NULL);
+      foreach ($tools as $n) {
+        $add(Url::fromRoute('gs_tools.tool', ['slug' => (string) $n->get('field_machine_name')->value])->setAbsolute()->toString(), (int) $n->getChangedTime());
+      }
     }
-    $add(Url::fromRoute('gs_tools.index')->setAbsolute()->toString(), $latest ?: NULL);
-    foreach ($tools as $n) {
-      $add(Url::fromRoute('gs_tools.tool', ['slug' => (string) $n->get('field_machine_name')->value])->setAbsolute()->toString(), (int) $n->getChangedTime());
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_tools')->warning('Sitemap skipped tool pages: @msg', ['@msg' => $e->getMessage()]);
     }
-    $storage = \Drupal::entityTypeManager()->getStorage('node');
-    $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_demo')->condition('status', 1)->sort('field_machine_name')->range(0, 1000);
-    $q->condition($q->orConditionGroup()->notExists('field_noindex')->condition('field_noindex', 0));
-    $q->condition($q->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'));
-    foreach ($storage->loadMultiple($q->execute()) as $n) {
-      $add(Url::fromRoute('gs_demo.demo', ['slug' => (string) $n->get('field_machine_name')->value])->setAbsolute()->toString(), (int) $n->getChangedTime());
+    try {
+      $storage = \Drupal::entityTypeManager()->getStorage('node');
+      $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_demo')->condition('status', 1)->sort('field_machine_name')->range(0, 1000);
+      $definitions = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'gs_demo');
+      if (isset($definitions['field_noindex'])) {
+        $q->condition($q->orConditionGroup()->notExists('field_noindex')->condition('field_noindex', 0));
+      }
+      if (isset($definitions['field_status'])) {
+        $q->condition($q->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'));
+      }
+      foreach ($storage->loadMultiple($q->execute()) as $n) {
+        $add(Url::fromRoute('gs_demo.demo', ['slug' => (string) $n->get('field_machine_name')->value])->setAbsolute()->toString(), (int) $n->getChangedTime());
+      }
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_tools')->warning('Sitemap skipped demo pages: @msg', ['@msg' => $e->getMessage()]);
     }
   }
 

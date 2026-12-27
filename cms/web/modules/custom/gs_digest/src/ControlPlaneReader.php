@@ -312,7 +312,7 @@ final class ControlPlaneReader {
       LEFT JOIN node__field_editorial_locked lk ON lk.entity_id = n.nid
       WHERE $where
       ORDER BY ws.field_wiki_space_value ASC, n.title ASC
-      LIMIT " . max(1, min(1000, $limit));
+      LIMIT " . max(1, min(5000, $limit));
     try {
       $st = $this->pdo()->prepare($sql);
       $st->execute($params);
