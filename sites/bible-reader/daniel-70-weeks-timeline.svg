@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Daniel's 70 Weeks Timeline</title>
+<desc id="desc">457 BC Decree, AD 27 Messiah, AD 31 Cross, AD 34 Gospel to the Gentiles.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172744"/><stop offset="1" stop-color="#091121"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect x="10" y="10" width="620" height="340" rx="14" fill="none" stroke="#6d582e" stroke-width="1.5"/>
+<text x="32" y="53" fill="#f3d58a" font-family="Georgia,serif" font-size="30" font-weight="700">Daniel's 70 Weeks</text>
+<text x="608" y="51" text-anchor="end" fill="#b8c5d9" font-family="Arial,sans-serif" font-size="19">Daniel 9:24–27</text>
+<g font-family="Arial,sans-serif">
+<rect x="32" y="78" width="270" height="112" rx="10" fill="#0d182c" stroke="#3c4e70"/>
+<rect x="338" y="78" width="270" height="112" rx="10" fill="#0d182c" stroke="#3c4e70"/>
+<rect x="32" y="208" width="270" height="112" rx="10" fill="#0d182c" stroke="#3c4e70"/>
+<rect x="338" y="208" width="270" height="112" rx="10" fill="#0d182c" stroke="#3c4e70"/>
+<g fill="#e2b857" font-size="32" font-weight="700">
+<text x="52" y="121">457 BC</text>
+<text x="358" y="121">AD 27</text>
+<text x="52" y="251">AD 31</text>
+<text x="358" y="251">AD 34</text>
+</g>
+<g fill="#f1f4fa" font-size="25">
+<text x="52" y="164">Decree</text>
+<text x="358" y="164">Messiah</text>
+<text x="52" y="294">Cross</text>
+<text x="358" y="294">Gospel to Gentiles</text>
+</g>
+<g fill="none" stroke="#e2b857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M312 134h16m-6-6 6 6-6 6"/>
+<path d="M312 264h16m-6-6 6 6-6 6"/>
+</g>
+<g fill="#8fa2c0" font-size="20" text-anchor="end">
+<text x="282" y="118">1</text><text x="588" y="118">2</text>
+<text x="282" y="248">3</text><text x="588" y="248">4</text>
+</g>
+</g>
+</svg>

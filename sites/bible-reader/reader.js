@@ -263,16 +263,29 @@ function renderNav(){
  $('#open-globe').setAttribute('href',gl);
  document.documentElement.style.setProperty('--header-h',$('#top').offsetHeight+'px');
 }
+const PROPHECY_THUMBNAILS={
+ 'bp-nebuchadnezzar-kingdoms':{src:'/bible-pictures/img/nebuchadnezzar-statue-dream.jpg',alt:'Nebuchadnezzar’s dream of the great statue and the stone'},
+ 'bp-daniel-70-weeks':{src:'/bible-reader/daniel-70-weeks-timeline.svg',alt:"Daniel's 70 Weeks timeline: 457 BC Decree, AD 27 Messiah, AD 31 Cross, AD 34 Gospel to the Gentiles",fit:'contain'},
+ 'bp-daniel-11-north-south':{src:'/bible-pictures/img/empire-battle-of-issus-alexander-mosaic.jpg',alt:'Alexander the Great in the Battle of Issus mosaic'},
+ 'bp-1260-prophecy':{src:'/bible-pictures/img/waldensians-alpine-valley-preachers.jpg',alt:'Waldensian believers in an Alpine valley'},
+ 'bp-jesus-fulfilled-prophecies':{src:'/bible-pictures/img/nativity-bethlehem-shepherds.jpg',alt:'The Nativity in Bethlehem with the shepherds'},
+ 'fj-prophecy-fall-jerusalem':{src:'/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg',alt:'Jerusalem and the Temple in flames in AD 70'},
+ 'bp-rev-seven-eras':{src:'/bible-pictures/img/ephesus-seven-churches-revelation.jpg',alt:'Ephesus and the seven golden lampstands of Revelation'},
+ 'btl-seven-churches-compare':{src:'/bible-pictures/img/john-writing-revelation-patmos.jpg',alt:'John writing the Revelation on Patmos'}
+};
 function feature(id,image){
  const l=R.catalog.layers[id];if(!l)return '';
- return '<a class="feature" href="'+layerHash(id)+'">'+(image?img(image,'','feature-img'):'')+'<div><span class="eyebrow">'+esc(cat(l.category)?.label||'')+'</span><h3>'+esc(l.name)+'</h3><p>'+esc(short(l.desc,150))+'</p><span class="read-more">Read study →</span></div></a>';
+ const fallback=(R.catalog.panelImages||{})[id]?.[0];
+ const thumb=PROPHECY_THUMBNAILS[id]||(l.category==='bible-prophecy'&&fallback?{src:fallback.src,alt:fallback.title||l.name}:null);
+ const picture=image?img(image,'','feature-img'):thumb?img(thumb.src,thumb.alt,'feature-img prophecy-thumb'+(thumb.fit==='contain'?' feature-contain':'')):'';
+ return '<a class="feature" href="'+layerHash(id)+'">'+picture+'<div><span class="eyebrow">'+esc(cat(l.category)?.label||'')+'</span><h3>'+esc(l.name)+'</h3><p>'+esc(short(l.desc,150))+'</p><span class="read-more">Read study →</span></div></a>';
 }
 function home(){
  const c=R.catalog;
  const prophecy=cat('bible-prophecy').layers;
  const eras=GROUPS[0].cats.filter(id=>id!=='bible-timeline');
  main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn gold" href="#layer=bp-rev-seven-eras">Explore the Seven Churches</a><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+
- '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features">'+prophecy.map((id,i)=>feature(id,['/bible-release5/img/daniel2-statue.jpg',null,null,null,null,null,null][i])).join('')+'</div></section>'+
+ '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era" href="#cat='+id+'"><span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card" href="#cat='+id+'"><h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Bible Study Tools</h2><a href="#cat=bible-study-tools">All study tools →</a></div><div class="tool-grid">'+cat('bible-study-tools').layers.map(id=>'<a class="tool-link" href="'+layerHash(id)+'"><span aria-hidden="true">📖</span><span>'+esc(c.layers[id].name)+'</span></a>').join('')+'</div></section>';
