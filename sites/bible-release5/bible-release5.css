@@ -569,3 +569,118 @@
 .br5-d11-step > .bsp-card, .br5-d11-step > .bsp-gallery { order: 3; margin: 4px 0 8px; }
 .br5-d11-step > .br5-row:not(.br5-d11-heading) { order: 4; }
 .layer.on[data-xl-toggle="bp-daniel-11-north-south"] .gsx-swatch { background: #12b76a !important; }
+
+/* Unified Kingdoms of Prophecy and 1,260 comparison */
+.br5-panel.bru-panel { width: min(940px, calc(100vw - 24px)); }
+.bru-panel .br5-body { container-type: inline-size; }
+.bru-controls { display: flex; flex-direction: column; gap: 8px; position: sticky; top: -12px; z-index: 5; background: #0a0f18; padding: 4px 0 8px; border-bottom: 1px solid rgba(148,163,184,.2); }
+.bru-chapters { display: flex; flex-wrap: wrap; gap: 5px; }
+.bru-pill, .bru-view {
+  border: 1px solid rgba(148,163,184,.32); background: #1e293b; color: #e2e8f0;
+  border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.bru-pill.is-active { background: #15803d; border-color: #4ade80; color: #fff; }
+.bru-views { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.bru-view { border-radius: 7px; padding: 7px 6px; }
+.bru-view.is-active { background: #15803d; border-color: #4ade80; color: #fff; box-shadow: 0 0 0 1px rgba(74,222,128,.25); }
+.bru-view.bru-first.is-active { background: #c2410c; border-color: #fb923c; box-shadow: none; }
+.bru-view.bru-historicist.is-active { background: #7e22ce; border-color: #c084fc; box-shadow: none; }
+.bru-tour { justify-content: flex-start; }
+.bru-overview { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 10px; }
+.bru-statue-card, .bru-timeline-card { min-width: 0; }
+.bru-statue { display: block; width: 100%; height: auto; max-height: 430px; }
+.bru-seg { cursor: pointer; outline: none; }
+.bru-seg > * { fill: var(--metal); stroke: #0f172a; stroke-width: 1.5; stroke-linejoin: round; opacity: .58; transition: opacity .2s, filter .2s; }
+.bru-seg:hover > *, .bru-seg:focus-visible > * { opacity: .95; stroke: #fff; }
+.bru-seg.is-lit { filter: drop-shadow(0 0 5px #fff7cc) drop-shadow(0 0 12px #fde047); }
+.bru-seg.is-lit > * { opacity: 1; stroke: #fffbeb; stroke-width: 2; }
+.bru-statue-label { cursor: pointer; }
+.bru-statue-label rect { fill: #0f172a; stroke: rgba(148,163,184,.2); }
+.bru-statue-label.is-lit rect { fill: #263449; stroke: #fde047; }
+.bru-guide { fill: none; stroke: rgba(148,163,184,.35); stroke-width: 1; pointer-events: none; }
+.bru-statue-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+.bru-indicator { border-radius: 7px; padding: 6px 9px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; color: #f8fafc; }
+.bru-indicator.bru-first { background: rgba(249,115,22,.16); border: 1px solid #f97316; }
+.bru-indicator.bru-historicist { background: rgba(168,85,247,.16); border: 1px solid #a855f7; }
+.bru-indicator.bru-first.is-lit { background: #c2410c; box-shadow: 0 0 12px rgba(249,115,22,.8); }
+.bru-indicator.bru-historicist.is-lit { background: #7e22ce; box-shadow: 0 0 12px rgba(168,85,247,.8); }
+.bru-center { text-align: center; }
+.bru-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; color: #f8fafc; }
+.bru-timeline { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bru-stop {
+  display: flex; align-items: center; gap: 9px; width: 100%; box-sizing: border-box;
+  text-align: left; padding: 8px 9px; border-radius: 8px; border: 1px solid rgba(148,163,184,.2);
+  border-left: 4px solid var(--stop,#eab308); background: rgba(15,23,42,.75); color: #e2e8f0;
+  font: inherit; cursor: pointer; overflow-wrap: anywhere;
+}
+.bru-stop strong { display: block; font-size: 12.5px; line-height: 1.3; }
+.bru-stop small { display: block; color: #a5b4c8; font-size: 11px; margin-top: 2px; line-height: 1.3; }
+.bru-stop:hover { background: rgba(30,41,59,.95); }
+.bru-stop.is-selected { background: rgba(51,65,85,.85); border-color: #fde047; border-left-color: var(--stop,#eab308); box-shadow: 0 0 10px rgba(253,224,71,.18); }
+.bru-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: var(--stop,#eab308); }
+.bru-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; align-items: start; }
+.bru-overview .bru-two { gap: 6px; }
+.bru-detail { min-width: 0; box-sizing: border-box; padding: 11px; border-radius: 9px; background: rgba(15,23,42,.86); border: 1px solid rgba(148,163,184,.22); display: flex; flex-direction: column; gap: 7px; overflow-wrap: anywhere; }
+.bru-detail > .br5-badge { align-self: flex-start; }
+.bru-detail h3 { margin: 3px 0 0; font-size: 16px; color: #f8fafc; }
+.bru-detail h4 { margin: 5px 0 0; font-size: 13.5px; color: #f8fafc; }
+.bru-border-first { border-top: 3px solid #f97316; }
+.bru-border-historicist { border-top: 3px solid #a855f7; }
+.bru-col-title { font-size: 13.5px; font-weight: 800; }
+.bru-text-first { color: #fdba74; }
+.bru-text-historicist { color: #d8b4fe; }
+.bru-summary { margin: 3px 0; color: #e2e8f0; line-height: 1.5; font-size: 12.5px; }
+.bru-entry { padding: 9px; border-radius: 7px; background: rgba(30,41,59,.55); border: 1px solid rgba(148,163,184,.16); }
+.bru-entry-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-bottom: 6px; }
+.bru-entry-head strong { color: #f8fafc; }
+.bru-entry-head span { color: #7dd3fc; font-size: 11.5px; font-weight: 700; }
+.bru-scripture, .bru-history { font-size: 12.5px; line-height: 1.5; margin-bottom: 7px; }
+.bru-scripture > b { display: block; color: #fde68a; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.bru-history > b { display: block; color: #86efac; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.bru-scripture q { color: #fef9c3; font-style: italic; }
+.bru-scripture p, .bru-history p { margin: 2px 0 0; color: #e2e8f0; }
+.bru-list-title { margin-top: 5px; font-weight: 800; color: #f8fafc; font-size: 12.5px; }
+.bru-kings { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 3px; }
+.bru-kings li { font-size: 12px; padding: 3px 5px; border-radius: 5px; }
+.bru-kings li span { color: #a5b4c8; margin-left: 7px; }
+.bru-kings li em { color: #fcd34d; font-style: normal; margin-left: 7px; }
+.bru-kings li.is-current { background: rgba(249,115,22,.2); }
+.bru-kings button { background: none; border: 0; padding: 0; color: #e2e8f0; font: inherit; cursor: pointer; text-align: left; }
+.bru-kings button:hover { color: #fff; text-decoration: underline; }
+.bru-pins { display: flex; flex-wrap: wrap; gap: 5px; }
+.bru-pins .br5-btn { text-align: left; font-size: 11px; flex-wrap: wrap; }
+.bru-pin-date { color: #fcd34d; font-weight: 500; }
+.bru-territories { color: #cbd5e1; font-size: 12px; }
+.bru-territories summary { cursor: pointer; }
+.bru-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 7px 0 3px; font-size: 12px; font-weight: 700; }
+.bru-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.bru-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+.bru-d11 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.bru-math { display: flex; flex-direction: column; gap: 5px; margin-top: 7px; font-size: 12px; }
+.bru-math > div { border-left: 3px solid; padding-left: 7px; }
+.bru-detail .br5-separate-periods { margin: 3px 0; }
+#br5-panel-bp-1260-prophecy .br5-70w-svg { aspect-ratio: 740 / 250; }
+.layer.on[data-xl-toggle="bp-nebuchadnezzar-kingdoms"] .gsx-swatch,
+.layer.on[data-xl-toggle="bp-1260-prophecy"] .gsx-swatch { background: #12b76a !important; }
+
+@container (max-width: 650px) {
+  .bru-overview { grid-template-columns: 1fr; }
+  .bru-statue { max-height: 340px; }
+}
+@container (max-width: 480px) {
+  .bru-two { gap: 5px; }
+  .bru-comparison > .bru-detail { padding: 6px; }
+  .bru-comparison .bru-entry { padding: 6px; }
+  .bru-comparison .bru-scripture, .bru-comparison .bru-history, .bru-comparison .bru-summary { font-size: 11.5px; }
+  .bru-stop { padding: 6px 5px; gap: 5px; }
+  .bru-stop strong { font-size: 11.5px; }
+  .bru-d11 { grid-template-columns: 1fr; }
+  .bru-controls { position: static; }
+  .bru-view { font-size: 11px; padding: 7px 3px; }
+}
+@media (max-width: 640px) {
+  .br5-panel.bru-panel { width: auto !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bru-seg > * { transition: none; }
+}

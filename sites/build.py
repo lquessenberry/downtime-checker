@@ -828,7 +828,7 @@ def add_bible_release5(site, dest):
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
-         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Medieval Christendom) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Kingdoms of Prophecy in Daniel & Revelation with an interactive statue, timeline & two views to compare, plus the 1,260 Prophecy and Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
          '    { id: "bible-study-tools", group: "group-bible-study-tools",',
          "bible prophecy welcome category"),
     ])

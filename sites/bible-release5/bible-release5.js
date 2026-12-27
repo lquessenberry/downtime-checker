@@ -21,14 +21,14 @@
   }
 
   var LAYER_DEFS = [
-    { key: "bp-nebuchadnezzar-kingdoms", name: "Nebuchadnezzar's Kingdoms (Babylon → Medieval Christendom)", group: PROPHECY_GROUP, sub: "Daniel 2, 7, 8 & 11", color: "#eab308",
-      desc: "Colored expanding territories with Scripture pins: Babylon, Medo-Persia (+ 3 ribs), Greece (+ 4 Diadochi), Rome, 10 Divided Kingdoms, 3 Plucked-Up Kingdoms (Heruli, Vandals, Ostrogoths), and Medieval Christendom (AD 476–1500)." },
+    { key: "bp-nebuchadnezzar-kingdoms", name: "Kingdoms of Prophecy", group: PROPHECY_GROUP, sub: "Daniel 2, 7, 8 & 11 · Revelation 13, 17 & 18", color: "#eab308", yearStart: -605, yearEnd: 2026,
+      desc: "Interactive Daniel 2 statue and kingdom timeline from Babylon to Christ's everlasting kingdom. Compare the First-Century and Historicist views individually or side by side." },
     { key: "bp-daniel-70-weeks", name: "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus", color: "#ef4444",
       desc: "Day-for-a-year 490-year timeline (457 BC Artaxerxes decree in Susa → AD 27 Jesus baptized → AD 31 Cross & New Covenant → AD 34 Stephen stoned → AD 66–70 Flight to Pella & Titus), with heavenly signs artwork & Matthew 24 vs. Josephus comparison." },
     { key: "bp-daniel-11-north-south", name: "Daniel 11: Kings of the North & South (539–164 BC)", group: PROPHECY_GROUP, sub: "Daniel 11:1–35 · Scripture vs. History", color: "#14b8a6",
       desc: "Scripture vs. History: eight dated stops from Persia and Alexander the Great through the Kings of the South (Egypt) and North (Syria) to Antiochus IV and the Maccabees." },
-    { key: "bp-1260-days-first-century", name: "1,260 Days — First-Century View (AD 67–70)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Days", color: "#f97316", desc: "First-Century View: the literal 3½-year Roman-Jewish War from AD 67 to the destruction of Jerusalem and the Second Temple in AD 70, with the 1,260, 1,290, and 1,335 days. Separate from Daniel 9's 70th Week (AD 27–34).", yearStart: 66, yearEnd: 70 },
-    { key: "bp-1260-years-historicist", name: "1,260 Years — Historicist View (AD 508–1843)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus · 1,260 Years", color: "#a855f7", desc: "Historicist View: the Protestant and Reformation year-for-a-day interpretation (Ezekiel 4:6; Numbers 14:34), from AD 508 and AD 538 to AD 1798 and AD 1843 / 1844.", yearStart: 508, yearEnd: 1844 },
+    { key: "bp-1260-prophecy", name: "The 1,260 Prophecy (Days vs. Years)", group: PROPHECY_GROUP, sub: "Daniel 12 · Revelation 11–13 · Days vs. Years", color: "#f97316", yearStart: 66, yearEnd: 1844,
+      desc: "Compare the First-Century literal days (AD 67–70) and the Historicist day-year interpretation (AD 508–1843), individually or side by side. Separate from Daniel 9's 70 Weeks." },
     { key: "bp-rev-seven-eras", name: "Revelation: 7 Churches by Prophetic Era", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 31–Present", color: "#a855f7",
       desc: "All 7 Churches of Asia Minor & Patmos mapped with colored church-history era rings (AD 31 to Present), dates, and clickable KJV Scripture." },
     { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
@@ -2446,6 +2446,709 @@
   }
 
   /* =========================================================================
+   * Unified Prophecy Comparisons — Kingdoms of Prophecy & The 1,260 Prophecy
+   * ========================================================================= */
+  var UNIFIED_1260 = "bp-1260-prophecy";
+  var UNIFIED_VERSION = "bh20261227e-331";
+  var VIEW_COLORS = { first: "#f97316", historicist: "#a855f7" };
+
+  function unifiedRefs(refs) {
+    return (refs || []).map(function (r) {
+      return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">' + esc(r) + '</button>';
+    }).join("");
+  }
+
+  function unifiedSwitch(view, labels) {
+    labels = labels || ["First-Century", "Historicist", "Side by Side"];
+    return '<div class="bru-views" role="group" aria-label="Interpretation view">' +
+      ["first", "historicist", "both"].map(function (v, i) {
+        return '<button type="button" class="bru-view bru-' + v + (view === v ? ' is-active' : '') +
+          '" data-uview="' + v + '" aria-pressed="' + (view === v) + '">' + esc(labels[i]) + '</button>';
+      }).join("") + '</div>';
+  }
+
+  function unifiedLegend() {
+    return '<div class="bru-legend"><span><i style="background:' + VIEW_COLORS.first + '"></i>First-Century</span>' +
+      '<span><i style="background:' + VIEW_COLORS.historicist + '"></i>Historicist</span></div>';
+  }
+
+  function openUnifiedShell(key) {
+    var def = LAYER_DEFS.filter(function (d) { return d.key === key; })[0];
+    close1260Layer(key);
+    var state = { closed: false, unbind: null };
+    prophecy1260State[key] = state;
+    var p = createPanel(key, def.name, {
+      wide: true,
+      onClose: function () {
+        close1260Layer(key);
+        if (root.GsaExtraLayers && root.GsaExtraLayers.isOn && root.GsaExtraLayers.isOn(key)) {
+          root.GsaExtraLayers.setActive(key, false);
+        }
+      }
+    });
+    p.root.classList.add("bru-panel");
+    p.body.onclick = null;
+    p.body.onkeydown = null;
+    return { p: p, state: state, def: def };
+  }
+
+  function bindUnified(key, shell, handler) {
+    var p = shell.p, state = shell.state;
+    p.body.onclick = function (ev) {
+      if (state.closed) return;
+      var ref = ev.target.closest("[data-ref]");
+      if (ref && p.body.contains(ref)) {
+        ev.stopPropagation();
+        openVerse(ref.getAttribute("data-ref"));
+        return;
+      }
+      var vb = ev.target.closest("[data-uview]");
+      if (vb && p.body.contains(vb)) {
+        handler("view:" + vb.getAttribute("data-uview"), vb);
+        return;
+      }
+      var target = ev.target.closest("[data-u]");
+      if (target && p.body.contains(target)) handler(target.getAttribute("data-u"), target);
+    };
+    p.body.onkeydown = function (ev) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var target = ev.target.closest('[data-u][role="button"]');
+      if (target && p.body.contains(target)) {
+        ev.preventDefault();
+        handler(target.getAttribute("data-u"), target);
+      }
+    };
+    var v = resolveViewer(null);
+    if (v && v.scene && v.scene.canvas) {
+      var canvas = v.scene.canvas, down = null;
+      function onDown(ev) { down = { x: ev.clientX, y: ev.clientY }; }
+      function onClick(ev) {
+        if (state.closed) return;
+        if (down && Math.abs(ev.clientX - down.x) + Math.abs(ev.clientY - down.y) > 8) return;
+        var Cesium = root.Cesium;
+        if (!Cesium) return;
+        var rect = canvas.getBoundingClientRect();
+        var hits = [];
+        try { hits = v.scene.drillPick(new Cesium.Cartesian2(ev.clientX - rect.left, ev.clientY - rect.top), 10) || []; } catch (_) {}
+        for (var i = 0; i < hits.length; i++) {
+          var ent = hits[i] && hits[i].id;
+          if (ent && ent._bru && ent._bru.key === key) {
+            p.root.classList.remove("is-hidden", "is-min");
+            handler(ent._bru.action, null, true);
+            break;
+          }
+        }
+      }
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("click", onClick);
+      state.unbind = function () {
+        canvas.removeEventListener("pointerdown", onDown);
+        canvas.removeEventListener("click", onClick);
+        state.unbind = null;
+      };
+    }
+  }
+
+  function unifiedRoute(key, rt, color, active) {
+    var Cesium = root.Cesium;
+    if (!Cesium || !rt.points || rt.points.length < 2) return;
+    var flat = [];
+    rt.points.forEach(function (pt) { flat.push(pt[0], pt[1]); });
+    var col = Cesium.Color.fromCssColorString(color);
+    var ent = addEntity(key, {
+      name: rt.name + " (" + rt.dateLabel + ")",
+      polyline: {
+        positions: Cesium.Cartesian3.fromDegreesArray(flat),
+        width: active ? 4.5 : 2.5,
+        material: new Cesium.PolylineGlowMaterialProperty({ glowPower: 0.22, color: active ? col : col.withAlpha(0.45) }),
+        clampToGround: true
+      },
+      description: "<div><b>" + esc(rt.name) + "</b> (" + esc(rt.dateLabel) + ")<br/>" + esc(rt.desc || "") + "</div>"
+    });
+    if (ent) ent._bruDate = { dateLabel: rt.dateLabel, yearStart: rt.yearStart, yearEnd: rt.yearEnd };
+    return ent;
+  }
+
+  function unifiedPin(key, pin, color, active, action, showLabel, offset) {
+    var Cesium = root.Cesium;
+    if (!Cesium) return;
+    var off = offset || pin.labelOffset || [0, -16];
+    var ent = addEntity(key, {
+      name: pin.name + " · " + pin.dateLabel,
+      position: Cesium.Cartesian3.fromDegrees(pin.lon, pin.lat, 120),
+      point: {
+        pixelSize: active ? 14 : 10,
+        color: Cesium.Color.fromCssColorString(color),
+        outlineColor: Cesium.Color.fromCssColorString(active ? "#fde047" : "#ffffff"),
+        outlineWidth: active ? 3 : 1.5,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY
+      },
+      label: {
+        text: maybeHebrew(pin.name) + " (" + pin.dateLabel + ")",
+        show: showLabel !== false,
+        font: "700 11px system-ui, sans-serif",
+        fillColor: Cesium.Color.fromCssColorString(active ? "#fde047" : "#f8fafc"),
+        outlineColor: Cesium.Color.BLACK,
+        outlineWidth: 3,
+        style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        pixelOffset: new Cesium.Cartesian2(off[0], off[1]),
+        disableDepthTestDistance: Number.POSITIVE_INFINITY
+      },
+      description: "<div><b>" + esc(pin.name) + "</b> (" + esc(pin.dateLabel) + ")<br/>" +
+        (pin.scripture ? "Scripture: <b>" + esc(pin.scripture) + "</b><br/>" : "") +
+        esc(pin.desc || pin.summary || "") + "</div>"
+    });
+    if (ent) {
+      ent._bru = { key: key, action: action };
+      ent._bruDate = { dateLabel: pin.dateLabel, yearStart: pin.yearStart, yearEnd: pin.yearEnd };
+    }
+    return ent;
+  }
+
+  function unifiedRender(p, html) {
+    var scroll = p.body.scrollTop;
+    var active = document.activeElement;
+    var focus = active && p.body.contains(active) ? (active.getAttribute("data-u") || active.getAttribute("data-uview")) : null;
+    var focusAttr = active && active.hasAttribute && active.hasAttribute("data-uview") ? "data-uview" : "data-u";
+    p.body.innerHTML = html;
+    p.body.scrollTop = scroll;
+    if (focus) {
+      var nodes = p.body.querySelectorAll("[" + focusAttr + "]");
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getAttribute(focusAttr) === focus) {
+          try { nodes[i].focus({ preventScroll: true }); } catch (_) {}
+          break;
+        }
+      }
+    }
+  }
+
+  function unifiedRequestRender() {
+    var v = resolveViewer(null);
+    if (v && v.scene && v.scene.requestRender) v.scene.requestRender();
+  }
+
+  function buildKingdomStatue(view, parts, selected) {
+    function seg(part, label, color, shapes) {
+      var on = parts.indexOf(part) !== -1;
+      return '<g class="bru-seg' + (on ? ' is-lit' : '') + '" data-u="statue:' + part + '" role="button" tabindex="0" aria-label="' + esc(label) +
+        '" aria-pressed="' + on + '" style="--metal:' + color + '"><title>' + esc(label) + '</title>' + shapes + '</g>';
+    }
+    function label(part, y, text, sub, color) {
+      var on = parts.indexOf(part) !== -1;
+      return '<g class="bru-statue-label' + (on ? ' is-lit' : '') + '" data-u="statue:' + part + '" aria-hidden="true">' +
+        '<rect x="190" y="' + (y - 17) + '" width="184" height="38" rx="6"/>' +
+        '<text x="199" y="' + (y - 1) + '" fill="' + color + '" font-size="13" font-weight="800">' + esc(text) + '</text>' +
+        '<text x="199" y="' + (y + 14) + '" fill="#cbd5e1" font-size="11.5">' + esc(sub) + '</text></g>';
+    }
+    var feetSub = view === "first" ? "Rome & Jerusalem, AD 70" : view === "historicist" ? "Divided Europe & Papal Rome" : "Rome AD 70 / Divided Europe";
+    var stoneSub = view === "first" ? "Christ’s Kingdom, AD 30–70 & Growing" : view === "historicist" ? "Second Coming of Christ" : "First Coming / Second Coming";
+    var svg = '<svg class="bru-statue" viewBox="0 0 380 410" role="group" aria-label="Interactive statue of Daniel 2">' +
+      '<defs><pattern id="bru-clay" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#a8a29e"/><path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#b45309"/></pattern></defs>';
+
+    svg += seg("head", "Head of Gold — Babylon", "#facc15",
+      '<path d="M78 13h44l-3 13H81z"/><ellipse cx="100" cy="43" rx="23" ry="27"/><path d="M90 67h20v15H90z"/>');
+    svg += seg("chest", "Chest and Arms of Silver — Medo-Persia", "#dbe4ee",
+      '<path d="M62 82h76l12 12-8 65H58l-8-65z"/>' +
+      '<path d="M57 85L35 98 22 151l-7 39 17 5 15-39 15-43z"/>' +
+      '<path d="M143 85l22 13 13 53 7 39-17 5-15-39-15-43z"/>' +
+      '<circle cx="23" cy="199" r="10"/><circle cx="177" cy="199" r="10"/>');
+    svg += seg("belly", "Belly and Thighs of Bronze — Greece", "#d97706",
+      '<path d="M58 163h84l5 43-7 65h-33l-7-48-7 48H60l-7-65z"/>');
+    svg += seg("legs", "Legs of Iron — Imperial / Pagan Rome", "#94a3b8",
+      '<path d="M60 275h33l-2 83H65z"/><path d="M107 275h33l-5 83h-26z"/>');
+    svg += seg("feet", "Feet of Iron and Clay — " + feetSub, "url(#bru-clay)",
+      '<path d="M65 362h26l2 25H48q0-13 17-17z"/><path d="M109 362h26l2 8q17 4 17 17h-47z"/>');
+    svg += seg("stone", "The Stone — Everlasting Kingdom", "#4ade80",
+      '<path d="M8 337l14-24 24-7 12 19-5 30-27 9-18-10z"/>');
+
+    svg += label("head", 40, "Head of Gold", "Babylon", "#facc15");
+    svg += label("chest", 112, "Silver Chest & Arms", "Medo-Persia", "#e2e8f0");
+    svg += label("belly", 190, "Bronze Belly & Thighs", "Greece", "#fb923c");
+    svg += label("legs", 265, "Legs of Iron", "Imperial / Pagan Rome", "#cbd5e1");
+    svg += label("feet", 320, "Iron & Clay Feet", feetSub, "#fdba74");
+    svg += label("stone", 377, "The Stone", view === "first" ? "Christ’s Everlasting Kingdom" : view === "historicist" ? "Second Coming" : "Everlasting Kingdom", "#4ade80");
+    svg += '</svg>';
+
+    var badges = '<div class="bru-statue-badges">';
+    if (view === "first" || view === "both") {
+      badges += '<button type="button" class="bru-indicator bru-first' + (selected.indexOf("jerusalem") !== -1 ? ' is-lit' : '') +
+        '" data-u="indicator:jerusalem">Imperial Rome / AD 70 Jerusalem</button>';
+    }
+    if (view === "historicist" || view === "both") {
+      badges += '<button type="button" class="bru-indicator bru-historicist' + (selected.indexOf("papal") !== -1 ? ' is-lit' : '') +
+        '" data-u="indicator:papal">Papal Rome / Rev 13–18</button>';
+    }
+    badges += '</div>';
+    return '<div class="bru-statue-wrap">' + svg + badges + '<div class="br5-note bru-center">Select any part of the statue to go to its kingdom.</div></div>';
+  }
+
+  function openUnifiedKingdoms(key) {
+    var shell = openUnifiedShell(key), p = shell.p, state = shell.state;
+    return fetchJson("/bible-release5/data/prophecy-kingdoms-unified.json?v=" + UNIFIED_VERSION).then(function (data) {
+      if (state.closed) return { count: 0 };
+      var view = "first", chapter = "all";
+      var sel = { first: "babylon", historicist: "babylon" };
+      var detail = -1, lastView = "first", extraPin = null;
+
+      function activeViews() { return view === "both" ? ["first", "historicist"] : [view]; }
+      function entry(v, id, ch) {
+        var o = data.overrides[v] && data.overrides[v][id];
+        if (o && o[ch]) return o[ch];
+        return data.stops[id].chapters[ch] || null;
+      }
+      function relevant(v, id) {
+        return chapter === "all" || !!entry(v, id, chapter);
+      }
+      function visible(v) {
+        return data.views[v].stops.filter(function (id) { return relevant(v, id); });
+      }
+      function counterpart(id, from, to) {
+        if (from === to) return id;
+        if (data.views[to].stops.indexOf(id) !== -1) return id;
+        if (id === "jerusalem") return sel.historicist === "papal" ? "papal" : "divided";
+        if (id === "divided" || id === "papal") return "jerusalem";
+        if (id === "stone-first") return "stone-historicist";
+        if (id === "stone-historicist") return "stone-first";
+        return data.views[to].stops[0];
+      }
+      function choose(v, id) {
+        sel[v] = id;
+        var other = v === "first" ? "historicist" : "first";
+        sel[other] = counterpart(id, v, other);
+        lastView = v;
+        detail = -1;
+        extraPin = null;
+      }
+      function statueTarget(v, part) {
+        var map = { head: "babylon", chest: "persia", belly: "greece", legs: "rome",
+          feet: v === "first" ? "jerusalem" : "divided",
+          stone: v === "first" ? "stone-first" : "stone-historicist" };
+        if (part === "feet" && v === "historicist" && chapter !== "all" && !relevant(v, "divided") && relevant(v, "papal")) return "papal";
+        return map[part];
+      }
+      function flyCurrent(v) {
+        v = v || (view === "both" ? lastView : view);
+        if (detail >= 0) {
+          var d = data.daniel11[detail];
+          flyTo(d.lat, d.lon, d.height, 1.1);
+          return;
+        }
+        var s = data.stops[sel[v]];
+        flyTo(s.camera.lat, s.camera.lon, s.camera.height, 1.1);
+      }
+
+      function renderGlobe() {
+        clearEntities(key);
+        var Cesium = root.Cesium;
+        if (!Cesium) return;
+        var drawnTerr = {}, drawnRoutes = {}, placed = [];
+        activeViews().forEach(function (v) {
+          var id = sel[v], s = data.stops[id];
+          var both = view === "both";
+          var shared = ["babylon", "persia", "greece", "rome"].indexOf(id) !== -1;
+          var color = both && !shared ? VIEW_COLORS[v] : s.color;
+          var d = detail >= 0 ? data.daniel11[detail] : null;
+
+          if (!d) {
+            s.territories.forEach(function (t) {
+              var tk = t.id || t.name;
+              if (drawnTerr[tk]) return;
+              drawnTerr[tk] = true;
+              var copy = Object.assign({}, t);
+              if (both && !shared) copy.color = VIEW_COLORS[v];
+              drawTerritory(key, copy);
+            });
+          }
+
+          data.routes[v].forEach(function (rt) {
+            if (chapter !== "all" && (!relevant(v, rt.from) || !relevant(v, rt.to))) return;
+            var rk = rt.from + ">" + rt.to;
+            if (drawnRoutes[rk]) return;
+            drawnRoutes[rk] = true;
+            unifiedRoute(key, rt, both ? VIEW_COLORS[v] : data.stops[rt.to].color, !d && rt.to === id);
+          });
+
+          var routes = d ? d.routes : s.routes;
+          routes.forEach(function (rt) {
+            var rk = "in:" + id + ":" + rt.name;
+            if (drawnRoutes[rk]) return;
+            drawnRoutes[rk] = true;
+            unifiedRoute(key, rt, color, true);
+          });
+
+          var pins = d ? d.pins : s.pins;
+          pins.forEach(function (pin, i) {
+            var pk = id + ":" + i;
+            if (drawnRoutes[pk]) return;
+            drawnRoutes[pk] = true;
+            var near = placed.some(function (q) {
+              return Math.abs(q.lat - pin.lat) < 0.65 && Math.abs(q.lon - pin.lon) < 0.65;
+            });
+            placed.push(pin);
+            unifiedPin(key, pin, color, i === 0, "pin:" + v + ":" + i, !near);
+          });
+          if (extraPin) {
+            unifiedPin(key, extraPin, VIEW_COLORS[v], true, "noop", true);
+          }
+        });
+        unifiedRequestRender();
+      }
+
+      function timeline(v) {
+        var ids = visible(v);
+        var html = '<div class="bru-timeline" aria-label="' + esc(data.views[v].name) + ' timeline">';
+        if (view === "both") html += '<div class="bru-col-title bru-text-' + v + '">' + esc(data.views[v].name) + '</div>';
+        ids.forEach(function (id, i) {
+          var s = data.stops[id];
+          var on = sel[v] === id;
+          html += '<button type="button" class="bru-stop' + (on ? ' is-selected' : '') + '" data-u="stop:' + v + ':' + id +
+            '" aria-pressed="' + on + '" style="--stop:' + esc(view === "both" && i >= 0 && ["jerusalem","divided","papal","stone-first","stone-historicist"].indexOf(id) !== -1 ? VIEW_COLORS[v] : s.color) + '">' +
+            '<span class="bru-dot"></span><span><strong>' + esc(view === "both" ? s.short : s.name) + '</strong><small>' + esc(s.dateLabel) + '</small></span></button>';
+        });
+        return html + '</div>';
+      }
+
+      function entryHtml(ch, e) {
+        var c = data.chapters.filter(function (x) { return x.id === ch; })[0];
+        return '<div class="bru-entry"><div class="bru-entry-head"><strong>' + esc(c ? c.name : ch) + '</strong><span>' + esc(e.label) + '</span></div>' +
+          '<div class="bru-scripture"><b>Scripture</b><q>' + esc(e.quote) + '</q>' +
+          (e.scripture ? '<p>' + esc(e.scripture) + '</p>' : '') + '</div>' +
+          '<div class="bru-history"><b>History</b><p>' + esc(e.history) + '</p></div>' +
+          '<div class="br5-row">' + unifiedRefs(e.refs) + '</div></div>';
+      }
+
+      function details(v) {
+        var id = sel[v], s = data.stops[id], vd = data.views[v];
+        var html = '<section class="bru-detail bru-border-' + v + '">' +
+          '<div class="bru-col-title bru-text-' + v + '">' + esc(vd.name) + '</div>' +
+          '<div class="br5-note">' + esc(vd.subtitle) + '</div>' +
+          '<h3>' + esc(s.name) + '</h3><span class="br5-badge is-amber">' + esc(s.dateLabel) + '</span>';
+
+        if (detail >= 0) {
+          var d = data.daniel11[detail];
+          html += '<h4>Scripture vs. History — ' + esc(d.name) + ' (' + esc(d.dateLabel) + ')</h4>' + entryHtml("dan11", d.entry);
+        } else {
+          html += '<p class="bru-summary">' + esc(s.history) + '</p><h4>Scripture vs. History</h4>';
+          var chs = chapter === "all" ? data.chapters.slice(1).map(function (c) { return c.id; }) : [chapter];
+          var count = 0;
+          chs.forEach(function (ch) {
+            var e = entry(v, id, ch);
+            if (e) { html += entryHtml(ch, e); count++; }
+          });
+          if (!count) html += '<p class="br5-note">This chapter does not describe a separate event for this stop in this view.</p>';
+        }
+
+        if (id === "jerusalem" && (chapter === "all" || chapter === "rev17")) {
+          html += '<div class="bru-list-title">The Seven Kings — Revelation 17:10</div><ol class="bru-kings">' +
+            data.caesars.map(function (c) {
+              return '<li class="' + (c.n === 6 ? 'is-current' : '') + '"><b>' + esc(c.name) + '</b><span>' + esc(c.dateLabel) + '</span><em>' + esc(c.status) + '</em></li>';
+            }).join("") + '</ol>';
+        }
+        if (id === "papal" && (chapter === "all" || chapter === "rev17")) {
+          html += '<div class="bru-list-title">The Seven Heads — Revelation 17:9–10</div><ol class="bru-kings">' +
+            data.sevenHeads.map(function (h, i) {
+              return '<li><button type="button" data-u="head:' + i + '"><b>' + esc(h.name) + '</b><span>' + esc(h.dateLabel) + '</span></button></li>';
+            }).join("") + '</ol>';
+        }
+
+        var pins = detail >= 0 ? data.daniel11[detail].pins : s.pins;
+        html += '<div class="bru-list-title">Dated Map Locations</div><div class="bru-pins">' +
+          pins.map(function (pin, i) {
+            return '<button type="button" class="br5-btn" data-u="pin:' + v + ':' + i + '">' + esc(pin.name) + ' <span class="bru-pin-date">' + esc(pin.dateLabel) + '</span></button>';
+          }).join("") + '</div>';
+        if (s.territories.length && detail < 0) {
+          html += '<details class="bru-territories"><summary>Territories shown on the map</summary><ul>' +
+            s.territories.map(function (t) { return '<li>' + esc(t.name) + (t.name.indexOf(t.dateLabel) === -1 ? ' (' + esc(t.dateLabel) + ')' : '') + '</li>'; }).join("") +
+            '</ul></details>';
+        }
+        return html + '</section>';
+      }
+
+      function renderUi() {
+        var vs = activeViews();
+        var selected = vs.map(function (v) { return sel[v]; });
+        var parts = selected.map(function (id) { return data.stops[id].part; });
+        var html = '<div class="bru-controls"><div class="bru-chapters" role="group" aria-label="Chapter filter">' +
+          data.chapters.map(function (c) {
+            return '<button type="button" class="bru-pill' + (chapter === c.id ? ' is-active' : '') + '" data-u="chapter:' + c.id +
+              '" aria-pressed="' + (chapter === c.id) + '">' + esc(c.name) + '</button>';
+          }).join("") + '</div>' + unifiedSwitch(view) + '</div>';
+
+        html += '<div class="bru-overview"><div class="br5-card bru-statue-card">' + buildKingdomStatue(view, parts, selected) + '</div>' +
+          '<div class="br5-card bru-timeline-card"><div class="bru-heading"><strong>Kingdom Timeline</strong><div class="br5-row">' +
+          '<button type="button" class="br5-btn" data-u="prev" aria-label="Previous kingdom">&#9664;</button>' +
+          '<button type="button" class="br5-btn" data-u="next" aria-label="Next kingdom">&#9654;</button></div></div>' +
+          (view === "both" ? '<div class="bru-two">' + timeline("first") + timeline("historicist") + '</div>' : timeline(view)) +
+          (view === "both" ? unifiedLegend() + '<div class="br5-note">Shared ancient kingdoms retain their statue colors on the map.</div>' : '') +
+          '<p class="br5-note">' + esc(data.intro) + '</p></div></div>';
+
+        if (chapter === "dan11") {
+          html += '<div class="br5-card"><div class="bru-heading"><strong>Daniel 11 — Eight Detailed Stops (539–164 BC)</strong></div>' +
+            '<div class="bru-d11">' + data.daniel11.map(function (d, i) {
+              return '<button type="button" class="bru-stop' + (detail === i ? ' is-selected' : '') + '" style="--stop:#14b8a6" data-u="d11:' + i + '"><span><strong>' +
+                esc((i + 1) + ". " + d.name) + '</strong><small>' + esc(d.dateLabel + " · " + d.entry.label) + '</small></span></button>';
+            }).join("") + '</div></div>';
+        }
+        html += view === "both" ? '<div class="bru-two bru-comparison">' + details("first") + details("historicist") + '</div>' : details(view);
+        html += '<div class="br5-note">' + esc(data.credit) + '</div>';
+        unifiedRender(p, html);
+      }
+
+      function update(fly, v) {
+        renderGlobe();
+        renderUi();
+        if (fly) flyCurrent(v);
+      }
+
+      function handler(action, target, fromMap) {
+        var a = action.split(":");
+        if (a[0] === "chapter") {
+          chapter = a[1];
+          detail = -1; extraPin = null;
+          var changed = false;
+          ["first", "historicist"].forEach(function (v) {
+            var ids = visible(v);
+            if (ids.length && ids.indexOf(sel[v]) === -1) {
+              // Start Revelation filters at the stop where that chapter's main subject appears.
+              var preferred = ids[0];
+              if (chapter === "rev13" || chapter === "rev17" || chapter === "rev18") {
+                preferred = v === "first" ? "jerusalem" : "papal";
+                if (ids.indexOf(preferred) === -1) preferred = ids[0];
+              }
+              sel[v] = preferred;
+              changed = true;
+            }
+          });
+          if (view !== "both") {
+            var other = view === "first" ? "historicist" : "first";
+            sel[other] = counterpart(sel[view], view, other);
+          }
+          update(changed);
+        } else if (a[0] === "view") {
+          var next = a[1];
+          if (view !== "both" && next !== "both") {
+            var id = counterpart(sel[view], view, next);
+            sel[next] = id;
+          } else if (view === "both" && next !== "both") {
+            // Keep the selection already shown in that column.
+          } else if (view !== "both" && next === "both") {
+            var o = view === "first" ? "historicist" : "first";
+            sel[o] = counterpart(sel[view], view, o);
+            lastView = view;
+          }
+          view = next;
+          extraPin = null;
+          update(true);
+        } else if (a[0] === "stop") {
+          choose(a[1], a[2]);
+          update(true, a[1]);
+        } else if (a[0] === "statue" || a[0] === "indicator") {
+          var base = view === "both" ? (a[0] === "indicator" ? (a[1] === "papal" ? "historicist" : "first") : lastView) : view;
+          var targetId = a[0] === "indicator" ? a[1] : statueTarget(base, a[1]);
+          if (a[0] === "indicator" && view !== "both") {
+            // The indicator always belongs to the displayed view.
+            base = view;
+          }
+          choose(base, targetId);
+          if (a[0] === "statue" && view === "both") {
+            sel.first = statueTarget("first", a[1]);
+            sel.historicist = statueTarget("historicist", a[1]);
+          }
+          if (!activeViews().some(function (v) { return relevant(v, sel[v]); })) chapter = "all";
+          update(true, base);
+        } else if (a[0] === "prev" || a[0] === "next") {
+          var v = view === "both" ? lastView : view;
+          var ids = visible(v);
+          var idx = ids.indexOf(sel[v]);
+          idx = (idx + (a[0] === "next" ? 1 : -1) + ids.length) % ids.length;
+          choose(v, ids[idx]);
+          update(true, v);
+        } else if (a[0] === "d11") {
+          var di = Number(a[1]), d = data.daniel11[di];
+          choose(view === "both" ? lastView : view, d.stop);
+          detail = di;
+          update(true);
+        } else if (a[0] === "pin") {
+          var pv = a[1], pi = Number(a[2]);
+          var pins = detail >= 0 ? data.daniel11[detail].pins : data.stops[sel[pv]].pins;
+          var pin = pins[pi];
+          if (pin) flyTo(pin.lat, pin.lon, 1300000, 1.0);
+        } else if (a[0] === "head") {
+          var h = data.sevenHeads[Number(a[1])];
+          extraPin = { name: h.n + ". " + h.name + " — " + h.place, lat: h.lat, lon: h.lon, dateLabel: h.dateLabel,
+            yearStart: h.yearStart, yearEnd: h.yearEnd, scripture: "Revelation 17:9-10", desc: "Historicist reading of the seven heads." };
+          renderGlobe();
+          flyTo(h.lat, h.lon, 2200000, 1.0);
+        }
+      }
+
+      bindUnified(key, shell, handler);
+      return finishUnifiedKingdoms();
+
+      function finishUnifiedKingdoms() {
+        renderGlobe();
+        renderUi();
+        flyCurrent();
+        return { count: Object.keys(data.stops).length };
+      }
+    });
+  }
+  function openUnified1260(key) {
+    var shell = openUnifiedShell(key), p = shell.p, state = shell.state;
+    return fetchJson("/bible-release5/data/prophecy-1260.json?v=" + UNIFIED_VERSION).then(function (all) {
+      if (state.closed) return { count: 0 };
+      var sets = { first: all["bp-1260-days-first-century"], historicist: all["bp-1260-years-historicist"] };
+      var view = "first", idx = { first: 0, historicist: 0 }, lastView = "first";
+
+      function activeViews() { return view === "both" ? ["first", "historicist"] : [view]; }
+
+      function renderGlobe() {
+        clearEntities(key);
+        if (!root.Cesium) return;
+        var placed = [];
+        activeViews().forEach(function (v) {
+          var data = sets[v];
+          data.routes.forEach(function (rt) {
+            unifiedRoute(key, rt, view === "both" ? VIEW_COLORS[v] : rt.color, rt.to === idx[v]);
+          });
+        });
+        // Draw the selected stops first so their labels take priority.
+        var queue = [];
+        activeViews().forEach(function (v) {
+          sets[v].milestones.forEach(function (m, i) {
+            var color = view === "both" ? VIEW_COLORS[v] : m.color;
+            var prefix = view === "both" ? (v === "first" ? "Days " : "Years ") : "";
+            var pins = [{ name: prefix + m.step + ". " + m.shortLabel, dateLabel: m.dateLabel, lat: m.lat, lon: m.lon,
+              yearStart: m.yearStart, yearEnd: m.yearEnd, labelOffset: m.labelOffset, scripture: (m.refs || []).join("; "), desc: m.summary }]
+              .concat((m.secondary || []).map(function (s) {
+                return Object.assign({}, s, { name: prefix + m.step + ". " + s.name, scripture: (m.refs || []).join("; "), desc: m.summary });
+              }));
+            pins.forEach(function (pin) {
+              queue.push({ pin: pin, color: color, active: i === idx[v], action: "pick:" + v + ":" + i, v: v });
+            });
+          });
+        });
+        queue.sort(function (a, b) { return Number(b.active) - Number(a.active); });
+        queue.forEach(function (q) {
+          var near = placed.some(function (o) {
+            return o.v === q.v && Math.abs(o.pin.lat - q.pin.lat) < 0.12 && Math.abs(o.pin.lon - q.pin.lon) < 0.12;
+          });
+          placed.push(q);
+          var off = q.pin.labelOffset || [0, -16];
+          if (view === "both" && q.v === "historicist") off = [0, 20];
+          unifiedPin(key, q.pin, q.color, q.active, q.action, !near, off);
+        });
+        unifiedRequestRender();
+      }
+
+      function milestoneDetail(v) {
+        var m = sets[v].milestones[idx[v]];
+        var color = view === "both" ? VIEW_COLORS[v] : m.color;
+        return '<div class="bru-entry bru-1260-detail" style="border-left:3px solid ' + esc(color) + '">' +
+          '<div class="bru-entry-head"><strong>' + esc(m.dateLabel + " — " + m.name) + '</strong></div>' +
+          '<span class="br5-badge is-amber">' + esc(m.mathBadge) + '</span>' +
+          buildStepVerse70w(m) +
+          '<div class="br5-note"><b>Prophecy Math:</b> ' + esc(m.mathFormula) + '</div>' +
+          '<div class="br5-note"><b>Location:</b> ' + esc(m.place) + '</div>' +
+          '<p class="bru-summary">' + esc(m.summary) + '</p>' +
+          (m.extraNote ? '<p class="br5-note">' + esc(m.extraNote) + '</p>' : '') +
+          buildStepPic70w(m) +
+          '<div class="br5-row">' + unifiedRefs(m.refs) + '</div></div>';
+      }
+
+      function column(v) {
+        var data = sets[v], rule = data.rule;
+        var color = VIEW_COLORS[v];
+        var html = '<section class="bru-detail bru-border-' + v + '">' +
+          '<div class="bru-col-title bru-text-' + v + '">' + esc(data.title) + '</div>' +
+          '<p class="bru-summary">' + esc(data.intro) + '</p>' +
+          '<div class="bru-entry"><strong>' + esc(rule.title) + '</strong><p class="bru-summary">' + esc(rule.formula) + '</p>' +
+          '<div class="br5-row">' + unifiedRefs(rule.refs) + '</div>' +
+          '<div class="bru-math">' + rule.breakdown.map(function (b) {
+            return '<div style="border-left-color:' + esc(b.color) + '"><b>' + esc(b.label) + ':</b> ' + esc(b.calc) +
+              '<div class="br5-note">' + esc(b.span) + '</div></div>';
+          }).join("") + '</div></div>';
+
+        if (view !== "both") html += build1260Svg(data, idx[v], idx[v]).replace(/data-p1260-idx="(\d+)"/g, 'data-u="pick:' + v + ':$1"');
+
+        html += '<div class="bru-heading"><strong>Timeline</strong><button type="button" class="br5-btn" data-u="overview:' + v + '">' + esc(data.overview.label) + '</button></div>';
+        html += '<div class="bru-timeline">' + data.milestones.map(function (m, i) {
+          var c = view === "both" ? color : m.color;
+          return '<button type="button" class="bru-stop' + (idx[v] === i ? ' is-selected' : '') + '" style="--stop:' + esc(c) +
+            '" data-u="pick:' + v + ':' + i + '" aria-pressed="' + (idx[v] === i) + '"><span class="bru-dot"></span><span><strong>' +
+            esc(m.step + ". " + m.dateLabel + " · " + m.shortLabel) + '</strong><small>' + esc(m.place) + ' · ' + esc(m.mathBadge) + '</small></span></button>';
+        }).join("") + '</div>';
+        html += milestoneDetail(v);
+        if (v === "first") html += buildAbominationNote();
+        html += '<div class="br5-note">' + esc(data.credit) + '</div></section>';
+        return html;
+      }
+
+      function renderUi() {
+        var html = '<div class="bru-controls">' +
+          unifiedSwitch(view, ["First-Century (AD 67–70)", "Historicist (AD 508–1843)", "Side by Side"]) +
+          '<div class="br5-row bru-tour"><button type="button" class="br5-btn" data-u="prev">&#9664; Prev</button>' +
+          '<button type="button" class="br5-btn is-green" data-u="play">' + (timers[key] ? "&#9208; Pause Tour" : "&#9654; Play Timeline") + '</button>' +
+          '<button type="button" class="br5-btn" data-u="next">Next &#9654;</button>' +
+          (view === "both" ? '<button type="button" class="br5-btn" data-u="overview:both">View Both Regions</button>' : '') +
+          '</div></div>';
+        if (view === "both") html += unifiedLegend();
+        html += view === "both" ? '<div class="bru-two bru-comparison">' + column("first") + column("historicist") + '</div>' : column(view);
+        html += '<div class="br5-note">Separate period: Daniel 9’s 70th Week (AD 27–34) — Jesus’s ministry, the Cross in AD 31, and Stephen in AD 34. Both interpretations are shown in this layer for comparison.</div>';
+        html += buildSeparatePeriodsNote();
+        unifiedRender(p, html);
+        if (view !== "both") animate70WeeksSvg(p.body);
+      }
+
+      function fly(v) {
+        var m = sets[v].milestones[idx[v]];
+        flyTo(m.lat, m.lon, m.height || 750000, 1.05);
+      }
+      function overview(v) {
+        if (v === "both") flyTo(39, 19, 11500000, 1.15);
+        else {
+          var o = sets[v].overview;
+          flyTo(o.lat, o.lon, o.height, 1.15);
+        }
+      }
+      function step(dir) {
+        var v = view === "both" ? lastView : view;
+        var n = sets[v].milestones.length;
+        idx[v] = (idx[v] + dir + n) % n;
+        renderGlobe(); renderUi(); fly(v);
+      }
+      function handler(action) {
+        var a = action.split(":");
+        if (a[0] === "play") {
+          if (timers[key]) stopTimer(key);
+          else timers[key] = setInterval(function () { if (!state.closed) step(1); }, 4200);
+          renderUi();
+          return;
+        }
+        stopTimer(key);
+        if (a[0] === "view") {
+          view = a[1];
+          if (view !== "both") lastView = view;
+          renderGlobe(); renderUi(); overview(view);
+        } else if (a[0] === "pick") {
+          idx[a[1]] = Number(a[2]);
+          lastView = a[1];
+          renderGlobe(); renderUi(); fly(a[1]);
+        } else if (a[0] === "prev") step(-1);
+        else if (a[0] === "next") step(1);
+        else if (a[0] === "overview") {
+          renderUi();
+          overview(a[1]);
+        }
+      }
+      bindUnified(key, shell, handler);
+      renderGlobe(); renderUi(); overview(view);
+      return { count: sets.first.milestones.length + sets.historicist.milestones.length };
+    });
+  }
+
+  /* =========================================================================
    * Extra-Layers Loader & Registration ({ add, remove } interface)
    * ========================================================================= */
   function addLayer(Lr, s, api) {
@@ -2454,9 +3157,11 @@
     var key = Lr.key;
     var prom;
     if (key === "bp-nebuchadnezzar-kingdoms") {
-      prom = openProphecyKingdoms(key, "Nebuchadnezzar's Kingdoms (Babylon → Medieval Christendom)", [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+      prom = openUnifiedKingdoms(key);
     } else if (key === "bp-daniel-70-weeks") {
       prom = openDaniel70Weeks();
+    } else if (key === UNIFIED_1260) {
+      prom = openUnified1260(key);
     } else if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") {
       prom = openProphecy1260(key);
     } else if (key === "bp-age-babylon-persia") {
@@ -2497,7 +3202,7 @@
 
   function removeLayer(Lr) {
     var key = Lr.key;
-    if (key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") close1260Layer(key);
+    if (key === UNIFIED_1260 || key === "bp-nebuchadnezzar-kingdoms" || key === "bp-1260-days-first-century" || key === "bp-1260-years-historicist" || key === "bp-daniel-11-north-south") close1260Layer(key);
     stopTimer(key);
     hidePanel(key);
     clearEntities(key);
