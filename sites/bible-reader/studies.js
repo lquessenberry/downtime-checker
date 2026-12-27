@@ -497,6 +497,8 @@ async function tools(id){
  else if(id==='ba-book-explorer'||id==='btl-smart-search'||id==='btl-map-builder'){
    const g=await R.gazetteer();
    if(id==='ba-book-explorer'){
+     await R.loadAtlasPictures();
+     R.atlasPictureLayer=id;
      m.custom=section('Book & Chapter Map Explorer','<div class="form-row"><label>Book<select id="explore-book">'+g.books.map((b,i)=>'<option value="'+i+'">'+esc(b[1])+'</option>').join('')+'</select></label><label>Chapter<select id="explore-chapter"></select></label></div><div id="explore-results"></div>');
      m.mount=()=>{
        const b=$('#explore-book'),c=$('#explore-chapter');
@@ -593,7 +595,7 @@ function lifespans(arr){
 function placeResults(m){
  if(!m.entries.length)return '<p class="muted">No places selected or found.</p>';
  return '<p class="muted">'+m.entries.length+' places</p>'+table(['#','Place','Date','Details','3D Globe'],m.entries.map((e,i)=>[
- String(i+1),'<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b>'+(['btl-smart-search','btl-map-builder'].includes(R.state.id)||['btl-smart-search','btl-map-builder'].includes(R.studyPictureLayer)?R.studyThumb(e.images[0]):'')+'</span>',esc(e.date),esc(e.desc)+(e.raw.scripture?'<div class="scripture">'+esc(e.raw.scripture)+'</div>':''),globeButton(e)
+ String(i+1),'<span id="entry-'+i+'" tabindex="-1"><b>'+esc(e.title)+'</b>'+(['ba-book-explorer','btl-smart-search','btl-map-builder'].includes(R.state.id)||['btl-smart-search','btl-map-builder'].includes(R.studyPictureLayer)?R.studyThumb(e.images[0]):'')+'</span>',esc(e.date),esc(e.desc)+(e.raw.scripture?'<div class="scripture">'+esc(e.raw.scripture)+'</div>':''),globeButton(e)
  ]));
 }
 function ensureMap(){
@@ -631,6 +633,7 @@ function presentation(pics){
 }
 
 R.loadSpecial=async function(id){
+ R.atlasPictureLayer=null;
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();
  if(['bp-daniel-70-weeks','bp-daniel-11-north-south','bp-1260-prophecy'].includes(id))return daniel(id);
