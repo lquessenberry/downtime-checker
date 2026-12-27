@@ -174,9 +174,9 @@ final class Automation {
     $visitor = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($in['visitor_id'] ?? '')) ?? '', 0, 64);
     $persona = substr(preg_replace('/[^a-z0-9\-]/', '', strtolower((string) ($in['persona'] ?? ''))) ?? '', 0, 80);
     $this->sql->exec(
-      'INSERT INTO gs_ma_contact (email, list, domain, persona, interests, visitor_id, score, lifecycle, consent, consented_at, unsubscribed, bounced, utm_source, utm_medium, utm_campaign, utm_term, utm_content, last_activity, created)
-       VALUES (?, ?, ?, ?, ?, ?, 0, ?, 1, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?)',
-      [$email, $list, $domain, $persona, '[]', $visitor, 'lead', $now, $utm['utm_source'], $utm['utm_medium'], $utm['utm_campaign'], $utm['utm_term'], $utm['utm_content'], $now, $now]
+      'INSERT INTO gs_ma_contact (email, list, domain, persona, interests, visitor_id, score, lifecycle, consent, consented_at, unsubscribed, bounced, utm_source, utm_medium, utm_campaign, utm_term, utm_content, last_activity, created, timezone)
+       VALUES (?, ?, ?, ?, ?, ?, 0, ?, 1, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [$email, $list, $domain, $persona, '[]', $visitor, 'lead', $now, $utm['utm_source'], $utm['utm_medium'], $utm['utm_campaign'], $utm['utm_term'], $utm['utm_content'], $now, $now, self::subscriberTimezone((string) ($in['timezone'] ?? ''))]
     );
     $id = $this->sql->lastId();
     if ($visitor !== '') {
@@ -580,6 +580,11 @@ final class Automation {
     }
     if ($type === 'action' && ($step['action'] ?? '') === 'email') {
       $sent = $this->sendEmail($camp, $contact, $stepId, $step, $now);
+      if (!$sent && $this->lastSendSkip === 'quiet') {
+        $open = self::nextQuietOpen($now, (string) ($contact['timezone'] ?? ''));
+        $this->sql->exec('UPDATE gs_ma_enrollment SET next_at = ? WHERE id = ?', [$open, $en['id']]);
+        return 'skipped';
+      }
       if (!$sent && $this->lastSendSkip === 'frequency') {
         // Try again after the UTC day rolls, so a capped contact is not skipped forever.
         $this->sql->exec('UPDATE gs_ma_enrollment SET next_at = ? WHERE id = ?', [$now - ($now % 86400) + 86400, $en['id']]);
@@ -639,6 +644,10 @@ final class Automation {
     }
     if (!FrequencyCap::allow($this->sql, (string) $contact['email'], $now)) {
       $this->lastSendSkip = 'frequency';
+      return FALSE;
+    }
+    if (self::inQuietHours($now, (string) ($contact['timezone'] ?? ''))) {
+      $this->lastSendSkip = 'quiet';
       return FALSE;
     }
     $variant = '';
@@ -791,6 +800,29 @@ final class Automation {
     return Catalog::listForDomain($contactDomain) !== $list
       && Catalog::listForDomain($campaignDomain) === $list
       && $campaignDomain === ($list === Catalog::LIST_QE ? 'quietearth.app' : 'globalstatus.app');
+  }
+
+  private static function subscriberTimezone(string $raw): string {
+    if (class_exists(\Drupal\gs_funnel\Mail\QuietHours::class)) {
+      return \Drupal\gs_funnel\Mail\QuietHours::timezone($raw);
+    }
+    $raw = trim($raw);
+    return $raw !== '' && in_array($raw, timezone_identifiers_list(), TRUE) ? $raw : 'America/Chicago';
+  }
+
+  private static function inQuietHours(int $now, string $timezone): bool {
+    if (class_exists(\Drupal\gs_funnel\Mail\QuietHours::class)) {
+      return \Drupal\gs_funnel\Mail\QuietHours::isQuiet($now, $timezone);
+    }
+    $hour = (int) (new \DateTimeImmutable('@' . $now))->setTimezone(new \DateTimeZone(self::subscriberTimezone($timezone)))->format('G');
+    return $hour >= 21 || $hour < 8;
+  }
+
+  private static function nextQuietOpen(int $now, string $timezone): int {
+    if (class_exists(\Drupal\gs_funnel\Mail\QuietHours::class)) {
+      return \Drupal\gs_funnel\Mail\QuietHours::nextOpen($now, $timezone);
+    }
+    return $now + 3600;
   }
 
   private function stopNurture(int $contactId): void {

@@ -56,7 +56,7 @@ $ma = new Automation($sql, 'combined-salt', TRUE, static function () use (&$live
   $live++;
 });
 $ma->installAndSeed();
-$t0 = strtotime('2026-12-10 09:00:00 UTC');
+$t0 = strtotime('2026-12-10 16:00:00 UTC');
 
 $anon = $ma->signup(['email' => 'lee@example.test', 'domain' => 'globalstatus.app', 'consent' => 0], $t0);
 $ok('no consent means no list membership', $anon['ok'] === FALSE);

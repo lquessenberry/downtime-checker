@@ -81,6 +81,7 @@ final class LeadService {
       'attempts' => 0,
       'dry_run_step' => 0,
       'crm_nid' => $nid,
+      'timezone' => (string) ($lead['timezone'] ?? 'America/Chicago'),
       'status' => $suppressed ? 'suppressed' : 'active',
     ]);
     return ['http' => 200, 'body' => ['ok' => TRUE], 'lead_id' => $suppressed ? NULL : $id];

@@ -30,7 +30,11 @@ Leave `GS_BRAND_BOOTSTRAP` unset for a normal staging deploy.
 
 ## Consent and lists
 
-QuietEarth stays a separate list. Consent boxes start unticked. A visitor can join only the second list. Unsubscribing one list leaves the other membership in place. A bare CRM unsubscribe link with no list still unsubscribes the contact from marketing, which is the older all-lists behavior.
+QuietEarth stays a separate list. Consent boxes start unticked. quietearth.app home and `/start` offer a QuietEarth list sign-up that posts to `/gs/funnel/subscribe` with `list=quietearth`. Those leads stay on the QuietEarth list and do not receive the Global Status welcome series. A visitor can join only the second list. Each list keeps its own consent history, and a later signup does not replace the first consent source.
+
+A bare CRM unsubscribe link, the one that says marketing email will stop, unsubscribes that address from every list and campaign, including QuietEarth lead rows. A link with `?list=quietearth` or `?list=globalstatus` still unsubscribes only that list. Invalid tokens stay rejected.
+
+Marketing welcome, digest, and campaign email waits during quiet hours, 9 PM to 8 AM in the subscriber time zone. The default zone is America/Chicago. Account and payment email is not delayed. DigestStore.php is unchanged; digest sends go through the marketing automation mailer.
 
 ## Stripe
 
@@ -55,6 +59,9 @@ Refund events (`charge.refunded`, `charge.refund.updated`, `refund.created`, `re
 Existing approved lines stay. New or changed visitor-facing lines:
 
 - Also email me QuietEarth dispatches. I can unsubscribe any time.
+- Email me QuietEarth dispatches. I can unsubscribe any time.
+- Request QuietEarth Dispatches
+- Time zone (optional)
 - Also email me Global Status updates. I can unsubscribe any time.
 - Too many donation attempts from here in the last hour. Please try again later.
 - You are unsubscribed from QuietEarth dispatches. Global Status email is unchanged unless you unsubscribe from that list too.

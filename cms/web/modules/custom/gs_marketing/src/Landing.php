@@ -709,7 +709,7 @@ final class Landing {
    */
   private function markdownHtml(string $text): string {
     if ($this->markdown) {
-      return $this->markdown->toHtml($text);
+      return (string) $this->markdown->toHtml($text);
     }
     return nl2br(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
   }

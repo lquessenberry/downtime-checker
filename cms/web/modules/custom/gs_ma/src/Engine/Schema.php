@@ -38,6 +38,7 @@ final class Schema {
         utm_content TEXT NOT NULL DEFAULT \'\',
         last_activity INTEGER NOT NULL DEFAULT 0,
         created INTEGER NOT NULL,
+        timezone TEXT NOT NULL DEFAULT \'America/Chicago\',
         UNIQUE (email, list)
       )',
       'CREATE TABLE IF NOT EXISTS gs_ma_event (
@@ -138,6 +139,11 @@ final class Schema {
   public static function install(Sql $sql): void {
     foreach (self::statements() as $stmt) {
       $sql->exec($stmt);
+    }
+    $cols = $sql->all('PRAGMA table_info(gs_ma_contact)');
+    $names = array_column($cols, 'name');
+    if ($names !== [] && !in_array('timezone', $names, TRUE)) {
+      $sql->exec("ALTER TABLE gs_ma_contact ADD COLUMN timezone TEXT NOT NULL DEFAULT 'America/Chicago'");
     }
   }
 

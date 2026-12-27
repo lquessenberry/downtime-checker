@@ -65,6 +65,10 @@ final class WelcomeProcessor {
     if (($lead['list'] ?? 'globalstatus') === 'quietearth') {
       return 'skipped';
     }
+    $timezone = (string) ($lead['timezone'] ?? '');
+    if (\Drupal\gs_funnel\Mail\QuietHours::isQuiet($now, $timezone)) {
+      return 'skipped';
+    }
     // When marketing automation is on, gs_ma owns the welcome series so the
     // same address does not get both sequences.
     $ma = strtolower(trim((string) (getenv('GS_MA_ENABLED') ?: '')));

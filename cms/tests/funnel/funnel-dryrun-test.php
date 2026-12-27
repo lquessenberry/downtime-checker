@@ -219,7 +219,8 @@ $ok('Origin wins over a forged same-host Referer', !OriginGuard::allows('cms.tes
 echo "# lead capture\n";
 $repo = new MemRepo(); $crm = new FakeCrm(); $lim = new MemLimiter();
 $svc = new LeadService($repo, $crm, $lim, $catalog);
-$t0 = 1_800_000_000;
+// 15:00 America/Chicago, outside quiet hours.
+$t0 = 1_800_046_800;
 $in = ['email' => 'Ham@Example.com', 'consent' => '1', 'persona_slug' => 'ham-operator', 'source_path' => '/l/for-ham-operator', 'utm_source' => 'x', 'utm_medium' => 'y', 'utm_campaign' => 'z'];
 $res = $svc->capture($in, 'h:client1', $t0);
 $row = $repo->rows[$res['lead_id']] ?? [];
@@ -404,6 +405,19 @@ $a = $p6->processLead(1, $t0); $b = $repo6->rows[1]['next_send_at'];
 $ok('a failed send backs off and keeps the step', $a === 'failed' && $repo6->rows[1]['welcome_step'] === 0 && $repo6->rows[1]['attempts'] === 1 && $b > $t0);
 $p6->processLead(1, $b);
 $ok('after max attempts the lead is marked failed', $repo6->rows[1]['status'] === 'failed' && $repo6->rows[1]['next_send_at'] === NULL);
+
+echo "# quiet hours\n";
+$night = 1_800_000_000; // 02:00 America/Chicago
+$ok('default zone is America/Chicago', \Drupal\gs_funnel\Mail\QuietHours::timezone('') === 'America/Chicago');
+$ok('2 AM Chicago is quiet', \Drupal\gs_funnel\Mail\QuietHours::isQuiet($night, ''));
+$ok('3 PM Chicago is open', !\Drupal\gs_funnel\Mail\QuietHours::isQuiet($t0, 'America/Chicago'));
+$ok('quiet hours end at 8 AM Chicago', \Drupal\gs_funnel\Mail\QuietHours::nextOpen($night, 'America/Chicago') === $night + 6 * 3600);
+$repoNight = new MemRepo();
+$repoNight->insert(['email' => 'night@example.com', 'persona_slug' => '', 'list' => 'globalstatus', 'source_path' => '', 'utm_source' => '', 'utm_medium' => '', 'utm_campaign' => '', 'consented_at' => $night, 'created' => $night, 'welcome_step' => 0, 'next_send_at' => $night, 'attempts' => 0, 'dry_run_step' => 0, 'crm_nid' => 101, 'timezone' => 'America/Chicago', 'status' => 'active']);
+$pNight = new WelcomeProcessor($repoNight, new FakeCrm(), $composer, $sender, $log, static fn () => $settings, static fn () => $urls);
+$ok('welcome email waits during quiet hours', $pNight->processLead(1, $night) === 'skipped' && $repoNight->rows[1]['welcome_step'] === 0);
+$qeLead = LeadValidator::validate(['email' => 'qe@example.com', 'consent' => '1', 'list' => 'quietearth', 'timezone' => 'America/Denver'], $slugs);
+$ok('QuietEarth signup keeps its list and time zone', $qeLead['ok'] && $qeLead['lead']['list'] === 'quietearth' && $qeLead['lead']['timezone'] === 'America/Denver');
 
 echo "# repo hygiene\n";
 $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($mods . '/gs_funnel', FilesystemIterator::SKIP_DOTS));

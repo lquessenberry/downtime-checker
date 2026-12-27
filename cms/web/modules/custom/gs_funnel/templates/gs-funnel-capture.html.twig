@@ -32,6 +32,14 @@
       <label for="gs-funnel-website">{{ 'Leave this empty'|t }}</label>
       <input id="gs-funnel-website" type="text" name="website" tabindex="-1" autocomplete="off">
     </div>
+    <label class="gs-funnel__label" for="gs-funnel-timezone">{{ 'Time zone (optional)'|t }}</label>
+    <select id="gs-funnel-timezone" class="gs-funnel__input" name="timezone">
+      <option value="America/Chicago" selected>America/Chicago</option>
+      <option value="America/New_York">America/New_York</option>
+      <option value="America/Denver">America/Denver</option>
+      <option value="America/Los_Angeles">America/Los_Angeles</option>
+      <option value="UTC">UTC</option>
+    </select>
     <input type="hidden" name="persona_slug" value="{{ persona }}">
     <input type="hidden" name="source_path" value="{{ source_path }}">
     <input type="hidden" name="utm_source" value="{{ utm.utm_source }}" data-gs-utm="utm_source">

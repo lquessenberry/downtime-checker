@@ -55,6 +55,7 @@ final class LeadValidator {
       'source_path' => $path,
       'consent' => $consent,
       'list' => self::listId((string) ($in['list'] ?? $in['list_id'] ?? '')),
+      'timezone' => \Drupal\gs_funnel\Mail\QuietHours::timezone((string) ($in['timezone'] ?? '')),
     ] + self::utm($in);
     return ['ok' => $errors === [], 'bot' => FALSE, 'errors' => $errors, 'lead' => $lead];
   }

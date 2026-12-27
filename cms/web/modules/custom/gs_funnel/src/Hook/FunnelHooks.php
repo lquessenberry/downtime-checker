@@ -100,6 +100,40 @@ final class FunnelHooks {
   }
 
   /**
+   * QuietEarth home and /start get a list sign-up when the brand template did not already render one.
+   *
+   * @param array<string, mixed> $page_bottom
+   */
+  #[Hook('page_bottom')]
+  public function quietEarthSignup(array &$page_bottom): void {
+    $request = \Drupal::request();
+    $host = strtolower($request->getHost());
+    if ($host !== 'quietearth.app' && !str_ends_with($host, '.quietearth.app')) {
+      return;
+    }
+    $path = '/' . trim($request->getPathInfo(), '/');
+    if (!in_array($path, ['/', '/start', '/quietearth'], TRUE)) {
+      return;
+    }
+    $theme = (string) \Drupal::theme()->getActiveTheme()->getName();
+    if (str_starts_with($theme, 'gs_brand')) {
+      return;
+    }
+    $page_bottom['gs_quietearth_list'] = [
+      '#type' => 'inline_template',
+      '#template' => '<section class="gs-funnel" id="gs-quietearth-list"><h2>{{ title }}</h2><form method="post" action="/gs/funnel/subscribe"><label for="qe-hook-email">{{ email_label }}</label><input id="qe-hook-email" type="email" name="email" required autocomplete="email" maxlength="254"><label><input type="checkbox" name="consent" value="1"> {{ consent }}</label><label for="qe-hook-timezone">{{ timezone_label }}</label><select id="qe-hook-timezone" name="timezone"><option value="America/Chicago" selected>America/Chicago</option><option value="America/New_York">America/New_York</option><option value="America/Denver">America/Denver</option><option value="America/Los_Angeles">America/Los_Angeles</option><option value="UTC">UTC</option></select><input type="hidden" name="list" value="quietearth"><input type="hidden" name="source_path" value="{{ path }}"><button type="submit">{{ button }}</button></form></section>',
+      '#context' => [
+        'title' => 'Request QuietEarth Dispatches',
+        'email_label' => 'Email',
+        'consent' => 'Email me QuietEarth dispatches. I can unsubscribe any time.',
+        'timezone_label' => 'Time zone (optional)',
+        'button' => 'Request QuietEarth Dispatches',
+        'path' => $path,
+      ],
+    ];
+  }
+
+  /**
    * Sends welcome emails that are due (or, in dry-run mode, logs them).
    */
   #[Hook('cron')]

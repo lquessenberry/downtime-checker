@@ -72,6 +72,7 @@ final class MaHooks {
         'utm_source' => $lead['utm_source'] ?? '',
         'utm_medium' => $lead['utm_medium'] ?? '',
         'utm_campaign' => $lead['utm_campaign'] ?? '',
+        'timezone' => $lead['timezone'] ?? '',
       ];
       $engine->signup($payload, $now);
       $also = strtolower(trim((string) ($lead['also_list'] ?? '')));

@@ -32,6 +32,7 @@ function gs_funnel_schema(): array {
         'attempts' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
         'dry_run_step' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Highest step already previewed in dry-run mode.'],
         'crm_nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE, 'description' => 'The gs_contact node. Unsubscribe lives there.'],
+        'timezone' => $varchar(64, TRUE, 'America/Chicago'),
         'status' => $varchar(16, TRUE, 'active'),
       ],
       'primary key' => ['id'],
@@ -114,6 +115,21 @@ function gs_funnel_update_11003(): void {
     }
   }
   $config->save();
+}
+
+/**
+ * Store an optional subscriber time zone for quiet-hours deferral.
+ */
+function gs_funnel_update_11004(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('gs_funnel_lead') && !$schema->fieldExists('gs_funnel_lead', 'timezone')) {
+    $schema->addField('gs_funnel_lead', 'timezone', [
+      'type' => 'varchar',
+      'length' => 64,
+      'not null' => TRUE,
+      'default' => 'America/Chicago',
+    ]);
+  }
 }
 
 function gs_funnel_install(): void {

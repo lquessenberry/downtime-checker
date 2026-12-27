@@ -26,6 +26,28 @@
           </a>
           <a class="gsb-btn gsb-btn--ghost" href="{{ news_url }}">{{ 'Read daily news digests'|t }}</a>
         </div>
+        {% if brand.domain == 'quietearth.app' %}
+          <form method="post" action="/gs/funnel/subscribe">
+            <label for="qe-start-email">{{ 'Email'|t }}</label>
+            <input id="qe-start-email" type="email" name="email" required autocomplete="email" maxlength="254">
+            <label>
+              <input type="checkbox" name="consent" value="1">
+              {{ 'Email me QuietEarth dispatches. I can unsubscribe any time.'|t }}
+            </label>
+            <label for="qe-start-timezone">{{ 'Time zone (optional)'|t }}</label>
+            <select id="qe-start-timezone" name="timezone">
+              <option value="America/Chicago" selected>America/Chicago</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="America/Denver">America/Denver</option>
+              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              <option value="UTC">UTC</option>
+            </select>
+            <input type="hidden" name="list" value="quietearth">
+            <input type="hidden" name="source_path" value="/start">
+            <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px">
+            <button type="submit" class="gsb-btn gsb-btn--ghost">{{ 'Request QuietEarth Dispatches'|t }}</button>
+          </form>
+        {% endif %}
         {% if show_trial_form %}
           <form method="post" action="/start">
             <input type="hidden" name="token" value="{{ trial_token }}">

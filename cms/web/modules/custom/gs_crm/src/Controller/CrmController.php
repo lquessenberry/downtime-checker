@@ -145,6 +145,23 @@ final class CrmController extends ControllerBase {
         $c->set('field_unsubscribed', TRUE)->set('field_consent_marketing', FALSE)->save();
         $this->getLogger('gs_crm')->notice('Contact @id unsubscribed by link.', ['@id' => $nid]);
       }
+      $normalized = Crm::normalizeEmail($email);
+      foreach (['globalstatus', 'quietearth'] as $one) {
+        Crm::markListUnsubscribed($normalized, $one);
+      }
+      if (\Drupal::database()->schema()->tableExists('gs_funnel_lead')) {
+        \Drupal::database()->update('gs_funnel_lead')
+          ->fields(['status' => 'unsubscribed', 'next_send_at' => NULL])
+          ->condition('email', $normalized)
+          ->execute();
+      }
+      if (\Drupal::moduleHandler()->moduleExists('gs_ma')) {
+        try {
+          \Drupal::service('gs_ma.engine')->unsubscribe($normalized, \Drupal::time()->getRequestTime());
+        }
+        catch (\Throwable) {
+        }
+      }
       $msg = 'You are unsubscribed. We will not send you marketing email again.';
     }
     return [
