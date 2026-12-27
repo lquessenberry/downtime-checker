@@ -31,6 +31,19 @@ final class DonateForm extends FormBase {
     if (!Flag::enabled()) {
       throw new NotFoundHttpException();
     }
+    if ($this->currentUser()->isAnonymous()) {
+      $session = $this->getRequest()->getSession();
+      if (!$session->isStarted()) {
+        $session->start();
+      }
+      $form['#token'] = $this->getFormId();
+      $form['form_token'] = [
+        '#type' => 'hidden',
+        '#value' => \Drupal::csrfToken()->get($this->getFormId()),
+        '#parents' => ['form_token'],
+      ];
+    }
+    $form['#cache']['max-age'] = 0;
     $form['#attached']['library'][] = 'gs_commerce/store';
     $form['mode'] = ['#markup' => '<p class="gs-store__notice" role="note"><strong>' . $this->t('Test mode:') . '</strong> ' . $this->t('Stripe Checkout is running in test/sandbox mode. No live charges are taken.') . '</p>'];
     $form['email'] = ['#type' => 'email', '#title' => $this->t('Email'), '#required' => TRUE];

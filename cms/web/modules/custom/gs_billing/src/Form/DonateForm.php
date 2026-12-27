@@ -36,6 +36,21 @@ final class DonateForm extends FormBase {
   }
 
   public function buildForm(array $form, FormStateInterface $form_state): array {
+    // Drupal adds a CSRF token only for signed-in users. Donations need one
+    // for anonymous visitors too, so start a session and require the token.
+    if ($this->currentUser()->isAnonymous()) {
+      $session = $this->getRequest()->getSession();
+      if (!$session->isStarted()) {
+        $session->start();
+      }
+      $form['#token'] = $this->getFormId();
+      $form['form_token'] = [
+        '#type' => 'hidden',
+        '#value' => \Drupal::csrfToken()->get($this->getFormId()),
+        '#parents' => ['form_token'],
+      ];
+    }
+    $form['#cache']['max-age'] = 0;
     $form['#attached']['library'][] = 'gs_billing/pricing';
     $form['#attributes']['class'][] = 'gs-portal-form';
     $gw = $this->billing->stripeGateway();

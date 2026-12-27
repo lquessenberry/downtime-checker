@@ -48,6 +48,12 @@ Checkout now sends `subscription_data.metadata`, including `subscription_nid`, s
 
 A $0 trial invoice keeps the subscription in trial, records a 0-cent payment, and uses Stripe's trial period. It does not mark a 700-cent invoice paid and does not move `period_end` one month past the trial end.
 
+The cancel link `/billing/cancel/{nid}/{token}` updates Stripe before it changes the site. A paid subscription is set to cancel at the end of the period. A trial is canceled in Stripe before the first charge. The page says the subscription is canceled only after Stripe confirms. If Stripe fails, the page shows an error and the subscription stays active. An invalid token stays rejected, and a second cancel is safe.
+
+An empty soft-gate Donate URL hides the Donate button. A configured `/donate` URL still shows it.
+
+The donation forms at `/donate` and `/store/donate` require a CSRF token for anonymous and signed-in visitors. A POST with no token and no cookies does not open Checkout. A normal donation that loaded the form still works.
+
 The billing webhook and the Commerce webhook both check Stripe `livemode` against the configured key. A test key, stub mode, or a missing key accepts only `livemode=false`. A live key would accept only `livemode=true`. A mismatch, or a missing `livemode`, is rejected with HTTP 400 and does not change subscriptions, payments, or invoices. Live keys stay blocked for checkout.
 
 Refund events (`charge.refunded`, `charge.refund.updated`, `refund.created`, `refund.updated`) mark the matching payment refunded and end the linked subscription. A full refund also marks the Drupal invoice refunded and cancels the Stripe subscription, including when the same refund event arrives again. `customer.subscription.deleted` leaves that subscription canceled. A later `invoice.paid` or `customer.subscription.updated` does not turn a canceled or refunded subscription back on. A partial refund does not cancel the subscription in Stripe and does not mark the invoice fully refunded. Drupal still ends the linked subscription on a partial refund, which is the behavior already in place. A second refund event does not grant access again. Commerce refund handling uses the same `gs_billing` records and does not create a second subscription.
@@ -74,6 +80,7 @@ Existing approved lines stay. New or changed visitor-facing lines:
 - You are unsubscribed from Global Status email. QuietEarth dispatches are unchanged unless you unsubscribe from that list too.
 - Search query is too long. / Too many search requests. Please try again shortly.
 - Commerce store lines listed in `cms/docs/COMMERCE.md`, still behind `GS_COMMERCE_ENABLED`.
+- The subscription could not be canceled with Stripe. It is still active. Please try again.
 
 Do not use the banned intelligence acronym. PyrateRadio mentions stay.
 

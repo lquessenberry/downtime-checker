@@ -55,7 +55,32 @@ final class CancelForm extends FormBase {
 
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $s = \Drupal::entityTypeManager()->getStorage('node')->load($form_state->get('sid'));
-    $s->set('field_cancel_at_period_end', TRUE)->save();
+    if (!$s || $s->bundle() !== 'gs_subscription') {
+      throw new NotFoundHttpException();
+    }
+    $status = (string) $s->get('field_sub_status')->value;
+    $trial = $status === 'trial';
+    $stripeId = StripeGateway::parseRef((string) $s->get('field_gateway_ref')->value)['subscription'];
+    if ($s->get('field_gateway')->value === 'stripe' && $stripeId !== '') {
+      $gateway = \Drupal::service('gs_billing.billing')->stripeGateway();
+      // A trial must be canceled before Stripe charges it. A paid period
+      // stays available until it ends.
+      $result = $trial ? $gateway->cancelSubscription($stripeId) : $gateway->cancelAtPeriodEnd($stripeId);
+      $confirmed = $trial
+        ? (($result['status'] ?? '') === 'canceled')
+        : (!empty($result['cancel_at_period_end']) || ($result['status'] ?? '') === 'canceled');
+      if (!empty($result['error']) || !$confirmed) {
+        $this->messenger()->addError($this->t('The subscription could not be canceled with Stripe. It is still active. Please try again.'));
+        return;
+      }
+    }
+    // Stripe has confirmed. Keep access until the trial or paid period ends.
+    if (!$s->get('field_cancel_at_period_end')->value) {
+      $s->set('field_cancel_at_period_end', TRUE)->save();
+    }
+    if ($trial) {
+      \Drupal::logger('gs_billing')->notice('Trial subscription @id canceled by its link before the first charge.', ['@id' => $s->id()]);
+    }
     \Drupal::logger('gs_billing')->notice('Subscription @id canceled by its link (ends at period end).', ['@id' => $s->id()]);
     $this->messenger()->addStatus($this->t('Canceled. You keep access until the end of the period you paid for.'));
   }

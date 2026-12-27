@@ -366,10 +366,8 @@ final class SoftGateEvaluator {
     $uid = (int) $account->id();
     $isAdmin = in_array('administrator', $roles, TRUE);
 
+    // An empty Donate URL hides the button. A configured /donate stays.
     $donateUrl = self::safeCtaUrl((string) ($cfg['donate_url'] ?? ''));
-    if ($donateUrl === '') {
-      $donateUrl = '/donate';
-    }
     $signupUrl = self::withDestination(self::safeCtaUrl((string) ($cfg['signup_url'] ?? '/user/register')), $dest);
     $signinUrl = self::withDestination(self::safeCtaUrl((string) ($cfg['signin_url'] ?? '/user/login')), $dest);
     $pricingUrl = self::safeCtaUrl((string) ($cfg['pricing_url'] ?? '/pricing'));

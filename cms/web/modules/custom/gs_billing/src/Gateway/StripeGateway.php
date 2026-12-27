@@ -147,6 +147,40 @@ final class StripeGateway implements GatewayInterface {
     return ['status' => $status, 'id' => $subscriptionId];
   }
 
+  /**
+   * Stops renewal at the end of the current period. Safe to call twice.
+   *
+   * @return array{status?: string, cancel_at_period_end?: bool, id?: string, error?: string}
+   */
+  public function cancelAtPeriodEnd(string $subscriptionId): array {
+    if (!str_starts_with($subscriptionId, 'sub_')) {
+      return ['error' => 'missing_subscription'];
+    }
+    if ($this->stub) {
+      return ['status' => 'active', 'cancel_at_period_end' => TRUE, 'id' => $subscriptionId];
+    }
+    if (!$this->transport && !$this->isConfigured()) {
+      return ['error' => $this->blockedLiveKey() ? 'live_key_blocked' : 'not_configured'];
+    }
+    try {
+      $res = $this->request('POST', '/subscriptions/' . rawurlencode($subscriptionId), [
+        'cancel_at_period_end' => 'true',
+      ]);
+    }
+    catch (\RuntimeException $e) {
+      $msg = strtolower($e->getMessage());
+      if (str_contains($msg, 'canceled') || str_contains($msg, 'no such subscription')) {
+        return ['status' => 'canceled', 'cancel_at_period_end' => TRUE, 'id' => $subscriptionId];
+      }
+      return ['error' => $e->getMessage()];
+    }
+    $status = (string) ($res['status'] ?? '');
+    if ($status === 'canceled' || !empty($res['cancel_at_period_end'])) {
+      return ['status' => $status !== '' ? $status : 'active', 'cancel_at_period_end' => TRUE, 'id' => $subscriptionId];
+    }
+    return ['error' => 'not_confirmed'];
+  }
+
   public function hasWebhookSecret(): bool {
     return str_starts_with($this->webhookSecret, 'whsec_') && strlen($this->webhookSecret) >= 16;
   }
