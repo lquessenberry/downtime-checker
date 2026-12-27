@@ -413,7 +413,7 @@
     }
     out.push('<span class="bf-event be-event" data-year-start="' + esc(item.yearStart) + '" data-year-end="' + esc(item.yearEnd) + '">' +
       '<span class="bf-text">' + esc(item.summary || "") + "</span></span>");
-    if (item.xlKey === "bt-wk-era-5" && root.GsaBibleScenesHtml) {
+    if ((item.xlKey === "bt-wk-era-5" || item.xlKey === "bt-wk-jesus") && root.GsaBibleScenesHtml) {
       var kingdomPic = root.GsaBibleScenesHtml(item.xlKey + "|" + item.name);
       if (kingdomPic) out.splice(1, 0, kingdomPic);
     }
