@@ -123,6 +123,27 @@ foreach ($modules as $module) {
     $log("Enabled {$module}.");
   }
   catch (\Throwable $e) {
+    // gs_support can be off while its field config and wiki content remain.
+    // Enable it in place. Do not delete those fields or content types.
+    if ($module === 'gs_support' && \Drupal::entityTypeManager()->getStorage('node_type')->load('gs_wiki_page')) {
+      $depsReady = TRUE;
+      foreach (['gs_core', 'gs_wiring', 'gs_privacy'] as $dep) {
+        if (!\Drupal::moduleHandler()->moduleExists($dep)) {
+          $depsReady = FALSE;
+        }
+      }
+      if ($depsReady) {
+        $extension = \Drupal::configFactory()->getEditable('core.extension');
+        $enabled = $extension->get('module') ?: [];
+        $enabled['gs_support'] = 0;
+        $extension->set('module', module_config_sort($enabled))->save();
+        drupal_flush_all_caches();
+        if (\Drupal::moduleHandler()->moduleExists('gs_support')) {
+          $log('Enabled gs_support and kept its existing field config and content.');
+          continue;
+        }
+      }
+    }
     $fail = TRUE;
     $log("Failed to enable {$module}: " . $e->getMessage());
   }

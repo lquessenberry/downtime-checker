@@ -119,7 +119,9 @@ final class ToolsHooks {
     if ($persona === NULL) {
       return;
     }
-    $html = (new PersonaLinks($this->tools))->html($persona, (string) ($build['#app'] ?? ''));
+    // The persona globe link stays on this brand. The preview app URL can be
+    // the staging host, which is not where this page's visitors should go.
+    $html = (new PersonaLinks($this->tools))->html($persona, '/app/');
     if ($html === '') {
       return;
     }

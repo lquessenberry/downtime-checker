@@ -91,7 +91,12 @@ Do not run these without Lee's approval. Staging already serves the nine live do
 - CMS: redeploy the staging image that already includes the staff wiki hotfix from PR #833. That image is `registry.fly.io/globalstatus-cms-stage@sha256:3d09249a9506ec19b008d45341102ad28c8142d6b7ceb870873df547526e3405` (release v76). Do not roll back to `registry.fly.io/globalstatus-cms-stage:pr823-stage-8b4f83ca` (release v75); that older image exposed staff wiki pages.
 - Database: restore the pre-deploy `gs-backup` copies under `/data/backups` for the default site and each brand SQLite file. Module enable and field repair are not undone by an image rollback alone.
 - Leave `/data/multisite` in place. Restore does not rewrite the SQLite files.
+- Overlay rollback: `cms/docker/start.sh` saves this image's `gs_marketing` and `gs_search` before `/data/multisite/restore.sh`, then puts those image copies back after the restore. The older overlay stays under `/data/multisite` and a copy is kept in `/data/backups/multisite-overlay/`. To undo only that step, copy `latest-overlay` back over the two module directories. Do not delete `/data/multisite`.
 - Unset `GS_BRAND_BOOTSTRAP` and `GS_COMMERCE_ENABLED` after rollback.
+
+## Why the volume overlay must not win
+
+On every start, the staging volume copies `/data/multisite/overlay/gs_marketing/` and `/data/multisite/modules/gs_search` over the image. Those copies are older than this branch: they drop the optional Markdown handling and the search rate and query-length limits. The boot now keeps the image code and leaves the volume files in place for rollback.
 
 ## Tests
 
@@ -105,6 +110,8 @@ php tests/search/search-limits-test.php
 php tests/go-redirect/redirect-unit.php
 php tests/cache-headers/proxy-config-test.php
 php tests/ops/revenue-funnel-config-test.php
+sh tests/ops/keep-image-code-test.sh
+# vendor/bin/drush php:script tests/billing/pricing-escape-test.php
 python3 tests/ops/gsapp-live-baseline-test.py
 # Drupal, DRUPAL_ENV=local:
 # vendor/bin/drush php:script tests/billing/billing-test.php

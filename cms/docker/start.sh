@@ -21,8 +21,17 @@ chmod 0700 /data/db /data/private /data/backups
 # before FrankenPHP starts. A new image otherwise starts without them, and the
 # public domains then fail Drupal's trusted-host check. Never touches the
 # SQLite databases under /data/db.
+# Save this image's marketing and search modules before the volume restore.
+# restore.sh copies older overlay and gs_search trees over the image on every
+# start. After restore, put the image copies back. /data/multisite stays.
+if [ -x /app/docker/keep-image-code.sh ]; then
+  /app/docker/keep-image-code.sh save-image || echo "gs-cms: could not save image module copy"
+fi
 if [ -x /data/multisite/restore.sh ]; then
   /data/multisite/restore.sh --from-start || echo "gs-cms: multisite restore failed"
+fi
+if [ -x /app/docker/keep-image-code.sh ]; then
+  /app/docker/keep-image-code.sh restore-image || echo "gs-cms: could not restore image module copy"
 fi
 
 installed=1
