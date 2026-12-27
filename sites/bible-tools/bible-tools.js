@@ -37,7 +37,13 @@
     { key: "btl-revelation-ot-roots", name: "Old Testament Roots of Revelation", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f97316",
       desc: "32 Revelation symbols set beside their Old Testament roots, grouped by Sanctuary & Worship, Creation & Eden, Exodus & Plagues, Prophets & Kingdoms, and New Jerusalem: lampstands, living creatures, the slain Lamb, hidden manna, the tree of life, the plagues, Daniel's beasts, Babylon, and the river of life. Scripture-to-Scripture study with category filters, search and KJV reading buttons." },
     { key: "btl-seven-churches-compare", name: "Seven Churches Side-by-Side Study Table", group: CAT_ID, sub: "Study Tools & Timelines", color: "#eab308",
-      desc: "Revelation 2–3 side by side: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea compared by city and first-century setting, Christ's title, commendation, warning or reproof, call to action, and promise to overcomers. Focus on one church for class, with search and KJV reading buttons." }
+      desc: "Revelation 2–3 side by side: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea compared by city and first-century setting, Christ's title, commendation, warning or reproof, call to action, and promise to overcomers. Focus on one church for class, with search and KJV reading buttons." },
+    { key: "btl-image-gallery", name: "Bible Image Gallery", group: CAT_ID, sub: "Study Tools & Timelines", color: "#ec4899",
+      desc: "Browse and search every Bible painting on the site by era or topic. Open a full-screen slideshow with auto-play, or show a painting's pin on the map." },
+    { key: "btl-presentation-mode", name: "Presentation Mode + Laser Pointer", group: CAT_ID, sub: "Study Tools & Timelines", color: "#ef4444",
+      desc: "Hide the menus for a clean TV or projector view. Use a red laser pointer or a spotlight to teach; press Escape to exit." },
+    { key: "btl-jesus-genealogy", name: "Genealogy of Jesus: Matthew vs. Luke", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "Side-by-side family tree and comparison table of Matthew 1 and Luke 3, from Adam and Abraham through David to Jesus, with the women Matthew names and an explanation of the two lines." },
   ];
 
   var defByKey = {};
@@ -2116,6 +2122,769 @@
     });
   }
 
+
+  /* =========================================================================
+   * GS-328: Bible Image Gallery, Presentation Mode, Genealogy of Jesus
+   * ========================================================================= */
+  function gsViewer() {
+    var v = viewerRef;
+    try {
+      if (typeof v === "function") v = v();
+      if (!v && root.viewer) v = root.viewer;
+      if (v && (!v.isDestroyed || !v.isDestroyed())) return v;
+    } catch (_) {}
+    return null;
+  }
+  function gsFly(lat, lon, height) {
+    var v = gsViewer();
+    if (!v || !root.Cesium) return;
+    try {
+      if (v.camera.cancelFlight) v.camera.cancelFlight();
+      v.camera.flyTo({
+        destination: root.Cesium.Cartesian3.fromDegrees(lon, lat, height || 450000),
+        orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-88), roll: 0 },
+        duration: 1.1
+      });
+    } catch (_) {}
+  }
+  function gsClose(key) {
+    if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) root.GsaExtraLayers.setActive(key, false);
+    else hidePanel(key);
+  }
+  function gsRestore(p, full) {
+    p.root.classList.remove("is-hidden", "is-min");
+    p.state.minimized = false;
+    var m = p.root.querySelector(".btl-min");
+    if (m) { m.innerHTML = "&minus;"; m.title = "Minimize"; }
+    if (full && !p.state.fullscreen) p.root.querySelector(".btl-fs").click();
+    p.root.style.zIndex = String(++topZ);
+  }
+  function gsLayer(key) {
+    var list = (root.GSX_REGISTRY && root.GSX_REGISTRY.layers) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
+  function gsLayerByName(name) {
+    var list = (root.GSX_REGISTRY && root.GSX_REGISTRY.layers) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
+    return null;
+  }
+  function gsAllowed(key) {
+    if (!key || !gsLayer(key)) return false;
+    // The built page only keeps the toggles allowed for this site.
+    var any = document.querySelector("[data-xl-toggle]");
+    if (!any) return true;
+    return !!document.querySelector('[data-xl-toggle="' + key + '"]');
+  }
+
+
+  function classifyPicture(p) {
+    var f = p.file.replace(/\.jpg$/, "");
+    var ref = p.ref || "";
+    var first = ref.split(";")[0].trim();
+    var book = (first.match(/^((?:[1-3]\s)?[A-Za-z]+)/) || ["", ""])[1];
+    var cats = [];
+    function has(re, s) { return re.test(s); }
+    var america = /^(lex-rex|colonial-pastors|lexington-concord|constitutional-convention|great-awakening|mayflower|liberty-bell|us-supreme-court|american-frontier)/.test(f);
+    var church = america ? false : /^(council-of-nicaea|declaration-of-arbroath|wycliffe|constantine|gutenberg|king-james|smyrna-polycarp|waldensians|iona|martin-luther|magna-carta|battle-of-tours|first-crusade|hattin|fall-of-constantinople|battle-of-lepanto|battle-of-vienna|women-of-god-faith-history)/.test(f);
+    if (/^(antonia-retaining-wall|cestius-gallus-retreat-pella|fall-of-jerusalem-ad70-temple|masada-roman-ramp|temple-burning-ad70|empire-caesarea-maritima-ruins)$/.test(f)) {
+      return ["Early Church & Revelation"];
+    }
+    if (america) cats.push("American Liberty");
+    else if (church) cats.push("Church History & Crusades");
+    else if (book === "Genesis") cats.push("Genesis/Creation");
+    else if (/^(Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth)$/.test(book)) cats.push("Exodus & Plagues");
+    else if (/^(Matthew|Mark|Luke|John)$/.test(book)) cats.push("Life of Jesus");
+    else if (/^(Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation)$/.test(book)) cats.push("Early Church & Revelation");
+    else if (book && /^(1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalm|Psalms|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|1 Maccabees|2 Maccabees|2 Esdras|Josephus|Letter)$/.test(book)) cats.push("Kingdom & Prophets");
+    if (/^(adam-to-jesus|noahs-ark|tower-of-babel|covenant-rainbow)/.test(f) && cats.indexOf("Genesis/Creation") < 0) cats.push("Genesis/Creation");
+    if (/^(bible-timeline-eras|where-bible-books)/.test(f) && !cats.length) cats.push("Kingdom & Prophets");
+    if (/^(ruth|esther|queen-esther|hannah|lydia|deborah|queen-of-sheba|jesus-woman-at-jacobs-well|women-of-god|nativity)/.test(f)) cats.push("Women of God");
+    return cats;
+  }
+
+  var GAL_KEY = "btl-image-gallery";
+  var GAL_CATS = ["All", "Genesis/Creation", "Exodus & Plagues", "Kingdom & Prophets", "Life of Jesus", "Early Church & Revelation", "Church History & Crusades", "American Liberty", "Women of God"];
+  var galIndex = null;
+  var galAtlasLoaded = false;
+  var galSlide = null;
+  var galTimer = null;
+  var galList = [];
+  var galPos = 0;
+  var galNavToken = 0;
+
+  function gsCoords(p) {
+    if (!p || typeof p !== "object") return null;
+    var lat = p.lat != null ? p.lat : p.la;
+    var lon = p.lon != null ? p.lon : (p.lng != null ? p.lng : p.lo);
+    if (typeof lat !== "number" || typeof lon !== "number" || !isFinite(lat) || !isFinite(lon)) return null;
+    return [lat, lon];
+  }
+  function gsPictureFiles(html) {
+    var out = [];
+    if (typeof html !== "string") return out;
+    var re = /data-bsp-src="\/bible-pictures\/img\/([^"?#]+)"/g, m;
+    while ((m = re.exec(html))) if (out.indexOf(m[1]) < 0) out.push(m[1]);
+    return out;
+  }
+  function gsAddTarget(file, t) {
+    if (!galIndex) galIndex = {};
+    if (!t || !gsAllowed(t.layer)) return;
+    if (!gsCoords(t.pin)) return;
+    if (!galIndex[file]) galIndex[file] = [];
+    var exists = galIndex[file].some(function (x) { return x.layer === t.layer && x.pin === t.pin; });
+    if (!exists) galIndex[file].push(t);
+  }
+
+  function gsBuildIndex() {
+    gsBuildIndexBase();
+    gsResolveRemainingKeys();
+  }
+  function gsBuildIndexBase() {
+    galIndex = {};
+    var names = Object.keys(root).filter(function (k) { return /^GsaBible/.test(k); });
+    // Prefer the original story layers; the False Gods layer reuses some of their paintings.
+    names.sort(function (a, b) { return (a === "GsaBibleFalseGods" ? 1 : 0) - (b === "GsaBibleFalseGods" ? 1 : 0); });
+    names.forEach(function (name) {
+      var m = root[name];
+      if (!m || typeof m !== "object" || !m.pins || typeof m.cardHtml !== "function") return;
+      var groups = Array.isArray(m.pins) ? { "": m.pins } : m.pins;
+      Object.keys(groups).forEach(function (lk) {
+        if (!Array.isArray(groups[lk])) return;
+        groups[lk].forEach(function (p) {
+          if (!gsCoords(p)) return;
+          var layer = p.layerKey || lk;
+          if (name === "GsaBibleCreationFlood") layer = "bcf-creation-flood";
+          if (name === "GsaBibleFallJerusalem") {
+            layer = ["fj-era6-fall-jerusalem", "fj-prophecy-fall-jerusalem", "fj-fall-jerusalem"].filter(gsAllowed)[0];
+          }
+          var html = "";
+          try { html = m.cardHtml(p); } catch (_) { return; }
+          gsPictureFiles(html).forEach(function (file) {
+            gsAddTarget(file, { layer: layer, pin: p, module: name });
+          });
+        });
+      });
+    });
+
+    var api = root.BIBLE_PICTURES;
+    if (!api) return;
+    var keys = api.getSceneKeys();
+    var E = root.GsaBibleEras;
+    Object.keys(keys).forEach(function (k) {
+      if (k.indexOf("era:") === 0 && E && E.byLayer) {
+        var rest = k.slice(4), cut = rest.indexOf("|");
+        var layer = rest.slice(0, cut), pname = rest.slice(cut + 1);
+        var def = E.byLayer[layer];
+        if (!def && layer === "cp-exodus-route-traditional-sites") { layer = "be-exodus"; def = E.byLayer[layer]; }
+        if (!def) return;
+        var p = (def.pins || []).filter(function (x) { return x.name === pname; })[0];
+        if (!p) return;
+        var item = { lat: p.lat, lon: p.lon, name: p.name, region: p.region, events: p.events, yearStart: p.yearStart,
+          yearEnd: p.yearEnd, dateLabel: p.dateLabel, beLayer: def.key, xlKey: def.key, xl: true,
+          layer: "xl:" + def.key, kind: (gsLayer(def.key) || def).name };
+        keys[k].forEach(function (file) { gsAddTarget(file, { layer: def.key, pin: p, item: item }); });
+      } else if (k.indexOf("bm:") === 0 && root.GsaBibleMigrations) {
+        var M = root.GsaBibleMigrations, id = k.slice(3), found = null;
+        ["tribes", "docs", "danTrailPins", "evidencePins", "globalPins"].forEach(function (g) {
+          (M[g] || []).forEach(function (x) { if (!found && x.id === id) found = x; });
+        });
+        if (found) keys[k].forEach(function (file) {
+          gsAddTarget(file, { layer: "bm-tribes-heraldry", pin: found, migration: id });
+        });
+      }
+    });
+  }
+
+  // Resolve any remaining scene keys directly against exported pin data.
+  function gsResolveRemainingKeys() {
+    var api = root.BIBLE_PICTURES;
+    if (!api) return;
+    var keys = api.getSceneKeys();
+    var prefixes = { bcf: "GsaBibleCreationFlood", bgc: "GsaBibleGenesisContext", bej: "GsaBibleEgyptJudges", bjb: "GsaBibleJob",
+      bld: "GsaBibleLifeOfDavid", bwp: "GsaBibleProphets", bec: "GsaBibleEmpiresContext", bgr: "GsaBibleGreeceRomeContext",
+      bsy: "GsaBibleSilentYears", bch: "GsaBibleChurchHistory", bg: "GsaBibleGospels", brc: "GsaBibleRevelationContext",
+      bam: "GsaBibleAmericanMissions", bla: "GsaBibleLawAmerica", blr: "GsaBibleLawAmerica", bwg: "GsaBibleWomenOfGod",
+      bex: "GsaBibleTenPlagues", bfg: "GsaBibleFalseGods" };
+    Object.keys(keys).forEach(function (k) {
+      var cut = k.indexOf(":");
+      if (cut < 0) return;
+      var name = prefixes[k.slice(0, cut)], id = k.slice(cut + 1);
+      var m = name && root[name];
+      if (!m || !m.pins) return;
+      var groups = Array.isArray(m.pins) ? { "": m.pins } : m.pins;
+      Object.keys(groups).forEach(function (lk) {
+        if (!Array.isArray(groups[lk])) return;
+        groups[lk].forEach(function (p) {
+          if (!p || p.id !== id) return;
+          var layer = p.layerKey || lk || (name === "GsaBibleCreationFlood" ? "bcf-creation-flood" : "");
+          keys[k].forEach(function (file) { gsAddTarget(file, { layer: layer, pin: p, module: name }); });
+        });
+      });
+    });
+  }
+
+  function gsLoadAtlasIndex() {
+    if (galAtlasLoaded || !root.BIBLE_PICTURES) return Promise.resolve();
+    var auto = root.BIBLE_PICTURES.getAutoSelected();
+    var files = ["events", "roads", "waters", "boundaries", "journeys"];
+    return Promise.all(files.map(function (n) {
+      return fetchJson("/bible-atlas/data/" + n + ".json").catch(function () { return null; });
+    })).then(function (docs) {
+      galAtlasLoaded = true;
+      if (!galIndex) gsBuildIndex();
+      Object.keys(auto).forEach(function (k) {
+        var cut = k.indexOf("||"), lname = k.slice(0, cut), pname = k.slice(cut + 2);
+        var L = gsLayerByName(lname);
+        if (!L) return;
+        var missing = auto[k].filter(function (f) { return !galIndex[f] || !galIndex[f].length; });
+        if (!missing.length) return;
+        var found = null, seen = typeof WeakSet === "function" ? new WeakSet() : null;
+        function walk(o, depth) {
+          if (found || !o || typeof o !== "object" || depth > 7) return;
+          if (seen) { if (seen.has(o)) return; seen.add(o); }
+          if (!Array.isArray(o) && gsCoords(o) && (o.name === pname || o.label === pname || o.title === pname)) { found = o; return; }
+          var arr = Array.isArray(o) ? o : Object.keys(o).map(function (x) { return o[x]; });
+          for (var i = 0; i < arr.length && !found; i++) walk(arr[i], depth + 1);
+        }
+        if (pname !== "*") docs.forEach(function (d) { walk(d, 0); });
+        if (!found) {
+          // Search other exported map modules for a pin with the same name.
+          Object.keys(root).forEach(function (name) {
+            if (found || !/^GsaBible/.test(name)) return;
+            var m = root[name];
+            if (!m || typeof m !== "object") return;
+            [m.pins, m.layers, m.byLayer].forEach(function (v) { if (v && pname !== "*") walk(v, 0); });
+          });
+        }
+        if (!found && pname === "*" && root.GsaBibleEras && root.GsaBibleEras.byLayer[L.key]) {
+          found = (root.GsaBibleEras.byLayer[L.key].pins || [])[0] || null;
+        }
+        if (found) missing.forEach(function (f) { gsAddTarget(f, { layer: L.key, pin: found }); });
+      });
+    });
+  }
+
+  function gsTarget(file) {
+    if (!galIndex) gsBuildIndex();
+    var list = galIndex[file] || [];
+    return list[0] || null;
+  }
+
+  function gsShowOnMap(pic) {
+    var t = gsTarget(pic.file);
+    if (!t) return;
+    var X = root.GsaExtraLayers;
+    var token = ++galNavToken;
+    gsCloseSlide();
+    gsClose(GAL_KEY);
+    if (root.GsaWelcome && root.GsaWelcome.close) {
+      try { root.GsaWelcome.close(); } catch (_) {}
+    }
+    var wasOn = X && X.isOn && X.isOn(t.layer);
+    if (X && !wasOn) X.setActive(t.layer, true);
+    var tries = 0;
+    function finish() {
+      if (token !== galNavToken) return;
+      var st = X && X.state && X.state[t.layer];
+      if (st && st.loading && tries++ < 60) { setTimeout(finish, 100); return; }
+      var p = t.pin, c = gsCoords(p);
+      var m = t.module && root[t.module];
+      try {
+        if (m && typeof m.openPin === "function") {
+          m.openPin(t.module === "GsaBibleFallJerusalem" ? p.id : t.layer + "|" + p.id);
+        } else if (t.item && typeof root.gsShowLive === "function") {
+          root.gsShowLive(t.item);
+        } else if (t.migration && root.GsaBibleMigrations && root.GsaBibleMigrations.byId && root.GsaBibleMigrations.byId[t.migration]) {
+          root.GsaBibleMigrations.openTribe(t.migration, t.layer);
+        } else {
+          var L = gsLayer(t.layer) || {};
+          var card = document.getElementById("selected"), body = document.getElementById("selected-body");
+          if (card && body) {
+            body.innerHTML = "<b>" + esc(L.name || "Bible") + "</b> " + esc(p.name || pic.title) + "<br>" +
+              (p.dateLabel || p.date ? '<span class="bf-date-main">' + esc(p.dateLabel || p.date) + "</span><br>" : "") +
+              (root.GsaBibleScenePicHtml ? root.GsaBibleScenePicHtml({ src: pic.file, title: pic.title, ref: pic.ref, caption: pic.caption }) : "");
+            card.hidden = false;
+            card.classList.add("is-open");
+          }
+        }
+      } catch (e) {
+        var card2 = document.getElementById("selected"), body2 = document.getElementById("selected-body");
+        if (card2 && body2) {
+          body2.innerHTML = "<b>" + esc(pic.title) + "</b><br>" + (root.GsaBibleScenePicHtml ? root.GsaBibleScenePicHtml({ src: pic.file, title: pic.title, ref: pic.ref, caption: pic.caption }) : "");
+          card2.hidden = false;
+        }
+      }
+      gsFly(c[0], c[1], 450000);
+    }
+    setTimeout(finish, wasOn ? 0 : 60);
+  }
+
+  function gsStopAuto() {
+    if (galTimer) { clearInterval(galTimer); galTimer = null; }
+    if (galSlide) {
+      var b = galSlide.root.querySelector(".btl-gal-auto");
+      if (b) { b.textContent = "▶ Auto-Play Slideshow"; b.setAttribute("aria-pressed", "false"); b.classList.remove("is-active"); }
+    }
+  }
+  function gsStartAuto() {
+    gsStopAuto();
+    if (!galSlide || galList.length < 2) return;
+    galTimer = setInterval(function () { gsStep(1); }, 5000);
+    var b = galSlide.root.querySelector(".btl-gal-auto");
+    if (b) { b.textContent = "❚❚ Pause Slideshow"; b.setAttribute("aria-pressed", "true"); b.classList.add("is-active"); }
+  }
+  function gsSlideOpen() {
+    return !!(galSlide && !galSlide.root.classList.contains("is-hidden"));
+  }
+  function gsCloseSlide() {
+    gsStopAuto();
+    if (galSlide) galSlide.root.classList.add("is-hidden");
+  }
+  function gsStep(dir) {
+    if (!galList.length) return;
+    galPos = (galPos + dir + galList.length) % galList.length;
+    gsRenderSlide();
+  }
+  function gsRenderSlide() {
+    if (!galSlide || !galList.length) return;
+    var pic = galList[galPos];
+    var body = galSlide.body;
+    var img = body.querySelector(".btl-gal-fullimg");
+    img.src = pic.src;
+    img.alt = pic.title;
+    galSlide.root.querySelector(".btl-title").textContent = pic.title;
+    galSlide.root.setAttribute("aria-label", pic.title + ", slideshow");
+    body.querySelector(".btl-gal-slide-title").textContent = pic.title;
+    body.querySelector(".btl-gal-slide-ref").textContent = pic.ref;
+    body.querySelector(".btl-gal-slide-cap").textContent = pic.caption;
+    body.querySelector(".btl-gal-slide-count").textContent = (galPos + 1) + " / " + galList.length;
+    var t = gsTarget(pic.file);
+    var map = body.querySelector(".btl-gal-map");
+    map.hidden = !t;
+    if (t) {
+      var L = gsLayer(t.layer);
+      map.title = "Show on Map" + (L ? " · " + L.name : "");
+    }
+    body.querySelector(".btl-gal-prev").disabled = galList.length < 2;
+    body.querySelector(".btl-gal-next").disabled = galList.length < 2;
+  }
+  function gsOpenSlide(list, index, auto) {
+    if (!list.length) return;
+    galList = list.slice();
+    galPos = Math.max(0, index || 0);
+    if (!galSlide) {
+      galSlide = createPanel("btl-image-gallery-slideshow", "Bible Image Slideshow", { wide: true });
+      galSlide.root.classList.add("btl-gal-slide");
+      galSlide.body.innerHTML =
+        '<div class="btl-gal-stage">' +
+          '<button type="button" class="btl-btn btl-gal-prev" title="Previous (Left arrow)" aria-label="Previous picture">&#8249;</button>' +
+          '<img class="btl-gal-fullimg" alt="" />' +
+          '<button type="button" class="btl-btn btl-gal-next" title="Next (Right arrow)" aria-label="Next picture">&#8250;</button>' +
+        '</div>' +
+        '<div class="btl-gal-slide-info"><div class="btl-gal-slide-title"></div><div class="btl-ref btl-gal-slide-ref"></div><div class="btl-note btl-gal-slide-cap"></div></div>' +
+        '<div class="btl-row btl-gal-slide-actions">' +
+          '<span class="btl-meta btl-gal-slide-count" aria-live="polite"></span>' +
+          '<button type="button" class="btl-btn btl-gal-map">Show on Map</button>' +
+          '<button type="button" class="btl-btn btl-gal-auto" aria-pressed="false">▶ Auto-Play Slideshow</button>' +
+          '<button type="button" class="btl-btn is-muted btl-gal-back">Back to Gallery</button>' +
+        '</div>';
+      var oldClose = galSlide.root.querySelector(".btl-close");
+      var close = oldClose.cloneNode(true);
+      oldClose.parentNode.replaceChild(close, oldClose);
+      close.addEventListener("click", gsCloseSlide);
+      galSlide.body.querySelector(".btl-gal-prev").addEventListener("click", function () { gsStep(-1); });
+      galSlide.body.querySelector(".btl-gal-next").addEventListener("click", function () { gsStep(1); });
+      galSlide.body.querySelector(".btl-gal-back").addEventListener("click", gsCloseSlide);
+      galSlide.body.querySelector(".btl-gal-map").addEventListener("click", function () { if (galList[galPos]) gsShowOnMap(galList[galPos]); });
+      galSlide.body.querySelector(".btl-gal-auto").addEventListener("click", function () { if (galTimer) gsStopAuto(); else gsStartAuto(); });
+      galSlide.root.querySelector(".btl-min").addEventListener("click", function () { if (galSlide.state.minimized) gsStopAuto(); });
+    }
+    gsRestore(galSlide, true);
+    gsRenderSlide();
+    if (auto) gsStartAuto();
+    try { galSlide.root.querySelector(".btl-gal-next").focus({ preventScroll: true }); } catch (_) {}
+  }
+
+  function openImageGallery() {
+    var p = createPanel(GAL_KEY, "Bible Image Gallery", { wide: true });
+    p.root.classList.add("btl-gal-panel");
+    if (!p.inited) {
+      p.inited = true;
+      p.body.innerHTML =
+        '<div class="btl-row"><input type="search" class="btl-input btl-gal-search" placeholder="Search paintings, Scripture, or topics" aria-label="Search Bible paintings" />' +
+        '<button type="button" class="btl-btn is-amber btl-gal-play">▶ Auto-Play Slideshow</button></div>' +
+        '<div class="btl-row btl-gal-chips" role="group" aria-label="Filter by era or topic">' +
+          GAL_CATS.map(function (c) { return '<button type="button" class="btl-btn btl-gal-chip' + (c === "All" ? " is-active" : " is-muted") + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === "All" ? "true" : "false") + '">' + esc(c) + '</button>'; }).join("") +
+        '</div><div class="btl-meta btl-gal-count" aria-live="polite"></div><div class="btl-gal-grid"></div>';
+      var cat = "All", query = "", shown = [];
+      var grid = p.body.querySelector(".btl-gal-grid");
+      function render() {
+        var catalog = root.BIBLE_PICTURES && root.BIBLE_PICTURES.getCatalog ? root.BIBLE_PICTURES.getCatalog() : [];
+        var words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        shown = catalog.filter(function (pic) {
+          var cats = classifyPicture(pic);
+          if (cat !== "All" && cats.indexOf(cat) < 0) return false;
+          var hay = [pic.title, pic.ref, pic.caption, cats.join(" ")].join(" ").toLowerCase();
+          return words.every(function (w) { return hay.indexOf(w) >= 0; });
+        });
+        p.body.querySelector(".btl-gal-count").textContent = "Showing " + shown.length + " of " + catalog.length + " paintings";
+        grid.innerHTML = shown.length ? shown.map(function (pic, i) {
+          var cats = classifyPicture(pic);
+          return '<button type="button" class="btl-gal-thumb" data-gal-index="' + i + '" title="' + esc(pic.title) + '">' +
+            '<img src="' + esc(pic.src) + '" alt="' + esc(pic.title) + '" loading="lazy" decoding="async" width="320" height="180" />' +
+            '<span class="btl-gal-thumb-title">' + esc(pic.title) + '</span>' +
+            '<span class="btl-gal-tag">' + esc(pic.ref.split(";")[0]) + '</span>' +
+            '<span class="btl-gal-era">' + esc(cats[0] || "Bible History") + '</span></button>';
+        }).join("") : '<div class="btl-meta">No paintings match your search.</div>';
+      }
+      p.renderGallery = render;
+      p.body.querySelector(".btl-gal-search").addEventListener("input", function (ev) { query = ev.target.value; render(); });
+      p.body.querySelectorAll(".btl-gal-chip").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.getAttribute("data-cat");
+          p.body.querySelectorAll(".btl-gal-chip").forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            x.classList.toggle("is-muted", !on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          render();
+        });
+      });
+      grid.addEventListener("click", function (ev) {
+        var b = ev.target.closest ? ev.target.closest("[data-gal-index]") : null;
+        if (b) gsOpenSlide(shown, Number(b.getAttribute("data-gal-index")), false);
+      });
+      p.body.querySelector(".btl-gal-play").addEventListener("click", function () { gsOpenSlide(shown, 0, true); });
+      gsRestore(p, true);
+    } else {
+      gsRestore(p, false);
+    }
+    gsBuildIndex();
+    p.renderGallery();
+    gsLoadAtlasIndex().then(function () { if (gsSlideOpen()) gsRenderSlide(); }).catch(function () {});
+    return Promise.resolve();
+  }
+
+  /* ---------------- Presentation Mode + Laser Pointer ---------------- */
+  var PRES_KEY = "btl-presentation-mode";
+  var pres = { on: false, laser: false, spot: false, bar: null, overlay: null, observer: null, x: 0, y: 0, lastTrail: 0 };
+
+  function presKeep(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(el.tagName)) return true;
+    if (el.matches("main.stage, #cesium, #selected, .btl-present-ui, .gsa-rz, .btl-panel")) return true;
+    if (el.matches("#welcome, .welcome, .rail, .feed-col, .hud-top, .hud-bot, #panel-backdrop, #level-panel, #view-settings, #zoom-slider, .gs305-tl-nav, #bcf-chart-launch, #fj-olivet-launch")) return false;
+    if (el.matches('[role="dialog"], [role="alertdialog"], [class*="-panel"], [id*="-panel"], [id$="-lightbox"], [class*="-lightbox"], [class*="-popup"], [id$="-popup"], .gsa-popup-card')) return true;
+    return false;
+  }
+  function presScan() {
+    if (!pres.on) return;
+    var containers = [document.body, document.querySelector("main.stage")];
+    containers.forEach(function (c) {
+      if (!c) return;
+      Array.prototype.forEach.call(c.children, function (el) {
+        if (!presKeep(el)) el.classList.add("btl-present-hidden");
+        else el.classList.remove("btl-present-hidden");
+      });
+    });
+  }
+  function presResize() {
+    setTimeout(function () {
+      try {
+        var v = gsViewer();
+        if (v && v.resize) v.resize();
+        if (v && v.scene && v.scene.requestRender) v.scene.requestRender();
+        root.dispatchEvent(new Event("resize"));
+      } catch (_) {}
+    }, 30);
+  }
+  function presMove(ev) {
+    if (!pres.on || !pres.overlay) return;
+    var pt = ev.touches && ev.touches.length ? ev.touches[0] : ev;
+    if (typeof pt.clientX !== "number") return;
+    pres.x = pt.clientX; pres.y = pt.clientY;
+    var dot = pres.overlay.querySelector(".btl-laser-dot");
+    var spot = pres.overlay.querySelector(".btl-spotlight");
+    dot.style.display = pres.laser ? "block" : "none";
+    spot.style.display = pres.spot ? "block" : "none";
+    dot.style.transform = "translate(" + pres.x + "px," + pres.y + "px)";
+    spot.style.background = "radial-gradient(circle at " + pres.x + "px " + pres.y + "px, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 95px, rgba(0,0,0,0.72) 165px)";
+    if (pres.laser) {
+      var now = Date.now();
+      if (now - pres.lastTrail > 28) {
+        pres.lastTrail = now;
+        var tr = document.createElement("span");
+        tr.className = "btl-laser-trail";
+        tr.style.left = pres.x + "px";
+        tr.style.top = pres.y + "px";
+        pres.overlay.appendChild(tr);
+        setTimeout(function () { if (tr.parentNode) tr.parentNode.removeChild(tr); }, 450);
+      }
+    }
+  }
+  function presSync() {
+    if (!pres.bar) return;
+    [["laser", "Laser Pointer"], ["spot", "Spotlight"]].forEach(function (pair) {
+      var b = pres.bar.querySelector('[data-pres="' + pair[0] + '"]');
+      b.setAttribute("aria-pressed", pres[pair[0]] ? "true" : "false");
+      b.classList.toggle("is-active", !!pres[pair[0]]);
+    });
+    var dot = pres.overlay.querySelector(".btl-laser-dot");
+    var spot = pres.overlay.querySelector(".btl-spotlight");
+    if (!pres.laser) {
+      dot.style.display = "none";
+      pres.overlay.querySelectorAll(".btl-laser-trail").forEach(function (x) { x.remove(); });
+    }
+    if (pres.spot) presMove({ clientX: pres.x || root.innerWidth / 2, clientY: pres.y || root.innerHeight / 2 });
+    else spot.style.display = "none";
+  }
+  function startPresentation() {
+    if (pres.on) return Promise.resolve();
+    pres.on = true;
+    pres.laser = false;
+    pres.spot = false;
+    document.documentElement.classList.add("btl-presenting");
+
+    var overlay = document.createElement("div");
+    overlay.className = "btl-present-ui btl-present-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.innerHTML = '<div class="btl-spotlight"></div><div class="btl-laser-dot"></div>';
+    document.body.appendChild(overlay);
+    pres.overlay = overlay;
+
+    var bar = document.createElement("div");
+    bar.className = "btl-present-ui btl-present-bar";
+    bar.setAttribute("role", "toolbar");
+    bar.setAttribute("aria-label", "Presentation controls");
+    bar.innerHTML =
+      '<button type="button" data-pres="laser" aria-pressed="false"><span class="btl-present-red"></span>Laser Pointer</button>' +
+      '<button type="button" data-pres="spot" aria-pressed="false">Spotlight</button>' +
+      '<button type="button" data-pres="exit">Exit Presentation (Esc)</button>';
+    document.body.appendChild(bar);
+    pres.bar = bar;
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-pres]") : null;
+      if (!b) return;
+      var a = b.getAttribute("data-pres");
+      if (a === "exit") { gsClose(PRES_KEY); stopPresentation(); return; }
+      pres[a] = !pres[a];
+      presSync();
+    });
+    ["pointerdown", "mousedown", "touchstart", "wheel", "dblclick"].forEach(function (type) {
+      bar.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
+    });
+    presScan();
+    if (root.MutationObserver) {
+      pres.observer = new MutationObserver(presScan);
+      pres.observer.observe(document.body, { childList: true });
+      var stage = document.querySelector("main.stage");
+      if (stage) pres.observer.observe(stage, { childList: true });
+    }
+    document.addEventListener("pointermove", presMove, true);
+    document.addEventListener("pointerdown", presMove, true);
+    document.addEventListener("touchmove", presMove, { capture: true, passive: true });
+    presResize();
+    return Promise.resolve();
+  }
+  function stopPresentation() {
+    if (!pres.on) return;
+    pres.on = false; pres.laser = false; pres.spot = false;
+    if (pres.observer) { pres.observer.disconnect(); pres.observer = null; }
+    document.removeEventListener("pointermove", presMove, true);
+    document.removeEventListener("pointerdown", presMove, true);
+    document.removeEventListener("touchmove", presMove, true);
+    document.documentElement.classList.remove("btl-presenting");
+    document.querySelectorAll(".btl-present-hidden").forEach(function (el) { el.classList.remove("btl-present-hidden"); });
+    if (pres.bar) pres.bar.remove();
+    if (pres.overlay) pres.overlay.remove();
+    pres.bar = null; pres.overlay = null;
+    presResize();
+  }
+
+  root.addEventListener("keydown", function (ev) {
+    var k = ev.key;
+    if (gsSlideOpen()) {
+      var t = ev.target;
+      var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+      if (k === "Escape") {
+        ev.preventDefault(); ev.stopImmediatePropagation(); gsCloseSlide(); return;
+      }
+      if (!typing && !galSlide.state.minimized && (k === "ArrowLeft" || k === "ArrowRight")) {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        gsStep(k === "ArrowLeft" ? -1 : 1);
+        return;
+      }
+    }
+    if (pres.on && k === "Escape") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      gsClose(PRES_KEY);
+      stopPresentation();
+    }
+  }, true);
+
+
+  /* ---------------- Genealogy of Jesus ---------------- */
+  var JESUS_GENEALOGY = {"shared":[{"name":"Adam","ref":"Genesis 1:27; 2:7; Luke 3:38","luke":"Luke 3:38","note":"","major":true},{"name":"Seth","ref":"Genesis 5","luke":"Luke 3:38","note":"","major":false},{"name":"Enos (Enosh)","ref":"Genesis 5","luke":"Luke 3:38","note":"","major":false},{"name":"Cainan","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Maleleel (Mahalalel)","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Jared","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Enoch","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Mathusala (Methuselah)","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Lamech","ref":"Genesis 5","luke":"Luke 3:36","note":"","major":false},{"name":"Noe (Noah)","ref":"Genesis 5","luke":"Luke 3:36","note":"","major":false},{"name":"Sem (Shem)","ref":"Genesis 5:32; 11:10","luke":"Luke 3:36","note":"","major":false},{"name":"Arphaxad","ref":"Genesis 11:10–26","luke":"Luke 3:36","note":"","major":false},{"name":"Cainan","ref":"Genesis 11:10–26","luke":"Luke 3:36","note":"","major":false},{"name":"Sala (Salah)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Heber (Eber)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Phalec (Peleg)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Ragau (Reu)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Saruch (Serug)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Nachor (Nahor)","ref":"Genesis 11:10–26","luke":"Luke 3:34","note":"","major":false},{"name":"Thara (Terah)","ref":"Genesis 11:10–26","luke":"Luke 3:34","note":"","major":false},{"name":"Abraham","ref":"Genesis 11:10–26","luke":"Luke 3:34","note":"","major":true},{"name":"Isaac","ref":"Genesis 21:3; 25:19–26","luke":"Luke 3:34","note":"","major":true},{"name":"Jacob","ref":"Genesis 25:26; 29:35","luke":"Luke 3:34","note":"","major":true},{"name":"Juda (Judah)","ref":"Genesis 29:35; 49:10","luke":"Luke 3:33","note":"","major":true},{"name":"Phares (Perez)","ref":"Genesis 38:29","luke":"Luke 3:33","note":"Son of Judah and Tamar (Matthew 1:3)","major":false},{"name":"Esrom (Hezron)","ref":"Ruth 4:18–19","luke":"Luke 3:33","note":"","major":false},{"name":"Aram (Ram)","ref":"Ruth 4:19","luke":"Luke 3:33","note":"","major":false},{"name":"Aminadab","ref":"Ruth 4:19–20","luke":"Luke 3:33","note":"","major":false},{"name":"Naasson (Nahshon)","ref":"Ruth 4:20","luke":"Luke 3:32","note":"","major":false},{"name":"Salmon","ref":"Ruth 4:20–21","luke":"Luke 3:32","note":"Father of Boaz by Rahab (Matthew 1:5)","major":false},{"name":"Booz (Boaz) & Ruth","ref":"Ruth 4:13–21","luke":"Luke 3:32","note":"Ruth the Moabitess, mother of Obed (Ruth 4:13–17)","major":true},{"name":"Obed","ref":"Ruth 4:17, 21–22","luke":"Luke 3:32","note":"","major":false},{"name":"Jesse","ref":"Ruth 4:22; 1 Samuel 16:11–13","luke":"Luke 3:32","note":"","major":true},{"name":"King David","ref":"1 Samuel 16:13; 2 Samuel 7:12–16","luke":"Luke 3:31","note":"The two Gospel accounts branch here.","major":true}],"left":[{"name":"Solomon","ref":"Matthew 1:6","group":2,"note":"King of Israel; son of David and Bathsheba"},{"name":"Roboam (Rehoboam)","ref":"Matthew 1:7","group":2,"note":"King of Judah"},{"name":"Abia (Abijam)","ref":"Matthew 1:7","group":2,"note":"King of Judah"},{"name":"Asa","ref":"Matthew 1:7","group":2,"note":"King of Judah"},{"name":"Josaphat (Jehoshaphat)","ref":"Matthew 1:8","group":2,"note":"King of Judah"},{"name":"Joram","ref":"Matthew 1:8","group":2,"note":"King of Judah"},{"name":"Ozias (Uzziah)","ref":"Matthew 1:8","group":2,"note":"King of Judah; Matthew passes over several intervening kings (1 Chronicles 3:11–12)"},{"name":"Joatham (Jotham)","ref":"Matthew 1:9","group":2,"note":"King of Judah"},{"name":"Achaz (Ahaz)","ref":"Matthew 1:9","group":2,"note":"King of Judah"},{"name":"Ezekias (Hezekiah)","ref":"Matthew 1:9","group":2,"note":"King of Judah"},{"name":"Manasses (Manasseh)","ref":"Matthew 1:10","group":2,"note":"King of Judah"},{"name":"Amon","ref":"Matthew 1:10","group":2,"note":"King of Judah"},{"name":"Josias (Josiah)","ref":"Matthew 1:10","group":2,"note":"King of Judah"},{"name":"Jechonias (Jeconiah)","ref":"Matthew 1:11","group":2,"note":"King at the carrying away to Babylon; see Jeremiah 22:28–30"},{"name":"Salathiel (Shealtiel)","ref":"Matthew 1:12","group":3,"note":"Born after the carrying away to Babylon"},{"name":"Zorobabel (Zerubbabel)","ref":"Matthew 1:12","group":3,"note":"Led the return from exile and helped rebuild the Temple (Ezra 3:2)"},{"name":"Abiud","ref":"Matthew 1:13","group":3,"note":""},{"name":"Eliakim","ref":"Matthew 1:13","group":3,"note":""},{"name":"Azor","ref":"Matthew 1:13","group":3,"note":""},{"name":"Sadoc (Zadok)","ref":"Matthew 1:14","group":3,"note":""},{"name":"Achim","ref":"Matthew 1:14","group":3,"note":""},{"name":"Eliud","ref":"Matthew 1:14","group":3,"note":""},{"name":"Eleazar","ref":"Matthew 1:15","group":3,"note":""},{"name":"Matthan","ref":"Matthew 1:15","group":3,"note":""},{"name":"Jacob","ref":"Matthew 1:15","group":2,"note":"Father of Joseph in Matthew's account"},{"name":"Joseph, husband of Mary","ref":"Matthew 1:16","group":3,"note":"Legal father of Jesus; Jesus was conceived by the Holy Ghost (Matthew 1:18–25)"},{"name":"Jesus Christ","ref":"Matthew 1:16","group":3,"note":"Born of Mary, the promised Son of David (Matthew 1:16)"}],"right":[{"name":"Nathan","ref":"Luke 3:31","note":"Son of David (2 Samuel 5:14)"},{"name":"Mattatha","ref":"Luke 3:31","note":""},{"name":"Menan","ref":"Luke 3:31","note":""},{"name":"Melea","ref":"Luke 3:31","note":""},{"name":"Eliakim","ref":"Luke 3:30","note":""},{"name":"Jonan","ref":"Luke 3:30","note":""},{"name":"Joseph","ref":"Luke 3:30","note":""},{"name":"Juda (Judah)","ref":"Luke 3:30","note":""},{"name":"Simeon","ref":"Luke 3:30","note":""},{"name":"Levi","ref":"Luke 3:29","note":""},{"name":"Matthat","ref":"Luke 3:29","note":""},{"name":"Jorim","ref":"Luke 3:29","note":""},{"name":"Eliezer","ref":"Luke 3:29","note":""},{"name":"Jose","ref":"Luke 3:29","note":""},{"name":"Er","ref":"Luke 3:28","note":""},{"name":"Elmodam","ref":"Luke 3:28","note":""},{"name":"Cosam","ref":"Luke 3:28","note":""},{"name":"Addi","ref":"Luke 3:28","note":""},{"name":"Melchi","ref":"Luke 3:28","note":""},{"name":"Neri","ref":"Luke 3:27","note":""},{"name":"Salathiel (Shealtiel)","ref":"Luke 3:27","note":"This name also appears in Matthew's list"},{"name":"Zorobabel (Zerubbabel)","ref":"Luke 3:27","note":"This name also appears in Matthew's list"},{"name":"Rhesa","ref":"Luke 3:27","note":""},{"name":"Joanna","ref":"Luke 3:27","note":""},{"name":"Juda (Judah)","ref":"Luke 3:26","note":""},{"name":"Joseph","ref":"Luke 3:26","note":""},{"name":"Semei","ref":"Luke 3:26","note":""},{"name":"Mattathias","ref":"Luke 3:26","note":""},{"name":"Maath","ref":"Luke 3:26","note":""},{"name":"Nagge","ref":"Luke 3:25","note":""},{"name":"Esli","ref":"Luke 3:25","note":""},{"name":"Naum","ref":"Luke 3:25","note":""},{"name":"Amos","ref":"Luke 3:25","note":""},{"name":"Mattathias","ref":"Luke 3:25","note":""},{"name":"Joseph","ref":"Luke 3:24","note":""},{"name":"Janna","ref":"Luke 3:24","note":""},{"name":"Melchi","ref":"Luke 3:24","note":""},{"name":"Levi","ref":"Luke 3:24","note":""},{"name":"Matthat","ref":"Luke 3:24","note":""},{"name":"Heli","ref":"Luke 3:23","note":"Commonly understood as Mary's father, making Joseph his son-in-law"},{"name":"Joseph (as was supposed)","ref":"Luke 3:23","note":"Luke notes that Jesus was regarded as Joseph's son (Luke 3:23)"},{"name":"Mary","ref":"Luke 1:26–38; Luke 2:7","note":"Mother of Jesus. Luke does not repeat her name in 3:23–38; the classic explanation places her between Heli and Jesus.","inferred":true},{"name":"Jesus Christ","ref":"Luke 3:23; Luke 1:35","note":"Son of David according to the flesh, and the Son of God"}]};
+
+  function openJesusGenealogy() {
+    var key = "btl-jesus-genealogy";
+    var p = createPanel(key, "Genealogy of Jesus: Matthew vs. Luke", { wide: true });
+    p.root.classList.add("btl-jg-panel");
+    gsRestore(p, false);
+    if (p.inited) return Promise.resolve();
+    p.inited = true;
+    var D = JESUS_GENEALOGY;
+    var query = "", view = "tree", fullRoot = false;
+    var women = [
+      ["Tamar", "Matthew 1:3", "Mother of Phares and Zara by Judah (Genesis 38)."],
+      ["Rahab", "Matthew 1:5", "The woman of Jericho who trusted the God of Israel; mother of Boaz (Joshua 2; 6:25)."],
+      ["Ruth", "Matthew 1:5", "The faithful Moabitess, wife of Boaz and great-grandmother of David (Ruth 4:13–17)."],
+      ["Bathsheba", "Matthew 1:6", "Named by Matthew as “her that had been the wife of Urias”; mother of Solomon (2 Samuel 12:24)."],
+      ["Mary", "Matthew 1:16", "The virgin mother of Jesus, who was conceived by the Holy Ghost (Matthew 1:18–23; Luke 1:26–38)."]
+    ];
+    p.body.innerHTML =
+      '<div class="btl-note">Two Gospel accounts, one Savior. Matthew presents Jesus as the promised King, the son of David and of Abraham. Luke traces His human ancestry back through David to Adam, and to God.</div>' +
+      '<div class="btl-row"><input type="search" class="btl-input btl-jg-search" placeholder="Search a name (e.g. David, Ruth, Nathan, Zerubbabel)" aria-label="Search the genealogy of Jesus" />' +
+      '<select class="btl-select btl-jg-filter" aria-label="Filter genealogy"><option value="all">All names</option><option value="women">Women named by Matthew</option><option value="kings">Kings of Judah</option><option value="both">Names in both branches</option></select></div>' +
+      '<div class="btl-row" role="group" aria-label="Genealogy view"><button type="button" class="btl-btn is-active" data-jg-view="tree">Family Tree</button><button type="button" class="btl-btn is-muted" data-jg-view="table">Comparison Table</button><button type="button" class="btl-btn is-muted" data-jg-view="why">Why Do Matthew &amp; Luke Differ?</button></div>' +
+      '<div class="btl-meta btl-jg-count" aria-live="polite"></div><div class="btl-jg-content"></div>';
+    var content = p.body.querySelector(".btl-jg-content");
+    var filter = p.body.querySelector(".btl-jg-filter");
+
+    function norm(s) { return String(s || "").toLowerCase(); }
+    function base(n) { return norm(n).replace(/\s*\(.*$/, "").trim(); }
+    function both(x) {
+      var b = base(x.name);
+      if (b === "jesus christ") return true;
+      return D.left.some(function (a) { return base(a.name) === b; }) && D.right.some(function (a) { return base(a.name) === b; });
+    }
+    function match(x) {
+      var f = filter.value;
+      if (f === "women") return false;
+      if (f === "kings" && !(D.left.indexOf(x) >= 0 && /King/.test(x.note || ""))) return false;
+      if (f === "both" && !( (D.left.indexOf(x) >= 0 || D.right.indexOf(x) >= 0) && both(x))) return false;
+      var q = norm(query).trim();
+      return !q || norm([x.name, x.ref, x.luke || "", x.note || ""].join(" ")).indexOf(q) >= 0;
+    }
+    function filtering() { return !!norm(query).trim() || filter.value !== "all"; }
+    function node(x, cls) {
+      return '<button type="button" class="btl-jg-node ' + (cls || "") + (x.inferred ? " is-inferred" : "") + '" data-jg-ref="' + esc(x.ref) + '" title="Read ' + esc(x.ref) + '">' +
+        '<span class="btl-jg-name">' + esc(x.name) + '</span>' +
+        '<span class="btl-jg-ref">' + esc(x.ref) + (x.luke ? ' · ' + esc(x.luke) : '') + '</span>' +
+        (x.note ? '<span class="btl-jg-note">' + esc(x.note) + '</span>' : '') + '</button>';
+    }
+    function womenHtml() {
+      var q = norm(query).trim();
+      var list = women.filter(function (w) {
+        if (filter.value === "kings" || filter.value === "both") return false;
+        return !q || norm(w.join(" ")).indexOf(q) >= 0;
+      });
+      if (!list.length) return "";
+      return '<div class="btl-jg-section"><div class="btl-jg-heading">The Women Matthew Names</div><div class="btl-jg-women">' +
+        list.map(function (w) { return node({ name: w[0], ref: w[1], note: w[2] }, "is-woman"); }).join("") + '</div></div>';
+    }
+    function whyHtml() {
+      return '<div class="btl-jg-section btl-jg-why"><div class="btl-jg-heading">Why Do Matthew &amp; Luke Differ?</div>' +
+        '<p><b>Matthew 1 — the royal, legal line through Joseph.</b> Matthew begins with Abraham and follows David’s son Solomon through the kings of Judah to Joseph, the husband of Mary. By naming Jesus as His son and taking Mary as his wife, Joseph gave Jesus the legal right to the throne of David (Matthew 1:20–25).</p>' +
+        '<p><b>Luke 3 — the biological line through Mary.</b> Luke names a different father, Heli, and follows David’s son Nathan all the way back to Adam, “the son of God.” The classic explanation is that Heli was Mary’s father. Luke carefully says Jesus was “as was supposed” the son of Joseph, and the rest of the list traces Mary’s family. This shows that Jesus was truly descended from David according to the flesh (Romans 1:3).</p>' +
+        '<p><b>The curse on Jeconiah.</b> Jeremiah 22:30 declared that no descendant of Jeconiah would prosper sitting on the throne of David. Joseph belonged to Jeconiah’s line, but Jesus was not Joseph’s biological son. He was conceived by the Holy Ghost and born of Mary (Matthew 1:18–20; Luke 1:34–35). Through Mary, Jesus descended from David by way of Nathan, not through Jeconiah. Thus He received the legal right to David’s throne through Joseph, while His birth did not come under the curse pronounced on Jeconiah’s offspring.</p>' +
+        '<p><b>Other differences.</b> Matthew arranges his list into three sets of fourteen generations (Matthew 1:17) and leaves out some intervening kings, as a comparison with 1 Chronicles 3 shows. Luke gives a fuller list and reads backward in time. Both Gospels agree that Jesus is the Son of David, born of the virgin Mary, and the Christ.</p>' +
+        '<p class="btl-meta">Scripture does not explicitly call Heli the father of Mary; this is the widely held classic explanation. Some Christians instead understand Luke as recording Joseph’s legal ancestry in another way. Either reading affirms the same truth about Jesus.</p>' +
+        '<div class="btl-row">' + refButtons("Matthew 1:1–17; Luke 3:23–38; Jeremiah 22:28–30; Luke 1:30–35") + '</div></div>';
+    }
+    function column(list, side) {
+      var out = [];
+      var lastGroup = 0;
+      list.forEach(function (x) {
+        if (!match(x)) return;
+        if (side === "left" && x.group !== lastGroup) {
+          lastGroup = x.group;
+          out.push('<div class="btl-jg-group">' + (x.group === 2 ? "Set 2 of 14 · Solomon to Jeconiah and the Babylonian captivity" : "Set 3 · From the Babylonian captivity to Christ") + '</div>');
+        }
+        out.push(node(x, side === "left" ? "is-matthew" : "is-luke"));
+      });
+      return out.length ? out.join("") : '<div class="btl-meta">No matching names.</div>';
+    }
+    function render() {
+      var filteringNow = filtering();
+      var rootList = D.shared.filter(function (x) { return filteringNow ? match(x) : (fullRoot || x.major); });
+      var lc = D.left.filter(match).length, rc = D.right.filter(match).length;
+      var sc = D.shared.filter(match).length;
+      p.body.querySelector(".btl-jg-count").textContent = filteringNow ?
+        (filter.value === "women" ? "Showing the women named in Matthew 1." : "Matches: " + sc + " in the shared root · " + lc + " in Matthew’s branch · " + rc + " in Luke’s branch") :
+        "Names follow the KJV, with familiar Old Testament spellings in parentheses. Select a name to read its Scripture.";
+      if (view === "why") { content.innerHTML = whyHtml(); wire(); return; }
+      var html = "";
+      if (view === "tree") {
+        if (rootList.length) {
+          html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div>' +
+            '<div class="btl-jg-root">' + rootList.map(function (x, i) {
+              return (i ? '<span class="btl-jg-arrow" aria-hidden="true">→</span>' : '') + node(x, "is-root");
+            }).join("") + '</div>';
+          if (!filteringNow) html += '<div class="btl-row"><button type="button" class="btl-btn is-muted btl-jg-expand">' + (fullRoot ? "Show main ancestors only" : "Show all " + D.shared.length + " ancestors from Adam to David") + '</button></div>';
+          html += '<div class="btl-meta">Matthew’s first set of 14 generations runs from Abraham to David (Matthew 1:2–6, 17). Luke continues before Abraham back to Adam, “the son of God” (Luke 3:34–38).</div></div>';
+        }
+        html += '<div class="btl-jg-cols">' +
+          '<div class="btl-jg-col"><div class="btl-jg-heading is-matthew">Matthew 1 · Royal Legal Line</div><div class="btl-meta">Solomon → Kings of Judah → Jeconiah → Zerubbabel → Joseph, legal father of Jesus</div>' + column(D.left, "left") + '</div>' +
+          '<div class="btl-jg-col"><div class="btl-jg-heading is-luke">Luke 3 · Biological Line</div><div class="btl-meta">Nathan → Heli → Mary → Jesus</div>' + column(D.right, "right") + '</div>' +
+          '</div>';
+        html += '<div class="btl-jg-final">Jesus Christ · Son of David, Son of Abraham, Son of God</div>';
+        html += womenHtml();
+        html += '<details class="btl-jg-details"><summary>Why Do Matthew &amp; Luke Differ?</summary>' + whyHtml() + '</details>';
+      } else {
+        html += '<div class="btl-jg-section"><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th></th><th>Matthew 1</th><th>Luke 3</th></tr></thead><tbody>' +
+          '<tr><td>Line traced</td><td>Royal, legal line through Joseph</td><td>Biological line through Mary</td></tr>' +
+          '<tr><td>Son of David</td><td>Solomon</td><td>Nathan</td></tr>' +
+          '<tr><td>Direction</td><td>Forward, from Abraham to Jesus</td><td>Backward, from Jesus to Adam and God</td></tr>' +
+          '<tr><td>Emphasis</td><td>Jesus, the promised King and Messiah</td><td>Jesus, the Savior of all mankind</td></tr>' +
+          '</tbody></table></div></div>';
+        if (rootList.length) {
+          html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>Name</th><th>Scripture</th></tr></thead><tbody>' +
+            (filteringNow ? rootList : D.shared).map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.ref) + ' · ' + esc(x.luke) + '</td></tr>'; }).join("") +
+            '</tbody></table></div></div>';
+        }
+        var L = D.left.filter(match), R = D.right.filter(match);
+        html += '<div class="btl-jg-section"><div class="btl-jg-heading">From King David to Jesus</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>#</th><th>Matthew 1 · Solomon</th><th>Luke 3 · Nathan</th></tr></thead><tbody>';
+        for (var i = 0; i < Math.max(L.length, R.length); i++) {
+          html += '<tr><td>' + (i + 1) + '</td><td>' + (L[i] ? node(L[i], "is-matthew") : "") + '</td><td>' + (R[i] ? node(R[i], "is-luke") : "") + '</td></tr>';
+        }
+        if (!L.length && !R.length) html += '<tr><td colspan="3">No matching names in either branch.</td></tr>';
+        html += '</tbody></table></div></div>' + womenHtml();
+      }
+      content.innerHTML = html;
+      wire();
+    }
+    function wire() {
+      wireRefButtons(content);
+      content.querySelectorAll("[data-jg-ref]").forEach(function (b) {
+        b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-jg-ref")); });
+      });
+      var ex = content.querySelector(".btl-jg-expand");
+      if (ex) ex.addEventListener("click", function () { fullRoot = !fullRoot; render(); });
+    }
+    p.body.querySelector(".btl-jg-search").addEventListener("input", function (ev) {
+      query = ev.target.value;
+      if (view === "why") setView("tree"); else render();
+    });
+    filter.addEventListener("change", function () { if (view === "why") setView("tree"); else render(); });
+    function setView(v) {
+      view = v;
+      p.body.querySelectorAll("[data-jg-view]").forEach(function (b) {
+        var on = b.getAttribute("data-jg-view") === v;
+        b.classList.toggle("is-active", on);
+        b.classList.toggle("is-muted", !on);
+      });
+      render();
+    }
+    p.body.querySelectorAll("[data-jg-view]").forEach(function (b) {
+      b.addEventListener("click", function () { setView(b.getAttribute("data-jg-view")); });
+    });
+    render();
+    return Promise.resolve();
+  }
+
   /* =========================================================================
    * ExtraLayers Loader Integration
    * ========================================================================= */
@@ -2134,6 +2903,9 @@
     else if (key === "btl-messianic-prophecies") prom = openMessianic();
     else if (key === "btl-revelation-ot-roots") prom = openRevOtRoots();
     else if (key === "btl-seven-churches-compare") prom = openSevenChurchesCompare();
+    else if (key === "btl-image-gallery") prom = openImageGallery();
+    else if (key === "btl-presentation-mode") prom = startPresentation();
+    else if (key === "btl-jesus-genealogy") prom = openJesusGenealogy();
     else prom = Promise.resolve();
 
     return prom.then(function () {
@@ -2143,6 +2915,8 @@
 
   function removeLayer(Lr) {
     var key = Lr.key;
+    if (key === "btl-image-gallery") gsCloseSlide();
+    if (key === "btl-presentation-mode") stopPresentation();
     if (key === "btl-kings-prophets" && kpTimer) { clearInterval(kpTimer); kpTimer = null; }
     if (key === "btl-guided-stories") { if (gsTimer) { clearInterval(gsTimer); gsTimer = null; } if (root.GBH_SPEAK && root.GBH_SPEAK.stop) root.GBH_SPEAK.stop(); }
     hidePanel(key);

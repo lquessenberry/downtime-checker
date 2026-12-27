@@ -392,6 +392,11 @@
     },
     {
       "group": "bible-events",
+      "name": "False Gods & Idols of the Bible",
+      "attrs": "data-xl-toggle=bfg-false-gods data-xl-sub=Events by Type"
+    },
+    {
+      "group": "bible-events",
       "name": "OT Miracles & Expanded Biblical Battles",
       "attrs": "data-xl-toggle=ba-ev-miracles-battles data-xl-sub=Events by Type"
     },
@@ -484,6 +489,21 @@
       "group": "bible-study-tools",
       "name": "Seven Churches Side-by-Side Study Table",
       "attrs": "data-xl-toggle=btl-seven-churches-compare data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Bible Image Gallery",
+      "attrs": "data-xl-toggle=btl-image-gallery data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Presentation Mode + Laser Pointer",
+      "attrs": "data-xl-toggle=btl-presentation-mode data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Genealogy of Jesus: Matthew vs. Luke",
+      "attrs": "data-xl-toggle=btl-jesus-genealogy data-xl-sub=Study Tools & Timelines"
     },
     {
       "group": "bible-archaeology",
