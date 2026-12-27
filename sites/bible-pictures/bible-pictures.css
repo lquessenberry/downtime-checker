@@ -79,3 +79,6 @@
 
 /* GS-345: show complete Church History, archaeological, and manuscript images. */
 .bsp-img[src*="/church-history-arch-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-346: show complete images of Creation, Flood, Babel, and the Patriarchs. */
+.bsp-img[src*="/creation-patriarchs-"] { object-fit: contain; background: #080e1b; }

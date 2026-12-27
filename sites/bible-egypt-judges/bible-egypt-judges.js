@@ -473,7 +473,7 @@
     if (p.place) out.push('<div class="bej-place">' + esc(p.place) + '</div>');
     out.push(compareHtml(p));
     // GS-309: Batches 3-5 scene pictures (lookup in bible-pictures.js).
-    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml("bej:" + (p.id)) : "");
+    if (p && p.id) out.push(root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(p.type ? "bej-shape:" + p.layerKey + "|" + p.id : "bej:" + (p.id)) || root.GsaBibleScenesHtml("bej:" + (p.id)) : "");
     if (!p.type) {
       out.push('<div class="bej-nav">' + list.map(function (q) {
         return '<button type="button" class="bej-nav-btn' + (q.id === p.id ? " is-current" : "") + '" data-bej-jump="' + esc(k + "|" + q.id) + '" title="' + esc(q.name + " · " + q.date) + '">' + q.n + '</button>';
