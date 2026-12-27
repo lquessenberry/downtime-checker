@@ -1,0 +1,4514 @@
+{
+ "title": "Kingdoms of Prophecy",
+ "yearStart": -605,
+ "yearEnd": 2026,
+ "intro": "Compare the kingdoms of Daniel and Revelation. Both views agree on Babylon, Medo-Persia, Greece, and Rome, and differ on what follows. Choose a chapter and a view, then select a kingdom or a part of the statue.",
+ "chapters": [
+  {
+   "id": "all",
+   "name": "All Chapters"
+  },
+  {
+   "id": "dan2",
+   "name": "Dan 2"
+  },
+  {
+   "id": "dan7",
+   "name": "Dan 7"
+  },
+  {
+   "id": "dan8",
+   "name": "Dan 8"
+  },
+  {
+   "id": "dan11",
+   "name": "Dan 11"
+  },
+  {
+   "id": "rev13",
+   "name": "Rev 13"
+  },
+  {
+   "id": "rev17",
+   "name": "Rev 17"
+  },
+  {
+   "id": "rev18",
+   "name": "Rev 18"
+  }
+ ],
+ "views": {
+  "first": {
+   "name": "First-Century View",
+   "subtitle": "Bruce Gore / Partial Preterist",
+   "color": "#f97316",
+   "stops": [
+    "babylon",
+    "persia",
+    "greece",
+    "rome",
+    "jerusalem",
+    "stone-first"
+   ]
+  },
+  "historicist": {
+   "name": "Historicist View",
+   "subtitle": "Classic Protestant Reformation — Luther, Knox, Newton",
+   "color": "#a855f7",
+   "stops": [
+    "babylon",
+    "persia",
+    "greece",
+    "rome",
+    "divided",
+    "papal",
+    "stone-historicist"
+   ]
+  }
+ },
+ "stops": {
+  "babylon": {
+   "id": "babylon",
+   "name": "Babylon",
+   "short": "Babylon",
+   "dateLabel": "605–539 BC",
+   "yearStart": -605,
+   "yearEnd": -539,
+   "part": "head",
+   "color": "#eab308",
+   "camera": {
+    "lat": 33.5,
+    "lon": 40.5,
+    "height": 3600000
+   },
+   "pins": [
+    {
+     "name": "Babylon",
+     "lat": 32.5364,
+     "lon": 44.4208,
+     "dateLabel": "605–539 BC",
+     "yearStart": -605,
+     "yearEnd": -539,
+     "desc": "Capital of Nebuchadnezzar II, where Daniel interpreted the king’s dream.",
+     "scripture": "Daniel 2:38"
+    },
+    {
+     "name": "Carchemish",
+     "lat": 36.83,
+     "lon": 38.015,
+     "dateLabel": "605 BC",
+     "yearStart": -605,
+     "yearEnd": -605,
+     "desc": "Nebuchadnezzar defeated Egypt and established Babylonian dominance.",
+     "scripture": "Jeremiah 46:2"
+    },
+    {
+     "name": "Jerusalem",
+     "lat": 31.7767,
+     "lon": 35.2345,
+     "dateLabel": "586 BC",
+     "yearStart": -586,
+     "yearEnd": -586,
+     "desc": "Babylon destroyed Solomon’s Temple and carried Judah into exile.",
+     "scripture": "2 Kings 25:8-11"
+    }
+   ],
+   "territories": [
+    {
+     "id": "bab-peak",
+     "name": "Babylon — Peak Expansion (586–539 BC)",
+     "shortName": "BABYLON PEAK\n(586–539 BC)",
+     "color": "#f59e0b",
+     "alpha": 0.38,
+     "center": [
+      33,
+      40.5
+     ],
+     "coords": [
+      [
+       34.2,
+       31.2
+      ],
+      [
+       34.8,
+       33.2
+      ],
+      [
+       35.8,
+       36.2
+      ],
+      [
+       38.5,
+       37.8
+      ],
+      [
+       43.8,
+       37.6
+      ],
+      [
+       47.5,
+       34.8
+      ],
+      [
+       48.8,
+       30.2
+      ],
+      [
+       45.8,
+       28.8
+      ],
+      [
+       40.5,
+       29.5
+      ],
+      [
+       36.2,
+       29.6
+      ],
+      [
+       33.8,
+       30.5
+      ]
+     ],
+     "dateLabel": "586–539 BC",
+     "scripture": "Daniel 2:38; 2 Kings 25:8-11",
+     "desc": "Expanded Neo-Babylonian Empire controlling the entire Fertile Crescent from the Persian Gulf to the border of Egypt. Approximate territory.",
+     "yearStart": -586,
+     "yearEnd": -539
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:38"
+     ],
+     "label": "Daniel 2:38",
+     "quote": "And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou art this head of gold.",
+     "history": "Daniel told Nebuchadnezzar that he was the head of gold. Nebuchadnezzar II (605–562 BC) rebuilt Babylon with the Ishtar Gate and great walls; the empire lasted until Cyrus took Babylon in 539 BC."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:4"
+     ],
+     "label": "Daniel 7:4",
+     "quote": "The first was like a lion, and had eagle’s wings: I beheld till the wings thereof were plucked, and it was lifted up from the earth, and made stand upon the feet as a man, and a man’s heart was given to it.",
+     "history": "The first beast, a lion with eagle’s wings, represents Babylon. Its wings were plucked and it was given a man’s heart, often compared with Nebuchadnezzar’s humbling in Daniel 4."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:1-2"
+     ],
+     "label": "Daniel 8:1-2",
+     "quote": "In the third year of the reign of king Belshazzar a vision appeared unto me, even unto me Daniel, after that which appeared unto me at the first. And I saw in a vision; and it came to pass, when I saw, that I was at Shushan in the palace, which is in the province of Elam; and I saw in a vision, and I was by the river of Ulai.",
+     "history": "The setting only: Daniel saw the vision of the ram and goat in the third year of Belshazzar, the last Babylonian ruler before the fall of 539 BC. The ram and goat themselves are Persia and Greece."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:2"
+     ],
+     "label": "Revelation 13:2",
+     "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "The composite beast has the mouth of a lion, recalling the lion of Daniel 7:4. Both views connect this image with Babylon, the first of Daniel’s four kingdoms."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:5"
+     ],
+     "label": "Revelation 17:5",
+     "quote": "And upon her forehead was a name written, MYSTERY, BABYLON THE GREAT, THE MOTHER OF HARLOTS AND ABOMINATIONS OF THE EARTH.",
+     "history": "Background only: Revelation borrows the name of ancient Babylon, which destroyed Jerusalem in 586 BC, for a later power. The two views differ on which later power is meant; see the later stops."
+    },
+    "rev18": {
+     "refs": [
+      "Revelation 18:2"
+     ],
+     "label": "Revelation 18:2",
+     "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird.",
+     "history": "Background only: the cry “Babylon the great is fallen” echoes Isaiah’s words about ancient Babylon (Isaiah 21:9). Ancient Babylon fell to Persia in 539 BC."
+    }
+   },
+   "history": "Nebuchadnezzar II defeated Egypt at Carchemish in 605 BC and took Judean captives, including Daniel. Babylon destroyed Jerusalem in 586 BC and fell to Cyrus of Persia in 539 BC.",
+   "routes": [
+    {
+     "name": "Babylon — connecting route",
+     "points": [
+      [
+       38.015,
+       36.83
+      ],
+      [
+       44.4208,
+       32.5364
+      ],
+      [
+       35.2345,
+       31.7767
+      ]
+     ],
+     "dateLabel": "605–539 BC",
+     "yearStart": -605,
+     "yearEnd": -539,
+     "desc": "Connects dated locations associated with Babylon."
+    }
+   ]
+  },
+  "persia": {
+   "id": "persia",
+   "name": "Medo-Persia",
+   "short": "Medo-Persia",
+   "dateLabel": "539–331 BC",
+   "yearStart": -539,
+   "yearEnd": -331,
+   "part": "chest",
+   "color": "#cbd5e1",
+   "camera": {
+    "lat": 33.5,
+    "lon": 43,
+    "height": 6500000
+   },
+   "pins": [
+    {
+     "name": "Susa",
+     "lat": 32.189,
+     "lon": 48.2436,
+     "dateLabel": "539–331 BC",
+     "yearStart": -539,
+     "yearEnd": -331,
+     "desc": "Persian capital where Daniel saw the ram and the goat.",
+     "scripture": "Daniel 8:2"
+    },
+    {
+     "name": "Babylon",
+     "lat": 32.5364,
+     "lon": 44.4208,
+     "dateLabel": "539 BC",
+     "yearStart": -539,
+     "yearEnd": -539,
+     "desc": "Cyrus took Babylon, ending the Babylonian Empire.",
+     "scripture": "Daniel 5:30-31"
+    },
+    {
+     "name": "Persepolis",
+     "lat": 29.9352,
+     "lon": 52.8916,
+     "dateLabel": "518–331 BC",
+     "yearStart": -518,
+     "yearEnd": -331,
+     "desc": "Ceremonial capital in the Persian heartland.",
+     "scripture": "Daniel 8:20"
+    },
+    {
+     "name": "Salamis",
+     "lat": 37.95,
+     "lon": 23.49,
+     "dateLabel": "480 BC",
+     "yearStart": -480,
+     "yearEnd": -480,
+     "desc": "Greek fleet defeated Xerxes I during his invasion of Greece.",
+     "scripture": "Daniel 11:2"
+    },
+    {
+     "name": "Memphis",
+     "lat": 29.8447,
+     "lon": 31.2508,
+     "dateLabel": "525 BC",
+     "yearStart": -525,
+     "yearEnd": -525,
+     "desc": "Cambyses II conquered Egypt, one of the three ribs in the traditional reading.",
+     "scripture": "Daniel 7:5"
+    },
+    {
+     "name": "Sardis",
+     "lat": 38.4883,
+     "lon": 28.0403,
+     "dateLabel": "547–546 BC",
+     "yearStart": -547,
+     "yearEnd": -546,
+     "desc": "Cyrus conquered Lydia before taking Babylon.",
+     "scripture": "Daniel 7:5"
+    }
+   ],
+   "territories": [
+    {
+     "id": "mp-peak",
+     "name": "Medo-Persian Empire — Peak (525–331 BC)",
+     "shortName": "MEDO-PERSIA PEAK\n(127 Provinces)\n(525–331 BC)",
+     "color": "#cbd5e1",
+     "alpha": 0.28,
+     "center": [
+      33.5,
+      50
+     ],
+     "coords": [
+      [
+       26.2,
+       39.8
+      ],
+      [
+       30,
+       41.5
+      ],
+      [
+       41.5,
+       41.2
+      ],
+      [
+       52,
+       39.5
+      ],
+      [
+       65.5,
+       38
+      ],
+      [
+       68,
+       30
+      ],
+      [
+       62,
+       25.2
+      ],
+      [
+       52,
+       26
+      ],
+      [
+       46,
+       29.5
+      ],
+      [
+       36.5,
+       29.5
+      ],
+      [
+       32.8,
+       24
+      ],
+      [
+       29,
+       24.2
+      ],
+      [
+       28.5,
+       31.2
+      ],
+      [
+       34.5,
+       32.5
+      ],
+      [
+       35.8,
+       36.5
+      ],
+      [
+       27,
+       36.8
+      ]
+     ],
+     "dateLabel": "525–331 BC",
+     "scripture": "Esther 1:1; Daniel 8:4",
+     "desc": "Achaemenid Empire stretching from Thrace and Egypt to the Indus River. Approximate territory.",
+     "yearStart": -525,
+     "yearEnd": -331
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:39"
+     ],
+     "label": "Daniel 2:39",
+     "quote": "And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth.",
+     "history": "The second kingdom, of silver, is Medo-Persia. Cyrus took Babylon in 539 BC, and Persia ruled from the Aegean to India until Alexander defeated Darius III at Gaugamela in 331 BC."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:5"
+     ],
+     "label": "Daniel 7:5",
+     "quote": "And behold another beast, a second, like to a bear, and it raised up itself on one side, and it had three ribs in the mouth of it between the teeth of it: and they said thus unto it, Arise, devour much flesh.",
+     "history": "The bear raised on one side pictures Media and Persia, with Persia the stronger partner. The three ribs are commonly understood as Lydia (546 BC), Babylon (539 BC), and Egypt (525 BC)."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:3",
+      "Daniel 8:20"
+     ],
+     "label": "Daniel 8:3, 20",
+     "quote": "Then I lifted up mine eyes, and saw, and, behold, there stood before the river a ram which had two horns: and the two horns were high; but one was higher than the other, and the higher came up last.",
+     "history": "Daniel 8:20 names the two-horned ram as the kings of Media and Persia. The higher horn that came up last is Persia, which became dominant under Cyrus."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:2"
+     ],
+     "label": "Daniel 11:2",
+     "quote": "And now will I shew thee the truth. Behold, there shall stand up yet three kings in Persia; and the fourth shall be far richer than they all: and by his strength through his riches he shall stir up all against the realm of Grecia.",
+     "history": "After Cyrus came Cambyses II, Bardiya, Darius I, and Xerxes I. Xerxes, the fourth in this count, stirred up a vast army and invaded Greece in 480 BC."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:2"
+     ],
+     "label": "Revelation 13:2",
+     "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "The feet of a bear on the composite beast recall the bear of Daniel 7:5, Medo-Persia."
+    }
+   },
+   "history": "Cyrus the Great united Media and Persia and took Babylon in 539 BC. Persia allowed the Jewish exiles to return and ruled until Alexander’s victory at Gaugamela in 331 BC.",
+   "routes": [
+    {
+     "name": "Medo-Persia — connecting route",
+     "points": [
+      [
+       48.2436,
+       32.189
+      ],
+      [
+       44.4208,
+       32.5364
+      ],
+      [
+       38.015,
+       36.83
+      ],
+      [
+       35.2345,
+       31.7767
+      ],
+      [
+       31.2508,
+       29.8447
+      ]
+     ],
+     "dateLabel": "539–331 BC",
+     "yearStart": -539,
+     "yearEnd": -331,
+     "desc": "Connects dated locations associated with Medo-Persia."
+    }
+   ]
+  },
+  "greece": {
+   "id": "greece",
+   "name": "Greece",
+   "short": "Greece",
+   "dateLabel": "331–168 BC",
+   "yearStart": -331,
+   "yearEnd": -168,
+   "part": "belly",
+   "color": "#d97706",
+   "camera": {
+    "lat": 35,
+    "lon": 36,
+    "height": 6500000
+   },
+   "pins": [
+    {
+     "name": "Pella of Macedon",
+     "lat": 40.76,
+     "lon": 22.525,
+     "dateLabel": "336–323 BC",
+     "yearStart": -336,
+     "yearEnd": -323,
+     "desc": "Macedonian capital from which Alexander set out.",
+     "scripture": "Daniel 8:5"
+    },
+    {
+     "name": "Gaugamela",
+     "lat": 36.36,
+     "lon": 43.25,
+     "dateLabel": "331 BC",
+     "yearStart": -331,
+     "yearEnd": -331,
+     "desc": "Alexander defeated Darius III of Persia.",
+     "scripture": "Daniel 8:7"
+    },
+    {
+     "name": "Alexandria",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "331–168 BC",
+     "yearStart": -331,
+     "yearEnd": -168,
+     "desc": "Founded by Alexander; later capital of the Ptolemies, the Kings of the South.",
+     "scripture": "Daniel 11:5"
+    },
+    {
+     "name": "Babylon",
+     "lat": 32.5364,
+     "lon": 44.4208,
+     "dateLabel": "323 BC",
+     "yearStart": -323,
+     "yearEnd": -323,
+     "desc": "Alexander died here, and his empire was divided.",
+     "scripture": "Daniel 8:8"
+    },
+    {
+     "name": "Antioch",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "300–168 BC",
+     "yearStart": -300,
+     "yearEnd": -168,
+     "desc": "Capital of the Seleucids, the Kings of the North.",
+     "scripture": "Daniel 11:6"
+    },
+    {
+     "name": "Jerusalem",
+     "lat": 31.7767,
+     "lon": 35.2345,
+     "dateLabel": "167–164 BC",
+     "yearStart": -167,
+     "yearEnd": -164,
+     "desc": "Antiochus IV desecrated the Temple; the Maccabees rededicated it in 164 BC.",
+     "scripture": "Daniel 11:31"
+    }
+   ],
+   "territories": [
+    {
+     "id": "dia-cassander",
+     "name": "Cassander — Macedon & Greece (301–168 BC)",
+     "shortName": "CASSANDER\n(Macedon & Greece)\n(301–168 BC)",
+     "color": "#f97316",
+     "alpha": 0.42,
+     "center": [
+      39.6,
+      22
+     ],
+     "coords": [
+      [
+       19.5,
+       41.8
+      ],
+      [
+       23.8,
+       42
+      ],
+      [
+       24.5,
+       38
+      ],
+      [
+       22.5,
+       36.4
+      ],
+      [
+       20.5,
+       37.8
+      ]
+     ],
+     "dateLabel": "301–168 BC",
+     "scripture": "Daniel 8:8, 22",
+     "desc": "Western Greek division covering Macedonia and mainland Greece until Rome's victory at Pydna (168 BC). Approximate territory.",
+     "yearStart": -301,
+     "yearEnd": -168
+    },
+    {
+     "id": "dia-lysimachus",
+     "name": "Lysimachus — Thrace & Asia Minor (301–281 BC)",
+     "shortName": "LYSIMACHUS\n(Thrace & Asia Minor)\n(301–281 BC)",
+     "color": "#eab308",
+     "alpha": 0.42,
+     "center": [
+      39.5,
+      29.8
+     ],
+     "coords": [
+      [
+       23.8,
+       42.2
+      ],
+      [
+       28.5,
+       42.6
+      ],
+      [
+       35.2,
+       41.2
+      ],
+      [
+       34.5,
+       37
+      ],
+      [
+       26.8,
+       36.8
+      ],
+      [
+       24.5,
+       40.5
+      ]
+     ],
+     "dateLabel": "301–281 BC",
+     "scripture": "Daniel 8:8, 22",
+     "desc": "Northern division spanning Thrace, the Hellespont, and western/northern Asia Minor. Approximate territory.",
+     "yearStart": -301,
+     "yearEnd": -281
+    },
+    {
+     "id": "dia-ptolemy",
+     "name": "Ptolemy — Egypt & Judea (King of the South)",
+     "shortName": "PTOLEMY\n(King of the South)\n(301–30 BC)",
+     "color": "#22c55e",
+     "alpha": 0.42,
+     "center": [
+      28.8,
+      31.8
+     ],
+     "coords": [
+      [
+       28.5,
+       31.4
+      ],
+      [
+       34.5,
+       33.2
+      ],
+      [
+       36,
+       32.5
+      ],
+      [
+       35.5,
+       29.5
+      ],
+      [
+       33.2,
+       24.2
+      ],
+      [
+       29,
+       24.2
+      ]
+     ],
+     "dateLabel": "301–30 BC",
+     "scripture": "Daniel 11:5-6",
+     "desc": "Southern Hellenistic kingdom centered in Alexandria, Egypt; held Judea until 198 BC. Approximate territory.",
+     "yearStart": -301,
+     "yearEnd": -30
+    },
+    {
+     "id": "dia-seleucus",
+     "name": "Seleucus — Syria, Babylon & East (King of the North)",
+     "shortName": "SELEUCUS\n(King of the North)\n(301–64 BC)",
+     "color": "#38bdf8",
+     "alpha": 0.38,
+     "center": [
+      34.5,
+      45.5
+     ],
+     "coords": [
+      [
+       35.2,
+       37
+      ],
+      [
+       42.5,
+       39.5
+      ],
+      [
+       58,
+       38
+      ],
+      [
+       63,
+       31
+      ],
+      [
+       55,
+       26
+      ],
+      [
+       47.5,
+       29.5
+      ],
+      [
+       39.5,
+       30.2
+      ],
+      [
+       36,
+       32.8
+      ],
+      [
+       35.5,
+       36.2
+      ]
+     ],
+     "dateLabel": "301–64 BC",
+     "scripture": "Daniel 11:6-16",
+     "desc": "Largest Greek division stretching from Antioch in Syria across Mesopotamia and Persia. Approximate territory.",
+     "yearStart": -301,
+     "yearEnd": -64
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:39"
+     ],
+     "label": "Daniel 2:39",
+     "quote": "And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth.",
+     "history": "The third kingdom, of bronze, is Greece. Alexander conquered the Persian Empire, and Greek culture spread widely. After his death in 323 BC his successors divided the empire; Rome defeated Macedon at Pydna in 168 BC."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:6"
+     ],
+     "label": "Daniel 7:6",
+     "quote": "After this I beheld, and lo another, like a leopard, which had upon the back of it four wings of a fowl; the beast had also four heads; and dominion was given to it.",
+     "history": "The swift four-winged leopard pictures Alexander’s rapid conquests (334–323 BC). Its four heads correspond to the four kingdoms of Cassander, Lysimachus, Ptolemy, and Seleucus."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:5-8",
+      "Daniel 8:21-22"
+     ],
+     "label": "Daniel 8:5–8, 21–22",
+     "quote": "And as I was considering, behold, an he goat came from the west on the face of the whole earth, and touched not the ground: and the goat had a notable horn between his eyes. And he came to the ram that had two horns, which I had seen standing before the river, and ran unto him in the fury of his power.",
+     "history": "Daniel 8:21–22 names the male goat as Greece and its great horn as its first king, Alexander. After his death in 323 BC, four kingdoms arose."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:3-4"
+     ],
+     "label": "Daniel 11:3-4",
+     "quote": "And a mighty king shall stand up, that shall rule with great dominion, and do according to his will. And when he shall stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity, nor according to his dominion which he ruled: for his kingdom shall be plucked up, even for others beside those.",
+     "history": "Daniel 11:3–35 follows Alexander, the division of his empire, and the wars between the Ptolemies in Egypt (South) and the Seleucids in Syria (North), through Antiochus IV and the Maccabees (164 BC). All eight detailed stops are included under the Dan 11 filter."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:2"
+     ],
+     "label": "Revelation 13:2",
+     "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "The leopard body of the composite beast recalls the leopard of Daniel 7:6, Greece."
+    }
+   },
+   "history": "Alexander the Great defeated Persia at Gaugamela in 331 BC and died in Babylon in 323 BC. His generals divided the empire. Rome’s victory over Macedon at Pydna in 168 BC marked the rise of the next world power.",
+   "routes": [
+    {
+     "name": "Greece — connecting route",
+     "points": [
+      [
+       22.525,
+       40.76
+      ],
+      [
+       28.04,
+       38.49
+      ],
+      [
+       36.16,
+       36.2
+      ],
+      [
+       43.25,
+       36.36
+      ],
+      [
+       44.4208,
+       32.5364
+      ]
+     ],
+     "dateLabel": "331–168 BC",
+     "yearStart": -331,
+     "yearEnd": -168,
+     "desc": "Connects dated locations associated with Greece."
+    }
+   ]
+  },
+  "rome": {
+   "id": "rome",
+   "name": "Imperial / Pagan Rome",
+   "short": "Imperial / Pagan Rome",
+   "dateLabel": "168 BC–AD 476",
+   "yearStart": -168,
+   "yearEnd": 476,
+   "part": "legs",
+   "color": "#94a3b8",
+   "camera": {
+    "lat": 38,
+    "lon": 17,
+    "height": 7200000
+   },
+   "pins": [
+    {
+     "name": "Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "dateLabel": "168 BC–AD 476",
+     "yearStart": -168,
+     "yearEnd": 476,
+     "desc": "Capital of the Roman Republic and later the Roman Empire.",
+     "scripture": "Daniel 2:40"
+    },
+    {
+     "name": "Pydna",
+     "lat": 40.395,
+     "lon": 22.615,
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "Rome defeated Perseus of Macedon.",
+     "scripture": "Daniel 2:40"
+    },
+    {
+     "name": "Eleusis near Alexandria",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "A Roman envoy forced Antiochus IV to withdraw from Egypt.",
+     "scripture": "Daniel 11:29-30"
+    },
+    {
+     "name": "Jerusalem",
+     "lat": 31.7767,
+     "lon": 35.2345,
+     "dateLabel": "63 BC–AD 70",
+     "yearStart": -63,
+     "yearEnd": 70,
+     "desc": "Pompey took Jerusalem in 63 BC; Titus destroyed the city and Temple in AD 70.",
+     "scripture": "Luke 21:20"
+    },
+    {
+     "name": "Constantinople",
+     "lat": 41.0082,
+     "lon": 28.9784,
+     "dateLabel": "AD 330",
+     "yearStart": 330,
+     "yearEnd": 330,
+     "desc": "Constantine dedicated Constantinople as the eastern capital.",
+     "scripture": "Daniel 2:33"
+    }
+   ],
+   "territories": [
+    {
+     "id": "rome-west",
+     "name": "Western Roman Empire (168 BC–AD 476)",
+     "shortName": "WESTERN ROME\n(Iron Leg)\n(168 BC–AD 476)",
+     "color": "#dc2626",
+     "alpha": 0.34,
+     "center": [
+      43.5,
+      6
+     ],
+     "coords": [
+      [
+       -9.2,
+       37
+      ],
+      [
+       -8.8,
+       43.5
+      ],
+      [
+       -4,
+       55
+      ],
+      [
+       2.5,
+       51.5
+      ],
+      [
+       9.5,
+       48.5
+      ],
+      [
+       17,
+       47.5
+      ],
+      [
+       18.5,
+       40
+      ],
+      [
+       15,
+       37.2
+      ],
+      [
+       10.5,
+       33.5
+      ],
+      [
+       -5.5,
+       35.5
+      ]
+     ],
+     "dateLabel": "168 BC–AD 476",
+     "scripture": "Daniel 2:40; Daniel 7:7",
+     "desc": "Western half of the Iron Monarchy (Britain, Gaul, Spain, Italy, North Africa) until its division in AD 476. Approximate territory.",
+     "yearStart": -168,
+     "yearEnd": 476
+    },
+    {
+     "id": "rome-east",
+     "name": "Eastern Roman Empire (168 BC–AD 476+)",
+     "shortName": "EASTERN ROME\n(Iron Leg)\n(168 BC–AD 476)",
+     "color": "#ef4444",
+     "alpha": 0.3,
+     "center": [
+      37.5,
+      29.5
+     ],
+     "coords": [
+      [
+       18.5,
+       45.5
+      ],
+      [
+       29,
+       44.5
+      ],
+      [
+       41,
+       41.5
+      ],
+      [
+       40,
+       35.5
+      ],
+      [
+       36,
+       30
+      ],
+      [
+       32.5,
+       24.5
+      ],
+      [
+       25,
+       31.2
+      ],
+      [
+       18.5,
+       32.5
+      ],
+      [
+       18.5,
+       40
+      ]
+     ],
+     "dateLabel": "168 BC–AD 476",
+     "scripture": "Luke 2:1; Daniel 2:40",
+     "desc": "Eastern Roman provinces spanning Greece, Asia Minor, Syria, Judea, and Egypt. Approximate territory.",
+     "yearStart": -168,
+     "yearEnd": 476
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:40"
+     ],
+     "label": "Daniel 2:40",
+     "quote": "And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise.",
+     "history": "Rome, the legs of iron, broke and subdued the kingdoms around the Mediterranean. It defeated Macedon in 168 BC, took Judea in 63 BC, and reached its greatest extent under Trajan in AD 117. The Western Empire ended in AD 476."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:7",
+      "Daniel 7:23"
+     ],
+     "label": "Daniel 7:7, 23",
+     "quote": "After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns.",
+     "history": "The fourth beast, different from the others and having iron teeth, is Rome. Its armies crushed opponents across Europe, North Africa, and the Near East."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:9-12"
+     ],
+     "label": "Daniel 8:9-12",
+     "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land . And it waxed great, even to the host of heaven; and it cast down some of the host and of the stars to the ground, and stamped upon them.",
+     "history": "Daniel 8:9–12 describes a horn that grew toward the south, east, and the pleasant land and took away the daily sacrifice. This horn is interpreted differently; compare the two views."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:29-30"
+     ],
+     "label": "Daniel 11:29-30",
+     "quote": "At the time appointed he shall return, and come toward the south; but it shall not be as the former, or as the latter. For the ships of Chittim shall come against him: therefore he shall be grieved, and return, and have indignation against the holy covenant: so shall he do; he shall even return, and have intelligence with them that forsake the holy covenant.",
+     "history": "In 168 BC the Roman envoy Popillius Laenas confronted Antiochus IV near Alexandria and forced him to leave Egypt. These are the “ships of Chittim.” Rome later took Judea in 63 BC."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:1-2"
+     ],
+     "label": "Revelation 13:1-2",
+     "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "The beast rises from the sea with seven heads and ten horns. Rome ruled the Mediterranean world in which John wrote; the two views differ on whether this beast is chiefly first-century Imperial Rome or later Papal Rome."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:3"
+     ],
+     "label": "Revelation 17:3",
+     "quote": "So he carried me away in the spirit into the wilderness: and I saw a woman sit upon a scarlet coloured beast, full of names of blasphemy, having seven heads and ten horns.",
+     "history": "The scarlet beast has seven heads and ten horns, echoing the beasts of Daniel 7. See the following stops for each view’s identification."
+    },
+    "rev18": {
+     "refs": [
+      "Revelation 18:2-3"
+     ],
+     "label": "Revelation 18:2-3",
+     "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird. For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies.",
+     "history": "Revelation 18 announces the fall of a great city whose wealth drew kings and merchants. The two views identify this city differently; see the following stops."
+    }
+   },
+   "history": "Rome defeated Macedon at Pydna in 168 BC and intervened in Egypt the same year. Augustus became the first emperor in 27 BC. Jesus was born, crucified, and raised under Roman rule. The Western Roman Empire ended in AD 476.",
+   "routes": [
+    {
+     "name": "Imperial / Pagan Rome — connecting route",
+     "points": [
+      [
+       12.4964,
+       41.9028
+      ],
+      [
+       22.615,
+       40.395
+      ],
+      [
+       29.9187,
+       31.2001
+      ],
+      [
+       35.2345,
+       31.7767
+      ]
+     ],
+     "dateLabel": "168 BC–AD 476",
+     "yearStart": -168,
+     "yearEnd": 476,
+     "desc": "Connects dated locations associated with Imperial / Pagan Rome."
+    }
+   ]
+  },
+  "jerusalem": {
+   "id": "jerusalem",
+   "name": "Imperial Rome & Apostate Jerusalem",
+   "short": "Rome & Jerusalem",
+   "dateLabel": "AD 64–70",
+   "yearStart": 64,
+   "yearEnd": 70,
+   "part": "feet",
+   "color": "#f97316",
+   "camera": {
+    "lat": 35,
+    "lon": 24,
+    "height": 6200000
+   },
+   "pins": [
+    {
+     "name": "Rome — Nero & Imperial Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "dateLabel": "AD 54–68",
+     "yearStart": 54,
+     "yearEnd": 68,
+     "desc": "Nero ruled AD 54–68 and persecuted Christians after the fire of Rome in AD 64. Galba followed briefly in AD 68–69.",
+     "scripture": "Revelation 13:1"
+    },
+    {
+     "name": "Jerusalem — Destroyed by Rome",
+     "lat": 31.7767,
+     "lon": 35.2345,
+     "dateLabel": "AD 54–70",
+     "yearStart": 54,
+     "yearEnd": 70,
+     "desc": "Jerusalem’s leaders opposed the apostles; the Jewish revolt began in AD 66, and Titus destroyed the city and Temple in AD 70.",
+     "scripture": "Revelation 18:2"
+    },
+    {
+     "name": "Pella — Flight of Believers",
+     "lat": 32.45,
+     "lon": 35.615,
+     "dateLabel": "AD 66",
+     "yearStart": 66,
+     "yearEnd": 66,
+     "desc": "Eusebius records that Christians left Jerusalem for Pella before the final siege.",
+     "scripture": "Revelation 18:4"
+    }
+   ],
+   "territories": [
+    {
+     "id": "rome-east",
+     "name": "Eastern Roman Empire (168 BC–AD 476+)",
+     "shortName": "EASTERN ROME\n(Iron Leg)\n(168 BC–AD 476)",
+     "color": "#ef4444",
+     "alpha": 0.3,
+     "center": [
+      37.5,
+      29.5
+     ],
+     "coords": [
+      [
+       18.5,
+       45.5
+      ],
+      [
+       29,
+       44.5
+      ],
+      [
+       41,
+       41.5
+      ],
+      [
+       40,
+       35.5
+      ],
+      [
+       36,
+       30
+      ],
+      [
+       32.5,
+       24.5
+      ],
+      [
+       25,
+       31.2
+      ],
+      [
+       18.5,
+       32.5
+      ],
+      [
+       18.5,
+       40
+      ]
+     ],
+     "dateLabel": "168 BC–AD 476",
+     "scripture": "Luke 2:1; Daniel 2:40",
+     "desc": "Eastern Roman provinces spanning Greece, Asia Minor, Syria, Judea, and Egypt. Approximate territory.",
+     "yearStart": -168,
+     "yearEnd": 476
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:41-43"
+     ],
+     "label": "Daniel 2:41-43",
+     "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
+     "history": "Bruce Gore’s First-Century reading places the iron and clay within first-century Imperial Rome: Rome’s strong iron rule mixed with weaker, divided peoples and rulers, including the Herodian rulers and factions of Judea, which did not hold together."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:8",
+      "Daniel 7:20-25"
+     ],
+     "label": "Daniel 7:8, 20–25",
+     "quote": "I considered the horns, and, behold, there came up among them another little horn, before whom there were three of the first horns plucked up by the roots: and, behold, in this horn were eyes like the eyes of man, and a mouth speaking great things.",
+     "history": "This view places the ten horns and the Little Horn within first-century Imperial Rome, among Rome’s emperors and provinces. The boastful persecuting horn is commonly identified here with Nero (AD 54–68), who persecuted Christians from AD 64."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:13"
+     ],
+     "label": "Daniel 8:13",
+     "quote": "Then I heard one saint speaking, and another saint said unto that certain saint which spake, How long shall be the vision concerning the daily sacrifice , and the transgression of desolation, to give both the sanctuary and the host to be trodden under foot?",
+     "history": "This view connects the trampling of the sanctuary in the first century with Rome’s destruction of the Jerusalem Temple in AD 70, after the earlier desecration by Antiochus IV."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:36-45"
+     ],
+     "label": "Daniel 11:36-45",
+     "quote": "And the king shall do according to his will; and he shall exalt himself, and magnify himself above every god, and shall speak marvellous things against the God of gods, and shall prosper till the indignation be accomplished: for that that is determined shall be done. Neither shall he regard the God of his fathers, nor the desire of women, nor regard any god: for he shall magnify himself above all.",
+     "history": "Christians differ on Daniel 11:36–45. Some readers see a continuation with the downfall of Antiochus IV (164 BC). Others see a transition to Herod the Great or to pagan Rome, ending with the fall of Jerusalem in AD 70."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:1-2",
+      "Revelation 13:11-12",
+      "Revelation 13:18"
+     ],
+     "label": "Revelation 13:1-2; Revelation 13:11-12; Revelation 13:18",
+     "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "Sea Beast: Imperial Rome, especially Nero (AD 54–68). The Greek form of “Nero Caesar,” written in Hebrew letters, totals 666. Earth Beast: first-century Judean religious leadership, which partnered with Rome (“We have no king but Caesar,” John 19:15) and opposed the apostles."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:5",
+      "Revelation 17:9-10",
+      "Revelation 17:16"
+     ],
+     "label": "Revelation 17:5; Revelation 17:9-10; Revelation 17:16",
+     "quote": "And upon her forehead was a name written, MYSTERY, BABYLON THE GREAT, THE MOTHER OF HARLOTS AND ABOMINATIONS OF THE EARTH.",
+     "history": "Scarlet Beast: Imperial Rome. The seven kings are the first seven Caesars: Julius Caesar, Augustus, Tiberius, Caligula, and Claudius had fallen; Nero was the sixth (“one is”); Galba, the seventh, reigned only briefly (AD 68–69). The Harlot, “Babylon the Great,” is apostate first-century Jerusalem, which relied on Rome until Rome destroyed her in AD 70."
+    },
+    "rev18": {
+     "refs": [
+      "Revelation 18:2-4",
+      "Revelation 18:8",
+      "Revelation 18:24"
+     ],
+     "label": "Revelation 18:2-4; Revelation 18:8; Revelation 18:24",
+     "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird. For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies.",
+     "history": "Babylon’s fall is the destruction of Jerusalem in AD 70. Believers had fled to Pella, matching the call to come out. Titus’s army burned the Temple and city. Jesus had likewise charged Jerusalem with killing the prophets (Matthew 23:37)."
+    }
+   },
+   "history": "Nero ruled AD 54–68. After the fire of Rome in AD 64 he persecuted Christians. The Jewish revolt began in AD 66. In AD 70 Titus captured Jerusalem and destroyed the Temple, as recorded by Josephus.",
+   "routes": [
+    {
+     "name": "Rome & Jerusalem — connecting route",
+     "points": [
+      [
+       12.4964,
+       41.9028
+      ],
+      [
+       19.5,
+       38.8
+      ],
+      [
+       26,
+       35.5
+      ],
+      [
+       34.8,
+       32.5
+      ],
+      [
+       35.2345,
+       31.7767
+      ],
+      [
+       35.615,
+       32.45
+      ]
+     ],
+     "dateLabel": "AD 64–70",
+     "yearStart": 64,
+     "yearEnd": 70,
+     "desc": "Connects dated locations associated with Imperial Rome & Apostate Jerusalem."
+    }
+   ]
+  },
+  "divided": {
+   "id": "divided",
+   "name": "Divided Europe — 10 Kingdoms",
+   "short": "10 Kingdoms",
+   "dateLabel": "AD 476+",
+   "yearStart": 476,
+   "yearEnd": 538,
+   "part": "feet",
+   "color": "#c2410c",
+   "camera": {
+    "lat": 45,
+    "lon": 6,
+    "height": 5200000
+   },
+   "pins": [
+    {
+     "name": "Rome — Western Empire Ends",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "dateLabel": "AD 476",
+     "yearStart": 476,
+     "yearEnd": 476,
+     "desc": "Odoacer deposed Romulus Augustulus, the last Western Roman emperor.",
+     "scripture": "Daniel 2:41"
+    },
+    {
+     "name": "Franks — Soissons",
+     "lat": 49.38,
+     "lon": 3.32,
+     "dateLabel": "AD 486",
+     "yearStart": 486,
+     "yearEnd": 486,
+     "desc": "Clovis defeated the remaining Roman ruler in northern Gaul.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Anglo-Saxons — Britain",
+     "lat": 51.28,
+     "lon": 1.08,
+     "dateLabel": "AD 449–597",
+     "yearStart": 449,
+     "yearEnd": 597,
+     "desc": "Anglo-Saxon kingdoms formed in Britain after Roman withdrawal.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Visigoths — Toledo",
+     "lat": 39.8628,
+     "lon": -4.0273,
+     "dateLabel": "AD 507–711",
+     "yearStart": 507,
+     "yearEnd": 711,
+     "desc": "The Visigoths ruled Spain after losing much of Gaul in AD 507.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Burgundians — Lyon",
+     "lat": 45.764,
+     "lon": 4.8357,
+     "dateLabel": "AD 443–534",
+     "yearStart": 443,
+     "yearEnd": 534,
+     "desc": "The Burgundian kingdom lay along the Rhône and Saône.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Suevi — Braga",
+     "lat": 41.5454,
+     "lon": -8.4265,
+     "dateLabel": "AD 409–585",
+     "yearStart": 409,
+     "yearEnd": 585,
+     "desc": "The Suevi established a kingdom in northwestern Iberia.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Alemanni — Upper Rhine",
+     "lat": 48.7758,
+     "lon": 9.1829,
+     "dateLabel": "AD 496",
+     "yearStart": 496,
+     "yearEnd": 496,
+     "desc": "The Alemanni were defeated by Clovis and came under Frankish influence.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Lombards — Pavia",
+     "lat": 45.1847,
+     "lon": 9.1582,
+     "dateLabel": "AD 568–774",
+     "yearStart": 568,
+     "yearEnd": 774,
+     "desc": "The Lombards entered Italy in AD 568.",
+     "scripture": "Daniel 7:24"
+    },
+    {
+     "name": "Heruli — Ravenna",
+     "lat": 44.4184,
+     "lon": 12.2035,
+     "dateLabel": "AD 493",
+     "yearStart": 493,
+     "yearEnd": 493,
+     "desc": "Theodoric overthrew Odoacer; Historicists count the Heruli as one of three uprooted horns.",
+     "scripture": "Daniel 7:8"
+    },
+    {
+     "name": "Vandals — Carthage",
+     "lat": 36.8528,
+     "lon": 10.3233,
+     "dateLabel": "AD 534",
+     "yearStart": 534,
+     "yearEnd": 534,
+     "desc": "Belisarius defeated the Vandals; Historicists count them among the uprooted horns.",
+     "scripture": "Daniel 7:8"
+    },
+    {
+     "name": "Ostrogoths — Rome",
+     "lat": 41.89,
+     "lon": 12.55,
+     "dateLabel": "AD 538",
+     "yearStart": 538,
+     "yearEnd": 538,
+     "desc": "The Ostrogothic siege of Rome ended in March AD 538.",
+     "scripture": "Daniel 7:8"
+    }
+   ],
+   "territories": [
+    {
+     "id": "k-anglosaxons",
+     "name": "1. Anglo-Saxons (England)",
+     "shortName": "ANGLO-SAXONS\n(England)\n(AD 449–476+)",
+     "color": "#38bdf8",
+     "alpha": 0.42,
+     "center": [
+      52.4,
+      -1.5
+     ],
+     "coords": [
+      [
+       -5.2,
+       50.2
+      ],
+      [
+       -3.2,
+       54.8
+      ],
+      [
+       1.6,
+       53.2
+      ],
+      [
+       1.4,
+       51
+      ],
+      [
+       -2.5,
+       50.4
+      ]
+     ],
+     "dateLabel": "AD 449–476+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Germanic tribes settling Britain — forebears of England. Approximate territory.",
+     "yearStart": 449,
+     "yearEnd": 476
+    },
+    {
+     "id": "k-franks",
+     "name": "2. Franks (France)",
+     "shortName": "FRANKS\n(France)\n(AD 476+)",
+     "color": "#3b82f6",
+     "alpha": 0.42,
+     "center": [
+      47.5,
+      2.2
+     ],
+     "coords": [
+      [
+       -2,
+       48.8
+      ],
+      [
+       3.5,
+       50.8
+      ],
+      [
+       6.2,
+       48.8
+      ],
+      [
+       4.2,
+       45.2
+      ],
+      [
+       -1.2,
+       45.6
+      ]
+     ],
+     "dateLabel": "AD 476+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Salic and Ripuarian Franks under Clovis — forebears of France. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 476
+    },
+    {
+     "id": "k-alemanni",
+     "name": "3. Alemanni (Germany)",
+     "shortName": "ALEMANNI\n(Germany)\n(AD 476+)",
+     "color": "#22c55e",
+     "alpha": 0.42,
+     "center": [
+      48.8,
+      9.5
+     ],
+     "coords": [
+      [
+       6.5,
+       50.5
+      ],
+      [
+       11.8,
+       51.2
+      ],
+      [
+       12.5,
+       47.8
+      ],
+      [
+       7.6,
+       47.6
+      ]
+     ],
+     "dateLabel": "AD 476+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Confederation along the Upper Rhine — forebears of Germany. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 476
+    },
+    {
+     "id": "k-burgundians",
+     "name": "4. Burgundians (Switzerland)",
+     "shortName": "BURGUNDIANS\n(Switzerland)\n(AD 476+)",
+     "color": "#14b8a6",
+     "alpha": 0.46,
+     "center": [
+      46.6,
+      6.8
+     ],
+     "coords": [
+      [
+       4.8,
+       47.6
+      ],
+      [
+       8.8,
+       47.6
+      ],
+      [
+       8.5,
+       45.6
+      ],
+      [
+       4.8,
+       45.6
+      ]
+     ],
+     "dateLabel": "AD 476+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Kingdom of the Rhône valley and Alps — forebears of Switzerland. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 476
+    },
+    {
+     "id": "k-suevi",
+     "name": "5. Suevi (Portugal)",
+     "shortName": "SUEVI\n(Portugal)\n(AD 476+)",
+     "color": "#a855f7",
+     "alpha": 0.44,
+     "center": [
+      41.2,
+      -7.8
+     ],
+     "coords": [
+      [
+       -9.2,
+       43.2
+      ],
+      [
+       -6.2,
+       43.2
+      ],
+      [
+       -6.5,
+       38.8
+      ],
+      [
+       -9.2,
+       38.8
+      ]
+     ],
+     "dateLabel": "AD 476+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Northwestern Iberian kingdom — forebears of Portugal. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 476
+    },
+    {
+     "id": "k-visigoths",
+     "name": "6. Visigoths (Spain)",
+     "shortName": "VISIGOTHS\n(Spain)\n(AD 476+)",
+     "color": "#eab308",
+     "alpha": 0.42,
+     "center": [
+      40.2,
+      -3.5
+     ],
+     "coords": [
+      [
+       -6.2,
+       43
+      ],
+      [
+       2.5,
+       42.5
+      ],
+      [
+       -0.5,
+       37.2
+      ],
+      [
+       -6.2,
+       36.8
+      ]
+     ],
+     "dateLabel": "AD 476+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Iberian Visigothic kingdom — forebears of Spain. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 476
+    },
+    {
+     "id": "k-lombards",
+     "name": "7. Lombards (Northern Italy)",
+     "shortName": "LOMBARDS\n(N. Italy)\n(AD 476–568+)",
+     "color": "#ec4899",
+     "alpha": 0.44,
+     "center": [
+      45.4,
+      10.6
+     ],
+     "coords": [
+      [
+       7.5,
+       46
+      ],
+      [
+       13.5,
+       46.2
+      ],
+      [
+       12.8,
+       44
+      ],
+      [
+       8.2,
+       44.2
+      ]
+     ],
+     "dateLabel": "AD 476–568+",
+     "scripture": "Daniel 2:41-43; 7:24",
+     "desc": "Settled Northern Italy (Lombardy) — forebears of modern Italy. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 568
+    },
+    {
+     "id": "plucked-heruli",
+     "name": "PLUCKED UP #1: Heruli (AD 493)",
+     "shortName": "✕ HERULI\n(Plucked Up AD 493)",
+     "color": "#ff3b5c",
+     "alpha": 0.56,
+     "plucked": true,
+     "fallYear": 493,
+     "center": [
+      44.2,
+      12.2
+     ],
+     "coords": [
+      [
+       10.5,
+       45.2
+      ],
+      [
+       13.8,
+       45
+      ],
+      [
+       13.8,
+       43
+      ],
+      [
+       11.2,
+       43
+      ]
+     ],
+     "dateLabel": "Plucked Up AD 493",
+     "scripture": "Daniel 7:8, 20, 24",
+     "desc": "1st of the 3 plucked-up Arian kingdoms: Odoacer's rule in Italy overthrown by Theodoric at Ravenna in AD 493. Approximate territory.",
+     "yearStart": 493,
+     "yearEnd": 493
+    },
+    {
+     "id": "plucked-vandals",
+     "name": "PLUCKED UP #2: Vandals (AD 534)",
+     "shortName": "✕ VANDALS\n(Plucked Up AD 534)",
+     "color": "#ff5722",
+     "alpha": 0.56,
+     "plucked": true,
+     "fallYear": 534,
+     "center": [
+      36.2,
+      9
+     ],
+     "coords": [
+      [
+       2,
+       36.8
+      ],
+      [
+       11.2,
+       37.2
+      ],
+      [
+       11,
+       33.5
+      ],
+      [
+       2.5,
+       33.8
+      ]
+     ],
+     "dateLabel": "Plucked Up AD 534",
+     "scripture": "Daniel 7:8, 20, 24",
+     "desc": "2nd of the 3 plucked-up Arian kingdoms: Vandal Kingdom of Carthage crushed by Emperor Justinian's general Belisarius in AD 534. Approximate territory.",
+     "yearStart": 534,
+     "yearEnd": 534
+    },
+    {
+     "id": "plucked-ostrogoths",
+     "name": "PLUCKED UP #3: Ostrogoths (AD 538)",
+     "shortName": "✕ OSTROGOTHS\n(Plucked Up AD 538)",
+     "color": "#f97316",
+     "alpha": 0.56,
+     "plucked": true,
+     "fallYear": 538,
+     "center": [
+      41.8,
+      13.8
+     ],
+     "coords": [
+      [
+       11,
+       43.5
+      ],
+      [
+       15.5,
+       43
+      ],
+      [
+       17.8,
+       40
+      ],
+      [
+       15.6,
+       37.8
+      ],
+      [
+       12.5,
+       41
+      ]
+     ],
+     "dateLabel": "Plucked Up AD 538",
+     "scripture": "Daniel 7:8, 20, 24",
+     "desc": "3rd of the 3 plucked-up Arian kingdoms: Ostrogoths driven from Rome in March AD 538, clearing the way for Justinian's AD 533/538 decree. Approximate territory.",
+     "yearStart": 538,
+     "yearEnd": 538
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:41-43"
+     ],
+     "label": "Daniel 2:41-43",
+     "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
+     "history": "After the Western Roman Empire ended in AD 476, Western Europe divided into kingdoms. Some retained Roman law and strength (iron), while others were weaker (clay). Dynastic marriages joined ruling houses, but Europe never became a single lasting empire again."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:7",
+      "Daniel 7:24"
+     ],
+     "label": "Daniel 7:7, 24",
+     "quote": "After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns.",
+     "history": "The ten horns are the kingdoms that arose from the Western Roman Empire. A common Historicist list names the Anglo-Saxons, Franks, Alemanni, Burgundians, Suevi, Visigoths, Lombards, Heruli, Vandals, and Ostrogoths. Lists differ among interpreters; some read ten as a symbolic number."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:9"
+     ],
+     "label": "Daniel 8:9",
+     "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land .",
+     "history": "Historicists see the Roman power continuing after the empire divided, as the bishop of Rome gained influence among the new kingdoms."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:36-39"
+     ],
+     "label": "Daniel 11:36-39",
+     "quote": "And the king shall do according to his will; and he shall exalt himself, and magnify himself above every god, and shall speak marvellous things against the God of gods, and shall prosper till the indignation be accomplished: for that that is determined shall be done. Neither shall he regard the God of his fathers, nor the desire of women, nor regard any god: for he shall magnify himself above all.",
+     "history": "Historicists read the transition in Daniel 11:36–45 as continuing from pagan Rome into medieval Christendom. Christians differ on these final verses."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:1"
+     ],
+     "label": "Revelation 13:1",
+     "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy.",
+     "history": "The ten crowned horns correspond to the ten horns of Daniel 7, the divided kingdoms of Western Europe."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:12-13"
+     ],
+     "label": "Revelation 17:12-13",
+     "quote": "And the ten horns which thou sawest are ten kings, which have received no kingdom as yet; but receive power as kings one hour with the beast. These have one mind, and shall give their power and strength unto the beast.",
+     "history": "The ten horns are read as the European kingdoms that, over time, gave their support to the medieval church-state system."
+    }
+   },
+   "history": "In AD 476 Odoacer deposed the last Western Roman emperor. Germanic kingdoms, many already established before AD 476, divided Western Europe. The Eastern Roman Empire continued from Constantinople until AD 1453.",
+   "openEnded": true,
+   "routes": [
+    {
+     "name": "10 Kingdoms — connecting route",
+     "points": [
+      [
+       12.4964,
+       41.9028
+      ],
+      [
+       3.32,
+       49.38
+      ],
+      [
+       1.08,
+       51.28
+      ]
+     ],
+     "dateLabel": "AD 476+",
+     "yearStart": 476,
+     "yearEnd": 538,
+     "desc": "Connects dated locations associated with Divided Europe — 10 Kingdoms."
+    }
+   ]
+  },
+  "papal": {
+   "id": "papal",
+   "name": "Papal Rome & Medieval Christendom",
+   "short": "Papal Rome",
+   "dateLabel": "AD 538–1798",
+   "yearStart": 538,
+   "yearEnd": 1798,
+   "part": "feet",
+   "color": "#a855f7",
+   "camera": {
+    "lat": 46,
+    "lon": 10,
+    "height": 5600000
+   },
+   "pins": [
+    {
+     "name": "Rome — Belisarius Holds the City",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "dateLabel": "AD 538",
+     "yearStart": 538,
+     "yearEnd": 538,
+     "desc": "The Ostrogothic siege ended. Historicists date the rise of papal temporal influence from this period.",
+     "scripture": "Daniel 7:8"
+    },
+    {
+     "name": "Ravenna — Papal States",
+     "lat": 44.4184,
+     "lon": 12.2035,
+     "dateLabel": "AD 756",
+     "yearStart": 756,
+     "yearEnd": 756,
+     "desc": "Pepin the Short confirmed lands in central Italy to the pope, forming the Papal States.",
+     "scripture": "Revelation 13:2"
+    },
+    {
+     "name": "Aachen — Charlemagne",
+     "lat": 50.7749,
+     "lon": 6.0839,
+     "dateLabel": "AD 800",
+     "yearStart": 800,
+     "yearEnd": 800,
+     "desc": "Pope Leo III crowned Charlemagne emperor in Rome, a landmark union of church and empire.",
+     "scripture": "Revelation 17:3"
+    },
+    {
+     "name": "Canossa",
+     "lat": 44.576,
+     "lon": 10.417,
+     "dateLabel": "AD 1077",
+     "yearStart": 1077,
+     "yearEnd": 1077,
+     "desc": "Emperor Henry IV sought absolution from Pope Gregory VII during the Investiture Controversy.",
+     "scripture": "Daniel 7:25"
+    },
+    {
+     "name": "Wittenberg — Reformation",
+     "lat": 51.866,
+     "lon": 12.648,
+     "dateLabel": "AD 1517",
+     "yearStart": 1517,
+     "yearEnd": 1517,
+     "desc": "Martin Luther’s Ninety-five Theses began the Protestant Reformation.",
+     "scripture": "Revelation 18:4"
+    },
+    {
+     "name": "Geneva — John Knox",
+     "lat": 46.2044,
+     "lon": 6.1432,
+     "dateLabel": "AD 1556–1559",
+     "yearStart": 1556,
+     "yearEnd": 1559,
+     "desc": "John Knox lived in Geneva and, like other Reformers, identified the papacy with prophetic Babylon.",
+     "scripture": "Revelation 17:5"
+    },
+    {
+     "name": "Rome — Berthier Takes the Pope",
+     "lat": 41.9065,
+     "lon": 12.4534,
+     "dateLabel": "AD 1798",
+     "yearStart": 1798,
+     "yearEnd": 1798,
+     "desc": "French General Berthier entered Rome and took Pope Pius VI captive.",
+     "scripture": "Revelation 13:3"
+    },
+    {
+     "name": "Philadelphia — United States",
+     "lat": 39.9526,
+     "lon": -75.1652,
+     "dateLabel": "AD 1776–1791",
+     "yearStart": 1776,
+     "yearEnd": 1791,
+     "desc": "Many later Historicists identify the Earth Beast with the United States, which arose in the New World.",
+     "scripture": "Revelation 13:11"
+    }
+   ],
+   "territories": [
+    {
+     "id": "medieval-western-christendom",
+     "name": "Western Christendom — Medieval Period (AD 476–1500)",
+     "shortName": "MEDIEVAL CHRISTENDOM\n(AD 476–1500)",
+     "color": "#9333ea",
+     "alpha": 0.3,
+     "center": [
+      46.5,
+      7.5
+     ],
+     "coords": [
+      [
+       -8.5,
+       37
+      ],
+      [
+       -8.5,
+       43.5
+      ],
+      [
+       -4.5,
+       54.5
+      ],
+      [
+       2.5,
+       52
+      ],
+      [
+       14.5,
+       53.5
+      ],
+      [
+       18.5,
+       47
+      ],
+      [
+       17.5,
+       40
+      ],
+      [
+       12.5,
+       41
+      ],
+      [
+       5,
+       43.2
+      ],
+      [
+       -5.5,
+       36.2
+      ]
+     ],
+     "dateLabel": "AD 476–1500",
+     "scripture": "Matthew 28:19-20",
+     "desc": "Approximate area of the Western Christian kingdoms during the Middle Ages, connected by churches, monasteries, and the Latin liturgy. Approximate territory.",
+     "yearStart": 476,
+     "yearEnd": 1500
+    },
+    {
+     "id": "medieval-papal-states",
+     "name": "Papal States — Rome & Central Italy (AD 756–1500)",
+     "shortName": "PAPAL STATES\n(AD 756–1500)",
+     "color": "#c084fc",
+     "alpha": 0.58,
+     "center": [
+      42.6,
+      12.6
+     ],
+     "coords": [
+      [
+       11.4,
+       44.4
+      ],
+      [
+       13.9,
+       44
+      ],
+      [
+       13.8,
+       41.4
+      ],
+      [
+       11.8,
+       41.6
+      ],
+      [
+       11.2,
+       43.2
+      ]
+     ],
+     "dateLabel": "AD 756–1500",
+     "scripture": "",
+     "desc": "Territory in central Italy governed by the bishops of Rome. The Frankish king Pepin the Short granted lands to the papacy in AD 756. Approximate territory.",
+     "yearStart": 756,
+     "yearEnd": 1500
+    }
+   ],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:41-43"
+     ],
+     "label": "Daniel 2:41-43",
+     "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
+     "history": "The papacy arose among the divided kingdoms represented by the iron and clay feet. In this view the union of religious authority and civil rulers parallels the mixture of iron and clay."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:8",
+      "Daniel 7:24-25"
+     ],
+     "label": "Daniel 7:8, 24–25",
+     "quote": "I considered the horns, and, behold, there came up among them another little horn, before whom there were three of the first horns plucked up by the roots: and, behold, in this horn were eyes like the eyes of man, and a mouth speaking great things.",
+     "history": "The Little Horn is Papal Rome, rising among the ten divisions after the Heruli (AD 493), Vandals (AD 534), and Ostrogoths (AD 538) were removed. Historicists read the “time and times and the dividing of time” as 1,260 years. Martin Luther, John Knox, and Isaac Newton identified the papacy in this way."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:11-12"
+     ],
+     "label": "Daniel 8:11-12",
+     "quote": "Yea, he magnified himself even to the prince of the host, and by him the daily sacrifice was taken away, and the place of his sanctuary was cast down. And an host was given him against the daily sacrifice by reason of transgression, and it cast down the truth to the ground; and it practised, and prospered.",
+     "history": "Historicists see the Roman power of Daniel 8 continuing through the medieval papacy, which they held had cast down truth and persecuted dissenters."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:36-45"
+     ],
+     "label": "Daniel 11:36-45",
+     "quote": "And the king shall do according to his will; and he shall exalt himself, and magnify himself above every god, and shall speak marvellous things against the God of gods, and shall prosper till the indignation be accomplished: for that that is determined shall be done. Neither shall he regard the God of his fathers, nor the desire of women, nor regard any god: for he shall magnify himself above all.",
+     "history": "This reading sees the power shifting from pagan Rome through medieval Christendom, continuing to 1798. Christians differ on Daniel 11:36–45."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:1-2",
+      "Revelation 13:11-12"
+     ],
+     "label": "Revelation 13:1-2; Revelation 13:11-12",
+     "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "Sea Beast: Papal Rome, a composite bearing features of Daniel’s lion, bear, leopard, and fourth beast, receiving the seat and authority of Rome. Earth Beast: a later world power that supports and enforces the system. Many later Historicists identify it with the United States; other Historicists identify other powers."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:3-5",
+      "Revelation 17:9-10",
+      "Revelation 17:18"
+     ],
+     "label": "Revelation 17:3-5; Revelation 17:9-10; Revelation 17:18",
+     "quote": "So he carried me away in the spirit into the wilderness: and I saw a woman sit upon a scarlet coloured beast, full of names of blasphemy, having seven heads and ten horns. And the woman was arrayed in purple and scarlet colour, and decked with gold and precious stones and pearls, having a golden cup in her hand full of abominations and filthiness of her fornication:",
+     "history": "Scarlet Beast and Harlot: Papal Rome, “Mystery Babylon,” uniting church and state. The seven heads are successive world empires opposing God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome. The woman sits on seven mountains, associated with Rome."
+    },
+    "rev18": {
+     "refs": [
+      "Revelation 18:2-4",
+      "Revelation 18:11-17"
+     ],
+     "label": "Revelation 18:2-4; Revelation 18:11-17",
+     "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird. For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies.",
+     "history": "Revelation 18 describes the collapse of Babylon’s religious and economic system. Kings, merchants, and shipmasters mourn its sudden fall. Reformers applied the call to “come out of her” to separation from medieval church corruption; Historicists expect a final collapse before Christ’s return."
+    }
+   },
+   "history": "From the sixth century the bishops of Rome gained religious and political influence. The Papal States were established in AD 756. The Reformation began in AD 1517. In February AD 1798 French troops under General Berthier took Pope Pius VI captive. The papacy itself continued afterward.",
+   "routes": [
+    {
+     "name": "Papal Rome — connecting route",
+     "points": [
+      [
+       12.4964,
+       41.9028
+      ],
+      [
+       12.2035,
+       44.4184
+      ],
+      [
+       6.0839,
+       50.7749
+      ],
+      [
+       12.648,
+       51.866
+      ]
+     ],
+     "dateLabel": "AD 538–1798",
+     "yearStart": 538,
+     "yearEnd": 1798,
+     "desc": "Connects dated locations associated with Papal Rome & Medieval Christendom."
+    }
+   ]
+  },
+  "stone-first": {
+   "id": "stone-first",
+   "name": "Christ’s Everlasting Kingdom — The Stone",
+   "short": "Christ’s Kingdom",
+   "dateLabel": "AD 30–70 & Growing",
+   "yearStart": 30,
+   "yearEnd": 70,
+   "part": "stone",
+   "color": "#22c55e",
+   "camera": {
+    "lat": 33.5,
+    "lon": 30,
+    "height": 5200000
+   },
+   "pins": [
+    {
+     "name": "Jerusalem — Resurrection & Pentecost",
+     "lat": 31.7767,
+     "lon": 35.2345,
+     "dateLabel": "AD 30–31",
+     "yearStart": 30,
+     "yearEnd": 31,
+     "desc": "Christ rose from the dead, and the church began at Pentecost. The site’s 70 Weeks timeline dates the Cross to AD 31.",
+     "scripture": "Daniel 2:44"
+    },
+    {
+     "name": "Antioch — Gospel to the Gentiles",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "AD 40–47",
+     "yearStart": 40,
+     "yearEnd": 47,
+     "desc": "Believers were first called Christians at Antioch, a center of Gentile mission.",
+     "scripture": "Acts 11:26"
+    },
+    {
+     "name": "Rome — Paul Preaches the Kingdom",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "dateLabel": "AD 60–62",
+     "yearStart": 60,
+     "yearEnd": 62,
+     "desc": "Paul preached the kingdom of God in Rome.",
+     "scripture": "Acts 28:30-31"
+    },
+    {
+     "name": "Pella — Believers Preserved",
+     "lat": 32.45,
+     "lon": 35.615,
+     "dateLabel": "AD 66–70",
+     "yearStart": 66,
+     "yearEnd": 70,
+     "desc": "Believers escaped the destruction of Jerusalem.",
+     "scripture": "Luke 21:21"
+    }
+   ],
+   "territories": [],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:44-45"
+     ],
+     "label": "Daniel 2:44-45",
+     "quote": "And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever. Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure.",
+     "history": "The stone was cut without hands and struck during the days of the Roman kingdom. Christ established His kingdom at His first coming; it grew from Jerusalem through the apostles, and in this view the judgment on Jerusalem in AD 70 confirmed the passing of the old order. His kingdom continues to grow."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:13-14",
+      "Daniel 7:27"
+     ],
+     "label": "Daniel 7:13-14; Daniel 7:27",
+     "quote": "I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him. And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed.",
+     "history": "The Son of Man receives an everlasting kingdom. This view sees Jesus receiving that dominion at His ascension, with the saints possessing the kingdom as the gospel spread."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:25"
+     ],
+     "label": "Daniel 8:25",
+     "quote": "And through his policy also he shall cause craft to prosper in his hand; and he shall magnify himself in his heart, and by peace shall destroy many: he shall also stand up against the Prince of princes; but he shall be broken without hand.",
+     "history": "The persecuting power is “broken without hand,” echoing the stone cut without hands. Christ, the Prince of princes, remains."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:45"
+     ],
+     "label": "Daniel 11:45",
+     "quote": "And he shall plant the tabernacles of his palace between the seas in the glorious holy mountain; yet he shall come to his end, and none shall help him.",
+     "history": "The proud king comes to his end with no one to help him. Daniel 12:1–3 follows with deliverance and resurrection, which this view connects with Christ’s kingdom."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:8-10"
+     ],
+     "label": "Revelation 13:8-10",
+     "quote": "And all that dwell upon the earth shall worship him, whose names are not written in the book of life of the Lamb slain from the foundation of the world. If any man have an ear, let him hear.",
+     "history": "The Lamb’s followers are called to patience and faith. Nero died in AD 68, and Jerusalem fell in AD 70, while the church continued to spread."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:14"
+     ],
+     "label": "Revelation 17:14",
+     "quote": "These shall make war with the Lamb, and the Lamb shall overcome them: for he is Lord of lords, and King of kings: and they that are with him are called, and chosen, and faithful.",
+     "history": "The Lamb overcomes the powers that make war against Him. In this view Christ’s victory began with His death and resurrection and was displayed in the judgment of AD 70."
+    },
+    "rev18": {
+     "refs": [
+      "Revelation 18:20"
+     ],
+     "label": "Revelation 18:20",
+     "quote": "Rejoice over her, thou heaven, and ye holy apostles and prophets; for God hath avenged you on her.",
+     "history": "Heaven, apostles, and prophets rejoice because God has judged Babylon. This view places that judgment in the fall of Jerusalem in AD 70, while Christ’s kingdom continues among the nations."
+    }
+   },
+   "history": "Jesus was crucified and rose again under Roman rule. From Pentecost the gospel spread from Jerusalem to Antioch, across Asia Minor and Greece, and to Rome. The church survived the destruction of Jerusalem in AD 70 and continued to grow.",
+   "openEnded": true,
+   "routes": [
+    {
+     "name": "Christ’s Kingdom — connecting route",
+     "points": [
+      [
+       35.2345,
+       31.7767
+      ],
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       27.34,
+       38.0
+      ],
+      [
+       22.94,
+       40.64
+      ],
+      [
+       12.4964,
+       41.9028
+      ]
+     ],
+     "dateLabel": "AD 30–70 & Growing",
+     "yearStart": 30,
+     "yearEnd": 70,
+     "desc": "Connects dated locations associated with Christ’s Everlasting Kingdom — The Stone."
+    }
+   ]
+  },
+  "stone-historicist": {
+   "id": "stone-historicist",
+   "name": "Second Coming — The Stone",
+   "short": "Second Coming",
+   "dateLabel": "Future — Second Coming",
+   "yearStart": null,
+   "yearEnd": null,
+   "part": "stone",
+   "color": "#22c55e",
+   "camera": {
+    "lat": 31.78,
+    "lon": 35.24,
+    "height": 1800000
+   },
+   "pins": [
+    {
+     "name": "Mount of Olives — Christ’s Return",
+     "lat": 31.7784,
+     "lon": 35.2458,
+     "dateLabel": "Future (date unknown)",
+     "yearStart": null,
+     "yearEnd": null,
+     "desc": "Acts 1:11–12 and Zechariah 14:4 associate Christ’s return with the Mount of Olives. No date is known (Matthew 24:36).",
+     "scripture": "Acts 1:11-12",
+     "future": true
+    }
+   ],
+   "territories": [],
+   "chapters": {
+    "dan2": {
+     "refs": [
+      "Daniel 2:44-45"
+     ],
+     "label": "Daniel 2:44-45",
+     "quote": "And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever. Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure.",
+     "history": "Historicists expect the stone to strike at Christ’s Second Coming, ending all earthly kingdoms and filling the whole earth with God’s everlasting kingdom. No date is given."
+    },
+    "dan7": {
+     "refs": [
+      "Daniel 7:13-14",
+      "Daniel 7:26-27"
+     ],
+     "label": "Daniel 7:13-14; Daniel 7:26-27",
+     "quote": "I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him. And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed.",
+     "history": "The judgment takes away the dominion of the Little Horn, and the Son of Man and the saints receive the everlasting kingdom."
+    },
+    "dan8": {
+     "refs": [
+      "Daniel 8:25"
+     ],
+     "label": "Daniel 8:25",
+     "quote": "And through his policy also he shall cause craft to prosper in his hand; and he shall magnify himself in his heart, and by peace shall destroy many: he shall also stand up against the Prince of princes; but he shall be broken without hand.",
+     "history": "The opposing power is finally broken without human hand, which Historicists connect with God’s direct intervention."
+    },
+    "dan11": {
+     "refs": [
+      "Daniel 11:45"
+     ],
+     "label": "Daniel 11:45",
+     "quote": "And he shall plant the tabernacles of his palace between the seas in the glorious holy mountain; yet he shall come to his end, and none shall help him.",
+     "history": "The last opposing king comes to his end. Daniel 12:1–2 then speaks of deliverance and resurrection, which Historicists associate with the end of the age."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:10"
+     ],
+     "label": "Revelation 13:10",
+     "quote": "He that leadeth into captivity shall go into captivity: he that killeth with the sword must be killed with the sword. Here is the patience and the faith of the saints.",
+     "history": "The patience and faith of the saints are rewarded when Christ returns and ends the rule of the beast (Revelation 19:20)."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:14"
+     ],
+     "label": "Revelation 17:14",
+     "quote": "These shall make war with the Lamb, and the Lamb shall overcome them: for he is Lord of lords, and King of kings: and they that are with him are called, and chosen, and faithful.",
+     "history": "The Lamb, Lord of lords and King of kings, overcomes the beast and the kings allied with it at His return."
+    },
+    "rev18": {
+     "refs": [
+      "Revelation 18:21",
+      "Revelation 19:11-16"
+     ],
+     "label": "Revelation 18:21; Revelation 19:11-16",
+     "quote": "And a mighty angel took up a stone like a great millstone, and cast it into the sea, saying, Thus with violence shall that great city Babylon be thrown down, and shall be found no more at all.",
+     "history": "Babylon falls completely, and Revelation 19 follows with the return of Christ, Faithful and True, who establishes His everlasting kingdom."
+    }
+   },
+   "history": "This stop describes a future event: the return of Jesus Christ. Historicists place it after the periods of divided Europe and Papal Rome. Scripture gives no date for it.",
+   "future": true,
+   "routes": [
+    {
+     "name": "Second Coming — connecting route",
+     "points": [
+      [
+       35.2345,
+       31.7767
+      ],
+      [
+       35.2458,
+       31.7784
+      ]
+     ],
+     "dateLabel": "Future — Second Coming",
+     "yearStart": null,
+     "yearEnd": null,
+     "desc": "Connects dated locations associated with Second Coming — The Stone."
+    }
+   ]
+  }
+ },
+ "overrides": {
+  "first": {
+   "rome": {
+    "dan8": {
+     "refs": [
+      "Daniel 8:9-12"
+     ],
+     "label": "Daniel 8:9-12",
+     "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land . And it waxed great, even to the host of heaven; and it cast down some of the host and of the stars to the ground, and stamped upon them.",
+     "history": "This view reads the horn chiefly as Antiochus IV Epiphanes, who came out of the Greek Seleucid kingdom and desecrated the Jerusalem Temple in 167–164 BC. Some first-century readers also see Rome’s later destruction of the Temple in AD 70 as a further fulfillment."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:1-2"
+     ],
+     "label": "Revelation 13:1-2",
+     "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "The Sea Beast is Imperial Rome, especially under Nero (AD 54–68), combining the power of the earlier empires."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:9"
+     ],
+     "label": "Revelation 17:9",
+     "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth.",
+     "history": "The seven mountains are often associated with Rome, the city of seven hills. In this view the seven kings are the first seven Caesars."
+    }
+   }
+  },
+  "historicist": {
+   "rome": {
+    "dan8": {
+     "refs": [
+      "Daniel 8:9-12"
+     ],
+     "label": "Daniel 8:9-12",
+     "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land . And it waxed great, even to the host of heaven; and it cast down some of the host and of the stars to the ground, and stamped upon them.",
+     "history": "Historicists commonly read this horn as Rome, which grew toward the south, the east, and Judea, and destroyed the Temple in AD 70. In this view the same Roman power continues in a later religious form. Other readers identify the horn with Antiochus IV (167–164 BC)."
+    },
+    "rev13": {
+     "refs": [
+      "Revelation 13:2"
+     ],
+     "label": "Revelation 13:2",
+     "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
+     "history": "Pagan Rome is the dragon that gives the later beast its power, seat, and great authority. Historicists see that authority passing to Papal Rome after the Western Empire fell."
+    },
+    "rev17": {
+     "refs": [
+      "Revelation 17:9-10"
+     ],
+     "label": "Revelation 17:9-10",
+     "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
+     "history": "In this Historicist reading, Pagan Rome (168 BC–AD 476) is head 6 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+    }
+   },
+   "babylon": {
+    "rev17": {
+     "refs": [
+      "Revelation 17:9-10"
+     ],
+     "label": "Revelation 17:9-10",
+     "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
+     "history": "In this Historicist reading, Babylon (605–539 BC) is head 3 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+    }
+   },
+   "persia": {
+    "rev17": {
+     "refs": [
+      "Revelation 17:9-10"
+     ],
+     "label": "Revelation 17:9-10",
+     "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
+     "history": "In this Historicist reading, Medo-Persia (539–331 BC) is head 4 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+    }
+   },
+   "greece": {
+    "rev17": {
+     "refs": [
+      "Revelation 17:9-10"
+     ],
+     "label": "Revelation 17:9-10",
+     "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
+     "history": "In this Historicist reading, Greece (331–168 BC) is head 5 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+    }
+   }
+  }
+ },
+ "routes": {
+  "first": [
+   {
+    "name": "Babylon → Medo-Persia",
+    "from": "babylon",
+    "to": "persia",
+    "points": [
+     [
+      44.4208,
+      32.5364
+     ],
+     [
+      48.2436,
+      32.189
+     ]
+    ],
+    "dateLabel": "539–331 BC",
+    "yearStart": -539,
+    "yearEnd": -331,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Medo-Persia → Greece",
+    "from": "persia",
+    "to": "greece",
+    "points": [
+     [
+      48.2436,
+      32.189
+     ],
+     [
+      22.525,
+      40.76
+     ]
+    ],
+    "dateLabel": "331–168 BC",
+    "yearStart": -331,
+    "yearEnd": -168,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Greece → Imperial / Pagan Rome",
+    "from": "greece",
+    "to": "rome",
+    "points": [
+     [
+      22.525,
+      40.76
+     ],
+     [
+      12.4964,
+      41.9028
+     ]
+    ],
+    "dateLabel": "168 BC–AD 476",
+    "yearStart": -168,
+    "yearEnd": 476,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Imperial / Pagan Rome → Rome & Jerusalem",
+    "from": "rome",
+    "to": "jerusalem",
+    "points": [
+     [
+      12.4964,
+      41.9028
+     ],
+     [
+      20,
+      37.5
+     ],
+     [
+      28,
+      34.5
+     ],
+     [
+      35.2345,
+      31.7767
+     ]
+    ],
+    "dateLabel": "AD 64–70",
+    "yearStart": 64,
+    "yearEnd": 70,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Rome & Jerusalem → Christ’s Kingdom",
+    "from": "jerusalem",
+    "to": "stone-first",
+    "points": [
+     [
+      12.4964,
+      41.9028
+     ],
+     [
+      20,
+      37.5
+     ],
+     [
+      28,
+      34.5
+     ],
+     [
+      35.2345,
+      31.7767
+     ]
+    ],
+    "dateLabel": "AD 30–70 & Growing",
+    "yearStart": 30,
+    "yearEnd": 70,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   }
+  ],
+  "historicist": [
+   {
+    "name": "Babylon → Medo-Persia",
+    "from": "babylon",
+    "to": "persia",
+    "points": [
+     [
+      44.4208,
+      32.5364
+     ],
+     [
+      48.2436,
+      32.189
+     ]
+    ],
+    "dateLabel": "539–331 BC",
+    "yearStart": -539,
+    "yearEnd": -331,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Medo-Persia → Greece",
+    "from": "persia",
+    "to": "greece",
+    "points": [
+     [
+      48.2436,
+      32.189
+     ],
+     [
+      22.525,
+      40.76
+     ]
+    ],
+    "dateLabel": "331–168 BC",
+    "yearStart": -331,
+    "yearEnd": -168,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Greece → Imperial / Pagan Rome",
+    "from": "greece",
+    "to": "rome",
+    "points": [
+     [
+      22.525,
+      40.76
+     ],
+     [
+      12.4964,
+      41.9028
+     ]
+    ],
+    "dateLabel": "168 BC–AD 476",
+    "yearStart": -168,
+    "yearEnd": 476,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Imperial / Pagan Rome → 10 Kingdoms",
+    "from": "rome",
+    "to": "divided",
+    "points": [
+     [
+      12.4964,
+      41.9028
+     ],
+     [
+      12.4964,
+      41.9028
+     ]
+    ],
+    "dateLabel": "AD 476+",
+    "yearStart": 476,
+    "yearEnd": 538,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "10 Kingdoms → Papal Rome",
+    "from": "divided",
+    "to": "papal",
+    "points": [
+     [
+      12.4964,
+      41.9028
+     ],
+     [
+      12.2035,
+      44.4184
+     ]
+    ],
+    "dateLabel": "AD 538–1798",
+    "yearStart": 538,
+    "yearEnd": 1798,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   },
+   {
+    "name": "Papal Rome → Second Coming",
+    "from": "papal",
+    "to": "stone-historicist",
+    "points": [
+     [
+      12.4964,
+      41.9028
+     ],
+     [
+      20,
+      37.5
+     ],
+     [
+      28,
+      34.5
+     ],
+     [
+      35.2458,
+      31.7784
+     ]
+    ],
+    "dateLabel": "Future — Second Coming",
+    "yearStart": null,
+    "yearEnd": null,
+    "desc": "Sequence of kingdoms in prophecy; the line shows the order of succession, not necessarily a single military march."
+   }
+  ]
+ },
+ "caesars": [
+  {
+   "n": 1,
+   "name": "Julius Caesar",
+   "dateLabel": "49–44 BC",
+   "yearStart": -49,
+   "yearEnd": -44,
+   "status": "Fallen"
+  },
+  {
+   "n": 2,
+   "name": "Augustus",
+   "dateLabel": "27 BC–AD 14",
+   "yearStart": -27,
+   "yearEnd": 14,
+   "status": "Fallen"
+  },
+  {
+   "n": 3,
+   "name": "Tiberius",
+   "dateLabel": "AD 14–37",
+   "yearStart": 14,
+   "yearEnd": 37,
+   "status": "Fallen"
+  },
+  {
+   "n": 4,
+   "name": "Caligula",
+   "dateLabel": "AD 37–41",
+   "yearStart": 37,
+   "yearEnd": 41,
+   "status": "Fallen"
+  },
+  {
+   "n": 5,
+   "name": "Claudius",
+   "dateLabel": "AD 41–54",
+   "yearStart": 41,
+   "yearEnd": 54,
+   "status": "Fallen"
+  },
+  {
+   "n": 6,
+   "name": "Nero",
+   "dateLabel": "AD 54–68",
+   "yearStart": 54,
+   "yearEnd": 68,
+   "status": "“One is”"
+  },
+  {
+   "n": 7,
+   "name": "Galba",
+   "dateLabel": "AD 68–69",
+   "yearStart": 68,
+   "yearEnd": 69,
+   "status": "Brief reign"
+  }
+ ],
+ "sevenHeads": [
+  {
+   "n": 1,
+   "name": "Egypt",
+   "dateLabel": "c. 1700–1446 BC",
+   "yearStart": -1700,
+   "yearEnd": -1446,
+   "lat": 29.8447,
+   "lon": 31.2508,
+   "place": "Memphis"
+  },
+  {
+   "n": 2,
+   "name": "Assyria",
+   "dateLabel": "911–609 BC",
+   "yearStart": -911,
+   "yearEnd": -609,
+   "lat": 36.3591,
+   "lon": 43.1525,
+   "place": "Nineveh"
+  },
+  {
+   "n": 3,
+   "name": "Babylon",
+   "dateLabel": "605–539 BC",
+   "yearStart": -605,
+   "yearEnd": -539,
+   "lat": 32.5364,
+   "lon": 44.4208,
+   "place": "Babylon"
+  },
+  {
+   "n": 4,
+   "name": "Medo-Persia",
+   "dateLabel": "539–331 BC",
+   "yearStart": -539,
+   "yearEnd": -331,
+   "lat": 32.189,
+   "lon": 48.2436,
+   "place": "Susa"
+  },
+  {
+   "n": 5,
+   "name": "Greece",
+   "dateLabel": "331–168 BC",
+   "yearStart": -331,
+   "yearEnd": -168,
+   "lat": 40.76,
+   "lon": 22.525,
+   "place": "Pella of Macedon"
+  },
+  {
+   "n": 6,
+   "name": "Pagan Rome",
+   "dateLabel": "168 BC–AD 476",
+   "yearStart": -168,
+   "yearEnd": 476,
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "place": "Rome"
+  },
+  {
+   "n": 7,
+   "name": "Papal Rome",
+   "dateLabel": "AD 538–1798",
+   "yearStart": 538,
+   "yearEnd": 1798,
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "place": "Rome"
+  }
+ ],
+ "daniel11": [
+  {
+   "id": "d11-0",
+   "stop": "persia",
+   "name": "Four Persian Kings & Xerxes I",
+   "dateLabel": "539–480 BC",
+   "yearStart": -539,
+   "yearEnd": -480,
+   "lat": 32.19,
+   "lon": 48.2578,
+   "height": 2600000,
+   "pins": [
+    {
+     "name": "Four Persian Kings & Xerxes I",
+     "lat": 32.19,
+     "lon": 48.2578,
+     "dateLabel": "539–480 BC",
+     "yearStart": -539,
+     "yearEnd": -480,
+     "desc": "Cambyses II, Bardiya, Darius I, and Xerxes I; Xerxes invades Greece in 480 BC.",
+     "scripture": "Daniel 11:2"
+    },
+    {
+     "name": "Babylon — Cyrus Takes the City",
+     "lat": 32.5355,
+     "lon": 44.4209,
+     "dateLabel": "539 BC",
+     "yearStart": -539,
+     "yearEnd": -480,
+     "desc": "",
+     "scripture": "Daniel 11:2"
+    },
+    {
+     "name": "Thermopylae — Xerxes Invades Greece",
+     "lat": 38.796,
+     "lon": 22.536,
+     "dateLabel": "480 BC",
+     "yearStart": -539,
+     "yearEnd": -480,
+     "desc": "",
+     "scripture": "Daniel 11:2"
+    },
+    {
+     "name": "Salamis — Persian Fleet Defeated",
+     "lat": 37.95,
+     "lon": 23.49,
+     "dateLabel": "480 BC",
+     "yearStart": -539,
+     "yearEnd": -480,
+     "desc": "",
+     "scripture": "Daniel 11:2"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:2"
+    ],
+    "label": "Daniel 11:2",
+    "quote": "Behold, there shall stand up yet three kings in Persia; and the fourth shall be far richer than they all: and by his strength through his riches he shall stir up all against the realm of Grecia.",
+    "history": "Cyrus the Great took Babylon in 539 BC. After him came Cambyses II (530 BC), Bardiya/Smerdis (522 BC), and Darius I (522 BC). The fourth, the enormously wealthy Xerxes I (486–465 BC), invaded Greece in 480 BC, fighting at Thermopylae and losing much of his fleet at Salamis.",
+    "scripture": "After Cyrus, three more kings would rise in Persia. A fourth would be far richer than all of them and would use his wealth to stir up everyone against Greece."
+   },
+   "routes": [
+    {
+     "name": "Xerxes I Invades Greece",
+     "points": [
+      [
+       48.2578,
+       32.19
+      ],
+      [
+       44.4209,
+       32.5355
+      ],
+      [
+       41.0,
+       36.5
+      ],
+      [
+       36.5,
+       38.0
+      ],
+      [
+       32.5,
+       39.5
+      ],
+      [
+       26.4,
+       40.1
+      ],
+      [
+       23.5,
+       40.6
+      ],
+      [
+       22.9,
+       39.6
+      ],
+      [
+       22.536,
+       38.796
+      ],
+      [
+       23.49,
+       37.95
+      ]
+     ],
+     "dateLabel": "481–480 BC",
+     "yearStart": -539,
+     "yearEnd": -480,
+     "desc": "Xerxes marched from Persia across Asia Minor and the Hellespont into Greece."
+    }
+   ]
+  },
+  {
+   "id": "d11-1",
+   "stop": "greece",
+   "name": "Alexander the Great & Four Generals",
+   "dateLabel": "334–301 BC",
+   "yearStart": -334,
+   "yearEnd": -301,
+   "lat": 32.5355,
+   "lon": 44.4209,
+   "height": 3200000,
+   "pins": [
+    {
+     "name": "Alexander the Great & Four Generals",
+     "lat": 32.5355,
+     "lon": 44.4209,
+     "dateLabel": "334–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "Alexander conquers Persia and dies in Babylon (323 BC); four generals divide his empire by 301 BC.",
+     "scripture": "Daniel 11:3–4"
+    },
+    {
+     "name": "Pella — Alexander's Macedonian Capital",
+     "lat": 40.7617,
+     "lon": 22.5236,
+     "dateLabel": "334 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "",
+     "scripture": "Daniel 11:3–4"
+    },
+    {
+     "name": "Ipsus — Battle Decides the Four Kingdoms",
+     "lat": 38.75,
+     "lon": 30.55,
+     "dateLabel": "301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "",
+     "scripture": "Daniel 11:3–4"
+    },
+    {
+     "name": "Egypt — Ptolemy's Kingdom",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "323–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "",
+     "scripture": "Daniel 11:3–4"
+    },
+    {
+     "name": "Lysimachia — Lysimachus in Thrace",
+     "lat": 40.57,
+     "lon": 26.77,
+     "dateLabel": "309–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "",
+     "scripture": "Daniel 11:3–4"
+    },
+    {
+     "name": "Syria — Seleucus's Kingdom",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "312–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "",
+     "scripture": "Daniel 11:3–4"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:3-4"
+    ],
+    "label": "Daniel 11:3–4",
+    "quote": "And a mighty king shall stand up, that shall rule with great dominion, and do according to his will. And when he shall stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity…",
+    "history": "Alexander the Great set out from Macedonia in 334 BC and conquered the Persian Empire. He died suddenly in Babylon in 323 BC at age 32. His sons Alexander IV and Heracles were later murdered. After years of war among his generals and the Battle of Ipsus (301 BC), the empire was divided among four of them: Ptolemy (Egypt), Seleucus (Syria and the East), Cassander (Macedonia and Greece), and Lysimachus (Thrace and Asia Minor).",
+    "scripture": "A mighty king would rule a vast empire as he pleased. At the height of his power his kingdom would break apart toward the four winds of heaven, and it would not pass to his own descendants."
+   },
+   "routes": [
+    {
+     "name": "Alexander the Great Conquers Persia",
+     "points": [
+      [
+       22.5236,
+       40.7617
+      ],
+      [
+       26.4,
+       40.1
+      ],
+      [
+       27.3,
+       40.2
+      ],
+      [
+       29.0,
+       37.8
+      ],
+      [
+       32.5,
+       37.3
+      ],
+      [
+       36.2,
+       36.8
+      ],
+      [
+       35.5,
+       33.5
+      ],
+      [
+       34.4,
+       31.5
+      ],
+      [
+       32.3,
+       31.1
+      ],
+      [
+       31.2508,
+       29.8447
+      ],
+      [
+       34.5,
+       31.3
+      ],
+      [
+       35.8,
+       34.0
+      ],
+      [
+       36.2,
+       36.2
+      ],
+      [
+       39.0,
+       36.8
+      ],
+      [
+       43.3,
+       36.4
+      ],
+      [
+       44.4209,
+       32.5355
+      ],
+      [
+       48.2578,
+       32.19
+      ]
+     ],
+     "dateLabel": "334–331 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "Alexander advanced from Pella through Asia Minor and Egypt, defeated Darius III, and entered Babylon and Susa."
+    },
+    {
+     "name": "Division — Ptolemy in Egypt",
+     "points": [
+      [
+       44.4209,
+       32.5355
+      ],
+      [
+       43.5302,
+       32.2821
+      ],
+      [
+       42.6373,
+       32.0513
+      ],
+      [
+       41.7424,
+       31.8432
+      ],
+      [
+       40.8454,
+       31.6578
+      ],
+      [
+       39.9463,
+       31.495
+      ],
+      [
+       39.0452,
+       31.3549
+      ],
+      [
+       38.1419,
+       31.2375
+      ],
+      [
+       37.2366,
+       31.1427
+      ],
+      [
+       36.3291,
+       31.0706
+      ],
+      [
+       35.4196,
+       31.0211
+      ],
+      [
+       34.508,
+       30.9943
+      ],
+      [
+       33.5943,
+       30.9901
+      ],
+      [
+       32.6786,
+       31.0086
+      ],
+      [
+       31.7607,
+       31.0498
+      ],
+      [
+       30.8407,
+       31.1136
+      ],
+      [
+       29.9187,
+       31.2001
+      ]
+     ],
+     "dateLabel": "323–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "Ptolemy took Egypt."
+    },
+    {
+     "name": "Division — Seleucus in Syria",
+     "points": [
+      [
+       44.4209,
+       32.5355
+      ],
+      [
+       43.9476,
+       32.8615
+      ],
+      [
+       43.4686,
+       33.1745
+      ],
+      [
+       42.9838,
+       33.4747
+      ],
+      [
+       42.4933,
+       33.7619
+      ],
+      [
+       41.9971,
+       34.0362
+      ],
+      [
+       41.4952,
+       34.2977
+      ],
+      [
+       40.9875,
+       34.5462
+      ],
+      [
+       40.4741,
+       34.7818
+      ],
+      [
+       39.9549,
+       35.0045
+      ],
+      [
+       39.4301,
+       35.2143
+      ],
+      [
+       38.8995,
+       35.4112
+      ],
+      [
+       38.3632,
+       35.5952
+      ],
+      [
+       37.8211,
+       35.7663
+      ],
+      [
+       37.2733,
+       35.9245
+      ],
+      [
+       36.7198,
+       36.0697
+      ],
+      [
+       36.1606,
+       36.2021
+      ]
+     ],
+     "dateLabel": "312–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "Seleucus took Syria and the East."
+    },
+    {
+     "name": "Division — Cassander in Macedonia",
+     "points": [
+      [
+       44.4209,
+       32.5355
+      ],
+      [
+       42.8981,
+       32.6391
+      ],
+      [
+       41.3958,
+       32.7974
+      ],
+      [
+       39.9141,
+       33.0104
+      ],
+      [
+       38.453,
+       33.2782
+      ],
+      [
+       37.0124,
+       33.6007
+      ],
+      [
+       35.5924,
+       33.978
+      ],
+      [
+       34.193,
+       34.4101
+      ],
+      [
+       32.8142,
+       34.8968
+      ],
+      [
+       31.4559,
+       35.4383
+      ],
+      [
+       30.1181,
+       36.0346
+      ],
+      [
+       28.801,
+       36.6856
+      ],
+      [
+       27.5044,
+       37.3913
+      ],
+      [
+       26.2283,
+       38.1518
+      ],
+      [
+       24.9728,
+       38.967
+      ],
+      [
+       23.7379,
+       39.837
+      ],
+      [
+       22.5236,
+       40.7617
+      ]
+     ],
+     "dateLabel": "323–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "Cassander held Macedonia and Greece."
+    },
+    {
+     "name": "Division — Lysimachus in Thrace",
+     "points": [
+      [
+       44.4209,
+       32.5355
+      ],
+      [
+       43.3554,
+       33.1204
+      ],
+      [
+       42.2848,
+       33.6943
+      ],
+      [
+       41.2093,
+       34.2571
+      ],
+      [
+       40.1287,
+       34.8089
+      ],
+      [
+       39.0431,
+       35.3497
+      ],
+      [
+       37.9525,
+       35.8794
+      ],
+      [
+       36.8568,
+       36.3981
+      ],
+      [
+       35.7561,
+       36.9058
+      ],
+      [
+       34.6504,
+       37.4024
+      ],
+      [
+       33.5397,
+       37.888
+      ],
+      [
+       32.424,
+       38.3626
+      ],
+      [
+       31.3032,
+       38.8261
+      ],
+      [
+       30.1775,
+       39.2787
+      ],
+      [
+       29.0467,
+       39.7201
+      ],
+      [
+       27.9108,
+       40.1506
+      ],
+      [
+       26.77,
+       40.57
+      ]
+     ],
+     "dateLabel": "323–301 BC",
+     "yearStart": -334,
+     "yearEnd": -301,
+     "desc": "Lysimachus held Thrace."
+    }
+   ]
+  },
+  {
+   "id": "d11-2",
+   "stop": "greece",
+   "name": "King of the South vs. North & Berenice's Marriage",
+   "dateLabel": "305–246 BC",
+   "yearStart": -305,
+   "yearEnd": -246,
+   "lat": 36.2021,
+   "lon": 36.1606,
+   "height": 2400000,
+   "pins": [
+    {
+     "name": "King of the South vs. North & Berenice's Marriage",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "305–246 BC",
+     "yearStart": -305,
+     "yearEnd": -246,
+     "desc": "Ptolemy I and Seleucus I; Berenice marries Antiochus II (252 BC) and is murdered (246 BC).",
+     "scripture": "Daniel 11:5–6"
+    },
+    {
+     "name": "Alexandria — Ptolemy I, King of the South",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "305–282 BC",
+     "yearStart": -305,
+     "yearEnd": -246,
+     "desc": "",
+     "scripture": "Daniel 11:5–6"
+    },
+    {
+     "name": "Antioch — Seleucus I, King of the North",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "300 BC",
+     "yearStart": -305,
+     "yearEnd": -246,
+     "desc": "",
+     "scripture": "Daniel 11:5–6"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:5-6"
+    ],
+    "label": "Daniel 11:5–6",
+    "quote": "And the king of the south shall be strong, and one of his princes; and he shall be strong above him… for the king’s daughter of the south shall come to the king of the north to make an agreement: but she shall not retain the power of the arm…",
+    "history": "Ptolemy I ruled Egypt from Alexandria, and Seleucus I, who had taken refuge with him, founded an even larger kingdom, with Antioch as its capital. In 252 BC Ptolemy II gave his daughter Berenice in marriage to Antiochus II to make peace. In 246 BC Antiochus II died, and Berenice and her infant son were murdered. Ancient accounts blame Antiochus's former wife Laodice, accusing her of poisoning him and arranging their deaths.",
+    "scripture": "The King of the South would become strong, and one of his princes would become even stronger. Later the daughter of the King of the South would go to the King of the North to make an agreement, but she and those who supported her would be given up."
+   },
+   "routes": [
+    {
+     "name": "Berenice Travels to Antioch for Marriage",
+     "points": [
+      [
+       29.9187,
+       31.2001
+      ],
+      [
+       32.5,
+       31.2
+      ],
+      [
+       34.4,
+       31.6
+      ],
+      [
+       35.1,
+       32.8
+      ],
+      [
+       35.6,
+       33.9
+      ],
+      [
+       35.9,
+       34.9
+      ],
+      [
+       36.1606,
+       36.2021
+      ]
+     ],
+     "dateLabel": "252 BC",
+     "yearStart": -305,
+     "yearEnd": -246,
+     "desc": "Ptolemy II sent his daughter Berenice from Alexandria to marry Antiochus II."
+    },
+    {
+     "name": "Seleucus I Returns from Egypt",
+     "points": [
+      [
+       29.9187,
+       31.2001
+      ],
+      [
+       30.4143,
+       31.3811
+      ],
+      [
+       30.8959,
+       31.5796
+      ],
+      [
+       31.3634,
+       31.7956
+      ],
+      [
+       31.8168,
+       32.0293
+      ],
+      [
+       32.2562,
+       32.2805
+      ],
+      [
+       32.6815,
+       32.5492
+      ],
+      [
+       33.0927,
+       32.8355
+      ],
+      [
+       33.4898,
+       33.1393
+      ],
+      [
+       33.8729,
+       33.4607
+      ],
+      [
+       34.2419,
+       33.7997
+      ],
+      [
+       34.5969,
+       34.1562
+      ],
+      [
+       34.9378,
+       34.5303
+      ],
+      [
+       35.2646,
+       34.9219
+      ],
+      [
+       35.5773,
+       35.3311
+      ],
+      [
+       35.876,
+       35.7578
+      ],
+      [
+       36.1606,
+       36.2021
+      ]
+     ],
+     "dateLabel": "312 BC",
+     "yearStart": -305,
+     "yearEnd": -246,
+     "desc": "Seleucus, who had found refuge with Ptolemy I in Egypt, returned east to recover and expand his kingdom."
+    }
+   ]
+  },
+  {
+   "id": "d11-3",
+   "stop": "greece",
+   "name": "Revenge Invasion & Battle of Raphia",
+   "dateLabel": "246–217 BC",
+   "yearStart": -246,
+   "yearEnd": -217,
+   "lat": 31.287,
+   "lon": 34.255,
+   "height": 1800000,
+   "pins": [
+    {
+     "name": "Revenge Invasion & Battle of Raphia",
+     "lat": 31.287,
+     "lon": 34.255,
+     "dateLabel": "246–217 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "Ptolemy III invades Antioch (246 BC); Ptolemy IV defeats Antiochus III at Raphia (217 BC).",
+     "scripture": "Daniel 11:7–12"
+    },
+    {
+     "name": "Antioch — Ptolemy III's Revenge Invasion",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "246 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "",
+     "scripture": "Daniel 11:7–12"
+    },
+    {
+     "name": "Alexandria — Egyptian Spoils Brought Home",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "246–245 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "",
+     "scripture": "Daniel 11:7–12"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:7-12"
+    ],
+    "label": "Daniel 11:7–12",
+    "quote": "But out of a branch of her roots shall one stand up in his estate, which shall come with an army, and shall enter into the fortress of the king of the north… And the king of the south shall be moved with choler, and shall come forth and fight with him… but the multitude shall be given into his hand.",
+    "history": "In 246 BC Berenice's brother Ptolemy III invaded the Seleucid kingdom, took Antioch, and brought a great amount of treasure back to Egypt. Decades later Antiochus III advanced south. On June 22, 217 BC, Ptolemy IV defeated Antiochus III at the Battle of Raphia near Gaza, one of the largest battles of the ancient world, in which both armies used war elephants. Ptolemy IV did not follow up his victory, and Egypt soon faced internal revolt.",
+    "scripture": "One from her own family would invade the fortress of the King of the North and carry treasure back to Egypt. Later the North would gather a huge army, and the enraged King of the South would defeat it, yet gain no lasting strength from his victory."
+   },
+   "routes": [
+    {
+     "name": "Ptolemy III Invades the North",
+     "points": [
+      [
+       29.9187,
+       31.2001
+      ],
+      [
+       32.5,
+       31.2
+      ],
+      [
+       34.4,
+       31.6
+      ],
+      [
+       35.1,
+       32.8
+      ],
+      [
+       35.6,
+       33.9
+      ],
+      [
+       35.9,
+       34.9
+      ],
+      [
+       36.1606,
+       36.2021
+      ]
+     ],
+     "dateLabel": "246 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "Ptolemy III invaded Syria to avenge his sister Berenice."
+    },
+    {
+     "name": "Ptolemy III Carries Spoils to Egypt",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       35.8643,
+       35.7724
+      ],
+      [
+       35.5554,
+       35.3584
+      ],
+      [
+       35.2341,
+       34.9599
+      ],
+      [
+       34.9002,
+       34.5771
+      ],
+      [
+       34.5539,
+       34.2098
+      ],
+      [
+       34.195,
+       33.8582
+      ],
+      [
+       33.8237,
+       33.5222
+      ],
+      [
+       33.4398,
+       33.2017
+      ],
+      [
+       33.0434,
+       32.8969
+      ],
+      [
+       32.6346,
+       32.6077
+      ],
+      [
+       32.2132,
+       32.3341
+      ],
+      [
+       31.7793,
+       32.0761
+      ],
+      [
+       31.3329,
+       31.8337
+      ],
+      [
+       30.874,
+       31.6069
+      ],
+      [
+       30.4026,
+       31.3957
+      ],
+      [
+       29.9187,
+       31.2001
+      ]
+     ],
+     "dateLabel": "246–245 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "Ptolemy III returned to Egypt with captives, idols, and treasure."
+    },
+    {
+     "name": "Antiochus III Advances to Raphia",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       35.9,
+       34.9
+      ],
+      [
+       35.6,
+       33.9
+      ],
+      [
+       35.1,
+       32.8
+      ],
+      [
+       34.5,
+       31.6
+      ],
+      [
+       34.255,
+       31.287
+      ]
+     ],
+     "dateLabel": "219–217 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "Antiochus III marched south through Coele-Syria to Raphia."
+    },
+    {
+     "name": "Ptolemy IV Marches to Raphia",
+     "points": [
+      [
+       29.9187,
+       31.2001
+      ],
+      [
+       32.55,
+       31.05
+      ],
+      [
+       34.255,
+       31.287
+      ]
+     ],
+     "dateLabel": "217 BC",
+     "yearStart": -246,
+     "yearEnd": -217,
+     "desc": "Ptolemy IV met and defeated Antiochus III at Raphia."
+    }
+   ]
+  },
+  {
+   "id": "d11-4",
+   "stop": "greece",
+   "name": "Battle of Panium, Cleopatra I & Rome at Magnesia",
+   "dateLabel": "200–190 BC",
+   "yearStart": -200,
+   "yearEnd": -190,
+   "lat": 33.2486,
+   "lon": 35.6944,
+   "height": 2200000,
+   "pins": [
+    {
+     "name": "Battle of Panium, Cleopatra I & Rome at Magnesia",
+     "lat": 33.2486,
+     "lon": 35.6944,
+     "dateLabel": "200–190 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "Panium (200 BC); Cleopatra I marries Ptolemy V (194–193 BC); Rome wins at Magnesia (190 BC).",
+     "scripture": "Daniel 11:13–19"
+    },
+    {
+     "name": "Jerusalem — Judea Passes to the Seleucids",
+     "lat": 31.778,
+     "lon": 35.2353,
+     "dateLabel": "200–198 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "",
+     "scripture": "Daniel 11:13–19"
+    },
+    {
+     "name": "Alexandria — Cleopatra I Marries Ptolemy V",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "194–193 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "",
+     "scripture": "Daniel 11:13–19"
+    },
+    {
+     "name": "Magnesia — Rome Defeats Antiochus III",
+     "lat": 38.614,
+     "lon": 27.428,
+     "dateLabel": "190 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "",
+     "scripture": "Daniel 11:13–19"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:13-19"
+    ],
+    "label": "Daniel 11:13–19",
+    "quote": "For the king of the north shall return, and shall set forth a multitude greater than the former… and he shall stand in the glorious land… and he shall give him the daughter of women… but she shall not stand on his side… After this shall he turn his face unto the isles… but a prince for his own behalf shall cause the reproach offered by him to cease…",
+    "history": "Antiochus III defeated the Egyptian army at Panium in 200 BC, and by 198 BC Judea was under Seleucid rule. He gave his daughter Cleopatra I to Ptolemy V (winter of 194–193 BC), but she sided with her husband and Egypt. Antiochus then seized islands and coastal cities in the Aegean and crossed into Greece. The Roman consul Lucius Cornelius Scipio crushed him at the Battle of Magnesia in 190 BC. Antiochus III was killed in 187 BC while trying to plunder a temple in the East.",
+    "scripture": "The King of the North would return with a greater army and stand in the Glorious Land. He would give his daughter in marriage to gain control over Egypt, but she would not side with him. He would then turn to the coastlands, where a commander would end his arrogance."
+   },
+   "routes": [
+    {
+     "name": "Antiochus III Takes Judea after Panium",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       36.3,
+       34.8
+      ],
+      [
+       36.0,
+       33.8
+      ],
+      [
+       35.6944,
+       33.2486
+      ],
+      [
+       35.5,
+       32.7
+      ],
+      [
+       35.2353,
+       31.778
+      ]
+     ],
+     "dateLabel": "200–198 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "After defeating Egypt at Panium, Antiochus III took control of Judea."
+    },
+    {
+     "name": "Cleopatra I Goes to Egypt",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       35.6415,
+       36.0504
+      ],
+      [
+       35.1396,
+       35.8772
+      ],
+      [
+       34.655,
+       35.6826
+      ],
+      [
+       34.1875,
+       35.4666
+      ],
+      [
+       33.7372,
+       35.229
+      ],
+      [
+       33.3041,
+       34.97
+      ],
+      [
+       32.8881,
+       34.6896
+      ],
+      [
+       32.4894,
+       34.3877
+      ],
+      [
+       32.1079,
+       34.0644
+      ],
+      [
+       31.7436,
+       33.7195
+      ],
+      [
+       31.3964,
+       33.3533
+      ],
+      [
+       31.0665,
+       32.9656
+      ],
+      [
+       30.7538,
+       32.5564
+      ],
+      [
+       30.4582,
+       32.1257
+      ],
+      [
+       30.1799,
+       31.6736
+      ],
+      [
+       29.9187,
+       31.2001
+      ]
+     ],
+     "dateLabel": "194–193 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "Antiochus III gave his daughter Cleopatra I in marriage to Ptolemy V."
+    },
+    {
+     "name": "Antiochus III Turns West to the Coastlands",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       35.0,
+       36.6
+      ],
+      [
+       32.0,
+       36.4
+      ],
+      [
+       28.0,
+       37.0
+      ],
+      [
+       26.5,
+       38.5
+      ],
+      [
+       26.2,
+       40.0
+      ],
+      [
+       23.5,
+       38.8
+      ]
+     ],
+     "dateLabel": "197–190 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "Antiochus III seized coastal cities and islands and crossed into Greece."
+    },
+    {
+     "name": "Roman Army Marches to Magnesia",
+     "points": [
+      [
+       12.4964,
+       41.8902
+      ],
+      [
+       18.5,
+       40.4
+      ],
+      [
+       20.0,
+       40.6
+      ],
+      [
+       23.0,
+       40.6
+      ],
+      [
+       26.4,
+       40.1
+      ],
+      [
+       27.0,
+       39.4
+      ],
+      [
+       27.428,
+       38.614
+      ]
+     ],
+     "dateLabel": "190 BC",
+     "yearStart": -200,
+     "yearEnd": -190,
+     "desc": "The Roman army under Lucius Cornelius Scipio crossed into Asia Minor and defeated Antiochus III at Magnesia."
+    }
+   ]
+  },
+  {
+   "id": "d11-5",
+   "stop": "greece",
+   "name": "Tax Collector & Antiochus IV Epiphanes",
+   "dateLabel": "187–169 BC",
+   "yearStart": -187,
+   "yearEnd": -169,
+   "lat": 29.8447,
+   "lon": 31.2508,
+   "height": 2200000,
+   "pins": [
+    {
+     "name": "Tax Collector & Antiochus IV Epiphanes",
+     "lat": 29.8447,
+     "lon": 31.2508,
+     "dateLabel": "187–169 BC",
+     "yearStart": -187,
+     "yearEnd": -169,
+     "desc": "Seleucus IV is assassinated (175 BC); Antiochus IV takes the throne and invades Egypt (170–169 BC).",
+     "scripture": "Daniel 11:20–28"
+    },
+    {
+     "name": "Antioch — Seleucus IV Assassinated",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "175 BC",
+     "yearStart": -187,
+     "yearEnd": -169,
+     "desc": "",
+     "scripture": "Daniel 11:20–28"
+    },
+    {
+     "name": "Jerusalem — Heliodorus Sent to the Temple",
+     "lat": 31.778,
+     "lon": 35.2353,
+     "dateLabel": "c. 178–175 BC",
+     "yearStart": -187,
+     "yearEnd": -169,
+     "desc": "",
+     "scripture": "Daniel 11:20–28"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:20-28"
+    ],
+    "label": "Daniel 11:20–28",
+    "quote": "Then shall stand up in his estate a raiser of taxes… within few days he shall be destroyed, neither in anger, nor in battle. And in his estate shall stand up a vile person, to whom they shall not give the honour of the kingdom… obtain the kingdom by flatteries… Then shall he return into his land with great riches; and his heart shall be against the holy covenant…",
+    "history": "Seleucus IV needed money to pay Rome and sent Heliodorus to seize the treasury of the Jerusalem Temple. Seleucus IV was assassinated in 175 BC, not killed in battle. His brother Antiochus IV Epiphanes bypassed the rightful heir, Demetrius, and won the throne through alliances and intrigue. In 170–169 BC he invaded Egypt and took Memphis. Returning north in 169 BC, he plundered the Temple in Jerusalem.",
+    "scripture": "A raiser of taxes would fall, neither in anger nor in battle. A contemptible person who had not been given royal honor would seize the kingdom by flattery, invade Egypt with deceit, and return with great riches, hostile to the holy covenant."
+   },
+   "routes": [
+    {
+     "name": "Heliodorus Sent to the Jerusalem Temple",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       36.2,
+       34.8
+      ],
+      [
+       35.9,
+       33.5
+      ],
+      [
+       35.4,
+       32.6
+      ],
+      [
+       35.2353,
+       31.778
+      ]
+     ],
+     "dateLabel": "c. 178–175 BC",
+     "yearStart": -187,
+     "yearEnd": -169,
+     "desc": "Seleucus IV sent Heliodorus to take the Temple treasury."
+    },
+    {
+     "name": "Antiochus IV Invades Egypt",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       35.9,
+       34.9
+      ],
+      [
+       35.6,
+       33.9
+      ],
+      [
+       35.1,
+       32.8
+      ],
+      [
+       34.4,
+       31.5
+      ],
+      [
+       33.0,
+       31.1
+      ],
+      [
+       32.55,
+       31.05
+      ],
+      [
+       31.8,
+       30.6
+      ],
+      [
+       31.2508,
+       29.8447
+      ]
+     ],
+     "dateLabel": "170–169 BC",
+     "yearStart": -187,
+     "yearEnd": -169,
+     "desc": "Antiochus IV invaded Egypt and reached Memphis."
+    },
+    {
+     "name": "Antiochus IV Returns through Jerusalem",
+     "points": [
+      [
+       31.2508,
+       29.8447
+      ],
+      [
+       32.0,
+       30.8
+      ],
+      [
+       33.5,
+       31.2
+      ],
+      [
+       34.6,
+       31.5
+      ],
+      [
+       35.2353,
+       31.778
+      ],
+      [
+       35.4,
+       32.6
+      ],
+      [
+       35.9,
+       33.5
+      ],
+      [
+       36.2,
+       34.8
+      ],
+      [
+       36.1606,
+       36.2021
+      ]
+     ],
+     "dateLabel": "169 BC",
+     "yearStart": -187,
+     "yearEnd": -169,
+     "desc": "On his way back to Syria, Antiochus IV plundered the Temple in Jerusalem."
+    }
+   ]
+  },
+  {
+   "id": "d11-6",
+   "stop": "greece",
+   "name": "“Ships of Chittim” & the Circle in the Sand",
+   "dateLabel": "168 BC",
+   "yearStart": -168,
+   "yearEnd": -168,
+   "lat": 31.195,
+   "lon": 29.97,
+   "height": 1800000,
+   "pins": [
+    {
+     "name": "“Ships of Chittim” & the Circle in the Sand",
+     "lat": 31.195,
+     "lon": 29.97,
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "Roman envoy Popillius Laenas draws a circle around Antiochus IV near Alexandria and forces him out (168 BC).",
+     "scripture": "Daniel 11:29–30"
+    },
+    {
+     "name": "Rome — Senate Sends Popillius Laenas",
+     "lat": 41.8902,
+     "lon": 12.4964,
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "",
+     "scripture": "Daniel 11:29–30"
+    },
+    {
+     "name": "Alexandria — Antiochus IV Withdraws",
+     "lat": 31.2001,
+     "lon": 29.9187,
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "",
+     "scripture": "Daniel 11:29–30"
+    },
+    {
+     "name": "Jerusalem — Antiochus IV Turns on Judea",
+     "lat": 31.778,
+     "lon": 35.2353,
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "",
+     "scripture": "Daniel 11:29–30"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:29-30"
+    ],
+    "label": "Daniel 11:29–30",
+    "quote": "At the time appointed he shall return, and come toward the south; but it shall not be as the former, or as the latter. For the ships of Chittim shall come against him: therefore he shall be grieved, and return, and have indignation against the holy covenant…",
+    "history": "In 168 BC Antiochus IV invaded Egypt again and approached Alexandria. At Eleusis, just outside Alexandria, the Roman envoy Gaius Popillius Laenas handed him the Senate's demand to leave Egypt. When Antiochus asked for time to consider, Popillius drew a circle around him on the ground and told him to answer before stepping out of it. Antiochus withdrew, and his anger turned against Judea and the Jewish covenant.",
+    "scripture": "He would return to attack the South, but this time it would go differently. Ships of Chittim (Kittim) from the west would confront him, and he would turn back humiliated and vent his anger against the holy covenant."
+   },
+   "routes": [
+    {
+     "name": "Roman Envoys Sail to Egypt",
+     "points": [
+      [
+       12.4964,
+       41.8902
+      ],
+      [
+       14.5,
+       40.3
+      ],
+      [
+       15.8,
+       38.0
+      ],
+      [
+       19.0,
+       36.5
+      ],
+      [
+       23.0,
+       35.0
+      ],
+      [
+       26.5,
+       33.5
+      ],
+      [
+       29.97,
+       31.195
+      ]
+     ],
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "Gaius Popillius Laenas and the Roman delegation reached Egypt by sea."
+    },
+    {
+     "name": "Antiochus IV Withdraws from Egypt",
+     "points": [
+      [
+       29.97,
+       31.195
+      ],
+      [
+       31.5,
+       31.3
+      ],
+      [
+       32.55,
+       31.05
+      ],
+      [
+       34.25,
+       31.3
+      ],
+      [
+       34.8,
+       31.6
+      ],
+      [
+       35.2353,
+       31.778
+      ],
+      [
+       35.4,
+       32.6
+      ],
+      [
+       35.9,
+       33.5
+      ],
+      [
+       36.2,
+       34.8
+      ],
+      [
+       36.1606,
+       36.2021
+      ]
+     ],
+     "dateLabel": "168 BC",
+     "yearStart": -168,
+     "yearEnd": -168,
+     "desc": "Forced out of Egypt, Antiochus IV withdrew north and turned his anger against Judea."
+    }
+   ]
+  },
+  {
+   "id": "d11-7",
+   "stop": "greece",
+   "name": "Temple Desecrated & Maccabean Revolt",
+   "dateLabel": "167–164 BC",
+   "yearStart": -167,
+   "yearEnd": -164,
+   "lat": 31.778,
+   "lon": 35.2353,
+   "height": 700000,
+   "pins": [
+    {
+     "name": "Temple Desecrated & Maccabean Revolt",
+     "lat": 31.778,
+     "lon": 35.2353,
+     "dateLabel": "167–164 BC",
+     "yearStart": -167,
+     "yearEnd": -164,
+     "desc": "Antiochus IV desecrates the Temple (167 BC); the Maccabees rededicate it (December 164 BC).",
+     "scripture": "Daniel 11:31–35"
+    },
+    {
+     "name": "Modi'in — Mattathias Begins the Revolt",
+     "lat": 31.933,
+     "lon": 35.043,
+     "dateLabel": "167 BC",
+     "yearStart": -167,
+     "yearEnd": -164,
+     "desc": "",
+     "scripture": "Daniel 11:31–35"
+    },
+    {
+     "name": "Antioch — Antiochus IV's Decrees",
+     "lat": 36.2021,
+     "lon": 36.1606,
+     "dateLabel": "167 BC",
+     "yearStart": -167,
+     "yearEnd": -164,
+     "desc": "",
+     "scripture": "Daniel 11:31–35"
+    }
+   ],
+   "entry": {
+    "refs": [
+     "Daniel 11:31-35"
+    ],
+    "label": "Daniel 11:31–35",
+    "quote": "And arms shall stand on his part, and they shall pollute the sanctuary of strength, and shall take away the daily sacrifice, and they shall place the abomination that maketh desolate… but the people that do know their God shall be strong, and do exploits.",
+    "history": "In December 167 BC Antiochus IV outlawed worship according to the Torah, halted the daily sacrifices, and erected an altar to Zeus Olympios on the Temple altar in Jerusalem. The priest Mattathias began the Maccabean Revolt at Modi'in, and his son Judas Maccabeus led the Jewish fighters to victory. They cleansed and rededicated the Temple in December 164 BC, the first Hanukkah (John 10:22). Antiochus IV died in Persia the same year.",
+    "scripture": "His forces would profane the sanctuary fortress, stop the daily sacrifice, and set up the abomination that makes desolate. Yet the people who know their God would stand firm and act, even though some of the wise would suffer and fall."
+   },
+   "routes": [
+    {
+     "name": "Antiochus IV's Forces March on Jerusalem",
+     "points": [
+      [
+       36.1606,
+       36.2021
+      ],
+      [
+       36.2,
+       34.8
+      ],
+      [
+       35.9,
+       33.5
+      ],
+      [
+       35.4,
+       32.6
+      ],
+      [
+       35.2353,
+       31.778
+      ]
+     ],
+     "dateLabel": "167 BC",
+     "yearStart": -167,
+     "yearEnd": -164,
+     "desc": "Seleucid forces enforced the decrees that desecrated the Temple."
+    },
+    {
+     "name": "Maccabees Retake Jerusalem",
+     "points": [
+      [
+       35.043,
+       31.933
+      ],
+      [
+       35.118,
+       31.883
+      ],
+      [
+       35.18,
+       31.82
+      ],
+      [
+       35.2353,
+       31.778
+      ]
+     ],
+     "dateLabel": "167–164 BC",
+     "yearStart": -167,
+     "yearEnd": -164,
+     "desc": "The revolt began at Modi'in, and Judas Maccabeus led his followers into Jerusalem to cleanse the Temple."
+    }
+   ]
+  }
+ ],
+ "credit": "KJV Scripture; Herodotus; Polybius; Livy; Josephus; Eusebius; Procopius. Interpretations are attributed to each view so readers can compare them with Scripture. Map territories are approximate."
+}

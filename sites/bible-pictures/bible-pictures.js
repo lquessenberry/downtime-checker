@@ -702,6 +702,16 @@
 
   function placeInContainer(container) {
     if (!container || container.nodeType !== 1) return;
+    // Unified prophecy popups keep their chapter and view controls first.
+    if (container.classList.contains("br5-body") && container.closest(".bru-panel")) {
+      var controls = container.querySelector(":scope > .bru-controls");
+      if (controls) {
+        topBlocks(container).forEach(function (blk) {
+          if (container.lastElementChild !== blk) container.appendChild(blk);
+        });
+        return;
+      }
+    }
     if (container.id === "selected-body") { placeInSelectedBody(container); return; }
     var blocks = topBlocks(container);
     if (!blocks.length) return;
@@ -1037,6 +1047,9 @@
       if (host.id === "bcf-longevity-panel") {
         var tb = host.querySelector(".bcfl-toolbar");
         ref = tb ? tb.nextSibling : host.firstChild;
+      } else if (host.closest("#br5-panel-bp-nebuchadnezzar-kingdoms")) {
+        // Keep the chapter filters and view switcher at the top.
+        ref = null;
       } else {
         ref = host.firstChild;
       }
