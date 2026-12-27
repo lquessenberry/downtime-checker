@@ -101,18 +101,61 @@
     try { var st = w.getComputedStyle(el); if (st.display === "none" || st.visibility === "hidden") return false; } catch (e) {}
     return true;
   }
+  // The licence dialog loads its acknowledgement asynchronously, so "not open yet"
+  // is not "not needed". Prompts wait until the dialog is closed and the licence
+  // script has decided whether it is required.
+  var licDecided = false, licSeenOpen = false;
+  function licenceAcceptedNow() {
+    try {
+      var ack = w.GsCms && typeof w.GsCms.acknowledgement === "function" ? w.GsCms.acknowledgement() : null;
+      if (!ack || !ack.set_version || !ack.items || !ack.items.length) return false;
+      return (localStorage.getItem("gs.licenceAckVersion") || "") === ack.set_version;
+    } catch (e) { return false; }
+  }
+  function licenceNotRequired() {
+    try {
+      if (/(?:^|[?&])embed=1(?:&|$)/.test(location.search)) return true;
+      var ack = w.GsCms && typeof w.GsCms.acknowledgement === "function" ? w.GsCms.acknowledgement() : null;
+      return !ack || !ack.set_version || !ack.items || !ack.items.length;
+    } catch (e) { return false; }
+  }
+  function licenceSettled() {
+    if (licenceOpen()) { licSeenOpen = true; return false; }
+    if (licSeenOpen) return true;
+    if (licenceAcceptedNow()) { licDecided = true; return true; }
+    // Acknowledgement data arrived and no dialog is required (none configured).
+    if (licDecided && licenceNotRequired()) return true;
+    return false;
+  }
+  (function watchLicence() {
+    d.addEventListener("gs-cms-updated", function () { setTimeout(function () { licDecided = true; }, 0); });
+    try {
+      if (w.GsCms && typeof w.GsCms.refresh === "function") {
+        w.GsCms.refresh().then(function () { setTimeout(function () { licDecided = true; }, 0); }, function () { licDecided = true; });
+      }
+    } catch (e) { /* fall through */ }
+    // Safety net: if the licence script never reports, do not hold prompts forever.
+    setTimeout(function () { licDecided = true; }, 20000);
+  })();
+  function softGateOpen() { return !!d.querySelector(".gs-softgate"); }
+  // On wiki visits an unlock prompt may follow once permissions load; the soft
+  // gate waits until that is decided so the two never overlap.
+  var unlockPending = isWikiVisit();
   function promptLockedWikiLayers() {
     if (!isWikiVisit()) return;
+    unlockPending = false;
     var locked = wikiRequested().filter(function (k) { return lockedBy(k).length > 0; });
     if (!locked.length) return;
     var key = locked[0], pk = lockedBy(key);
     var tries = 0;
+    unlockPending = true;
     (function show() {
       tries += 1;
-      if (licenceOpen()) { if (tries < 600) setTimeout(show, 500); return; }
-      if (d.querySelector(".gs-unlock")) return;
+      if (!licenceSettled() || softGateOpen()) { if (tries < 1200) setTimeout(show, 250); else unlockPending = false; return; }
+      if (d.querySelector(".gs-unlock")) { unlockPending = false; return; }
       var el = d.querySelector('[data-xl-toggle="' + key + '"],[data-layer-toggle="' + key + '"],[data-cf-toggle="' + key + '"]');
       prompt(key, pk, el ? labelOf(el, key) : key);
+      unlockPending = false;
     })();
   }
   function keyOf(el) { return el.getAttribute("data-layer-toggle") || el.getAttribute("data-xl-toggle") || el.getAttribute("data-cf-toggle") || el.getAttribute("data-sdr-toggle") || ""; }
@@ -155,7 +198,11 @@
     var key = keyOf(el), pk = lockedBy(key);
     if (!pk.length) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
-    prompt(key, pk, labelOf(el, key));
+    var lbl = labelOf(el, key), n = 0;
+    (function showClick() {
+      if (!licenceSettled() || softGateOpen()) { if (++n < 1200) setTimeout(showClick, 250); return; }
+      prompt(key, pk, lbl);
+    })();
   }, true);
 
   var marking = 0;
@@ -219,6 +266,15 @@
   }
   load();
 
+  // Keep an open unlock prompt from overlapping the licence dialog: hide it while
+  // the licence dialog is open and restore it afterwards.
+  setInterval(function () {
+    var u = d.querySelector(".gs-unlock");
+    if (!u) return;
+    if (licenceOpen()) { if (u.getAttribute("data-gs-hidden-for-licence") !== "1") { u.setAttribute("data-gs-hidden-for-licence", "1"); u.style.display = "none"; } }
+    else if (u.getAttribute("data-gs-hidden-for-licence") === "1") { u.removeAttribute("data-gs-hidden-for-licence"); u.style.display = ""; }
+  }, 200);
+
   // ---- Drupal-controlled wiki link soft-gate modal ----
   var SG_STORE = "gs-softgate-dismissed";
   function sgScriptHasFlag() {
@@ -258,9 +314,10 @@
   function unlockOpen() {
     return !!d.querySelector(".gs-unlock");
   }
+  function unlockBlocking() { return unlockOpen() || unlockPending; }
   function renderSoftGate(cfg) {
     if (!cfg || !cfg.show || d.querySelector(".gs-softgate")) return;
-    if (licenceAckOpen() || unlockOpen()) {
+    if (!licenceSettled() || unlockBlocking()) {
       setTimeout(function () { waitAndShowSoftGate(cfg); }, 800);
       return;
     }
@@ -305,13 +362,13 @@
   }
   function waitAndShowSoftGate(cfg) {
     var delayMs = Math.max(0, Number(cfg.delay_seconds || 0)) * 1000;
-    if (licenceAckOpen() || unlockOpen()) {
+    if (!licenceSettled() || unlockBlocking()) {
       var done = false;
       var obs = null;
       var poll = null;
       function check() {
         if (done) return;
-        if (!licenceAckOpen() && !unlockOpen()) {
+        if (licenceSettled() && !unlockBlocking()) {
           done = true;
           if (poll) clearInterval(poll);
           if (obs) obs.disconnect();

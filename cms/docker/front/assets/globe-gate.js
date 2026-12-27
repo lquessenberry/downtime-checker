@@ -86,14 +86,29 @@
     });
   }
 
+  // Permissions unknown (session unreadable): keep restricted layers off but let
+  // known public layers open. Uses the last package list this browser saw, else
+  // the built-in copy of the package lock list.
+  var FALLBACK = {"home":{"locked":["alpr-cameras","alpr-agencies","cctv-cameras","emergency-sirens","nohrsc-depth","nohrsc-swe"]},"radio":{"locked":["stream","amfm","mesh","community-*","sdr-*","jamming","cp-superdarn-radars","cp-global-ionosonde-network"]},"response":{"locked":["alpr-cameras","alpr-agencies","atlas-*","cctv-cameras","speed-cameras","jails-prisons","epa-tri","powerlines","wfigs-incidents","emergency-sirens"]},"roads":{"locked":["speed-cameras","alpr-cameras","cctv-cameras","bts-ports","nohrsc-depth","nohrsc-swe","powerlines"]},"sky":{"locked":["ntsb-aviation-accidents","faa-ats","faa-navaids","faa-uas-nofly","cp-global-space-centers-launch-sites","launches","ukout","caout","auout","inetglobal","cp-global-submarine-cable-landings","bases","alpr-cameras","alpr-agencies","jamming"]},"classroom":{"locked":["usgs-plates","cp-global-plate-tectonics","worldpop","cp-ancient-*","cp-global-ancient-*","cp-classic-european-castles","cp-ghost-towns-of-the-united-states"]}};
+  var CACHE = "gs-front-gate-packages";
+  function unknown() {
+    var pk = null;
+    try { pk = JSON.parse(localStorage.getItem(CACHE) || "null"); } catch (e) { pk = null; }
+    packages = pk && typeof pk === "object" ? pk : FALLBACK;
+    enforced = true; owned = [];
+    G.unknown = true;
+  }
+  var got = false;
   fetch("/gs-auth/session", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (s) {
-      if (!s) return null;
-      enforced = !!(s.gating && s.gating.enforced);
+      if (!s || !s.gating) { unknown(); return null; }
+      got = true;
+      try { localStorage.setItem(CACHE, JSON.stringify(s.packages || {})); } catch (e) { /* private mode */ }
+      enforced = !!s.gating.enforced;
       packages = s.packages || {};
       return verify(s.token).then(function (c) { owned = c && c.pk ? c.pk : []; });
     })
-    .catch(function () { enforced = false; })
+    .catch(function () { if (!got) unknown(); })
     .then(finish);
 })();
