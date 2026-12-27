@@ -195,6 +195,7 @@
         "<div style='font-family:sans-serif;line-height:1.45'>" +
         "<b>" + esc(t.name) + "</b>" +
         (t.dateLabel ? " · <span>" + esc(t.dateLabel) + "</span>" : "") + "<br/>" +
+        ((key === "bp-solomon-districts" || key === "bp-age-babylon-persia") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + t.name) : "") +
         (t.scripture || t.ref ? "Scripture: <b>" + esc(t.scripture || t.ref) + "</b><br/>" : "") +
         esc(t.desc || "") + "</div>"
     });
@@ -246,7 +247,7 @@
         "<div style='font-family:sans-serif;line-height:1.45'>" +
         "<b>" + esc(pin.name) + "</b>" +
         (pin.dateLabel ? " (" + esc(pin.dateLabel) + ")" : "") + "<br/>" +
-        ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
+        ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities" || key === "bp-age-babylon-persia" || key === "bp-solomon-districts" || key === "bp-deportations") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
         (pin.scripture || pin.ref ? "Scripture: <b>" + esc(pin.scripture || pin.ref) + "</b><br/>" : "") +
         esc(pin.desc || pin.reason || pin.summary || "") + "</div>"
     });
@@ -441,7 +442,7 @@
             '<span class="br5-badge is-amber">' + esc(st.statue) + '</span>' +
             '<span class="br5-badge">' + esc(st.beast) + '</span>' +
           '</div>' +
-          ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + st.title) : "") +
+          ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-age-babylon-persia") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + st.title) : "") +
           '<div class="br5-note" style="color:#e2e8f0;margin:4px 0 8px;">' + esc(st.summary) + '</div>' +
           '<div class="br5-row">' +
             st.scripture.split(";").map(function (ref) {
@@ -471,7 +472,7 @@
               '<span><span class="br5-swatch" style="background:' + esc(pin.color) + ';margin-right:6px;"></span><b>' + esc(maybeHebrew(pin.name)) + '</b></span>' +
               '<span class="br5-badge is-green">' + esc(pin.dateLabel) + '</span>' +
             '</div>' +
-            ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
+            ((key === "bp-age-greece-diadochi" || key === "bp-age-rome-divided" || key === "bp-roman-legions" || key === "bp-exodus-routes" || key === "bp-levitical-cities" || key === "bp-age-babylon-persia" || key === "bp-solomon-districts" || key === "bp-deportations") && root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + (pin.pictureName || pin.name)) : "") +
             '<div class="br5-note">' + esc(pin.desc) + '</div>' +
             (pin.scripture ? '<div class="br5-row">' +
               '<button type="button" class="br5-ref-btn" data-ref="' + esc(pin.scripture) + '">' + esc(pin.scripture) + '</button>' +
@@ -1099,6 +1100,7 @@
           data.fortifiedCities.map(function (c, i) {
             return '<div class="br5-item" data-fc="' + i + '">' +
               '<div class="br5-row" style="justify-content:space-between;"><b>' + esc(c.name) + '</b><span class="br5-badge is-amber">' + esc(c.dateLabel) + '</span></div>' +
+              (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + c.name) : "") +
               '<div class="br5-note">' + esc(c.desc) + '</div>' +
               '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">' + esc(c.ref) + '</button></div>' +
             '</div>';
@@ -1107,6 +1109,7 @@
             return '<div class="br5-item" data-sd="' + i + '">' +
               '<div class="br5-row" style="justify-content:space-between;"><span><span class="br5-swatch" style="background:' + esc(d.color) + ';margin-right:6px;"></span><b>' + esc(d.name) + '</b></span>' +
               '<button type="button" class="br5-ref-btn" data-ref="' + esc(d.ref) + '">' + esc(d.ref) + '</button></div>' +
+              (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + d.name) : "") +
             '</div>';
           }).join("") +
         '</div>';
@@ -1240,6 +1243,7 @@
             d.points.forEach(function (pt) { flat.push(pt[0], pt[1]); });
             addEntity(key, {
               name: d.name,
+              description: "<b>" + esc(d.name) + "</b><br/>" + (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + d.name) : "") + esc(d.summary),
               polyline: {
                 positions: Cesium.Cartesian3.fromDegreesArray(flat),
                 width: 6,
@@ -1248,12 +1252,13 @@
               }
             });
             var last = d.points[d.points.length - 1];
-            drawPin(key, { name: d.destName, lat: last[1], lon: last[0], dateLabel: d.dateLabel, color: d.color, ref: d.ref, desc: d.summary }, 12);
+            drawPin(key, { name: d.destName, pictureName: d.name, lat: last[1], lon: last[0], dateLabel: d.dateLabel, color: d.color, ref: d.ref, desc: d.summary }, 12);
           }
         });
         listEl.innerHTML = filtered.map(function (d) {
           return '<div class="br5-item">' +
             '<div class="br5-row" style="justify-content:space-between;"><span><span class="br5-swatch" style="background:' + esc(d.color) + ';margin-right:6px;"></span><b>' + esc(d.name) + '</b></span><span class="br5-badge is-amber">' + esc(d.dateLabel) + '</span></div>' +
+            (root.GsaBibleScenesHtml ? root.GsaBibleScenesHtml(key + "|" + d.name) : "") +
             '<div class="br5-note">' + esc(d.summary) + '</div>' +
             '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(d.ref) + '">Read ' + esc(d.ref) + ' (KJV)</button></div>' +
           '</div>';

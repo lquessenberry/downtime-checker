@@ -708,7 +708,7 @@
     out.push('<span class="bf-event be-event" data-year-start="' + esc(item.yearStart) + '" data-year-end="' + esc(item.yearEnd) + '">' +
       '<span class="bf-text">' + esc(item.summary || "") + "</span>" +
       '<span class="bf-ref">Scripture: ' + esc(item.scripture || "") + "</span></span>");
-    if ((item.xlKey === "bt-terr-patriarchs" || item.xlKey === "bt-terr-tribes" || item.xlKey === "bt-terr-empires" || item.xlKey === "bt-terr-jesus" || item.xlKey === "bt-terr-roman") && root.GsaBibleScenesHtml) {
+    if ((item.xlKey === "bt-terr-patriarchs" || item.xlKey === "bt-terr-tribes" || item.xlKey === "bt-terr-empires" || item.xlKey === "bt-terr-jesus" || item.xlKey === "bt-terr-roman" || item.xlKey === "bt-terr-united" || item.xlKey === "bt-terr-divided") && root.GsaBibleScenesHtml) {
       var terrPic = root.GsaBibleScenesHtml(item.xlKey + "|" + item.name);
       if (terrPic) out.splice(1, 0, terrPic);
     }

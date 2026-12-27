@@ -85,3 +85,6 @@
 
 /* GS-347: show complete images of the Exodus, Conquest, and Judges. */
 .bsp-img[src*="/exodus-judges-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-348: show complete images of the United Kingdom and Divided Kingdom & Exile. */
+.bsp-img[src*="/kingdoms-"] { object-fit: contain; background: #080e1b; }
