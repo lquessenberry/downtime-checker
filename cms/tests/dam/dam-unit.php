@@ -92,4 +92,20 @@ foreach ($files as $file) {
 }
 $ok('PyrateRadio screenshots stay in the catalog', $pyrate);
 
+$beauty = FALSE;
+$will = FALSE;
+foreach ($files as $file) {
+  foreach (Catalog::assets(Catalog::readJson($file)) as $asset) {
+    $path = (string) ($asset['path'] ?? '');
+    if (str_contains($path, 'gs_dam/assets/beauty/captures/globalsims-earthquake-intensity-rings')) {
+      $beauty = in_array('earthquake', $asset['tags'] ?? [], TRUE) && ($asset['credit'] ?? '') !== '';
+    }
+    if (str_contains($path, 'section-people-bible-paintings')) {
+      $will = str_contains((string) ($asset['credit'] ?? ''), 'Will Casey');
+    }
+  }
+}
+$ok('new earthquake capture is cataloged with tags and credit', $beauty);
+$ok('Will Casey people banner is cataloged with credit', $will);
+
 exit($fail === 0 ? 0 : 1);

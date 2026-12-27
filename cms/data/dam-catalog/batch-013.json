@@ -1,13 +1,1034 @@
 {
   "format": "gs-dam-catalog-v1",
-  "generated_at": "2026-12-27T02:13:13Z",
+  "generated_at": "2026-12-27T03:04:53Z",
   "batch": {
     "index": 13,
-    "size": 42,
+    "size": 77,
     "total_batches": 13,
-    "total_assets": 1002
+    "total_assets": 1037
   },
   "assets": [
+    {
+      "id": "url:56fe08c99dc8cebaef782263a4a523107de5a5c76659cd422d65326e9950d7da",
+      "path": "",
+      "remote_url": "https://noglobe.app/visuals/hero-noglobe.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 0,
+      "sha256": "56fe08c99dc8cebaef782263a4a523107de5a5c76659cd422d65326e9950d7da",
+      "checksum_kind": "url",
+      "width": null,
+      "height": null,
+      "domains": [
+        "noglobe.app"
+      ],
+      "section": "landing",
+      "feature": "hero",
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "brand-hero"
+      ],
+      "alt": "noglobe.app homepage hero",
+      "credit": "noglobe.app live homepage hero plate",
+      "source": "live-brand-homepage",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "https://noglobe.app/",
+          "role": "hero"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 40
+      },
+      "storage": "remote-reference"
+    },
+    {
+      "id": "url:df696d265db6052e0a0c79a4babf99f9059a718f484b0c0fe51b0ff2edf72fbe",
+      "path": "",
+      "remote_url": "https://quietearth.app/visuals/hero-quietearth.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 0,
+      "sha256": "df696d265db6052e0a0c79a4babf99f9059a718f484b0c0fe51b0ff2edf72fbe",
+      "checksum_kind": "url",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app"
+      ],
+      "section": "landing",
+      "feature": "hero",
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "brand-hero"
+      ],
+      "alt": "quietearth.app homepage hero",
+      "credit": "quietearth.app live homepage hero plate",
+      "source": "live-brand-homepage",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "https://quietearth.app/",
+          "role": "hero"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 40
+      },
+      "storage": "remote-reference"
+    },
+    {
+      "id": "url:33aadabbbf7a1c3de30c5c85ebfcddcee1069e08d1fbcbcc65140044429b118e",
+      "path": "",
+      "remote_url": "https://sdr-mesh.app/visuals/hero-sdr-mesh.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 0,
+      "sha256": "33aadabbbf7a1c3de30c5c85ebfcddcee1069e08d1fbcbcc65140044429b118e",
+      "checksum_kind": "url",
+      "width": null,
+      "height": null,
+      "domains": [
+        "sdr-mesh.app"
+      ],
+      "section": "landing",
+      "feature": "hero",
+      "tags": [
+        "hero",
+        "beauty-shot",
+        "brand-hero"
+      ],
+      "alt": "sdr-mesh.app homepage hero",
+      "credit": "sdr-mesh.app live homepage hero plate",
+      "source": "live-brand-homepage",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "https://sdr-mesh.app/",
+          "role": "hero"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 40
+      },
+      "storage": "remote-reference"
+    },
+    {
+      "id": "sha256:08b2613a0e19b15fe8a5fadb1db9e8e20077b8f70a25bad65c25691e579c9f42",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalbiblehistory-nebuchadnezzar-kingdoms-panel-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 151944,
+      "sha256": "08b2613a0e19b15fe8a5fadb1db9e8e20077b8f70a25bad65c25691e579c9f42",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "layers",
+      "feature": "bp-nebuchadnezzar-kingdoms",
+      "tags": [
+        "beauty-shot",
+        "interactive",
+        "nebuchadnezzar",
+        "new-capture",
+        "panel",
+        "will-casey",
+        "will-casey-art"
+      ],
+      "alt": "Global Bible History Nebuchadnezzar's Kingdoms panel with Daniel's vision illustration, kingdom expansion playback controls and timeline beside a highlighted Babylon region",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:eed81772f26a4b4460649c08166e767ec864bd0e8daecaa425d9cda20b5a4f79",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 281614,
+      "sha256": "eed81772f26a4b4460649c08166e767ec864bd0e8daecaa425d9cda20b5a4f79",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "layers",
+      "feature": "be-paul",
+      "tags": [
+        "beauty-shot",
+        "bible-history",
+        "journeys",
+        "new-capture",
+        "paul"
+      ],
+      "alt": "Global Bible History map of the Mediterranean with coloured lines tracing the Apostle Paul's missionary journeys",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0c9b8e52de4bacc3146e20d9453eb31839afe33770fc84708d93e8cd3888e80f",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 169966,
+      "sha256": "0c9b8e52de4bacc3146e20d9453eb31839afe33770fc84708d93e8cd3888e80f",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "layers",
+      "feature": "bt-terr-tribes",
+      "tags": [
+        "beauty-shot",
+        "bible-history",
+        "layers",
+        "new-capture",
+        "twelve-tribes"
+      ],
+      "alt": "Global Bible History map of the Levant with the twelve tribes of Israel territories shown as coloured regions",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b14772b2583df518452f4ac5ba1cdabd9cbb7cc80f5cbbdd1b505e0840acd5cd",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalhistory-eastern-front-europe-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 334606,
+      "sha256": "b14772b2583df518452f4ac5ba1cdabd9cbb7cc80f5cbbdd1b505e0840acd5cd",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalhistory.app"
+      ],
+      "section": "layers",
+      "feature": "eastfront",
+      "tags": [
+        "beauty-shot",
+        "eastern-front",
+        "history",
+        "layers",
+        "new-capture",
+        "weak"
+      ],
+      "alt": "Global History satellite map of Eastern Europe with orange Eastern Front history markers",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6492cecf26d529491763df4a6e638ce54e70d460cb15e5032aee016829ed303e",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalhistory-napoleonic-battles-europe-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 310854,
+      "sha256": "6492cecf26d529491763df4a6e638ce54e70d460cb15e5032aee016829ed303e",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalhistory.app"
+      ],
+      "section": "layers",
+      "feature": "napoleonic",
+      "tags": [
+        "beauty-shot",
+        "history",
+        "layers",
+        "napoleonic",
+        "new-capture"
+      ],
+      "alt": "Global History satellite map of Europe with orange Napoleonic battle markers across France, Spain, Italy, Germany and Eastern Europe",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b69937cf09a05e8b7b7b1aac9410d7d5e98bcedd41cf52be0edb34ec08bf4d89",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalstatus-ships-atlantic-africa-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 162620,
+      "sha256": "b69937cf09a05e8b7b7b1aac9410d7d5e98bcedd41cf52be0edb34ec08bf4d89",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "layers",
+      "feature": "ships",
+      "tags": [
+        "beauty-shot",
+        "globe",
+        "layers",
+        "new-capture",
+        "ships"
+      ],
+      "alt": "Global Status globe with the ships layer showing turquoise vessel markers across the Atlantic, Mediterranean and around Africa",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e23473c8254b8345251110fdd821782773fe3b1f90e699c0b43fc1a6dba7716",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalstatus-wildfires-earthquakes-africa-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 165646,
+      "sha256": "3e23473c8254b8345251110fdd821782773fe3b1f90e699c0b43fc1a6dba7716",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "layers",
+      "feature": "wildfires+quakes",
+      "tags": [
+        "beauty-shot",
+        "earthquakes",
+        "layers",
+        "new-capture",
+        "wildfires"
+      ],
+      "alt": "Global Status globe over Africa with wildfire and earthquake map layers showing clusters of active fires and seismic events",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3b0557df0f137bf443a14f9130a671326eddd6396cd4885c5459933b2d7d1347",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalwarhistory-western-front-france-belgium-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 259366,
+      "sha256": "3b0557df0f137bf443a14f9130a671326eddd6396cd4885c5459933b2d7d1347",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalwarhistory.app"
+      ],
+      "section": "layers",
+      "feature": "westfront",
+      "tags": [
+        "beauty-shot",
+        "new-capture",
+        "war-history",
+        "western-front"
+      ],
+      "alt": "Global War History satellite map of France and Belgium with blue Western Front battle markers clustered in northern France",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f840b649454e5e2042089ad64c03f59a3d6def3f3df935a7e785c906be37650d",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/noglobe-gleason-map-flat-disk-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 162334,
+      "sha256": "f840b649454e5e2042089ad64c03f59a3d6def3f3df935a7e785c906be37650d",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "noglobe.app"
+      ],
+      "section": "layers",
+      "feature": "fe-gleason",
+      "tags": [
+        "beauty-shot",
+        "flat-map",
+        "gleason",
+        "layers",
+        "new-capture"
+      ],
+      "alt": "NoGlobe app showing the circular Gleason flat earth world map with coloured countries on a disk projection",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3e9b3a1a2cf43448e489b3492af74f9ec7336f3b8e825a16d0ae6e1404783024",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/noglobe-star-trails-flat-disk-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 175286,
+      "sha256": "3e9b3a1a2cf43448e489b3492af74f9ec7336f3b8e825a16d0ae6e1404783024",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "noglobe.app"
+      ],
+      "section": "layers",
+      "feature": "fe-stars",
+      "tags": [
+        "beauty-shot",
+        "flat-map",
+        "new-capture",
+        "panel",
+        "star-trails"
+      ],
+      "alt": "NoGlobe flat disk satellite map with the Star Trails panel comparing globe model and flat model long-exposure star trail photos",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:fbb6cf3b000174f071c3f573f5cfe8f328232a20d2ea073988afac7ee553ab32",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/quietearth-power-plants-europe-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 217874,
+      "sha256": "fbb6cf3b000174f071c3f573f5cfe8f328232a20d2ea073988afac7ee553ab32",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "quietearth.app"
+      ],
+      "section": "layers",
+      "feature": "powerplants",
+      "tags": [
+        "beauty-shot",
+        "globe",
+        "layers",
+        "new-capture",
+        "power-plants"
+      ],
+      "alt": "Quiet Earth globe over Europe and Africa with the power plants layer showing coloured markers across the continents",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:411f3a17dfeff3b685d2432d47364ed9142bc7eaf141abf7cddff1ec0a2b9364",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/quietearth-world-population-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 123678,
+      "sha256": "411f3a17dfeff3b685d2432d47364ed9142bc7eaf141abf7cddff1ec0a2b9364",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "quietearth.app"
+      ],
+      "section": "layers",
+      "feature": "worldpop",
+      "tags": [
+        "beauty-shot",
+        "globe",
+        "layers",
+        "new-capture",
+        "population"
+      ],
+      "alt": "Quiet Earth globe over Asia with the world population layer shading India, China and Southeast Asia in purple, pink and green by population density",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4d7b9340a6e2b8fde5f6e5ca4e38e0e857673eae6ec56a84d22fc1ac3f1c83aa",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 329000,
+      "sha256": "4d7b9340a6e2b8fde5f6e5ca4e38e0e857673eae6ec56a84d22fc1ac3f1c83aa",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "sdr-mesh.app"
+      ],
+      "section": "layers",
+      "feature": "amfm",
+      "tags": [
+        "am-fm",
+        "beauty-shot",
+        "europe",
+        "new-capture",
+        "radio"
+      ],
+      "alt": "SDR Mesh satellite view of Europe with blue AM and FM radio station markers from Spain and France to Italy and Turkey",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b4fcb258d7fa637948b20b8024d6759d4add0ac456e38fd7de3ca5736ead394a",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/sdr-mesh-streaming-stations-north-america-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 163586,
+      "sha256": "b4fcb258d7fa637948b20b8024d6759d4add0ac456e38fd7de3ca5736ead394a",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "sdr-mesh.app"
+      ],
+      "section": "layers",
+      "feature": "stream",
+      "tags": [
+        "beauty-shot",
+        "layers",
+        "new-capture",
+        "radio",
+        "streaming"
+      ],
+      "alt": "SDR Mesh globe over North America with purple streaming radio station markers across the United States and Canada",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e4e43871dcea2250723bfe144f03a7c252092385b63cea6062d725a341cca235",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-layers-ships-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 158584,
+      "sha256": "e4e43871dcea2250723bfe144f03a7c252092385b63cea6062d725a341cca235",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "layers",
+      "feature": "section-layers-ships-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "layers",
+        "new-capture",
+        "section-banner"
+      ],
+      "alt": "Section banner for layers: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:55ee543423a36d48dc50c72fe31c0f0fed0e7bc6434df7f1b1c7c3e63d315d59",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-locations-world-population-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 153404,
+      "sha256": "55ee543423a36d48dc50c72fe31c0f0fed0e7bc6434df7f1b1c7c3e63d315d59",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "locations",
+      "feature": "section-locations-world-population-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "locations",
+        "new-capture",
+        "section-banner"
+      ],
+      "alt": "Section banner for locations: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:72151b67f558aa899477f4d1d74849bc927f0e745d3e316c5923da1ab20b1ab8",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-news-wildfires-earthquakes-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 163196,
+      "sha256": "72151b67f558aa899477f4d1d74849bc927f0e745d3e316c5923da1ab20b1ab8",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "news",
+      "feature": "section-news-wildfires-earthquakes-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "new-capture",
+        "news",
+        "section-banner"
+      ],
+      "alt": "Section banner for news: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:07998c566a1f81cf97d7dc9be38e59006d63bbd6b6fd099fad2b2ac37fb2d6b0",
+      "path": "cms/web/modules/custom/gs_demo/assets/world-110m.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 58204,
+      "sha256": "07998c566a1f81cf97d7dc9be38e59006d63bbd6b6fd099fad2b2ac37fb2d6b0",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "world 110m",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2471ed5b12be38fea348fd6ad0789b93e16d83b62244218c2fb910c478352db3",
+      "path": "cms/web/sites/default/files/media-icons/generic/audio.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 5294,
+      "sha256": "2471ed5b12be38fea348fd6ad0789b93e16d83b62244218c2fb910c478352db3",
+      "checksum_kind": "sha256",
+      "width": 180,
+      "height": 180,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "audio",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4c57eb25e1020ed7257d1f2bd0c94810b7f338bda77d4be6604abec13c577dee",
+      "path": "cms/web/sites/default/files/media-icons/generic/generic.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 3900,
+      "sha256": "4c57eb25e1020ed7257d1f2bd0c94810b7f338bda77d4be6604abec13c577dee",
+      "checksum_kind": "sha256",
+      "width": 180,
+      "height": 180,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "generic",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2e94d6528bd3e510cceffedfc03066f6d2db7035c989dfc4cdfa215cff981880",
+      "path": "cms/web/sites/default/files/media-icons/generic/no-thumbnail.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 7318,
+      "sha256": "2e94d6528bd3e510cceffedfc03066f6d2db7035c989dfc4cdfa215cff981880",
+      "checksum_kind": "sha256",
+      "width": 180,
+      "height": 180,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "no thumbnail",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0c3fe83b32825a260c5263fcc1055bdf639e8298300f68c1e17e4e4ea0ceb9eb",
+      "path": "cms/web/sites/default/files/media-icons/generic/video.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 4156,
+      "sha256": "0c3fe83b32825a260c5263fcc1055bdf639e8298300f68c1e17e4e4ea0ceb9eb",
+      "checksum_kind": "sha256",
+      "width": 180,
+      "height": 180,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "video",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:36d98b4f464286c192d87a94aa13af6ebc08cdb9a4a6031ec2a70b6d07118eac",
+      "path": "docs/review/quakes-81-headless.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 237996,
+      "sha256": "36d98b4f464286c192d87a94aa13af6ebc08cdb9a4a6031ec2a70b6d07118eac",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 813,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "quakes 81 headless",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:cbeb97299ad4fee9ae13d45ffe3beb814ed95bf52c7c0a5dcb6470ce69cd3020",
+      "path": "globalstatus/apple-touch-icon.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 71623,
+      "sha256": "cbeb97299ad4fee9ae13d45ffe3beb814ed95bf52c7c0a5dcb6470ce69cd3020",
+      "checksum_kind": "sha256",
+      "width": 180,
+      "height": 180,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "apple touch icon",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:95be2b82509e10a5b722eea5e2d06dcfc4aefc69f908109bf3f7c9452a121811",
+      "path": "globalstatus/icon-192.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 80816,
+      "sha256": "95be2b82509e10a5b722eea5e2d06dcfc4aefc69f908109bf3f7c9452a121811",
+      "checksum_kind": "sha256",
+      "width": 192,
+      "height": 192,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "other",
+      "feature": "",
+      "tags": [
+        "project-asset"
+      ],
+      "alt": "icon 192",
+      "credit": "Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
     {
       "id": "sha256:4a62fbc80a7ac159a2259a48201889781e91601fd99b4682557890f827fe1300",
       "path": "globalstatus/icon-512.png",
@@ -178,6 +1199,47 @@
       },
       "storage": "reference",
       "duplicate_of": "globalstatus/icons/satellite.png"
+    },
+    {
+      "id": "sha256:e5af0a4a2d58df641546819fc3f31829c6609bab3ef9ededadb962d716e7d782",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-people-bible-paintings-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 225054,
+      "sha256": "e5af0a4a2d58df641546819fc3f31829c6609bab3ef9ededadb962d716e7d782",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "section-people-bible-paintings-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "bible-history",
+        "composed",
+        "composed-section",
+        "gradient",
+        "new-capture",
+        "people",
+        "section-banner",
+        "will-casey"
+      ],
+      "alt": "Section banner for people: bright gradient pattern blended with a Will Casey Bible illustration",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
     },
     {
       "id": "sha256:93f9c0692c76b2d7854b89a4f2f11d6cb5afd04df8d65d651615dfba7c3f941e",
@@ -1537,6 +2599,197 @@
       "storage": "reference"
     },
     {
+      "id": "sha256:689e9b2865b29042dec1120553f3b90fda73b3832a702b4e54afe3559cb969a0",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 375016,
+      "sha256": "689e9b2865b29042dec1120553f3b90fda73b3832a702b4e54afe3559cb969a0",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "earthquake",
+      "tags": [
+        "beauty-shot",
+        "earthquake",
+        "full-effect",
+        "interactive",
+        "new-capture",
+        "simulation"
+      ],
+      "alt": "Global Sims earthquake simulator showing nested shaking intensity rings in red, orange, yellow and green around the epicentre on satellite terrain",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ff483d34f6d580be5acbd97e89554f9c3a8be5f9b3e8a23093f8af0c1759e74f",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 203842,
+      "sha256": "ff483d34f6d580be5acbd97e89554f9c3a8be5f9b3e8a23093f8af0c1759e74f",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "hurricane",
+      "tags": [
+        "beauty-shot",
+        "full-effect",
+        "hurricane",
+        "interactive",
+        "new-capture",
+        "simulation"
+      ],
+      "alt": "Global Sims hurricane simulator showing a Category 5 spiral storm with a clear eye over the Gulf of Mexico coast",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:637594334f1559e513f62a4a3413106803f204bdb0a7b7e373371ab034f92699",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 168580,
+      "sha256": "637594334f1559e513f62a4a3413106803f204bdb0a7b7e373371ab034f92699",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "volcano",
+      "tags": [
+        "beauty-shot",
+        "full-effect",
+        "interactive",
+        "new-capture",
+        "simulation",
+        "volcano"
+      ],
+      "alt": "Global Sims volcano simulator showing a Vesuvius eruption with concentric ash and hazard rings over the Bay of Naples, Italy",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f9a8a07a9719608bb1eb82f10fb987873f9c963d70f4b9ed0941ad6e3edf0423",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-wildfire-burn-scar-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 286324,
+      "sha256": "f9a8a07a9719608bb1eb82f10fb987873f9c963d70f4b9ed0941ad6e3edf0423",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "wildfire",
+      "tags": [
+        "beauty-shot",
+        "full-effect",
+        "interactive",
+        "new-capture",
+        "simulation",
+        "wildfire"
+      ],
+      "alt": "Global Sims wildfire simulator showing an elongated burn scar with an active orange flame front spreading across dry hills",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:493cbc93c1569aac2e84d396b76a727cb57fa7356d2c378a72f9dde597c06c89",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-simulations-earthquake-rings-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 305500,
+      "sha256": "493cbc93c1569aac2e84d396b76a727cb57fa7356d2c378a72f9dde597c06c89",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "simulations",
+      "feature": "section-simulations-earthquake-rings-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "new-capture",
+        "section-banner",
+        "simulations"
+      ],
+      "alt": "Section banner for simulations: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
       "id": "sha256:f2bc826c9cc21f13aa7e8c73d835e950077261ea0decb0e279c0155eca940c79",
       "path": "cms/docs/walkthrough/shots/wiki-pyrateradio-bands.png",
       "remote_url": "",
@@ -1733,6 +2986,45 @@
           "role": "documentation"
         }
       ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a92e0d824ee8796da758a1700f0c144a40d115c1def4f652e62f2984b09e4812",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-wiki-wildfire-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 248204,
+      "sha256": "a92e0d824ee8796da758a1700f0c144a40d115c1def4f652e62f2984b09e4812",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "section-wiki-wildfire-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "new-capture",
+        "section-banner",
+        "wiki"
+      ],
+      "alt": "Section banner for wiki: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
       "memorial": false,
       "county_only": false,
       "focal": {

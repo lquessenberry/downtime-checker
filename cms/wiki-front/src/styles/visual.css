@@ -1,15 +1,22 @@
-/* Staging Astro visual system. Full-bleed heroes, overlay titles, section patterns. */
+/* Staging Astro visual system. Bright full-bleed heroes, vivid section patterns. */
+body,
+main {
+  background: #122033;
+}
 .gs-hero {
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  height: min(72vh, 42rem);
+  height: min(74vh, 44rem);
   min-height: 26rem;
   overflow: hidden;
-  background: #071018;
+  background:
+    radial-gradient(40rem 18rem at 80% 10%, color-mix(in srgb, var(--accent-line) 45%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, #102038), #0b1730 55%, #13263a);
 }
 .gs-hero picture,
-.gs-hero img {
+.gs-hero img,
+.gs-hero__people {
   position: absolute;
   inset: 0;
   display: block;
@@ -20,16 +27,25 @@
   object-fit: cover;
   object-position: var(--gs-hero-pos, center);
 }
-.gs-hero[data-crop="globe"] img { transform: scale(1.62); object-position: center 46%; }
-.gs-hero[data-crop="quake"] img { transform: scale(1.95); object-position: 34% 44%; }
-.gs-hero[data-crop="place"] img { transform: scale(1.28); object-position: 62% 40%; }
-.gs-hero[data-crop="map"] img { transform: scale(1.08); object-position: var(--gs-hero-pos, center 42%); }
+.gs-hero[data-crop="globe-fill"] img { transform: scale(2.15); object-position: center 40%; }
+.gs-hero[data-crop="disk-fill"] img { transform: scale(1.95); object-position: center 46%; }
+.gs-hero[data-crop="sim"] img { transform: scale(1.18); object-position: var(--gs-hero-pos, 42% 48%); }
+.gs-hero[data-crop="map"] img { transform: scale(1.08); object-position: var(--gs-hero-pos, center 46%); }
+.gs-hero[data-crop="banner"] img { transform: scale(1.04); object-position: var(--gs-hero-pos, 70% center); }
+.gs-hero[data-crop="painting"] img { transform: scale(1.22); object-position: 84% center; }
+.gs-hero__people {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(255, 214, 140, .55), transparent 18%),
+    radial-gradient(circle at 72% 42%, transparent 0 7rem, rgba(255,255,255,.18) 7rem 7.2rem, transparent 7.3rem),
+    radial-gradient(circle at 72% 42%, transparent 0 11rem, rgba(255,255,255,.12) 11rem 11.2rem, transparent 11.3rem),
+    linear-gradient(115deg, #f59e0b 0%, #fb7185 38%, #7c3aed 72%, #0ea5e9 100%);
+}
 .gs-hero__shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(5,7,13,.08) 0%, rgba(5,7,13,.04) 36%, rgba(5,7,13,.42) 68%, rgba(8,14,24,.88) 100%),
-    linear-gradient(90deg, rgba(5,7,13,.42), transparent 46%);
+    linear-gradient(180deg, rgba(8,16,28,.04) 0%, rgba(8,16,28,.08) 42%, rgba(8,16,28,.46) 74%, rgba(10,18,32,.78) 100%),
+    linear-gradient(90deg, rgba(8,16,28,.38), transparent 48%);
   pointer-events: none;
 }
 .gs-hero__copy {
@@ -39,23 +55,21 @@
   bottom: 0;
   transform: translateX(-50%);
   width: min(72rem, calc(100% - 2.5rem));
-  padding: 0 0 2.6rem;
+  padding: 0 0 2.4rem;
 }
 .gs-hero h1 {
   max-width: 18ch;
-  text-shadow: 0 2px 22px rgba(0,0,0,.62);
+  text-shadow: 0 2px 22px rgba(0,0,0,.55);
 }
 .gs-hero .wiki-lede {
   max-width: 42rem;
-  color: color-mix(in srgb, var(--text) 94%, white);
+  color: #f8fafc;
 }
-.gs-hero .wiki-pills { margin: .7rem 0 0; }
-.wiki-sr-header {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+.wiki-credit {
+  max-width: 72rem;
+  margin: .7rem auto 0;
+  color: var(--muted);
+  font-size: .86rem;
 }
 .wiki-index,
 .wiki-article {
@@ -74,7 +88,8 @@
 .wiki-article > .wiki-cta,
 .wiki-article > .wiki-foot,
 .wiki-article > .wiki-note,
-.wiki-article > .wiki-pills {
+.wiki-article > .wiki-pills,
+.wiki-article > .wiki-credit {
   max-width: 72rem;
   margin-left: auto;
   margin-right: auto;
@@ -90,75 +105,107 @@
 .wiki-index[data-gs-section="wiki-index"]::before,
 .wiki-article[data-gs-section="wiki"]::before {
   background:
-    radial-gradient(46rem 20rem at 100% -4%, color-mix(in srgb, #22d3ee 28%, transparent), transparent 62%),
-    radial-gradient(28rem 16rem at 0% 18%, color-mix(in srgb, #10b981 18%, transparent), transparent 58%),
-    repeating-linear-gradient(90deg, transparent 0 26px, rgba(34,211,238,.11) 26px 27px),
-    repeating-linear-gradient(0deg, transparent 0 26px, rgba(16,185,129,.08) 26px 27px);
+    radial-gradient(50rem 22rem at 100% -6%, rgba(250, 204, 21, .34), transparent 58%),
+    radial-gradient(32rem 18rem at 0% 12%, rgba(14, 165, 233, .28), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(250,204,21,.16) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(14,165,233,.12) 22px 23px);
 }
 .wiki-article[data-gs-section="place"]::before {
   background:
-    radial-gradient(circle at 14% 8%, color-mix(in srgb, #34d399 26%, transparent), transparent 28%),
-    repeating-radial-gradient(circle at 82% 12%, transparent 0 16px, rgba(52,211,153,.16) 16px 17px),
-    repeating-radial-gradient(circle at 18% 78%, transparent 0 22px, rgba(14,165,233,.10) 22px 23px);
+    radial-gradient(circle at 12% 8%, rgba(217, 70, 239, .34), transparent 26%),
+    repeating-radial-gradient(circle at 84% 10%, transparent 0 14px, rgba(217,70,239,.22) 14px 15px),
+    repeating-radial-gradient(circle at 16% 80%, transparent 0 20px, rgba(56,189,248,.16) 20px 21px);
 }
 .wiki-article[data-gs-section="person"]::before {
   background:
-    linear-gradient(115deg, color-mix(in srgb, #f59e0b 22%, transparent), transparent 34%),
-    linear-gradient(180deg, transparent, color-mix(in srgb, #f97316 12%, transparent)),
-    repeating-linear-gradient(115deg, transparent 0 14px, rgba(245,158,11,.14) 14px 15px);
+    linear-gradient(120deg, rgba(245, 158, 11, .34), transparent 36%),
+    linear-gradient(200deg, rgba(251, 113, 133, .22), transparent 40%),
+    repeating-linear-gradient(120deg, transparent 0 12px, rgba(245,158,11,.20) 12px 13px);
 }
 .wiki-article[data-gs-section="layer"]::before {
   background:
-    repeating-linear-gradient(-18deg, transparent 0 12px, color-mix(in srgb, #38bdf8 22%, transparent) 12px 13px),
-    repeating-linear-gradient(18deg, transparent 0 28px, rgba(255,255,255,.05) 28px 29px),
-    radial-gradient(circle at 92% 8%, color-mix(in srgb, #0ea5e9 30%, transparent), transparent 26%);
+    repeating-linear-gradient(-18deg, transparent 0 11px, rgba(45, 212, 191, .24) 11px 12px),
+    repeating-linear-gradient(18deg, transparent 0 26px, rgba(255,255,255,.07) 26px 27px),
+    radial-gradient(circle at 92% 8%, rgba(14, 165, 233, .36), transparent 28%);
 }
 .wiki-article[data-gs-section="simulation"]::before {
   background:
-    radial-gradient(circle at 16% 10%, color-mix(in srgb, #f97316 34%, transparent), transparent 24%),
-    repeating-radial-gradient(circle at 16% 10%, transparent 0 18px, rgba(249,115,22,.20) 18px 19px),
-    repeating-radial-gradient(circle at 84% 70%, transparent 0 26px, rgba(251,146,60,.12) 26px 27px);
+    radial-gradient(circle at 18% 8%, rgba(249, 115, 22, .42), transparent 24%),
+    repeating-radial-gradient(circle at 18% 8%, transparent 0 16px, rgba(249,115,22,.28) 16px 17px),
+    repeating-radial-gradient(circle at 86% 72%, transparent 0 24px, rgba(250,204,21,.18) 24px 25px);
 }
 .wiki-article[data-gs-section="news"]::before,
 .wiki-index[data-gs-section="news"]::before {
   background:
-    radial-gradient(circle at 78% 0%, color-mix(in srgb, #38bdf8 26%, transparent), transparent 30%),
-    repeating-radial-gradient(circle at 78% 0%, transparent 0 20px, rgba(56,189,248,.14) 20px 21px),
-    linear-gradient(180deg, color-mix(in srgb, #0ea5e9 16%, transparent), transparent 28%);
+    radial-gradient(circle at 80% 0%, rgba(251, 146, 60, .34), transparent 30%),
+    repeating-radial-gradient(circle at 80% 0%, transparent 0 18px, rgba(251,146,60,.20) 18px 19px),
+    linear-gradient(180deg, rgba(14, 165, 233, .22), transparent 30%);
 }
-.wiki-group { margin-top: 2.2rem; }
-.wiki-cards {
+[data-gs-brand="globalbiblehistory.app"] .wiki-index::before,
+[data-gs-brand="globalbiblehistory.app"] .wiki-article::before {
+  background:
+    radial-gradient(40rem 18rem at 90% 0%, rgba(194, 142, 92, .38), transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 16px, rgba(194,142,92,.18) 16px 17px);
+}
+[data-gs-brand="noglobe.app"] .wiki-index::before,
+[data-gs-brand="noglobe.app"] .wiki-article::before {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, .28), transparent 34%),
+    repeating-radial-gradient(circle at 50% 0%, transparent 0 18px, rgba(56,189,248,.16) 18px 19px);
+}
+[data-gs-brand="sdr-mesh.app"] .wiki-index::before,
+[data-gs-brand="sdr-mesh.app"] .wiki-article::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(96, 165, 250, .18) 18px 19px),
+    radial-gradient(circle at 10% 0%, rgba(59, 130, 246, .30), transparent 28%);
+}
+[data-gs-brand="globalsims.app"] .wiki-index::before {
+  background:
+    repeating-radial-gradient(circle at 20% 0%, transparent 0 16px, rgba(249,115,22,.24) 16px 17px),
+    radial-gradient(circle at 20% 0%, rgba(249,115,22,.32), transparent 26%);
+}
+.wiki-group { margin-top: 2rem; }
+.wiki-cards,
+.wiki-list.wiki-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1.05rem;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1rem;
 }
 .wiki-card {
   display: grid;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--gs-card-bg) 78%, transparent);
+  background: color-mix(in srgb, var(--gs-card-bg) 70%, transparent);
   color: var(--text);
   text-decoration: none;
   min-height: 100%;
-  box-shadow: 0 12px 28px rgba(0,0,0,.22);
+  box-shadow: 0 12px 28px rgba(0,0,0,.18);
 }
-.wiki-card img {
+.wiki-card img,
+.wiki-card__people {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: center;
+  object-position: center 42%;
+  transform: scale(1.28);
 }
-.wiki-card span { display: block; padding: .9rem 1rem 1.05rem; font-weight: 650; }
+.wiki-card__people {
+  background:
+    radial-gradient(circle at 70% 42%, rgba(255, 214, 140, .7), transparent 22%),
+    linear-gradient(115deg, #f59e0b, #fb7185 42%, #7c3aed 78%, #0ea5e9);
+}
+.wiki-card span { display: block; padding: .85rem 1rem 1rem; font-weight: 650; }
+.wiki-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem auto 0; }
 .wiki-cta {
   margin-top: 2.4rem;
   padding: 1.3rem 1.4rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent-line) 18%, transparent), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-line) 22%, transparent), transparent 55%),
     var(--gs-card-bg);
 }
 .wiki-cta__btn {
@@ -173,7 +220,6 @@
   font-weight: 650;
 }
 .wiki-cta__links { color: var(--muted); }
-.wiki-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem auto 0; }
 .wiki-ref img { aspect-ratio: 16/9; object-fit: cover; }
 .gs-demo-open {
   display: inline-flex;
@@ -199,8 +245,14 @@ dialog.gs-demo-modal video { display: block; width: 100%; background: #000; }
 dialog.gs-demo-modal form { display: flex; justify-content: flex-end; padding: .6rem .8rem; }
 @media (max-width: 720px) {
   .gs-hero { min-height: 22rem; height: min(68vh, 32rem); }
-  .gs-hero[data-crop="quake"] img { transform: scale(2.15); object-position: 32% 42%; }
-  .gs-hero__copy { width: calc(100% - 1.5rem); padding-bottom: 1.6rem; }
+  .gs-hero[data-crop="globe-fill"] img { transform: scale(2.2); }
+  .gs-hero[data-crop="painting"] img { object-position: 78% center; }
+  .gs-hero__copy { width: calc(100% - 1.5rem); padding-bottom: 1.5rem; }
   .gs-hero h1 { max-width: none; }
-  .wiki-cards { grid-template-columns: 1fr; }
+  .wiki-cards,
+  .wiki-list.wiki-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .wiki-cards,
+  .wiki-list.wiki-cards { grid-template-columns: 1fr; }
 }

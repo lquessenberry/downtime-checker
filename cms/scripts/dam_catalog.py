@@ -146,6 +146,25 @@ def image_size(path: Path) -> tuple[int | None, int | None]:
         return None, None
 
 
+_BEAUTY_META: dict[str, dict] | None = None
+
+
+def beauty_meta(rel: str) -> dict:
+    global _BEAUTY_META
+    if _BEAUTY_META is None:
+        _BEAUTY_META = {}
+        path = repo_root() / "cms/web/modules/custom/gs_dam/assets/beauty/manifest.json"
+        if path.is_file():
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            for asset in payload.get("assets") or []:
+                file = str(asset.get("file") or "")
+                stem = Path(file).stem
+                _BEAUTY_META[stem] = asset
+                _BEAUTY_META[Path(file).name] = asset
+    stem = Path(rel).stem
+    return _BEAUTY_META.get(stem) or _BEAUTY_META.get(Path(rel).name) or {}
+
+
 def classify(rel: str, name: str) -> dict:
     lower = rel.lower().replace("\\", "/")
     tags: list[str] = []
@@ -174,6 +193,29 @@ def classify(rel: str, name: str) -> dict:
         if any(x in lower for x in ("user-", "crm", "billing", "mail", "ticket")):
             visibility = "staff"
             tags.append("private-admin")
+    elif "/gs_dam/assets/beauty/" in lower:
+        section = "landing"
+        tags += ["beauty-shot", "new-capture"]
+        source = "beauty-shots-2026-12"
+        license_name = "Project asset; credit the named creator"
+        meta = beauty_meta(rel)
+        if meta:
+            alt = str(meta.get("alt") or alt)
+            credit = str(meta.get("credits") or credit)
+            section = str(meta.get("section") or section)
+            feature = str(meta.get("feature") or Path(name).stem)
+            tags += [str(t) for t in (meta.get("tags") or [])]
+            if meta.get("domain"):
+                domains.append(str(meta["domain"]))
+            if meta.get("kind") == "composed":
+                tags.append("composed-section")
+            if "will casey" in credit.lower() or "will-casey" in " ".join(tags):
+                tags.append("will-casey")
+        if "section-people-bible" in lower:
+            credit = "Illustration by Will Casey for Global Bible History."
+            tags += ["will-casey", "people", "bible-history"]
+            domains = ["globalbiblehistory.app"]
+            section = "people"
     elif "/gs_marketing/assets/landing/" in lower:
         section = "landing"
         tags += ["beauty-shot", "landing", "baked-view"]
@@ -449,6 +491,7 @@ def write_batches(assets: list[dict], out_dir: Path, batch_size: int) -> dict:
         "roots": [
             "cms/docs/walkthrough/shots",
             "cms/web/modules/custom/gs_marketing/assets/landing",
+            "cms/web/modules/custom/gs_dam/assets/beauty",
             "cms/web/themes/custom",
             "globalstatus/media",
             "globalstatus/icons",

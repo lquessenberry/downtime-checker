@@ -1,24 +1,30 @@
 {
-  "total_assets": 1002,
-  "bytes_referenced": 132393382,
+  "total_assets": 1037,
+  "bytes_referenced": 139258414,
   "by_kind": {
     "audio": 2,
     "icon": 16,
-    "image": 891,
+    "image": 926,
     "video": 93
   },
   "by_visibility": {
-    "public": 319,
+    "public": 354,
     "staff": 683
   },
   "by_section": {
     "admin-ui": 2,
     "admin-walkthrough": 681,
     "app-media": 23,
+    "hero": 7,
     "icon": 34,
     "landing": 216,
-    "other": 9,
+    "layers": 15,
+    "locations": 1,
+    "news": 1,
+    "other": 13,
+    "people": 1,
     "simulation": 32,
-    "wiki": 5
+    "simulations": 5,
+    "wiki": 6
   }
 }

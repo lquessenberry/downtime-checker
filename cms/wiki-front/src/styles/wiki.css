@@ -68,8 +68,9 @@ h1 { margin: 0 0 .55rem; font-family: Georgia, "Iowan Old Style", Palatino, seri
 .wiki-lede, .wiki-body { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
 .wiki-group, .wiki-map, .wiki-digests { margin-top: 2rem; }
 .wiki-group h2, .wiki-map h2, .wiki-digests h2 { font-size: 1.18rem; border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
-.wiki-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .7rem; }
+.wiki-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1rem; }
 .wiki-list a { display: block; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--gs-card-bg); color: var(--text); text-decoration: none; }
+.wiki-list a.wiki-card { padding: 0; overflow: hidden; }
 .wiki-chips ul { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
 .wiki-chips a { display: inline-flex; padding: .3rem .78rem; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .wiki-chips a[aria-current="page"] { background: var(--gs-btn-bg); color: var(--gs-btn-text); }

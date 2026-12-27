@@ -22,8 +22,9 @@ html[data-gs-visual="1"] .gs-hero img {
   object-fit: cover;
   object-position: center 42%;
 }
-html[data-gs-visual="1"] .gs-hero[data-crop="quake"] img { transform: scale(1.95); object-position: 34% 44%; }
-html[data-gs-visual="1"] .gs-hero[data-crop="place"] img { transform: scale(1.28); object-position: 62% 40%; }
+html[data-gs-visual="1"] .gs-hero[data-crop="globe-fill"] img { transform: scale(2.15); object-position: center 40%; }
+html[data-gs-visual="1"] .gs-hero[data-crop="sim"] img { transform: scale(1.18); object-position: 42% 48%; }
+html[data-gs-visual="1"] .gs-hero[data-crop="painting"] img { transform: scale(1.22); object-position: 84% center; }
 html[data-gs-visual="1"] .gs-hero[data-crop="map"] img { transform: scale(1.08); }
 html[data-gs-visual="1"] .gs-hero__shade {
   position: absolute;
@@ -70,9 +71,10 @@ html[data-gs-visual="1"] .gs-digest::before {
 html[data-gs-visual="1"] [data-gs-section="wiki-index"]::before,
 html[data-gs-visual="1"] [data-gs-section="wiki"]::before {
   background-image:
-    radial-gradient(46rem 20rem at 100% -4%, rgba(34,211,238,.22), transparent 62%),
-    repeating-linear-gradient(90deg, transparent 0 26px, rgba(34,211,238,.11) 26px 27px),
-    repeating-linear-gradient(0deg, transparent 0 26px, rgba(16,185,129,.08) 26px 27px);
+    radial-gradient(50rem 22rem at 100% -6%, rgba(250,204,21,.34), transparent 58%),
+    radial-gradient(32rem 18rem at 0% 12%, rgba(14,165,233,.28), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(250,204,21,.16) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(14,165,233,.12) 22px 23px);
 }
 html[data-gs-visual="1"] [data-gs-section="place"]::before {
   background-image:

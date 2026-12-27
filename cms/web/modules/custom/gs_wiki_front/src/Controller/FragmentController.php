@@ -84,10 +84,16 @@ final class FragmentController extends ControllerBase {
     elseif (str_contains($type, 'event')) {
       $section = 'simulation';
     }
-    $shot = $this->builder->fallbackShot($domain ?: 'globalstatus.app', $section);
+    $shot = $this->builder->fallbackShot($domain ?: 'globalstatus.app', $section, (string) ($page['title'] ?? ''));
     $og = (string) (($page['map_references'][0]['screenshot_url'] ?? '') ?: $shot['webp']);
-    if ($section === 'simulation' && !preg_match('/quake|earthquake|seismic|hazard|globalsims|simulator/i', $og . ' ' . (string) ($page['map_references'][0]['screenshot_alt'] ?? ''))) {
+    if ($section === 'simulation' && !preg_match('/quake|earthquake|seismic|hurricane|volcano|wildfire|globalsims|simulator|intensity-rings/i', $og . ' ' . (string) ($page['map_references'][0]['screenshot_alt'] ?? ''))) {
       $og = $shot['webp'];
+    }
+    if ($section === 'person' && !preg_match('/will casey|bible history|painting|illustration/i', $og . ' ' . (string) ($page['map_references'][0]['screenshot_alt'] ?? ''))) {
+      $og = $shot['webp'] !== '' ? $shot['webp'] : $this->builder->fallbackShot($domain ?: 'globalstatus.app', 'wiki')['webp'];
+    }
+    if ($og === '') {
+      $og = $this->builder->fallbackShot($domain ?: 'globalstatus.app', 'wiki')['webp'];
     }
     $cacheable = $this->isAnonymousPublic($request) && !$this->isRestricted($page);
     return $this->json([

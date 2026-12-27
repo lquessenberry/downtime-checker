@@ -276,10 +276,12 @@ function _gs_brand_base_visual_shot(array $brand, string $section = 'wiki'): arr
   if ($domain === 'quietearth.app' && isset($domains['quietearth.app']) && is_array($domains['quietearth.app'])) {
     $row = $domains['quietearth.app'];
   }
-  $stem = (string) ($row['stem'] ?? 'global-status-traffic');
-  $base = (string) ($map['base'] ?? '/modules/custom/gs_marketing/assets/landing/');
+  $base = (string) ($map['base'] ?? '/modules/custom/gs_dam/assets/beauty/');
+  $file = (string) ($row['file'] ?? '');
+  $stem = (string) ($row['stem'] ?? '');
+  $webp = $file !== '' ? $base . $file : ($stem !== '' ? $base . $stem . '-wide.webp' : '');
   return [
-    'webp' => $base . $stem . '-wide.webp',
+    'webp' => $webp,
     'alt' => (string) ($row['alt'] ?? (($brand['label'] ?? 'Global Status') . ' live map')),
     'crop' => (string) ($row['crop'] ?? 'map'),
   ];

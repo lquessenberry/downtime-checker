@@ -1,66 +1,146 @@
 {
   "format": "gs-dam-shots-v1",
-  "note": "Add a new beauty shot by dropping {stem}-wide.webp and {stem}-wide.avif into cms/web/modules/custom/gs_marketing/assets/landing/, then point a section or domain at that stem. Import with drush gs:dam-rescan.",
-  "base": "/modules/custom/gs_marketing/assets/landing/",
+  "note": "Add a new beauty shot under cms/web/modules/custom/gs_dam/assets/beauty/, point a section, domain, or simulation type at that file, then run drush gs:dam-rescan. Alt text here is pending WOPR review.",
+  "base": "/modules/custom/gs_dam/assets/beauty/",
   "sections": {
     "wiki": {
-      "stem": "global-status-traffic",
-      "crop": "map",
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "crop": "globe-fill",
       "position": "center 42%",
-      "alt": "Traffic layer on Global Status, colored aircraft and cyan ship tracks over Europe and the Atlantic"
+      "alt": "Global Status globe over the Atlantic, yellow and pink flight paths arcing between North America, Europe, and Africa"
     },
     "wiki-index": {
-      "stem": "global-status-traffic",
-      "crop": "map",
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "crop": "globe-fill",
       "position": "center 42%",
-      "alt": "Traffic layer on Global Status, colored aircraft and cyan ship tracks over Europe and the Atlantic"
+      "alt": "Global Status globe over the Atlantic, yellow and pink flight paths arcing between North America, Europe, and Africa"
     },
     "place": {
-      "stem": "live-map-us",
-      "crop": "place",
-      "position": "62% 40%",
-      "alt": "United States terrain on the live map, Midwest plains and the Great Lakes around Chicago"
+      "file": "captures/quietearth-world-population-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 44%",
+      "alt": "World population layer on a globe, bright clusters across India, China, and Southeast Asia"
     },
     "person": {
-      "stem": "live-map-people",
-      "crop": "map",
-      "position": "center 42%",
-      "alt": "Population layer on the live map, US states shaded from pale gray to orange by relative population"
+      "file": "",
+      "crop": "people-fallback",
+      "position": "center",
+      "alt": "People section design with warm portrait rings and a gold-to-coral gradient"
     },
     "layer": {
-      "stem": "skies-aircraft",
-      "crop": "map",
-      "position": "center 46%",
-      "alt": "Aircraft layer on Global Status, multicolored planes over Europe, the Mediterranean, and the North Atlantic"
+      "file": "captures/globalstatus-ships-atlantic-africa-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 44%",
+      "alt": "Ships layer on Global Status, turquoise vessel markers across the Atlantic and African coast"
     },
     "simulation": {
-      "stem": "hazards-quakes",
-      "crop": "quake",
-      "position": "34% 44%",
-      "alt": "Earthquake simulator on Global Sims, orange epicenter markers along the Pacific rim"
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "42% 48%",
+      "alt": "Earthquake simulator on Global Sims, nested shaking-intensity rings in red, orange, yellow, and green over terrain"
     },
     "news": {
-      "stem": "live-map-radar",
-      "crop": "map",
-      "position": "58% 42%",
-      "alt": "Weather radar on the live map, storm cells over the central and eastern United States"
+      "file": "captures/globalstatus-wildfires-earthquakes-africa-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 42%",
+      "alt": "Global Status globe over Africa, wildfire and earthquake markers clustered along the coasts"
     },
     "help": {
-      "stem": "global-status-radar",
+      "file": "captures/sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
       "crop": "map",
-      "position": "center 40%",
-      "alt": "Weather radar on Global Status, storm cells over the central United States"
+      "position": "center 46%",
+      "alt": "SDR Mesh satellite view of Europe, blue AM and FM station markers from Spain to the Black Sea"
+    }
+  },
+  "simulations": {
+    "earthquake": {
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "42% 48%",
+      "alt": "Earthquake simulator on Global Sims, nested shaking-intensity rings in red, orange, yellow, and green over terrain"
+    },
+    "hurricane": {
+      "file": "captures/globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp",
+      "crop": "sim",
+      "position": "48% 55%",
+      "alt": "Hurricane simulator on Global Sims, Category 5 spiral storm with a clear eye over the Gulf"
+    },
+    "volcano": {
+      "file": "captures/globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Volcano simulator on Global Sims, Vesuvius eruption with concentric ash and hazard rings"
+    },
+    "wildfire": {
+      "file": "captures/globalsims-wildfire-burn-scar-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Wildfire simulator on Global Sims, elongated burn scar with an active orange flame front"
+    }
+  },
+  "people": {
+    "globalbiblehistory.app": {
+      "file": "composed/section-people-bible-paintings-2560x1080.webp",
+      "crop": "painting",
+      "position": "82% center",
+      "alt": "Illustration by Will Casey for Global Bible History, a teacher speaking with listeners on a rocky hillside above an ancient city",
+      "credit": "Illustration by Will Casey for Global Bible History."
     }
   },
   "domains": {
-    "globalsims.app": "simulation",
-    "noglobe.app": "place",
-    "sdr-mesh.app": "layer",
+    "globalstatus.app": {
+      "file": "captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 42%",
+      "alt": "Global Status globe over the Atlantic, yellow and pink flight paths arcing between North America, Europe, and Africa"
+    },
+    "noglobe.app": {
+      "file": "captures/noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "crop": "disk-fill",
+      "position": "center 46%",
+      "alt": "No Globe flat disk map, colourful flight-path arcs swirling across the oceans"
+    },
     "quietearth.app": {
-      "stem": "nuclear-hiroshima",
+      "file": "captures/quietearth-ships-atlantic-africa-1920x1080.webp",
+      "crop": "globe-fill",
+      "position": "center 44%",
+      "alt": "QuietEarth globe over Africa and the Atlantic, turquoise ship markers along the coast"
+    },
+    "sdr-mesh.app": {
+      "file": "captures/sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
       "crop": "map",
       "position": "center 46%",
-      "alt": "Hiroshima memorial view on QuietEarth, historical site held in a quiet frame"
+      "alt": "SDR Mesh satellite view of Europe, blue AM and FM station markers from Spain to the Black Sea"
+    },
+    "globalsims.app": {
+      "file": "captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "crop": "sim",
+      "position": "42% 48%",
+      "alt": "Earthquake simulator on Global Sims, nested shaking-intensity rings in red, orange, yellow, and green over terrain"
+    },
+    "globalhistory.app": {
+      "file": "captures/globalhistory-napoleonic-battles-europe-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Global History satellite map of Europe, orange Napoleonic battle markers across France and neighbouring lands"
+    },
+    "globalbiblehistory.app": {
+      "file": "captures/globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+      "crop": "map",
+      "position": "center 48%",
+      "alt": "Global Bible History map of the Mediterranean, coloured lines tracing the Apostle Paul's journeys"
+    },
+    "globalwarhistory.app": {
+      "file": "captures/globalwarhistory-western-front-france-belgium-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Global War History satellite map of France and Belgium, blue Western Front battle markers"
+    },
+    "globalbigfootsightings.app": {
+      "file": "captures/globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Global Bigfoot Sightings satellite map of the Pacific Northwest coast with mapped sighting markers"
     }
   }
 }

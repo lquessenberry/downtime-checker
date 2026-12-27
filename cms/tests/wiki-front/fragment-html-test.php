@@ -37,7 +37,7 @@ $ok('index title sits on the hero', str_contains($index, 'gs-hero__copy') && str
 $ok('index uses listing cards', str_contains($index, 'wiki-card') && str_contains($index, 'Chicago'));
 $ok('index keeps the existing trial CTA', str_contains($index, 'Start the trial') && str_contains($index, '/start'));
 $ok('index has no duplicate title heading', !str_contains($index, '<h1>Global Status Wiki</h1><h1>'));
-$ok('index uses the traffic beauty shot', str_contains($index, 'global-status-traffic-wide.webp'));
+$ok('index uses the Atlantic flight-path beauty shot', str_contains($index, 'globalstatus-flight-paths-atlantic-1920x1080.webp'));
 $ok('index JSON-LD includes an ImageObject', str_contains($index, '"@type":"ImageObject"') || str_contains($index, '"@type": "ImageObject"'));
 $ok('index alt text does not start with Image of', !preg_match('/alt="(Image of|Screenshot of)/i', $index));
 
@@ -86,9 +86,43 @@ $sim = $builder->pageHtml([
   'wiki_index_url' => '/wiki',
   'news_index_url' => '/news',
 ]);
-$ok('simulation hero uses the earthquake beauty shot', str_contains($sim, 'hazards-quakes-wide.webp'));
+$ok('simulation hero uses the earthquake intensity-ring capture', str_contains($sim, 'globalsims-earthquake-intensity-rings-1920x1080.webp'));
 preg_match('/<div class="gs-hero[\s\S]*?<\/div><\/div>/', $sim, $heroMatch);
 $ok('simulation hero does not keep an unrelated globe', isset($heroMatch[0]) && !str_contains($heroMatch[0], 'global-status-globe-wide'));
+
+$hurricane = $builder->pageHtml([
+  'title' => 'Hurricane scenario',
+  'domain' => 'globalsims.app',
+  'entry_type_label' => 'Event',
+  'body_html' => '<p>Event reference.</p>',
+  'wiki_index_url' => '/wiki',
+  'news_index_url' => '/news',
+]);
+$ok('hurricane page uses the hurricane capture', str_contains($hurricane, 'globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp'));
+
+$person = $builder->pageHtml([
+  'title' => 'Reference person',
+  'domain' => 'globalstatus.app',
+  'entry_type_label' => 'Person',
+  'body_html' => '<p>Person reference.</p>',
+  'map_references' => [[
+    'screenshot_url' => '/modules/custom/gs_marketing/assets/landing/live-map-us-wide.webp',
+    'screenshot_alt' => 'United States population map',
+  ]],
+  'wiki_index_url' => '/wiki',
+  'news_index_url' => '/news',
+]);
+$ok('person page rejects an unrelated population map', !str_contains($person, 'live-map-us-wide.webp') && str_contains($person, 'people-fallback'));
+
+$biblePerson = $builder->pageHtml([
+  'title' => 'Paul',
+  'domain' => 'globalbiblehistory.app',
+  'entry_type_label' => 'Person',
+  'body_html' => '<p>Person reference.</p>',
+  'wiki_index_url' => '/wiki',
+  'news_index_url' => '/news',
+]);
+$ok('Bible history person page uses Will Casey artwork with credit', str_contains($biblePerson, 'section-people-bible-paintings-2560x1080.webp') && str_contains($biblePerson, 'Illustration by Will Casey'));
 
 $escaped = $builder->pageHtml([
   'title' => '<script>alert(1)</script>',

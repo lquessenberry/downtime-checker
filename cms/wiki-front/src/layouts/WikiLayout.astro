@@ -8,7 +8,7 @@ import { DOMAINS } from '../lib/domain.mjs';
 const { title, domain, canonical, preview = false, description = '', ogImage = '', ogImageAlt = '' } = Astro.props;
 const brandPreview = brandFor(domain);
 const metaDescription = description || brandPreview.tagline || title;
-const sharePath = ogImage || '/modules/custom/gs_marketing/assets/landing/global-status-traffic-wide.webp';
+const sharePath = ogImage || '/modules/custom/gs_dam/assets/beauty/captures/globalstatus-flight-paths-atlantic-1920x1080.webp';
 const shareImage = sharePath.startsWith('http') ? sharePath : new URL(sharePath, canonical || Astro.url).href;
 const shareAlt = ogImageAlt || `${title} on ${brandPreview.label}`;
 const brand = brandFor(domain);

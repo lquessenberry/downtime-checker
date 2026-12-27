@@ -1,11 +1,11 @@
 {
   "format": "gs-dam-catalog-v1",
-  "generated_at": "2026-12-27T02:13:13Z",
+  "generated_at": "2026-12-27T03:04:53Z",
   "batch": {
     "index": 9,
     "size": 80,
     "total_batches": 13,
-    "total_assets": 1002
+    "total_assets": 1037
   },
   "assets": [
     {
@@ -2655,6 +2655,270 @@
       "storage": "reference"
     },
     {
+      "id": "sha256:030c0d114db364c9a386735300c35eb787f1d40aef673ee9d85a9592a151aa28",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 169214,
+      "sha256": "030c0d114db364c9a386735300c35eb787f1d40aef673ee9d85a9592a151aa28",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalbigfootsightings.app"
+      ],
+      "section": "hero",
+      "feature": "crbigfoot",
+      "tags": [
+        "beauty-shot",
+        "bigfoot",
+        "hero",
+        "new-capture",
+        "pacific-northwest",
+        "sightings"
+      ],
+      "alt": "Global Bigfoot Sightings satellite map of the Pacific Northwest coast covered with dense clusters of Bigfoot sighting icons",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f097db48c13813260cabab6e450d40537adce4d3f33e95762a36680d850a28c1",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 334958,
+      "sha256": "f097db48c13813260cabab6e450d40537adce4d3f33e95762a36680d850a28c1",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "hero",
+      "feature": "flight-paths",
+      "tags": [
+        "beauty-shot",
+        "flight-paths",
+        "globe",
+        "hero",
+        "interactive",
+        "new-capture"
+      ],
+      "alt": "Global Status 3D globe showing live flight paths arcing across the Atlantic between North America, Europe and Africa",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:be121a6e325a90f9a860c25f97269c3def42a08983792f3f9746b07e26945763",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalwarhistory-military-bases-europe-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 224790,
+      "sha256": "be121a6e325a90f9a860c25f97269c3def42a08983792f3f9746b07e26945763",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalwarhistory.app"
+      ],
+      "section": "hero",
+      "feature": "bases",
+      "tags": [
+        "beauty-shot",
+        "hero",
+        "military-bases",
+        "new-capture",
+        "war-history"
+      ],
+      "alt": "Global War History globe over Europe and Africa with coloured military base markers across Europe",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:138cbb7942fabdde92011a8825f174c111d87f7fe02768301b3185d624e3c4b2",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 162286,
+      "sha256": "138cbb7942fabdde92011a8825f174c111d87f7fe02768301b3185d624e3c4b2",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "noglobe.app"
+      ],
+      "section": "hero",
+      "feature": "flight-paths",
+      "tags": [
+        "beauty-shot",
+        "flat-map",
+        "flight-paths",
+        "hero",
+        "new-capture"
+      ],
+      "alt": "NoGlobe flat earth disk map with colourful flight path arcs swirling across the oceans and continents",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:094f37d4a7e860104d6f79e2d0e3a03fac6b2e9ba2f6703d3bdfdc8d9068fae2",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/quietearth-ships-atlantic-africa-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 149346,
+      "sha256": "094f37d4a7e860104d6f79e2d0e3a03fac6b2e9ba2f6703d3bdfdc8d9068fae2",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "quietearth.app"
+      ],
+      "section": "hero",
+      "feature": "ships",
+      "tags": [
+        "beauty-shot",
+        "globe",
+        "hero",
+        "new-capture",
+        "ships"
+      ],
+      "alt": "Quiet Earth globe over Africa and the Atlantic with turquoise ship markers along the coasts and shipping lanes",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7aa321bd6254deb75c9551d75a6b9dd9dffacf5080fa8d5e25654b54d453c52b",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/sdr-mesh-amfm-stations-europe-africa-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 188620,
+      "sha256": "7aa321bd6254deb75c9551d75a6b9dd9dffacf5080fa8d5e25654b54d453c52b",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "sdr-mesh.app"
+      ],
+      "section": "hero",
+      "feature": "amfm",
+      "tags": [
+        "am-fm",
+        "beauty-shot",
+        "hero",
+        "layers",
+        "new-capture",
+        "radio"
+      ],
+      "alt": "SDR Mesh globe over Europe and Africa with blue AM and FM radio station markers clustered across Europe",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:372c5244e6499a1ce49521976b104068d4cf7031e4bc9cbada0162616e45785f",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-hero-landing-flight-paths-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 319072,
+      "sha256": "372c5244e6499a1ce49521976b104068d4cf7031e4bc9cbada0162616e45785f",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "hero",
+      "feature": "section-hero-landing-flight-paths-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "hero",
+        "new-capture",
+        "section-banner"
+      ],
+      "alt": "Section banner for hero: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
       "id": "sha256:bf2cb4348f01fcf48aa9decb8e917c915675d9b1725f17026358c922f1fd7063",
       "path": "cms/web/themes/custom/gs_admin/favicon.svg",
       "remote_url": "",
@@ -2871,244 +3135,6 @@
       "checksum_kind": "sha256",
       "width": null,
       "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:f7be9bc6c8b9cb613bd443a451b90cdd14512eb3ab10d6849462e3d188dbc15e",
-      "path": "cms/web/themes/custom/gs_brand_globalwarhistory/favicon.svg",
-      "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "f7be9bc6c8b9cb613bd443a451b90cdd14512eb3ab10d6849462e3d188dbc15e",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:dd0d463c26232503e1e013fb59cac3298065b3a56d0d6e8705c536b3786755e4",
-      "path": "cms/web/themes/custom/gs_brand_noglobe/favicon.svg",
-      "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "dd0d463c26232503e1e013fb59cac3298065b3a56d0d6e8705c536b3786755e4",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:bce82ad6e32ce26bd98257c558016f35ec7afe5d4271ab4cbf4a0041ff3ac3a3",
-      "path": "cms/web/themes/custom/gs_brand_quietearth/favicon.svg",
-      "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "bce82ad6e32ce26bd98257c558016f35ec7afe5d4271ab4cbf4a0041ff3ac3a3",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:2e755c79dbb6f76565ce8b2a0e440f96a8a24e31a8e53d559932d52625a1f962",
-      "path": "cms/web/themes/custom/gs_brand_sdr_mesh/favicon.svg",
-      "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "2e755c79dbb6f76565ce8b2a0e440f96a8a24e31a8e53d559932d52625a1f962",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:e38b5280af2d4f9c357d78bd5ba65162a1625bcc59de6436b7eebfe49f118ac5",
-      "path": "globalstatus/favicon-32.png",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/png",
-      "bytes": 3105,
-      "sha256": "e38b5280af2d4f9c357d78bd5ba65162a1625bcc59de6436b7eebfe49f118ac5",
-      "checksum_kind": "sha256",
-      "width": 32,
-      "height": 32,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon 32",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:9b98ebe8d191cc2a50a166169c83df3f0843f8f2bc3636d5542eec11d0590b45",
-      "path": "globalstatus/favicon.ico",
-      "remote_url": "",
-      "kind": "icon",
-      "mime": "image/vnd.microsoft.icon",
-      "bytes": 32038,
-      "sha256": "9b98ebe8d191cc2a50a166169c83df3f0843f8f2bc3636d5542eec11d0590b45",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:57aca63ad34ae9006288206355d73a6d82436d97d4fc4b95317def735ab86128",
-      "path": "globalstatus/favicon.png",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/png",
-      "bytes": 137697,
-      "sha256": "57aca63ad34ae9006288206355d73a6d82436d97d4fc4b95317def735ab86128",
-      "checksum_kind": "sha256",
-      "width": 256,
-      "height": 256,
       "domains": [
         "globalstatus.app"
       ],
