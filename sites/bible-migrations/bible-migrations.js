@@ -43,7 +43,7 @@
       symbols: ["Mandrake / Fleur-de-lis", "Water Waves", "Primal Man (Southern Camp)"],
       tribalImg: "tribe-reuben.png",
       tribalCap: "Tribe of Reuben",
-      tribalSub: "Kneeling figure with a staff on a red field",
+      tribalSub: "Flowering mandrake on a red field",
       countryImg: "country-france.png",
       countryCap: "Kingdom of France (Ancient)",
       countrySub: "Azure field with golden fleurs-de-lis",
@@ -1562,7 +1562,7 @@
           '<div class="bm-heraldry-grid">' +
             '<div class="bm-heraldry-card">' +
               '<span class="bm-heraldry-role">Tribal Heraldry</span>' +
-              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(gp.tribalImg) + '" alt="' + esc(gp.tribalCap) + '" loading="eager" /></div>' +
+              '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(gp.tribalImg) + (gp.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : "") + '" alt="' + esc(gp.tribalCap) + '" loading="eager" /></div>' +
               '<span class="bm-heraldry-cap">' + esc(gp.tribalCap) + '</span>' +
               '<span class="bm-heraldry-sub">' + esc(gp.tribalSub) + '</span>' +
             '</div>' +
@@ -1610,7 +1610,7 @@
         '<div class="bm-heraldry-grid">' +
           '<div class="bm-heraldry-card">' +
             '<span class="bm-heraldry-role">Tribal Heraldry</span>' +
-            '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(t.tribalImg) + '" alt="' + esc(t.tribalCap) + '" loading="eager" /></div>' +
+            '<div class="bm-heraldry-img-wrap"><img src="' + IMG_BASE + esc(t.tribalImg) + (t.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : "") + '" alt="' + esc(t.tribalCap) + '" loading="eager" /></div>' +
             '<span class="bm-heraldry-cap">' + esc(t.tribalCap) + '</span>' +
             '<span class="bm-heraldry-sub">' + esc(t.tribalSub) + '</span>' +
           '</div>' +
