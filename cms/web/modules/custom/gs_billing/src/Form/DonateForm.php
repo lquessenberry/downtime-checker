@@ -39,10 +39,7 @@ final class DonateForm extends FormBase {
     // Drupal adds a CSRF token only for signed-in users. Donations need one
     // for anonymous visitors too, so start a session and require the token.
     if ($this->currentUser()->isAnonymous()) {
-      $session = $this->getRequest()->getSession();
-      if (!$session->isStarted()) {
-        $session->start();
-      }
+      \Drupal\gs_billing\DonateSession::keep($this->getRequest());
       $form['#token'] = $this->getFormId();
       $form['form_token'] = [
         '#type' => 'hidden',

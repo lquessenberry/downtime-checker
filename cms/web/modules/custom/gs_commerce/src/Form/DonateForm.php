@@ -32,10 +32,7 @@ final class DonateForm extends FormBase {
       throw new NotFoundHttpException();
     }
     if ($this->currentUser()->isAnonymous()) {
-      $session = $this->getRequest()->getSession();
-      if (!$session->isStarted()) {
-        $session->start();
-      }
+      \Drupal\gs_billing\DonateSession::keep($this->getRequest());
       $form['#token'] = $this->getFormId();
       $form['form_token'] = [
         '#type' => 'hidden',

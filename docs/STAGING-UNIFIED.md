@@ -52,7 +52,7 @@ The cancel link `/billing/cancel/{nid}/{token}` updates Stripe before it changes
 
 An empty soft-gate Donate URL hides the Donate button. A configured `/donate` URL still shows it.
 
-The donation forms at `/donate` and `/store/donate` require a CSRF token for anonymous and signed-in visitors. A POST with no token and no cookies does not open Checkout. A normal donation that loaded the form still works.
+The donation forms at `/donate` and `/store/donate` require a CSRF token for anonymous and signed-in visitors. Drupal normally drops an anonymous session that holds only the CSRF seed, which made a normal donation look outdated. The donation form now stores a session value so the seed and cookie survive until the POST. A POST with no token, a bad token, or no session cookie does not open Checkout. A normal donation that loaded the form still redirects to Checkout. `/donate` stays private and uncached because the token is per visitor.
 
 The billing webhook and the Commerce webhook both check Stripe `livemode` against the configured key. A test key, stub mode, or a missing key accepts only `livemode=false`. A live key would accept only `livemode=true`. A mismatch, or a missing `livemode`, is rejected with HTTP 400 and does not change subscriptions, payments, or invoices. Live keys stay blocked for checkout.
 
