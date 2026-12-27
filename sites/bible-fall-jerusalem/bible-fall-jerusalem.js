@@ -761,6 +761,325 @@
     return "";
   }
 
+  // Captioned local historical visuals for each stage.
+  var FJ_HISTORICAL_VISUALS = {
+    "rome-fire": [
+      {
+        "src": "/bible-release5/img/rome-fire.jpg",
+        "caption": "The Fire of Rome — Hubert Robert",
+        "kind": "art",
+        "width": 720,
+        "height": 579
+      },
+      {
+        "src": "/bible-release5/img/nero.webp",
+        "caption": "Bust of Nero",
+        "kind": "bust",
+        "width": 558,
+        "height": 760
+      }
+    ],
+    "patmos": [
+      {
+        "src": "/bible-pictures/img/john-writing-revelation-patmos.jpg",
+        "caption": "John writing the Revelation on Patmos",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "false-messiahs": [
+      {
+        "src": "/bible-release5/img/josephus-title.jpg",
+        "caption": "Title page of the English edition of Josephus — London, 1602",
+        "kind": "art",
+        "width": 534,
+        "height": 800
+      }
+    ],
+    "caesarea": [
+      {
+        "src": "/bible-pictures/img/empire-caesarea-maritima-ruins.jpg",
+        "caption": "Ruins of Caesarea Maritima",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "florus": [
+      {
+        "src": "/bible-pictures/img/ancient-biblical-coins-weights-shekel.jpg",
+        "caption": "Ancient coins, weights, and Temple shekels",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/bible-pictures/img/herod-rebuilding-second-temple.jpg",
+        "caption": "Herod’s Temple under construction",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "cestius": [
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      }
+    ],
+    "beth-horon": [
+      {
+        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+        "caption": "Ancient Roman road through the land",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      }
+    ],
+    "escape": [
+      {
+        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+        "caption": "Ancient road through the land — the routes taken by Christians fleeing Judea",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "signs": [
+      {
+        "src": "/bible-pictures/img/ancient-jerusalem-second-temple-model.jpg",
+        "caption": "Jerusalem and the Second Temple, where Josephus recorded heavenly signs",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/bible-release5/img/josephus-title.jpg",
+        "caption": "Title page of the English edition of Josephus — London, 1602",
+        "kind": "art",
+        "width": 534,
+        "height": 800
+      }
+    ],
+    "galilee": [
+      {
+        "src": "/bible-release5/img/vespasian.webp",
+        "caption": "Bust of Vespasian",
+        "kind": "bust",
+        "width": 380,
+        "height": 760
+      },
+      {
+        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+        "caption": "Ancient Roman road through the land",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "jotapata": [
+      {
+        "src": "/bible-release5/img/vespasian.webp",
+        "caption": "Bust of Vespasian",
+        "kind": "bust",
+        "width": 380,
+        "height": 760
+      },
+      {
+        "src": "/bible-release5/img/josephus-title.jpg",
+        "caption": "Title page of the English edition of Josephus — London, 1602",
+        "kind": "art",
+        "width": 534,
+        "height": 800
+      }
+    ],
+    "tarichaeae": [
+      {
+        "src": "/bible-pictures/img/jordan-river-sea-of-galilee-waters.jpg",
+        "caption": "The Jordan River and the Sea of Galilee",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "tabor": [
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      },
+      {
+        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+        "caption": "Ancient Roman road through Galilee and Judea",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gamla": [
+      {
+        "src": "/bible-release5/img/vespasian.webp",
+        "caption": "Bust of Vespasian",
+        "kind": "bust",
+        "width": 380,
+        "height": 760
+      },
+      {
+        "src": "/bible-release5/img/titus.webp",
+        "caption": "Bust of Titus",
+        "kind": "bust",
+        "width": 507,
+        "height": 760
+      }
+    ],
+    "civil-war": [
+      {
+        "src": "/bible-pictures/img/ancient-jerusalem-second-temple-model.jpg",
+        "caption": "Jerusalem and the Second Temple",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "wars-rumors": [
+      {
+        "src": "/bible-release5/img/galba-coin.jpg",
+        "caption": "Gold aureus of Emperor Galba, AD 68–69",
+        "kind": "coin",
+        "width": 720,
+        "height": 729
+      },
+      {
+        "src": "/bible-release5/img/vespasian.webp",
+        "caption": "Bust of Vespasian",
+        "kind": "bust",
+        "width": 380,
+        "height": 760
+      }
+    ],
+    "siege": [
+      {
+        "src": "/bible-release5/img/titus.webp",
+        "caption": "Bust of Titus",
+        "kind": "bust",
+        "width": 507,
+        "height": 760
+      },
+      {
+        "src": "/bible-pictures/img/antonia-retaining-wall.jpg",
+        "caption": "Temple platform retaining wall and the Antonia Fortress",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "famine": [
+      {
+        "src": "/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg",
+        "caption": "The fall of Jerusalem in AD 70",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "temple": [
+      {
+        "src": "/bible-release5/img/jerusalem.webp",
+        "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+        "kind": "art",
+        "width": 720,
+        "height": 518
+      }
+    ],
+    "captives": [
+      {
+        "src": "/bible-release5/img/judea-capta.jpg",
+        "caption": "Judea Capta coin of Vespasian — Münzkabinett, Berlin",
+        "kind": "coin",
+        "width": 720,
+        "height": 344
+      },
+      {
+        "src": "/bible-release5/img/menorah.webp",
+        "caption": "Temple menorah carried in triumph — Arch of Titus",
+        "kind": "art",
+        "width": 455,
+        "height": 694
+      }
+    ],
+    "arch": [
+      {
+        "src": "/bible-release5/img/arch-titus.jpg",
+        "caption": "The Arch of Titus in Rome — historical photograph, Library of Congress",
+        "kind": "art",
+        "width": 720,
+        "height": 452
+      },
+      {
+        "src": "/bible-release5/img/menorah.webp",
+        "caption": "Temple menorah carried in triumph — Arch of Titus",
+        "kind": "art",
+        "width": 455,
+        "height": 694
+      },
+      {
+        "src": "/bible-release5/img/titus.webp",
+        "caption": "Bust of Titus",
+        "kind": "bust",
+        "width": 507,
+        "height": 760
+      }
+    ],
+    "machaerus": [
+      {
+        "src": "/bible-release5/img/machaerus.jpg",
+        "caption": "Machaerus fortress above the Dead Sea",
+        "kind": "art",
+        "width": 720,
+        "height": 480
+      }
+    ],
+    "masada": [
+      {
+        "src": "/bible-release5/img/judea-capta.jpg",
+        "caption": "Judea Capta coin of Vespasian — Münzkabinett, Berlin",
+        "kind": "coin",
+        "width": 720,
+        "height": 344
+      },
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      }
+    ]
+  };
+
+  function historicalVisualsHtml(p) {
+    var items = FJ_HISTORICAL_VISUALS[p.id] || [];
+    if (!items.length) return "";
+    return '<div class="fj-history-gallery">' + items.map(function (im) {
+      return '<figure class="fj-history-figure fj-history-' + esc(im.kind) + '"><img src="' + esc(im.src) +
+        '" alt="' + esc(im.caption) + '" width="' + esc(im.width) + '" height="' + esc(im.height) +
+        '" loading="lazy" decoding="async"><figcaption>' + esc(im.caption) + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
+
   function cardHtml(p, opts) {
     opts = opts || {};
     var out = [];
@@ -768,6 +1087,7 @@
     out.push('<div class="fj-top"><span class="fj-step">Stage ' + p.n + ' of ' + PINS.length + '</span><span class="fj-date">' + esc(p.date) + '</span></div>');
     if (p.highlight && opts.badge !== false) out.push('<div class="fj-highlight-badge">&#9733; Highlight: ' + esc(p.highlight) + '</div>');
     out.push('<div class="fj-place">' + esc(p.place) + '</div>');
+    out.push(historicalVisualsHtml(p));
     out.push('<div class="fj-olivet-row">' + olivetButtonHtml() + '</div>');
     if (p.dating) {
       out.push('<div class="fj-dating"><div class="fj-dating-title">Dating of Revelation — two views: Nero (c. AD 65–66) vs. Domitian (c. AD 95–96)</div><div class="fj-dating-grid">' +

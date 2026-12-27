@@ -714,6 +714,20 @@
     }
     if (container.id === "selected-body") { placeInSelectedBody(container); return; }
     var blocks = topBlocks(container);
+    // Keep the title and historical gallery first on the illustrated prophecy cards.
+    var history = null;
+    for (var i = 0; i < container.children.length; i += 1) {
+      var child = container.children[i];
+      if (child.classList.contains("brp-history") || child.classList.contains("fj-history-gallery")) { history = child; break; }
+    }
+    if (history) {
+      var anchor = history;
+      blocks.forEach(function (blk) {
+        if (anchor.nextElementSibling !== blk) container.insertBefore(blk, anchor.nextElementSibling);
+        anchor = blk;
+      });
+      return;
+    }
     if (!blocks.length) return;
     var first = container.firstElementChild;
     blocks.forEach(function (blk) {
