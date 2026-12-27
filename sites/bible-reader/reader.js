@@ -573,9 +573,9 @@ async function generic(id){
  // Add catalog illustrations to JSON-backed entries as well.
  if(m.entries.length&&!id.startsWith('bt-')){
    const tools=await get('/bible-reader/data/tools.json');
-   const byFile=new Map(tools.catalog.map(p=>[p.file,p]));
+   const byFile=new Map(tools.catalog.map(p=>[p.file||String(p.src||'').split('?')[0].split('/').pop(),p]));
    for(const e of m.entries){
-     const fs=tools.auto[l.name+'||'+e.title]||[];
+     const fs=tools.auto[l.name+'||'+e.title]||tools.auto[l.name+'||*']||[];
      for(const f of fs){const p=byFile.get(f);if(p&&!e.images.some(x=>x.src===p.src))e.images.push(p);}
    }
    for(const p of m.pins)if(!p.image)p.image=m.entries[p.entry]?.images[0]||null;
