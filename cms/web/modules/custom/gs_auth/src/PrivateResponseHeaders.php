@@ -30,6 +30,9 @@ final class PrivateResponseHeaders {
     if ($path === '/go/map' || str_starts_with($path, '/go/wiki/')) {
       return TRUE;
     }
+    if ($path === '/wiki' || str_starts_with($path, '/wiki/')) {
+      return TRUE;
+    }
     if ($path === '/api/gs-search' || str_starts_with($path, '/api/gs-search/')) {
       return TRUE;
     }

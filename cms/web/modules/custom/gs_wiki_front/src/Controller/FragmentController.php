@@ -57,7 +57,7 @@ final class FragmentController extends ControllerBase {
         'reason' => 'missing_or_unpublished',
       ], $request, 404);
     }
-    if ($this->isRestricted($page) && !$this->canSeeRestricted()) {
+    if (!$this->canViewPage($page)) {
       return $this->json([
         'ok' => FALSE,
         'status' => 403,
@@ -146,7 +146,7 @@ final class FragmentController extends ControllerBase {
     $listingShots = $this->reader->wikiListingShots($shotNids);
     $grouped = [];
     foreach ($appEntries as $row) {
-      if ($this->isRestricted($row) && !$this->canSeeRestricted()) {
+      if (!$this->canViewPage($row)) {
         continue;
       }
       $g = (string) ($row['entry_type_label'] ?: 'Reference');
@@ -310,7 +310,17 @@ final class FragmentController extends ControllerBase {
   }
 
   private function canSeeRestricted(): bool {
-    return $this->currentUser()->isAuthenticated() && $this->currentUser()->hasPermission('access administration pages');
+    return $this->currentUser()->hasPermission('view gs staff pages');
+  }
+
+  /**
+   * @param array<string, mixed> $page
+   */
+  private function canViewPage(array $page): bool {
+    if (\Drupal::moduleHandler()->moduleExists('gs_privacy')) {
+      return \Drupal\gs_privacy\Privacy::canViewWiki((int) ($page['nid'] ?? 0), isset($page['audience']) ? (string) $page['audience'] : NULL);
+    }
+    return !$this->isRestricted($page) || $this->canSeeRestricted();
   }
 
   private function isAnonymousPublic(Request $request): bool {

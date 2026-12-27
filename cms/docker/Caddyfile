@@ -285,7 +285,7 @@
 	# handler would otherwise leave the anonymous page-cache value
 	# (max-age=300, public).
 	@gsPrivateCms {
-		path /user/login /user/login/* /start /account /pricing /subscribe /subscribe/* /donate /donate/* /billing /billing/* /store /store/* /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
+		path /user/login /user/login/* /start /account /pricing /subscribe /subscribe/* /donate /donate/* /billing /billing/* /store /store/* /wiki /wiki/* /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
 	}
 	header @gsPrivateCms {
 		Cache-Control "private, no-store"

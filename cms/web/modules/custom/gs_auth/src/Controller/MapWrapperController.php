@@ -49,6 +49,11 @@ final class MapWrapperController extends ControllerBase {
     if (!$node && !$control) {
       return new Response('Wiki page not found.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
+    $nid = $node ? (int) $node->id() : (int) ($control['nid'] ?? 0);
+    $audience = $node && $node->hasField('field_audience') ? (string) $node->get('field_audience')->value : (string) ($control['audience'] ?? '');
+    if (!\Drupal\gs_privacy\Privacy::canViewWiki($nid, $audience)) {
+      return new Response('Access denied.', 403, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
+    }
 
     $chosenRaw = '';
     $chosenDomain = '';
@@ -338,7 +343,12 @@ final class MapWrapperController extends ControllerBase {
           $links[] = (string) $link['uri'];
         }
       }
-      return ['nid' => (int) $page['nid'], 'refs' => $refs, 'links' => $links];
+      return [
+        'nid' => (int) $page['nid'],
+        'audience' => (string) ($page['audience'] ?? ''),
+        'refs' => $refs,
+        'links' => $links,
+      ];
     }
     catch (\Throwable) {
       return NULL;

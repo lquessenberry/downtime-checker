@@ -8,3 +8,4 @@ dependencies:
   - drupal:node
   - simple_oauth:simple_oauth
   - gs_billing:gs_billing
+  - gs_privacy:gs_privacy

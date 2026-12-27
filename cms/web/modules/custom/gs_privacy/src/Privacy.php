@@ -48,6 +48,25 @@ final class Privacy {
   }
 
   /**
+   * Same view rule as /node/{nid} for a wiki page loaded by slug or raw SQL.
+   *
+   * Brand databases often do not contain the control-plane node. In that case
+   * a staff audience still requires the staff-page permission.
+   */
+  public static function canViewWiki(int $nid, ?string $audience = NULL): bool {
+    if ($nid > 0) {
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+      if ($node instanceof NodeInterface) {
+        return $node->access('view');
+      }
+    }
+    if (strtolower(trim((string) $audience)) === 'staff') {
+      return \Drupal::currentUser()->hasPermission('view gs staff pages');
+    }
+    return TRUE;
+  }
+
+  /**
    * Permission callback: view/edit per area.
    */
   public static function permissions(): array {
