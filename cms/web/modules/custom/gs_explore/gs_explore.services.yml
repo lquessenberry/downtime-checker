@@ -1,0 +1,18 @@
+services:
+  gs_explore.flag:
+    class: Drupal\gs_explore\Flag
+  gs_explore.content:
+    class: Drupal\gs_explore\ContentStore
+    arguments: ['@config.factory', '@extension.list.module']
+  gs_explore.events:
+    class: Drupal\gs_explore\EventLog
+    arguments: ['@database', '@datetime.time']
+  gs_explore.pages:
+    class: Drupal\gs_explore\PageRenderer
+    arguments: ['@gs_explore.content']
+  gs_explore.quietearth:
+    class: Drupal\gs_explore\QuietEarthRenderer
+    arguments: ['@gs_explore.content']
+  Drupal\gs_explore\Hook\ExploreHooks:
+    arguments: ['@gs_explore.content', '@gs_explore.flag']
+    tags: ['drupal.hook']

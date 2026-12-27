@@ -60,6 +60,11 @@ final class WelcomeProcessor {
     if (!$lead || ($lead['status'] ?? '') !== 'active') {
       return 'skipped';
     }
+    // QuietEarth keeps its own list. The Global Status welcome series never
+    // mails a QuietEarth lead.
+    if (($lead['list'] ?? 'globalstatus') === 'quietearth') {
+      return 'skipped';
+    }
     $done = (int) $lead['welcome_step'];
     $config = $this->sender->config();
     $settings = (array) ($this->settings)();

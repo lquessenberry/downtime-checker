@@ -23,7 +23,7 @@ final class DrupalCrmBridge implements CrmBridge {
       $contact = $this->crm->upsertContact((string) $lead['email'], [
         'lifecycle' => 'lead',
         'consent' => TRUE,
-        'consent_source' => 'funnel:' . (($lead['source_path'] ?? '') !== '' ? $lead['source_path'] : 'unknown'),
+        'consent_source' => 'funnel:' . (($lead['list'] ?? 'globalstatus') === 'quietearth' ? 'quietearth:' : '') . (($lead['source_path'] ?? '') !== '' ? $lead['source_path'] : 'unknown'),
       ]);
       $persona = (string) ($lead['persona_slug'] ?? '');
       if ($persona !== '' && $contact->hasField('field_personas')) {
@@ -36,7 +36,7 @@ final class DrupalCrmBridge implements CrmBridge {
         'utm_source' => (string) ($lead['utm_source'] ?? ''),
         'utm_medium' => (string) ($lead['utm_medium'] ?? ''),
         'utm_campaign' => (string) ($lead['utm_campaign'] ?? ''),
-        'utm_content' => 'funnel-capture',
+        'utm_content' => (($lead['list'] ?? 'globalstatus') === 'quietearth' ? 'funnel-quietearth' : 'funnel-capture'),
       ], ['path' => (string) ($lead['source_path'] ?? '')]);
       return (int) $contact->id();
     }

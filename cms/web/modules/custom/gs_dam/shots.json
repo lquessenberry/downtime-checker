@@ -76,6 +76,30 @@
       "crop": "sim",
       "position": "center 48%",
       "alt": "Wildfire simulator on Global Sims, elongated burn scar with an active orange flame front"
+    },
+    "tornado": {
+      "file": "captures/globalsims-tornado-el-reno-damage-path-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Tornado simulator on Global Sims, El Reno damage path over terrain"
+    },
+    "dam": {
+      "file": "captures/globalsims-dam-break-pennsylvania-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Dam-break simulator on Global Sims over Pennsylvania terrain"
+    },
+    "flood": {
+      "file": "captures/globalsims-flood-sea-level-rise-miami-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Flood and sea-level rise simulator on Global Sims over Miami"
+    },
+    "asteroid": {
+      "file": "captures/globalsims-asteroid-fireball-dallas-1920x1080.webp",
+      "crop": "sim",
+      "position": "center 48%",
+      "alt": "Asteroid simulator on Global Sims, fireball over Dallas"
     }
   },
   "people": {

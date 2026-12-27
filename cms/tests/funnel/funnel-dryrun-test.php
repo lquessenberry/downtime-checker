@@ -94,6 +94,12 @@ final class MemRepo implements LeadRepositoryInterface {
     foreach ($this->rows as $r) { if ($r['email'] === $email) { return $r; } }
     return NULL;
   }
+  public function findByEmailAndList(string $email, string $list): ?array {
+    foreach ($this->rows as $r) {
+      if ($r['email'] === $email && (($r['list'] ?? 'globalstatus') === $list)) { return $r; }
+    }
+    return NULL;
+  }
   public function get(int $id): ?array { return $this->rows[$id] ?? NULL; }
   public function insert(array $row): int { $id = ++$this->seq; $this->rows[$id] = ['id' => $id, 'last_sent_at' => NULL] + $row; return $id; }
   public function dueIds(int $now, int $limit, bool $dryRun = FALSE): array {
@@ -234,6 +240,13 @@ $ok('per-address rate limit returns 429', $e['http'] === 429);
 $crm2 = new FakeCrm(); $crm2->unsub[101] = TRUE; $repo2 = new MemRepo();
 $sup = (new LeadService($repo2, $crm2, new MemLimiter(), $catalog))->capture(['email' => 'gone@x.io', 'consent' => '1'], 'h:z', $t0);
 $ok('an already-unsubscribed address is suppressed, never queued', $sup['lead_id'] === NULL && $repo2->rows[1]['status'] === 'suppressed' && $repo2->rows[1]['next_send_at'] === NULL);
+$repo3 = new MemRepo(); $crm3 = new FakeCrm();
+$svc3 = new LeadService($repo3, $crm3, new MemLimiter(), $catalog);
+$gs = $svc3->capture(['email' => 'both@x.io', 'consent' => '1', 'list' => 'globalstatus'], 'h:list1', $t0);
+$qe = $svc3->capture(['email' => 'both@x.io', 'consent' => '1', 'list' => 'quietearth'], 'h:list2', $t0);
+$ok('same address can join Global Status and QuietEarth as separate lists', $gs['lead_id'] !== NULL && $qe['lead_id'] !== NULL && count($repo3->rows) === 2 && ($repo3->rows[$gs['lead_id']]['list'] ?? '') === 'globalstatus' && ($repo3->rows[$qe['lead_id']]['list'] ?? '') === 'quietearth');
+$ok('QuietEarth leads are not queued for the Global Status welcome series', array_key_exists('next_send_at', $repo3->rows[$qe['lead_id']]) && $repo3->rows[$qe['lead_id']]['next_send_at'] === NULL);
+$ok('quiz list choice without consent is refused', $svc3->capture(['email' => 'quiz@x.io', 'list' => 'quietearth'], 'h:list3', $t0)['http'] === 422);
 
 echo "# template renderer\n";
 $ok('tokens fill and unknown ones are empty', TemplateRenderer::fill('Hi {{ a }} {{b}} {{ zzz }}!', ['a' => 'A', 'b' => 'B']) === 'Hi A B !');

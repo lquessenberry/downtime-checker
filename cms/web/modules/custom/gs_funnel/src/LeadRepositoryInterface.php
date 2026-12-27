@@ -21,6 +21,13 @@ interface LeadRepositoryInterface {
   public function findByEmail(string $email): ?array;
 
   /**
+   * One row per address per brand list.
+   *
+   * @return array<string, mixed>|null
+   */
+  public function findByEmailAndList(string $email, string $list): ?array;
+
+  /**
    * @return array<string, mixed>|null
    */
   public function get(int $id): ?array;

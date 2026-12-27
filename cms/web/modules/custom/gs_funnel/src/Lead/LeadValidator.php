@@ -17,7 +17,8 @@ final class LeadValidator {
   /**
    * @param array<string, mixed> $in
    *   Raw submitted values: email, consent, persona (or persona_slug),
-   *   source_path, utm_source, utm_medium, utm_campaign, website (honeypot).
+   *   source_path, utm_source, utm_medium, utm_campaign, list (globalstatus
+   *   or quietearth), website (honeypot).
    * @param list<string> $knownPersonas
    *   Persona machine names that may be stored.
    *
@@ -50,6 +51,7 @@ final class LeadValidator {
       'persona_slug' => $persona,
       'source_path' => $path,
       'consent' => $consent,
+      'list' => self::listId((string) ($in['list'] ?? $in['list_id'] ?? '')),
     ] + self::utm($in);
     return ['ok' => $errors === [], 'bot' => FALSE, 'errors' => $errors, 'lead' => $lead];
   }
@@ -63,6 +65,14 @@ final class LeadValidator {
       return '';
     }
     return filter_var($e, FILTER_VALIDATE_EMAIL) ? $e : '';
+  }
+
+  /**
+   * Brand list. Unknown or empty values stay on the Global Status list.
+   */
+  public static function listId(string $raw): string {
+    $v = strtolower(trim($raw));
+    return $v === 'quietearth' ? 'quietearth' : 'globalstatus';
   }
 
   public static function truthy(mixed $v): bool {

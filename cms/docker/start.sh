@@ -50,6 +50,7 @@ if [ "$installed" = "1" ]; then
   su-exec app drush en gs_wiki_front -y >/dev/null 2>&1 || echo "gs-cms: gs_wiki_front enable skipped"
   su-exec app drush en gs_search -y >/dev/null 2>&1 || echo "gs-cms: gs_search enable skipped"
   su-exec app drush en gs_dam -y >/dev/null 2>&1 || echo "gs-cms: gs_dam enable skipped"
+  su-exec app drush en gs_explore -y >/dev/null 2>&1 || echo "gs-cms: gs_explore enable skipped"
 fi
 
 # Brand sites keep their own SQLite router caches. After an image update they
