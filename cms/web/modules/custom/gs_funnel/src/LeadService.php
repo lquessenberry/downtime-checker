@@ -60,7 +60,8 @@ final class LeadService {
 
     // One row per address. A repeat sign-up gets the same answer as a new one
     // (no way to probe who is on the list) and does not restart the sequence.
-    if ($this->repo->findByEmail($lead['email']) !== NULL) {
+    $list = (string) ($lead['list'] ?? 'globalstatus');
+    if ($this->repo->findByEmailAndList($lead['email'], $list) !== NULL) {
       return ['http' => 200, 'body' => ['ok' => TRUE], 'lead_id' => NULL];
     }
     $nid = $this->crm->recordLead($lead, $now);
@@ -68,6 +69,7 @@ final class LeadService {
     $id = $this->repo->insert([
       'email' => $lead['email'],
       'persona_slug' => $lead['persona_slug'],
+      'list' => $list,
       'source_path' => $lead['source_path'],
       'utm_source' => $lead['utm_source'],
       'utm_medium' => $lead['utm_medium'],
@@ -75,7 +77,7 @@ final class LeadService {
       'consented_at' => $now,
       'created' => $now,
       'welcome_step' => 0,
-      'next_send_at' => $suppressed ? NULL : $now,
+      'next_send_at' => ($suppressed || $list === 'quietearth') ? NULL : $now,
       'attempts' => 0,
       'dry_run_step' => 0,
       'crm_nid' => $nid,

@@ -1,0 +1,4 @@
+administer gs explore:
+  title: 'Administer explore campaigns'
+  description: 'Edit hub, tour, quiz, article and QuietEarth campaign copy.'
+  restrict access: true

@@ -21,6 +21,15 @@ final class DbLeadRepository implements LeadRepositoryInterface {
     return $row ?: NULL;
   }
 
+  public function findByEmailAndList(string $email, string $list): ?array {
+    $q = $this->db->select(self::TABLE, 'l')->fields('l')->condition('email', $email);
+    if ($this->db->schema()->fieldExists(self::TABLE, 'list')) {
+      $q->condition('list', $list === 'quietearth' ? 'quietearth' : 'globalstatus');
+    }
+    $row = $q->execute()->fetchAssoc();
+    return $row ?: NULL;
+  }
+
   public function get(int $id): ?array {
     $row = $this->db->select(self::TABLE, 'l')->fields('l')->condition('id', $id)->execute()->fetchAssoc();
     return $row ?: NULL;
@@ -32,7 +41,7 @@ final class DbLeadRepository implements LeadRepositoryInterface {
     }
     catch (\Exception $e) {
       // Two sign-ups for one address at once: the unique index let one in.
-      $existing = $this->findByEmail((string) $row['email']);
+      $existing = $this->findByEmailAndList((string) $row['email'], (string) ($row['list'] ?? 'globalstatus'));
       if ($existing) {
         return (int) $existing['id'];
       }

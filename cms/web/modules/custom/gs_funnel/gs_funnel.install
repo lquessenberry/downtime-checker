@@ -19,6 +19,7 @@ function gs_funnel_schema(): array {
         'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
         'email' => $varchar(254, TRUE),
         'persona_slug' => $varchar(100),
+        'list' => $varchar(16, TRUE, 'globalstatus'),
         'source_path' => $varchar(255),
         'utm_source' => $varchar(100),
         'utm_medium' => $varchar(100),
@@ -34,10 +35,11 @@ function gs_funnel_schema(): array {
         'status' => $varchar(16, TRUE, 'active'),
       ],
       'primary key' => ['id'],
-      'unique keys' => ['email' => ['email']],
+      'unique keys' => ['email_list' => ['email', 'list']],
       'indexes' => [
         'due' => ['status', 'next_send_at'],
         'persona' => ['persona_slug'],
+        'list' => ['list'],
         'created' => ['created'],
       ],
     ],
@@ -47,6 +49,31 @@ function gs_funnel_schema(): array {
 /**
  * Implements hook_install().
  */
+/**
+ * Adds the brand list column and unique (email, list) so QuietEarth and
+ * Global Status stay on separate lists.
+ */
+function gs_funnel_update_11001(): void {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('gs_funnel_lead')) {
+    return;
+  }
+  if (!$schema->fieldExists('gs_funnel_lead', 'list')) {
+    $schema->addField('gs_funnel_lead', 'list', [
+      'type' => 'varchar',
+      'length' => 16,
+      'not null' => TRUE,
+      'default' => 'globalstatus',
+    ]);
+  }
+  if ($schema->indexExists('gs_funnel_lead', 'email')) {
+    $schema->dropUniqueKey('gs_funnel_lead', 'email');
+  }
+  if (!$schema->indexExists('gs_funnel_lead', 'email_list')) {
+    $schema->addUniqueKey('gs_funnel_lead', 'email_list', ['email', 'list']);
+  }
+}
+
 function gs_funnel_install(): void {
   // Marketers edit the email copy.
   foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {

@@ -1,0 +1,12 @@
+name: 'Global Status explore campaigns'
+type: module
+description: 'Interactive inbound hub, domain tours, quiz, articles, and the QuietEarth campaign. Off unless GS_EXPLORE_ENABLED=1. Copy is editable at /admin/content/gs-explore.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - gs_core:gs_core
+  - gs_crm:gs_crm
+  - gs_funnel:gs_funnel
+  - gs_marketing:gs_marketing
+  - gs_dam:gs_dam

@@ -1,0 +1,18 @@
+explore:
+  css:
+    theme:
+      css/explore.css: {}
+  js:
+    js/explore.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+quietearth:
+  css:
+    theme:
+      css/quietearth.css: {}
+  js:
+    js/terminal.js: { attributes: { defer: true } }
+admin:
+  css:
+    theme:
+      css/admin.css: {}
