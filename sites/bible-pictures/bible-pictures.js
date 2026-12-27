@@ -318,6 +318,27 @@
     "plague-07-hail-and-fire.jpg": ["Plague 7 · Hail and Fire Mingled over Egypt", "Exodus 9:13–35", "The LORD sent thunder and hail, and fire ran along upon the ground, the worst storm since Egypt became a nation. Only in the land of Goshen, where the children of Israel were, was there no hail."],
     "plague-08-locusts-egypt.jpg": ["Plague 8 · Locusts Strip the Land of Egypt", "Exodus 10:1–20", "An east wind brought locusts that covered the face of the whole earth and ate every plant and fruit of the trees that the hail had left, so that nothing green remained in Egypt."],
     "plague-09-three-days-darkness.jpg": ["Plague 9 · Three Days of Darkness over Egypt", "Exodus 10:21–29", "Moses stretched out his hand toward heaven, and there was a thick darkness in all the land of Egypt for three days, a darkness which may be felt, a judgment on Ra, the sun god. But all the children of Israel had light in their dwellings."],
+    // GS-328: earlier illustrations, included so the gallery catalog contains every painting.
+    "antonia-retaining-wall.jpg": ["Herod's Temple, the Outer Retaining Wall & the Antonia Fortress", "Josephus, Wars 5.5.8; 7.1.1", "The white-and-gold Temple sanctuary stood in the center of the platform, the four-towered Antonia Fortress joined its northwest corner, and massive retaining walls held up the platform. The Temple itself was thrown down; the wall standing in Jerusalem today is part of that outer retaining wall, not the Temple."],
+    "babel-tower-scattering.jpg": ["The Tower of Babel & the Scattering of the Nations", "Genesis 11:1–9", "The whole earth was of one language, and the people built a city and a tower whose top reached unto heaven. The LORD confounded their language and scattered them abroad upon the face of all the earth."],
+    "cestius-gallus-retreat-pella.jpg": ["Cestius Gallus Withdraws · Jerusalem's Christians Flee to Pella", "Luke 21:20–21; Eusebius, Church History 3.5.3", "When the Roman army surrounding Jerusalem suddenly withdrew in November AD 66, Jerusalem's Christians took the open window Jesus foretold and fled across the Jordan to Pella, before Vespasian (AD 67) and Titus (AD 70) returned."],
+    "daniel-lions-den-babylon.jpg": ["Daniel in the Lions' Den in Babylon", "Daniel 6:16–23", "In Babylon, Daniel was cast into the den of lions for praying to his God, and God sent His angel to shut the lions' mouths so that they did not hurt him."],
+    "david-goliath-elah.jpg": ["David & Goliath in the Valley of Elah", "1 Samuel 17:40–50", "Young shepherd David took his sling and a stone from the brook and struck down the Philistine champion Goliath, while the armies of Israel and the Philistines watched from the hillsides."],
+    "empty-tomb-resurrection.jpg": ["Resurrection Morning · The Empty Tomb", "Matthew 28:1–6; Luke 24:1–6", "At dawn on the first day of the week the stone was rolled away, and the angel said, \"He is not here: for he is risen, as he said.\""],
+    "jericho-walls-falling.jpg": ["The Walls of Jericho Fall Flat", "Joshua 6:1–20", "On the seventh day the priests blew the trumpets, the people shouted with a great shout, and the wall of Jericho fell down flat, so that the people went up into the city."],
+    "jesus-baptism-jordan.jpg": ["The Baptism of Jesus at the Jordan River · AD 27", "Matthew 3:13–17; Luke 3:21–22; Daniel 9:25", "John baptized Jesus in the Jordan, and the heavens were opened: the Spirit of God descended like a dove and the voice from heaven said, \"This is my beloved Son, in whom I am well pleased.\" This begins the 70th week of Daniel 9."],
+    "maccabees-temple-hanukkah.jpg": ["Rededication of the Temple · The First Hanukkah, December 164 BC", "1 Maccabees 4:52–59; John 10:22", "Judas Maccabeus and the priests cleansed the sanctuary and lit the golden menorah again. The Feast of Dedication (Hanukkah) that Jesus attended in John 10:22 commemorates this rededication."],
+    "magna-carta-runnymede.jpg": ["Magna Carta Sealed at Runnymede, June 15, 1215", "Magna Carta (1215), clauses 1 & 39", "King John sealed Magna Carta at Runnymede beside the Thames, with Archbishop Stephen Langton mediating. It affirmed that the king is under the law — a principle rooted in the biblical higher law given at Sinai."],
+    "masada-roman-ramp.jpg": ["Masada · The Roman Siege Ramp & Camps, AD 73–74", "Josephus, Wars 7.8–9", "Flavius Silva surrounded Masada with a wall and camps and built a great earthen siege ramp up the western cliff. When the Romans broke through, the revolt's last fortress had fallen."],
+    "mount-sinai-ten-commandments.jpg": ["Mount Sinai · The LORD Descends in Fire & Gives the Law", "Exodus 19:16–20; 20:1–17", "Mount Sinai was altogether on a smoke, because the LORD descended upon it in fire, and the LORD spoke the Ten Commandments to Israel and made His covenant with them."],
+    "noahs-ark-ararat.jpg": ["Noah's Ark Rests on the Mountains of Ararat", "Genesis 8:4; 9:13", "\"And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.\" (Gen 8:4) After the Flood, God set His bow in the cloud as the token of His covenant."],
+    "paul-mars-hill-athens.jpg": ["Paul on Mars Hill (the Areopagus), Athens", "Acts 17:16–34", "Paul stood in the midst of Mars' hill and declared to the Athenians the God \"whom therefore ye ignorantly worship\", the Lord of heaven and earth who \"giveth to all life, and breath, and all things.\""],
+    "pentecost-upper-room.jpg": ["The Day of Pentecost · The Holy Spirit in the Upper Room", "Acts 2:1–4", "When the day of Pentecost was fully come, there came a sound from heaven as of a rushing mighty wind, and cloven tongues like as of fire sat upon each of them, and they were all filled with the Holy Ghost."],
+    "red-sea-crossing.jpg": ["Israel Crosses the Red Sea on Dry Ground", "Exodus 14:21–29", "Moses stretched out his hand over the sea, and the LORD caused the sea to go back and made the sea dry land. The children of Israel went through the midst of the sea on dry ground, with the waters a wall unto them on their right hand and on their left."],
+    "sermon-on-the-mount-galilee.jpg": ["The Sermon on the Mount Overlooking the Sea of Galilee", "Matthew 5–7; Luke 6:20–49", "Seeing the multitudes, Jesus went up into a mountain and taught His disciples the Beatitudes, the Lord's Prayer and the way of the Kingdom, ending with the wise man who built his house upon a rock."],
+    "solomons-temple-jerusalem.jpg": ["Solomon's Temple on Mount Moriah, Jerusalem", "1 Kings 6–8; 2 Chronicles 7:1–3", "Solomon built the First Temple with its two bronze pillars and the bronze Sea in the courtyard; at its dedication the glory of the LORD filled the house."],
+    "temple-burning-ad70.jpg": ["Herod's Temple Burning · August AD 70", "Matthew 24:2; Luke 19:44; Josephus, Wars 6.4–7.1", "In August AD 70 the walls were breached and Herod's Temple was set on fire and fully destroyed, fulfilling Jesus's words that not one stone would be left upon another."],
+    "temple-veil-torn.jpg": ["The Temple Veil Torn at the Crucifixion", "Matthew 27:50–51; Hebrews 10:19–20", "When Jesus gave up His spirit, the veil of the Temple was torn in two from the top to the bottom, opening the way into God's presence through His sacrifice."],
   };
 
   var SCENE_KEYS = {
@@ -613,6 +634,21 @@
     "bex:plague-08-locusts": ["plague-08-locusts-egypt.jpg"],
     "bex:plague-09-darkness": ["plague-09-three-days-darkness.jpg"],
     "bex:plague-10-passover": ["passover-egypt-night.jpg"],
+    // GS-328: False Gods & Idols of the Bible.
+    "bfg:golden-calf-sinai": ["ten-commandments-mount-sinai.jpg"],
+    "bfg:baal-peor": ["balaam-angel-vineyard-path.jpg"],
+    "bfg:dagon-ashdod": ["samson-temple-dagon.jpg"],
+    "bfg:ashtoreth-sidon": ["empire-tyre-causeway-ruins.jpg"],
+    "bfg:chemosh-moab": ["queen-of-sheba-solomon-jerusalem.jpg"],
+    "bfg:molech-hinnom": ["josiah-rediscovering-book-of-law.jpg"],
+    "bfg:golden-calves-bethel-dan": ["hosea-samaria-northern-kingdom.jpg"],
+    "bfg:baal-asherah-carmel": ["elijah-mount-carmel-fire.jpg"],
+    "bfg:nisroch-nineveh": ["empire-nineveh-lamassu-sennacherib.jpg"],
+    "bfg:bel-nebo-babylon": ["fiery-furnace-babylon.jpg"],
+    "bfg:tammuz-queen-heaven": ["jeremiah-weeping-jerusalem-586bc.jpg"],
+    "bfg:zeus-hermes-lystra": ["paul-corinth-tentmaking-agora.jpg"],
+    "bfg:unknown-god-athens": ["paul-preaching-mars-hill-athens.jpg"],
+    "bfg:artemis-ephesus": ["ephesus-seven-churches-revelation.jpg"],
   };
 
   function sceneItem(file) {
@@ -1015,6 +1051,71 @@
     try { injectFallTimeline(); } catch (e) { /* never break popups */ }
     try { injectPanels(); } catch (e) { /* never break popups */ }
   }
+
+  // GS-328: read-only catalog for the Bible Image Gallery. Returns fresh frozen copies.
+  var GALLERY_FALLBACK_KEYS = {
+    "bcf:mount-ararat": ["noahs-ark-ararat.jpg"],
+    "bld:solomons-temple": ["solomons-temple-dedication-jerusalem.jpg"],
+    "era:be-ruth-samuel|Bethlehem": ["nativity-bethlehem-shepherds.jpg", "wise-men-magi-star-bethlehem.jpg"],
+    "era:be-highways-geo|Jordan River": ["jesus-baptism-jordan.jpg"]
+  };
+  var LEGACY_PICTURE_KEYS = {
+  "era:be-flood-babel|Plain of Shinar & Tower of Babel": [
+    "babel-tower-scattering.jpg"
+  ],
+  "era:cp-exodus-route-traditional-sites|Red Sea Crossing": [
+    "red-sea-crossing.jpg"
+  ],
+  "era:cp-exodus-route-traditional-sites|Mount Sinai (Jabal Musa)": [
+    "mount-sinai-ten-commandments.jpg"
+  ],
+  "era:be-joshua|Jericho": [
+    "jericho-walls-falling.jpg"
+  ],
+  "era:be-exile|Babylon": [
+    "daniel-lions-den-babylon.jpg"
+  ],
+  "era:be-apostles|Jerusalem (Pentecost)": [
+    "pentecost-upper-room.jpg"
+  ],
+  "era:be-paul|Athens": [
+    "paul-mars-hill-athens.jpg"
+  ],
+  "bcf:mount-ararat": [
+    "noahs-ark-ararat.jpg"
+  ],
+  "bcf:peleg-babel": [
+    "babel-tower-scattering.jpg"
+  ]
+};
+  function getCatalog() {
+    return Object.freeze(Object.keys(SCENE_CATALOG).map(function (file) {
+      var c = SCENE_CATALOG[file];
+      return Object.freeze({ file: file, src: BASE + file, title: c[0], ref: c[1], caption: c[2] });
+    }));
+  }
+  function copyMap(src) {
+    var out = {};
+    Object.keys(src).forEach(function (k) { out[k] = src[k].slice(); });
+    return out;
+  }
+  Object.defineProperty(root, "BIBLE_PICTURES", {
+    value: Object.freeze({
+      getCatalog: getCatalog,
+      getSceneKeys: function () {
+        var out = copyMap(SCENE_KEYS);
+        Object.keys(LEGACY_PICTURE_KEYS).forEach(function (k) {
+          out[k] = (out[k] || []).concat(LEGACY_PICTURE_KEYS[k]);
+        });
+        Object.keys(GALLERY_FALLBACK_KEYS).forEach(function (k) {
+          out[k] = (out[k] || []).concat(GALLERY_FALLBACK_KEYS[k]);
+        });
+        return out;
+      },
+      getAutoSelected: function () { return copyMap(AUTO_SELECTED); }
+    }),
+    writable: false, configurable: false, enumerable: true
+  });
 
   root.GsaBibleScenePicHtml = picHtml;
   root.GsaBibleScenesHtml = scenesHtml;
