@@ -1457,8 +1457,8 @@
       { idx: 2, x: 356, date: "AD 27",    line1: "Jesus Starts", line2: "Ministry (Baptized)", col: "#3b82f6" },
       { idx: 3, x: 432, date: "AD 31",    line1: "Jesus Cut Off", line2: "(Crucified)", col: "#ef4444", cross: true },
       { idx: 4, x: 508, date: "AD 34",    line1: "Stephen",    line2: "Stoned", col: "#a855f7" },
-      { idx: 5, x: 604, date: "AD 66–67", line1: "Flight to",  line2: "Pella", col: "#22c55e", epilogue: true },
-      { idx: 6, x: 682, date: "AD 70",    line1: "Titus Destroys", line2: "Temple", col: "#f97316", epilogue: true }
+      { idx: 5, x: 604, date: "Nov AD 66", line1: "Abomination", line2: "Warning Sign", col: "#2dd4bf", epilogue: true },
+      { idx: 6, x: 690, date: "Aug AD 70", line1: "City & Sanctuary", line2: "Destroyed", col: "#2dd4bf", epilogue: true }
     ];
     var yAxis = 152;
     // A piece that lights up at step "at": dim before, lit after; draws in when it is newly reached.
@@ -1508,15 +1508,20 @@
           '<line x1="432" y1="103" x2="432" y2="152"/>' +
           '<line x1="418" y1="117" x2="446" y2="117"/>' +
         '</g>', "br5-70w-cross") +
-      /* Main Timeline Bar: dim ghost rail + lit gold progress rail (457 BC -> active step) */
-      '<line class="br5-70w-ghost" x1="28" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="rgba(255,255,255,0.16)" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<line class="br5-70w-progress" x1="56" y1="' + yAxis + '" x2="682" y2="' + yAxis + '" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" pathLength="1"' +
-        ' data-from="' + ((prevX - 56) / 626).toFixed(4) + '" data-to="' + ((activeX - 56) / 626).toFixed(4) + '"/>' +
-      /* Dashed Epilogue Continuation (AD 34 -> AD 70) */
-      '<line x1="516" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
-      part(5, '<line x1="516" y1="' + yAxis + '" x2="604" y2="' + yAxis + '" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 4"/>') +
-      part(6, '<line x1="604" y1="' + yAxis + '" x2="704" y2="' + yAxis + '" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 4"/>') +
-      part(5, '<text x="642" y="132" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">AD 66–70 Epilogue</text>');
+      /* Main Timeline Bar: the 70 Weeks end at AD 34; later events are a separate segment. */
+      '<rect x="552" y="8" width="184" height="230" rx="8" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.35)" stroke-dasharray="5 4"/>' +
+      '<line class="br5-70w-ghost" x1="28" y1="' + yAxis + '" x2="508" y2="' + yAxis + '" stroke="rgba(255,255,255,0.16)" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<line class="br5-70w-progress" x1="56" y1="' + yAxis + '" x2="508" y2="' + yAxis + '" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" pathLength="1"' +
+        ' data-from="' + ((Math.min(prevX, 508) - 56) / 452).toFixed(4) + '" data-to="' + ((Math.min(activeX, 508) - 56) / 452).toFixed(4) + '"/>' +
+      /* Divider after AD 34 and dashed connector to the aftermath */
+      '<line x1="508" y1="' + yAxis + '" x2="690" y2="' + yAxis + '" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      '<line x1="546" y1="8" x2="546" y2="238" stroke="#fde047" stroke-width="2.5"/>' +
+      '<text x="644" y="30" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">After the 70 Weeks</text>' +
+      '<text x="644" y="45" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="700">Dan 9:26–27 Aftermath</text>' +
+      '<text x="644" y="62" text-anchor="middle" fill="#cbd5e1" font-size="10">Separate from 457 BC–AD 34</text>' +
+      '<rect x="558" y="88" width="172" height="43" rx="6" fill="rgba(120,83,14,0.35)" stroke="rgba(250,204,21,0.65)"/>' +
+      '<text x="644" y="104" text-anchor="middle" fill="#fde047" font-size="10" font-weight="800">AD 34: END OF 70 WEEKS</text>' +
+      '<text x="644" y="120" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">490 YEARS COMPLETE</text>';
 
     nodes.forEach(function (n) {
       var isActive = n.idx === activeIdx;
@@ -1530,13 +1535,33 @@
             '<circle class="br5-70w-ring" cx="' + n.x + '" cy="' + yAxis + '" r="11" fill="none" stroke="#fde047" stroke-width="1.6" stroke-opacity="0.9"/>' : '') +
           '<circle class="node-dot" cx="' + n.x + '" cy="' + yAxis + '" r="' + (isActive ? 7.5 : 5.5) + '" fill="' + n.col + '" stroke="' + (isActive ? '#fde047' : '#ffffff') + '" stroke-width="2"/>' +
           '<text x="' + n.x + '" y="' + labelY + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#f8fafc') + '" font-size="11" font-weight="800">' + esc(n.date) + '</text>' +
-          '<text x="' + n.x + '" y="' + (labelY + 13) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#fca5a5') + '" font-size="9.5" font-weight="700">' + esc(n.line1) + '</text>' +
-          '<text x="' + n.x + '" y="' + (labelY + 24) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : '#fca5a5') + '" font-size="9.5" font-weight="700">' + esc(n.line2) + '</text>' +
+          '<text x="' + n.x + '" y="' + (labelY + 13) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : (n.epilogue ? '#5eead4' : '#fca5a5')) + '" font-size="9.5" font-weight="700">' + esc(n.line1) + '</text>' +
+          '<text x="' + n.x + '" y="' + (labelY + 24) + '" text-anchor="middle" fill="' + (isActive ? '#fde047' : (n.epilogue ? '#5eead4' : '#fca5a5')) + '" font-size="9.5" font-weight="700">' + esc(n.line2) + '</text>' +
         '</g>';
     });
 
     svg += '</svg></div>';
+    svg += build70WeeksAftermath(milestones, activeIdx);
     return svg;
+  }
+
+  function build70WeeksAftermath(milestones, activeIdx) {
+    var entries = [
+      { idx: 5, title: "Nov AD 66 — Abomination of Desolation Warning Sign",
+        text: "Cestius Gallus surrounds Jerusalem with Roman armies carrying eagle standards, then withdraws. Christians recognize the sign in Matthew 24:15 and Luke 21:20–21 and flee to Pella (Eusebius, Church History 3.5.3)." },
+      { idx: 6, title: "Aug AD 70 — Destruction of the City & Sanctuary",
+        text: "Zealots profane the Temple (AD 67–68), and the daily sacrifice ceases in July AD 70. In August AD 70 Titus burns the Second Temple, and Roman soldiers sacrifice to their eagle standards in the Temple court — fulfilling Daniel 9:26: “the people of the prince that shall come shall destroy the city and the sanctuary.”" }
+    ];
+    return '<section class="br5-70w-after" aria-label="After the 70 Weeks">' +
+      '<div class="br5-70w-end"><span>AD 34 · Stephen — END OF THE 70 WEEKS (490 YEARS COMPLETE)</span></div>' +
+      '<div class="br5-70w-after-panel">' +
+        '<div class="br5-70w-after-title">After the 70 Weeks (Dan 9:26–27 Aftermath)</div>' +
+        '<div class="br5-note">AD 66–70 · A separate, later period, beginning more than 30 years after the 70 weeks ended.</div>' +
+        entries.map(function (e) {
+          return '<button type="button" class="br5-70w-after-stop' + (activeIdx === e.idx ? ' is-selected' : '') + '" data-pick="' + e.idx + '" aria-pressed="' + (activeIdx === e.idx ? 'true' : 'false') + '">' +
+            '<strong>' + esc(e.title) + '</strong><span>' + esc(e.text) + '</span></button>';
+        }).join("") +
+      '</div></section>';
   }
 
   // GS-270: run the progress-rail and arc draw-in transitions right after the chart is put in the DOM.
@@ -1641,6 +1666,30 @@
     return '<aside class="br5-separate-periods" aria-label="Two separate prophetic periods">' +
       '<div class="br5-separate-title">Why Daniel\'s 70 Weeks &amp; the 1,260 / 1,290 Days Are Two Separate Periods</div>' +
       '<ol>' + proofs.map(function (x) {
+        return '<li><strong>' + esc(x[0]) + '</strong> ' + esc(x[1]) +
+          '<div class="br5-row br5-separate-refs">' + x[2].map(function (r) {
+            return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">' + esc(r) + '</button>';
+          }).join("") + '</div></li>';
+      }).join("") + '</ol></aside>';
+  }
+
+  // Study note for Daniel's 70 Weeks and the First-Century View only.
+  function buildAbominationNote() {
+    var points = [
+      ["Luke explains Matthew in plain words:",
+       "Compare Matthew 24:15–16, “the abomination of desolation… stand in the holy place,” with Luke 21:20–21, “Jerusalem compassed with armies.” In this reading, Luke explains the sign as pagan Roman legions standing on the holy ground around Jerusalem with their idolatrous standards of the eagle and the emperor.",
+       ["Matthew 24:15-16", "Luke 21:20-21"]],
+      ["The warning sign before AD 70 (November AD 66):",
+       "Cestius Gallus, the Roman governor of Syria, surrounded Jerusalem with the 12th Legion, attacked the Temple wall, and then inexplicably withdrew (Josephus, Jewish War 2.19.5–7). Eusebius (Church History 3.5.3) records that the Christians of Jerusalem left for Pella, across the Jordan. This view understands their flight as a response to Jesus's sign, before Titus sealed the city in AD 70.",
+       ["Luke 21:21"]],
+      ["Abominations inside the Temple (AD 67–70):",
+       "During the civil war (AD 67–68), Zealot factions turned the Temple into a fortress, shed blood inside the sanctuary, and installed an unqualified high priest (Josephus, Jewish War 4.3). Then in August AD 70, Titus's soldiers brought their pagan eagle standards into the burning Temple court and sacrificed to them (Jewish War 6.6.1).",
+       ["Daniel 9:26", "Daniel 11:31"]]
+    ];
+    return '<aside class="br5-separate-periods br5-abomination-note" aria-label="What was the abomination of desolation?">' +
+      '<div class="br5-separate-title">What Was the Abomination of Desolation? (Matt 24:15 · Luke 21:20)</div>' +
+      '<div class="br5-abomination-timing">Study note · AD 66–70: These events happened AFTER the 70th week ended in AD 34. They are not part of the 457 BC–AD 34 timeline of Daniel\'s 70 Weeks.</div>' +
+      '<ol>' + points.map(function (x) {
         return '<li><strong>' + esc(x[0]) + '</strong> ' + esc(x[1]) +
           '<div class="br5-row br5-separate-refs">' + x[2].map(function (r) {
             return '<button type="button" class="br5-ref-btn" data-ref="' + esc(r) + '">' + esc(r) + '</button>';
@@ -1773,6 +1822,8 @@
               '</div>' +
             '</div>';
 
+          html += buildAbominationNote();
+
           // Compact Heavenly Signs artwork banner when viewing AD 66–70 milestones
           if (activeIdx >= 5) {
             html += buildHeavenlySignsSvg(true);
@@ -1780,7 +1831,8 @@
 
           // All 7 Dated Milestone Cards List
           html += '<div class="br5-list">' + data.milestones.map(function (item, idx) {
-            return '<div class="br5-item ' + (idx === activeIdx ? 'is-selected' : '') + '" data-pick="' + idx + '">' +
+            return (idx === 5 ? '<div class="br5-70w-end"><span>END OF THE 70 WEEKS (490 YEARS COMPLETE)</span></div><div class="br5-70w-after-title">After the 70 Weeks (Dan 9:26–27 Aftermath)</div>' : '') +
+              '<div class="br5-item ' + (idx === activeIdx ? 'is-selected' : '') + '" data-pick="' + idx + '">' +
               '<div class="br5-row" style="justify-content:space-between;">' +
                 '<div><span class="br5-swatch" style="background:' + esc(item.color) + ';margin-right:6px;"></span><strong>' + esc(item.dateLabel + " · " + item.shortLabel) + '</strong></div>' +
                 '<span class="br5-badge">' + esc(item.mathBadge) + '</span>' +
@@ -2141,6 +2193,7 @@
               }).join("") +
             '</div>' +
           '</div>' +
+          (key === "bp-1260-days-first-century" ? buildAbominationNote() : "") +
           '<div class="br5-list">' + data.milestones.map(function (item, idx) {
             return '<div class="br5-item ' + (idx === activeIdx ? "is-selected" : "") + '" data-pick="' + idx + '" role="button" tabindex="0">' +
               '<div class="br5-row" style="justify-content:space-between;">' +
