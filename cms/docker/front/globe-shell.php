@@ -121,6 +121,93 @@ if ($inject !== '' && $head_pos !== FALSE) {
 $gate = '<script src="/gs-front/globe-gate.js?v=' . GSF_VER . '"></script>';
 $head_pos = stripos($body, '</head>');
 $body = $head_pos === FALSE ? $gate . $body : substr_replace($body, $gate, $head_pos, 0);
+// Brand preview (/globe?...&brand_preview=<brand>): the staging globe lacks the
+// brand-only scripts and styles (Bible scripts, site-layers.js, ...). Keep the
+// staging page and its core scripts, and add the brand page's own tags for files
+// the staging page does not load. Those files, and the brand data folders, are
+// passed through to the brand's public site by the Caddy rules (gs_brand query
+// on root scripts/styles, gs_brand cookie for data and image folders).
+$gsBrands = ['noglobe.app', 'quietearth.app', 'sdr-mesh.app', 'globalsims.app', 'globalhistory.app', 'globalbiblehistory.app', 'globalwarhistory.app', 'globalbigfootsightings.app'];
+$gsBrand = strtolower(trim((string) ($_GET['brand_preview'] ?? '')));
+if ($gsBrand !== '' && in_array($gsBrand, $gsBrands, TRUE) && $status === 200) {
+  $bctx = stream_context_create(['http' => [
+    'method' => 'GET',
+    'header' => "Accept: text/html\r\nAccept-Encoding: identity\r\nUser-Agent: gs-front-door/" . GSF_VER,
+    'timeout' => 8,
+    'ignore_errors' => TRUE,
+    'follow_location' => 0,
+  ]]);
+  $brandHtml = @file_get_contents('https://' . $gsBrand . '/globe', FALSE, $bctx);
+  $brandOk = FALSE;
+  foreach ($http_response_header ?? [] as $line) {
+    if (preg_match('#^HTTP/\S+\s+(\d{3})#', $line, $bm)) {
+      $brandOk = ((int) $bm[1] === 200);
+    }
+  }
+  if (is_string($brandHtml) && $brandOk) {
+    $stagingPaths = [];
+    if (preg_match_all('#<(?:script|link)\b[^>]*?\s(?:src|href)="(/[^"?]*)#i', $body, $sm)) {
+      foreach ($sm[1] as $sp) {
+        $stagingPaths[$sp] = TRUE;
+      }
+    }
+    $css = '';
+    $js = '';
+    $late = '';
+    $siteLayers = '';
+    if (preg_match_all('#<script\b(?![^>]*\ssrc=)[^>]*>.*?<\/script>|<script\b[^>]*\ssrc="/[^"]*"[^>]*>\s*<\/script>|<link\b[^>]*\shref="/[^"]*"[^>]*>#is', $brandHtml, $tm)) {
+      foreach ($tm[0] as $tag) {
+        if (preg_match('#\s(?:src|href)="(/[^"?]*)([^"]*)"#i', $tag, $am)) {
+          $ap = $am[1];
+          if (isset($stagingPaths[$ap]) || !preg_match('#^/[A-Za-z0-9._-]+\.(?:js|css|mjs)$#', $ap)) {
+            continue;
+          }
+          $q = $am[2];
+          $nq = $q === '' ? '?gs_brand=' . $gsBrand : $q . '&amp;gs_brand=' . $gsBrand;
+          $newTag = str_replace($am[0], ' ' . (stripos($am[0], 'src=') !== FALSE && stripos($am[0], 'href=') === FALSE ? 'src' : 'href') . '="' . $ap . $nq . '"', $tag);
+          if (stripos($tag, '<link') === 0) {
+            $css .= '  ' . $newTag . "\n";
+          }
+          elseif ($ap === '/site-layers.js') {
+            $siteLayers .= '  ' . $newTag . "\n";
+          }
+          else {
+            $js .= '  ' . $newTag . "\n";
+          }
+        }
+        elseif (str_contains($tag, 'window.SITE_LAYERS')) {
+          $late .= '  ' . $tag . "\n";
+        }
+      }
+    }
+    $late .= $siteLayers;
+    if ($css !== '') {
+      $hp = stripos($body, '</head>');
+      if ($hp !== FALSE) {
+        $body = substr_replace($body, $css, $hp, 0);
+      }
+    }
+    if ($js !== '') {
+      // Brand layer scripts register before extra-layers.js builds the layers.
+      $ep = stripos($body, '<script src="/extra-layers.js');
+      if ($ep !== FALSE) {
+        $ls = strrpos(substr($body, 0, $ep), "\n");
+        $body = substr_replace($body, $js, $ls === FALSE ? $ep : $ls + 1, 0);
+      }
+      else {
+        $bp = strripos($body, '</body>');
+        $body = $bp === FALSE ? $body . $js : substr_replace($body, $js, $bp, 0);
+      }
+    }
+    if ($late !== '') {
+      $bp = strripos($body, '</body>');
+      $body = $bp === FALSE ? $body . $late : substr_replace($body, $late, $bp, 0);
+    }
+    setcookie('gs_brand', $gsBrand, ['expires' => 0, 'path' => '/', 'secure' => TRUE, 'httponly' => FALSE, 'samesite' => 'Lax']);
+    header('Cache-Control: private, no-store');
+  }
+}
+
 $hasSg = !empty($_COOKIE['gs_sg']);
 if ($hasSg) {
   header('Cache-Control: private, no-store');

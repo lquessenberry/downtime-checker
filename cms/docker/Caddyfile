@@ -62,6 +62,143 @@
 		# CMS feature-drop & digest endpoints are Drupal's, not the globe app's.
 		not path /api/feature-drops /api/feature-drops/* /api/digest /api/digest/*
 	}
+	# Brand preview: brand-only root scripts/styles (tagged gs_brand=<brand> by
+	# globe-shell.php) and brand data/image folders (gs_brand cookie) come from the
+	# brand's public site. Core scripts keep coming from globalstatus-stage.
+	@gsBrandRoot_noglobe_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=noglobe.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_noglobe_app {
+		reverse_proxy https://noglobe.app {
+			header_up Host noglobe.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_quietearth_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=quietearth.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_quietearth_app {
+		reverse_proxy https://quietearth.app {
+			header_up Host quietearth.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_sdr_mesh_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=sdr-mesh.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_sdr_mesh_app {
+		reverse_proxy https://sdr-mesh.app {
+			header_up Host sdr-mesh.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalsims_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalsims.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalsims_app {
+		reverse_proxy https://globalsims.app {
+			header_up Host globalsims.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalhistory_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalhistory.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalhistory_app {
+		reverse_proxy https://globalhistory.app {
+			header_up Host globalhistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalbiblehistory_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalbiblehistory.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalbiblehistory_app {
+		reverse_proxy https://globalbiblehistory.app {
+			header_up Host globalbiblehistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalwarhistory_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalwarhistory.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalwarhistory_app {
+		reverse_proxy https://globalwarhistory.app {
+			header_up Host globalwarhistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalbigfootsightings_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalbigfootsightings.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalbigfootsightings_app {
+		reverse_proxy https://globalbigfootsightings.app {
+			header_up Host globalbigfootsightings.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandBibleData {
+		expression {env.GS_APP_UPSTREAM} != "" && {http.request.cookie.gs_brand} == "globalbiblehistory.app"
+		path_regexp ^/(bible-[a-z0-9-]+|biblical-footsteps)/.+|^/rev12-[A-Za-z0-9._-]+\.(jpg|png|webp)$
+	}
+	handle @gsBrandBibleData {
+		reverse_proxy https://globalbiblehistory.app {
+			header_up Host globalbiblehistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
 	# Root-level app scripts and styles (cesium.js, extra-layers.css, ...).
 	# Drupal never serves files at the web root, so these are always the app's.
 	@gsAppRoot {
