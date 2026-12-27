@@ -358,21 +358,21 @@
     {
       "id": "flight-to-pella",
       "step": 6,
-      "dateLabel": "AD 66–67",
-      "shortLabel": "Christians Flee to Pella",
-      "name": "Christians See the Sign & Flee to the Mountains (Pella)",
+      "dateLabel": "Nov AD 66",
+      "shortLabel": "Abomination of Desolation Warning Sign",
+      "name": "Abomination of Desolation Warning Sign",
       "place": "Pella, Decapolis Mountains (East of the Jordan)",
       "lat": 32.45,
       "lon": 35.615,
       "height": 600000,
-      "color": "#22c55e",
-      "mathBadge": "Prophetic Epilogue · 32 Years After AD 34",
+      "color": "#2dd4bf",
+      "mathBadge": "After the 70 Weeks · 32 Years After AD 34",
       "mathFormula": "Autumn AD 66: Cestius Gallus surrounds Jerusalem and inexplicably withdraws (Josephus, Wars 2.19.7)",
       "refs": [
         "Matthew 24:15-16",
         "Luke 21:20-21"
       ],
-      "summary": "When Roman general Cestius Gallus compassed Jerusalem with armies in AD 66 and then withdrew 'without any reason in the world' (Josephus, Wars 2.19.7), Christians recognized the exact sign Jesus foretold, remembered His command to 'flee into the mountains,' crossed the Jordan to Pella, and were saved.",
+      "summary": "In November AD 66, Cestius Gallus surrounded Jerusalem with Roman armies carrying eagle standards and then withdrew 'without any reason in the world' (Josephus, Wars 2.19.7). Christians recognized the sign Jesus gave in Matthew 24:15 and Luke 21:20–21 and fled across the Jordan to Pella, as recorded by Eusebius (Church History 3.5.3).",
       "extraNote": "Church historian Eusebius (Church History 3.5.3) records that the entire Jerusalem church heeded Christ's warning and departed to Pella in Perea before Titus returned — not one faithful Christian perished in the AD 70 siege.",
       "verseLabel": "Daniel 9:26b · The People of the Prince (Epilogue)",
       "verseRef": "Daniel 9:26b; Luke 21:20–21",
@@ -383,27 +383,29 @@
         "title": "Cestius Gallus Withdraws · Jerusalem's Christians Flee to Pella",
         "ref": "Luke 21:20–21; Eusebius, Church History 3.5.3",
         "caption": "When the Roman army surrounding Jerusalem suddenly withdrew in AD 66, Jerusalem's Christians fled across the Jordan to Pella, as Jesus had warned."
-      }
+      },
+      "yearStart": 66,
+      "yearEnd": 66
     },
     {
       "id": "titus-destroys-temple",
       "step": 7,
-      "dateLabel": "AD 70",
-      "shortLabel": "Titus Destroys the Temple",
-      "name": "Titus the Prince Destroys Jerusalem & the Sanctuary",
+      "dateLabel": "Aug AD 70",
+      "shortLabel": "Destruction of the City & Sanctuary",
+      "name": "Destruction of the City & Sanctuary",
       "place": "Temple Mount, Jerusalem",
       "lat": 31.778,
       "lon": 35.235,
       "height": 450000,
-      "color": "#f97316",
-      "mathBadge": "Prophetic Epilogue · Daniel 9:26 & Matthew 24",
+      "color": "#2dd4bf",
+      "mathBadge": "After the 70 Weeks · Daniel 9:26–27",
       "mathFormula": "August, AD 70: Roman Prince Titus besieges and razes the city and Second Temple",
       "refs": [
         "Daniel 9:26",
         "Matthew 24:1-2",
         "Matthew 24:19-21"
       ],
-      "summary": "'And the people of the prince that shall come shall destroy the city and the sanctuary' (Daniel 9:26). Roman Prince Titus besieges Jerusalem, burns the Temple, and levels the stonework so that not one stone is left upon another — exactly as Jesus prophesied in Matthew 24.",
+      "summary": "During the civil war of AD 67–68, Zealot factions profaned the Temple. The daily sacrifice ceased in July AD 70. In August AD 70, Titus's army burned the Second Temple, and Roman soldiers brought their eagle standards into the Temple court and sacrificed to them (Josephus, Jewish War 6.6.1). This view sees these events as fulfilling Daniel 9:26: 'the people of the prince that shall come shall destroy the city and the sanctuary.'",
       "extraNote": "Open the 'Matthew 24 vs. Josephus' tab above to read Jesus's exact KJV words side-by-side with Flavius Josephus's eyewitness account of the signs in the sky, the terrible famine, and the fall of the Temple.",
       "verseLabel": "Daniel 9:26c–27c · The City & Sanctuary Destroyed (Epilogue)",
       "verseRef": "Daniel 9:26c–27c; Matthew 24:2",
@@ -414,7 +416,9 @@
         "title": "Titus Destroys Jerusalem & the Temple · August AD 70",
         "ref": "Daniel 9:26–27; Matthew 24:2",
         "caption": "In August AD 70 the walls were breached and the Temple was set on fire and destroyed, fulfilling Daniel 9 and Jesus's words that not one stone would be left upon another."
-      }
+      },
+      "yearStart": 70,
+      "yearEnd": 70
     }
   ],
   "comparisons": [
