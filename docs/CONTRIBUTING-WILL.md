@@ -1,5 +1,7 @@
 # A plain guide for Will: tests, merge, and going live
 
+> **Note (Dec 26, 2026):** production is no longer deployed over FTP to GoDaddy. All nine Global Status domains are served from Fly.io apps (`gsapp-*`), with staging on `globalstatus-stage` and `globalstatus-cms-stage`. The FTP steps below are historical. See [CURRENT-STATUS.md](CURRENT-STATUS.md) and [DEPLOY.md](../DEPLOY.md).
+
 This is the easy path for globe work. You do not need to be a developer-ops person, and Grok Bot can do the GitHub clicks with you. **The code now runs the tests and the deploy.** You should not FTP files to globalstatus.app by hand anymore.
 
 Work only on the fork [lquessenberry/downtime-checker](https://github.com/lquessenberry/downtime-checker), on pull requests into the branch `feat/globalstatus-prod`. Do not push to `willlccasey/downtime-checker`, and do not upload the church site.

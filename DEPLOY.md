@@ -1,4 +1,22 @@
-# Deploying globalstatus.app from `deploy/globalstatus-live`
+# Deploying Global Status
+
+> **Current state (Dec 26, 2026):** all nine domains (globalstatus.app, noglobe.app, quietearth.app, sdr-mesh.app, globalsims.app, globalhistory.app, globalbiblehistory.app, globalwarhistory.app, globalbigfootsightings.app) are served from Fly.io apps (`gsapp-globalstatus`, `gsapp-noglobe`, `gsapp-quietearth`, `gsapp-sdrmesh`, `gsapp-sims`, `gsapp-history`, `gsapp-bible`, `gsapp-war`, `gsapp-bigfoot`). The GoDaddy FTP deploy described below is **historical**. See [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md).
+
+## Fly deploy rules (current)
+
+- **Landing and methodology pages:** when updating `brand-home.html` or `methodology/index.html` on any of the nine apps, update the Fly machine config's embedded files (or the image/volume), not only the ephemeral root filesystem. Otherwise a machine restart can revert `brand-home.html` or wipe `/methodology/`.
+- **Image rebuilds and `fly.toml` changes** on `gsapp-globalstatus`, `gsapp-noglobe` and `gsapp-bigfoot` must keep:
+  - `crond` in the entrypoint: on globalstatus, aircraft every 5 minutes and grid every 10 minutes (`poll-runner.php`); on noglobe and bigfoot, daily SQLite board backups.
+  - PHP 8.3 extensions: curl, openssl, pdo_sqlite, sqlite3, xml/simplexml/dom, ctype, iconv, fileinfo.
+  - Volume mounts: `/usr/share/nginx/html/data`, `/usr/share/noglobe-board` (noglobe), `/usr/share/bigfoot-board` (bigfoot).
+- **Coordination:** take `/workspace/DEPLOY.lock` before deploying and release it afterwards. Record rollbacks in `/workspace/franken-notes/ROLLBACK.md`.
+- **CMS:** `globalstatus-cms-stage` serves Drupal for staging and, through the live apps' nginx proxy, the CMS paths (`/help`, `/wiki`, `/support`, `/user`, `/go/`, ...) on the live domains. CMS content changes are live-facing. See [cms/docs/FLY-DEPLOY.md](cms/docs/FLY-DEPLOY.md).
+- Never push to Will's upstream repository.
+
+## Historical: FTP deploy from `deploy/globalstatus-live` (GoDaddy)
+
+The rest of this file describes the earlier GoDaddy FTP deploy and is kept for reference.
+
 
 This branch mirrors what is live on globalstatus.app (GoDaddy, `public_html/globalstatus.app`).
 Its `globalstatus/` folder matches the live files, not the tip of `feat/globalstatus-prod`.

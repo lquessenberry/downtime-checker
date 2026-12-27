@@ -1,4 +1,6 @@
-# Global Status CMS (decoupled Drupal 11)
+# Global Status CMS (Drupal 11)
+
+> **Current state (Dec 26, 2026):** the CMS is live on Fly as `globalstatus-cms-stage` (https://globalstatus-cms-stage.fly.dev). It is one Drupal 11 **multisite**: `sites/default` serves globalstatus.app and the staging host, and each of the other eight brand domains has its own site directory and SQLite database, with its own brand theme (9 themes). The live `gsapp-*` apps proxy CMS paths (`/help`, `/wiki`, `/support`, `/user`, `/pricing`, `/go/`, `/sitemap.xml`, ...) to this CMS, so CMS content is visible on the live domains. Daily `/news` digests and the app-reference wiki run here ([../docs/NEWS-WIKI-DIGEST.md](../docs/NEWS-WIKI-DIGEST.md)); Meilisearch search is in [docs/MEILISEARCH.md](docs/MEILISEARCH.md); visitor help is in [../docs/support-wiki/](../docs/support-wiki/README.md). Project-wide status: [../docs/CURRENT-STATUS.md](../docs/CURRENT-STATUS.md). Statements below that call Fly or multisite "proposed" date from the original design.
 
 The back office for globalstatus.app: one place to edit **data sources, layers, layer groups,
 simulators, pins and providers** individually, and tie them together for search, "top 10 near you",
@@ -10,7 +12,7 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
 - `docs/DATA-AUDIT.md`: what the app stores, fetches and plots today, and the normalization problems.
 - `docs/DATA-MODEL.md`: the proposed entities, fields, ERD, modules and phased migration.
 - `docs/feature-catalog.md` + `docs/feature-catalog.csv`: proposed split of every app feature between GlobalStatus (AdSense) and QuietEarth, with per-row reasoning. PROPOSED, awaiting Lee's sign-off.
-- `docs/multisite-architecture.md`: proposed design for serving GlobalStatus.app and QuietEarth.us from one Drupal site with the Domain modules. PROPOSED, awaiting Lee's decisions.
+- `docs/multisite-architecture.md`: (original) proposed design for serving GlobalStatus.app and QuietEarth.us from one Drupal site with the Domain modules. PROPOSED, awaiting Lee's decisions.
 - `docs/ads-module.md`: gs_ads ads for every domain: per-domain brand, vertical and network (AdSense on GlobalStatus domains, Adsterra banner/native on QuietEarth domains), per-domain /ads.txt, the earnings report at /admin/reports/gs-ads, and why it is custom. Built, every switch off.
 - `web/modules/custom/gs_core/`: the model as installable config, the analytics entity and seed migrations.
 - `scripts/build_seed.py`: reads the app's existing catalogs (read-only) and writes `gs_core/seed/*.json`.
@@ -28,12 +30,11 @@ The app and the poller keep serving live data from snapshots. Drupal holds confi
   `drush gs:export`; `scripts/app-api-test.sh` (schemas, behaviour, parity → `docs/PARITY-REPORT.md`).
 - `app-adapter/`: proposed app-side loader and patch for `globalstatus/` (not applied here).
 
-This directory sits outside `globalstatus/**` on purpose, so merging it never triggers the GoDaddy FTP deploy.
+This directory sits outside `globalstatus/**` on purpose, so merging it never triggered the old GoDaddy FTP deploy (historical; production is now on Fly).
 
-## Fly (proposed, not created)
+## Fly
 
-`Dockerfile`, `fly.toml` and `docs/FLY-DEPLOY.md` describe a `globalstatus-cms-stage` app (FrankenPHP,
-SQLite on a 1 GB volume, auto-stop). Nothing exists on Fly until Lee approves the commands in that doc.
+Created Nov 29, 2026: `globalstatus-cms-stage` (FrankenPHP/Caddy, SQLite on a volume, auto-stop), now a multisite for all nine brand domains. See `docs/FLY-DEPLOY.md`. The original text called this "proposed, not created".
 
 ## Quick start (DDEV)
 

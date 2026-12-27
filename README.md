@@ -1,4 +1,31 @@
-# Downtime Checker
+# Global Status
+
+Global Status is a family of nine interactive globe sites (globalstatus.app and eight sister domains) plus a Drupal 11 CMS for marketing, news, wiki, help and accounts. This repository started as the **Downtime Checker** and still contains it; that history is kept below.
+
+**Current state (Dec 26, 2026):** see [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md) for a dated snapshot that separates the live sites from staging.
+
+- **Live hosting:** all nine domains (globalstatus.app, noglobe.app, quietearth.app, sdr-mesh.app, globalsims.app, globalhistory.app, globalbiblehistory.app, globalwarhistory.app, globalbigfootsightings.app) are served from Fly.io apps (`gsapp-*`). Production is no longer served from GoDaddy over FTP.
+- **Pages:** each domain serves its marketing landing page at `/` and the globe at `/app/`. The main landing buttons open `/app/` (default Aerial photo map and "Choose your first view"). Opening splash screens have been removed from all nine sites by agreement between Lee and Will.
+- **CMS:** one Drupal 11 multisite on `globalstatus-cms-stage` with a brand theme per domain. It serves `/help`, `/wiki`, `/support`, accounts and pricing pages, including on the live domains, which proxy those paths to it. Daily `/news` digests work on CMS staging; on the live domains `/news` returns the map app. See [cms/README.md](cms/README.md).
+- **Search:** Meilisearch runs as the private Fly app `gs-search`. See [cms/docs/MEILISEARCH.md](cms/docs/MEILISEARCH.md).
+- **Support wiki:** visitor help articles live in [docs/support-wiki/](docs/support-wiki/README.md).
+- **Landing pages:** [LANDING-CHEAT-SHEET.md](LANDING-CHEAT-SHEET.md). **News and wiki:** [docs/NEWS-WIKI-DIGEST.md](docs/NEWS-WIKI-DIGEST.md).
+- **Deploys:** [DEPLOY.md](DEPLOY.md).
+
+## Repository map
+
+| Path | What it is |
+| --- | --- |
+| `globalstatus/` | The globe app (CesiumJS, PHP endpoints) |
+| `cms/` | Drupal 11 CMS, brand themes, news/wiki, help, search |
+| `docs/` | Project docs, including the current-status page and support wiki source |
+| `scripts/` | Deploy, data refresh and digest tooling |
+| `downtime.py`, `visualizer/`, catalog `*.txt` | The original Downtime Checker and its Node/Cesium visualizer |
+
+---
+
+# Downtime Checker (original project)
+
 
 Downtime checks whether public websites answer, then prints each result on one line.
 
@@ -121,9 +148,15 @@ Wiki index: [wiki/Home.md](wiki/Home.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Feature work is a **GitHub PR on this fork** into `feat/globalstatus-prod`. Do not STOR day-to-day edits to FTP.
 
-Pick an issue. The agent (or Will) opens a branch, commits, and opens a PR. **Deploy to staging** publishes https://downtime-globe.fly.dev. **Go live** is a separate FTP push to https://globalstatus.app (Action dry-run default). Tracker: [#2](https://github.com/lquessenberry/downtime-checker/issues/2).
+Pick an issue. The agent (or Will) opens a branch, commits, and opens a PR. That described the earlier setup (Node staging on downtime-globe, production over FTP to GoDaddy). Today all nine domains are served from Fly.io; see [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md). Tracker: [#2](https://github.com/lquessenberry/downtime-checker/issues/2).
 
-## Staging (Fly.io) and production (globalstatus.app)
+## Staging and production: current state (Dec 26, 2026)
+
+Production for all nine domains is on Fly.io (`gsapp-globalstatus`, `gsapp-noglobe`, `gsapp-quietearth`, `gsapp-sdrmesh`, `gsapp-sims`, `gsapp-history`, `gsapp-bible`, `gsapp-war`, `gsapp-bigfoot`). Staging is `globalstatus-stage` (globe) and `globalstatus-cms-stage` (Drupal CMS). The Node staging app `downtime-globe` is suspended. See [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md) and [DEPLOY.md](DEPLOY.md).
+
+The FTP workflow described next is **historical**: it documents how globalstatus.app was deployed when it lived on GoDaddy shared hosting.
+
+## Staging (Fly.io) and production (globalstatus.app): historical FTP setup
 
 **Staging** is the Node globe on Lee's Fly account. **Production** is the live FTP tree on GoDaddy, snapshot in [`globalstatus/`](globalstatus/).
 

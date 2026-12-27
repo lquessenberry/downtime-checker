@@ -1,5 +1,9 @@
 # Domain News Digests (`/news`) & App-Reference Wiki (`/wiki`)
 
+> **Status (Dec 26, 2026):** daily `/news` digests per domain work on **CMS staging**. On the **live** domains, `/news` currently returns the map app. `/wiki` is served by Drupal on the live domains. The main landing buttons open `/app/` (default Aerial photo map and "Choose your first view"); opening splash screens were removed from all nine sites, and deep links keep `splash=0&welcome=0`. The wiki map link fix is on staging; its live rollout is paused after pins were reported disappearing, and four updated live sites were reverted by an unknown actor (live `/go/wiki/chicago?kind=ref` returns 400 on globalstatus.app and 404 on noglobe.app and globalbiblehistory.app; CMS staging redirects correctly). Wiki map links now pass through the Drupal soft-gate wrapper on staging; see [../cms/docs/WIKI-SOFT-GATE.md](../cms/docs/WIKI-SOFT-GATE.md). Overview: [CURRENT-STATUS.md](CURRENT-STATUS.md).
+>
+> Note: the "Verified deep-link precision" section below predates `pin=`, `sim=` and `sdr=` support in `map-link.js` (see the Dec 26 wiki map links section at the end). Also, the live globe is reached at `/app/` from the landing pages.
+
 Implemented in custom Drupal module `cms/web/modules/custom/gs_digest` and extraction pipeline `scripts/feature-drop/{lib/digest.mjs,backfill-digests.mjs}`.
 
 ## Why this architecture

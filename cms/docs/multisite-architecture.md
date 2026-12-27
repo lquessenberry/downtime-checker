@@ -1,5 +1,7 @@
 # Multisite architecture: one Drupal backend for GlobalStatus.app and QuietEarth.us
 
+> **Status note (Dec 26, 2026):** this is the original dated proposal. Since then the CMS has been built on Fly as `globalstatus-cms-stage` and runs as **one Drupal 11 multisite serving all nine brand domains**, each with its own brand theme: `sites/default` for globalstatus.app and the staging host, and a separate site directory and SQLite database for each of the other eight domains. The live `gsapp-*` apps proxy CMS paths to it. See [../README.md](../README.md), [multisite-themes.md](multisite-themes.md) and [../../docs/CURRENT-STATUS.md](../../docs/CURRENT-STATUS.md). The proposal text below is kept as written.
+
 > **PROPOSED, awaiting Lee's decisions.** This is a design only. Nothing described here has been built, installed, deployed or bought. No new Fly apps, machines or volumes are proposed without Lee's explicit yes.
 
 Source Page: https://cursor.com/canvas/store-39f2793d-56f3-480d-b967-0e5261d16424/611ab71d-7cfb-42d5-a236-8dd25498cf70. Companion catalog: [feature-catalog.md](feature-catalog.md) and [feature-catalog.csv](feature-catalog.csv). Facts about the code were read from commit 910750e on `feat/quietearth-stub`.
