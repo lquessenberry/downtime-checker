@@ -82,7 +82,9 @@ When `gs_search` is enabled, public media metadata is written to the existing Me
 
 ## Visual system
 
-Astro wiki pages on the staging host use full-width heroes, baked landing beauty shots, and a different CSS pattern per section (wiki index, place, person, layer, simulation, news). Demo videos open in a modal after a click and do not autoplay. Cesium is not loaded on wiki pages.
+Astro wiki pages on the staging host use full-width heroes, baked landing beauty shots, and a different CSS pattern per section (wiki index, place, person, layer, simulation, news). Titles sit on the hero over a gradient. Demo videos open in a modal after a click and do not autoplay. Cesium is not loaded on wiki pages.
+
+Subject shots live in `cms/web/modules/custom/gs_dam/shots.json`. To add a newly captured beauty shot, drop `{stem}-wide.webp` and `{stem}-wide.avif` into `cms/web/modules/custom/gs_marketing/assets/landing/`, point the matching section at that stem, then run `drush gs:dam-rescan`.
 
 Drupal brand themes carry the same patterns, but they stay off until enabled:
 
@@ -108,9 +110,12 @@ Keep `/data/multisite` and its restore script. CMS deploys stay `--local-only`. 
 
 ```bash
 cd cms
+sh scripts/predeploy-check.sh
 flyctl deploy -c fly.toml --ha=false --local-only
 flyctl ssh console -a globalstatus-cms-stage -u app -C "drush en gs_dam -y && drush gs:dam-import /app/data/dam-catalog"
 ```
+
+`scripts/predeploy-check.sh` and the CMS boot script both fail if `PrivateCacheSubscriber` imports `RequestPolicy\KillSwitch`. The class Drupal ships is `Drupal\Core\PageCache\ResponsePolicy\KillSwitch`.
 
 Enable the Drupal visual system only after staging review:
 
@@ -126,5 +131,7 @@ Tigris, extra volumes, or a dedicated media app all need Lee’s yes.
 python3 cms/scripts/dam_catalog.py
 php cms/tests/dam/dam-unit.php
 php cms/tests/wiki-front/fragment-html-test.php
+php cms/tests/cache-headers/killswitch-import-test.php
+sh cms/scripts/predeploy-check.sh
 cd cms/wiki-front && npm test && npm run build
 ```

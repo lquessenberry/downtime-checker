@@ -1,6 +1,16 @@
 #!/bin/sh
 # Prepare the volume (first boot), run pending DB updates if the site is installed, then serve.
 set -eu
+# Fail the boot if the page-cache subscriber imports a class Drupal does not ship.
+# RequestPolicy\KillSwitch caused a fatal error on staging; the real class is ResponsePolicy\KillSwitch.
+subscriber=/app/web/modules/custom/gs_auth/src/EventSubscriber/PrivateCacheSubscriber.php
+if [ -f "$subscriber" ] && grep -q 'Drupal\\Core\\PageCache\\RequestPolicy\\KillSwitch' "$subscriber"; then
+  echo "gs-cms: PrivateCacheSubscriber imports missing RequestPolicy\\\\KillSwitch" >&2
+  exit 1
+fi
+if [ -f /app/tests/cache-headers/killswitch-import-test.php ]; then
+  php /app/tests/cache-headers/killswitch-import-test.php || exit 1
+fi
 mkdir -p /data/db /data/files /data/private /data/backups /data/tmp /data/caddy-data
 chown -R app:app /data
 chmod 0700 /data/db /data/private /data/backups

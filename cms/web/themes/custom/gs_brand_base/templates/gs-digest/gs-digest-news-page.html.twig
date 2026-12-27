@@ -1,17 +1,27 @@
 <div class="gs-digest" data-gs-section="news">
   {% if gs_visual_hero %}
-    <div class="gs-hero gs-pattern--news">
+    <div class="gs-hero gs-pattern--news" data-crop="{{ gs_visual_crop|default('map') }}">
       <img src="{{ gs_visual_hero }}" alt="{{ gs_visual_hero_alt|default('') }}" width="1600" height="900" fetchpriority="high">
+      <div class="gs-hero__shade" aria-hidden="true"></div>
+      <div class="gs-hero__copy">
+        <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ label }}</a> · {{ date_label }}</p>
+        <h1 class="gs-digest__title">{{ title }}</h1>
+        {% if deck %}<p class="gs-digest__lede">{{ deck }}</p>{% endif %}
+      </div>
     </div>
-  {% endif %}
-  <header class="gs-digest__header">
-    <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ label }}</a> · {{ date_label }}</p>
-    <h1 class="gs-digest__title">{{ title }}</h1>
-    {% if deck %}<p class="gs-digest__lede">{{ deck }}</p>{% endif %}
     <div class="gs-digest__pills">
       <a class="gs-pill-link gs-pill-link--globe" href="https://{{ domain }}/globe?splash=0&amp;welcome=0" target="_blank" rel="noopener">{{ 'Open @label map'|t({'@label': label}) }} ↗</a>
     </div>
-  </header>
+  {% else %}
+    <header class="gs-digest__header">
+      <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ label }}</a> · {{ date_label }}</p>
+      <h1 class="gs-digest__title">{{ title }}</h1>
+      {% if deck %}<p class="gs-digest__lede">{{ deck }}</p>{% endif %}
+      <div class="gs-digest__pills">
+        <a class="gs-pill-link gs-pill-link--globe" href="https://{{ domain }}/globe?splash=0&amp;welcome=0" target="_blank" rel="noopener">{{ 'Open @label map'|t({'@label': label}) }} ↗</a>
+      </div>
+    </header>
+  {% endif %}
 
   <section class="gs-digest__section">
     <h2>{{ 'In This Edition'|t }}</h2>

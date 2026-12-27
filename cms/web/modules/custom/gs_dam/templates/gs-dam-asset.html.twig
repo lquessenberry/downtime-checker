@@ -3,7 +3,9 @@
   <h1>{{ asset.alt }}</h1>
   <div class="gs-dam__detail">
     <figure>
-      {% if asset.thumb %}
+      {% if asset.kind == 'video' %}
+        <video controls playsinline preload="none"{% if asset.thumb %} poster="{{ asset.thumb }}"{% endif %} src="{{ asset.url }}"></video>
+      {% elseif asset.thumb %}
         <img src="{{ asset.url }}" alt="{{ asset.alt }}" style="object-position: {{ asset.focal_x }}% {{ asset.focal_y }}%">
       {% else %}
         <p class="gs-dam__kind">{{ asset.kind }}</p>

@@ -57,7 +57,10 @@
               <span class="gs-dam__kind">{{ item.kind }}</span>
             {% endif %}
             <strong>{{ item.alt }}</strong>
-            <span class="gs-dam__meta">{{ item.kind }} · {{ item.section }} · {{ item.visibility }}</span>
+            <span class="gs-dam__meta">{{ item.kind }} · {{ item.section }} · {{ item.visibility }}{% if item.variant_count and item.variant_count > 1 %} · {{ item.variant_count }} variants{% endif %}</span>
+            {% if item.variants %}
+              <span class="gs-dam__variants"><em>{{ item.variant_label }}</em>{% for variant in item.variants %}<em>{{ variant.label }}</em>{% endfor %}</span>
+            {% endif %}
           </a>
         </li>
       {% endfor %}

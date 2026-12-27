@@ -5,7 +5,12 @@ import '../styles/visual.css';
 import { brandFor } from '../brands.mjs';
 import { DOMAINS } from '../lib/domain.mjs';
 
-const { title, domain, canonical, preview = false } = Astro.props;
+const { title, domain, canonical, preview = false, description = '', ogImage = '', ogImageAlt = '' } = Astro.props;
+const brandPreview = brandFor(domain);
+const metaDescription = description || brandPreview.tagline || title;
+const sharePath = ogImage || '/modules/custom/gs_marketing/assets/landing/global-status-traffic-wide.webp';
+const shareImage = sharePath.startsWith('http') ? sharePath : new URL(sharePath, canonical || Astro.url).href;
+const shareAlt = ogImageAlt || `${title} on ${brandPreview.label}`;
 const brand = brandFor(domain);
 const previewQ = preview ? `brand_preview=${encodeURIComponent(domain)}` : '';
 const withPreview = (path) => preview ? `${path}${path.includes('?') ? '&' : '?'}${previewQ}` : path;
@@ -40,7 +45,18 @@ const footerLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {brand.label}</title>
     <link rel="canonical" href={canonical} />
+    <meta name="description" content={metaDescription} />
     <meta name="robots" content="noindex" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={`${title} | ${brand.label}`} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | ${brand.label}`} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
   </head>
   <body data-gs-brand={domain}>
     <a href="#main-content" class="gsb-skip">Skip to main content</a>

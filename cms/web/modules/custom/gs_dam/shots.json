@@ -1,0 +1,66 @@
+{
+  "format": "gs-dam-shots-v1",
+  "note": "Add a new beauty shot by dropping {stem}-wide.webp and {stem}-wide.avif into cms/web/modules/custom/gs_marketing/assets/landing/, then point a section or domain at that stem. Import with drush gs:dam-rescan.",
+  "base": "/modules/custom/gs_marketing/assets/landing/",
+  "sections": {
+    "wiki": {
+      "stem": "global-status-traffic",
+      "crop": "map",
+      "position": "center 42%",
+      "alt": "Traffic layer on Global Status, colored aircraft and cyan ship tracks over Europe and the Atlantic"
+    },
+    "wiki-index": {
+      "stem": "global-status-traffic",
+      "crop": "map",
+      "position": "center 42%",
+      "alt": "Traffic layer on Global Status, colored aircraft and cyan ship tracks over Europe and the Atlantic"
+    },
+    "place": {
+      "stem": "live-map-us",
+      "crop": "place",
+      "position": "62% 40%",
+      "alt": "United States terrain on the live map, Midwest plains and the Great Lakes around Chicago"
+    },
+    "person": {
+      "stem": "live-map-people",
+      "crop": "map",
+      "position": "center 42%",
+      "alt": "Population layer on the live map, US states shaded from pale gray to orange by relative population"
+    },
+    "layer": {
+      "stem": "skies-aircraft",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Aircraft layer on Global Status, multicolored planes over Europe, the Mediterranean, and the North Atlantic"
+    },
+    "simulation": {
+      "stem": "hazards-quakes",
+      "crop": "quake",
+      "position": "34% 44%",
+      "alt": "Earthquake simulator on Global Sims, orange epicenter markers along the Pacific rim"
+    },
+    "news": {
+      "stem": "live-map-radar",
+      "crop": "map",
+      "position": "58% 42%",
+      "alt": "Weather radar on the live map, storm cells over the central and eastern United States"
+    },
+    "help": {
+      "stem": "global-status-radar",
+      "crop": "map",
+      "position": "center 40%",
+      "alt": "Weather radar on Global Status, storm cells over the central United States"
+    }
+  },
+  "domains": {
+    "globalsims.app": "simulation",
+    "noglobe.app": "place",
+    "sdr-mesh.app": "layer",
+    "quietearth.app": {
+      "stem": "nuclear-hiroshima",
+      "crop": "map",
+      "position": "center 46%",
+      "alt": "Hiroshima memorial view on QuietEarth, historical site held in a quiet frame"
+    }
+  }
+}

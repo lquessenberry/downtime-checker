@@ -110,8 +110,11 @@ function gs_brand_base_preprocess_html(array &$variables): void {
 function gs_brand_base_preprocess_page(array &$variables): void {
   $brand = _gs_brand_base_context();
   $variables['brand'] = $brand;
-  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand);
-  $variables['gs_visual_hero_alt'] = ($brand['label'] ?? 'Global Status') . ' live map';
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'wiki');
+  $shot = _gs_brand_base_visual_shot($brand, 'wiki');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'wiki';
   $path = \Drupal::request()->getPathInfo();
   $variables['current_path'] = $path;
   $route = (string) \Drupal::routeMatch()->getRouteName();
@@ -241,35 +244,60 @@ function gs_brand_base_page_bottom_alter(array &$page_bottom): void {
  *
  * @param array<string, mixed> $brand
  */
-function _gs_brand_base_visual_hero(array $brand): string {
+function _gs_brand_base_visual_hero(array $brand, string $section = 'wiki'): string {
   if (!function_exists('gs_dam_visual_enabled') || !gs_dam_visual_enabled()) {
     return '';
   }
+  return _gs_brand_base_visual_shot($brand, $section)['webp'];
+}
+
+/**
+ * Subject-matched beauty shot. New files land in shots.json.
+ *
+ * @param array<string, mixed> $brand
+ * @return array{webp:string,alt:string,crop:string}
+ */
+function _gs_brand_base_visual_shot(array $brand, string $section = 'wiki'): array {
   $domain = (string) ($brand['domain'] ?? 'globalstatus.app');
-  if (\Drupal::hasService('gs_dam.store')) {
-    try {
-      $hero = \Drupal::service('gs_dam.store')->pickHero($domain, 'landing');
-      if ($hero) {
-        return \Drupal\gs_dam\Policy::publicUrl((string) $hero['sha256'], 'w1280', 'webp');
-      }
+  $path = DRUPAL_ROOT . '/modules/custom/gs_dam/shots.json';
+  $map = is_file($path) ? json_decode((string) file_get_contents($path), TRUE) : [];
+  $sections = is_array($map['sections'] ?? NULL) ? $map['sections'] : [];
+  $domains = is_array($map['domains'] ?? NULL) ? $map['domains'] : [];
+  $row = $sections[$section] ?? $sections['wiki'] ?? [];
+  if (($section === 'wiki' || $section === 'wiki-index') && isset($domains[$domain])) {
+    $rule = $domains[$domain];
+    if (is_string($rule) && isset($sections[$rule])) {
+      $row = $sections[$rule];
     }
-    catch (\Throwable $e) {
-      // Fall through to the baked landing poster.
+    elseif (is_array($rule)) {
+      $row = $rule;
     }
   }
-  $map = [
-    'globalstatus.app' => 'global-status-globe',
-    'noglobe.app' => 'live-map-us',
-    'quietearth.app' => 'nuclear-hiroshima',
-    'sdr-mesh.app' => 'skies-aircraft',
-    'globalsims.app' => 'hazards-quakes',
-    'globalhistory.app' => 'skies-conflicts',
-    'globalbiblehistory.app' => 'space-earth',
-    'globalwarhistory.app' => 'skies-conflicts',
-    'globalbigfootsightings.app' => 'live-map-us',
+  if ($domain === 'quietearth.app' && isset($domains['quietearth.app']) && is_array($domains['quietearth.app'])) {
+    $row = $domains['quietearth.app'];
+  }
+  $stem = (string) ($row['stem'] ?? 'global-status-traffic');
+  $base = (string) ($map['base'] ?? '/modules/custom/gs_marketing/assets/landing/');
+  return [
+    'webp' => $base . $stem . '-wide.webp',
+    'alt' => (string) ($row['alt'] ?? (($brand['label'] ?? 'Global Status') . ' live map')),
+    'crop' => (string) ($row['crop'] ?? 'map'),
   ];
-  $stem = $map[$domain] ?? 'global-status-globe';
-  return '/modules/custom/gs_marketing/assets/landing/' . $stem . '-wide.webp';
+}
+
+/**
+ * Map a wiki entry type onto a visual section.
+ */
+function _gs_brand_base_visual_section(string $entryType, string $space = ''): string {
+  $type = strtolower($entryType);
+  return match (TRUE) {
+    str_contains($type, 'person') => 'person',
+    str_contains($type, 'place') => 'place',
+    str_contains($type, 'layer') || str_contains($type, 'feature') => 'layer',
+    str_contains($type, 'event') || str_contains(strtolower($space), 'sim') => 'simulation',
+    str_contains(strtolower($space), 'news') => 'news',
+    default => 'wiki',
+  };
 }
 
 /**
@@ -277,15 +305,37 @@ function _gs_brand_base_visual_hero(array $brand): string {
  */
 function gs_brand_base_preprocess_gs_digest_wiki_page(array &$variables): void {
   $brand = _gs_brand_base_context();
-  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand);
-  $variables['gs_visual_hero_alt'] = ($brand['label'] ?? 'Global Status') . ' wiki';
+  $section = _gs_brand_base_visual_section((string) ($variables['entry_type_label'] ?? ''), (string) ($variables['space_label'] ?? ''));
+  $shot = _gs_brand_base_visual_shot($brand, $section);
+  $hero = '';
+  foreach ($variables['map_references'] ?? [] as $ref) {
+    if (!empty($ref['screenshot_url'])) {
+      $hero = (string) $ref['screenshot_url'];
+      $shot['alt'] = (string) ($ref['screenshot_alt'] ?? $shot['alt']);
+      $shot['crop'] = 'map';
+      break;
+    }
+  }
+  if ($section === 'simulation' && $hero !== '' && !preg_match('/quake|earthquake|seismic|hazard|globalsims|simulator/i', $hero . ' ' . $shot['alt'])) {
+    $hero = '';
+    $shot = _gs_brand_base_visual_shot($brand, 'simulation');
+  }
+  $variables['gs_visual_hero'] = (function_exists('gs_dam_visual_enabled') && gs_dam_visual_enabled()) ? ($hero !== '' ? $hero : $shot['webp']) : '';
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = $section;
 }
 
 /**
  * Implements hook_preprocess_HOOK() for the wiki index.
  */
 function gs_brand_base_preprocess_gs_digest_wiki_index(array &$variables): void {
-  gs_brand_base_preprocess_gs_digest_wiki_page($variables);
+  $brand = _gs_brand_base_context();
+  $shot = _gs_brand_base_visual_shot($brand, 'wiki');
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'wiki');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'wiki-index';
 }
 
 /**
@@ -293,6 +343,9 @@ function gs_brand_base_preprocess_gs_digest_wiki_index(array &$variables): void 
  */
 function gs_brand_base_preprocess_gs_digest_news_page(array &$variables): void {
   $brand = _gs_brand_base_context();
-  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand);
-  $variables['gs_visual_hero_alt'] = ($brand['label'] ?? 'Global Status') . ' news';
+  $shot = _gs_brand_base_visual_shot($brand, 'news');
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'news');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'news';
 }

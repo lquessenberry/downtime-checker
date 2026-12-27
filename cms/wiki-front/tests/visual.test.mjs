@@ -17,10 +17,16 @@ test('wiki layout loads the visual system and a click-to-open demo modal', () =>
 
 test('visual CSS uses full-width heroes and section patterns', () => {
   assert.match(visual, /width:\s*100vw/);
+  assert.match(visual, /gs-hero__copy/);
+  assert.match(visual, /data-crop="quake"/);
+  assert.match(visual, /wiki-card/);
   assert.match(visual, /data-gs-section="wiki-index"/);
   assert.match(visual, /data-gs-section="place"/);
   assert.match(visual, /data-gs-section="person"/);
   assert.match(visual, /data-gs-section="layer"/);
   assert.match(visual, /data-gs-section="simulation"/);
+  assert.match(visual, /data-gs-section="news"/);
+  assert.match(visual, /wiki-sr-header/);
+  assert.match(layout, /og:image:alt/);
   assert.match(wiki, /gsb-shell--visual/);
 });

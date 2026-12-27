@@ -22,6 +22,6 @@ const canonical = canonicalUrl(host, Astro.url.pathname, Astro.url.searchParams.
 Astro.response.headers.set('X-GS-Wiki-Cacheable', fragment.data.cacheable ? '1' : '0');
 Astro.response.headers.set('Cache-Control', fragment.data.cacheable ? 'public, max-age=60' : 'private, no-store');
 ---
-<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)}>
+<WikiLayout title={fragment.data.title} domain={domain} canonical={canonical} preview={Boolean(preview)} description={fragment.data.description || ''} ogImage={fragment.data.og_image || ''} ogImageAlt={fragment.data.og_image_alt || ''}>
   <Fragment set:html={fragment.data.html} />
 </WikiLayout>

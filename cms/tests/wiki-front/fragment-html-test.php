@@ -33,7 +33,13 @@ $ok('index keeps PyrateRadio', str_contains($index, 'PyrateRadio') && str_contai
 $ok('index search posts to wiki and names Meilisearch hook', str_contains($index, 'data-wiki-search') && str_contains($index, '/wiki'));
 $ok('index has no Cesium', !preg_match('/cesium/i', $index));
 $ok('index has a full-width hero', str_contains($index, 'gs-hero') && str_contains($index, 'data-gs-section="wiki-index"'));
+$ok('index title sits on the hero', str_contains($index, 'gs-hero__copy') && str_contains($index, '<h1>Global Status Wiki</h1>'));
+$ok('index uses listing cards', str_contains($index, 'wiki-card') && str_contains($index, 'Chicago'));
+$ok('index keeps the existing trial CTA', str_contains($index, 'Start the trial') && str_contains($index, '/start'));
 $ok('index has no duplicate title heading', !str_contains($index, '<h1>Global Status Wiki</h1><h1>'));
+$ok('index uses the traffic beauty shot', str_contains($index, 'global-status-traffic-wide.webp'));
+$ok('index JSON-LD includes an ImageObject', str_contains($index, '"@type":"ImageObject"') || str_contains($index, '"@type": "ImageObject"'));
+$ok('index alt text does not start with Image of', !preg_match('/alt="(Image of|Screenshot of)/i', $index));
 
 $page = $builder->pageHtml([
   'title' => 'Chicago',
@@ -63,6 +69,26 @@ $ok('article has no Cesium', !preg_match('/cesium/i', $page));
 $ok('article hero prefers the map screenshot', str_contains($page, 'gs-hero') && str_contains($page, '/sites/default/files/wiki-refs/example.webp'));
 $ok('article does not autoplay video', !preg_match('/autoplay/i', $page));
 $ok('article has no second title', substr_count($page, '<h1>') === 1);
+
+$sim = $builder->pageHtml([
+  'title' => 'Earthquake scenario',
+  'domain' => 'globalsims.app',
+  'space_label' => 'App reference',
+  'entry_type_label' => 'Event',
+  'body_html' => '<p>Event reference.</p>',
+  'map_references' => [[
+    'globe_url' => '/go/wiki/quake',
+    'app_domain' => 'globalsims.app',
+    'link_title' => 'Open on the map',
+    'screenshot_url' => '/modules/custom/gs_marketing/assets/landing/global-status-globe-wide.webp',
+    'screenshot_alt' => 'Global Status globe',
+  ]],
+  'wiki_index_url' => '/wiki',
+  'news_index_url' => '/news',
+]);
+$ok('simulation hero uses the earthquake beauty shot', str_contains($sim, 'hazards-quakes-wide.webp'));
+preg_match('/<div class="gs-hero[\s\S]*?<\/div><\/div>/', $sim, $heroMatch);
+$ok('simulation hero does not keep an unrelated globe', isset($heroMatch[0]) && !str_contains($heroMatch[0], 'global-status-globe-wide'));
 
 $escaped = $builder->pageHtml([
   'title' => '<script>alert(1)</script>',

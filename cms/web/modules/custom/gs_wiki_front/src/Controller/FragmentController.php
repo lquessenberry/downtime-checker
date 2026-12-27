@@ -70,6 +70,25 @@ final class FragmentController extends ControllerBase {
     $domain = $this->resolveDomain($request);
     $view = $this->buildPageView($page, $preview);
     $html = $this->builder->pageHtml($view);
+    $section = 'wiki';
+    $type = strtolower((string) ($page['entry_type_label'] ?? ''));
+    if (str_contains($type, 'person')) {
+      $section = 'person';
+    }
+    elseif (str_contains($type, 'place')) {
+      $section = 'place';
+    }
+    elseif (str_contains($type, 'layer') || str_contains($type, 'feature')) {
+      $section = 'layer';
+    }
+    elseif (str_contains($type, 'event')) {
+      $section = 'simulation';
+    }
+    $shot = $this->builder->fallbackShot($domain ?: 'globalstatus.app', $section);
+    $og = (string) (($page['map_references'][0]['screenshot_url'] ?? '') ?: $shot['webp']);
+    if ($section === 'simulation' && !preg_match('/quake|earthquake|seismic|hazard|globalsims|simulator/i', $og . ' ' . (string) ($page['map_references'][0]['screenshot_alt'] ?? ''))) {
+      $og = $shot['webp'];
+    }
     $cacheable = $this->isAnonymousPublic($request) && !$this->isRestricted($page);
     return $this->json([
       'ok' => TRUE,
@@ -79,6 +98,9 @@ final class FragmentController extends ControllerBase {
       'kind' => 'page',
       'slug' => (string) $page['slug'],
       'title' => (string) $page['title'],
+      'description' => (string) ($page['framing_note'] ?? $page['title']),
+      'og_image' => $og,
+      'og_image_alt' => $shot['alt'],
       'domain' => $domain,
       'canonical_path' => '/wiki/' . rawurlencode((string) $page['slug']),
       'html' => $html,
@@ -151,6 +173,9 @@ final class FragmentController extends ControllerBase {
       'private' => !$cacheable,
       'kind' => 'index',
       'title' => $title,
+      'description' => (string) ($index['lede'] ?? $title),
+      'og_image' => $this->builder->fallbackShot($activeDomain ?: 'globalstatus.app', 'wiki')['webp'],
+      'og_image_alt' => $this->builder->fallbackShot($activeDomain ?: 'globalstatus.app', 'wiki')['alt'],
       'domain' => $activeDomain ?: 'globalstatus.app',
       'canonical_path' => $activeDomain && $preview !== '' ? ('/wiki/domain/' . $activeDomain) : '/wiki',
       'html' => $this->builder->indexHtml($index),

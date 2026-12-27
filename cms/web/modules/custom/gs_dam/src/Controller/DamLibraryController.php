@@ -39,12 +39,12 @@ final class DamLibraryController extends ControllerBase {
       'domain' => trim((string) $request->query->get('domain', '')),
     ];
     $page = max(0, (int) $request->query->get('page', 0));
-    $items = $this->store->query(array_filter($filters), 48, $page * 48);
+    $items = $this->store->query(array_filter($filters), 96, $page * 96);
     return [
       '#theme' => 'gs_dam_library',
       '#stats' => $this->store->stats(),
       '#filters' => $filters,
-      '#items' => array_map([$this, 'present'], $items),
+      '#items' => $this->groupVariants(array_map([$this, 'present'], $items)),
       '#page' => $page,
       '#csrf' => \Drupal::csrfToken()->get('admin/content/gs-dam/rescan'),
       '#attached' => ['library' => ['gs_dam/admin']],
@@ -90,12 +90,90 @@ final class DamLibraryController extends ControllerBase {
     if (in_array($asset['kind'], ['image', 'icon'], TRUE)) {
       $thumb = Policy::publicUrl($sha, 'w640', 'webp');
     }
+    elseif (($asset['kind'] ?? '') === 'video') {
+      $thumb = $this->videoPoster($asset);
+    }
     $asset['thumb'] = $thumb;
+    $asset['variant_label'] = $this->variantLabel((string) ($asset['path'] ?? ''));
+    $asset['group_key'] = $this->groupKey($asset);
     $asset['url'] = Policy::publicUrl($sha, 'orig');
     $asset['detail_url'] = Url::fromRoute('gs_dam.asset', ['id' => $asset['id']])->toString();
     $asset['cache_policy'] = $public ? 'public immutable' : 'private, no-store';
     $asset['media_edit'] = !empty($asset['media_id']) ? '/media/' . $asset['media_id'] . '/edit' : '';
     return $asset;
+  }
+
+  /**
+   * @param list<array<string, mixed>> $items
+   * @return list<array<string, mixed>>
+   */
+  private function groupVariants(array $items): array {
+    $groups = [];
+    foreach ($items as $item) {
+      $key = (string) ($item['group_key'] ?? $item['sha256']);
+      if (!isset($groups[$key])) {
+        $item['variants'] = [];
+        $groups[$key] = $item;
+        continue;
+      }
+      $groups[$key]['variants'][] = [
+        'label' => (string) ($item['variant_label'] ?? $item['kind']),
+        'url' => (string) $item['detail_url'],
+      ];
+      if (($groups[$key]['thumb'] ?? '') === '' && ($item['thumb'] ?? '') !== '') {
+        $groups[$key]['thumb'] = $item['thumb'];
+      }
+      if (($item['variant_label'] ?? '') === 'wide webp') {
+        $groups[$key]['detail_url'] = $item['detail_url'];
+        $groups[$key]['thumb'] = $item['thumb'] ?: $groups[$key]['thumb'];
+        $groups[$key]['alt'] = $item['alt'] ?: $groups[$key]['alt'];
+      }
+    }
+    foreach ($groups as &$group) {
+      $group['variant_count'] = 1 + count($group['variants'] ?? []);
+    }
+    unset($group);
+    return array_values($groups);
+  }
+
+  /**
+   * @param array<string, mixed> $asset
+   */
+  private function groupKey(array $asset): string {
+    $path = (string) ($asset['path'] ?? '');
+    if ($path === '') {
+      return (string) $asset['sha256'];
+    }
+    $base = preg_replace('/-(wide|square|loop)\.(webp|avif|mp4|webm)$/i', '', $path) ?? $path;
+    return strtolower($base);
+  }
+
+  private function variantLabel(string $path): string {
+    if (preg_match('/-(wide|square|loop)\.(webp|avif|mp4|webm)$/i', $path, $m)) {
+      return strtolower($m[1] . ' ' . $m[2]);
+    }
+    return pathinfo($path, PATHINFO_EXTENSION) ?: 'file';
+  }
+
+  /**
+   * @param array<string, mixed> $asset
+   */
+  private function videoPoster(array $asset): string {
+    $path = (string) ($asset['path'] ?? '');
+    if ($path === '') {
+      return '';
+    }
+    $poster = preg_replace('/-loop\.(mp4|webm)$/i', '-wide.webp', $path) ?? '';
+    if ($poster === '' || $poster === $path) {
+      return '';
+    }
+    $row = $this->store->query(['q' => basename($poster)], 4);
+    foreach ($row as $candidate) {
+      if (($candidate['path'] ?? '') === $poster && Policy::isPubliclyCacheable($candidate)) {
+        return Policy::publicUrl((string) $candidate['sha256'], 'w640', 'webp');
+      }
+    }
+    return '/' . ltrim($poster, '/');
   }
 
 }
