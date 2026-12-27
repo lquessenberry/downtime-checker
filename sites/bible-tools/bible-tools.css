@@ -501,3 +501,54 @@
   margin-right: 4px;
   vertical-align: middle;
 }
+
+/* Tool 8: Tabernacle & Priesthood Study (GS-322) */
+.btl-ref-btn { padding: 3px 7px; font-size: 11px; }
+.btl-tab-diagram { padding: 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(148, 163, 184, 0.24); }
+.btl-tab-court {
+  display: flex; flex-direction: row-reverse; align-items: stretch; gap: 6px;
+  padding: 8px; border: 2px dashed rgba(214, 195, 156, 0.55); border-radius: 6px;
+}
+.btl-tab-court.is-zone { border-color: rgba(214, 195, 156, 0.95); }
+.btl-tab-yard { display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; flex: 1 1 40%; flex-wrap: wrap; justify-content: flex-start; }
+.btl-tab-tent {
+  display: flex; flex-direction: row-reverse; align-items: stretch; gap: 4px; flex: 1 1 55%;
+  padding: 6px; border: 2px solid rgba(252, 211, 77, 0.45); border-radius: 5px; background: rgba(120, 53, 15, 0.25);
+}
+.btl-tab-hp, .btl-tab-mh { display: flex; flex-direction: column; gap: 4px; justify-content: center; padding: 4px; border-radius: 4px; }
+.btl-tab-hp { flex: 2 1 0; }
+.btl-tab-mh { flex: 1 1 0; background: rgba(76, 29, 149, 0.28); }
+.btl-tab-hp.is-zone, .btl-tab-mh.is-zone, .btl-tab-tent.is-zone { outline: 2px solid rgba(34, 197, 94, 0.7); }
+.btl-tab-veil { display: flex; align-items: stretch; }
+.btl-tab-veil .btl-tab-piece { writing-mode: vertical-rl; padding: 4px 2px; }
+.btl-tab-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; text-align: center; }
+.btl-tab-piece {
+  padding: 5px 7px; border-radius: 6px; border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(146, 64, 14, 0.35); color: #fef3c7; font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.btl-tab-piece:hover { background: rgba(180, 83, 9, 0.55); }
+.btl-tab-piece.is-active { border-color: rgba(34, 197, 94, 0.9); background: rgba(34, 197, 94, 0.32); color: #dcfce7; }
+@media (max-width: 560px) {
+  .btl-tab-court, .btl-tab-tent { flex-direction: column-reverse; }
+  .btl-tab-yard { flex-direction: row; }
+  .btl-tab-veil .btl-tab-piece { writing-mode: horizontal-tb; }
+}
+
+/* Tool 9: Messianic Prophecies Fulfilled (GS-322) */
+.btl-mp-table-wrap { overflow: auto; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; }
+.btl-mp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.btl-mp-table th {
+  position: sticky; top: 0; text-align: left; padding: 7px 8px; background: rgba(15, 23, 42, 0.98);
+  color: #93c5fd; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+.btl-mp-table td { padding: 7px 8px; vertical-align: top; border-bottom: 1px solid rgba(148, 163, 184, 0.16); color: #e2e8f0; line-height: 1.4; }
+.btl-mp-table td .btl-ref { margin-top: 0; display: inline-block; }
+.btl-mp-group td { background: rgba(34, 197, 94, 0.14); color: #bbf7d0; font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+@media (max-width: 640px) {
+  .btl-mp-table thead { display: none; }
+  .btl-mp-table, .btl-mp-table tbody, .btl-mp-table tr, .btl-mp-table td { display: block; width: 100%; box-sizing: border-box; }
+  .btl-mp-table tr { border-bottom: 1px solid rgba(148, 163, 184, 0.3); padding: 4px 0; }
+  .btl-mp-table td { border-bottom: none; padding: 3px 8px; }
+  .btl-mp-table td[data-label]::before { content: attr(data-label) ": "; color: #93c5fd; font-weight: 700; font-size: 10.5px; text-transform: uppercase; }
+  .btl-mp-group td::before { content: none !important; }
+}

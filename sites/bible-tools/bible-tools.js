@@ -29,7 +29,11 @@
     { key: "btl-smart-search", name: "Smart Search (Verse, Topic, Modern & 30 km)", group: CAT_ID, sub: "Study Tools & Timelines", color: "#06b6d4",
       desc: "Search 1,335 Biblical places, modern site names (Tell Balata), 8,742 verse mentions, and topics with Nearby Biblical Places within 30 km." },
     { key: "btl-guided-stories", name: "Guided Study & Kids Story Mode", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f43f5e",
-      desc: "Step-by-step interactive 3D tours: Kids 'Start at the Beginning' (20 stops), Life of Jesus (12 sessions), Footsteps of Paul, and Where God Dwells." }
+      desc: "Step-by-step interactive 3D tours: Kids 'Start at the Beginning' (20 stops), Life of Jesus (12 sessions), Footsteps of Paul, and Where God Dwells." },
+    { key: "btl-tabernacle-priesthood", name: "Tabernacle & Priesthood Study Tool", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f59e0b",
+      desc: "Walk through the Tabernacle built at Mount Sinai (c. 1445 BC): Outer Court (Gate, Brazen Altar, Laver), Holy Place (Lampstand, Showbread, Incense Altar), and Most Holy Place (Veil, Ark, Mercy Seat, Day of Atonement), with how each points to Christ as Great High Priest (Hebrews 4–10)." },
+    { key: "btl-messianic-prophecies", name: "Messianic Prophecies Fulfilled", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "27 classic Old Testament prophecies of the Messiah side by side with their New Testament fulfillments, grouped by Lineage & Birth, Ministry & Character, Betrayal & Trial, Crucifixion & Burial, and Resurrection & Ascension. Filterable and searchable, with KJV reading buttons." }
   ];
 
   var defByKey = {};
@@ -1649,6 +1653,272 @@
   }
 
   /* =========================================================================
+   * TOOL 8: Tabernacle & Priesthood Study Tool (GS-322)
+   * Exodus 25–40, Leviticus 16, Hebrews 4–10. No denomination-specific framing.
+   * ========================================================================= */
+  function openVerseRef(ref) {
+    var first = String(ref || "").split(";")[0].trim();
+    if (typeof root.GBH_OPEN_VERSE === "function") { root.GBH_OPEN_VERSE(first); return; }
+    if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) root.GsaExtraLayers.setActive("btl-kjv-reader", true);
+  }
+  function refButtons(ref) {
+    return String(ref || "").split(";").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      return '<button type="button" class="btl-btn btl-ref-btn" data-ref="' + esc(s) + '" title="Read ' + esc(s) + ' in the KJV Bible Reader">Read ' + esc(s) + ' (KJV)</button>';
+    }).join("");
+  }
+  function wireRefButtons(scope) {
+    scope.querySelectorAll(".btl-ref-btn").forEach(function (b) {
+      b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-ref")); });
+    });
+  }
+
+  function openTabernacle() {
+    var key = "btl-tabernacle-priesthood";
+    var p = createPanel(key, "Tabernacle & Priesthood Study (c. 1445 BC · Exodus 25–40 · Hebrews 4–10)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading the Tabernacle study...</div>';
+    return fetchJson("/bible-tools/data/tabernacle-priesthood.json").then(function (data) {
+      p.inited = true;
+      var zones = data.zones || [];
+      var tabs = zones.map(function (z) { return { id: z.id, name: z.name }; }).concat([{ id: "priest", name: "Christ as Great High Priest" }]);
+      var cur = "court";
+      var selItem = {};
+
+      p.body.innerHTML =
+        '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="btl-tabs btl-tab-tabs">' +
+          tabs.map(function (t) { return '<button type="button" class="btl-tab" data-zone="' + esc(t.id) + '">' + esc(t.name) + '</button>'; }).join("") +
+        '</div>' +
+        '<div class="btl-tab-diagram" aria-label="Tabernacle layout diagram"></div>' +
+        '<div class="btl-tab-detail"></div>' +
+        '<div class="btl-row" style="justify-content:space-between;">' +
+          '<button type="button" class="btl-btn is-muted btl-tab-prev">&larr; Previous</button>' +
+          '<button type="button" class="btl-btn btl-tab-next">Next &rarr;</button>' +
+        '</div>' +
+        '<div class="btl-card">' +
+          '<div class="btl-kp-col-title">See it on the globe</div>' +
+          '<div class="btl-row">' +
+            '<button type="button" class="btl-btn is-amber btl-tab-fly3d">Show the 3D Tabernacle (Shiloh)</button>' +
+            '<button type="button" class="btl-btn btl-tab-sinai">Fly to Mount Sinai</button>' +
+            '<button type="button" class="btl-btn is-green btl-tab-dwell">Open the Where God Dwells tour</button>' +
+          '</div>' +
+          '<div class="btl-meta btl-tab-status"></div>' +
+        '</div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+
+      var diagram = p.body.querySelector(".btl-tab-diagram");
+      var detail = p.body.querySelector(".btl-tab-detail");
+      var status = p.body.querySelector(".btl-tab-status");
+
+      function zoneById(id) { return zones.filter(function (z) { return z.id === id; })[0]; }
+
+      function renderDiagram() {
+        // East is on the right: gate -> altar -> laver -> tent (Holy Place, veil, Most Holy Place)
+        function box(zoneId, itemId, label) {
+          var z = zoneById(zoneId);
+          var it = (z.items || []).filter(function (x) { return x.id === itemId; })[0];
+          if (!it) return "";
+          var active = cur === zoneId && selItem[zoneId] === itemId;
+          return '<button type="button" class="btl-tab-piece' + (active ? " is-active" : "") + '" data-zone="' + zoneId + '" data-item="' + itemId + '">' + esc(label || it.name) + '</button>';
+        }
+        diagram.innerHTML =
+          '<div class="btl-tab-court' + (cur === "court" ? " is-zone" : "") + '">' +
+            '<div class="btl-tab-tent' + ((cur === "holy" || cur === "mostholy") ? " is-zone" : "") + '">' +
+              '<div class="btl-tab-mh' + (cur === "mostholy" ? " is-zone" : "") + '">' +
+                '<span class="btl-tab-lbl">Most Holy Place</span>' + box("mostholy", "ark", "Ark & Mercy Seat") +
+              '</div>' +
+              '<div class="btl-tab-veil">' + box("mostholy", "veil", "Veil") + '</div>' +
+              '<div class="btl-tab-hp' + (cur === "holy" ? " is-zone" : "") + '">' +
+                '<span class="btl-tab-lbl">Holy Place</span>' +
+                box("holy", "incense", "Incense Altar") + box("holy", "showbread", "Showbread") + box("holy", "lampstand", "Lampstand") +
+              '</div>' +
+            '</div>' +
+            '<div class="btl-tab-yard">' +
+              '<span class="btl-tab-lbl">Outer Court</span>' +
+              box("court", "laver", "Laver") + box("court", "altar", "Brazen Altar") + box("court", "gate", "Gate") +
+            '</div>' +
+          '</div>' +
+          '<div class="btl-meta" style="text-align:center;">West &larr; &nbsp; East (entrance) &rarr; &nbsp;·&nbsp; tap any piece</div>';
+      }
+
+      function render() {
+        p.body.querySelectorAll(".btl-tab-tabs .btl-tab").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-zone") === cur);
+        });
+        renderDiagram();
+        if (cur === "priest") {
+          var pr = data.priest || {};
+          detail.innerHTML =
+            '<div style="font-size:15px;font-weight:800;color:#f8fafc;">' + esc(pr.name) + '</div>' +
+            (pr.points || []).map(function (pt) {
+              return '<div class="btl-card" style="margin-top:7px;">' +
+                '<div style="font-weight:700;color:#fde68a;">' + esc(pt.title) + '</div>' +
+                '<div class="btl-note">' + esc(pt.text) + '</div>' +
+                '<div class="btl-row" style="margin-top:5px;">' + refButtons(pt.ref) + '</div>' +
+              '</div>';
+            }).join("") +
+            '<div class="btl-card is-highlight" style="margin-top:8px;"><div class="btl-note">' + esc(pr.lesson) + '</div></div>';
+          wireRefButtons(detail);
+          return;
+        }
+        var z = zoneById(cur);
+        if (!z) return;
+        var items = z.items || [];
+        if (!selItem[cur]) selItem[cur] = items[0] && items[0].id;
+        var it = items.filter(function (x) { return x.id === selItem[cur]; })[0] || items[0];
+        detail.innerHTML =
+          '<div class="btl-row" style="justify-content:space-between;">' +
+            '<span style="font-size:15px;font-weight:800;color:#f8fafc;">' + esc(z.name) + '</span>' +
+            '<span class="btl-badge btl-badge-chron">' + esc(z.ref) + '</span>' +
+          '</div>' +
+          '<div class="btl-note">' + esc(z.summary) + '</div>' +
+          '<div class="btl-row" style="margin-top:7px;">' +
+            items.map(function (x) {
+              return '<button type="button" class="btl-btn' + (x.id === it.id ? " is-active" : " is-muted") + '" data-item="' + esc(x.id) + '">' + esc(x.name) + '</button>';
+            }).join("") +
+          '</div>' +
+          '<div class="btl-card" style="margin-top:8px;">' +
+            '<div style="font-weight:800;color:#f8fafc;">' + esc(it.name) + '</div>' +
+            '<div class="btl-note">' + esc(it.desc) + '</div>' +
+            '<div class="btl-row" style="margin-top:5px;">' + refButtons(it.ref) + '</div>' +
+            '<div class="btl-note" style="margin-top:8px;"><b style="color:#86efac;">How it points to Jesus:</b> ' + esc(it.christ) + '</div>' +
+            '<div class="btl-row" style="margin-top:5px;">' + refButtons(it.christRef) + '</div>' +
+          '</div>';
+        detail.querySelectorAll("button[data-item]").forEach(function (b) {
+          b.addEventListener("click", function () { selItem[cur] = b.getAttribute("data-item"); render(); });
+        });
+        wireRefButtons(detail);
+      }
+
+      p.body.querySelector(".btl-tab-tabs").addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-zone]");
+        if (!b) return;
+        cur = b.getAttribute("data-zone");
+        render();
+      });
+      diagram.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-item]");
+        if (!b) return;
+        cur = b.getAttribute("data-zone");
+        selItem[cur] = b.getAttribute("data-item");
+        render();
+      });
+      function step(d) {
+        var i = tabs.map(function (t) { return t.id; }).indexOf(cur);
+        cur = tabs[(i + d + tabs.length) % tabs.length].id;
+        render();
+      }
+      p.body.querySelector(".btl-tab-prev").addEventListener("click", function () { step(-1); });
+      p.body.querySelector(".btl-tab-next").addEventListener("click", function () { step(1); });
+
+      p.body.querySelector(".btl-tab-fly3d").addEventListener("click", function () {
+        var XL = root.GsaExtraLayers;
+        if (XL && XL.setActive) {
+          try { XL.setActive("ba-3d-landmarks", true); } catch (_) {}
+        }
+        // The 3D landmarks panel opens on Solomon's Temple; fly on to the Tabernacle at Shiloh.
+        setTimeout(function () { flyTo(32.0558, 35.2896, 900); }, XL && XL.setActive ? 900 : 0);
+        status.textContent = "Flying to the 3D Tabernacle at Shiloh (c. 1445–1080 BC). Use its Tabernacle button to see the model details.";
+      });
+      p.body.querySelector(".btl-tab-sinai").addEventListener("click", function () {
+        flyTo(28.539, 33.975, 120000);
+        status.textContent = "Mount Sinai, where the Tabernacle was built (Exodus 25–40, c. 1445 BC).";
+      });
+      p.body.querySelector(".btl-tab-dwell").addEventListener("click", function () {
+        if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) root.GsaExtraLayers.setActive("btl-guided-stories", true);
+        var tries = 0;
+        (function pick() {
+          var sel = document.querySelector("#btl-panel-btl-guided-stories .btl-gs-sel");
+          if (sel) {
+            for (var i = 0; i < sel.options.length; i += 1) {
+              if (/Where God Dwells/i.test(sel.options[i].textContent)) {
+                if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); }
+                break;
+              }
+            }
+            status.textContent = "Opened Guided Study: Where God Dwells (Sinai to AD 70).";
+            return;
+          }
+          if (++tries < 40) setTimeout(pick, 100);
+        })();
+      });
+
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the Tabernacle study.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 9: Messianic Prophecies Fulfilled (GS-322) — OT -> NT side by side
+   * ========================================================================= */
+  function openMessianic() {
+    var key = "btl-messianic-prophecies";
+    var p = createPanel(key, "Messianic Prophecies Fulfilled (Old Testament → New Testament)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading Messianic prophecies...</div>';
+    return fetchJson("/bible-tools/data/messianic-prophecies.json").then(function (data) {
+      p.inited = true;
+      var items = data.items || [];
+      var cats = data.categories || [];
+      var cat = "all";
+      var q = "";
+      p.body.innerHTML =
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-mp-search" placeholder="Search topic, Scripture, or takeaway (e.g. Bethlehem, Psalm 22)" aria-label="Search Messianic prophecies" />' +
+          '<select class="btl-select btl-mp-cat" aria-label="Filter by category">' +
+            '<option value="all">All categories (' + items.length + ')</option>' +
+            cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + items.filter(function (x) { return x.category === c; }).length + ')</option>'; }).join("") +
+          '</select>' +
+        '</div>' +
+        '<div class="btl-meta btl-mp-count"></div>' +
+        '<div class="btl-mp-table-wrap"><table class="btl-mp-table">' +
+          '<thead><tr><th>Prophecy Topic</th><th>Old Testament Prophecy</th><th>New Testament Fulfillment</th><th>Sunday-School Takeaway</th></tr></thead>' +
+          '<tbody class="btl-mp-body"></tbody>' +
+        '</table></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+      var search = p.body.querySelector(".btl-mp-search");
+      var sel = p.body.querySelector(".btl-mp-cat");
+      var tbody = p.body.querySelector(".btl-mp-body");
+      var count = p.body.querySelector(".btl-mp-count");
+
+      function render() {
+        var needle = q.trim().toLowerCase();
+        var shown = 0;
+        var html = "";
+        var lastCat = null;
+        items.forEach(function (it) {
+          if (cat !== "all" && it.category !== cat) return;
+          if (needle) {
+            var hay = [it.topic, it.category, it.ot, it.otDate, it.nt, it.takeaway].join(" ").toLowerCase();
+            if (hay.indexOf(needle) === -1) return;
+          }
+          if (it.category !== lastCat) {
+            html += '<tr class="btl-mp-group"><td colspan="4">' + esc(it.category) + '</td></tr>';
+            lastCat = it.category;
+          }
+          shown += 1;
+          html += '<tr>' +
+            '<td data-label="Prophecy Topic"><b>' + esc(it.topic) + '</b></td>' +
+            '<td data-label="Old Testament Prophecy"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-meta">' + esc(it.otDate) + '</div><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
+            '<td data-label="New Testament Fulfillment"><span class="btl-ref">' + esc(it.nt) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.nt) + '</div></td>' +
+            '<td data-label="Sunday-School Takeaway">' + esc(it.takeaway) + '</td>' +
+          '</tr>';
+        });
+        if (!shown) html = '<tr><td colspan="4" class="btl-meta">No prophecies match that search.</td></tr>';
+        tbody.innerHTML = html;
+        count.textContent = "Showing " + shown + " of " + items.length + " prophecies" + (cat !== "all" ? " · " + cat : "");
+        wireRefButtons(tbody);
+      }
+      search.addEventListener("input", function () { q = search.value; render(); });
+      sel.addEventListener("change", function () { cat = sel.value; render(); });
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the prophecies.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
    * ExtraLayers Loader Integration
    * ========================================================================= */
   function addLayer(Lr, s, api) {
@@ -1662,6 +1932,8 @@
     else if (key === "btl-elevation") prom = openElevationProfile();
     else if (key === "btl-smart-search") prom = openSmartSearch();
     else if (key === "btl-guided-stories") prom = openGuidedStories();
+    else if (key === "btl-tabernacle-priesthood") prom = openTabernacle();
+    else if (key === "btl-messianic-prophecies") prom = openMessianic();
     else prom = Promise.resolve();
 
     return prom.then(function () {

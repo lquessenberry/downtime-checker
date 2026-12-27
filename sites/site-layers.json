@@ -461,6 +461,16 @@
       "attrs": "data-xl-toggle=btl-guided-stories data-xl-sub=Study Tools & Timelines"
     },
     {
+      "group": "bible-study-tools",
+      "name": "Tabernacle & Priesthood Study Tool",
+      "attrs": "data-xl-toggle=btl-tabernacle-priesthood data-xl-sub=Study Tools & Timelines"
+    },
+    {
+      "group": "bible-study-tools",
+      "name": "Messianic Prophecies Fulfilled",
+      "attrs": "data-xl-toggle=btl-messianic-prophecies data-xl-sub=Study Tools & Timelines"
+    },
+    {
       "group": "bible-archaeology",
       "name": "Archaeological Discoveries & Inscriptions (30)",
       "attrs": "data-xl-toggle=ba-archaeology data-xl-sub=Archaeology & History"
@@ -537,7 +547,7 @@
     },
     {
       "group": "bible-era-4",
-      "name": "Daniel's Kingdoms: Babylon & Medo-Persia (606–331 BC)",
+      "name": "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)",
       "attrs": "data-xl-toggle=bp-age-babylon-persia data-xl-sub=Prophetic Empires"
     },
     {

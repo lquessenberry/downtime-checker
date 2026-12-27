@@ -27,7 +27,7 @@
       desc: "Day-for-a-year 490-year timeline (457 BC Artaxerxes decree in Susa → AD 27 Jesus baptized → AD 31 Cross & New Covenant → AD 34 Stephen stoned → AD 66–70 Flight to Pella & Titus), with heavenly signs artwork & Matthew 24 vs. Josephus comparison." },
     { key: "bp-rev-seven-eras", name: "Revelation: 7 Churches by Prophetic Era", group: PROPHECY_GROUP, sub: "Revelation 1–3 · AD 31–Present", color: "#a855f7",
       desc: "All 7 Churches of Asia Minor & Patmos mapped with colored church-history era rings (AD 31 to Present), dates, and clickable KJV Scripture." },
-    { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (606–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
+    { key: "bp-age-babylon-persia", name: "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", group: "bible-era-4", sub: "Prophetic Empires", color: "#f59e0b",
       desc: "Colored expanding territories & Scripture pins for Babylon (Gold Head / Lion) and Medo-Persia (Silver Chest / Bear with 3 ribs: Lydia, Babylon, Egypt)." },
     { key: "bp-age-greece-diadochi", name: "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)", group: "bible-era-5", sub: "Prophetic Empires", color: "#f97316",
       desc: "Colored territories & Scripture pins for Alexander's empire (Bronze Belly / Leopard) and its 4 Diadochi divisions (Cassander, Lysimachus, Ptolemy, Seleucus)." },
@@ -1881,7 +1881,7 @@
     } else if (key === "bp-daniel-70-weeks") {
       prom = openDaniel70Weeks();
     } else if (key === "bp-age-babylon-persia") {
-      prom = openProphecyKingdoms(key, "Daniel's Kingdoms: Babylon & Medo-Persia (606–331 BC)", [0, 1, 2, 3]);
+      prom = openProphecyKingdoms(key, "Daniel's Kingdoms: Babylon & Medo-Persia (605–331 BC)", [0, 1, 2, 3]);
     } else if (key === "bp-age-greece-diadochi") {
       prom = openProphecyKingdoms(key, "Daniel's Kingdoms: Greece & 4 Diadochi (331–168 BC)", [4, 5]);
     } else if (key === "bp-age-rome-divided") {
