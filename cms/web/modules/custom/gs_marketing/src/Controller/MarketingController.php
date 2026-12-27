@@ -179,18 +179,40 @@ final class MarketingController extends ControllerBase {
       ['gs_landing_page', 'gs_marketing.landing'],
     ];
     foreach ($sets as [$bundle, $route]) {
-      $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', $bundle)->condition('status', 1)->sort('field_machine_name')->range(0, 5000);
-      if ($bundle !== 'gs_landing_page') {
-        $q->condition($q->orConditionGroup()->notExists('field_audience')->condition('field_audience', 'staff', '<>'));
-      }
-      else {
-        $q->condition($q->orConditionGroup()->notExists('field_noindex')->condition('field_noindex', 0))
-          ->condition($q->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'));
-      }
-      foreach (array_chunk($q->execute(), 200) as $chunk) {
-        foreach ($storage->loadMultiple($chunk) as $n) {
-          $add(Url::fromRoute($route, ['slug' => $n->get('field_machine_name')->value]), (int) $n->getChangedTime());
+      try {
+        if (!$this->entityTypeManager()->getStorage('node_type')->load($bundle)) {
+          continue;
         }
+        $q = $storage->getQuery()->accessCheck(FALSE)->condition('type', $bundle)->condition('status', 1)->range(0, 5000);
+        $fields = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('node');
+        if (isset($fields['field_machine_name'])) {
+          $q->sort('field_machine_name');
+        }
+        if ($bundle !== 'gs_landing_page') {
+          if (isset($fields['field_audience'])) {
+            $q->condition($q->orConditionGroup()->notExists('field_audience')->condition('field_audience', 'staff', '<>'));
+          }
+        }
+        else {
+          if (isset($fields['field_noindex'])) {
+            $q->condition($q->orConditionGroup()->notExists('field_noindex')->condition('field_noindex', 0));
+          }
+          if (isset($fields['field_status'])) {
+            $q->condition($q->orConditionGroup()->notExists('field_status')->condition('field_status', 'active'));
+          }
+        }
+        foreach (array_chunk($q->execute(), 200) as $chunk) {
+          foreach ($storage->loadMultiple($chunk) as $n) {
+            $slug = $n->hasField('field_machine_name') ? (string) $n->get('field_machine_name')->value : '';
+            if ($slug === '') {
+              continue;
+            }
+            $add(Url::fromRoute($route, ['slug' => $slug]), (int) $n->getChangedTime());
+          }
+        }
+      }
+      catch (\Throwable $e) {
+        \Drupal::logger('gs_marketing')->warning('Sitemap skipped @bundle: @msg', ['@bundle' => $bundle, '@msg' => $e->getMessage()]);
       }
     }
     // Single-origin front door: the live globe is a public page of this site.

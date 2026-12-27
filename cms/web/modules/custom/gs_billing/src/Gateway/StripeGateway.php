@@ -165,6 +165,67 @@ final class StripeGateway implements GatewayInterface {
   }
 
   /**
+   * One-time Checkout in test mode. Live keys stay refused.
+   *
+   * @param array{
+   *   amount_cents: int,
+   *   email: string,
+   *   name?: string,
+   *   success_url: string,
+   *   cancel_url: string,
+   *   reference: string,
+   *   metadata?: array<string, string>
+   * } $params
+   *
+   * @return array{url?: string, id?: string, error?: string}
+   */
+  public function createDonationSession(array $params): array {
+    if ($this->blockedLiveKey()) {
+      return ['error' => 'live_key_blocked'];
+    }
+    $params['mode'] = 'payment';
+    $params['plan_name'] = 'Donation';
+    $params['interval'] = 'month';
+    if ($this->stub) {
+      return \Drupal\gs_billing\StripeStub::create()->openSession($params);
+    }
+    if (!$this->isConfigured()) {
+      return ['error' => 'not_configured'];
+    }
+    $fields = [
+      'mode' => 'payment',
+      'success_url' => $params['success_url'],
+      'cancel_url' => $params['cancel_url'],
+      'client_reference_id' => $params['reference'],
+      'customer_email' => $params['email'],
+      'line_items' => [[
+        'quantity' => 1,
+        'price_data' => [
+          'currency' => 'usd',
+          'unit_amount' => max(0, (int) $params['amount_cents']),
+          'product_data' => [
+            'name' => 'Donation',
+            'metadata' => ['gs_test' => '1', 'gs_kind' => 'donation'],
+          ],
+        ],
+      ]],
+      'metadata' => array_merge(['gs_test' => '1', 'gs_kind' => 'donation'], $params['metadata'] ?? []),
+    ];
+    try {
+      $res = $this->request('POST', '/checkout/sessions', $fields);
+    }
+    catch (\RuntimeException $e) {
+      return ['error' => $e->getMessage()];
+    }
+    $url = (string) ($res['url'] ?? '');
+    $id = (string) ($res['id'] ?? '');
+    if ($url === '' || $id === '') {
+      return ['error' => 'no_session'];
+    }
+    return ['url' => $url, 'id' => $id];
+  }
+
+  /**
    * @return array{url?: string, id?: string, error?: string}
    */
   public function createPortalSession(string $customer_id, string $return_url): array {

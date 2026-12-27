@@ -1,3 +1,21 @@
+gs_billing.donate:
+  path: '/donate'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\DonateForm'
+    _title: 'Donate'
+  requirements:
+    _permission: 'access content'
+  options:
+    _gs_admin_theme: landing
+gs_billing.donate_thanks:
+  path: '/donate/thanks'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\BillingController::donateThanks'
+    _title: 'Thank you'
+  requirements:
+    _permission: 'access content'
+  options:
+    _gs_admin_theme: landing
 gs_billing.pricing:
   path: '/pricing'
   defaults:

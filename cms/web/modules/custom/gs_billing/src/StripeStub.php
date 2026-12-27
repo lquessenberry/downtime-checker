@@ -79,7 +79,7 @@ final class StripeStub {
     $obj = [
       'id' => $id,
       'object' => 'checkout.session',
-      'mode' => 'subscription',
+      'mode' => (($s['mode'] ?? '') === 'payment') ? 'payment' : 'subscription',
       'status' => 'complete',
       'payment_status' => ((int) ($s['trial_days'] ?? 0)) > 0 ? 'no_payment_required' : 'paid',
       'livemode' => FALSE,

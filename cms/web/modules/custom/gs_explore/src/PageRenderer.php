@@ -43,7 +43,7 @@ final class PageRenderer {
       . '<section class="gsx-section gsx-split">'
       . '<a class="gsx-panel" href="/explore/replay"><h2>Historic replay explorer</h2><p>Pick a hazard, then a documented event, and open the matching simulator.</p></a>'
       . '<a class="gsx-panel" href="/explore/journeys"><h2>Bible journeys explorer</h2><p>Follow Paul, the Exodus routes, and the tribal territories stop by stop.</p></a>'
-      . '<a class="gsx-panel" href="/articles"><h2>Campaign articles</h2><p>Source-linked reading for each cluster, including separate History and War History paths.</p></a>'
+      . '<a class="gsx-panel" href="/articles"><h2>Articles</h2><p>Source-linked reading for each cluster, including separate History and War History paths.</p></a>'
       . '</section>'
       . $this->articleStrip($c)
       . '</main>' . $this->footer($c, 'globalstatus');
@@ -164,7 +164,7 @@ final class PageRenderer {
       . '<p class="gsx-lead">' . Html::e((string) ($quiz['intro'] ?? '')) . '</p></div></header>'
       . '<main class="gsx-wrap"><form class="gsx-quiz" method="get" action="/explore/your-map" data-gsx-quiz>'
       . $fields
-      . '<p class="gsx-note">Choosing an inbox only preselects a list on the results page. Nothing is subscribed until you tick consent and send the form.</p>'
+      . '<p class="gsx-note">The last question helps pick a starting world. You still choose the email list on the next page, and nothing is subscribed until you tick consent and send the form.</p>'
       . '<button class="gsx-btn" type="submit">' . Html::e((string) ($quiz['results_cta'] ?? 'Open Your Map & Tour')) . '</button>'
       . '</form></main>' . $this->footer($c, 'globalstatus');
     return Html::document((string) ($quiz['name'] ?? 'Quiz') . ' | Global Status', $body, $this->seo([
@@ -202,7 +202,7 @@ final class PageRenderer {
     $headline = str_replace('[Domain]', (string) ($tour['label'] ?? $domain), (string) (($c['your_map']['headline'] ?? 'Built for Your Route: [Domain]')));
     $wiki = '';
     foreach ((array) ($pack['wiki'] ?? []) as $slug) {
-      $wiki .= '<li><a href="/wiki/' . Html::e((string) $slug) . '">' . Html::e((string) $slug) . '</a></li>';
+      $wiki .= '<li><a href="/wiki/' . Html::e((string) $slug) . '">' . Html::e(Html::wikiLabel((string) $slug, $c)) . '</a></li>';
     }
     $shareText = str_replace('[Domain]', (string) ($tour['label'] ?? $domain), (string) ($c['your_map']['share'] ?? ''));
     $body = $this->chrome($c, 'results', $domain, $domain === 'quietearth')
@@ -217,7 +217,7 @@ final class PageRenderer {
       . '<section class="gsx-section"><h2>Persona path</h2><p><a href="/l/for-' . Html::e($score['persona']) . '">Open the matching persona page</a></p></section>'
       . '<section class="gsx-section"><h2>Share this route</h2><p>' . Html::e($shareText) . '</p>'
       . '<p><a class="gsx-btn gsx-btn--ghost" href="' . Html::e($shareUrl) . '" data-gsx-share>Copy share link</a> <code>' . Html::e($shareUrl) . '</code></p></section>'
-      . $this->leadForm($c, 'results', $score['persona'], $score['list'], (string) ($tour['campaign'] ?? 'quiz'), '/explore/your-map')
+      . $this->leadForm($c, 'results', $score['persona'], '', (string) ($tour['campaign'] ?? 'quiz'), '/explore/your-map')
       . '</main>' . $this->footer($c, $domain, $domain === 'quietearth');
     return Html::document($headline, $body, $this->seo([
       'seo_title' => $headline,
@@ -347,11 +347,11 @@ final class PageRenderer {
         . '<div class="gsx-card__body"><p class="gsx-kicker">' . Html::e((string) ($a['cluster'] ?? '')) . '</p>'
         . '<h2>' . Html::e((string) $a['title']) . '</h2><p>' . Html::e((string) $a['meta']) . '</p></div></a>';
     }
-    $body = $this->chrome($c, 'articles', 'globalstatus') . '<main class="gsx-wrap"><h1>Campaign articles</h1><div class="gsx-grid">' . $items . '</div></main>' . $this->footer($c, 'globalstatus');
-    return Html::document('Campaign Articles | Global Status', $body, $this->seo([
-      'seo_title' => 'Campaign Articles | Global Status',
+    $body = $this->chrome($c, 'articles', 'globalstatus') . '<main class="gsx-wrap"><h1>Articles</h1><div class="gsx-grid">' . $items . '</div></main>' . $this->footer($c, 'globalstatus');
+    return Html::document('Articles | Global Status', $body, $this->seo([
+      'seo_title' => 'Articles | Global Status',
       'meta' => 'Source-linked articles for live maps, simulators, Bible geography, history, radio, cryptids, flat-disk views, and QuietEarth.',
-    ], '/articles', Media::composed('section-wiki-wildfire-2560x1080.webp'), ['@type' => 'CollectionPage', 'name' => 'Campaign articles']));
+    ], '/articles', Media::composed('section-wiki-wildfire-2560x1080.webp'), ['@type' => 'CollectionPage', 'name' => 'Articles']));
   }
 
   public function article(string $slug, Request $request): HtmlResponse {
@@ -434,11 +434,14 @@ final class PageRenderer {
   private function leadForm(array $c, string $kind, string $persona, string $list, string $campaign, string $source): string {
     $copy = (array) (($c['forms'][$kind] ?? $c['forms']['article'] ?? []));
     $consent = (string) ($copy['consent'] ?? '');
+    $requireList = $kind === 'results' || $list === '';
+    $gsChecked = !$requireList && $list !== 'quietearth' ? ' checked' : '';
+    $qeChecked = !$requireList && $list === 'quietearth' ? ' checked' : '';
     $listField = '<fieldset class="gsx-listpick"><legend>Inbox</legend>'
-      . '<label><input type="radio" name="list" value="globalstatus"' . ($list !== 'quietearth' ? ' checked' : '') . '> Global Status daily brief</label>'
-      . '<label><input type="radio" name="list" value="quietearth"' . ($list === 'quietearth' ? ' checked' : '') . '> QuietEarth dispatches</label>'
+      . '<label><input type="radio" name="list" value="globalstatus" required' . $gsChecked . '> Global Status daily brief</label>'
+      . '<label><input type="radio" name="list" value="quietearth"' . $qeChecked . '> QuietEarth dispatches</label>'
       . '</fieldset>';
-    $button = $list === 'quietearth' ? (string) (($c['quietearth']['signup'] ?? 'Request QuietEarth Dispatches')) : (string) ($copy['button'] ?? 'Send');
+    $button = $list === 'quietearth' ? (string) (($c['quietearth']['signup'] ?? 'Request QuietEarth Dispatches')) : (string) ($copy['button'] ?? 'Send my quick-start');
     return '<section class="gsx-lead" data-gsx-form>'
       . '<h2>' . Html::e((string) ($copy['headline'] ?? '')) . '</h2>'
       . '<p>' . Html::e((string) ($copy['helper'] ?? '')) . '</p>'

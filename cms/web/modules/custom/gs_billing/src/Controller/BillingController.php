@@ -52,7 +52,20 @@ final class BillingController extends ControllerBase {
     if (!$plans) {
       $build['none'] = ['#markup' => '<p>' . $this->t('No plans are open for sign-up right now.') . '</p>'];
     }
+    $build['donate'] = [
+      '#markup' => '<p class="gs-portal__donate"><a href="' . Url::fromRoute('gs_billing.donate')->toString() . '">' . $this->t('Donate') . '</a></p>',
+    ];
     return $build;
+  }
+
+  public function donateThanks(): array {
+    return [
+      '#cache' => ['max-age' => 0],
+      'notice' => [
+        '#markup' => '<div class="gs-portal"><p>' . $this->t('Thanks. If the payment went through, the donation is recorded in Stripe test mode. If you canceled Checkout, you have not been charged.') . '</p><p><a href="' . Url::fromRoute('gs_billing.pricing')->toString() . '">' . $this->t('Back to plans') . '</a></p></div>',
+        '#attached' => ['library' => ['gs_billing/pricing']],
+      ],
+    ];
   }
 
   private function getRequestCoupon(): string {

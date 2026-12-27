@@ -117,7 +117,17 @@ final class DigestApiController extends ControllerBase {
       return self::json(['error' => 'bad signature'], 401);
     }
     $report = $this->cron->runAll(TRUE);
-    return self::json(['ok' => TRUE, 'report' => $report, 'sent' => FALSE]);
+    $funnel = NULL;
+    if (\Drupal::hasService('gs_funnel.processor')) {
+      try {
+        $funnel = \Drupal::service('gs_funnel.processor')->processDue(\Drupal::time()->getRequestTime(), 50);
+      }
+      catch (\Throwable $e) {
+        \Drupal::logger('gs_funnel')->error('Welcome email run from digest cron failed: @m', ['@m' => $e->getMessage()]);
+        $funnel = ['error' => 'funnel_cron_failed'];
+      }
+    }
+    return self::json(['ok' => TRUE, 'report' => $report, 'funnel' => $funnel, 'sent' => FALSE]);
   }
 
   public function status(): JsonResponse {

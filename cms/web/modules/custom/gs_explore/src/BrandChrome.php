@@ -106,20 +106,11 @@ final class BrandChrome {
   public static function header(string $domain, bool $quiet = FALSE): string {
     $b = self::brand($domain);
     $home = 'https://' . $b['domain'] . '/';
-    $nav = '';
-    foreach ($b['links'] as [$title, $hash]) {
-      $nav .= '<a href="' . Html::e($home . $hash) . '">' . Html::e($title) . '</a>';
-    }
-    $nav .= '<a href="/news">News</a><a href="/wiki">Wiki</a>';
-    $nav .= '<a href="/explore">Explore</a><a href="/explore/tours">Tours</a><a href="/explore/quiz">Quiz</a>';
-    $nav .= '<a href="/articles">Articles</a>';
+    $nav = '<a href="/explore">Explore</a><a href="/wiki">Wiki</a><a href="/news">News</a><a href="/pricing">Pricing</a>';
     if ($quiet || self::key($domain) === 'quietearth') {
-      $nav .= '<a href="/terminal">Terminal</a><a href="/explore/posters">Directives</a><a href="/puzzles">Puzzles</a>';
+      $nav .= '<a href="/terminal">Terminal</a>';
     }
-    else {
-      $nav .= '<a href="/explore/replay">Replays</a><a href="/explore/journeys">Journeys</a>';
-    }
-    $nav .= '<a href="/app/">Open the map</a>';
+    $nav .= '<a href="/app/">' . Html::e((string) $b['map_cta']) . '</a>';
     $nav .= '<a href="' . Html::e((string) $b['action_url']) . '">' . Html::e((string) $b['action']) . '</a>';
     $class = $quiet ? 'qe-top' : 'gsx-top';
     $logo = $quiet ? 'qe-logo' : 'gsx-brand';

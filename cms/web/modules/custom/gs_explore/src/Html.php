@@ -46,7 +46,7 @@ final class Html {
       $head .= '<link rel="stylesheet" href="' . self::e($href) . '">';
     }
     if ($jsonld) {
-      $head .= '<script type="application/ld+json">' . json_encode($jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+      $head .= '<script type="application/ld+json">' . json_encode($jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>';
     }
     $key = BrandChrome::key($brand);
     $head .= '</head><body class="gsx gsx--' . self::e($key) . ($quiet ? ' gsx--qe' : '') . '" data-gs-brand="' . self::e((string) BrandChrome::brand($key)['domain']) . '" data-gsx-event-url="/explore/event">';
@@ -76,6 +76,31 @@ final class Html {
       return '/go/map?u=' . rawurlencode($globe);
     }
     return '/app/';
+  }
+
+  /**
+   * Visitor-facing wiki label. Uses a stored title when the campaign seed has
+   * one; otherwise turns the slug into words so results never show a raw slug.
+   *
+   * @param array<string, mixed> $content
+   */
+  public static function wikiLabel(string $slug, array $content = []): string {
+    $titles = (array) ($content['wiki_titles'] ?? []);
+    if (isset($titles[$slug]) && is_string($titles[$slug]) && $titles[$slug] !== '') {
+      return $titles[$slug];
+    }
+    foreach ((array) ($content['tours'] ?? []) as $tour) {
+      if (!is_array($tour)) {
+        continue;
+      }
+      foreach ((array) ($tour['stops'] ?? []) as $stop) {
+        if (is_array($stop) && ($stop['wiki'] ?? '') === $slug && !empty($stop['title'])) {
+          return (string) $stop['title'];
+        }
+      }
+    }
+    $words = trim(str_replace(['-', '_'], ' ', $slug));
+    return $words === '' ? $slug : ucwords($words);
   }
 
 }

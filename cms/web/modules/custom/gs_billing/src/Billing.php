@@ -482,6 +482,10 @@ final class Billing {
    * @param array<string, mixed> $obj
    */
   private function stripeCheckoutCompleted(array $obj, int $now): string {
+    $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
+    if (($obj['mode'] ?? '') === 'payment' || (($meta['gs_kind'] ?? '') === 'donation')) {
+      return $this->stripeDonationCompleted($obj, $now);
+    }
     $sub = $this->subscriptionFromStripe($obj);
     if (!$sub) {
       $this->logger->warning('Stripe Checkout completed for an unknown subscription (metadata only).');
@@ -517,6 +521,45 @@ final class Billing {
       return 'trial';
     }
     return 'completed';
+  }
+
+  /**
+   * Records a one-time test donation. Does not create a subscription or change tiers.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function stripeDonationCompleted(array $obj, int $now): string {
+    $session = (string) ($obj['id'] ?? '');
+    $store = \Drupal::keyValue('gs_billing_donations');
+    if ($session !== '' && $store->get($session)) {
+      return 'duplicate';
+    }
+    $email = (string) ($obj['customer_email'] ?? $obj['customer_details']['email'] ?? '');
+    $amount = (int) ($obj['amount_total'] ?? 0);
+    $row = [
+      'session' => $session,
+      'email' => $email,
+      'amount_cents' => $amount,
+      'occurred' => self::iso($now),
+      'livemode' => !empty($obj['livemode']),
+    ];
+    if ($session !== '') {
+      $store->set($session, $row);
+    }
+    if ($email !== '') {
+      try {
+        $contact = $this->crm->upsertContact($email, ['source' => 'donation']);
+        $this->crm->touch('purchase', $contact, ['utm_source' => 'donate', 'utm_medium' => 'stripe', 'utm_campaign' => 'donation'], [
+          'path' => '/donate',
+          'value_cents' => $amount,
+        ]);
+      }
+      catch (\Throwable $e) {
+        $this->logger->warning('Donation CRM touch failed: @m', ['@m' => $e->getMessage()]);
+      }
+    }
+    $this->logger->notice('Recorded a Stripe test donation of @c cents.', ['@c' => $amount]);
+    return 'donation';
   }
 
   /**

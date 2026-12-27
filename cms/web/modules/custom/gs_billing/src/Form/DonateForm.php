@@ -1,0 +1,99 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\gs_billing\Form;
+
+use Drupal\Core\Form\FormBase;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Drupal\gs_billing\Billing;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
+/**
+ * One-time donation through Stripe Checkout in test mode.
+ *
+ * The visitor types the amount. This form does not invent suggested prices.
+ */
+final class DonateForm extends FormBase {
+
+  public function __construct(private readonly Billing $billing) {}
+
+  public static function create(ContainerInterface $container): self {
+    return new self($container->get('gs_billing.billing'));
+  }
+
+  public function getFormId(): string {
+    return 'gs_billing_donate';
+  }
+
+  public function buildForm(array $form, FormStateInterface $form_state): array {
+    $form['#attached']['library'][] = 'gs_billing/pricing';
+    $form['#attributes']['class'][] = 'gs-portal-form';
+    $gw = $this->billing->stripeGateway();
+    $form['mode'] = ['#markup' => '<p class="gs-portal__notice" role="note"><strong>' . $this->t('Test mode:') . '</strong> ' . $this->t('Stripe Checkout is running in test/sandbox mode. No live charges are taken.') . '</p>'];
+    if ($gw->blockedLiveKey()) {
+      $form['blocked'] = ['#markup' => '<p>' . $this->t('Stripe live keys are blocked on this site.') . '</p>'];
+    }
+    if ((string) $this->getRequest()->query->get('canceled') === '1') {
+      $form['canceled'] = ['#markup' => '<p class="gs-portal__notice" role="status">' . $this->t('Checkout was canceled. You have not been charged.') . '</p>'];
+    }
+    $form['email'] = ['#type' => 'email', '#title' => $this->t('Email'), '#required' => TRUE, '#maxlength' => 254];
+    $form['name'] = ['#type' => 'textfield', '#title' => $this->t('Name'), '#maxlength' => 120];
+    $form['amount'] = [
+      '#type' => 'number',
+      '#title' => $this->t('Amount in US dollars'),
+      '#required' => TRUE,
+      '#min' => 1,
+      '#max' => 10000,
+      '#step' => 0.01,
+      '#description' => $this->t('Enter the amount you want to give. Stripe Checkout collects the card.'),
+    ];
+    $form['website'] = ['#type' => 'textfield', '#title' => $this->t('Leave this empty'), '#attributes' => ['autocomplete' => 'off', 'tabindex' => '-1'],
+      '#wrapper_attributes' => ['class' => ['visually-hidden'], 'aria-hidden' => 'true']];
+    $form['actions'] = ['#type' => 'actions', 'submit' => ['#type' => 'submit', '#value' => $this->t('Donate'), '#button_type' => 'primary']];
+    return $form;
+  }
+
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
+    if (trim((string) $form_state->getValue('website')) !== '') {
+      $form_state->setErrorByName('website', $this->t('Your request could not be sent.'));
+      return;
+    }
+    $amount = (float) $form_state->getValue('amount');
+    if ($amount < 1 || $amount > 10000) {
+      $form_state->setErrorByName('amount', $this->t('Enter an amount of at least one dollar.'));
+    }
+  }
+
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
+    $cents = (int) round(((float) $form_state->getValue('amount')) * 100);
+    $success = Url::fromRoute('gs_billing.donate_thanks', [], ['absolute' => TRUE])->toString() . '?session_id={CHECKOUT_SESSION_ID}';
+    $cancel = Url::fromRoute('gs_billing.donate', [], ['absolute' => TRUE, 'query' => ['canceled' => '1']])->toString();
+    $session = $this->billing->stripeGateway()->createDonationSession([
+      'amount_cents' => $cents,
+      'email' => (string) $form_state->getValue('email'),
+      'name' => trim((string) $form_state->getValue('name')),
+      'success_url' => $success,
+      'cancel_url' => $cancel,
+      'reference' => 'donate-' . bin2hex(random_bytes(8)),
+      'metadata' => ['gs_kind' => 'donation'],
+    ]);
+    if (!empty($session['url'])) {
+      $form_state->setResponse(new RedirectResponse($session['url']));
+      return;
+    }
+    if (($session['error'] ?? '') === 'live_key_blocked') {
+      $this->messenger()->addError($this->t('Stripe live keys are blocked on this site. You have not been charged.'));
+    }
+    elseif (($session['error'] ?? '') === 'not_configured') {
+      $this->messenger()->addError($this->t('Stripe is not configured (no test key). You have not been charged.'));
+    }
+    else {
+      $this->messenger()->addError($this->t('Stripe Checkout could not be started. You have not been charged. Please try again.'));
+    }
+    $form_state->setRedirect('gs_billing.donate');
+  }
+
+}

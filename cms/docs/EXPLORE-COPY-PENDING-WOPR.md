@@ -4,13 +4,14 @@ WOPR reviewed hub, quiz, tour names/headlines/SEO/meta/end CTAs, some article ti
 
 ## Navigation and chrome
 - Nine Worlds, One Map (header brand)
+- Explore, Wiki, News, Pricing
 - Tours, Quiz, Replays, Journeys, Articles, Open the map
 - Pick a world / Start the tour
 - Historic replay explorer / Bible journeys explorer / Campaign articles
 - Guided tours, a five-question matcher, and source-linked articles. Map links open the live view.
 - PyrateRadio guides, Wiki, Tools, News, QuietEarth terminal
 - Stop N of M, Back, Next, See it on the map, See your map, Printable tour sheet, Related articles
-- Choosing an inbox only preselects a list on the results page. Nothing is subscribed until you tick consent and send the form.
+- The last question helps pick a starting world. You still choose the email list on the next page, and nothing is subscribed until you tick consent and send the form.
 - Thanks. Check your inbox. You can unsubscribe from any email.
 
 ## Tour intros and stop captions

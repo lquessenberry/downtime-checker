@@ -51,6 +51,7 @@ if [ "$installed" = "1" ]; then
   su-exec app drush en gs_search -y >/dev/null 2>&1 || echo "gs-cms: gs_search enable skipped"
   su-exec app drush en gs_dam -y >/dev/null 2>&1 || echo "gs-cms: gs_dam enable skipped"
   su-exec app drush en gs_explore -y >/dev/null 2>&1 || echo "gs-cms: gs_explore enable skipped"
+  su-exec app drush en gs_crm gs_billing gs_marketing gs_funnel gs_tools gs_digest -y >/dev/null 2>&1 || echo "gs-cms: funnel modules enable skipped"
 fi
 
 # Brand sites keep their own SQLite router caches. After an image update they
@@ -59,7 +60,8 @@ fi
 if [ "$installed" = "1" ]; then
   for domain in noglobe.app quietearth.app sdr-mesh.app globalsims.app globalhistory.app globalbiblehistory.app globalwarhistory.app globalbigfootsightings.app; do
     if su-exec app drush --uri="https://${domain}" status --field=bootstrap 2>/dev/null | grep -q Successful; then
-      su-exec app drush --uri="https://${domain}" en gs_auth gs_search -y >/dev/null 2>&1 || echo "gs-cms: ${domain} module enable skipped"
+      su-exec app drush --uri="https://${domain}" en gs_auth gs_search gs_crm gs_billing gs_marketing gs_funnel gs_tools gs_digest gs_explore -y >/dev/null 2>&1 || echo "gs-cms: ${domain} module enable skipped"
+      su-exec app drush --uri="https://${domain}" php:eval 'if (function_exists("gs_billing_seed_plans_if_empty")) { gs_billing_seed_plans_if_empty(); } if (function_exists("gs_marketing_seed_landings")) { gs_marketing_seed_landings(); }' >/dev/null 2>&1 || echo "gs-cms: ${domain} funnel seed skipped"
       su-exec app drush --uri="https://${domain}" cr >/dev/null 2>&1 || echo "gs-cms: ${domain} cache rebuild skipped"
     fi
   done

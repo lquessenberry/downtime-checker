@@ -38,7 +38,7 @@ final class QuietEarthRenderer {
     $payload = htmlspecialchars(json_encode($qe['commands'] ?? [], JSON_UNESCAPED_UNICODE) ?: '{}', ENT_QUOTES);
     $body = BrandChrome::header('quietearth', TRUE)
       . '<header class="qe-hero" style="--hero:url(' . Html::e(Media::capture('quietearth-power-plants-europe-1920x1080.webp')) . ')">'
-      . '<p class="qe-stamp">WOPR RECOVERY ARCHIVE</p>'
+      . '<p class="qe-stamp">QuietEarth</p>'
       . '<h1>' . Html::e((string) ($qe['campaign'] ?? '')) . '</h1>'
       . '<p>Survival, self-reliance, and community preparedness. Public maps and county-level records only.</p></header>'
       . '<main class="qe-wrap">'
@@ -53,7 +53,7 @@ final class QuietEarthRenderer {
       . $this->qeForm($c)
       . '</main>'
       . BrandChrome::footer('quietearth', TRUE);
-    return Html::document('QuietEarth Terminal | BUREAU 1984', $body, [
+    return Html::document('QuietEarth Terminal', $body, [
       'description' => 'Interactive QuietEarth terminal. Type HELP, MAP, GRID, SIGNALS, COUNTY, or FILES.',
       'canonical' => Html::abs('/terminal'),
       'image' => Html::abs(Media::capture('quietearth-power-plants-europe-1920x1080.webp')),
@@ -173,14 +173,14 @@ final class QuietEarthRenderer {
    */
   private function qeForm(array $c): string {
     $copy = (array) (($c['forms']['quietearth'] ?? []));
-    return '<section class="qe-card"><h2>' . Html::e((string) ($copy['headline'] ?? 'Request QuietEarth Dispatches')) . '</h2>'
-      . '<form method="post" action="/gs/funnel/subscribe">'
-      . '<label>Email <input type="email" name="email" required></label>'
+    return '<section class="qe-card qe-signup"><h2>' . Html::e((string) ($copy['headline'] ?? 'Request QuietEarth Dispatches')) . '</h2>'
+      . '<form class="qe-signup__form" method="post" action="/gs/funnel/subscribe">'
+      . '<label class="qe-signup__label">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>'
       . '<input type="hidden" name="list" value="quietearth">'
       . '<input type="hidden" name="persona_slug" value="prepared-household">'
       . '<input type="hidden" name="source_path" value="/terminal">'
       . '<input type="hidden" name="utm_campaign" value="c8-quietearth">'
-      . '<label><input type="checkbox" name="consent" value="1" required> ' . Html::e((string) ($copy['consent'] ?? '')) . '</label>'
+      . '<label class="qe-signup__check"><input type="checkbox" name="consent" value="1" required> ' . Html::e((string) ($copy['consent'] ?? '')) . '</label>'
       . '<div class="gsx-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1"></div>'
       . '<button class="qe-btn" type="submit">' . Html::e((string) ($c['quietearth']['signup'] ?? 'Request QuietEarth Dispatches')) . '</button>'
       . '</form></section>';

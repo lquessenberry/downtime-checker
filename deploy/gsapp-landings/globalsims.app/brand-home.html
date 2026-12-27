@@ -1165,5 +1165,47 @@
   })();
   </script>
   <!-- /app-media-script -->
+
+  <section class="gs-landing-convert" id="gs-landing-convert" data-gs-landing-convert hidden>
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="/wiki">Wiki</a>
+        <a href="/news">News</a>
+        <a href="/explore">Explore</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/donate">Donate</a>
+      </nav>
+      <h2>Get your quick-start</h2>
+      <p>Three short emails for the welcome series. No spam. Unsubscribe in one click.</p>
+      <form method="post" action="/gs/funnel/subscribe">
+        <label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label><input type="checkbox" name="consent" value="1" required> Yes, email me the welcome series and Global Status news. I can unsubscribe any time.</label>
+        <input type="hidden" name="persona_slug" value="prepared-household">
+        <input type="hidden" name="source_path" value="/">
+        <input type="hidden" name="utm_source" value="landing">
+        <input type="hidden" name="utm_medium" value="inline">
+        <input type="hidden" name="utm_campaign" value="home">
+        <input type="hidden" name="list" value="globalstatus">
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Send my quick-start</button>
+      </form>
+    </div>
+  </section>
+  <style>
+    .gs-landing-convert { background: #0b1120; color: #f8fafc; padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .gs-landing-convert a { color: #7dd3fc; margin-right: 1rem; }
+    .gs-landing-convert form { display: grid; gap: .6rem; max-width: 28rem; }
+    .gs-landing-convert input[type=email] { width: 100%; padding: .5rem; background: #05070d; color: #f8fafc; border: 1px solid rgba(255,255,255,.2); }
+    .gs-landing-convert button { background: #d97706; color: #05070d; border: 0; padding: .55rem .9rem; font-weight: 700; }
+  </style>
+  <script>
+    fetch('/gs/landing-convert', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : { enabled: false }; })
+      .then(function (j) {
+        var el = document.querySelector('[data-gs-landing-convert]');
+        if (el && j && j.enabled) { el.hidden = false; }
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>

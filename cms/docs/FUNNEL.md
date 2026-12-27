@@ -79,7 +79,7 @@ The app URL for "Open the live globe" comes from the existing `GS_PREVIEW_APP_UR
 3. Enable the module: `drush en gs_funnel -y` (creates the table, default copy and the `administer gs funnel` permission). Then `drush cr`. No config import is needed.
 4. Open a `/l/for-*` page, submit a test address, then `drush gs:funnel-status` and `drush ws --type=gs_funnel` to read the dry-run lines.
 5. Read the three emails with `drush gs:funnel-preview`, edit copy in the admin form, and add the postal address line.
-6. To send for real (separate, explicit decision): `flyctl secrets set RESEND_API_KEY=... RESEND_FROM_EMAIL=... GS_RESEND_DRY_RUN=0`. Make sure cron runs (the CMS machine sleeps when idle; use an external ping to `/cron/{key}` or `drush cron`).
+6. To send for real (separate, explicit decision): `flyctl secrets set RESEND_API_KEY=... RESEND_FROM_EMAIL=... GS_RESEND_DRY_RUN=0`. Make sure cron runs even when the CMS machine sleeps: `POST /api/funnel/cron` with the same HMAC secret as `/api/digest/cron`. Digest cron also processes due welcome emails on the control plane. Dry run stays on unless `GS_RESEND_DRY_RUN` is explicitly off.
 
 ## Tests
 

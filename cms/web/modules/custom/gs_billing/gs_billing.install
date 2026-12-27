@@ -72,3 +72,64 @@ function gs_billing_update_11005(): string {
   \Drupal::service('module_installer')->install(['gs_quietearth']);
   return (string) t('Enabled gs_quietearth.');
 }
+
+/**
+ * Seed the existing test plans when a brand database has none.
+ *
+ * Brand sites need /pricing to list the same draft plans as the control plane.
+ * This does not invent prices: it copies seed/plans.json.
+ */
+function gs_billing_seed_plans_if_empty(): string {
+  if (!\Drupal::entityTypeManager()->getStorage('node_type')->load('gs_plan')) {
+    return 'gs_plan is not installed.';
+  }
+  $existing = \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'gs_plan')
+    ->range(0, 1)
+    ->execute();
+  if ($existing) {
+    return 'Plans already exist.';
+  }
+  $path = dirname(__FILE__) . '/seed/plans.json';
+  $data = json_decode((string) file_get_contents($path), TRUE);
+  $created = 0;
+  foreach (($data['items'] ?? []) as $item) {
+    if (!is_array($item) || empty($item['id'])) {
+      continue;
+    }
+    \Drupal::entityTypeManager()->getStorage('node')->create([
+      'type' => 'gs_plan',
+      'uid' => 1,
+      'status' => 1,
+      'title' => (string) ($item['label'] ?? $item['id']),
+      'field_machine_name' => (string) $item['id'],
+      'field_price_cents' => (int) ($item['price_cents'] ?? 0),
+      'field_billing_interval' => (($item['interval'] ?? 'month') === 'year') ? 'year' : 'month',
+      'field_trial_days' => (int) ($item['trial_days'] ?? 0),
+      'field_min_tier' => (string) ($item['min_tier'] ?? 'free'),
+      'field_weight' => (int) ($item['weight'] ?? 0),
+      'field_status' => (string) ($item['status'] ?? 'active'),
+      'field_features' => (string) ($item['features'] ?? ''),
+      'field_body_md' => (string) ($item['body'] ?? ''),
+      'field_notes' => (string) ($item['notes'] ?? ''),
+    ])->save();
+    $created++;
+  }
+  return 'Seeded ' . $created . ' test plans.';
+}
+
+/**
+ * Point the soft-gate Donate button at /donate when no URL is configured.
+ */
+function gs_billing_update_11006(): string {
+  gs_billing_seed_plans_if_empty();
+  if (\Drupal::moduleHandler()->moduleExists('gs_auth')) {
+    $cfg = \Drupal::configFactory()->getEditable('gs_auth.soft_gate');
+    if (trim((string) $cfg->get('donate_url')) === '') {
+      $cfg->set('donate_url', '/donate')->save();
+      return (string) t('Seeded plans if needed and set the Donate link to /donate.');
+    }
+  }
+  return (string) t('Seeded plans if needed. Donate link was already set.');
+}

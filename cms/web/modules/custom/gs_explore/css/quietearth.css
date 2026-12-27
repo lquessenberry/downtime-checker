@@ -82,6 +82,13 @@ a { color: var(--primary); }
   width: min(100%, 28rem); padding: .45rem; background: #05070d; color: var(--text);
   border: 1px solid var(--line);
 }
+.qe-signup__form { display: grid; gap: .75rem; max-width: 32rem; }
+.qe-signup__label, .qe-signup__check { display: grid; gap: .35rem; color: var(--text); }
+.qe-signup__form input[type="email"] {
+  width: 100%; padding: .55rem .7rem; background: #05070d; color: var(--text);
+  border: 1px solid var(--line);
+}
+.qe-signup__check { grid-template-columns: auto 1fr; align-items: start; }
 .qe-cmds { display: flex; gap: .4rem; flex-wrap: wrap; }
 .qe-cmd, .qe-btn {
   background: var(--accent); color: #05070d; border: 0; padding: .5rem .85rem;
