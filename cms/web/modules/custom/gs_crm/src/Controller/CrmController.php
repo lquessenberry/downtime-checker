@@ -25,16 +25,25 @@ final class CrmController extends ControllerBase {
    * Individual leads for CRM staff: persona, list stage, and consent.
    */
   public function leads(): array {
+    $filter = strtolower(trim((string) \Drupal::request()->query->get('list', '')));
+    if (!in_array($filter, ['globalstatus', 'quietearth'], TRUE)) {
+      $filter = '';
+    }
     $storage = $this->entityTypeManager()->getStorage('node');
     $ids = $storage->getQuery()
       ->accessCheck(TRUE)
       ->condition('type', 'gs_contact')
       ->sort('changed', 'DESC')
-      ->range(0, 200)
+      ->range(0, 500)
       ->execute();
     $rows = [];
     foreach ($storage->loadMultiple($ids) as $contact) {
       if (!$contact->access('view')) {
+        continue;
+      }
+      $email = $contact->hasField('field_email') ? (string) $contact->get('field_email')->value : '';
+      $lists = $this->leadLists($email);
+      if ($filter !== '' && !isset($lists[$filter])) {
         continue;
       }
       $personas = [];
@@ -45,25 +54,61 @@ final class CrmController extends ControllerBase {
           }
         }
       }
-      $consent = $contact->hasField('field_consent_marketing') && !empty($contact->get('field_consent_marketing')->value);
-      $unsubscribed = $contact->hasField('field_unsubscribed') && !empty($contact->get('field_unsubscribed')->value);
+      $listLabels = [];
+      $consentBits = [];
+      foreach ($lists as $list => $info) {
+        $listLabels[] = $list === 'quietearth' ? (string) $this->t('QuietEarth') : (string) $this->t('Global Status');
+        $consentBits[] = ($list === 'quietearth' ? 'QuietEarth' : 'Global Status') . ': ' . $info;
+      }
       $rows[] = [
         $contact->toLink(),
-        $contact->hasField('field_email') ? (string) $contact->get('field_email')->value : '',
+        $email,
         $personas ? implode(', ', $personas) : (string) $this->t('None'),
-        $contact->hasField('field_lifecycle') ? (string) $contact->get('field_lifecycle')->value : '',
-        $unsubscribed ? $this->t('Unsubscribed') : ($consent ? $this->t('Consented') : $this->t('No consent')),
+        $listLabels ? implode(', ', $listLabels) : (string) $this->t('None'),
+        $consentBits ? implode('; ', $consentBits) : (string) $this->t('No consent'),
       ];
     }
-    return [
+    $build = [
+      'filter' => [
+        '#type' => 'container',
+        'all' => ['#type' => 'link', '#title' => $this->t('All lists'), '#url' => \Drupal\Core\Url::fromRoute('gs_crm.leads')],
+        'gs' => ['#type' => 'link', '#title' => $this->t('Global Status'), '#url' => \Drupal\Core\Url::fromRoute('gs_crm.leads', [], ['query' => ['list' => 'globalstatus']]), '#prefix' => ' · '],
+        'qe' => ['#type' => 'link', '#title' => $this->t('QuietEarth'), '#url' => \Drupal\Core\Url::fromRoute('gs_crm.leads', [], ['query' => ['list' => 'quietearth']]), '#prefix' => ' · '],
+      ],
       'table' => [
         '#type' => 'table',
         '#header' => [$this->t('Lead'), $this->t('Email'), $this->t('Persona'), $this->t('Email list'), $this->t('Consent')],
         '#rows' => $rows,
         '#empty' => $this->t('No leads yet.'),
       ],
-      '#cache' => ['max-age' => 0, 'contexts' => ['user.permissions']],
+      '#cache' => ['max-age' => 0, 'contexts' => ['user.permissions', 'url.query_args:list']],
     ];
+    return $build;
+  }
+
+  /**
+   * @return array<string, string>
+   *   Consent summary keyed by list id.
+   */
+  private function leadLists(string $email): array {
+    $lists = [];
+    if ($email !== '' && \Drupal::database()->schema()->tableExists('gs_funnel_lead')) {
+      $query = \Drupal::database()->select('gs_funnel_lead', 'l')->fields('l', ['list', 'status', 'consented_at', 'source_path'])->condition('email', $email);
+      foreach ($query->execute() as $row) {
+        $list = ((string) $row->list) === 'quietearth' ? 'quietearth' : 'globalstatus';
+        $history = \Drupal\gs_crm\Crm::listConsentHistory($email, $list);
+        $source = $history ? (string) ($history[array_key_last($history)]['source'] ?? '') : (string) $row->source_path;
+        $lists[$list] = trim((string) $row->status . ($source !== '' ? ' · ' . $source : ''));
+      }
+    }
+    foreach (['globalstatus', 'quietearth'] as $list) {
+      $history = \Drupal\gs_crm\Crm::listConsentHistory($email, $list);
+      if ($history && !isset($lists[$list])) {
+        $last = $history[array_key_last($history)];
+        $lists[$list] = (string) ($last['source'] ?? '');
+      }
+    }
+    return $lists;
   }
 
   public function unsubscribe(int $nid, string $token): array {

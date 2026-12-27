@@ -24,13 +24,23 @@ final class GsUniqueMachineNameConstraintValidator extends ConstraintValidator {
     if ($value === '') {
       return;
     }
+    if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,127}$/', $value)) {
+      $this->context->addViolation('Use a machine name of lowercase letters, numbers, hyphens, or underscores, like weather or aircraft.');
+      return;
+    }
     $entityType = $entity->getEntityTypeId();
     $query = \Drupal::entityTypeManager()->getStorage($entityType)->getQuery()
       ->accessCheck(FALSE)
       ->condition('field_machine_name', $value)
       ->range(0, 1);
     if ($entityType === 'taxonomy_term') {
-      $query->condition('vid', $entity->bundle());
+      // Machine names are unique inside one vocabulary. A topic named weather
+      // must not block a layer group named weather.
+      $vid = method_exists($entity, 'bundle') ? (string) $entity->bundle() : '';
+      if ($entity->hasField('vid') && !$entity->get('vid')->isEmpty()) {
+        $vid = (string) $entity->get('vid')->target_id;
+      }
+      $query->condition('vid', $vid);
     }
     else {
       $query->condition($entity->getEntityType()->getKey('bundle'), $entity->bundle());

@@ -109,10 +109,12 @@ final class EditorFormHooks {
     $form['#gs_section_help'] = $spec['sections'] ?? [];
     $form['#attached']['library'][] = 'gs_core/editor';
 
-    if ($type === 'node') {
-      $this->addStates($form, $entity);
-      $this->addSummaries($form, $entity);
-      $form['#entity_builders'][] = [self::class, 'deriveOnSubmit'];
+    if ($type === 'node' || $type === 'taxonomy_term') {
+      if ($type === 'node') {
+        $this->addStates($form, $entity);
+        $this->addSummaries($form, $entity);
+        $form['#entity_builders'][] = [self::class, 'deriveOnSubmit'];
+      }
       $form['#validate'][] = [self::class, 'validate'];
       foreach (['submit', 'publish', 'unpublish'] as $action) {
         if (isset($form['actions'][$action])) {

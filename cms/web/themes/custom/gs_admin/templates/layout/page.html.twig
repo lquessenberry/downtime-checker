@@ -27,13 +27,6 @@
           <span class="visually-hidden">{{ gs_tour.label }}</span>
         </button>
       {% endif %}
-      <button type="button" class="gs-icon-btn" data-gs-scheme-toggle aria-describedby="gs-scheme-state">
-        <svg class="gs-i gs-i--auto" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-auto"/></svg>
-        <svg class="gs-i gs-i--dark" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-moon"/></svg>
-        <svg class="gs-i gs-i--light" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-sun"/></svg>
-        <span class="visually-hidden">{{ 'Change color scheme'|t }}</span>
-        <span class="visually-hidden" id="gs-scheme-state" data-gs-scheme-label>{{ 'Following system setting'|t }}</span>
-      </button>
       {% if gs_user %}
         <details class="gs-user">
           <summary class="gs-icon-btn gs-user__toggle">

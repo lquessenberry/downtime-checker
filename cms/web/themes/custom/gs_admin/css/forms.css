@@ -422,6 +422,7 @@ details[data-gs-section] > summary {
 
 .gs-steps__list {
   display: flex;
+  flex-wrap: wrap;
   overflow-x: auto;
   gap: var(--gs-1);
   margin: 0;
@@ -1181,7 +1182,8 @@ html.gs-has-bulkbar .gs-main {
 
 .gs-more-toggle {
   display: inline-flex;
-  min-height: var(--gs-target);
+  min-width: var(--gs-touch);
+  min-height: var(--gs-touch);
   align-items: center;
   /* Full-size touch target without stretching the line it sits on. */
   margin: calc((1.45em - var(--gs-target)) / 2) 0 calc((1.45em - var(--gs-target)) / 2) var(--gs-1);

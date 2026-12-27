@@ -95,6 +95,38 @@ final class Crm {
     \Drupal::keyValue('gs_list_unsub')->set(self::normalizeEmail($email) . '|' . $list, 1);
   }
 
+  public static function listFromConsentSource(string $source): string {
+    return str_contains(strtolower($source), 'quietearth') ? 'quietearth' : 'globalstatus';
+  }
+
+  /**
+   * Append one list's consent event. Earlier events stay in the history.
+   */
+  public static function rememberListConsent(string $email, string $list, string $source, int $now): void {
+    $list = $list === 'quietearth' ? 'quietearth' : 'globalstatus';
+    $key = self::normalizeEmail($email) . '|' . $list;
+    $store = \Drupal::keyValue('gs_list_consent');
+    $history = $store->get($key);
+    if (!is_array($history)) {
+      $history = [];
+    }
+    $history[] = [
+      'list' => $list,
+      'source' => mb_substr($source, 0, 255),
+      'at' => $now,
+    ];
+    $store->set($key, $history);
+  }
+
+  /**
+   * @return list<array{list: string, source: string, at: int}>
+   */
+  public static function listConsentHistory(string $email, string $list): array {
+    $list = $list === 'quietearth' ? 'quietearth' : 'globalstatus';
+    $history = \Drupal::keyValue('gs_list_consent')->get(self::normalizeEmail($email) . '|' . $list);
+    return is_array($history) ? $history : [];
+  }
+
   public function findOne(string $bundle, string $field, string $value): ?NodeInterface {
     $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', $bundle)->condition($field, $value)->range(0, 1)->execute();
     $n = $ids ? $this->nodes()->load(reset($ids)) : NULL;
@@ -144,7 +176,14 @@ final class Crm {
       $c->set('field_lifecycle', $want);
     }
     if (!empty($data['consent']) && !$c->get('field_unsubscribed')->value) {
-      $c->set('field_consent_marketing', TRUE)->set('field_consent_on', self::now($now))->set('field_consent_source', mb_substr((string) ($data['consent_source'] ?? ''), 0, 255));
+      $source = mb_substr((string) ($data['consent_source'] ?? ''), 0, 255);
+      $c->set('field_consent_marketing', TRUE)->set('field_consent_on', self::now($now));
+      // Keep the first consent source on the contact. A later signup for the
+      // other list is stored in that list's history instead of replacing it.
+      if ($c->get('field_consent_source')->isEmpty() && $source !== '') {
+        $c->set('field_consent_source', $source);
+      }
+      self::rememberListConsent($email, self::listFromConsentSource($source), $source, $now);
     }
     $c->save();
     return $c;

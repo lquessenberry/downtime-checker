@@ -9,7 +9,7 @@
 ((Drupal, once) => {
   const root = document.documentElement;
   const drawerQuery = window.matchMedia('(max-width: 63.99rem)');
-  const SCHEMES = ['system', 'dark', 'light'];
+  const SCHEMES = ['dark'];
 
   const store = {
     get(key) {
@@ -176,34 +176,9 @@
           });
         }
 
-        // Color scheme: system -> dark -> light.
-        const schemeBtn = document.querySelector('[data-gs-scheme-toggle]');
-        if (schemeBtn) {
-          const label = schemeBtn.querySelector('[data-gs-scheme-label]');
-          const names = {
-            system: Drupal.t('Following system setting'),
-            dark: Drupal.t('Dark'),
-            light: Drupal.t('Light'),
-          };
-          const current = () => root.getAttribute('data-gs-scheme') || 'system';
-          const paint = () => {
-            label.textContent = names[current()];
-            schemeBtn.setAttribute('title', `${Drupal.t('Color scheme')}: ${names[current()]}`);
-          };
-          paint();
-          schemeBtn.addEventListener('click', () => {
-            const next = SCHEMES[(SCHEMES.indexOf(current()) + 1) % SCHEMES.length];
-            if (next === 'system') {
-              root.removeAttribute('data-gs-scheme');
-              store.set('gsAdmin.scheme', null);
-            } else {
-              root.setAttribute('data-gs-scheme', next);
-              store.set('gsAdmin.scheme', next);
-            }
-            paint();
-            Drupal.announce(`${Drupal.t('Color scheme')}: ${names[next]}`);
-          });
-        }
+        // Admin stays dark. A saved light or system choice is rewritten.
+        root.setAttribute('data-gs-scheme', 'dark');
+        store.set('gsAdmin.scheme', 'dark');
 
         // Account menu: close on outside click and Escape.
         const user = document.querySelector('.gs-user');

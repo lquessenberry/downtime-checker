@@ -11,11 +11,10 @@
 <html{{ html_attributes.addClass('gs-admin') }}>
   <head>
     <head-placeholder token="{{ placeholder_token }}">
-    <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#070b10" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f4f7f9" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070b10">
     <title>{{ head_title|safe_join(' | ') }}</title>
-    <script>try{var s=localStorage.getItem('gsAdmin.scheme');if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-gs-scheme',s);}if(localStorage.getItem('gsAdmin.navRail')==='1'){document.documentElement.classList.add('gs-nav-is-rail');}}catch(e){}</script>
+    <script>try{document.documentElement.setAttribute('data-gs-scheme','dark');localStorage.setItem('gsAdmin.scheme','dark');if(localStorage.getItem('gsAdmin.navRail')==='1'){document.documentElement.classList.add('gs-nav-is-rail');}}catch(e){document.documentElement.setAttribute('data-gs-scheme','dark');}</script>
     <css-placeholder token="{{ placeholder_token }}">
     <js-placeholder token="{{ placeholder_token }}">
   </head>

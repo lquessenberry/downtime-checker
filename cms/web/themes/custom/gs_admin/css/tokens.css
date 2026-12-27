@@ -8,11 +8,11 @@
  * and darkened until they pass. Every pair was checked against WCAG 2.2 AA
  * (4.5:1 text, 3:1 UI components and focus); see README.md "Contrast".
  *
- * light-dark() follows prefers-color-scheme by default. The toggle in the top
- * bar pins the scheme by setting data-gs-scheme on <html>.
+ * Admin stays on the dark brand colors. light-dark() keeps the original dark
+ * values because color-scheme is dark, even when the OS prefers light.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   /* Surfaces (brand: --bg #04070d, --panel #060e18, track #0a1520 / #12202c) */
   --gs-bg: light-dark(#f3f8fa, #04070d);
@@ -114,12 +114,9 @@
   --gs-pulse-dur: 1.6s;
 }
 
-:root[data-gs-scheme="dark"] {
-  color-scheme: dark;
-}
-
+:root[data-gs-scheme="dark"],
 :root[data-gs-scheme="light"] {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

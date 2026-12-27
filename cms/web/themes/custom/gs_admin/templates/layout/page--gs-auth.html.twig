@@ -11,13 +11,6 @@
   <header class="gs-auth__brand" role="banner">
     <img class="gs-auth__mark" src="{{ gs_logo }}" alt="" width="40" height="40">
     <span class="gs-auth__name">{{ site_name|default('Global Status') }}</span>
-    <button type="button" class="gs-icon-btn gs-auth__scheme" data-gs-scheme-toggle aria-describedby="gs-scheme-state">
-      <svg class="gs-i gs-i--auto" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-auto"/></svg>
-      <svg class="gs-i gs-i--dark" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-moon"/></svg>
-      <svg class="gs-i gs-i--light" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-sun"/></svg>
-      <span class="visually-hidden">{{ 'Change color scheme'|t }}</span>
-      <span class="visually-hidden" id="gs-scheme-state" data-gs-scheme-label>{{ 'Following system setting'|t }}</span>
-    </button>
   </header>
   <main class="gs-auth__card">
     <a id="main-content" tabindex="-1"></a>

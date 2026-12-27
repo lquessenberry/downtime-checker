@@ -232,6 +232,14 @@ ul.admin-list {
   border-bottom: 1px solid var(--gs-line);
 }
 
+.system-status-report a,
+.system-status-general-info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gs-touch);
+  padding: 0 var(--gs-1);
+}
+
 .color-success,
 .system-status-report__status-icon--ok {
   color: var(--gs-pulse);

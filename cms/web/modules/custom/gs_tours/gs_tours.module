@@ -33,6 +33,23 @@ function gs_tours_grant_access(): void {
 }
 
 /**
+ * Implements hook_library_info_alter().
+ *
+ * Tour 3.0 loads Backbone from dist/third-party.js. A Composer install that
+ * drops that dist file leaves tours unable to start. Use the copy shipped
+ * with this module instead.
+ */
+function gs_tours_library_info_alter(array &$libraries, string $extension): void {
+  if ($extension !== 'tour') {
+    return;
+  }
+  if (isset($libraries['tour']['dependencies']) && is_array($libraries['tour']['dependencies'])) {
+    $libraries['tour']['dependencies'] = array_values(array_diff($libraries['tour']['dependencies'], ['tour/third-party']));
+    $libraries['tour']['dependencies'][] = 'gs_tours/third_party';
+  }
+}
+
+/**
  * Implements hook_modules_installed().
  *
  * Re-applies the grant after staff roles (support, CRM, billing) are created.
