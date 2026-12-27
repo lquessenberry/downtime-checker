@@ -2013,13 +2013,38 @@
    * TOOL 11: Seven Churches Side-by-Side Study Table (GS-325)
    * The text of Revelation 2–3 plus first-century city settings; no era claims.
    * ========================================================================= */
+  function sccCityGallery(c, compact) {
+    var visuals = c.cityVisuals || [];
+    if (!visuals.length) return "";
+    return '<div class="btl-scc-gallery' + (compact ? ' is-compact' : '') + '">' + visuals.map(function (v) {
+      return '<figure><img src="' + esc(v.src) + '" alt="' + esc(v.caption) + '" title="' + esc(v.caption) + '" width="' + esc(v.width) + '" height="' + esc(v.height) + '" loading="lazy" decoding="async">' +
+        (compact ? '' : '<figcaption>' + esc(v.caption) + '</figcaption>') + '</figure>';
+    }).join("") + '</div>';
+  }
+
+  function sccCityHistory(c) {
+    if (!c.cityHistory || !c.cityHistory.length) return "";
+    var visuals = c.cityVisuals || [];
+    return '<section class="btl-scc-city">' +
+      '<div class="btl-scc-city-title">Scripture vs. 1st-Century City History — ' + esc(c.name) + '</div>' +
+      '<div class="btl-scc-city-pairs">' + c.cityHistory.map(function (h) {
+        return '<div class="btl-scc-city-pair"><div class="btl-scc-city-verse"><div class="btl-scc-city-ref">' + esc(h.ref) + '</div>“' + esc(h.quote) + '”</div>' +
+          '<div class="btl-scc-city-fact"><b>' + esc(h.title) + '</b><div>' + esc(h.history) + '</div></div></div>';
+      }).join("") + '</div>' +
+      sccCityGallery(c, false) +
+      (visuals.length ? '<details class="btl-scc-city-credits"><summary>Image credits</summary>' + visuals.map(function (v) {
+        return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
+      }).join("") + '</details>' : '') +
+    '</section>';
+  }
+
   function openSevenChurchesCompare() {
     var key = "btl-seven-churches-compare";
     var p = createPanel(key, "Seven Churches Side-by-Side Study Table (Revelation 2–3)", { wide: true });
     p.root.classList.add("btl-scc-panel");
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
-    return fetchJson("/bible-tools/data/seven-churches-compare.json").then(function (data) {
+    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227i-335").then(function (data) {
       p.inited = true;
       var churches = data.churches || [];
       var cols = data.columns || [];
@@ -2028,6 +2053,7 @@
       var big = false;
       p.body.innerHTML =
         '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        (data.patmos ? '<details class="btl-scc-city-details"><summary>Patmos and the road through the seven churches (Revelation 1:9–11)</summary>' + sccCityHistory(data.patmos) + '</details>' : '') +
         '<div class="btl-row btl-scc-chips" role="group" aria-label="Focus on one church">' +
           '<button type="button" class="btl-btn btl-scc-chip is-active" data-church="all">All 7 churches</button>' +
           churches.map(function (c, i) { return '<button type="button" class="btl-btn is-muted btl-scc-chip" data-church="' + esc(c.id) + '">' + (i + 1) + '. ' + esc(c.name) + '</button>'; }).join("") +
@@ -2070,7 +2096,8 @@
       }
       function matches(c, needle) {
         if (!needle) return true;
-        var hay = [c.name, c.ref].concat(cols.map(function (col) { return c[col.key]; })).join(" ").toLowerCase();
+        var hay = [c.name, c.ref].concat(cols.map(function (col) { return c[col.key]; }))
+          .concat((c.cityHistory || []).map(function (h) { return [h.ref, h.quote, h.title, h.history].join(" "); })).join(" ").toLowerCase();
         return hay.indexOf(needle) !== -1;
       }
       function render() {
@@ -2078,7 +2105,7 @@
         var shown = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, needle); });
         var one = focus !== "all";
         wrap.style.display = one ? "none" : "";
-        cards.style.display = one ? "" : "none";
+        cards.style.display = one ? "block" : "none";
         if (one) {
           var c = shown[0];
           cards.innerHTML = c ?
@@ -2088,6 +2115,7 @@
               '<div class="btl-scc-focus-grid">' + cols.map(function (col) {
                 return '<div class="btl-scc-cell btl-scc-' + esc(col.key) + '"><div class="btl-scc-cell-label">' + esc(col.label) + '</div><div>' + esc(c[col.key]) + '</div></div>';
               }).join("") + '</div>' +
+              sccCityHistory(c) +
             '</div>'
             : '<div class="btl-meta">This church does not match that search.</div>';
           var fb = cards.querySelector(".btl-scc-fly");
@@ -2095,8 +2123,9 @@
           wireRefButtons(cards);
         } else {
           var html = shown.map(function (c) {
-            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div></td>' +
-              cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>';
+            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div>' + sccCityGallery(c, true) + '</td>' +
+              cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>' +
+              (c.cityHistory ? '<tr class="btl-scc-city-row"><td colspan="' + (cols.length + 1) + '"><details class="btl-scc-city-details"' + (needle ? ' open' : '') + '><summary>Scripture vs. 1st-Century City History — ' + esc(c.name) + '</summary>' + sccCityHistory(c) + '</details></td></tr>' : '');
           }).join("");
           if (!shown.length) html = '<tr><td colspan="' + (cols.length + 1) + '" class="btl-meta">No churches match that search.</td></tr>';
           tbody.innerHTML = html;
