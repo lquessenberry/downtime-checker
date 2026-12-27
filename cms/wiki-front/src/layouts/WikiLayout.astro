@@ -170,7 +170,7 @@ const footerLinks = [
           results.innerHTML = '';
           if (!q) { show('Enter a search term.'); return; }
           show('Searching…');
-          fetch('/api/gs-search?q=' + encodeURIComponent(q) + '&type=gs_wiki_page&domain=' + encodeURIComponent(domain) + '&limit=20', { headers: { Accept: 'application/json' } })
+          fetch('/api/gs-search?q=' + encodeURIComponent(q) + '&type=gs_wiki_page&domain=' + encodeURIComponent(domain) + '&limit=20', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
             .then(function (res) { if (!res.ok) throw new Error('unavailable'); return res.json(); })
             .then(function (data) {
               var hits = Array.isArray(data.hits) ? data.hits : [];
@@ -184,9 +184,15 @@ const footerLinks = [
                 if (!slug) return;
                 var li = document.createElement('li');
                 var a = document.createElement('a');
-                a.href = '/wiki/' + encodeURIComponent(slug);
+                a.href = hit.wiki_url || ('/wiki/' + encodeURIComponent(slug));
                 a.textContent = hit.title || slug;
                 li.appendChild(a);
+                if (hit.go_url) {
+                  var map = document.createElement('a');
+                  map.href = hit.go_url;
+                  map.textContent = ' Open map';
+                  li.appendChild(map);
+                }
                 ul.appendChild(li);
               });
               results.appendChild(ul);

@@ -85,7 +85,9 @@ final class SoftGateEvaluator {
   /**
    * Strictly validates and normalizes a redirect target for /go/wiki & /go/map.
    *
-   * Allows ONLY relative /globe URLs or https://<one-of-9-domains>/[globe].
+   * Allows ONLY relative map URLs or https://<one-of-9-domains>/[map].
+   * Live domains serve the same Cesium app at /globe, /app, and /index.html;
+   * those paths are accepted and normalized to /globe.
    * Returns NULL on any invalid, external, or unsafe input (prevents open redirects).
    *
    * @return array{url: string, domain: string, query: string, is_relative: bool}|null
@@ -127,7 +129,10 @@ final class SoftGateEvaluator {
       return NULL;
     }
 
-    if (preg_match('#^/globe/?$#i', $pathPart)) {
+    // Live domains and staging all serve the globe at these paths.
+    $mapPath = '#^/(?:globe/?|app/?|index\.html)$#i';
+
+    if (preg_match($mapPath, $pathPart)) {
       return [
         'url' => '/globe' . ($query !== '' ? '?' . $query : '') . $fragment,
         'domain' => 'globalstatus.app',
@@ -136,7 +141,7 @@ final class SoftGateEvaluator {
       ];
     }
 
-    if (!preg_match('#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?)?)?$#i', $pathPart, $m)) {
+    if (!preg_match('#^https://([a-z0-9][a-z0-9\-]*\.app)(?:/(?:globe/?|app/?|index\.html)?)?$#i', $pathPart, $m)) {
       return NULL;
     }
     $domain = strtolower($m[1]);

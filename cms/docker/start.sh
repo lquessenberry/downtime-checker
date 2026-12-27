@@ -38,7 +38,20 @@ fi
 # Brand multisite databases stay unchanged. Astro itself runs in a separate app.
 if [ "$installed" = "1" ]; then
   su-exec app drush en gs_wiki_front -y >/dev/null 2>&1 || echo "gs-cms: gs_wiki_front enable skipped"
+  su-exec app drush en gs_search -y >/dev/null 2>&1 || echo "gs-cms: gs_search enable skipped"
   su-exec app drush en gs_dam -y >/dev/null 2>&1 || echo "gs-cms: gs_dam enable skipped"
+fi
+
+# Brand sites keep their own SQLite router caches. After an image update they
+# otherwise keep serving 404 for new gs_auth routes such as /go/wiki and
+# /gs-auth/soft-gate even though /wiki and /gs-auth/session already work.
+if [ "$installed" = "1" ]; then
+  for domain in noglobe.app quietearth.app sdr-mesh.app globalsims.app globalhistory.app globalbiblehistory.app globalwarhistory.app globalbigfootsightings.app; do
+    if su-exec app drush --uri="https://${domain}" status --field=bootstrap 2>/dev/null | grep -q Successful; then
+      su-exec app drush --uri="https://${domain}" en gs_auth gs_search -y >/dev/null 2>&1 || echo "gs-cms: ${domain} module enable skipped"
+      su-exec app drush --uri="https://${domain}" cr >/dev/null 2>&1 || echo "gs-cms: ${domain} cache rebuild skipped"
+    fi
+  done
 fi
 
 exec su-exec app frankenphp run --config /etc/frankenphp/Caddyfile

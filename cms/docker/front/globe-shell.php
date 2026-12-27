@@ -213,7 +213,8 @@ if ($hasSg) {
   header('Cache-Control: private, no-store');
   header('Vary: Accept-Encoding, Cookie');
 }
-$tag = '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '"' . ($hasSg ? ' data-gs-sg="1"' : '') . ' defer></script>';
+$tag = '<script src="/gs-front/gs-search.js?v=' . GSF_VER . '" defer></script>'
+  . '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '"' . ($hasSg ? ' data-gs-sg="1"' : '') . ' defer></script>';
 $pos = strripos($body, '</body>');
 $body = $pos === FALSE ? $body . $tag : substr_replace($body, $tag, $pos, 0);
 echo $body;
