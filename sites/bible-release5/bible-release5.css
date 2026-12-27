@@ -921,3 +921,32 @@
   .brp-history:has(.brp-bust) img { height: 170px; }
   .bru-comparison .brp-history:has(.brp-bust) img { height: 150px; }
 }
+
+/* Seven Churches: Scripture and first-century city history */
+.brp-city-history { margin: 10px 0; padding: 10px; border: 1px solid rgba(234,179,8,.35); border-radius: 9px; background: rgba(15,23,42,.55); min-width: 0; box-sizing: border-box; container-type: inline-size; }
+.brp-city-title { color: #fde68a; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.brp-city-pairs { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 6px; }
+.brp-city-head { color: #93c5fd; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 0 3px; }
+.brp-city-verse, .brp-city-fact { min-width: 0; padding: 8px; border-radius: 6px; background: rgba(30,41,59,.8); color: #e2e8f0; font-size: 12.5px; line-height: 1.5; overflow-wrap: break-word; }
+.brp-city-verse { border-left: 3px solid #a78bfa; font-style: italic; }
+.brp-city-verse .br5-ref-btn { display: inline-block; margin-bottom: 5px; font-style: normal; }
+.brp-city-fact { border-left: 3px solid #eab308; }
+.brp-city-fact b { display: block; color: #fde68a; margin-bottom: 3px; }
+.brp-city-gallery { grid-template-columns: repeat(auto-fit,minmax(min(180px,100%),1fr)); margin-top: 9px; }
+.brp-city-gallery img, .brp-city-gallery .brp-figure:only-child img { height: 230px; object-fit: contain; }
+.brp-city-credits { color: #cbd5e1; font-size: 11px; line-height: 1.4; }
+.brp-city-credits summary { cursor: pointer; }
+@media (max-width: 640px) {
+ .brp-city-history { padding: 7px; }
+ .brp-city-pairs { grid-template-columns: minmax(0,1fr); gap: 3px; }
+ .brp-city-head { display: none; }
+ .brp-city-fact { margin-bottom: 6px; }
+ .brp-city-gallery { grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); }
+ .brp-city-gallery img, .brp-city-gallery .brp-figure:only-child img { height: 170px; }
+}
+@container (max-width: 480px) {
+ .brp-city-pairs { grid-template-columns: minmax(0,1fr); gap: 3px; }
+ .brp-city-head { display: none; }
+ .brp-city-fact { margin-bottom: 6px; }
+ .brp-city-gallery img, .brp-city-gallery .brp-figure:only-child img { height: 170px; }
+}

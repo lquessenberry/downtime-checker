@@ -557,12 +557,32 @@
   /* =========================================================================
    * 2. REVELATION: 7 CHURCHES BY PROPHETIC ERA (bp-rev-seven-eras)
    * ========================================================================= */
+  function buildCityHistory(c) {
+    if (!c || !c.cityHistory || !c.cityHistory.length) return "";
+    var visuals = c.cityVisuals || [];
+    return '<section class="brp-city-history">' +
+      '<div class="brp-city-title">Scripture vs. 1st-Century City History</div>' +
+      '<div class="brp-city-pairs">' +
+        '<div class="brp-city-head">Scripture (KJV)</div><div class="brp-city-head">History &amp; Archaeology</div>' +
+        c.cityHistory.map(function (h) {
+          return '<div class="brp-city-verse"><button type="button" class="br5-ref-btn" data-ref="' + esc(h.ref) + '">' + esc(h.ref) + '</button>' +
+            '<div>“' + esc(h.quote) + '”</div></div>' +
+            '<div class="brp-city-fact"><b>' + esc(h.title) + '</b><div>' + esc(h.history) + '</div></div>';
+        }).join("") +
+      '</div>' +
+      prophecyGallery(visuals, "brp-history brp-city-gallery") +
+      (visuals.length ? '<details class="brp-city-credits"><summary>Image credits</summary>' + visuals.map(function (v) {
+        return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
+      }).join("") + '</details>' : '') +
+    '</section>';
+  }
+
   function openRevSevenEras() {
     var key = "bp-rev-seven-eras";
     var p = createPanel(key, "Revelation: 7 Churches by Prophetic Era (AD 31–Present)", {
       onClose: function () { clearEntities(key); }
     });
-    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227h-334").then(function (data) {
+    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227i-335").then(function (data) {
       var list = data.sevenChurchesEras || [];
       clearEntities(key);
       var Cesium = root.Cesium;
@@ -617,6 +637,7 @@
               '<div class="br5-note">Meaning: <i>' + esc(c.meaning) + '</i> · ' + esc(c.summary) + '</div>' +
               buildHistoricalVisuals(c) +
               (c.detail ? '<div class="br5-note br5-seven-detail">' + esc(c.detail) + '</div>' : '') +
+              buildCityHistory(c) +
               '<div><button type="button" class="br5-ref-btn" data-ref="' + esc(c.ref) + '">Read ' + esc(c.ref) + ' (KJV)</button></div>' +
             '</div>';
           }).join("") +
@@ -625,6 +646,7 @@
       p.body.addEventListener("click", function (ev) {
         var rb = ev.target.closest("[data-ref]");
         if (rb) { ev.stopPropagation(); openVerse(rb.getAttribute("data-ref")); return; }
+        if (ev.target.closest(".brp-city-credits")) { ev.stopPropagation(); return; }
         var it = ev.target.closest("[data-ci]");
         if (it) {
           var c = list[Number(it.getAttribute("data-ci"))];
@@ -1738,7 +1760,7 @@
   function openDaniel70Weeks() {
     var key = "bp-daniel-70-weeks";
     var p = createPanel(key, "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", { wide: true });
-    return fetchJson("/bible-release5/data/daniel-70-weeks.json?v=bh20261227h-334").then(function (data) {
+    return fetchJson("/bible-release5/data/daniel-70-weeks.json?v=bh20261227i-335").then(function (data) {
       var activeTab = "timeline";
       var activeIdx = 0;
       var prevIdx = 0; // GS-270: where the chart progress rail animates from
@@ -2175,7 +2197,7 @@
       }
     });
 
-    return fetchJson((key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json?v=" + UNIFIED_VERSION : "/bible-release5/data/prophecy-1260.json?v=bh20261227h-334")).then(function (all) {
+    return fetchJson((key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json?v=" + UNIFIED_VERSION : "/bible-release5/data/prophecy-1260.json?v=bh20261227i-335")).then(function (all) {
       if (state.closed) return { count: 0 };
       var data = all[key];
       var activeIdx = 0;
@@ -3024,7 +3046,7 @@
   }
   function openUnified1260(key) {
     var shell = openUnifiedShell(key), p = shell.p, state = shell.state;
-    return fetchJson("/bible-release5/data/prophecy-1260.json?v=bh20261227h-334").then(function (all) {
+    return fetchJson("/bible-release5/data/prophecy-1260.json?v=bh20261227i-335").then(function (all) {
       if (state.closed) return { count: 0 };
       var sets = { first: all["bp-1260-days-first-century"], historicist: all["bp-1260-years-historicist"] };
       var view = "first", idx = { first: 0, historicist: 0 }, lastView = "first";

@@ -1820,6 +1820,30 @@
           "width": 1280,
           "height": 720
         }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 1:9",
+          "quote": "I John … was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.",
+          "title": "Exile on Patmos",
+          "history": "Patmos is a small, rocky island in the Aegean Sea, off the coast of the Roman province of Asia. John says he was there because of the word of God and the testimony of Jesus Christ. From this island the message was to be sent across the sea to the seven churches."
+        },
+        {
+          "ref": "Revelation 1:11",
+          "quote": "What thou seest, write in a book, and send it unto the seven churches which are in Asia.",
+          "title": "The circular road through Asia",
+          "history": "The seven cities are named in exact clockwise order along the main Roman road circuit of western Asia Minor: Ephesus → Smyrna → Pergamum → Thyatira → Sardis → Philadelphia → Laodicea. A messenger landing at Ephesus, the nearest major port to Patmos, could travel north along the coast and then inland, carrying the letters from city to city along the roads also used by Roman couriers."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-patmos-view.jpg",
+          "caption": "The island of Patmos, seen from the Monastery of Saint John",
+          "kind": "photo",
+          "width": 720,
+          "height": 405,
+          "credit": "Stargirl351 / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+        }
       ]
     },
     {
@@ -1849,6 +1873,38 @@
           "width": 1280,
           "height": 720
         }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:5",
+          "quote": "I will … remove thy candlestick out of his place, except thou repent.",
+          "title": "A harbor slowly filling with silt",
+          "history": "Ephesus owed much of its wealth to its harbor, but the Cayster River continually carried silt into it. The city dredged and rebuilt the harbor repeatedly, and over the following centuries the coastline moved farther west. Today the ruins lie several miles inland. The silting harbor is a striking parallel to Christ’s warning, although the warning itself concerns the church’s faithfulness."
+        },
+        {
+          "ref": "Revelation 2:7",
+          "quote": "To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God.",
+          "title": "The Temple of Artemis and sacred asylum",
+          "history": "The Temple of Artemis at Ephesus was one of the Seven Wonders of the Ancient World and the center of the city’s religious and economic life (Acts 19:23–28). Its sanctuary offered asylum to those seeking protection, and nearby Ortygia had a sacred grove associated with the goddess. Against this famous sanctuary, Christ promises overcomers eternal life from the tree of life in God’s paradise."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-ephesus-artemis.jpg",
+          "caption": "Remains of the Temple of Artemis at Ephesus",
+          "kind": "photo",
+          "width": 720,
+          "height": 568,
+          "credit": "FDV / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+        },
+        {
+          "src": "/bible-release5/img/church-ephesus-theater.jpg",
+          "caption": "Great Theater of Ephesus, looking toward the plain of its former harbor",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": "Jordan Klein / Wikimedia Commons, CC BY 2.0 (resized)"
+        }
       ]
     },
     {
@@ -1870,6 +1926,30 @@
           "kind": "art",
           "width": 720,
           "height": 354
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:8",
+          "quote": "These things saith the first and the last, which was dead, and is alive.",
+          "title": "A destroyed city that lived again",
+          "history": "Old Smyrna was captured and devastated by the Lydians around 600 BC and declined for centuries. It was refounded in the late fourth and early third centuries BC, under Alexander’s successors, and grew into one of the richest cities of Asia. To a city proud of its revival, Christ speaks as the one who truly died and rose again."
+        },
+        {
+          "ref": "Revelation 2:10",
+          "quote": "be thou faithful unto death, and I will give thee a crown of life.",
+          "title": "The crown of Smyrna",
+          "history": "The Greek word for crown here, stephanos, was used for the wreath given to victors in athletic games, and Smyrna hosted such games. Ancient writers also called the city’s ring of public buildings and temples around Mount Pagos the “crown of Smyrna.” Christ promises a crown that does not fade."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-smyrna-agora.jpg",
+          "caption": "Ruins of the ancient Agora of Smyrna in modern İzmir",
+          "kind": "photo",
+          "width": 720,
+          "height": 405,
+          "credit": "A.Savin / Wikimedia Commons, FAL (resized)"
         }
       ]
     },
@@ -1900,6 +1980,44 @@
           "width": 487,
           "height": 800
         }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:12",
+          "quote": "These things saith he which hath the sharp sword with two edges.",
+          "title": "Rome’s right of the sword",
+          "history": "Pergamum was the former capital of the Attalid kingdom and remained an important Roman administrative and judicial center. The Roman governor of Asia held the ius gladii, the “right of the sword,” meaning the authority to impose the death penalty. Christ introduces Himself with a sword greater than any earthly ruler’s."
+        },
+        {
+          "ref": "Revelation 2:13",
+          "quote": "I know thy works, and where thou dwellest, even where Satan’s seat is.",
+          "title": "Altars, emperor worship, and Asclepius",
+          "history": "A massive altar, commonly identified as the Great Altar of Zeus, rose like a throne on the hillside of Pergamum’s acropolis. The city also had the first provincial temple in Asia dedicated to Roma and Augustus (29 BC). Outside the acropolis, the healing sanctuary of Asclepius honored a god whose emblem was the serpent. The letter does not identify one monument as “Satan’s seat”; these are the main settings readers have proposed."
+        },
+        {
+          "ref": "Revelation 2:17",
+          "quote": "will give him a white stone, and in the stone a new name written.",
+          "title": "White stones and a city of learning",
+          "history": "In the ancient world, white pebbles or stones could signify acquittal in court, and small tokens were used for admission to banquets and public events. Commentators have connected Christ’s white stone with both customs. Pergamum was also famous for its great library, rivaling Alexandria’s, and gave its name to pergamena, or parchment."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-pergamon-altar.jpg",
+          "caption": "Reconstructed Pergamon Altar, commonly called the Altar of Zeus, in the Pergamon Museum, Berlin",
+          "kind": "photo",
+          "width": 720,
+          "height": 220,
+          "credit": "Lestat (Jan Mehlich) / Wikimedia Commons, CC BY-SA 3.0 (resized)"
+        },
+        {
+          "src": "/bible-release5/img/church-pergamon-asclepieion.jpg",
+          "caption": "Sacred way of the Asclepieion, the healing sanctuary of Pergamum",
+          "kind": "photo",
+          "width": 720,
+          "height": 463,
+          "credit": "Radosław Botev / Wikimedia Commons, CC BY 3.0 pl (resized)"
+        }
       ]
     },
     {
@@ -1928,6 +2046,38 @@
           "kind": "art",
           "width": 1280,
           "height": 720
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:18",
+          "quote": "his feet are like fine brass.",
+          "title": "Bronze workers and dyers",
+          "history": "Inscriptions from Thyatira record many trade guilds, including bronze workers, wool workers, linen workers, and dyers. The region’s dyers used madder root to produce red and purple shades. Lydia, a seller of purple from Thyatira, heard Paul at Philippi (Acts 16:14). In this city of metalworkers, Christ is described with feet like fine brass."
+        },
+        {
+          "ref": "Revelation 2:20",
+          "quote": "thou sufferest that woman Jezebel … to teach and to seduce my servants to commit fornication, and to eat things sacrificed unto idols.",
+          "title": "The pressure of trade-guild feasts",
+          "history": "Each trade guild honored a patron deity, and guild gatherings commonly included sacrifices and meals of meat offered to idols. Joining these guilds was important for finding work and maintaining business connections. Christians who refused to take part could lose customers and income, which helps explain the pressure to compromise that Christ condemns in this letter."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-thyatira-basilica.jpg",
+          "caption": "Remains of the basilica at ancient Thyatira, modern Akhisar",
+          "kind": "photo",
+          "width": 720,
+          "height": 480,
+          "credit": "Klaus-Peter Simon / Wikimedia Commons, CC BY-SA 3.0 (resized)"
+        },
+        {
+          "src": "/bible-release5/img/church-thyatira-madder.jpg",
+          "caption": "Madder plant and its root, a source of red dye — Köhler’s Medizinal-Pflanzen",
+          "kind": "photo",
+          "width": 720,
+          "height": 936,
+          "credit": "Franz Eugen Köhler / Wikimedia Commons, Public domain (resized)"
         }
       ]
     },
@@ -1958,6 +2108,30 @@
           "width": 1280,
           "height": 720
         }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:2-3",
+          "quote": "Be watchful … If therefore thou shalt not watch, I will come on thee as a thief.",
+          "title": "A fortress taken twice by surprise",
+          "history": "Sardis stood beneath a high acropolis with steep cliffs, and its defenders believed some sides were impossible to climb. Around 546 BC, a soldier of Cyrus the Great saw a defender climb down an unguarded cliff to retrieve a fallen helmet, and the Persians used that route to enter (Herodotus 1.84). In 214 BC, troops of Antiochus III again climbed a section of the wall that had been left unguarded (Polybius 7.15–18)."
+        },
+        {
+          "ref": "Revelation 3:4-5",
+          "quote": "He that overcometh, the same shall be clothed in white raiment; and I will not blot out his name out of the book of life.",
+          "title": "Gold, wool, and the city’s records",
+          "history": "Sardis, the former capital of Lydia, became famous for the gold of King Croesus and the electrum washed down by the Pactolus River. It was also a center of wool and textile production, with dyed and finely made garments. Christ promises faithful believers white raiment, a purity that wealth and fine clothing could not give."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-sardis-acropolis.jpg",
+          "caption": "Steep cliffs of the acropolis of Sardis",
+          "kind": "photo",
+          "width": 720,
+          "height": 775,
+          "credit": "Klaus-Peter Simon / Wikimedia Commons, CC BY 3.0 (resized)"
+        }
       ]
     },
     {
@@ -1987,6 +2161,36 @@
           "width": 1280,
           "height": 720
         }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:8",
+          "quote": "behold, I have set before thee an open door, and no man can shut it.",
+          "title": "A gateway into the interior",
+          "history": "Philadelphia stood in the Cogamus valley near the route between the Hermus and Maeander valleys, leading from the Aegean coast toward the interior of Anatolia. Founded by Attalus II of Pergamum, it served as a gateway for spreading Greek language and culture eastward."
+        },
+        {
+          "ref": "Revelation 3:12",
+          "quote": "Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out.",
+          "title": "Earthquakes that drove people outside",
+          "history": "The great earthquake of AD 17 devastated Philadelphia and other cities of Asia. Strabo wrote that tremors continued so often that walls cracked and many residents lived outside the city in the countryside. To people accustomed to unstable ground, Christ promises a permanent place as a pillar in God’s temple."
+        },
+        {
+          "ref": "Revelation 3:12",
+          "quote": "I will write upon him my new name.",
+          "title": "A city renamed for emperors",
+          "history": "After Tiberius granted tax relief and aid following the AD 17 earthquake, Philadelphia took the name Neocaesarea (“new city of Caesar”). Later in the first century it was also called Flavia, honoring the Flavian emperors, beginning with Vespasian. It eventually returned to its original name. Christ promises His own lasting name."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-philadelphia-pillars.jpg",
+          "caption": "Surviving pillars of the later Byzantine Church of St. John at Philadelphia, modern Alaşehir",
+          "kind": "photo",
+          "width": 720,
+          "height": 482,
+          "credit": "Simon Jenkins / Wikimedia Commons, CC BY-SA 2.0 (resized)"
+        }
       ]
     },
     {
@@ -2015,6 +2219,44 @@
           "kind": "art",
           "width": 540,
           "height": 800
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:15-16",
+          "quote": "thou art neither cold nor hot … because thou art lukewarm … I will spue thee out of my mouth.",
+          "title": "Lukewarm water from a long aqueduct",
+          "history": "Laodicea depended on water carried by aqueduct from springs about five miles to the south, near modern Denizli. The water crossed a valley through a pressurized siphon made of hollowed stone blocks and terracotta pipes. It was rich in minerals, which left thick limestone deposits inside the pipes. Nearby Hierapolis, about six miles to the north, was known for its hot springs, while Colossae to the east had cold, fresh water."
+        },
+        {
+          "ref": "Revelation 3:17-18",
+          "quote": "thou sayest, I am rich … buy of me gold tried in the fire.",
+          "title": "Wealth that rebuilt the city",
+          "history": "Laodicea was a wealthy center of banking and trade at the junction of major roads. Tacitus records that after an earthquake in AD 60 destroyed the city, it recovered through its own resources, without assistance from Rome (Annals 14.27)."
+        },
+        {
+          "ref": "Revelation 3:18",
+          "quote": "white raiment, that thou mayest be clothed … and anoint thine eyes with eyesalve, that thou mayest see.",
+          "title": "Black wool and medicine for the eyes",
+          "history": "Strabo notes that Laodicea’s sheep produced soft, glossy black wool, which brought the city great profit. Christ offers white raiment instead. Strabo also mentions a medical school between Laodicea and nearby Carura, and the region was associated with “Phrygian powder,” a remedy used for the eyes. Christ counsels the church to receive true eyesalve from Him."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-laodicea-aqueduct.jpg",
+          "caption": "Remains of Laodicea’s aqueduct tower, with ancient water pipes still embedded in the masonry",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": "Rjdeadly / Wikimedia Commons, CC BY-SA 4.0 (resized)"
+        },
+        {
+          "src": "/bible-release5/img/church-hierapolis-springs.jpg",
+          "caption": "Thermal springs and white travertine terraces of Hierapolis, modern Pamukkale",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": "Pvasiliadis / Wikimedia Commons, CC BY-SA 3.0 (resized)"
         }
       ]
     }
