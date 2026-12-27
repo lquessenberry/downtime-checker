@@ -211,8 +211,6 @@ dialog{width:96vw;min-width:0}
 .c70-crossline{display:flex;gap:8px;align-items:flex-start;margin:6px 0!important;padding:6px 9px!important;border-radius:8px;background:rgba(239,68,68,.14);border:1px solid rgba(248,113,113,.55);color:#fecaca;font-size:12.5px;line-height:1.35}
 .c70-crossglyph{color:#fde047;font-size:18px;line-height:1;text-shadow:0 0 6px #fde047aa}
 @media(max-width:760px){
- .c70-wide{display:none}
- .c70-narrow{display:block}
  .c70-body{padding:10px}
  .cross-panel .map-toolbar .actions{justify-content:flex-end}
 }
@@ -236,3 +234,19 @@ dialog{width:96vw;min-width:0}
 .c70-stop.is-reached{border-color:#8a7640}
 .card.c70-card-active{outline:2px solid #fde047;box-shadow:0 0 22px #e2b85755}
 @media(max-width:760px){.c70-indicator{margin-left:0;width:100%}.c70-controls .btn{flex:1 1 auto}}
+
+/* Visual Cross Timeline chart on desktop and mobile */
+.c70-chart{display:block}
+.c70-svg{max-width:980px}
+.c70-part{transition:opacity .5s ease}
+.c70-part.is-dim{opacity:.22}
+.c70-part.is-lit{opacity:.8}
+.c70-part.is-hot{opacity:1}
+.c70-part.is-hot .c70-arc{filter:drop-shadow(0 0 5px currentColor) brightness(1.35);stroke-width:5}
+.c70-cross.is-hot{filter:drop-shadow(0 0 9px #fde047)}
+.c70-node{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.c70-node:focus-visible .c70-hit{stroke:#fde047;stroke-opacity:.6;stroke-width:2}
+.c70-pulse{transform-box:fill-box;transform-origin:center;animation:c70pulse 1.4s ease-out infinite}
+@keyframes c70pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.c70-pulse{animation:none}}
+@media(max-width:760px){.c70-body{padding:8px 4px 10px}}
