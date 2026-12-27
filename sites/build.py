@@ -331,6 +331,11 @@ def build_layers(site, layers):
         customize_sims_welcome(dest)
     if folder == "globalbiblehistory":
         customize_bible_regions(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gbh_reader_build", os.path.join(OUT, "bible-reader", "integrate.py"))
+        reader_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reader_build)
+        reader_build.add_bible_reader(site, dest)
     # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
@@ -1421,6 +1426,20 @@ def add_board(site, dest):
 
 
 def main(argv):
+    # Accept both the original positional form and --site <name>.
+    normalized = []
+    it = iter(argv)
+    for arg in it:
+        if arg == "--site":
+            value = next(it, None)
+            if not value:
+                raise SystemExit("--site requires a site name")
+            normalized.append(value)
+        elif arg.startswith("--site="):
+            normalized.append(arg.split("=", 1)[1])
+        else:
+            normalized.append(arg)
+    argv = normalized
     with open(os.path.join(OUT, "sites.json"), encoding="utf-8") as fh:
         sites = json.load(fh)
     with open(os.path.join(OUT, "site-layers.json"), encoding="utf-8") as fh:

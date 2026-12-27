@@ -127,7 +127,21 @@ jobs:
           root=$(curl -fsS --retry 3 -H 'Cache-Control: no-cache' "$base/" || true)
           printf '%s' "$root" | grep -qF 'trial-card' || { echo "::error::$APP / is not Lee's landing page (trial-card missing)"; fail=1; }
           curl -fsS --retry 3 -H 'Cache-Control: no-cache' -o /tmp/fly-index.html "$base/index.html" || : > /tmp/fly-index.html
-          grep -qi 'cesium' /tmp/fly-index.html || { echo "::error::$APP /index.html does not look like the globe (cesium missing)"; fail=1; }
+          if [ "$APP" = "gsapp-bible" ]; then
+            grep -qF '/bible-reader/reader.js' /tmp/fly-index.html || { echo "::error::$APP /index.html does not look like the Website View"; fail=1; }
+            if grep -qiE '<(script|link)[^>]+cesium' /tmp/fly-index.html; then echo "::error::$APP Website View loads Cesium"; fail=1; fi
+            curl -fsS --retry 3 -H 'Cache-Control: no-cache' -o /tmp/fly-globe.html "$base/globe/" || : > /tmp/fly-globe.html
+            grep -qi 'cesium' /tmp/fly-globe.html || { echo "::error::$APP /globe/ does not look like the globe (cesium missing)"; fail=1; }
+            if ! cmp -s /tmp/fly-globe.html "fly-payload/$FOLDER/globe/index.html"; then
+              echo "::error::$APP /globe/ does not match the freshly built globe"; fail=1
+            fi
+            curl -fsS --retry 3 -H 'Cache-Control: no-cache' -o /tmp/fly-app.html "$base/app/" || : > /tmp/fly-app.html
+            if ! cmp -s /tmp/fly-app.html "fly-payload/$FOLDER/index.html"; then
+              echo "::error::$APP /app/ does not match the freshly built Website View"; fail=1
+            fi
+          else
+            grep -qi 'cesium' /tmp/fly-index.html || { echo "::error::$APP /index.html does not look like the globe (cesium missing)"; fail=1; }
+          fi
           if grep -qF 'trial-card' /tmp/fly-index.html; then echo "::error::$APP /index.html is the landing page, not the globe"; fail=1; fi
           if ! cmp -s /tmp/fly-index.html "fly-payload/$FOLDER/index.html"; then
             echo "::error::$APP /index.html does not match the freshly built index.html"; fail=1

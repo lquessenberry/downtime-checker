@@ -60,3 +60,6 @@
 !bible-ten-plagues/**
 !bible-false-gods/
 !bible-false-gods/**
+!bible-reader/
+!bible-reader/**
+bible-reader/__pycache__/
