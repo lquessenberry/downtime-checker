@@ -51,7 +51,7 @@ final class MapWrapperController extends ControllerBase {
     }
     $nid = $node ? (int) $node->id() : (int) ($control['nid'] ?? 0);
     $audience = $node && $node->hasField('field_audience') ? (string) $node->get('field_audience')->value : (string) ($control['audience'] ?? '');
-    if (!\Drupal\gs_privacy\Privacy::canViewWiki($nid, $audience)) {
+    if (!\Drupal\gs_digest\WikiAccess::canView(['nid' => $nid, 'audience' => $audience, 'slug' => $slug])) {
       return new Response('Access denied.', 403, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 

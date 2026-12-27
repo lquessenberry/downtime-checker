@@ -317,8 +317,8 @@ final class FragmentController extends ControllerBase {
    * @param array<string, mixed> $page
    */
   private function canViewPage(array $page): bool {
-    if (\Drupal::moduleHandler()->moduleExists('gs_privacy')) {
-      return \Drupal\gs_privacy\Privacy::canViewWiki((int) ($page['nid'] ?? 0), isset($page['audience']) ? (string) $page['audience'] : NULL);
+    if (class_exists(\Drupal\gs_digest\WikiAccess::class)) {
+      return \Drupal\gs_digest\WikiAccess::canView($page);
     }
     return !$this->isRestricted($page) || $this->canSeeRestricted();
   }

@@ -103,10 +103,17 @@ function gs_brand_base_preprocess_html(array &$variables): void {
     $ogType = 'article';
     if (preg_match('#^/wiki/([a-z0-9][a-z0-9\-]{0,160})$#', $path, $m) && \Drupal::hasService('gs_digest.reader')) {
       $page = \Drupal::service('gs_digest.reader')->loadWikiPage($m[1]);
-      if (is_array($page)) {
+      $allowed = is_array($page) && class_exists(\Drupal\gs_digest\WikiAccess::class) && \Drupal\gs_digest\WikiAccess::canView($page);
+      if ($allowed) {
         $canonical = \Drupal\gs_digest\PublicSeo::wikiCanonical($page);
         $description = \Drupal\gs_digest\PublicSeo::description((string) (($page['framing_note'] ?? '') ?: ($page['body_md'] ?? '')), (string) $page['title']);
         $title = (string) $page['title'] . ' | ' . ($brand['label'] ?? $domain);
+      }
+      elseif (is_array($page)) {
+        // Denied wiki responses must not repeat the staff title or body.
+        $title = 'Wiki | ' . ($brand['label'] ?? $domain);
+        $description = 'Wiki';
+        $canonical = 'https://' . $domain . '/wiki';
       }
     }
   }

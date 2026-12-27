@@ -9,7 +9,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\Markup;
 use Drupal\gs_digest\ControlPlaneReader;
 use Drupal\gs_digest\DomainRegistry;
-use Drupal\gs_privacy\Privacy;
+use Drupal\gs_digest\WikiAccess;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -143,7 +143,7 @@ final class DigestController extends ControllerBase {
     if (!$page) {
       throw new NotFoundHttpException();
     }
-    if (!Privacy::canViewWiki((int) $page['nid'], isset($page['audience']) ? (string) $page['audience'] : NULL)) {
+    if (!WikiAccess::canView($page)) {
       throw new AccessDeniedHttpException();
     }
     return $this->renderWikiPage($page, $this->previewParam($request));
@@ -151,7 +151,7 @@ final class DigestController extends ControllerBase {
 
   public function wikiPageTitle(string $slug): string {
     $page = $this->reader->loadWikiPage($slug);
-    if (!$page || !Privacy::canViewWiki((int) $page['nid'], isset($page['audience']) ? (string) $page['audience'] : NULL)) {
+    if (!$page || !WikiAccess::canView($page)) {
       return 'Wiki page';
     }
     return (string) $page['title'];
@@ -300,9 +300,9 @@ final class DigestController extends ControllerBase {
       ];
     }
     $grouped = [];
-    $appEntries = array_values(array_filter($appEntries, static fn(array $row): bool => Privacy::canViewWiki((int) ($row['nid'] ?? 0), isset($row['audience']) ? (string) $row['audience'] : NULL)));
-    $pyrateRows = array_values(array_filter($pyrateRows, static fn(array $row): bool => Privacy::canViewWiki((int) ($row['nid'] ?? 0), isset($row['audience']) ? (string) $row['audience'] : NULL)));
-    $opsRows = array_values(array_filter($opsRows, static fn(array $row): bool => Privacy::canViewWiki((int) ($row['nid'] ?? 0), isset($row['audience']) ? (string) $row['audience'] : NULL)));
+    $appEntries = array_values(array_filter($appEntries, static fn(array $row): bool => WikiAccess::canView($row)));
+    $pyrateRows = array_values(array_filter($pyrateRows, static fn(array $row): bool => WikiAccess::canView($row)));
+    $opsRows = array_values(array_filter($opsRows, static fn(array $row): bool => WikiAccess::canView($row)));
     foreach ($appEntries as $row) {
       $g = (string) ($row['entry_type_label'] ?: 'Reference');
       $grouped[$g][] = [
