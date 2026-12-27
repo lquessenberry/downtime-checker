@@ -218,4 +218,8 @@ def add_bible_reader(site, dest):
     # document for every /app/ subpath; the reader then redirects to /globe/.
     write(os.path.join(dest, "app", "globe", "index.html"), globe)
     write(os.path.join(dest, "globe", "index.html"), globe)
-    write(os.path.join(dest, "index.html"), read(os.path.join(here, "index.html")).replace("__VERSION__", version))
+    reader = read(os.path.join(here, "index.html")).replace("__VERSION__", version)
+    write(os.path.join(dest, "index.html"), reader)
+    # Creating app/globe/ also creates the app/ directory. Without its own index,
+    # nginx serves that directory directly and returns 403 for /app/.
+    write(os.path.join(dest, "app", "index.html"), reader)
