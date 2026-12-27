@@ -49,7 +49,11 @@ final class MapWrapperController extends ControllerBase {
       return new Response('Wiki page not found.', 404, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
     $audience = $node->hasField('field_audience') ? (string) $node->get('field_audience')->value : '';
-    if (!\Drupal\gs_privacy\Privacy::canViewWiki((int) $node->id(), $audience)) {
+    if (!\Drupal\gs_digest\WikiAccess::canView([
+      'nid' => (int) $node->id(),
+      'audience' => $audience,
+      'slug' => $slug,
+    ])) {
       return new Response('Access denied.', 403, ['Cache-Control' => PrivateResponseHeaders::CACHE_CONTROL, 'Vary' => 'Cookie']);
     }
 
