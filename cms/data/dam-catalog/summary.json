@@ -1,20 +1,21 @@
 {
-  "total_assets": 1037,
-  "bytes_referenced": 139258414,
+  "total_assets": 1103,
+  "bytes_referenced": 149085249,
   "by_kind": {
     "audio": 2,
-    "icon": 16,
-    "image": 926,
+    "icon": 42,
+    "image": 966,
     "video": 93
   },
   "by_visibility": {
-    "public": 354,
-    "staff": 683
+    "public": 383,
+    "staff": 720
   },
   "by_section": {
     "admin-ui": 2,
     "admin-walkthrough": 681,
     "app-media": 23,
+    "bible-migrations": 37,
     "hero": 7,
     "icon": 34,
     "landing": 216,
@@ -22,7 +23,7 @@
     "locations": 1,
     "news": 1,
     "other": 13,
-    "people": 1,
+    "people": 30,
     "simulation": 32,
     "simulations": 5,
     "wiki": 6

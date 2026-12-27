@@ -193,6 +193,23 @@ def classify(rel: str, name: str) -> dict:
         if any(x in lower for x in ("user-", "crm", "billing", "mail", "ticket")):
             visibility = "staff"
             tags.append("private-admin")
+    elif "/gs_dam/assets/will/" in lower:
+        section = "people"
+        source = "will-assets-2026-12"
+        domains = ["globalbiblehistory.app"]
+        tags += ["will-casey", "bible-history"]
+        if "/bible-pictures/" in lower:
+            credit = "Illustration by Will Casey for Global Bible History."
+            license_name = "Will Casey illustration for Global Bible History; confirm terms before use outside the apps"
+            tags += ["bible-picture", "illustration"]
+            feature = Path(name).stem
+        else:
+            credit = "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History)."
+            license_name = "License review required before external marketing use"
+            visibility = "staff"
+            tags += ["migration-emblem", "license-review"]
+            feature = Path(name).stem
+            section = "bible-migrations"
     elif "/gs_dam/assets/beauty/" in lower:
         section = "landing"
         tags += ["beauty-shot", "new-capture"]
@@ -492,6 +509,7 @@ def write_batches(assets: list[dict], out_dir: Path, batch_size: int) -> dict:
             "cms/docs/walkthrough/shots",
             "cms/web/modules/custom/gs_marketing/assets/landing",
             "cms/web/modules/custom/gs_dam/assets/beauty",
+            "cms/web/modules/custom/gs_dam/assets/will",
             "cms/web/themes/custom",
             "globalstatus/media",
             "globalstatus/icons",

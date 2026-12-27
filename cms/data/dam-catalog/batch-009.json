@@ -1,11 +1,11 @@
 {
   "format": "gs-dam-catalog-v1",
-  "generated_at": "2026-12-27T03:04:53Z",
+  "generated_at": "2026-12-27T03:23:24Z",
   "batch": {
     "index": 9,
     "size": 80,
-    "total_batches": 13,
-    "total_assets": 1037
+    "total_batches": 14,
+    "total_assets": 1103
   },
   "assets": [
     {
@@ -2655,294 +2655,32 @@
       "storage": "reference"
     },
     {
-      "id": "sha256:030c0d114db364c9a386735300c35eb787f1d40aef673ee9d85a9592a151aa28",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 169214,
-      "sha256": "030c0d114db364c9a386735300c35eb787f1d40aef673ee9d85a9592a151aa28",
-      "checksum_kind": "sha256",
-      "width": 1920,
-      "height": 1080,
-      "domains": [
-        "globalbigfootsightings.app"
-      ],
-      "section": "hero",
-      "feature": "crbigfoot",
-      "tags": [
-        "beauty-shot",
-        "bigfoot",
-        "hero",
-        "new-capture",
-        "pacific-northwest",
-        "sightings"
-      ],
-      "alt": "Global Bigfoot Sightings satellite map of the Pacific Northwest coast covered with dense clusters of Bigfoot sighting icons",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:f097db48c13813260cabab6e450d40537adce4d3f33e95762a36680d850a28c1",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 334958,
-      "sha256": "f097db48c13813260cabab6e450d40537adce4d3f33e95762a36680d850a28c1",
-      "checksum_kind": "sha256",
-      "width": 1920,
-      "height": 1080,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "hero",
-      "feature": "flight-paths",
-      "tags": [
-        "beauty-shot",
-        "flight-paths",
-        "globe",
-        "hero",
-        "interactive",
-        "new-capture"
-      ],
-      "alt": "Global Status 3D globe showing live flight paths arcing across the Atlantic between North America, Europe and Africa",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:be121a6e325a90f9a860c25f97269c3def42a08983792f3f9746b07e26945763",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalwarhistory-military-bases-europe-1920x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 224790,
-      "sha256": "be121a6e325a90f9a860c25f97269c3def42a08983792f3f9746b07e26945763",
-      "checksum_kind": "sha256",
-      "width": 1920,
-      "height": 1080,
-      "domains": [
-        "globalwarhistory.app"
-      ],
-      "section": "hero",
-      "feature": "bases",
-      "tags": [
-        "beauty-shot",
-        "hero",
-        "military-bases",
-        "new-capture",
-        "war-history"
-      ],
-      "alt": "Global War History globe over Europe and Africa with coloured military base markers across Europe",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:138cbb7942fabdde92011a8825f174c111d87f7fe02768301b3185d624e3c4b2",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/noglobe-flight-paths-flat-disk-1920x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 162286,
-      "sha256": "138cbb7942fabdde92011a8825f174c111d87f7fe02768301b3185d624e3c4b2",
-      "checksum_kind": "sha256",
-      "width": 1920,
-      "height": 1080,
-      "domains": [
-        "noglobe.app"
-      ],
-      "section": "hero",
-      "feature": "flight-paths",
-      "tags": [
-        "beauty-shot",
-        "flat-map",
-        "flight-paths",
-        "hero",
-        "new-capture"
-      ],
-      "alt": "NoGlobe flat earth disk map with colourful flight path arcs swirling across the oceans and continents",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:094f37d4a7e860104d6f79e2d0e3a03fac6b2e9ba2f6703d3bdfdc8d9068fae2",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/quietearth-ships-atlantic-africa-1920x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 149346,
-      "sha256": "094f37d4a7e860104d6f79e2d0e3a03fac6b2e9ba2f6703d3bdfdc8d9068fae2",
-      "checksum_kind": "sha256",
-      "width": 1920,
-      "height": 1080,
-      "domains": [
-        "quietearth.app"
-      ],
-      "section": "hero",
-      "feature": "ships",
-      "tags": [
-        "beauty-shot",
-        "globe",
-        "hero",
-        "new-capture",
-        "ships"
-      ],
-      "alt": "Quiet Earth globe over Africa and the Atlantic with turquoise ship markers along the coasts and shipping lanes",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7aa321bd6254deb75c9551d75a6b9dd9dffacf5080fa8d5e25654b54d453c52b",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/sdr-mesh-amfm-stations-europe-africa-1920x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 188620,
-      "sha256": "7aa321bd6254deb75c9551d75a6b9dd9dffacf5080fa8d5e25654b54d453c52b",
-      "checksum_kind": "sha256",
-      "width": 1920,
-      "height": 1080,
-      "domains": [
-        "sdr-mesh.app"
-      ],
-      "section": "hero",
-      "feature": "amfm",
-      "tags": [
-        "am-fm",
-        "beauty-shot",
-        "hero",
-        "layers",
-        "new-capture",
-        "radio"
-      ],
-      "alt": "SDR Mesh globe over Europe and Africa with blue AM and FM radio station markers clustered across Europe",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:372c5244e6499a1ce49521976b104068d4cf7031e4bc9cbada0162616e45785f",
-      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-hero-landing-flight-paths-2560x1080.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 319072,
-      "sha256": "372c5244e6499a1ce49521976b104068d4cf7031e4bc9cbada0162616e45785f",
-      "checksum_kind": "sha256",
-      "width": 2560,
-      "height": 1080,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "hero",
-      "feature": "section-hero-landing-flight-paths-2560x1080",
-      "tags": [
-        "beauty-shot",
-        "composed",
-        "composed-section",
-        "gradient",
-        "hero",
-        "new-capture",
-        "section-banner"
-      ],
-      "alt": "Section banner for hero: bright gradient pattern blended with a Global Status app beauty shot",
-      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
-      "source": "beauty-shots-2026-12",
-      "license": "Project asset; credit the named creator",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:bf2cb4348f01fcf48aa9decb8e917c915675d9b1725f17026358c922f1fd7063",
-      "path": "cms/web/themes/custom/gs_admin/favicon.svg",
+      "id": "sha256:ee3942a7c6da310a442863adfd5521652db0834c77c92aa859d8d4051b3a3486",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-celtic-britain.svg",
       "remote_url": "",
       "kind": "icon",
       "mime": "image/svg+xml",
-      "bytes": 680,
-      "sha256": "bf2cb4348f01fcf48aa9decb8e917c915675d9b1725f17026358c922f1fd7063",
+      "bytes": 3399,
+      "sha256": "ee3942a7c6da310a442863adfd5521652db0834c77c92aa859d8d4051b3a3486",
       "checksum_kind": "sha256",
       "width": null,
       "height": null,
       "domains": [
-        "globalstatus.app"
+        "globalbiblehistory.app"
       ],
-      "section": "icon",
-      "feature": "",
+      "section": "bible-migrations",
+      "feature": "country-celtic-britain",
       "tags": [
-        "brand",
-        "icon"
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
       ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
+      "alt": "country celtic britain",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
       "usage": [],
       "memorial": false,
       "county_only": false,
@@ -2953,66 +2691,32 @@
       "storage": "reference"
     },
     {
-      "id": "sha256:aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
-      "path": "cms/web/themes/custom/gs_brand_base/favicon.svg",
+      "id": "sha256:c85ea1a6b6c759890669d4f4f0939ef354e4cf55db0af0c5b16ae88883390360",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-denmark.png",
       "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 221846,
+      "sha256": "c85ea1a6b6c759890669d4f4f0939ef354e4cf55db0af0c5b16ae88883390360",
       "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
+      "width": 343,
+      "height": 600,
       "domains": [
-        "globalstatus.app"
+        "globalbiblehistory.app"
       ],
-      "section": "icon",
-      "feature": "",
+      "section": "bible-migrations",
+      "feature": "country-denmark",
       "tags": [
-        "brand",
-        "duplicate-bytes",
-        "icon"
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
       ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
-      "usage": [],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference",
-      "duplicate_of": "cms/web/themes/custom/gs_brand_globalstatus/favicon.svg"
-    },
-    {
-      "id": "sha256:f460bf4718b3cde51b2fbb6a50955874168c274c55e78e632cc681c717accffa",
-      "path": "cms/web/themes/custom/gs_brand_globalbiblehistory/favicon.svg",
-      "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "f460bf4718b3cde51b2fbb6a50955874168c274c55e78e632cc681c717accffa",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "icon",
-      "feature": "",
-      "tags": [
-        "brand",
-        "icon"
-      ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
+      "alt": "country denmark",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
       "usage": [],
       "memorial": false,
       "county_only": false,
@@ -3023,30 +2727,32 @@
       "storage": "reference"
     },
     {
-      "id": "sha256:02d2fb5726c21b7eaf2edd129ad34485954ec7f15dfe9a19cbbe97eef0faf723",
-      "path": "cms/web/themes/custom/gs_brand_globalbigfootsightings/favicon.svg",
+      "id": "sha256:0b00d2dbd451565758e051bd40dc774c4b77c89047a17ed31f3ef63656fb64bb",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-europe-stag.svg",
       "remote_url": "",
       "kind": "icon",
       "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "02d2fb5726c21b7eaf2edd129ad34485954ec7f15dfe9a19cbbe97eef0faf723",
+      "bytes": 3099,
+      "sha256": "0b00d2dbd451565758e051bd40dc774c4b77c89047a17ed31f3ef63656fb64bb",
       "checksum_kind": "sha256",
       "width": null,
       "height": null,
       "domains": [
-        "globalstatus.app"
+        "globalbiblehistory.app"
       ],
-      "section": "icon",
-      "feature": "",
+      "section": "bible-migrations",
+      "feature": "country-europe-stag",
       "tags": [
-        "brand",
-        "icon"
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
       ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
+      "alt": "country europe stag",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
       "usage": [],
       "memorial": false,
       "county_only": false,
@@ -3057,30 +2763,32 @@
       "storage": "reference"
     },
     {
-      "id": "sha256:fd7b8f79c3168ad9a25b8517a01ce6351e4379511ca2e8a8209d0aeec860fe54",
-      "path": "cms/web/themes/custom/gs_brand_globalhistory/favicon.svg",
+      "id": "sha256:1f7606b8e65a79a1f0cd79180fec11a5aeab7798cb895990bded814a46ec8a72",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-france.png",
       "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "fd7b8f79c3168ad9a25b8517a01ce6351e4379511ca2e8a8209d0aeec860fe54",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 670517,
+      "sha256": "1f7606b8e65a79a1f0cd79180fec11a5aeab7798cb895990bded814a46ec8a72",
       "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
+      "width": 1000,
+      "height": 1532,
       "domains": [
-        "globalstatus.app"
+        "globalbiblehistory.app"
       ],
-      "section": "icon",
-      "feature": "",
+      "section": "bible-migrations",
+      "feature": "country-france",
       "tags": [
-        "brand",
-        "icon"
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
       ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
+      "alt": "country france",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
       "usage": [],
       "memorial": false,
       "county_only": false,
@@ -3091,30 +2799,32 @@
       "storage": "reference"
     },
     {
-      "id": "sha256:94f9cc8216cfb32c58f78708329533ae019a3f55c396a25097a74e8a658acd7c",
-      "path": "cms/web/themes/custom/gs_brand_globalsims/favicon.svg",
+      "id": "sha256:bbf75eff7477c97fdab615bb9ea00fcb1c2abf1d1a87fcfc2ad57aa102297d17",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-germany.png",
       "remote_url": "",
-      "kind": "icon",
-      "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "94f9cc8216cfb32c58f78708329533ae019a3f55c396a25097a74e8a658acd7c",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 26796,
+      "sha256": "bbf75eff7477c97fdab615bb9ea00fcb1c2abf1d1a87fcfc2ad57aa102297d17",
       "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
+      "width": 330,
+      "height": 428,
       "domains": [
-        "globalstatus.app"
+        "globalbiblehistory.app"
       ],
-      "section": "icon",
-      "feature": "",
+      "section": "bible-migrations",
+      "feature": "country-germany",
       "tags": [
-        "brand",
-        "icon"
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
       ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
+      "alt": "country germany",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
       "usage": [],
       "memorial": false,
       "county_only": false,
@@ -3125,30 +2835,320 @@
       "storage": "reference"
     },
     {
-      "id": "sha256:aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
-      "path": "cms/web/themes/custom/gs_brand_globalstatus/favicon.svg",
+      "id": "sha256:92bef2afd003b90d93d9f43239529f9a9f05569e91b2db971f7d5ed8824d61ca",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-holland.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 107321,
+      "sha256": "92bef2afd003b90d93d9f43239529f9a9f05569e91b2db971f7d5ed8824d61ca",
+      "checksum_kind": "sha256",
+      "width": 545,
+      "height": 600,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-holland",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country holland",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9cafb649618daef6fd7221e889c096c6899d5f7bdba4804b3302160a2f0ed0da",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-iberia-castile.svg",
       "remote_url": "",
       "kind": "icon",
       "mime": "image/svg+xml",
-      "bytes": 383,
-      "sha256": "aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
+      "bytes": 3238,
+      "sha256": "9cafb649618daef6fd7221e889c096c6899d5f7bdba4804b3302160a2f0ed0da",
       "checksum_kind": "sha256",
       "width": null,
       "height": null,
       "domains": [
-        "globalstatus.app"
+        "globalbiblehistory.app"
       ],
-      "section": "icon",
-      "feature": "",
+      "section": "bible-migrations",
+      "feature": "country-iberia-castile",
       "tags": [
-        "brand",
-        "icon"
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
       ],
-      "alt": "favicon",
-      "credit": "Global Status asset kit",
-      "source": "repo",
-      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
-      "visibility": "public",
+      "alt": "country iberia castile",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bd95ae0d7b2781c7c4cc07a434fd439298506e8327c91acbe27de811d9810ecb",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-ireland-harp.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 64281,
+      "sha256": "bd95ae0d7b2781c7c4cc07a434fd439298506e8327c91acbe27de811d9810ecb",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 428,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-ireland-harp",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country ireland harp",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8ca8def0ce609eee2307f67d6418c995142a921369cf9e38437ba27737dbfdb6",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-lithuania.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 71368,
+      "sha256": "8ca8def0ce609eee2307f67d6418c995142a921369cf9e38437ba27737dbfdb6",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 375,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-lithuania",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country lithuania",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1269a0fc6031ba176d0355ad687cbdf71d2482c8ec1872dec8faf634d8e0f838",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-norway.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 58230,
+      "sha256": "1269a0fc6031ba176d0355ad687cbdf71d2482c8ec1872dec8faf634d8e0f838",
+      "checksum_kind": "sha256",
+      "width": 262,
+      "height": 467,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-norway",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country norway",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2bdecf59f28527ca7bb3fed31acd3e672f7b7715bd410d3a8cec9680c375e324",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-scotland-unicorn.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 163130,
+      "sha256": "2bdecf59f28527ca7bb3fed31acd3e672f7b7715bd410d3a8cec9680c375e324",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 320,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-scotland-unicorn",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country scotland unicorn",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:18b6b7841dc794007cea93628f3f89eba5fad61b44c4909c4e44ee0f2a30b307",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-sweden.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 140832,
+      "sha256": "18b6b7841dc794007cea93628f3f89eba5fad61b44c4909c4e44ee0f2a30b307",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 362,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-sweden",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country sweden",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b3f8add36e1d171fc13c2d3bc561c036cc6ffa9c9c7a2c88dc88b4d90b878d95",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-uk-royal.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 148785,
+      "sha256": "b3f8add36e1d171fc13c2d3bc561c036cc6ffa9c9c7a2c88dc88b4d90b878d95",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 320,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-uk-royal",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country uk royal",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:769624c00d9c5f4f127f382116b4bd09e7acbbe297b7735bdcb11888c83466c6",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/country-usa.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 114869,
+      "sha256": "769624c00d9c5f4f127f382116b4bd09e7acbbe297b7735bdcb11888c83466c6",
+      "checksum_kind": "sha256",
+      "width": 330,
+      "height": 330,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "country-usa",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "country usa",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
       "usage": [],
       "memorial": false,
       "county_only": false,

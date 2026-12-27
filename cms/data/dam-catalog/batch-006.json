@@ -1,11 +1,11 @@
 {
   "format": "gs-dam-catalog-v1",
-  "generated_at": "2026-12-27T03:04:53Z",
+  "generated_at": "2026-12-27T03:23:24Z",
   "batch": {
     "index": 6,
     "size": 80,
-    "total_batches": 13,
-    "total_assets": 1037
+    "total_batches": 14,
+    "total_assets": 1103
   },
   "assets": [
     {

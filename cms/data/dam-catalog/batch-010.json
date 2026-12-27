@@ -1,13 +1,1345 @@
 {
   "format": "gs-dam-catalog-v1",
-  "generated_at": "2026-12-27T03:04:53Z",
+  "generated_at": "2026-12-27T03:23:24Z",
   "batch": {
     "index": 10,
     "size": 80,
-    "total_batches": 13,
-    "total_assets": 1037
+    "total_batches": 14,
+    "total_assets": 1103
   },
   "assets": [
+    {
+      "id": "sha256:9b4a2594dfdbcb1c407a97e44de050421b298441bbb666a36e2ec04ed78b9166",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/doc-arbroath.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 2333,
+      "sha256": "9b4a2594dfdbcb1c407a97e44de050421b298441bbb666a36e2ec04ed78b9166",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "doc-arbroath",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "doc arbroath",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c3850256e4563e71211dca7e35be975528c4fa00b3bf9627ebbffd42d34b94a4",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/doc-scone.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 2054,
+      "sha256": "c3850256e4563e71211dca7e35be975528c4fa00b3bf9627ebbffd42d34b94a4",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "doc-scone",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "doc scone",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:68b7004285e64a9d133aa03847c15dbf99314f766b1a7f9ece5ac9eea4b94cbd",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/doc-spartans.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 1854,
+      "sha256": "68b7004285e64a9d133aa03847c15dbf99314f766b1a7f9ece5ac9eea4b94cbd",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "doc-spartans",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "doc spartans",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:007a9a87039b8b9cbad82ecfdc9f071bb5474f973ff445491d65a508bbabc9a5",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-australia.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 2939,
+      "sha256": "007a9a87039b8b9cbad82ecfdc9f071bb5474f973ff445491d65a508bbabc9a5",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-australia",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward australia",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:89b15bebc04533d0c5970d67ff3bef23d2cc6b1a926dd81e60269388afb56d13",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-canada.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 1661,
+      "sha256": "89b15bebc04533d0c5970d67ff3bef23d2cc6b1a926dd81e60269388afb56d13",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-canada",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward canada",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:132ccb83cf4ab78f36a3a53300382abf440746c46590aa4d238f159edcf01aca",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-latinamerica.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 1680,
+      "sha256": "132ccb83cf4ab78f36a3a53300382abf440746c46590aa4d238f159edcf01aca",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-latinamerica",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward latinamerica",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5724743e66d8826806156dfa801c3c846ad5bc227874c32b858d7a672611df50",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-newzealand.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3076,
+      "sha256": "5724743e66d8826806156dfa801c3c846ad5bc227874c32b858d7a672611df50",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-newzealand",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward newzealand",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4801b3fdfdf3996e6eefde33d30c44d14b5644c1c54bee4dbc96af97d1782c91",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-russia.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 2153,
+      "sha256": "4801b3fdfdf3996e6eefde33d30c44d14b5644c1c54bee4dbc96af97d1782c91",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-russia",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward russia",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5d1077ffab769c8d1136df545c618e2cba7a913f50653ecfcfc2883b18cad643",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-southafrica.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 1734,
+      "sha256": "5d1077ffab769c8d1136df545c618e2cba7a913f50653ecfcfc2883b18cad643",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-southafrica",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward southafrica",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6dc2e52dc283762cd46294894285fdf4949d387100e0116121f2d83c60bf4162",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/onward-usa.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 4927,
+      "sha256": "6dc2e52dc283762cd46294894285fdf4949d387100e0116121f2d83c60bf4162",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "onward-usa",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "onward usa",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:abe716f6e03abdca9c167105a128d7ba07fe12c01914cee8b858c32b2f0cb89c",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-asher.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3017,
+      "sha256": "abe716f6e03abdca9c167105a128d7ba07fe12c01914cee8b858c32b2f0cb89c",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-asher",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe asher",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:88142c9c982a0f5e0781ee611d4375a9b32859d2673d46a4a342c402eaafe548",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-benjamin.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 2967,
+      "sha256": "88142c9c982a0f5e0781ee611d4375a9b32859d2673d46a4a342c402eaafe548",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-benjamin",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe benjamin",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:21cf17ceb05c4c0f09278182a0b7a84897d715d29b63ca0250f66bb74bc90c8b",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-dan.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3544,
+      "sha256": "21cf17ceb05c4c0f09278182a0b7a84897d715d29b63ca0250f66bb74bc90c8b",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-dan",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe dan",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7d8dd8b6d54655569d5879353d49a295d4823541f555486b9fb60f68a913946b",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-ephraim.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3200,
+      "sha256": "7d8dd8b6d54655569d5879353d49a295d4823541f555486b9fb60f68a913946b",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-ephraim",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe ephraim",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f509a46ee6dbfe28850e2e3e2cb5a0162c8a2ad408740e1722e8c53f3e1602a9",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-gad.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3277,
+      "sha256": "f509a46ee6dbfe28850e2e3e2cb5a0162c8a2ad408740e1722e8c53f3e1602a9",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-gad",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe gad",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e85da2c7114048db11cb0c60b8d523feba8f6f38e9dc21c310d53ebd2e3f383f",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-issachar.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 4653,
+      "sha256": "e85da2c7114048db11cb0c60b8d523feba8f6f38e9dc21c310d53ebd2e3f383f",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-issachar",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe issachar",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b5960fc8743d877279f10f60941b5ea8967124475645b198a15960971427a38f",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-judah.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3327,
+      "sha256": "b5960fc8743d877279f10f60941b5ea8967124475645b198a15960971427a38f",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-judah",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe judah",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:287231cfb8098a34369c3b29fbfb508c09adbca4cf55440492871fab8921db52",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-levi.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 4838,
+      "sha256": "287231cfb8098a34369c3b29fbfb508c09adbca4cf55440492871fab8921db52",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-levi",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe levi",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a85537b119ab7b0d0907d92386b9cd454f2b6f2c45c6a1a4abdbe723ad684de3",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-manasseh.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 4367,
+      "sha256": "a85537b119ab7b0d0907d92386b9cd454f2b6f2c45c6a1a4abdbe723ad684de3",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-manasseh",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe manasseh",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ae63bdda236d74560984554aa85fe8a928adb8387a391a909db9bc256998ea46",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-naphtali.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3053,
+      "sha256": "ae63bdda236d74560984554aa85fe8a928adb8387a391a909db9bc256998ea46",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-naphtali",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe naphtali",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0243495cc1b1d46d54f0138f7e227cfdaee27ee805ad25e7d0e0e3e51c020741",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-reuben.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3506,
+      "sha256": "0243495cc1b1d46d54f0138f7e227cfdaee27ee805ad25e7d0e0e3e51c020741",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-reuben",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe reuben",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:fe61f5db6c1080a7ffadbc7afe68b215c92a0baf7b97d4f854a635e6d6597010",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-simeon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3590,
+      "sha256": "fe61f5db6c1080a7ffadbc7afe68b215c92a0baf7b97d4f854a635e6d6597010",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-simeon",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe simeon",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a05134e736de2f7fb9cfe90e34e7d844c102b7623abbdabb2a6047fcb5d80e54",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-migrations/tribe-zebulun.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 3280,
+      "sha256": "a05134e736de2f7fb9cfe90e34e7d844c102b7623abbdabb2a6047fcb5d80e54",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "bible-migrations",
+      "feature": "tribe-zebulun",
+      "tags": [
+        "bible-history",
+        "license-review",
+        "migration-emblem",
+        "will-casey"
+      ],
+      "alt": "tribe zebulun",
+      "credit": "Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).",
+      "source": "will-assets-2026-12",
+      "license": "License review required before external marketing use",
+      "visibility": "staff",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:030c0d114db364c9a386735300c35eb787f1d40aef673ee9d85a9592a151aa28",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 169214,
+      "sha256": "030c0d114db364c9a386735300c35eb787f1d40aef673ee9d85a9592a151aa28",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalbigfootsightings.app"
+      ],
+      "section": "hero",
+      "feature": "crbigfoot",
+      "tags": [
+        "beauty-shot",
+        "bigfoot",
+        "hero",
+        "new-capture",
+        "pacific-northwest",
+        "sightings"
+      ],
+      "alt": "Global Bigfoot Sightings satellite map of the Pacific Northwest coast covered with dense clusters of Bigfoot sighting icons",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f097db48c13813260cabab6e450d40537adce4d3f33e95762a36680d850a28c1",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 334958,
+      "sha256": "f097db48c13813260cabab6e450d40537adce4d3f33e95762a36680d850a28c1",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "hero",
+      "feature": "flight-paths",
+      "tags": [
+        "beauty-shot",
+        "flight-paths",
+        "globe",
+        "hero",
+        "interactive",
+        "new-capture"
+      ],
+      "alt": "Global Status 3D globe showing live flight paths arcing across the Atlantic between North America, Europe and Africa",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:be121a6e325a90f9a860c25f97269c3def42a08983792f3f9746b07e26945763",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalwarhistory-military-bases-europe-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 224790,
+      "sha256": "be121a6e325a90f9a860c25f97269c3def42a08983792f3f9746b07e26945763",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalwarhistory.app"
+      ],
+      "section": "hero",
+      "feature": "bases",
+      "tags": [
+        "beauty-shot",
+        "hero",
+        "military-bases",
+        "new-capture",
+        "war-history"
+      ],
+      "alt": "Global War History globe over Europe and Africa with coloured military base markers across Europe",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:138cbb7942fabdde92011a8825f174c111d87f7fe02768301b3185d624e3c4b2",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 162286,
+      "sha256": "138cbb7942fabdde92011a8825f174c111d87f7fe02768301b3185d624e3c4b2",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "noglobe.app"
+      ],
+      "section": "hero",
+      "feature": "flight-paths",
+      "tags": [
+        "beauty-shot",
+        "flat-map",
+        "flight-paths",
+        "hero",
+        "new-capture"
+      ],
+      "alt": "NoGlobe flat earth disk map with colourful flight path arcs swirling across the oceans and continents",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:094f37d4a7e860104d6f79e2d0e3a03fac6b2e9ba2f6703d3bdfdc8d9068fae2",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/quietearth-ships-atlantic-africa-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 149346,
+      "sha256": "094f37d4a7e860104d6f79e2d0e3a03fac6b2e9ba2f6703d3bdfdc8d9068fae2",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "quietearth.app"
+      ],
+      "section": "hero",
+      "feature": "ships",
+      "tags": [
+        "beauty-shot",
+        "globe",
+        "hero",
+        "new-capture",
+        "ships"
+      ],
+      "alt": "Quiet Earth globe over Africa and the Atlantic with turquoise ship markers along the coasts and shipping lanes",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7aa321bd6254deb75c9551d75a6b9dd9dffacf5080fa8d5e25654b54d453c52b",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/sdr-mesh-amfm-stations-europe-africa-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 188620,
+      "sha256": "7aa321bd6254deb75c9551d75a6b9dd9dffacf5080fa8d5e25654b54d453c52b",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "sdr-mesh.app"
+      ],
+      "section": "hero",
+      "feature": "amfm",
+      "tags": [
+        "am-fm",
+        "beauty-shot",
+        "hero",
+        "layers",
+        "new-capture",
+        "radio"
+      ],
+      "alt": "SDR Mesh globe over Europe and Africa with blue AM and FM radio station markers clustered across Europe",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:372c5244e6499a1ce49521976b104068d4cf7031e4bc9cbada0162616e45785f",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-hero-landing-flight-paths-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 319072,
+      "sha256": "372c5244e6499a1ce49521976b104068d4cf7031e4bc9cbada0162616e45785f",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "hero",
+      "feature": "section-hero-landing-flight-paths-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "hero",
+        "new-capture",
+        "section-banner"
+      ],
+      "alt": "Section banner for hero: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bf2cb4348f01fcf48aa9decb8e917c915675d9b1725f17026358c922f1fd7063",
+      "path": "cms/web/themes/custom/gs_admin/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 680,
+      "sha256": "bf2cb4348f01fcf48aa9decb8e917c915675d9b1725f17026358c922f1fd7063",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
+      "path": "cms/web/themes/custom/gs_brand_base/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 383,
+      "sha256": "aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "duplicate-bytes",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference",
+      "duplicate_of": "cms/web/themes/custom/gs_brand_globalstatus/favicon.svg"
+    },
+    {
+      "id": "sha256:f460bf4718b3cde51b2fbb6a50955874168c274c55e78e632cc681c717accffa",
+      "path": "cms/web/themes/custom/gs_brand_globalbiblehistory/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 383,
+      "sha256": "f460bf4718b3cde51b2fbb6a50955874168c274c55e78e632cc681c717accffa",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:02d2fb5726c21b7eaf2edd129ad34485954ec7f15dfe9a19cbbe97eef0faf723",
+      "path": "cms/web/themes/custom/gs_brand_globalbigfootsightings/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 383,
+      "sha256": "02d2fb5726c21b7eaf2edd129ad34485954ec7f15dfe9a19cbbe97eef0faf723",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:fd7b8f79c3168ad9a25b8517a01ce6351e4379511ca2e8a8209d0aeec860fe54",
+      "path": "cms/web/themes/custom/gs_brand_globalhistory/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 383,
+      "sha256": "fd7b8f79c3168ad9a25b8517a01ce6351e4379511ca2e8a8209d0aeec860fe54",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:94f9cc8216cfb32c58f78708329533ae019a3f55c396a25097a74e8a658acd7c",
+      "path": "cms/web/themes/custom/gs_brand_globalsims/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 383,
+      "sha256": "94f9cc8216cfb32c58f78708329533ae019a3f55c396a25097a74e8a658acd7c",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
+      "path": "cms/web/themes/custom/gs_brand_globalstatus/favicon.svg",
+      "remote_url": "",
+      "kind": "icon",
+      "mime": "image/svg+xml",
+      "bytes": 383,
+      "sha256": "aa1fb61c5b9316e41718dee8841bb03933b94307b84dd215f122ab81c6650971",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "icon",
+      "feature": "",
+      "tags": [
+        "brand",
+        "icon"
+      ],
+      "alt": "favicon",
+      "credit": "Global Status asset kit",
+      "source": "repo",
+      "license": "MIT OR Apache-2.0 for the Global Status asset kit",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
     {
       "id": "sha256:f7be9bc6c8b9cb613bd443a451b90cdd14512eb3ab10d6849462e3d188dbc15e",
       "path": "cms/web/themes/custom/gs_brand_globalwarhistory/favicon.svg",
@@ -1562,1517 +2894,6 @@
       "usage": [
         {
           "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:bc1b0a7ed257aca153f2fc9b76d57a144323f2dcaf14d9cd0abc57c7a8adb294",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-outages-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 59972,
-      "sha256": "bc1b0a7ed257aca153f2fc9b76d57a144323f2dcaf14d9cd0abc57c7a8adb294",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-outages-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status outages wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:a0c5f267355190467497d097e2c5bd9c5908af6b4603d6c878ce0b52a68d51f5",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-outages-wide.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 95788,
-      "sha256": "a0c5f267355190467497d097e2c5bd9c5908af6b4603d6c878ce0b52a68d51f5",
-      "checksum_kind": "sha256",
-      "width": 1600,
-      "height": 900,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-outages-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status outages wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:47b8ea00fd16c05e26d0c808a2b09af4560e17a890108bff74c3c4fac3dc2a4c",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-radar-loop.mp4",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/mp4",
-      "bytes": 101502,
-      "sha256": "47b8ea00fd16c05e26d0c808a2b09af4560e17a890108bff74c3c4fac3dc2a4c",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-radar-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status radar loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7273dfd8a93c1d1a8f8fbdeb9bfbc1cc8fb740bcee5f08961fcedd585f1c5b43",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-radar-loop.webm",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/webm",
-      "bytes": 91019,
-      "sha256": "7273dfd8a93c1d1a8f8fbdeb9bfbc1cc8fb740bcee5f08961fcedd585f1c5b43",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-radar-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status radar loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7d16459064b245d4da3eb15c3fd6d38d08df457a5c51b7220c499d422f68d9e0",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-radar-square.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 30593,
-      "sha256": "7d16459064b245d4da3eb15c3fd6d38d08df457a5c51b7220c499d422f68d9e0",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-radar-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status radar square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:04629fca43aaddeb33a055fd29b0d88573d0d3e7e0acb7e790045867a14ccff4",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-radar-square.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 49190,
-      "sha256": "04629fca43aaddeb33a055fd29b0d88573d0d3e7e0acb7e790045867a14ccff4",
-      "checksum_kind": "sha256",
-      "width": 800,
-      "height": 800,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-radar-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status radar square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:3bfe35a585b2959b4a726c8769adfed11e719234e6167a700e6ca33cb7310eea",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-radar-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 69324,
-      "sha256": "3bfe35a585b2959b4a726c8769adfed11e719234e6167a700e6ca33cb7310eea",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-radar-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status radar wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:f520dcc9ab324ce441b3d1ea768aa5dffbbe036d768a7c7a7e347d200987b9f3",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-radar-wide.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 112620,
-      "sha256": "f520dcc9ab324ce441b3d1ea768aa5dffbbe036d768a7c7a7e347d200987b9f3",
-      "checksum_kind": "sha256",
-      "width": 1600,
-      "height": 900,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-radar-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "global status radar wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:1cd0834c0cb29ffe7f5e1f3e5696116e36690a36d777c38d66276f24c0473511",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-traffic-loop.mp4",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/mp4",
-      "bytes": 147893,
-      "sha256": "1cd0834c0cb29ffe7f5e1f3e5696116e36690a36d777c38d66276f24c0473511",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-traffic-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "landing"
-      ],
-      "alt": "global status traffic loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:34bb940375d62367974b9b8d7a50bfb236cbb363f48cc297b715b290efde19a2",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-traffic-loop.webm",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/webm",
-      "bytes": 163530,
-      "sha256": "34bb940375d62367974b9b8d7a50bfb236cbb363f48cc297b715b290efde19a2",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-traffic-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "landing"
-      ],
-      "alt": "global status traffic loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:50ce990f8e475858533586ef3c91d6f4f720afb334cf800e3b814462e9ce7ecc",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-traffic-square.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 34846,
-      "sha256": "50ce990f8e475858533586ef3c91d6f4f720afb334cf800e3b814462e9ce7ecc",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-traffic-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "landing"
-      ],
-      "alt": "global status traffic square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:5edeb6df0bea2db8ccffe77455c9f5057d0593bf17c96ce0c46c6cef1f2cfe38",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-traffic-square.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 59688,
-      "sha256": "5edeb6df0bea2db8ccffe77455c9f5057d0593bf17c96ce0c46c6cef1f2cfe38",
-      "checksum_kind": "sha256",
-      "width": 800,
-      "height": 800,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-traffic-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "landing"
-      ],
-      "alt": "global status traffic square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:ba925c18a146273c9060d2164c34792654b664a808ec15c89b4eb426a60fa64a",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-traffic-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 71672,
-      "sha256": "ba925c18a146273c9060d2164c34792654b664a808ec15c89b4eb426a60fa64a",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-traffic-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "landing"
-      ],
-      "alt": "global status traffic wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:e6c513a963eef68ccb2b7e3a45c9581e13465c79d2710e075311b1c73cc6a69b",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/global-status-traffic-wide.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 118388,
-      "sha256": "e6c513a963eef68ccb2b7e3a45c9581e13465c79d2710e075311b1c73cc6a69b",
-      "checksum_kind": "sha256",
-      "width": 1600,
-      "height": 900,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "global-status-traffic-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "landing"
-      ],
-      "alt": "global status traffic wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/global-status",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:dcbe07572e298a4d698f64683e839f2873211a36007311ef57469c0bb354a92e",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-fires-loop.mp4",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/mp4",
-      "bytes": 80762,
-      "sha256": "dcbe07572e298a4d698f64683e839f2873211a36007311ef57469c0bb354a92e",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-fires-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards fires loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:8ecd41630c66c9c11f045840c57969c806ea408ce899d9f426d359bb27de76d7",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-fires-loop.webm",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/webm",
-      "bytes": 93900,
-      "sha256": "8ecd41630c66c9c11f045840c57969c806ea408ce899d9f426d359bb27de76d7",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-fires-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards fires loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7fc6796baac2af9c9479e559c989f2abc1cf77453939cf871fe74be974626178",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-fires-square.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 16570,
-      "sha256": "7fc6796baac2af9c9479e559c989f2abc1cf77453939cf871fe74be974626178",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-fires-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards fires square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:ffb43cb3d1390a3bed797a2022bda0f1468df1bcdef7c03feb1d664d7d4f2d84",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-fires-square.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 26232,
-      "sha256": "ffb43cb3d1390a3bed797a2022bda0f1468df1bcdef7c03feb1d664d7d4f2d84",
-      "checksum_kind": "sha256",
-      "width": 800,
-      "height": 800,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-fires-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards fires square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7648b03e3fad1e227250770fbe4270eb0f3d5434d95b9c713387f787eca6faaf",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-fires-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 40779,
-      "sha256": "7648b03e3fad1e227250770fbe4270eb0f3d5434d95b9c713387f787eca6faaf",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-fires-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards fires wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:280da6804223677f33df6269ff9e27894a9bcf1ec5551e02d840904215d2bafe",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-fires-wide.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 66118,
-      "sha256": "280da6804223677f33df6269ff9e27894a9bcf1ec5551e02d840904215d2bafe",
-      "checksum_kind": "sha256",
-      "width": 1600,
-      "height": 900,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-fires-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards fires wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:259a3cc4858de158195c229abebda2137e9a5a37ffa438adfe989420db9a5bd5",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-quakes-loop.mp4",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/mp4",
-      "bytes": 35972,
-      "sha256": "259a3cc4858de158195c229abebda2137e9a5a37ffa438adfe989420db9a5bd5",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-quakes-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards quakes loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:8eca06d2346ecd7fc1429494550b17be4371777094020798f09fbd0dec7a2a35",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-quakes-loop.webm",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/webm",
-      "bytes": 29622,
-      "sha256": "8eca06d2346ecd7fc1429494550b17be4371777094020798f09fbd0dec7a2a35",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-quakes-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards quakes loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:07a03548048c1c93f97a9223933ad6b5f4c108a64c74cb31f0d1b9d3c0897653",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-quakes-square.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 11648,
-      "sha256": "07a03548048c1c93f97a9223933ad6b5f4c108a64c74cb31f0d1b9d3c0897653",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-quakes-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards quakes square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:c0caea5c675910cfa2dc10569ac99e22a5d294eb4f13d9a7e1b63772db816fa8",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-quakes-square.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 17076,
-      "sha256": "c0caea5c675910cfa2dc10569ac99e22a5d294eb4f13d9a7e1b63772db816fa8",
-      "checksum_kind": "sha256",
-      "width": 800,
-      "height": 800,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-quakes-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards quakes square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:c56d5fad386d24d33c1de9ff27559a432130c76a4f20efdae7bc539cef4ba90f",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-quakes-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 25688,
-      "sha256": "c56d5fad386d24d33c1de9ff27559a432130c76a4f20efdae7bc539cef4ba90f",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-quakes-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards quakes wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:cbbc4ed343ea7c633cea76fca7f36245a2bc361156094e61a418d8cfd25e7f38",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-quakes-wide.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 35862,
-      "sha256": "cbbc4ed343ea7c633cea76fca7f36245a2bc361156094e61a418d8cfd25e7f38",
-      "checksum_kind": "sha256",
-      "width": 1600,
-      "height": 900,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-quakes-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards quakes wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:49e2c7deb1a46a3237495696e4f8067fcae4236337bf63edf655d8fc169c04b9",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-storms-loop.mp4",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/mp4",
-      "bytes": 44125,
-      "sha256": "49e2c7deb1a46a3237495696e4f8067fcae4236337bf63edf655d8fc169c04b9",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-storms-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards storms loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7de9e24fc79462ec8adf5de83f93f50edbdcc79158d8161535fd7df9fbd0f940",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-storms-loop.webm",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/webm",
-      "bytes": 29331,
-      "sha256": "7de9e24fc79462ec8adf5de83f93f50edbdcc79158d8161535fd7df9fbd0f940",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-storms-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards storms loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:d28f430dc4db0a154b5fa2ec3e873687386f0b16d63928e7bdb714813f1a657b",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-storms-square.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 25087,
-      "sha256": "d28f430dc4db0a154b5fa2ec3e873687386f0b16d63928e7bdb714813f1a657b",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-storms-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards storms square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:fdba99605ccae867b77ba1564d1417a866ba02c2ace0d6c815d5e0e0f75fddc6",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-storms-square.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 36022,
-      "sha256": "fdba99605ccae867b77ba1564d1417a866ba02c2ace0d6c815d5e0e0f75fddc6",
-      "checksum_kind": "sha256",
-      "width": 800,
-      "height": 800,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-storms-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards storms square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:6721c6899698458949a7d8fff65647b2682a0e11ab539c1d9a3a9d8790e2e0e3",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-storms-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 32743,
-      "sha256": "6721c6899698458949a7d8fff65647b2682a0e11ab539c1d9a3a9d8790e2e0e3",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-storms-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards storms wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:8f05151d9b43e182d4c3954507c0fbdecce88df54e5c407da233cfdca936f1af",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-storms-wide.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 43574,
-      "sha256": "8f05151d9b43e182d4c3954507c0fbdecce88df54e5c407da233cfdca936f1af",
-      "checksum_kind": "sha256",
-      "width": 1600,
-      "height": 900,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-storms-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards storms wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:fce25953dfded37909ea439ad96fc1195913b16ab6aecff41878d3ccdbbc8cec",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-volcanoes-loop.mp4",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/mp4",
-      "bytes": 32231,
-      "sha256": "fce25953dfded37909ea439ad96fc1195913b16ab6aecff41878d3ccdbbc8cec",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-volcanoes-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards volcanoes loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:ef58b17fd2c7caa7d8d08b91e5147747a33e3d39546e7534e6dee35985cf6373",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-volcanoes-loop.webm",
-      "remote_url": "",
-      "kind": "video",
-      "mime": "video/webm",
-      "bytes": 27764,
-      "sha256": "ef58b17fd2c7caa7d8d08b91e5147747a33e3d39546e7534e6dee35985cf6373",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-volcanoes-loop",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards volcanoes loop",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:d164e9af4b02834efe31607c2c98201fd510109fe78df22cf185cdd6f14872a7",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-volcanoes-square.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 13083,
-      "sha256": "d164e9af4b02834efe31607c2c98201fd510109fe78df22cf185cdd6f14872a7",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-volcanoes-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards volcanoes square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:330fd1e81901f8fd4e341bd1fb4811da811513d8eb316691adb166f0a8c6e76e",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-volcanoes-square.webp",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/webp",
-      "bytes": 19576,
-      "sha256": "330fd1e81901f8fd4e341bd1fb4811da811513d8eb316691adb166f0a8c6e76e",
-      "checksum_kind": "sha256",
-      "width": 800,
-      "height": 800,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-volcanoes-square",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards volcanoes square",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
-          "role": "hero-or-beat"
-        }
-      ],
-      "memorial": false,
-      "county_only": false,
-      "focal": {
-        "x": 50,
-        "y": 45
-      },
-      "storage": "reference"
-    },
-    {
-      "id": "sha256:7cb3ea03c50fc6581c9e44d2885b51c1ba62385b9df6cd566ec3e1b1dfb258b4",
-      "path": "cms/web/modules/custom/gs_marketing/assets/landing/hazards-volcanoes-wide.avif",
-      "remote_url": "",
-      "kind": "image",
-      "mime": "image/avif",
-      "bytes": 17708,
-      "sha256": "7cb3ea03c50fc6581c9e44d2885b51c1ba62385b9df6cd566ec3e1b1dfb258b4",
-      "checksum_kind": "sha256",
-      "width": null,
-      "height": null,
-      "domains": [
-        "globalstatus.app"
-      ],
-      "section": "landing",
-      "feature": "hazards-volcanoes-wide",
-      "tags": [
-        "baked-view",
-        "beauty-shot",
-        "interactive-map",
-        "landing"
-      ],
-      "alt": "hazards volcanoes wide",
-      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
-      "source": "cms-landing-bake",
-      "license": "Project asset",
-      "visibility": "public",
-      "usage": [
-        {
-          "where": "/l/hazards",
           "role": "hero-or-beat"
         }
       ],

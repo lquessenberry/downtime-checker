@@ -1,8 +1,46 @@
 /* Staging Astro visual system. Bright full-bleed heroes, vivid section patterns. */
+:root,
+[data-gs-brand] {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --gs-canvas: #eef3f8;
+  --surface: #ffffff;
+  --gs-card-bg: #ffffff;
+  --gs-card-hover: #f7fbff;
+  --text: #142033;
+  --muted: #3d4d63;
+  --line: rgba(20, 32, 51, 0.14);
+  --line-strong: rgba(20, 32, 51, 0.28);
+  --glass: rgba(255, 255, 255, 0.78);
+}
+[data-gs-brand="globalstatus.app"] { --bg: #e7f6ff; --gs-canvas: #d7f0fb; --accent-line: #0b6f8a; }
+[data-gs-brand="globalbiblehistory.app"] { --bg: #f7efe3; --gs-canvas: #f3e4cf; --accent-line: #8a5428; --text: #2a2118; --muted: #5c4a38; }
+[data-gs-brand="noglobe.app"] { --bg: #f4fbe8; --gs-canvas: #e7f6c9; --accent-line: #3f6b12; --text: #17240c; --muted: #3d5228; }
+[data-gs-brand="globalsims.app"] { --bg: #e7f7f4; --gs-canvas: #d3f1ea; --accent-line: #0f6f68; }
+[data-gs-brand="sdr-mesh.app"] { --bg: #fff6e8; --gs-canvas: #ffe8c8; --accent-line: #9a5b08; }
+[data-gs-brand="quietearth.app"] { --bg: #eef8f1; --gs-canvas: #d9f0e0; --accent-line: #146c38; }
+[data-gs-brand="globalhistory.app"] { --bg: #f7f1e8; --gs-canvas: #efe2d0; --accent-line: #8a4310; --text: #2a2118; --muted: #5c4a38; }
+[data-gs-brand="globalwarhistory.app"] { --bg: #f4efe8; --gs-canvas: #e7ddd2; --accent-line: #7a3e22; --text: #241c16; --muted: #56483c; }
+[data-gs-brand="globalbigfootsightings.app"] { --bg: #eef6ea; --gs-canvas: #dcecd4; --accent-line: #9a3d08; --text: #1b2414; --muted: #3f5134; }
+html { color-scheme: light; background: var(--gs-canvas); }
 body,
 main {
-  background: #122033;
+  background:
+    radial-gradient(48rem 22rem at 88% -4%, color-mix(in srgb, var(--accent-line) 28%, transparent), transparent 62%),
+    radial-gradient(36rem 18rem at 0% 12%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 58%),
+    var(--bg);
+  color: var(--text);
 }
+.gsb-header { background: color-mix(in srgb, var(--bg) 88%, white); border-bottom-color: var(--line); }
+.gsb-header .links a { color: var(--muted); }
+.gsb-header .links a.is-active,
+.gsb-header .links a:hover,
+.brand,
+.signin,
+.open { color: var(--text); }
+.wiki-search input[type="search"] { background: #fff; color: var(--text); border-color: var(--line-strong); }
+.wiki-lede, .wiki-body { color: var(--text); }
+.brand-foot, .gsb-preview-bar { background: color-mix(in srgb, var(--bg) 80%, white); color: var(--text); }
 .gs-hero {
   position: relative;
   width: 100vw;
@@ -32,7 +70,7 @@ main {
 .gs-hero[data-crop="sim"] img { transform: scale(1.18); object-position: var(--gs-hero-pos, 42% 48%); }
 .gs-hero[data-crop="map"] img { transform: scale(1.08); object-position: var(--gs-hero-pos, center 46%); }
 .gs-hero[data-crop="banner"] img { transform: scale(1.04); object-position: var(--gs-hero-pos, 70% center); }
-.gs-hero[data-crop="painting"] img { transform: scale(1.22); object-position: 84% center; }
+.gs-hero[data-crop="painting"] img { transform: none; object-position: center 42%; }
 .gs-hero__people {
   background:
     radial-gradient(circle at 72% 42%, rgba(255, 214, 140, .55), transparent 18%),
@@ -56,6 +94,11 @@ main {
   transform: translateX(-50%);
   width: min(72rem, calc(100% - 2.5rem));
   padding: 0 0 2.4rem;
+}
+.gs-hero h1,
+.gs-hero .wiki-eyebrow,
+.gs-hero .wiki-eyebrow a {
+  color: #f8fafc;
 }
 .gs-hero h1 {
   max-width: 18ch;
@@ -176,11 +219,11 @@ main {
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--gs-card-bg) 70%, transparent);
+  background: var(--gs-card-bg);
   color: var(--text);
   text-decoration: none;
   min-height: 100%;
-  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+  box-shadow: 0 10px 24px rgba(20, 32, 51, .10);
 }
 .wiki-card img,
 .wiki-card__people {
@@ -190,12 +233,11 @@ main {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center 42%;
-  transform: scale(1.28);
 }
 .wiki-card__people {
   background:
-    radial-gradient(circle at 70% 42%, rgba(255, 214, 140, .7), transparent 22%),
-    linear-gradient(115deg, #f59e0b, #fb7185 42%, #7c3aed 78%, #0ea5e9);
+    radial-gradient(circle at 70% 42%, rgba(255, 255, 255, .55), transparent 24%),
+    linear-gradient(115deg, hsl(var(--card-hue, 28) 82% 58%), hsl(calc(var(--card-hue, 28) + 46) 78% 52%) 48%, hsl(calc(var(--card-hue, 28) + 120) 70% 46%));
 }
 .wiki-card span { display: block; padding: .85rem 1rem 1rem; font-weight: 650; }
 .wiki-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem auto 0; }
@@ -246,7 +288,7 @@ dialog.gs-demo-modal form { display: flex; justify-content: flex-end; padding: .
 @media (max-width: 720px) {
   .gs-hero { min-height: 22rem; height: min(68vh, 32rem); }
   .gs-hero[data-crop="globe-fill"] img { transform: scale(2.2); }
-  .gs-hero[data-crop="painting"] img { object-position: 78% center; }
+  .gs-hero[data-crop="painting"] img { object-position: center 40%; }
   .gs-hero__copy { width: calc(100% - 1.5rem); padding-bottom: 1.5rem; }
   .gs-hero h1 { max-width: none; }
   .wiki-cards,

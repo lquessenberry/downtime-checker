@@ -35,9 +35,7 @@ final class WikiFragmentBuilder {
         $html .= '<section class="wiki-group wiki-group--' . $this->e($section) . '"><h2>' . $this->e($label) . ' (' . count($items) . ')</h2><ul class="wiki-list wiki-cards">';
         foreach ($items as $item) {
           $itemTitle = (string) ($item['title'] ?? '');
-          $card = $section === 'person'
-            ? $this->fallbackShot('globalstatus.app', 'person')
-            : $this->fallbackShot($domain, $section, $itemTitle);
+          $card = $this->cardShot($domain, $section, $itemTitle, (string) ($item['screenshot_url'] ?? ''), (string) ($item['screenshot_alt'] ?? ''));
           $html .= $this->listingCard((string) ($item['url'] ?? '#'), $itemTitle, $card);
         }
         $html .= '</ul></section>';
@@ -49,10 +47,11 @@ final class WikiFragmentBuilder {
 
     $pyrate = $index['pyrate'] ?? [];
     if ($pyrate) {
-      $card = $this->fallbackShot($domain, 'wiki');
       $html .= '<section class="wiki-group wiki-group--wiki"><h2>PyrateRadio (analog radio reference)</h2><ul class="wiki-list wiki-cards">';
       foreach ($pyrate as $item) {
-        $html .= $this->listingCard((string) ($item['url'] ?? '#'), (string) ($item['title'] ?? ''), $card);
+        $itemTitle = (string) ($item['title'] ?? '');
+        $card = $this->cardShot($domain, 'wiki', $itemTitle, (string) ($item['screenshot_url'] ?? ''), (string) ($item['screenshot_alt'] ?? ''));
+        $html .= $this->listingCard((string) ($item['url'] ?? '#'), $itemTitle, $card);
       }
       $html .= '</ul></section>';
     }
@@ -124,11 +123,6 @@ final class WikiFragmentBuilder {
 
     $refs = $page['map_references'] ?? [];
     $links = $page['globe_links'] ?? [];
-    if ($section === 'person') {
-      $refs = array_values(array_filter($refs, function ($ref) {
-        return $this->shotMatchesSubject((string) ($ref['screenshot_url'] ?? ''), (string) ($ref['screenshot_alt'] ?? ''), 'person');
-      }));
-    }
     if ($refs) {
       $html .= '<section class="wiki-map"><h2>Open on the Map</h2><div class="wiki-refs">';
       foreach ($refs as $ref) {
@@ -217,9 +211,15 @@ final class WikiFragmentBuilder {
     if ($section === 'person' && isset($people[$domain]) && is_array($people[$domain])) {
       $row = $people[$domain];
     }
+    if ($section === 'person') {
+      $art = $this->personArt($title);
+      if ($art !== []) {
+        $row = $art;
+      }
+    }
     $file = (string) ($row['file'] ?? '');
     $stem = (string) ($row['stem'] ?? '');
-    $webp = $file !== '' ? $base . $file : ($stem !== '' ? $base . $stem . '-wide.webp' : '');
+    $webp = str_starts_with($file, '/') ? $file : ($file !== '' ? $base . $file : ($stem !== '' ? $base . $stem . '-wide.webp' : ''));
     return [
       'webp' => $webp,
       'avif' => '',
@@ -279,12 +279,101 @@ final class WikiFragmentBuilder {
   }
 
   /**
-   * @param array{webp:string,alt:string} $card
+   * Listing cards prefer the entity's stored wiki screenshot, then a DAM asset
+   * whose subject matches the title.
+   *
+   * @return array{webp:string,alt:string,crop:string,position:string}
+   */
+  public function cardShot(string $domain, string $section, string $title, string $screenshot = '', string $screenshotAlt = ''): array {
+    if ($screenshot !== '') {
+      return [
+        'webp' => $screenshot,
+        'avif' => '',
+        'alt' => $this->woprAlt($screenshotAlt !== '' ? $screenshotAlt : ($title . ' on ' . $domain), $domain),
+        'crop' => 'map',
+        'position' => 'center 42%',
+        'credit' => '',
+      ];
+    }
+    $matched = $this->matchingDamShot($domain, $section, $title);
+    if ($matched !== []) {
+      return $matched;
+    }
+    return [
+      'webp' => '',
+      'avif' => '',
+      'alt' => $title,
+      'crop' => 'people-fallback',
+      'position' => 'center',
+      'credit' => '',
+      'hue' => (string) (hexdec(substr(sha1(strtolower($title)), 0, 2)) % 360),
+    ];
+  }
+
+  /**
+   * @return array<string, string>
+   */
+  private function personArt(string $title): array {
+    $hay = strtolower($title);
+    $arts = $this->shotMap()['people_art'] ?? [];
+    if (!is_array($arts)) {
+      return [];
+    }
+    foreach ($arts as $needle => $row) {
+      if (is_string($needle) && $needle !== '' && preg_match('/\b' . preg_quote($needle, '/') . '\b/', $hay) && is_array($row)) {
+        return $row;
+      }
+    }
+    return [];
+  }
+
+  /**
+   * @return array{webp:string,avif:string,alt:string,crop:string,position:string,credit:string}|array{}
+   */
+  private function matchingDamShot(string $domain, string $section, string $title): array {
+    $hay = strtolower($title);
+    $rules = [
+      'earthquake|seismic|quake' => 'simulation:earthquake',
+      'hurricane|cyclone|typhoon' => 'simulation:hurricane',
+      'volcano|eyjafjall' => 'simulation:volcano',
+      'wildfire|fire' => 'simulation:wildfire',
+      'ship|maritime|vessel|naval' => 'layer',
+      'air traffic|aircraft|flight|ads-b|adsb' => 'wiki',
+      'radio|sdr|am |fm ' => 'help',
+      'population|census' => 'place',
+      'battle|front|war' => 'domain:globalwarhistory.app',
+      'bigfoot|sighting|cryptid|almasty|almas' => 'domain:globalbigfootsightings.app',
+      'paul|exodus|bible|jerusalem' => 'domain:globalbiblehistory.app',
+    ];
+    foreach ($rules as $pattern => $target) {
+      if (!preg_match('/' . $pattern . '/i', $hay)) {
+        continue;
+      }
+      if (str_starts_with($target, 'simulation:')) {
+        return $this->fallbackShot($domain, 'simulation', substr($target, 11));
+      }
+      if (str_starts_with($target, 'domain:')) {
+        return $this->fallbackShot(substr($target, 7), 'wiki', $title);
+      }
+      return $this->fallbackShot($domain, $target, $title);
+    }
+    if ($section === 'person') {
+      $art = $this->personArt($title);
+      if ($art !== []) {
+        return $this->fallbackShot($domain, 'person', $title);
+      }
+    }
+    return [];
+  }
+
+  /**
+   * @param array{webp:string,alt:string,hue?:string} $card
    */
   private function listingCard(string $url, string $title, array $card): string {
     $html = '<li><a class="wiki-card" href="' . $this->e($url) . '">';
     if (($card['webp'] ?? '') === '') {
-      $html .= '<span class="wiki-card__people" aria-hidden="true"></span>';
+      $hue = preg_match('/^\d+$/', (string) ($card['hue'] ?? '')) ? (string) $card['hue'] : (string) (hexdec(substr(sha1(strtolower($title)), 0, 2)) % 360);
+      $html .= '<span class="wiki-card__people" style="--card-hue:' . $this->e($hue) . '" aria-hidden="true"></span>';
     }
     else {
       $html .= '<img src="' . $this->e($card['webp']) . '" alt="' . $this->e($card['alt']) . '" loading="lazy" decoding="async" width="640" height="360">';

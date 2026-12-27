@@ -138,15 +138,23 @@ final class FragmentController extends ControllerBase {
         'active' => $typeFilter === $slug,
       ];
     }
+    $shotNids = [];
+    foreach (array_merge($appEntries, $pyrateRows) as $shotRow) {
+      $shotNids[] = (int) ($shotRow['nid'] ?? 0);
+    }
+    $listingShots = $this->reader->wikiListingShots($shotNids);
     $grouped = [];
     foreach ($appEntries as $row) {
       if ($this->isRestricted($row) && !$this->canSeeRestricted()) {
         continue;
       }
       $g = (string) ($row['entry_type_label'] ?: 'Reference');
+      $shot = $listingShots[(int) ($row['nid'] ?? 0)] ?? [];
       $grouped[$g][] = [
         'title' => (string) $row['title'],
         'url' => $this->withPreview('/wiki/' . $row['slug'], $preview),
+        'screenshot_url' => (string) ($shot['screenshot_url'] ?? ''),
+        'screenshot_alt' => (string) ($shot['screenshot_alt'] ?? ''),
       ];
     }
     ksort($grouped);
@@ -168,7 +176,15 @@ final class FragmentController extends ControllerBase {
       'search_domain' => $activeDomain ?: 'globalstatus.app',
       'type_chips' => $typeChips,
       'groups' => $groups,
-      'pyrate' => array_map(fn ($r) => ['title' => (string) $r['title'], 'url' => $this->withPreview('/wiki/' . $r['slug'], $preview)], $pyrateRows),
+      'pyrate' => array_map(function ($r) use ($preview, $listingShots) {
+        $shot = $listingShots[(int) ($r['nid'] ?? 0)] ?? [];
+        return [
+          'title' => (string) $r['title'],
+          'url' => $this->withPreview('/wiki/' . $r['slug'], $preview),
+          'screenshot_url' => (string) ($shot['screenshot_url'] ?? ''),
+          'screenshot_alt' => (string) ($shot['screenshot_alt'] ?? ''),
+        ];
+      }, $pyrateRows),
       'ops' => array_map(fn ($r) => ['title' => (string) $r['title'], 'url' => $this->withPreview('/wiki/' . $r['slug'], $preview)], $opsRows),
     ];
     $cacheable = $this->isAnonymousPublic(\Drupal::request()) && $opsRows === [];

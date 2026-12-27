@@ -106,13 +106,18 @@ $person = $builder->pageHtml([
   'entry_type_label' => 'Person',
   'body_html' => '<p>Person reference.</p>',
   'map_references' => [[
+    'globe_url' => '/go/wiki/reference-person?kind=ref',
+    'app_domain' => 'globalstatus.app',
+    'link_title' => 'Open on the map',
     'screenshot_url' => '/modules/custom/gs_marketing/assets/landing/live-map-us-wide.webp',
     'screenshot_alt' => 'United States population map',
   ]],
   'wiki_index_url' => '/wiki',
   'news_index_url' => '/news',
 ]);
-$ok('person page rejects an unrelated population map', !str_contains($person, 'live-map-us-wide.webp') && str_contains($person, 'people-fallback'));
+preg_match('/<div class="gs-hero[\s\S]*?<\/div><\/div>/', $person, $personHero);
+$ok('person hero rejects an unrelated population map', isset($personHero[0]) && !str_contains($personHero[0], 'live-map-us-wide.webp') && str_contains($person, 'people-fallback'));
+$ok('person page keeps the wiki map screenshot and app link', str_contains($person, 'live-map-us-wide.webp') && str_contains($person, 'Open on the Map'));
 
 $biblePerson = $builder->pageHtml([
   'title' => 'Paul',
@@ -122,7 +127,21 @@ $biblePerson = $builder->pageHtml([
   'wiki_index_url' => '/wiki',
   'news_index_url' => '/news',
 ]);
-$ok('Bible history person page uses Will Casey artwork with credit', str_contains($biblePerson, 'section-people-bible-paintings-2560x1080.webp') && str_contains($biblePerson, 'Illustration by Will Casey'));
+$ok('Bible history person page uses Will Casey artwork with credit', str_contains($biblePerson, 'paul-mars-hill-athens.jpg') && str_contains($biblePerson, 'Illustration by Will Casey'));
+$ok('person hero does not use the composed banner with baked-in lettering', !str_contains($biblePerson, 'section-people-bible-paintings'));
+
+$shotIndex = $builder->indexHtml([
+  'title' => 'Global Status Wiki',
+  'search_domain' => 'globalstatus.app',
+  'groups' => [[
+    'label' => 'Place',
+    'items' => [
+      ['title' => 'Chicago', 'url' => '/wiki/chicago', 'screenshot_url' => '/sites/default/files/wiki-refs/chicago.webp', 'screenshot_alt' => 'Chicago on noglobe.app'],
+      ['title' => 'Los Alamos', 'url' => '/wiki/los-alamos', 'screenshot_url' => '/sites/default/files/wiki-refs/los-alamos.webp', 'screenshot_alt' => 'Los Alamos on globalstatus.app'],
+    ],
+  ]],
+]);
+$ok('listing cards use each entry screenshot', str_contains($shotIndex, 'wiki-refs/chicago.webp') && str_contains($shotIndex, 'wiki-refs/los-alamos.webp'));
 
 $escaped = $builder->pageHtml([
   'title' => '<script>alert(1)</script>',

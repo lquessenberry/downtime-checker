@@ -1,4 +1,9 @@
 /* Opt-in visual system for Drupal brand pages. Off until GS_DAM_VISUAL=1. */
+html[data-gs-visual="1"] body,
+html[data-gs-visual="1"] main {
+  background: #eef6fb;
+  color: #142033;
+}
 .gs-hero { display: none; }
 html[data-gs-visual="1"] .gs-hero { display: block; }
 html[data-gs-visual="1"] .gs-digest,

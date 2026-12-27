@@ -28,6 +28,8 @@ test('visual CSS uses full-width heroes and section patterns', () => {
   assert.match(visual, /data-gs-section="layer"/);
   assert.match(visual, /data-gs-section="simulation"/);
   assert.match(visual, /data-gs-section="news"/);
+  assert.match(visual, /color-scheme:\s*light/);
+  assert.match(visual, /--bg:\s*#e7f6ff/);
   assert.match(layout, /og:image:alt/);
   assert.match(wiki, /gsb-shell--visual/);
 });

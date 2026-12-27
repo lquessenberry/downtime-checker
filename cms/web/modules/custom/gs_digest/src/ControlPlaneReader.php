@@ -561,6 +561,55 @@ final class ControlPlaneReader {
     }
   }
 
+  /**
+   * First stored wiki screenshot for each page, used by listing cards.
+   *
+   * @param list<int> $nids
+   * @return array<int, array{screenshot_url:string, screenshot_alt:string}>
+   */
+  public function wikiListingShots(array $nids): array {
+    $nids = array_values(array_unique(array_filter(array_map('intval', $nids))));
+    if ($nids === []) {
+      return [];
+    }
+    $marks = implode(',', array_fill(0, count($nids), '?'));
+    $sql = "SELECT wp.field_wiki_page_target_id AS nid,
+        n.title AS ref_title,
+        fm.uri AS screenshot_uri
+      FROM node_field_data n
+      INNER JOIN node__field_wiki_page wp ON wp.entity_id = n.nid
+      LEFT JOIN node__field_sort_delta sd ON sd.entity_id = n.nid
+      LEFT JOIN node__field_screenshot sh ON sh.entity_id = n.nid
+      LEFT JOIN file_managed fm ON fm.fid = sh.field_screenshot_target_id
+      WHERE n.type = 'gs_wiki_reference' AND n.status = 1
+        AND wp.field_wiki_page_target_id IN ($marks)
+      ORDER BY COALESCE(sd.field_sort_delta_value, 0) ASC, n.nid ASC";
+    try {
+      $st = $this->pdo()->prepare($sql);
+      $st->execute($nids);
+      $out = [];
+      foreach ($st->fetchAll() as $row) {
+        $nid = (int) ($row['nid'] ?? 0);
+        if ($nid < 1 || isset($out[$nid])) {
+          continue;
+        }
+        $uri = (string) ($row['screenshot_uri'] ?? '');
+        if (!str_starts_with($uri, 'public://')) {
+          continue;
+        }
+        $out[$nid] = [
+          'screenshot_url' => '/sites/default/files/' . substr($uri, strlen('public://')),
+          'screenshot_alt' => (string) ($row['ref_title'] ?? ''),
+        ];
+      }
+      return $out;
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('gs_digest')->error('wikiListingShots failed: @msg', ['@msg' => $e->getMessage()]);
+      return [];
+    }
+  }
+
   public function listWikiPagesForReferences(bool $includePyrateradio = TRUE, int $limit = 1000): array {
     $limit = max(1, min(2000, $limit));
     $spaces = $includePyrateradio ? "('app_reference', 'pyrateradio')" : "('app_reference')";

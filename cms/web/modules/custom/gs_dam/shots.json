@@ -80,10 +80,74 @@
   },
   "people": {
     "globalbiblehistory.app": {
-      "file": "composed/section-people-bible-paintings-2560x1080.webp",
+      "file": "",
+      "crop": "people-fallback",
+      "position": "center",
+      "alt": "People section design with warm portrait rings and a gold-to-coral gradient"
+    }
+  },
+  "people_art": {
+    "paul": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/paul-mars-hill-athens.jpg",
       "crop": "painting",
-      "position": "82% center",
-      "alt": "Illustration by Will Casey for Global Bible History, a teacher speaking with listeners on a rocky hillside above an ancient city",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a speaker addressing seated listeners on a rocky hill below the Acropolis",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "daniel": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/daniel-in-the-lions-den.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a man standing among lions in a stone den",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "elijah": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/elijah-mount-carmel-fire.jpg",
+      "crop": "painting",
+      "position": "center 40%",
+      "alt": "Illustration by Will Casey for Global Bible History, fire falling on a stone altar on a mountain",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "noah": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/noahs-ark-mount-ararat-rainbow.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a wooden ark resting on a mountain under a rainbow",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "ruth": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, two women walking through grain fields toward a town",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "naomi": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, two women walking through grain fields toward a town",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "solomon": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/solomons-temple-jerusalem.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a stone temple on a hill above an ancient city",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "david": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/david-and-goliath-elah-valley.jpg",
+      "crop": "painting",
+      "position": "center 42%",
+      "alt": "Illustration by Will Casey for Global Bible History, a young shepherd facing a tall warrior in a valley",
+      "credit": "Illustration by Will Casey for Global Bible History."
+    },
+    "jesus": {
+      "file": "/modules/custom/gs_dam/assets/will/bible-pictures/sermon-on-the-mount-galilee.jpg",
+      "crop": "painting",
+      "position": "center 46%",
+      "alt": "Illustration by Will Casey for Global Bible History, a teacher seated on a grassy hillside speaking to a crowd beside a lake",
       "credit": "Illustration by Will Casey for Global Bible History."
     }
   },
