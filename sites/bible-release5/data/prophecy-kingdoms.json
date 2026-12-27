@@ -6,14 +6,14 @@
       "index": 0,
       "era": "Babylon (Stage 1)",
       "title": "Neo-Babylonian Core Kingdom",
-      "dateLabel": "606–586 BC",
-      "yearStart": -606,
+      "dateLabel": "605–586 BC",
+      "yearStart": -605,
       "yearEnd": -586,
       "statue": "Head of Gold (Dan 2:32, 37–38)",
       "beast": "Winged Lion (Dan 7:4)",
       "color": "#eab308",
       "scripture": "Daniel 2:37-38; Daniel 7:4; 2 Kings 24:1",
-      "summary": "Nebuchadnezzar II establishes Babylon's golden supremacy over Mesopotamia and takes the first Judean captives (including Daniel) in 606/605 BC.",
+      "summary": "Nebuchadnezzar II establishes Babylon's golden supremacy over Mesopotamia and takes the first Judean captives (including Daniel) in 605 BC.",
       "camera": {
         "lat": 33,
         "lon": 41.5,
@@ -22,8 +22,8 @@
       "territories": [
         {
           "id": "bab-core",
-          "name": "Babylon — Core Empire (606–586 BC)",
-          "shortName": "BABYLON\n(606–586 BC)",
+          "name": "Babylon — Core Empire (605–586 BC)",
+          "shortName": "BABYLON\n(605–586 BC)",
           "color": "#eab308",
           "alpha": 0.36,
           "center": [
@@ -64,7 +64,7 @@
               35.6
             ]
           ],
-          "dateLabel": "606–586 BC",
+          "dateLabel": "605–586 BC",
           "scripture": "Daniel 2:37-38",
           "desc": "Heartland of the Head of Gold along the Euphrates and Tigris rivers, centered on Babylon."
         }
@@ -74,10 +74,10 @@
           "name": "Babylon (Capital — Head of Gold)",
           "lat": 32.5364,
           "lon": 44.4208,
-          "dateLabel": "606–539 BC",
+          "dateLabel": "605–539 BC",
           "color": "#facc15",
           "scripture": "Daniel 2:37-38; Daniel 4:30",
-          "desc": "Royal capital of Nebuchadnezzar II where Daniel interpreted the great metallic image."
+          "desc": "Royal capital of Nebuchadnezzar II where Daniel interpreted the great metallic image. Historical note: Daniel 2 shows Babylon as the head of gold, and Daniel told Nebuchadnezzar, “Thou art this head of gold” (Dan 2:38). Daniel 7 pictures the same kingdom as a lion with eagle's wings. Nebuchadnezzar II (605–562 BC) rebuilt Babylon with the Ishtar Gate, the Processional Way and great walls, and Babylon ruled the Near East until it fell to Cyrus of Persia in 539 BC."
         },
         {
           "name": "Carchemish (Babylonian Victory)",
@@ -284,7 +284,7 @@
           "dateLabel": "539–331 BC",
           "color": "#cbd5e1",
           "scripture": "Daniel 8:2; Esther 1:2; Nehemiah 1:1",
-          "desc": "Winter palace of the Persian kings where Daniel saw the Ram & Goat vision and Esther became queen."
+          "desc": "Winter palace of the Persian kings where Daniel saw the Ram & Goat vision and Esther became queen. Historical note: Daniel 2 shows Medo-Persia as the breast and arms of silver, and Daniel 7 as a bear raised up on one side, with three ribs in its mouth. Cyrus the Great united the Medes and Persians, with Persia becoming the stronger partner, and took Babylon in 539 BC. The empire stretched from India to Ethiopia and was ruled through provinces and royal roads until Alexander defeated Darius III in 331 BC."
         },
         {
           "name": "Ecbatana (Median Capital)",
@@ -669,7 +669,7 @@
           "dateLabel": "331 BC",
           "color": "#d97706",
           "scripture": "Daniel 8:7",
-          "desc": "Alexander decisively defeats Darius III, ending the Medo-Persian Empire."
+          "desc": "Alexander decisively defeats Darius III, ending the Medo-Persian Empire. Historical note: Daniel 2 shows Greece as the belly and thighs of brass, and Daniel 7 as a leopard with four wings, picturing speed. Alexander the Great crossed into Asia in 334 BC and defeated Persia at Issus and Gaugamela, reaching as far as India before he died in Babylon in 323 BC. His empire was then divided among his generals, chiefly the four kingdoms of Cassander, Lysimachus, Ptolemy and Seleucus, matching the four heads of the leopard."
         },
         {
           "name": "Alexandria (Founded by Alexander)",
@@ -1054,7 +1054,7 @@
           "dateLabel": "168 BC–AD 476",
           "color": "#ef4444",
           "scripture": "Daniel 2:40; Acts 28:16",
-          "desc": "Capital of the fourth world empire; Paul preached here in AD 60–62."
+          "desc": "Capital of the fourth world empire; Paul preached here in AD 60–62. Historical note: Daniel 2 shows Rome as the legs of iron, and Daniel 7 as a fourth beast, dreadful and terrible, with iron teeth. Rome defeated Macedon at Pydna in 168 BC, Pompey took Jerusalem in 63 BC, and under Augustus the empire brought the peace in which Jesus was born. Roman governors ruled Judea, and Roman soldiers crucified Jesus and destroyed Jerusalem in AD 70."
         },
         {
           "name": "Pydna (Rome Defeats Greece)",
@@ -1721,7 +1721,7 @@
   "symbolChart": [
     {
       "kingdom": "Babylon",
-      "dates": "606–539 BC",
+      "dates": "605–539 BC",
       "dan2": "Head of Gold (2:32, 37–38)",
       "dan7": "Winged Lion (7:4)",
       "dan8": "— (already falling)",
