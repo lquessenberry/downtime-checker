@@ -413,6 +413,10 @@
     }
     out.push('<span class="bf-event be-event" data-year-start="' + esc(item.yearStart) + '" data-year-end="' + esc(item.yearEnd) + '">' +
       '<span class="bf-text">' + esc(item.summary || "") + "</span></span>");
+    if (item.xlKey === "bt-wk-era-5" && root.GsaBibleScenesHtml) {
+      var kingdomPic = root.GsaBibleScenesHtml(item.xlKey + "|" + item.name);
+      if (kingdomPic) out.splice(1, 0, kingdomPic);
+    }
     if (data && data.kingdoms && data.kingdoms.length) {
       var sameRegion = data.kingdoms.filter(function (k) { return k.region === item.region; });
       var list = sameRegion.length >= 3 ? sameRegion : data.kingdoms.slice(0, 14);

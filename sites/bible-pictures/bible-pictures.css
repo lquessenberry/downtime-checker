@@ -67,3 +67,6 @@
     bottom: auto !important;
   }
 }
+
+/* GS-342: show complete museum objects, coins, and monuments without cropping. */
+.bsp-img[src*="/intertest-"] { object-fit: contain; background: #080e1b; }
