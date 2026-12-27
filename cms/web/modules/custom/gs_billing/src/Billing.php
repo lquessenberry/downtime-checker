@@ -858,23 +858,45 @@ final class Billing {
    * @param array<string, mixed> $obj
    */
   private function stripeRefundObject(array $obj, int $now): string {
+    // A failed or canceled refund moved no money.
+    if (in_array((string) ($obj['status'] ?? ''), ['failed', 'canceled'], TRUE)) {
+      return 'ignored';
+    }
     $charge = [
       'id' => (string) ($obj['charge'] ?? ''),
       'payment_intent' => (string) ($obj['payment_intent'] ?? ''),
       'invoice' => (string) ($obj['invoice'] ?? ''),
       'metadata' => is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [],
       'refund_amount' => (int) ($obj['amount'] ?? 0),
+      // Keep the refund id so a replay of the same refund is counted once.
+      'refund_id' => (string) ($obj['id'] ?? ''),
+      'refund_object' => TRUE,
     ];
     return $this->stripeChargeRefunded($charge, $now);
   }
 
   /**
-   * Marks a matching payment refunded and ends the linked subscription.
-   * Safe to run twice: an already refunded payment stays refunded.
+   * Applies a Stripe refund to the matching payment.
+   *
+   * A full refund marks the payment and invoice refunded, ends the linked
+   * subscription in Drupal, and cancels it in Stripe.
+   *
+   * A partial refund keeps the subscription and the customer's access active,
+   * leaves the payment and invoice as they are, and records the refunded
+   * amount. When later partial refunds add up to the full charge, the refund
+   * is treated as a full refund.
+   *
+   * Safe to run twice: the refunded amount is a cumulative total (or a sum of
+   * distinct refund ids), so a replayed event does not count twice.
    *
    * @param array<string, mixed> $obj
    */
   private function stripeChargeRefunded(array $obj, int $now): string {
+    // charge.refund.updated carries a Refund object, not a Charge: its amount
+    // is one refund's amount, so read it the same way as refund.created.
+    if (self::isRefundObject($obj)) {
+      return $this->stripeRefundObject($obj, $now);
+    }
     $obj = $this->enrichRefundObject($obj);
     $refs = $this->stripeRefundRefs($obj);
     $refundKey = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
@@ -882,7 +904,15 @@ final class Billing {
       \Drupal::keyValue('gs_billing_refunds')->set($refundKey, ['at' => $now]);
     }
     $payment = $this->paymentForRefund($refs);
-    $full = $this->refundIsFull($obj);
+    $state = $this->recordRefundProgress($obj, $payment, $refs, $now);
+    $full = $state['full'];
+    if (!$full) {
+      if (!$payment && !$this->subscriptionFromRefund($obj) && !$this->donationForRefundLookup($refs)) {
+        $this->rememberUnmatchedRefund($obj, $refs, $now);
+        return 'unknown';
+      }
+      return 'partially_refunded';
+    }
     if ($payment && $payment->get('field_payment_status')->value !== 'refunded') {
       $payment->set('field_payment_status', 'refunded')->save();
     }
@@ -897,23 +927,16 @@ final class Billing {
     if (!$sub) {
       $sub = $this->subscriptionFromRefund($obj);
     }
-    if ($full && $invoice && $invoice->get('field_invoice_status')->value !== 'refunded') {
+    if ($invoice && $invoice->get('field_invoice_status')->value !== 'refunded') {
       $invoice->set('field_invoice_status', 'refunded')->save();
     }
-    // A partial refund keeps the existing Drupal cancel. Stripe is canceled
-    // only when the charge is fully refunded, so a partial refund cannot stop
-    // a subscription the customer still pays for.
     if ($sub && !in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
       $sub->set('field_sub_status', 'canceled')->set('field_ended_on', self::iso($now))->save();
-      if ($full) {
-        $this->cancelStripeSubscription($sub);
-      }
+      $this->cancelStripeSubscription($sub);
       return 'refunded';
     }
     if ($sub) {
-      if ($full) {
-        $this->cancelStripeSubscription($sub);
-      }
+      $this->cancelStripeSubscription($sub);
       return 'already_refunded';
     }
     $donation = $this->donationForRefund($refs) ?? $this->donationFromRetrievedSession($refs);
@@ -924,6 +947,193 @@ final class Billing {
       $this->rememberUnmatchedRefund($obj, $refs, $now);
     }
     return $payment ? 'refunded' : 'unknown';
+  }
+
+  /**
+   * Whether a refund webhook fully refunds its charge.
+   *
+   * Records the refunded amount the same way refund handling does, so callers
+   * (gs_commerce) can keep a partially refunded subscription active. A failed
+   * or canceled refund object is not a refund.
+   *
+   * @param array<string, mixed> $obj
+   */
+  public function stripeRefundIsFull(array $obj, bool $refundObject = FALSE, ?int $now = NULL): bool {
+    $now ??= $this->time->getRequestTime();
+    if ($refundObject || self::isRefundObject($obj)) {
+      if (in_array((string) ($obj['status'] ?? ''), ['failed', 'canceled'], TRUE)) {
+        return FALSE;
+      }
+      $obj = [
+        'id' => (string) ($obj['charge'] ?? ''),
+        'payment_intent' => (string) ($obj['payment_intent'] ?? ''),
+        'invoice' => (string) ($obj['invoice'] ?? ''),
+        'metadata' => is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [],
+        'refund_amount' => (int) ($obj['amount'] ?? 0),
+        'refund_id' => (string) ($obj['id'] ?? ''),
+        'refund_object' => TRUE,
+      ];
+    }
+    $obj = $this->enrichRefundObject($obj);
+    $refs = $this->stripeRefundRefs($obj);
+    $payment = $this->paymentForRefund($refs);
+    return $this->recordRefundProgress($obj, $payment, $refs, $now)['full'];
+  }
+
+  /**
+   * Refunded amount in cents recorded for a payment, or 0.
+   */
+  public function refundedCentsForPayment(int $paymentId): int {
+    $row = \Drupal::keyValue('gs_billing_refund_totals')->get('payment:' . $paymentId);
+    return is_array($row) ? (int) ($row['refunded_cents'] ?? 0) : 0;
+  }
+
+  /**
+   * Records how much of a charge has been refunded and whether that is full.
+   *
+   * Charge events carry the cumulative amount_refunded, which is stored as the
+   * highest value seen, so replays and out-of-order deliveries cannot lower or
+   * double it. Refund objects carry one refund's amount and are summed by
+   * refund id. The state is stored under the payment and under every Stripe
+   * ref, so events that arrive before the payment is linked still add up.
+   *
+   * @param array<string, mixed> $obj
+   * @param string[] $refs
+   *
+   * @return array{full: bool, refunded_cents: int, amount_cents: int}
+   */
+  private function recordRefundProgress(array $obj, ?\Drupal\node\NodeInterface $payment, array $refs, int $now): array {
+    $store = \Drupal::keyValue('gs_billing_refund_totals');
+    $keys = [];
+    if ($payment) {
+      $keys[] = 'payment:' . $payment->id();
+    }
+    foreach ($refs as $ref) {
+      if (preg_match('/^(ch|pi|cs|in)_/', $ref)) {
+        $keys[] = 'ref:' . $ref;
+      }
+    }
+    $keys = array_values(array_unique($keys));
+    $state = ['amount_cents' => 0, 'cumulative' => 0, 'refunds' => [], 'full' => FALSE, 'charge_known' => FALSE];
+    foreach ($keys as $key) {
+      $row = $store->get($key);
+      if (!is_array($row)) {
+        continue;
+      }
+      $state['amount_cents'] = max($state['amount_cents'], (int) ($row['amount_cents'] ?? 0));
+      $state['cumulative'] = max($state['cumulative'], (int) ($row['cumulative'] ?? 0));
+      $state['full'] = $state['full'] || !empty($row['full']);
+      $state['charge_known'] = $state['charge_known'] || !empty($row['charge_known']);
+      foreach ((array) ($row['refunds'] ?? []) as $rid => $cents) {
+        $state['refunds'][(string) $rid] = (int) $cents;
+      }
+    }
+
+    $isRefundObject = !empty($obj['refund_object']);
+    $chargeAmount = 0;
+    if (isset($obj['charge_amount'])) {
+      $chargeAmount = (int) $obj['charge_amount'];
+    }
+    elseif (!$isRefundObject && isset($obj['amount'])) {
+      $chargeAmount = (int) $obj['amount'];
+    }
+    if ($chargeAmount > 0) {
+      $state['amount_cents'] = $chargeAmount;
+      $state['charge_known'] = TRUE;
+    }
+    if ($state['amount_cents'] <= 0 && $payment) {
+      $state['amount_cents'] = (int) $payment->get('field_amount_cents')->value;
+    }
+
+    if (isset($obj['amount_refunded'])) {
+      $state['cumulative'] = max($state['cumulative'], (int) $obj['amount_refunded']);
+      $state['charge_known'] = TRUE;
+    }
+    if (array_key_exists('refunded', $obj)) {
+      $state['charge_known'] = TRUE;
+      if (!empty($obj['refunded'])) {
+        $state['full'] = TRUE;
+      }
+    }
+    foreach ((array) ($obj['refunds']['data'] ?? []) as $refund) {
+      if (is_array($refund) && !empty($refund['id']) && !in_array((string) ($refund['status'] ?? ''), ['failed', 'canceled'], TRUE)) {
+        $state['refunds'][(string) $refund['id']] = (int) ($refund['amount'] ?? 0);
+      }
+    }
+    $refundId = (string) ($obj['refund_id'] ?? '');
+    if ($isRefundObject && $refundId !== '') {
+      $state['refunds'][$refundId] = (int) ($obj['refund_amount'] ?? 0);
+    }
+
+    $refunded = max($state['cumulative'], array_sum($state['refunds']));
+    if ($state['amount_cents'] > 0 && $refunded >= $state['amount_cents']) {
+      $state['full'] = TRUE;
+    }
+    // Older refund events carry no amounts and no refunded flag. Keep the
+    // previous behavior for those and treat them as full refunds, unless the
+    // charge was read and says otherwise.
+    $hasAmounts = isset($obj['amount_refunded']) || isset($obj['refund_amount']) || (!$isRefundObject && isset($obj['amount']));
+    if (!$state['full'] && !array_key_exists('refunded', $obj) && !$hasAmounts && !$state['charge_known'] && $refunded === 0) {
+      $state['full'] = TRUE;
+    }
+    if ($state['full'] && $refunded === 0 && $state['amount_cents'] > 0) {
+      $refunded = $state['amount_cents'];
+      $state['cumulative'] = $refunded;
+    }
+
+    $saved = [
+      'amount_cents' => $state['amount_cents'],
+      'cumulative' => $state['cumulative'],
+      'refunded_cents' => $refunded,
+      'refunds' => $state['refunds'],
+      'full' => $state['full'],
+      'charge_known' => $state['charge_known'],
+      'at' => $now,
+    ];
+    foreach ($keys as $key) {
+      $store->set($key, $saved);
+    }
+    if ($payment) {
+      $this->noteRefundedAmount($payment, $refunded, $state['amount_cents'], $state['full']);
+    }
+    return ['full' => $state['full'], 'refunded_cents' => $refunded, 'amount_cents' => $state['amount_cents']];
+  }
+
+  /**
+   * Writes the refunded amount on the payment notes, replacing the earlier line.
+   */
+  private function noteRefundedAmount(\Drupal\node\NodeInterface $payment, int $refunded, int $amount, bool $full): void {
+    if (!$payment->hasField('field_notes') || $refunded <= 0) {
+      return;
+    }
+    $line = sprintf('Stripe refunded %d of %d cents%s.', $refunded, $amount, $full ? ' (full refund)' : ' (partial refund)');
+    $old = (string) ($payment->get('field_notes')->value ?? '');
+    $pattern = '/^Stripe refunded \d+ of \d+ cents( \((full|partial) refund\))?\.$/m';
+    $new = preg_match($pattern, $old) ? (string) preg_replace($pattern, $line, $old) : trim($old . "\n" . $line);
+    if ($new !== $old) {
+      $format = $payment->get('field_notes')->format;
+      $payment->set('field_notes', ['value' => $new, 'format' => $format])->save();
+    }
+  }
+
+  /**
+   * Finds a donation for these refs without changing it.
+   *
+   * @param string[] $refs
+   */
+  private function donationForRefundLookup(array $refs): bool {
+    $donations = \Drupal::keyValue('gs_billing_donations');
+    foreach ($refs as $ref) {
+      if (is_array($donations->get($ref))) {
+        return TRUE;
+      }
+      foreach ($donations->getAll() as $stored) {
+        if (is_array($stored) && in_array($ref, [(string) ($stored['session'] ?? ''), (string) ($stored['payment_intent'] ?? ''), (string) ($stored['charge'] ?? '')], TRUE)) {
+          return TRUE;
+        }
+      }
+    }
+    return FALSE;
   }
 
   /**
@@ -938,7 +1148,8 @@ final class Billing {
     if ($chargeId === '' && str_starts_with((string) ($obj['id'] ?? ''), 'ch_')) {
       $chargeId = (string) $obj['id'];
     }
-    if ($chargeId !== '' && ($this->stripeObjectId($obj['payment_intent'] ?? '') === '' || empty($obj['metadata']))) {
+    $needsTotals = !empty($obj['refund_object']) && (!isset($obj['amount_refunded']) || !array_key_exists('refunded', $obj));
+    if ($chargeId !== '' && ($needsTotals || $this->stripeObjectId($obj['payment_intent'] ?? '') === '' || empty($obj['metadata']))) {
       $charge = $this->stripeGateway()->retrieve('/charges/' . rawurlencode($chargeId));
       if ($charge) {
         $obj['charge'] = $chargeId;
@@ -953,6 +1164,9 @@ final class Billing {
         }
         if (!array_key_exists('amount', $obj) && isset($charge['amount'])) {
           $obj['amount'] = (int) $charge['amount'];
+        }
+        if (isset($charge['amount'])) {
+          $obj['charge_amount'] = (int) $charge['amount'];
         }
         if (!array_key_exists('amount_refunded', $obj) && isset($charge['amount_refunded'])) {
           $obj['amount_refunded'] = (int) $charge['amount_refunded'];
@@ -977,25 +1191,12 @@ final class Billing {
   }
 
   /**
-   * Full refunds cancel Stripe. Unknown amounts keep the older Drupal cancel
-   * and do not call Stripe, because a partial refund must not stop billing.
+   * Whether a webhook object is a Stripe Refund (re_...) rather than a Charge.
    *
    * @param array<string, mixed> $obj
    */
-  private function refundIsFull(array $obj): bool {
-    if (array_key_exists('refunded', $obj)) {
-      return !empty($obj['refunded']);
-    }
-    $amount = (int) ($obj['amount'] ?? 0);
-    $refunded = (int) ($obj['amount_refunded'] ?? 0);
-    if ($amount > 0 && $refunded > 0) {
-      return $refunded >= $amount;
-    }
-    $refundAmount = (int) ($obj['refund_amount'] ?? 0);
-    if ($amount > 0 && $refundAmount > 0) {
-      return $refundAmount >= $amount;
-    }
-    return FALSE;
+  private static function isRefundObject(array $obj): bool {
+    return ($obj['object'] ?? '') === 'refund' || str_starts_with((string) ($obj['id'] ?? ''), 're_');
   }
 
   private function subscriptionEnded(NodeInterface $sub): bool {

@@ -132,14 +132,28 @@ final class Checkout {
       return $this->sessionCompleted($obj);
     }
     if (in_array($type, ['charge.refunded', 'charge.refund.updated', 'refund.created', 'refund.updated'], TRUE)) {
-      $ref = (string) ($obj['payment_intent'] ?? $obj['charge'] ?? $obj['id'] ?? '');
-      $commerce = $this->entitlements->refundByRef($ref);
-      if ($commerce === 'unknown' && !empty($obj['charge'])) {
-        $commerce = $this->entitlements->refundByRef((string) $obj['charge']);
+      // refund.* events and charge.refund.updated carry a Refund object.
+      $refundObject = str_starts_with($type, 'refund.') || ($obj['object'] ?? '') === 'refund' || str_starts_with((string) ($obj['id'] ?? ''), 're_');
+      if ($refundObject && in_array((string) ($obj['status'] ?? ''), ['failed', 'canceled'], TRUE)) {
+        return 'ignored';
+      }
+      // A partial refund keeps the Commerce subscription and access active.
+      // Only a full refund, or partial refunds that add up to the full charge,
+      // revokes it.
+      $full = $this->billing->stripeRefundIsFull($obj, $refundObject);
+      $commerce = 'unknown';
+      foreach ($this->refundRefs($obj) as $ref) {
+        $commerce = $this->entitlements->refundByRef($ref, $full);
+        if ($commerce !== 'unknown') {
+          break;
+        }
       }
       $billing = $this->billing->handleStripeEvent($event);
       if (in_array($commerce, ['refunded', 'already_refunded'], TRUE) || in_array($billing, ['refunded', 'already_refunded', 'donation_refunded'], TRUE)) {
         return 'refunded';
+      }
+      if ($commerce === 'partially_refunded' || $billing === 'partially_refunded') {
+        return 'partially_refunded';
       }
       return $commerce !== 'unknown' ? $commerce : $billing;
     }
@@ -251,6 +265,32 @@ final class Checkout {
     $order->setData('uid', $uid);
     $order->save();
     return $order;
+  }
+
+
+  /**
+   * Stripe refs a refund event can be matched by, most specific first.
+   *
+   * Commerce grants are stored under the Checkout session id, which a refund
+   * event carries only in metadata.
+   *
+   * @param array<string, mixed> $obj
+   *
+   * @return string[]
+   */
+  private function refundRefs(array $obj): array {
+    $refs = [];
+    $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
+    foreach ([$obj['payment_intent'] ?? '', $obj['charge'] ?? '', $obj['id'] ?? '', $meta['checkout_session'] ?? '', $meta['session'] ?? ''] as $val) {
+      if (is_array($val)) {
+        $val = (string) ($val['id'] ?? '');
+      }
+      $val = (string) $val;
+      if ($val !== '' && !in_array($val, $refs, TRUE)) {
+        $refs[] = $val;
+      }
+    }
+    return $refs;
   }
 
 }

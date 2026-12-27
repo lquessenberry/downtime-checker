@@ -138,13 +138,27 @@ final class EntitlementBridge {
     }
   }
 
-  public function refundByRef(string $ref): string {
+  /**
+   * Revokes a Commerce grant after a full refund.
+   *
+   * A partial refund ($full = FALSE) keeps the subscription, access, and
+   * payment as they are, and does not mark the grant refunded, so a later
+   * partial refund that completes the full amount can still revoke it.
+   */
+  public function refundByRef(string $ref, bool $full = TRUE): string {
     $row = $this->lookup($ref);
     if (!$row) {
       return 'unknown';
     }
     if (!empty($row['refunded'])) {
       return 'already_refunded';
+    }
+    if (!$full) {
+      if (empty($row['partially_refunded'])) {
+        $row['partially_refunded'] = TRUE;
+        $this->remember($ref, $row);
+      }
+      return 'partially_refunded';
     }
     if (!empty($row['subscription'])) {
       $sub = $this->etm->getStorage('node')->load((int) $row['subscription']);
