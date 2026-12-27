@@ -177,6 +177,11 @@
     },
     {
       "group": "bible-era-2",
+      "name": "Ten Plagues of Egypt (Exodus 7–12)",
+      "attrs": "data-xl-toggle=bex-ten-plagues data-xl-sub=Exodus, Conquest & Judges"
+    },
+    {
+      "group": "bible-era-2",
       "name": "Egypt, Hittites & the Judges World (c. 1400–1200 BC)",
       "attrs": "data-xl-toggle=bej-judges-world data-xl-sub=Exodus, Conquest & Judges"
     },
