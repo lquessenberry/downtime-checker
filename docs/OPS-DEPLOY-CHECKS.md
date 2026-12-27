@@ -15,6 +15,9 @@ php cms/tests/cache-headers/proxy-config-test.php
 php cms/tests/go-redirect/redirect-unit.php
 cd cms/wiki-front && npm ci && npm test && npm run build
 python3 scripts/smoke-live-domains.py --offline-config
+python3 cms/tests/ops/gsapp-live-baseline-test.py
+python3 cms/tests/ops/persist-gsapp-machine-test.py
+python3 scripts/nginx-t-gsapp.py
 python3 scripts/persist-gsapp-machine.py --all
 ```
 
@@ -41,9 +44,12 @@ python3 scripts/persist-gsapp-machine.py globalstatus.app
 GS_ALLOW_FLY_UPDATE=1 python3 scripts/persist-gsapp-machine.py globalstatus.app --apply
 ```
 
-The script is dry-run by default and preserves machine files it is not replacing.
+The script is dry-run by default, fails if it cannot read the current machine,
+and preserves every existing machine file, including landing media and visuals.
+After `--apply` it re-reads the machine and fails if any file disappeared.
 Keep BusyBox `crond` and the existing crontabs on globalstatus, noglobe, and
-bigfoot. `nginx.gsa.conf` is for `globalstatus-stage` only.
+bigfoot. Volume apps keep nginx in the image. `nginx.gsa.conf` is for
+`globalstatus-stage` only.
 
 ## Indexing switch
 
@@ -52,9 +58,13 @@ noindex. Set `GS_PUBLIC_INDEX=1` only after Lee approves live wiki/news indexing
 
 ## Cost
 
-Keeping `globalstatus-cms-stage` always on uses the existing 512 MB machine.
-`cms/docs/FLY-DEPLOY.md` estimates about $3.90/month always-on versus about
-$0.60/month with auto-stop. No new machine, volume, IP, or RAM is added.
+`cms/fly.toml` keeps auto-stop (`auto_stop_machines = 'stop'`,
+`min_machines_running = 0`) so this change does not raise hosting cost.
+Keeping `globalstatus-cms-stage` always on is an option for Lee: it uses the
+existing 512 MB machine and `cms/docs/FLY-DEPLOY.md` estimates about
+$3.90/month always-on versus about $0.60/month with auto-stop. Always-on would
+avoid idle 502s while the CMS serves the nine live domains. No new machine,
+volume, IP, or RAM is added.
 
 ## Rollback
 

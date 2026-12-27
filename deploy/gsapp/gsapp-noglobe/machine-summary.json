@@ -1,0 +1,23 @@
+{
+  "app": "gsapp-noglobe",
+  "image": "registry.fly.io/gsapp-noglobe:wikilink-aerial-fp811-20261226@sha256:a11e7c5bc2d7bacb0d3fceb8828fb074c80b9887bcdc2ba9323236d963d89724",
+  "mounts": [
+    {
+      "encrypted": true,
+      "path": "/usr/share/noglobe-board",
+      "size_gb": 1,
+      "volume": "vol_rkl70n6ok7mxymwv",
+      "name": "noglobe_board"
+    }
+  ],
+  "machine_file_paths": [
+    "/usr/share/nginx/html/brand-home.html",
+    "/usr/share/nginx/html/methodology/index.html",
+    "/usr/share/nginx/html/landing-media/demo-poster.webp",
+    "/usr/share/nginx/html/landing-media/gallery-1.webp",
+    "/usr/share/nginx/html/landing-media/gallery-2.webp",
+    "/usr/share/nginx/html/landing-media/gallery-3.webp",
+    "/usr/share/nginx/html/landing-media/hero-app.webp"
+  ],
+  "nginx_from_machine_files": false
+}

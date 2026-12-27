@@ -97,7 +97,7 @@ on that page are for `iad`/`ewr`, the cheapest regions; `dfw` may be slightly hi
 | Shared IPv4, IPv6, `*.fly.dev` cert | free (first 10 certs free) | **$0.00** |
 | Egress | $0.02/GB North America | **< $0.05** |
 | **Total (auto-stop, SQLite)** | | **≈ $0.60/month** |
-| Same, machine always on (`min_machines_running = 1`) | | ≈ $3.90/month |
+| Same, machine always on (`min_machines_running = 1`) | | ≈ $3.90/month. Optional for Lee; `cms/fly.toml` keeps auto-stop so this PR does not raise cost. |
 | + Fly MPG Developer, if chosen | $4.00/month | ≈ $4.60–$7.90/month |
 
 The `personal` org is on the Free plan with $5 of usage each month (same page). globalstatus-stage

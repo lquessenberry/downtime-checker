@@ -39,6 +39,8 @@ $ok('single-domain wiki pages canonicalise to that domain', PublicSeo::wikiCanon
 $ok('shared wiki pages canonicalise to globalstatus.app', PublicSeo::wikiOwner(['slug' => 'shared', 'domains' => ['noglobe.app', 'globalstatus.app'], 'space' => 'app_reference']) === 'globalstatus.app');
 $ok('PyrateRadio pages canonicalise to globalstatus.app', PublicSeo::wikiOwner(['slug' => 'pyrateradio-home', 'domains' => ['sdr-mesh.app'], 'space' => 'pyrateradio']) === 'globalstatus.app');
 $ok('news canonical uses the owning domain', PublicSeo::newsCanonical('quietearth.app', '2026-12-26') === 'https://quietearth.app/news/quietearth.app/2026-12-26');
+$encoded = json_encode(['title' => '</script><b>&\'"'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+$ok('JSON-LD encoding escapes script-breaking characters', is_string($encoded) && !str_contains($encoded, '</script>') && str_contains($encoded, '\\u003C'));
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);

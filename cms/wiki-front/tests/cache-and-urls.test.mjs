@@ -20,6 +20,7 @@ test('wiki search layout can open Drupal go_url', async () => {
   assert.match(layout, /credentials: 'same-origin'/);
   assert.match(layout, /noindex, nofollow/);
   assert.match(layout, /application\/ld\+json/);
+  assert.match(layout, /jsonLdSafe\(jsonLd\)/);
   assert.match(layout, /name="description"/);
   assert.match(layout, /\.\.\.\(preview \? \[\{ title: 'All 9 themes'/);
 });

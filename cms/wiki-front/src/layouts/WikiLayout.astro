@@ -3,6 +3,7 @@ import '../styles/wiki.css';
 import '../styles/brands.css';
 import { brandFor } from '../brands.mjs';
 import { DOMAINS, isStagingHost } from '../lib/domain.mjs';
+import { jsonLdSafe } from '../lib/jsonld.mjs';
 
 const { title, domain, canonical, preview = false, description = '' } = Astro.props;
 const brand = brandFor(domain);
@@ -77,7 +78,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={`${title} | ${brand.label}`} />
     <meta name="twitter:description" content={metaDescription} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={jsonLdSafe(jsonLd)} />
   </head>
   <body data-gs-brand={domain}>
     <a href="#main-content" class="gsb-skip">Skip to main content</a>

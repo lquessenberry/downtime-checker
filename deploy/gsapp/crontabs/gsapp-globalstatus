@@ -1,3 +1,0 @@
-# BusyBox crontab for gsapp-globalstatus. Keep these jobs.
-*/5 * * * * php /usr/share/nginx/html/poll-runner.php aircraft
-*/10 * * * * php /usr/share/nginx/html/poll-runner.php grid
