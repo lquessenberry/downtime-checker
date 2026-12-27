@@ -584,7 +584,7 @@
       onClose: function () { clearEntities(key); }
     });
     p.root.classList.add("gca-panel");
-    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227l-337").then(function (data) {
+    return fetchJson("/bible-release5/data/prophecy-kingdoms.json?v=bh20261227m-337").then(function (data) {
       var list = data.sevenChurchesEras || [];
       var ages = data.churchAges;
       var G = root.GsaChurchAges;

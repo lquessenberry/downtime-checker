@@ -161,3 +161,13 @@ dialog{width:96vw;min-width:0}
 .feature-img.prophecy-thumb{display:block;flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#091121}
 .feature-img.prophecy-thumb.feature-contain{object-fit:contain}
 @media(max-width:700px){.feature-img.prophecy-thumb{width:100%;height:auto;aspect-ratio:16/9}}
+
+.feature-img.card-thumb{display:block;flex:0 0 auto;width:calc(100% + 36px);max-width:none;margin:-18px -18px 16px;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#091121}
+.era.pictured-card .era-num{top:auto;bottom:12px;right:15px;line-height:1}
+.tool-link.pictured-card{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:15px;overflow:hidden;font-weight:600}
+.tool-link.pictured-card .card-thumb{width:calc(100% + 30px);margin:-15px -15px 13px}
+.tool-link.pictured-card:hover{text-decoration:none}
+@media(max-width:700px){
+ .category-card.pictured-card{padding:12px}
+ .category-card.pictured-card .card-thumb{width:calc(100% + 24px);margin:-12px -12px 10px}
+}
