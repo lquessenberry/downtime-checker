@@ -273,10 +273,176 @@ const PROPHECY_THUMBNAILS={
  'bp-rev-seven-eras':{src:'/bible-pictures/img/ephesus-seven-churches-revelation.jpg',alt:'Ephesus and the seven golden lampstands of Revelation'},
  'btl-seven-churches-compare':{src:'/bible-pictures/img/john-writing-revelation-patmos.jpg',alt:'John writing the Revelation on Patmos'}
 };
+const LAYER_THUMBNAILS={
+ "bt-timeline":"/bible-pictures/img/bible-timeline-eras-panorama.jpg",
+ "bt-era-0":"/bible-pictures/img/noahs-ark-ararat.jpg",
+ "bt-era-1":"/bible-pictures/img/abraham-covenant-stars.jpg",
+ "bt-era-2":"/bible-pictures/img/parting-of-the-red-sea-exodus.jpg",
+ "bt-era-3":"/bible-pictures/img/ark-entering-jerusalem-david.jpg",
+ "bt-era-4":"/bible-pictures/img/jeremiah-weeping-jerusalem-586bc.jpg",
+ "bt-play-tribe-migrations":"/bible-pictures/img/caucasus-dariel-gorge-migration.jpg",
+ "bt-era-5":"/bible-pictures/img/nehemiah-rebuilding-walls.jpg",
+ "bt-jesus":"/bible-pictures/img/sermon-on-the-mount-galilee.jpg",
+ "bt-era-6":"/bible-pictures/img/day-of-pentecost-upper-room.jpg",
+ "fj-play-fall-jerusalem":"/bible-pictures/img/temple-burning-ad70.jpg",
+ "bch-play-church-history":"/bible-pictures/img/council-of-nicaea-ad325.jpg",
+ "bcf-adam-to-jesus":"/bible-pictures/img/adam-to-jesus-generations-scroll.jpg",
+ "bg-play-life-of-jesus":"/bible-pictures/img/jesus-baptism-jordan.jpg",
+ "be-creation-eden":"/bible-pictures/img/garden-of-eden-creation.jpg",
+ "be-flood-babel":"/bible-pictures/img/noahs-ark-mount-ararat-rainbow.jpg",
+ "bt-wk-era-0":"/bible-pictures/img/tower-of-babel-shinar-plain.jpg",
+ "bgc-genesis-context":"/bible-pictures/img/abraham-leaving-ur-caravan.jpg",
+ "bcf-creation-flood":"/bible-pictures/img/covenant-rainbow-altar-stones.jpg",
+ "be-patriarchs":"/bible-pictures/img/abraham-covenant-stars.jpg",
+ "be-sodom":"/bible-pictures/img/sodom-gomorrah-judgment.jpg",
+ "be-shur-havilah":"/bible-pictures/img/abraham-leaving-ur-caravan.jpg",
+ "bt-terr-patriarchs":"/bible-pictures/img/melchizedek-blessing-abraham.jpg",
+ "bt-wk-era-1":"/bible-pictures/img/joseph-pharaoh-egypt.jpg",
+ "bej-joseph-hyksos":"/bible-pictures/img/joseph-coat-of-many-colors.jpg",
+ "bjb-job-uz":"/bible-pictures/img/job-restored-land-of-uz.jpg",
+ "ba-jrn-jacob":"/bible-pictures/img/jacobs-ladder-bethel.jpg",
+ "cp-exodus-route-traditional-sites":"/bible-pictures/img/red-sea-crossing.jpg",
+ "be-joshua":"/bible-pictures/img/twelve-spies-eschol-grapes.jpg",
+ "be-tribes":"/bible-pictures/img/twelve-tribes-camp-banners-wilderness.jpg",
+ "be-judges":"/bible-pictures/img/deborah-palm-tree-ephraim.jpg",
+ "be-ruth-samuel":"/bible-pictures/img/ruth-and-naomi-bethlehem-fields.jpg",
+ "be-highways-geo":"/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+ "bt-terr-tribes":"/bible-pictures/img/promised-land-covenant-borders-vista.jpg",
+ "bt-wk-era-2":"/bible-pictures/img/mount-sinai-ten-commandments.jpg",
+ "bej-slavery-exodus":"/bible-pictures/img/moses-burning-bush-horeb.jpg",
+ "bex-ten-plagues":"/bible-pictures/img/passover-egypt-night.jpg",
+ "bej-judges-world":"/bible-pictures/img/gideon-300-midian.jpg",
+ "ba-jrn-stations42":"/bible-pictures/img/wilderness-tabernacle-camp-sinai.jpg",
+ "ba-jrn-samson":"/bible-pictures/img/samson-temple-dagon.jpg",
+ "bp-exodus-routes":"/bible-pictures/img/parting-of-the-red-sea-exodus.jpg",
+ "bp-levitical-cities":"/bible-pictures/img/cities-of-refuge-levitical-gates.jpg",
+ "be-kings":"/bible-pictures/img/david-and-goliath-elah-valley.jpg",
+ "be-battles-philistines":"/bible-pictures/img/david-goliath-elah.jpg",
+ "be-burial-sites":"/bible-pictures/img/raising-of-lazarus-bethany.jpg",
+ "bt-terr-united":"/bible-pictures/img/ark-entering-jerusalem-david.jpg",
+ "bt-wk-era-3":"/bible-pictures/img/queen-of-sheba-solomon-jerusalem.jpg",
+ "ba-jrn-david-saul":"/bible-pictures/img/david-cave-of-adullam-judea.jpg",
+ "bp-solomon-districts":"/bible-pictures/img/solomons-temple-jerusalem.jpg",
+ "bld-life-of-david":"/bible-pictures/img/samuel-anointing-david-bethlehem.jpg",
+ "be-prophets":"/bible-pictures/img/elijah-mount-carmel-fire.jpg",
+ "be-exile":"/bible-pictures/img/assyrian-exile-samaria-722bc.jpg",
+ "bm-era4-tribe-migrations":"/bible-pictures/img/caucasus-dariel-gorge-migration.jpg",
+ "bt-terr-divided":"/bible-pictures/img/empire-nineveh-lamassu-sennacherib.jpg",
+ "bt-wk-era-4":"/bible-pictures/img/empire-babylon-ishtar-gate.jpg",
+ "bp-age-babylon-persia":"/bible-pictures/img/four-beasts-daniel-7-vision.jpg",
+ "bp-deportations":"/bible-pictures/img/assyrian-exile-samaria-722bc.jpg",
+ "bec-assyria-samaria":"/bible-pictures/img/hezekiah-sennacherib-jerusalem.jpg",
+ "bec-babylon-exile":"/bible-pictures/img/jeremiah-weeping-jerusalem-586bc.jpg",
+ "bwp-writing-prophets":"/bible-pictures/img/isaiah-temple-vision.jpg",
+ "be-return-exile":"/bible-pictures/img/ezra-reading-law-water-gate.jpg",
+ "bec-persia-return":"/bible-pictures/img/cyrus-decree-return-babylon.jpg",
+ "be-world-empires":"/bible-pictures/img/empire-assur-ziggurat-ruins.jpg",
+ "be-maccabees-herod":"/bible-pictures/img/maccabees-temple-hanukkah.jpg",
+ "bt-terr-empires":"/bible-pictures/img/empire-persepolis-gate-of-all-nations.jpg",
+ "bt-wk-era-5":"/bible-pictures/img/empire-susa-palace-darius-ruins.jpg",
+ "bp-age-greece-diadochi":"/bible-release5/img/ram-goat.webp",
+ "bgr-alexander-intertestamental":"/bible-pictures/img/alexander-great-jerusalem-332bc.jpg",
+ "bsy-silent-years":"/bible-pictures/img/septuagint-alexandria-library.jpg",
+ "bf-jesus":"/bible-pictures/img/jesus-calling-fishermen-galilee.jpg",
+ "bg-miracles-parables":"/bible-pictures/img/jesus-calming-storm-galilee.jpg",
+ "bg-passion-week":"/bible-pictures/img/triumphal-entry-palm-sunday.jpg",
+ "be-miracles-jesus":"/bible-pictures/img/feeding-five-thousand-galilee.jpg",
+ "be-jerusalem-3d":"/bible-pictures/img/ancient-jerusalem-second-temple-model.jpg",
+ "bt-terr-jesus":"/bible-pictures/img/jordan-river-sea-of-galilee-waters.jpg",
+ "bt-wk-jesus":"/bible-pictures/img/empire-augustus-prima-porta-rome.jpg",
+ "ba-jrn-gospel-harmony":"/bible-pictures/img/boy-jesus-in-the-temple.jpg",
+ "bgr-herod-roman-judea":"/bible-pictures/img/herod-rebuilding-second-temple.jpg",
+ "be-apostles":"/bible-pictures/img/pentecost-upper-room.jpg",
+ "be-paul":"/bible-pictures/img/road-to-damascus-paul.jpg",
+ "be-churches":"/bible-pictures/img/ephesus-seven-churches-revelation.jpg",
+ "be-pentecost":"/bible-pictures/img/day-of-pentecost-upper-room.jpg",
+ "be-bible-books":"/bible-pictures/img/where-bible-books-were-written-scrolls.jpg",
+ "bt-terr-roman":"/bible-pictures/img/empire-caesarea-maritima-ruins.jpg",
+ "bt-wk-era-6":"/bible-release5/img/colosseum.webp",
+ "fj-era6-fall-jerusalem":"/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg",
+ "ba-jrn-peter":"/bible-pictures/img/peter-cornelius-caesarea-maritima.jpg",
+ "bp-age-rome-divided":"/bible-pictures/img/fall-of-constantinople-1453.jpg",
+ "bp-roman-legions":"/bible-pictures/img/masada-roman-ramp.jpg",
+ "bgr-rome-paul-nero":"/bible-pictures/img/paul-rome-house-arrest-letters.jpg",
+ "brc-revelation-context":"/bible-pictures/img/john-writing-revelation-patmos.jpg",
+ "ba-gazetteer":"/bible-pictures/img/promised-land-covenant-borders-vista.jpg",
+ "ba-book-explorer":"/bible-pictures/img/where-bible-books-were-written-scrolls.jpg",
+ "ba-roads":"/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+ "ba-waters":"/bible-pictures/img/jordan-river-sea-of-galilee-waters.jpg",
+ "ba-land-bounds":"/bible-pictures/img/crossing-jordan-ark-gilgal.jpg",
+ "ba-ev-parables":"/bible-pictures/img/good-samaritan-jericho-road.jpg",
+ "ba-ev-covenants":"/bible-pictures/img/abraham-covenant-stars.jpg",
+ "ba-ev-prophecies":"/bible-pictures/img/micah-bethlehem-prophecy-hills.jpg",
+ "ba-ev-visions":"/bible-pictures/img/jacobs-ladder-bethel.jpg",
+ "ba-ev-judgments":"/bible-pictures/img/fiery-furnace-babylon.jpg",
+ "bfg-false-gods":"/bible-pictures/img/belshazzar-handwriting-on-wall.jpg",
+ "ba-ev-miracles-battles":"/bible-pictures/img/walls-of-jericho-joshua-trumpets.jpg",
+ "btl-kings-prophets":"/bible-pictures/img/samuel-anointing-david-bethlehem.jpg",
+ "btl-parallel-timeline":"/bible-pictures/img/bible-timeline-eras-panorama.jpg",
+ "btl-genealogy":"/bible-pictures/img/adam-to-jesus-generations-scroll.jpg",
+ "btl-distance":"/bible-pictures/img/road-to-emmaus-sunset.jpg",
+ "btl-elevation":"/bible-pictures/img/mount-sinai-ten-commandments.jpg",
+ "btl-smart-search":"/bible-pictures/img/ezra-reads-law-water-gate-platform.jpg",
+ "btl-guided-stories":"/bible-pictures/img/daniel-in-the-lions-den.jpg",
+ "btl-tabernacle-priesthood":"/bible-pictures/img/wilderness-tabernacle-camp-sinai.jpg",
+ "btl-messianic-prophecies":"/bible-pictures/img/wise-men-magi-star-bethlehem.jpg",
+ "btl-revelation-ot-roots":"/bible-pictures/img/zechariah-golden-lampstand-vision.jpg",
+ "btl-image-gallery":"/bible-pictures/img/solomons-temple-dedication-jerusalem.jpg",
+ "btl-presentation-mode":"/bible-pictures/img/paul-mars-hill-athens.jpg",
+ "btl-jesus-genealogy":"/bible-pictures/img/ruth-boaz-bethlehem.jpg",
+ "btl-kjv-reader":"/bible-pictures/img/king-james-bible-translators-1611.jpg",
+ "btl-map-builder":"/bible-pictures/img/twelve-tribes-camp-banners-wilderness.jpg",
+ "btl-weights-feasts":"/bible-pictures/img/hebrew-feasts-menorah-shofar.jpg",
+ "bp-battles-animated":"/bible-pictures/img/battle-of-emmaus-maccabees-165bc.jpg",
+ "ba-archaeology":"/bible-pictures/img/behistun-rock-inscription-media.jpg",
+ "ba-table-of-nations":"/bible-pictures/img/babel-tower-scattering.jpg",
+ "ba-languages":"/bible-pictures/img/biblical-languages-hebrew-greek-scroll.jpg",
+ "ba-natural-events":"/bible-pictures/img/temple-veil-torn.jpg",
+ "ba-early-church":"/bible-pictures/img/council-of-nicaea-ad325.jpg",
+ "ba-manuscripts":"/bible-pictures/img/dead-sea-scrolls-qumran-caves.jpg",
+ "bm-tribes-heraldry":"/bible-pictures/img/twelve-tribes-camp-banners-wilderness.jpg",
+ "bm-play-tribe-migrations":"/bible-pictures/img/caucasus-dariel-gorge-migration.jpg",
+ "bch-early-church-councils":"/bible-pictures/img/constantine-milvian-bridge-ad312.jpg",
+ "bch-medieval-pre-reformers":"/bible-pictures/img/iona-abbey-early-celtic-church.jpg",
+ "bch-crusades-conflicts":"/bible-pictures/img/battle-of-tours-ad732.jpg",
+ "bch-reformation-missions":"/bible-pictures/img/martin-luther-wittenberg-1517.jpg",
+ "bam-american-frontier-missions":"/bible-pictures/img/american-frontier-circuit-rider.jpg",
+ "bla-law-legal-theory":"/bible-pictures/img/ten-commandments-mount-sinai.jpg",
+ "bla-biblical-roots-liberty":"/bible-pictures/img/constitutional-convention-1787.jpg",
+ "bch-modern-church":"/bible-pictures/img/wycliffe-tyndale-bible-translation.jpg",
+ "bwg-women-of-god":"/bible-pictures/img/women-of-god-faith-history.jpg",
+};
+const CATEGORY_THUMBNAILS={
+ "bible-timeline":"/bible-pictures/img/bible-timeline-eras-panorama.jpg",
+ "bible-era-0":"/bible-pictures/img/garden-of-eden-creation.jpg",
+ "bible-era-1":"/bible-pictures/img/abraham-leaving-ur-caravan.jpg",
+ "bible-era-2":"/bible-pictures/img/parting-of-the-red-sea-exodus.jpg",
+ "bible-era-3":"/bible-pictures/img/solomons-temple-jerusalem.jpg",
+ "bible-era-4":"/bible-pictures/img/empire-babylon-ishtar-gate.jpg",
+ "bible-era-5":"/bible-pictures/img/nehemiah-rebuilding-walls.jpg",
+ "biblical-footsteps":"/bible-pictures/img/sermon-on-the-mount-galilee.jpg",
+ "bible-era-6":"/bible-pictures/img/day-of-pentecost-upper-room.jpg",
+ "bible-era-7":"/bible-pictures/img/martin-luther-wittenberg-1517.jpg",
+ "bible-geography":"/bible-pictures/img/promised-land-covenant-borders-vista.jpg",
+ "bible-events":"/bible-pictures/img/abraham-covenant-stars.jpg",
+ "bible-study-tools":"/bible-pictures/img/king-james-bible-translators-1611.jpg",
+ "bible-archaeology":"/bible-pictures/img/dead-sea-scrolls-qumran-caves.jpg",
+ "bible-migrations":"/bible-pictures/img/caucasus-dariel-gorge-migration.jpg",
+ "bible-prophecy":"/bible-pictures/img/four-beasts-daniel-7-vision.jpg",
+};
+function layerThumbnail(id){
+ const l=R.catalog.layers[id];
+ if(PROPHECY_THUMBNAILS[id])return PROPHECY_THUMBNAILS[id];
+ const src=LAYER_THUMBNAILS[id]||(R.catalog.panelImages||{})[id]?.[0]?.src||CATEGORY_THUMBNAILS[l.category];
+ return src?{src,alt:l.name}:null;
+}
+function categoryThumbnail(id){
+ const src=CATEGORY_THUMBNAILS[id];
+ return src?img(src,cat(id).label,'feature-img card-thumb'):'';
+}
 function feature(id,image){
  const l=R.catalog.layers[id];if(!l)return '';
- const fallback=(R.catalog.panelImages||{})[id]?.[0];
- const thumb=PROPHECY_THUMBNAILS[id]||(l.category==='bible-prophecy'&&fallback?{src:fallback.src,alt:fallback.title||l.name}:null);
+ const thumb=layerThumbnail(id);
  const picture=image?img(image,'','feature-img'):thumb?img(thumb.src,thumb.alt,'feature-img prophecy-thumb'+(thumb.fit==='contain'?' feature-contain':'')):'';
  return '<a class="feature" href="'+layerHash(id)+'">'+picture+'<div><span class="eyebrow">'+esc(cat(l.category)?.label||'')+'</span><h3>'+esc(l.name)+'</h3><p>'+esc(short(l.desc,150))+'</p><span class="read-more">Read study →</span></div></a>';
 }
@@ -286,9 +452,9 @@ function home(){
  const eras=GROUPS[0].cats.filter(id=>id!=='bible-timeline');
  main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn gold" href="#layer=bp-rev-seven-eras">Explore the Seven Churches</a><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
- '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era" href="#cat='+id+'"><span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
- '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card" href="#cat='+id+'"><h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
- '<section class="home-section"><div class="section-head"><h2>Bible Study Tools</h2><a href="#cat=bible-study-tools">All study tools →</a></div><div class="tool-grid">'+cat('bible-study-tools').layers.map(id=>'<a class="tool-link" href="'+layerHash(id)+'"><span aria-hidden="true">📖</span><span>'+esc(c.layers[id].name)+'</span></a>').join('')+'</div></section>';
+ '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
+ '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
+ '<section class="home-section"><div class="section-head"><h2>Bible Study Tools</h2><a href="#cat=bible-study-tools">All study tools →</a></div><div class="tool-grid">'+cat('bible-study-tools').layers.map(id=>'<a class="tool-link pictured-card" href="'+layerHash(id)+'">'+img(layerThumbnail(id).src,c.layers[id].name,'feature-img card-thumb')+'<span>'+esc(c.layers[id].name)+'</span></a>').join('')+'</div></section>';
 }
 function categoryPage(id){
  const c=cat(id);
