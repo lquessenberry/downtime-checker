@@ -19,6 +19,7 @@
   function srcOf(src) {
     src = String(src || "");
     if (src === "/bible-migrations/img/tribe-reuben.png") return src + "?v=reuben-mandrake-20261227";
+    if (src === "/bible-migrations/img/tribe-ephraim.png" || src === "/bible-migrations/img/tribe-manasseh.png") return src + "?v=ephraim-manasseh-20261227";
     if (src.charAt(0) === "/") return src;
     return BASE + src;
   }
@@ -253,8 +254,8 @@
     "/bible-migrations/img/tribe-dan.png": ["Shield of the Tribe of Dan", "Joshua 19:40–48; Judges 18:27–29", "Traditional heraldic shield of the tribe of Dan: golden eagle displayed on a black field."],
     "/bible-migrations/img/tribe-zebulun.png": ["Shield of the Tribe of Zebulun", "Joshua 19:10–16", "Traditional heraldic shield of the tribe of Zebulun: ancient sailing ship at harbor waves."],
     "/bible-migrations/img/tribe-issachar.png": ["Shield of the Tribe of Issachar", "Joshua 19:17–23", "Traditional heraldic shield of the tribe of Issachar: black donkey with sun and crescent moon."],
-    "/bible-migrations/img/tribe-manasseh.png": ["Shield of the Tribe of Manasseh", "Joshua 13:29–31; Joshua 17:1–13", "Traditional heraldic shield of the tribe of Manasseh: white unicorn on a green field."],
-    "/bible-migrations/img/tribe-ephraim.png": ["Shield of the Tribe of Ephraim", "Joshua 16:5–10", "Traditional heraldic shield of the tribe of Ephraim: red ox on a gold and white field."],
+    "/bible-migrations/img/tribe-manasseh.png": ["Shield of the Tribe of Manasseh", "Joshua 13:29–31; Joshua 17:1–13", "Heraldic shield of the tribe of Manasseh: fruitful olive branch and sheaf of arrows on a green field."],
+    "/bible-migrations/img/tribe-ephraim.png": ["Shield of the Tribe of Ephraim", "Joshua 16:5–10", "Heraldic shield of the tribe of Ephraim: white unicorn on a green field."],
     "/bible-migrations/img/tribe-benjamin.png": ["Shield of the Tribe of Benjamin", "Joshua 18:11–28", "Traditional heraldic shield of the tribe of Benjamin: black wolf on blue and gold stripes."],
     "/bible-migrations/img/tribe-gad.png": ["Shield of the Tribe of Gad", "Joshua 13:24–28", "Traditional heraldic shield of the tribe of Gad: armed troop with spears and banners."],
     "/bible-migrations/img/tribe-reuben.png": ["Shield of the Tribe of Reuben", "Joshua 13:15–23", "Traditional heraldic shield of the tribe of Reuben: flowering mandrake on a red field."],
