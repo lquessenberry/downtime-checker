@@ -21,7 +21,7 @@
   }
 
   var LAYER_DEFS = [
-    { key: "bp-nebuchadnezzar-kingdoms", name: "Kingdoms of Prophecy", group: PROPHECY_GROUP, sub: "Daniel 2, 7, 8 & 11 · Revelation 13, 17 & 18", color: "#eab308", yearStart: -605, yearEnd: 2026,
+    { key: "bp-nebuchadnezzar-kingdoms", name: "Kingdoms of Prophecy (Daniel 2, 7, 8, 11 & Revelation 13, 17, 18)", group: PROPHECY_GROUP, sub: "Daniel 2, 7, 8 & 11 · Revelation 13, 17 & 18", color: "#eab308", yearStart: -605, yearEnd: 2026,
       desc: "Interactive Daniel 2 statue and kingdom timeline from Babylon to Christ's everlasting kingdom. Compare the First-Century and Historicist views individually or side by side." },
     { key: "bp-daniel-70-weeks", name: "Daniel's 70 Weeks (457 BC–AD 34 & AD 70)", group: PROPHECY_GROUP, sub: "Daniel 9:24–27 · Matthew 24 & Josephus", color: "#ef4444",
       desc: "Day-for-a-year 490-year timeline (457 BC Artaxerxes decree in Susa → AD 27 Jesus baptized → AD 31 Cross & New Covenant → AD 34 Stephen stoned → AD 66–70 Flight to Pella & Titus), with heavenly signs artwork & Matthew 24 vs. Josephus comparison." },
@@ -2110,6 +2110,7 @@
           '</div>' +
         '</div>' +
         (m.extraNote ? '<div class="br5-d11-extra" style="border-left-color:' + esc(m.color) + ';">' + esc(m.extraNote) + '</div>' : '') +
+        (m.visuals && m.visuals.length ? '<div class="brp-d11"><div class="bru-list-title">Rulers &amp; Historical Evidence</div>' + prophecyGallery(m.visuals, "brp-rulers") + '</div>' : '') +
         buildStepPic70w(m) +
         '<div class="br5-row">' + refs(m.refs) + '</div>' +
       '</div>' +
@@ -2123,7 +2124,8 @@
             '<thead><tr><th scope="col">Scripture</th><th scope="col">Verified History</th></tr></thead>' +
             '<tbody>' + data.milestones.map(function (item, idx) {
               return '<tr class="' + (idx === activeIdx ? "is-selected" : "") + '" data-pick="' + idx + '" role="button" tabindex="0" aria-label="' + esc(item.dateLabel + " — " + item.name) + '"' + (idx === activeIdx ? ' aria-current="step"' : '') + '>' +
-                '<td><strong class="br5-d11-ref">' + esc(item.step + ". " + item.verseLabel) + '</strong><div>' + esc(item.shortScripture) + '</div></td>' +
+                '<td><div class="brp-table-cell">' + (item.visuals && item.visuals[0] ? '<img class="brp-thumb brp-' + esc(item.visuals[0].kind || "art") + '" src="' + esc(item.visuals[0].src) + '" alt="' + esc(item.visuals[0].caption) + '" title="' + esc(item.visuals[0].caption) + '" width="44" height="44" loading="lazy" decoding="async">' : '') +
+                '<div><strong class="br5-d11-ref">' + esc(item.step + ". " + item.verseLabel) + '</strong><div>' + esc(item.shortScripture) + '</div></div></div></td>' +
                 '<td><strong class="br5-d11-history-date">' + esc(item.dateLabel) + '</strong><div>' + esc(item.shortHistory) + '</div></td>' +
               '</tr>';
             }).join("") + '</tbody>' +
@@ -2157,7 +2159,7 @@
       }
     });
 
-    return fetchJson(key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json" : "/bible-release5/data/prophecy-1260.json").then(function (all) {
+    return fetchJson((key === "bp-daniel-11-north-south" ? "/bible-release5/data/prophecy-daniel11.json" : "/bible-release5/data/prophecy-1260.json") + "?v=" + UNIFIED_VERSION).then(function (all) {
       if (state.closed) return { count: 0 };
       var data = all[key];
       var activeIdx = 0;
@@ -2449,7 +2451,7 @@
    * Unified Prophecy Comparisons — Kingdoms of Prophecy & The 1,260 Prophecy
    * ========================================================================= */
   var UNIFIED_1260 = "bp-1260-prophecy";
-  var UNIFIED_VERSION = "bh20261227e-331";
+  var UNIFIED_VERSION = "bh20261227f-332";
   var VIEW_COLORS = { first: "#f97316", historicist: "#a855f7" };
 
   function unifiedRefs(refs) {
@@ -2628,47 +2630,48 @@
     if (v && v.scene && v.scene.requestRender) v.scene.requestRender();
   }
 
+  function prophecyGallery(items, extraClass) {
+    items = (items || []).filter(Boolean);
+    if (!items.length) return "";
+    return '<div class="brp-gallery' + (extraClass ? ' ' + extraClass : '') + '">' + items.map(function (im) {
+      return '<figure class="brp-figure brp-' + esc(im.kind || "art") + '">' +
+        '<img src="' + esc(im.src) + '" alt="' + esc(im.caption) + '" width="' + esc(im.width) + '" height="' + esc(im.height) +
+        '" loading="lazy" decoding="async"><figcaption>' + esc(im.caption) + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
+
   function buildKingdomStatue(view, parts, selected) {
-    function seg(part, label, color, shapes) {
-      var on = parts.indexOf(part) !== -1;
-      return '<g class="bru-seg' + (on ? ' is-lit' : '') + '" data-u="statue:' + part + '" role="button" tabindex="0" aria-label="' + esc(label) +
-        '" aria-pressed="' + on + '" style="--metal:' + color + '"><title>' + esc(label) + '</title>' + shapes + '</g>';
-    }
-    function label(part, y, text, sub, color) {
-      var on = parts.indexOf(part) !== -1;
-      return '<g class="bru-statue-label' + (on ? ' is-lit' : '') + '" data-u="statue:' + part + '" aria-hidden="true">' +
-        '<rect x="190" y="' + (y - 17) + '" width="184" height="38" rx="6"/>' +
-        '<text x="199" y="' + (y - 1) + '" fill="' + color + '" font-size="13" font-weight="800">' + esc(text) + '</text>' +
-        '<text x="199" y="' + (y + 14) + '" fill="#cbd5e1" font-size="11.5">' + esc(sub) + '</text></g>';
-    }
     var feetSub = view === "first" ? "Rome & Jerusalem, AD 70" : view === "historicist" ? "Divided Europe & Papal Rome" : "Rome AD 70 / Divided Europe";
-    var stoneSub = view === "first" ? "Christ’s Kingdom, AD 30–70 & Growing" : view === "historicist" ? "Second Coming of Christ" : "First Coming / Second Coming";
-    var svg = '<svg class="bru-statue" viewBox="0 0 380 410" role="group" aria-label="Interactive statue of Daniel 2">' +
-      '<defs><pattern id="bru-clay" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#a8a29e"/><path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#b45309"/></pattern></defs>';
-
-    svg += seg("head", "Head of Gold — Babylon", "#facc15",
-      '<path d="M78 13h44l-3 13H81z"/><ellipse cx="100" cy="43" rx="23" ry="27"/><path d="M90 67h20v15H90z"/>');
-    svg += seg("chest", "Chest and Arms of Silver — Medo-Persia", "#dbe4ee",
-      '<path d="M62 82h76l12 12-8 65H58l-8-65z"/>' +
-      '<path d="M57 85L35 98 22 151l-7 39 17 5 15-39 15-43z"/>' +
-      '<path d="M143 85l22 13 13 53 7 39-17 5-15-39-15-43z"/>' +
-      '<circle cx="23" cy="199" r="10"/><circle cx="177" cy="199" r="10"/>');
-    svg += seg("belly", "Belly and Thighs of Bronze — Greece", "#d97706",
-      '<path d="M58 163h84l5 43-7 65h-33l-7-48-7 48H60l-7-65z"/>');
-    svg += seg("legs", "Legs of Iron — Imperial / Pagan Rome", "#94a3b8",
-      '<path d="M60 275h33l-2 83H65z"/><path d="M107 275h33l-5 83h-26z"/>');
-    svg += seg("feet", "Feet of Iron and Clay — " + feetSub, "url(#bru-clay)",
-      '<path d="M65 362h26l2 25H48q0-13 17-17z"/><path d="M109 362h26l2 8q17 4 17 17h-47z"/>');
-    svg += seg("stone", "The Stone — Everlasting Kingdom", "#4ade80",
-      '<path d="M8 337l14-24 24-7 12 19-5 30-27 9-18-10z"/>');
-
-    svg += label("head", 40, "Head of Gold", "Babylon", "#facc15");
-    svg += label("chest", 112, "Silver Chest & Arms", "Medo-Persia", "#e2e8f0");
-    svg += label("belly", 190, "Bronze Belly & Thighs", "Greece", "#fb923c");
-    svg += label("legs", 265, "Legs of Iron", "Imperial / Pagan Rome", "#cbd5e1");
-    svg += label("feet", 320, "Iron & Clay Feet", feetSub, "#fdba74");
-    svg += label("stone", 377, "The Stone", view === "first" ? "Christ’s Everlasting Kingdom" : view === "historicist" ? "Second Coming" : "Everlasting Kingdom", "#4ade80");
-    svg += '</svg>';
+    var stoneSub = view === "first" ? "Christ’s Everlasting Kingdom" : view === "historicist" ? "Second Coming of Christ" : "First Coming / Second Coming";
+    // Boundaries measured from the 1152 × 1728 photograph, as percentages of its height.
+    var bands = [
+      { part: "head", top: 0, bottom: 20, title: "Head of Gold", sub: "Babylon", color: "#facc15" },
+      { part: "chest", top: 20, bottom: 34, title: "Silver Chest & Arms", sub: "Medo-Persia", color: "#e2e8f0" },
+      { part: "belly", top: 34, bottom: 63.5, title: "Bronze Belly & Thighs", sub: "Greece", color: "#fb923c" },
+      { part: "legs", top: 63.5, bottom: 83.5, title: "Legs of Iron", sub: "Imperial / Pagan Rome", color: "#cbd5e1" },
+      { part: "feet", top: 83.5, bottom: 100, title: "Iron & Clay Feet", sub: feetSub, color: "#fdba74" }
+    ];
+    var photo = "/bible-release5/img/daniel2-statue.jpg";
+    var svg = '<div class="bru-photo-stage" role="group" aria-label="Interactive statue of Daniel 2">' +
+      '<div class="bru-photo"><img class="bru-photo-base" src="' + photo + '" width="960" height="1440" alt="Daniel 2 statue: gold head, silver chest and arms, bronze belly and thighs, iron legs, and iron and clay feet">';
+    bands.forEach(function (b) {
+      var on = parts.indexOf(b.part) !== -1;
+      var label = b.title + " — " + b.sub;
+      if (on) {
+        svg += '<div class="bru-photo-glow-wrap" aria-hidden="true" style="--metal:' + b.color + '"><img class="bru-photo-glow" src="/bible-release5/img/daniel2-statue-highlight.webp" width="960" height="1440" alt="" style="clip-path:inset(' + b.top + '% 0 ' + (100 - b.bottom) + '% 0)"></div>';
+      }
+      svg += '<button type="button" class="bru-photo-band bru-photo-' + b.part + (on ? ' is-lit' : '') + '" data-u="statue:' + b.part +
+        '" aria-label="' + esc(label) + '" aria-pressed="' + on + '" title="' + esc(label) + '" style="--metal:' + b.color +
+        ';top:' + b.top + '%;height:' + (b.bottom - b.top) + '%"></button>';
+      svg += '<button type="button" class="bru-photo-label' + (on ? ' is-lit' : '') + '" data-u="statue:' + b.part +
+        '" tabindex="-1" aria-hidden="true" style="--metal:' + b.color + ';top:' + (b.part === "feet" ? 86.5 : (b.top + b.bottom) / 2) + '%"><strong>' +
+        esc(b.title) + '</strong><small>' + esc(b.sub) + '</small></button>';
+    });
+    var stoneOn = parts.indexOf("stone") !== -1;
+    svg += '</div><button type="button" class="bru-photo-stone' + (stoneOn ? ' is-lit' : '') +
+      '" data-u="statue:stone" aria-pressed="' + stoneOn + '" aria-label="The Stone — Everlasting Kingdom">' +
+      '<span class="bru-stone-icon" aria-hidden="true"></span><span><strong>The Stone — Everlasting Kingdom</strong><small>' +
+      esc(stoneSub) + '</small></span></button></div>';
 
     var badges = '<div class="bru-statue-badges">';
     if (view === "first" || view === "both") {
@@ -2804,14 +2807,22 @@
           var on = sel[v] === id;
           html += '<button type="button" class="bru-stop' + (on ? ' is-selected' : '') + '" data-u="stop:' + v + ':' + id +
             '" aria-pressed="' + on + '" style="--stop:' + esc(view === "both" && i >= 0 && ["jerusalem","divided","papal","stone-first","stone-historicist"].indexOf(id) !== -1 ? VIEW_COLORS[v] : s.color) + '">' +
-            '<span class="bru-dot"></span><span><strong>' + esc(view === "both" ? s.short : s.name) + '</strong><small>' + esc(s.dateLabel) + '</small></span></button>';
+            '<span class="bru-dot"></span>' + thumb(s.visuals) + '<span><strong>' + esc(view === "both" ? s.short : s.name) + '</strong><small>' + esc(s.dateLabel) + '</small></span></button>';
         });
         return html + '</div>';
       }
 
+      function visuals(keys) {
+        return (keys || []).map(function (k) { return data.visuals && data.visuals[k]; }).filter(Boolean);
+      }
+      function thumb(keys) {
+        var im = visuals(keys)[0];
+        return im ? '<img class="brp-thumb brp-' + esc(im.kind || "art") + '" src="' + esc(im.src) + '" alt="" width="44" height="44" loading="lazy" decoding="async">' : "";
+      }
       function entryHtml(ch, e) {
         var c = data.chapters.filter(function (x) { return x.id === ch; })[0];
         return '<div class="bru-entry"><div class="bru-entry-head"><strong>' + esc(c ? c.name : ch) + '</strong><span>' + esc(e.label) + '</span></div>' +
+          prophecyGallery(visuals(e.visuals), "brp-verse") +
           '<div class="bru-scripture"><b>Scripture</b><q>' + esc(e.quote) + '</q>' +
           (e.scripture ? '<p>' + esc(e.scripture) + '</p>' : '') + '</div>' +
           '<div class="bru-history"><b>History</b><p>' + esc(e.history) + '</p></div>' +
@@ -2829,7 +2840,7 @@
           var d = data.daniel11[detail];
           html += '<h4>Scripture vs. History — ' + esc(d.name) + ' (' + esc(d.dateLabel) + ')</h4>' + entryHtml("dan11", d.entry);
         } else {
-          html += '<p class="bru-summary">' + esc(s.history) + '</p><h4>Scripture vs. History</h4>';
+          html += prophecyGallery(visuals(s.visuals), "brp-kingdom") + '<p class="bru-summary">' + esc(s.history) + '</p><h4>Scripture vs. History</h4>';
           var chs = chapter === "all" ? data.chapters.slice(1).map(function (c) { return c.id; }) : [chapter];
           var count = 0;
           chs.forEach(function (ch) {
@@ -2886,7 +2897,7 @@
         if (chapter === "dan11") {
           html += '<div class="br5-card"><div class="bru-heading"><strong>Daniel 11 — Eight Detailed Stops (539–164 BC)</strong></div>' +
             '<div class="bru-d11">' + data.daniel11.map(function (d, i) {
-              return '<button type="button" class="bru-stop' + (detail === i ? ' is-selected' : '') + '" style="--stop:#14b8a6" data-u="d11:' + i + '"><span><strong>' +
+              return '<button type="button" class="bru-stop' + (detail === i ? ' is-selected' : '') + '" style="--stop:#14b8a6" data-u="d11:' + i + '">' + thumb(d.entry.visuals) + '<span><strong>' +
                 esc((i + 1) + ". " + d.name) + '</strong><small>' + esc(d.dateLabel + " · " + d.entry.label) + '</small></span></button>';
             }).join("") + '</div></div>';
         }

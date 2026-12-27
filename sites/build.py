@@ -820,6 +820,12 @@ def add_bible_release5(site, dest):
     if os.path.isdir(data_dst):
         shutil.rmtree(data_dst)
     shutil.copytree(data_src, data_dst)
+    img_src = os.path.join(BIBLE_RELEASE5_DIR, "img")
+    img_dst = os.path.join(dest, "bible-release5", "img")
+    if os.path.isdir(img_dst):
+        shutil.rmtree(img_dst)
+    if os.path.isdir(img_src):
+        shutil.copytree(img_src, img_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
          '  <script src="/bible-release5.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,

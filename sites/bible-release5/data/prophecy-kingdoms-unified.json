@@ -1,5 +1,5 @@
 {
- "title": "Kingdoms of Prophecy",
+ "title": "Kingdoms of Prophecy (Daniel 2, 7, 8, 11 & Revelation 13, 17, 18)",
  "yearStart": -605,
  "yearEnd": 2026,
  "intro": "Compare the kingdoms of Daniel and Revelation. Both views agree on Babylon, Medo-Persia, Greece, and Rome, and differ on what follows. Choose a chapter and a view, then select a kingdom or a part of the statue.",
@@ -184,7 +184,11 @@
      ],
      "label": "Daniel 2:38",
      "quote": "And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou art this head of gold.",
-     "history": "Daniel told Nebuchadnezzar that he was the head of gold. Nebuchadnezzar II (605–562 BC) rebuilt Babylon with the Ishtar Gate and great walls; the empire lasted until Cyrus took Babylon in 539 BC."
+     "history": "Daniel told Nebuchadnezzar that he was the head of gold. Nebuchadnezzar II (605–562 BC) rebuilt Babylon with the Ishtar Gate and great walls; the empire lasted until Cyrus took Babylon in 539 BC.",
+     "visuals": [
+      "nebuchadnezzar",
+      "babylon-gardens"
+     ]
     },
     "dan7": {
      "refs": [
@@ -192,7 +196,11 @@
      ],
      "label": "Daniel 7:4",
      "quote": "The first was like a lion, and had eagle’s wings: I beheld till the wings thereof were plucked, and it was lifted up from the earth, and made stand upon the feet as a man, and a man’s heart was given to it.",
-     "history": "The first beast, a lion with eagle’s wings, represents Babylon. Its wings were plucked and it was given a man’s heart, often compared with Nebuchadnezzar’s humbling in Daniel 4."
+     "history": "The first beast, a lion with eagle’s wings, represents Babylon. Its wings were plucked and it was given a man’s heart, often compared with Nebuchadnezzar’s humbling in Daniel 4.",
+     "visuals": [
+      "winged-lion",
+      "babylon-lion"
+     ]
     },
     "dan8": {
      "refs": [
@@ -200,7 +208,10 @@
      ],
      "label": "Daniel 8:1-2",
      "quote": "In the third year of the reign of king Belshazzar a vision appeared unto me, even unto me Daniel, after that which appeared unto me at the first. And I saw in a vision; and it came to pass, when I saw, that I was at Shushan in the palace, which is in the province of Elam; and I saw in a vision, and I was by the river of Ulai.",
-     "history": "The setting only: Daniel saw the vision of the ram and goat in the third year of Belshazzar, the last Babylonian ruler before the fall of 539 BC. The ram and goat themselves are Persia and Greece."
+     "history": "The setting only: Daniel saw the vision of the ram and goat in the third year of Belshazzar, the last Babylonian ruler before the fall of 539 BC. The ram and goat themselves are Persia and Greece.",
+     "visuals": [
+      "dore-belshazzar"
+     ]
     },
     "rev13": {
      "refs": [
@@ -208,7 +219,10 @@
      ],
      "label": "Revelation 13:2",
      "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "The composite beast has the mouth of a lion, recalling the lion of Daniel 7:4. Both views connect this image with Babylon, the first of Daniel’s four kingdoms."
+     "history": "The composite beast has the mouth of a lion, recalling the lion of Daniel 7:4. Both views connect this image with Babylon, the first of Daniel’s four kingdoms.",
+     "visuals": [
+      "babylon-lion"
+     ]
     },
     "rev17": {
      "refs": [
@@ -216,7 +230,10 @@
      ],
      "label": "Revelation 17:5",
      "quote": "And upon her forehead was a name written, MYSTERY, BABYLON THE GREAT, THE MOTHER OF HARLOTS AND ABOMINATIONS OF THE EARTH.",
-     "history": "Background only: Revelation borrows the name of ancient Babylon, which destroyed Jerusalem in 586 BC, for a later power. The two views differ on which later power is meant; see the later stops."
+     "history": "Background only: Revelation borrows the name of ancient Babylon, which destroyed Jerusalem in 586 BC, for a later power. The two views differ on which later power is meant; see the later stops.",
+     "visuals": [
+      "ishtar"
+     ]
     },
     "rev18": {
      "refs": [
@@ -224,7 +241,10 @@
      ],
      "label": "Revelation 18:2",
      "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird.",
-     "history": "Background only: the cry “Babylon the great is fallen” echoes Isaiah’s words about ancient Babylon (Isaiah 21:9). Ancient Babylon fell to Persia in 539 BC."
+     "history": "Background only: the cry “Babylon the great is fallen” echoes Isaiah’s words about ancient Babylon (Isaiah 21:9). Ancient Babylon fell to Persia in 539 BC.",
+     "visuals": [
+      "dore-babylon"
+     ]
     }
    },
    "history": "Nebuchadnezzar II defeated Egypt at Carchemish in 605 BC and took Judean captives, including Daniel. Babylon destroyed Jerusalem in 586 BC and fell to Cyrus of Persia in 539 BC.",
@@ -250,6 +270,11 @@
      "yearEnd": -539,
      "desc": "Connects dated locations associated with Babylon."
     }
+   ],
+   "visuals": [
+    "babylon-lion",
+    "ishtar",
+    "nebuchadnezzar"
    ]
   },
   "persia": {
@@ -419,7 +444,11 @@
      ],
      "label": "Daniel 2:39",
      "quote": "And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth.",
-     "history": "The second kingdom, of silver, is Medo-Persia. Cyrus took Babylon in 539 BC, and Persia ruled from the Aegean to India until Alexander defeated Darius III at Gaugamela in 331 BC."
+     "history": "The second kingdom, of silver, is Medo-Persia. Cyrus took Babylon in 539 BC, and Persia ruled from the Aegean to India until Alexander defeated Darius III at Gaugamela in 331 BC.",
+     "visuals": [
+      "cyrus-cylinder",
+      "cyrus-dore"
+     ]
     },
     "dan7": {
      "refs": [
@@ -427,7 +456,10 @@
      ],
      "label": "Daniel 7:5",
      "quote": "And behold another beast, a second, like to a bear, and it raised up itself on one side, and it had three ribs in the mouth of it between the teeth of it: and they said thus unto it, Arise, devour much flesh.",
-     "history": "The bear raised on one side pictures Media and Persia, with Persia the stronger partner. The three ribs are commonly understood as Lydia (546 BC), Babylon (539 BC), and Egypt (525 BC)."
+     "history": "The bear raised on one side pictures Media and Persia, with Persia the stronger partner. The three ribs are commonly understood as Lydia (546 BC), Babylon (539 BC), and Egypt (525 BC).",
+     "visuals": [
+      "bear"
+     ]
     },
     "dan8": {
      "refs": [
@@ -436,7 +468,10 @@
      ],
      "label": "Daniel 8:3, 20",
      "quote": "Then I lifted up mine eyes, and saw, and, behold, there stood before the river a ram which had two horns: and the two horns were high; but one was higher than the other, and the higher came up last.",
-     "history": "Daniel 8:20 names the two-horned ram as the kings of Media and Persia. The higher horn that came up last is Persia, which became dominant under Cyrus."
+     "history": "Daniel 8:20 names the two-horned ram as the kings of Media and Persia. The higher horn that came up last is Persia, which became dominant under Cyrus.",
+     "visuals": [
+      "ram-goat"
+     ]
     },
     "dan11": {
      "refs": [
@@ -444,7 +479,11 @@
      ],
      "label": "Daniel 11:2",
      "quote": "And now will I shew thee the truth. Behold, there shall stand up yet three kings in Persia; and the fourth shall be far richer than they all: and by his strength through his riches he shall stir up all against the realm of Grecia.",
-     "history": "After Cyrus came Cambyses II, Bardiya, Darius I, and Xerxes I. Xerxes, the fourth in this count, stirred up a vast army and invaded Greece in 480 BC."
+     "history": "After Cyrus came Cambyses II, Bardiya, Darius I, and Xerxes I. Xerxes, the fourth in this count, stirred up a vast army and invaded Greece in 480 BC.",
+     "visuals": [
+      "xerxes",
+      "darius"
+     ]
     },
     "rev13": {
      "refs": [
@@ -452,7 +491,11 @@
      ],
      "label": "Revelation 13:2",
      "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "The feet of a bear on the composite beast recall the bear of Daniel 7:5, Medo-Persia."
+     "history": "The feet of a bear on the composite beast recall the bear of Daniel 7:5, Medo-Persia.",
+     "visuals": [
+      "bear",
+      "persepolis"
+     ]
     }
    },
    "history": "Cyrus the Great united Media and Persia and took Babylon in 539 BC. Persia allowed the Jewish exiles to return and ruled until Alexander’s victory at Gaugamela in 331 BC.",
@@ -486,6 +529,11 @@
      "yearEnd": -331,
      "desc": "Connects dated locations associated with Medo-Persia."
     }
+   ],
+   "visuals": [
+    "cyrus-cylinder",
+    "darius",
+    "ram-goat"
    ]
   },
   "greece": {
@@ -749,7 +797,10 @@
      ],
      "label": "Daniel 2:39",
      "quote": "And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth.",
-     "history": "The third kingdom, of bronze, is Greece. Alexander conquered the Persian Empire, and Greek culture spread widely. After his death in 323 BC his successors divided the empire; Rome defeated Macedon at Pydna in 168 BC."
+     "history": "The third kingdom, of bronze, is Greece. Alexander conquered the Persian Empire, and Greek culture spread widely. After his death in 323 BC his successors divided the empire; Rome defeated Macedon at Pydna in 168 BC.",
+     "visuals": [
+      "alexander"
+     ]
     },
     "dan7": {
      "refs": [
@@ -757,7 +808,10 @@
      ],
      "label": "Daniel 7:6",
      "quote": "After this I beheld, and lo another, like a leopard, which had upon the back of it four wings of a fowl; the beast had also four heads; and dominion was given to it.",
-     "history": "The swift four-winged leopard pictures Alexander’s rapid conquests (334–323 BC). Its four heads correspond to the four kingdoms of Cassander, Lysimachus, Ptolemy, and Seleucus."
+     "history": "The swift four-winged leopard pictures Alexander’s rapid conquests (334–323 BC). Its four heads correspond to the four kingdoms of Cassander, Lysimachus, Ptolemy, and Seleucus.",
+     "visuals": [
+      "leopard"
+     ]
     },
     "dan8": {
      "refs": [
@@ -766,7 +820,11 @@
      ],
      "label": "Daniel 8:5–8, 21–22",
      "quote": "And as I was considering, behold, an he goat came from the west on the face of the whole earth, and touched not the ground: and the goat had a notable horn between his eyes. And he came to the ram that had two horns, which I had seen standing before the river, and ran unto him in the fury of his power.",
-     "history": "Daniel 8:21–22 names the male goat as Greece and its great horn as its first king, Alexander. After his death in 323 BC, four kingdoms arose."
+     "history": "Daniel 8:21–22 names the male goat as Greece and its great horn as its first king, Alexander. After his death in 323 BC, four kingdoms arose.",
+     "visuals": [
+      "ram-goat",
+      "alexander"
+     ]
     },
     "dan11": {
      "refs": [
@@ -774,7 +832,12 @@
      ],
      "label": "Daniel 11:3-4",
      "quote": "And a mighty king shall stand up, that shall rule with great dominion, and do according to his will. And when he shall stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity, nor according to his dominion which he ruled: for his kingdom shall be plucked up, even for others beside those.",
-     "history": "Daniel 11:3–35 follows Alexander, the division of his empire, and the wars between the Ptolemies in Egypt (South) and the Seleucids in Syria (North), through Antiochus IV and the Maccabees (164 BC). All eight detailed stops are included under the Dan 11 filter."
+     "history": "Daniel 11:3–35 follows Alexander, the division of his empire, and the wars between the Ptolemies in Egypt (South) and the Seleucids in Syria (North), through Antiochus IV and the Maccabees (164 BC). All eight detailed stops are included under the Dan 11 filter.",
+     "visuals": [
+      "alexander-mosaic",
+      "ptolemy1",
+      "seleucus"
+     ]
     },
     "rev13": {
      "refs": [
@@ -782,7 +845,11 @@
      ],
      "label": "Revelation 13:2",
      "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "The leopard body of the composite beast recalls the leopard of Daniel 7:6, Greece."
+     "history": "The leopard body of the composite beast recalls the leopard of Daniel 7:6, Greece.",
+     "visuals": [
+      "leopard",
+      "alexander-mosaic"
+     ]
     }
    },
    "history": "Alexander the Great defeated Persia at Gaugamela in 331 BC and died in Babylon in 323 BC. His generals divided the empire. Rome’s victory over Macedon at Pydna in 168 BC marked the rise of the next world power.",
@@ -816,6 +883,11 @@
      "yearEnd": -168,
      "desc": "Connects dated locations associated with Greece."
     }
+   ],
+   "visuals": [
+    "alexander",
+    "leopard",
+    "ram-goat"
    ]
   },
   "rome": {
@@ -1005,7 +1077,11 @@
      ],
      "label": "Daniel 2:40",
      "quote": "And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise.",
-     "history": "Rome, the legs of iron, broke and subdued the kingdoms around the Mediterranean. It defeated Macedon in 168 BC, took Judea in 63 BC, and reached its greatest extent under Trajan in AD 117. The Western Empire ended in AD 476."
+     "history": "Rome, the legs of iron, broke and subdued the kingdoms around the Mediterranean. It defeated Macedon in 168 BC, took Judea in 63 BC, and reached its greatest extent under Trajan in AD 117. The Western Empire ended in AD 476.",
+     "visuals": [
+      "caesar",
+      "augustus"
+     ]
     },
     "dan7": {
      "refs": [
@@ -1014,7 +1090,11 @@
      ],
      "label": "Daniel 7:7, 23",
      "quote": "After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns.",
-     "history": "The fourth beast, different from the others and having iron teeth, is Rome. Its armies crushed opponents across Europe, North Africa, and the Near East."
+     "history": "The fourth beast, different from the others and having iron teeth, is Rome. Its armies crushed opponents across Europe, North Africa, and the Near East.",
+     "visuals": [
+      "fourth-beast",
+      "eagle"
+     ]
     },
     "dan8": {
      "refs": [
@@ -1022,7 +1102,10 @@
      ],
      "label": "Daniel 8:9-12",
      "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land . And it waxed great, even to the host of heaven; and it cast down some of the host and of the stars to the ground, and stamped upon them.",
-     "history": "Daniel 8:9–12 describes a horn that grew toward the south, east, and the pleasant land and took away the daily sacrifice. This horn is interpreted differently; compare the two views."
+     "history": "Daniel 8:9–12 describes a horn that grew toward the south, east, and the pleasant land and took away the daily sacrifice. This horn is interpreted differently; compare the two views.",
+     "visuals": [
+      "antiochus4-coin"
+     ]
     },
     "dan11": {
      "refs": [
@@ -1030,7 +1113,11 @@
      ],
      "label": "Daniel 11:29-30",
      "quote": "At the time appointed he shall return, and come toward the south; but it shall not be as the former, or as the latter. For the ships of Chittim shall come against him: therefore he shall be grieved, and return, and have indignation against the holy covenant: so shall he do; he shall even return, and have intelligence with them that forsake the holy covenant.",
-     "history": "In 168 BC the Roman envoy Popillius Laenas confronted Antiochus IV near Alexandria and forced him to leave Egypt. These are the “ships of Chittim.” Rome later took Judea in 63 BC."
+     "history": "In 168 BC the Roman envoy Popillius Laenas confronted Antiochus IV near Alexandria and forced him to leave Egypt. These are the “ships of Chittim.” Rome later took Judea in 63 BC.",
+     "visuals": [
+      "antiochus4-coin",
+      "eagle"
+     ]
     },
     "rev13": {
      "refs": [
@@ -1038,7 +1125,11 @@
      ],
      "label": "Revelation 13:1-2",
      "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "The beast rises from the sea with seven heads and ten horns. Rome ruled the Mediterranean world in which John wrote; the two views differ on whether this beast is chiefly first-century Imperial Rome or later Papal Rome."
+     "history": "The beast rises from the sea with seven heads and ten horns. Rome ruled the Mediterranean world in which John wrote; the two views differ on whether this beast is chiefly first-century Imperial Rome or later Papal Rome.",
+     "visuals": [
+      "nero",
+      "durer13"
+     ]
     },
     "rev17": {
      "refs": [
@@ -1046,7 +1137,12 @@
      ],
      "label": "Revelation 17:3",
      "quote": "So he carried me away in the spirit into the wilderness: and I saw a woman sit upon a scarlet coloured beast, full of names of blasphemy, having seven heads and ten horns.",
-     "history": "The scarlet beast has seven heads and ten horns, echoing the beasts of Daniel 7. See the following stops for each view’s identification."
+     "history": "The scarlet beast has seven heads and ten horns, echoing the beasts of Daniel 7. See the following stops for each view’s identification.",
+     "visuals": [
+      "caesar",
+      "augustus",
+      "nero"
+     ]
     },
     "rev18": {
      "refs": [
@@ -1054,7 +1150,10 @@
      ],
      "label": "Revelation 18:2-3",
      "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird. For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies.",
-     "history": "Revelation 18 announces the fall of a great city whose wealth drew kings and merchants. The two views identify this city differently; see the following stops."
+     "history": "Revelation 18 announces the fall of a great city whose wealth drew kings and merchants. The two views identify this city differently; see the following stops.",
+     "visuals": [
+      "colosseum"
+     ]
     }
    },
    "history": "Rome defeated Macedon at Pydna in 168 BC and intervened in Egypt the same year. Augustus became the first emperor in 27 BC. Jesus was born, crucified, and raised under Roman rule. The Western Roman Empire ended in AD 476.",
@@ -1084,6 +1183,12 @@
      "yearEnd": 476,
      "desc": "Connects dated locations associated with Imperial / Pagan Rome."
     }
+   ],
+   "visuals": [
+    "caesar",
+    "augustus",
+    "nero",
+    "colosseum"
    ]
   },
   "jerusalem": {
@@ -1195,7 +1300,11 @@
      ],
      "label": "Daniel 2:41-43",
      "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
-     "history": "Bruce Gore’s First-Century reading places the iron and clay within first-century Imperial Rome: Rome’s strong iron rule mixed with weaker, divided peoples and rulers, including the Herodian rulers and factions of Judea, which did not hold together."
+     "history": "Bruce Gore’s First-Century reading places the iron and clay within first-century Imperial Rome: Rome’s strong iron rule mixed with weaker, divided peoples and rulers, including the Herodian rulers and factions of Judea, which did not hold together.",
+     "visuals": [
+      "vespasian",
+      "titus"
+     ]
     },
     "dan7": {
      "refs": [
@@ -1204,7 +1313,11 @@
      ],
      "label": "Daniel 7:8, 20–25",
      "quote": "I considered the horns, and, behold, there came up among them another little horn, before whom there were three of the first horns plucked up by the roots: and, behold, in this horn were eyes like the eyes of man, and a mouth speaking great things.",
-     "history": "This view places the ten horns and the Little Horn within first-century Imperial Rome, among Rome’s emperors and provinces. The boastful persecuting horn is commonly identified here with Nero (AD 54–68), who persecuted Christians from AD 64."
+     "history": "This view places the ten horns and the Little Horn within first-century Imperial Rome, among Rome’s emperors and provinces. The boastful persecuting horn is commonly identified here with Nero (AD 54–68), who persecuted Christians from AD 64.",
+     "visuals": [
+      "nero",
+      "fourth-beast"
+     ]
     },
     "dan8": {
      "refs": [
@@ -1212,7 +1325,10 @@
      ],
      "label": "Daniel 8:13",
      "quote": "Then I heard one saint speaking, and another saint said unto that certain saint which spake, How long shall be the vision concerning the daily sacrifice , and the transgression of desolation, to give both the sanctuary and the host to be trodden under foot?",
-     "history": "This view connects the trampling of the sanctuary in the first century with Rome’s destruction of the Jerusalem Temple in AD 70, after the earlier desecration by Antiochus IV."
+     "history": "This view connects the trampling of the sanctuary in the first century with Rome’s destruction of the Jerusalem Temple in AD 70, after the earlier desecration by Antiochus IV.",
+     "visuals": [
+      "temple"
+     ]
     },
     "dan11": {
      "refs": [
@@ -1220,7 +1336,11 @@
      ],
      "label": "Daniel 11:36-45",
      "quote": "And the king shall do according to his will; and he shall exalt himself, and magnify himself above every god, and shall speak marvellous things against the God of gods, and shall prosper till the indignation be accomplished: for that that is determined shall be done. Neither shall he regard the God of his fathers, nor the desire of women, nor regard any god: for he shall magnify himself above all.",
-     "history": "Christians differ on Daniel 11:36–45. Some readers see a continuation with the downfall of Antiochus IV (164 BC). Others see a transition to Herod the Great or to pagan Rome, ending with the fall of Jerusalem in AD 70."
+     "history": "Christians differ on Daniel 11:36–45. Some readers see a continuation with the downfall of Antiochus IV (164 BC). Others see a transition to Herod the Great or to pagan Rome, ending with the fall of Jerusalem in AD 70.",
+     "visuals": [
+      "vespasian",
+      "temple"
+     ]
     },
     "rev13": {
      "refs": [
@@ -1230,7 +1350,11 @@
      ],
      "label": "Revelation 13:1-2; Revelation 13:11-12; Revelation 13:18",
      "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "Sea Beast: Imperial Rome, especially Nero (AD 54–68). The Greek form of “Nero Caesar,” written in Hebrew letters, totals 666. Earth Beast: first-century Judean religious leadership, which partnered with Rome (“We have no king but Caesar,” John 19:15) and opposed the apostles."
+     "history": "Sea Beast: Imperial Rome, especially Nero (AD 54–68). The Greek form of “Nero Caesar,” written in Hebrew letters, totals 666. Earth Beast: first-century Judean religious leadership, which partnered with Rome (“We have no king but Caesar,” John 19:15) and opposed the apostles.",
+     "visuals": [
+      "nero",
+      "durer13"
+     ]
     },
     "rev17": {
      "refs": [
@@ -1240,7 +1364,11 @@
      ],
      "label": "Revelation 17:5; Revelation 17:9-10; Revelation 17:16",
      "quote": "And upon her forehead was a name written, MYSTERY, BABYLON THE GREAT, THE MOTHER OF HARLOTS AND ABOMINATIONS OF THE EARTH.",
-     "history": "Scarlet Beast: Imperial Rome. The seven kings are the first seven Caesars: Julius Caesar, Augustus, Tiberius, Caligula, and Claudius had fallen; Nero was the sixth (“one is”); Galba, the seventh, reigned only briefly (AD 68–69). The Harlot, “Babylon the Great,” is apostate first-century Jerusalem, which relied on Rome until Rome destroyed her in AD 70."
+     "history": "Scarlet Beast: Imperial Rome. The seven kings are the first seven Caesars: Julius Caesar, Augustus, Tiberius, Caligula, and Claudius had fallen; Nero was the sixth (“one is”); Galba, the seventh, reigned only briefly (AD 68–69). The Harlot, “Babylon the Great,” is apostate first-century Jerusalem, which relied on Rome until Rome destroyed her in AD 70.",
+     "visuals": [
+      "durer17",
+      "titus"
+     ]
     },
     "rev18": {
      "refs": [
@@ -1250,7 +1378,11 @@
      ],
      "label": "Revelation 18:2-4; Revelation 18:8; Revelation 18:24",
      "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird. For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies.",
-     "history": "Babylon’s fall is the destruction of Jerusalem in AD 70. Believers had fled to Pella, matching the call to come out. Titus’s army burned the Temple and city. Jesus had likewise charged Jerusalem with killing the prophets (Matthew 23:37)."
+     "history": "Babylon’s fall is the destruction of Jerusalem in AD 70. Believers had fled to Pella, matching the call to come out. Titus’s army burned the Temple and city. Jesus had likewise charged Jerusalem with killing the prophets (Matthew 23:37).",
+     "visuals": [
+      "jerusalem",
+      "menorah"
+     ]
     }
    },
    "history": "Nero ruled AD 54–68. After the fire of Rome in AD 64 he persecuted Christians. The Jewish revolt began in AD 66. In AD 70 Titus captured Jerusalem and destroyed the Temple, as recorded by Josephus.",
@@ -1288,6 +1420,12 @@
      "yearEnd": 70,
      "desc": "Connects dated locations associated with Imperial Rome & Apostate Jerusalem."
     }
+   ],
+   "visuals": [
+    "nero",
+    "vespasian",
+    "titus",
+    "menorah"
    ]
   },
   "divided": {
@@ -1783,7 +1921,10 @@
      ],
      "label": "Daniel 2:41-43",
      "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
-     "history": "After the Western Roman Empire ended in AD 476, Western Europe divided into kingdoms. Some retained Roman law and strength (iron), while others were weaker (clay). Dynastic marriages joined ruling houses, but Europe never became a single lasting empire again."
+     "history": "After the Western Roman Empire ended in AD 476, Western Europe divided into kingdoms. Some retained Roman law and strength (iron), while others were weaker (clay). Dynastic marriages joined ruling houses, but Europe never became a single lasting empire again.",
+     "visuals": [
+      "clovis"
+     ]
     },
     "dan7": {
      "refs": [
@@ -1792,7 +1933,11 @@
      ],
      "label": "Daniel 7:7, 24",
      "quote": "After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns.",
-     "history": "The ten horns are the kingdoms that arose from the Western Roman Empire. A common Historicist list names the Anglo-Saxons, Franks, Alemanni, Burgundians, Suevi, Visigoths, Lombards, Heruli, Vandals, and Ostrogoths. Lists differ among interpreters; some read ten as a symbolic number."
+     "history": "The ten horns are the kingdoms that arose from the Western Roman Empire. A common Historicist list names the Anglo-Saxons, Franks, Alemanni, Burgundians, Suevi, Visigoths, Lombards, Heruli, Vandals, and Ostrogoths. Lists differ among interpreters; some read ten as a symbolic number.",
+     "visuals": [
+      "tolbiac",
+      "fourth-beast"
+     ]
     },
     "dan8": {
      "refs": [
@@ -1800,7 +1945,11 @@
      ],
      "label": "Daniel 8:9",
      "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land .",
-     "history": "Historicists see the Roman power continuing after the empire divided, as the bishop of Rome gained influence among the new kingdoms."
+     "history": "Historicists see the Roman power continuing after the empire divided, as the bishop of Rome gained influence among the new kingdoms.",
+     "visuals": [
+      "clovis",
+      "tolbiac"
+     ]
     },
     "dan11": {
      "refs": [
@@ -1808,7 +1957,10 @@
      ],
      "label": "Daniel 11:36-39",
      "quote": "And the king shall do according to his will; and he shall exalt himself, and magnify himself above every god, and shall speak marvellous things against the God of gods, and shall prosper till the indignation be accomplished: for that that is determined shall be done. Neither shall he regard the God of his fathers, nor the desire of women, nor regard any god: for he shall magnify himself above all.",
-     "history": "Historicists read the transition in Daniel 11:36–45 as continuing from pagan Rome into medieval Christendom. Christians differ on these final verses."
+     "history": "Historicists read the transition in Daniel 11:36–45 as continuing from pagan Rome into medieval Christendom. Christians differ on these final verses.",
+     "visuals": [
+      "tolbiac"
+     ]
     },
     "rev13": {
      "refs": [
@@ -1816,7 +1968,11 @@
      ],
      "label": "Revelation 13:1",
      "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy.",
-     "history": "The ten crowned horns correspond to the ten horns of Daniel 7, the divided kingdoms of Western Europe."
+     "history": "The ten crowned horns correspond to the ten horns of Daniel 7, the divided kingdoms of Western Europe.",
+     "visuals": [
+      "durer13",
+      "clovis"
+     ]
     },
     "rev17": {
      "refs": [
@@ -1824,7 +1980,11 @@
      ],
      "label": "Revelation 17:12-13",
      "quote": "And the ten horns which thou sawest are ten kings, which have received no kingdom as yet; but receive power as kings one hour with the beast. These have one mind, and shall give their power and strength unto the beast.",
-     "history": "The ten horns are read as the European kingdoms that, over time, gave their support to the medieval church-state system."
+     "history": "The ten horns are read as the European kingdoms that, over time, gave their support to the medieval church-state system.",
+     "visuals": [
+      "durer17",
+      "tolbiac"
+     ]
     }
    },
    "history": "In AD 476 Odoacer deposed the last Western Roman emperor. Germanic kingdoms, many already established before AD 476, divided Western Europe. The Eastern Roman Empire continued from Constantinople until AD 1453.",
@@ -1851,6 +2011,10 @@
      "yearEnd": 538,
      "desc": "Connects dated locations associated with Divided Europe — 10 Kingdoms."
     }
+   ],
+   "visuals": [
+    "clovis",
+    "tolbiac"
    ]
   },
   "papal": {
@@ -2054,7 +2218,10 @@
      ],
      "label": "Daniel 2:41-43",
      "quote": "And whereas thou sawest the feet and toes, part of potters’ clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.",
-     "history": "The papacy arose among the divided kingdoms represented by the iron and clay feet. In this view the union of religious authority and civil rulers parallels the mixture of iron and clay."
+     "history": "The papacy arose among the divided kingdoms represented by the iron and clay feet. In this view the union of religious authority and civil rulers parallels the mixture of iron and clay.",
+     "visuals": [
+      "stpeter-interior"
+     ]
     },
     "dan7": {
      "refs": [
@@ -2063,7 +2230,11 @@
      ],
      "label": "Daniel 7:8, 24–25",
      "quote": "I considered the horns, and, behold, there came up among them another little horn, before whom there were three of the first horns plucked up by the roots: and, behold, in this horn were eyes like the eyes of man, and a mouth speaking great things.",
-     "history": "The Little Horn is Papal Rome, rising among the ten divisions after the Heruli (AD 493), Vandals (AD 534), and Ostrogoths (AD 538) were removed. Historicists read the “time and times and the dividing of time” as 1,260 years. Martin Luther, John Knox, and Isaac Newton identified the papacy in this way."
+     "history": "The Little Horn is Papal Rome, rising among the ten divisions after the Heruli (AD 493), Vandals (AD 534), and Ostrogoths (AD 538) were removed. Historicists read the “time and times and the dividing of time” as 1,260 years. Martin Luther, John Knox, and Isaac Newton identified the papacy in this way.",
+     "visuals": [
+      "medieval-beasts",
+      "stpeter-interior"
+     ]
     },
     "dan8": {
      "refs": [
@@ -2071,7 +2242,11 @@
      ],
      "label": "Daniel 8:11-12",
      "quote": "Yea, he magnified himself even to the prince of the host, and by him the daily sacrifice was taken away, and the place of his sanctuary was cast down. And an host was given him against the daily sacrifice by reason of transgression, and it cast down the truth to the ground; and it practised, and prospered.",
-     "history": "Historicists see the Roman power of Daniel 8 continuing through the medieval papacy, which they held had cast down truth and persecuted dissenters."
+     "history": "Historicists see the Roman power of Daniel 8 continuing through the medieval papacy, which they held had cast down truth and persecuted dissenters.",
+     "visuals": [
+      "stpeter-interior",
+      "luther"
+     ]
     },
     "dan11": {
      "refs": [
@@ -2079,7 +2254,11 @@
      ],
      "label": "Daniel 11:36-45",
      "quote": "And the king shall do according to his will; and he shall exalt himself, and magnify himself above every god, and shall speak marvellous things against the God of gods, and shall prosper till the indignation be accomplished: for that that is determined shall be done. Neither shall he regard the God of his fathers, nor the desire of women, nor regard any god: for he shall magnify himself above all.",
-     "history": "This reading sees the power shifting from pagan Rome through medieval Christendom, continuing to 1798. Christians differ on Daniel 11:36–45."
+     "history": "This reading sees the power shifting from pagan Rome through medieval Christendom, continuing to 1798. Christians differ on Daniel 11:36–45.",
+     "visuals": [
+      "clovis",
+      "stpeter-interior"
+     ]
     },
     "rev13": {
      "refs": [
@@ -2088,7 +2267,10 @@
      ],
      "label": "Revelation 13:1-2; Revelation 13:11-12",
      "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "Sea Beast: Papal Rome, a composite bearing features of Daniel’s lion, bear, leopard, and fourth beast, receiving the seat and authority of Rome. Earth Beast: a later world power that supports and enforces the system. Many later Historicists identify it with the United States; other Historicists identify other powers."
+     "history": "Sea Beast: Papal Rome, a composite bearing features of Daniel’s lion, bear, leopard, and fourth beast, receiving the seat and authority of Rome. Earth Beast: a later world power that supports and enforces the system. Many later Historicists identify it with the United States; other Historicists identify other powers.",
+     "visuals": [
+      "durer13"
+     ]
     },
     "rev17": {
      "refs": [
@@ -2098,7 +2280,10 @@
      ],
      "label": "Revelation 17:3-5; Revelation 17:9-10; Revelation 17:18",
      "quote": "So he carried me away in the spirit into the wilderness: and I saw a woman sit upon a scarlet coloured beast, full of names of blasphemy, having seven heads and ten horns. And the woman was arrayed in purple and scarlet colour, and decked with gold and precious stones and pearls, having a golden cup in her hand full of abominations and filthiness of her fornication:",
-     "history": "Scarlet Beast and Harlot: Papal Rome, “Mystery Babylon,” uniting church and state. The seven heads are successive world empires opposing God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome. The woman sits on seven mountains, associated with Rome."
+     "history": "Scarlet Beast and Harlot: Papal Rome, “Mystery Babylon,” uniting church and state. The seven heads are successive world empires opposing God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome. The woman sits on seven mountains, associated with Rome.",
+     "visuals": [
+      "durer17"
+     ]
     },
     "rev18": {
      "refs": [
@@ -2107,7 +2292,11 @@
      ],
      "label": "Revelation 18:2-4; Revelation 18:11-17",
      "quote": "And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird. For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies.",
-     "history": "Revelation 18 describes the collapse of Babylon’s religious and economic system. Kings, merchants, and shipmasters mourn its sudden fall. Reformers applied the call to “come out of her” to separation from medieval church corruption; Historicists expect a final collapse before Christ’s return."
+     "history": "Revelation 18 describes the collapse of Babylon’s religious and economic system. Kings, merchants, and shipmasters mourn its sudden fall. Reformers applied the call to “come out of her” to separation from medieval church corruption; Historicists expect a final collapse before Christ’s return.",
+     "visuals": [
+      "durer18",
+      "dore-babylon"
+     ]
     }
    },
    "history": "From the sixth century the bishops of Rome gained religious and political influence. The Papal States were established in AD 756. The Reformation began in AD 1517. In February AD 1798 French troops under General Berthier took Pope Pius VI captive. The papacy itself continued afterward.",
@@ -2137,6 +2326,11 @@
      "yearEnd": 1798,
      "desc": "Connects dated locations associated with Papal Rome & Medieval Christendom."
     }
+   ],
+   "visuals": [
+    "stpeter-interior",
+    "durer13",
+    "durer17"
    ]
   },
   "stone-first": {
@@ -2203,7 +2397,10 @@
      ],
      "label": "Daniel 2:44-45",
      "quote": "And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever. Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure.",
-     "history": "The stone was cut without hands and struck during the days of the Roman kingdom. Christ established His kingdom at His first coming; it grew from Jerusalem through the apostles, and in this view the judgment on Jerusalem in AD 70 confirmed the passing of the old order. His kingdom continues to grow."
+     "history": "The stone was cut without hands and struck during the days of the Roman kingdom. Christ established His kingdom at His first coming; it grew from Jerusalem through the apostles, and in this view the judgment on Jerusalem in AD 70 confirmed the passing of the old order. His kingdom continues to grow.",
+     "visuals": [
+      "dream"
+     ]
     },
     "dan7": {
      "refs": [
@@ -2212,7 +2409,11 @@
      ],
      "label": "Daniel 7:13-14; Daniel 7:27",
      "quote": "I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him. And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed.",
-     "history": "The Son of Man receives an everlasting kingdom. This view sees Jesus receiving that dominion at His ascension, with the saints possessing the kingdom as the gospel spread."
+     "history": "The Son of Man receives an everlasting kingdom. This view sees Jesus receiving that dominion at His ascension, with the saints possessing the kingdom as the gospel spread.",
+     "visuals": [
+      "ascension",
+      "dore-beasts"
+     ]
     },
     "dan8": {
      "refs": [
@@ -2220,7 +2421,10 @@
      ],
      "label": "Daniel 8:25",
      "quote": "And through his policy also he shall cause craft to prosper in his hand; and he shall magnify himself in his heart, and by peace shall destroy many: he shall also stand up against the Prince of princes; but he shall be broken without hand.",
-     "history": "The persecuting power is “broken without hand,” echoing the stone cut without hands. Christ, the Prince of princes, remains."
+     "history": "The persecuting power is “broken without hand,” echoing the stone cut without hands. Christ, the Prince of princes, remains.",
+     "visuals": [
+      "resurrection"
+     ]
     },
     "dan11": {
      "refs": [
@@ -2228,7 +2432,10 @@
      ],
      "label": "Daniel 11:45",
      "quote": "And he shall plant the tabernacles of his palace between the seas in the glorious holy mountain; yet he shall come to his end, and none shall help him.",
-     "history": "The proud king comes to his end with no one to help him. Daniel 12:1–3 follows with deliverance and resurrection, which this view connects with Christ’s kingdom."
+     "history": "The proud king comes to his end with no one to help him. Daniel 12:1–3 follows with deliverance and resurrection, which this view connects with Christ’s kingdom.",
+     "visuals": [
+      "dore-beasts"
+     ]
     },
     "rev13": {
      "refs": [
@@ -2236,7 +2443,10 @@
      ],
      "label": "Revelation 13:8-10",
      "quote": "And all that dwell upon the earth shall worship him, whose names are not written in the book of life of the Lamb slain from the foundation of the world. If any man have an ear, let him hear.",
-     "history": "The Lamb’s followers are called to patience and faith. Nero died in AD 68, and Jerusalem fell in AD 70, while the church continued to spread."
+     "history": "The Lamb’s followers are called to patience and faith. Nero died in AD 68, and Jerusalem fell in AD 70, while the church continued to spread.",
+     "visuals": [
+      "durer-lamb"
+     ]
     },
     "rev17": {
      "refs": [
@@ -2244,7 +2454,11 @@
      ],
      "label": "Revelation 17:14",
      "quote": "These shall make war with the Lamb, and the Lamb shall overcome them: for he is Lord of lords, and King of kings: and they that are with him are called, and chosen, and faithful.",
-     "history": "The Lamb overcomes the powers that make war against Him. In this view Christ’s victory began with His death and resurrection and was displayed in the judgment of AD 70."
+     "history": "The Lamb overcomes the powers that make war against Him. In this view Christ’s victory began with His death and resurrection and was displayed in the judgment of AD 70.",
+     "visuals": [
+      "durer-lamb",
+      "resurrection"
+     ]
     },
     "rev18": {
      "refs": [
@@ -2252,7 +2466,10 @@
      ],
      "label": "Revelation 18:20",
      "quote": "Rejoice over her, thou heaven, and ye holy apostles and prophets; for God hath avenged you on her.",
-     "history": "Heaven, apostles, and prophets rejoice because God has judged Babylon. This view places that judgment in the fall of Jerusalem in AD 70, while Christ’s kingdom continues among the nations."
+     "history": "Heaven, apostles, and prophets rejoice because God has judged Babylon. This view places that judgment in the fall of Jerusalem in AD 70, while Christ’s kingdom continues among the nations.",
+     "visuals": [
+      "new-jerusalem"
+     ]
     }
    },
    "history": "Jesus was crucified and rose again under Roman rule. From Pentecost the gospel spread from Jerusalem to Antioch, across Asia Minor and Greece, and to Rome. The church survived the destruction of Jerusalem in AD 70 and continued to grow.",
@@ -2287,6 +2504,10 @@
      "yearEnd": 70,
      "desc": "Connects dated locations associated with Christ’s Everlasting Kingdom — The Stone."
     }
+   ],
+   "visuals": [
+    "durer-lamb",
+    "dore-beasts"
    ]
   },
   "stone-historicist": {
@@ -2324,7 +2545,10 @@
      ],
      "label": "Daniel 2:44-45",
      "quote": "And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever. Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure.",
-     "history": "Historicists expect the stone to strike at Christ’s Second Coming, ending all earthly kingdoms and filling the whole earth with God’s everlasting kingdom. No date is given."
+     "history": "Historicists expect the stone to strike at Christ’s Second Coming, ending all earthly kingdoms and filling the whole earth with God’s everlasting kingdom. No date is given.",
+     "visuals": [
+      "dream"
+     ]
     },
     "dan7": {
      "refs": [
@@ -2333,7 +2557,11 @@
      ],
      "label": "Daniel 7:13-14; Daniel 7:26-27",
      "quote": "I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him. And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed.",
-     "history": "The judgment takes away the dominion of the Little Horn, and the Son of Man and the saints receive the everlasting kingdom."
+     "history": "The judgment takes away the dominion of the Little Horn, and the Son of Man and the saints receive the everlasting kingdom.",
+     "visuals": [
+      "dore-beasts",
+      "new-jerusalem"
+     ]
     },
     "dan8": {
      "refs": [
@@ -2341,7 +2569,11 @@
      ],
      "label": "Daniel 8:25",
      "quote": "And through his policy also he shall cause craft to prosper in his hand; and he shall magnify himself in his heart, and by peace shall destroy many: he shall also stand up against the Prince of princes; but he shall be broken without hand.",
-     "history": "The opposing power is finally broken without human hand, which Historicists connect with God’s direct intervention."
+     "history": "The opposing power is finally broken without human hand, which Historicists connect with God’s direct intervention.",
+     "visuals": [
+      "dream",
+      "durer-lamb"
+     ]
     },
     "dan11": {
      "refs": [
@@ -2349,7 +2581,10 @@
      ],
      "label": "Daniel 11:45",
      "quote": "And he shall plant the tabernacles of his palace between the seas in the glorious holy mountain; yet he shall come to his end, and none shall help him.",
-     "history": "The last opposing king comes to his end. Daniel 12:1–2 then speaks of deliverance and resurrection, which Historicists associate with the end of the age."
+     "history": "The last opposing king comes to his end. Daniel 12:1–2 then speaks of deliverance and resurrection, which Historicists associate with the end of the age.",
+     "visuals": [
+      "new-jerusalem"
+     ]
     },
     "rev13": {
      "refs": [
@@ -2357,7 +2592,10 @@
      ],
      "label": "Revelation 13:10",
      "quote": "He that leadeth into captivity shall go into captivity: he that killeth with the sword must be killed with the sword. Here is the patience and the faith of the saints.",
-     "history": "The patience and faith of the saints are rewarded when Christ returns and ends the rule of the beast (Revelation 19:20)."
+     "history": "The patience and faith of the saints are rewarded when Christ returns and ends the rule of the beast (Revelation 19:20).",
+     "visuals": [
+      "durer-lamb"
+     ]
     },
     "rev17": {
      "refs": [
@@ -2365,7 +2603,11 @@
      ],
      "label": "Revelation 17:14",
      "quote": "These shall make war with the Lamb, and the Lamb shall overcome them: for he is Lord of lords, and King of kings: and they that are with him are called, and chosen, and faithful.",
-     "history": "The Lamb, Lord of lords and King of kings, overcomes the beast and the kings allied with it at His return."
+     "history": "The Lamb, Lord of lords and King of kings, overcomes the beast and the kings allied with it at His return.",
+     "visuals": [
+      "durer-lamb",
+      "new-jerusalem"
+     ]
     },
     "rev18": {
      "refs": [
@@ -2374,7 +2616,11 @@
      ],
      "label": "Revelation 18:21; Revelation 19:11-16",
      "quote": "And a mighty angel took up a stone like a great millstone, and cast it into the sea, saying, Thus with violence shall that great city Babylon be thrown down, and shall be found no more at all.",
-     "history": "Babylon falls completely, and Revelation 19 follows with the return of Christ, Faithful and True, who establishes His everlasting kingdom."
+     "history": "Babylon falls completely, and Revelation 19 follows with the return of Christ, Faithful and True, who establishes His everlasting kingdom.",
+     "visuals": [
+      "new-jerusalem",
+      "durer18"
+     ]
     }
    },
    "history": "This stop describes a future event: the return of Jesus Christ. Historicists place it after the periods of divided Europe and Papal Rome. Scripture gives no date for it.",
@@ -2397,6 +2643,10 @@
      "yearEnd": null,
      "desc": "Connects dated locations associated with Second Coming — The Stone."
     }
+   ],
+   "visuals": [
+    "new-jerusalem",
+    "durer-lamb"
    ]
   }
  },
@@ -2409,7 +2659,10 @@
      ],
      "label": "Daniel 8:9-12",
      "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land . And it waxed great, even to the host of heaven; and it cast down some of the host and of the stars to the ground, and stamped upon them.",
-     "history": "This view reads the horn chiefly as Antiochus IV Epiphanes, who came out of the Greek Seleucid kingdom and desecrated the Jerusalem Temple in 167–164 BC. Some first-century readers also see Rome’s later destruction of the Temple in AD 70 as a further fulfillment."
+     "history": "This view reads the horn chiefly as Antiochus IV Epiphanes, who came out of the Greek Seleucid kingdom and desecrated the Jerusalem Temple in 167–164 BC. Some first-century readers also see Rome’s later destruction of the Temple in AD 70 as a further fulfillment.",
+     "visuals": [
+      "antiochus4-coin"
+     ]
     },
     "rev13": {
      "refs": [
@@ -2417,7 +2670,11 @@
      ],
      "label": "Revelation 13:1-2",
      "quote": "And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy. And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "The Sea Beast is Imperial Rome, especially under Nero (AD 54–68), combining the power of the earlier empires."
+     "history": "The Sea Beast is Imperial Rome, especially under Nero (AD 54–68), combining the power of the earlier empires.",
+     "visuals": [
+      "nero",
+      "durer13"
+     ]
     },
     "rev17": {
      "refs": [
@@ -2425,7 +2682,12 @@
      ],
      "label": "Revelation 17:9",
      "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth.",
-     "history": "The seven mountains are often associated with Rome, the city of seven hills. In this view the seven kings are the first seven Caesars."
+     "history": "The seven mountains are often associated with Rome, the city of seven hills. In this view the seven kings are the first seven Caesars.",
+     "visuals": [
+      "caesar",
+      "augustus",
+      "nero"
+     ]
     }
    }
   },
@@ -2437,7 +2699,11 @@
      ],
      "label": "Daniel 8:9-12",
      "quote": "And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land . And it waxed great, even to the host of heaven; and it cast down some of the host and of the stars to the ground, and stamped upon them.",
-     "history": "Historicists commonly read this horn as Rome, which grew toward the south, the east, and Judea, and destroyed the Temple in AD 70. In this view the same Roman power continues in a later religious form. Other readers identify the horn with Antiochus IV (167–164 BC)."
+     "history": "Historicists commonly read this horn as Rome, which grew toward the south, the east, and Judea, and destroyed the Temple in AD 70. In this view the same Roman power continues in a later religious form. Other readers identify the horn with Antiochus IV (167–164 BC).",
+     "visuals": [
+      "eagle",
+      "menorah"
+     ]
     },
     "rev13": {
      "refs": [
@@ -2445,7 +2711,11 @@
      ],
      "label": "Revelation 13:2",
      "quote": "And the beast which I saw was like unto a leopard, and his feet were as the feet of a bear, and his mouth as the mouth of a lion: and the dragon gave him his power, and his seat, and great authority.",
-     "history": "Pagan Rome is the dragon that gives the later beast its power, seat, and great authority. Historicists see that authority passing to Papal Rome after the Western Empire fell."
+     "history": "Pagan Rome is the dragon that gives the later beast its power, seat, and great authority. Historicists see that authority passing to Papal Rome after the Western Empire fell.",
+     "visuals": [
+      "durer-dragon",
+      "augustus"
+     ]
     },
     "rev17": {
      "refs": [
@@ -2453,7 +2723,11 @@
      ],
      "label": "Revelation 17:9-10",
      "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
-     "history": "In this Historicist reading, Pagan Rome (168 BC–AD 476) is head 6 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+     "history": "In this Historicist reading, Pagan Rome (168 BC–AD 476) is head 6 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome.",
+     "visuals": [
+      "durer17",
+      "augustus"
+     ]
     }
    },
    "babylon": {
@@ -2463,7 +2737,11 @@
      ],
      "label": "Revelation 17:9-10",
      "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
-     "history": "In this Historicist reading, Babylon (605–539 BC) is head 3 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+     "history": "In this Historicist reading, Babylon (605–539 BC) is head 3 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome.",
+     "visuals": [
+      "babylon-lion",
+      "durer17"
+     ]
     }
    },
    "persia": {
@@ -2473,7 +2751,11 @@
      ],
      "label": "Revelation 17:9-10",
      "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
-     "history": "In this Historicist reading, Medo-Persia (539–331 BC) is head 4 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+     "history": "In this Historicist reading, Medo-Persia (539–331 BC) is head 4 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome.",
+     "visuals": [
+      "darius",
+      "durer17"
+     ]
     }
    },
    "greece": {
@@ -2483,7 +2765,11 @@
      ],
      "label": "Revelation 17:9-10",
      "quote": "And here is the mind which hath wisdom. The seven heads are seven mountains, on which the woman sitteth. And there are seven kings: five are fallen, and one is, and the other is not yet come; and when he cometh, he must continue a short space.",
-     "history": "In this Historicist reading, Greece (331–168 BC) is head 5 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome."
+     "history": "In this Historicist reading, Greece (331–168 BC) is head 5 of the seven. The seven heads are successive world empires that opposed God’s people: Egypt, Assyria, Babylon, Medo-Persia, Greece, Pagan Rome, and Papal Rome.",
+     "visuals": [
+      "alexander",
+      "durer17"
+     ]
     }
    }
   }
@@ -2917,7 +3203,11 @@
     "label": "Daniel 11:2",
     "quote": "Behold, there shall stand up yet three kings in Persia; and the fourth shall be far richer than they all: and by his strength through his riches he shall stir up all against the realm of Grecia.",
     "history": "Cyrus the Great took Babylon in 539 BC. After him came Cambyses II (530 BC), Bardiya/Smerdis (522 BC), and Darius I (522 BC). The fourth, the enormously wealthy Xerxes I (486–465 BC), invaded Greece in 480 BC, fighting at Thermopylae and losing much of his fleet at Salamis.",
-    "scripture": "After Cyrus, three more kings would rise in Persia. A fourth would be far richer than all of them and would use his wealth to stir up everyone against Greece."
+    "scripture": "After Cyrus, three more kings would rise in Persia. A fourth would be far richer than all of them and would use his wealth to stir up everyone against Greece.",
+    "visuals": [
+     "xerxes",
+     "darius"
+    ]
    },
    "routes": [
     {
@@ -3050,7 +3340,11 @@
     "label": "Daniel 11:3–4",
     "quote": "And a mighty king shall stand up, that shall rule with great dominion, and do according to his will. And when he shall stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity…",
     "history": "Alexander the Great set out from Macedonia in 334 BC and conquered the Persian Empire. He died suddenly in Babylon in 323 BC at age 32. His sons Alexander IV and Heracles were later murdered. After years of war among his generals and the Battle of Ipsus (301 BC), the empire was divided among four of them: Ptolemy (Egypt), Seleucus (Syria and the East), Cassander (Macedonia and Greece), and Lysimachus (Thrace and Asia Minor).",
-    "scripture": "A mighty king would rule a vast empire as he pleased. At the height of his power his kingdom would break apart toward the four winds of heaven, and it would not pass to his own descendants."
+    "scripture": "A mighty king would rule a vast empire as he pleased. At the height of his power his kingdom would break apart toward the four winds of heaven, and it would not pass to his own descendants.",
+    "visuals": [
+     "alexander",
+     "alexander-mosaic"
+    ]
    },
    "routes": [
     {
@@ -3489,7 +3783,12 @@
     "label": "Daniel 11:5–6",
     "quote": "And the king of the south shall be strong, and one of his princes; and he shall be strong above him… for the king’s daughter of the south shall come to the king of the north to make an agreement: but she shall not retain the power of the arm…",
     "history": "Ptolemy I ruled Egypt from Alexandria, and Seleucus I, who had taken refuge with him, founded an even larger kingdom, with Antioch as its capital. In 252 BC Ptolemy II gave his daughter Berenice in marriage to Antiochus II to make peace. In 246 BC Antiochus II died, and Berenice and her infant son were murdered. Ancient accounts blame Antiochus's former wife Laodice, accusing her of poisoning him and arranging their deaths.",
-    "scripture": "The King of the South would become strong, and one of his princes would become even stronger. Later the daughter of the King of the South would go to the King of the North to make an agreement, but she and those who supported her would be given up."
+    "scripture": "The King of the South would become strong, and one of his princes would become even stronger. Later the daughter of the King of the South would go to the King of the North to make an agreement, but she and those who supported her would be given up.",
+    "visuals": [
+     "ptolemy1",
+     "seleucus",
+     "ptolemy2"
+    ]
    },
    "routes": [
     {
@@ -3657,7 +3956,12 @@
     "label": "Daniel 11:7–12",
     "quote": "But out of a branch of her roots shall one stand up in his estate, which shall come with an army, and shall enter into the fortress of the king of the north… And the king of the south shall be moved with choler, and shall come forth and fight with him… but the multitude shall be given into his hand.",
     "history": "In 246 BC Berenice's brother Ptolemy III invaded the Seleucid kingdom, took Antioch, and brought a great amount of treasure back to Egypt. Decades later Antiochus III advanced south. On June 22, 217 BC, Ptolemy IV defeated Antiochus III at the Battle of Raphia near Gaza, one of the largest battles of the ancient world, in which both armies used war elephants. Ptolemy IV did not follow up his victory, and Egypt soon faced internal revolt.",
-    "scripture": "One from her own family would invade the fortress of the King of the North and carry treasure back to Egypt. Later the North would gather a huge army, and the enraged King of the South would defeat it, yet gain no lasting strength from his victory."
+    "scripture": "One from her own family would invade the fortress of the King of the North and carry treasure back to Egypt. Later the North would gather a huge army, and the enraged King of the South would defeat it, yet gain no lasting strength from his victory.",
+    "visuals": [
+     "ptolemy3",
+     "ptolemy4",
+     "antiochus3"
+    ]
    },
    "routes": [
     {
@@ -3889,7 +4193,12 @@
     "label": "Daniel 11:13–19",
     "quote": "For the king of the north shall return, and shall set forth a multitude greater than the former… and he shall stand in the glorious land… and he shall give him the daughter of women… but she shall not stand on his side… After this shall he turn his face unto the isles… but a prince for his own behalf shall cause the reproach offered by him to cease…",
     "history": "Antiochus III defeated the Egyptian army at Panium in 200 BC, and by 198 BC Judea was under Seleucid rule. He gave his daughter Cleopatra I to Ptolemy V (winter of 194–193 BC), but she sided with her husband and Egypt. Antiochus then seized islands and coastal cities in the Aegean and crossed into Greece. The Roman consul Lucius Cornelius Scipio crushed him at the Battle of Magnesia in 190 BC. Antiochus III was killed in 187 BC while trying to plunder a temple in the East.",
-    "scripture": "The King of the North would return with a greater army and stand in the Glorious Land. He would give his daughter in marriage to gain control over Egypt, but she would not side with him. He would then turn to the coastlands, where a commander would end his arrogance."
+    "scripture": "The King of the North would return with a greater army and stand in the Glorious Land. He would give his daughter in marriage to gain control over Egypt, but she would not side with him. He would then turn to the coastlands, where a commander would end his arrogance.",
+    "visuals": [
+     "antiochus3",
+     "antiochus3-coin",
+     "scipio"
+    ]
    },
    "routes": [
     {
@@ -4127,7 +4436,11 @@
     "label": "Daniel 11:20–28",
     "quote": "Then shall stand up in his estate a raiser of taxes… within few days he shall be destroyed, neither in anger, nor in battle. And in his estate shall stand up a vile person, to whom they shall not give the honour of the kingdom… obtain the kingdom by flatteries… Then shall he return into his land with great riches; and his heart shall be against the holy covenant…",
     "history": "Seleucus IV needed money to pay Rome and sent Heliodorus to seize the treasury of the Jerusalem Temple. Seleucus IV was assassinated in 175 BC, not killed in battle. His brother Antiochus IV Epiphanes bypassed the rightful heir, Demetrius, and won the throne through alliances and intrigue. In 170–169 BC he invaded Egypt and took Memphis. Returning north in 169 BC, he plundered the Temple in Jerusalem.",
-    "scripture": "A raiser of taxes would fall, neither in anger nor in battle. A contemptible person who had not been given royal honor would seize the kingdom by flattery, invade Egypt with deceit, and return with great riches, hostile to the holy covenant."
+    "scripture": "A raiser of taxes would fall, neither in anger nor in battle. A contemptible person who had not been given royal honor would seize the kingdom by flattery, invade Egypt with deceit, and return with great riches, hostile to the holy covenant.",
+    "visuals": [
+     "antiochus4-coin",
+     "dore-heliodorus"
+    ]
    },
    "routes": [
     {
@@ -4310,7 +4623,11 @@
     "label": "Daniel 11:29–30",
     "quote": "At the time appointed he shall return, and come toward the south; but it shall not be as the former, or as the latter. For the ships of Chittim shall come against him: therefore he shall be grieved, and return, and have indignation against the holy covenant…",
     "history": "In 168 BC Antiochus IV invaded Egypt again and approached Alexandria. At Eleusis, just outside Alexandria, the Roman envoy Gaius Popillius Laenas handed him the Senate's demand to leave Egypt. When Antiochus asked for time to consider, Popillius drew a circle around him on the ground and told him to answer before stepping out of it. Antiochus withdrew, and his anger turned against Judea and the Jewish covenant.",
-    "scripture": "He would return to attack the South, but this time it would go differently. Ships of Chittim (Kittim) from the west would confront him, and he would turn back humiliated and vent his anger against the holy covenant."
+    "scripture": "He would return to attack the South, but this time it would go differently. Ships of Chittim (Kittim) from the west would confront him, and he would turn back humiliated and vent his anger against the holy covenant.",
+    "visuals": [
+     "antiochus4-coin",
+     "scipio"
+    ]
    },
    "routes": [
     {
@@ -4450,7 +4767,11 @@
     "label": "Daniel 11:31–35",
     "quote": "And arms shall stand on his part, and they shall pollute the sanctuary of strength, and shall take away the daily sacrifice, and they shall place the abomination that maketh desolate… but the people that do know their God shall be strong, and do exploits.",
     "history": "In December 167 BC Antiochus IV outlawed worship according to the Torah, halted the daily sacrifices, and erected an altar to Zeus Olympios on the Temple altar in Jerusalem. The priest Mattathias began the Maccabean Revolt at Modi'in, and his son Judas Maccabeus led the Jewish fighters to victory. They cleansed and rededicated the Temple in December 164 BC, the first Hanukkah (John 10:22). Antiochus IV died in Persia the same year.",
-    "scripture": "His forces would profane the sanctuary fortress, stop the daily sacrifice, and set up the abomination that makes desolate. Yet the people who know their God would stand firm and act, even though some of the wise would suffer and fall."
+    "scripture": "His forces would profane the sanctuary fortress, stop the daily sacrifice, and set up the abomination that makes desolate. Yet the people who know their God would stand firm and act, even though some of the wise would suffer and fall.",
+    "visuals": [
+     "maccabees",
+     "menorah"
+    ]
    },
    "routes": [
     {
@@ -4510,5 +4831,385 @@
    ]
   }
  ],
- "credit": "KJV Scripture; Herodotus; Polybius; Livy; Josephus; Eusebius; Procopius. Interpretations are attributed to each view so readers can compare them with Scripture. Map territories are approximate."
+ "credit": "KJV Scripture; Herodotus; Polybius; Livy; Josephus; Eusebius; Procopius. Interpretations are attributed to each view so readers can compare them with Scripture. Map territories are approximate. Historical images: public-domain and CC0 works from Wikimedia Commons.",
+ "visuals": {
+  "babylon-lion": {
+   "src": "/bible-release5/img/babylon-lion.webp",
+   "caption": "Lion of Babylon from the Processional Way",
+   "kind": "art",
+   "width": 720,
+   "height": 439
+  },
+  "babylon-gardens": {
+   "src": "/bible-release5/img/babylon-gardens.webp",
+   "caption": "The Hanging Gardens of Babylon — historical illustration",
+   "kind": "art",
+   "width": 720,
+   "height": 499
+  },
+  "nebuchadnezzar": {
+   "src": "/bible-release5/img/nebuchadnezzar.webp",
+   "caption": "Ancient stone relief of Nebuchadnezzar II",
+   "kind": "art",
+   "width": 344,
+   "height": 319
+  },
+  "darius": {
+   "src": "/bible-release5/img/darius.webp",
+   "caption": "Darius I — Behistun relief",
+   "kind": "bust",
+   "width": 608,
+   "height": 760
+  },
+  "ram-goat": {
+   "src": "/bible-release5/img/ram-goat.webp",
+   "caption": "The ram and the he-goat — Daniel 8",
+   "kind": "art",
+   "width": 720,
+   "height": 605
+  },
+  "dore-beasts": {
+   "src": "/bible-release5/img/dore-beasts.webp",
+   "caption": "Daniel’s Vision of the Four Beasts — Gustave Doré",
+   "kind": "art",
+   "width": 720,
+   "height": 570
+  },
+  "medieval-beasts": {
+   "src": "/bible-release5/img/medieval-beasts.webp",
+   "caption": "Daniel’s four beasts — Saint-Sever manuscript, 11th century",
+   "kind": "art",
+   "width": 720,
+   "height": 613
+  },
+  "alexander": {
+   "src": "/bible-release5/img/alexander.webp",
+   "caption": "Bust of Alexander the Great",
+   "kind": "bust",
+   "width": 635,
+   "height": 760
+  },
+  "alexander-mosaic": {
+   "src": "/bible-release5/img/alexander-mosaic.webp",
+   "caption": "Alexander the Great — detail of the Alexander Mosaic",
+   "kind": "bust",
+   "width": 570,
+   "height": 760
+  },
+  "caesar": {
+   "src": "/bible-release5/img/caesar.webp",
+   "caption": "Bust of Julius Caesar",
+   "kind": "bust",
+   "width": 559,
+   "height": 760
+  },
+  "augustus": {
+   "src": "/bible-release5/img/augustus.webp",
+   "caption": "Augustus of Prima Porta — Roman statue",
+   "kind": "bust",
+   "width": 507,
+   "height": 760
+  },
+  "nero": {
+   "src": "/bible-release5/img/nero.webp",
+   "caption": "Bust of Nero",
+   "kind": "bust",
+   "width": 558,
+   "height": 760
+  },
+  "vespasian": {
+   "src": "/bible-release5/img/vespasian.webp",
+   "caption": "Bust of Vespasian",
+   "kind": "bust",
+   "width": 380,
+   "height": 760
+  },
+  "titus": {
+   "src": "/bible-release5/img/titus.webp",
+   "caption": "Bust of Titus",
+   "kind": "bust",
+   "width": 507,
+   "height": 760
+  },
+  "menorah": {
+   "src": "/bible-release5/img/menorah.webp",
+   "caption": "Temple menorah carried in triumph — Arch of Titus",
+   "kind": "art",
+   "width": 455,
+   "height": 694
+  },
+  "eagle": {
+   "src": "/bible-release5/img/eagle.webp",
+   "caption": "Roman golden eagle ornament, AD 100–200",
+   "kind": "art",
+   "width": 571,
+   "height": 760
+  },
+  "jerusalem": {
+   "src": "/bible-release5/img/jerusalem.webp",
+   "caption": "The Destruction of the Temple of Jerusalem — Francesco Hayez",
+   "kind": "art",
+   "width": 720,
+   "height": 518
+  },
+  "clovis": {
+   "src": "/bible-release5/img/clovis.webp",
+   "caption": "Baptism of Clovis, king of the Franks — medieval manuscript",
+   "kind": "art",
+   "width": 720,
+   "height": 719
+  },
+  "durer13": {
+   "src": "/bible-release5/img/durer13.webp",
+   "caption": "The seven-headed beast — Albrecht Dürer, Apocalypse, 1498",
+   "kind": "art",
+   "width": 567,
+   "height": 760
+  },
+  "durer17": {
+   "src": "/bible-release5/img/durer17.webp",
+   "caption": "The woman riding the scarlet beast — Albrecht Dürer, 1498",
+   "kind": "art",
+   "width": 545,
+   "height": 760
+  },
+  "durer18": {
+   "src": "/bible-release5/img/durer18.webp",
+   "caption": "Burning city and the angel with the key — Albrecht Dürer, 1498",
+   "kind": "art",
+   "width": 562,
+   "height": 760
+  },
+  "durer-lamb": {
+   "src": "/bible-release5/img/durer-lamb.webp",
+   "caption": "Adoration of the Lamb — Albrecht Dürer, Apocalypse, 1498",
+   "kind": "art",
+   "width": 539,
+   "height": 760
+  },
+  "durer-dragon": {
+   "src": "/bible-release5/img/durer-dragon.webp",
+   "caption": "The woman and the seven-headed dragon — Albrecht Dürer, 1498",
+   "kind": "art",
+   "width": 536,
+   "height": 760
+  },
+  "ptolemy1": {
+   "src": "/bible-release5/img/ptolemy1.webp",
+   "caption": "Bust of Ptolemy I Soter — Louvre",
+   "kind": "bust",
+   "width": 507,
+   "height": 760
+  },
+  "seleucus": {
+   "src": "/bible-release5/img/seleucus.webp",
+   "caption": "Bronze bust of Seleucus I Nicator — Naples",
+   "kind": "bust",
+   "width": 533,
+   "height": 760
+  },
+  "ptolemy3": {
+   "src": "/bible-release5/img/ptolemy3.webp",
+   "caption": "Coin of Ptolemy III Euergetes",
+   "kind": "coin",
+   "width": 720,
+   "height": 397
+  },
+  "ptolemy4": {
+   "src": "/bible-release5/img/ptolemy4.webp",
+   "caption": "Gold coin of Ptolemy IV Philopator",
+   "kind": "coin",
+   "width": 720,
+   "height": 720
+  },
+  "antiochus4-coin": {
+   "src": "/bible-release5/img/antiochus4-coin.webp",
+   "caption": "Coin of Antiochus IV Epiphanes",
+   "kind": "coin",
+   "width": 720,
+   "height": 359
+  },
+  "maccabees": {
+   "src": "/bible-release5/img/maccabees.webp",
+   "caption": "Judas Maccabeus before the Army of Nicanor — Gustave Doré",
+   "kind": "art",
+   "width": 720,
+   "height": 580
+  },
+  "tolbiac": {
+   "src": "/bible-release5/img/tolbiac.webp",
+   "caption": "Battle of Tolbiac, AD 496 — Ary Scheffer",
+   "kind": "art",
+   "width": 720,
+   "height": 642
+  },
+  "xerxes": {
+   "src": "/bible-release5/img/xerxes.webp",
+   "caption": "Darius I and Xerxes I — relief at Persepolis",
+   "kind": "art",
+   "width": 297,
+   "height": 676
+  },
+  "cyrus-cylinder": {
+   "src": "/bible-release5/img/cyrus-cylinder.webp",
+   "caption": "Cyrus Cylinder — British Museum",
+   "kind": "art",
+   "width": 720,
+   "height": 366
+  },
+  "cyrus-dore": {
+   "src": "/bible-release5/img/cyrus-dore.webp",
+   "caption": "Cyrus Restores the Vessels of the Temple — Gustave Doré",
+   "kind": "art",
+   "width": 603,
+   "height": 760
+  },
+  "ptolemy2": {
+   "src": "/bible-release5/img/ptolemy2.webp",
+   "caption": "Head of Ptolemy II Philadelphus — Walters Art Museum",
+   "kind": "bust",
+   "width": 676,
+   "height": 760
+  },
+  "stpeter-interior": {
+   "src": "/bible-release5/img/stpeter-interior.webp",
+   "caption": "Interior of St. Peter’s Basilica, Vatican — Giovanni Paolo Panini",
+   "kind": "art",
+   "width": 720,
+   "height": 459
+  },
+  "colosseum": {
+   "src": "/bible-release5/img/colosseum.webp",
+   "caption": "The Colosseum and Arch of Constantine — 19th-century photograph",
+   "kind": "art",
+   "width": 720,
+   "height": 527
+  },
+  "antiochus3": {
+   "src": "/bible-release5/img/antiochus3.webp",
+   "caption": "Portrait of Antiochus III the Great — historical engraving",
+   "kind": "bust",
+   "width": 457,
+   "height": 599
+  },
+  "antiochus3-coin": {
+   "src": "/bible-release5/img/antiochus3-coin.webp",
+   "caption": "Coin of Antiochus III the Great",
+   "kind": "coin",
+   "width": 720,
+   "height": 701
+  },
+  "scipio": {
+   "src": "/bible-release5/img/scipio.webp",
+   "caption": "Bust traditionally identified as Scipio Africanus — historical engraving",
+   "kind": "bust",
+   "width": 584,
+   "height": 760
+  },
+  "dore-babylon": {
+   "src": "/bible-release5/img/dore-babylon.webp",
+   "caption": "Isaiah’s Vision of the Destruction of Babylon — Gustave Doré",
+   "kind": "art",
+   "width": 720,
+   "height": 563
+  },
+  "dore-belshazzar": {
+   "src": "/bible-release5/img/dore-belshazzar.webp",
+   "caption": "Daniel Interprets the Writing on the Wall — Gustave Doré",
+   "kind": "art",
+   "width": 607,
+   "height": 760
+  },
+  "dore-heliodorus": {
+   "src": "/bible-release5/img/dore-heliodorus.webp",
+   "caption": "Heliodorus driven from the Temple — Gustave Doré",
+   "kind": "art",
+   "width": 607,
+   "height": 760
+  },
+  "dream": {
+   "src": "/bible-release5/img/dream.webp",
+   "caption": "Nebuchadnezzar’s Dream — Wolfgang Kilian, 1623",
+   "kind": "art",
+   "width": 556,
+   "height": 760
+  },
+  "new-jerusalem": {
+   "src": "/bible-release5/img/new-jerusalem.webp",
+   "caption": "The New Jerusalem — Julius Schnorr von Carolsfeld, 1860",
+   "kind": "art",
+   "width": 720,
+   "height": 592
+  },
+  "winged-lion": {
+   "src": "/bible-release5/img/winged-lion.webp",
+   "caption": "Winged lion of Daniel 7 — Saint-Sever manuscript",
+   "kind": "art",
+   "width": 372,
+   "height": 347
+  },
+  "bear": {
+   "src": "/bible-release5/img/bear.webp",
+   "caption": "Bear of Daniel 7 — Saint-Sever manuscript",
+   "kind": "art",
+   "width": 384,
+   "height": 289
+  },
+  "leopard": {
+   "src": "/bible-release5/img/leopard.webp",
+   "caption": "Winged leopard of Daniel 7 — Saint-Sever manuscript",
+   "kind": "art",
+   "width": 384,
+   "height": 364
+  },
+  "fourth-beast": {
+   "src": "/bible-release5/img/fourth-beast.webp",
+   "caption": "Fourth beast of Daniel 7 — Saint-Sever manuscript",
+   "kind": "art",
+   "width": 432,
+   "height": 368
+  },
+  "ishtar": {
+   "src": "/bible-pictures/img/empire-babylon-ishtar-gate.jpg",
+   "caption": "Ishtar Gate of Babylon",
+   "kind": "art",
+   "width": 1280,
+   "height": 720
+  },
+  "persepolis": {
+   "src": "/bible-pictures/img/empire-persepolis-gate-of-all-nations.jpg",
+   "caption": "Gate of All Nations, Persepolis",
+   "kind": "art",
+   "width": 1280,
+   "height": 720
+  },
+  "temple": {
+   "src": "/bible-pictures/img/ancient-jerusalem-second-temple-model.jpg",
+   "caption": "Jerusalem and the Second Temple",
+   "kind": "art",
+   "width": 1280,
+   "height": 720
+  },
+  "ascension": {
+   "src": "/bible-pictures/img/ascension-mount-of-olives.jpg",
+   "caption": "The Ascension of Christ",
+   "kind": "art",
+   "width": 1280,
+   "height": 720
+  },
+  "resurrection": {
+   "src": "/bible-pictures/img/empty-tomb-resurrection-morning.jpg",
+   "caption": "The empty tomb on the morning of the Resurrection",
+   "kind": "art",
+   "width": 1280,
+   "height": 720
+  },
+  "luther": {
+   "src": "/bible-pictures/img/martin-luther-wittenberg-1517.jpg",
+   "caption": "Martin Luther at Wittenberg, 1517",
+   "kind": "art",
+   "width": 1280,
+   "height": 720
+  }
+ }
 }

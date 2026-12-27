@@ -141,7 +141,23 @@
           "title": "Palace of Darius at Susa",
           "ref": "Daniel 11:2",
           "caption": "Susa was one of the royal capitals of the Persian Empire."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/xerxes.webp",
+            "caption": "Darius I and Xerxes I — relief at Persepolis",
+            "kind": "art",
+            "width": 297,
+            "height": 676
+          },
+          {
+            "src": "/bible-release5/img/darius.webp",
+            "caption": "Darius I — Behistun relief",
+            "kind": "bust",
+            "width": 608,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "d11-alexander",
@@ -232,7 +248,23 @@
           "title": "Alexander the Great",
           "ref": "Daniel 11:3–4",
           "caption": "From Pella, Alexander launched the conquest of Persia; his generals divided his empire after his death."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/alexander.webp",
+            "caption": "Bust of Alexander the Great",
+            "kind": "bust",
+            "width": 635,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/alexander-mosaic.webp",
+            "caption": "Alexander the Great — detail of the Alexander Mosaic",
+            "kind": "bust",
+            "width": 570,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "d11-berenice",
@@ -293,7 +325,30 @@
           "title": "Seleucus I Nicator",
           "ref": "Daniel 11:5–6",
           "caption": "Seleucus I founded the northern Seleucid kingdom and its capital, Antioch."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/ptolemy1.webp",
+            "caption": "Bust of Ptolemy I Soter — Louvre",
+            "kind": "bust",
+            "width": 507,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/seleucus.webp",
+            "caption": "Bronze bust of Seleucus I Nicator — Naples",
+            "kind": "bust",
+            "width": 533,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/ptolemy2.webp",
+            "caption": "Head of Ptolemy II Philadelphus — Walters Art Museum",
+            "kind": "bust",
+            "width": 676,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "d11-raphia",
@@ -350,7 +405,30 @@
           "title": "Ptolemy I Soter, Founder of the Ptolemaic Dynasty",
           "ref": "Daniel 11:7–12",
           "caption": "Ptolemy's descendants Ptolemy III and Ptolemy IV ruled Egypt during these wars."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/ptolemy3.webp",
+            "caption": "Coin of Ptolemy III Euergetes",
+            "kind": "coin",
+            "width": 720,
+            "height": 397
+          },
+          {
+            "src": "/bible-release5/img/ptolemy4.webp",
+            "caption": "Gold coin of Ptolemy IV Philopator",
+            "kind": "coin",
+            "width": 720,
+            "height": 720
+          },
+          {
+            "src": "/bible-release5/img/antiochus3.webp",
+            "caption": "Portrait of Antiochus III the Great — historical engraving",
+            "kind": "bust",
+            "width": 457,
+            "height": 599
+          }
+        ]
       },
       {
         "id": "d11-panium",
@@ -417,7 +495,30 @@
           "title": "Pergamum in Asia Minor",
           "ref": "Daniel 11:13–19",
           "caption": "Pergamum, near Magnesia, allied with Rome against Antiochus III before his defeat at Magnesia in 190 BC."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/antiochus3.webp",
+            "caption": "Portrait of Antiochus III the Great — historical engraving",
+            "kind": "bust",
+            "width": 457,
+            "height": 599
+          },
+          {
+            "src": "/bible-release5/img/antiochus3-coin.webp",
+            "caption": "Coin of Antiochus III the Great",
+            "kind": "coin",
+            "width": 720,
+            "height": 701
+          },
+          {
+            "src": "/bible-release5/img/scipio.webp",
+            "caption": "Bust traditionally identified as Scipio Africanus — historical engraving",
+            "kind": "bust",
+            "width": 584,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "d11-antiochus4",
@@ -474,7 +575,23 @@
           "title": "Jerusalem and the Second Temple",
           "ref": "Daniel 11:20–28",
           "caption": "An illustration of the later Second Temple in Jerusalem, the sanctuary Antiochus IV plundered in 169 BC."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/antiochus4-coin.webp",
+            "caption": "Coin of Antiochus IV Epiphanes",
+            "kind": "coin",
+            "width": 720,
+            "height": 359
+          },
+          {
+            "src": "/bible-release5/img/dore-heliodorus.webp",
+            "caption": "Heliodorus driven from the Temple — Gustave Doré",
+            "kind": "art",
+            "width": 607,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "d11-chittim",
@@ -541,7 +658,23 @@
           "title": "Ancient Ships of the Mediterranean",
           "ref": "Daniel 11:29–30",
           "caption": "An illustration of ancient Mediterranean shipping, the sea route by which Rome's envoys reached Egypt."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/antiochus4-coin.webp",
+            "caption": "Coin of Antiochus IV Epiphanes",
+            "kind": "coin",
+            "width": 720,
+            "height": 359
+          },
+          {
+            "src": "/bible-release5/img/scipio.webp",
+            "caption": "Bust traditionally identified as Scipio Africanus — historical engraving",
+            "kind": "bust",
+            "width": 584,
+            "height": 760
+          }
+        ]
       },
       {
         "id": "d11-maccabees",
@@ -601,7 +734,23 @@
           "title": "The Maccabees Rededicate the Temple · 164 BC",
           "ref": "Daniel 11:31–35",
           "caption": "Judas Maccabeus and his followers restored worship in the Second Temple in December 164 BC."
-        }
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/maccabees.webp",
+            "caption": "Judas Maccabeus before the Army of Nicanor — Gustave Doré",
+            "kind": "art",
+            "width": 720,
+            "height": 580
+          },
+          {
+            "src": "/bible-release5/img/menorah.webp",
+            "caption": "Temple menorah carried in triumph — Arch of Titus",
+            "kind": "art",
+            "width": 455,
+            "height": 694
+          }
+        ]
       }
     ],
     "routes": [
@@ -1799,6 +1948,6 @@
         ]
       }
     ],
-    "credit": "KJV Scripture; Herodotus; Polybius, Histories; Livy, History of Rome; Diodorus Siculus; Josephus, Antiquities of the Jews; 1–2 Maccabees; Jerome, Commentary on Daniel. Map routes are approximate."
+    "credit": "KJV Scripture; Herodotus; Polybius, Histories; Livy, History of Rome; Diodorus Siculus; Josephus, Antiquities of the Jews; 1–2 Maccabees; Jerome, Commentary on Daniel. Map routes are approximate. Historical images: public-domain and CC0 works from Wikimedia Commons."
   }
 }
