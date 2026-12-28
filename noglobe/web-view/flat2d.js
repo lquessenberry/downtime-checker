@@ -5,7 +5,7 @@
   var R = 6378137, RIM = Math.PI * R, D2R = Math.PI / 180, R2D = 180 / Math.PI;
   var canvas = document.getElementById("disc");
   var ctx = canvas.getContext("2d");
-  var dirty = true, grid = true, baseMode = "aerial";
+  var dirty = true, grid = false, baseMode = "aerial";
   var view = { cx: 0, cy: 0, half: RIM * 1.04 };
   var W = 600, H = 600, dpr = 1;
   var V = document.body.dataset.version || "";
@@ -806,7 +806,7 @@
       sources.forEach(function (ds) { if (ds.show) entities += ds.entities.values.length; });
       return { entities: entities, imagery: imagery.map(function (l) { return l.provider.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }),
         primitives: viewer.scene.primitives.items.length, view: { cx: view.cx, cy: view.cy, half: view.half },
-        base: baseMode, rotation: rot, tiles: tiles && tiles.has(baseMode) && !(baseMode === "aerial" && view.half >= RIM * .8 && ready(base)) ? tiles.stats() : null };
+        base: baseMode, grid: grid, rotation: rot, tiles: tiles && tiles.has(baseMode) && !(baseMode === "aerial" && view.half >= RIM * .8 && ready(base)) ? tiles.stats() : null };
     }
   };
 })();
