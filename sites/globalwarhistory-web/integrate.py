@@ -23,8 +23,10 @@ def add_war_web(site, dest):
 
     out = os.path.join(dest, "globalwarhistory-web")
     os.makedirs(out, exist_ok=True)
-    for name in ("web.js", "web.css", "globe.js", "globe-layers.js"):
+    for name in ("web.js", "web.css", "globe.js", "globe-layers.js", "pres.js"):
         shutil.copyfile(os.path.join(here, name), os.path.join(out, name))
+    for name in ("presentation.css", "presentation.js"):
+        shutil.copyfile(os.path.join(sites, "shared-presentation", name), os.path.join(out, name))
     for name in ("img", "vendor", "data"):
         shutil.copytree(os.path.join(here, name), os.path.join(out, name), dirs_exist_ok=True)
 

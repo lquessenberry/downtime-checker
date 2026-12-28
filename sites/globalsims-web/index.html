@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/sims-web/vendor/leaflet.css?v=__VERSION__">
 __STYLES__
 <link rel="stylesheet" href="/sims-web/web.css?v=__VERSION__">
+<link rel="stylesheet" href="/sims-web/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__" class="sims-web">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +28,7 @@ __STYLES__
     <form id="search-form" role="search" class="search">
       <input id="search" type="search" autocomplete="off" placeholder="Search simulators…" aria-label="Search simulators">
     </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
     <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
   </div>
   <nav class="nav" id="nav" aria-label="Sections">
@@ -126,5 +128,7 @@ __STYLES__
 <script src="/sims-web/map2d.js?v=__VERSION__"></script>
 __SCRIPTS__
 <script src="/sims-web/web.js?v=__VERSION__"></script>
+<script src="/sims-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/sims-web/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>

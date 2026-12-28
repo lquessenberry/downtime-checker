@@ -40,8 +40,10 @@ def add_sims_web(site, dest):
 
     out = os.path.join(dest, "sims-web")
     os.makedirs(out, exist_ok=True)
-    for name in ("boot.js", "map2d.js", "web.js", "web.css", "globe.js"):
+    for name in ("boot.js", "map2d.js", "web.js", "web.css", "globe.js", "pres.js"):
         shutil.copyfile(os.path.join(here, name), os.path.join(out, name))
+    for name in ("presentation.css", "presentation.js"):
+        shutil.copyfile(os.path.join(os.path.dirname(here), "shared-presentation", name), os.path.join(out, name))
     shutil.copytree(os.path.join(here, "vendor"), os.path.join(out, "vendor"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "img"), os.path.join(out, "img"), dirs_exist_ok=True)
 

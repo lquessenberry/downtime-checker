@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/globalhistory-web/web.css?v=__VERSION__">
 <script src="/globalhistory-web/vendor/leaflet.js?v=__VERSION__" defer></script>
 <script src="/globalhistory-web/web.js?v=__VERSION__" defer></script>
+<link rel="stylesheet" href="/globalhistory-web/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,8 @@
    <a href="#timeline">Historical ages</a>
    <a href="#khazar-section" id="khazar-nav">Khazar studies</a>
   </nav>
-  <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D Globe</a>
+  <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D Globe</a>
  </div>
 </header>
 <main id="main" class="container" tabindex="-1">
@@ -158,5 +160,7 @@
  <div class="popup-body" id="popup-body"></div>
  <div class="popup-resize" id="popup-resize" aria-label="Resize window" title="Drag to resize"></div>
 </section>
+<script src="/globalhistory-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/globalhistory-web/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>
