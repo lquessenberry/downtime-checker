@@ -1,0 +1,47 @@
+<script id="qe-preselected-layers">
+(function () {
+  var q = new URLSearchParams(location.search);
+  var selected = ["on", "layer", "layers"].some(function (k) { return (q.get(k) || "").trim().length > 0; });
+  if (!selected) return;
+  var html = document.documentElement;
+  html.classList.add("qe-layers-collapsed");
+  try {
+    if (q.get("welcome") !== "0") {
+      q.set("welcome", "0");
+      history.replaceState(history.state, "", location.pathname + "?" + q.toString() + location.hash);
+    }
+  } catch (e) {}
+  var observer = null;
+  function collapsed() { return html.classList.contains("qe-layers-collapsed"); }
+  function enforce() {
+    if (!collapsed()) return;
+    var box = document.getElementById("welcome");
+    if (box && !box.hidden && window.GsaWelcome && window.GsaWelcome.close) window.GsaWelcome.close();
+    var rail = document.querySelector("aside.rail");
+    if (rail && rail.classList.contains("is-open")) {
+      rail.classList.remove("is-open");
+      var backdrop = document.getElementById("panel-backdrop");
+      if (backdrop) backdrop.hidden = true;
+    }
+  }
+  function release(e) {
+    if (!collapsed() || !e.target || !e.target.closest) return;
+    var trigger = e.target.closest("#open-categories,[data-welcome-open],#open-grid-tester");
+    if (!trigger) return;
+    enforce();
+    html.classList.remove("qe-layers-collapsed");
+    if (observer) observer.disconnect();
+  }
+  window.addEventListener("click", release, true);
+  function watch() {
+    if (!collapsed()) return;
+    enforce();
+    observer = new MutationObserver(enforce);
+    [document.getElementById("welcome"), document.querySelector("aside.rail")].forEach(function (el) {
+      if (el) observer.observe(el, { attributes:true, attributeFilter:["hidden","class","style"] });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+  else watch();
+})();
+</script>

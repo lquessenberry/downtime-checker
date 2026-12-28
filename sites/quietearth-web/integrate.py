@@ -44,6 +44,8 @@ def add_quietearth_web(site, dest):
                 write(path, updated)
 
     css = """<style id="qe-website-view-style">
+html.qe-layers-collapsed #welcome,html.qe-layers-collapsed aside.rail{display:none!important}
+
 .hud-top #qe-website-view{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;padding:7px 13px;margin:0 8px;border:1px solid #8ee0b5;border-radius:20px;background:#8ee0b5;color:#082016!important;font:700 12px/1.2 system-ui,sans-serif;text-decoration:none;pointer-events:auto;position:relative;z-index:5}
 @media(max-width:800px){
 .hud-top{flex-wrap:nowrap!important;gap:3px!important;padding-left:6px!important;padding-right:6px!important}
@@ -61,6 +63,9 @@ def add_quietearth_web(site, dest):
 }
 </style>
 """
+    early = read(os.path.join(here, "globe-start.html"))
+    assert "<head>" in globe
+    globe = globe.replace("<head>", "<head>" + chr(10) + early, 1)
     bridge = '<script id="qe-globe-bridge" src="/quietearth-web/globe.js?v=%s" defer></script>' % version
     globe = globe.replace("</head>", css + "</head>", 1)
     globe = globe.replace("</body>", "  " + bridge + "\n</body>", 1)

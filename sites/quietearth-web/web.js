@@ -62,9 +62,9 @@
     const main=L.tileLayer(b.url,{maxZoom:19,maxNativeZoom:b.max,keepBuffer:2,updateWhenIdle:false});
     main.addTo(map);baseLayers.push(main);
     if(b.labels){const lab=L.tileLayer(b.labels,{maxZoom:19,maxNativeZoom:b.max,opacity:.9});lab.addTo(map);baseLayers.push(lab);}
-    $("base-map").value=name;$("base-attribution").textContent=b.attr;
+    $("base-map").value=name;if($("full-base-map"))$("full-base-map").value=name;$("base-attribution").textContent=b.attr;
   }
-  let W=800,H=600,dpr=1,grid=true,drawPending=false;
+  let W=800,H=600,dpr=1,grid=false,drawPending=false;
   function resize(){
     const r=wrap.getBoundingClientRect();
     W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
@@ -639,7 +639,8 @@
     if(e.key==="Escape"){
       $("search-results").hidden=true;
       let top=null,z=-1;for(const [k,w] of windows){const n=Number(w.el.style.zIndex);if(n>z){z=n;top=k;}}
-      if(top)closeWindow(top);
+      if(wrap.classList.contains("map-fullscreen")&&(!top||top==="map"))setMapFullscreen(false);
+      else if(top)closeWindow(top);
     }
   });
 
@@ -748,11 +749,12 @@
     const html=Object.entries(CATS).filter(([g])=>layers.some(l=>l.group===g)).map(([g,c])=>{
       const ls=layers.filter(l=>l.group===g);
       const first=c[4]&&byId.has(c[4])?c[4]:ls[0].id;
-      return '<article class="card" data-card="'+g+'"><button type="button" class="card-image" data-category="'+g+'" aria-label="Browse '+esc(c[0])+'"><img src="/quietearth-web/img/'+g+'.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3>'+esc(c[0])+'</h3><p>'+esc(c[3])+'</p></div><div class="card-actions"><button type="button" class="btn primary" data-card-toggle="'+esc(first)+'" aria-pressed="false">Show on 2D map</button><button type="button" class="btn" data-category="'+g+'">Browse '+ls.length+' '+(ls.length===1?"layer":"layers")+'</button></div></article>';
+      return '<article class="card" data-card="'+g+'"><button type="button" class="card-image" data-category="'+g+'" aria-label="Browse '+esc(c[0])+'"><img src="/quietearth-web/img/'+g+'.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3><button type="button" class="card-title" data-category="'+esc(g)+'">'+esc(c[0])+'</button></h3><p>'+esc(c[3])+'</p></div><div class="card-actions"><button type="button" class="btn primary" data-card-toggle="'+esc(first)+'" aria-pressed="false">Play in 2D</button><a class="btn" href="'+esc(globeUrl([first]))+'">Open in 3D</a></div></article>';
     });
     html.push('<article class="card" data-card="tools"><button type="button" class="card-image" data-tool="feeds" aria-label="Open live feeds and map tools"><img src="/quietearth-web/img/tools.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3>Live Feeds &amp; Map Tools</h3><p>Read current reports, search for cities, measure distances and find events near your location.</p></div><div class="card-actions"><button type="button" class="btn primary" data-tool="feeds">Open live feeds</button><button type="button" class="btn" data-tool="nearby">Find nearby events</button></div></article>');
     $("cards").innerHTML=html.join("");
   }
+
   function filteredLayers(){
     const q=$("search").value.trim().toLowerCase();
     const sub=$("sub-filter").value;
@@ -784,7 +786,7 @@
     });
     document.querySelectorAll("[data-card-toggle]").forEach(b=>{
       const on=isOn(b.dataset.cardToggle);b.setAttribute("aria-pressed",on?"true":"false");
-      b.textContent=on?"Hide from 2D map":"Show on 2D map";
+      b.textContent=on?"Hide from 2D map":"Play in 2D";
       b.classList.toggle("primary",!on);
     });
     document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",isOn(b.dataset.quick)?"true":"false"));
@@ -997,7 +999,30 @@
   },true);
 
   $("base-map").addEventListener("change",e=>setBase(e.target.value));
-  $("grid-toggle").addEventListener("click",e=>{grid=!grid;e.currentTarget.setAttribute("aria-pressed",String(grid));requestDraw();});
+  function toggleGrid(){
+    grid=!grid;
+    for(const id of ["grid-toggle","full-grid-toggle"])$(id).setAttribute("aria-pressed",String(grid));
+    requestDraw();
+  }
+  $("grid-toggle").addEventListener("click",toggleGrid);
+  $("full-grid-toggle").addEventListener("click",toggleGrid);
+  function setMapFullscreen(on){
+    wrap.classList.toggle("map-fullscreen",on);
+    document.documentElement.classList.toggle("map-full-lock",on);
+    $("map-full-bar").hidden=!on;
+    for(const id of ["map-fullscreen","map-fullscreen-tool"]){
+      $(id).setAttribute("aria-pressed",String(on));
+      $(id).title=on?"Exit full screen map":"Full screen map";
+      $(id).setAttribute("aria-label",$(id).title);
+    }
+    $("map-fullscreen-tool").textContent=on?"Exit full screen":"Full screen";
+    resize();requestAnimationFrame(resize);
+  }
+  for(const id of ["map-fullscreen","map-fullscreen-tool"])$(id).addEventListener("click",()=>setMapFullscreen(!wrap.classList.contains("map-fullscreen")));
+  $("map-full-close").addEventListener("click",()=>setMapFullscreen(false));
+  $("full-base-map").addEventListener("change",e=>setBase(e.target.value));
+  L.DomEvent.disableClickPropagation($("map-full-bar"));
+  L.DomEvent.disableScrollPropagation($("map-full-bar"));
   $("measure-toggle").addEventListener("click",e=>{
     measuring=!measuring;measure=[];e.currentTarget.setAttribute("aria-pressed",String(measuring));
     $("map-hint").textContent=measuring?"Select points on the map to measure distance":"Drag to pan · Double-click to zoom";requestDraw();
