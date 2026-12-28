@@ -1,0 +1,2514 @@
+{
+  "credit": "Curated Prophetic & Historical Map Data (Daniel 2, 7, 8, 11 & Revelation; KJV)",
+  "stages": [
+    {
+      "id": "babylon-core",
+      "index": 0,
+      "era": "Babylon (Stage 1)",
+      "title": "Neo-Babylonian Core Kingdom",
+      "dateLabel": "605–586 BC",
+      "yearStart": -605,
+      "yearEnd": -586,
+      "statue": "Head of Gold (Dan 2:32, 37–38)",
+      "beast": "Winged Lion (Dan 7:4)",
+      "color": "#eab308",
+      "scripture": "Daniel 2:37-38; Daniel 7:4; 2 Kings 24:1",
+      "summary": "Nebuchadnezzar II establishes Babylon's golden supremacy over Mesopotamia and takes the first Judean captives (including Daniel) in 605 BC.",
+      "camera": {
+        "lat": 33,
+        "lon": 41.5,
+        "height": 3200000
+      },
+      "territories": [
+        {
+          "id": "bab-core",
+          "name": "Babylon — Core Empire (605–586 BC)",
+          "shortName": "BABYLON\n(605–586 BC)",
+          "color": "#eab308",
+          "alpha": 0.36,
+          "center": [
+            33.2,
+            43.2
+          ],
+          "coords": [
+            [
+              39,
+              36.8
+            ],
+            [
+              43.5,
+              37.2
+            ],
+            [
+              46.8,
+              34.8
+            ],
+            [
+              48.4,
+              30.4
+            ],
+            [
+              46,
+              29.5
+            ],
+            [
+              42.2,
+              30.8
+            ],
+            [
+              39.2,
+              33.5
+            ],
+            [
+              38.2,
+              35.6
+            ]
+          ],
+          "dateLabel": "605–586 BC",
+          "scripture": "Daniel 2:37-38",
+          "desc": "Heartland of the Head of Gold along the Euphrates and Tigris rivers, centered on Babylon."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Babylon (Capital — Head of Gold)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "605–539 BC",
+          "color": "#facc15",
+          "scripture": "Daniel 2:37-38; Daniel 4:30",
+          "desc": "Royal capital of Nebuchadnezzar II where Daniel interpreted the great metallic image. Historical note: Daniel 2 shows Babylon as the head of gold, and Daniel told Nebuchadnezzar, “Thou art this head of gold” (Dan 2:38). Daniel 7 pictures the same kingdom as a lion with eagle's wings. Nebuchadnezzar II (605–562 BC) rebuilt Babylon with the Ishtar Gate, the Processional Way and great walls, and Babylon ruled the Near East until it fell to Cyrus of Persia in 539 BC."
+        },
+        {
+          "name": "Carchemish (Babylonian Victory)",
+          "lat": 36.83,
+          "lon": 38.015,
+          "dateLabel": "605 BC",
+          "color": "#eab308",
+          "scripture": "Jeremiah 46:2",
+          "desc": "Nebuchadnezzar defeats Pharaoh Necho II, securing Babylonian dominance over the Near East."
+        }
+      ]
+    },
+    {
+      "id": "babylon-peak",
+      "index": 1,
+      "era": "Babylon (Stage 2 — Expanded)",
+      "title": "Babylon Peak Expansion (Levant & Judah)",
+      "dateLabel": "586–539 BC",
+      "yearStart": -586,
+      "yearEnd": -539,
+      "statue": "Head of Gold (Dan 2:32, 38)",
+      "beast": "Winged Lion — Plucked Wings (Dan 7:4)",
+      "color": "#f59e0b",
+      "scripture": "Daniel 2:38; 2 Kings 25:8-11; Daniel 7:4",
+      "summary": "Babylon expands westward across Syria, Phoenicia, Judah (destroying Jerusalem in 586 BC), and down to the border of Egypt — shifting from gold to deep imperial amber.",
+      "camera": {
+        "lat": 32.5,
+        "lon": 39.5,
+        "height": 3600000
+      },
+      "territories": [
+        {
+          "id": "bab-peak",
+          "name": "Babylon — Peak Expansion (586–539 BC)",
+          "shortName": "BABYLON PEAK\n(586–539 BC)",
+          "color": "#f59e0b",
+          "alpha": 0.38,
+          "center": [
+            33,
+            40.5
+          ],
+          "coords": [
+            [
+              34.2,
+              31.2
+            ],
+            [
+              34.8,
+              33.2
+            ],
+            [
+              35.8,
+              36.2
+            ],
+            [
+              38.5,
+              37.8
+            ],
+            [
+              43.8,
+              37.6
+            ],
+            [
+              47.5,
+              34.8
+            ],
+            [
+              48.8,
+              30.2
+            ],
+            [
+              45.8,
+              28.8
+            ],
+            [
+              40.5,
+              29.5
+            ],
+            [
+              36.2,
+              29.6
+            ],
+            [
+              33.8,
+              30.5
+            ]
+          ],
+          "dateLabel": "586–539 BC",
+          "scripture": "Daniel 2:38; 2 Kings 25:8-11",
+          "desc": "Expanded Neo-Babylonian Empire controlling the entire Fertile Crescent from the Persian Gulf to the border of Egypt."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Babylon (Peak Empire)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "586–539 BC",
+          "color": "#f59e0b",
+          "scripture": "Daniel 4:30; Daniel 5:30",
+          "desc": "Babylon at its zenith until Belshazzar's feast and the fall of the city in 539 BC."
+        },
+        {
+          "name": "Jerusalem (Fall & Exile)",
+          "lat": 31.7767,
+          "lon": 35.2345,
+          "dateLabel": "586 BC",
+          "color": "#fbbf24",
+          "scripture": "2 Kings 25:8-11; Daniel 1:1-2",
+          "desc": "Solomon's Temple destroyed by Nebuchadnezzar; Judah carried captive to Babylon."
+        },
+        {
+          "name": "Tyre (13-Year Siege)",
+          "lat": 33.2705,
+          "lon": 35.2038,
+          "dateLabel": "585–572 BC",
+          "color": "#f59e0b",
+          "scripture": "Ezekiel 26:7-14",
+          "desc": "Nebuchadnezzar besieges Phoenician Tyre on the Mediterranean coast."
+        }
+      ]
+    },
+    {
+      "id": "medo-persia-core",
+      "index": 2,
+      "era": "Medo-Persia (Stage 1)",
+      "title": "Medo-Persian Coalition (Bear Raised on One Side)",
+      "dateLabel": "539–525 BC",
+      "yearStart": -539,
+      "yearEnd": -525,
+      "statue": "Breast & Arms of Silver (Dan 2:32, 39)",
+      "beast": "Bear Raised on One Side (Dan 7:5; 8:3, 20)",
+      "color": "#94a3b8",
+      "scripture": "Daniel 2:39; Daniel 5:28-31; Daniel 7:5; Daniel 8:20",
+      "summary": "Cyrus the Great unites Persia and Media (Persia rising higher — the bear raised on one side) and conquers Babylon in 539 BC, issuing the decree for Israel's return.",
+      "camera": {
+        "lat": 33,
+        "lon": 48,
+        "height": 4800000
+      },
+      "territories": [
+        {
+          "id": "mp-core",
+          "name": "Medo-Persia — Core Empire (539–525 BC)",
+          "shortName": "MEDO-PERSIA\n(539–525 BC)",
+          "color": "#94a3b8",
+          "alpha": 0.35,
+          "center": [
+            33.5,
+            48.5
+          ],
+          "coords": [
+            [
+              35.5,
+              31.5
+            ],
+            [
+              36,
+              36.8
+            ],
+            [
+              41.5,
+              39.5
+            ],
+            [
+              48.5,
+              38.8
+            ],
+            [
+              56,
+              36.5
+            ],
+            [
+              60.5,
+              32
+            ],
+            [
+              57,
+              26.5
+            ],
+            [
+              50,
+              27.5
+            ],
+            [
+              46,
+              29.5
+            ],
+            [
+              39,
+              30
+            ]
+          ],
+          "dateLabel": "539–525 BC",
+          "scripture": "Daniel 5:28-31; Ezra 1:1-4",
+          "desc": "Silver Chest & Arms: Medes and Persians ruling from Ecbatana, Susa, and Persepolis after taking Babylon."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Susa / Shushan (Persian Capital)",
+          "lat": 32.189,
+          "lon": 48.2436,
+          "dateLabel": "539–331 BC",
+          "color": "#cbd5e1",
+          "scripture": "Daniel 8:2; Esther 1:2; Nehemiah 1:1",
+          "desc": "Winter palace of the Persian kings where Daniel saw the Ram & Goat vision and Esther became queen. Historical note: Daniel 2 shows Medo-Persia as the breast and arms of silver, and Daniel 7 as a bear raised up on one side, with three ribs in its mouth. Cyrus the Great united the Medes and Persians, with Persia becoming the stronger partner, and took Babylon in 539 BC. The empire stretched from India to Ethiopia and was ruled through provinces and royal roads until Alexander defeated Darius III in 331 BC."
+        },
+        {
+          "name": "Ecbatana (Median Capital)",
+          "lat": 34.7989,
+          "lon": 48.515,
+          "dateLabel": "550–331 BC",
+          "color": "#94a3b8",
+          "scripture": "Ezra 6:2",
+          "desc": "Ancient Median capital where Cyrus's decree to rebuild the Temple was found."
+        },
+        {
+          "name": "Persepolis (Ceremonial Capital)",
+          "lat": 29.9352,
+          "lon": 52.8916,
+          "dateLabel": "518–331 BC",
+          "color": "#cbd5e1",
+          "scripture": "Daniel 8:20",
+          "desc": "Heart of the Persian half of the two-horned Ram."
+        }
+      ]
+    },
+    {
+      "id": "medo-persia-ribs",
+      "index": 3,
+      "era": "Medo-Persia (Stage 2 — 3 Ribs)",
+      "title": "Medo-Persia Peak + The 3 Ribs (Babylon, Lydia, Egypt)",
+      "dateLabel": "525–331 BC",
+      "yearStart": -525,
+      "yearEnd": -331,
+      "statue": "Breast & Arms of Silver (Dan 2:32, 39)",
+      "beast": "Bear with 3 Ribs in Its Mouth (Dan 7:5)",
+      "color": "#cbd5e1",
+      "scripture": "Daniel 7:5; Daniel 8:3-4, 20; Esther 1:1",
+      "summary": "Medo-Persia expands from India to Ethiopia (127 provinces, Esther 1:1), devouring the 3 Ribs of Daniel 7:5: Lydia (547 BC), Babylon (539 BC), and Egypt (525 BC).",
+      "camera": {
+        "lat": 32.5,
+        "lon": 43,
+        "height": 5600000
+      },
+      "territories": [
+        {
+          "id": "mp-peak",
+          "name": "Medo-Persian Empire — Peak (525–331 BC)",
+          "shortName": "MEDO-PERSIA PEAK\n(127 Provinces)",
+          "color": "#cbd5e1",
+          "alpha": 0.28,
+          "center": [
+            33.5,
+            50
+          ],
+          "coords": [
+            [
+              26.2,
+              39.8
+            ],
+            [
+              30,
+              41.5
+            ],
+            [
+              41.5,
+              41.2
+            ],
+            [
+              52,
+              39.5
+            ],
+            [
+              65.5,
+              38
+            ],
+            [
+              68,
+              30
+            ],
+            [
+              62,
+              25.2
+            ],
+            [
+              52,
+              26
+            ],
+            [
+              46,
+              29.5
+            ],
+            [
+              36.5,
+              29.5
+            ],
+            [
+              32.8,
+              24
+            ],
+            [
+              29,
+              24.2
+            ],
+            [
+              28.5,
+              31.2
+            ],
+            [
+              34.5,
+              32.5
+            ],
+            [
+              35.8,
+              36.5
+            ],
+            [
+              27,
+              36.8
+            ]
+          ],
+          "dateLabel": "525–331 BC",
+          "scripture": "Esther 1:1; Daniel 8:4",
+          "desc": "Achaemenid Empire stretching from Thrace and Egypt to the Indus River."
+        },
+        {
+          "id": "rib-lydia",
+          "name": "Rib #1: Kingdom of Lydia (547 BC)",
+          "shortName": "RIB 1: LYDIA\n(547 BC)",
+          "color": "#38bdf8",
+          "alpha": 0.48,
+          "center": [
+            38.6,
+            28.8
+          ],
+          "coords": [
+            [
+              26.2,
+              39.8
+            ],
+            [
+              31.5,
+              40.4
+            ],
+            [
+              32.5,
+              37.4
+            ],
+            [
+              27.2,
+              36.8
+            ],
+            [
+              26.1,
+              38.5
+            ]
+          ],
+          "dateLabel": "547 BC",
+          "scripture": "Daniel 7:5",
+          "desc": "First of the 3 ribs in the Bear's mouth: Sardis and Lydia conquered by Cyrus the Great in 547 BC."
+        },
+        {
+          "id": "rib-babylon",
+          "name": "Rib #2: Kingdom of Babylon (539 BC)",
+          "shortName": "RIB 2: BABYLON\n(539 BC)",
+          "color": "#f59e0b",
+          "alpha": 0.48,
+          "center": [
+            33,
+            43.2
+          ],
+          "coords": [
+            [
+              39,
+              36.5
+            ],
+            [
+              45.5,
+              36.5
+            ],
+            [
+              47.8,
+              30.5
+            ],
+            [
+              42.5,
+              30.5
+            ],
+            [
+              39,
+              33.5
+            ]
+          ],
+          "dateLabel": "539 BC",
+          "scripture": "Daniel 5:30-31; Daniel 7:5",
+          "desc": "Second of the 3 ribs: Babylon falls to Cyrus and Darius the Mede on the night of Belshazzar's feast."
+        },
+        {
+          "id": "rib-egypt",
+          "name": "Rib #3: Kingdom of Egypt (525 BC)",
+          "shortName": "RIB 3: EGYPT\n(525 BC)",
+          "color": "#10b981",
+          "alpha": 0.48,
+          "center": [
+            28.2,
+            31
+          ],
+          "coords": [
+            [
+              28.8,
+              31.2
+            ],
+            [
+              32.8,
+              31.2
+            ],
+            [
+              33.2,
+              24.2
+            ],
+            [
+              29.2,
+              24.2
+            ],
+            [
+              28.5,
+              28.5
+            ]
+          ],
+          "dateLabel": "525 BC",
+          "scripture": "Daniel 7:5",
+          "desc": "Third of the 3 ribs: Cambyses II conquers Egypt after the Battle of Pelusium in 525 BC."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Sardis — Rib #1 (Lydia Conquered)",
+          "lat": 38.4883,
+          "lon": 28.0403,
+          "dateLabel": "547 BC",
+          "color": "#38bdf8",
+          "scripture": "Daniel 7:5",
+          "desc": "King Croesus of Lydia defeated by Cyrus."
+        },
+        {
+          "name": "Babylon — Rib #2 (Fall of Babylon)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "539 BC",
+          "color": "#f59e0b",
+          "scripture": "Daniel 5:30-31; Daniel 7:5",
+          "desc": "Euphrates diverted; Babylon captured in a single night."
+        },
+        {
+          "name": "Memphis — Rib #3 (Egypt Conquered)",
+          "lat": 29.8447,
+          "lon": 31.2508,
+          "dateLabel": "525 BC",
+          "color": "#10b981",
+          "scripture": "Daniel 7:5",
+          "desc": "Egypt absorbed into the Persian Empire under Cambyses II."
+        }
+      ]
+    },
+    {
+      "id": "greece-alexander",
+      "index": 4,
+      "era": "Greece (Stage 1 — Alexander)",
+      "title": "Macedonian Empire — Alexander's Swift Conquest",
+      "dateLabel": "331–323 BC",
+      "yearStart": -331,
+      "yearEnd": -323,
+      "statue": "Belly & Thighs of Brass (Dan 2:32, 39)",
+      "beast": "4-Winged Leopard / He-Goat Notable Horn (Dan 7:6; 8:5-8, 21)",
+      "color": "#d97706",
+      "scripture": "Daniel 2:39; Daniel 7:6; Daniel 8:5-8, 21",
+      "summary": "Alexander the Great (the notable horn of the swift he-goat) shatters Persia at Gaugamela (331 BC) and conquers from Greece to India in under a decade.",
+      "camera": {
+        "lat": 35,
+        "lon": 40,
+        "height": 6000000
+      },
+      "territories": [
+        {
+          "id": "greece-alex",
+          "name": "Empire of Alexander the Great (331–323 BC)",
+          "shortName": "GREECE — ALEXANDER\n(331–323 BC)",
+          "color": "#d97706",
+          "alpha": 0.34,
+          "center": [
+            35.5,
+            42
+          ],
+          "coords": [
+            [
+              20,
+              41.8
+            ],
+            [
+              26.5,
+              42.5
+            ],
+            [
+              36,
+              41.8
+            ],
+            [
+              48,
+              40
+            ],
+            [
+              66,
+              40.5
+            ],
+            [
+              72.5,
+              33.5
+            ],
+            [
+              68,
+              25.5
+            ],
+            [
+              56,
+              25.8
+            ],
+            [
+              47.5,
+              29.5
+            ],
+            [
+              36,
+              29.5
+            ],
+            [
+              32.5,
+              24.5
+            ],
+            [
+              28.5,
+              25
+            ],
+            [
+              28.5,
+              31.4
+            ],
+            [
+              34.5,
+              32.5
+            ],
+            [
+              35.6,
+              36.4
+            ],
+            [
+              26,
+              36.5
+            ],
+            [
+              22,
+              36.8
+            ],
+            [
+              19.8,
+              39.5
+            ]
+          ],
+          "dateLabel": "331–323 BC",
+          "scripture": "Daniel 8:5-8, 21",
+          "desc": "Brass Belly & Thighs: Alexander's lightning empire uniting Greece, Egypt, Mesopotamia, Persia, and the Indus valley."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Pella (Macedon — Origin of the He-Goat)",
+          "lat": 40.76,
+          "lon": 22.525,
+          "dateLabel": "336–323 BC",
+          "color": "#fbbf24",
+          "scripture": "Daniel 8:5, 21",
+          "desc": "Capital of Macedon from which Alexander marched swiftly from the west."
+        },
+        {
+          "name": "Gaugamela / Arbela (Decisive Victory)",
+          "lat": 36.36,
+          "lon": 43.25,
+          "dateLabel": "331 BC",
+          "color": "#d97706",
+          "scripture": "Daniel 8:7",
+          "desc": "Alexander decisively defeats Darius III, ending the Medo-Persian Empire. Historical note: Daniel 2 shows Greece as the belly and thighs of brass, and Daniel 7 as a leopard with four wings, picturing speed. Alexander the Great crossed into Asia in 334 BC and defeated Persia at Issus and Gaugamela, reaching as far as India before he died in Babylon in 323 BC. His empire was then divided among his generals, chiefly the four kingdoms of Cassander, Lysimachus, Ptolemy and Seleucus, matching the four heads of the leopard."
+        },
+        {
+          "name": "Alexandria (Founded by Alexander)",
+          "lat": 31.2001,
+          "lon": 29.9187,
+          "dateLabel": "331 BC",
+          "color": "#f59e0b",
+          "scripture": "Daniel 11:3-4",
+          "desc": "Hellenistic capital in Egypt where the Greek Septuagint (LXX) was later translated."
+        },
+        {
+          "name": "Babylon (Death of Alexander)",
+          "lat": 32.5364,
+          "lon": 44.4208,
+          "dateLabel": "323 BC",
+          "color": "#ef4444",
+          "scripture": "Daniel 8:8; Daniel 11:4",
+          "desc": "The great horn is broken at the height of his strength; his kingdom is divided toward the four winds."
+        }
+      ]
+    },
+    {
+      "id": "greece-diadochi",
+      "index": 5,
+      "era": "Greece (Stage 2 — 4 Divisions)",
+      "title": "The 4 Greek Diadochi Kingdoms (4 Heads / 4 Horns)",
+      "dateLabel": "301–168 BC",
+      "yearStart": -301,
+      "yearEnd": -168,
+      "statue": "Belly & Thighs of Brass (Dan 2:39)",
+      "beast": "4-Headed Leopard / 4 Horns (Dan 7:6; 8:8, 22; 11:4-6)",
+      "color": "#f97316",
+      "scripture": "Daniel 7:6; Daniel 8:8, 22; Daniel 11:4-6",
+      "summary": "After the Battle of Ipsus (301 BC), Alexander's empire splits into 4 distinct kingdoms ruled by his generals: Cassander, Lysimachus, Ptolemy (King of the South), and Seleucus (King of the North).",
+      "camera": {
+        "lat": 35,
+        "lon": 36,
+        "height": 5400000
+      },
+      "territories": [
+        {
+          "id": "dia-cassander",
+          "name": "Cassander — Macedon & Greece (301–168 BC)",
+          "shortName": "CASSANDER\n(Macedon & Greece)",
+          "color": "#f97316",
+          "alpha": 0.42,
+          "center": [
+            39.6,
+            22
+          ],
+          "coords": [
+            [
+              19.5,
+              41.8
+            ],
+            [
+              23.8,
+              42
+            ],
+            [
+              24.5,
+              38
+            ],
+            [
+              22.5,
+              36.4
+            ],
+            [
+              20.5,
+              37.8
+            ]
+          ],
+          "dateLabel": "301–168 BC",
+          "scripture": "Daniel 8:8, 22",
+          "desc": "Western Greek division covering Macedonia and mainland Greece until Rome's victory at Pydna (168 BC)."
+        },
+        {
+          "id": "dia-lysimachus",
+          "name": "Lysimachus — Thrace & Asia Minor (301–281 BC)",
+          "shortName": "LYSIMACHUS\n(Thrace & Asia Minor)",
+          "color": "#eab308",
+          "alpha": 0.42,
+          "center": [
+            39.5,
+            29.8
+          ],
+          "coords": [
+            [
+              23.8,
+              42.2
+            ],
+            [
+              28.5,
+              42.6
+            ],
+            [
+              35.2,
+              41.2
+            ],
+            [
+              34.5,
+              37
+            ],
+            [
+              26.8,
+              36.8
+            ],
+            [
+              24.5,
+              40.5
+            ]
+          ],
+          "dateLabel": "301–281 BC",
+          "scripture": "Daniel 8:8, 22",
+          "desc": "Northern division spanning Thrace, the Hellespont, and western/northern Asia Minor."
+        },
+        {
+          "id": "dia-ptolemy",
+          "name": "Ptolemy — Egypt & Judea (King of the South)",
+          "shortName": "PTOLEMY\n(King of the South)",
+          "color": "#22c55e",
+          "alpha": 0.42,
+          "center": [
+            28.8,
+            31.8
+          ],
+          "coords": [
+            [
+              28.5,
+              31.4
+            ],
+            [
+              34.5,
+              33.2
+            ],
+            [
+              36,
+              32.5
+            ],
+            [
+              35.5,
+              29.5
+            ],
+            [
+              33.2,
+              24.2
+            ],
+            [
+              29,
+              24.2
+            ]
+          ],
+          "dateLabel": "301–30 BC",
+          "scripture": "Daniel 11:5-6",
+          "desc": "Southern Hellenistic kingdom centered in Alexandria, Egypt; held Judea until 198 BC."
+        },
+        {
+          "id": "dia-seleucus",
+          "name": "Seleucus — Syria, Babylon & East (King of the North)",
+          "shortName": "SELEUCUS\n(King of the North)",
+          "color": "#38bdf8",
+          "alpha": 0.38,
+          "center": [
+            34.5,
+            45.5
+          ],
+          "coords": [
+            [
+              35.2,
+              37
+            ],
+            [
+              42.5,
+              39.5
+            ],
+            [
+              58,
+              38
+            ],
+            [
+              63,
+              31
+            ],
+            [
+              55,
+              26
+            ],
+            [
+              47.5,
+              29.5
+            ],
+            [
+              39.5,
+              30.2
+            ],
+            [
+              36,
+              32.8
+            ],
+            [
+              35.5,
+              36.2
+            ]
+          ],
+          "dateLabel": "301–64 BC",
+          "scripture": "Daniel 11:6-16",
+          "desc": "Largest Greek division stretching from Antioch in Syria across Mesopotamia and Persia."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Thessalonica (Cassander)",
+          "lat": 40.6401,
+          "lon": 22.9444,
+          "dateLabel": "301–168 BC",
+          "color": "#f97316",
+          "scripture": "Daniel 8:22",
+          "desc": "Named by Cassander after his wife, Alexander's half-sister."
+        },
+        {
+          "name": "Pergamum / Thrace (Lysimachus)",
+          "lat": 39.1214,
+          "lon": 27.18,
+          "dateLabel": "301–281 BC",
+          "color": "#eab308",
+          "scripture": "Daniel 8:22",
+          "desc": "Treasury stronghold of Lysimachus in Asia Minor."
+        },
+        {
+          "name": "Alexandria (Ptolemy — King of the South)",
+          "lat": 31.2001,
+          "lon": 29.9187,
+          "dateLabel": "301–30 BC",
+          "color": "#22c55e",
+          "scripture": "Daniel 11:5",
+          "desc": "Seat of the Ptolemaic dynasty in Egypt."
+        },
+        {
+          "name": "Antioch (Seleucus — King of the North)",
+          "lat": 36.2021,
+          "lon": 36.1606,
+          "dateLabel": "300–64 BC",
+          "color": "#38bdf8",
+          "scripture": "Daniel 11:6-16",
+          "desc": "Western capital of the Seleucid Empire."
+        }
+      ]
+    },
+    {
+      "id": "rome-imperial",
+      "index": 6,
+      "era": "Rome (Stage 1 & 2 — Iron Monarchy)",
+      "title": "Roman Republic to Peak Imperial Rome",
+      "dateLabel": "168 BC–AD 476",
+      "yearStart": -168,
+      "yearEnd": 476,
+      "statue": "Legs of Iron (Dan 2:33, 40)",
+      "beast": "Dreadful & Terrible 10-Horned Beast (Dan 7:7)",
+      "color": "#dc2626",
+      "scripture": "Daniel 2:40; Daniel 7:7, 23; Luke 2:1",
+      "summary": "Iron monarchy of Rome crushes Macedon at Pydna (168 BC), conquers Judea (63 BC), rules during the life and crucifixion of Christ, and reaches its peak across the Mediterranean by AD 117.",
+      "camera": {
+        "lat": 41,
+        "lon": 16,
+        "height": 6200000
+      },
+      "territories": [
+        {
+          "id": "rome-west",
+          "name": "Western Roman Empire (168 BC–AD 476)",
+          "shortName": "WESTERN ROME\n(Iron Leg)",
+          "color": "#dc2626",
+          "alpha": 0.34,
+          "center": [
+            43.5,
+            6
+          ],
+          "coords": [
+            [
+              -9.2,
+              37
+            ],
+            [
+              -8.8,
+              43.5
+            ],
+            [
+              -4,
+              55
+            ],
+            [
+              2.5,
+              51.5
+            ],
+            [
+              9.5,
+              48.5
+            ],
+            [
+              17,
+              47.5
+            ],
+            [
+              18.5,
+              40
+            ],
+            [
+              15,
+              37.2
+            ],
+            [
+              10.5,
+              33.5
+            ],
+            [
+              -5.5,
+              35.5
+            ]
+          ],
+          "dateLabel": "168 BC–AD 476",
+          "scripture": "Daniel 2:40; Daniel 7:7",
+          "desc": "Western half of the Iron Monarchy (Britain, Gaul, Spain, Italy, North Africa) until its division in AD 476."
+        },
+        {
+          "id": "rome-east",
+          "name": "Eastern Roman Empire (168 BC–AD 476+)",
+          "shortName": "EASTERN ROME\n(Iron Leg)",
+          "color": "#ef4444",
+          "alpha": 0.3,
+          "center": [
+            37.5,
+            29.5
+          ],
+          "coords": [
+            [
+              18.5,
+              45.5
+            ],
+            [
+              29,
+              44.5
+            ],
+            [
+              41,
+              41.5
+            ],
+            [
+              40,
+              35.5
+            ],
+            [
+              36,
+              30
+            ],
+            [
+              32.5,
+              24.5
+            ],
+            [
+              25,
+              31.2
+            ],
+            [
+              18.5,
+              32.5
+            ],
+            [
+              18.5,
+              40
+            ]
+          ],
+          "dateLabel": "168 BC–AD 476",
+          "scripture": "Luke 2:1; Daniel 2:40",
+          "desc": "Eastern Roman provinces spanning Greece, Asia Minor, Syria, Judea, and Egypt."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Rome (Capital of the Iron Monarchy)",
+          "lat": 41.9028,
+          "lon": 12.4964,
+          "dateLabel": "168 BC–AD 476",
+          "color": "#ef4444",
+          "scripture": "Daniel 2:40; Acts 28:16",
+          "desc": "Capital of the fourth world empire; Paul preached here in AD 60–62. Historical note: Daniel 2 shows Rome as the legs of iron, and Daniel 7 as a fourth beast, dreadful and terrible, with iron teeth. Rome defeated Macedon at Pydna in 168 BC, Pompey took Jerusalem in 63 BC, and under Augustus the empire brought the peace in which Jesus was born. Roman governors ruled Judea, and Roman soldiers crucified Jesus and destroyed Jerusalem in AD 70."
+        },
+        {
+          "name": "Pydna (Rome Defeats Greece)",
+          "lat": 40.395,
+          "lon": 22.615,
+          "dateLabel": "168 BC",
+          "color": "#dc2626",
+          "scripture": "Daniel 2:40; Daniel 7:7",
+          "desc": "Rome defeats Perseus of Macedon, ending Greek world dominion."
+        },
+        {
+          "name": "Jerusalem (Under Roman Rule)",
+          "lat": 31.7767,
+          "lon": 35.2345,
+          "dateLabel": "63 BC–AD 70",
+          "color": "#f87171",
+          "scripture": "Luke 2:1; John 19:15; Luke 21:20",
+          "desc": "Christ crucified under Roman Governor Pontius Pilate; Temple destroyed by Titus in AD 70."
+        },
+        {
+          "name": "Constantinople (Eastern Capital)",
+          "lat": 41.0082,
+          "lon": 28.9784,
+          "dateLabel": "AD 330",
+          "color": "#ef4444",
+          "scripture": "Daniel 2:33",
+          "desc": "Constantine transfers the imperial capital east, foreshadowing the two legs of iron."
+        }
+      ]
+    },
+    {
+      "id": "ten-divisions-plucked",
+      "index": 7,
+      "era": "10 Divided Kingdoms & 3 Plucked Up",
+      "title": "10 Kingdoms of Western Rome & 3 Plucked-Up Arian Kingdoms",
+      "dateLabel": "AD 476–538",
+      "yearStart": 476,
+      "yearEnd": 538,
+      "statue": "Feet & 10 Toes of Iron & Clay (Dan 2:41–43)",
+      "beast": "10 Horns — 3 Plucked Up by the Roots (Dan 7:7–8, 20, 24)",
+      "color": "#f43f5e",
+      "scripture": "Daniel 2:41-43; Daniel 7:7-8, 20, 24",
+      "summary": "Western Rome fractures into 10 Germanic kingdoms by AD 476 (7 enduring European nations + 3 Arian kingdoms plucked up before the Little Horn: Heruli AD 493, Vandals AD 534, Ostrogoths AD 538).",
+      "camera": {
+        "lat": 44.5,
+        "lon": 6.5,
+        "height": 4700000
+      },
+      "territories": [
+        {
+          "id": "k-anglosaxons",
+          "name": "1. Anglo-Saxons (England)",
+          "shortName": "ANGLO-SAXONS\n(England)",
+          "color": "#38bdf8",
+          "alpha": 0.42,
+          "center": [
+            52.4,
+            -1.5
+          ],
+          "coords": [
+            [
+              -5.2,
+              50.2
+            ],
+            [
+              -3.2,
+              54.8
+            ],
+            [
+              1.6,
+              53.2
+            ],
+            [
+              1.4,
+              51
+            ],
+            [
+              -2.5,
+              50.4
+            ]
+          ],
+          "dateLabel": "AD 449–476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Germanic tribes settling Britain — forebears of England."
+        },
+        {
+          "id": "k-franks",
+          "name": "2. Franks (France)",
+          "shortName": "FRANKS\n(France)",
+          "color": "#3b82f6",
+          "alpha": 0.42,
+          "center": [
+            47.5,
+            2.2
+          ],
+          "coords": [
+            [
+              -2,
+              48.8
+            ],
+            [
+              3.5,
+              50.8
+            ],
+            [
+              6.2,
+              48.8
+            ],
+            [
+              4.2,
+              45.2
+            ],
+            [
+              -1.2,
+              45.6
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Salic and Ripuarian Franks under Clovis — forebears of France."
+        },
+        {
+          "id": "k-alemanni",
+          "name": "3. Alemanni (Germany)",
+          "shortName": "ALEMANNI\n(Germany)",
+          "color": "#22c55e",
+          "alpha": 0.42,
+          "center": [
+            48.8,
+            9.5
+          ],
+          "coords": [
+            [
+              6.5,
+              50.5
+            ],
+            [
+              11.8,
+              51.2
+            ],
+            [
+              12.5,
+              47.8
+            ],
+            [
+              7.6,
+              47.6
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Confederation along the Upper Rhine — forebears of Germany."
+        },
+        {
+          "id": "k-burgundians",
+          "name": "4. Burgundians (Switzerland)",
+          "shortName": "BURGUNDIANS\n(Switzerland)",
+          "color": "#14b8a6",
+          "alpha": 0.46,
+          "center": [
+            46.6,
+            6.8
+          ],
+          "coords": [
+            [
+              4.8,
+              47.6
+            ],
+            [
+              8.8,
+              47.6
+            ],
+            [
+              8.5,
+              45.6
+            ],
+            [
+              4.8,
+              45.6
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Kingdom of the Rhône valley and Alps — forebears of Switzerland."
+        },
+        {
+          "id": "k-suevi",
+          "name": "5. Suevi (Portugal)",
+          "shortName": "SUEVI\n(Portugal)",
+          "color": "#a855f7",
+          "alpha": 0.44,
+          "center": [
+            41.2,
+            -7.8
+          ],
+          "coords": [
+            [
+              -9.2,
+              43.2
+            ],
+            [
+              -6.2,
+              43.2
+            ],
+            [
+              -6.5,
+              38.8
+            ],
+            [
+              -9.2,
+              38.8
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Northwestern Iberian kingdom — forebears of Portugal."
+        },
+        {
+          "id": "k-visigoths",
+          "name": "6. Visigoths (Spain)",
+          "shortName": "VISIGOTHS\n(Spain)",
+          "color": "#eab308",
+          "alpha": 0.42,
+          "center": [
+            40.2,
+            -3.5
+          ],
+          "coords": [
+            [
+              -6.2,
+              43
+            ],
+            [
+              2.5,
+              42.5
+            ],
+            [
+              -0.5,
+              37.2
+            ],
+            [
+              -6.2,
+              36.8
+            ]
+          ],
+          "dateLabel": "AD 476+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Iberian Visigothic kingdom — forebears of Spain."
+        },
+        {
+          "id": "k-lombards",
+          "name": "7. Lombards (Northern Italy)",
+          "shortName": "LOMBARDS\n(N. Italy)",
+          "color": "#ec4899",
+          "alpha": 0.44,
+          "center": [
+            45.4,
+            10.6
+          ],
+          "coords": [
+            [
+              7.5,
+              46
+            ],
+            [
+              13.5,
+              46.2
+            ],
+            [
+              12.8,
+              44
+            ],
+            [
+              8.2,
+              44.2
+            ]
+          ],
+          "dateLabel": "AD 476–568+",
+          "scripture": "Daniel 2:41-43; 7:24",
+          "desc": "Settled Northern Italy (Lombardy) — forebears of modern Italy."
+        },
+        {
+          "id": "plucked-heruli",
+          "name": "PLUCKED UP #1: Heruli (AD 493)",
+          "shortName": "✕ HERULI\n(Plucked Up AD 493)",
+          "color": "#ff3b5c",
+          "alpha": 0.56,
+          "plucked": true,
+          "fallYear": 493,
+          "center": [
+            44.2,
+            12.2
+          ],
+          "coords": [
+            [
+              10.5,
+              45.2
+            ],
+            [
+              13.8,
+              45
+            ],
+            [
+              13.8,
+              43
+            ],
+            [
+              11.2,
+              43
+            ]
+          ],
+          "dateLabel": "Plucked Up AD 493",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "1st of the 3 plucked-up Arian kingdoms: Odoacer's rule in Italy overthrown by Theodoric at Ravenna in AD 493."
+        },
+        {
+          "id": "plucked-vandals",
+          "name": "PLUCKED UP #2: Vandals (AD 534)",
+          "shortName": "✕ VANDALS\n(Plucked Up AD 534)",
+          "color": "#ff5722",
+          "alpha": 0.56,
+          "plucked": true,
+          "fallYear": 534,
+          "center": [
+            36.2,
+            9
+          ],
+          "coords": [
+            [
+              2,
+              36.8
+            ],
+            [
+              11.2,
+              37.2
+            ],
+            [
+              11,
+              33.5
+            ],
+            [
+              2.5,
+              33.8
+            ]
+          ],
+          "dateLabel": "Plucked Up AD 534",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "2nd of the 3 plucked-up Arian kingdoms: Vandal Kingdom of Carthage crushed by Emperor Justinian's general Belisarius in AD 534."
+        },
+        {
+          "id": "plucked-ostrogoths",
+          "name": "PLUCKED UP #3: Ostrogoths (AD 538)",
+          "shortName": "✕ OSTROGOTHS\n(Plucked Up AD 538)",
+          "color": "#f97316",
+          "alpha": 0.56,
+          "plucked": true,
+          "fallYear": 538,
+          "center": [
+            41.8,
+            13.8
+          ],
+          "coords": [
+            [
+              11,
+              43.5
+            ],
+            [
+              15.5,
+              43
+            ],
+            [
+              17.8,
+              40
+            ],
+            [
+              15.6,
+              37.8
+            ],
+            [
+              12.5,
+              41
+            ]
+          ],
+          "dateLabel": "Plucked Up AD 538",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "3rd of the 3 plucked-up Arian kingdoms: Ostrogoths driven from Rome in March AD 538, clearing the way for Justinian's AD 533/538 decree."
+        }
+      ],
+      "pins": [
+        {
+          "name": "Ravenna — Heruli Plucked Up (#1)",
+          "lat": 44.4184,
+          "lon": 12.2035,
+          "dateLabel": "AD 493",
+          "color": "#ff3b5c",
+          "scripture": "Daniel 7:8, 24",
+          "desc": "First of the 3 Arian horns uprooted when Odoacer fell at Ravenna."
+        },
+        {
+          "name": "Carthage — Vandals Plucked Up (#2)",
+          "lat": 36.8528,
+          "lon": 10.3233,
+          "dateLabel": "AD 534",
+          "color": "#ff5722",
+          "scripture": "Daniel 7:8, 24",
+          "desc": "Second of the 3 Arian horns uprooted by Belisarius."
+        },
+        {
+          "name": "Rome — Ostrogoths Driven Out (#3)",
+          "lat": 41.9028,
+          "lon": 12.4964,
+          "dateLabel": "AD 538",
+          "color": "#f97316",
+          "scripture": "Daniel 7:8, 20, 24",
+          "desc": "Third of the 3 Arian horns uprooted from Rome in March AD 538."
+        }
+      ]
+    },
+    {
+      "id": "medieval-christendom",
+      "index": 8,
+      "era": "Medieval Christendom",
+      "title": "Medieval Christendom after the Western Roman Empire",
+      "dateLabel": "AD 476–1500",
+      "yearStart": 476,
+      "yearEnd": 1500,
+      "statue": "Medieval Europe",
+      "beast": "Western and Eastern Churches",
+      "color": "#9333ea",
+      "scripture": "Acts 28:30-31; Matthew 28:19-20",
+      "summary": "Historical note: After the last Western Roman emperor was deposed in AD 476, the kingdoms of Western Europe gradually adopted Christianity. Churches and monasteries preserved learning and Scripture, while the Eastern Roman (Byzantine) Empire continued from Constantinople. The Eastern and Western churches separated in AD 1054. The medieval period is conventionally dated to about AD 1500.",
+      "camera": {
+        "lat": 44.5,
+        "lon": 8.5,
+        "height": 4600000
+      },
+      "territories": [
+        {
+          "id": "medieval-western-christendom",
+          "name": "Western Christendom — Medieval Period (AD 476–1500)",
+          "shortName": "MEDIEVAL CHRISTENDOM\n(AD 476–1500)",
+          "color": "#9333ea",
+          "alpha": 0.3,
+          "center": [
+            46.5,
+            7.5
+          ],
+          "coords": [
+            [
+              -8.5,
+              37
+            ],
+            [
+              -8.5,
+              43.5
+            ],
+            [
+              -4.5,
+              54.5
+            ],
+            [
+              2.5,
+              52
+            ],
+            [
+              14.5,
+              53.5
+            ],
+            [
+              18.5,
+              47
+            ],
+            [
+              17.5,
+              40
+            ],
+            [
+              12.5,
+              41
+            ],
+            [
+              5,
+              43.2
+            ],
+            [
+              -5.5,
+              36.2
+            ]
+          ],
+          "dateLabel": "AD 476–1500",
+          "scripture": "Matthew 28:19-20",
+          "desc": "Approximate area of the Western Christian kingdoms during the Middle Ages, connected by churches, monasteries, and the Latin liturgy.",
+          "yearStart": 476,
+          "yearEnd": 1500
+        },
+        {
+          "id": "medieval-papal-states",
+          "name": "Papal States — Rome & Central Italy (AD 756–1500)",
+          "shortName": "PAPAL STATES\n(AD 756–1500)",
+          "color": "#c084fc",
+          "alpha": 0.58,
+          "center": [
+            42.6,
+            12.6
+          ],
+          "coords": [
+            [
+              11.4,
+              44.4
+            ],
+            [
+              13.9,
+              44
+            ],
+            [
+              13.8,
+              41.4
+            ],
+            [
+              11.8,
+              41.6
+            ],
+            [
+              11.2,
+              43.2
+            ]
+          ],
+          "dateLabel": "AD 756–1500",
+          "scripture": "",
+          "desc": "Territory in central Italy governed by the bishops of Rome. The Frankish king Pepin the Short granted lands to the papacy in AD 756.",
+          "yearStart": 756,
+          "yearEnd": 1500
+        },
+        {
+          "id": "plucked-heruli-faded",
+          "name": "Heruli (Fallen AD 493)",
+          "shortName": "Heruli (Fallen 493)",
+          "color": "#64748b",
+          "alpha": 0.12,
+          "plucked": true,
+          "faded": true,
+          "center": [
+            44.8,
+            12.8
+          ],
+          "coords": [
+            [
+              11.5,
+              45.4
+            ],
+            [
+              13.8,
+              45.2
+            ],
+            [
+              13.8,
+              44.2
+            ],
+            [
+              11.6,
+              44.4
+            ]
+          ],
+          "dateLabel": "AD 493",
+          "scripture": "",
+          "desc": "Odoacer's rule in Italy ended when Theodoric took Ravenna in AD 493.",
+          "yearStart": 493,
+          "yearEnd": 493
+        },
+        {
+          "id": "plucked-vandals-faded",
+          "name": "Vandals (Fallen AD 534)",
+          "shortName": "Vandals (Fallen 534)",
+          "color": "#64748b",
+          "alpha": 0.12,
+          "plucked": true,
+          "faded": true,
+          "center": [
+            36.2,
+            9
+          ],
+          "coords": [
+            [
+              2.5,
+              36.8
+            ],
+            [
+              11,
+              37
+            ],
+            [
+              10.8,
+              33.8
+            ],
+            [
+              2.8,
+              34
+            ]
+          ],
+          "dateLabel": "AD 534",
+          "scripture": "",
+          "desc": "The Vandal Kingdom in North Africa fell to the Eastern Roman army under Belisarius in AD 534.",
+          "yearStart": 534,
+          "yearEnd": 534
+        },
+        {
+          "id": "plucked-ostrogoths-faded",
+          "name": "Ostrogoths (Fallen AD 538)",
+          "shortName": "Ostrogoths (Fallen 538)",
+          "color": "#64748b",
+          "alpha": 0.12,
+          "plucked": true,
+          "faded": true,
+          "center": [
+            40.2,
+            16
+          ],
+          "coords": [
+            [
+              14,
+              41.5
+            ],
+            [
+              17.8,
+              40.2
+            ],
+            [
+              16,
+              38
+            ],
+            [
+              14,
+              40
+            ]
+          ],
+          "dateLabel": "AD 538",
+          "scripture": "",
+          "desc": "The Ostrogoths abandoned their siege of Rome in March AD 538; their kingdom in Italy ended in the AD 550s.",
+          "yearStart": 538,
+          "yearEnd": 538
+        }
+      ],
+      "pins": [
+        {
+          "name": "Rome — Medieval Church Center",
+          "lat": 41.9022,
+          "lon": 12.4539,
+          "dateLabel": "AD 476–1500",
+          "yearStart": 476,
+          "yearEnd": 1500,
+          "color": "#c084fc",
+          "scripture": "Acts 28:30-31",
+          "desc": "Rome remained the seat of the Western Church throughout the Middle Ages. Pope Gregory I (AD 590–604) organized relief for the city and supported missionary work in England."
+        },
+        {
+          "name": "Aachen — Court of Charlemagne",
+          "lat": 50.7749,
+          "lon": 6.0839,
+          "dateLabel": "AD 800",
+          "yearStart": 800,
+          "yearEnd": 800,
+          "color": "#f59e0b",
+          "scripture": "",
+          "desc": "Pope Leo III crowned the Frankish king Charlemagne as emperor in Rome on Christmas Day, AD 800. Charlemagne's court at Aachen became a center of learning and manuscript copying."
+        },
+        {
+          "name": "Constantinople — East–West Church Split",
+          "lat": 41.0082,
+          "lon": 28.9784,
+          "dateLabel": "AD 1054",
+          "yearStart": 1054,
+          "yearEnd": 1054,
+          "color": "#38bdf8",
+          "scripture": "",
+          "desc": "Mutual excommunications in AD 1054 marked the Great Schism between the Western (Latin) Church and the Eastern Orthodox Church."
+        }
+      ]
+    }
+  ],
+  "symbolChart": [
+    {
+      "kingdom": "Babylon",
+      "dates": "605–539 BC",
+      "dan2": "Head of Gold (2:32, 37–38)",
+      "dan7": "Winged Lion (7:4)",
+      "dan8": "— (already falling)",
+      "color": "#eab308",
+      "ref": "Daniel 2:37-38"
+    },
+    {
+      "kingdom": "Medo-Persia",
+      "dates": "539–331 BC",
+      "dan2": "Breast & Arms of Silver (2:32, 39)",
+      "dan7": "Bear Raised on 1 Side + 3 Ribs (7:5)",
+      "dan8": "2-Horned Ram (8:3, 20)",
+      "color": "#cbd5e1",
+      "ref": "Daniel 7:5"
+    },
+    {
+      "kingdom": "Greece + 4 Diadochi",
+      "dates": "331–168 BC",
+      "dan2": "Belly & Thighs of Brass (2:32, 39)",
+      "dan7": "4-Winged, 4-Headed Leopard (7:6)",
+      "dan8": "He-Goat → 4 Horns (8:5–8, 21–22)",
+      "color": "#f97316",
+      "ref": "Daniel 8:21-22"
+    },
+    {
+      "kingdom": "Pagan / Imperial Rome",
+      "dates": "168 BC–AD 476",
+      "dan2": "Legs of Iron (2:33, 40)",
+      "dan7": "Dreadful 10-Horned Beast (7:7)",
+      "dan8": "Exceeding Great Horn (8:9)",
+      "color": "#dc2626",
+      "ref": "Daniel 2:40"
+    },
+    {
+      "kingdom": "10 Divided Kingdoms + 3 Plucked Up",
+      "dates": "AD 476–538",
+      "dan2": "Feet & 10 Toes of Iron & Clay (2:41–43)",
+      "dan7": "10 Horns; 3 Plucked Up: Heruli (493), Vandals (534), Ostrogoths (538) (7:7–8, 24)",
+      "dan8": "—",
+      "color": "#ff5722",
+      "ref": "Daniel 7:8"
+    },
+    {
+      "kingdom": "Medieval Christendom",
+      "dates": "AD 476–1500",
+      "dan2": "Iron & Clay Mixture (2:41–43)",
+      "dan7": "—",
+      "dan8": "—",
+      "color": "#9333ea",
+      "ref": "Daniel 2:41-43"
+    },
+    {
+      "kingdom": "Kingdom of God (Stone)",
+      "dates": "Eternal",
+      "dan2": "Stone Cut Without Hands (2:34–35, 44)",
+      "dan7": "Saints Possess the Kingdom (7:27)",
+      "dan8": "Sanctuary Cleansed (8:14)",
+      "color": "#22c55e",
+      "ref": "Daniel 2:44"
+    }
+  ],
+  "sevenChurchesEras": [
+    {
+      "name": "Patmos (Vision Received)",
+      "era": "Exile of John",
+      "dates": "c. AD 95",
+      "lat": 37.31,
+      "lon": 26.548,
+      "color": "#f8fafc",
+      "radiusKm": 35,
+      "ref": "Revelation 1:9-11",
+      "meaning": "Island of Patmos",
+      "summary": "Apostle John exiled to Patmos receives the Revelation of Jesus Christ for the seven churches of Asia.",
+      "detail": "Study notes: John was “in the Spirit on the Lord’s day” and heard behind him a great voice as of a trumpet (Rev 1:10). The seven stars are the angels, or messengers, of the seven churches, and the seven golden candlesticks are the seven churches (Rev 1:20), so the church is the lampstand through which Christ gives His light. The letters follow the old postal route: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, Laodicea, the same order in which they are named. Revelation 1:19 speaks of “the things which thou hast seen, and the things which are, and the things which shall be hereafter.”",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/john-writing-revelation-patmos.jpg",
+          "caption": "John writing the Revelation on Patmos",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 1:9",
+          "quote": "I John … was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.",
+          "title": "Exile on Patmos",
+          "history": "Patmos is a small, rocky island in the Aegean Sea, off the coast of the Roman province of Asia. John says he was there because of the word of God and the testimony of Jesus Christ. From this island the message was to be sent across the sea to the seven churches."
+        },
+        {
+          "ref": "Revelation 1:11",
+          "quote": "What thou seest, write in a book, and send it unto the seven churches which are in Asia.",
+          "title": "The circular road through Asia",
+          "history": "The seven cities are named in exact clockwise order along the main Roman road circuit of western Asia Minor: Ephesus → Smyrna → Pergamum → Thyatira → Sardis → Philadelphia → Laodicea. A messenger landing at Ephesus, the nearest major port to Patmos, could travel north along the coast and then inland, carrying the letters from city to city along the roads also used by Roman couriers."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-patmos-view.jpg",
+          "caption": "The island of Patmos, seen from the Monastery of Saint John",
+          "kind": "photo",
+          "width": 720,
+          "height": 405,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "1. Ephesus",
+      "era": "The Apostolic Church",
+      "dates": "AD 30–100",
+      "lat": 37.9497,
+      "lon": 27.3639,
+      "color": "#22c55e",
+      "radiusKm": 55,
+      "ref": "Revelation 2:1-7",
+      "meaning": "Desirable",
+      "summary": "Beginning with the fire of Pentecost, the apostles preached Christ and established churches throughout the Roman world. The early church held strong doctrine and worked tirelessly to spread the gospel, yet by the end of the first century its devotion had begun to cool from its first love into routine.",
+      "detail": "City and name: a prosperous harbor city, home of the great temple of Artemis (Diana); the silversmiths rioted against Paul’s preaching in the great theater (Acts 19). The letter: commended for works, labor, patience, testing false apostles, and hating the deeds of the Nicolaitans; reproved for leaving its first love; promised the tree of life. Lesson: hard work for God is good, but Jesus wants our first love for Him.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/ephesus-1838.jpg",
+          "caption": "Panorama of Ephesus",
+          "kind": "art",
+          "width": 720,
+          "height": 501
+        },
+        {
+          "src": "/bible-pictures/img/pentecost-upper-room.jpg",
+          "caption": "The Day of Pentecost",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:5",
+          "quote": "I will … remove thy candlestick out of his place, except thou repent.",
+          "title": "A harbor slowly filling with silt",
+          "history": "Ephesus owed much of its wealth to its harbor, but the Cayster River continually carried silt into it. The city dredged and rebuilt the harbor repeatedly, and over the following centuries the coastline moved farther west. Today the ruins lie several miles inland. The silting harbor is a striking parallel to Christ’s warning, although the warning itself concerns the church’s faithfulness."
+        },
+        {
+          "ref": "Revelation 2:7",
+          "quote": "To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God.",
+          "title": "The Temple of Artemis and sacred asylum",
+          "history": "The Temple of Artemis at Ephesus was one of the Seven Wonders of the Ancient World and the center of the city’s religious and economic life (Acts 19:23–28). Its sanctuary offered asylum to those seeking protection, and nearby Ortygia had a sacred grove associated with the goddess. Against this famous sanctuary, Christ promises overcomers eternal life from the tree of life in God’s paradise."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-ephesus-artemis.jpg",
+          "caption": "Remains of the Temple of Artemis at Ephesus",
+          "kind": "photo",
+          "width": 720,
+          "height": 568,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-ephesus-theater.jpg",
+          "caption": "Great Theater of Ephesus, looking toward the plain of its former harbor",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "2. Smyrna",
+      "era": "The Persecuted / Martyr Church",
+      "dates": "AD 100–313",
+      "lat": 38.4192,
+      "lon": 27.1287,
+      "color": "#ef4444",
+      "radiusKm": 55,
+      "ref": "Revelation 2:8-11",
+      "meaning": "Myrrh (Sweet Savour)",
+      "summary": "The church was purified by ten waves of Roman imperial persecution, ending with the persecution begun under Diocletian and followed by Constantine’s Edict of Milan (AD 313). Believers faced imprisonment, loss of property, and death for refusing to worship the emperor or the Roman gods. Christ gives this church no rebuke.",
+      "detail": "City and name: linked with myrrh, a sweet-smelling spice used for burial, suggesting a fragrant offering; Polycarp, bishop of Smyrna, was martyred there about AD 155. The letter: poor yet rich; warned of prison and ten days of suffering; told “be thou faithful unto death, and I will give thee a crown of life.” No reproof is given. Lesson: those who stand firm in trouble need to know what they believe and why.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/smyrna-bruyn.jpg",
+          "caption": "View of Smyrna",
+          "kind": "art",
+          "width": 720,
+          "height": 354
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:8",
+          "quote": "These things saith the first and the last, which was dead, and is alive.",
+          "title": "A destroyed city that lived again",
+          "history": "Old Smyrna was captured and devastated by the Lydians around 600 BC and declined for centuries. It was refounded in the late fourth and early third centuries BC, under Alexander’s successors, and grew into one of the richest cities of Asia. To a city proud of its revival, Christ speaks as the one who truly died and rose again."
+        },
+        {
+          "ref": "Revelation 2:10",
+          "quote": "be thou faithful unto death, and I will give thee a crown of life.",
+          "title": "The crown of Smyrna",
+          "history": "The Greek word for crown here, stephanos, was used for the wreath given to victors in athletic games, and Smyrna hosted such games. Ancient writers also called the city’s ring of public buildings and temples around Mount Pagos the “crown of Smyrna.” Christ promises a crown that does not fade."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-smyrna-agora.jpg",
+          "caption": "Ruins of the ancient Agora of Smyrna in modern İzmir",
+          "kind": "photo",
+          "width": 720,
+          "height": 405,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "3. Pergamos",
+      "era": "The Compromising (“Politically Correct”) State-Married Church",
+      "dates": "AD 313–565",
+      "lat": 39.1214,
+      "lon": 27.18,
+      "color": "#f59e0b",
+      "radiusKm": 55,
+      "ref": "Revelation 2:12-17",
+      "meaning": "Exaltation / Elevation",
+      "summary": "After Constantine legalized Christianity, church and Roman state merged. Imperial favor brought worldly power and social acceptance, and the church increasingly adapted to the surrounding culture. Cultural compromise and pagan customs entered the church, while emperors took a growing role in church affairs, including Constantine’s convening of the Council of Nicaea in AD 325.",
+      "detail": "City and name: the old royal capital, with the Great Altar of Zeus and the healing shrine of Asclepius, whose sign was a serpent on a pole; Christ calls it the place “where Satan’s seat is.” The letter: commended for holding fast Christ’s name even when Antipas was killed; reproved because some held the doctrine of Balaam and of the Nicolaitans; promised hidden manna, a white stone, and a new name. Lesson: beware of compromise that mixes God’s truth with the ways of the world.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/pergamon-1882.jpg",
+          "caption": "Reconstructed view of the Acropolis of Pergamon",
+          "kind": "art",
+          "width": 720,
+          "height": 406
+        },
+        {
+          "src": "/bible-release5/img/constantine-milvian.jpg",
+          "caption": "Constantine’s Battle at the Milvian Bridge",
+          "kind": "art",
+          "width": 487,
+          "height": 800
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:12",
+          "quote": "These things saith he which hath the sharp sword with two edges.",
+          "title": "Rome’s right of the sword",
+          "history": "Pergamum was the former capital of the Attalid kingdom and remained an important Roman administrative and judicial center. The Roman governor of Asia held the ius gladii, the “right of the sword,” meaning the authority to impose the death penalty. Christ introduces Himself with a sword greater than any earthly ruler’s."
+        },
+        {
+          "ref": "Revelation 2:13",
+          "quote": "I know thy works, and where thou dwellest, even where Satan’s seat is.",
+          "title": "Altars, emperor worship, and Asclepius",
+          "history": "A massive altar, commonly identified as the Great Altar of Zeus, rose like a throne on the hillside of Pergamum’s acropolis. The city also had the first provincial temple in Asia dedicated to Roma and Augustus (29 BC). Outside the acropolis, the healing sanctuary of Asclepius honored a god whose emblem was the serpent. The letter does not identify one monument as “Satan’s seat”; these are the main settings readers have proposed."
+        },
+        {
+          "ref": "Revelation 2:17",
+          "quote": "will give him a white stone, and in the stone a new name written.",
+          "title": "White stones and a city of learning",
+          "history": "In the ancient world, white pebbles or stones could signify acquittal in court, and small tokens were used for admission to banquets and public events. Commentators have connected Christ’s white stone with both customs. Pergamum was also famous for its great library, rivaling Alexandria’s, and gave its name to pergamena, or parchment."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-pergamon-altar.jpg",
+          "caption": "Reconstructed Pergamon Altar, commonly called the Altar of Zeus, in the Pergamon Museum, Berlin",
+          "kind": "photo",
+          "width": 720,
+          "height": 220,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-pergamon-asclepieion.jpg",
+          "caption": "Sacred way of the Asclepieion, the healing sanctuary of Pergamum",
+          "kind": "photo",
+          "width": 720,
+          "height": 463,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "4. Thyatira",
+      "era": "The Corrupted Medieval Church",
+      "dates": "AD 565–1517",
+      "lat": 38.9185,
+      "lon": 27.8388,
+      "color": "#9333ea",
+      "radiusKm": 55,
+      "ref": "Revelation 2:18-29",
+      "meaning": "Sweet Savour of Labour",
+      "summary": "For nearly a millennium, doctrinal corruption spread from within the church. Pagan rituals, image veneration, and the combination of religious and political control obscured the simplicity of the gospel, while a faithful remnant endured.",
+      "detail": "City and name: a trade city known for its guilds and purple dye; Lydia, a seller of purple, came from Thyatira (Acts 16:14). The letter: commended for love, service, faith, patience, and growing works; rebuked for tolerating “that woman Jezebel”; told “hold fast till I come,” the first letter to point ahead to Christ’s coming; promised the morning star. Lesson: love and service do not excuse tolerating teaching that leads people away from God.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/thyatira-ruins.jpg",
+          "caption": "Ruins of ancient Thyatira",
+          "kind": "art",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "src": "/bible-pictures/img/waldensians-alpine-valley-preachers.jpg",
+          "caption": "Waldensian preachers in the Alpine valleys",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:18",
+          "quote": "his feet are like fine brass.",
+          "title": "Bronze workers and dyers",
+          "history": "Inscriptions from Thyatira record many trade guilds, including bronze workers, wool workers, linen workers, and dyers. The region’s dyers used madder root to produce red and purple shades. Lydia, a seller of purple from Thyatira, heard Paul at Philippi (Acts 16:14). In this city of metalworkers, Christ is described with feet like fine brass."
+        },
+        {
+          "ref": "Revelation 2:20",
+          "quote": "thou sufferest that woman Jezebel … to teach and to seduce my servants to commit fornication, and to eat things sacrificed unto idols.",
+          "title": "The pressure of trade-guild feasts",
+          "history": "Each trade guild honored a patron deity, and guild gatherings commonly included sacrifices and meals of meat offered to idols. Joining these guilds was important for finding work and maintaining business connections. Christians who refused to take part could lose customers and income, which helps explain the pressure to compromise that Christ condemns in this letter."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-thyatira-basilica.jpg",
+          "caption": "Remains of the basilica at ancient Thyatira, modern Akhisar",
+          "kind": "photo",
+          "width": 720,
+          "height": 480,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-thyatira-madder.jpg",
+          "caption": "Madder plant and its root, a source of red dye",
+          "kind": "photo",
+          "width": 720,
+          "height": 936,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "5. Sardis",
+      "era": "The Dead Reformation State-Church Era",
+      "dates": "AD 1517–1750",
+      "lat": 38.4883,
+      "lon": 28.0403,
+      "color": "#38bdf8",
+      "radiusKm": 55,
+      "ref": "Revelation 3:1-6",
+      "meaning": "That Which Remains",
+      "summary": "The Reformation began in 1517 and broke away from medieval corruption, restoring emphasis on Scripture and salvation by faith. Yet Protestant state churches soon hardened into cold, lifeless outward formalism, leaving only a faithful few.",
+      "detail": "City and name: its steep acropolis seemed impossible to capture, yet it was taken more than once when its watch failed. The letter: “thou hast a name that thou livest, and art dead”; told to be watchful, strengthen what remains, and repent; a few names had not defiled their garments; promised white raiment and a name not blotted out of the book of life. Lesson: a good reputation is not the same as a living faith.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/sardis-met.jpg",
+          "caption": "Temple columns at Sardis — historical photograph, Metropolitan Museum of Art",
+          "kind": "art",
+          "width": 720,
+          "height": 571
+        },
+        {
+          "src": "/bible-pictures/img/martin-luther-wittenberg-1517.jpg",
+          "caption": "Martin Luther at Wittenberg, 1517",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:2-3",
+          "quote": "Be watchful … If therefore thou shalt not watch, I will come on thee as a thief.",
+          "title": "A fortress taken twice by surprise",
+          "history": "Sardis stood beneath a high acropolis with steep cliffs, and its defenders believed some sides were impossible to climb. Around 546 BC, a soldier of Cyrus the Great saw a defender climb down an unguarded cliff to retrieve a fallen helmet, and the Persians used that route to enter (Herodotus 1.84). In 214 BC, troops of Antiochus III again climbed a section of the wall that had been left unguarded (Polybius 7.15–18)."
+        },
+        {
+          "ref": "Revelation 3:4-5",
+          "quote": "He that overcometh, the same shall be clothed in white raiment; and I will not blot out his name out of the book of life.",
+          "title": "Gold, wool, and the city’s records",
+          "history": "Sardis, the former capital of Lydia, became famous for the gold of King Croesus and the electrum washed down by the Pactolus River. It was also a center of wool and textile production, with dyed and finely made garments. Christ promises faithful believers white raiment, a purity that wealth and fine clothing could not give."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-sardis-acropolis.jpg",
+          "caption": "Steep cliffs of the acropolis of Sardis",
+          "kind": "photo",
+          "width": 720,
+          "height": 775,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "6. Philadelphia",
+      "era": "The Faithful Missionary Revival Church",
+      "dates": "AD 1750–1900, remnant continuing",
+      "lat": 38.35,
+      "lon": 28.5167,
+      "color": "#10b981",
+      "radiusKm": 55,
+      "ref": "Revelation 3:7-13",
+      "meaning": "Brotherly Love",
+      "summary": "The Great Awakenings and worldwide Bible-preaching missions walked through Christ’s “open door.” Preachers called people to repentance, and missionaries and Bible societies carried and translated Scripture across the world. This church receives no rebuke. Toward the end of the era, higher criticism eroded confidence in Scripture.",
+      "detail": "City and name: “brotherly love”; founded by Attalus II of Pergamum, known for love of his brother Eumenes, and set at a gateway through the mountains, like an open door. The letter: “I have set before thee an open door”; little strength, yet kept Christ’s word; no reproof; promised to be kept from the hour of temptation and made a pillar in the temple of God. Lesson: little strength is no barrier when a church keeps Christ’s word.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/philadelphia-1836.jpg",
+          "caption": "Philadelphia in Asia Minor",
+          "kind": "art",
+          "width": 720,
+          "height": 563
+        },
+        {
+          "src": "/bible-pictures/img/great-awakening-open-air-preaching.jpg",
+          "caption": "Open-air preaching during a Christian revival",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:8",
+          "quote": "behold, I have set before thee an open door, and no man can shut it.",
+          "title": "A gateway into the interior",
+          "history": "Philadelphia stood in the Cogamus valley near the route between the Hermus and Maeander valleys, leading from the Aegean coast toward the interior of Anatolia. Founded by Attalus II of Pergamum, it served as a gateway for spreading Greek language and culture eastward."
+        },
+        {
+          "ref": "Revelation 3:12",
+          "quote": "Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out.",
+          "title": "Earthquakes that drove people outside",
+          "history": "The great earthquake of AD 17 devastated Philadelphia and other cities of Asia. Strabo wrote that tremors continued so often that walls cracked and many residents lived outside the city in the countryside. To people accustomed to unstable ground, Christ promises a permanent place as a pillar in God’s temple."
+        },
+        {
+          "ref": "Revelation 3:12",
+          "quote": "I will write upon him my new name.",
+          "title": "A city renamed for emperors",
+          "history": "After Tiberius granted tax relief and aid following the AD 17 earthquake, Philadelphia took the name Neocaesarea (“new city of Caesar”). Later in the first century it was also called Flavia, honoring the Flavian emperors, beginning with Vespasian. It eventually returned to its original name. Christ promises His own lasting name."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-philadelphia-pillars.jpg",
+          "caption": "Surviving pillars of the later Byzantine Church of St. John at Philadelphia, modern Alaşehir",
+          "kind": "photo",
+          "width": 720,
+          "height": 482,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "name": "7. Laodicea",
+      "era": "The Lukewarm Modern & Prosperity Gospel Church",
+      "dates": "AD 1900–Present",
+      "lat": 37.8364,
+      "lon": 29.1086,
+      "color": "#eab308",
+      "radiusKm": 55,
+      "ref": "Revelation 3:14-22",
+      "meaning": "Judging of the People",
+      "summary": "Modern Christianity has often become affluent, self-sufficient, and lukewarm, neither cold nor hot. Laodicea is the only church with zero commendation.",
+      "detail": "City and name: a wealthy banking city with a medical school known for an eye salve; destroyed by an earthquake in AD 60 and rebuilt with its own money. Its piped water arrived lukewarm, while nearby Hierapolis had hot springs and Colossae cold water. The letter: lukewarm, neither cold nor hot; the only church with no commendation; rich in its own eyes but “wretched, and miserable, and poor, and blind, and naked”; counseled to buy gold tried in the fire, white raiment, and eyesalve; “Behold, I stand at the door, and knock.” Lesson: having much or knowing much is not the same as having Jesus at the center.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/laodicea-1838.jpg",
+          "caption": "Ruins of Laodicea",
+          "kind": "art",
+          "width": 720,
+          "height": 534
+        },
+        {
+          "src": "/bible-release5/img/light-of-world.jpg",
+          "caption": "Christ knocking at the door — “Behold, I stand at the door, and knock” (Revelation 3:20)",
+          "kind": "art",
+          "width": 540,
+          "height": 800
+        }
+      ],
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:15-16",
+          "quote": "thou art neither cold nor hot … because thou art lukewarm … I will spue thee out of my mouth.",
+          "title": "Lukewarm water from a long aqueduct",
+          "history": "Laodicea depended on water carried by aqueduct from springs about five miles to the south, near modern Denizli. The water crossed a valley through a pressurized siphon made of hollowed stone blocks and terracotta pipes. It was rich in minerals, which left thick limestone deposits inside the pipes. Nearby Hierapolis, about six miles to the north, was known for its hot springs, while Colossae to the east had cold, fresh water."
+        },
+        {
+          "ref": "Revelation 3:17-18",
+          "quote": "thou sayest, I am rich … buy of me gold tried in the fire.",
+          "title": "Wealth that rebuilt the city",
+          "history": "Laodicea was a wealthy center of banking and trade at the junction of major roads. Tacitus records that after an earthquake in AD 60 destroyed the city, it recovered through its own resources, without assistance from Rome (Annals 14.27)."
+        },
+        {
+          "ref": "Revelation 3:18",
+          "quote": "white raiment, that thou mayest be clothed … and anoint thine eyes with eyesalve, that thou mayest see.",
+          "title": "Black wool and medicine for the eyes",
+          "history": "Strabo notes that Laodicea’s sheep produced soft, glossy black wool, which brought the city great profit. Christ offers white raiment instead. Strabo also mentions a medical school between Laodicea and nearby Carura, and the region was associated with “Phrygian powder,” a remedy used for the eyes. Christ counsels the church to receive true eyesalve from Him."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-laodicea-aqueduct.jpg",
+          "caption": "Remains of Laodicea’s aqueduct tower, with ancient water pipes still embedded in the masonry",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-hierapolis-springs.jpg",
+          "caption": "Thermal springs and white travertine terraces of Hierapolis, modern Pamukkale",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": ""
+        }
+      ]
+    }
+  ],
+  "churchAges": {
+    "title": "Seven Churches: Historical Cities & Church Ages",
+    "pattern": {
+      "title": "A historical pattern: persecution, comfort, and faithfulness",
+      "intro": "The churches under the greatest pressure received Christ’s strongest praise, while the most comfortable churches received His harshest rebuke.",
+      "groups": [
+        {
+          "kind": "praise",
+          "title": "Only praise — Smyrna & Philadelphia",
+          "text": "These two churches were under the heaviest persecution and pressure."
+        },
+        {
+          "kind": "rebuke",
+          "title": "No praise / harshest rebuke — Sardis & Laodicea",
+          "text": "These two churches were comfortable and wealthy and had escaped persecution."
+        },
+        {
+          "kind": "mixed",
+          "title": "Mixed review — Ephesus, Pergamum & Thyatira",
+          "text": "These three churches received both commendation and correction."
+        }
+      ],
+      "focusIntro": "Seven areas of spiritual focus"
+    },
+    "intro": "Seven approximate eras of church history, compared with the seven churches of Revelation 2–3. This reading follows the overall decline from the fire of Pentecost to lukewarm self-sufficiency, while recognizing the faithful believers and revivals that God preserved.",
+    "overlap": "Balance note — David Guzik: The boundaries between these eras are approximate, and the eras overlap. In particular, the final four church conditions — Thyatira, Sardis, Philadelphia, and Laodicea — continue alongside one another to the end. Each letter also remains a message to the original church and a lesson for believers in every age.",
+    "ages": [
+      {
+        "id": "ephesus",
+        "name": "Ephesus",
+        "title": "The Apostolic Church",
+        "dates": "AD 30–100",
+        "stage": "Cooling love",
+        "level": 78,
+        "faithful": false,
+        "ref": "Revelation 2:4",
+        "quote": "Nevertheless I have somewhat against thee, because thou hast left thy first love.",
+        "text": "Beginning with the fire of Pentecost, the apostles preached Christ and established churches throughout the Roman world. The early church held strong doctrine and worked tirelessly to spread the gospel, yet by the end of the first century its devotion had begun to cool from its first love into routine.",
+        "parallel": "Like the original Ephesian church, the apostolic generation tested false teaching and labored without fainting, but needed Christ’s call to remember, repent, and do its first works.",
+        "remnant": "Christ calls the church to return to its first love (Revelation 2:5).",
+        "focus": "Love",
+        "verdict": "Mixed review",
+        "note": "Ephesus was praised for its work and sound doctrine, but rebuked for leaving its first love.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-ephesus.jpg",
+            "caption": "Pentecost — the disciples filled with the Holy Spirit",
+            "kind": "art",
+            "width": 800,
+            "height": 710,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "smyrna",
+        "name": "Smyrna",
+        "title": "The Persecuted / Martyr Church",
+        "dates": "AD 100–313",
+        "stage": "Purified by persecution",
+        "level": 88,
+        "faithful": true,
+        "ref": "Revelation 2:10",
+        "quote": "be thou faithful unto death, and I will give thee a crown of life.",
+        "text": "The church was purified by ten waves of Roman imperial persecution, ending with the persecution begun under Diocletian and followed by Constantine’s Edict of Milan (AD 313). Believers faced imprisonment, loss of property, and death for refusing to worship the emperor or the Roman gods. Christ gives this church no rebuke.",
+        "parallel": "Smyrna was poor in the world’s eyes yet spiritually rich. Martyrs such as Polycarp of Smyrna showed the same faithfulness unto death.",
+        "remnant": "Faithful remnant: persecuted believers and martyrs held fast to Christ.",
+        "focus": "Suffering",
+        "verdict": "Only praise",
+        "note": "Smyrna faced heavy persecution and poverty, yet received only praise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-smyrna.jpg",
+            "caption": "The Christian martyrs’ last prayer",
+            "kind": "art",
+            "width": 800,
+            "height": 467,
+            "credit": ""
+          },
+          {
+            "src": "/bible-pictures/img/church-age-smyrna-catacombs.jpg",
+            "caption": "The Catacombs of Rome, burial places of early Christians",
+            "kind": "art",
+            "width": 540,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "pergamum",
+        "name": "Pergamum",
+        "title": "The Compromising (“Politically Correct”) State-Married Church",
+        "dates": "AD 313–565",
+        "stage": "State compromise",
+        "level": 62,
+        "faithful": false,
+        "ref": "Revelation 2:13",
+        "quote": "I know thy works, and where thou dwellest, even where Satan’s seat is: and thou holdest fast my name, and hast not denied my faith …",
+        "text": "After Constantine legalized Christianity, church and Roman state merged. Imperial favor brought worldly power and social acceptance, and the church increasingly adapted to the surrounding culture. Cultural compromise and pagan customs entered the church, while emperors took a growing role in church affairs, including Constantine’s convening of the Council of Nicaea in AD 325.",
+        "parallel": "Pergamum lived where Satan’s seat was and tolerated teachings that accommodated the surrounding culture. In the same way, this era exchanged much of its separation from the world for political favor.",
+        "remnant": "Some believers continued to hold fast to Christ’s name despite the growing compromise.",
+        "focus": "Truth",
+        "verdict": "Mixed review",
+        "note": "Pergamum held fast to Christ’s name even when Antipas was killed, but tolerated compromise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-pergamum.jpg",
+            "caption": "The First Council of Nicaea (AD 325), convened by Emperor Constantine",
+            "kind": "art",
+            "width": 597,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "thyatira",
+        "name": "Thyatira",
+        "title": "The Corrupted Medieval Church",
+        "dates": "AD 565–1517",
+        "stage": "Doctrinal corruption",
+        "level": 45,
+        "faithful": false,
+        "ref": "Revelation 2:20",
+        "quote": "Notwithstanding I have a few things against thee, because thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants …",
+        "text": "For nearly a millennium, doctrinal corruption spread from within the church. Pagan rituals, image veneration, and the combination of religious and political control obscured the simplicity of the gospel, while a faithful remnant endured.",
+        "parallel": "Thyatira was commended for love, service, faith, and patience, yet tolerated false teaching and idolatry. The medieval church likewise did many works while tolerating practices contrary to Scripture.",
+        "remnant": "Faithful remnant: believers who held to Scripture, including the Waldensians, endured and held fast (Revelation 2:24–25).",
+        "focus": "Holiness",
+        "verdict": "Mixed review",
+        "note": "Thyatira grew in love and service, but was rebuked for tolerating false teaching.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-thyatira.jpg",
+            "caption": "Choir of Chartres Cathedral, a great medieval church",
+            "kind": "art",
+            "width": 548,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "sardis",
+        "name": "Sardis",
+        "title": "The Dead Reformation State-Church Era",
+        "dates": "AD 1517–1750",
+        "stage": "Dead formalism",
+        "level": 32,
+        "faithful": false,
+        "ref": "Revelation 3:1",
+        "quote": "I know thy works, that thou hast a name that thou livest, and art dead.",
+        "text": "The Reformation began in 1517 and broke away from medieval corruption, restoring emphasis on Scripture and salvation by faith. Yet Protestant state churches soon hardened into cold, lifeless outward formalism, leaving only a faithful few.",
+        "parallel": "Sardis had a reputation for being alive while it was spiritually dead. The later Reformation churches likewise kept the name and forms of reform while losing living faith.",
+        "remnant": "Faithful remnant: “Thou hast a few names even in Sardis which have not defiled their garments” (Revelation 3:4).",
+        "focus": "Authenticity",
+        "verdict": "No praise / harshest rebuke",
+        "note": "Comfortable Sardis rested on its reputation and received Christ’s harshest rebuke; only a few individuals remained faithful.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-sardis.jpg",
+            "caption": "Martin Luther posting his Ninety-five Theses at Wittenberg, 1517",
+            "kind": "art",
+            "width": 800,
+            "height": 460,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "philadelphia",
+        "name": "Philadelphia",
+        "title": "The Faithful Missionary Revival Church",
+        "dates": "AD 1750–1900, remnant continuing",
+        "stage": "Missionary revival",
+        "level": 52,
+        "faithful": true,
+        "ref": "Revelation 3:8",
+        "quote": "behold, I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word, and hast not denied my name.",
+        "text": "The Great Awakenings and worldwide Bible-preaching missions walked through Christ’s “open door.” Preachers called people to repentance, and missionaries and Bible societies carried and translated Scripture across the world. This church receives no rebuke. Toward the end of the era, higher criticism eroded confidence in Scripture.",
+        "parallel": "Philadelphia had little strength but kept Christ’s word and did not deny His name. The revival and missionary churches showed the same brotherly love and faithfulness.",
+        "remnant": "Faithful remnant: the missionary and revival witness continues in believers who keep Christ’s word.",
+        "focus": "Mission",
+        "verdict": "Only praise",
+        "note": "Philadelphia faced pressure despite having little strength, yet received only praise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-philadelphia.jpg",
+            "caption": "An open-air camp meeting revival in North America, 1819",
+            "kind": "art",
+            "width": 800,
+            "height": 538,
+            "credit": ""
+          },
+          {
+            "src": "/bible-pictures/img/church-age-philadelphia-mission.jpg",
+            "caption": "David Livingstone preaching from a wagon — London Missionary Society",
+            "kind": "art",
+            "width": 615,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "laodicea",
+        "name": "Laodicea",
+        "title": "The Lukewarm Modern & Prosperity Gospel Church",
+        "dates": "AD 1900–Present",
+        "stage": "Lukewarm self-sufficiency",
+        "level": 15,
+        "faithful": false,
+        "ref": "Revelation 3:17",
+        "quote": "Because thou sayest, I am rich, and increased with goods, and have need of nothing; and knowest not that thou art wretched, and miserable, and poor, and blind, and naked.",
+        "text": "Modern Christianity has often become affluent, self-sufficient, and lukewarm, neither cold nor hot. Laodicea is the only church with zero commendation.",
+        "parallel": "Wealthy Laodicea prided itself on needing nothing, just as its city rebuilt after an earthquake with its own money. The modern church similarly mistakes material abundance for spiritual health.",
+        "remnant": "Christ still calls individuals to hear His voice, open the door, and repent (Revelation 3:19–20).",
+        "focus": "True worship vs. trusting wealth",
+        "verdict": "No praise / harshest rebuke",
+        "note": "Wealthy Laodicea trusted its riches and received no praise; Christ counseled it to receive true riches from Him.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-laodicea.jpg",
+            "caption": "Christ knocking at the door — “Behold, I stand at the door, and knock” (Revelation 3:20). Christ knocks at a door with no outside handle; it must be opened from within.",
+            "kind": "art",
+            "width": 403,
+            "height": 800,
+            "credit": ""
+          }
+        ],
+        "prosperity": "The Prosperity Gospel equates material wealth, status, and comfortable mega-entertainment with God’s blessing. It repeats Laodicea’s boast, “I am rich, and increased with goods, and have need of nothing” (Revelation 3:17), while those who follow it may be spiritually wretched, poor, blind, and naked.",
+        "cure": [
+          {
+            "title": "Gold tried in the fire",
+            "text": "True spiritual riches from Christ, instead of trusting material wealth."
+          },
+          {
+            "title": "White raiment",
+            "text": "The righteousness of Christ, to cover spiritual nakedness."
+          },
+          {
+            "title": "Eyesalve",
+            "text": "Spiritual sight from Christ, to see one’s true condition."
+          }
+        ],
+        "knock": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me."
+      }
+    ]
+  }
+}

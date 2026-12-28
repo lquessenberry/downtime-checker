@@ -54,8 +54,8 @@ app_noglobe:
     assets/noglobe/boot.js: { attributes: { defer: true } }
     assets/noglobe/tiles.js: { attributes: { defer: true } }
     assets/noglobe/flat2d.js: { attributes: { defer: true } }
-    assets/noglobe/flat-earth-geom.js: { attributes: { defer: true } }
     assets/noglobe/flat-earth-proj.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-geom.js: { attributes: { defer: true } }
     assets/noglobe/flat-earth-seasons.js: { attributes: { defer: true } }
     assets/noglobe/flat-earth-tests.js: { attributes: { defer: true } }
     assets/noglobe/flat-earth-tests-b1.js: { attributes: { defer: true } }
@@ -89,10 +89,55 @@ app_globalsims:
   version: '1.0.0'
   css:
     component:
+      assets/globalsims/engine/controls.css: {}
+      assets/globalsims/engine/hazard-sim.css: {}
+      assets/globalsims/engine/sim-ui.css: {}
+      assets/globalsims/engine/tornado-sim.css: {}
+      assets/globalsims/engine/sim-common.css: {}
+      assets/globalsims/engine/asteroid-sim.css: {}
+      assets/globalsims/engine/volcano-sim.css: {}
+      assets/globalsims/engine/wildfire-sim.css: {}
+      assets/globalsims/engine/hurricane-sim.css: {}
+      assets/globalsims/engine/flood-sim.css: {}
+      assets/globalsims/engine/dambreak-sim.css: {}
+      assets/globalsims/engine/nuke-picker.css: {}
       assets/globalsims/web.css: {}
   js:
     assets/globalsims/boot.js: { attributes: { defer: true } }
     assets/globalsims/map2d.js: { attributes: { defer: true } }
+    assets/globalsims/engine/mushroom-cloud.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-damage.js: { attributes: { defer: true } }
+    assets/globalsims/engine/blast-infra.js: { attributes: { defer: true } }
+    assets/globalsims/engine/sim-ui.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-blast-fx.js: { attributes: { defer: true } }
+    assets/globalsims/engine/effects-radius.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-picker.js: { attributes: { defer: true } }
+    assets/globalsims/engine/land-mask.js: { attributes: { defer: true } }
+    assets/globalsims/engine/tornado-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/tornado-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/sim-common.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/asteroid-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/asteroid-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/volcano-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/volcano-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/wildfire-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/wildfire-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/flood-grid.js: { attributes: { defer: true } }
+    assets/globalsims/engine/hurricane-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/hurricane-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/flood-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/flood-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/dam-break-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/dambreak-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/earthquake-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/earthquake-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/disease-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/chem-bio-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/chembio-cloud-fx.js: { attributes: { defer: true } }
+    assets/globalsims/engine/hazard-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/us-population.js: { attributes: { defer: true } }
+    assets/globalsims/engine/world-population.js: { attributes: { defer: true } }
     assets/globalsims/web.js: { attributes: { defer: true } }
     assets/globalsims/pres.js: { attributes: { defer: true } }
   dependencies:
@@ -144,9 +189,15 @@ app_sdr_mesh:
   version: '1.0.0'
   css:
     component:
+      assets/sdr_mesh/engine/sdr-popup.css: {}
+      assets/sdr_mesh/engine/sdr-rf-layers.css: {}
+      assets/sdr_mesh/engine/mesh-chat.css: {}
+      assets/sdr_mesh/engine/community-layers.css: {}
       assets/sdr_mesh/web.css: {}
   js:
     assets/sdr_mesh/map2d.js: { attributes: { defer: true } }
+    assets/sdr_mesh/feeds.js: { attributes: { defer: true } }
+    assets/sdr_mesh/catalog.js: { attributes: { defer: true } }
     assets/sdr_mesh/web.js: { attributes: { defer: true } }
     assets/sdr_mesh/pres.js: { attributes: { defer: true } }
   dependencies:

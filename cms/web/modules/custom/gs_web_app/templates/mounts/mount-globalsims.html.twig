@@ -49,7 +49,8 @@
       <div id="map-holder" class="map-holder">
         <div class="map-wrap stage" id="map-wrap">
           <div id="sims-map-host"><canvas id="sims-map" tabindex="0" aria-label="2D world map. Tap to choose a location, drag to pan, or use plus and minus to zoom."></canvas></div>
-          __OVERLAYS__
+          <div id="effects-aim" class="effects-aim" hidden aria-hidden="true"></div>
+<div id="effects-gz-label" class="effects-gz-label" hidden></div>
           <div class="zoom-controls">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
@@ -76,13 +77,134 @@
             <button type="button" class="btn primary" data-start="earthquake">Start with an earthquake</button>
           </div>
         </div>
-        __PANELS__
+        <div id="effects-hud" class="effects-hud" hidden>
+      <div class="effects-hud-head">
+        <button type="button" id="effects-sound" class="effects-sound" aria-pressed="true">Sound on</button>
+        <h2><svg class="nuke-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg> Nuke Simulator</h2>
+        <button type="button" id="effects-hud-close" class="pin-card-close" aria-label="Close">×</button>
+      </div>
+      <p class="effects-lede" id="effects-lede">Tap the globe to choose ground zero, then pick a weapon or type a yield and press Launch Nuke.</p>
+      <form id="effects-calc" autocomplete="off">
+        <div class="effects-span" id="nuke-picker-root">
+          <label>Custom weapon</label>
+          <select id="effects-weapon" class="nuke-select-hidden" aria-hidden="true" tabindex="-1">
+        <option value="">Choose a weapon…</option>
+        <option value="davy-crockett" data-amount="20" data-unit="0.001">&quot;Davy Crockett&quot; - smallest US bomb produced (20 t)</option>
+        <option value="crude-terrorist" data-amount="100" data-unit="0.001">Crude nuclear terrorist weapon (100 t)</option>
+        <option value="b61-mod3" data-amount="300" data-unit="0.001">B-61 Mod 3 (lowest kt currently in US arsenal) (300 t)</option>
+        <option value="nk-2006" data-amount="500" data-unit="0.001">North Korean weapon tested in 2006 (500 t)</option>
+        <option value="nk-2009" data-amount="6" data-unit="1">North Korean weapon tested in 2009 (6 kt)</option>
+        <option value="nk-2013" data-amount="10" data-unit="1">North Korean weapon tested in 2013 (10 kt)</option>
+        <option value="improvised-heu" data-amount="10" data-unit="1">Improvised HEU device - nuclear terrorism (10 kt)</option>
+        <option value="little-boy" data-amount="15" data-unit="1">&quot;Little Boy&quot; - Hiroshima bomb (15 kt)</option>
+        <option value="gadget" data-amount="20" data-unit="1">&quot;Gadget&quot; - Trinity test (20 kt)</option>
+        <option value="fat-man" data-amount="20" data-unit="1">&quot;Fat Man&quot; - Nagasaki bomb (20 kt)</option>
+        <option value="pakistan" data-amount="45" data-unit="1">Largest Pakistani weapon tested (45 kt)</option>
+        <option value="india" data-amount="60" data-unit="1">Largest Indian weapon tested (60 kt)</option>
+        <option value="w76" data-amount="100" data-unit="1">W-76 (common in US &amp; UK SLBM arsenal) (100 kt)</option>
+        <option value="nk-2017" data-amount="150" data-unit="1">North Korean weapon tested in 2017 (150 kt?)</option>
+        <option value="w80" data-amount="150" data-unit="1">W-80 (currently in US arsenal, cruise missile) (150 kt)</option>
+        <option value="w87" data-amount="300" data-unit="1">W-87 (currently in US arsenal, Minuteman III) (300 kt)</option>
+        <option value="tn8081" data-amount="300" data-unit="1">TN 80/81 (largest current French warhead) (300 kt)</option>
+        <option value="b61-mod7" data-amount="340" data-unit="1">B-61 Mod 7 (currently in US arsenal) (340 kt)</option>
+        <option value="w78" data-amount="350" data-unit="1">W-78 (currently in US arsenal, Minuteman III) (350 kt)</option>
+        <option value="w88" data-amount="455" data-unit="1">W-88 (Trident D5 warhead) (455 kt)</option>
+        <option value="ivy-king" data-amount="500" data-unit="1">&quot;Ivy King&quot; - largest pure fission weapon tested by USA (500 kt)</option>
+        <option value="topol" data-amount="800" data-unit="1">Topol (SS-25) (currently in Russian arsenal) (800 kt)</option>
+        <option value="w59" data-amount="1" data-unit="1000">W-59 (Minuteman I warhead) (1 Mt)</option>
+        <option value="b83" data-amount="1.2" data-unit="1000">B-83 (largest bomb in current US arsenal) (1.2 Mt)</option>
+        <option value="r12" data-amount="2.42" data-unit="1000">R-12 (SS-4) Soviet missile, Cuban missile crisis (2.42 Mt)</option>
+        <option value="df4" data-amount="3.3" data-unit="1000">Dong Feng-4, China&#39;s first deployed ICBM (3.3 Mt)</option>
+        <option value="w39" data-amount="4" data-unit="1000">W-39, US H-bomb, almost accidentally detonated in 1961 (4 Mt)</option>
+        <option value="df5" data-amount="5" data-unit="1000">Dong Feng-5, China&#39;s current ICBMs (5 Mt)</option>
+        <option value="w53" data-amount="9" data-unit="1000">W-53 (Titan II warhead, highest kt ICBM US deployed) (9 Mt)</option>
+        <option value="ivy-mike" data-amount="10.4" data-unit="1000">&quot;Ivy Mike&quot; - first H-bomb (10.4 Mt)</option>
+        <option value="castle-bravo" data-amount="15" data-unit="1000">&quot;Castle Bravo&quot; - largest US bomb tested (15 Mt)</option>
+        <option value="tsar-tested" data-amount="50" data-unit="1000">&quot;Tsar Bomba&quot; - largest USSR bomb tested (50 Mt)</option>
+        <option value="tsar-designed" data-amount="100" data-unit="1000">&quot;Tsar Bomba&quot; - largest USSR bomb designed (100 Mt)</option>
+      </select>
+        </div>
+        <div>
+          <label for="effects-yield">Yield</label>
+          <input id="effects-yield" type="number" min="0" step="any" value="15" inputmode="decimal">
+        </div>
+        <div>
+          <label for="effects-unit">Unit</label>
+          <select id="effects-unit">
+            <option value="0.001">tons</option>
+            <option value="1" selected>kilotons</option>
+            <option value="1000">megatons</option>
+          </select>
+        </div>
+        <div class="effects-span">
+          <label for="effects-burst">Burst</label>
+          <select id="effects-burst">
+            <option value="air" selected>Airburst, optimum height</option>
+            <option value="surface">Contact surface burst</option>
+          </select>
+        </div>
+        <div class="effects-span">
+          <label for="effects-go">Calculate</label>
+          <button id="effects-go" class="effects-go" type="submit">Launch Nuke</button>
+        </div>
+      </form>
+      <div class="presets" id="effects-presets">
+    <button type="button" class="chip" data-kt="1">1 kt</button>
+    <button type="button" class="chip" data-kt="15">15 kt</button>
+    <button type="button" class="chip" data-kt="20">20 kt</button>
+    <button type="button" class="chip" data-kt="100">100 kt</button>
+    <button type="button" class="chip" data-kt="300">300 kt</button>
+    <button type="button" class="chip" data-kt="1000">1 Mt</button>
+    <button type="button" class="chip" data-kt="10000">10 Mt</button>
+  </div>
+      <p class="effects-note" id="effects-note"></p>
+    </div>
+<div id="effects-results" class="effects-results" hidden>
+      <div class="effects-results-head">
+        <h2 id="effects-results-title">Blast area</h2>
+        <button type="button" id="effects-close" aria-label="Close results">&times;</button>
+      </div>
+      <p class="effects-yield-line" id="effects-yield-line"></p>
+      <p class="effects-note" id="effects-popup-note"></p>
+      <table class="effects-table">
+        <thead>
+          <tr>
+            <th>Ring</th>
+            <th>What it means</th>
+            <th>Radius</th>
+          </tr>
+        </thead>
+        <tbody id="effects-rows"></tbody>
+      </table>
+      <div id="effects-impact" class="effects-impact"></div>
+      <footer class="effects-disc">
+        <p>Estimates are based on published civil-defense reports and nuclear weapons effects data.</p>
+    <p>Checked against the published 1 megaton optimum airburst: about 2.8 km at 20 psi, 7.0 km at 5 psi, and 21.7 km at 1 psi. The fits are for roughly 1 kiloton to 20 megatons. Outside that, radii follow the cube-root law. Clear air, flat ground, no terrain, no casualties, and no fallout plume.</p>
+    <p>15 kilotons is about the yield of the Hiroshima bomb. That line is only a scale marker.</p>
+      </footer>
+    </div>
+<div id="effects-ring-card" class="effects-ring-card" hidden>
+      <div class="effects-ring-card-head">
+        <h2><span class="effects-ring-swatch" id="effects-ring-swatch"></span><span id="effects-ring-name"></span></h2>
+        <button type="button" id="effects-ring-close" class="pin-card-close" aria-label="Close">×</button>
+      </div>
+      <div class="effects-ring-card-body">
+        <p class="effects-ring-meaning" id="effects-ring-meaning"></p>
+        <dl class="effects-ring-radius">
+          <div><dt>mi</dt><dd id="effects-ring-mi"></dd></div>
+          <div><dt>km</dt><dd id="effects-ring-km"></dd></div>
+          <div><dt>m</dt><dd id="effects-ring-m"></dd></div>
+        </dl>
+      </div>
+    </div>
       </div>
     </div>
     <div class="map-legend">
       <span id="map-attribution"></span>
       <span id="map-status" aria-live="polite">No simulator active</span>
-      <div class="effects-reopen" id="effects-reopen">__REOPEN__</div>
+      <div class="effects-reopen" id="effects-reopen"><button type="button" id="open-effects-hud" hidden aria-label="Open simulator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 5.01 10.74 L 4.75 10.63 L 4.51 10.51 L 4.29 10.37 L 4.11 10.21 L 3.97 10.03 L 3.86 9.74 L 3.88 9.43 L 3.95 9.21 L 4.07 9.00 L 4.23 8.80 L 4.42 8.60 L 4.56 8.42 L 4.57 8.14 L 4.59 7.87 L 4.62 7.60 L 4.67 7.33 L 4.73 7.06 L 4.80 6.79 L 4.88 6.53 L 4.98 6.27 L 4.89 5.94 L 4.80 5.69 L 4.74 5.44 L 4.73 5.09 L 4.82 4.78 L 4.94 4.61 L 5.11 4.47 L 5.32 4.36 L 5.56 4.28 L 5.82 4.23 L 6.11 4.20 L 6.34 4.15 L 6.55 3.94 L 6.76 3.75 L 6.98 3.56 L 7.21 3.38 L 7.45 3.21 L 7.69 3.04 L 7.95 2.89 L 8.21 2.74 L 8.33 2.55 L 8.42 2.28 L 8.53 2.04 L 8.67 1.82 L 8.83 1.64 L 9.02 1.51 L 9.23 1.42 L 9.57 1.39 L 9.81 1.44 L 10.06 1.53 L 10.31 1.66 L 10.56 1.81 L 10.78 1.91 L 11.08 1.87 L 11.39 1.84 L 11.69 1.82 L 12.00 1.82 L 12.31 1.82 L 12.61 1.84 L 12.92 1.87 L 13.22 1.91 L 13.44 1.81 L 13.69 1.66 L 13.94 1.53 L 14.19 1.44 L 14.43 1.39 L 14.77 1.42 L 14.98 1.51 L 15.17 1.64 L 15.33 1.82 L 15.47 2.04 L 15.58 2.28 L 15.67 2.55 L 15.79 2.74 L 16.05 2.89 L 16.31 3.04 L 16.55 3.21 L 16.79 3.38 L 17.02 3.56 L 17.24 3.75 L 17.45 3.94 L 17.66 4.15 L 17.89 4.20 L 18.18 4.23 L 18.44 4.28 L 18.68 4.36 L 18.89 4.47 L 19.06 4.61 L 19.18 4.78 L 19.27 5.09 L 19.26 5.44 L 19.20 5.69 L 19.11 5.94 L 19.00 6.18 L 19.09 6.44 L 19.17 6.71 L 19.25 6.97 L 19.31 7.24 L 19.36 7.51 L 19.40 7.78 L 19.43 8.05 L 19.44 8.33 L 19.58 8.60 L 19.77 8.80 L 19.93 9.00 L 20.05 9.21 L 20.12 9.43 L 20.14 9.74 L 20.03 10.03 L 19.89 10.21 L 19.71 10.37 L 19.49 10.51 L 19.25 10.63 L 18.99 10.74 L 18.70 10.67 L 18.41 10.59 L 18.12 10.52 L 17.83 10.45 L 17.54 10.37 L 17.24 10.30 L 16.95 10.24 L 16.66 10.17 L 16.37 10.11 L 16.08 10.05 L 15.79 9.99 L 15.50 9.93 L 15.20 9.88 L 14.91 9.83 L 14.62 9.79 L 14.33 9.75 L 14.04 9.72 L 13.75 9.69 L 13.46 9.66 L 13.17 9.64 L 12.87 9.62 L 12.58 9.61 L 12.29 9.60 L 12.00 9.60 L 11.71 9.60 L 11.42 9.61 L 11.13 9.62 L 10.83 9.64 L 10.54 9.66 L 10.25 9.69 L 9.96 9.72 L 9.67 9.75 L 9.38 9.79 L 9.09 9.83 L 8.80 9.88 L 8.50 9.93 L 8.21 9.99 L 7.92 10.05 L 7.63 10.11 L 7.34 10.17 L 7.05 10.24 L 6.76 10.30 L 6.46 10.37 L 6.17 10.45 L 5.88 10.52 L 5.59 10.59 L 5.30 10.67 Z"/><path d="M11.08 9.75 V16.57"/><path d="M12.92 9.75 V16.57"/><path d="M 8.53 17.40 L 8.77 17.18 L 9.00 16.98 L 9.23 16.82 L 9.46 16.71 L 9.92 16.71 L 10.15 16.82 L 10.38 16.98 L 10.61 17.18 L 10.84 17.40 L 11.31 17.40 L 11.77 17.40 L 12.23 17.40 L 12.69 17.40 L 13.16 17.40 L 13.39 17.18 L 13.62 16.98 L 13.85 16.82 L 14.08 16.71 L 14.54 16.71 L 14.77 16.82 L 15.00 16.98 L 15.23 17.18 L 15.47 17.40"/><path d="M 4.46 19.90 L 4.67 19.64 L 4.89 19.41 L 5.10 19.23 L 5.32 19.11 L 5.75 19.11 L 5.97 19.23 L 6.18 19.41 L 6.40 19.64 L 6.61 19.90 L 7.04 19.90 L 7.47 19.90 L 7.91 19.90 L 8.34 19.90 L 8.77 19.90 L 8.98 19.64 L 9.20 19.41 L 9.41 19.23 L 9.63 19.11 L 10.06 19.11 L 10.28 19.23 L 10.49 19.41 L 10.71 19.64 L 10.92 19.90 L 11.35 19.90 L 11.78 19.90 L 12.22 19.90 L 12.65 19.90 L 13.08 19.90 L 13.29 19.64 L 13.51 19.41 L 13.72 19.23 L 13.94 19.11 L 14.37 19.11 L 14.59 19.23 L 14.80 19.41 L 15.02 19.64 L 15.23 19.90 L 15.66 19.90 L 16.09 19.90 L 16.53 19.90 L 16.96 19.90 L 17.39 19.90 L 17.60 19.64 L 17.82 19.41 L 18.03 19.23 L 18.25 19.11 L 18.68 19.11 L 18.90 19.23 L 19.11 19.41 L 19.33 19.64 L 19.54 19.90"/></svg></button>
+      <button type="button" id="open-effects-results" hidden aria-label="Open blast area"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="8.6"/></svg></button>
+      <button type="button" id="open-grid-tester" hidden aria-label="Open grid tester"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.4" r="3.5"/><path d="M12 3.1v6.6M9.1 5.1h5.8M9.4 7.7h5.2M12 9.9v2M4.2 11.9h15.6M4.2 11.9v1.8M12 11.9v1.8M19.8 11.9v1.8M2.2 18.5h4.6M9.7 18.5h4.6M17.2 18.5h4.6"/><rect x="2.2" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="9.7" y="14.3" width="4.6" height="3.4" rx="0.7"/><rect x="17.2" y="14.3" width="4.6" height="3.4" rx="0.7"/></svg></button></div>
       <button type="button" class="btn small" id="reopen-panel" hidden>Show controls</button>
     </div>
   </section>
@@ -99,5 +221,5 @@
   <p id="no-results" class="no-results" hidden>No simulators match your search.</p>
 </main>
 <noscript><p>Please enable JavaScript to use the interactive simulators.</p></noscript>
-__SCRIPTS__
+
 

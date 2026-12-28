@@ -1,5 +1,5 @@
 {
-  "note": "Canonical 9-domain 2D /app/ Website View catalog registry for Drupal gs_app_data. Exported to /api/v1/site-catalogs.json and consumed by gs_web_app.",
+  "note": "Canonical 9-domain 2D /app/ Website View catalog registry for Drupal gs_app_data. Exported via app-config.json (files['site-catalogs'].path) and consumed by gs_web_app.",
   "schema_version": 1,
   "sites": {
     "globalstatus": {
@@ -7,7 +7,9 @@
       "domain": "globalstatus.app",
       "label": "Global Status",
       "brand_theme": "gs_brand_globalstatus",
-      "focus": "Fast global situational awareness (aviation, maritime, weather, disasters, space, power). Specialized SDR, Mesh, simulators, Flat Earth, Bigfoot, and History live on their dedicated sites.",
+      "focus": "Fast global situational awareness — live aviation, maritime, weather, disasters, space, and power feeds synced with Drupal gs_app_data.",
+      "announcement": "",
+      "ticker_enabled": true,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -25,18 +27,70 @@
         "Power Grid",
         "Space"
       ],
+      "hidden_layers": [],
+      "featured_cards": [
+        {
+          "key": "aviation",
+          "title": "Global Aviation",
+          "summary": "Live commercial and regional air traffic corridors, airport status, and advisories.",
+          "status": "Live",
+          "category": "Aviation",
+          "layer": "aviation"
+        },
+        {
+          "key": "maritime",
+          "title": "Maritime & Shipping",
+          "summary": "Major shipping lanes, port status, and vessel movement awareness.",
+          "status": "Live",
+          "category": "Maritime",
+          "layer": "maritime"
+        },
+        {
+          "key": "weather",
+          "title": "Severe Weather & Radar",
+          "summary": "Active storms, radar reflectivity, hurricane tracks, and national weather alerts.",
+          "status": "Live",
+          "category": "Weather",
+          "layer": "weather"
+        },
+        {
+          "key": "disasters",
+          "title": "Earthquakes & Hazards",
+          "summary": "Real-time seismic events, wildfire perimeters, and volcanic advisories.",
+          "status": "Live",
+          "category": "Disasters",
+          "layer": "disasters"
+        },
+        {
+          "key": "power",
+          "title": "Power Grid & Outages",
+          "summary": "Regional electrical outages, grid status, and infrastructure disruptions.",
+          "status": "Live",
+          "category": "Power Grid",
+          "layer": "power"
+        },
+        {
+          "key": "space",
+          "title": "Satellites & Space Weather",
+          "summary": "Active orbital tracks, geomagnetic storms, and solar activity.",
+          "status": "Live",
+          "category": "Space",
+          "layer": "space"
+        }
+      ],
+      "layer_overrides": {},
       "datasets": [
         {
           "key": "layer-status",
-          "endpoint": "/api/v1/layer-status.json"
+          "export_key": "layer-status"
         },
         {
           "key": "ticker",
-          "endpoint": "/api/v1/ticker.json"
+          "export_key": "ticker"
         },
         {
           "key": "alerts",
-          "endpoint": "/api/v1/alerts.json"
+          "export_key": "alerts"
         }
       ]
     },
@@ -46,6 +100,8 @@
       "label": "No Globe",
       "brand_theme": "gs_brand_noglobe",
       "focus": "Interactive 2D Flat Earth disc experiments, 4-basemap Leaflet tiles, Gleason & 1943 Air Map overlays, and live Discussion Board.",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -62,6 +118,8 @@
         "Historical Maps",
         "Discussion Board"
       ],
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
           "key": "flat-earth-tests",
@@ -78,7 +136,9 @@
       "domain": "quietearth.app",
       "label": "QuietEarth",
       "brand_theme": "gs_brand_quietearth",
-      "focus": "All 460 Earth monitoring and recovery layers across 17 categories in 2D and 3D. Zero AdSense or ad libraries.",
+      "focus": "All 460 Earth monitoring and recovery layers across 17 categories in fast 2D and 3D. Zero AdSense or ad libraries.",
+      "announcement": "",
+      "ticker_enabled": true,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -90,6 +150,8 @@
       "globe_sidebar_collapsed_on_card_launch": true,
       "layer_count": 460,
       "category_count": 17,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
           "key": "quietearth-catalog",
@@ -97,7 +159,7 @@
         },
         {
           "key": "layer-status",
-          "endpoint": "/api/v1/layer-status.json"
+          "export_key": "layer-status"
         }
       ]
     },
@@ -107,6 +169,8 @@
       "label": "SDR Mesh",
       "brand_theme": "gs_brand_sdr_mesh",
       "focus": "All 45 radio, SDR, HackRF, and Mesh layers plus 18 tools (Public MQTT Mesh Feed, HF spots, repeaters, terrain coverage, waterfall/signal visuals, and signal history).",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -118,6 +182,8 @@
       "globe_sidebar_collapsed_on_card_launch": true,
       "layer_count": 45,
       "tool_count": 18,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
           "key": "sdrmesh-catalog",
@@ -134,7 +200,9 @@
       "domain": "globalsims.app",
       "label": "Global Sims",
       "brand_theme": "gs_brand_globalsims",
-      "focus": "All 11 interactive simulators (nuclear, asteroid, disease, chem-bio, earthquake, volcano, tsunami/flood, hurricane, tornado, wildfire, dam break) exclusively on globalsims.app.",
+      "focus": "All 11 interactive disaster, weather, nuclear, disease, and infrastructure simulators in 2D and 3D.",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -145,14 +213,16 @@
       "grid_default_on": false,
       "globe_sidebar_collapsed_on_card_launch": true,
       "simulator_count": 11,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
           "key": "sims",
-          "endpoint": "/api/v1/sims.json"
+          "export_key": "sims"
         },
         {
           "key": "nuke",
-          "endpoint": "/api/v1/nuke.json"
+          "export_key": "nuke"
         }
       ]
     },
@@ -161,7 +231,9 @@
       "domain": "globalhistory.app",
       "label": "Global History",
       "brand_theme": "gs_brand_globalhistory",
-      "focus": "History and Archaeology layers only, 1,191 chronological entries across historical ages with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "focus": "Chronological world history and archaeology by era with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -172,14 +244,16 @@
       "grid_default_on": false,
       "globe_sidebar_collapsed_on_card_launch": true,
       "entry_count": 1191,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
-          "key": "globalhistory-data",
-          "bundled": "assets/globalhistory/data/"
+          "key": "globalhistory-index",
+          "bundled": "assets/globalhistory/data/index.json"
         },
         {
           "key": "historical-borders",
-          "endpoint": "/api/v1/historical-borders.json"
+          "export_key": "historical-borders"
         }
       ]
     },
@@ -188,7 +262,9 @@
       "domain": "globalbiblehistory.app",
       "label": "Global Bible History",
       "brand_theme": "gs_brand_globalbiblehistory",
-      "focus": "4,000 years of Biblical geography, kingdoms, study tools, interactive Jesus/Mary/Joseph genealogy family trees, horizontal Presentation Mode rows, and live interactive left-panel visuals.",
+      "focus": "4,000 years of Biblical geography, kingdoms, study tools, interactive Jesus/Mary/Joseph family trees, and Presentation Mode.",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -198,14 +274,16 @@
       ],
       "grid_default_on": false,
       "globe_sidebar_collapsed_on_card_launch": true,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
-          "key": "bible-reader",
-          "bundled": "assets/globalbiblehistory/studies.js"
+          "key": "bible-catalog",
+          "bundled": "assets/globalbiblehistory/data/catalog.json"
         },
         {
-          "key": "bible-family-trees",
-          "bundled": "assets/globalbiblehistory/family-trees.js"
+          "key": "bible-studies",
+          "bundled": "assets/globalbiblehistory/studies.js"
         }
       ]
     },
@@ -214,7 +292,9 @@
       "domain": "globalwarhistory.app",
       "label": "Global War History",
       "brand_theme": "gs_brand_globalwarhistory",
-      "focus": "Conflict and History layers only, 1,226 chronological entries across 9 eras with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "focus": "Chronological military and war history across 9 eras with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -226,14 +306,16 @@
       "globe_sidebar_collapsed_on_card_launch": true,
       "entry_count": 1226,
       "era_count": 9,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
-          "key": "globalwarhistory-data",
-          "bundled": "assets/globalwarhistory/data/"
+          "key": "globalwarhistory-index",
+          "bundled": "assets/globalwarhistory/data/index.json"
         },
         {
-          "key": "historical-borders",
-          "endpoint": "/api/v1/historical-borders.json"
+          "key": "globalwarhistory-layers",
+          "bundled": "assets/globalwarhistory/data/layers.json"
         }
       ]
     },
@@ -243,6 +325,8 @@
       "label": "Global Bigfoot Sightings",
       "brand_theme": "gs_brand_globalbigfootsightings",
       "focus": "Reported Bigfoot sightings, collections, reports, and community Discussion Board in 2D and 3D.",
+      "announcement": "",
+      "ticker_enabled": false,
       "presentation_mode": true,
       "basemaps": [
         "satellite",
@@ -252,14 +336,16 @@
       ],
       "grid_default_on": false,
       "globe_sidebar_collapsed_on_card_launch": true,
+      "hidden_layers": [],
+      "layer_overrides": {},
       "datasets": [
         {
           "key": "bigfoot-catalog",
           "bundled": "assets/globalbigfootsightings/data/catalog.js"
         },
         {
-          "key": "discussion-board",
-          "endpoint": "/api/community/feed"
+          "key": "bigfoot-reports",
+          "bundled": "assets/globalbigfootsightings/data/bigfoot.json"
         }
       ]
     }

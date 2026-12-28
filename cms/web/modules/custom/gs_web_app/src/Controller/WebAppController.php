@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
  * Inherits the active gs_brand_* child theme via gs_brand_theme's
  * DomainThemeNegotiator, attaches only the active domain's 2D Leaflet +
  * Presentation Mode Drupal library (zero Cesium), and passes gs_app_data
- * sync endpoints through drupalSettings.gsWebApp.
+ * app-config.json export resolution config through drupalSettings.gsWebApp.
  */
 final class WebAppController extends ControllerBase {
 
@@ -51,31 +51,37 @@ final class WebAppController extends ControllerBase {
     $appConfig = [
       'domain' => $site['domain'],
       'siteKey' => $site['key'],
-      'label' => $site['label'],
+      'label' => (string) ($catalogData['label'] ?? $site['label']),
       'brandTheme' => $site['theme'],
       'assetBase' => $site['asset_base'],
       'sharedBase' => $site['shared_base'],
       'imageBase' => $site['image_base'],
       'legacyPrefixes' => $site['legacy_prefixes'],
+      'legacyPrefixMap' => $site['legacy_prefix_map'],
       'globeUrl' => $site['globe_url'],
       'version' => $site['version'],
       'isPreview' => $preview !== NULL,
       'endpoints' => [
         'siteConfig' => '/app/config.json' . ($preview ? '?brand_preview=' . rawurlencode($preview) : ''),
+        'apiBase' => '/api/v1/',
         'appConfig' => '/api/v1/app-config.json',
-        'layerStatus' => '/api/v1/layer-status.json',
-        'siteCatalogs' => '/api/v1/site-catalogs.json',
-        'sims' => '/api/v1/sims.json',
-        'nuke' => '/api/v1/nuke.json',
-        'ticker' => '/api/v1/ticker.json',
-        'historicalBorders' => '/api/v1/historical-borders.json',
+      ],
+      'exportKeys' => [
+        'siteCatalogs' => 'site-catalogs',
+        'layerStatus' => 'layer-status',
+        'ticker' => 'ticker',
+        'layers' => 'layers',
+        'sims' => 'sims',
+        'nuke' => 'nuke',
+        'alerts' => 'alerts',
+        'historicalBorders' => 'historical-borders',
       ],
       'catalog' => $catalogData,
       'uiRules' => [
         'cesiumOn2d' => FALSE,
-        'gridDefaultOn' => FALSE,
-        'globeSidebarCollapsedOnCardLaunch' => TRUE,
-        'basemaps' => ['satellite', 'street', 'topo', 'dark'],
+        'gridDefaultOn' => (bool) ($catalogData['grid_default_on'] ?? FALSE),
+        'globeSidebarCollapsedOnCardLaunch' => (bool) ($catalogData['globe_sidebar_collapsed_on_card_launch'] ?? TRUE),
+        'basemaps' => is_array($catalogData['basemaps'] ?? NULL) ? $catalogData['basemaps'] : ['satellite', 'street', 'topo', 'dark'],
       ],
     ];
 
@@ -121,12 +127,18 @@ final class WebAppController extends ControllerBase {
       'globe_url' => $site['globe_url'],
       'catalog' => $this->loadSiteCatalog((string) $site['dataset_key']),
       'gs_app_data_endpoints' => [
+        'api_base' => '/api/v1/',
         'app_config' => '/api/v1/app-config.json',
-        'layer_status' => '/api/v1/layer-status.json',
-        'site_catalogs' => '/api/v1/site-catalogs.json',
-        'sims' => '/api/v1/sims.json',
-        'nuke' => '/api/v1/nuke.json',
-        'ticker' => '/api/v1/ticker.json',
+      ],
+      'export_keys' => [
+        'site_catalogs' => 'site-catalogs',
+        'layer_status' => 'layer-status',
+        'ticker' => 'ticker',
+        'layers' => 'layers',
+        'sims' => 'sims',
+        'nuke' => 'nuke',
+        'alerts' => 'alerts',
+        'historical_borders' => 'historical-borders',
       ],
     ];
     $response = new JsonResponse($payload);
@@ -135,23 +147,26 @@ final class WebAppController extends ControllerBase {
   }
 
   /**
-   * Loads this domain's catalog metadata from gs_app_data seed/config.
+   * Loads this domain's catalog metadata from gs_app_data seed merged with
+   * optional Drupal config overrides (identical merge semantics to
+   * AppDataExport::siteCatalogs()).
    *
    * @return array<string, mixed>
    */
   private function loadSiteCatalog(string $datasetKey): array {
-    $override = $this->config('gs_app_data.site_catalogs')->get('sites.' . $datasetKey);
-    if (is_array($override) && !empty($override)) {
-      return $override;
-    }
+    $base = ['key' => $datasetKey];
     $seedPath = DRUPAL_ROOT . '/' . $this->moduleList->getPath('gs_app_data') . '/seed/site_catalogs.json';
     if (is_file($seedPath)) {
       $decoded = json_decode((string) file_get_contents($seedPath), TRUE);
       if (is_array($decoded) && isset($decoded['sites'][$datasetKey]) && is_array($decoded['sites'][$datasetKey])) {
-        return $decoded['sites'][$datasetKey];
+        $base = array_merge($base, $decoded['sites'][$datasetKey]);
       }
     }
-    return ['key' => $datasetKey];
+    $override = $this->config('gs_app_data.site_catalogs')->get('sites.' . $datasetKey);
+    if (is_array($override) && !empty($override)) {
+      $base = array_merge($base, $override);
+    }
+    return $base;
   }
 
 }

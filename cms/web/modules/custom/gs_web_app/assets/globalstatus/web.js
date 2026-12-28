@@ -1,7 +1,9 @@
 /**
  * Global Status 2D Situational Awareness Website View.
+ * Driven by Drupal gs_app_data (site-catalogs, layer-status, ticker resolved
+ * through app-config.json) with deterministic fallback to drupalSettings seed.
  * Uses Leaflet 4-basemap switcher (Satellite, Street, Topo, Dark), grid off by
- * default, working full screen, and live gs_app_data feed sync. Zero Cesium.
+ * default, working full screen, and Presentation Mode. Zero Cesium.
  */
 (function () {
   'use strict';
@@ -25,19 +27,45 @@
     },
   };
 
-  var CORE_FEEDS = [
-    { key: 'aviation', title: 'Global Aviation', summary: 'Live commercial and regional air traffic corridors, airport status, and advisories.' },
-    { key: 'maritime', title: 'Maritime & Shipping', summary: 'Major shipping lanes, port status, and vessel movement awareness.' },
-    { key: 'weather', title: 'Severe Weather & Radar', summary: 'Active storms, radar reflectivity, hurricane tracks, and national weather alerts.' },
-    { key: 'disasters', title: 'Earthquakes & Hazards', summary: 'Real-time seismic events, wildfire perimeters, and volcanic advisories.' },
-    { key: 'power', title: 'Power Grid & Outages', summary: 'Regional electrical outages, grid status, and infrastructure disruptions.' },
-    { key: 'space', title: 'Satellites & Space Weather', summary: 'Active orbital tracks, geomagnetic storms, and solar activity.' },
-  ];
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function feedsFromCatalog(catalog, layerStatus) {
+    var raw = (catalog && Array.isArray(catalog.featured_cards)) ? catalog.featured_cards : [];
+    var hidden = {};
+    if (catalog && Array.isArray(catalog.hidden_layers)) {
+      catalog.hidden_layers.forEach(function (k) { hidden[k] = true; });
+    }
+    var overrides = (catalog && catalog.layer_overrides && typeof catalog.layer_overrides === 'object') ? catalog.layer_overrides : {};
+    var statusMap = (layerStatus && layerStatus.layers && typeof layerStatus.layers === 'object') ? layerStatus.layers : {};
+
+    return raw.filter(function (it) {
+      if (!it || !it.key) return false;
+      if (hidden[it.key]) return false;
+      if (overrides[it.key] && overrides[it.key].hidden === true) return false;
+      return true;
+    }).map(function (it) {
+      var ov = overrides[it.key] || {};
+      var liveSt = statusMap[it.key];
+      return {
+        key: it.key,
+        layer: it.layer || it.key,
+        title: (typeof ov.title === 'string' && ov.title.trim()) ? ov.title.trim() : (it.title || it.key),
+        summary: (typeof ov.summary === 'string' && ov.summary.trim()) ? ov.summary.trim() : (it.summary || ''),
+        category: it.category || 'Situational Awareness',
+        status: (liveSt && liveSt.status) ? String(liveSt.status) : (it.status || 'Live'),
+      };
+    });
+  }
 
   function init() {
     var mapEl = document.getElementById('gs-sa-map');
     var gridEl = document.getElementById('gs-sa-grid');
     var pillEl = document.getElementById('gs-sa-sync-pill');
+    var subEl = document.getElementById('gs-sa-sub');
     if (!mapEl || !gridEl) return;
 
     var map = null;
@@ -99,39 +127,82 @@
       }
     }
 
+    var currentFeeds = feedsFromCatalog(window.GS_WEB_APP && window.GS_WEB_APP.catalog, null);
+    var searchInput = document.getElementById('search');
+
     function renderCards(items, query) {
       var q = (query || '').trim().toLowerCase();
       gridEl.innerHTML = '';
       items.filter(function (it) {
-        return !q || (it.title + ' ' + it.summary + ' ' + it.key).toLowerCase().indexOf(q) !== -1;
+        return !q || (it.title + ' ' + it.summary + ' ' + it.key + ' ' + it.category).toLowerCase().indexOf(q) !== -1;
       }).forEach(function (it) {
         var card = document.createElement('article');
         card.className = 'gs-sa-card';
+        card.setAttribute('data-layer', it.key);
         card.innerHTML =
-          '<div><h3>' + it.title + '</h3><p>' + it.summary + '</p></div>' +
+          '<div><h3>' + esc(it.title) + '</h3><p>' + esc(it.summary) + '</p></div>' +
           '<div class="gs-sa-card-foot">' +
-            '<span class="gs-sa-badge">' + (it.status || 'Live') + '</span>' +
-            '<a class="btn small primary" href="/app/globe/?layer=' + encodeURIComponent(it.key) + '&sidebar=collapsed">Open in 3D</a>' +
+            '<span class="gs-sa-badge">' + esc(it.status) + '</span>' +
+            '<a class="btn small primary" href="/app/globe/?layer=' + encodeURIComponent(it.layer) + '&sidebar=collapsed">Open in 3D</a>' +
           '</div>';
         gridEl.appendChild(card);
       });
     }
 
-    renderCards(CORE_FEEDS, '');
+    renderCards(currentFeeds, '');
 
-    var searchInput = document.getElementById('search');
     if (searchInput) {
       searchInput.addEventListener('input', function () {
-        renderCards(CORE_FEEDS, searchInput.value);
+        renderCards(currentFeeds, searchInput.value);
       });
     }
 
-    if (window.GS_APP_DATA_SYNC) {
-      window.GS_APP_DATA_SYNC.then(function (state) {
-        if (pillEl) {
-          var label = state.source === 'gs_app_data' ? 'Synced with Drupal gs_app_data' : 'CMS Catalog Ready';
-          pillEl.textContent = label;
+    function applyState(state) {
+      if (!state) return;
+      var catalog = state.siteCatalog || {};
+      currentFeeds = feedsFromCatalog(catalog, state.layerStatus);
+      if (subEl && typeof catalog.focus === 'string' && catalog.focus.trim()) {
+        subEl.textContent = catalog.focus.trim();
+      }
+      renderCards(currentFeeds, searchInput ? searchInput.value : '');
+      if (pillEl) {
+        if (state.source === 'gs_app_data') {
+          pillEl.textContent = 'Synced with Drupal gs_app_data';
+        } else if (state.source === 'partial_fallback') {
+          pillEl.textContent = 'CMS Partial Sync (Fallback Active)';
+        } else {
+          pillEl.textContent = 'CMS Seed Fallback Ready';
         }
+      }
+    }
+
+    if (window.GS_APP_DATA_STATE) {
+      applyState(window.GS_APP_DATA_STATE);
+    }
+    if (window.GS_APP_DATA_SYNC) {
+      window.GS_APP_DATA_SYNC.then(applyState);
+    }
+    window.addEventListener('gs:app-data-synced', function (ev) {
+      if (ev && ev.detail) applyState(ev.detail);
+    });
+
+    // Wire Presentation Mode if shared presentation engine is loaded.
+    var presBtn = document.getElementById('open-presentation');
+    if (presBtn && window.SharedPresentation && typeof window.SharedPresentation.register === 'function') {
+      window.SharedPresentation.register({
+        siteName: (window.GS_WEB_APP && window.GS_WEB_APP.label) || 'Global Status',
+        loadItems: function () {
+          return Promise.resolve(currentFeeds.map(function (f) {
+            return {
+              id: f.key,
+              title: f.title,
+              category: f.category,
+              summary: f.summary,
+              status: f.status,
+              globeUrl: '/app/globe/?layer=' + encodeURIComponent(f.layer) + '&sidebar=collapsed',
+            };
+          }));
+        },
       });
     }
   }

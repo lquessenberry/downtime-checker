@@ -15,7 +15,7 @@ use Drupal\gs_brand_theme\BrandCatalog;
  */
 final class SiteAppRegistry {
 
-  public const APP_VERSION = 'cms-20261228';
+  public const APP_VERSION = 'cms-20261228b';
 
   /**
    * Per-domain 2D Website View descriptors aligned 1:1 with BrandCatalog::DOMAINS.
@@ -34,6 +34,7 @@ final class SiteAppRegistry {
       'key' => 'noglobe',
       'library' => 'gs_web_app/app_noglobe',
       'legacy_prefixes' => ['/web-view/'],
+      'extra_prefix_subdirs' => ['/assets/flat-earth/' => 'flat-earth/'],
       'image_base' => '/images/',
       'globe_url' => '/app/globe/',
       'subtitle' => 'Interactive 2D Flat Earth disc experiments, 4-basemap Leaflet tiles, and live Discussion Board.',
@@ -61,6 +62,7 @@ final class SiteAppRegistry {
       'key' => 'globalsims',
       'library' => 'gs_web_app/app_globalsims',
       'legacy_prefixes' => ['/sims-web/', '/globalsims-web/'],
+      'extra_prefix_subdirs' => ['/sims/' => 'sims/'],
       'image_base' => '',
       'globe_url' => '/app/globe/',
       'subtitle' => 'All 11 interactive disaster, weather, nuclear, disease, and infrastructure simulators in 2D and 3D.',
@@ -79,6 +81,14 @@ final class SiteAppRegistry {
       'key' => 'globalbiblehistory',
       'library' => 'gs_web_app/app_globalbiblehistory',
       'legacy_prefixes' => ['/bible-reader/'],
+      'extra_prefix_subdirs' => [
+        '/bible-atlas/' => 'bible-atlas/',
+        '/bible-release3/' => 'bible-release3/',
+        '/bible-release4/' => 'bible-release4/',
+        '/bible-release5/' => 'bible-release5/',
+        '/bible-tools/' => 'bible-tools/',
+        '/bible-world-kingdoms/' => 'bible-world-kingdoms/',
+      ],
       'image_base' => '/bible-pictures/',
       'globe_url' => '/app/globe/',
       'subtitle' => '4,000 years of Biblical geography, kingdoms, study tools, family trees, and Presentation Mode.',
@@ -120,6 +130,17 @@ final class SiteAppRegistry {
     $brand = $this->brandCatalog->info($d);
     $modulePath = '/' . ltrim($this->moduleList->getPath('gs_web_app'), '/');
     $assetBase = $modulePath . '/assets/' . $spec['key'] . '/';
+    $sharedBase = $modulePath . '/assets/shared/';
+
+    $prefixMap = [
+      '/geo/' => $sharedBase . 'geo/',
+    ];
+    foreach ($spec['legacy_prefixes'] as $prefix) {
+      $prefixMap[$prefix] = $assetBase;
+    }
+    foreach ($spec['extra_prefix_subdirs'] ?? [] as $prefix => $subdir) {
+      $prefixMap[$prefix] = $assetBase . $subdir;
+    }
 
     return [
       'domain' => $brand['domain'],
@@ -128,9 +149,10 @@ final class SiteAppRegistry {
       'key' => $spec['key'],
       'library' => $spec['library'],
       'asset_base' => $assetBase,
-      'shared_base' => $modulePath . '/assets/shared/',
+      'shared_base' => $sharedBase,
       'image_base' => $spec['image_base'] !== '' ? $spec['image_base'] : ($assetBase . 'img/'),
       'legacy_prefixes' => $spec['legacy_prefixes'],
+      'legacy_prefix_map' => $prefixMap,
       'globe_url' => $spec['globe_url'],
       'subtitle' => $spec['subtitle'],
       'dataset_key' => $spec['dataset_key'],
