@@ -141,6 +141,10 @@ def refresh(out=OUT, local=None):
         except Exception as e:
             failed += 1
             print("Could not refresh", name, ":", e, file=sys.stderr)
+    with gzip.open(os.path.join(out, "mesh.json.gz"), "rb") as f:
+        mesh_json = f.read()
+    with open(os.path.join(out, "mesh.json"), "wb") as f:
+        f.write(mesh_json)
     return failed
 
 
