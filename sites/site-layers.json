@@ -861,6 +861,11 @@
       "group": "paranormal",
       "name": "NANDI BEAR (EAST AFRICA)",
       "attrs": "data-layer-toggle=crnandibear"
+    },
+    {
+      "group": "paranormal",
+      "name": "UFO SIGHTINGS",
+      "attrs": "data-layer-toggle=ufo"
     }
   ],
   "globalsims": [

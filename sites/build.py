@@ -361,6 +361,12 @@ def build_layers(site, layers):
         gh_build = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gh_build)
         gh_build.add_globalhistory_web(site, dest)
+    if folder == "globalbigfootsightings":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bf_web_build", os.path.join(OUT, "bigfoot-web", "integrate.py"))
+        bf_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bf_build)
+        bf_build.add_bigfoot_web(site, dest)
     # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")

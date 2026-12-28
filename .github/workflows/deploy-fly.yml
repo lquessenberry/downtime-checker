@@ -181,6 +181,20 @@ jobs:
             if ! cmp -s /tmp/fly-app.html "fly-payload/$FOLDER/index.html"; then
               echo "::error::$APP /app/ does not match the freshly built Website View"; fail=1
             fi
+          elif [ "$APP" = "gsapp-bigfoot" ]; then
+            grep -qF '/bigfoot-web/web.js' /tmp/fly-index.html || { echo "::error::$APP /index.html does not look like the Website View"; fail=1; }
+            if grep -qiE '<(script|link)[^>]+cesium' /tmp/fly-index.html; then echo "::error::$APP Website View loads Cesium"; fail=1; fi
+            for route in globe app/globe; do
+              curl -fsS --retry 3 -H 'Cache-Control: no-cache' -o /tmp/fly-globe.html "$base/$route/" || : > /tmp/fly-globe.html
+              grep -qi 'cesium' /tmp/fly-globe.html || { echo "::error::$APP /$route/ does not look like the globe (cesium missing)"; fail=1; }
+              if ! cmp -s /tmp/fly-globe.html "fly-payload/$FOLDER/globe/index.html"; then
+                echo "::error::$APP /$route/ does not match the freshly built globe"; fail=1
+              fi
+            done
+            curl -fsS --retry 3 -H 'Cache-Control: no-cache' -o /tmp/fly-app.html "$base/app/" || : > /tmp/fly-app.html
+            if ! cmp -s /tmp/fly-app.html "fly-payload/$FOLDER/index.html"; then
+              echo "::error::$APP /app/ does not match the freshly built Website View"; fail=1
+            fi
           elif [ "$APP" = "gsapp-history" ]; then
             grep -qF '/globalhistory-web/web.js' /tmp/fly-index.html || { echo "::error::$APP /index.html does not look like the Website View"; fail=1; }
             if grep -qiE '<(script|link)[^>]+cesium' /tmp/fly-index.html; then echo "::error::$APP Website View loads Cesium"; fail=1; fi
