@@ -68,7 +68,8 @@ html.sm-layers-collapsed #welcome,html.sm-layers-collapsed aside.rail{display:no
         feed = '<script id="sm-feed-fallback" src="/sdrmesh-web/feeds.js?v=%s"></script>\n' % version
     bridge = ('<script src="/sdrmesh-web/catalog.js?v=%s" defer></script>\n'
               '<script id="sm-globe-bridge" src="/sdrmesh-web/globe.js?v=%s" defer></script>') % (version, version)
-    globe = globe.replace("</head>", feed + css + "</head>", 1)
+    globe = globe.replace(early, early + feed, 1)
+    globe = globe.replace("</head>", css + "</head>", 1)
     globe = globe.replace("</body>", "  " + bridge + "\n</body>", 1)
     write(os.path.join(dest, "app", "globe", "index.html"), globe)
     write(os.path.join(dest, "globe", "index.html"), globe)
