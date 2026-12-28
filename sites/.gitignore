@@ -72,3 +72,6 @@ quietearth-web/__pycache__/
 !/globalwarhistory-web/
 !/globalwarhistory-web/**
 /globalwarhistory-web/__pycache__/
+!/globalhistory-web/
+!/globalhistory-web/**
+globalhistory-web/__pycache__/
