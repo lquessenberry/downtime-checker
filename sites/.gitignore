@@ -63,3 +63,6 @@
 !bible-reader/
 !bible-reader/**
 bible-reader/__pycache__/
+!/globalsims-web/
+!/globalsims-web/**
+/globalsims-web/__pycache__/

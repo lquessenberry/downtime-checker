@@ -329,6 +329,11 @@ def build_layers(site, layers):
     drop_grid_tester(dest)
     if folder == "globalsims":
         customize_sims_welcome(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sims_web_build", os.path.join(OUT, "globalsims-web", "integrate.py"))
+        sims_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sims_build)
+        sims_build.add_sims_web(site, dest)
     if folder == "globalbiblehistory":
         customize_bible_regions(dest)
         import importlib.util
