@@ -347,6 +347,13 @@ def build_layers(site, layers):
         qe_build = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(qe_build)
         qe_build.add_quietearth_web(site, dest)
+    if folder == "globalwarhistory":
+        drop_feed_panel(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("war_web_build", os.path.join(OUT, "globalwarhistory-web", "integrate.py"))
+        war_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(war_build)
+        war_build.add_war_web(site, dest)
     # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")

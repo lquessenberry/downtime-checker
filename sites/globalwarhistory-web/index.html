@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Global War History: explore the world's wars, battles, countries, and empires in chronological order on an interactive 2D map or 3D globe.">
+<meta name="theme-color" content="#11100e">
+<title>Global War History — Website View</title>
+<link rel="icon" href="/favicon.png?v=__VERSION__" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=__VERSION__">
+<link rel="stylesheet" href="/globalwarhistory-web/vendor/leaflet.css?v=__VERSION__">
+<link rel="stylesheet" href="/globalwarhistory-web/web.css?v=__VERSION__">
+<script src="/globalwarhistory-web/vendor/leaflet.js?v=__VERSION__" defer></script>
+<script src="/globalwarhistory-web/web.js?v=__VERSION__" defer></script>
+</head>
+<body data-version="__VERSION__">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="row1">
+  <a class="brand" href="/app/" aria-label="Global War History Website View"><img src="/favicon.png?v=__VERSION__" alt="" width="40" height="40"><span><span class="brand-name">Global War History</span><span class="brand-sub">globalwarhistory.app</span></span></a>
+  <form id="search-form" role="search" class="search">
+   <input id="search" type="search" autocomplete="off" placeholder="Search wars, battles, commanders, places…" aria-label="Search war history">
+  </form>
+  <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D View</a>
+ </div>
+ <nav class="nav" aria-label="Sections">
+  <a href="#filters">Countries &amp; Empires</a>
+  <a href="#workspace">2D Map</a>
+  <a href="#timeline">Historical Ages</a>
+  <a href="#disarmament" data-category-link="disarmament">Civilian Disarmament</a>
+  <a href="#khazar">Khazar Viewpoints</a>
+  <a href="/">Home</a>
+ </nav>
+</header>
+<main id="main" tabindex="-1">
+ <section class="intro">
+  <div><p class="eyebrow">A chronological atlas of military history</p>
+   <h1>The world's wars through the ages</h1>
+   <p>Follow wars, battles, sieges, commanders, and treaties from antiquity to the present. Explore the whole world or choose one country or empire.</p>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+ </section>
+
+ <section class="filters" id="filters" aria-labelledby="filters-title">
+  <div class="filter-top">
+   <div class="country-field">
+    <label id="country-label" for="country-search">Country &amp; Empire</label>
+    <div class="combobox">
+     <input id="country-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-options" autocomplete="off" placeholder="Search countries, kingdoms, and empires…">
+     <button type="button" id="country-clear" class="clear-country" aria-label="Show the whole world" hidden>×</button>
+     <div id="country-options" class="country-options" role="listbox" aria-labelledby="country-label" hidden></div>
+    </div>
+   </div>
+   <div class="select-field">
+    <label for="category">Category</label>
+    <select id="category"></select>
+   </div>
+   <div class="select-field">
+    <label for="era-select">Historical Age / Era</label>
+    <select id="era-select"></select>
+   </div>
+   <button type="button" class="btn reset" id="reset">Reset filters</button>
+  </div>
+  <h2 class="sr-only" id="filters-title">Filter war history</h2>
+  <div class="chips" id="country-chips" aria-label="Quick country and empire selection"></div>
+ </section>
+
+ <section class="workspace" id="workspace" aria-label="Interactive 2D map">
+  <div class="workspace-head">
+   <h2>Battlefields &amp; Campaigns</h2>
+   <div class="map-tools">
+    <label class="tool-select">Base Map
+     <select id="base-map" aria-label="Base Map">
+      <option value="satellite">Aerial / Satellite</option>
+      <option value="street">Street / Map</option>
+      <option value="topo">Topographic / Terrain</option>
+      <option value="dark">Dark Atlas</option>
+     </select>
+    </label>
+    <button type="button" class="btn small" id="grid-toggle" aria-pressed="false">Grid</button>
+    <button type="button" class="btn small" id="map-world">Whole world</button>
+    <button type="button" class="btn small" id="map-fullscreen" aria-pressed="false">Full screen</button>
+   </div>
+  </div>
+  <div class="workspace-body">
+   <div class="map-wrap" id="map-wrap">
+    <div id="leaflet-map" aria-label="Interactive 2D war history map"></div>
+    <div class="map-full-bar" id="map-full-bar" hidden>
+     <label class="tool-select">Base Map
+      <select id="full-base-map" aria-label="Full screen base map">
+       <option value="satellite">Aerial / Satellite</option>
+       <option value="street">Street / Map</option>
+       <option value="topo">Topographic / Terrain</option>
+       <option value="dark">Dark Atlas</option>
+      </select>
+     </label>
+     <button type="button" class="btn small" id="full-grid-toggle" aria-pressed="false">Grid</button>
+     <button type="button" class="btn small" id="map-full-close">Exit full screen</button>
+    </div>
+    <div class="map-status" id="map-status"></div>
+    <div class="base-attribution" id="base-attribution"></div>
+   </div>
+   <aside class="layers-panel" aria-labelledby="layers-title">
+    <h3 id="layers-title">Map layers</h3>
+    <div id="layer-list"></div>
+   </aside>
+  </div>
+ </section>
+
+ <section id="timeline" aria-labelledby="timeline-title">
+  <div class="section-head">
+   <div><h2 id="timeline-title">War history by historical age</h2><p id="result-status" aria-live="polite">Loading war history…</p></div>
+  </div>
+  <div class="era-nav" id="era-nav" aria-label="Historical ages"></div>
+  <div id="eras"></div>
+  <nav class="pagination" id="pagination" aria-label="Timeline pages"></nav>
+ </section>
+
+ <section id="khazar" aria-labelledby="khazar-title">
+  <div class="section-head">
+   <div><h2 id="khazar-title">The Khazar Khaganate: Viewpoints</h2>
+   <p>Compare the interpretations below. Each viewpoint can be read individually or side by side. The khaganate fell in 965–969; 1016 marks the defeat of a remnant in Crimea.</p></div>
+   <button type="button" class="btn" id="khazar-all">Explore all Khazar history</button>
+  </div>
+  <div id="khazar-comparisons"></div>
+ </section>
+
+ <section id="disarmament" aria-labelledby="disarmament-title">
+  <div class="section-head">
+   <div><h2 id="disarmament-title">Civilian Disarmament &amp; Authoritarian Regimes</h2>
+   <p>Documented laws and decrees restricting or confiscating civilian weapons, and the repression that followed.</p></div>
+   <button type="button" class="btn" data-category-link="disarmament">Show all disarmament entries</button>
+  </div>
+  <div class="cards" id="disarmament-cards"></div>
+ </section>
+</main>
+<footer><div><span>Global War History</span><nav aria-label="Footer"><a href="/">Home</a><a href="/app/">Website View</a><a href="/app/globe/">3D Globe</a></nav></div></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

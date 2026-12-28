@@ -69,3 +69,6 @@ bible-reader/__pycache__/
 !/quietearth-web/
 !/quietearth-web/**
 quietearth-web/__pycache__/
+!/globalwarhistory-web/
+!/globalwarhistory-web/**
+/globalwarhistory-web/__pycache__/

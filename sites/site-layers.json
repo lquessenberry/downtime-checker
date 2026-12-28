@@ -923,6 +923,16 @@
   "globalwarhistory": [
     {
       "group": "history-archaeology",
+      "name": "Military History and Historical Context",
+      "attrs": "data-xl-toggle=war-web-history data-xl-sub=War History"
+    },
+    {
+      "group": "conflict-military",
+      "name": "World Wars and Battles",
+      "attrs": "data-xl-toggle=war-web-conflicts data-xl-sub=War History"
+    },
+    {
+      "group": "history-archaeology",
       "name": "American Civil War Part 1 (1861-1863)",
       "attrs": "data-xl-toggle=cp-american-civil-war-part-1 data-xl-sub=Battles, Wars & Conquerors"
     },
@@ -983,11 +993,6 @@
     },
     {
       "group": "conflict-military",
-      "name": "Global Five Eyes STONEGHOST Surveillance Network",
-      "attrs": "data-xl-toggle=cp-five-eyes-signals-network data-xl-sub=Radar, Air Defense & Drones"
-    },
-    {
-      "group": "conflict-military",
       "name": "Global Lasers and Directed-Energy Weapons",
       "attrs": "data-xl-toggle=cp-global-lasers-directed-energy data-xl-sub=Radar, Air Defense & Drones"
     },
@@ -1017,49 +1022,29 @@
       "attrs": "data-xl-toggle=cp-uav-drone-strikes-pakistan data-xl-sub=Radar, Air Defense & Drones"
     },
     {
-      "group": "conflict-military",
-      "name": "UAV Drones over the USA",
-      "attrs": "data-xl-toggle=cp-uav-drones-over-usa data-xl-sub=Radar, Air Defense & Drones"
-    },
-    {
-      "group": "transportation",
+      "group": "history-archaeology",
       "name": "Malaysia Airlines MH17 Shot Down by SA-11 Buk (2014)",
       "attrs": "data-xl-toggle=cp-mh17-shootdown-2014 data-xl-sub=Historic Air & Rail Disasters"
     },
     {
-      "group": "environment-energy",
+      "group": "conflict-military",
       "name": "2017 North Korean Nuclear Test Mountain Collapse",
       "attrs": "data-xl-toggle=cp-north-korea-2017-test-collapse data-xl-sub=Nuclear Disasters & Tests"
     },
     {
-      "group": "environment-energy",
+      "group": "conflict-military",
       "name": "Global Nuclear Detonations and Test Sites",
       "attrs": "data-xl-toggle=cp-global-nuclear-detonations data-xl-sub=Nuclear Disasters & Tests"
     },
     {
-      "group": "environment-energy",
+      "group": "history-archaeology",
       "name": "Global Nuclear Nightmares (Hibakusha)",
       "attrs": "data-xl-toggle=cp-global-nuclear-nightmares-hibakusha data-xl-sub=Nuclear Disasters & Tests"
     },
     {
-      "group": "militias",
-      "name": "INACTIVE GROUPS",
-      "attrs": "data-layer-toggle=militiainactive"
-    },
-    {
-      "group": "militias",
-      "name": "LOCAL GROUPS",
-      "attrs": "data-layer-toggle=militialocal"
-    },
-    {
-      "group": "militias",
-      "name": "NATIONAL GROUPS",
-      "attrs": "data-layer-toggle=militianational"
-    },
-    {
-      "group": "militias",
-      "name": "STATEWIDE GROUPS",
-      "attrs": "data-layer-toggle=militiastate"
+      "group": "history-archaeology",
+      "name": "Classic European Castles",
+      "attrs": "data-xl-toggle=cp-classic-european-castles data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
     }
   ],
   "globalhistory": [
