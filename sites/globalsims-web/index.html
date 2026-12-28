@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Global Sims: run interactive disaster, weather, disease and impact simulations on a 2D map or a 3D globe.">
+<meta name="theme-color" content="#070d1a">
+<title>Global Sims — Website View</title>
+<link rel="icon" href="/favicon.png?v=__VERSION__" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=__VERSION__">
+<script>
+(function () {
+  if (/^\/app\/globe(?:\.html|\/|\/index\.html)?$/.test(location.pathname)) {
+    location.replace('/globe/' + location.search + location.hash);
+  }
+})();
+</script>
+<link rel="stylesheet" href="/sims-web/vendor/leaflet.css?v=__VERSION__">
+__STYLES__
+<link rel="stylesheet" href="/sims-web/web.css?v=__VERSION__">
+</head>
+<body data-version="__VERSION__" class="sims-web">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="row1">
+    <a class="brand" href="#home" aria-label="Global Sims home"><img src="/favicon.png?v=__VERSION__" alt="" width="40" height="40"><span><span class="brand-name">Global Sims</span><span class="brand-sub">globalsims.app</span></span></a>
+    <form id="search-form" role="search" class="search">
+      <input id="search" type="search" autocomplete="off" placeholder="Search simulators…" aria-label="Search simulators">
+    </form>
+    <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a class="nav-link" href="#workspace">Interactive 2D map</a>
+    <a class="nav-link" href="#layers">Simulator switches</a>
+    <a class="nav-link" href="#natural">Natural disasters</a>
+    <a class="nav-link" href="#impacts">Water, outbreaks and weapons</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intro" id="home">
+    <div>
+      <h1>Explore what happens in a disaster</h1>
+      <p>Choose a simulator, pick a place on the map and change its settings. Every simulator also runs in the 3D view.</p>
+    </div>
+    <div class="intro-actions"><button type="button" class="btn" id="open-about">About these simulations</button></div>
+  </section>
+
+  <section class="workspace" id="workspace" aria-label="Interactive 2D simulations">
+    <div class="workspace-head">
+      <h2>Interactive 2D map</h2>
+      <div class="map-tools">
+        <form id="location-form" class="location-form">
+          <input id="location-input" type="search" list="location-list" autocomplete="off" placeholder="Find a city or enter latitude, longitude" aria-label="Find a city or enter latitude and longitude">
+          <datalist id="location-list"></datalist>
+          <button type="submit" class="btn small">Go</button>
+        </form>
+        <button type="button" class="btn small" id="grid-toggle" aria-pressed="false">Grid</button>
+        <button type="button" class="btn small" id="pop-map">Pop out map</button>
+      </div>
+    </div>
+    <div class="basemap-switch" role="group" aria-label="Base Map">
+      <span class="basemap-label">Base Map</span>
+      <button type="button" class="btn small" data-basemap="satellite" aria-pressed="true">Aerial / Satellite</button>
+      <button type="button" class="btn small" data-basemap="street" aria-pressed="false">Street Map</button>
+      <button type="button" class="btn small" data-basemap="topo" aria-pressed="false">Topographic / Terrain</button>
+      <button type="button" class="btn small" data-basemap="dark" aria-pressed="false">Dark Map</button>
+    </div>
+    <div class="workspace-body" id="workspace-body">
+      <div id="map-holder" class="map-holder">
+        <div class="map-wrap stage" id="map-wrap">
+          <div id="sims-map-host"><canvas id="sims-map" tabindex="0" aria-label="2D world map. Tap to choose a location, drag to pan, or use plus and minus to zoom."></canvas></div>
+          __OVERLAYS__
+          <div class="zoom-controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-reset" aria-label="Show the whole world">⤢</button>
+          </div>
+          <div class="map-foot"><span>Tap to choose a location · Drag to pan</span><span id="map-coords"></span></div>
+        </div>
+      </div>
+      <div class="panel-slot" id="panel-slot">
+        <div class="panel-empty" id="panel-empty">
+          <div>
+            <h3>Choose a simulator</h3>
+            <p>Turn on a simulator below or choose a card. Its controls, timeline and results will appear here.</p>
+            <button type="button" class="btn primary" data-start="earthquake">Start with an earthquake</button>
+          </div>
+        </div>
+        __PANELS__
+      </div>
+    </div>
+    <div class="map-legend">
+      <span id="map-attribution"></span>
+      <span id="map-status" aria-live="polite">No simulator active</span>
+      <div class="effects-reopen" id="effects-reopen">__REOPEN__</div>
+      <button type="button" class="btn small" id="reopen-panel" hidden>Show controls</button>
+    </div>
+  </section>
+
+  <section class="layers-section" id="layers">
+    <div class="section-head">
+      <h2>Simulator switches</h2>
+      <div class="section-actions"><span id="active-count" class="muted">0 active</span><button type="button" class="btn small" id="clear-layers">Turn all off</button></div>
+    </div>
+    <div class="layer-list" id="layer-list"></div>
+  </section>
+
+  <div id="catalog"></div>
+  <p id="no-results" class="no-results" hidden>No simulators match your search.</p>
+</main>
+<footer class="footer"><a href="/">Landing page</a><span>Global Sims · globalsims.app</span><a href="/app/globe/">3D view</a></footer>
+<noscript><p>Please enable JavaScript to use the interactive simulators.</p></noscript>
+<script src="/sims-web/boot.js?v=__VERSION__"></script>
+<script src="/sims-web/vendor/leaflet.js?v=__VERSION__"></script>
+<script src="/sims-web/map2d.js?v=__VERSION__"></script>
+__SCRIPTS__
+<script src="/sims-web/web.js?v=__VERSION__"></script>
+</body>
+</html>
