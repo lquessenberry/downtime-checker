@@ -426,8 +426,8 @@ async function tools(id){
  else if(id==='btl-image-gallery'||id==='btl-presentation-mode'){
    d=await get('/bible-reader/data/tools.json');
    const pics=d.catalog;
-   m.custom=section(id==='btl-image-gallery'?'Bible Image Gallery':'Presentation Mode',
-    '<div class="list-tools"><input type="search" id="gallery-search" placeholder="Search pictures…" aria-label="Search pictures"><button type="button" class="btn gold" id="start-presentation">▶ Start Presentation</button></div><div id="gallery-results"></div>');
+   const galleryContent='<div class="list-tools"><input type="search" id="gallery-search" placeholder="Search pictures…" aria-label="Search pictures"><button type="button" class="btn gold" id="start-presentation">▶ Start Presentation</button></div><div id="gallery-results"></div>';
+   m.custom=id==='btl-presentation-mode'?'<div id="study-presentation-setup"></div><div hidden>'+galleryContent+'</div>':section('Bible Image Gallery',galleryContent);
    m.mount=()=>{
      let filtered=pics;
      const render=()=>{
@@ -435,8 +435,10 @@ async function tools(id){
        filtered=pics.filter(p=>!q||(p.title+' '+p.ref+' '+p.caption).toLowerCase().includes(q));
        $('#gallery-results').innerHTML='<p class="muted">'+filtered.length+' pictures</p>'+gallery(filtered,'large-gallery');
      };
-     $('#gallery-search').addEventListener('input',render);render();
+     $('#gallery-search').addEventListener('input',render);
+     if(id!=='btl-presentation-mode')render();
      $('#start-presentation').onclick=()=>presentation(filtered);
+     if(id==='btl-presentation-mode'&&R.studyPresentation)R.studyPresentation.mountSetup($('#study-presentation-setup'));
    };
    d=null;
  }

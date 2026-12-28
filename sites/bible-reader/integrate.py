@@ -34,8 +34,11 @@ def add_bible_reader(site, dest):
     subprocess.run(["node", os.path.join(here, "extract.js"), dest,
                     os.path.join(sites, "site-layers.json"), version], check=True)
     out = os.path.join(dest, "bible-reader")
-    for name in ("reader.js", "studies.js", "reader.css", "globe.js", "daniel-70-weeks-timeline.svg"):
+    for name in ("reader.js", "studies.js", "reader.css", "globe.js", "presentation.js", "presentation.css", "daniel-70-weeks-timeline.svg"):
         shutil.copyfile(os.path.join(here, name), os.path.join(out, name))
+    os.makedirs(os.path.join(out, "vendor"), exist_ok=True)
+    for name in ("leaflet.js", "leaflet.css", "LICENSE"):
+        shutil.copyfile(os.path.join(here, "vendor", name), os.path.join(out, "vendor", name))
 
     # Local vector coastlines derived from public-domain Natural Earth data.
     shutil.copyfile(os.path.join(here, "coastline.json"), os.path.join(out, "data", "world.json"))
@@ -187,6 +190,38 @@ def add_bible_reader(site, dest):
             updated = re.sub(r"""(["'])(icons|images|sounds)/""", r"\1/\2/", source)
             if updated != source:
                 write(path, updated)
+
+    # Open preselected Bible studies with the left Layers sidebar collapsed.
+    welcome_path = os.path.join(dest, "welcome.js")
+    welcome = read(welcome_path)
+    anchor = "  function open(opts) {\n"
+    if welcome.count(anchor) != 1:
+        raise SystemExit("Could not configure Bible globe Layers sidebar")
+    guard = r"""  var gbhPreselected = (function () {
+    try {
+      var params = new URLSearchParams(root.location.search);
+      return Boolean(params.get("layer") || params.get("on"));
+    } catch (e) { return false; }
+  })();
+  var gbhLayersAllowed = false;
+  if (gbhPreselected) {
+    document.addEventListener("click", function (event) {
+      if (!event.isTrusted || !event.target || !event.target.closest) return;
+      if (event.target.closest("#open-categories,[data-welcome-open],#open-grid-tester")) gbhLayersAllowed = true;
+    }, true);
+  }
+  function open(opts) {
+    if (gbhPreselected && !gbhLayersAllowed) {
+      document.documentElement.classList.remove("welcome-pending");
+      if (!isOpen()) {
+        document.body.classList.remove("welcome-open");
+        if (typeof hooks.syncLayers === "function") hooks.syncLayers();
+      }
+      return;
+    }
+"""
+    welcome = welcome.replace(anchor, guard, 1)
+    write(welcome_path, welcome)
 
     css = """<style id="gbh-website-view-style">
 .hud-top #gbh-website-view{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap;padding:7px 13px;margin:0 8px;border:1px solid #f3d58a;border-radius:20px;background:linear-gradient(180deg,#f1d388,#d3a542);color:#1c1405!important;font:700 12px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 0 14px #e2b85755;pointer-events:auto;position:relative;z-index:5}
