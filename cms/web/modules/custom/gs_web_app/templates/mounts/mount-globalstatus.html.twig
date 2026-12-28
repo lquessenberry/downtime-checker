@@ -1,0 +1,44 @@
+{# Pure semantic 2D /app/ mount container for globalstatus — rendered inside Drupal gs_brand_globalstatus theme shell. #}
+<header class="top" id="top">
+  <div class="row1">
+    <form id="search-form" role="search" class="search">
+      <input id="search" type="search" autocomplete="off" placeholder="Search live situational awareness layers, alerts, or regions…" aria-label="Search live layers">
+    </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D Globe</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Categories"></nav>
+</header>
+<main id="main" class="gs-sa-main" tabindex="-1">
+  <section class="gs-sa-hero" id="home">
+    <div>
+      <h1>Global Status — Live Situational Awareness</h1>
+      <p id="gs-sa-sub">Fast 2D overview of live global feeds synced with Drupal gs_app_data — aviation, maritime, weather, disasters, space, and power. Specialized SDR, Mesh, simulators, history, and research live on their dedicated sites.</p>
+    </div>
+    <div class="gs-sa-metrics" id="gs-sa-metrics" aria-live="polite">
+      <span class="gs-sa-pill" id="gs-sa-sync-pill">Syncing gs_app_data…</span>
+    </div>
+  </section>
+  <section class="gs-sa-workspace" id="workspace" aria-label="Interactive 2D global map">
+    <div class="gs-sa-map-bar">
+      <div class="base-switch" id="base-map" role="group" aria-label="Base map">
+        <button type="button" class="btn small active" data-base="satellite">Satellite</button>
+        <button type="button" class="btn small" data-base="street">Street</button>
+        <button type="button" class="btn small" data-base="topo">Topo</button>
+        <button type="button" class="btn small" data-base="dark">Dark</button>
+      </div>
+      <div class="gs-sa-map-actions">
+        <button type="button" class="btn small" id="grid-toggle" aria-pressed="false">Grid</button>
+        <button type="button" class="btn small" id="map-fullscreen" aria-pressed="false">Full screen</button>
+      </div>
+    </div>
+    <div id="gs-sa-map" class="gs-sa-map" role="region" aria-label="2D global situational awareness map"></div>
+  </section>
+  <section class="gs-sa-section" id="layers-section" aria-label="Live global categories">
+    <div class="gs-sa-section-head">
+      <h2>Core Global Awareness Feeds</h2>
+      <p class="gs-sa-muted">Select any feed to inspect live status or launch directly into the 3D globe with the layers sidebar collapsed.</p>
+    </div>
+    <div class="gs-sa-grid" id="gs-sa-grid"></div>
+  </section>
+</main>

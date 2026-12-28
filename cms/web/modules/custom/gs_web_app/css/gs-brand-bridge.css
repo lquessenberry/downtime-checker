@@ -1,0 +1,101 @@
+/**
+ * Global Status CMS Brand Bridge for Drupal-owned /app/ 2D Website Views.
+ *
+ * Aligns every domain's 2D Website View with Lee's gs_brand_base + gs_brand_*
+ * child theme tokens (#05070d void, #0B1120 surface, Georgia serif headings,
+ * system-ui body, frosted glass cards, and per-domain CTA/accent/card tokens).
+ * Zero Cesium, zero external font requests, balanced widescreen + mobile grids.
+ */
+.gs-web-app-shell {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  background: var(--bg, #0B1120);
+  color: var(--text, #F8FAFC);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --app-bg: var(--bg, #0B1120);
+  --app-void: var(--gs-canvas, #05070d);
+  --app-surface: var(--gs-card-bg, #0d1424);
+  --app-surface-hover: var(--gs-card-hover, #131d33);
+  --app-glass: var(--glass, rgba(15, 23, 42, 0.45));
+  --app-glow: var(--glow, rgba(14, 165, 233, 0.22));
+  --app-cta: var(--gs-btn-bg, #0EA5E9);
+  --app-cta-ink: var(--gs-btn-text, #05070d);
+  --app-accent: var(--accent-line, #10B981);
+  --app-text: var(--text, #F8FAFC);
+  --app-muted: var(--muted, #94A3B8);
+  --app-line: var(--line, rgba(255, 255, 255, 0.12));
+  --app-line-strong: var(--line-strong, rgba(255, 255, 255, 0.26));
+  --app-radius: var(--radius, 16px);
+}
+
+/* Harmonize app headings with gs_brand_* Georgia serif display typography. */
+.gs-web-app-shell h1,
+.gs-web-app-shell h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--app-text);
+  letter-spacing: -0.015em;
+}
+
+/* Keep the in-app toolbar sticky under Drupal's .nav without duplicating brand logo chrome. */
+.gs-web-app-shell > header.top {
+  position: relative;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--app-surface) 92%, var(--app-void));
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--app-line);
+}
+
+.gs-web-app-shell > header.top .brand {
+  display: none;
+}
+
+/* Frosted glass card surfaces & per-domain CTA accents. */
+.gs-web-app-shell .card,
+.gs-web-app-shell .tool-card,
+.gs-web-app-shell .sim-card,
+.gs-web-app-shell .layer-card,
+.gs-web-app-shell .gs-sa-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.gs-web-app-shell .card:hover,
+.gs-web-app-shell .tool-card:hover,
+.gs-web-app-shell .sim-card:hover,
+.gs-web-app-shell .layer-card:hover,
+.gs-web-app-shell .gs-sa-card:hover {
+  border-color: var(--app-accent);
+  box-shadow: 0 12px 34px var(--app-glow);
+}
+
+.gs-web-app-shell .btn.primary,
+.gs-web-app-shell .btn.globe,
+.gs-web-app-shell .sp-launch-btn {
+  background: var(--app-cta);
+  color: var(--app-cta-ink);
+  border-color: transparent;
+  font-weight: 650;
+  border-radius: var(--radius-btn, 12px);
+}
+
+.gs-web-app-shell .btn.primary:hover,
+.gs-web-app-shell .btn.globe:hover,
+.gs-web-app-shell .sp-launch-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Ensure Leaflet map tiles stay crisp and never clash with Drupal base styles. */
+.gs-web-app-shell .leaflet-container {
+  background: var(--app-void);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.gs-web-app-shell .leaflet-container img {
+  max-width: none !important;
+}

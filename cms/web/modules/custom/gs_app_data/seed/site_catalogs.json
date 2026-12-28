@@ -1,0 +1,267 @@
+{
+  "note": "Canonical 9-domain 2D /app/ Website View catalog registry for Drupal gs_app_data. Exported to /api/v1/site-catalogs.json and consumed by gs_web_app.",
+  "schema_version": 1,
+  "sites": {
+    "globalstatus": {
+      "key": "globalstatus",
+      "domain": "globalstatus.app",
+      "label": "Global Status",
+      "brand_theme": "gs_brand_globalstatus",
+      "focus": "Fast global situational awareness (aviation, maritime, weather, disasters, space, power). Specialized SDR, Mesh, simulators, Flat Earth, Bigfoot, and History live on their dedicated sites.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "categories": [
+        "Aviation",
+        "Maritime",
+        "Weather",
+        "Disasters",
+        "Power Grid",
+        "Space"
+      ],
+      "datasets": [
+        {
+          "key": "layer-status",
+          "endpoint": "/api/v1/layer-status.json"
+        },
+        {
+          "key": "ticker",
+          "endpoint": "/api/v1/ticker.json"
+        },
+        {
+          "key": "alerts",
+          "endpoint": "/api/v1/alerts.json"
+        }
+      ]
+    },
+    "noglobe": {
+      "key": "noglobe",
+      "domain": "noglobe.app",
+      "label": "No Globe",
+      "brand_theme": "gs_brand_noglobe",
+      "focus": "Interactive 2D Flat Earth disc experiments, 4-basemap Leaflet tiles, Gleason & 1943 Air Map overlays, and live Discussion Board.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "categories": [
+        "Experiments",
+        "Flight Paths",
+        "Line of Sight",
+        "Historical Maps",
+        "Discussion Board"
+      ],
+      "datasets": [
+        {
+          "key": "flat-earth-tests",
+          "bundled": "assets/noglobe/flat-earth-tests.js"
+        },
+        {
+          "key": "discussion-board",
+          "endpoint": "/api/community/feed"
+        }
+      ]
+    },
+    "quietearth": {
+      "key": "quietearth",
+      "domain": "quietearth.app",
+      "label": "QuietEarth",
+      "brand_theme": "gs_brand_quietearth",
+      "focus": "All 460 Earth monitoring and recovery layers across 17 categories in 2D and 3D. Zero AdSense or ad libraries.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "layer_count": 460,
+      "category_count": 17,
+      "datasets": [
+        {
+          "key": "quietearth-catalog",
+          "bundled": "assets/quietearth/data.js"
+        },
+        {
+          "key": "layer-status",
+          "endpoint": "/api/v1/layer-status.json"
+        }
+      ]
+    },
+    "sdr_mesh": {
+      "key": "sdr_mesh",
+      "domain": "sdr-mesh.app",
+      "label": "SDR Mesh",
+      "brand_theme": "gs_brand_sdr_mesh",
+      "focus": "All 45 radio, SDR, HackRF, and Mesh layers plus 18 tools (Public MQTT Mesh Feed, HF spots, repeaters, terrain coverage, waterfall/signal visuals, and signal history).",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "layer_count": 45,
+      "tool_count": 18,
+      "datasets": [
+        {
+          "key": "sdrmesh-catalog",
+          "bundled": "assets/sdr_mesh/catalog.js"
+        },
+        {
+          "key": "sdrmesh-feeds",
+          "bundled": "assets/sdr_mesh/feeds.js"
+        }
+      ]
+    },
+    "globalsims": {
+      "key": "globalsims",
+      "domain": "globalsims.app",
+      "label": "Global Sims",
+      "brand_theme": "gs_brand_globalsims",
+      "focus": "All 11 interactive simulators (nuclear, asteroid, disease, chem-bio, earthquake, volcano, tsunami/flood, hurricane, tornado, wildfire, dam break) exclusively on globalsims.app.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "simulator_count": 11,
+      "datasets": [
+        {
+          "key": "sims",
+          "endpoint": "/api/v1/sims.json"
+        },
+        {
+          "key": "nuke",
+          "endpoint": "/api/v1/nuke.json"
+        }
+      ]
+    },
+    "globalhistory": {
+      "key": "globalhistory",
+      "domain": "globalhistory.app",
+      "label": "Global History",
+      "brand_theme": "gs_brand_globalhistory",
+      "focus": "History and Archaeology layers only, 1,191 chronological entries across historical ages with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "entry_count": 1191,
+      "datasets": [
+        {
+          "key": "globalhistory-data",
+          "bundled": "assets/globalhistory/data/"
+        },
+        {
+          "key": "historical-borders",
+          "endpoint": "/api/v1/historical-borders.json"
+        }
+      ]
+    },
+    "globalbiblehistory": {
+      "key": "globalbiblehistory",
+      "domain": "globalbiblehistory.app",
+      "label": "Global Bible History",
+      "brand_theme": "gs_brand_globalbiblehistory",
+      "focus": "4,000 years of Biblical geography, kingdoms, study tools, interactive Jesus/Mary/Joseph genealogy family trees, horizontal Presentation Mode rows, and live interactive left-panel visuals.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "datasets": [
+        {
+          "key": "bible-reader",
+          "bundled": "assets/globalbiblehistory/studies.js"
+        },
+        {
+          "key": "bible-family-trees",
+          "bundled": "assets/globalbiblehistory/family-trees.js"
+        }
+      ]
+    },
+    "globalwarhistory": {
+      "key": "globalwarhistory",
+      "domain": "globalwarhistory.app",
+      "label": "Global War History",
+      "brand_theme": "gs_brand_globalwarhistory",
+      "focus": "Conflict and History layers only, 1,226 chronological entries across 9 eras with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "entry_count": 1226,
+      "era_count": 9,
+      "datasets": [
+        {
+          "key": "globalwarhistory-data",
+          "bundled": "assets/globalwarhistory/data/"
+        },
+        {
+          "key": "historical-borders",
+          "endpoint": "/api/v1/historical-borders.json"
+        }
+      ]
+    },
+    "globalbigfootsightings": {
+      "key": "globalbigfootsightings",
+      "domain": "globalbigfootsightings.app",
+      "label": "Global Bigfoot Sightings",
+      "brand_theme": "gs_brand_globalbigfootsightings",
+      "focus": "Reported Bigfoot sightings, collections, reports, and community Discussion Board in 2D and 3D.",
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "datasets": [
+        {
+          "key": "bigfoot-catalog",
+          "bundled": "assets/globalbigfootsightings/data/catalog.js"
+        },
+        {
+          "key": "discussion-board",
+          "endpoint": "/api/community/feed"
+        }
+      ]
+    }
+  }
+}

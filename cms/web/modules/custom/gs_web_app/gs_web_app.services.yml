@@ -1,0 +1,4 @@
+services:
+  gs_web_app.registry:
+    class: Drupal\gs_web_app\SiteAppRegistry
+    arguments: ['@extension.list.module', '@gs_brand_theme.catalog']

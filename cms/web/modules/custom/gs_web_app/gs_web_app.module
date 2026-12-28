@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Drupal hooks for Global Status 2D /app/ Website Views.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function gs_web_app_theme(array $existing, string $type, string $theme, string $path): array {
+  return [
+    'gs_web_app' => [
+      'template' => 'gs-web-app',
+      'path' => $path . '/templates',
+      'variables' => [
+        'brand' => [],
+        'site' => [],
+        'app_config' => [],
+        'mount_template' => '',
+        'app_version' => 'cms-1',
+        'globe_url' => '/app/globe/',
+        'is_preview' => FALSE,
+      ],
+    ],
+  ];
+}
