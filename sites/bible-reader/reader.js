@@ -309,7 +309,7 @@ const PROPHECY_THUMBNAILS={
  'bp-jesus-fulfilled-prophecies':{src:'/bible-pictures/img/nativity-bethlehem-shepherds.jpg',alt:'The Nativity in Bethlehem with the shepherds'},
  'fj-prophecy-fall-jerusalem':{src:'/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg',alt:'Jerusalem and the Temple in flames in AD 70'},
  'bp-rev-seven-eras':{src:'/bible-pictures/img/ephesus-seven-churches-revelation.jpg',alt:'Ephesus and the seven golden lampstands of Revelation'},
- 'btl-seven-churches-compare':{src:'/bible-pictures/img/john-writing-revelation-patmos.jpg',alt:'John writing the Revelation on Patmos'}
+ 'btl-seven-churches-compare':{src:'/bible-pictures/img/card-seven-churches-side-by-side.jpg',alt:'John on Patmos and the seven churches of Revelation'}
 };
 const LAYER_THUMBNAILS={
  "bt-timeline":"/bible-pictures/img/bible-timeline-eras-panorama.jpg",
@@ -426,11 +426,11 @@ const LAYER_THUMBNAILS={
  "btl-messianic-prophecies":"/bible-pictures/img/wise-men-magi-star-bethlehem.jpg",
  "btl-revelation-ot-roots":"/bible-pictures/img/zechariah-golden-lampstand-vision.jpg",
  "btl-image-gallery":"/bible-pictures/img/solomons-temple-dedication-jerusalem.jpg",
- "btl-presentation-mode":"/bible-pictures/img/paul-mars-hill-athens.jpg",
- "btl-jesus-genealogy":"/bible-pictures/img/ruth-boaz-bethlehem.jpg",
+ "btl-presentation-mode":"/bible-pictures/img/card-bible-study-presentation-mode.jpg",
+ "btl-jesus-genealogy":"/bible-pictures/img/card-jesus-mary-joseph-genealogy.jpg",
  "btl-kjv-reader":"/bible-pictures/img/king-james-bible-translators-1611.jpg",
- "btl-map-builder":"/bible-pictures/img/twelve-tribes-camp-banners-wilderness.jpg",
- "btl-weights-feasts":"/bible-pictures/img/hebrew-feasts-menorah-shofar.jpg",
+ "btl-map-builder":"/bible-pictures/img/card-sermon-map-builder.jpg",
+ "btl-weights-feasts":"/bible-pictures/img/card-biblical-weights-measures-daily-life.jpg",
  "bp-battles-animated":"/bible-pictures/img/battle-of-emmaus-maccabees-165bc.jpg",
  "ba-archaeology":"/bible-pictures/img/behistun-rock-inscription-media.jpg",
  "ba-table-of-nations":"/bible-pictures/img/babel-tower-scattering.jpg",
@@ -498,7 +498,7 @@ function home(){
 }
 function categoryPage(id){
  const c=cat(id);
- main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › Category</div><h1>'+esc(c.label)+'</h1><p class="lede">'+c.layers.length+' studies in this category.</p></div></div><div class="features">'+c.layers.map(k=>feature(k)).join('')+'</div>';
+ main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › Category</div><h1>'+esc(c.label)+'</h1><p class="lede">'+c.layers.length+' studies in this category.</p></div></div><div class="features'+(id==='bible-study-tools'?' study-tools-features':'')+'">'+c.layers.map(k=>feature(k)).join('')+'</div>';
 }
 
 /* ---------- Generic data adapters ---------- */
@@ -1196,11 +1196,13 @@ async function route(){
 function renderLayer(preserve=false){
  const st=R.state,m=st.model,l=R.catalog.layers[st.id];
  const y=window.scrollY;
+ const toolIllustration=['btl-presentation-mode','btl-map-builder','btl-weights-feasts','btl-jesus-genealogy','btl-seven-churches-compare'].includes(st.id)?layerThumbnail(st.id):null;
+ const toolIllustrationHtml=toolIllustration?'<section class="panel tool-illustration">'+gallery([{src:toolIllustration.src,title:'',caption:''}]).replace('alt="Bible history illustration"','alt="'+esc(l.name)+'"')+'</section>':'';
  const panels=R.catalog.panelImages[st.id]||[];
  main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › <a href="#cat='+encodeURIComponent(st.cat)+'">'+esc(cat(st.cat).label)+'</a></div><h1>'+esc(l.name)+'</h1><p class="lede">'+esc(l.desc)+'</p></div>'+(m.controls||'')+'</div>'+
  mapHtml(m)+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
  (panels.length&&!m.custom?'<section class="panel"><h2>Illustrations</h2>'+gallery(panels)+'</section>':'')+
- (m.custom!=null?m.custom:entriesHtml(m))+(m.after||'')+
+ (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+
  (m.credit?'<p class="source-credit">'+esc(m.credit)+'</p>':'');
  if(m.custom==null)renderEntries();
  drawMap(!preserve||!st.bounds);

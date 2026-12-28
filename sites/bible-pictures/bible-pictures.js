@@ -7116,7 +7116,35 @@
 });
   // End GS-351.
 
-  var AUTO_PANELS = [["#br5-panel-bp-daniel-70-weeks .br5-body", ["daniel-70-weeks-jerusalem-decree.jpg"]], ["#br5-panel-bp-nebuchadnezzar-kingdoms .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-age-babylon-persia .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-levitical-cities .br5-body", ["cities-of-refuge-levitical-gates.jpg"]], ["#br3-panel-btl-weights-feasts .btl-body", ["hebrew-feasts-menorah-shofar.jpg", "ancient-biblical-coins-weights-shekel.jpg"]], ["#btl-panel-btl-parallel-timeline .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-panel-btl-genealogy .btl-body", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-kings-prophets .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-popup .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#bmt-panel .bmt-body", ["twelve-tribes-camp-banners-wilderness.jpg", "scythian-cimmerian-steppe-riders.jpg"]], ["#bcf-longevity-panel", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-tabernacle-priesthood .btl-body", ["wilderness-tabernacle-camp-sinai.jpg"]], ["#btl-panel-btl-revelation-ot-roots .btl-body", ["john-writing-revelation-patmos.jpg"]]];
+  Object.assign(SCENE_CATALOG, {
+  "card-bible-study-presentation-mode.jpg": [
+    "Bible Study Presentation Mode",
+    "2 Timothy 3:16",
+    "A presenter uses a laser pointer to teach about historical sites, lands, and the context of Scripture."
+  ],
+  "card-sermon-map-builder.jpg": [
+    "Sermon Map Builder",
+    "John 6:1–11",
+    "A Bible passage is mapped to places in the Holy Land."
+  ],
+  "card-biblical-weights-measures-daily-life.jpg": [
+    "Biblical Weights, Measures, Coins & Daily Life",
+    "Leviticus 19:36",
+    "A menorah, balance scale, measuring rod, shofar, coins, scrolls, grain, and carpenter’s tools illustrate daily life in biblical times."
+  ],
+  "card-jesus-mary-joseph-genealogy.jpg": [
+    "The Two Branches of the Family Tree",
+    "Matthew 1; Luke 3",
+    "A golden tree represents the family lines recorded in Matthew 1 and Luke 3."
+  ],
+  "card-seven-churches-side-by-side.jpg": [
+    "John on Patmos and the Seven Churches",
+    "Revelation 1:9–11",
+    "John writes on Patmos, overlooking Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, and Laodicea."
+  ]
+});
+
+  var AUTO_PANELS = [["#br3-panel-btl-map-builder .btl-body", ["card-sermon-map-builder.jpg"]], ["#btl-panel-btl-jesus-genealogy .btl-body", ["card-jesus-mary-joseph-genealogy.jpg"]], ["#btl-panel-btl-seven-churches-compare .btl-body", ["card-seven-churches-side-by-side.jpg"]], ["#br5-panel-bp-daniel-70-weeks .br5-body", ["daniel-70-weeks-jerusalem-decree.jpg"]], ["#br5-panel-bp-nebuchadnezzar-kingdoms .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-age-babylon-persia .br5-body", ["four-beasts-daniel-7-vision.jpg"]], ["#br5-panel-bp-levitical-cities .br5-body", ["cities-of-refuge-levitical-gates.jpg"]], ["#br3-panel-btl-weights-feasts .btl-body", ["card-biblical-weights-measures-daily-life.jpg", "ancient-biblical-coins-weights-shekel.jpg"]], ["#btl-panel-btl-parallel-timeline .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-panel-btl-genealogy .btl-body", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-kings-prophets .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#btl-popup .btl-body", ["bible-timeline-eras-panorama.jpg"]], ["#bmt-panel .bmt-body", ["twelve-tribes-camp-banners-wilderness.jpg", "scythian-cimmerian-steppe-riders.jpg"]], ["#bcf-longevity-panel", ["adam-to-jesus-generations-scroll.jpg"]], ["#btl-panel-btl-tabernacle-priesthood .btl-body", ["wilderness-tabernacle-camp-sinai.jpg"]], ["#btl-panel-btl-revelation-ot-roots .btl-body", ["john-writing-revelation-patmos.jpg"]]];
 
   function normText(t) {
     return String(t || "").replace(/\s+/g, " ").trim();
@@ -7208,7 +7236,7 @@
       if (host.id === "bcf-longevity-panel") {
         var tb = host.querySelector(".bcfl-toolbar");
         ref = tb ? tb.nextSibling : host.firstChild;
-      } else if (host.closest("#br5-panel-bp-nebuchadnezzar-kingdoms")) {
+      } else if (host.closest("#btl-panel-btl-jesus-genealogy") || host.closest("#br5-panel-bp-nebuchadnezzar-kingdoms")) {
         // Keep the chapter filters and view switcher at the top.
         ref = null;
       } else {

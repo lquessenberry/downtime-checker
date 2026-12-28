@@ -279,3 +279,16 @@ td .study-picture{min-width:120px}
 .gallery:has(> figure:only-child){justify-items:center}
 .gallery:has(> figure:only-child) > figure{width:min(100%,760px)}
 .gallery img{max-height:420px}
+
+/* Study tool cards: uniform 16:10 frames and balanced columns. */
+.tool-grid .tool-link.pictured-card .card-thumb,
+.study-tools-features .feature-img.prophecy-thumb{aspect-ratio:16/10;height:auto;object-fit:cover;object-position:center}
+.study-tools-features{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.study-tools-features>.feature{height:100%}
+@media(max-width:1499px){.study-tools-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.study-tools-features{grid-template-columns:minmax(0,1fr)}}
+.tool-illustration{padding:12px}
+.tool-illustration .gallery{margin:0}
+.tool-illustration .gallery>figure{width:min(100%,672px)}
+.tool-illustration img{max-height:none;aspect-ratio:16/10}
+.tool-illustration figcaption:empty{display:none}
