@@ -22,8 +22,10 @@ def add_bigfoot_web(site, dest):
 
     out = os.path.join(dest, "bigfoot-web")
     os.makedirs(out, exist_ok=True)
-    for name in ("web.js", "web.css", "globe.js"):
+    for name in ("web.js", "web.css", "globe.js", "pres.js"):
         shutil.copyfile(os.path.join(here, name), os.path.join(out, name))
+    for name in ("presentation.css", "presentation.js"):
+        shutil.copyfile(os.path.join(os.path.dirname(here), "shared-presentation", name), os.path.join(out, name))
     for name in ("img", "vendor", "data"):
         shutil.copytree(os.path.join(here, name), os.path.join(out, name), dirs_exist_ok=True)
 

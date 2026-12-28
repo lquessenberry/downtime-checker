@@ -26,8 +26,10 @@ def add_quietearth_web(site, dest):
     subprocess.run(["node", os.path.join(here, "extract.js"), dest,
                     os.path.join(sites, "site-layers.json"),
                     os.path.join(out, "catalog.json")], check=True)
-    for name in ("data.js", "web.js", "web.css", "globe.js"):
+    for name in ("data.js", "web.js", "web.css", "globe.js", "pres.js"):
         shutil.copyfile(os.path.join(here, name), os.path.join(out, name))
+    for name in ("presentation.css", "presentation.js"):
+        shutil.copyfile(os.path.join(sites, "shared-presentation", name), os.path.join(out, name))
     for name in ("img", "vendor", "fallback"):
         src = os.path.join(here, name)
         if os.path.isdir(src):

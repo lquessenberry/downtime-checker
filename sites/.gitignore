@@ -81,3 +81,5 @@ bigfoot-web/__pycache__/
 !/sdrmesh-web/
 !/sdrmesh-web/**
 /sdrmesh-web/__pycache__/
+!/shared-presentation/
+!/shared-presentation/**

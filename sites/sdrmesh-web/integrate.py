@@ -26,6 +26,8 @@ def add_sdrmesh_web(site, dest):
         src = os.path.join(here, name)
         if os.path.isfile(src) and name.endswith((".js", ".css", ".json")):
             shutil.copyfile(src, os.path.join(out, name))
+    for name in ("presentation.css", "presentation.js"):
+        shutil.copyfile(os.path.join(os.path.dirname(here), "shared-presentation", name), os.path.join(out, name))
     for name in ("img", "vendor", "fallback"):
         src = os.path.join(here, name)
         if os.path.isdir(src):

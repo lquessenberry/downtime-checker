@@ -20,6 +20,7 @@
 <script src="/quietearth-web/vendor/leaflet.js?v=__VERSION__" defer></script>
 <script src="/quietearth-web/data.js?v=__VERSION__" defer></script>
 <script src="/quietearth-web/web.js?v=__VERSION__" defer></script>
+<link rel="stylesheet" href="/quietearth-web/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +31,7 @@
       <input id="search" type="search" autocomplete="off" placeholder="Search layers or find a city…" aria-label="Search layers or find a city">
       <div id="search-results" class="search-results" hidden></div>
     </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
     <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
   </div>
   <nav class="nav" id="nav" aria-label="Categories"></nav>
@@ -130,5 +132,7 @@
 </main>
 <footer><div><span>Quiet Earth</span><nav aria-label="Footer"><a href="/">Home</a><a href="/app/">Website View</a><a href="/app/globe/">3D Globe</a></nav></div></footer>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/quietearth-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/quietearth-web/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>

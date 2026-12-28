@@ -2,11 +2,12 @@
 """Generate the noglobe.app Website View and 3D routes from the shared 3D document."""
 import os
 import re
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "noglobe")
-VERSION = "ng20261228e-378"
-WEB_VERSION = "ng20261228d-378"
+VERSION = "ng20261228f-388"
+WEB_VERSION = "ng20261228f-388"
 
 
 def read(path):
@@ -21,6 +22,9 @@ def write(path, text):
 
 
 def main():
+    shared = os.path.join(ROOT, "sites", "shared-presentation")
+    for name in ("presentation.css", "presentation.js"):
+        shutil.copyfile(os.path.join(shared, name), os.path.join(SITE, "web-view", name))
     # Keep the original 3D document as the source of the globe routes.
     source = os.path.join(SITE, "web-view", "globe-source.html")
     index = os.path.join(SITE, "index.html")

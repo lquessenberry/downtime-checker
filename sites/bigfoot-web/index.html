@@ -13,6 +13,7 @@
 <script src="/bigfoot-web/vendor/leaflet.js?v=__VERSION__" defer></script>
 <script src="/bigfoot-web/data/catalog.js?v=__VERSION__" defer></script>
 <script src="/bigfoot-web/web.js?v=__VERSION__" defer></script>
+<link rel="stylesheet" href="/bigfoot-web/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +21,8 @@
  <div class="container top-row">
   <a class="brand" href="/app/" aria-label="Global Bigfoot Sightings Website View"><img src="/site-logo.png?v=__VERSION__" alt="" width="34" height="52"><span><strong>Global Bigfoot Sightings</strong><small>globalbigfootsightings.app</small></span></a>
   <nav aria-label="Page sections"><a href="#workspace">Map</a><a href="#collections">Collections</a><a href="#reports">Reports</a></nav>
-  <div class="top-actions"><button type="button" class="btn" id="header-board">Discussion Board</button><a class="btn primary" id="open-globe" href="/app/globe/">Open 3D View</a></div>
+  <div class="top-actions"><button type="button" class="btn" id="header-board">Discussion Board</button><button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D View</a></div>
  </div>
 </header>
 <main id="main" class="container" tabindex="-1">
@@ -114,5 +116,7 @@
 <footer class="container"><span>Each pin represents a report or a traditional account, not a confirmed animal. Illustrations depict the creatures as described in those accounts.</span><nav aria-label="Footer"><a href="/">Home</a><a href="/app/">Website View</a><a href="/app/globe/">3D Globe</a></nav></footer>
 <div id="popups"></div>
 <noscript><p class="container">Enable JavaScript to explore the interactive sightings map.</p></noscript>
+<script src="/bigfoot-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/bigfoot-web/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>

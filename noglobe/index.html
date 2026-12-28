@@ -6,8 +6,8 @@
 <meta name="description" content="No Globe: interactive Flat Earth tests, experiments and maps in 2D and 3D.">
 <meta name="theme-color" content="#070d1a">
 <title>No Globe — Website View</title>
-<link rel="icon" href="/favicon.png?v=ng20261228d-378" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ng20261228d-378">
+<link rel="icon" href="/favicon.png?v=ng20261228f-388" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ng20261228f-388">
 <script>
 (function () {
   if (/^\/app\/globe(?:\.html|\/|\/index\.html)?$/.test(location.pathname)) {
@@ -15,32 +15,35 @@
   }
 })();
 </script>
-<link id="gsa-fe-tests-css" rel="stylesheet" href="/flat-earth-tests.css?v=ng20261228d-378">
-<link id="gsa-seasons-css" rel="stylesheet" href="/flat-earth-seasons.css?v=ng20261228d-378">
-<link rel="stylesheet" href="/board.css?v=ng20261228d-378">
-<link rel="stylesheet" href="/web-view/web.css?v=ng20261228d-378">
-<script src="/web-view/boot.js?v=ng20261228d-378" defer></script>
-<script src="/web-view/tiles.js?v=ng20261228d-378" defer></script>
-<script src="/web-view/flat2d.js?v=ng20261228d-378" defer></script>
-<script src="/flight-paths.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-seasons.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-tests.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-tests-b1.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-tests-b2.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-tests-b3.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-tests-b4.js?v=ng20261228d-378" defer></script>
-<script src="/flat-earth-airmap.js?v=ng20261228d-378" defer></script>
-<script src="/board.js?v=ng20261228d-378" defer></script>
-<script src="/web-view/web.js?v=ng20261228d-378" defer></script>
+<link id="gsa-fe-tests-css" rel="stylesheet" href="/flat-earth-tests.css?v=ng20261228f-388">
+<link id="gsa-seasons-css" rel="stylesheet" href="/flat-earth-seasons.css?v=ng20261228f-388">
+<link rel="stylesheet" href="/board.css?v=ng20261228f-388">
+<link rel="stylesheet" href="/web-view/web.css?v=ng20261228f-388">
+<script src="/web-view/boot.js?v=ng20261228f-388" defer></script>
+<script src="/web-view/tiles.js?v=ng20261228f-388" defer></script>
+<script src="/web-view/flat2d.js?v=ng20261228f-388" defer></script>
+<script src="/flight-paths.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-seasons.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-tests.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-tests-b1.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-tests-b2.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-tests-b3.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-tests-b4.js?v=ng20261228f-388" defer></script>
+<script src="/flat-earth-airmap.js?v=ng20261228f-388" defer></script>
+<script src="/board.js?v=ng20261228f-388" defer></script>
+<script src="/web-view/web.js?v=ng20261228f-388" defer></script>
+<link rel="stylesheet" href="/web-view/vendor/leaflet.css?v=ng20261228f-388">
+<link rel="stylesheet" href="/web-view/presentation.css?v=ng20261228f-388">
 </head>
-<body data-version="ng20261228d-378">
+<body data-version="ng20261228f-388">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <div class="row1">
-    <a class="brand" href="#home" aria-label="No Globe home"><img src="/images/noglobe-logo.webp?v=ng20261228d-378" alt="" width="40" height="40"><span><span class="brand-name">No Globe</span><span class="brand-sub">noglobe.app</span></span></a>
+    <a class="brand" href="#home" aria-label="No Globe home"><img src="/images/noglobe-logo.webp?v=ng20261228f-388" alt="" width="40" height="40"><span><span class="brand-name">No Globe</span><span class="brand-sub">noglobe.app</span></span></a>
     <form id="search-form" role="search" class="search">
       <input id="search" type="search" autocomplete="off" placeholder="Search tests, experiments and maps…" aria-label="Search tests, experiments and maps">
     </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
     <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
   </div>
   <nav class="nav" id="nav" aria-label="Categories"></nav>
@@ -134,5 +137,8 @@
 </main>
 <footer class="footer"><a href="/">Landing page</a><span>No Globe · noglobe.app</span><a href="/app/globe/">3D view</a></footer>
 <noscript><p>Please enable JavaScript to use the interactive experiments.</p></noscript>
+<script src="/web-view/vendor/leaflet.js?v=ng20261228f-388" defer></script>
+<script src="/web-view/presentation.js?v=ng20261228f-388" defer></script>
+<script src="/web-view/pres.js?v=ng20261228f-388" defer></script>
 </body>
 </html>

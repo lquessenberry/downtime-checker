@@ -24,6 +24,8 @@
 <script src="/web-view/flat2d.js?v=__VERSION__" defer></script>
 __SCRIPTS__
 <script src="/web-view/web.js?v=__VERSION__" defer></script>
+<link rel="stylesheet" href="/web-view/vendor/leaflet.css?v=__VERSION__">
+<link rel="stylesheet" href="/web-view/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +35,7 @@ __SCRIPTS__
     <form id="search-form" role="search" class="search">
       <input id="search" type="search" autocomplete="off" placeholder="Search tests, experiments and maps…" aria-label="Search tests, experiments and maps">
     </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
     <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
   </div>
   <nav class="nav" id="nav" aria-label="Categories"></nav>
@@ -126,5 +129,8 @@ __SCRIPTS__
 </main>
 <footer class="footer"><a href="/">Landing page</a><span>No Globe · noglobe.app</span><a href="/app/globe/">3D view</a></footer>
 <noscript><p>Please enable JavaScript to use the interactive experiments.</p></noscript>
+<script src="/web-view/vendor/leaflet.js?v=__VERSION__" defer></script>
+<script src="/web-view/presentation.js?v=__VERSION__" defer></script>
+<script src="/web-view/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>

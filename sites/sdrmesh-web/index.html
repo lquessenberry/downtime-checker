@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/sdrmesh-web/vendor/leaflet.css?v=__VERSION__">
 __STYLES__
 <link rel="stylesheet" href="/sdrmesh-web/web.css?v=__VERSION__">
+<link rel="stylesheet" href="/sdrmesh-web/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +30,7 @@ __STYLES__
       <input id="search" type="search" autocomplete="off" placeholder="Search radio layers, mesh or tools…" aria-label="Search radio layers, mesh or tools">
       <div id="search-results" class="search-results" hidden></div>
     </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
     <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
   </div>
   <nav class="nav" id="nav" aria-label="Categories"></nav>
@@ -147,5 +149,7 @@ __STYLES__
 <script src="/sdrmesh-web/map2d.js?v=__VERSION__"></script>
 __SCRIPTS__
 <script src="/sdrmesh-web/web.js?v=__VERSION__"></script>
+<script src="/sdrmesh-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/sdrmesh-web/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>

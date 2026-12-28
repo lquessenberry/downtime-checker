@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/globalwarhistory-web/web.css?v=__VERSION__">
 <script src="/globalwarhistory-web/vendor/leaflet.js?v=__VERSION__" defer></script>
 <script src="/globalwarhistory-web/web.js?v=__VERSION__" defer></script>
+<link rel="stylesheet" href="/globalwarhistory-web/presentation.css?v=__VERSION__">
 </head>
 <body data-version="__VERSION__">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +22,8 @@
   <form id="search-form" role="search" class="search">
    <input id="search" type="search" autocomplete="off" placeholder="Search wars, battles, commanders, places…" aria-label="Search war history">
   </form>
-  <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D View</a>
+  <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D View</a>
  </div>
  <nav class="nav" aria-label="Sections">
   <a href="#filters">Countries &amp; Empires</a>
@@ -136,5 +138,7 @@
 </main>
 <footer><div><span>Global War History</span><nav aria-label="Footer"><a href="/">Home</a><a href="/app/">Website View</a><a href="/app/globe/">3D Globe</a></nav></div></footer>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/globalwarhistory-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/globalwarhistory-web/pres.js?v=__VERSION__" defer></script>
 </body>
 </html>
