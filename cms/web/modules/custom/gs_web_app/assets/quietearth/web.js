@@ -661,7 +661,8 @@
     let media="";
     if(it.camera)media='<div id="camera-media"></div>';
     const html=media+'<dl>'+fs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(D.plain(v))+'</dd>').join("")+'</dl><div class="detail-actions">'+
-      (!it.unmapped?'<button type="button" class="btn primary" id="item-zoom">Zoom to location</button><a class="btn" href="'+esc(globeUrl([s.L.id],it))+'">View in 3D</a>':'')+'</div>';
+      (!it.unmapped?'<button type="button" class="btn primary" id="item-zoom">Zoom to location</button><a class="btn" href="'+esc(globeUrl([s.L.id],it))+'">View in 3D</a>':'')+
+      (LP?LP.html({id:s.L.id,title:name,itemFirst:true,fallback:{title:name,desc:fs.filter(f=>f[0]!=="Coordinates").slice(0,3).map(f=>f[0]+": "+D.plain(f[1])).join(" · ")||s.L.desc||"",image:"/quietearth-web/img/"+s.L.group+".webp?v="+encodeURIComponent(V),categoryLabel:s.L.name,lat:it.unmapped?NaN:Number(it.lat),lon:it.unmapped?NaN:Number(it.lon),meta:fs.slice(0,8).map(f=>[f[0],D.plain(f[1])]),globeUrl:globeUrl([s.L.id],it)}}):"")+'</div>';
     let cleanup=()=>{};
     const win=openWindow("item",name,html,{onClose:()=>{cleanup();highlight=null;requestDraw();}});
     const zoom=win.body.querySelector("#item-zoom");
@@ -745,13 +746,21 @@
     const showSub=sub&&sub.toLowerCase()!==l.name.toLowerCase();
     return '<button type="button" class="layer-row" data-layer="'+esc(l.id)+'" aria-pressed="'+(isOn(l.id)?"true":"false")+'"><span class="layer-icon" aria-hidden="true">'+c[1]+'</span><span class="layer-text"><span class="layer-name">'+esc(l.name)+'</span>'+(showSub?'<span class="layer-sub">'+esc(sub)+'</span>':'')+'</span><span class="switch" aria-hidden="true"></span></button>';
   }
+  const LP=window.GSLaunchPresentation;
+  function presentLayer(l){
+    if(!LP||!l)return "";
+    return LP.html({id:l.id,title:l.name,fallback:function(){
+      const c=CATS[l.group]||["", "", "", 20, 0];
+      return {title:l.name,desc:l.desc||"",image:"/quietearth-web/img/"+l.group+".webp?v="+encodeURIComponent(V),categoryLabel:c[0],lat:c[3],lon:c[4],globeUrl:globeUrl([l.id])};
+    }});
+  }
   function renderCards(){
     const html=Object.entries(CATS).filter(([g])=>layers.some(l=>l.group===g)).map(([g,c])=>{
       const ls=layers.filter(l=>l.group===g);
       const first=c[4]&&byId.has(c[4])?c[4]:ls[0].id;
-      return '<article class="card" data-card="'+g+'"><button type="button" class="card-image" data-category="'+g+'" aria-label="Browse '+esc(c[0])+'"><img src="/quietearth-web/img/'+g+'.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3><button type="button" class="card-title" data-category="'+esc(g)+'">'+esc(c[0])+'</button></h3><p>'+esc(c[3])+'</p></div><div class="card-actions"><button type="button" class="btn primary" data-card-toggle="'+esc(first)+'" aria-pressed="false">Play in 2D</button><a class="btn" href="'+esc(globeUrl([first]))+'">Open in 3D</a></div></article>';
+      return '<article class="card" data-card="'+g+'"><button type="button" class="card-image" data-category="'+g+'" aria-label="Browse '+esc(c[0])+'"><img src="/quietearth-web/img/'+g+'.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3><button type="button" class="card-title" data-category="'+esc(g)+'">'+esc(c[0])+'</button></h3><p>'+esc(c[3])+'</p></div><div class="card-actions"><button type="button" class="btn primary" data-card-toggle="'+esc(first)+'" aria-pressed="false">Play in 2D</button><a class="btn" href="'+esc(globeUrl([first]))+'">Open in 3D</a>'+presentLayer(byId.get(first))+'</div></article>';
     });
-    html.push('<article class="card" data-card="tools"><button type="button" class="card-image" data-tool="feeds" aria-label="Open live feeds and map tools"><img src="/quietearth-web/img/tools.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3>Live Feeds &amp; Map Tools</h3><p>Read current reports, search for cities, measure distances and find events near your location.</p></div><div class="card-actions"><button type="button" class="btn primary" data-tool="feeds">Open live feeds</button><button type="button" class="btn" data-tool="nearby">Find nearby events</button></div></article>');
+    html.push('<article class="card" data-card="tools"><button type="button" class="card-image" data-tool="feeds" aria-label="Open live feeds and map tools"><img src="/quietearth-web/img/tools.webp?v='+encodeURIComponent(V)+'" alt="" width="960" height="600" loading="lazy"></button><div class="card-body"><h3>Live Feeds &amp; Map Tools</h3><p>Read current reports, search for cities, measure distances and find events near your location.</p></div><div class="card-actions"><button type="button" class="btn primary" data-tool="feeds">Open live feeds</button><button type="button" class="btn" data-tool="nearby">Find nearby events</button>'+(LP?LP.html({id:"tools",title:"Live Feeds & Map Tools",fallback:{title:"Live Feeds & Map Tools",desc:"Read current reports, search for cities, measure distances and find events near your location.",image:"/quietearth-web/img/tools.webp?v="+encodeURIComponent(V)}}):"")+'</div></article>');
     $("cards").innerHTML=html.join("");
   }
 
@@ -801,7 +810,7 @@
     const l=s.L,d=s.data;
     let h='<div class="layer-detail"><h3>'+esc(l.name)+'</h3>';
     if(l.desc&&l.desc.toLowerCase()!==l.name.toLowerCase())h+='<p>'+esc(l.desc)+'</p>';
-    h+='<div class="detail-actions"><button type="button" class="btn small" id="refresh-layer">Refresh</button><button type="button" class="btn small" id="fit-layer">Fit to data</button><a class="btn small" href="'+esc(globeUrl([l.id]))+'">Open in 3D</a></div>';
+    h+='<div class="detail-actions"><button type="button" class="btn small" id="refresh-layer">Refresh</button><button type="button" class="btn small" id="fit-layer">Fit to data</button><a class="btn small" href="'+esc(globeUrl([l.id]))+'">Open in 3D</a>'+presentLayer(l)+'</div>';
     if(s.loading)h+='<p class="status" role="status">Loading layer…</p>';
     if(s.error)h+='<p class="status" role="status">'+esc(s.error)+'</p>';
     if(d){

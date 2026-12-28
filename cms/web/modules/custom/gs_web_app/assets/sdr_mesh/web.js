@@ -381,7 +381,7 @@ function renderDetail(){
    if(l.key==="repeaters")html+='<p class="muted">Repeaters are shown around the center of the map. Use the repeater controls to search another area.</p>';
    if(l.tool)html+='<button type="button" class="btn primary" data-tool="'+l.tool+'">'+(l.type==="cf"?"Open feed sharing":l.tool==="devices"?"Connect a radio":"Open related tool")+'</button>';
  }
- html+='<a class="btn detail-globe" href="'+esc(globeUrl(activeLayers().map(x=>x.id)))+'">Open active layers in 3D</a>';
+ html+='<div class="gs-launch-pair"><a class="btn detail-globe" href="'+esc(globeUrl(activeLayers().map(x=>x.id)))+'">Open active layers in 3D</a>'+sdrPresentationHtml(l.id,l)+'</div>';
  el.innerHTML=html;
  if(l.type==="core"||l.type==="xl"){
    renderList();
@@ -486,7 +486,7 @@ function showItem(l,it){
  let html='<p class="muted">'+esc(l.title)+'</p>'+factsHtml(it.facts.concat([["Coordinates",it.lat.toFixed(4)+", "+it.lon.toFixed(4)]]));
  if(it.stations)html+='<h4>Radio stations</h4><ul class="station-list">'+it.stations.map(s=>'<li><span>'+esc(s.name)+'</span><b>'+esc(String(s.band||"").toUpperCase())+'</b></li>').join("")+'</ul>';
  if(it.stream&&/^https:\/\//i.test(it.stream))html+='<button type="button" class="btn primary" data-listen>Listen here</button>';
- html+='<div class="window-tools"><button type="button" class="btn small" data-center>Center on map</button><button type="button" class="btn small" data-coverage>RF coverage from here</button></div>';
+ html+='<div class="window-tools"><button type="button" class="btn small" data-center>Center on map</button><button type="button" class="btn small" data-coverage>RF coverage from here</button>'+(window.GSLaunchPresentation?window.GSLaunchPresentation.html({id:l.id,title:it.title,itemFirst:true,fallback:{title:it.title,desc:l.desc||"",image:l.img?img(l.img):"",categoryLabel:l.title,lat:Number(it.lat),lon:Number(it.lon),zoom:8,meta:(it.facts||[]).slice(0,8),globeUrl:globeUrl([l.id])}}):"")+'</div>';
  const w=openWindow(it.title,html);
  w.querySelector("[data-center]").onclick=()=>map.setView([it.lat,it.lon],Math.max(map.getZoom(),9));
  w.querySelector("[data-coverage]").onclick=async()=>{
@@ -516,7 +516,15 @@ function showNative(hit){
    html=factsHtml(rows);
  }
  const title=hit.name||hit.title||hit.callsign||hit.call||hit.satName||hit.label||hit.longName||"Received signal";
- openWindow(String(title),html||"<p>No additional details.</p>");
+ const nativeWin=openWindow(String(title),html||"<p>No additional details.</p>");
+ if(window.GSLaunchPresentation){
+   const layer=C.byId.get(hit.layer)||C.byId.get(selected);
+   const lat=Number(hit.lat),lon=Number(hit.lon!=null?hit.lon:hit.lng);
+   const spec={id:layer?layer.id:"signal",title:String(title),itemFirst:!!layer,fallback:{title:String(title),desc:layer?layer.desc||"":"",image:layer&&layer.img?img(layer.img):"",lat:lat,lon:lon}};
+   const row=document.createElement("div");row.className="window-tools";
+   row.appendChild(window.GSLaunchPresentation.create(spec));
+   nativeWin.querySelector(".sm-window-body").appendChild(row);
+ }
  return true;
 }
 
@@ -576,6 +584,10 @@ window.SdrWeb={setLayer,isOn:id=>isOn(C.resolve(id)),openTool,openWindow,showIte
 /* ---------- Directory ---------- */
 let category="all",query="",multi=false;
 const chosen=new Set();
+function sdrPresentationSpec(id,l){
+ return {id:id,title:l.title,fallback:function(){return {title:l.title,desc:l.desc||"",image:l.img?img(l.img):"",globeUrl:globeUrl([l.id])};}};
+}
+function sdrPresentationHtml(id,l){return window.GSLaunchPresentation?window.GSLaunchPresentation.html(sdrPresentationSpec(id,l)):"";}
 function cardHtml(l,isTool){
  const id=isTool?"tool-"+l.id:l.id;
  const g=isTool?globeUrl([],l.id):globeUrl([l.id]);
@@ -585,7 +597,7 @@ function cardHtml(l,isTool){
  (isTool?"":'<button type="button" class="layer-switch" data-toggle="'+esc(l.id)+'" aria-pressed="false" aria-label="Toggle '+esc(l.title)+'"><i></i><span>Off</span></button>')+
  '</div><p>'+esc(l.desc)+'</p>'+
  '<label class="choose"><input type="checkbox" data-choose="'+esc(id)+'"'+(chosen.has(id)?" checked":"")+'> Select</label>'+
- '<div class="card-actions"><button type="button" class="btn primary" '+(isTool?'data-tool="'+l.id+'"':'data-play="'+l.id+'"')+'>Play in 2D</button><a class="btn" href="'+esc(g)+'">Open in 3D</a><button type="button" class="sh-btn-history" data-history="'+esc(id)+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; How It Works</button></div></div></article>';
+ '<div class="card-actions"><button type="button" class="btn primary" '+(isTool?'data-tool="'+l.id+'"':'data-play="'+l.id+'"')+'>Play in 2D</button><a class="btn" href="'+esc(g)+'">Open in 3D</a><button type="button" class="sh-btn-history" data-history="'+esc(id)+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; How It Works</button>'+sdrPresentationHtml(id,l)+'</div></div></article>';
 }
 function matches(x){
  if(!query)return true;

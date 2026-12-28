@@ -99,7 +99,7 @@ function localSrc(src){
 }
 function prepare(html,images=[],noImages=false){
  const root=container(html);
- $$('script,style,iframe,object,embed,input,select,textarea,form,.card-actions,.list-tools,.filters,.seg,.sp-setup',root).forEach(el=>el.remove());
+ $$('script,style,iframe,object,embed,input,select,textarea,form,.card-actions,.list-tools,.filters,.seg,.sp-setup,[data-gs-present],.gs-launch-bible-head',root).forEach(el=>el.remove());
  $$('button',root).forEach(b=>{
    if(b.querySelector('img,svg'))b.replaceWith(...b.childNodes);
    else b.remove();
@@ -1350,6 +1350,11 @@ function closePlayer(){
  d.remove();
  S.segments=[];S.index=0;
  renderQueues();
+ if(S.layerReturn){
+   const ret=S.layerReturn;S.layerReturn=null;
+   if(ret.trigger&&ret.trigger.isConnected){try{ret.trigger.focus({preventScroll:true});}catch(e){}}
+   if(Math.abs(window.scrollY-ret.y)>1)window.scrollTo(window.scrollX,ret.y);
+ }
  if(embedded)window.parent.postMessage({type:'gbh-presentation-close'},location.origin);
 }
 function selectedFrom(el){
@@ -1650,5 +1655,35 @@ function openEmbedded(){
    syncControls();
  });
 }
-R.studyPresentation={mountSetup,openEmbedded,play,embedded};
+function launchLayer(req,trigger){
+ if(!req||!req.id)return;
+ const id=req.id;
+ if(!layer(id))return;
+ if(S.dialog)closePlayer();
+ const y=window.scrollY;
+ play([id]);
+ const d=S.dialog;if(!d)return;
+ d.classList.add('sp-from-layer');
+ d.setAttribute('data-sp-layer',id);
+ S.layerReturn={trigger:trigger||null,y:y};
+ const generation=S.generation;
+ loadingChain.then(()=>{
+   if(S.dialog!==d||S.generation!==generation)return;
+   const seg=S.segments[0];
+   if(seg&&(!seg.slides||!seg.slides.length)){
+     const l=layer(id)||{};
+     seg.slides=[simple(id,l.name||id,'','<p>'+esc(l.desc||'')+'</p>',thumb(id))];
+     renderSlide();
+   }
+   if(req.title||Number.isInteger(req.index)){
+     const all=flat();
+     const want=clean(req.title||'').replace(/^\d+\.\s*/,'').toLowerCase();
+     let idx=-1;
+     if(want)idx=all.findIndex(s=>clean(timelineInfo(s).title||'').replace(/^\d+\.\s*/,'').toLowerCase()===want);
+     if(idx<0&&Number.isInteger(req.index)&&req.index>=0&&req.index<all.length)idx=req.index;
+     if(idx>0){S.index=idx;renderSlide();}
+   }
+ });
+}
+R.studyPresentation={mountSetup,openEmbedded,play,launchLayer,embedded};
 })();

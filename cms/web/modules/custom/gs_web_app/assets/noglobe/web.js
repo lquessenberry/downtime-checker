@@ -328,6 +328,13 @@
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[group] || ICONS.maps) + "</svg>";
   }
   function globeUrl(k) { return "/app/globe/?splash=0&welcome=0&on=" + encodeURIComponent(k); }
+  function noglobePresentation(k) {
+    var L = LAYERS[k];
+    if (!L) return null;
+    return { id: k, title: titleCase(L.title), fallback: function () {
+      return { title: titleCase(L.title), desc: L.desc, image: L.img, globeUrl: globeUrl(k) };
+    } };
+  }
 
   var navItems = [["all", "All"], ["horizon", "Horizon & distance"], ["sky", "Sun, Moon & stars"], ["maps", "Maps, travel & motion"]];
   navItems.forEach(function (n) {
@@ -374,6 +381,7 @@
       play.dataset.play = L.key;
       var gl = el("a", "btn", "Open in 3D"); gl.href = globeUrl(L.key);
       actions.appendChild(play); actions.appendChild(gl);
+      if (window.GSLaunchPresentation) actions.appendChild(window.GSLaunchPresentation.create(noglobePresentation(L.key)));
       card.appendChild(actions);
       grid.appendChild(card);
     });
@@ -456,7 +464,21 @@
       if (pins.textContent !== pinsText) pins.textContent = pinsText;
     }
     syncPanels();
+    syncNoglobePresentation();
     M.request();
+  }
+  function syncNoglobePresentation() {
+    var P = window.GSLaunchPresentation;
+    if (!P) return;
+    var test = $("gsa-fe-test-card"), seasons = $("gsa-seasons");
+    if (test) P.keep(test, function () {
+      var k = window.GsaFlatEarthTests && window.GsaFlatEarthTests.active ? window.GsaFlatEarthTests.active() : null;
+      return k ? noglobePresentation(k) : null;
+    });
+    if (seasons) P.keep(seasons, function () { return noglobePresentation("seasons"); });
+    if (typeof custom !== "undefined" && custom) P.keep(custom, function () {
+      return custom.dataset.layer ? noglobePresentation(custom.dataset.layer) : null;
+    });
   }
   function syncPanels() {
     var any = false;
@@ -514,7 +536,7 @@
       p.style.setProperty("left", "0", "important");
       p.style.setProperty("top", "0", "important");
       p.style.setProperty("width", "100vw", "important");
-      p.style.setProperty("height", "100dvh", "important");
+      p.style.setProperty("height", CSS.supports("height", "100svh") ? "100svh" : "100%", "important");
       p.style.setProperty("z-index", "2147483000", "important");
     } else {
       p._ngFull = false;

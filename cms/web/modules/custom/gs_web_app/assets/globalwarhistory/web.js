@@ -55,6 +55,22 @@
   }
 
   let eras=[], entries=[], filtered=[], byId=new Map(), countries=new Map(), layers=[];
+  const LP=window.GSLaunchPresentation;
+  function presentEntry(e){
+    return LP?LP.html({id:e.id,title:e.title,fallback:function(){return {title:e.title,desc:e.excerpt||e.summary||"",date:e.date,location:e.location,image:e.image||"",lat:e.lat,lon:e.lon,globeUrl:globeUrl(e)};}}):"";
+  }
+  function presentWarLayer(l){
+    let ids=[];
+    if(l.id==="war-web-conflicts")ids=entries.filter(e=>e.layer!=="History").slice(0,20).map(e=>e.id);
+    else if(l.id==="war-web-history")ids=entries.filter(e=>e.layer==="History").slice(0,20).map(e=>e.id);
+    return {id:l.id,ids:ids,title:l.name,fallback:function(){
+      const pts=(extraData.get(l.id)||[]).filter(p=>Number.isFinite(Number(p[0]))&&Number.isFinite(Number(p[1])));
+      const slides=pts.slice(0,19).map(p=>({title:clean(p[2]||l.name),desc:clean(p[5]||l.desc||""),date:clean(p[4]||""),location:clean(p[3]||""),lat:Number(p[0]),lon:Number(p[1]),image:""}));
+      return {title:l.name,desc:l.desc||"",categoryLabel:l.group,lat:pts.length?Number(pts[0][0]):NaN,lon:pts.length?Number(pts[0][1]):NaN,
+        points:pts.slice(0,180).map(p=>({lat:Number(p[0]),lon:Number(p[1]),label:clean(p[2]||"")})),
+        globeUrl:"/app/globe/?layer="+encodeURIComponent(l.id),slides:slides};
+    }};
+  }
   let searchIndex=null, searchPromise=null;
   const state={country:"",category:"all",era:"all",q:"",page:0};
   const params=new URLSearchParams(location.search);
@@ -163,6 +179,18 @@
       }
     }
     $("layer-list").innerHTML=html;
+    if(LP){
+      let box=document.getElementById("gs-war-layer-presentations");
+      if(!box){box=document.createElement("div");box.id="gs-war-layer-presentations";box.className="gs-launch-layer-list";$("layer-list").insertAdjacentElement("beforebegin",box);}
+      box.replaceChildren();
+      const on=layers.filter(l=>active.has(l.id));
+      box.hidden=!on.length;
+      on.forEach(l=>{
+        const b=LP.create(presentWarLayer(l));
+        b.querySelector("span").textContent="Launch Presentation · "+l.name;
+        box.appendChild(b);
+      });
+    }
   }
   async function setLayer(id,on) {
     const l=layers.find(x=>x.id===id);
@@ -386,7 +414,7 @@
     let html='<div class="detail-body"><p class="detail-meta">'+esc(e.date)+" · "+esc(e.location)+'</p>'+
       '<figure class="detail-figure"><img src="'+esc(e.image)+'" alt="'+esc(d.caption||e.title)+'" width="800" height="500">'+
       (d.caption?'<figcaption>'+esc(d.caption)+'</figcaption>':"")+"</figure>"+
-      '<div class="detail-actions"><button type="button" class="btn" data-action="aerial">View location in aerial view</button><a class="btn primary" href="'+esc(globeUrl(e))+'">Open in 3D</a></div>'+
+      '<div class="detail-actions"><button type="button" class="btn" data-action="aerial">View location in aerial view</button><a class="btn primary" href="'+esc(globeUrl(e))+'">Open in 3D</a>'+presentEntry(e)+'</div>'+
       String(d.summary||"").split(/\n\s*\n/).filter(Boolean).map(p=>"<p>"+esc(p)+"</p>").join("");
     if(d.details&&d.details.length)html+='<dl class="detail-list">'+d.details.map(([k,v])=>"<div><dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd></div>").join("")+"</dl>";
     if(d.views)html+=viewsHTML(d.views,"all")+datesHTML(d.dates);
@@ -431,7 +459,7 @@
     const l=layers.find(x=>x.id===layerId);
     const q=new URLSearchParams({layer:layerId,lat:String(p[0]),lon:String(p[1]),z:"180000",splash:"0",welcome:"0"});
     const html='<div class="detail-body"><p class="detail-meta">'+esc([p[4],p[3]].filter(Boolean).join(" · "))+'</p>'+
-      (p[5]?"<p>"+esc(p[5])+"</p>":"")+'<p>'+esc(l?l.name:"")+'</p><div class="detail-actions"><button type="button" class="btn" id="legacy-aerial">View location in aerial view</button><a class="btn primary" href="/app/globe/?'+esc(q.toString())+'">Open in 3D</a></div></div>';
+      (p[5]?"<p>"+esc(p[5])+"</p>":"")+'<p>'+esc(l?l.name:"")+'</p><div class="detail-actions"><button type="button" class="btn" id="legacy-aerial">View location in aerial view</button><a class="btn primary" href="/app/globe/?'+esc(q.toString())+'">Open in 3D</a>'+(LP?LP.html({id:layerId,ids:[],title:p[2],fallback:{title:clean(p[2]||""),desc:clean(p[5]||(l?l.desc:"")),date:clean(p[4]||""),location:clean(p[3]||""),categoryLabel:l?l.name:"",lat:Number(p[0]),lon:Number(p[1]),globeUrl:"/app/globe/?"+q.toString()}}):"")+'</div></div>';
     const w=openWindow("legacy",p[2],html,{side:true,width:520,height:420});
     w.body.querySelector("#legacy-aerial").addEventListener("click",()=>{setBase("satellite");map.setView([p[0],p[1]],16);closeWindow("legacy");});
   }
@@ -444,7 +472,7 @@
       '<h4><button type="button" class="card-title" data-open="'+esc(e.id)+'" title="'+esc(e.title)+'">'+esc(e.title)+'</button></h4>'+
       '<p class="card-location" title="'+esc(e.location)+'">'+esc(e.location)+'</p>'+
       '<p class="card-summary">'+esc(e.excerpt)+'</p>'+
-      '<div class="card-actions"><button type="button" class="btn" data-play="'+esc(e.id)+'">Play in 2D</button><a class="btn primary" href="'+esc(globeUrl(e))+'">Open in 3D</a></div>'+
+      '<div class="card-actions"><button type="button" class="btn" data-play="'+esc(e.id)+'">Play in 2D</button><a class="btn primary" href="'+esc(globeUrl(e))+'">Open in 3D</a>'+presentEntry(e)+'</div>'+
       '</div></article>';
   }
   document.addEventListener("click",e=>{

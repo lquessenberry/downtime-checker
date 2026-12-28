@@ -310,6 +310,17 @@
     }
 
     winEl.innerHTML = renderPopupContent(entry);
+    if (window.GSLaunchPresentation) {
+      var presentRow = document.createElement("div");
+      presentRow.className = "gs-launch-panel";
+      presentRow.appendChild(window.GSLaunchPresentation.create({
+        id: rawId, title: entry.title || entry.name || "",
+        fallback: { title: entry.title || entry.name || "Signal History", desc: entry.summary || entry.desc || "" }
+      }));
+      var historyBody = winEl.querySelector(".sh-body");
+      if (historyBody) historyBody.insertBefore(presentRow, historyBody.firstChild);
+      else winEl.appendChild(presentRow);
+    }
     wireDragAndResize(winEl);
     var body = winEl.querySelector(".sh-body");
     if (body) body.scrollTop = 0;

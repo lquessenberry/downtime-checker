@@ -184,6 +184,12 @@ const server = http.createServer((req, res) => {
     res.end(png1x1);
     return;
   }
+  if (p === '/bible-reader/vendor/leaflet.css' || p === '/bible-reader/vendor/leaflet.js') {
+    const isCss = p.endsWith('.css');
+    res.writeHead(200, { 'Content-Type': isCss ? 'text/css' : 'application/javascript' });
+    fs.createReadStream(path.join(WEB_APP_DIR, 'assets/vendor/leaflet', isCss ? 'leaflet.css' : 'leaflet.js')).pipe(res);
+    return;
+  }
   if (p === '/flat-earth-seasons.css') { res.writeHead(200, { 'Content-Type': 'text/css' }); res.end(''); return; }
   if (p.startsWith(MODULE_URL_PREFIX + '/')) {
     const rel = p.slice(MODULE_URL_PREFIX.length + 1);
@@ -365,6 +371,313 @@ async function run() {
       check(!pop.missing && pop.managed > 0, '[' + domain + '] ordinary About popup lost its window manager: ' + JSON.stringify(pop));
     }
     console.log('  [PASS] Ordinary About popups on noglobe.app and globalsims.app keep window controls');
+
+    // Launch Presentation: opening a layer never opens Presentation Mode; only its own button does.
+    const launchCases = [
+      { domain: 'globalbiblehistory.app', bible: 'bp-daniel-70-weeks', target: '#cross-timeline [data-gs-present], #map-panel [data-gs-present], .gs-launch-bible-head [data-gs-present]', id: 'bp-daniel-70-weeks' },
+      { domain: 'noglobe.app', open: '[data-play="fe-sightline"]', target: '.gs-launch-panel [data-gs-present]', id: 'fe-sightline' },
+      { domain: 'quietearth.app', open: '[data-card-toggle]', target: '.detail-actions [data-gs-present]', id: 'quakes' },
+      { domain: 'globalsims.app', open: '[data-card="earthquake"] .card-actions [data-start]', target: '.gs-launch-panel [data-gs-present]', id: 'earthquake' },
+      { domain: 'globalhistory.app', open: '.card .card-title', target: '.detail-actions [data-gs-present]' },
+      { domain: 'globalwarhistory.app', open: '.card .card-title', target: '.detail-actions [data-gs-present]' },
+      { domain: 'globalbigfootsightings.app', open: '.card .card-footer .btn', target: '.gs-launch-layer-list [data-gs-present]', id: 'cat-bigfoot' },
+      { domain: 'sdr-mesh.app', open: '[data-play="core-amfm"]', target: '.gs-launch-pair [data-gs-present]', id: 'core-amfm' },
+    ];
+    const waitMs = ms => new Promise(r => setTimeout(r, ms));
+    async function freshDomain(domain) {
+      await cdp.send('Page.navigate', { url: 'about:blank' });
+      await waitMs(50);
+      await loadDomain(domain, 'normal');
+    }
+    const runInPage = (fn, ...args) => cdp.eval('(' + fn.toString() + ')(...' + JSON.stringify(args) + ')');
+
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    for (const c of launchCases) {
+      const before = failures.length;
+      const tag = '[' + c.domain + ' launch presentation] ';
+      await freshDomain(c.domain);
+      const res = await runInPage(async function (c) {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const visible = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none';
+        const overlay = () => Array.from(document.querySelectorAll('#sp-overlay, #study-presentation')).find(visible) || null;
+        const waitFor = async fn => {
+          for (let i = 0; i < 30; i++) { const v = fn(); if (v) return v; await sleep(100); }
+          return null;
+        };
+        const initial = !!overlay();
+        if (c.bible) location.hash = '#layer=' + c.bible;
+        else {
+          const opener = document.querySelector(c.open);
+          if (!opener) return { error: 'missing layer opener ' + c.open };
+          opener.click();
+        }
+        const button = await waitFor(() => Array.from(document.querySelectorAll(c.target)).find(visible));
+        await sleep(400);
+        if (!button) return { error: 'opened layer has no Launch Presentation button', auto: initial || !!overlay() };
+        const auto = initial || !!overlay();
+        const id = button.getAttribute('data-gs-present-id');
+        let expectedTitle = '';
+        const detail = document.querySelector('.detail-actions');
+        if (detail && detail.contains(button)) {
+          const box = detail.closest('.popup, .win, [role="dialog"]');
+          const h = box && box.querySelector('h1, h2, h3');
+          if (h) expectedTitle = h.textContent.trim();
+        }
+        const label = button.textContent.trim();
+        const hasIcon = !!button.querySelector('svg');
+        button.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const startY = window.scrollY;
+        const liveButton = Array.from(document.querySelectorAll(c.target)).find(e => visible(e) && e.getAttribute('data-gs-present-id') === id) || button;
+        liveButton.click();
+        const ov = await waitFor(() => {
+          const o = overlay();
+          return o && o.querySelector('.sp-player-body .sp-slide-title, .sp-slide') ? o : null;
+        });
+        if (!ov) return { error: 'Launch Presentation did not open the player', auto, id };
+        await sleep(500);
+        const r = ov.getBoundingClientRect();
+        const count = () => {
+          const e = ov.querySelector('[data-sp-counter], .sp-count');
+          return e ? e.textContent.trim() : '';
+        };
+        const titleEl = ov.querySelector('.sp-slide-title, .sp-slide h2');
+        const out = {
+          auto, id, label, hasIcon, expectedTitle,
+          overlay: ov.id, layer: ov.getAttribute('data-sp-layer'),
+          title: titleEl ? titleEl.textContent.trim() : '',
+          player: c.bible ? !!ov.querySelector('.sp-slide') : !!ov.querySelector('.sp-player-body'),
+          rect: [r.left, r.top, r.width, r.height].map(Math.round),
+          vw: innerWidth, vh: innerHeight,
+          floating: ov.matches('.is-floating, .ng-window, .sw-window'),
+          top: ov.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2)),
+          count: count(),
+        };
+        const total = Number((out.count.split('/')[1] || '1').replace(/\D/g, ''));
+        out.total = total;
+        if (total > 1) {
+          ov.querySelector('[data-sp="next"]').click(); await sleep(150);
+          out.next = count();
+          ov.querySelector('[data-sp="prev"]').click(); await sleep(150);
+          out.prev = count();
+        }
+        const close = ov.querySelector('[data-sp="close"]');
+        if (close) close.click();
+        await sleep(250);
+        out.closed = !overlay();
+        out.returned = Array.from(document.querySelectorAll(c.target)).some(e => visible(e) && e.getAttribute('data-gs-present-id') === id);
+        out.scrollRestored = Math.abs(window.scrollY - startY) <= 2;
+        return out;
+      }, c);
+      if (!res || res.error) check(false, tag + (res ? res.error : 'no result') + ' ' + JSON.stringify(res));
+      else {
+        check(!res.auto, tag + 'Presentation Mode opened without clicking Launch Presentation: ' + JSON.stringify(res));
+        check(/Launch Presentation/.test(res.label) && res.hasIcon, tag + 'button label or icon missing: ' + JSON.stringify(res));
+        check(res.overlay === (c.bible ? 'study-presentation' : 'sp-overlay') && res.player, tag + 'player mode did not open: ' + JSON.stringify(res));
+        check(res.layer === res.id && (!c.id || res.id === c.id), tag + 'wrong layer: ' + JSON.stringify(res));
+        if (res.expectedTitle) check(res.title.toLowerCase() === res.expectedTitle.toLowerCase() || res.expectedTitle.toLowerCase().includes(res.title.toLowerCase()), tag + 'slide does not match opened item: ' + JSON.stringify(res));
+        check(!res.floating && res.top && res.rect[0] === 0 && res.rect[1] === 0 && Math.abs(res.rect[2] - res.vw) <= 1 && Math.abs(res.rect[3] - res.vh) <= 1, tag + 'not full-viewport above the layer: ' + JSON.stringify(res));
+        check(/^1\s*\/\s*\d+/.test(res.count), tag + 'did not start on the first slide: ' + JSON.stringify(res));
+        if (res.total > 1) check(/^2\s*\//.test(res.next || '') && /^1\s*\//.test(res.prev || ''), tag + 'Next/Previous failed: ' + JSON.stringify(res));
+        check(res.closed && res.returned && res.scrollRestored, tag + 'closing did not return to the layer: ' + JSON.stringify(res));
+      }
+      check(pageErrors.length === 0, tag + 'pageErrors: ' + pageErrors.join(' | '));
+      if (failures.length === before) console.log('  [PASS] ' + c.domain + ' Launch Presentation opens only from its button and returns to the layer');
+    }
+
+    // Mobile map shake: map gestures must stay on the map and map heights must be stable.
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    async function touchDrag(x, y, dx, dy) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] });
+      for (let i = 1; i <= 8; i++) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * i / 8, y: y + dy * i / 8, id: 1 }] });
+        await waitMs(25);
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await waitMs(350);
+    }
+    async function touchPinch(x, y) {
+      await cdp.send('Input.synthesizePinchGesture', { x, y, scaleFactor: 2, relativeSpeed: 800, gestureSourceType: 'touch' });
+      await waitMs(600);
+    }
+    function inspectTouchMap(selector, center) {
+      const m = document.querySelector(selector);
+      if (!m) return null;
+      if (center) m.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = m.getBoundingClientRect();
+      const left = Math.max(0, r.left), right = Math.min(innerWidth, r.right);
+      const top = Math.max(0, r.top), bottom = Math.min(innerHeight, r.bottom);
+      let point = null, fallbackPoint = null;
+      for (const [fx, fy] of [[.5,.5],[.4,.5],[.6,.5],[.5,.4],[.5,.6],[.3,.4],[.7,.6],[.25,.5],[.75,.5],[.35,.7],[.65,.3]]) {
+        const x = left + (right-left)*fx, y = top + (bottom-top)*fy;
+        const hit = document.elementFromPoint(x, y);
+        if (hit && (m.contains(hit) || (m.id === 'sims-tiles' && hit.id === 'sims-map')) && !hit.closest('.leaflet-control, .leaflet-marker-icon, button, a')) {
+          if (hit.closest('.leaflet-interactive')) {
+            if (!fallbackPoint) fallbackPoint = { x: Math.round(x), y: Math.round(y) };
+            continue;
+          }
+          point = { x: Math.round(x), y: Math.round(y) }; break;
+        }
+      }
+      if (!point) point = fallbackPoint;
+      const bad = [];
+      const chain = [];
+      for (let e = m; e && e !== document.documentElement; e = e.parentElement) chain.push(e);
+      const props = ['height','min-height','max-height','block-size','min-block-size','max-block-size','grid-template-rows','grid-auto-rows'];
+      const unstable = /\d(?:d|l)?vh\b/i;
+      const inspect = (style, where) => {
+        for (const p of props) {
+          const v = style.getPropertyValue(p);
+          if (v && unstable.test(v)) bad.push(where + ' ' + p + ':' + v);
+        }
+      };
+      for (const e of chain) if (e.style) inspect(e.style, 'inline ' + (e.id || e.className));
+      const walk = list => {
+        for (const rule of list) {
+          if (rule.selectorText && rule.style) {
+            if (chain.some(e => { try { return e.matches(rule.selectorText); } catch (err) { return false; } })) inspect(rule.style, rule.selectorText);
+          } else if (rule.cssRules) {
+            if (rule.media && !matchMedia(rule.media.mediaText).matches) continue;
+            walk(rule.cssRules);
+          }
+        }
+      };
+      for (const sh of document.styleSheets) {
+        try { walk(sh.cssRules); } catch (err) { /* cross-origin stylesheet */ }
+      }
+      const pane = m.querySelector('.leaflet-map-pane') || (m.id === 'sims-map' ? document.querySelector('#sims-tiles .leaflet-map-pane') : null);
+      const canvas = m.tagName === 'CANVAS' ? m : null;
+      let signature = pane ? pane.style.transform + '|' + Array.from(pane.querySelectorAll('.leaflet-layer')).map(l => l.style.transform).join(',') + '|' + Array.from(pane.querySelectorAll('.leaflet-tile')).slice(0, 1).map(t => t.getAttribute('src')).join('') : '';
+      if (m.id === 'disc' || !pane) {
+        const cv = canvas || m.querySelector('canvas');
+        if (cv) { try { signature = cv.toDataURL().length + ':' + cv.toDataURL().slice(-200); } catch (err) {} }
+      }
+      const cs = getComputedStyle(m);
+      return { selector, touch: cs.touchAction, overscroll: cs.overscrollBehaviorY + '/' + cs.overscrollBehaviorX, bad, point, height: Math.round(r.height), scrollY: window.scrollY, signature,
+        hitTouch: point ? getComputedStyle(document.elementFromPoint(point.x, point.y)).touchAction : null };
+    }
+    async function checkTouchMap(domain, kind, selector) {
+      const tag = '[' + domain + ' mobile ' + kind + ' map] ';
+      await runInPage(inspectTouchMap, selector, true);
+      // Allow the map to finish its initial sizing and centering animation.
+      await waitMs(kind === 'presentation' ? 1200 : 200);
+      const a = await runInPage(inspectTouchMap, selector, false);
+      if (!a) { check(false, tag + 'missing map ' + selector); return; }
+      check(a.touch === 'none', tag + 'touch-action is not none: ' + JSON.stringify({ touch: a.touch, hit: a.hitTouch }));
+      check(a.overscroll.startsWith('contain'), tag + 'overscroll-behavior is not contain: ' + a.overscroll);
+      check(a.bad.length === 0, tag + 'unstable viewport heights: ' + a.bad.join('; '));
+      if (!a.point) { check(false, tag + 'no touchable point on map'); return; }
+      await touchDrag(a.point.x, a.point.y, 20, -90);
+      const b = await runInPage(inspectTouchMap, selector, false);
+      check(Math.abs(b.scrollY - a.scrollY) <= 1, tag + 'dragging map scrolled the page: ' + a.scrollY + ' -> ' + b.scrollY);
+      check(Math.abs(b.height - a.height) <= 1, tag + 'map height changed during drag');
+      check(a.signature !== b.signature, tag + 'dragging did not pan the map');
+      await touchPinch(a.point.x, a.point.y);
+      const z = await runInPage(inspectTouchMap, selector, false);
+      check(Math.abs(z.scrollY - b.scrollY) <= 1, tag + 'pinching map scrolled the page: ' + b.scrollY + ' -> ' + z.scrollY);
+      check(b.signature !== z.signature, tag + 'pinch did not zoom the map');
+    }
+
+    for (const c of launchCases) {
+      const before = failures.length;
+      await freshDomain(c.domain);
+      let selector = '#leaflet-map';
+      if (c.domain === 'noglobe.app') selector = '#disc';
+      if (c.domain === 'globalsims.app') selector = '#sims-tiles';
+      if (c.bible) {
+        selector = '#map-tiles';
+        await runInPage(function () { location.hash = '#layer=ba-table-of-nations'; });
+        await waitMs(1400);
+        await runInPage(function () { const m = document.querySelector('#map-stage'); if (m) m.scrollIntoView({ block: 'center', behavior: 'instant' }); });
+        await waitMs(600);
+      }
+      if (c.domain === 'globalsims.app') {
+        await runInPage(function () {
+          const tab = Array.from(document.querySelectorAll('a,button')).find(e => /Interactive 2D map/i.test(e.textContent) && e.textContent.length < 80);
+          if (tab) tab.click();
+        });
+        await waitMs(300);
+      }
+      await checkTouchMap(c.domain, 'main', selector);
+
+      // A swipe that starts outside the map must still scroll the page.
+      const outside = await runInPage(async function () {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        window.scrollTo({ top: 200, behavior: 'instant' });
+        await sleep(150);
+        let point = null;
+        for (const y of [650, 550, 450, 740, 350, 250, 180, 120]) {
+          for (const x of [195, 100, 290, 30, 360]) {
+            const e = document.elementFromPoint(x, y);
+            if (!e) continue;
+            if (e.closest('.leaflet-container,.map-wrap,.map-body,#disc,#sims-map-host,.map-stage,.sp-map-stage,input,select,textarea,button,a,[role="dialog"],dialog')) continue;
+            if (getComputedStyle(e).touchAction !== 'auto' && getComputedStyle(e).touchAction !== 'manipulation') continue;
+            // Avoid points near a map, where mobile browsers may retarget the touch.
+            const nearMap = Array.from(document.querySelectorAll('.leaflet-container,.map-wrap,.map-body,#disc,#sims-map-host,.map-stage')).some(m => {
+              const r = m.getBoundingClientRect();
+              return r.width > 0 && r.height > 0 && x >= r.left - 40 && x <= r.right + 40 && y >= r.top - 40 && y <= r.bottom + 40;
+            });
+            if (nearMap) continue;
+            let nested = false;
+            for (let p = e; p && p !== document.body; p = p.parentElement) {
+              const s = getComputedStyle(p);
+              if (s.position === 'fixed' || ((s.overflowY === 'auto' || s.overflowY === 'scroll') && p.scrollHeight > p.clientHeight + 2)) { nested = true; break; }
+            }
+            if (!nested) { point = { x, y }; break; }
+          }
+          if (point) break;
+        }
+        return { point, scrollY: window.scrollY };
+      });
+      if (!outside || !outside.point) check(false, '[' + c.domain + ' mobile] no outside-map point for page scroll test');
+      else {
+        await touchDrag(outside.point.x, outside.point.y, 0, -160);
+        const after = await cdp.eval('window.scrollY');
+        check(after > outside.scrollY + 5, '[' + c.domain + ' mobile] swiping outside the map did not scroll the page: ' + JSON.stringify(outside) + ' -> ' + after);
+      }
+
+      // Presentation Mode map.
+      const pres = await runInPage(async function (c) {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const visible = e => !!e && e.getClientRects().length > 0;
+        if (c.bible) {
+          const b = await (async () => {
+            for (let i = 0; i < 20; i++) {
+              const x = document.querySelector('#map-panel [data-gs-present], .gs-launch-bible-head [data-gs-present]');
+              if (x) return x;
+              await sleep(100);
+            }
+            return null;
+          })();
+          if (!b) return { error: 'missing Bible launcher' };
+          b.click();
+        } else {
+          const b = Array.from(document.querySelectorAll('[data-gs-present]')).find(visible);
+          if (!b) return { error: 'missing launcher' };
+          b.click();
+        }
+        let ov = null;
+        for (let i = 0; i < 30; i++) {
+          await sleep(100);
+          ov = document.querySelector('#sp-overlay:not([hidden]), #study-presentation');
+          if (ov && ov.querySelector('.sp-player-body, .sp-slide')) break;
+        }
+        if (!ov) return { error: 'presentation did not open' };
+        await sleep(500);
+        if (!ov.querySelector('.sp-map-canvas.leaflet-container')) {
+          const mode = Array.from(ov.querySelectorAll('[data-sp="vis-mode"], [data-sp="visual-switch"]')).find(e => /map/i.test((e.dataset.mode || '') + ' ' + e.textContent));
+          if (mode) mode.click();
+        }
+        for (let i = 0; i < 20 && !ov.querySelector('.sp-map-canvas.leaflet-container'); i++) await sleep(100);
+        return { ok: !!ov.querySelector('.sp-map-canvas.leaflet-container'), modes: Array.from(ov.querySelectorAll('[data-sp="vis-mode"], [data-sp="visual-switch"]')).map(e => e.dataset.mode) };
+      }, c);
+      if (!pres || !pres.ok) check(false, '[' + c.domain + ' mobile presentation map] ' + JSON.stringify(pres));
+      else await checkTouchMap(c.domain, 'presentation', c.bible ? '#study-presentation .sp-map-canvas' : '#sp-overlay .sp-map-canvas');
+      check(pageErrors.length === 0, '[' + c.domain + ' mobile] pageErrors: ' + pageErrors.join(' | '));
+      if (failures.length === before) console.log('  [PASS] ' + c.domain + ' mobile main and presentation maps contain touch gestures; page scrolling outside maps works');
+    }
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
     await loadDomain('globalstatus.app', 'cms_override');
     const ov = await cdp.eval('(() => { const ann = (document.querySelector(".gs-cms-announcement") || {}).textContent || ""; const tick = (document.querySelector(".gs-cms-ticker") || {}).textContent || ""; const sub = (document.getElementById("gs-sa-sub") || {}).textContent || ""; const cards = Array.from(document.querySelectorAll("#gs-sa-grid .gs-sa-card")).map(c => ({ key: c.getAttribute("data-layer"), title: (c.querySelector("h3") || {}).textContent, badge: (c.querySelector(".gs-sa-badge") || {}).textContent })); const s = document.getElementById("search"); s.value = "Aviation"; s.dispatchEvent(new Event("input", { bubbles: true })); return { ann, tick, sub, cards, filtered: document.querySelectorAll("#gs-sa-grid .gs-sa-card").length }; })()');

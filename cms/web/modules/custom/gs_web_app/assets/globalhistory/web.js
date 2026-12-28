@@ -33,6 +33,33 @@
   let eras=[],entries=[],byId=new Map(),viewpoints=[],filtered=[],nations=new Map();
   const state={country:"",category:"all",query:"",era:-1,layers:{history:true,archaeology:true}};
   const detailCache=new Map();
+  const LP=window.GSLaunchPresentation;
+  function presentEntry(e){
+    return LP?LP.html({id:e.id,title:e.title,fallback:function(){return {title:e.title,desc:e.summary,date:e.date,location:e.location,image:e.image?url(e.image):"",lat:e.lat,lon:e.lon,globeUrl:globeURL(e)};}}):"";
+  }
+  function presentHistoryLayer(k){
+    const title=k==="archaeology"?"Archaeology":"History";
+    const list=(filtered.length?filtered:entries).filter(e=>e.layer===k);
+    const all=list.length?list:entries.filter(e=>e.layer===k);
+    return {id:k,ids:all.slice(0,20).map(e=>e.id),title:title,fallback:function(){
+      const e=all[0];
+      return {title:title,desc:e?e.summary:"",image:e&&e.image?url(e.image):"",lat:e?e.lat:NaN,lon:e?e.lon:NaN};
+    }};
+  }
+  function renderHistoryLayerLaunchers(){
+    if(!LP)return;
+    const toggles=document.querySelector(".layer-toggles");if(!toggles)return;
+    let box=document.getElementById("gs-history-layer-presentations");
+    if(!box){box=document.createElement("div");box.id="gs-history-layer-presentations";box.className="gs-launch-layer-list";toggles.insertAdjacentElement("afterend",box);}
+    const keys=["history","archaeology"].filter(k=>state.layers[k]);
+    box.hidden=!keys.length||!entries.length;
+    box.replaceChildren();
+    keys.forEach(k=>{
+      const b=LP.create(presentHistoryLayer(k));
+      b.querySelector("span").textContent="Launch Presentation · "+(k==="archaeology"?"Archaeology":"History");
+      box.appendChild(b);
+    });
+  }
   let limits={},observer=null,searchIndex=new Map(),fullSearchLoaded=false,fullSearchPromise=null;
   let presentation=null,playTimer=null,lastFocus=null,currentPopup=null;
 
@@ -183,6 +210,7 @@
     $("result-count").textContent=shown.length.toLocaleString()+" of "+entries.length.toLocaleString()+" entries";
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
     renderChips();renderEraNav();renderEras();renderPins();
+    renderHistoryLayerLaunchers();
     if(presentation)closePresentation();
     selectedLayer.clearLayers();
     if(options.fit!==false)fitMap();
@@ -323,7 +351,7 @@
       '<div class="card-body"><div class="card-meta"><span>'+esc(e.date)+'</span><span class="tag">'+(e.layer==="archaeology"?"Archaeology":"History")+'</span></div>'+
       '<h4><button type="button" class="card-title" data-read="'+esc(e.id)+'">'+esc(e.title)+'</button></h4>'+
       '<p class="card-summary">'+esc(e.summary)+'</p><p class="card-location" title="'+esc(e.location)+'">'+esc(e.location)+'</p></div>'+
-      '<div class="card-actions">'+first+'<a class="btn primary" href="'+esc(globeURL(e))+'">Open in 3D</a></div></article>';
+      '<div class="card-actions">'+first+'<a class="btn primary" href="'+esc(globeURL(e))+'">Open in 3D</a>'+presentEntry(e)+'</div></article>';
   }
 
   function renderEraContent(i){
@@ -441,6 +469,8 @@
     $("popup-title").textContent=title;
     $("popup-body").innerHTML=html;
     $("popup-body").scrollTop=0;
+    const entry=id&&byId.get(id);
+    if(entry&&LP)$("popup-body").insertAdjacentHTML("beforeend",'<div class="detail-actions gs-launch-detail">'+presentEntry(entry)+'</div>');
     popup.hidden=false;currentPopup=id||null;
     $("popup-close").focus({preventScroll:true});
   }
@@ -465,7 +495,7 @@
         '<div class="nation-tags">'+e.nations.map(n=>'<button type="button" class="chip" data-popup-country="'+esc(n)+'">'+esc(n)+'</button>').join("")+'</div>'+
         '<p class="detail-text">'+esc(d.summary||e.summary)+'</p>'+
         (d.details||[]).map(([k,v])=>'<div class="detail-section"><h3>'+esc(k)+'</h3><p class="detail-text">'+esc(v)+'</p></div>').join("")+
-        '<div class="detail-actions"><button type="button" class="btn" data-popup-play="'+esc(e.id)+'">Play in 2D</button><a class="btn primary" href="'+esc(globeURL(e))+'">Open in 3D</a></div>';
+        '<div class="detail-actions"><button type="button" class="btn" data-popup-play="'+esc(e.id)+'">Play in 2D</button><a class="btn primary" href="'+esc(globeURL(e))+'">Open in 3D</a>'+presentEntry(e)+'</div>';
     }catch(err){
       if(currentPopup===id)$("popup-body").insertAdjacentHTML("beforeend",'<p class="detail-text">The full study could not be loaded. Please close this window and try again.</p>');
     }
@@ -590,7 +620,14 @@
       document.body.dataset.ready="true";
       if(q.get("entry")&&byId.has(q.get("entry")))openEntry(q.get("entry"));
       getJSON("/globalhistory-web/data/existing-layers.json").then(list=>{
-        $("existing-layers").innerHTML=list.map(l=>'<a href="/app/globe/?'+new URLSearchParams({layer:l.id}).toString()+'">'+esc(l.name)+'</a>').join("");
+        $("existing-layers").innerHTML=list.map(l=>{
+          const link='<a href="/app/globe/?'+new URLSearchParams({layer:l.id}).toString()+'">'+esc(l.name)+'</a>';
+          if(!LP)return link;
+          return '<div class="gs-launch-existing">'+link+LP.html({id:l.id,title:l.name,fallback:function(){
+            const match=entries.find(e=>e.id===l.id||norm(e.title)===norm(l.name));
+            return {title:l.name,desc:match?match.summary:l.name,image:match&&match.image?url(match.image):"",lat:match?match.lat:NaN,lon:match?match.lon:NaN,location:match?match.location:"",globeUrl:"/app/globe/?"+new URLSearchParams({layer:l.id}).toString()};
+          }})+'</div>';
+        }).join("");
       }).catch(()=>{$("existing-section").hidden=true;});
     }catch(err){
       $("result-count").textContent="History could not be loaded.";

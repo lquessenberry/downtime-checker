@@ -127,7 +127,7 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .ng-ctl:hover{border-color:var(--gold2)!important}
 .ng-drag{cursor:move;touch-action:none;user-select:none}
 .ng-window.is-floating{position:fixed!important;right:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:none!important;max-height:none!important;min-width:0!important;overflow:auto!important;border-radius:12px!important;box-shadow:0 20px 70px #000b;background:#0b1424;border:1px solid #496083}
-.ng-window.ng-full{left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;z-index:2147483000!important}
+.ng-window.ng-full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0!important;z-index:2147483000!important}
 .ng-window.ng-min{height:auto!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
 .ng-window.ng-min>:not(.ng-drag){display:none!important}
 .ng-window.ng-min .ng-drag{margin-bottom:0!important}
@@ -199,7 +199,7 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Full-screen and minimized windows override the floating window geometry. */
-body .ng-window.is-floating.ng-full{left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;z-index:2147483000!important}
+body .ng-window.is-floating.ng-full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0!important;z-index:2147483000!important}
 body .ng-window.is-floating.ng-min,body .ng-window.ng-min{height:auto!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
 body .ng-window.ng-min>:not(.ng-drag){display:none!important}
 
@@ -235,7 +235,7 @@ body .ng-window.ng-min>:not(.ng-drag){display:none!important}
 
 /* Map full screen */
 .zoom-controls button{display:inline-flex;align-items:center;justify-content:center;padding:0}
-#map-wrap.map-fullscreen,#map-wrap:fullscreen,#map-wrap:-webkit-full-screen{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#07101e}
+#map-wrap.map-fullscreen,#map-wrap:fullscreen,#map-wrap:-webkit-full-screen{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100svh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#07101e}
 html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
 .map-full-bar{position:absolute;top:12px;left:12px;right:60px;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
 .map-full-bar>*{pointer-events:auto;box-shadow:0 4px 18px #0006}

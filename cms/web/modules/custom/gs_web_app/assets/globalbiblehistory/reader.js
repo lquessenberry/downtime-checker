@@ -203,6 +203,44 @@ function polygon(m,arr,order='lonlat',color='',entry){
  return pts;
 }
 function midpoint(pts){return pts&&pts.length?pts[Math.floor(pts.length/2)]:null;}
+function biblePresentationHtml(id,title,entry){
+ const LP=window.GSLaunchPresentation;
+ if(!LP||!id)return '';
+ const bible={id:id};
+ if(Number.isInteger(entry)){bible.index=entry;bible.title=title;}
+ return LP.html({id:id,title:title||R.catalog?.layers?.[id]?.name||id,bible:bible});
+}
+function addBiblePresentationButtons(root){
+ const LP=window.GSLaunchPresentation;
+ if(!LP||!root)return;
+ const st=R.state;
+ if(!st||st.route!=='layer'||!st.id)return;
+ const id=st.id;
+ root.querySelectorAll('article[id^="entry-"], article.card, article.prophecy-card, article.mini-card, article.location-card').forEach(cardEl=>{
+   if(cardEl.closest('#study-presentation')||cardEl.querySelector(':scope > [data-gs-present], :scope > * > [data-gs-present]'))return;
+   if(cardEl.parentElement&&cardEl.parentElement.closest('article'))return;
+   const m=/^entry-(\d+)$/.exec(cardEl.id||'');
+   const pm=/^prophecy-(\d+)$/.exec(cardEl.id||'');
+   const h=cardEl.querySelector('h3,h4,h2');
+   const title=clean(h?h.textContent:(R.catalog.layers[id]?.name||''));
+   let index;
+   if(m)index=Number(m[1]);
+   else if(pm){
+     const all=Array.from(root.querySelectorAll('article.prophecy-card'));
+     index=all.indexOf(cardEl);
+   }
+   const bible={id:id};
+   if(index!=null){bible.index=index;bible.title=title;}
+   else if(title){bible.title=title;}
+   let actions=Array.from(cardEl.children).find(c=>c.classList.contains('card-actions'));
+   if(!actions){
+     actions=document.createElement('div');
+     actions.className='card-actions gs-launch-stop';
+     cardEl.appendChild(actions);
+   }
+   actions.insertAdjacentHTML('beforeend',LP.html({id:id,title:title,bible:bible}));
+ });
+}
 function card(e,i){
  let images=e.images;
  if(['bm-play-tribe-migrations','bt-play-tribe-migrations'].includes(R.state.id)&&e.raw&&e.raw.id==='vouille'){
@@ -261,6 +299,7 @@ function renderEntries(){
  (!list.length?'<p class="muted">No entries match this filter.</p>':'');
  dedupeCardImages(box);
  dedupeCardLabels(box);
+ addBiblePresentationButtons(box);
 }
 function table(headers,rows){
  return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -1454,7 +1493,7 @@ function showPopover(i){
  const m=R.state.model,p=m?.pins[i],box=$('#pin-popover');
  if(!p||!box)return;
  R.state.selected=i;
- box.innerHTML='<button type="button" class="pop-close" aria-label="Close location preview">×</button><div class="pop-content">'+(p.image?img(p.image.src,p.title,'pop-image'):'')+'<div><div class="eyebrow">SELECTED LOCATION'+(p.date?' · '+esc(p.date):'')+'</div><h3>'+esc((i+1)+'. '+p.title)+'</h3></div></div>'+(p.desc?'<p>'+esc(short(p.desc,210))+'</p>':'')+'<div class="actions"><button type="button" class="btn small gold" data-read="'+p.entry+'">Read Full Card ↓</button>'+globeButton(p,'🌐 Fly Here on 3D Globe','btn small globe')+'</div>';
+ box.innerHTML='<button type="button" class="pop-close" aria-label="Close location preview">×</button><div class="pop-content">'+(p.image?img(p.image.src,p.title,'pop-image'):'')+'<div><div class="eyebrow">SELECTED LOCATION'+(p.date?' · '+esc(p.date):'')+'</div><h3>'+esc((i+1)+'. '+p.title)+'</h3></div></div>'+(p.desc?'<p>'+esc(short(p.desc,210))+'</p>':'')+'<div class="actions"><button type="button" class="btn small gold" data-read="'+p.entry+'">Read Full Card ↓</button>'+globeButton(p,'🌐 Fly Here on 3D Globe','btn small globe')+biblePresentationHtml(R.state.id,p.title,Number.isInteger(p.entry)?p.entry:undefined)+'</div>';
  box.hidden=false;
  box.dataset.pinIndex=String(i);
  positionPopover(i);
@@ -1597,7 +1636,7 @@ async function route(){
    }catch(e){
      if(token!==R.state.token)return;
      console.error(e);
-     main().innerHTML='<div class="panel"><h1>'+esc(l.name)+'</h1><p>'+esc(l.desc)+'</p><p>This study could not be loaded. Please try again.</p><button class="btn" data-action="retry">Try again</button> '+globeButton(null,'🌐 Open Layer on 3D Globe')+'</div>';
+     main().innerHTML='<div class="panel"><h1>'+esc(l.name)+'</h1><p>'+esc(l.desc)+'</p><p>This study could not be loaded. Please try again.</p><button class="btn" data-action="retry">Try again</button> '+globeButton(null,'🌐 Open Layer on 3D Globe')+' '+biblePresentationHtml(p.id,l.name)+'</div>';
    }
  }else if(p.route==='cat'&&cat(p.cat)){
    renderNav();categoryPage(p.cat);document.title=cat(p.cat).label+' — Global Bible History';
@@ -1626,7 +1665,26 @@ function renderLayer(preserve=false){
  if(m.mount)m.mount();
  dedupeCardImages(main());
  dedupeCardLabels(main());
+ addBibleLayerPresentation(st.id,l);
+ addBiblePresentationButtons(main());
  if(preserve)window.scrollTo(0,y);
+}
+function addBibleLayerPresentation(id,l){
+ const LP=window.GSLaunchPresentation;if(!LP)return;
+ const spec={id:id,title:l.name,bible:{id:id}};
+ const toolbar=main().querySelector('#cross-timeline > .map-toolbar > .actions, #map-panel > .map-toolbar > .actions');
+ const globeLink=toolbar&&Array.from(toolbar.querySelectorAll('a[href*="/app/globe/"]')).pop();
+ if(toolbar&&globeLink){
+   LP.attach(toolbar,spec,{after:globeLink});
+   return;
+ }
+ const head=main().querySelector('.page-head');
+ if(head){
+   const row=document.createElement('div');
+   row.className='gs-launch-bible-head';
+   row.innerHTML=globeButton(null,'🌐 Open Layer on 3D Globe','btn small globe')+LP.html(spec);
+   head.insertAdjacentElement('afterend',row);
+ }
 }
 async function refreshSpecial(){
  const st=R.state,y=window.scrollY;
@@ -1637,6 +1695,13 @@ async function refreshSpecial(){
 }
 
 function bind(){
+ let bibleLaunchQueued=false;
+ new MutationObserver(records=>{
+   if(bibleLaunchQueued)return;
+   if(!records.some(rec=>Array.from(rec.addedNodes).some(n=>n.nodeType===1&&(n.matches('article')||n.querySelector('article')))))return;
+   bibleLaunchQueued=true;
+   requestAnimationFrame(()=>{bibleLaunchQueued=false;if(main())addBiblePresentationButtons(main());});
+ }).observe(main(),{childList:true,subtree:true});
  document.addEventListener('click',ev=>{
    const t=ev.target;
    const menu=t.closest('[data-menu]');

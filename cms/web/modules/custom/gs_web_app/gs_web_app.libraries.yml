@@ -16,13 +16,21 @@ presentation:
   dependencies:
     - gs_web_app/bridge
 
+map_touch:
+  version: '1.0.0'
+  css:
+    theme:
+      assets/shared/map-touch.css: { weight: 120 }
+
 bridge:
   version: '1.0.0'
   css:
     theme:
       css/gs-brand-bridge.css: { weight: 100 }
+      assets/shared/launch-presentation.css: { weight: 110 }
   js:
     js/gs-app-data-bridge.js: { weight: -50 }
+    assets/shared/launch-presentation.js: { attributes: { defer: true } }
   dependencies:
     - core/drupalSettings
 
@@ -40,6 +48,7 @@ app_globalbiblehistory:
     assets/globalbiblehistory/studies.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
 
 app_noglobe:
@@ -68,6 +77,7 @@ app_noglobe:
     assets/noglobe/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -82,6 +92,7 @@ app_quietearth:
     assets/quietearth/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -142,6 +153,7 @@ app_globalsims:
     assets/globalsims/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -155,6 +167,7 @@ app_globalhistory:
     assets/globalhistory/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -168,6 +181,7 @@ app_globalwarhistory:
     assets/globalwarhistory/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -182,6 +196,7 @@ app_globalbigfootsightings:
     assets/globalbigfootsightings/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -201,6 +216,7 @@ app_sdr_mesh:
     assets/sdr_mesh/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
 

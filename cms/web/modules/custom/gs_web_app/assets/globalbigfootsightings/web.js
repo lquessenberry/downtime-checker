@@ -456,6 +456,10 @@ function story(id){
  }
  return storyCache.get(chunk).then(d=>d[id]&&d[id][0]?clean(d[id][0]):"");
 }
+function bigfootPresentation(k){
+ const l=byKey.get(k);if(!l)return null;
+ return {id:"cat-"+k,title:l.title,fallback:function(){return {title:l.title,desc:l.desc||"",image:imgPath(k),location:l.region||"",globeUrl:globeUrl(k)};}};
+}
 function globeUrl(k){
  return "/app/globe/?splash=0&welcome=0&layer="+encodeURIComponent(k)+"&on="+encodeURIComponent(k);
 }
@@ -486,6 +490,10 @@ function openDetail(item,nearby){
  const a=el("a","btn primary","Open in 3D");
  a.href=globeUrl(item.k)+"&lat="+item.lat+"&lon="+item.lon+"&z=150000";
  actions.appendChild(a);
+ if(window.GSLaunchPresentation)actions.appendChild(window.GSLaunchPresentation.create({
+   id:"cat-"+item.k,title:item.title,itemFirst:true,
+   fallback:function(){return {title:item.title,desc:text.textContent||item.story||item.note||"",date:item.date||"",location:item.place||"",categoryLabel:l.title,image:imgPath(item.k),lat:Number(item.lat),lon:Number(item.lon),zoom:8,globeUrl:a.getAttribute("href")};}
+ }));
  actions.appendChild(button("Discuss this location","btn",()=>newTopic({lat:item.lat,lon:item.lon})));
  p.body.appendChild(actions);
  if(nearby&&nearby.length>1){
@@ -540,6 +548,7 @@ function buildCards(){
   const playBtn=button("Play in 2D","btn primary",()=>play(l.k));
   const three=el("a","btn","Open in 3D");three.href=globeUrl(l.k);
   foot.append(playBtn,three);
+ if(window.GSLaunchPresentation)foot.appendChild(window.GSLaunchPresentation.create(bigfootPresentation(l.k)));
   body.append(heading,meta,desc,foot);card.append(pic,body);
   $("cards").appendChild(card);cards.set(l.k,{card,toggle,meta});
  }
@@ -585,6 +594,17 @@ function update(){
  $("feed-pins").setAttribute("aria-pressed",String(active.has("board")));
  $("map-status").textContent=fmt(visible.length)+(visible.length===1?" report":" reports")+" · Select a pin for details";
  const keys=Array.from(active);
+ if(window.GSLaunchPresentation){
+   let box=document.getElementById("gs-bigfoot-layer-presentations");
+   if(!box){box=document.createElement("div");box.id="gs-bigfoot-layer-presentations";box.className="gs-launch-layer-list";const bottom=legend.parentElement;bottom.insertAdjacentElement("afterend",box);}
+   const shown=keys.filter(k=>byKey.has(k));
+   const signature=shown.join("|");
+   if(box.dataset.signature!==signature){
+     box.dataset.signature=signature;box.replaceChildren();
+     shown.forEach(k=>{const btn=window.GSLaunchPresentation.create(bigfootPresentation(k));if(shown.length>1)btn.querySelector("span").textContent="Launch Presentation · "+byKey.get(k).title;box.appendChild(btn);});
+   }
+   box.hidden=!shown.length;
+ }
  $("open-globe").href=keys.length?"/app/globe/?splash=0&welcome=0&layer="+encodeURIComponent(keys[0])+"&on="+encodeURIComponent(keys.join(",")):"/app/globe/";
  renderReports();requestDraw();
 }

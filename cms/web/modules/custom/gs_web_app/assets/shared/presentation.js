@@ -161,13 +161,119 @@
     if (searchInput) searchInput.focus();
   }
 
+  let layerRequest = 0;
+  async function openLayer(req) {
+    if (!state.cfg) return;
+    const request = ++layerRequest;
+    ensureOverlay();
+    const overlay = state.overlay;
+    state.layerReturn = { trigger: req.trigger, scrollY: req.scrollY };
+    overlay.classList.add("sp-from-layer");
+    overlay.hidden = false;
+    document.body.classList.add("sp-open");
+    // Use the browser top layer so the presentation also appears above full-screen layer popups.
+    if (typeof overlay.showPopover === "function") {
+      try {
+        overlay.setAttribute("popover", "manual");
+        if (!overlay.matches(":popover-open")) overlay.showPopover();
+      } catch (e) { overlay.removeAttribute("popover"); }
+    }
+    const fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs && fs !== document.documentElement && fs !== document.body && !fs.contains(overlay)) {
+      try { const r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    }
+
+    try {
+      if (!state.dataLoaded || state.cfg.alwaysRefresh) await refreshData();
+    } catch (e) {
+      state.items = state.items || [];
+    }
+    if (request !== layerRequest || overlay.hidden) return;
+
+    const apply = typeof req.applyCms === "function" ? req.applyCms : function (item) { return item; };
+    let deck = [];
+    const ids = (req.ids || []).filter(function (id) { return state.byId.has(id); });
+    deck = ids.map(function (id) { return apply(state.byId.get(id), id); });
+
+    const f = req.fallback || {};
+    const parent = deck[0] || null;
+    function fallbackSlide() {
+      const lat = f.lat == null || f.lat === "" ? NaN : Number(f.lat);
+      const lon = f.lon == null || f.lon === "" ? NaN : Number(f.lon);
+      const item = Object.assign({}, parent || {}, {
+        id: "gs-layer-fallback-" + request,
+        title: cleanText(f.title || req.title || "Presentation"),
+        desc: cleanText(f.desc || ""),
+        image: f.image || (parent && parent.image) || "",
+        date: f.date || "",
+        category: f.category || (parent && parent.category) || "",
+        categoryLabel: f.categoryLabel || (parent && parent.categoryLabel) || "",
+        badge: f.badge || "",
+        location: f.location || "",
+        meta: Array.isArray(f.meta) ? f.meta : [],
+        lat: lat,
+        lon: lon,
+        zoom: f.zoom || 5,
+        rings: null,
+        path: null,
+        points: Array.isArray(f.points) ? f.points : null,
+        extraHtml: "",
+        globeUrl: f.globeUrl || (parent && parent.globeUrl) || "/app/globe/"
+      });
+      return item;
+    }
+    if (!deck.length) {
+      const item = fallbackSlide();
+      deck = [apply(item, (req.ids && req.ids[0]) || "")];
+      if (Array.isArray(f.slides)) {
+        f.slides.forEach(function (s, i) {
+          deck.push(Object.assign({}, item, s, { id: item.id + "-" + (i + 1) }));
+        });
+      }
+    } else if (req.itemFirst) {
+      deck = [fallbackSlide()].concat(deck);
+    }
+    // Register generated slides for navigation without adding them to the picker catalog.
+    const deckIds = deck.map(function (item, i) {
+      const key = "gs-direct-" + request + "-" + i;
+      state.byId.set(key, item);
+      return key;
+    });
+    state.selected = ids.slice();
+    overlay.setAttribute("data-sp-layer", (req.ids && req.ids[0]) || f.id || "");
+    startPresentation(deckIds);
+    const closeBtn = overlay.querySelector('.sp-topbar [data-sp="close"]');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
   function close() {
+    const ret = state.layerReturn;
+    if (ret) {
+      layerRequest++;
+      state.layerReturn = null;
+      if (state.overlay) {
+        try {
+          if (state.overlay.hasAttribute("popover")) {
+            if (state.overlay.matches(":popover-open")) state.overlay.hidePopover();
+            state.overlay.removeAttribute("popover");
+          }
+        } catch (e) {}
+        state.overlay.classList.remove("sp-from-layer");
+        state.overlay.removeAttribute("data-sp-layer");
+      }
+    }
     stopAuto();
     stopAnim();
     disposeMap();
     state.visualFull = false;
     if (state.overlay) state.overlay.hidden = true;
     document.body.classList.remove("sp-open");
+    if (ret) {
+      if (ret.trigger && ret.trigger.isConnected) {
+        try { ret.trigger.focus({ preventScroll: true }); } catch (e) {}
+      }
+      if (typeof ret.scrollY === "number" && Math.abs(window.scrollY - ret.scrollY) > 1) window.scrollTo(window.scrollX, ret.scrollY);
+    }
   }
 
   function filteredItems() {
@@ -1359,6 +1465,19 @@
     }
   }
 
+  // When launched from a layer, keep keyboard navigation inside the presentation
+  // so Escape returns to that layer instead of also closing the layer underneath.
+  root.addEventListener("keydown", function (e) {
+    if (!state.layerReturn || !state.overlay || state.overlay.hidden) return;
+    if (e.key === "Escape" || (state.view === "player" && (e.key === "ArrowRight" || e.key === "ArrowLeft"))) {
+      if (e.target && e.target.closest && e.target.closest("input,select,textarea")) {
+        if (e.key !== "Escape") return;
+      }
+      e.stopImmediatePropagation();
+      onKeyDown(e);
+    }
+  }, true);
+
   function init(cfg) {
     state.cfg = cfg || {};
     const bindLaunch = function () {
@@ -1375,5 +1494,5 @@
     }
   }
 
-  root.SitePresentation = { init, open, close };
+  root.SitePresentation = { init, open, openLayer, close };
 })(window);

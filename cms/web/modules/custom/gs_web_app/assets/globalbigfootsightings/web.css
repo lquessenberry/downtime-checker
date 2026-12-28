@@ -63,7 +63,7 @@ option,optgroup{background:#112016;color:#edf2e9}
 .zoom-controls button svg{width:20px;height:20px}
 .attribution{position:absolute;right:0;bottom:0;z-index:600;background:rgba(10,20,14,.86);color:#e0e8dc;font-size:11px;padding:3px 8px;max-width:65%;text-align:right}
 .map-status{position:absolute;left:10px;bottom:10px;z-index:600;background:rgba(10,20,14,.9);color:#fff;font-size:12px;padding:6px 10px;border-radius:7px;max-width:calc(100% - 20px);pointer-events:none}
-.map-wrap.is-fullscreen,.map-wrap:fullscreen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:5000;border-radius:0}
+.map-wrap.is-fullscreen,.map-wrap:fullscreen{position:fixed;inset:0;width:100vw;height:100svh;z-index:5000;border-radius:0}
 body.map-fullscreen-open{overflow:hidden}
 .map-full-bar{position:absolute;top:12px;left:12px;right:64px;z-index:700;display:flex;gap:8px;flex-wrap:wrap}
 .map-full-bar select{width:auto;max-width:230px;min-height:36px}

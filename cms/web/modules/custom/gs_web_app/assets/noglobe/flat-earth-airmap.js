@@ -160,7 +160,7 @@
       ".gs-airmap-info p { margin: 0 0 6px; }",
       ".gs-airmap-info ul { margin: 0 0 6px; padding-left: 18px; }",
       ".gs-airmap-info li { margin: 0 0 3px; }",
-      "#gs-airmap-box { position: fixed; z-index: 2147483000; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 20px)); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; background: #10181c; border: 1px solid #3c5560; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.6); color: #e8eef0; font: 12px/1.4 system-ui, sans-serif; }",
+      "#gs-airmap-box { position: fixed; z-index: 2147483000; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 20px)); max-height: calc(100svh - 40px); display: flex; flex-direction: column; background: #10181c; border: 1px solid #3c5560; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.6); color: #e8eef0; font: 12px/1.4 system-ui, sans-serif; }",
       "#gs-airmap-box .gs-amb-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; font-weight: 600; letter-spacing: .08em; color: #ffd166; }",
       "#gs-airmap-box .gs-amb-x { width: 36px; height: 36px; border: 0; border-radius: 8px; background: #22343c; color: #fff; font-size: 16px; cursor: pointer; }",
       "#gs-airmap-box .gs-amb-body { overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; padding: 0 8px; flex: 1 1 auto; min-height: 0; }",

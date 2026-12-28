@@ -51,7 +51,7 @@ input,select{width:100%;min-width:0;height:44px;border:1px solid #354666;border-
 #leaflet-map{position:absolute;inset:0;background:#101827;z-index:0}
 .map-attribution{position:absolute;right:0;bottom:0;z-index:500;background:#07101dcc;color:#e2e8f0;font-size:11px;padding:3px 8px;pointer-events:none}
 .leaflet-control-zoom a{background:#0d1628!important;color:#f3d58a!important;border-color:#354666!important}
-.map-shell.map-fullscreen,.map-shell:fullscreen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:2000;border:0;border-radius:0;display:flex;flex-direction:column}
+.map-shell.map-fullscreen,.map-shell:fullscreen{position:fixed;inset:0;width:100vw;height:100svh;z-index:2000;border:0;border-radius:0;display:flex;flex-direction:column}
 .map-shell.map-fullscreen .map-body,.map-shell:fullscreen .map-body{flex:1;height:auto;min-height:0}
 html.map-lock{overflow:hidden}
 .presentation{position:absolute;z-index:600;left:50%;bottom:28px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:#091220f5;border:1px solid #8d713b;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0009}
@@ -100,13 +100,13 @@ html.map-lock{overflow:hidden}
 .existing-grid a{display:flex;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#091220;color:var(--text);font-size:14px}
 .existing-grid a:hover{border-color:var(--gold);text-decoration:none}
 .footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:48px;padding:24px 0;font-size:14px}
-.popup{position:fixed;z-index:3000;left:50%;top:50%;width:min(900px,calc(100vw - 32px));height:min(780px,calc(100dvh - 40px));transform:translate(-50%,-50%);display:flex;flex-direction:column;background:#0b1425;border:1px solid #8d713b;border-radius:13px;box-shadow:0 24px 80px #000c;overflow:hidden;min-width:280px;min-height:0;resize:both}
+.popup{position:fixed;z-index:3000;left:50%;top:50%;width:min(900px,calc(100vw - 32px));height:min(780px,calc(100svh - 40px));transform:translate(-50%,-50%);display:flex;flex-direction:column;background:#0b1425;border:1px solid #8d713b;border-radius:13px;box-shadow:0 24px 80px #000c;overflow:hidden;min-width:280px;min-height:0;resize:both}
 .popup-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line);background:#111d33;cursor:move;touch-action:none;flex:none}
 .popup-head h2{font-size:20px;min-width:0;overflow-wrap:anywhere}
 .popup-controls{display:flex;gap:5px;flex:none}.popup-controls button{width:34px;height:34px;border:1px solid #354666;border-radius:7px;background:#091220;color:var(--text);padding:0;font-size:16px}
 .popup-body{padding:20px;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
 .popup.minimized{height:auto!important;min-height:0!important;resize:none}.popup.minimized .popup-body,.popup.minimized .popup-resize{display:none}
-.popup.full{left:0!important;top:0!important;width:100vw!important;height:100dvh!important;transform:none!important;border-radius:0;resize:none}
+.popup.full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;transform:none!important;border-radius:0;resize:none}
 .popup.full .popup-resize{display:none}
 .popup-resize{position:absolute;right:0;bottom:0;width:24px;height:24px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#e2b857 51%,transparent 58%,transparent 68%,#e2b857 69%,transparent 76%);z-index:2}
 .detail-image{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:10px}
@@ -151,7 +151,7 @@ html.map-lock{overflow:hidden}
  .era-head h3{font-size:21px}.era-count{font-size:12px}
  .views,.existing-grid{grid-template-columns:minmax(0,1fr)}
  .debate{padding:14px}
- .popup{width:calc(100vw - 16px);height:calc(100dvh - 24px);min-width:0}
+ .popup{width:calc(100vw - 16px);height:calc(100svh - 24px);min-width:0}
  .popup-head{padding:10px 10px 10px 14px}.popup-head h2{font-size:17px}.popup-controls button{width:30px;height:32px}
  .popup-body{padding:14px}
  .presentation{bottom:22px;padding:10px}.presentation-actions{flex-wrap:wrap;gap:5px}

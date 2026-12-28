@@ -169,7 +169,7 @@
 @media (max-width: 800px) {
   .gs-mesh-chat-input,
   .gs-mesh-chat-draft { font-size: 16px; }
-  .gs-mesh-chat-log { max-height: 36vh; }
+  .gs-mesh-chat-log { max-height: 36svh; }
   .gs-mesh-chat-toggle,
   .gs-mesh-chat-submit { min-height: 40px; }
 }

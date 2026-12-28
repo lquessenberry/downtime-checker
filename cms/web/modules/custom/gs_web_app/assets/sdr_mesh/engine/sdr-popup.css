@@ -99,7 +99,7 @@
 .gsr-wb-title span { color: #38bdf8; font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gsr-wb .gsr-wb-close { position: static; flex: 0 0 auto; width: 34px; height: 34px; min-width: 34px; font-size: 20px; line-height: 1; color: #cbd5e1; background: #162130; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px; cursor: pointer; }
 .gsr-wb .gsr-wb-close:hover { border-color: #38bdf8; color: #e2e8f0; }
-.gsr-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 6px 8px 6px; background: #0f1722; border-bottom: 1px solid rgba(148, 163, 184, 0.18); flex: 0 0 auto; max-height: 40vh; overflow-y: auto; scrollbar-width: thin; }
+.gsr-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 6px 8px 6px; background: #0f1722; border-bottom: 1px solid rgba(148, 163, 184, 0.18); flex: 0 0 auto; max-height: 40svh; overflow-y: auto; scrollbar-width: thin; }
 .gsr-tabs button { min-width: 0; min-height: 34px; padding: 6px 4px; font: inherit; font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; color: #94a3b8; background: #0b1117; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 4px; cursor: pointer; white-space: normal; overflow-wrap: anywhere; text-align: center; }
 .gsr-tabs button:hover, .gsr-tabs button:focus-visible { border-color: rgba(56, 189, 248, 0.6); color: #e2e8f0; outline: none; }
 .gsr-tabs button[aria-selected="true"] { color: #e2e8f0; border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
@@ -169,10 +169,8 @@
     right: 0;
     bottom: 0;
     width: 100%;
-    max-height: 72vh;
-    max-height: 72dvh;
-    height: 72vh;
-    height: 72dvh;
+    max-height: 72svh;
+    height: 72svh;
     z-index: 60;
     border-radius: 14px 14px 0 0;
     border-left: 0;
@@ -215,7 +213,7 @@
 .gsr-card-msgs p { margin: 0; color: #cbd5e1; overflow-wrap: anywhere; }
 .gsr-card-msgs time { color: #94a3b8; margin-right: 4px; }
 @media (max-width: 800px) {
-  .gsr-tabs { max-height: 30vh; }
+  .gsr-tabs { max-height: 30svh; }
   .gsr-input.gsr-num { width: 64px; }
   .gsr-btn.gsr-xs, .gsr-wb .gsr-btn.gsr-xs { min-height: 32px; }
 }
@@ -395,7 +393,7 @@
 @media (max-width: 800px) {
   .gsr-wb .gsr-wb-min { width: 40px; height: 40px; min-width: 40px; }
   /* Taller sheet on phones so WORLD FREQS ZIP / location search and the decoder are on screen. */
-  .gsr-wb { max-height: 90vh; max-height: 90dvh; height: 90vh; height: 90dvh; }
+  .gsr-wb { max-height: 90svh; height: 90svh; }
   .gsr-wb.is-min { bottom: 0; padding-bottom: env(safe-area-inset-bottom); height: auto !important; }
   .gsr-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -424,17 +422,17 @@
 @media (max-width: 800px) {
   #sdr-freq-search-popup.gsr-freq-popup { z-index: 64; }
   /* Leave the SDR Workbench title bar visible above the Frequency Search sheet. */
-  #sdr-freq-search-popup.gsr-freq-popup { max-height: 86vh; max-height: 86dvh; height: 86vh; height: 86dvh; }
+  #sdr-freq-search-popup.gsr-freq-popup { max-height: 86svh; height: 86svh; }
   #sdr-freq-search-popup.gsr-freq-popup.is-min { height: auto !important; }
 }
 /* GS-237: a dragged popup switches to position: fixed with bottom: auto, so without a set height it
    grew to fit all its content (e.g. hundreds of frequency rows) and ran off the bottom of the
    screen, where its lower controls could not be reached. Keep the normal height and scroll inside. */
 @media (min-width: 801px) {
-  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: calc(100vh - 88px) !important; height: calc(100dvh - 88px) !important; max-height: calc(100vh - 8px) !important; max-height: calc(100dvh - 8px) !important; }
+  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: calc(100svh - 88px) !important; max-height: calc(100svh - 8px) !important; }
 }
 @media (max-width: 800px) {
-  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: 86vh !important; height: 86dvh !important; max-height: calc(100vh - 8px) !important; max-height: calc(100dvh - 8px) !important; }
+  .gsr-wb.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: 86svh !important; max-height: calc(100svh - 8px) !important; }
 }
 
 /* GS-238: Mayhem Mobile client-side decoders (TRUNKED, DIGITAL TV, SATELLITES) */
@@ -458,7 +456,7 @@
 .gsr-scan-bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(46, 204, 113, 0.25); pointer-events: none; transition: width 200ms linear; }
 .gsr-scan-prog span { position: relative; z-index: 1; }
 .gsr-tv-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #04070d; border: 1px solid rgba(110, 175, 255, 0.28); border-radius: 6px; overflow: hidden; margin: 8px 0; display: flex; align-items: center; justify-content: center; }
-.gsr-tv-stage.is-tv-fs, .gsr-tv-stage:fullscreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; aspect-ratio: auto !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; border: 0 !important; background: #000 !important; }
+.gsr-tv-stage.is-tv-fs, .gsr-tv-stage:fullscreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100svh !important; aspect-ratio: auto !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; border: 0 !important; background: #000 !important; }
 .gsr-tv-canvas { width: 100%; height: 100%; object-fit: contain; display: block; background: #04070d; }
 .gsr-tv-osd { position: absolute; left: 8px; top: 8px; right: 8px; padding: 4px 8px; border-radius: 4px; background: rgba(4, 9, 18, 0.72); color: #e2f0ff; font-size: 11px; pointer-events: none; }
 .gsr-tv-fsbar { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; z-index: 2; }
@@ -470,7 +468,7 @@
 .gsr-tv-card-main { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
 .gsr-tv-card-main span { font-size: 10px; color: rgba(200, 224, 255, 0.7); }
 .gsr-tv-card-sub, .gsr-tv-card-epg { width: 100%; font-size: 10px; color: #9ec5ff; }
-.gsr-tvpop { width: min(640px, calc(100vw - 24px)); left: 16px; top: 68px; right: auto; height: auto; max-height: calc(100vh - 84px); z-index: 48; }
+.gsr-tvpop { width: min(640px, calc(100vw - 24px)); left: 16px; top: 68px; right: auto; height: auto; max-height: calc(100svh - 84px); z-index: 48; }
 .gsr-tvpop-body { padding: 10px; overflow: auto; }
 .gsr-tv-sub { font-size: 10px; color: rgba(190, 220, 255, 0.75); margin-left: 8px; }
 .gsr-sat-presets { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
@@ -489,17 +487,17 @@
 
 /* GS-245: Pop-Out TV is its own floating window on <body>, sized to its content, placed beside
    SDR Workbench so the TUNER & WATERFALL view stays visible. */
-#sdr-tv-popup.gsr-tvpop { position: fixed; bottom: auto; right: auto; height: auto !important; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); z-index: 66; }
-#sdr-tv-popup.gsr-tvpop.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: auto !important; max-height: calc(100vh - 16px) !important; max-height: calc(100dvh - 16px) !important; }
-#sdr-tv-popup.gsr-tvpop.gsa-popup-fs { height: 100vh !important; height: 100dvh !important; max-height: none !important; }
+#sdr-tv-popup.gsr-tvpop { position: fixed; bottom: auto; right: auto; height: auto !important; max-height: calc(100svh - 16px); z-index: 66; }
+#sdr-tv-popup.gsr-tvpop.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { height: auto !important; max-height: calc(100svh - 16px) !important; }
+#sdr-tv-popup.gsr-tvpop.gsa-popup-fs { height: 100svh !important; max-height: none !important; }
 #sdr-tv-popup .gsr-wb-head, #sdr-tv-popup .gsr-wb-head * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #sdr-tv-popup .gsr-wb-head { cursor: move; touch-action: none; }
 #sdr-tv-popup .gsr-tvpop-body { flex: 0 1 auto; min-height: 0; }
 #sdr-tv-popup.gsr-tvpop.gsa-popup-fs .gsr-tvpop-body { flex: 1 1 auto; }
 #sdr-tv-popup.is-min .gsr-tvpop-body { display: none !important; }
 @media (max-width: 800px) {
-  #sdr-tv-popup.gsr-tvpop { top: 6px; left: 6px; right: 6px; bottom: auto; width: auto; max-height: 62vh; max-height: 62dvh; }
-  #sdr-tv-popup.gsr-tvpop.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { max-height: 62vh !important; max-height: 62dvh !important; }
+  #sdr-tv-popup.gsr-tvpop { top: 6px; left: 6px; right: 6px; bottom: auto; width: auto; max-height: 62svh; }
+  #sdr-tv-popup.gsr-tvpop.gsa-dragged:not(.is-min):not(.gsa-popup-fs) { max-height: 62svh !important; }
 }
 /* GS-245: live ATSC signal meter + RF amp / gain controls on the TV tab and Pop-Out TV */
 .gsr-tv-meter { margin: 6px 0; padding: 7px 9px; border-radius: 5px; background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(110, 175, 255, 0.25); font-size: 10.5px; color: #cfe3ff; }
@@ -555,7 +553,7 @@
 .gsr-sb-pri.is-pri { background: rgba(234, 179, 8, 0.24); color: #fde047; border-color: rgba(250, 204, 21, 0.6); font-weight: 700; }
 .gsr-sb-banks { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(148, 163, 184, 0.2); gap: 5px; align-items: center; }
 .gsr-sb-bname { max-width: 145px; font-size: 11px; padding: 3px 6px; }
-#sdr-fpv-popout.is-fullscreen { left: 8px !important; top: 8px !important; width: calc(100vw - 16px) !important; height: calc(100vh - 16px) !important; max-width: none !important; z-index: 9999; }
+#sdr-fpv-popout.is-fullscreen { left: 8px !important; top: 8px !important; width: calc(100vw - 16px) !important; height: calc(100svh - 16px) !important; max-width: none !important; z-index: 9999; }
 
 /* ---- GS-249: Remote SDR bridge panel, Public MQTT badge, Mesh Telemetry Sparklines ---- */
 .gsr-remote-card { border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; background: rgba(15, 23, 42, 0.72); padding: 10px 12px; margin-bottom: 12px; }

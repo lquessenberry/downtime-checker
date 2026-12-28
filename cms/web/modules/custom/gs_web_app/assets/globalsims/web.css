@@ -182,7 +182,7 @@ body.sims-web .sw-window .sw-old-control{display:none!important}
 body.sims-web .sw-ctl{display:inline-flex!important;align-items:center;justify-content:center;position:static!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;margin:0!important;border:1px solid #3a4d70!important;border-radius:7px!important;background:#0d1628!important;color:#e8edf6!important;font:16px/1 system-ui,sans-serif!important;cursor:pointer}
 body.sims-web .sw-ctl:hover{border-color:var(--gold2)!important}
 body.sims-web .sw-window.is-floating{position:fixed!important;left:var(--sw-x)!important;top:var(--sw-y)!important;right:auto!important;bottom:auto!important;width:var(--sw-w)!important;height:var(--sw-h)!important;transform:none!important;margin:0!important;padding:0 14px 16px!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;overflow:auto!important;border-radius:12px!important;box-shadow:0 20px 70px #000b;background:#0b1424!important;z-index:var(--sw-z,100)!important}
-body.sims-web .sw-window.is-floating.sw-full{left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;z-index:2147483000!important}
+body.sims-web .sw-window.is-floating.sw-full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0!important;z-index:2147483000!important}
 body.sims-web .sw-window.sw-min{height:auto!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
 body.sims-web .sw-window.sw-min>:not(.sw-drag){display:none!important}
 body.sims-web .sw-window.sw-min>.sw-drag{margin-bottom:0!important}
@@ -275,7 +275,7 @@ body.sims-web .sw-window.sw-primary:not(.is-floating)>.sw-resize-se{display:bloc
 
 .card-actions > .btn{flex:1 1 0;min-width:0}
 .zoom-controls button{display:inline-flex;align-items:center;justify-content:center;padding:0}
-#map-wrap.map-fullscreen{position:fixed!important;inset:0!important;z-index:90!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
+#map-wrap.map-fullscreen{position:fixed!important;inset:0!important;z-index:90!important;width:100vw!important;height:100svh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
 html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
 .map-full-bar{position:absolute;top:12px;left:12px;right:60px;z-index:9;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
 .map-full-bar>*{pointer-events:auto;box-shadow:0 4px 18px #0006}

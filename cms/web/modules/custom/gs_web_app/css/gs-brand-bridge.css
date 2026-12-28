@@ -11,7 +11,7 @@
 .gs-web-app-shell {
   position: relative;
   width: 100%;
-  min-height: calc(100vh - 140px);
+  min-height: calc(100svh - 140px);
   color-scheme: dark;
 
   /* Read Lee's gs_brand_* Drupal theme tokens first; uniform dark navy/slate strictly as fallbacks */

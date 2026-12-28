@@ -42,7 +42,7 @@
   right: 12px;
   top: 12px;
   width: min(360px, 92vw);
-  max-height: min(70vh, 640px);
+  max-height: min(70svh, 640px);
   overflow: auto;
   padding: 12px 14px;
   -webkit-overflow-scrolling: touch;
@@ -121,7 +121,7 @@
   position: fixed;
   z-index: 18;
   width: min(420px, calc(100vw - 24px));
-  max-height: min(58vh, 560px);
+  max-height: min(58svh, 560px);
   overflow: auto;
   padding: 12px;
   -webkit-overflow-scrolling: touch;
@@ -242,7 +242,7 @@
   position: fixed;
   z-index: 18;
   width: min(320px, calc(100vw - 24px));
-  max-height: min(44vh, 420px);
+  max-height: min(44svh, 420px);
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -321,7 +321,7 @@
     top: auto !important;
     bottom: calc(8px + env(safe-area-inset-bottom));
     width: auto;
-    max-height: 42vh;
+    max-height: 42svh;
   }
 .effects-ring-card #effects-ring-close{ width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 .effects-gz-label{ font-size: 12px; }}
@@ -355,7 +355,7 @@
     bottom: calc(44px + env(safe-area-inset-bottom, 0px));
     width: auto;
     height: auto;
-    max-height: 50vh;
+    max-height: 50svh;
   }
 .effects-results.mobile-sheet{
     left: 8px !important;
@@ -363,7 +363,7 @@
     top: auto !important;
     bottom: calc(8px + env(safe-area-inset-bottom));
     width: auto;
-    max-height: 58vh;
+    max-height: 58svh;
     transform: none !important;
     z-index: 9;
   }
