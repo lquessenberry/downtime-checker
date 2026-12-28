@@ -115,9 +115,8 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .card-body{flex:1 1 auto;padding:18px 18px 0}
 .card-body h3{font:600 20px/1.25 Georgia,serif;margin:0 0 9px;color:var(--text)}
 .card-body p{margin:0;color:var(--muted);font-size:15px}
-.card-actions{display:flex;gap:8px;margin-top:auto;padding:16px 18px 18px}
-.card-actions .btn{flex:1 1 0;padding-left:8px;padding-right:8px}
-.card-actions .picture-btn{flex:0 0 auto}
+.card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding:16px 18px 18px}
+.card-actions .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px;text-align:center;justify-content:center}
 .no-results{text-align:center;color:var(--muted);padding:30px}
 .footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 26px;color:var(--muted);font-size:13px;max-width:1600px;margin:auto}
 

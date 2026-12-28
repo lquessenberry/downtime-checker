@@ -6,7 +6,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "noglobe")
 VERSION = "ng20261228a-378"
-WEB_VERSION = "ng20261228c-378"
+WEB_VERSION = "ng20261228d-378"
 
 
 def read(path):

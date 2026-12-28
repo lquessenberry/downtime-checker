@@ -373,9 +373,7 @@
       var play = button("Play in 2D", "btn primary", function () { activate(L.key, true, true); });
       play.dataset.play = L.key;
       var gl = el("a", "btn", "Open in 3D"); gl.href = globeUrl(L.key);
-      var enlarge = button("Picture", "btn picture-btn", function () { openImage(L); });
-      enlarge.setAttribute("aria-label", "Enlarge picture: " + L.alt);
-      actions.appendChild(play); actions.appendChild(gl); actions.appendChild(enlarge);
+      actions.appendChild(play); actions.appendChild(gl);
       card.appendChild(actions);
       grid.appendChild(card);
     });
