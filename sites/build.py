@@ -678,7 +678,7 @@ def add_bible_tools(site, dest):
     """Interactive Bible Study Tools & Timelines (Release 2) — globalbiblehistory only (sites/bible-tools/).
     Loads after bible-atlas.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-tools.js", "bible-tools.css"):
+    for name in ("family-trees.js", "family-trees.css", "bible-tools.js", "bible-tools.css"):
         shutil.copyfile(os.path.join(BIBLE_TOOLS_DIR, name), os.path.join(dest, name))
     data_src = os.path.join(BIBLE_TOOLS_DIR, "data")
     data_dst = os.path.join(dest, "bible-tools", "data")
@@ -687,9 +687,9 @@ def add_bible_tools(site, dest):
     shutil.copytree(data_src, data_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         ('  <script src="/family-trees.js?v=%s"></script>\n  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v)),
          "bible tools script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n</head>' % v, "bible tools css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n  <link rel="stylesheet" href="/family-trees.css?v=%s" />\n</head>' % (v, v), "bible tools css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-geography", group: "group-bible-geography",',

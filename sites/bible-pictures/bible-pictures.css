@@ -92,3 +92,8 @@
 .bsp-study-thumb{display:block;max-width:280px;margin:6px 0;white-space:normal;text-align:left}
 .bsp-study-thumb img{display:block;width:100%;height:auto;max-height:180px;aspect-ratio:16/10;object-fit:contain;background:#0f172a;border-radius:6px}
 .bsp-study-caption{display:block;font-size:11px;line-height:1.3;font-weight:400;color:#cbd5e1;margin-top:2px}
+
+/* New study tool illustrations */
+.bsp-img[src*="/card-"] { aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+#btl-panel-btl-jesus-genealogy .btl-body > .bsp-card { order: 10; }
+.btl-body > .bsp-card:has(.bsp-img[src*="/card-"]) { width: min(100%, 680px); align-self: center; margin-left: auto; margin-right: auto; }

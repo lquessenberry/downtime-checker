@@ -383,10 +383,21 @@ async function tools(id){
  }
  else if(id==='btl-jesus-genealogy'){
    d=await get('/bible-reader/data/tools.json');const g=d.tools.JESUS_GENEALOGY;
-   const list=arr=>'<ol class="gene-list">'+(arr||[]).map(n=>'<li><b>'+esc(n.name)+'</b> <span class="scripture">'+esc(n.ref||'')+'</span>'+R.studyHtml('btl-jesus-genealogy',n.name+'|'+n.ref)+(n.luke&&n.luke!==n.ref?' <span class="scripture">· '+esc(n.luke)+'</span>':'')+(n.note?'<p>'+esc(n.note)+'</p>':'')+'</li>').join('')+'</ol>';
-   m.custom=section('Shared Ancestry',list(g.shared))+'<div class="compare">'+section('Matthew 1',list(g.left))+section('Luke 3',list(g.right))+'</div>';
-   const rest=Object.fromEntries(Object.entries(g).filter(([k])=>!['shared','left','right'].includes(k)));
-   if(Object.keys(rest).length)m.after=section('Comparing the Two Genealogies',valueHtml(rest));
+   const old=[...(g.shared||[]),...(g.left||[]),...(g.right||[])];
+   m.custom='<section class="panel"><div id="family-trees"></div></section>';
+   m.mount=()=>window.BibleFamilyTrees.mount($('#family-trees'),{picture:n=>{
+     const names=[n.base.toLowerCase()];
+     if(n.base==='David the king')names.push('king david');
+     const candidates=old.filter(o=>{
+       const on=String(o.name).toLowerCase();
+       return names.some(x=>on===x||on.startsWith(x+' ')||on.includes('('+x+')'));
+     });
+     const exact=candidates.find(o=>n.refs.includes(o.ref)||n.refs.includes(o.luke));
+     const chosen=exact||(candidates.length===1?candidates[0]:null);
+     if(!chosen)return '';
+     const p=R.studyPic('btl-jesus-genealogy',chosen.name+'|'+chosen.ref);
+     return p?img(p.src,p.title||n.name):'';
+   }});
    d=null;
  }
  else if(id==='btl-guided-stories'){

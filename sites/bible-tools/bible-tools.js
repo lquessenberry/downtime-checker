@@ -42,8 +42,8 @@
       desc: "Browse and search every Bible painting on the site by era or topic. Open a full-screen slideshow with auto-play, or show a painting's pin on the map." },
     { key: "btl-presentation-mode", name: "Presentation Mode + Laser Pointer", group: CAT_ID, sub: "Study Tools & Timelines", color: "#ef4444",
       desc: "Hide the menus for a clean TV or projector view. Use a red laser pointer or a spotlight to teach; press Escape to exit." },
-    { key: "btl-jesus-genealogy", name: "Genealogy of Jesus: Matthew vs. Luke", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
-      desc: "Side-by-side family tree and comparison table of Matthew 1 and Luke 3, from Adam and Abraham through David to Jesus, with the women Matthew names and an explanation of the two lines." },
+    { key: "btl-jesus-genealogy", name: "Jesus, Mary & Joseph Genealogy Family Trees", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "Visual family trees of Jesus, Mary, and Joseph: Matthew 1 follows Joseph’s legal and royal line through Solomon, and Luke 3 follows Mary’s biological line through Nathan, back to Adam and God." },
   ];
 
   var defByKey = {};
@@ -2852,159 +2852,26 @@
 
   function openJesusGenealogy() {
     var key = "btl-jesus-genealogy";
-    var p = createPanel(key, "Genealogy of Jesus: Matthew vs. Luke", { wide: true });
+    var p = createPanel(key, "Jesus, Mary & Joseph Genealogy Family Trees", { wide: true });
     p.root.classList.add("btl-jg-panel");
     gsRestore(p, false);
     if (p.inited) return Promise.resolve();
     p.inited = true;
-    var D = JESUS_GENEALOGY;
-    var query = "", view = "tree", fullRoot = false;
-    var women = [
-      ["Tamar", "Matthew 1:3", "Mother of Phares and Zara by Judah (Genesis 38)."],
-      ["Rahab", "Matthew 1:5", "The woman of Jericho who trusted the God of Israel; mother of Boaz (Joshua 2; 6:25)."],
-      ["Ruth", "Matthew 1:5", "The faithful Moabitess, wife of Boaz and great-grandmother of David (Ruth 4:13–17)."],
-      ["Bathsheba", "Matthew 1:6", "Named by Matthew as “her that had been the wife of Urias”; mother of Solomon (2 Samuel 12:24)."],
-      ["Mary", "Matthew 1:16", "The virgin mother of Jesus, who was conceived by the Holy Ghost (Matthew 1:18–23; Luke 1:26–38)."]
-    ];
-    p.body.innerHTML =
-      '<div class="btl-note">Two Gospel accounts, one Savior. Matthew presents Jesus as the promised King, the son of David and of Abraham. Luke traces His human ancestry back through David to Adam, and to God.</div>' +
-      '<div class="btl-row"><input type="search" class="btl-input btl-jg-search" placeholder="Search a name (e.g. David, Ruth, Nathan, Zerubbabel)" aria-label="Search the genealogy of Jesus" />' +
-      '<select class="btl-select btl-jg-filter" aria-label="Filter genealogy"><option value="all">All names</option><option value="women">Women named by Matthew</option><option value="kings">Kings of Judah</option><option value="both">Names in both branches</option></select></div>' +
-      '<div class="btl-row" role="group" aria-label="Genealogy view"><button type="button" class="btl-btn is-active" data-jg-view="tree">Family Tree</button><button type="button" class="btl-btn is-muted" data-jg-view="table">Comparison Table</button><button type="button" class="btl-btn is-muted" data-jg-view="why">Why Do Matthew &amp; Luke Differ?</button></div>' +
-      '<div class="btl-meta btl-jg-count" aria-live="polite"></div><div class="btl-jg-content"></div>';
-    var content = p.body.querySelector(".btl-jg-content");
-    var filter = p.body.querySelector(".btl-jg-filter");
-
-    function norm(s) { return String(s || "").toLowerCase(); }
-    function base(n) { return norm(n).replace(/\s*\(.*$/, "").trim(); }
-    function both(x) {
-      var b = base(x.name);
-      if (b === "jesus christ") return true;
-      return D.left.some(function (a) { return base(a.name) === b; }) && D.right.some(function (a) { return base(a.name) === b; });
-    }
-    function match(x) {
-      var f = filter.value;
-      if (f === "women") return false;
-      if (f === "kings" && !(D.left.indexOf(x) >= 0 && /King/.test(x.note || ""))) return false;
-      if (f === "both" && !( (D.left.indexOf(x) >= 0 || D.right.indexOf(x) >= 0) && both(x))) return false;
-      var q = norm(query).trim();
-      return !q || norm([x.name, x.ref, x.luke || "", x.note || ""].join(" ")).indexOf(q) >= 0;
-    }
-    function filtering() { return !!norm(query).trim() || filter.value !== "all"; }
-    function node(x, cls) {
-      return '<button type="button" class="btl-jg-node ' + (cls || "") + (x.inferred ? " is-inferred" : "") + '" data-jg-ref="' + esc(x.ref) + '" title="Read ' + esc(x.ref) + '">' +
-        '<span class="btl-jg-name">' + esc(x.name) + '</span>' +
-        studyPic(cls === "is-woman" ? "btl-jesus-genealogy|woman|" + x.name : "btl-jesus-genealogy|" + x.name + "|" + x.ref) +
-        '<span class="btl-jg-ref">' + esc(x.ref) + (x.luke ? ' · ' + esc(x.luke) : '') + '</span>' +
-        (x.note ? '<span class="btl-jg-note">' + esc(x.note) + '</span>' : '') + '</button>';
-    }
-    function womenHtml() {
-      var q = norm(query).trim();
-      var list = women.filter(function (w) {
-        if (filter.value === "kings" || filter.value === "both") return false;
-        return !q || norm(w.join(" ")).indexOf(q) >= 0;
+    var host = document.createElement("div");
+    p.body.appendChild(host);
+    var old = [].concat(JESUS_GENEALOGY.shared || [], JESUS_GENEALOGY.left || [], JESUS_GENEALOGY.right || []);
+    root.BibleFamilyTrees.mount(host, { picture: function (n) {
+      var names = [n.base.toLowerCase()];
+      if (n.base === "David the king") names.push("king david");
+      var candidates = old.filter(function (o) {
+        var on = String(o.name).toLowerCase();
+        return names.some(function (x) { return on === x || on.indexOf(x + " ") === 0 || on.indexOf("(" + x + ")") >= 0; });
       });
-      if (!list.length) return "";
-      return '<div class="btl-jg-section"><div class="btl-jg-heading">The Women Matthew Names</div><div class="btl-jg-women">' +
-        list.map(function (w) { return node({ name: w[0], ref: w[1], note: w[2] }, "is-woman"); }).join("") + '</div></div>';
-    }
-    function whyHtml() {
-      return '<div class="btl-jg-section btl-jg-why"><div class="btl-jg-heading">Why Do Matthew &amp; Luke Differ?</div>' +
-        '<p><b>Matthew 1 — the royal, legal line through Joseph.</b> Matthew begins with Abraham and follows David’s son Solomon through the kings of Judah to Joseph, the husband of Mary. By naming Jesus as His son and taking Mary as his wife, Joseph gave Jesus the legal right to the throne of David (Matthew 1:20–25).</p>' +
-        '<p><b>Luke 3 — the biological line through Mary.</b> Luke names a different father, Heli, and follows David’s son Nathan all the way back to Adam, “the son of God.” The classic explanation is that Heli was Mary’s father. Luke carefully says Jesus was “as was supposed” the son of Joseph, and the rest of the list traces Mary’s family. This shows that Jesus was truly descended from David according to the flesh (Romans 1:3).</p>' +
-        '<p><b>The curse on Jeconiah.</b> Jeremiah 22:30 declared that no descendant of Jeconiah would prosper sitting on the throne of David. Joseph belonged to Jeconiah’s line, but Jesus was not Joseph’s biological son. He was conceived by the Holy Ghost and born of Mary (Matthew 1:18–20; Luke 1:34–35). Through Mary, Jesus descended from David by way of Nathan, not through Jeconiah. Thus He received the legal right to David’s throne through Joseph, while His birth did not come under the curse pronounced on Jeconiah’s offspring.</p>' +
-        '<p><b>Other differences.</b> Matthew arranges his list into three sets of fourteen generations (Matthew 1:17) and leaves out some intervening kings, as a comparison with 1 Chronicles 3 shows. Luke gives a fuller list and reads backward in time. Both Gospels agree that Jesus is the Son of David, born of the virgin Mary, and the Christ.</p>' +
-        '<p class="btl-meta">Scripture does not explicitly call Heli the father of Mary; this is the widely held classic explanation. Some Christians instead understand Luke as recording Joseph’s legal ancestry in another way. Either reading affirms the same truth about Jesus.</p>' +
-        '<div class="btl-row">' + refButtons("Matthew 1:1–17; Luke 3:23–38; Jeremiah 22:28–30; Luke 1:30–35") + '</div></div>';
-    }
-    function column(list, side) {
-      var out = [];
-      var lastGroup = 0;
-      list.forEach(function (x) {
-        if (!match(x)) return;
-        if (side === "left" && x.group !== lastGroup) {
-          lastGroup = x.group;
-          out.push('<div class="btl-jg-group">' + (x.group === 2 ? "Set 2 of 14 · Solomon to Jeconiah and the Babylonian captivity" : "Set 3 · From the Babylonian captivity to Christ") + '</div>');
-        }
-        out.push(node(x, side === "left" ? "is-matthew" : "is-luke"));
-      });
-      return out.length ? out.join("") : '<div class="btl-meta">No matching names.</div>';
-    }
-    function render() {
-      var filteringNow = filtering();
-      var rootList = D.shared.filter(function (x) { return filteringNow ? match(x) : (fullRoot || x.major); });
-      var lc = D.left.filter(match).length, rc = D.right.filter(match).length;
-      var sc = D.shared.filter(match).length;
-      p.body.querySelector(".btl-jg-count").textContent = filteringNow ?
-        (filter.value === "women" ? "Showing the women named in Matthew 1." : "Matches: " + sc + " in the shared root · " + lc + " in Matthew’s branch · " + rc + " in Luke’s branch") :
-        "Names follow the KJV, with familiar Old Testament spellings in parentheses. Select a name to read its Scripture.";
-      if (view === "why") { content.innerHTML = whyHtml(); wire(); return; }
-      var html = "";
-      if (view === "tree") {
-        if (rootList.length) {
-          html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div>' +
-            '<div class="btl-jg-root">' + rootList.map(function (x, i) {
-              return (i ? '<span class="btl-jg-arrow" aria-hidden="true">→</span>' : '') + node(x, "is-root");
-            }).join("") + '</div>';
-          if (!filteringNow) html += '<div class="btl-row"><button type="button" class="btl-btn is-muted btl-jg-expand">' + (fullRoot ? "Show main ancestors only" : "Show all " + D.shared.length + " ancestors from Adam to David") + '</button></div>';
-          html += '<div class="btl-meta">Matthew’s first set of 14 generations runs from Abraham to David (Matthew 1:2–6, 17). Luke continues before Abraham back to Adam, “the son of God” (Luke 3:34–38).</div></div>';
-        }
-        html += '<div class="btl-jg-cols">' +
-          '<div class="btl-jg-col"><div class="btl-jg-heading is-matthew">Matthew 1 · Royal Legal Line</div><div class="btl-meta">Solomon → Kings of Judah → Jeconiah → Zerubbabel → Joseph, legal father of Jesus</div>' + column(D.left, "left") + '</div>' +
-          '<div class="btl-jg-col"><div class="btl-jg-heading is-luke">Luke 3 · Biological Line</div><div class="btl-meta">Nathan → Heli → Mary → Jesus</div>' + column(D.right, "right") + '</div>' +
-          '</div>';
-        html += '<div class="btl-jg-final">Jesus Christ · Son of David, Son of Abraham, Son of God</div>';
-        html += womenHtml();
-        html += '<details class="btl-jg-details"><summary>Why Do Matthew &amp; Luke Differ?</summary>' + whyHtml() + '</details>';
-      } else {
-        html += '<div class="btl-jg-section"><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th></th><th>Matthew 1</th><th>Luke 3</th></tr></thead><tbody>' +
-          '<tr><td>Line traced</td><td>Royal, legal line through Joseph</td><td>Biological line through Mary</td></tr>' +
-          '<tr><td>Son of David</td><td>Solomon</td><td>Nathan</td></tr>' +
-          '<tr><td>Direction</td><td>Forward, from Abraham to Jesus</td><td>Backward, from Jesus to Adam and God</td></tr>' +
-          '<tr><td>Emphasis</td><td>Jesus, the promised King and Messiah</td><td>Jesus, the Savior of all mankind</td></tr>' +
-          '</tbody></table></div></div>';
-        if (rootList.length) {
-          html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>Name</th><th>Scripture</th></tr></thead><tbody>' +
-            (filteringNow ? rootList : D.shared).map(function (x) { return '<tr><td>' + esc(x.name) + studyPic("btl-jesus-genealogy|" + x.name + "|" + x.ref) + '</td><td>' + esc(x.ref) + ' · ' + esc(x.luke) + '</td></tr>'; }).join("") +
-            '</tbody></table></div></div>';
-        }
-        var L = D.left.filter(match), R = D.right.filter(match);
-        html += '<div class="btl-jg-section"><div class="btl-jg-heading">From King David to Jesus</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>#</th><th>Matthew 1 · Solomon</th><th>Luke 3 · Nathan</th></tr></thead><tbody>';
-        for (var i = 0; i < Math.max(L.length, R.length); i++) {
-          html += '<tr><td>' + (i + 1) + '</td><td>' + (L[i] ? node(L[i], "is-matthew") : "") + '</td><td>' + (R[i] ? node(R[i], "is-luke") : "") + '</td></tr>';
-        }
-        if (!L.length && !R.length) html += '<tr><td colspan="3">No matching names in either branch.</td></tr>';
-        html += '</tbody></table></div></div>' + womenHtml();
-      }
-      content.innerHTML = html;
-      wire();
-    }
-    function wire() {
-      wireRefButtons(content);
-      content.querySelectorAll("[data-jg-ref]").forEach(function (b) {
-        b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-jg-ref")); });
-      });
-      var ex = content.querySelector(".btl-jg-expand");
-      if (ex) ex.addEventListener("click", function () { fullRoot = !fullRoot; render(); });
-    }
-    p.body.querySelector(".btl-jg-search").addEventListener("input", function (ev) {
-      query = ev.target.value;
-      if (view === "why") setView("tree"); else render();
-    });
-    filter.addEventListener("change", function () { if (view === "why") setView("tree"); else render(); });
-    function setView(v) {
-      view = v;
-      p.body.querySelectorAll("[data-jg-view]").forEach(function (b) {
-        var on = b.getAttribute("data-jg-view") === v;
-        b.classList.toggle("is-active", on);
-        b.classList.toggle("is-muted", !on);
-      });
-      render();
-    }
-    p.body.querySelectorAll("[data-jg-view]").forEach(function (b) {
-      b.addEventListener("click", function () { setView(b.getAttribute("data-jg-view")); });
-    });
-    render();
+      var chosen = candidates.find(function (o) { return n.refs.indexOf(o.ref) >= 0 || n.refs.indexOf(o.luke) >= 0; }) || (candidates.length === 1 ? candidates[0] : null);
+      if (!chosen || !root.GsaBibleStudyPic) return "";
+      var pic = root.GsaBibleStudyPic.get("btl-jesus-genealogy|" + chosen.name + "|" + chosen.ref);
+      return pic ? '<img src="' + esc(pic.src) + '" alt="' + esc(pic.title || n.name) + '" loading="lazy">' : "";
+    } });
     return Promise.resolve();
   }
 
