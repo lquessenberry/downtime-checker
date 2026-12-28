@@ -18,16 +18,23 @@ async function churches(id){
  const m=newModel(),view=current('both'),ages=d.churchAges;
  m.controls=switcher(churchViews,view);
  m.cardClass=view==='both'?'single':'';
- function historical(c,h){
-   return '<div class="church-part"><div class="eyebrow orange">1st-Century Historical · '+esc(c.ref)+'</div>'+
+ function historical(c,h,cardDate){
+   const norm=x=>String(x||'').replace(/\s+/g,' ').trim().toLowerCase();
+   const same=norm(c.ref)===norm(cardDate);
+   return '<div class="church-part"><div class="eyebrow orange">1st-Century Historical'+(same||!c.ref?'':' · '+esc(c.ref))+'</div>'+
    (h?.meaning?'<p class="muted">Meaning: '+esc(h.meaning)+'</p>':'')+
    para(h?.detail||c.context)+
    '<div class="letter">'+d.columns.filter(col=>col.key!=='context').map(col=>'<div><b>'+esc(col.label)+'</b><p>'+esc(c[col.key])+'</p></div>').join('')+'</div>'+
    (c.cityHistory||[]).map(x=>'<div class="history-match"><h4>'+esc(x.title)+' <span class="scripture">'+esc(x.ref)+'</span></h4>'+(x.quote?'<blockquote>'+esc(x.quote)+'</blockquote>':'')+para(x.history)+'</div>').join('')+
    gallery([...(c.cityVisuals||[]),...(h?.historicalVisuals||[])])+ '</div>';
  }
- function age(a){
-   return '<div class="church-part"><div class="eyebrow purple">Church Age · '+esc(a.dates)+'</div><h4 class="age-title">'+esc(a.title)+'</h4>'+
+ function age(a,cardTitle,cardDate){
+   const norm=x=>String(x||'').replace(/\s+/g,' ').trim().toLowerCase();
+   const sameDate=norm(a.dates)===norm(cardDate);
+   const title=norm(cardTitle);
+   const ageTitle=norm(a.title);
+   const sameTitle=ageTitle&&(title===ageTitle||title.endsWith(' — '+ageTitle)||title.endsWith(' - '+ageTitle));
+   return '<div class="church-part"><div class="eyebrow purple">Church Age'+(sameDate||!a.dates?'':' · '+esc(a.dates))+'</div>'+(sameTitle?'':'<h4 class="age-title">'+esc(a.title)+'</h4>')+
    '<p><span class="badge '+(a.faithful?'green':'')+'">'+esc(a.verdict)+'</span> '+esc(a.focus)+'</p>'+
    '<blockquote>'+esc(a.quote)+' <span class="scripture">'+esc(a.ref)+'</span></blockquote>'+para(a.text)+
    (a.prosperity?'<div class="callout prosperity"><h4>The Prosperity Gospel</h4>'+para(a.prosperity)+'</div>':'')+
@@ -39,10 +46,12 @@ async function churches(id){
  d.churches.forEach((c,i)=>{
    const a=ages.ages.find(x=>x.id===c.id)||ages.ages[i];
    const h=(p.sevenChurchesEras||[]).find(x=>String(x.name).replace(/^\d+\.\s*/,'').replace('Pergamos','Pergamum').toLowerCase()===c.id);
+   const cardTitle=c.name+(view!=='first'?' — '+a.title:'');
+   const cardDate=view==='first'?c.ref:a.dates;
    let html;
-   if(view==='first')html=historical(c,h);
-   else if(view==='historicist')html=age(a);
-   else html='<div class="compare">'+historical(c,h)+age(a)+'</div>';
+   if(view==='first')html=historical(c,h,cardDate);
+   else if(view==='historicist')html=age(a,cardTitle,cardDate);
+   else html='<div class="compare">'+historical(c,h,cardDate)+age(a,cardTitle,cardDate)+'</div>';
    const images=view==='historicist'?(a.visuals||[]):[...(c.cityVisuals||[]),...(view==='both'?(a.visuals||[]):[])];
    addEntry(m,c,{title:c.name+(view!=='first'?' — '+a.title:''),date:view==='first'?c.ref:a.dates,desc:view==='historicist'?a.text:(h?.summary||c.context),images,html});
  });
@@ -109,9 +118,12 @@ async function kingdoms(){
      pair=pair.filter(x=>ids.includes(x));pair.forEach(x=>used.add(x));groups.push(pair);
    }
  }else ids.forEach(id=>groups.push([id]));
- function detail(v,id){
+ function detail(v,id,cardTitle,cardDate){
    const s=d.stops[id];
-   let h='<div class="kingdom-part"><div class="eyebrow '+(v==='first'?'orange':'purple')+'">'+esc(d.views[v].name)+'</div><h3>'+esc(s.name)+'</h3><p class="date">'+esc(s.dateLabel)+'</p>'+gallery((s.visuals||[]).map(k=>d.visuals[k]))+para(s.history);
+   const norm=x=>String(x||'').replace(/\s+/g,' ').trim().toLowerCase();
+   const sameTitle=norm(s.name)===norm(cardTitle)||norm(s.short)===norm(cardTitle);
+   const sameDate=norm(s.dateLabel)===norm(cardDate);
+   let h='<div class="kingdom-part"><div class="eyebrow '+(v==='first'?'orange':'purple')+'">'+esc(d.views[v].name)+'</div>'+(sameTitle?'':'<h3>'+esc(s.name)+'</h3>')+(sameDate||!s.dateLabel?'':'<p class="date">'+esc(s.dateLabel)+'</p>')+gallery((s.visuals||[]).map(k=>d.visuals[k]))+para(s.history);
    const chs=chapter==='all'?d.chapters.filter(c=>c.id!=='all'):d.chapters.filter(c=>c.id===chapter);
    for(const ch of chs)h+=chapterHtml(ch,entry(v,id,ch.id),d.visuals);
    if(chapter==='dan11'){
@@ -123,13 +135,15 @@ async function kingdoms(){
  }
  for(const group of groups){
    const first=d.stops[group[0]];
+   const cardTitle=view==='both'?group.map(id=>d.stops[id].short||d.stops[id].name).filter((x,j,a)=>a.indexOf(x)===j).join(' / '):first.name;
+   const cardDate=first.dateLabel||'';
    let html='';
    if(view==='both'){
-     html='<div class="compare">'+views.map(v=>'<div>'+group.filter(id=>d.views[v].stops.includes(id)&&relevant(v,id)).map(id=>detail(v,id)).join('')+'</div>').join('')+'</div>';
-   }else html=detail(view,group[0]);
+     html='<div class="compare">'+views.map(v=>'<div>'+group.filter(id=>d.views[v].stops.includes(id)&&relevant(v,id)).map(id=>detail(v,id,cardTitle,cardDate)).join('')+'</div>').join('')+'</div>';
+   }else html=detail(view,group[0],cardTitle,cardDate);
    const pins=group.flatMap(id=>d.stops[id].pins||[]);
    const c=coords(pins[0])||coords(first.camera);
-   const i=addEntry(m,first,{title:view==='both'?group.map(id=>d.stops[id].short||d.stops[id].name).filter((x,j,a)=>a.indexOf(x)===j).join(' / '):first.name,coords:c,pin:false,images:(first.visuals||[]).map(k=>d.visuals[k]).filter(Boolean),desc:first.history,html});
+   const i=addEntry(m,first,{title:cardTitle,date:cardDate||undefined,coords:c,pin:false,images:(first.visuals||[]).map(k=>d.visuals[k]).filter(Boolean),desc:first.history,html});
    group.forEach(id=>index[id]=i);
    const seen=new Set();
    for(const id of group){
@@ -230,7 +244,11 @@ async function daniel(id){
  m.controls=switcher(prophecyViews,view);
  m.before=section(d.title,ruleHtml(d));
  addMilestones(m,d,view);
- m.after=(d.notes||[]).map(n=>section(n.title,(n.paragraphs||[]).map(p=>'<p><b>'+esc(p.label)+'</b> '+esc(p.text)+'</p>').join('')+'<p class="scripture">'+esc(refs(n.refs))+'</p>')).join('');
+ m.after=(d.notes||[]).map(n=>{
+   const paras=(n.paragraphs||[]).map(p=>'<p>'+(p.label?'<b>'+esc(p.label)+'</b> ':'')+esc(p.text)+'</p>').join('');
+   const views=(n.viewpoints||[]).length?'<div class="viewpoint-grid">'+n.viewpoints.map(v=>'<article class="viewpoint"><div class="eyebrow">'+esc(v.label)+'</div>'+(v.span?'<p class="date">'+esc(v.span)+'</p>':'')+(v.paragraphs||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'</article>').join('')+'</div>':'';
+   return section(n.title, paras+views+'<p class="scripture">'+esc(refs(n.refs))+'</p>');
+ }).join('');
  m.cardClass=view==='both'?'single':'';m.credit=d.credit;
  return m;
 }
