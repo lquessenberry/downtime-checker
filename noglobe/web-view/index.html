@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="No Globe: interactive Flat Earth tests, experiments and maps in 2D and 3D.">
+<meta name="theme-color" content="#070d1a">
+<title>No Globe — Website View</title>
+<link rel="icon" href="/favicon.png?v=__VERSION__" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=__VERSION__">
+<script>
+(function () {
+  if (/^\/app\/globe(?:\.html|\/|\/index\.html)?$/.test(location.pathname)) {
+    location.replace('/globe/' + location.search + location.hash);
+  }
+})();
+</script>
+<link id="gsa-fe-tests-css" rel="stylesheet" href="/flat-earth-tests.css?v=__VERSION__">
+<link id="gsa-seasons-css" rel="stylesheet" href="/flat-earth-seasons.css?v=__VERSION__">
+<link rel="stylesheet" href="/board.css?v=__VERSION__">
+<link rel="stylesheet" href="/web-view/web.css?v=__VERSION__">
+<script src="/web-view/boot.js?v=__VERSION__" defer></script>
+<script src="/web-view/flat2d.js?v=__VERSION__" defer></script>
+__SCRIPTS__
+<script src="/web-view/web.js?v=__VERSION__" defer></script>
+</head>
+<body data-version="__VERSION__">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="row1">
+    <a class="brand" href="#home" aria-label="No Globe home"><img src="/images/noglobe-logo.webp?v=__VERSION__" alt="" width="40" height="40"><span><span class="brand-name">No Globe</span><span class="brand-sub">noglobe.app</span></span></a>
+    <form id="search-form" role="search" class="search">
+      <input id="search" type="search" autocomplete="off" placeholder="Search tests, experiments and maps…" aria-label="Search tests, experiments and maps">
+    </form>
+    <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Categories"></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intro" id="home">
+    <div>
+      <h1>Explore and test the Flat Earth</h1>
+      <p>Run every experiment on the interactive 2D disc, or open the same layer in the 3D view.</p>
+    </div>
+    <div class="intro-actions">
+      <button type="button" class="btn" id="open-board">Message board</button>
+      <button type="button" class="btn" id="open-about">About this site</button>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace" aria-label="Interactive 2D map and experiments">
+    <div class="workspace-head">
+      <h2>Interactive 2D disc</h2>
+      <div class="map-tools">
+        <label class="tool-select">Base map
+          <select id="base-map"><option value="aerial">Aerial photos</option><option value="plain">Plain map</option></select>
+        </label>
+        <button type="button" class="btn small" id="grid-toggle" aria-pressed="true">Grid</button>
+        <button type="button" class="btn small" id="pop-map">Pop out map</button>
+      </div>
+    </div>
+    <div class="workspace-body stage" id="stage">
+      <div class="map-wrap" id="map-wrap">
+        <canvas id="disc" tabindex="0" aria-label="2D flat Earth disc. Drag to pan, use plus and minus to zoom, or tap to pick a point."></canvas>
+        <div class="zoom-controls">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-reset" aria-label="Show the whole disc">⤢</button>
+        </div>
+        <div class="map-foot"><span>Drag to pan · Double-click to zoom</span><span id="map-coords"></span></div>
+      </div>
+      <div class="panel-slot" id="panel-slot">
+        <div class="panel-empty" id="panel-empty">
+          <img src="/web-view/img/fe-sightline.webp?v=__VERSION__" alt="The schooner Te Vega sailing on the ocean" width="960" height="600">
+          <div>
+            <h3>Choose an experiment</h3>
+            <p>Turn on a layer below or choose a card. Its controls, comparisons and observations will appear here.</p>
+            <button type="button" class="btn primary" data-start="fe-sightline">Start the line-of-sight test</button>
+          </div>
+        </div>
+        <div id="custom-panel" class="custom-panel" hidden></div>
+      </div>
+    </div>
+    <div class="map-legend">
+      <span><i style="background:#7fd3ff"></i>Globe model</span>
+      <span><i style="background:#c792ea"></i>Flat model</span>
+      <span><i style="background:#ffd166"></i>Locations and Sun</span>
+    </div>
+  </section>
+
+  <section class="layers-section" id="layers">
+    <div class="section-head">
+      <h2>Layers</h2>
+      <div class="section-actions"><span id="active-count" class="muted">0 active</span><button type="button" class="btn small" id="clear-layers">Turn all off</button></div>
+    </div>
+    <div class="layer-list" id="layer-list"></div>
+  </section>
+
+  <div id="catalog"></div>
+  <p id="no-results" class="no-results" hidden>No tests or maps match your search.</p>
+</main>
+<footer class="footer"><a href="/">Landing page</a><span>No Globe · noglobe.app</span><a href="/app/globe/">3D view</a></footer>
+<noscript><p>Please enable JavaScript to use the interactive experiments.</p></noscript>
+</body>
+</html>

@@ -773,6 +773,9 @@
     if (sw && typeof MutationObserver === "function") {
       new MutationObserver(syncLayer).observe(sw, { attributes: true, attributeFilter: ["aria-pressed"] });
     }
+    document.addEventListener("ng-layer-change", function (ev) {
+      if (ev.detail && ev.detail.key === "board") syncLayer();
+    });
     syncLayer();
     refreshTicker();
     setInterval(refreshTicker, 5 * 60 * 1000);
