@@ -75,3 +75,6 @@ quietearth-web/__pycache__/
 !/globalhistory-web/
 !/globalhistory-web/**
 globalhistory-web/__pycache__/
+!/bigfoot-web/
+!/bigfoot-web/**
+bigfoot-web/__pycache__/
