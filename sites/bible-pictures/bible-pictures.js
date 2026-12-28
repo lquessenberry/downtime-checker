@@ -6804,7 +6804,7 @@
     "tabernacle-wilderness-sinai.jpg"
   ],
   "btl-tabernacle-priesthood|mercy": [
-    "events-tools-uzzah.jpg"
+    "events-tools-ark-mercy-seat.jpg"
   ],
   "btl-jesus-genealogy|Cainan|Genesis 11:10–26": [
     "creation-patriarchs-nippur.jpg"

@@ -260,3 +260,22 @@ dialog{width:96vw;min-width:0}
 .study-route-pictures{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
 .study-route-pictures>div{flex:1 1 150px;max-width:280px;min-width:0}
 td .study-picture{min-width:120px}
+
+/* Website View polish: equal-height cards, filled image frames, Daniel 11 viewpoints */
+.cards{align-items:stretch}
+.cards>.card{display:flex;flex-direction:column;height:100%}
+.cards>.card>.card-body{flex:1 1 auto}
+.cards>.card>.card-actions{margin-top:auto}
+.gallery img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;background:#080e1b}
+.gallery img[src*=".svg"]{object-fit:contain;background:#091121}
+.viewpoint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px;align-items:stretch}
+.viewpoint{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#0b1528;min-width:0;display:flex;flex-direction:column}
+.viewpoint .eyebrow{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px;color:var(--gold2)}
+.viewpoint .date{color:var(--gold2);margin:4px 0 8px}
+.viewpoint p{margin:0 0 10px}
+@media(min-width:1500px){.viewpoint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.viewpoint-grid{grid-template-columns:minmax(0,1fr)}.gallery img{aspect-ratio:16/10;height:auto}}
+
+.gallery:has(> figure:only-child){justify-items:center}
+.gallery:has(> figure:only-child) > figure{width:min(100%,760px)}
+.gallery img{max-height:420px}

@@ -154,7 +154,12 @@ function details(e,omit=[]){
  for(const [k,v] of Object.entries(e||{})){
    if(skip.has(k)||v==null||v===''||(Array.isArray(v)&&!v.length))continue;
    if(k==='events'&&Array.isArray(v)){
-     h+='<div class="events">'+v.map(ev=>'<div class="event"><span class="date">'+esc(dateOf(ev))+'</span><p>'+esc(ev.event||ev.desc||ev.text||'')+'</p>'+(ev.scripture?'<span class="scripture">'+esc(ev.scripture)+'</span>':'')+'</div>').join('')+'</div>';
+     const cardDate=String(dateOf(e)||'').replace(/\s+/g,' ').trim().toLowerCase();
+     h+='<div class="events">'+v.map(ev=>{
+       const ed=String(dateOf(ev)||'').replace(/\s+/g,' ').trim();
+       const same=cardDate&&ed.toLowerCase()===cardDate;
+       return '<div class="event">'+(ed&&!same?'<span class="date">'+esc(ed)+'</span>':'')+'<p>'+esc(ev.event||ev.desc||ev.text||'')+'</p>'+(ev.scripture?'<span class="scripture">'+esc(ev.scripture)+'</span>':'')+'</div>';
+     }).join('')+'</div>';
      continue;
    }
    if(k==='sQuote'||k==='verseText'||k==='quote'){h+='<blockquote>'+esc(v)+'</blockquote>';continue;}
@@ -217,6 +222,33 @@ function entriesHtml(m){
  R.state.limit=limit;
  return h;
 }
+function dedupeCardLabels(root){
+ if(!root)return;
+ const norm=x=>String(x||'').replace(/\s+/g,' ').trim().toLowerCase();
+ for(const card of root.querySelectorAll('article.card')){
+   const date=norm(card.querySelector('.card-head .date')?.textContent);
+   const title=norm(card.querySelector('.card-head h3')?.textContent);
+   for(const el of [...card.querySelectorAll('.card-body > p.scripture, .card-body > p.date, .card-body h3')]){
+     if(el.closest('figcaption'))continue;
+     const t=norm(el.textContent);
+     if((date&&t===date)||(title&&t===title))el.remove();
+   }
+ }
+}
+function dedupeCardImages(root){
+ if(!root)return;
+ for(const card of root.querySelectorAll('article.card, article.mini-card, article.location-card, article.feature')){
+   const seen=new Set();
+   for(const fig of card.querySelectorAll('figure')){
+     const im=fig.querySelector('img');
+     if(!im)continue;
+     const src=(im.getAttribute('src')||'').split('?')[0];
+     if(!src)continue;
+     if(seen.has(src))fig.remove();
+     else seen.add(src);
+   }
+ }
+}
 function renderEntries(){
  const box=$('#entry-list'),m=R.state.model;
  if(!box||!m)return;
@@ -227,6 +259,8 @@ function renderEntries(){
  box.innerHTML='<div class="cards '+(m.cardClass||'')+'">'+list.slice(0,limit).map(({e,i})=>card(e,i)).join('')+'</div>'+
  (list.length>limit?'<div class="more"><button class="btn" type="button" id="show-more">Show more ('+(list.length-limit)+' remaining)</button><span>Showing '+limit+' of '+list.length+'</span></div>':'')+
  (!list.length?'<p class="muted">No entries match this filter.</p>':'');
+ dedupeCardImages(box);
+ dedupeCardLabels(box);
 }
 function table(headers,rows){
  return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -1171,6 +1205,8 @@ function renderLayer(preserve=false){
  if(m.custom==null)renderEntries();
  drawMap(!preserve||!st.bounds);
  if(m.mount)m.mount();
+ dedupeCardImages(main());
+ dedupeCardLabels(main());
  if(preserve)window.scrollTo(0,y);
 }
 async function refreshSpecial(){
