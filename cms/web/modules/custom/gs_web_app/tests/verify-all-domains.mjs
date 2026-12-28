@@ -300,6 +300,72 @@ async function run() {
       check(pageErrors.length === 0 && fb.source === 'drupal_seed' && fb.errs > 0 && fb.key, '[' + spec.domain + '][fail_exports] Bad fallback: ' + JSON.stringify(fb) + ' errs=' + pageErrors.join(';'));
     }
     console.log('  [PASS] All 9 domains failed-export fallback (500 -> drupal_seed)');
+
+    // GS-390: Presentation Mode must open full-viewport (never as a floating popup), keep its
+    // Leaflet basemap tiles, and never get the generic popup full-screen button on its top bar.
+    const presSizes = [[1920, 1080], [1440, 900], [1024, 768], [390, 844]];
+    for (const domain of ['noglobe.app', 'globalsims.app', 'sdr-mesh.app']) {
+      const before = failures.length;
+      for (const [w, h] of presSizes) {
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 });
+        await loadDomain(domain, 'normal');
+        const pr = await cdp.eval(`(async () => {
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          // globalsims window CSS is scoped to body.sims-web (as on the live site).
+          if (DOMAIN === 'globalsims.app') document.body.classList.add('sims-web');
+          const btn = document.getElementById('open-presentation');
+          if (!btn) return { missing: 'open-presentation' };
+          btn.click(); await sleep(1000);
+          const ov = document.getElementById('sp-overlay');
+          if (!ov || ov.hidden) return { missing: 'sp-overlay' };
+          const snap = () => { const r = ov.getBoundingClientRect(); return {
+            cls: ov.className, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height),
+            floating: ov.classList.contains('is-floating') || ov.classList.contains('ng-window') || ov.classList.contains('sw-window'),
+            injected: ov.querySelectorAll('.ng-controls, .sw-controls, .ng-extra-head, :scope > .sw-head').length,
+            fsBtns: ov.querySelectorAll('.gsa-fs-btn').length,
+            topbarPopup: !!ov.querySelector('.sp-topbar.gsa-popup-card'),
+          }; };
+          const picker = snap();
+          const card = ov.querySelector('[data-sp-card]'); if (card) card.click(); await sleep(250);
+          const start = ov.querySelector('[data-sp="start"]'); if (start) start.click(); await sleep(2200);
+          const player = snap();
+          player.view = !!ov.querySelector('.sp-player-body');
+          const tiles = Array.from(ov.querySelectorAll('.leaflet-tile-pane img, img.leaflet-tile'));
+          player.tiles = tiles.length;
+          player.tilesWithSrc = tiles.filter(t => !!t.getAttribute('src')).length;
+          player.tilesLoaded = tiles.filter(t => t.complete && t.naturalWidth > 1).length;
+          return { picker, player, vw: window.innerWidth, vh: window.innerHeight };
+        })()`.replace('DOMAIN', JSON.stringify(domain)));
+        const tag = '[' + domain + ' presentation ' + w + 'x' + h + '] ';
+        if (!pr || pr.missing) { check(false, tag + 'missing ' + (pr && pr.missing)); continue; }
+        for (const [name, v] of [['picker', pr.picker], ['player', pr.player]]) {
+          check(!v.floating && v.injected === 0, tag + name + ' treated as floating popup: ' + JSON.stringify(v));
+          check(v.x === 0 && v.y === 0 && Math.abs(v.w - pr.vw) <= 1 && Math.abs(v.h - pr.vh) <= 1, tag + name + ' not full-viewport: ' + JSON.stringify(v));
+          check(v.fsBtns === 0 && !v.topbarPopup, tag + name + ' generic gsa-fs-btn attached to Presentation Mode: ' + JSON.stringify(v));
+        }
+        check(pr.player.view, tag + 'player view did not open');
+        if (domain !== 'sdr-mesh.app') {
+          check(pr.player.tiles > 0 && pr.player.tilesWithSrc === pr.player.tiles, tag + 'Presentation Mode map tiles missing src: ' + JSON.stringify(pr.player));
+        }
+        check(pageErrors.length === 0, tag + 'pageErrors: ' + pageErrors.join(' | '));
+      }
+      if (failures.length === before) console.log('  [PASS] ' + domain + ' Presentation Mode full-viewport on desktop, laptop, and mobile');
+    }
+    // Ordinary popups must still be managed as windows.
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    for (const domain of ['noglobe.app', 'globalsims.app']) {
+      await loadDomain(domain, 'normal');
+      const pop = await cdp.eval(`(async () => {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        document.body.classList.add('sims-web');
+        const a = document.getElementById('open-about'); if (!a) return { missing: true };
+        a.click(); await sleep(900);
+        return { managed: document.querySelectorAll('.ng-window, .sw-window').length };
+      })()`);
+      check(!pop.missing && pop.managed > 0, '[' + domain + '] ordinary About popup lost its window manager: ' + JSON.stringify(pop));
+    }
+    console.log('  [PASS] Ordinary About popups on noglobe.app and globalsims.app keep window controls');
+
     await loadDomain('globalstatus.app', 'cms_override');
     const ov = await cdp.eval('(() => { const ann = (document.querySelector(".gs-cms-announcement") || {}).textContent || ""; const tick = (document.querySelector(".gs-cms-ticker") || {}).textContent || ""; const sub = (document.getElementById("gs-sa-sub") || {}).textContent || ""; const cards = Array.from(document.querySelectorAll("#gs-sa-grid .gs-sa-card")).map(c => ({ key: c.getAttribute("data-layer"), title: (c.querySelector("h3") || {}).textContent, badge: (c.querySelector(".gs-sa-badge") || {}).textContent })); const s = document.getElementById("search"); s.value = "Aviation"; s.dispatchEvent(new Event("input", { bubbles: true })); return { ann, tick, sub, cards, filtered: document.querySelectorAll("#gs-sa-grid .gs-sa-card").length }; })()');
     check(ov.ann.includes('CMS Override Banner') && ov.tick.includes('CMS Live Ticker') && ov.sub.includes('CMS Overridden Focus') && !ov.cards.some(c => c.key === 'space') && ov.cards.some(c => c.key === 'aviation' && c.title === 'CMS Aviation Override' && c.badge === 'Online') && ov.filtered === 1, '[cms_override] Failed: ' + JSON.stringify(ov));

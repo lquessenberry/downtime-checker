@@ -736,6 +736,8 @@
       });
     });
     document.querySelectorAll('[role="dialog"]').forEach(function (d) {
+      // Presentation Mode (#sp-overlay) is a full-viewport view, not a popup: never float it.
+      if (d.id === "sp-overlay" || d.classList.contains("sp-overlay") || d.closest("#sp-overlay, .sp-overlay")) return;
       if (!d._ngEnhanced && !d.closest(".ng-window")) {
         var close = Array.prototype.filter.call(d.querySelectorAll("button"), function (x) {
           return /close/i.test((x.getAttribute("aria-label") || "") + " " + x.className);

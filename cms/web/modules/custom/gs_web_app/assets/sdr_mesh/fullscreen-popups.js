@@ -13,7 +13,7 @@
   var FS = "gsa-popup-fs";
   var SKIP_CLOSE = ".welcome-close, .drawer-close, .street-close, .lc-fill-close, .sim-lb-close, .gs-seas-pill-close, .cesium-credit-lightbox-close, .ngb-x, [data-welcome-close]";
   // Popups that are already the whole screen, or not popups.
-  var SKIP_CARD = ".sm-window, .zoom-controls, .active-row, .map-wrap, #zoom-slider, #level-panel, .welcome, .welcome-card, .rail, .ngb-board, .street-stage, #street-stage, .sim-lb, .cesium-credit-lightbox, body, html";
+  var SKIP_CARD = ".sp-overlay, #sp-overlay, .sp-topbar, .sm-window, .zoom-controls, .active-row, .map-wrap, #zoom-slider, #level-panel, .welcome, .welcome-card, .rail, .ngb-board, .street-stage, #street-stage, .sim-lb, .cesium-credit-lightbox, body, html";
   var PROPS = ["position", "left", "top", "right", "bottom", "width", "height", "max-width", "max-height",
     "min-width", "min-height", "margin", "transform", "inset", "border-radius", "z-index", "overflow",
     "overflow-x", "overflow-y", "box-sizing", "padding-bottom"];

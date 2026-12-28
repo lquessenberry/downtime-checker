@@ -371,6 +371,8 @@
     });
     document.querySelectorAll('.hz-card, #effects-results, #effects-ring-card, [role="dialog"], [role="alertdialog"], dialog').forEach(function (el) {
       if (el.classList.contains("sw-window")) return;
+      // Presentation Mode (#sp-overlay) is a full-viewport view, not a popup window.
+      if (el.id === "sp-overlay" || el.classList.contains("sp-overlay") || el.closest("#sp-overlay, .sp-overlay")) return;
       if (el.classList.contains("sim-lb")) {
         var box = el.querySelector(".sim-lb-box");
         if (box && !box.classList.contains("sw-window")) {
@@ -393,6 +395,8 @@
     if (!root) return;
     var host = root.nodeType === 1 ? root : root.parentElement;
     if (host && host.closest("#sims-tiles")) return;
+    // Presentation Mode map tiles (Esri / OSM / Topo / CARTO) are external images on purpose.
+    if (host && host.closest("#sp-overlay, .sp-overlay, .sp-map-canvas, .leaflet-container")) return;
     if (root.nodeType === 3) {
       var p = root.parentElement;
       if (!p || p.closest("script,style")) return;
