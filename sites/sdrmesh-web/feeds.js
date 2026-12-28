@@ -15,7 +15,64 @@ function withQuery(u,kind){
  q.set("sm",kind);
  return endpoint+"?"+q.toString();
 }
+const terrainTiles=new Map();
+function terrainTile(z,x,y){
+ const key=z+"/"+x+"/"+y;
+ if(!terrainTiles.has(key)){
+  const p=(async()=>{
+   const r=await original("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"+key+".png",{credentials:"omit"});
+   if(!r.ok)throw new Error("Terrain tile unavailable");
+   const blob=await r.blob();
+   const bmp=await createImageBitmap(blob,{colorSpaceConversion:"none",premultiplyAlpha:"none"});
+   let canvas;
+   if(typeof OffscreenCanvas!=="undefined")canvas=new OffscreenCanvas(bmp.width,bmp.height);
+   else{canvas=document.createElement("canvas");canvas.width=bmp.width;canvas.height=bmp.height;}
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   ctx.drawImage(bmp,0,0);
+   const pixels=ctx.getImageData(0,0,bmp.width,bmp.height).data;
+   const w=bmp.width,h=bmp.height;
+   bmp.close();
+   return {pixels:pixels,w:w,h:h};
+  })();
+  terrainTiles.set(key,p);
+  p.catch(()=>terrainTiles.delete(key));
+  if(terrainTiles.size>80)terrainTiles.delete(terrainTiles.keys().next().value);
+ }
+ return terrainTiles.get(key);
+}
+async function terrainData(urls,signal){
+ const parsed=urls.map(function(url){
+  const q=new URL(url).searchParams;
+  return {url:url,lats:q.get("latitude").split(",").map(Number),lons:q.get("longitude").split(",").map(Number)};
+ });
+ const lats=parsed.flatMap(p=>p.lats);
+ const span=Math.max(...lats)-Math.min(...lats);
+ const z=span>1.5?7:span>0.7?8:span>0.25?9:10;
+ const n=Math.pow(2,z);
+ return Promise.all(parsed.map(async function(p){
+  const elevation=await Promise.all(p.lats.map(async function(lat,i){
+   if(signal&&signal.aborted)throw new DOMException("Aborted","AbortError");
+   const lon=((p.lons[i]+180)%360+360)%360-180;
+   const s=Math.sin(Math.max(-85.0511,Math.min(85.0511,lat))*Math.PI/180);
+   const fx=(lon+180)/360*n;
+   const fy=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n;
+   const x=Math.min(n-1,Math.max(0,Math.floor(fx)));
+   const y=Math.min(n-1,Math.max(0,Math.floor(fy)));
+   const t=await terrainTile(z,x,y);
+   const px=Math.min(t.w-1,Math.max(0,Math.floor((fx-x)*t.w)));
+   const py=Math.min(t.h-1,Math.max(0,Math.floor((fy-y)*t.h)));
+   const o=(py*t.w+px)*4;
+   return Math.round((t.pixels[o]*256+t.pixels[o+1]+t.pixels[o+2]/256-32768)*10)/10;
+  }));
+  return {url:p.url,body:JSON.stringify({elevation:elevation})};
+ }));
+}
+
 async function browserData(urls,signal){
+ if(urls.length&&urls.every(u=>u.startsWith("https://api.open-meteo.com/v1/elevation?"))){
+  try{return await terrainData(urls,signal);}
+  catch(e){if(e&&e.name==="AbortError")throw e;}
+ }
  return Promise.all(urls.map(async function(url){
   try{
    const r=await original(url,{credentials:"omit",signal:signal});

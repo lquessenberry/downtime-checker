@@ -117,6 +117,18 @@ html.sm-layers-collapsed #welcome,html.sm-layers-collapsed aside.rail{display:no
     write(os.path.join(dest, "index.html"), web)
     write(os.path.join(dest, "app", "index.html"), web)
 
+    # The mobile globe registers /sw.js. Satellite builds omit the old splash
+    # service worker, so provide a non-caching worker for this site.
+    write(os.path.join(dest, "sw.js"), """/* sdr-mesh.app: network-only service worker; no cached splash assets. */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (event) {
+  event.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k.indexOf('gs-splash-') === 0; })
+      .map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+""")
+
     backend = os.path.join(here, "backend.py")
     if os.path.isfile(backend):
         import importlib.util
