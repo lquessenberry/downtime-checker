@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Specialized RF: Analog FPV, Bluetooth LE &amp; Rail/Weather">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#8ee0b5" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#8ee0b5"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Specialized RF: Analog FPV, Bluetooth LE &amp; Rail/Weather</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">From 160 MHz narrowband railroad voice to 2.4 GHz BLE hopping and 5.8 GHz analog video</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    
+      <rect x="52" y="132" width="272" height="310" rx="12" fill="#0b1d18" stroke="#fbbf24" stroke-width="2"/>
+      <text x="188" y="170" text-anchor="middle" fill="#fbbf24" font-size="15.5" font-weight="700">Analog Video / FPV</text>
+      <rect x="72" y="190" width="232" height="32" rx="6" fill="#0f2820" stroke="#fbbf24" stroke-opacity="0.5"/>
+      <text x="188" y="211" text-anchor="middle" fill="#f0faf5" font-size="12.5" font-weight="600">1.2 · 2.4 · 5.8 GHz</text>
+      <text x="74" y="260" fill="#d9ece3" font-size="12.5">• Wideband FM (18 MHz)</text>
+      <text x="74" y="298" fill="#d9ece3" font-size="12.5">• Zero-latency NTSC/PAL</text>
+      <text x="74" y="336" fill="#d9ece3" font-size="12.5">• Direct line-of-sight scan</text>
+      <rect x="344" y="132" width="272" height="310" rx="12" fill="#0b1d18" stroke="#38bdf8" stroke-width="2"/>
+      <text x="480" y="170" text-anchor="middle" fill="#38bdf8" font-size="15.5" font-weight="700">Bluetooth Low Energy</text>
+      <rect x="364" y="190" width="232" height="32" rx="6" fill="#0f2820" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="480" y="211" text-anchor="middle" fill="#f0faf5" font-size="12.5" font-weight="600">2.400–2.4835 GHz</text>
+      <text x="366" y="260" fill="#d9ece3" font-size="12.5">• 40 × 2 MHz GFSK Channels</text>
+      <text x="366" y="298" fill="#d9ece3" font-size="12.5">• Adaptive Frequency Hopping</text>
+      <text x="366" y="336" fill="#d9ece3" font-size="12.5">• 3 Advertising Channels (37/38/39)</text>
+      <rect x="636" y="132" width="272" height="310" rx="12" fill="#0b1d18" stroke="#8ee0b5" stroke-width="2"/>
+      <text x="772" y="170" text-anchor="middle" fill="#8ee0b5" font-size="15.5" font-weight="700">Rail, NOAA & Voice</text>
+      <rect x="656" y="190" width="232" height="32" rx="6" fill="#0f2820" stroke="#8ee0b5" stroke-opacity="0.5"/>
+      <text x="772" y="211" text-anchor="middle" fill="#f0faf5" font-size="12.5" font-weight="600">160–162 MHz VHF</text>
+      <text x="658" y="260" fill="#d9ece3" font-size="12.5">• 12.5 kHz Narrowband FM</text>
+      <text x="658" y="298" fill="#d9ece3" font-size="12.5">• AAR 97 Rail Channels & EOT</text>
+      <text x="658" y="336" fill="#d9ece3" font-size="12.5">• NOAA Weather & SAME Alerts</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#fbbf24" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1945</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Railroad VHF</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1953</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">NTSC Analog Video</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1970s</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">NOAA Weather Radio</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1999</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Bluetooth 1.0</text>
+
+      <circle cx="816" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">2010s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">BLE &amp; 5.8 GHz FPV</text>
+  </g>
+</svg>

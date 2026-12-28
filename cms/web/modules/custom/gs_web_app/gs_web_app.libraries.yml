@@ -189,15 +189,14 @@ app_sdr_mesh:
   version: '1.0.0'
   css:
     component:
-      assets/sdr_mesh/engine/sdr-popup.css: {}
-      assets/sdr_mesh/engine/sdr-rf-layers.css: {}
-      assets/sdr_mesh/engine/mesh-chat.css: {}
-      assets/sdr_mesh/engine/community-layers.css: {}
       assets/sdr_mesh/web.css: {}
+      assets/sdr_mesh/signal-history.css: {}
   js:
     assets/sdr_mesh/map2d.js: { attributes: { defer: true } }
     assets/sdr_mesh/feeds.js: { attributes: { defer: true } }
     assets/sdr_mesh/catalog.js: { attributes: { defer: true } }
+    assets/sdr_mesh/signal-history-data.js: { attributes: { defer: true } }
+    assets/sdr_mesh/signal-history.js: { attributes: { defer: true } }
     assets/sdr_mesh/web.js: { attributes: { defer: true } }
     assets/sdr_mesh/pres.js: { attributes: { defer: true } }
   dependencies:

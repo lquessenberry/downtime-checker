@@ -6,7 +6,7 @@ const M=window.SdrMap2D,map=M.map,C=window.SdrCatalog;
 const version=document.body.dataset.version;
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const valid=(lat,lon)=>lat!==null&&lon!==null&&lat!==""&&lon!==""&&Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lon))<=180;
-const img=n=>"/sdrmesh-web/img/"+n+".webp?v="+encodeURIComponent(version);
+const img=n=>{const u="/sdrmesh-web/img/"+n+".webp?v="+encodeURIComponent(version);return typeof window.GS_REWRITE_ASSET_URL==="function"?window.GS_REWRITE_ASSET_URL(u):u;};
 const icon='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9M8.5 21h7M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/><circle cx="12" cy="12" r="1"/></svg>';
 let toastTimer=0;
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3500);}
@@ -368,7 +368,7 @@ function renderDetail(){
  const focused=old&&document.activeElement===old;
  const caret=focused?old.selectionStart:0;
  if(el.dataset.layer!==l.id){detailFilter="";el.dataset.layer=l.id;}
- let html='<h3>'+esc(l.title)+'</h3><p>'+esc(l.desc)+'</p>';
+ let html='<h3>'+esc(l.title)+'</h3><p>'+esc(l.desc)+'</p><button type="button" class="sh-btn-history sh-detail-btn" data-history="'+esc(l.id)+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Signal History &amp; How It Works</button>';
  if(l.type==="core"||l.type==="xl"){
    const st=data.get(l.id)||{items:[]};
    html+='<p class="detail-status">'+esc(st.status||statusOf(l))+'</p>';
@@ -585,7 +585,7 @@ function cardHtml(l,isTool){
  (isTool?"":'<button type="button" class="layer-switch" data-toggle="'+esc(l.id)+'" aria-pressed="false" aria-label="Toggle '+esc(l.title)+'"><i></i><span>Off</span></button>')+
  '</div><p>'+esc(l.desc)+'</p>'+
  '<label class="choose"><input type="checkbox" data-choose="'+esc(id)+'"'+(chosen.has(id)?" checked":"")+'> Select</label>'+
- '<div class="card-actions"><button type="button" class="btn primary" '+(isTool?'data-tool="'+l.id+'"':'data-play="'+l.id+'"')+'>Play in 2D</button><a class="btn" href="'+esc(g)+'">Open in 3D</a></div></div></article>';
+ '<div class="card-actions"><button type="button" class="btn primary" '+(isTool?'data-tool="'+l.id+'"':'data-play="'+l.id+'"')+'>Play in 2D</button><a class="btn" href="'+esc(g)+'">Open in 3D</a><button type="button" class="sh-btn-history" data-history="'+esc(id)+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History &amp; How It Works</button></div></div></article>';
 }
 function matches(x){
  if(!query)return true;

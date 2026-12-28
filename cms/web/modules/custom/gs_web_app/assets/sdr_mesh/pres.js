@@ -109,12 +109,13 @@
           category: l.group,
           categoryLabel: (cat.groups.find(function (g) { return g[0] === l.group; }) || ["", l.group])[1],
           color: l.color || "#38bdf8",
-          image: "/sdrmesh-web/img/" + l.img + ".webp?v=" + encodeURIComponent(V),
+          image: (typeof window.GS_REWRITE_ASSET_URL === "function" ? window.GS_REWRITE_ASSET_URL("/sdrmesh-web/img/" + l.img + ".webp?v=" + encodeURIComponent(V)) : "/sdrmesh-web/img/" + l.img + ".webp?v=" + encodeURIComponent(V)),
           lat: loc[0],
           lon: loc[1],
           location: loc[2],
           zoom: loc[3],
           signal: SIGNALS[l.id] || { centerMHz: 146.52, spanMHz: 2.0, mode: "RF / SDR", bandLabel: "VHF/UHF", pattern: "carriers", carriers: [-0.3, 0.0, 0.3] },
+          extraHtml: window.SdrSignalHistory ? window.SdrSignalHistory.renderPresentationHtml(l.id) : "",
           globeUrl: "/app/globe/?splash=0&welcome=0&on=" + encodeURIComponent(l.id)
         });
       });
@@ -128,12 +129,13 @@
           categoryLabel: "SDR, HackRF and mesh tools",
           badge: "Interactive Tool",
           color: "#8ee0b5",
-          image: "/sdrmesh-web/img/" + t.img + ".webp?v=" + encodeURIComponent(V),
+          image: (typeof window.GS_REWRITE_ASSET_URL === "function" ? window.GS_REWRITE_ASSET_URL("/sdrmesh-web/img/" + t.img + ".webp?v=" + encodeURIComponent(V)) : "/sdrmesh-web/img/" + t.img + ".webp?v=" + encodeURIComponent(V)),
           lat: 38.5,
           lon: -96.5,
           location: "Receiver Workbench",
           zoom: 4,
           signal: SIGNALS[tid] || { centerMHz: 146.52, spanMHz: 2.0, mode: "SDR Tool", bandLabel: "Wideband", pattern: "sweep", carriers: [-0.3, 0.0, 0.3] },
+          extraHtml: window.SdrSignalHistory ? window.SdrSignalHistory.renderPresentationHtml(tid) : "",
           globeUrl: "/app/globe/?splash=0&welcome=0&tool=" + encodeURIComponent(t.tab || t.id)
         });
       });
