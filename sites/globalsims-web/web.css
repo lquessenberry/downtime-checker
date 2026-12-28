@@ -121,7 +121,7 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .card-body p{margin:0;color:var(--muted);font-size:15px}
 .card-actions{display:flex;gap:8px;margin-top:auto;padding:16px 18px 18px}
 .card-actions .btn{flex:1 1 0;padding-left:8px;padding-right:8px}
-.card-actions .picture-btn{flex:0 0 auto}
+
 .no-results{text-align:center;color:var(--muted);padding:30px}
 .footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 26px;color:var(--muted);font-size:13px;max-width:1600px;margin:auto}
 
@@ -271,4 +271,19 @@ body.sims-web .sw-window.sw-primary:not(.is-floating)>.sw-resize-se{display:bloc
 
 @media(max-width:700px){
  .cards .card-body{min-height:128px}
+}
+
+.card-actions > .btn{flex:1 1 0;min-width:0}
+.zoom-controls button{display:inline-flex;align-items:center;justify-content:center;padding:0}
+#map-wrap.map-fullscreen{position:fixed!important;inset:0!important;z-index:90!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
+html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
+.map-full-bar{position:absolute;top:12px;left:12px;right:60px;z-index:9;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+.map-full-bar>*{pointer-events:auto;box-shadow:0 4px 18px #0006}
+#full-base-map{background:#0d1628f2;border:1px solid var(--line);border-radius:10px;padding:6px;flex:1}
+#map-full-close{margin-left:auto;background:#13213a}
+@media(max-width:700px){
+ .map-tools #map-fullscreen-toolbar{flex:1}
+ .map-full-bar{top:8px;left:8px;right:8px;flex-wrap:wrap}
+ #full-base-map{order:2;width:100%;flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #map-wrap.map-fullscreen .zoom-controls{top:auto;bottom:40px}
 }

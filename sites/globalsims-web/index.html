@@ -56,6 +56,7 @@ __STYLES__
         </form>
         <button type="button" class="btn small" id="grid-toggle" aria-pressed="false">Grid</button>
         <button type="button" class="btn small" id="pop-map">Pop out map</button>
+        <button type="button" class="btn small" id="map-fullscreen-toolbar" aria-pressed="false">Full screen</button>
       </div>
     </div>
     <div class="basemap-switch" role="group" aria-label="Base Map">
@@ -73,7 +74,17 @@ __STYLES__
           <div class="zoom-controls">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="map-fullscreen" aria-label="Full screen map" title="Full screen map" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
             <button type="button" id="zoom-reset" aria-label="Show the whole world">⤢</button>
+          </div>
+          <div class="map-full-bar" id="map-full-bar" hidden>
+            <div class="basemap-switch" id="full-base-map" role="group" aria-label="Full screen base map">
+              <button type="button" class="btn small" data-basemap="satellite" aria-pressed="true">Aerial / Satellite</button>
+              <button type="button" class="btn small" data-basemap="street" aria-pressed="false">Street Map</button>
+              <button type="button" class="btn small" data-basemap="topo" aria-pressed="false">Topographic / Terrain</button>
+              <button type="button" class="btn small" data-basemap="dark" aria-pressed="false">Dark Map</button>
+            </div>
+            <button type="button" class="btn" id="map-full-close" aria-label="Exit full screen map">× Close full screen</button>
           </div>
           <div class="map-foot"><span>Tap to choose a location · Drag to pan</span><span id="map-coords"></span></div>
         </div>

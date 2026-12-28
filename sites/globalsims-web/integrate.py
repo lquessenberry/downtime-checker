@@ -115,6 +115,26 @@ def add_sims_web(site, dest):
     for key, value in replacements.items():
         web = web.replace(key, value)
 
+    # A simulator chosen on the Website View opens directly, without the left
+    # layers sidebar. The Layers button can still open that sidebar manually.
+    welcome_path = os.path.join(dest, "welcome.js")
+    welcome = read(welcome_path)
+    welcome_marker = 'if (params.get("welcome") === "0") return false;'
+    early_marker = 'var skipWelcome = location.search.indexOf("welcome=0") !== -1;'
+    if welcome_marker not in welcome or early_marker not in globe:
+        raise SystemExit("globalsims: welcome startup changed")
+    welcome = welcome.replace(
+        welcome_marker,
+        welcome_marker + '\n      if (params.get("sim") || params.get("on") || params.get("layer")) return false;',
+        1)
+    write(welcome_path, welcome)
+    globe = globe.replace(
+        early_marker,
+        'var launchParams = new URLSearchParams(location.search);\n'
+        '      var skipWelcome = launchParams.get("welcome") === "0" || '
+        '!!(launchParams.get("sim") || launchParams.get("on") || launchParams.get("layer"));',
+        1)
+
     bridge = '<script id="sims-globe-bridge" src="/sims-web/globe.js?v=%s"></script>' % version
     globe = globe.replace("</body>", "  " + bridge + "\n</body>", 1)
     write(os.path.join(dest, "app", "globe", "index.html"), globe)

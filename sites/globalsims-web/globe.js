@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var q = new URLSearchParams(location.search);
-  var requested = q.get("sim") || q.get("on") || "";
+  var requested = q.get("sim") || q.get("on") || q.get("layer") || "";
   var started = Date.now();
   function toggles() {
     return Array.prototype.slice.call(document.querySelectorAll("[data-sim-toggle], [data-layer-toggle='effects']"));
@@ -34,6 +34,19 @@
       a.addEventListener(ev, function () { a.href = returnUrl(); });
     });
   }
+  /* Ensure the Layers button can always reopen the sidebar manually. */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#open-categories");
+    var W = window.GsaWelcome;
+    if (!b || !W) return;
+    var before = W.isOpen();
+    setTimeout(function () {
+      if (W.isOpen() !== before) return;
+      if (before) W.close();
+      else W.open({spin:false, dock:!window.matchMedia("(max-width: 800px)").matches});
+    }, 0);
+  }, true);
+
   function launch() {
     if (!requested) return;
     var ready = window.GsaMap && window.GsaHazardSim && window.GsaEffectsRadius && document.querySelector("#cesium canvas");
