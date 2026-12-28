@@ -336,7 +336,6 @@
     $("nav").appendChild(b);
   });
   var mapNav = el("a", "nav-link", "2D disc"); mapNav.href = "#workspace"; $("nav").appendChild(mapNav);
-  var layerNav = el("a", "nav-link", "Layers"); layerNav.href = "#layers"; $("nav").appendChild(layerNav);
 
   ORDER.forEach(function (k) {
     var L = LAYERS[k];
@@ -360,6 +359,7 @@
     var grid = el("div", "cards");
     g.items.forEach(function (it) {
       var L = LAYERS[it[0]];
+      if (L.key === "board") return; // Discussions are available beside the map.
       var card = el("article", "card"); card.dataset.card = L.key;
       var pic = button("", "card-image", function () { activate(L.key, true, true); });
       pic.setAttribute("aria-label", "Open " + titleCase(L.title));
@@ -449,7 +449,14 @@
       var p = c.querySelector("[data-play]");
       p.textContent = on ? "View in 2D" : "Play in 2D";
     });
-    $("active-count").textContent = n + " active";
+    if ($("clear-layers").hidden !== !n) $("clear-layers").hidden = !n;
+    var pins = $("feed-pins");
+    if (pins) {
+      var pinsOn = isOn("board");
+      if (pins.getAttribute("aria-pressed") !== String(pinsOn)) pins.setAttribute("aria-pressed", String(pinsOn));
+      var pinsText = pinsOn ? "Hide discussion pins" : "Show discussion pins on map";
+      if (pins.textContent !== pinsText) pins.textContent = pinsText;
+    }
     syncPanels();
     M.request();
   }
@@ -670,6 +677,7 @@
   function closeMapWindow() {
     var w = $("map-window");
     if (!w) return;
+    if ($("map-wrap").classList.contains("map-fullscreen")) exitMapFullscreen();
     mapPlaceholder.parentNode.insertBefore($("map-wrap"), mapPlaceholder.nextSibling);
     w.remove();
     M.request();
@@ -779,7 +787,7 @@
     if (!root) return;
     if (root.nodeType === 3) {
       var parent = root.parentElement;
-      if (parent && parent.closest("#ngb-board, #ngb-pincard, #board-list, script, style")) return;
+      if (parent && parent.closest("#ngb-board, #ngb-pincard, #board-list, #feed-list, script, style")) return;
       var c = cleanText(root.nodeValue);
       if (c !== root.nodeValue) root.nodeValue = c;
       return;
@@ -839,6 +847,219 @@
     if (window.GsaBoard) window.GsaBoard.open();
   });
 
+  // ------------------------------------------------------------ map full screen
+  var mapWrap = $("map-wrap"), mapFullActive = false, nativeMapFull = false, mapFullReturn = null;
+  function nativeFullscreenElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function finishMapFullscreen() {
+    if (!mapFullActive) return;
+    mapFullActive = false; nativeMapFull = false;
+    mapWrap.classList.remove("map-fullscreen");
+    document.documentElement.classList.remove("map-full-lock");
+    $("map-full-bar").hidden = true;
+    var b = $("map-fullscreen");
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "Full screen map"); b.title = "Full screen map";
+    if (mapFullReturn && mapFullReturn.isConnected) {
+      try { mapFullReturn.focus({ preventScroll: true }); } catch (e) {}
+    }
+    M.request();
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); M.request(); }, 50);
+  }
+  function exitMapFullscreen() {
+    var native = nativeFullscreenElement();
+    finishMapFullscreen();
+    if (native === mapWrap) {
+      try {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          var result = exit.call(document);
+          if (result && result.catch) result.catch(function () {});
+        }
+      } catch (e) {}
+    }
+  }
+  function enterMapFullscreen() {
+    if (mapFullActive) return;
+    mapFullActive = true;
+    mapFullReturn = document.activeElement;
+    mapWrap.classList.add("map-fullscreen");
+    document.documentElement.classList.add("map-full-lock");
+    $("map-full-bar").hidden = false;
+    var b = $("map-fullscreen");
+    b.setAttribute("aria-pressed", "true");
+    b.setAttribute("aria-label", "Exit full screen map"); b.title = "Exit full screen map";
+    M.request();
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); M.request(); }, 50);
+    try { $("map-full-close").focus({ preventScroll: true }); } catch (e) {}
+
+    var req = mapWrap.requestFullscreen || mapWrap.webkitRequestFullscreen;
+    if (req && document.fullscreenEnabled !== false) {
+      try {
+        var result = req.call(mapWrap);
+        if (result && result.then) {
+          result.then(function () {
+            if (!mapFullActive) {
+              // The user closed the map before the browser entered full screen.
+              if (nativeFullscreenElement() === mapWrap) {
+                try { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+              }
+            }
+          }).catch(function () { /* The full-viewport view remains open. */ });
+        }
+      } catch (e) { /* Use the full-viewport fallback. */ }
+    }
+  }
+  function mapFullscreenChanged() {
+    if (nativeFullscreenElement() === mapWrap) {
+      nativeMapFull = true;
+      M.request();
+    } else if (nativeMapFull) {
+      finishMapFullscreen();
+    }
+  }
+  document.addEventListener("fullscreenchange", mapFullscreenChanged);
+  document.addEventListener("webkitfullscreenchange", mapFullscreenChanged);
+  $("map-fullscreen").addEventListener("click", function () {
+    if (mapFullActive) exitMapFullscreen(); else enterMapFullscreen();
+  });
+  $("map-full-close").addEventListener("click", exitMapFullscreen);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mapFullActive) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      exitMapFullscreen();
+    }
+  }, true);
+  // Discussion cards opened from the map live outside it; leave full screen to show them.
+  new MutationObserver(function () {
+    if (!mapFullActive) return;
+    var opened = Array.prototype.some.call(document.querySelectorAll("#ngb-pincard, #ngb-board, .ngb-spotcard, #gs-airmap-box"), function (n) {
+      return !n.hidden && getComputedStyle(n).display !== "none";
+    });
+    if (opened) exitMapFullscreen();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+
+  // ------------------------------------------------------------ live discussion preview
+  (function () {
+    var panel = $("panel-empty"), list = $("feed-list"), live = $("feed-live");
+    var signature = "", loading = false, lastTopics = [];
+    function ago(ts) {
+      var n = Number(ts);
+      if (!n) return "";
+      if (n > 1e12) n /= 1000;
+      var s = Math.max(0, Date.now() / 1000 - n);
+      if (s < 60) return "just now";
+      if (s < 3600) return Math.floor(s / 60) + " min ago";
+      if (s < 86400) return Math.floor(s / 3600) + " h ago";
+      if (s < 86400 * 7) return Math.floor(s / 86400) + " d ago";
+      return new Date(n * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+    function setLive(state, text) {
+      live.dataset.state = state;
+      var label = live.querySelector("span");
+      if (label.textContent !== text) label.textContent = text;
+    }
+    function openDiscussion() {
+      if (window.GsaBoard) window.GsaBoard.open({ skipName: true });
+    }
+    panel.addEventListener("click", function (e) {
+      if (e.target.closest("#feed-pins")) {
+        var on = !isOn("board");
+        set("board", on);
+        if (on && customWanted === "board") hideCustom();
+        sync();
+        return;
+      }
+      if (e.target.closest("#feed-join")) {
+        if (window.GsaBoard) {
+          window.GsaBoard.open({ skipName: true });
+          var nt = document.querySelector("#ngb-board .ngb-toolbar .ngb-primary");
+          if (nt) nt.click();
+        }
+        return;
+      }
+      openDiscussion();
+    });
+    panel.addEventListener("keydown", function (e) {
+      if (e.target === panel && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault(); openDiscussion();
+      }
+    });
+
+    function render(topics) {
+      var previous = {};
+      lastTopics.forEach(function (t) { previous[t.id] = t.active + ":" + t.comments; });
+      var first = !lastTopics.length;
+      var scroll = list.scrollTop;
+      list.textContent = "";
+      if (!topics.length) {
+        list.appendChild(el("p", "feed-status", "No discussions yet. Start the first one."));
+      }
+      topics.slice(0, 12).forEach(function (t, i) {
+        var item = el("article", "feed-item");
+        item.dataset.topic = t.id;
+        var meta = el("div", "feed-meta");
+        var author = String(t.author || "Anonymous");
+        meta.appendChild(el("span", "feed-avatar", author.charAt(0).toUpperCase()));
+        meta.appendChild(el("strong", "", author));
+        var ts = Number(t.active || t.created || 0);
+        var time = el("time", "", ago(ts));
+        time.dataset.ts = String(ts);
+        if (ts) time.dateTime = new Date((ts > 1e12 ? ts : ts * 1000)).toISOString();
+        meta.appendChild(time);
+        item.appendChild(meta);
+        item.appendChild(el("h4", "", t.title || "Discussion"));
+        if (t.excerpt) item.appendChild(el("p", "", String(t.excerpt).trim() + (String(t.excerpt).length >= 140 ? "…" : "")));
+        var count = Number(t.comments || 0);
+        item.appendChild(el("span", "feed-comments", count + (count === 1 ? " comment" : " comments")));
+        if (first) {
+          item.classList.add("feed-enter");
+          item.style.animationDelay = Math.min(i, 6) * 70 + "ms";
+        } else if (previous[t.id] !== t.active + ":" + t.comments) {
+          item.classList.add("feed-enter", "feed-new");
+        }
+        list.appendChild(item);
+      });
+      list.scrollTop = scroll;
+      lastTopics = topics.slice();
+    }
+    function refresh() {
+      if (loading || document.hidden) return;
+      loading = true;
+      fetch("/api/board/topics?page=1", { cache: "no-store", headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("Discussion board unavailable"); return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok || !Array.isArray(j.topics)) throw new Error("Discussion board unavailable");
+          var topics = j.topics.slice().sort(function (a, b) {
+            return Number(b.active || b.created || 0) - Number(a.active || a.created || 0);
+          });
+          var next = JSON.stringify(topics.slice(0, 12));
+          if (next !== signature) { signature = next; render(topics); }
+          else list.querySelectorAll("time").forEach(function (t) {
+            var text = ago(t.dataset.ts);
+            if (t.textContent !== text) t.textContent = text;
+          });
+          setLive("live", "Live");
+        })
+        .catch(function () {
+          setLive("offline", "Reconnecting");
+          if (!lastTopics.length) {
+            list.textContent = "";
+            list.appendChild(el("p", "feed-status", "Recent discussions could not be loaded. Open the Discussion Board to try again."));
+            signature = "";
+          }
+        })
+        .then(function () { loading = false; });
+    }
+    refresh();
+    setInterval(refresh, 15000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+    new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        if (r.target.id === "ngb-board" && r.target.hidden) refresh();
+      });
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  })();
+
   // ------------------------------------------------------------ map controls and events
   $("zoom-in").addEventListener("click", function () { M.zoom(1.4); });
   $("zoom-out").addEventListener("click", function () { M.zoom(1 / 1.4); });
@@ -850,13 +1071,13 @@
   });
   function chooseBase(mode) {
     M.setBase(mode);
-    document.querySelectorAll("#base-map [data-base]").forEach(function (b) {
+    document.querySelectorAll("#base-map [data-base], #full-base-map [data-base]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.base === mode ? "true" : "false");
     });
     $("base-extra").value = mode === "plain" || mode === "overview" ? mode : "";
     try { localStorage.setItem("noglobe-base-map", mode); } catch (e) {}
   }
-  document.querySelectorAll("#base-map [data-base]").forEach(function (b) {
+  document.querySelectorAll("#base-map [data-base], #full-base-map [data-base]").forEach(function (b) {
     b.addEventListener("click", function () { chooseBase(b.dataset.base); });
   });
   $("base-extra").addEventListener("change", function () { if (this.value) chooseBase(this.value); });
