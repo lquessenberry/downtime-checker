@@ -367,6 +367,12 @@ def build_layers(site, layers):
         bf_build = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(bf_build)
         bf_build.add_bigfoot_web(site, dest)
+    if folder == "sdr-mesh":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sdrmesh_web_build", os.path.join(OUT, "sdrmesh-web", "integrate.py"))
+        sm_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sm_build)
+        sm_build.add_sdrmesh_web(site, dest)
     # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")

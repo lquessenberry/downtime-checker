@@ -78,3 +78,6 @@ globalhistory-web/__pycache__/
 !/bigfoot-web/
 !/bigfoot-web/**
 bigfoot-web/__pycache__/
+!/sdrmesh-web/
+!/sdrmesh-web/**
+/sdrmesh-web/__pycache__/
