@@ -31,6 +31,12 @@ def add_sdrmesh_web(site, dest):
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(out, name), dirs_exist_ok=True)
 
+    import gzip
+    with gzip.open(os.path.join(out, "fallback", "mesh.json.gz"), "rb") as f:
+        mesh_json = f.read()
+    with open(os.path.join(out, "fallback", "mesh.json"), "wb") as f:
+        f.write(mesh_json)
+
     globe = read(os.path.join(dest, "index.html"))
     for name in ("cesium.js", "effects-radius.js"):
         path = os.path.join(dest, name)
