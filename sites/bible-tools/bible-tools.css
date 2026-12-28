@@ -690,3 +690,13 @@ html.btl-presenting .cesium-viewer-toolbar { display: none !important; }
 @container (max-width: 480px) {
  .btl-scc-city-pair { grid-template-columns: minmax(0,1fr); gap: 3px; }
 }
+
+/* Study presentations launched from the 3D globe. */
+.btl-study-frame-host { position: fixed; inset: 0; z-index: 2147483200; background: #08101f; }
+.btl-study-frame-host iframe { display: block; width: 100%; height: 100%; border: 0; background: #08101f; }
+.btl-study-frame-host.is-minimized { inset: auto 12px 12px auto; width: min(420px, calc(100vw - 24px)); height: 64px; background: transparent; }
+.btl-study-frame-host.is-minimized iframe { background: transparent; }
+.btl-present-bar .btl-study-picker { max-width: 260px; min-width: 0; padding: 6px 10px; border: 1px solid #8a6a25; border-radius: 999px; background: #101c31; color: #f8fafc; font: inherit; font-size: 12px; }
+@media (max-width: 700px) {
+  .btl-present-bar .btl-study-picker { flex: 1 1 100%; max-width: 100%; }
+}

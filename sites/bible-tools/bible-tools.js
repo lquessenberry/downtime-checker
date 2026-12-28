@@ -2762,6 +2762,90 @@
     if (pres.spot) presMove({ clientX: pres.x || root.innerWidth / 2, clientY: pres.y || root.innerHeight / 2 });
     else spot.style.display = "none";
   }
+
+  /* Study presentations: reuse the Website View presentation in an isolated frame. */
+  var studyFrameHost = null;
+  function closeStudyFrame() {
+    if (studyFrameHost) studyFrameHost.remove();
+    studyFrameHost = null;
+    if (pres.bar) {
+      var picker = pres.bar.querySelector("[data-btl-study-picker]");
+      if (picker) picker.value = "";
+    }
+  }
+  function openStudyFrame(id) {
+    closeStudyFrame();
+    var host = document.createElement("div");
+    host.className = "btl-present-ui btl-study-frame-host";
+    var frame = document.createElement("iframe");
+    frame.title = "Study Presentation";
+    frame.setAttribute("allow", "fullscreen");
+    frame.setAttribute("allowfullscreen", "");
+    frame.src = "/app/?presentation=embed" + (id ? "&study=" + encodeURIComponent(id) : "") + (pres.laser ? "&laser=1" : "");
+    host.appendChild(frame);
+    document.body.appendChild(host);
+    studyFrameHost = host;
+    ["pointerdown", "mousedown", "touchstart", "wheel", "dblclick", "keydown"].forEach(function (type) {
+      host.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
+    });
+    frame.addEventListener("load", function () { try { frame.contentWindow.focus(); } catch (_) {} });
+  }
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin || !studyFrameHost) return;
+    var frame = studyFrameHost.querySelector("iframe");
+    if (!frame || ev.source !== frame.contentWindow || !ev.data) return;
+    if (ev.data.type === "gbh-presentation-close") closeStudyFrame();
+    else if (ev.data.type === "gbh-presentation-minimize") studyFrameHost.classList.toggle("is-minimized", Boolean(ev.data.minimized));
+  });
+  function addStudyPicker(bar) {
+    var picker = document.createElement("select");
+    picker.setAttribute("data-btl-study-picker", "");
+    picker.setAttribute("aria-label", "Study Picker");
+    picker.className = "btl-study-picker";
+    var initial = document.createElement("option");
+    initial.value = ""; initial.textContent = "Study Picker…";
+    picker.appendChild(initial);
+    bar.insertBefore(picker, bar.firstChild);
+
+    var browse = document.createElement("button");
+    browse.type = "button";
+    browse.setAttribute("data-btl-study-browse", "");
+    browse.textContent = "Browse Studies & Playlist";
+    bar.insertBefore(browse, picker.nextSibling);
+    browse.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openStudyFrame("");
+    });
+    picker.addEventListener("change", function () {
+      if (picker.value) openStudyFrame(picker.value);
+    });
+    fetch("/bible-reader/data/catalog.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("Catalog unavailable");
+      return r.json();
+    }).then(function (c) {
+      var layers = c.layers || {}, seen = Object.create(null);
+      function group(label, ids) {
+        ids = ids.filter(function (id) {
+          if (!layers[id] || seen[id] || id === "btl-presentation-mode") return false;
+          seen[id] = true; return true;
+        });
+        if (!ids.length) return;
+        var g = document.createElement("optgroup");
+        g.label = label;
+        ids.forEach(function (id) {
+          var o = document.createElement("option");
+          o.value = id; o.textContent = layers[id].name || id;
+          g.appendChild(o);
+        });
+        picker.appendChild(g);
+      }
+      (c.categories || []).forEach(function (g) { group(g.label || g.name || g.id, g.layers || []); });
+      group("More Studies", Object.keys(layers));
+    }).catch(function () {
+      initial.textContent = "Study Picker unavailable";
+    });
+  }
+
   function startPresentation() {
     if (pres.on) return Promise.resolve();
     pres.on = true;
@@ -2786,6 +2870,7 @@
       '<button type="button" data-pres="exit">Exit Presentation (Esc)</button>';
     document.body.appendChild(bar);
     pres.bar = bar;
+    addStudyPicker(bar);
     bar.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest("[data-pres]") : null;
       if (!b) return;
@@ -2819,6 +2904,7 @@
     document.removeEventListener("touchmove", presMove, true);
     document.documentElement.classList.remove("btl-presenting");
     document.querySelectorAll(".btl-present-hidden").forEach(function (el) { el.classList.remove("btl-present-hidden"); });
+    closeStudyFrame();
     if (pres.bar) pres.bar.remove();
     if (pres.overlay) pres.overlay.remove();
     pres.bar = null; pres.overlay = null;
@@ -2838,6 +2924,11 @@
         gsStep(k === "ArrowLeft" ? -1 : 1);
         return;
       }
+    }
+    if (pres.on && studyFrameHost && k === "Escape") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeStudyFrame();
+      return;
     }
     if (pres.on && k === "Escape") {
       ev.preventDefault(); ev.stopImmediatePropagation();
