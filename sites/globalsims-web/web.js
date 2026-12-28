@@ -475,6 +475,72 @@
     M.request();
   });
 
+  /* Full-screen map, with a viewport-sized fallback where native full screen is unavailable. */
+  var mapFullActive = false, nativeMapFull = false, mapFullReturn = null;
+  function setMapFullState(on) {
+    mapFullActive = on;
+    $("map-wrap").classList.toggle("map-fullscreen", on);
+    document.documentElement.classList.toggle("map-full-lock", on);
+    $("map-full-bar").hidden = !on;
+    ["map-fullscreen", "map-fullscreen-toolbar"].forEach(function (id) {
+      var b = $(id);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "Exit full screen map" : "Full screen map");
+      b.title = on ? "Exit full screen map" : "Full screen map";
+    });
+    M.request();
+    setTimeout(function () { M.request(); }, 80);
+  }
+  function exitMapFullscreen() {
+    if (!mapFullActive) return;
+    setMapFullState(false);
+    if (nativeMapFull) {
+      nativeMapFull = false;
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch (e) {}
+    }
+    if (mapFullReturn && mapFullReturn.isConnected) {
+      try { mapFullReturn.focus({preventScroll:true}); } catch (e) {}
+    }
+  }
+  function enterMapFullscreen() {
+    if (mapFullActive) return;
+    mapFullReturn = document.activeElement;
+    setMapFullState(true);
+    /* Make the document full screen so simulator detail windows remain visible above the map. */
+    var root = document.documentElement;
+    var req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req && document.fullscreenEnabled !== false && !document.fullscreenElement) {
+      try {
+        var r = req.call(root);
+        nativeMapFull = true;
+        if (r && r.catch) r.catch(function () { nativeMapFull = false; });
+      } catch (e) { nativeMapFull = false; }
+    }
+    try { $("map-full-close").focus({preventScroll:true}); } catch (e) {}
+  }
+  ["map-fullscreen", "map-fullscreen-toolbar"].forEach(function (id) {
+    $(id).addEventListener("click", function () {
+      if (mapFullActive) exitMapFullscreen(); else enterMapFullscreen();
+    });
+  });
+  $("map-full-close").addEventListener("click", exitMapFullscreen);
+  function mapFullscreenChanged() {
+    if (mapFullActive && nativeMapFull && !document.fullscreenElement && !document.webkitFullscreenElement) {
+      nativeMapFull = false;
+      exitMapFullscreen();
+    }
+    M.request();
+  }
+  document.addEventListener("fullscreenchange", mapFullscreenChanged);
+  document.addEventListener("webkitfullscreenchange", mapFullscreenChanged);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mapFullActive) exitMapFullscreen();
+  });
+
   function cityLabel(c) { return c[2] + (c[4] ? ", " + c[4] : "") + (c[3] ? ", " + c[3] : ""); }
   $("location-input").addEventListener("input", function () {
     var q = this.value.trim().toLowerCase();
