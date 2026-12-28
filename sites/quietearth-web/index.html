@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Quiet Earth: explore weather, natural hazards, satellite imagery, space and infrastructure on an interactive 2D map or 3D globe.">
+<meta name="theme-color" content="#07120f">
+<title>Quiet Earth — Website View</title>
+<link rel="icon" href="/favicon.png?v=__VERSION__" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=__VERSION__">
+<script>
+(function () {
+  if (/^\/app\/globe(?:\.html|\/|\/index\.html)?$/.test(location.pathname)) {
+    location.replace('/globe/' + location.search + location.hash);
+  }
+})();
+</script>
+<link rel="stylesheet" href="/quietearth-web/vendor/leaflet.css?v=__VERSION__">
+<link rel="stylesheet" href="/quietearth-web/web.css?v=__VERSION__">
+<script src="/quietearth-web/vendor/leaflet.js?v=__VERSION__" defer></script>
+<script src="/quietearth-web/data.js?v=__VERSION__" defer></script>
+<script src="/quietearth-web/web.js?v=__VERSION__" defer></script>
+</head>
+<body data-version="__VERSION__">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="row1">
+    <a class="brand" href="#home" aria-label="Quiet Earth home"><img src="/favicon.png?v=__VERSION__" alt="" width="40" height="40"><span><span class="brand-name">Quiet Earth</span><span class="brand-sub">quietearth.app</span></span></a>
+    <form id="search-form" role="search" class="search">
+      <input id="search" type="search" autocomplete="off" placeholder="Search layers or find a city…" aria-label="Search layers or find a city">
+      <div id="search-results" class="search-results" hidden></div>
+    </form>
+    <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Categories"></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intro" id="home">
+    <div>
+      <h1>Watch the natural world</h1>
+      <p>Explore weather, earthquakes, volcanoes, oceans, wildlife habitats and the systems people depend on. Every layer works here in 2D and on the 3D globe.</p>
+    </div>
+    <div class="intro-actions">
+      <button type="button" class="btn" id="open-feeds">Live feeds</button>
+      <button type="button" class="btn" id="open-about">About this site</button>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace" aria-label="Interactive 2D map">
+    <div class="workspace-head">
+      <h2>Interactive 2D map</h2>
+      <div class="map-tools">
+        <label class="tool-select">Region
+          <select id="region">
+            <option value="world">Whole world</option>
+            <option value="na">North America</option>
+            <option value="us">United States</option>
+            <option value="sa">South America</option>
+            <option value="eu">Europe</option>
+            <option value="af">Africa</option>
+            <option value="as">Asia</option>
+            <option value="oc">Australia &amp; Pacific</option>
+            <option value="nyc">New York City streets</option>
+          </select>
+        </label>
+        <label class="tool-select">Base map
+          <select id="base-map"><option value="satellite">Aerial / Satellite</option><option value="street">Street Map</option><option value="topo">Topographic / Terrain</option><option value="dark">Dark Map</option></select>
+        </label>
+        <button type="button" class="btn small" id="grid-toggle" aria-pressed="true">Grid</button>
+        <button type="button" class="btn small" id="measure-toggle" aria-pressed="false">Measure</button>
+        <button type="button" class="btn small" id="copy-link">Copy link</button>
+        <button type="button" class="btn small" id="pop-map">Pop out map</button>
+      </div>
+    </div>
+    <div class="workspace-body" id="stage">
+      <div class="map-wrap" id="map-wrap">
+        <div id="leaflet-map" aria-label="Interactive 2D world map"></div>
+        <canvas id="map" aria-hidden="true"></canvas>
+        <div id="base-attribution" class="base-attribution"></div>
+        <div class="zoom-controls">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-reset" aria-label="Show the whole world">⤢</button>
+          <button type="button" id="locate" aria-label="Show my location">◎</button>
+        </div>
+        <div class="map-foot"><span id="map-hint">Drag to pan · Double-click to zoom</span><span id="map-coords"></span></div>
+      </div>
+      <aside class="panel" id="panel" aria-label="Active layer details">
+        <div id="panel-empty" class="panel-empty">
+          <img src="/quietearth-web/img/tools.webp?v=__VERSION__" alt="Topographic map with a compass and navigation device" width="960" height="600">
+          <h3>Choose a layer</h3>
+          <p>Turn on any layer below to draw it on the map. Combine several layers, change their opacity, and select a marker to read its details.</p>
+          <div class="quick" id="quick"></div>
+        </div>
+        <div id="panel-active" hidden>
+          <div class="active-head"><h3>Active layers</h3><button type="button" class="btn small" id="clear-all">Clear all</button></div>
+          <div id="active-list"></div>
+          <div id="layer-detail"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="categories" aria-labelledby="categories-title">
+    <div class="section-head"><h2 id="categories-title">Explore by category</h2><p id="catalog-count"></p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="layers" aria-labelledby="layers-title">
+    <div class="section-head">
+      <h2 id="layers-title">All map layers</h2>
+      <div class="filter-tools">
+        <select id="category-filter" aria-label="Filter by category"></select>
+        <select id="sub-filter" aria-label="Filter by subcategory"></select>
+      </div>
+    </div>
+    <div class="directory-bar"><p id="directory-status" aria-live="polite"></p><button type="button" class="btn small" id="reset-filters">Show all layers</button></div>
+    <div class="layer-list" id="layer-list"></div>
+    <div class="more-wrap"><button type="button" class="btn" id="show-more" hidden>Show more layers</button></div>
+  </section>
+</main>
+<footer><div><span>Quiet Earth</span><nav aria-label="Footer"><a href="/">Home</a><a href="/app/">Website View</a><a href="/app/globe/">3D Globe</a></nav></div></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
