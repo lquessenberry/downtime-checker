@@ -254,7 +254,7 @@
       pins.forEach(function (p) {
         var row = button("", "route-row", function () {
           var pt = M.project(p.lon, p.lat);
-          M.view.cx = pt.x; M.view.cy = pt.y; M.view.half = M.RIM / 3; M.request();
+          M.view.cx = pt.x; M.view.cy = pt.y; M.view.half = M.RIM / 3; M.orient();
           if (window.GsaBoard) window.GsaBoard.openPin(p.id);
         });
         row.appendChild(el("span", "", p.title || "Discussion"));
@@ -829,7 +829,8 @@
       "Sun position: NOAA solar calculation formulas.",
       "Airline routes: scheduled nonstop routes, November 2026.",
       "Cities and country outlines: saved geographic reference data.",
-      "Historical maps: Gleason's map of 1892 and the Air Map of the World of 1943."
+      "Historical maps: Gleason's map of 1892 and the Air Map of the World of 1943.",
+      "Base maps: Esri World Imagery, World Street Map, World Topographic Map and Dark Gray Canvas."
     ].forEach(function (t) { ul.appendChild(el("li", "", t)); });
     box.appendChild(ul);
     makeWindow("about-window", "About No Globe", box);
@@ -847,7 +848,22 @@
     this.setAttribute("aria-pressed", on ? "true" : "false");
     M.setGrid(on);
   });
-  $("base-map").addEventListener("change", function () { M.setBase(this.value); });
+  function chooseBase(mode) {
+    M.setBase(mode);
+    document.querySelectorAll("#base-map [data-base]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.base === mode ? "true" : "false");
+    });
+    $("base-extra").value = mode === "plain" || mode === "overview" ? mode : "";
+    try { localStorage.setItem("noglobe-base-map", mode); } catch (e) {}
+  }
+  document.querySelectorAll("#base-map [data-base]").forEach(function (b) {
+    b.addEventListener("click", function () { chooseBase(b.dataset.base); });
+  });
+  $("base-extra").addEventListener("change", function () { if (this.value) chooseBase(this.value); });
+  try {
+    var savedBase = localStorage.getItem("noglobe-base-map");
+    if (["aerial", "street", "topo", "dark", "plain", "overview"].indexOf(savedBase) >= 0) chooseBase(savedBase);
+  } catch (e) {}
   $("clear-layers").addEventListener("click", function () {
     ORDER.slice().forEach(function (k) { if (isOn(k)) set(k, false); });
     hideCustom(); M.reset(); sync();
@@ -879,7 +895,7 @@
     if (q.has("lat") && q.has("lon")) {
       var lat = Number(q.get("lat")), lon = Number(q.get("lon"));
       if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-        var p = M.project(lon, lat); M.view.cx = p.x; M.view.cy = p.y; M.view.half = M.RIM / 3; M.request();
+        var p = M.project(lon, lat); M.view.cx = p.x; M.view.cy = p.y; M.view.half = M.RIM / 3; M.orient();
       }
     }
   }

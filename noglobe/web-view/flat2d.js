@@ -20,9 +20,36 @@
     return { lon: Math.atan2(x, -y) * R2D, lat: 90 - rho / R * R2D };
   }
   function scale() { return Math.min(W, H) / (2 * view.half); }
-  // As in the 3D view, the prime meridian points down the screen.
-  function toScreen(p) { var s = scale(); return { x: W / 2 + (p.x - view.cx) * s, y: H / 2 - (p.y - view.cy) * s }; }
-  function fromScreen(x, y) { var s = scale(); return { x: view.cx + (x - W / 2) / s, y: view.cy - (y - H / 2) / s }; }
+  // The whole disc keeps the prime meridian pointing down, as in the 3D view.
+  // Regional views turn north up so that street and place names are readable.
+  var rot = 0, rotC = 1, rotS = 0, orientPending = true;
+  function orient() { orientPending = true; }
+  function updateOrientation() {
+    if (!orientPending) return;
+    orientPending = false;
+    var a = 0;
+    var historical = typeof imagery !== "undefined" && imagery.some(function (l) { return l.show; });
+    if (baseMode !== "plain" && baseMode !== "overview" && !historical &&
+        view.half < RIM * .55 && Math.hypot(view.cx, view.cy) > 1000) {
+      a = Math.atan2(view.cx, -view.cy);
+    }
+    rot = a; rotC = Math.cos(a); rotS = Math.sin(a);
+  }
+  function toScreen(p) {
+    updateOrientation();
+    var s = scale(), u = (p.x - view.cx) * s, v = -(p.y - view.cy) * s;
+    return { x: W / 2 + rotC * u - rotS * v, y: H / 2 + rotS * u + rotC * v };
+  }
+  function fromScreen(x, y) {
+    updateOrientation();
+    var s = scale(), dx = x - W / 2, dy = y - H / 2;
+    var u = rotC * dx + rotS * dy, v = -rotS * dx + rotC * dy;
+    return { x: view.cx + u / s, y: view.cy - v / s };
+  }
+  function screenDelta(dx, dy) {
+    var s = scale();
+    return { x: (rotC * dx + rotS * dy) / s, y: -(-rotS * dx + rotC * dy) / s };
+  }
   function lonLatAt(pos) {
     var p = fromScreen(pos.x, pos.y);
     return unproject(p.x, p.y);
@@ -259,8 +286,8 @@
   // The shared tests frame points by writing camera.position and frustum values.
   var camPos = {
     _x: 0, _y: 0, z: 0,
-    get x() { return this._x; }, set x(v) { this._x = v; view.cx = v; request(); },
-    get y() { return this._y; }, set y(v) { this._y = v; view.cy = v; request(); }
+    get x() { return this._x; }, set x(v) { this._x = v; view.cx = v; orient(); request(); },
+    get y() { return this._y; }, set y(v) { this._y = v; view.cy = v; orient(); request(); }
   };
   function syncFrustum() {
     // focus() sets left/right from the canvas aspect ratio; use the horizontal span
@@ -269,6 +296,7 @@
     if (hw > 0) {
       var aspect = W / H;
       view.half = Math.max(RIM / 80, Math.min(RIM * 1.04, aspect >= 1 ? hw / aspect : hw));
+      orient();
       request();
     }
   }
@@ -280,7 +308,7 @@
       position: camPos, frustum: frustum,
       flyTo: function (o) {
         var q = ll(o.destination);
-        if (q) { var p = project(q.lon, q.lat); view.cx = p.x; view.cy = p.y; view.half = RIM / 3; request(); }
+        if (q) { var p = project(q.lon, q.lat); view.cx = p.x; view.cy = p.y; view.half = RIM / 3; orient(); request(); }
       },
       setView: function () {}, cancelFlight: function () {}
     },
@@ -312,9 +340,10 @@
     imageryLayers: {
       addImageryProvider: function (pr) {
         var l = { provider: pr, alpha: 1, show: true };
+        orient();
         imagery.push(l); request(); return l;
       },
-      remove: function (l) { var i = imagery.indexOf(l); if (i >= 0) imagery.splice(i, 1); request(); return i >= 0; }
+      remove: function (l) { var i = imagery.indexOf(l); if (i >= 0) imagery.splice(i, 1); orient(); request(); return i >= 0; }
     },
     isDestroyed: function () { return false; }
   };
@@ -350,8 +379,12 @@
   }
 
   function worldTransform() {
+    updateOrientation();
     var s = scale();
-    ctx.setTransform(dpr * s, 0, 0, -dpr * s, dpr * (W / 2 - view.cx * s), dpr * (H / 2 + view.cy * s));
+    var a = rotC * s, b = rotS * s, c = rotS * s, d = -rotC * s;
+    ctx.setTransform(dpr * a, dpr * b, dpr * c, dpr * d,
+      dpr * (W / 2 - a * view.cx - c * view.cy),
+      dpr * (H / 2 - b * view.cx - d * view.cy));
   }
   function drawDiscImage(im) {
     ctx.save();
@@ -463,6 +496,7 @@
   }
 
   var extraDraw = [];
+  var tiles = window.NGTiles ? window.NGTiles({ R: R, RIM: RIM, fromScreen: fromScreen, request: request }) : null;
   function render() {
     var rect = canvas.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1) return;
@@ -471,6 +505,7 @@
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     }
+    updateOrientation();
     screenTransform();
     ctx.fillStyle = "#07101e"; ctx.fillRect(0, 0, W, H);
     worldTransform();
@@ -478,7 +513,20 @@
     discClip();
     ctx.fillStyle = baseMode === "plain" ? "#12324d" : "#0a1730";
     ctx.fillRect(-RIM, -RIM, 2 * RIM, 2 * RIM);
-    if (baseMode === "aerial" && ready(base)) drawDiscImage(base);
+    if (baseMode === "aerial" || baseMode === "overview") {
+      if (ready(base)) drawDiscImage(base);
+    } else if (baseMode !== "plain") {
+      // The southern polar area lies beyond Web Mercator tiles.
+      if (ready(base)) {
+        ctx.globalAlpha = .35; drawDiscImage(base); ctx.globalAlpha = 1;
+      }
+    }
+    // The dedicated polar image gives the full aerial disc a seamless Antarctic rim.
+    var polarOverview = baseMode === "aerial" && view.half >= RIM * .8 && ready(base);
+    if (tiles && tiles.has(baseMode) && !polarOverview) {
+      tiles.draw(ctx, { cx: view.cx, cy: view.cy, half: view.half, W: W, H: H, dpr: dpr, rot: rot, scale: scale() }, baseMode);
+      worldTransform();
+    }
 
     var drawn = {};
     imagery.forEach(function (l) {
@@ -509,19 +557,60 @@
           ctx.fill(path);
         });
       }
-      strokePath(countryPath, baseMode === "plain" ? "rgba(190,220,220,.55)" : "rgba(190,220,235,.28)", .7);
+      if (baseMode === "plain" || baseMode === "overview" || view.half > RIM * .55)
+        strokePath(countryPath, baseMode === "plain" ? "rgba(190,220,220,.55)" : "rgba(190,220,235,.28)", .7);
     }
 
     if (grid) {
       var gp = new Path2D();
-      [60, 30, 0, -30, -60].forEach(function (la) {
+      var latStep = 30, lonStep = 30;
+      var degrees = view.half / R * R2D;
+      if (degrees < .15) { latStep = .05; lonStep = .05; }
+      else if (degrees < .4) { latStep = .1; lonStep = .2; }
+      else if (degrees < 1) { latStep = .25; lonStep = .5; }
+      else if (degrees < 3) { latStep = 1; lonStep = 1; }
+      else if (degrees < 8) { latStep = 2; lonStep = 2; }
+      else if (degrees < 20) { latStep = 5; lonStep = 10; }
+      else if (degrees < 45) { latStep = 10; lonStep = 15; }
+      var latitudes = [], longitudes = [];
+      if (latStep === 30) {
+        latitudes = [60, 30, 0, -30, -60];
+        for (var lo0 = -180; lo0 < 180; lo0 += 30) longitudes.push(lo0);
+      } else {
+        // Only draw the detailed grid around the visible region.
+        var minLat = 90, maxLat = -90, center = unproject(view.cx, view.cy);
+        [[0, 0], [W, 0], [0, H], [W, H], [W / 2, 0], [W / 2, H], [0, H / 2], [W, H / 2]].forEach(function (q) {
+          var p = fromScreen(q[0], q[1]), rho = Math.hypot(p.x, p.y);
+          var la = 90 - Math.min(rho, RIM) / R * R2D;
+          minLat = Math.min(minLat, la); maxLat = Math.max(maxLat, la);
+        });
+        var centerRho = Math.hypot(view.cx, view.cy);
+        var reach = Math.hypot(W, H) / 2 / scale();
+        if (centerRho <= reach) maxLat = 90;
+        if (centerRho + reach >= RIM) minLat = -90;
+        for (var la0 = Math.ceil(minLat / latStep) * latStep; la0 <= maxLat + 1e-9; la0 += latStep)
+          if (la0 < 90 && la0 > -90) latitudes.push(la0);
+        var centerLon = center ? center.lon : Math.atan2(view.cx, -view.cy) * R2D;
+        var lonRange = 180;
+        if (centerRho > reach) {
+          lonRange = Math.asin(Math.min(1, reach / centerRho)) * R2D + lonStep;
+        }
+        while (360 / lonStep > 0 && lonRange * 2 / lonStep > 120) lonStep *= 2;
+        if (lonRange >= 180) {
+          for (var lo1 = -180; lo1 < 180; lo1 += lonStep) longitudes.push(lo1);
+        } else {
+          for (var lo2 = Math.floor((centerLon - lonRange) / lonStep) * lonStep; lo2 <= centerLon + lonRange; lo2 += lonStep)
+            longitudes.push(lo2);
+        }
+      }
+      latitudes.forEach(function (la) {
         var r = R * (90 - la) * D2R;
         gp.moveTo(r, 0); gp.arc(0, 0, r, 0, Math.PI * 2);
       });
-      for (var lo = -180; lo < 180; lo += 30) {
+      longitudes.forEach(function (lo) {
         var e = project(lo, -90);
         gp.moveTo(0, 0); gp.lineTo(e.x, e.y);
-      }
+      });
       strokePath(gp, "rgba(220,235,245,.22)", .8);
     }
 
@@ -590,11 +679,14 @@
     });
   }
 
-  function reset() { view.cx = 0; view.cy = 0; view.half = RIM * 1.04; request(); }
+  function reset() { view.cx = 0; view.cy = 0; view.half = RIM * 1.04; orient(); request(); }
   function zoom(f, x, y) {
     if (x == null) { x = W / 2; y = H / 2; }
     var before = fromScreen(x, y);
-    view.half = Math.max(RIM / 100, Math.min(RIM * 1.6, view.half / f));
+    var wasRegional = view.half < RIM * .55;
+    view.half = Math.max(RIM / 4000, Math.min(RIM * 1.6, view.half / f));
+    var isRegional = view.half < RIM * .55;
+    if (wasRegional !== isRegional) orient();
     var after = fromScreen(x, y);
     view.cx += before.x - after.x; view.cy += before.y - after.y;
     request();
@@ -624,8 +716,8 @@
     if (pointers.size === 1) {
       if (start && Math.hypot(p.x - start.x, p.y - start.y) > 5) moved = true;
       if (moved) {
-        var s = scale();
-        view.cx -= (p.x - old.x) / s; view.cy += (p.y - old.y) / s;
+        var delta = screenDelta(p.x - old.x, p.y - old.y);
+        view.cx -= delta.x; view.cy -= delta.y;
         request();
       }
     } else if (pointers.size === 2) {
@@ -665,10 +757,11 @@
     var step = view.half * .15;
     if (ev.key === "+" || ev.key === "=") zoom(1.3);
     else if (ev.key === "-") zoom(1 / 1.3);
-    else if (ev.key === "ArrowLeft") view.cx -= step;
-    else if (ev.key === "ArrowRight") view.cx += step;
-    else if (ev.key === "ArrowUp") view.cy += step;
-    else if (ev.key === "ArrowDown") view.cy -= step;
+    else if (ev.key === "ArrowLeft" || ev.key === "ArrowRight" || ev.key === "ArrowUp" || ev.key === "ArrowDown") {
+      var kd = screenDelta(ev.key === "ArrowLeft" ? -1 : ev.key === "ArrowRight" ? 1 : 0,
+                           ev.key === "ArrowUp" ? -1 : ev.key === "ArrowDown" ? 1 : 0);
+      view.cx += kd.x * step * scale(); view.cy += kd.y * step * scale();
+    }
     else if (ev.key === "0") reset();
     else return;
     ev.preventDefault(); request();
@@ -706,12 +799,14 @@
     addGeoLine: addGeoLine, strokePath: strokePath, view: view, scale: scale,
     extraDraw: extraDraw, clickHooks: clickHooks,
     setGrid: function (on) { grid = !!on; request(); },
-    setBase: function (m) { baseMode = m; request(); },
+    orient: function () { orient(); request(); },
+    setBase: function (m) { baseMode = m; orient(); request(); },
     stats: function () {
       var entities = 0;
       sources.forEach(function (ds) { if (ds.show) entities += ds.entities.values.length; });
       return { entities: entities, imagery: imagery.map(function (l) { return l.provider.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }),
-        primitives: viewer.scene.primitives.items.length, view: { cx: view.cx, cy: view.cy, half: view.half } };
+        primitives: viewer.scene.primitives.items.length, view: { cx: view.cx, cy: view.cy, half: view.half },
+        base: baseMode, rotation: rot, tiles: tiles && tiles.has(baseMode) && !(baseMode === "aerial" && view.half >= RIM * .8 && ready(base)) ? tiles.stats() : null };
     }
   };
 })();

@@ -6,6 +6,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "noglobe")
 VERSION = "ng20261228a-378"
+WEB_VERSION = "ng20261228b-378"
 
 
 def read(path):
@@ -40,9 +41,9 @@ def main():
         "flat-earth-tests-b3.js", "flat-earth-tests-b4.js",
         "flat-earth-airmap.js", "board.js",
     ]
-    scripts = "\n".join('<script src="/%s?v=%s" defer></script>' % (f, VERSION) for f in files)
+    scripts = "\n".join('<script src="/%s?v=%s" defer></script>' % (f, WEB_VERSION) for f in files)
     web = read(os.path.join(SITE, "web-view", "index.html"))
-    web = web.replace("__SCRIPTS__", scripts).replace("__VERSION__", VERSION)
+    web = web.replace("__SCRIPTS__", scripts).replace("__VERSION__", WEB_VERSION)
 
     write(index, web)
     write(os.path.join(SITE, "app", "index.html"), web)
