@@ -192,14 +192,14 @@ function points(arr,order='lonlat'){
    return null;
  }).filter(p=>p&&valid(p[0],p[1]));
 }
-function line(m,arr,order='lonlat',color='',name=''){
+function line(m,arr,order='lonlat',color='',name='',entry){
  const pts=points(arr,order);
- if(pts.length>1)m.lines.push({pts,color,name});
+ if(pts.length>1)m.lines.push({pts,color,name,...(Number.isInteger(entry)?{entry}:{})});
  return pts;
 }
-function polygon(m,arr,order='lonlat',color=''){
+function polygon(m,arr,order='lonlat',color='',entry){
  const pts=points(arr,order);
- if(pts.length>2)m.shapes.push({pts,color});
+ if(pts.length>2)m.shapes.push({pts,color,...(Number.isInteger(entry)?{entry}:{})});
  return pts;
 }
 function midpoint(pts){return pts&&pts.length?pts[Math.floor(pts.length/2)]:null;}
@@ -620,12 +620,13 @@ R.studyPerson=function(i){
 function addGeometryEntries(m,arr,opts={}){
  for(const e of arr||[]){
    let collected=[];
+   const owner=m.entries.length;
    const color=e.color||opts.color||'';
-   if(e.ring)collected.push(...polygon(m,e.ring,opts.order||'lonlat',color));
-   for(const r of e.rings||[])collected.push(...polygon(m,r,opts.order||'lonlat',color));
-   if(e.coords)collected.push(...polygon(m,e.coords,opts.order||'lonlat',color));
-   for(const r of e.polys||[])collected.push(...polygon(m,r,opts.order||'lonlat',color||'#38bdf8'));
-   for(const r of e.lines||[])collected.push(...line(m,r,opts.order||'lonlat',color,e.name));
+   if(e.ring)collected.push(...polygon(m,e.ring,opts.order||'lonlat',color,owner));
+   for(const r of e.rings||[])collected.push(...polygon(m,r,opts.order||'lonlat',color,owner));
+   if(e.coords)collected.push(...polygon(m,e.coords,opts.order||'lonlat',color,owner));
+   for(const r of e.polys||[])collected.push(...polygon(m,r,opts.order||'lonlat',color||'#38bdf8',owner));
+   for(const r of e.lines||[])collected.push(...line(m,r,opts.order||'lonlat',color,e.name,owner));
    if(opts.route&&e[opts.route])collected.push(...line(m,e[opts.route],opts.order||'lonlat',color,e.name||e.label));
    let c=coords(e);
    if(opts.centerOrder==='lonlat'&&Array.isArray(e.center))c=[e.center[1],e.center[0]];
@@ -672,7 +673,7 @@ async function generic(id){
    for(const s of d.stages.slice(...range)){
      const i=addEntry(m,{name:s.title,dateLabel:s.dateLabel,era:s.era,statue:s.statue,beast:s.beast,scripture:s.scripture,summary:s.summary,lat:s.camera?.lat,lon:s.camera?.lon},{section:s.era,pin:!(s.pins||[]).length});
      for(const p of s.pins||[])addEntry(m,p,{section:s.title});
-     for(const t of s.territories||[])polygon(m,t.coords,'lonlat',t.color||s.color);
+     for(const t of s.territories||[])polygon(m,t.coords,'lonlat',t.color||s.color,i);
      void i;
    }
  }
@@ -1092,6 +1093,12 @@ function applyBasemap(ctx,force=false){
  }else attach(b.layers,b.credit,true);
  ctx.stage.dataset.mapBasemap=R.basemap;
 }
+R.presentationMaps={basemaps:BASEMAPS,load:()=>loadLeaflet(),choose:id=>{
+ if(!R.mapHidden){chooseBasemap(id);return;}
+ R.basemap=id;
+ try{localStorage.setItem('gbh-basemap',id);}catch(e){}
+ $$('[data-basemap]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.basemap===id)));
+}};
 function chooseBasemap(id){
  if(!Object.prototype.hasOwnProperty.call(BASEMAPS,id))return;
  R.basemap=id;

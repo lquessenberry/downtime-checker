@@ -152,7 +152,7 @@ async function kingdoms(){
        const k=p.name+'|'+p.lat+'|'+p.lon;
        if(!seen.has(k)){seen.add(k);addPin(m,p,i);}
      }
-     for(const t of s.territories||[])polygon(m,t.coords,'lonlat',t.color||s.color);
+     for(const t of s.territories||[])polygon(m,t.coords,'lonlat',t.color||s.color,i);
    }
  }
  const routeSeen=new Set();
