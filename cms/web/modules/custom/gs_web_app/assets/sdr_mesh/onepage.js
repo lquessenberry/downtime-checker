@@ -15,7 +15,7 @@
   var POPUPS = ["sdr-freq-search-popup", "sdr-tv-popup", "sdr-fpv-popout", "rf-cov-popup"];
   var entered = false;
   var section = null, mapSlot = null, wbSlot = null, popSlot = null, titleEl = null;
-  var wsAnchor = null, open = false, scheduled = false;
+  var wsAnchor = null, open = false, scheduled = false, mapDirty = false;
 
   function settings() {
     var s = window.drupalSettings && window.drupalSettings.gsWebApp;
@@ -144,8 +144,9 @@
       workspace.parentNode.insertBefore(wsAnchor, workspace);
       mapSlot.appendChild(workspace);
       open = true;
+      mapDirty = true;
     }
-    if (wb.parentElement !== wbSlot) wbSlot.appendChild(wb);
+    if (wb.parentElement !== wbSlot) { wbSlot.appendChild(wb); mapDirty = true; }
     wb.classList.add("sdr-onepage-wb-card");
     if (!entered) {
       entered = true;
@@ -156,7 +157,9 @@
     document.body.classList.add("sdr-onepage-open");
     dockPopups();
     updateTitle();
-    refreshMap();
+    // Only refresh the map when the section has just opened or something moved,
+    // not on every sync pass.
+    if (mapDirty) { mapDirty = false; refreshMap(); }
   }
 
   function leave() {
@@ -167,6 +170,7 @@
       wsAnchor.parentNode.removeChild(wsAnchor);
     }
     wsAnchor = null;
+    mapDirty = true;
     if (section) section.hidden = true;
     unmarkNativeFs();
     document.body.classList.remove("sdr-onepage-open");
@@ -174,13 +178,19 @@
     refreshMap();
   }
 
+  var OBS = { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] };
   function sync() {
     scheduled = false;
+    // Our own moves and class writes are not page changes: ignore them, so the
+    // sync pass cannot keep re-triggering itself.
+    mo.disconnect();
     var wb = document.getElementById("sdr-workbench");
     if (wb && !wb.hidden) enter();
     else leave();
     dockPopups();
     if (open) updateTitle();
+    mo.takeRecords();
+    mo.observe(document.body, OBS);
   }
   function schedule() {
     if (scheduled) return;
@@ -189,7 +199,7 @@
   }
 
   var mo = new MutationObserver(schedule);
-  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+  mo.observe(document.body, OBS);
   document.addEventListener("click", function () { setTimeout(schedule, 0); }, true);
   window.SdrOnePage = { sync: sync, isOpen: function () { return open; } };
   schedule();
