@@ -114,7 +114,7 @@
       '<button type="button" class="card-image" data-start="' + s.id + '" aria-label="Run ' + esc(s.title) + ' in 2D"><img src="' + img(s) + '" alt="' + esc(s.alt) + '" width="960" height="600" loading="lazy"></button>' +
       '<div class="card-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>' +
       '<div class="card-actions"><button type="button" class="btn primary" data-start="' + s.id + '">Run in 2D</button>' +
-      '<a class="btn" href="/app/globe/?sim=' + s.id + '">Open in 3D</a>' + (window.GSLaunchPresentation ? window.GSLaunchPresentation.html(simPresentation(s)) : "") + '</div></article>';
+      '<a class="btn" href="/app/globe/?sim=' + s.id + '&sidebar=collapsed">Open in 3D</a>' + (window.GSLaunchPresentation ? window.GSLaunchPresentation.html(simPresentation(s)) : "") + '</div></article>';
   }
   function renderCatalog() {
     var q = $("search").value.trim().toLowerCase(), count = 0;
