@@ -84,15 +84,38 @@ if [ -n "$image" ] && [ -f "$marker" ] && [ "$(cat "$marker")" = "$image" ] && [
 elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec app drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
   su-exec app gs-backup pre-deploy || echo "gs-cms: backup skipped"
   updates_ok=1
-  if su-exec app drush updatedb -y; then
-    :
-  else
-    echo "gs-cms: updatedb failed, serving anyway (will retry next boot)"
+  # Finish any Website View module install cut short on an earlier boot before
+  # updatedb sees it. A site that cannot be repaired skips updatedb this boot.
+  unrepaired=""
+  case "-$env_stamp-" in
+    *-webapp-*)
+      unrepaired=$(su-exec app php /app/docker/env/recipe-worker.php repair) || {
+        echo "gs-env: recipe repair check failed" >&2
+        unrepaired=""
+      }
+      ;;
+  esac
+  if [ -n "$unrepaired" ]; then
+    echo "gs-env: skipping updatedb until repaired: $unrepaired" >&2
     updates_ok=0
   fi
+  case " $unrepaired " in
+    *" globalstatus.app "*) ;;
+    *)
+      if su-exec app drush updatedb -y; then
+        :
+      else
+        echo "gs-cms: updatedb failed, serving anyway (will retry next boot)"
+        updates_ok=0
+      fi
+      ;;
+  esac
   # Brand databases keep their own schema history. Default-site updatedb does
   # not apply gs_funnel_update_11001, gs_billing_update_11006, or gs_ma updates.
   for domain in $brand_domains; do
+    case " $unrepaired " in
+      *" $domain "*) continue ;;
+    esac
     if su-exec app drush --uri="https://${domain}" status --field=bootstrap 2>/dev/null | grep -q Successful; then
       su-exec app drush --uri="https://${domain}" updatedb -y || {
         echo "gs-cms: ${domain} updatedb failed"

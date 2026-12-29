@@ -66,6 +66,26 @@ function gs_recipe_status(string $db): string {
   }
 }
 
+/**
+ * Whether an install on this site was cut short and still needs repair.
+ */
+function gs_recipe_interrupted(string $db): bool {
+  try {
+    if (!is_file($db) || filesize($db) === 0) {
+      return FALSE;
+    }
+    $pdo = new PDO('sqlite:' . $db, NULL, NULL, [PDO::ATTR_TIMEOUT => 5, PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $q = $pdo->prepare("SELECT value FROM key_value WHERE collection = 'state' AND name = ?");
+    $q->execute([GS_RECIPE_JOURNAL]);
+    $v = $q->fetchColumn();
+    $journal = $v === FALSE ? NULL : @unserialize((string) $v, ['allowed_classes' => FALSE]);
+    return is_array($journal) && !empty($journal['installing']);
+  }
+  catch (Throwable) {
+    return FALSE;
+  }
+}
+
 function gs_recipe_hold_dir(): string {
   return gs_env('GS_RECIPE_HOLD_DIR', '/tmp/gs-env/pending');
 }

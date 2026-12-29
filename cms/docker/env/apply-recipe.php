@@ -15,6 +15,8 @@
  * still keeps Bible content in globalbiblehistory.app on a multisite.
  *
  * GS_RECIPE_FORCE_SYNC=1 reruns the gs_app_data and gs_web_app syncs anyway.
+ * GS_RECIPE_REPAIR_ONLY=1 only repairs journaled installs and stops there.
+ * docker/start.sh uses that before drush updatedb.
  */
 
 declare(strict_types=1);
@@ -80,9 +82,21 @@ $importMissing = static function (string $m) use ($source, $missingConfig): int 
 };
 
 /**
- * Finishes the parts of Drupal's module install that come before hook_install.
+ * Drops definitions cached before an interrupted install finished.
  */
-$repairCore = static function (string $m) use ($importMissing): void {
+$clearCaches = static function (): void {
+  \Drupal::entityTypeManager()->clearCachedDefinitions();
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  \Drupal::service('plugin.cache_clearer')->clearCachedDefinitions();
+  \Drupal::service('config.typed')->clearCachedDefinitions();
+  \Drupal::service('theme.registry')->reset();
+  \Drupal::service('library.discovery')->clear();
+};
+
+/**
+ * Creates the tables and entity schema of an interrupted install.
+ */
+$repairSchema = static function (string $m): void {
   $mh = \Drupal::moduleHandler();
   $mh->loadInclude($m, 'install');
   $schema = \Drupal::database()->schema();
@@ -98,7 +112,7 @@ $repairCore = static function (string $m) use ($importMissing): void {
     $fieldable = $type->entityClassImplements(FieldableEntityInterface::class);
     if ($type->getProvider() === $m) {
       if (!$installed->getLastInstalledDefinition($id)) {
-        $fieldable ? $updates->installFieldableEntityType($type, $fields->getFieldStorageDefinitions($id)) : $updates->installEntityType($id);
+        $fieldable ? $updates->installFieldableEntityType($type, $fields->getFieldStorageDefinitions($id)) : $updates->installEntityType($type);
       }
     }
     elseif ($fieldable && $installed->getLastInstalledDefinition($id)) {
@@ -110,17 +124,39 @@ $repairCore = static function (string $m) use ($importMissing): void {
       }
     }
   }
+};
+
+/**
+ * Creates missing simple config and records the schema version.
+ */
+$repairSimple = static function (string $m) use ($source, $missingConfig): void {
+  foreach ($missingConfig($m) as $name) {
+    if (\Drupal::service('config.manager')->getEntityTypeIdByName($name)) {
+      continue;
+    }
+    $data = $source($m)->read($name);
+    if ($name === 'jsonapi_extras.settings') {
+      // Its save subscriber rebuilds the container mid-save, which fails in
+      // this context. Write it directly and rebuild afterwards.
+      \Drupal::service('config.storage')->write($name, $data);
+      \Drupal::service('kernel')->rebuildContainer();
+    }
+    \Drupal::configFactory()->getEditable($name)->setData($data)->save();
+  }
   $registry = \Drupal::service('update.update_hook_registry');
   if ($registry->getInstalledVersion($m) === UpdateHookRegistry::SCHEMA_UNINSTALLED) {
+    // The registry caches the updates of every module on its first lookup,
+    // so each .install file must be loaded before that.
+    $mh = \Drupal::moduleHandler();
+    foreach (array_keys($mh->getModuleList()) as $other) {
+      $mh->loadInclude($other, 'install');
+    }
     $version = max([\Drupal::CORE_MINIMUM_SCHEMA_VERSION, ...$registry->getAvailableUpdates($m)]);
     if (function_exists("{$m}_update_last_removed")) {
       $version = max($version, (int) "{$m}_update_last_removed"());
     }
     $registry->setInstalledVersion($m, $version);
   }
-  \Drupal::service('stream_wrapper_manager')->register();
-  $importMissing($m);
-  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
 };
 
 $syncWebApp = static function () use ($log): void {
@@ -133,11 +169,10 @@ $syncAppData = static function () use ($log): void {
 };
 
 /**
- * Completes one interrupted module install.
+ * Reruns the install hook of one interrupted module.
  */
-$repair = static function (string $m) use ($repairCore, $syncAppData, $syncWebApp, $source, $log): void {
-  $log("repairing interrupted $m install");
-  $repairCore($m);
+$repair = static function (string $m) use ($syncAppData, $syncWebApp, $log): void {
+  \Drupal::moduleHandler()->loadInclude($m, 'install');
   switch ($m) {
     case 'gs_app_data':
       $syncAppData();
@@ -155,15 +190,6 @@ $repair = static function (string $m) use ($repairCore, $syncAppData, $syncWebAp
       elseif (function_exists("{$m}_install")) {
         $log("{$m}_install was not rerun; check it by hand");
       }
-  }
-  $installer = \Drupal::service('config.installer');
-  $installer->installOptionalConfig($source($m, 'optional'));
-  $installer->installOptionalConfig(NULL, ['module' => $m]);
-  if ($m === 'gs_core') {
-    gs_core_apply_editor_config();
-  }
-  if (function_exists('gs_tours_grant_access')) {
-    gs_tours_grant_access();
   }
 };
 
@@ -227,6 +253,7 @@ $added = [];
 $repaired = [];
 
 $journal = $state()->get(GS_RECIPE_JOURNAL);
+$repairOnly = gs_env_flag('GS_RECIPE_REPAIR_ONLY');
 $first = $state()->get(GS_RECIPE_DONE) === NULL;
 $todo = is_array($journal) ? array_values($journal['installing'] ?? []) : [];
 if ($first && $journal === NULL) {
@@ -240,13 +267,51 @@ if ($first && $journal === NULL) {
     $state()->set(GS_RECIPE_JOURNAL, ['installing' => $todo]);
   }
 }
-foreach ($todo as $m) {
-  if ($enabled($m)) {
-    $repair($m);
-    $repaired[] = $m;
+// Same phases as Drupal's installer: schema and config for the whole group,
+// then install hooks, then optional config. The journal keeps the group until
+// every phase is finished.
+$repaired = array_values(array_filter($todo, $enabled));
+if ($repaired) {
+  $clearCaches();
+  foreach ($repaired as $m) {
+    $log("repairing interrupted $m install");
+    $repairSchema($m);
   }
-  $todo = array_values(array_diff($todo, [$m]));
-  $state()->set(GS_RECIPE_JOURNAL, ['installing' => $todo]);
+  $clearCaches();
+  foreach ($repaired as $m) {
+    $repairSimple($m);
+  }
+  \Drupal::service('stream_wrapper_manager')->register();
+  \Drupal::service('theme_handler')->refreshInfo();
+  $clearCaches();
+  \Drupal::service('router.builder')->rebuild();
+  foreach ($repaired as $m) {
+    $importMissing($m);
+    \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+    $repair($m);
+  }
+  foreach ($repaired as $m) {
+    \Drupal::service('config.installer')->installOptionalConfig($source($m, 'optional'));
+  }
+  foreach ($repaired as $m) {
+    \Drupal::service('config.installer')->installOptionalConfig(NULL, ['module' => $m]);
+  }
+  if (in_array('gs_core', $repaired, TRUE)) {
+    gs_core_apply_editor_config();
+  }
+  if (function_exists('gs_tours_grant_access')) {
+    gs_tours_grant_access();
+  }
+}
+if ($todo) {
+  $state()->set(GS_RECIPE_JOURNAL, ['installing' => []]);
+}
+if ($repairOnly) {
+  if ($repaired) {
+    drupal_flush_all_caches();
+    $log('repaired ' . implode(', ', $repaired) . ' before database updates');
+  }
+  return;
 }
 
 foreach ($modules as $module) {
@@ -278,6 +343,8 @@ foreach (['taxonomy', 'media', 'gs_core', 'gs_app_data', 'gs_web_app'] as $modul
   }
 }
 if (($why = $detect('gs_web_app')) !== '') {
+  // Let the next try repair it instead of failing the same way.
+  $state()->set(GS_RECIPE_JOURNAL, ['installing' => ['gs_web_app']]);
   throw new \RuntimeException("gs_web_app is incomplete on $site: $why");
 }
 if ($added || $repaired || $journal !== NULL) {

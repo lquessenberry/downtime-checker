@@ -124,5 +124,5 @@ switch ($argv[1] ?? '') {
     exit(0);
 
   default:
-    gs_boot_fail('usage: boot.php prepare|stamp|serve');
+    gs_boot_fail('usage: boot.php defaults|prepare|stamp|serve');
 }
