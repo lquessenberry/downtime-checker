@@ -35,7 +35,17 @@
         '<h2 id="sdr-onepage-title">SDR Workbench</h2>' +
       '</div>' +
       '<div class="sdr-onepage-grid">' +
-        '<div class="sdr-onepage-map" data-onepage-map></div>' +
+        '<div class="sdr-onepage-left">' +
+          '<div class="sdr-onepage-mapswitch" role="group" aria-label="Map view" hidden>' +
+            '<button type="button" data-onepage-view="map" aria-pressed="true">2D Map</button>' +
+            '<button type="button" data-onepage-view="globe" aria-pressed="false">Globe</button>' +
+          '</div>' +
+          '<div class="sdr-onepage-map" data-onepage-map></div>' +
+          '<div class="sdr-onepage-globe" data-onepage-globe>' +
+            '<div class="sdr-onepage-globe-head">3D globe</div>' +
+            '<div class="sdr-onepage-globe-frame" data-onepage-globe-frame></div>' +
+          '</div>' +
+        '</div>' +
         '<div class="sdr-onepage-wb" data-onepage-wb></div>' +
       '</div>' +
       '<div class="sdr-onepage-popups" data-onepage-popups></div>';
@@ -44,6 +54,7 @@
     wbSlot = section.querySelector("[data-onepage-wb]");
     popSlot = section.querySelector("[data-onepage-popups]");
     titleEl = section.querySelector("#sdr-onepage-title");
+    setupGlobe();
     section.querySelector("[data-onepage-back]").addEventListener("click", function () {
       var wb = document.getElementById("sdr-workbench");
       var close = wb && wb.querySelector('[data-gsr="close"]');
@@ -178,6 +189,134 @@
     refreshMap();
   }
 
+  // 3D globe beside the workbench (Will, Dec 29 2026). It is the existing /app/globe/ page
+  // (Lee's Cesium setup, same layers via ?layer=), shown in a frame, so there is no second
+  // copy of Cesium and no token in this code. The frame loads only when the globe is shown:
+  // on desktop when it scrolls into view, on phones when the Globe switch is chosen.
+  var globeBox = null, globeFrame = null, globeLayers = "", phoneView = "map", globeTimer = null;
+  var phoneMq = window.matchMedia("(max-width: 1000px)");
+
+  function activeLayerIds() {
+    var ids = [];
+    document.querySelectorAll('.layer-switch[aria-pressed="true"][data-toggle]').forEach(function (b) {
+      var id = b.getAttribute("data-toggle");
+      if (id && ids.indexOf(id) < 0) ids.push(id);
+    });
+    return ids;
+  }
+
+  function globeWanted() {
+    if (!open || !section || section.hidden) return false;
+    if (phoneMq.matches) return phoneView === "globe";
+    if (!globeBox) return false;
+    var r = globeBox.getBoundingClientRect();
+    return r.width > 0 && r.top < window.innerHeight + 200 && r.bottom > -200;
+  }
+
+  function globeKey(id) {
+    try {
+      var C = window.SdrCatalog;
+      var l = C && C.resolve ? C.resolve(id) : null;
+      if (l && l.key) return l.key;
+    } catch (e) {}
+    return id.replace(/^(core|sdr|cf|x)-/, "");
+  }
+  function globeButton(doc, id) {
+    var k = globeKey(id);
+    return doc.querySelector('[data-layer-toggle="' + k + '"], [data-sdr-toggle="' + k + '"], [data-cf-toggle="' + k + '"], [data-xl-toggle="' + k + '"]');
+  }
+  function globeButtonOn(b) {
+    return b.getAttribute("aria-pressed") === "true" || b.classList.contains("on") || b.classList.contains("sm-active");
+  }
+
+  function syncGlobeLayers() {
+    if (!globeFrame) return;
+    var ids = activeLayerIds();
+    var key = ids.join(",");
+    if (key === globeLayers) return;
+    var doc;
+    try { doc = globeFrame.contentDocument; } catch (e) { return; }
+    if (!doc || !globeFrame.contentWindow || !globeFrame.contentWindow.Cesium) return;
+    var before = globeLayers ? globeLayers.split(",") : [];
+    before.forEach(function (id) {
+      if (!id || ids.indexOf(id) >= 0) return;
+      var b = globeButton(doc, id);
+      if (b && globeButtonOn(b)) b.click();
+    });
+    var ok = true;
+    ids.forEach(function (id) {
+      if (before.indexOf(id) >= 0) return;
+      var b = globeButton(doc, id);
+      if (b) { if (!globeButtonOn(b)) b.click(); }
+      else ok = false;
+    });
+    if (ok) globeLayers = key;
+  }
+
+  function loadGlobe() {
+    if (!globeBox) return;
+    var slot = globeBox.querySelector("[data-onepage-globe-frame]");
+    var ids = activeLayerIds();
+    if (!globeFrame) {
+      globeFrame = document.createElement("iframe");
+      globeFrame.className = "sdr-onepage-globe-iframe";
+      globeFrame.title = "3D globe with the same layers and pins";
+      globeFrame.setAttribute("loading", "lazy");
+      globeLayers = ids.join(",");
+      globeFrame.src = "/app/globe/?welcome=0" + (ids.length ? "&layer=" + encodeURIComponent(globeLayers) : "");
+      globeFrame.addEventListener("load", function () {
+        // Keep the embedded globe tidy: hide its own Website View link back to this page.
+        try {
+          var d = globeFrame.contentDocument;
+          if (d && !d.getElementById("sdr-onepage-embed-css")) {
+            var st = d.createElement("style");
+            st.id = "sdr-onepage-embed-css";
+            st.textContent = "#sm-website-view{display:none}";
+            d.head.appendChild(st);
+          }
+        } catch (e) {}
+      });
+      slot.appendChild(globeFrame);
+    } else {
+      syncGlobeLayers();
+    }
+    if (!globeTimer) globeTimer = setInterval(function () {
+      if (!globeWanted()) return;
+      syncGlobeLayers();
+      // The globe adds its own "Website View" link after load; hide it inside the frame.
+      try {
+        var d = globeFrame.contentDocument;
+        var link = d && d.getElementById("sm-website-view");
+        if (link && link.style.display !== "none") link.style.display = "none";
+      } catch (e) {}
+    }, 1500);
+  }
+
+  function updateGlobe() {
+    if (!section) return;
+    globeBox = section.querySelector("[data-onepage-globe]");
+    var sw = section.querySelector(".sdr-onepage-mapswitch");
+    var phone = phoneMq.matches;
+    if (sw) sw.hidden = !phone;
+    section.classList.toggle("show-globe", phone && phoneView === "globe");
+    if (globeWanted()) loadGlobe();
+  }
+
+  function setupGlobe() {
+    section.querySelectorAll("[data-onepage-view]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        phoneView = b.getAttribute("data-onepage-view") === "globe" ? "globe" : "map";
+        section.querySelectorAll("[data-onepage-view]").forEach(function (o) {
+          o.setAttribute("aria-pressed", String(o === b));
+        });
+        updateGlobe();
+        refreshMap();
+      });
+    });
+    window.addEventListener("scroll", function () { if (open && !phoneMq.matches && !globeFrame) updateGlobe(); }, { passive: true });
+    window.addEventListener("resize", function () { if (open) updateGlobe(); });
+  }
+
   var OBS = { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] };
   function sync() {
     scheduled = false;
@@ -189,6 +328,7 @@
     else leave();
     dockPopups();
     if (open) updateTitle();
+    updateGlobe();
     mo.takeRecords();
     mo.observe(document.body, OBS);
   }
