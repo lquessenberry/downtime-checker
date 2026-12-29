@@ -237,3 +237,23 @@ gs_web_app.globalstatus:
         nearby_text:
           type: string
           label: Nearby window text
+
+gs_web_app.viewer:
+  type: config_object
+  label: View-only role rules
+  mapping:
+    enabled:
+      type: boolean
+      label: Enabled
+    role:
+      type: string
+      label: View-only role machine name
+    block_account_edit:
+      type: boolean
+      label: Block editing user accounts (including one's own)
+    blocked_routes:
+      type: sequence
+      label: Routes blocked for the view-only role
+      sequence:
+        type: string
+        label: Route name
