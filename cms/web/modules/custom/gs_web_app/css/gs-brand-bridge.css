@@ -1,0 +1,199 @@
+/**
+ * Global Status CMS Brand Bridge for Drupal-owned /app/ 2D Website Views.
+ *
+ * Strictly respects Lee's Drupal 11 gs_brand_* multisite theming architecture:
+ * every color reads Drupal's theme CSS custom properties first (var(--gs-*),
+ * var(--primary), var(--accent-line), var(--glass), var(--glow)), with the
+ * uniform dark navy/slate palette (#05070d outer void, #0B1120 surface,
+ * #131b29 cards, #F8FAFC text, #22304c borders) acting purely as fallbacks.
+ * Zero forced overrides on Drupal theme tokens; zero Cesium.
+ */
+.gs-web-app-shell {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 140px);
+  color-scheme: dark;
+
+  /* Read Lee's gs_brand_* Drupal theme tokens first; uniform dark navy/slate strictly as fallbacks */
+  --app-void: var(--gs-canvas, #05070d);
+  --app-bg: var(--gs-bg, #0B1120);
+  --app-surface: var(--gs-card-bg, #131b29);
+  --app-surface-2: var(--gs-surface-2, #0f172a);
+  --app-surface-hover: var(--gs-card-hover, #182338);
+  --app-glass: var(--glass, rgba(15, 23, 42, 0.72));
+  --app-glow: var(--glow, rgba(56, 189, 248, 0.20));
+  --app-cta: var(--gs-btn-bg, var(--primary, #0EA5E9));
+  --app-cta-ink: var(--gs-btn-text, #05070d);
+  --app-accent: var(--accent-line, #38BDF8);
+  --app-text: var(--gs-text, #F8FAFC);
+  --app-muted: var(--gs-muted, #94A3B8);
+  --app-line: var(--gs-line, #22304c);
+  --app-line-strong: var(--gs-line-strong, #334669);
+  --app-radius: var(--radius, 14px);
+
+  /* Bind ported 2D bundle local variables to the Drupal-token-backed values */
+  --bg: var(--app-bg);
+  --panel: var(--app-surface);
+  --panel2: var(--app-surface-2);
+  --card: var(--app-surface);
+  --surface: var(--app-surface);
+  --line: var(--app-line);
+  --border: var(--app-line);
+  --accent: var(--app-accent);
+  --accent2: var(--app-accent);
+  --text: var(--app-text);
+  --ink: var(--app-text);
+  --muted: var(--app-muted);
+  --dim: var(--app-muted);
+
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.gs-web-app-shell h1,
+.gs-web-app-shell h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--app-text);
+  letter-spacing: -0.015em;
+}
+
+.gs-web-app-shell a {
+  color: var(--app-accent);
+}
+
+.gs-web-app-shell :focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.gs-web-app-shell > header.top,
+.gs-web-app-shell header.top {
+  position: relative;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--app-bg) 94%, var(--app-void));
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--app-line);
+}
+
+.gs-web-app-shell > header.top .brand {
+  display: none;
+}
+
+.gs-web-app-shell .workspace,
+.gs-web-app-shell .gs-sa-workspace,
+.gs-web-app-shell .map-shell {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius);
+}
+
+.gs-web-app-shell .panel,
+.gs-web-app-shell .panel-slot,
+.gs-web-app-shell .panel-empty,
+.gs-web-app-shell .layer-detail,
+.gs-web-app-shell .multi-bar,
+.gs-web-app-shell .directory-bar,
+.gs-web-app-shell .filters,
+.gs-web-app-shell .discussion,
+.gs-web-app-shell .legend {
+  background: var(--app-surface-2);
+  border-color: var(--app-line);
+  color: var(--app-text);
+}
+
+.gs-web-app-shell .card,
+.gs-web-app-shell .tool-card,
+.gs-web-app-shell .sim-card,
+.gs-web-app-shell .layer-card,
+.gs-web-app-shell .layer-row,
+.gs-web-app-shell .record,
+.gs-web-app-shell .detail-item,
+.gs-web-app-shell .active-chip,
+.gs-web-app-shell .gs-sa-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius);
+  color: var(--app-text);
+  box-shadow: 0 10px 28px rgba(5, 7, 13, 0.42);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.gs-web-app-shell .card:hover,
+.gs-web-app-shell .tool-card:hover,
+.gs-web-app-shell .sim-card:hover,
+.gs-web-app-shell .layer-card:hover,
+.gs-web-app-shell .layer-row:hover,
+.gs-web-app-shell .gs-sa-card:hover {
+  background: var(--app-surface-hover);
+  border-color: var(--app-accent);
+  box-shadow: 0 12px 32px var(--app-glow);
+}
+
+.gs-web-app-shell .card-image,
+.gs-web-app-shell .media-frame {
+  background: var(--app-void);
+}
+
+.gs-web-app-shell .btn,
+.gs-web-app-shell select,
+.gs-web-app-shell input[type="search"],
+.gs-web-app-shell input[type="text"] {
+  background: var(--app-surface-2);
+  border-color: var(--app-line);
+  color: var(--app-text);
+}
+
+.gs-web-app-shell .btn:hover {
+  border-color: var(--app-line-strong);
+  background: var(--app-surface-hover);
+}
+
+.gs-web-app-shell .btn.primary,
+.gs-web-app-shell .btn.globe,
+.gs-web-app-shell .sp-launch-btn {
+  background: var(--app-cta);
+  color: var(--app-cta-ink);
+  border-color: transparent;
+  font-weight: 650;
+  border-radius: var(--radius-btn, 10px);
+}
+
+.gs-web-app-shell .btn.primary:hover,
+.gs-web-app-shell .btn.globe:hover,
+.gs-web-app-shell .sp-launch-btn:hover {
+  filter: brightness(1.08);
+}
+
+.gs-web-app-shell .leaflet-container {
+  background: var(--app-void);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.gs-web-app-shell .leaflet-container img {
+  max-width: none;
+}
+
+.gs-cms-announcement {
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--app-cta) 14%, var(--app-surface));
+  border-bottom: 1px solid var(--app-accent);
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.gs-cms-ticker {
+  padding: 7px 16px;
+  background: var(--app-void);
+  border-bottom: 1px solid var(--app-line);
+  color: var(--app-muted);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

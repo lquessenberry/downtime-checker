@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Aviation Radio Navigation: NDB, VOR &amp; DME">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#9cc0e6" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#9cc0e6"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Aviation Radio Navigation: NDB, VOR &amp; DME</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Ground-based bearing and slant-range beacons guiding instrument flight since the 1930s</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <circle cx="240" cy="290" r="120" fill="none" stroke="#9cc0e6" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <circle cx="240" cy="290" r="70" fill="none" stroke="#9cc0e6" stroke-opacity="0.22" stroke-width="1"/>
+    <line x1="240" y1="290" x2="240.0" y2="165.0" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="328.4" y2="201.6" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="365.0" y2="290.0" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="328.4" y2="378.4" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="240.0" y2="415.0" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="151.6" y2="378.4" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="115.0" y2="290.0" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/><line x1="240" y1="290" x2="151.6" y2="201.6" stroke="#9cc0e6" stroke-opacity="0.4" stroke-width="1.2"/>
+    <line x1="240" y1="290" x2="342" y2="218" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="240" cy="290" r="12" fill="#9cc0e6"/>
+    <text x="240" y="156" text-anchor="middle" fill="#9cc0e6" font-size="13" font-weight="700">360° Magnetic North</text>
+    <text x="352" y="214" fill="#fbbf24" font-size="13" font-weight="700">055° Radial</text>
+    <text x="240" y="438" text-anchor="middle" fill="#9bc2b3" font-size="12.5">VOR Phase Difference = Bearing from Station</text>
+
+    <rect x="442" y="132" width="460" height="310" rx="10" fill="#0b1d18" stroke="#1e3d32"/>
+    <text x="466" y="162" fill="#9cc0e6" font-size="15" font-weight="700">Three Pillars of Radio Navigation</text>
+    
+      <rect x="466" y="184" width="412" height="54" rx="8" fill="#0f2820" stroke="#fbbf24" stroke-opacity="0.65"/>
+      <text x="484" y="206" fill="#fbbf24" font-size="13.5" font-weight="700">NDB (190–535 kHz)</text>
+      <text x="484" y="226" fill="#d9ece3" font-size="12">AM carrier + Morse ID · Aircraft ADF loop points to station</text>
+      <rect x="466" y="252" width="412" height="54" rx="8" fill="#0f2820" stroke="#9cc0e6" stroke-opacity="0.65"/>
+      <text x="484" y="274" fill="#9cc0e6" font-size="13.5" font-weight="700">VOR (108–117.95 MHz)</text>
+      <text x="484" y="294" fill="#d9ece3" font-size="12">30 Hz reference FM vs 30 Hz rotating AM phase gives radial</text>
+      <rect x="466" y="320" width="412" height="54" rx="8" fill="#0f2820" stroke="#8ee0b5" stroke-opacity="0.65"/>
+      <text x="484" y="342" fill="#8ee0b5" font-size="13.5" font-weight="700">DME (962–1213 MHz)</text>
+      <text x="484" y="362" fill="#d9ece3" font-size="12">UHF pulse-pair interrogation measures round-trip slant range</text>
+    <text x="466" y="416" fill="#9bc2b3" font-size="12">Minimum Operational Network (MON) preserves VOR/DME as GPS backup.</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#fbbf24" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#9cc0e6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#9cc0e6" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#9cc0e6" font-size="13" font-weight="700">1929</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Four-Course Range</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#9cc0e6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#9cc0e6" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#9cc0e6" font-size="13" font-weight="700">1930s</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">NDB / ADF</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#9cc0e6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#9cc0e6" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#9cc0e6" font-size="13" font-weight="700">1946</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VHF VOR Adopted</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#9cc0e6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#9cc0e6" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#9cc0e6" font-size="13" font-weight="700">1950s</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VOR/DME &amp; VORTAC</text>
+
+      <circle cx="816" cy="530" r="7" fill="#9cc0e6" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#9cc0e6" font-size="13" font-weight="700">2020s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VOR MON Backup</text>
+  </g>
+</svg>

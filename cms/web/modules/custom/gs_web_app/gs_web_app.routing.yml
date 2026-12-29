@@ -1,0 +1,16 @@
+gs_web_app.app:
+  path: '/app'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\WebAppController::app'
+    _title_callback: '\Drupal\gs_web_app\Controller\WebAppController::title'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+
+gs_web_app.config:
+  path: '/app/config.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\WebAppController::configJson'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

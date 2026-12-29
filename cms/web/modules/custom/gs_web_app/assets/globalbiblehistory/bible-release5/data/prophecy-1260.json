@@ -1,0 +1,1406 @@
+{
+  "bp-1260-days-first-century": {
+    "title": "1,260 Days — First-Century View (AD 67–70)",
+    "yearStart": 66,
+    "yearEnd": 70,
+    "intro": "First-Century View: this reading takes the 1,260 days / 42 months (Daniel 12:7, 11–12; Revelation 11:2; Luke 21:20–24) as the literal 3½-year Roman-Jewish War, from Vespasian's campaign in AD 67 to the destruction of Jerusalem and the Second Temple in AD 70, followed by two shorter periods.",
+    "separation": "Separate period: Daniel 9's 70th Week (AD 27–34) — Jesus's ministry, the Cross in AD 31, and Stephen in AD 34 — ended more than 30 years earlier. See Daniel's 70 Weeks.",
+    "rule": {
+      "title": "Literal Days — 1,260 → 1,290 → 1,335",
+      "formula": "42 months × 30 days = 1,260 days · 1,260 + 30 = 1,290 days · 1,290 + 45 = 1,335 days. All three counts in this view begin in spring AD 67.",
+      "refs": [
+        "Daniel 12:7",
+        "Daniel 12:11-12",
+        "Revelation 11:2",
+        "Luke 21:20-24"
+      ],
+      "breakdown": [
+        {
+          "label": "1,260 Days",
+          "calc": "42 months = 3½ years",
+          "span": "Spring AD 67 → August AD 70",
+          "color": "#ef4444"
+        },
+        {
+          "label": "1,290 Days",
+          "calc": "1,260 + 30 days",
+          "span": "Spring AD 67 → September AD 70",
+          "color": "#a855f7"
+        },
+        {
+          "label": "1,335 Days",
+          "calc": "1,290 + 45 days",
+          "span": "Spring AD 67 → late October AD 70 (approximate)",
+          "color": "#22c55e"
+        }
+      ]
+    },
+    "overview": {
+      "label": "View Judea → Pella",
+      "lat": 32.35,
+      "lon": 35.4,
+      "height": 650000
+    },
+    "arcs": [
+      {
+        "from": 1,
+        "to": 5,
+        "h": 132,
+        "label": "1,335 days = 1,260 + 30 + 45",
+        "color": "#22c55e",
+        "fill": "#86efac",
+        "bracket": true
+      },
+      {
+        "from": 1,
+        "to": 4,
+        "h": 96,
+        "label": "1,290 days = 1,260 + 30",
+        "color": "#a855f7",
+        "fill": "#e9d5ff",
+        "bracket": true
+      },
+      {
+        "from": 1,
+        "to": 3,
+        "h": 60,
+        "label": "1,260 days (42 months)",
+        "color": "#ef4444",
+        "fill": "#fca5a5",
+        "bracket": true
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "h": 24,
+        "label": "+30",
+        "color": "#a855f7",
+        "fill": "#e9d5ff"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "h": 24,
+        "label": "+45",
+        "color": "#22c55e",
+        "fill": "#86efac"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "fc-pella",
+        "dateLabel": "Nov AD 66",
+        "yearStart": 66,
+        "chartDate": "Nov AD 66",
+        "line1": "Warning Sign",
+        "line2": "Escape to Pella",
+        "shortLabel": "Warning Sign & Escape to Pella",
+        "name": "Warning Sign & Escape to Pella",
+        "place": "Jerusalem → Pella, Jordan (Decapolis)",
+        "lon": 35.615,
+        "lat": 32.45,
+        "height": 330000,
+        "color": "#22c55e",
+        "mathBadge": "Before the Count Begins",
+        "mathFormula": "November AD 66 — a warning before this view's count begins in spring AD 67.",
+        "refs": [
+          "Luke 21:20-21",
+          "Matthew 24:15-16"
+        ],
+        "summary": "Cestius Gallus, the Roman governor of Syria, surrounded Jerusalem with the 12th Legion and then withdrew. This gave believers the sign Jesus described in Luke 21:20–21, and they fled across the Jordan to Pella (Josephus, Jewish War 2.19; Eusebius, Church History 3.5.3).",
+        "extraNote": "The wider Jewish revolt began in AD 66. This stop is the warning before the 1,260-day count.",
+        "verseExplain": "Jesus told His followers to leave Judea when they saw Jerusalem surrounded by armies.",
+        "scenePic": {
+          "src": "cestius-gallus-retreat-pella.jpg",
+          "title": "Cestius Gallus Withdraws · AD 66",
+          "ref": "Luke 21:20–21",
+          "caption": "The Roman withdrawal gave believers time to flee to Pella."
+        },
+        "secondary": [
+          {
+            "name": "Jerusalem — Cestius Gallus Surrounds the City",
+            "dateLabel": "Nov AD 66",
+            "yearStart": 66,
+            "yearEnd": 66,
+            "lon": 35.226,
+            "lat": 31.7835
+          }
+        ],
+        "verseLabel": "Luke 21:20-21",
+        "verseRef": "Luke 21:20-21 (KJV)",
+        "verseText": "“And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. Then let them which are in Judæa flee to the mountains; and let them which are in the midst of it depart out; and let not them that are in the countries enter thereinto.”",
+        "yearEnd": 66,
+        "step": 1,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/eagle.webp",
+            "caption": "Roman golden eagle standard ornament, AD 100–200",
+            "kind": "art",
+            "width": 571,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/nero.webp",
+            "caption": "Bust of Nero",
+            "kind": "bust",
+            "width": 558,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "fc-galilee",
+        "dateLabel": "Spring AD 67 (Feb/Mar)",
+        "yearStart": 67,
+        "chartDate": "Spring AD 67",
+        "line1": "Vespasian",
+        "line2": "Invades Galilee",
+        "shortLabel": "Start of 1,260 Days / 42 Months",
+        "name": "Start of 1,260 Days / 42 Months",
+        "place": "Ptolemais / Galilee",
+        "lon": 35.082,
+        "lat": 32.927,
+        "height": 300000,
+        "color": "#38bdf8",
+        "mathBadge": "Start · Day 0",
+        "mathFormula": "Spring AD 67 — starting point for the 1,260, 1,290, and 1,335 days in this view.",
+        "refs": [
+          "Revelation 11:2",
+          "Daniel 12:7",
+          "Luke 21:24"
+        ],
+        "summary": "Nero sent Vespasian to put down the revolt. In spring AD 67 Vespasian gathered about 60,000 troops at Ptolemais and invaded Galilee, beginning the sustained Roman campaign (Josephus, Jewish War 3.4). This view places the start about 42 months before the Temple fell.",
+        "extraNote": "The starting month is approximate. The war itself had begun with the revolt of AD 66.",
+        "verseExplain": "This view reads the forty-two months as the Roman campaign that ended with Jerusalem and the Temple destroyed.",
+        "scenePic": {
+          "src": "ancient-roman-road-via-maris.jpg",
+          "title": "The Roman Road through the Land",
+          "ref": "Luke 21:20",
+          "caption": "Roman armies used the coastal and inland roads to move through Galilee and Judea."
+        },
+        "secondary": [
+          {
+            "name": "Galilee — Vespasian's Campaign",
+            "dateLabel": "AD 67",
+            "yearStart": 67,
+            "yearEnd": 67,
+            "lon": 35.48,
+            "lat": 32.79
+          }
+        ],
+        "verseLabel": "Revelation 11:2",
+        "verseRef": "Revelation 11:2 (KJV)",
+        "verseText": "“But the court which is without the temple leave out, and measure it not; for it is given unto the Gentiles: and the holy city shall they tread under foot forty and two months.”",
+        "yearEnd": 67,
+        "step": 2,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/vespasian.webp",
+            "caption": "Bust of Vespasian",
+            "kind": "bust",
+            "width": 380,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/eagle.webp",
+            "caption": "Roman golden eagle standard ornament, AD 100–200",
+            "kind": "art",
+            "width": 571,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "fc-daily-sacrifice",
+        "dateLabel": "Late July AD 70 (17 Tammuz)",
+        "yearStart": 70,
+        "chartDate": "July AD 70",
+        "line1": "Daily Sacrifice",
+        "line2": "Ceases",
+        "shortLabel": "Daily Sacrifice Ceases",
+        "name": "Daily Sacrifice Ceases",
+        "place": "Jerusalem — Temple Mount",
+        "lon": 35.2354,
+        "lat": 31.778,
+        "height": 18000,
+        "color": "#f59e0b",
+        "labelOffset": [
+          0,
+          -18
+        ],
+        "mathBadge": "17 Tammuz · AD 70",
+        "mathFormula": "17 Tammuz, AD 70 — about three weeks before the Temple burned.",
+        "refs": [
+          "Daniel 12:11",
+          "Daniel 9:27"
+        ],
+        "summary": "Josephus (Jewish War 6.2.1) records that the daily sacrifice (tamid) stopped on the seventeenth day of Panemus (Tammuz), because there were no men left to offer it. The Temple sacrifices never resumed.",
+        "extraNote": "Daniel 9:27 speaks of the Messiah causing sacrifice to cease in the midst of the 70th week, which this site places at the Cross in AD 31. The physical ending of the daily offerings in AD 70 was a later, separate event.",
+        "verseExplain": "Daniel 12:11 begins its count of 1,290 days from the taking away of the daily sacrifice and the setting up of the abomination. The timeline shown here counts from spring AD 67, as an approximate reading of the whole war.",
+        "scenePic": {
+          "src": "ancient-jerusalem-second-temple-model.jpg",
+          "title": "Jerusalem and the Second Temple",
+          "ref": "Daniel 12:11",
+          "caption": "The Second Temple, where the daily sacrifice ceased in July AD 70."
+        },
+        "verseLabel": "Daniel 12:11",
+        "verseRef": "Daniel 12:11 (KJV)",
+        "verseText": "“And from the time that the daily sacrifice shall be taken away, and the abomination that maketh desolate set up, there shall be a thousand two hundred and ninety days.”",
+        "yearEnd": 70,
+        "step": 3,
+        "historicalVisuals": [
+          {
+            "src": "/bible-pictures/img/herod-rebuilding-second-temple.jpg",
+            "caption": "Herod’s Temple under construction",
+            "kind": "art",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "/bible-release5/img/titus.webp",
+            "caption": "Bust of Titus",
+            "kind": "bust",
+            "width": 507,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "fc-temple-burned",
+        "dateLabel": "August AD 70 (9–10 Av)",
+        "yearStart": 70,
+        "chartDate": "Aug AD 70",
+        "line1": "Second Temple",
+        "line2": "Burned",
+        "shortLabel": "End of 1,260 Days / 42 Months",
+        "name": "End of 1,260 Days / 42 Months",
+        "place": "Jerusalem — Second Temple",
+        "lon": 35.2362,
+        "lat": 31.7772,
+        "height": 18000,
+        "color": "#ef4444",
+        "labelOffset": [
+          0,
+          24
+        ],
+        "mathBadge": "1,260 Days · 42 Months",
+        "mathFormula": "Spring AD 67 → August AD 70 ≈ 42 months ≈ 1,260 days.",
+        "refs": [
+          "Daniel 12:7",
+          "Revelation 11:2",
+          "Matthew 24:2"
+        ],
+        "summary": "Titus's soldiers set fire to the Second Temple on the tenth day of Lous (Av), after the fire began around the ninth (Josephus, Jewish War 6.4). Roman soldiers then brought their standards into the Temple court and offered sacrifices to them (Jewish War 6.6.1).",
+        "extraNote": "",
+        "verseExplain": "This view connects the time, times, and an half with the scattering of the people when Rome destroyed the Temple.",
+        "scenePic": {
+          "src": "temple-burning-ad70.jpg",
+          "title": "The Second Temple Burns · August AD 70",
+          "ref": "Matthew 24:2",
+          "caption": "Roman soldiers burned the Second Temple during the siege of Jerusalem."
+        },
+        "verseLabel": "Daniel 12:7",
+        "verseRef": "Daniel 12:7 (KJV)",
+        "verseText": "“And I heard the man clothed in linen, which was upon the waters of the river, when he held up his right hand and his left hand unto heaven, and sware by him that liveth for ever that it shall be for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these things shall be finished.”",
+        "yearEnd": 70,
+        "step": 4,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/jerusalem.webp",
+            "caption": "The destruction of the Temple of Jerusalem",
+            "kind": "art",
+            "width": 720,
+            "height": 518
+          },
+          {
+            "src": "/bible-release5/img/menorah.webp",
+            "caption": "Temple menorah carried in triumph — Arch of Titus",
+            "kind": "art",
+            "width": 455,
+            "height": 694
+          }
+        ]
+      },
+      {
+        "id": "fc-upper-city",
+        "dateLabel": "September AD 70 (8 Elul)",
+        "yearStart": 70,
+        "chartDate": "Sept AD 70",
+        "line1": "Upper City",
+        "line2": "Falls · 1,290",
+        "shortLabel": "+30 Days = 1,290 Days",
+        "name": "+30 Days = 1,290 Days",
+        "place": "Jerusalem — Upper City / Mount Zion",
+        "lon": 35.2293,
+        "lat": 31.7717,
+        "height": 18000,
+        "color": "#a855f7",
+        "labelOffset": [
+          0,
+          48
+        ],
+        "mathBadge": "1,260 + 30 = 1,290 Days",
+        "mathFormula": "1,260 + 30 = 1,290 days · August AD 70 → September AD 70.",
+        "refs": [
+          "Daniel 12:11",
+          "Luke 21:24"
+        ],
+        "summary": "About a month after the Temple burned, on the eighth day of Gorpieus (Elul), Titus captured and burned the Upper City, completing the destruction of Jerusalem (Josephus, Jewish War 6.8.5; 6.10.1). From 9–10 Av to 8 Elul is roughly 28–29 days.",
+        "extraNote": "Calendar note: the Jewish calendar adds an extra month in a leap year (Adar I and Adar II), adding 30 days. In the same way, 1,260 + 30 = 1,290.",
+        "verseExplain": "With the fall of the Upper City, the whole of Jerusalem lay under Roman control.",
+        "scenePic": {
+          "src": "fall-of-jerusalem-ad70-temple.jpg",
+          "title": "Fall of Jerusalem · AD 70",
+          "ref": "Luke 21:24",
+          "caption": "The capture of the Upper City completed the Roman conquest of Jerusalem."
+        },
+        "verseLabel": "Luke 21:24",
+        "verseRef": "Luke 21:24 (KJV)",
+        "verseText": "“And they shall fall by the edge of the sword, and shall be led away captive into all nations: and Jerusalem shall be trodden down of the Gentiles, until the times of the Gentiles be fulfilled.”",
+        "yearEnd": 70,
+        "step": 5,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/titus.webp",
+            "caption": "Bust of Titus",
+            "kind": "bust",
+            "width": 507,
+            "height": 760
+          },
+          {
+            "src": "/bible-pictures/img/antonia-retaining-wall.jpg",
+            "caption": "Temple platform retaining wall and the Antonia Fortress",
+            "kind": "art",
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "fc-aftermath",
+        "dateLabel": "Late October AD 70",
+        "yearStart": 70,
+        "chartDate": "Oct AD 70",
+        "line1": "Aftermath",
+        "line2": "1,335 Days",
+        "shortLabel": "+45 Days = 1,335 Days",
+        "name": "+45 Days = 1,335 Days",
+        "place": "Jerusalem → Caesarea Philippi / Pella",
+        "lon": 35.694,
+        "lat": 33.248,
+        "height": 450000,
+        "color": "#14b8a6",
+        "mathBadge": "1,290 + 45 = 1,335 Days",
+        "mathFormula": "1,290 + 45 = 1,335 days · September AD 70 → late October AD 70 (approximate).",
+        "refs": [
+          "Daniel 12:12",
+          "Daniel 12:13",
+          "Matthew 24:16"
+        ],
+        "summary": "Titus ordered the rest of the city and its walls demolished, leaving three towers and part of the western wall. He then went north to Caesarea by the sea and on to Caesarea Philippi (Josephus, Jewish War 7.1–2). This view places the end of the additional 45 days here, with the believers who had fled to Pella safe across the Jordan.",
+        "extraNote": "Historical note: Josephus gives exact dates through September AD 70. He does not give an exact date for this final stop; the last 45 days is a close historical fit, not a recorded day. Roman forces also continued to fight elsewhere, including at Masada.",
+        "verseExplain": "This view associates the blessing on those who wait with the believers who heeded Jesus's warning and survived.",
+        "scenePic": {
+          "src": "transfiguration-mount-hermon.jpg",
+          "title": "Mount Hermon near Caesarea Philippi",
+          "ref": "Daniel 12:12",
+          "caption": "Caesarea Philippi lay at the foot of Mount Hermon, where Titus traveled after Jerusalem fell."
+        },
+        "secondary": [
+          {
+            "name": "Jerusalem — Walls Demolished",
+            "dateLabel": "Sept–Oct AD 70",
+            "yearStart": 70,
+            "yearEnd": 70,
+            "lon": 35.232,
+            "lat": 31.776,
+            "labelOffset": [
+              0,
+              -42
+            ]
+          },
+          {
+            "name": "Pella — Believers in Safety",
+            "dateLabel": "Late October AD 70",
+            "yearStart": 70,
+            "yearEnd": 70,
+            "lon": 35.623,
+            "lat": 32.444
+          }
+        ],
+        "verseLabel": "Daniel 12:12",
+        "verseRef": "Daniel 12:12 (KJV)",
+        "verseText": "“Blessed is he that waiteth, and cometh to the thousand three hundred and five and thirty days.”",
+        "yearEnd": 70,
+        "step": 6,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/judea-capta.jpg",
+            "caption": "Judea Capta coin of Vespasian — Münzkabinett, Berlin",
+            "kind": "coin",
+            "width": 720,
+            "height": 344
+          },
+          {
+            "src": "/bible-release5/img/arch-titus.jpg",
+            "caption": "The Arch of Titus in Rome — historical photograph, Library of Congress",
+            "kind": "art",
+            "width": 720,
+            "height": 452
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "name": "Flight from Jerusalem to Pella",
+        "dateLabel": "Nov AD 66",
+        "yearStart": 66,
+        "yearEnd": 66,
+        "color": "#22c55e",
+        "to": 0,
+        "points": [
+          [
+            35.235,
+            31.778
+          ],
+          [
+            35.46,
+            31.86
+          ],
+          [
+            35.56,
+            32.15
+          ],
+          [
+            35.615,
+            32.45
+          ]
+        ],
+        "desc": "Believers flee across the Jordan to Pella."
+      },
+      {
+        "name": "Vespasian Enters Galilee from Ptolemais",
+        "dateLabel": "Spring AD 67",
+        "yearStart": 67,
+        "yearEnd": 67,
+        "color": "#38bdf8",
+        "to": 1,
+        "points": [
+          [
+            35.082,
+            32.927
+          ],
+          [
+            35.28,
+            32.86
+          ],
+          [
+            35.48,
+            32.79
+          ]
+        ],
+        "desc": "Vespasian's army advances from Ptolemais into Galilee."
+      },
+      {
+        "name": "Roman Campaign from Galilee to Jerusalem",
+        "dateLabel": "AD 67–July AD 70",
+        "yearStart": 67,
+        "yearEnd": 70,
+        "color": "#f59e0b",
+        "to": 2,
+        "points": [
+          [
+            35.48,
+            32.79
+          ],
+          [
+            35.2,
+            32.4
+          ],
+          [
+            35.0,
+            32.1
+          ],
+          [
+            35.1,
+            31.9
+          ],
+          [
+            35.2354,
+            31.778
+          ]
+        ],
+        "desc": "The Roman campaign moves south from Galilee to the siege of Jerusalem."
+      },
+      {
+        "name": "Temple Mount to the Burning of the Temple",
+        "dateLabel": "July–August AD 70",
+        "yearStart": 70,
+        "yearEnd": 70,
+        "color": "#ef4444",
+        "to": 3,
+        "points": [
+          [
+            35.2354,
+            31.778
+          ],
+          [
+            35.2362,
+            31.7772
+          ]
+        ],
+        "desc": "From the end of the daily sacrifice to the burning of the Second Temple."
+      },
+      {
+        "name": "Second Temple to the Upper City",
+        "dateLabel": "August–September AD 70",
+        "yearStart": 70,
+        "yearEnd": 70,
+        "color": "#a855f7",
+        "to": 4,
+        "points": [
+          [
+            35.2362,
+            31.7772
+          ],
+          [
+            35.2325,
+            31.7745
+          ],
+          [
+            35.2293,
+            31.7717
+          ]
+        ],
+        "desc": "Titus advances from the Temple area to the Upper City."
+      },
+      {
+        "name": "Titus Travels North from Jerusalem to Caesarea Philippi",
+        "dateLabel": "Sept–Oct AD 70",
+        "yearStart": 70,
+        "yearEnd": 70,
+        "color": "#14b8a6",
+        "to": 5,
+        "points": [
+          [
+            35.2293,
+            31.7717
+          ],
+          [
+            34.89,
+            32.5
+          ],
+          [
+            35.3,
+            32.95
+          ],
+          [
+            35.57,
+            33.0
+          ],
+          [
+            35.694,
+            33.248
+          ]
+        ],
+        "desc": "Titus goes to Caesarea by the sea and then to Caesarea Philippi."
+      },
+      {
+        "name": "Jerusalem to Pella — Believers Remain Safe",
+        "dateLabel": "AD 66–October AD 70",
+        "yearStart": 66,
+        "yearEnd": 70,
+        "color": "#86efac",
+        "to": 5,
+        "points": [
+          [
+            35.232,
+            31.776
+          ],
+          [
+            35.5,
+            32.05
+          ],
+          [
+            35.623,
+            32.444
+          ]
+        ],
+        "desc": "The believers who fled to Pella remained across the Jordan."
+      }
+    ],
+    "credit": "KJV Scripture; Flavius Josephus, Jewish War; Eusebius, Church History 3.5.3. One interpretation among others."
+  },
+  "bp-1260-years-historicist": {
+    "title": "1,260 Years — Historicist View (AD 508–1843)",
+    "yearStart": 508,
+    "yearEnd": 1844,
+    "intro": "Historicist View: the classic Protestant and Reformation interpretation reads each prophetic day as a year (Ezekiel 4:6; Numbers 14:34). It applies Daniel's 1,260, 1,290, and 1,335 days to the history of the church and the papacy in Europe.",
+    "separation": "Daniel 9's 70th Week (AD 27–34: Jesus, the Cross, and Stephen) remains a separate period.",
+    "rule": {
+      "title": "Year for a Day — 1,260, 1,290 & 1,335 Years",
+      "formula": "1 prophetic day = 1 year (Ezekiel 4:6; Numbers 14:34). This view places the extra 30 years at the beginning, from AD 508 to AD 538, so that both the 1,290 years (508 + 1,290 = 1798) and the 1,260 years (538 + 1,260 = 1798) end together in AD 1798. The final 45 years continue from AD 1798 to AD 1843.",
+      "refs": [
+        "Ezekiel 4:6",
+        "Numbers 14:34",
+        "Daniel 12:11-12"
+      ],
+      "breakdown": [
+        {
+          "label": "1,260 Years",
+          "calc": "538 + 1,260 = 1798",
+          "span": "AD 538 → AD 1798",
+          "color": "#ef4444"
+        },
+        {
+          "label": "1,290 Years",
+          "calc": "30 + 1,260 = 1,290; 508 + 1,290 = 1798",
+          "span": "AD 508 → AD 1798",
+          "color": "#a855f7"
+        },
+        {
+          "label": "1,335 Years",
+          "calc": "1,290 + 45 = 1,335; 508 + 1,335 = 1843",
+          "span": "AD 508 → AD 1843 / 1844",
+          "color": "#22c55e"
+        }
+      ]
+    },
+    "overview": {
+      "label": "View Europe",
+      "lat": 46.5,
+      "lon": 7.0,
+      "height": 6500000
+    },
+    "arcs": [
+      {
+        "from": 0,
+        "to": 3,
+        "h": 132,
+        "label": "1,335 years (AD 508–1843)",
+        "color": "#22c55e",
+        "fill": "#86efac",
+        "bracket": true
+      },
+      {
+        "from": 0,
+        "to": 2,
+        "h": 98,
+        "label": "1,290 years (AD 508–1798)",
+        "color": "#a855f7",
+        "fill": "#e9d5ff",
+        "bracket": true
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "h": 64,
+        "label": "1,260 years (AD 538–1798)",
+        "color": "#ef4444",
+        "fill": "#fca5a5",
+        "bracket": true
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "h": 28,
+        "label": "+30 years",
+        "color": "#f59e0b",
+        "fill": "#fde68a"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "h": 28,
+        "label": "+45 years",
+        "color": "#22c55e",
+        "fill": "#86efac"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "hist-508",
+        "dateLabel": "AD 508",
+        "yearStart": 508,
+        "chartDate": "AD 508",
+        "line1": "Clovis at Tours",
+        "line2": "Start of 1,290",
+        "shortLabel": "Start of 1,290 & 1,335 Years",
+        "name": "Start of 1,290 & 1,335 Years",
+        "place": "Tours / Gaul — France",
+        "lon": 0.6848,
+        "lat": 47.3941,
+        "height": 2200000,
+        "color": "#f59e0b",
+        "mathBadge": "Start of 1,290 & 1,335 Years",
+        "mathFormula": "AD 508 + 1,290 years = AD 1798 · AD 508 + 1,335 years = AD 1843.",
+        "refs": [
+          "Daniel 12:11",
+          "Ezekiel 4:6",
+          "Numbers 14:34"
+        ],
+        "summary": "Clovis I, the Catholic king of the Franks, defeated the Arian Visigoths at Vouillé in AD 507. In AD 508 he received honors from the Eastern Roman emperor Anastasius and celebrated at Tours. Historicists see this as the decline of pagan and Arian power in the West and the rise of Catholic political power.",
+        "extraNote": "This view counts the first 30 years here, AD 508–538, before the 1,260 years begin.",
+        "verseExplain": "Historicists cite this verse, together with Numbers 14:34, for reading a prophetic day as a year.",
+        "scenePic": {
+          "src": "four-beasts-daniel-7-vision.jpg",
+          "title": "Daniel's Vision of the Four Beasts",
+          "ref": "Daniel 7",
+          "caption": "Historicists read the kingdoms of Daniel 7 as a sequence extending through European history."
+        },
+        "verseLabel": "Ezekiel 4:6",
+        "verseRef": "Ezekiel 4:6 (KJV)",
+        "verseText": "“And when thou hast accomplished them, lie again on thy right side, and thou shalt bear the iniquity of the house of Judah forty days: I have appointed thee each day for a year.”",
+        "yearEnd": 508,
+        "step": 1,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/clovis.webp",
+            "caption": "Baptism of Clovis, king of the Franks — medieval manuscript",
+            "kind": "art",
+            "width": 720,
+            "height": 719
+          },
+          {
+            "src": "/bible-release5/img/tolbiac.webp",
+            "caption": "Battle of Tolbiac, AD 496",
+            "kind": "art",
+            "width": 720,
+            "height": 642
+          }
+        ]
+      },
+      {
+        "id": "hist-538",
+        "dateLabel": "March AD 538",
+        "yearStart": 538,
+        "chartDate": "AD 538",
+        "line1": "Siege of Rome",
+        "line2": "Lifted · +30",
+        "shortLabel": "+30 Years — Start of 1,260 Years",
+        "name": "+30 Years — Start of 1,260 Years",
+        "place": "Rome, Italy",
+        "lon": 12.4964,
+        "lat": 41.9028,
+        "height": 1800000,
+        "color": "#38bdf8",
+        "mathBadge": "AD 508 + 30 = AD 538",
+        "mathFormula": "AD 508 + 30 = AD 538 · AD 538 + 1,260 = AD 1798.",
+        "refs": [
+          "Daniel 7:8",
+          "Daniel 7:25",
+          "Daniel 12:7",
+          "Revelation 13:5"
+        ],
+        "summary": "In March AD 538 the Ostrogoths abandoned their siege of Rome, which the Byzantine general Belisarius had defended. Historicists regard this as the removal of the last of the three Arian kingdoms (Heruli, Vandals, and Ostrogoths), allowing Justinian's decree recognizing the Bishop of Rome as head of all the churches to take full effect.",
+        "extraNote": "Historical note: the Ostrogothic kingdom continued to resist until the AD 550s; AD 538 is the date this interpretation uses.",
+        "verseExplain": "Historicists read a time and times and the dividing of time as 3½ prophetic years, or 1,260 years.",
+        "scenePic": {
+          "src": "council-of-nicaea-ad325.jpg",
+          "title": "Church and Empire in the Christian Roman World",
+          "ref": "Daniel 7:25",
+          "caption": "Earlier church councils, such as Nicaea in AD 325, show the growing ties between the church and imperial power."
+        },
+        "verseLabel": "Daniel 7:25",
+        "verseRef": "Daniel 7:25 (KJV)",
+        "verseText": "“And he shall speak great words against the most High, and shall wear out the saints of the most High, and think to change times and laws: and they shall be given into his hand until a time and times and the dividing of time.”",
+        "yearEnd": 538,
+        "step": 2,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/justinian.jpg",
+            "caption": "Emperor Justinian I and his court — sixth-century mosaic, San Vitale, Ravenna",
+            "kind": "art",
+            "width": 720,
+            "height": 529
+          },
+          {
+            "src": "/bible-release5/img/belisarius.jpg",
+            "caption": "Belisarius refusing the crown of Italy offered by the Goths — woodcut, 1830",
+            "kind": "art",
+            "width": 720,
+            "height": 509
+          }
+        ]
+      },
+      {
+        "id": "hist-1798",
+        "dateLabel": "February AD 1798",
+        "yearStart": 1798,
+        "chartDate": "AD 1798",
+        "line1": "Pius VI",
+        "line2": "Taken Captive",
+        "shortLabel": "End of BOTH 1,260 & 1,290 Years",
+        "name": "End of BOTH 1,260 & 1,290 Years",
+        "place": "Rome, Italy → Valence, France",
+        "lon": 12.4534,
+        "lat": 41.9022,
+        "height": 3000000,
+        "color": "#ef4444",
+        "mathBadge": "End of 1,260 & 1,290 Years",
+        "mathFormula": "538 + 1,260 = 1798 · 508 + 1,290 = 1798.",
+        "refs": [
+          "Revelation 13:3",
+          "Daniel 12:7",
+          "Daniel 12:11"
+        ],
+        "summary": "During the French Revolution, French General Louis-Alexandre Berthier entered Rome in February AD 1798. The French abolished the temporal rule of the Papal States and took Pope Pius VI captive. He was first taken to Tuscany and later to Valence, France, where he died in AD 1799. Historicists identify this with the deadly wound of Revelation 13:3.",
+        "extraNote": "",
+        "verseExplain": "Historicists read the capture of the pope in AD 1798 as the deadly wound.",
+        "scenePic": {
+          "src": "martin-luther-wittenberg-1517.jpg",
+          "title": "The Protestant Reformation · AD 1517",
+          "ref": "Daniel 12:11",
+          "caption": "The Reformation, which preceded 1798, spread the Historicist reading of Daniel and Revelation among Protestants."
+        },
+        "secondary": [
+          {
+            "name": "Valence — Pius VI Dies in Captivity",
+            "dateLabel": "AD 1799",
+            "yearStart": 1799,
+            "yearEnd": 1799,
+            "lon": 4.8924,
+            "lat": 44.9334
+          }
+        ],
+        "verseLabel": "Revelation 13:3",
+        "verseRef": "Revelation 13:3 (KJV)",
+        "verseText": "“And I saw one of his heads as it were wounded to death; and his deadly wound was healed: and all the world wondered after the beast.”",
+        "yearEnd": 1798,
+        "step": 3,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/berthier.jpg",
+            "caption": "Marshal Louis-Alexandre Berthier",
+            "kind": "art",
+            "width": 517,
+            "height": 800
+          },
+          {
+            "src": "/bible-release5/img/rome-1798.jpg",
+            "caption": "Entry of the French Army into Rome, 15 February 1798",
+            "kind": "art",
+            "width": 720,
+            "height": 556
+          }
+        ]
+      },
+      {
+        "id": "hist-1843",
+        "dateLabel": "AD 1843 / 1844",
+        "yearStart": 1843,
+        "yearEnd": 1844,
+        "chartDate": "AD 1843/1844",
+        "line1": "Bible Prophecy",
+        "line2": "Revival",
+        "shortLabel": "+45 Years — End of 1,335 Years",
+        "name": "+45 Years — End of 1,335 Years",
+        "place": "London, England / New England, America",
+        "lon": -0.1278,
+        "lat": 51.5074,
+        "height": 9000000,
+        "color": "#22c55e",
+        "mathBadge": "1,290 + 45 = 1,335 Years",
+        "mathFormula": "508 + 1,335 = 1843 (1844 by inclusive reckoning) · 1798 + 45 = 1843.",
+        "refs": [
+          "Daniel 12:12",
+          "Daniel 12:4"
+        ],
+        "summary": "Historicists point to AD 1843–1844 as the height of a 19th-century revival of interest in Christ's return, with widespread study of Daniel and Revelation across Britain, Europe, and America, including London and New England.",
+        "extraNote": "",
+        "verseExplain": "Historicists connect the blessing on those who wait with this renewed study of Bible prophecy.",
+        "scenePic": {
+          "src": "great-awakening-open-air-preaching.jpg",
+          "title": "Open-Air Preaching at a Revival",
+          "ref": "Daniel 12:12",
+          "caption": "Revival preaching in Britain and America, part of the broader setting for renewed interest in Bible prophecy."
+        },
+        "secondary": [
+          {
+            "name": "New England — Bible Prophecy Revival",
+            "dateLabel": "AD 1843 / 1844",
+            "yearStart": 1843,
+            "yearEnd": 1844,
+            "lon": -71.0587,
+            "lat": 42.3601
+          }
+        ],
+        "verseLabel": "Daniel 12:12",
+        "verseRef": "Daniel 12:12 (KJV)",
+        "verseText": "“Blessed is he that waiteth, and cometh to the thousand three hundred and five and thirty days.”",
+        "step": 4,
+        "historicalVisuals": [
+          {
+            "src": "/bible-release5/img/chart-1843.jpg",
+            "caption": "Prophetic chart of Daniel and Revelation published during the 1843 revival",
+            "kind": "art",
+            "width": 618,
+            "height": 800
+          },
+          {
+            "src": "/bible-release5/img/william-miller.jpg",
+            "caption": "William Miller, preacher during the 1843–1844 revival",
+            "kind": "bust",
+            "width": 631,
+            "height": 800
+          },
+          {
+            "src": "/bible-release5/img/edward-irving.jpg",
+            "caption": "Edward Irving, London preacher on the return of Christ — historical portrait",
+            "kind": "art",
+            "width": 366,
+            "height": 500
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "name": "Tours to Rome",
+        "dateLabel": "AD 508–538",
+        "yearStart": 508,
+        "yearEnd": 538,
+        "color": "#f59e0b",
+        "to": 1,
+        "points": [
+          [
+            0.6848,
+            47.3941
+          ],
+          [
+            1.1769,
+            47.3611
+          ],
+          [
+            1.6691,
+            47.3247
+          ],
+          [
+            2.1612,
+            47.2817
+          ],
+          [
+            2.6534,
+            47.2289
+          ],
+          [
+            3.1456,
+            47.1632
+          ],
+          [
+            3.6377,
+            47.0819
+          ],
+          [
+            4.1299,
+            46.9825
+          ],
+          [
+            4.622,
+            46.8627
+          ],
+          [
+            5.1142,
+            46.7207
+          ],
+          [
+            5.6063,
+            46.5549
+          ],
+          [
+            6.0984,
+            46.3644
+          ],
+          [
+            6.5906,
+            46.1484
+          ],
+          [
+            7.0827,
+            45.9068
+          ],
+          [
+            7.5749,
+            45.6397
+          ],
+          [
+            8.0671,
+            45.3479
+          ],
+          [
+            8.5592,
+            45.0323
+          ],
+          [
+            9.0513,
+            44.6945
+          ],
+          [
+            9.5435,
+            44.3363
+          ],
+          [
+            10.0356,
+            43.96
+          ],
+          [
+            10.5278,
+            43.568
+          ],
+          [
+            11.0199,
+            43.1632
+          ],
+          [
+            11.5121,
+            42.7486
+          ],
+          [
+            12.0043,
+            42.3274
+          ],
+          [
+            12.4964,
+            41.9028
+          ]
+        ],
+        "desc": "The first 30 years in the Historicist count, from Clovis to the lifting of the siege of Rome."
+      },
+      {
+        "name": "Rome to Valence",
+        "dateLabel": "AD 1798–1799",
+        "yearStart": 1798,
+        "yearEnd": 1799,
+        "color": "#ef4444",
+        "to": 2,
+        "points": [
+          [
+            12.4534,
+            41.9022
+          ],
+          [
+            12.1384,
+            41.8719
+          ],
+          [
+            11.8233,
+            41.8442
+          ],
+          [
+            11.5083,
+            41.8219
+          ],
+          [
+            11.1932,
+            41.8074
+          ],
+          [
+            10.8782,
+            41.8032
+          ],
+          [
+            10.5632,
+            41.8115
+          ],
+          [
+            10.2481,
+            41.8343
+          ],
+          [
+            9.9331,
+            41.8734
+          ],
+          [
+            9.618,
+            41.9302
+          ],
+          [
+            9.303,
+            42.0061
+          ],
+          [
+            8.9879,
+            42.1018
+          ],
+          [
+            8.6729,
+            42.2178
+          ],
+          [
+            8.3579,
+            42.3544
+          ],
+          [
+            8.0428,
+            42.5113
+          ],
+          [
+            7.7278,
+            42.688
+          ],
+          [
+            7.4127,
+            42.8838
+          ],
+          [
+            7.0977,
+            43.0973
+          ],
+          [
+            6.7827,
+            43.3271
+          ],
+          [
+            6.4676,
+            43.5714
+          ],
+          [
+            6.1526,
+            43.8282
+          ],
+          [
+            5.8375,
+            44.0953
+          ],
+          [
+            5.5225,
+            44.3702
+          ],
+          [
+            5.2074,
+            44.6505
+          ],
+          [
+            4.8924,
+            44.9334
+          ]
+        ],
+        "desc": "Pius VI is taken captive from Rome and eventually brought to Valence."
+      },
+      {
+        "name": "Valence to London",
+        "dateLabel": "AD 1798–1843",
+        "yearStart": 1798,
+        "yearEnd": 1843,
+        "color": "#22c55e",
+        "to": 3,
+        "points": [
+          [
+            4.8924,
+            44.9334
+          ],
+          [
+            4.6832,
+            45.3378
+          ],
+          [
+            4.4741,
+            45.7401
+          ],
+          [
+            4.2649,
+            46.1378
+          ],
+          [
+            4.0557,
+            46.5291
+          ],
+          [
+            3.8465,
+            46.9117
+          ],
+          [
+            3.6374,
+            47.284
+          ],
+          [
+            3.4282,
+            47.6442
+          ],
+          [
+            3.219,
+            47.9908
+          ],
+          [
+            3.0098,
+            48.3225
+          ],
+          [
+            2.8007,
+            48.6385
+          ],
+          [
+            2.5915,
+            48.9379
+          ],
+          [
+            2.3823,
+            49.2204
+          ],
+          [
+            2.1731,
+            49.4858
+          ],
+          [
+            1.964,
+            49.7342
+          ],
+          [
+            1.7548,
+            49.966
+          ],
+          [
+            1.5456,
+            50.1821
+          ],
+          [
+            1.3364,
+            50.3833
+          ],
+          [
+            1.1273,
+            50.571
+          ],
+          [
+            0.9181,
+            50.7466
+          ],
+          [
+            0.7089,
+            50.9117
+          ],
+          [
+            0.4997,
+            51.0683
+          ],
+          [
+            0.2906,
+            51.2184
+          ],
+          [
+            0.0814,
+            51.364
+          ],
+          [
+            -0.1278,
+            51.5074
+          ]
+        ],
+        "desc": "From the end of the 1,260 and 1,290 years to the Bible prophecy revival in Britain."
+      },
+      {
+        "name": "London to New England",
+        "dateLabel": "AD 1843 / 1844",
+        "yearStart": 1843,
+        "yearEnd": 1844,
+        "color": "#22c55e",
+        "to": 3,
+        "points": [
+          [
+            -0.1278,
+            51.5074
+          ],
+          [
+            -3.0833,
+            51.9094
+          ],
+          [
+            -6.0387,
+            52.298
+          ],
+          [
+            -8.9942,
+            52.6601
+          ],
+          [
+            -11.9496,
+            52.9828
+          ],
+          [
+            -14.9051,
+            53.2543
+          ],
+          [
+            -17.8605,
+            53.4632
+          ],
+          [
+            -20.816,
+            53.5996
+          ],
+          [
+            -23.7714,
+            53.6545
+          ],
+          [
+            -26.7269,
+            53.6204
+          ],
+          [
+            -29.6823,
+            53.4916
+          ],
+          [
+            -32.6378,
+            53.2636
+          ],
+          [
+            -35.5933,
+            52.9338
+          ],
+          [
+            -38.5487,
+            52.5013
+          ],
+          [
+            -41.5042,
+            51.967
+          ],
+          [
+            -44.4596,
+            51.3336
+          ],
+          [
+            -47.4151,
+            50.6054
+          ],
+          [
+            -50.3705,
+            49.7882
+          ],
+          [
+            -53.326,
+            48.8896
+          ],
+          [
+            -56.2814,
+            47.9184
+          ],
+          [
+            -59.2369,
+            46.8847
+          ],
+          [
+            -62.1923,
+            45.7996
+          ],
+          [
+            -65.1478,
+            44.6753
+          ],
+          [
+            -68.1032,
+            43.5244
+          ],
+          [
+            -71.0587,
+            42.3601
+          ]
+        ],
+        "desc": "The revival of Daniel and Revelation study on both sides of the Atlantic."
+      }
+    ],
+    "credit": "KJV Scripture; Gregory of Tours, History of the Franks; Procopius, Gothic War; standard histories of the French Revolution and 19th-century revivals. One interpretation among others."
+  }
+}

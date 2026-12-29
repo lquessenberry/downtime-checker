@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="CW Morse Code, Test Tones &amp; SSTV Image Encoding">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#8ee0b5" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#8ee0b5"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">CW Morse Code, Test Tones &amp; SSTV Image Encoding</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">From 1844 telegraphy to continuous-wave radio and audio-frequency Slow-Scan TV</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <rect x="52" y="132" width="416" height="310" rx="10" fill="#0b1d18" stroke="#8ee0b5" stroke-opacity="0.45"/>
+    <text x="74" y="162" fill="#8ee0b5" font-size="15" font-weight="700">CW (Continuous Wave) On-Off Keying</text>
+    <g stroke="#8ee0b5" stroke-width="5" stroke-linecap="round">
+      <line x1="80" y1="226" x2="105" y2="226"/><line x1="120" y1="226" x2="180" y2="226"/>
+      <line x1="210" y1="226" x2="270" y2="226"/><line x1="285" y1="226" x2="310" y2="226"/>
+      <line x1="325" y1="226" x2="385" y2="226"/>
+    </g>
+    <text x="74" y="264" fill="#fbbf24" font-size="12.5">Dit (1 unit) · Dah (3 units) · Ultra-narrow ~150 Hz bandwidth</text>
+    <text x="74" y="304" fill="#d9ece3" font-size="12.5">• Highest efficiency human-readable radio mode</text>
+    <text x="74" y="330" fill="#d9ece3" font-size="12.5">• Cuts through noise where voice fails completely</text>
+    <text x="74" y="356" fill="#d9ece3" font-size="12.5">• Authorized bench / amateur bands only (Part 97)</text>
+
+    <rect x="492" y="132" width="414" height="310" rx="10" fill="#0b1d18" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="514" y="162" fill="#fbbf24" font-size="15" font-weight="700">SSTV (Slow-Scan Television) Audio Tones</text>
+    <rect x="514" y="186" width="370" height="44" rx="6" fill="#0f2820" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="530" y="213" fill="#fbbf24" font-size="12.5" font-weight="700">1200 Hz Sync · 1500 Hz Black → 2300 Hz White</text>
+    <text x="514" y="268" fill="#d9ece3" font-size="12.5">• Scans R, G, B image lines as audio frequency shifts</text>
+    <text x="514" y="296" fill="#d9ece3" font-size="12.5">• Fits inside a standard 3 kHz SSB or FM voice channel</text>
+    <text x="514" y="324" fill="#d9ece3" font-size="12.5">• Used by ISS ham radio to beam photos to Earth</text>
+    <text x="514" y="352" fill="#d9ece3" font-size="12.5">• Martin M1 / Scottie S1 / Robot 36 classic modes</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#fbbf24" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1844</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Morse Telegraph</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1901</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Spark-Gap Wireless</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1920s</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Vacuum-Tube CW</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#8ee0b5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">1958</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Macdonald SSTV</text>
+
+      <circle cx="816" cy="530" r="7" fill="#8ee0b5" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#8ee0b5" font-size="13" font-weight="700">2000s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">ISS Digital SSTV</text>
+  </g>
+</svg>

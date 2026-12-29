@@ -1,0 +1,109 @@
+/* Global Status 2D Situational Awareness Website View (Drupal gs_brand_globalstatus) */
+.gs-sa-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+.gs-sa-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.gs-sa-hero h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+}
+.gs-sa-hero p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--app-muted, #94A3B8);
+}
+.gs-sa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--app-surface, #0d1424);
+  border: 1px solid var(--app-line, rgba(255, 255, 255, 0.12));
+  color: var(--app-accent, #10B981);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.gs-sa-workspace {
+  background: var(--app-surface, #0d1424);
+  border: 1px solid var(--app-line, rgba(255, 255, 255, 0.12));
+  border-radius: var(--app-radius, 16px);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.gs-sa-map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--app-line, rgba(255, 255, 255, 0.12));
+}
+.gs-sa-map {
+  width: 100%;
+  height: 460px;
+}
+.gs-sa-workspace:fullscreen .gs-sa-map {
+  height: calc(100vh - 56px);
+}
+.gs-sa-section-head {
+  margin-bottom: 1rem;
+}
+.gs-sa-section-head h2 {
+  margin: 0 0 0.25rem;
+}
+.gs-sa-muted {
+  margin: 0;
+  color: var(--app-muted, #94A3B8);
+}
+.gs-sa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+@media (max-width: 1366px) {
+  .gs-sa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .gs-sa-grid { grid-template-columns: 1fr; }
+}
+.gs-sa-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem;
+  gap: 0.75rem;
+}
+.gs-sa-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--app-text, #F8FAFC);
+}
+.gs-sa-card p {
+  margin: 0;
+  color: var(--app-muted, #94A3B8);
+  font-size: 0.92rem;
+}
+.gs-sa-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--app-line, rgba(255, 255, 255, 0.12));
+}
+.gs-sa-badge {
+  font-size: 0.78rem;
+  color: var(--app-accent, #10B981);
+  font-weight: 600;
+}

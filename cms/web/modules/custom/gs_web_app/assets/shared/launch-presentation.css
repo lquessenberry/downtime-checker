@@ -1,0 +1,185 @@
+/* Launch Presentation buttons. Colors come from Drupal gs_brand_* theme tokens. */
+body button.gs-launch-presentation {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 12px;
+  grid-column: 1 / -1;
+  flex: 1 1 100%;
+  border: 1px solid var(--accent-line, #38BDF8);
+  border-radius: var(--radius-btn, 10px);
+  background: color-mix(in srgb, var(--gs-btn-bg, var(--primary, #38BDF8)) 16%, var(--gs-card-bg, #131b29));
+  color: var(--gs-text, var(--text, #F8FAFC));
+  font: 650 13px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+body button.gs-launch-presentation[hidden] { display: none; }
+body button.gs-launch-presentation:hover {
+  background: color-mix(in srgb, var(--gs-btn-bg, var(--primary, #38BDF8)) 28%, var(--gs-card-hover, #182338));
+}
+body button.gs-launch-presentation:focus-visible {
+  outline: 2px solid var(--accent-line, #38BDF8);
+  outline-offset: 2px;
+}
+body button.gs-launch-presentation svg { flex: none; }
+
+/* Keep existing footer buttons even; the presentation button takes its own full row. */
+body :is(.card-actions, .card-footer, .detail-actions, .popup-actions, .window-tools):has(> .gs-launch-presentation) {
+  flex-wrap: wrap;
+}
+body .gs-launch-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  margin: 10px 0;
+  width: 100%;
+}
+body .gs-launch-pair > * {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+body .gs-launch-pair.gs-launch-single { grid-template-columns: minmax(0, 1fr); }
+body button.gs-launch-presentation.gs-launch-row {
+  width: calc(100% - 24px);
+  margin: 10px 12px;
+}
+
+/* Bible: opened layer header and individual stops. */
+body .gs-launch-bible-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+body .gs-launch-bible-head > * {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+body #cross-timeline .map-toolbar .actions:has(> .gs-launch-presentation) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+body #map-panel > .map-toolbar > .actions > .gs-launch-presentation {
+  width: auto;
+  flex: 0 1 auto;
+  grid-column: 1 / -1;
+}
+body .gs-launch-feature {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+body .gs-launch-feature > .feature { flex: 1 1 auto; }
+
+/* SDR cards: Play and 3D on the first row, History and Presentation on the second. */
+body .card-actions:has(> .sh-btn-history):has(> .gs-launch-presentation) > .sh-btn-history {
+  grid-column: auto;
+}
+body .card-actions:has(> .sh-btn-history):has(> .gs-launch-presentation) > button.gs-launch-presentation {
+  grid-column: auto;
+}
+
+body .gs-launch-layer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+body .gs-launch-layer-list[hidden] { display: none; }
+
+/* Presentations launched from a layer fill the viewport above the underlying layer. */
+#sp-overlay.sp-from-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  z-index: 2147483001;
+  background: var(--gs-bg, #0B1120);
+  color: var(--gs-text, #F8FAFC);
+}
+#sp-overlay.sp-from-layer[hidden] { display: none; }
+
+dialog#study-presentation.sp-from-layer:not(.sp-minimized) {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+}
+
+@media (max-width: 480px) {
+  body button.gs-launch-presentation { min-height: 40px; padding: 7px 9px; }
+  body #cross-timeline .map-toolbar .actions:has(> .gs-launch-presentation) { width: 100%; }
+}
+@media (max-width: 360px) {
+  body .gs-launch-pair,
+  body .gs-launch-bible-head { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Paired layer actions: equal columns and equal heights. */
+html body .gs-launch-pair > :is(a, button),
+html body .gs-launch-bible-head > :is(a, button),
+html body #cross-timeline .map-toolbar .actions:has(> .gs-launch-presentation) > :is(a, button) {
+  box-sizing: border-box;
+  grid-column: auto;
+  width: 100%;
+  min-height: 38px;
+  height: auto;
+  align-self: stretch;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+body .gs-launch-layer-list {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+body .gs-launch-layer-list > button.gs-launch-presentation {
+  height: 100%;
+}
+
+body .gs-web-app-shell .gs-launch-pair > a.btn,
+body .gs-web-app-shell .gs-launch-bible-head > a.btn {
+  padding: 7px 9px;
+  border: 1px solid var(--gs-line, var(--line, #22304c));
+  border-radius: var(--radius-btn, 10px);
+  background: var(--gs-card-bg, #131b29);
+  color: var(--gs-text, var(--text, #F8FAFC));
+}

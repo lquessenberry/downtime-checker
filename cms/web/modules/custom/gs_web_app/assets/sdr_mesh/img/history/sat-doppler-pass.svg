@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Amateur Satellite Pass &amp; Doppler Shift Curve">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#93c5fd" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#93c5fd"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Amateur Satellite Pass &amp; Doppler Shift Curve</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">LEO spacecraft move at ~7.6 km/s, sweeping downlink frequency from high to low</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <rect x="52" y="130" width="418" height="314" rx="10" fill="#0b1d18" stroke="#93c5fd" stroke-opacity="0.45"/>
+    <text x="72" y="158" fill="#93c5fd" font-size="14.5" font-weight="700">Orbital Pass Geometry (AOS → TCA → LOS)</text>
+    <path d="M90,378 Q260,335 430,378" fill="#123127" stroke="#34d399" stroke-width="2"/>
+    <path d="M85,295 Q260,155 435,295" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="260" cy="224" r="9" fill="#fbbf24"/>
+    <circle cx="260" cy="356" r="6" fill="#34d399"/>
+    <line x1="260" y1="224" x2="260" y2="356" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="95" y="282" fill="#93c5fd" font-size="12">AOS (+Δf)</text>
+    <text x="260" y="205" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700">TCA (0 Hz shift)</text>
+    <text x="415" y="282" text-anchor="end" fill="#93c5fd" font-size="12">LOS (−Δf)</text>
+    <text x="260" y="405" text-anchor="middle" fill="#34d399" font-size="12">Ground Station Antenna</text>
+
+    <rect x="492" y="130" width="414" height="314" rx="10" fill="#0b1d18" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="512" y="158" fill="#34d399" font-size="14.5" font-weight="700">S-Curve Doppler Waterfall (±10 kHz @ 435 MHz)</text>
+    <line x1="700" y1="184" x2="700" y2="395" stroke="#2d5a4b" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M770,192 C760,245 735,270 700,290 C665,310 640,335 630,388" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+    <text x="776" y="202" fill="#93c5fd" font-size="12">+9 kHz (Approaching)</text>
+    <text x="712" y="295" fill="#fbbf24" font-size="12">Nominal f₀</text>
+    <text x="622" y="384" text-anchor="end" fill="#93c5fd" font-size="12">−9 kHz (Receding)</text>
+    <text x="512" y="424" fill="#9bc2b3" font-size="12">SGP4 TLE orbit math tunes SDR automatically during pass.</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#93c5fd" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">1957</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Sputnik 20 MHz</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#93c5fd" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">1961</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">OSCAR-1 Ham Sat</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#93c5fd" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">1974</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">OSCAR-7 Linear</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#93c5fd" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">1990s</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">FM &amp; APRS Sats</text>
+
+      <circle cx="816" cy="530" r="7" fill="#93c5fd" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">2010s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">CubeSats &amp; QO-100</text>
+  </g>
+</svg>
