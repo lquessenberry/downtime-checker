@@ -64,10 +64,17 @@ for (const site of sites) {
       const cards = await cardImages(page);
       check(site, 'layer cards render', cards.length > 0, `${cards.length} cards`);
       const withImg = cards.filter((c) => c.src);
+      // Wait for visible card pictures to finish decoding in the browser, then read their loaded state again.
+      await page.evaluate(async (sel) => {
+        const imgs = [...document.querySelectorAll(sel)].filter((c) => c.offsetParent !== null).map((c) => c.querySelector('img')).filter(Boolean);
+        await Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
+      }, CARD_SEL).catch(() => {});
+      const decoded = await cardImages(page);
       const fetched = await fetchImages(page, withImg.map((c) => c.currentSrc || c.src));
       const bad = fetched.filter((f) => f.status !== 200);
-      check(site, 'card pictures load (200)', withImg.length === cards.length && bad.length === 0,
-        `${withImg.length}/${cards.length} cards have a picture; not 200: ${bad.map((b) => `${b.src} (${b.status})`).join(', ')}`);
+      const undecoded = decoded.filter((c) => c.src && c.visible && !c.loaded);
+      check(site, 'card pictures load (200 and decoded)', withImg.length === cards.length && bad.length === 0 && undecoded.length === 0,
+        `${withImg.length}/${cards.length} cards have a picture; not 200: ${bad.map((b) => `${b.src} (${b.status})`).join(', ')}; not decoded in the browser: ${undecoded.map((c) => c.title || c.src).join(', ')}`);
       const bySrc = duplicates(withImg, (c) => normalizeSrc(c.src));
       check(site, 'no two cards share a picture (src)', bySrc.length === 0, bySrc.join(' ; '));
       const hashed = withImg.map((c, i) => ({ ...c, hash: fetched[i] && fetched[i].hash }));
@@ -198,28 +205,37 @@ for (const site of sites) {
     });
 
     test(`${site}: Open in 3D from a layer card opens the globe with sidebar=collapsed`, async ({ page }) => {
-      // Known issue #959: card 3D links lack sidebar=collapsed on every dev site except globalstatus.
-      test.fail(site !== 'globalstatus', 'Known issue #959: card "Open in 3D" links lack sidebar=collapsed');
-      await login(page, site);
+      const l = await login(page, site);
+      check(site, '3D link opens the globe', l.session, 'login as the test user');
       await openApp(page, site);
-      const collect = () => page.evaluate(() => [...document.querySelectorAll('article.card a, a.pictured-card, .pictured-card a')]
-        .filter((a) => /open in 3d/i.test(a.textContent || '') || /\/app\/globe/i.test(a.getAttribute('href') || ''))
-        .map((a) => ({ href: a.getAttribute('href'), text: (a.textContent || '').trim() })));
+      // globalbiblehistory's catalog cards have no 3D link; its globe buttons ("Open 3D Globe") sit outside the cards.
+      const selector = site === 'globalbiblehistory'
+        ? 'a'
+        : 'article.card a, a.pictured-card, .pictured-card a';
+      const collect = () => page.evaluate(({ selector, catalog }) => [...document.querySelectorAll(selector)]
+        .filter((a) => (catalog
+          ? a.offsetParent !== null && /globe/i.test(a.textContent || '') && /^\/(app\/)?globe\/?/.test(a.getAttribute('href') || '')
+          : /open in 3d/i.test(a.textContent || '') || /\/app\/globe/i.test(a.getAttribute('href') || '')))
+        .map((a) => ({ href: a.getAttribute('href'), text: (a.textContent || '').trim() })), { selector, catalog: site === 'globalbiblehistory' });
       let links = await collect();
-      if (!links.length) {
+      if (!links.length && site !== 'globalbiblehistory') {
         const browse = page.locator('article.card [data-category], article.card button.card-image').first();
         if (await browse.count()) { await browse.click().catch(() => {}); await page.waitForTimeout(2500); }
         links = await collect();
       }
-      if (!links.length) { check(site, '3D link from a card has sidebar=collapsed', false, 'no Open in 3D link on a card'); return; }
-      const missing = links.filter((l) => !/[?&]sidebar=collapsed\b/.test(l.href || ''));
+      // Prerequisites are normal assertions: missing links or a globe that does not open are real failures.
+      check(site, '3D link opens the globe', links.length > 0, links.length ? `${links.length} globe links` : 'no Open in 3D / globe link found');
       const target = new URL(links[0].href, base).href;
       const res = await open(page, target);
       await page.waitForTimeout(4000);
       const landed = new URL(page.url());
-      const ok = missing.length === 0 && res.status() < 400 && !/\/user\/login/.test(landed.pathname);
-      check(site, '3D link from a card has sidebar=collapsed', ok,
-        `${links.length} card 3D links, ${missing.length} without sidebar=collapsed (e.g. ${missing[0] ? missing[0].href : '-'}); opened ${links[0].href} -> ${res.status()} ${landed.pathname}${landed.search}`);
+      check(site, '3D link opens the globe', res.status() < 400 && !/\/user\/login/.test(landed.pathname),
+        `opened ${links[0].href} -> ${res.status()} ${landed.pathname}${landed.search}`);
+      // Known issue #959: only the sidebar=collapsed assertion is an expected failure, and only while it fails.
+      const missing = links.filter((x) => !/[?&]sidebar=collapsed\b/.test(x.href || ''));
+      test.fail(site !== 'globalstatus' && missing.length > 0, 'Known issue #959: card "Open in 3D" links lack sidebar=collapsed');
+      check(site, '3D link has sidebar=collapsed (known issue #959)', missing.length === 0,
+        `${links.length} globe links, ${missing.length} without sidebar=collapsed (e.g. ${missing[0] ? missing[0].href : '-'})`);
     });
 
     test(`${site}: basemap switcher and Full Screen exist`, async ({ page }) => {

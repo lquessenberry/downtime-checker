@@ -1,8 +1,8 @@
 // Shared helpers for the read-only dev preview checks.
-import { expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { createHash } from 'node:crypto';
-import { mkdirSync, appendFileSync } from 'node:fs';
-import { baseUrl, credentials } from './sites.mjs';
+import { mkdirSync, appendFileSync, existsSync, writeFileSync } from 'node:fs';
+import { baseUrl, credentials, assertDevHost } from './sites.mjs';
 
 export const SHOTS = process.env.GS_SHOTS || new URL('./screenshots/', import.meta.url).pathname;
 export const RESULTS = new URL('./results/', import.meta.url).pathname;
@@ -14,15 +14,38 @@ export const CARD_SEL = 'article.card, a.pictured-card';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** GET a page, retrying dev's occasional 503 / network errors. */
+/** Throw if a URL is not on one of the dev.<domain> hosts. about:blank is allowed (fresh page). */
+function guardUrl(url, what) {
+  if (!url || url === 'about:blank') return;
+  try {
+    assertDevHost(url);
+  } catch {
+    throw new Error('Refusing ' + what + ' ' + url + ': not one of the dev.<domain> hosts.');
+  }
+}
+
+/** Check the final URL and every redirect hop of a navigation response. */
+function guardNavigation(res, page, what) {
+  guardUrl(page.url(), what + ' landed on');
+  let req = res ? res.request() : null;
+  while (req) {
+    guardUrl(req.url(), what + ' went through');
+    req = req.redirectedFrom();
+  }
+}
+
+/** GET a page, retrying dev's occasional 503 / network errors. Every destination and redirect must be a dev host. */
 export async function open(page, url, tries = 4) {
+  guardUrl(url, 'navigation to');
   let last;
   for (let i = 0; i < tries; i += 1) {
     try {
       const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+      guardNavigation(res, page, 'navigation');
       if (res && res.status() < 500) return res;
-      last = new Error(`${url} answered ${res ? res.status() : 'nothing'}`);
+      last = new Error(url + ' answered ' + (res ? res.status() : 'nothing'));
     } catch (e) {
+      if (/not one of the dev/.test(String(e && e.message))) throw e;
       last = e;
     }
     await sleep(6000);
@@ -30,25 +53,45 @@ export async function open(page, url, tries = 4) {
   throw last;
 }
 
+// Run-wide login stop. The marker file survives retries and worker restarts, so once a login
+// fails (flood control or anything else) no later test submits the credentials again.
+const LOGIN_STOP = RESULTS + 'login-stopped.txt';
+
+export function loginStopped() {
+  return existsSync(LOGIN_STOP);
+}
+
+function stopLogins(reason) {
+  writeFileSync(LOGIN_STOP, new Date().toISOString() + ' ' + reason + '\n');
+}
+
 /** Sign in through the Drupal login form. Returns the status trail. */
 export async function login(page, site) {
+  if (loginStopped()) {
+    throw new Error('Login stopped earlier in this run (see results/login-stopped.txt); not submitting credentials again. Delete that file to allow logins.');
+  }
   const base = baseUrl(site);
   const { user, password } = credentials();
-  await open(page, `${base}/user/login`);
+  await open(page, base + '/user/login');
+  // Validate where the credentials will go before typing them: the page and the form action.
+  guardUrl(page.url(), 'login page');
+  const action = await page.locator('#user-login-form, form[action*="login"]').first().getAttribute('action').catch(() => null);
+  if (action) guardUrl(new URL(action, page.url()).href, 'login form action');
   await page.fill('#edit-name', user);
   await page.fill('#edit-pass', password);
+  guardUrl(page.url(), 'login page before submit');
   await page.click('#edit-submit', { noWaitAfter: true });
   await page.waitForURL((u) => !/\/user\/login/.test(u.pathname), { timeout: 90_000 }).catch(() => {});
   await page.waitForLoadState('domcontentloaded', { timeout: 90_000 }).catch(() => {});
+  guardUrl(page.url(), 'page after login');
   const cookies = await page.context().cookies();
   const session = cookies.some((c) => /^S?SESS/.test(c.name));
-  // Stop the whole run if Drupal's flood control has blocked the account, so retries
-  // do not pile on more failed attempts. Never retry a failed login.
   if (!session) {
     const body = await page.content().catch(() => '');
-    if (/temporarily blocked|Flood control/i.test(body)) {
-      throw new Error('Drupal flood control has temporarily blocked the test account login; stopping so no more attempts are made.');
-    }
+    const flood = /temporarily blocked|Flood control/i.test(body);
+    const reason = flood ? 'Drupal flood control blocked the test account login' : 'login as the test user did not create a session';
+    stopLogins(reason);
+    throw new Error(reason + '; stopping all further login attempts in this run.');
   }
   return { url: page.url(), session };
 }
@@ -56,7 +99,7 @@ export async function login(page, site) {
 /** Console errors and uncaught exceptions, tagged with the URL that caused them. */
 export function trackErrors(page) {
   const errors = [];
-  page.on('pageerror', (e) => errors.push({ kind: 'pageerror', text: String(e.message).slice(0, 300), url: page.url() }));
+  page.on('pageerror', (e) => errors.push({ kind: 'pageerror', text: String(e.message).slice(0, 300), src: '', url: page.url() }));
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
     const loc = m.location() || {};
@@ -65,18 +108,26 @@ export function trackErrors(page) {
   return errors;
 }
 
-const THIRD_PARTY = /tile|arcgis|openstreetmap|opentopomap|basemaps|carto|googleapis|gstatic|fonts\.|youtube|ytimg|googletagmanager|doubleclick|adsbygoogle/i;
+function hostOf(u) {
+  try { return new URL(u).hostname; } catch { return ''; }
+}
 
-/** Errors that come from our own code or assets (third-party tiles/fonts left out). */
+function isDevHostName(h) {
+  return /^dev\.(globalstatus|noglobe|quietearth|globalhistory|globalbiblehistory|globalwarhistory|globalbigfootsightings|globalsims|sdr-mesh)\.app$/.test(h);
+}
+
+/**
+ * Errors that come from our own code or assets. An error counts as third-party only when its
+ * source URL has a hostname that is not a dev.<domain> host. Errors without a source are kept.
+ */
 export function ourErrors(errors) {
   return errors.filter((e) => {
-    const where = `${e.src || ''} ${e.text}`;
-    if (THIRD_PARTY.test(where)) return false;
-    if (/favicon/i.test(where)) return false;
+    const h = hostOf(e.src);
+    if (h && !isDevHostName(h)) return false;
+    if (/favicon/i.test(e.src || '')) return false;
     return true;
   });
 }
-
 /** Open /app/ signed in and wait for the layer cards to render. */
 export async function openApp(page, site) {
   const base = baseUrl(site);
@@ -162,8 +213,13 @@ export function duplicates(items, key) {
 }
 
 /** Record one check result line for the PR summary. */
+/** Title of the running test, so results can be tied to the test that wrote them. */
+function currentTest() {
+  try { return test.info().title; } catch { return ''; }
+}
+
 export function record(site, check, ok, detail = '') {
-  appendFileSync(`${RESULTS}results.jsonl`, JSON.stringify({ site, check, ok, detail: String(detail).slice(0, 600), at: new Date().toISOString() }) + '\n');
+  appendFileSync(`${RESULTS}results.jsonl`, JSON.stringify({ site, check, ok, detail: String(detail).slice(0, 600), test: currentTest(), at: new Date().toISOString() }) + '\n');
 }
 
 /** Soft-check wrapper: records pass/fail, then asserts so the test reports it. */
