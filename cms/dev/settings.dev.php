@@ -31,6 +31,14 @@ if (PHP_SAPI !== 'cli') {
   }
 }
 
+// Lee's App preview pane frames gs_preview's app_url (the staging globe app),
+// which refuses to be framed by dev hosts. Point it at this dev host's own
+// preview route instead (dev/preview/app-preview.php). Dev only; the stored
+// gs_preview settings are not changed.
+if (PHP_SAPI !== 'cli' && $gs_dev_host !== '' && preg_match('/^[a-z0-9.-]+$/', $gs_dev_host)) {
+  $config['gs_preview.settings']['app_url'] = 'https://' . $gs_dev_host . '/_dev/app-preview/';
+}
+
 // Each brand opens on its gs_brand_theme home page.
 $config['system.site']['page']['front'] = '/start';
 // The sandbox never sends Drupal core mail.
