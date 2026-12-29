@@ -37,7 +37,9 @@
         st.id = "sdr-phone-globe-css";
         (d.body || d.head).appendChild(st);
       }
-      var css = f.clientWidth > 0 && f.clientWidth < 480 ? "@media (max-width: 479px){header.hud-top{background:none;background-image:none}}" : "";
+      // Always keep the rule: a hidden frame (2D Map view) has width 0, and the rule's own
+      // media query limits it to phone-width frames, so wider frames are not changed.
+      var css = "@media (max-width: 479px){header.hud-top{background:none;background-image:none}}";
       if (st.textContent !== css) st.textContent = css;
     } catch (e) {}
   }
@@ -113,18 +115,29 @@
     if (f !== frame) {
       frame = f;
       resetFit();
-      f.addEventListener("load", function () { resetFit(); start(); });
+      gaveUp = false;
+      f.addEventListener("load", function () { resetFit(); gaveUp = false; start(); });
     }
     if (!phoneMq.matches) return;
     start();
   }
 
+  // Tablet-sized frames (480px and wider) inside a viewport under 1000px are never fitted,
+  // so they are not polled. A hidden frame (width 0) is left alone until it is shown again.
+  var gaveUp = false;
+  function phoneFrame(f) {
+    return !!f && f.clientWidth > 0 && f.clientWidth < 480;
+  }
+
   function start() {
     // Once a frame's fit is done and its tidy grace period has passed, do not poll again.
-    if (timer || !frame || settled) return;
+    if (timer || !frame || settled || gaveUp) return;
+    if (!phoneMq.matches || !phoneFrame(frame)) return;
     tries = 0;
     timer = setInterval(function () {
       if (!frame || !frame.isConnected) { clearInterval(timer); timer = null; return; }
+      // Hidden (2D Map view) or no longer phone-width: pause without giving up; watch() resumes it.
+      if (!phoneMq.matches || !phoneFrame(frame)) { clearInterval(timer); timer = null; return; }
       tidy(frame);
       fit(frame);
       // Keep tidying for a while (the globe adds markup after load), then stop.
@@ -132,6 +145,8 @@
         clearInterval(timer);
         timer = null;
         if (done) settled = true;
+        // Not fitted after the full wait (for example the globe never became ready): stop for good.
+        else if (tries > 90) gaveUp = true;
       }
     }, 1000);
   }
