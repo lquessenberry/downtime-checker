@@ -110,6 +110,11 @@
           // resolve through the front door, while dropping the img/ folder
           // produced 404s (noglobe card pictures, Bible study pictures).
           // Keep the original path so the live copy is served.
+          // noglobe card pictures are an exception: they ship in the module's
+          // noglobe/img folder, and /web-view/ is not served by the live app.
+          if (url.indexOf('/web-view/img/') === 0) {
+            return entry.target + rest;
+          }
           return url;
         }
         return entry.target + rest;
