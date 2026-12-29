@@ -36,7 +36,8 @@ final class HomeLinkHooks {
     $catalog = \Drupal::service('gs_brand_theme.catalog');
     $url = $catalog->appendPreview('/app/', $catalog->previewDomainFromRequest(\Drupal::request()));
     $oldCta = (string) ($brand['map_cta'] ?? '');
-    $cta = $oldCta === 'Launch the globe' ? 'Open the map' : $oldCta;
+    // Keep the brand's own button label (globalstatus stays "Launch the globe"); only the link changes.
+    $cta = $oldCta;
     $brand['map_url'] = $url;
     $brand['map_cta'] = $cta;
     foreach ($brand['footer_links'] ?? [] as $i => $link) {
