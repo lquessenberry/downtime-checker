@@ -33,10 +33,19 @@ if (!in_array($method, ['GET', 'HEAD'], TRUE)) {
   exit;
 }
 
-// The dev front door rewrites to this script and passes the original URI.
-$uri = (string) ($_SERVER['HTTP_X_GSDEV_PREVIEW_URI'] ?? $_SERVER['REQUEST_URI'] ?? '/');
-$path = (string) parse_url($uri, PHP_URL_PATH);
-$query = (string) (parse_url($uri, PHP_URL_QUERY) ?? '');
+// The dev front door rewrites to this script and passes the original path in
+// gsdev_path (the original query string is kept as is).
+$rawPath = $_GET['gsdev_path'] ?? NULL;
+if (is_string($rawPath) && $rawPath !== '') {
+  $path = $rawPath;
+}
+else {
+  $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+  $path = (string) parse_url($uri, PHP_URL_PATH);
+}
+$params = $_GET;
+unset($params['gsdev_path']);
+$query = http_build_query($params, '', '&', PHP_QUERY_RFC3986);
 
 if ($path === GSDEV_PREVIEW_BASE . '/boot.js') {
   header('Content-Type: text/javascript; charset=utf-8');
