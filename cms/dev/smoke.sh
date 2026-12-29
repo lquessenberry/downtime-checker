@@ -15,9 +15,15 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 # get HOST PATH [curl args]: leaves body in $tmp/b and headers in $tmp/h, prints the status.
 get() {
   local host=$1 path=$2; shift 2
-  local extra=()
-  case "$BASE" in http://*) extra=(-H "Host: $host" -H "X-Forwarded-Proto: https") ;; esac
-  curl -sS -m 90 -o "$tmp/b" -D "$tmp/h" -w '%{http_code}' "${extra[@]}" "$@" "$BASE$path" || true
+  local extra=() url="$BASE$path"
+  case "$BASE" in
+    http://*)
+      # Address the host by name (mapped to the local port) so curl keeps that
+      # host's Drupal session cookie, which it drops for a bare 127.0.0.1 URL.
+      extra=(-H "X-Forwarded-Proto: https" --resolve "$host:${BASE##*:}:127.0.0.1")
+      url="http://$host:${BASE##*:}$path" ;;
+  esac
+  curl -sS -m 90 -o "$tmp/b" -D "$tmp/h" -w '%{http_code}' "${extra[@]}" "$@" "$url" || true
 }
 expect() { [ "$2" = "$3" ] && ok "$1 -> $3" || no "$1 -> $3 (wanted $2)"; }
 # signed-in request: uses the Drupal session cookie jar made by login().
