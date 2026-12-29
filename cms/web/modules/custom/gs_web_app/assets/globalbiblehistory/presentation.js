@@ -1213,6 +1213,8 @@ let loadingChain=Promise.resolve();
 function play(ids){
  ids=(ids||[]).filter(id=>layer(id));
  if(!ids.length){status('Choose a study first.');return;}
+ // One guided study on its own opens its own full screen, the same screen a class sees.
+ if(ids.length===1&&!embedded&&window.GsSalvation&&window.GsSalvation.owns(ids[0])){if(S.dialog)closePlayer();window.GsSalvation.present();return;}
  openPlayer();
  stopAuto();
  const generation=++S.generation;

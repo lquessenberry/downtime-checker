@@ -323,6 +323,7 @@ function closeMenus(){
 }
 function renderNav(){
  const activeCat=R.state.cat;
+ if(window.GsSalvation)window.GsSalvation.header();
  const known=new Set(GROUPS.flatMap(g=>g.cats));
  const extra=R.catalog.categories.filter(c=>!known.has(c.id)).map(c=>c.id);
  const groups=extra.length?GROUPS.map(g=>g.id==='tools'?{...g,cats:[...g.cats,...extra]}:g):GROUPS;
@@ -532,7 +533,7 @@ function home(){
  const c=R.catalog;
  const prophecy=cat('bible-prophecy').layers;
  const eras=GROUPS[0].cats.filter(id=>id!=='bible-timeline');
- main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+
+ main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+(window.GsSalvation?window.GsSalvation.bandHtml():'')+
  '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features gbs-prophecy-grid">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+(window.GsBibleStudies?window.GsBibleStudies.homeHtml():'')+
  '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
@@ -1660,9 +1661,9 @@ function renderLayer(preserve=false){
  const toolIllustrationHtml=toolIllustration?'<section class="panel tool-illustration">'+gallery([{src:toolIllustration.src,title:'',caption:''}]).replace('alt="Bible history illustration"','alt="'+esc(l.name)+'"')+'</section>':'';
  const panels=R.catalog.panelImages[st.id]||[];
  main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › <a href="#cat='+encodeURIComponent(st.cat)+'">'+esc(cat(st.cat).label)+'</a></div><h1>'+esc(l.name)+'</h1><p class="lede">'+esc(l.desc)+'</p></div>'+(m.controls||'')+'</div>'+
- (m.mapAfter?'':mapHtml(m))+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
+ (m.top||'')+(m.mapAfter?'':mapHtml(m))+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
  (panels.length&&!m.custom?'<section class="panel"><h2>Illustrations</h2>'+gallery(panels)+'</section>':'')+
- (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.mapAfter?mapHtml(m):'')+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+
+ (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.mapAfter?mapHtml(m):'')+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+(window.GsSalvation?window.GsSalvation.endHtml(l):'')+
  (m.credit?'<p class="source-credit">'+esc(m.credit)+'</p>':'');
  if(m.custom==null)renderEntries();
  drawMap(!preserve||!st.bounds);
@@ -1674,7 +1675,7 @@ function renderLayer(preserve=false){
  if(preserve)window.scrollTo(0,y);
 }
 function addBibleLayerPresentation(id,l){
- const LP=window.GSLaunchPresentation;if(!LP)return;
+ const LP=window.GSLaunchPresentation;if(!LP||l.kind==='guided-study')return;
  const spec={id:id,title:l.name,bible:{id:id}};
  const toolbar=main().querySelector('#cross-timeline > .map-toolbar > .actions, #map-panel > .map-toolbar > .actions');
  const globeLink=toolbar&&Array.from(toolbar.querySelectorAll('a[href*="/app/globe/"]')).pop();

@@ -18,8 +18,9 @@ function load() {
 function addTo(cat) {
   if (!cfg || !Array.isArray(cfg.studies) || !cat || !cat.layers || !Array.isArray(cat.categories)) return cat;
   var find = function (id) { return cat.categories.filter(function (c) { return c.id === id; })[0]; };
+  if (window.GsSalvation) window.GsSalvation.addTo(cat, cfg.studies);
   cfg.studies.forEach(function (s) {
-    if (!s || !s.id || (cat.layers[s.id] && !cat.layers[s.id].cmsStudy)) return;
+    if (!s || !s.id || s.category === 'guided-study' || (cat.layers[s.id] && !cat.layers[s.id].cmsStudy)) return;
     var c = find(s.category);
     if (!c && s.category === CAT) {
       c = { id: CAT, label: L('parables'), layers: [] };
@@ -33,7 +34,7 @@ function addTo(cat) {
   });
   return cat;
 }
-function owns(id) { return Object.prototype.hasOwnProperty.call(owned, id); }
+function owns(id) { return Object.prototype.hasOwnProperty.call(owned, id) || !!(window.GsSalvation && window.GsSalvation.owns(id)); }
 function lines(t) { return String(t || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
 function cols(t) { return t.split('|').map(function (x) { return x.trim(); }); }
 function num(v) { return v !== undefined && v !== '' && isFinite(Number(v)) ? Number(v) : null; }
@@ -93,6 +94,7 @@ function get(id) {
 }
 function model(id) {
   return get(id).then(function (d) {
+    if (window.GsSalvation && window.GsSalvation.owns(id)) return window.GsSalvation.model(d);
     var m = build(d), V = window.GsBibleStudyVisuals;
     return V && V.owns(id) ? V.attach(m, Object.assign({}, d, { id: id })) : m;
   });
@@ -174,7 +176,7 @@ function groups(c) {
   });
   return out;
 }
-function grid(ids) { var R = window.BibleReader; return '<div class="features gbs-grid">' + ids.map(function (id) { return R.feature(id); }).join('') + '</div>'; }
+function grid(ids) { var R = window.BibleReader; return '<div class="features gbs-grid' + (ids.length % 3 && ids.length % 4 === 0 ? ' gbs-grid4' : '') + '">' + ids.map(function (id) { return R.feature(id); }).join('') + '</div>'; }
 function homeHtml() {
   var R = window.BibleReader, c = R.catalog.categories.filter(function (x) { return x.id === CAT; })[0];
   if (!c || !c.layers.length) return '';
@@ -194,5 +196,5 @@ if (document.addEventListener) document.addEventListener('click', function (e) {
   var t = b && document.getElementById(b.getAttribute('data-gbs-jump'));
   if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, build: build, homeHtml: homeHtml, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
+window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
 })();

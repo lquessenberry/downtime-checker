@@ -65,3 +65,38 @@ function gs_web_app_post_update_nineveh_timeline_order(array &$sandbox): string 
   }
   return $changed ? 'Fall of Nineveh timeline reordered chronologically.' : 'Fall of Nineveh timeline already in order; nothing changed.';
 }
+
+/**
+ * Imports the guided salvation study and sixteen more parables.
+ */
+function gs_web_app_post_update_salvation_and_parables(array &$sandbox): string {
+  $result = \Drupal\gs_web_app\BibleStudies::install();
+  // Put Luke 13–14 before Luke 15 on the parables timeline, only while every
+  // affected line still has its original value, so CMS edits are kept.
+  $swap = [
+    'phase_6' => ['Journey to Jerusalem · the lost things (Luke 15)', 'Journey to Jerusalem · Luke 13–14'],
+    'phase_7' => ['Journey to Jerusalem · Luke 13–14', 'Journey to Jerusalem · the lost things (Luke 15)'],
+    'parable_lost_coin' => ['6|judea', '7|judea'],
+    'parable_prodigal_son' => ['6|judea', '7|judea'],
+    'parable_barren_fig' => ['7|judea', '6|judea'],
+    'parable_wedding_seat' => ['7|judea', '6|judea'],
+    'parable_great_supper' => ['7|judea', '6|judea'],
+  ];
+  $field = \Drupal\gs_web_app\BibleStudies::FIELDS['labels'];
+  $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => \Drupal\gs_web_app\BibleStudies::BUNDLE, 'field_wvb_id' => \Drupal\gs_web_app\BibleStudies::WORDING]);
+  foreach ($nodes as $node) {
+    $text = (string) $node->get($field)->value;
+    $labels = \Drupal\gs_web_app\BibleStudies::labels($text);
+    foreach ($swap as $k => [$old, $new]) {
+      if (($labels[$k] ?? '') !== $old) {
+        continue 2;
+      }
+    }
+    $text = preg_replace_callback('/^([ \t]*)([a-z0-9_]+)([ \t]*=[ \t]*)(.+?)([ \t]*)$/mu', static function (array $m) use ($swap): string {
+      return isset($swap[$m[2]]) ? $m[1] . $m[2] . $m[3] . $swap[$m[2]][1] . $m[5] : $m[0];
+    }, $text);
+    $node->set($field, $text);
+    $node->save();
+  }
+  return $result;
+}

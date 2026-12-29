@@ -216,6 +216,19 @@ final class BibleStudies {
       }
       $done->set($s['id'], TRUE);
     }
+    // Offer newly added wording to editors without changing wording they have.
+    foreach ($nodes->loadByProperties(['type' => self::BUNDLE, self::FIELDS['id'] => self::WORDING]) as $node) {
+      $text = rtrim((string) $node->get(self::FIELDS['labels'])->value);
+      $missing = array_diff_key($seed['labels'], self::labels($text));
+      if ($missing) {
+        $add = [];
+        foreach ($missing as $k => $v) {
+          $add[] = "$k = $v";
+        }
+        $node->set(self::FIELDS['labels'], ltrim($text . "\n" . implode("\n", $add)));
+        $node->save();
+      }
+    }
     \Drupal::state()->set(self::STATE, TRUE);
     Cache::invalidateTags(self::tags());
     return "Bible studies: imported {$count} items.";

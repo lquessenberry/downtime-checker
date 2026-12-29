@@ -52,13 +52,14 @@ var PLACE_DEFAULTS = {
   parable_householder: '3|galilee',
   parable_unforgiving_servant: '4|galilee', parable_lost_sheep: '4|galilee',
   parable_good_samaritan: '5|judea', parable_friend_midnight: '5|judea', parable_rich_fool: '5|judea',
-  parable_lost_coin: '6|judea', parable_prodigal_son: '6|judea',
-  parable_barren_fig: '7|judea', parable_wedding_seat: '7|judea', parable_great_supper: '7|judea',
+  parable_lost_coin: '7|judea', parable_prodigal_son: '7|judea',
+  parable_barren_fig: '6|judea', parable_wedding_seat: '6|judea', parable_great_supper: '6|judea',
   parable_unjust_steward: '8|judea', parable_rich_man_lazarus: '8|judea',
   parable_persistent_widow: '9|judea', parable_pharisee_publican: '9|judea',
   parable_vineyard_workers: '10|perea', parable_minas: '10|judea',
   parable_two_sons: '11|judea', parable_wicked_tenants: '11|judea', parable_wedding_feast: '11|judea',
-  parable_budding_fig: '12|judea', parable_ten_virgins: '12|judea', parable_talents: '12|judea', parable_sheep_goats: '12|judea'
+  parable_budding_fig: '12|judea', parable_ten_virgins: '12|judea', parable_talents: '12|judea', parable_sheep_goats: '12|judea',
+  parable_thief_in_the_night: '12|judea', parable_faithful_servant: '12|judea', parable_watchful_servants: '12|judea', parable_strong_man: '2.5|galilee', parable_unclean_spirit: '2.5|galilee', parable_children_marketplace: '2.5|galilee', parable_salt: '1|galilee', parable_mote_beam: '1|galilee', parable_tree_fruit: '1|galilee', parable_blind_leading: '4|galilee', parable_counting_the_cost: '6|judea', parable_unprofitable_servants: '8.5|judea', parable_good_shepherd: '5.5|judea', parable_true_vine: '12.5|judea', parable_bridegroom: '2|galilee', parable_adversary: '1|galilee'
 };
 var PHASE_DEFAULTS = {
   phase_1: 'Early Galilean ministry · Sermon on the Mount',
@@ -66,13 +67,14 @@ var PHASE_DEFAULTS = {
   phase_3: 'Galilean ministry · parables by the sea (Matthew 13; Mark 4)',
   phase_4: 'Later Galilean ministry',
   phase_5: 'Journey to Jerusalem · early (Luke 10–12)',
-  phase_6: 'Journey to Jerusalem · the lost things (Luke 15)',
-  phase_7: 'Journey to Jerusalem · Luke 13–14',
+  phase_6: 'Journey to Jerusalem · Luke 13–14',
+  phase_7: 'Journey to Jerusalem · the lost things (Luke 15)',
   phase_8: 'Journey to Jerusalem · Luke 16',
   phase_9: 'Journey to Jerusalem · later (Luke 18)',
   phase_10: 'Beyond the Jordan and Jericho',
   phase_11: 'Last week · in the Temple',
-  phase_12: 'Last week · on the Mount of Olives'
+  phase_12: 'Last week · on the Mount of Olives',
+  phase_2_5: 'Galilean ministry · growing opposition (Matthew 11–12)', phase_5_5: 'In Jerusalem · the Good Shepherd (John 10)', phase_8_5: 'Journey to Jerusalem · Luke 17', phase_12_5: 'Last week · the night before the cross (John 15)'
 };
 var PROPHECIES = { 'bp-fall-of-tyre': 'tyre', 'bp-cyrus-named': 'cyrus', 'bp-fall-of-nineveh': 'nineveh' };
 var LAZARUS = 'parable-rich-man-lazarus';
@@ -84,7 +86,7 @@ var REGION_COLORS = { galilee: '#38bdf8', judea: '#f59e0b', perea: '#a78bfa' };
 function cfg() { return (window.drupalSettings && window.drupalSettings.gsBibleStudies) || {}; }
 function lab(k) { var l = cfg().labels || {}; return (l[k] !== undefined && l[k] !== '') ? l[k] : (DEFAULTS[k] !== undefined ? DEFAULTS[k] : ''); }
 function placeOf(id) { var l = cfg().labels || {}, k = id.replace(/-/g, '_'); return String(l[k] || PLACE_DEFAULTS[k] || ''); }
-function phaseName(n) { var l = cfg().labels || {}; return l['phase_' + n] || PHASE_DEFAULTS['phase_' + n] || ''; }
+function phaseName(n) { var l = cfg().labels || {}, k = 'phase_' + String(n).replace('.', '_'); return l[k] || PHASE_DEFAULTS[k] || ''; }
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function S() { return window.GsBibleStudies; }
 function isParable(id) { return /^parable-/.test(id || ''); }
@@ -414,6 +416,7 @@ function parablesTimeline(infos, sel, attr) {
 }
 function parallelsHtml(p) {
   var all = ['Matthew', 'Mark', 'Luke'];
+  if (p.gospels.indexOf('John') >= 0) all.push('John');
   return '<div class="gbv-parallels"><b>' + esc(lab('parables_parallels')) + ':</b> ' + all.map(function (g) {
     var on = p.gospels.indexOf(g) >= 0;
     return '<span class="gbv-gospel' + (on ? ' is-on' : '') + '" title="' + esc(g + (on ? '' : ' — not recorded')) + '">' + (on ? '✓ ' : '– ') + g + '</span>';

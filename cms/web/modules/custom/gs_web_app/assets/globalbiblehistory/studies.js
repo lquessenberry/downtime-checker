@@ -404,6 +404,7 @@ async function tools(id){
    d=await get(T+'guided-stories.json');
    const ti=Math.min(Number(R.state.tour)||0,d.tours.length-1),tour=d.tours[ti];
    m.controls=switcher(d.tours.map((t,i)=>[String(i),t.title]),String(ti),'tour');
+   m.top=window.GsSalvation?window.GsSalvation.guidedHtml():'';
    m.intro='<h2>'+esc(tour.title)+'</h2>'+para(tour.subtitle);
    for(const s of tour.stops){const p=R.studyPic(id,s.name);addEntry(m,s,p?{images:[p]}:{});}
    connect(m);
@@ -464,6 +465,7 @@ async function tools(id){
    m.mount=()=>{
      const b=$('#kjv-book'),c=$('#kjv-chapter');
      let bi=0,ci=0;
+     if(R.kjvStart){const at=books.findIndex(x=>x[0]===R.kjvStart.book);if(at>=0){bi=at;ci=Math.min(Math.max(0,(R.kjvStart.chapter||1)-1),books[at][2].length-1);}R.kjvStart=null;}
      const render=()=>{
        b.value=String(bi);
        c.innerHTML=books[bi][2].map((_,i)=>'<option value="'+i+'" '+(i===ci?'selected':'')+'>'+(i+1)+'</option>').join('');
