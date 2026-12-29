@@ -83,3 +83,12 @@ function gs_web_app_update_11001(): string {
 function gs_web_app_update_11002(): string {
   return gs_web_app_sync();
 }
+
+/**
+ * Adds the view-only Viewer role and its rules (#960). Assigns it to nobody.
+ */
+function gs_web_app_update_11004(): string {
+  gs_web_app_sync();
+  $role = \Drupal::entityTypeManager()->getStorage('user_role')->load('viewer');
+  return $role ? 'View-only role "viewer" is present. It is not assigned to any account yet.' : 'View-only role "viewer" was not created.';
+}
