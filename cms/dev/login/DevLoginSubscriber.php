@@ -55,6 +55,10 @@ final class DevLoginSubscriber implements EventSubscriberInterface {
     if ($path === '/healthz.php') {
       return TRUE;
     }
+    // The App preview frame reads the token-checked preview API without cookies.
+    if (in_array($path, ['/gs/preview/v1/snapshot', '/gs/preview/v1/rev'], TRUE)) {
+      return TRUE;
+    }
     // Module/theme pictures and data (e.g. gs_web_app assets) stay behind login.
     if (preg_match('#^/(modules|themes)/.*\.(json|geojson|webp|png|jpe?g|gif|avif|svg|mp4|webm|mp3)$#i', $path)) {
       return FALSE;

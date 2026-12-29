@@ -3,6 +3,8 @@
 ARG GS_DEV_COMMIT=unknown
 RUN install -m 0444 dev/settings.dev.php web/sites/default/settings.local.php \
  && install -m 0444 dev/login/session-check.php web/gs-dev-session-check.php \
+ && install -m 0444 dev/preview/app-preview.php web/gs-dev-app-preview.php \
+ && install -m 0444 dev/preview/boot.js web/gs-dev-app-preview-boot.js \
  && chmod 0755 dev/start-dev.sh dev/serve-dev.sh dev/setup-db.sh dev/shim/frankenphp
 ENV GS_DEV_COMMIT=${GS_DEV_COMMIT}
 CMD ["/app/dev/start-dev.sh"]
