@@ -92,6 +92,7 @@ function gs_web_app_update_11003(): string {
   $factory = \Drupal::configFactory();
   $old = $factory->get('gs_app_data.site_catalogs')->getRawData();
   if (!$old) {
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
     return 'No gs_app_data.site_catalogs overrides to move.';
   }
   $editable = $factory->getEditable('gs_web_app.site_catalogs');
