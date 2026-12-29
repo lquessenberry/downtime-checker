@@ -214,7 +214,7 @@ $assert($vrRole !== '' && preg_match('/^id: viewer$/m', $vrRole) && str_contains
 $vrCfg = (string) @file_get_contents($vrDir . '/config/install/gs_web_app.viewer.yml');
 $assert(str_contains($vrCfg, 'role: viewer') && str_contains($vrCfg, 'gs_support.request'), 'gs_web_app.viewer config must name the viewer role and block gs_support.request');
 $assert(str_contains((string) file_get_contents($vrDir . '/config/schema/gs_web_app.schema.yml'), 'gs_web_app.viewer:'), 'gs_web_app.viewer schema missing');
-$assert(str_contains((string) file_get_contents($vrDir . '/gs_web_app.install'), 'gs_web_app_update_11003'), 'viewer role update hook 11003 missing');
+$assert(str_contains((string) file_get_contents($vrDir . '/gs_web_app.install'), 'gs_web_app_update_11004'), 'viewer role update hook 11003 missing');
 $assert(!preg_match('/role:add|addRole/', (string) file_get_contents($vrDir . '/gs_web_app.install')), 'update hooks must not assign the viewer role to any account');
 $vrServices = (string) file_get_contents($vrDir . '/gs_web_app.services.yml');
 $assert(str_contains($vrServices, 'applies_to: _gs_viewer_blocked'), 'viewer route access check not registered');
