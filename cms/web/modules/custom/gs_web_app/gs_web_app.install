@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Drupal\Core\Config\FileStorage;
+use Drupal\gs_web_app\GenealogyPeopleSeeder;
 use Drupal\gs_web_app\WebsiteViewSeeder;
 
 /**
@@ -64,12 +65,19 @@ function gs_web_app_sync(): string {
     }
   }
   \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
-  return WebsiteViewSeeder::run();
+  return WebsiteViewSeeder::run() . ' ' . GenealogyPeopleSeeder::run();
 }
 
 /**
  * Moves the globalstatus Website View catalog into Drupal content and config.
  */
 function gs_web_app_update_11001(): string {
+  return gs_web_app_sync();
+}
+
+/**
+ * Adds the Genealogy person content type and imports the family tree people.
+ */
+function gs_web_app_update_11002(): string {
   return gs_web_app_sync();
 }

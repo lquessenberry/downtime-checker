@@ -37,6 +37,9 @@ function gs_web_app_theme(array $existing, string $type, string $theme, string $
  * Implements hook_entity_bundle_field_info_alter().
  */
 function gs_web_app_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if ($entity_type->id() === 'node' && $bundle === \Drupal\gs_web_app\GenealogyPeople::BUNDLE && isset($fields['field_wvp_id'])) {
+    $fields['field_wvp_id']->addConstraint('UniqueField', []);
+  }
   if (gs_web_app_owns($entity_type->id(), $bundle) && isset($fields['field_wv_key'])) {
     $fields['field_wv_key']->addConstraint('UniqueField', []);
   }
@@ -46,6 +49,9 @@ function gs_web_app_entity_bundle_field_info_alter(array &$fields, EntityTypeInt
  * Whether a bundle belongs to the Website View catalog.
  */
 function gs_web_app_owns(string $type, string $bundle): bool {
+  if ($type === 'node' && $bundle === \Drupal\gs_web_app\GenealogyPeople::BUNDLE) {
+    return TRUE;
+  }
   return ($type === 'node' && $bundle === WebsiteViewCatalog::BUNDLE) || ($type === 'taxonomy_term' && $bundle === WebsiteViewCatalog::VOCAB);
 }
 
@@ -66,6 +72,10 @@ function gs_web_app_gs_export_files_alter(array &$files, $read = NULL): void {
  * Re-runs the export when Website View content changes.
  */
 function gs_web_app_export_touch(EntityInterface $entity): void {
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === \Drupal\gs_web_app\GenealogyPeople::BUNDLE) {
+    \Drupal::service('cache.data')->invalidateTags([\Drupal\gs_web_app\GenealogyPeople::CACHE_TAG]);
+    return;
+  }
   if (gs_web_app_owns($entity->getEntityTypeId(), $entity->bundle())) {
     \Drupal::service('gs_core.export_scheduler')->markDirty();
   }

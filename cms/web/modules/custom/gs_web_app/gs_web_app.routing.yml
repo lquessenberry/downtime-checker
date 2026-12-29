@@ -32,3 +32,11 @@ gs_web_app.settings:
     _permission: 'administer gs app data'
   options:
     _admin_route: TRUE
+
+gs_web_app.genealogy_people:
+  path: '/app/genealogy-people.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\WebAppController::genealogyPeopleJson'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

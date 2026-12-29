@@ -8,6 +8,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\gs_brand_theme\BrandCatalog;
 use Drupal\gs_web_app\SiteAppRegistry;
+use Drupal\gs_web_app\GenealogyPeople;
 use Drupal\gs_web_app\WebsiteViewCatalog;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -28,6 +29,7 @@ final class WebAppController extends ControllerBase {
     private readonly SiteAppRegistry $registry,
     private readonly ModuleExtensionList $moduleList,
     private readonly WebsiteViewCatalog $content,
+    private readonly GenealogyPeople $people,
   ) {}
 
   public static function create(ContainerInterface $container): static {
@@ -36,6 +38,7 @@ final class WebAppController extends ControllerBase {
       $container->get('gs_web_app.registry'),
       $container->get('extension.list.module'),
       $container->get('gs_web_app.catalog'),
+      $container->get('gs_web_app.genealogy'),
     );
   }
 
@@ -89,6 +92,12 @@ final class WebAppController extends ControllerBase {
     ];
 
     $tags = ['config:gs_app_data.site_catalogs', 'config:gs_app_data.layer_panel'];
+    if ($site['key'] === 'globalbiblehistory') {
+      // Person records for the genealogy family trees, read from Drupal content.
+      $appConfig['endpoints']['genealogyPeople'] = GenealogyPeople::ENDPOINT;
+      $tags[] = GenealogyPeople::CACHE_TAG;
+      $tags[] = 'node_list:' . GenealogyPeople::BUNDLE;
+    }
     if ($site['key'] === 'globalstatus') {
       $appConfig['endpoints']['catalog'] = WebsiteViewCatalog::ENDPOINT;
       $tags = array_values(array_unique(array_merge($tags, WebsiteViewCatalog::TAGS)));
@@ -160,6 +169,17 @@ final class WebAppController extends ControllerBase {
    */
   public function catalogJson(Request $request): JsonResponse {
     $response = new JsonResponse($this->content->build());
+    $response->headers->set('Cache-Control', 'private, no-cache');
+    $response->setEtag(md5((string) $response->getContent()));
+    $response->isNotModified($request);
+    return $response;
+  }
+
+  /**
+   * Returns the genealogy person records built from Drupal content.
+   */
+  public function genealogyPeopleJson(Request $request): JsonResponse {
+    $response = new JsonResponse($this->people->build());
     $response->headers->set('Cache-Control', 'private, no-cache');
     $response->setEtag(md5((string) $response->getContent()));
     $response->isNotModified($request);

@@ -36,8 +36,52 @@ function maryNode(){
  notes:["Mother of Jesus","Commonly understood as Heli’s daughter"],gen:"Traditional understanding"};
 }
 function jesusNode(refs){
- return {id:"jesus",name:"Jesus Christ",base:"Jesus Christ",line:"jesus",key:true,refs:refs,
+ return {id:"jesus",name:"Jesus Christ",base:"Jesus Christ",line:"jesus",key:true,refs:refs,order:40,
  notes:["Born of Mary"],gen:"Crown"};
+}
+
+
+function personIdFor(n){
+ const G=root.GsGenealogyPeople;
+ if(!G||!G.ready()||!n)return null;
+ if(n.id==="mary")return G.mary();
+ if(n.id==="jesus")return G.slot("matthew",40);
+ if(n.line==="matthew"||n.id.charAt(0)==="m"||n.id.charAt(0)==="s")return G.slot("matthew",n.order);
+ if(n.id.charAt(0)==="l")return G.slot("luke",n.order);
+ return null;
+}
+function lineOf(n){
+ if(n.id==="mary")return "mary";
+ if(n.id==="jesus"||n.id.charAt(0)==="s")return "matthew";
+ return n.id.charAt(0)==="l"?"luke":"matthew";
+}
+function linkNotes(html,links){
+ const marks=[];
+ links.slice().sort((a,b)=>b.label.length-a.label.length).forEach(l=>{
+   if(!l.id)return;
+   const lab=esc(l.label);
+   let from=0,at;
+   while((at=html.indexOf(lab,from))!==-1){
+     const end=at+lab.length;
+     if(!marks.some(m=>at<m.end&&end>m.at)){marks.push({at,end,id:l.id,label:l.label});break;}
+     from=at+1;
+   }
+ });
+ marks.sort((a,b)=>b.at-a.at).forEach(m=>{
+   html=html.slice(0,m.at)+'<span class="gft-person" role="link" tabindex="0" data-gfp-open="'+esc(m.id)+'" aria-label="'+esc(m.label+': open person details')+'">'+html.slice(m.at,m.end)+'</span>'+html.slice(m.end);
+ });
+ return html;
+}
+function nameHtml(n){
+ const html=esc(n.name);
+ if(n.id!=="jesus")return html;
+ const G=root.GsGenealogyPeople;
+ return linkNotes(html,G&&G.ready()?G.noteLinks("matthew",40):[]);
+}
+function noteHtml(n){
+ const G=root.GsGenealogyPeople;
+ const links=G&&G.ready()?G.noteLinks(lineOf(n),n.order):[];
+ return n.notes.map(t=>'<span class="gft-note">'+linkNotes(esc(t),links)+'</span>').join('');
 }
 
 function mount(host,options){
@@ -358,7 +402,7 @@ function mount(host,options){
     }).join('')+
     nodes.map(n=>'<button type="button" class="gft-node '+n.line+(n.key?' key':'')+(n.post?' post':'')+(n.inferred?' inferred':'')+'" data-gft-node="'+n.id+'" style="left:'+n.x+'px;top:'+n.y+'px;width:'+n.w+'px;height:'+n.h+'px" aria-label="'+esc(n.name+(n.notes.length?', '+n.notes.join(', '):'')+', '+n.refs.join('; '))+'">'+
       (n.line==="jesus"?'<span class="gft-crown" aria-hidden="true">✦</span>':'')+
-      '<b>'+esc(n.name)+'</b>'+n.notes.map(t=>'<span class="gft-note">'+esc(t)+'</span>').join('')+
+      '<b>'+nameHtml(n)+'</b>'+noteHtml(n)+
       '<small>'+esc(n.refs[0]||"")+'</small></button>').join('');
 
    host.querySelectorAll("[data-gft-view]").forEach(b=>{
@@ -408,7 +452,8 @@ function mount(host,options){
    detail.innerHTML=picture+'<div class="gft-detail-body"><div class="gft-detail-head"><b>'+esc(n.name)+'</b><button type="button" class="gft-control" data-gft-clear aria-label="Clear selected person">Clear</button></div>'+
     '<div class="gft-detail-meta">'+esc(lineage)+' · '+esc(n.refs.join("; "))+(n.gen?' · '+esc(n.gen):'')+'</div>'+
     (n.notes.length?'<p>'+esc(n.notes.join(" · "))+'</p>':'')+
-    relation(parents(n),"Parent / preceding generation:")+relation(children(n),"Child / following generation:")+'</div>';
+    relation(parents(n),"Parent / preceding generation:")+relation(children(n),"Child / following generation:")+
+    (personIdFor(n)?'<p class="gft-open-person"><button type="button" class="gft-control" data-gfp-open="'+esc(personIdFor(n))+'">Open full details for '+esc(n.name)+'</button></p>':'')+'</div>';
  }
  let matchIndex=-1;
  function matches(){
@@ -436,11 +481,15 @@ function mount(host,options){
    if(focus)host.querySelector('[data-gft-view="'+v+'"]').focus();
  }
  host.addEventListener("click",ev=>{
+   const pl=ev.target.closest("[data-gfp-open]");
+   if(pl&&host.contains(pl)){ev.preventDefault();ev.stopPropagation();if(root.GsGenealogyPeople)root.GsGenealogyPeople.open(pl.dataset.gfpOpen,pl);return;}
    const t=ev.target.closest("button");if(!t||!host.contains(t))return;
    if(t.dataset.gftView){setView(t.dataset.gftView);return;}
    if(t.dataset.gftNode||t.dataset.gftSelect){
      selected=t.dataset.gftNode||t.dataset.gftSelect;
      markSelected();showDetail();
+     const pid=personIdFor(byId[selected]);
+     if(pid&&root.GsGenealogyPeople)root.GsGenealogyPeople.open(pid,t);
      if(t.dataset.gftSelect)scrollNode(byId[selected]);
      return;
    }
@@ -455,6 +504,11 @@ function mount(host,options){
      const ms=matches();if(ms.length){matchIndex=(matchIndex+1)%ms.length;selected=ms[matchIndex].id;markSelected();showDetail();scrollNode(ms[matchIndex]);}
    }
  });
+ host.addEventListener("keydown",ev=>{
+   if(ev.key!=="Enter"&&ev.key!==" ")return;
+   const pl=ev.target.closest&&ev.target.closest("[data-gfp-open]");
+   if(pl&&host.contains(pl)){ev.preventDefault();ev.stopPropagation();if(root.GsGenealogyPeople)root.GsGenealogyPeople.open(pl.dataset.gfpOpen,pl);}
+ });
  host.querySelector(".gft-tabs").addEventListener("keydown",ev=>{
    if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;
    ev.preventDefault();
@@ -465,6 +519,9 @@ function mount(host,options){
  search.addEventListener("input",()=>{query=search.value;matchIndex=-1;applySearch();});
  search.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();next.click();}});
  render();showDetail();
+ if(root.GsGenealogyPeople&&!root.GsGenealogyPeople.ready()){
+   root.addEventListener("gs-genealogy-people",()=>{if(host.isConnected){render();showDetail();}},{once:true});
+ }
  if(root.ResizeObserver){
    let pending=0;
    const ro=new ResizeObserver(()=>{
