@@ -109,8 +109,16 @@ function allParables() {
 /* ---------- prophecy timeline model ---------- */
 function stepsOf(d) {
   return S().parse.timeline(d.timeline || '').map(function (e, i) {
-    return { i: i, date: e.date, title: e.title, place: e.place, lat: e.lat, lon: e.lon, ref: e.ref || '', verse: e.verse || '', scripture: e.scripture || '', history: e.history || '', source: e.source || '' };
+    return { i: i, date: adDate(e.date), title: e.title, place: e.place, lat: e.lat, lon: e.lon, ref: e.ref || '', verse: e.verse || '', scripture: e.scripture || '', history: e.history || '', source: e.source || '' };
   });
+}
+/* Modern-era dates (AD) are labelled so they are not read as BC. */
+function adDate(date) {
+  var t = String(date || '').trim();
+  if (/\bBC\b|\bAD\b|\bCE\b/i.test(t)) return t;
+  var m = /^(c\.\s*)?(\d{3,4})\b/.exec(t);
+  if (m && Number(m[2]) >= 500 && !/century/i.test(t)) return 'AD ' + t;
+  return t;
 }
 function findStep(steps, re) { for (var i = 0; i < steps.length; i++) if (re.test(steps[i].date + ' ' + steps[i].title)) return i; return -1; }
 function wrap(text, max) {
