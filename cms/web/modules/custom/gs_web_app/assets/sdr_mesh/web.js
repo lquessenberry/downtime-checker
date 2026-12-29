@@ -6,7 +6,8 @@ const M=window.SdrMap2D,map=M.map,C=window.SdrCatalog;
 const version=document.body.dataset.version;
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const valid=(lat,lon)=>lat!==null&&lon!==null&&lat!==""&&lon!==""&&Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lon))<=180;
-const img=n=>{const u="/sdrmesh-web/img/"+n+".webp?v="+encodeURIComponent(version);return typeof window.GS_REWRITE_ASSET_URL==="function"?window.GS_REWRITE_ASSET_URL(u):u;};
+const imgBase=(()=>{const el=document.querySelector("[data-gs-image-base]");const b=(el&&el.getAttribute("data-gs-image-base"))||"";return b?b.replace(/\/?$/,"/"):"/sdrmesh-web/img/";})();
+const img=n=>{const u=imgBase+n+".webp?v="+encodeURIComponent(version);return typeof window.GS_REWRITE_ASSET_URL==="function"?window.GS_REWRITE_ASSET_URL(u):u;};
 const icon='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9M8.5 21h7M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/><circle cx="12" cy="12" r="1"/></svg>';
 let toastTimer=0;
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3500);}

@@ -1,0 +1,7 @@
+services:
+  gs_web_app.registry:
+    class: Drupal\gs_web_app\SiteAppRegistry
+    arguments: ['@extension.list.module', '@gs_brand_theme.catalog']
+  gs_web_app.catalog:
+    class: Drupal\gs_web_app\WebsiteViewCatalog
+    arguments: ['@gs_core.field_reader', '@config.factory', '@entity_type.manager', '@cache.data', '@state', '@extension.list.module', '@database', '@file_url_generator']
