@@ -448,8 +448,9 @@ function parablesMap(el, infos, sel, onPick) {
       m.on('click', function () { onPick(g.items, k); });
       layers.push({ g: g, k: k, m: m });
     });
-    if (pts.length) map.fitBounds(pts, { padding: [26, 26] });
-    setTimeout(function () { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 9 }); }, 80);
+    if (pts.length) map.fitBounds(pts, { padding: [18, 18] });
+    setTimeout(function () { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [18, 18], maxZoom: 10 }); }, 80);
+    if (window.ResizeObserver) { var fitted = false; new ResizeObserver(function () { map.invalidateSize(); if (!fitted && pts.length && el.clientHeight > 0) { fitted = true; map.fitBounds(pts, { padding: [18, 18], maxZoom: 10 }); } }).observe(el); }
     return { groups: groups, update: function (id) {
       layers.forEach(function (x) {
         var has = x.g.items.some(function (p) { return p.id === id; });
