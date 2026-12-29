@@ -24,7 +24,7 @@ Limits: `/data/multisite` and its modules (`gs_apps`, `gs_start`) exist only on 
 
 ## Database
 
-A new volume is seeded once from the code in the first image deployed: `docker/first-install.sh`, then `gs_app_data`, `gs_digest` and `gs_ads`. Later deploys keep the data and rerun `scripts/enable-brand-themes.php`, `gs:export` and a cache rebuild. Setup runs in the background behind a wait page. An interrupted seed is discarded and retried on the next boot.
+A new volume is seeded once from the code in the first image deployed: `docker/first-install.sh`, then `gs_app_data`, `gs_digest` and `gs_ads`. Later deploys keep the data and rerun `scripts/enable-brand-themes.php`, enable `gs_web_app` when the image has it, then run `gs:export` and a cache rebuild. Setup runs in the background behind a wait page. An interrupted seed is discarded and retried on the next boot.
 
 There is no `master` branch, `main` and `feat/globalstatus-prod` contain no `cms/`, and `config/sync` is empty, so the repo seed is the closest copy of a clean CMS.
 
