@@ -66,6 +66,16 @@ if (!$isShell && str_starts_with($path, GSDEV_PREVIEW_FILES . '/')) {
     exit;
   }
 }
+// Files the previewed app asks for with a relative URL ("icons/my-location.png")
+// resolve against /_dev/app-preview/ itself. Read those from the same upstream.
+if (!$isShell && $asset === NULL && str_starts_with($path, GSDEV_PREVIEW_BASE . '/')
+  && !str_starts_with($path, GSDEV_PREVIEW_FILES . '/')) {
+  $asset = substr($path, strlen(GSDEV_PREVIEW_BASE));
+  if (!preg_match('#^/[A-Za-z0-9._~!$&\'()*+,;=:@%/-]*$#', $asset) || str_contains($asset, '..') || str_contains($asset, '//')) {
+    http_response_code(404);
+    exit;
+  }
+}
 if (!$isShell && $asset === NULL) {
   http_response_code(404);
   exit;
