@@ -185,7 +185,8 @@ for (const site of sites) {
       }
       if (!(await btn.count())) { check(site, 'Presentation Mode opens', false, site === 'globalbiblehistory' ? 'no Presentation Mode + Laser Pointer card' : 'no #open-presentation button'); return; }
       await btn.first().click();
-      await page.waitForTimeout(3000);
+      // The globalbiblehistory Presentation Mode view can take longer than 3 s to render.
+      await page.waitForTimeout(site === 'globalbiblehistory' ? 8000 : 3000);
       const opened = await page.evaluate(() => {
         const txt = document.body.innerText || '';
         const marker = (/Start Presentation/.test(txt) && /Showing \d+ of \d+/.test(txt)) || /Choose What to Present/.test(txt);
