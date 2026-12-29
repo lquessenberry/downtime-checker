@@ -83,12 +83,19 @@ final class UpstreamController implements ContainerInjectionInterface {
       }
       $stream = $res->getBody();
       $body = '';
-      while (!$stream->eof() && strlen($body) <= self::MAX_BYTES) {
-        $chunk = $stream->read(65536);
-        if ($chunk === '') {
-          break;
+      try {
+        while (!$stream->eof() && strlen($body) <= self::MAX_BYTES) {
+          $chunk = $stream->read(65536);
+          if ($chunk === '') {
+            break;
+          }
+          $body .= $chunk;
         }
-        $body .= $chunk;
+      }
+      catch (\RuntimeException) {
+        // Headers arrived, but the body timed out or failed. Try the next source.
+        $stream->close();
+        continue;
       }
       $stream->close();
       if ($body === '' || strlen($body) > self::MAX_BYTES) {
