@@ -3,6 +3,7 @@
   "use strict";
   if (!window.SitePresentation) return;
   var V = document.body.dataset.version || "";
+  var imgBase = (function () { var el = document.querySelector("[data-gs-image-base]"); var b = (el && el.getAttribute("data-gs-image-base")) || ""; return b ? b.replace(/\/?$/, "/") : "/sdrmesh-web/img/"; })();
 
   // Geographic-first keys (Mesh / Repeaters / Terrain / Towers / Facilities)
   var GEO_FIRST = new Set([
@@ -109,7 +110,7 @@
           category: l.group,
           categoryLabel: (cat.groups.find(function (g) { return g[0] === l.group; }) || ["", l.group])[1],
           color: l.color || "#38bdf8",
-          image: (typeof window.GS_REWRITE_ASSET_URL === "function" ? window.GS_REWRITE_ASSET_URL("/sdrmesh-web/img/" + l.img + ".webp?v=" + encodeURIComponent(V)) : "/sdrmesh-web/img/" + l.img + ".webp?v=" + encodeURIComponent(V)),
+          image: (typeof window.GS_REWRITE_ASSET_URL === "function" ? window.GS_REWRITE_ASSET_URL(imgBase + l.img + ".webp?v=" + encodeURIComponent(V)) : imgBase + l.img + ".webp?v=" + encodeURIComponent(V)),
           lat: loc[0],
           lon: loc[1],
           location: loc[2],
@@ -129,7 +130,7 @@
           categoryLabel: "SDR, HackRF and mesh tools",
           badge: "Interactive Tool",
           color: "#8ee0b5",
-          image: (typeof window.GS_REWRITE_ASSET_URL === "function" ? window.GS_REWRITE_ASSET_URL("/sdrmesh-web/img/" + t.img + ".webp?v=" + encodeURIComponent(V)) : "/sdrmesh-web/img/" + t.img + ".webp?v=" + encodeURIComponent(V)),
+          image: (typeof window.GS_REWRITE_ASSET_URL === "function" ? window.GS_REWRITE_ASSET_URL(imgBase + t.img + ".webp?v=" + encodeURIComponent(V)) : imgBase + t.img + ".webp?v=" + encodeURIComponent(V)),
           lat: 38.5,
           lon: -96.5,
           location: "Receiver Workbench",
