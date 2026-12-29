@@ -52,10 +52,7 @@ login() {
     case "$loc" in /user/login*) break ;; esac
     code=$(get "$host" "$loc" -c "$tmp/jar-$host" -b "$tmp/jar-$host")
   done
-  if grep -q 'SESS' "$tmp/jar-$host"; then ok "Drupal login on $host"; else
-    no "Drupal login on $host failed"
-    echo "  debug: link path prefix $(printf %s "$path" | cut -c1-12), last status $code, last location $(grep -i '^location:' "$tmp/h" | tr -d '\r' | sed -E 's#/user/reset/[^ ]*#/user/reset/...#'), set-cookie names: $(grep -i '^set-cookie:' "$tmp/h" | cut -d: -f2 | cut -d= -f1 | tr '\n' ' '), jar lines $(grep -c . "$tmp/jar-$host" 2>/dev/null)"
-  fi
+  grep -q 'SESS' "$tmp/jar-$host" && ok "Drupal login on $host" || no "Drupal login on $host failed"
 }
 
 deadline=$((SECONDS + ${WAIT_SECONDS:-1500}))
