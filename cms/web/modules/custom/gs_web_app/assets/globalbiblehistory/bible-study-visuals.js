@@ -131,27 +131,28 @@ function timelineSvg(kind, steps, active, attr) {
     var n0 = findStep(steps, /663/), n1 = findStep(steps, /612/);
     if (n0 >= 0 && n1 > n0) spans.push({ a: n0, b: n1, h: 80, label: lab('nineveh_span'), col: '#f87171' });
   }
-  var top = spans.length ? 70 : 0; y = y + top;
+  var top = spans.length ? 92 : 0; y = y + top;
   var h = 150 + top + 118 + 10;
   var s = '<svg class="gbv-svg" viewBox="0 0 ' + W + ' ' + h + '" role="group" aria-label="' + esc(lab(kind + '_title')) + '">' +
     '<rect x="2" y="2" width="' + (W - 4) + '" height="' + (h - 4) + '" rx="14" fill="#0B1120" stroke="#3a4a6b" stroke-width="1.5"/>' +
     '<text x="' + W / 2 + '" y="34" text-anchor="middle" fill="#f3d58a" font-family="Georgia,serif" font-size="24" font-weight="700">' + esc(lab(kind + '_title')) + '</text>';
   spans.forEach(function (sp) {
+    var lab_ = wrap(sp.label, 62), lx = Math.min(Math.max((X[sp.a] + X[sp.b]) / 2, 250), W - 250), ly = y - sp.h - 8 - (lab_.length - 1) * 20 - (sp.sub ? 18 : 0);
     s += '<path d="' + arcPath(X[sp.a], X[sp.b], y, sp.h) + '" fill="none" stroke="' + sp.col + '" stroke-width="3.5"/>' +
-      '<text x="' + (X[sp.a] + X[sp.b]) / 2 + '" y="' + (y - sp.h - 8) + '" text-anchor="middle" fill="#fca5a5" font-size="19" font-weight="800">' + esc(sp.label) + '</text>' +
-      (sp.sub ? '<text x="' + (X[sp.a] + X[sp.b]) / 2 + '" y="' + (y - sp.h + 14) + '" text-anchor="middle" fill="#fecaca" font-size="14">' + esc(sp.sub) + '</text>' : '');
+      lab_.map(function (t, j) { return '<text x="' + lx + '" y="' + (ly + j * 20) + '" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="800">' + esc(t) + '</text>'; }).join('') +
+      (sp.sub ? '<text x="' + lx + '" y="' + (ly + lab_.length * 20) + '" text-anchor="middle" fill="#fecaca" font-size="14">' + esc(sp.sub) + '</text>' : '');
   });
   s += '<line x1="' + (X[0] - 24) + '" y1="' + y + '" x2="' + (X[n - 1] + 24) + '" y2="' + y + '" stroke="rgba(255,255,255,0.18)" stroke-width="6" stroke-linecap="round"/>';
   if (active > 0) s += '<line class="gbv-progress" x1="' + X[0] + '" y1="' + y + '" x2="' + X[active] + '" y2="' + y + '" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>';
   steps.forEach(function (st, i) {
     var on = i === active, reached = active >= 0 && i < active, col = COLORS[i % COLORS.length], x = X[i];
-    var dl = wrap(st.date, 14), tl = wrap(st.title, 17).slice(0, 3), base = y + 50;
+    var dl = wrap(st.date, n > 6 ? 9 : 14), tl = wrap(st.title, n > 6 ? 13 : 17).slice(0, 4), base = y + 50, fs = n > 6 ? 13 : 15;
     s += '<g class="gbv-node' + (on ? ' is-active' : reached ? ' is-reached' : '') + '" role="button" tabindex="0" ' + attr(i) + ' aria-label="' + esc(st.date + ' — ' + st.title) + '">' +
       '<rect x="' + (x - 50) + '" y="' + (y - 22) + '" width="100" height="' + (72 + tl.length * 16) + '" rx="8" fill="transparent"/>' +
       (on ? '<circle class="gbv-pulse" cx="' + x + '" cy="' + y + '" r="15" fill="none" stroke="#fde047" stroke-width="3"/>' : '') +
       '<circle cx="' + x + '" cy="' + y + '" r="' + (on ? 13 : 9) + '" fill="' + col + '" stroke="' + (on ? '#fde047' : '#ffffff') + '" stroke-width="' + (on ? 3.5 : 2.5) + '"/>' +
       '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" fill="#05070d" font-size="12" font-weight="800">' + (i + 1) + '</text>';
-    dl.forEach(function (t, j) { s += '<text x="' + x + '" y="' + (base + j * 18) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#f8fafc') + '" font-size="15" font-weight="800">' + esc(t) + '</text>'; });
+    dl.forEach(function (t, j) { s += '<text x="' + x + '" y="' + (base + j * 18) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#f8fafc') + '" font-size="' + fs + '" font-weight="800">' + esc(t) + '</text>'; });
     tl.forEach(function (t, j) { s += '<text x="' + x + '" y="' + (base + dl.length * 18 + 4 + j * 15) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#cbd5e1') + '" font-size="12.5">' + esc(t) + '</text>'; });
     s += '</g>';
   });
