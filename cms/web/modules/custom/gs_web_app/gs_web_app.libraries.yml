@@ -210,6 +210,13 @@ sdr_phone_globe:
   version: '1.0.0'
   js:
     components/sdr-phone-globe/sdr-phone-globe.js: { attributes: { defer: true } }
+sdr_cb_scanner:
+  version: '1.0.0'
+  css:
+    component:
+      components/sdr-cb-scanner/sdr-cb-scanner.css: {}
+  js:
+    components/sdr-cb-scanner/sdr-cb-scanner.js: { attributes: { defer: true } }
 
 app_sdr_mesh:
   version: '1.0.0'
@@ -237,6 +244,7 @@ app_sdr_mesh:
     - gs_web_app/leaflet
     - gs_web_app/presentation
     - gs_web_app/sdr_phone_globe
+    - gs_web_app/sdr_cb_scanner
 
 app_globalstatus:
   version: '1.2.0'
