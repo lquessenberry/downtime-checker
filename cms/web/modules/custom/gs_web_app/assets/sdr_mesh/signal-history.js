@@ -277,6 +277,7 @@
     currentId = entry.id;
 
     var wasFull = winEl && winEl.classList.contains("is-fullscreen");
+    if (winEl && !wasFull && window.GS_SYNC_WINDOW_STATE) { winEl.classList.remove("is-minimized"); window.GS_SYNC_WINDOW_STATE(winEl); }
     var prevStyle = winEl ? {
       left: winEl.style.left,
       top: winEl.style.top,
