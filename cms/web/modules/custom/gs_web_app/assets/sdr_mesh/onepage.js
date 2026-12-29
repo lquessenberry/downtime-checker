@@ -22,6 +22,16 @@
     return (s && (s.workbench || (s.labels && s.labels.workbench))) || {};
   }
 
+  // Names come from the CMS site catalog labels rendered by the mount; fallbacks only.
+  function label(key, fallback) {
+    var el = document.getElementById("sdr-onepage-labels");
+    var v = el && el.getAttribute("data-" + key);
+    return v && v.trim() ? v.trim() : fallback;
+  }
+  function esc(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
   function build() {
     if (section) return section;
     section = document.createElement("section");
@@ -37,12 +47,12 @@
       '<div class="sdr-onepage-grid">' +
         '<div class="sdr-onepage-left">' +
           '<div class="sdr-onepage-mapswitch" role="group" aria-label="Map view" hidden>' +
-            '<button type="button" data-onepage-view="map" aria-pressed="true">2D Map</button>' +
-            '<button type="button" data-onepage-view="globe" aria-pressed="false">Globe</button>' +
+            '<button type="button" data-onepage-view="map" aria-pressed="true">' + esc(label("map-switch", "2D Map")) + '</button>' +
+            '<button type="button" data-onepage-view="globe" aria-pressed="false">' + esc(label("globe-switch", "Globe")) + '</button>' +
           '</div>' +
           '<div class="sdr-onepage-map" data-onepage-map></div>' +
           '<div class="sdr-onepage-globe" data-onepage-globe>' +
-            '<div class="sdr-onepage-globe-head">3D globe</div>' +
+            '<div class="sdr-onepage-globe-head">' + esc(label("globe-title", "3D globe")) + '</div>' +
             '<div class="sdr-onepage-globe-frame" data-onepage-globe-frame></div>' +
           '</div>' +
         '</div>' +
