@@ -82,3 +82,32 @@ function gs_web_app_update_11001(): string {
 function gs_web_app_update_11002(): string {
   return gs_web_app_sync();
 }
+
+/**
+ * Moves site catalog overrides from gs_app_data.site_catalogs to gs_web_app.site_catalogs.
+ *
+ * Settings already saved under the new name win. The old object is left in place.
+ */
+function gs_web_app_update_11003(): string {
+  $factory = \Drupal::configFactory();
+  $old = $factory->get('gs_app_data.site_catalogs')->getRawData();
+  if (!$old) {
+    return 'No gs_app_data.site_catalogs overrides to move.';
+  }
+  $editable = $factory->getEditable('gs_web_app.site_catalogs');
+  $new = $editable->getRawData();
+  $merged = $old;
+  foreach ($new as $key => $value) {
+    if ($key === 'sites' && is_array($value) && isset($merged['sites']) && is_array($merged['sites'])) {
+      foreach ($value as $site => $entry) {
+        $merged['sites'][$site] = is_array($entry) && isset($merged['sites'][$site]) && is_array($merged['sites'][$site])
+          ? $entry + $merged['sites'][$site]
+          : $entry;
+      }
+      continue;
+    }
+    $merged[$key] = $value;
+  }
+  $editable->setData($merged)->save();
+  return 'Moved site catalog overrides to gs_web_app.site_catalogs.';
+}

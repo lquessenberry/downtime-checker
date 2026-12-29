@@ -457,6 +457,7 @@
   // Popups
   const popup=$("popup");
   function resetPopupPosition(){
+    if(window.GS_DISCARD_WINDOW_STATE)window.GS_DISCARD_WINDOW_STATE(popup);
     popup.classList.remove("full","minimized");
     popup.removeAttribute("style");
     $("popup-min").setAttribute("aria-label","Minimize window");
