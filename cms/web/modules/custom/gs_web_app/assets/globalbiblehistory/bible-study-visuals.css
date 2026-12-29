@@ -113,3 +113,8 @@
 .gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:300px}
 @media(max-width:1000px){.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-mapwrap{position:static;height:auto;min-height:0}.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{flex:none;height:360px}}
 @media(max-width:760px){.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{height:300px}}
+/* Prodigal Son progress line: step names wrap under their numbers and stay inside the card. */
+.gbv-pline{padding:0 6px;overflow-x:visible;flex-wrap:nowrap}
+.gbv-pstep{min-width:0;flex:1 1 0}
+.gbv-plabel{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:0 3px}
+@media(max-width:760px){.gbv-pline{overflow-x:auto}.gbv-pstep{flex:0 0 92px;min-width:92px}}
