@@ -445,7 +445,7 @@ final class BrandCatalog {
       $actionUrl = $onRealHost ? ('/' . $meta['action_path']) : ('https://' . $domain . '/' . $meta['action_path']);
     }
 
-    $mapUrl = $onRealHost ? $meta['map_path'] : ($domain === 'globalstatus.app' ? '/app/' : ('https://' . $domain . '/app/'));
+    $mapUrl = $onRealHost ? $meta['map_path'] : $this->appendPreview('/app/', $previewDomain);
 
     $footerLinks = [
       ['title' => $meta['map_cta'], 'url' => $mapUrl],
