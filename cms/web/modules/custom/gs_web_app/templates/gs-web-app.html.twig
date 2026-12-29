@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Drupal-owned 2D /app/ Website View shell for all 9 Global Status brand domains.
+ *
+ * Rendered inside gs_brand_base's page.html.twig (inheriting the active
+ * gs_brand_* child theme header, footer, auth context, and CSS brand tokens).
+ * Zero standalone static HTML pages and zero Cesium on 2D /app/.
+ */
+#}
+<div class="gs-web-app-shell gs-web-app-shell--{{ site.key|clean_class }}"
+     data-gs-web-app="{{ site.key }}"
+     data-gs-domain="{{ site.domain }}"
+     data-gs-brand-theme="{{ site.theme }}"
+     data-gs-asset-base="{{ site.asset_base }}"
+     data-gs-shared-base="{{ site.shared_base }}"
+     data-gs-image-base="{{ site.image_base }}"
+     data-gs-globe-url="{{ globe_url }}"
+     data-version="{{ app_version }}">
+  {% include mount_template %}
+</div>

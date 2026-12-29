@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="GNSS Spread-Spectrum &amp; Interference Floor">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#f87171" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#f87171"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">GNSS Spread-Spectrum &amp; Interference Floor</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Weak −130 dBm satellite signals (1575.42 MHz L1) rely on PRN code correlation gain</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <rect x="52" y="130" width="420" height="314" rx="10" fill="#0b1d18" stroke="#8ee0b5" stroke-opacity="0.4"/>
+    <text x="72" y="158" fill="#8ee0b5" font-size="14.5" font-weight="700">Normal GNSS Reception (L1 C/A)</text>
+    <line x1="72" y1="360" x2="452" y2="360" stroke="#2d5a4b" stroke-width="1.5"/>
+    <path d="M72,330 Q180,326 262,328 Q350,331 452,328" fill="none" stroke="#9bc2b3" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="444" y="318" text-anchor="end" fill="#9bc2b3" font-size="11.5">Thermal Noise Floor (−111 dBm)</text>
+    <path d="M160,360 Q215,355 242,340 Q262,334 282,340 Q310,355 364,360" fill="#8ee0b5" fill-opacity="0.28" stroke="#8ee0b5" stroke-width="2.5"/>
+    <text x="262" y="384" text-anchor="middle" fill="#8ee0b5" font-size="12.5" font-weight="700">GPS Signal (−130 dBm) lifted by +43 dB PRN gain</text>
+    <text x="72" y="210" fill="#d9ece3" font-size="12.5">• 4+ satellites provide 3D position + atomic time</text>
+    <text x="72" y="236" fill="#d9ece3" font-size="12.5">• 1.023 Mcps BPSK Gold codes separate satellites</text>
+    <text x="72" y="262" fill="#d9ece3" font-size="12.5">• Multi-band L1/L2/L5 improves ionospheric accuracy</text>
+
+    <rect x="492" y="130" width="414" height="314" rx="10" fill="#0b1d18" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="512" y="158" fill="#f87171" font-size="14.5" font-weight="700">Degraded / Interference Zone</text>
+    <line x1="512" y1="360" x2="886" y2="360" stroke="#2d5a4b" stroke-width="1.5"/>
+    <path d="M512,240 Q620,235 699,190 Q770,238 886,242" fill="#f87171" fill-opacity="0.24" stroke="#f87171" stroke-width="2.5"/>
+    <text x="699" y="274" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="700">Elevated Noise Floor Masks Weak Satellite Signals</text>
+    <text x="512" y="394" fill="#d9ece3" font-size="12">Aircraft ADS-B NIC (Navigation Integrity Category) drops</text>
+    <text x="512" y="414" fill="#d9ece3" font-size="12">are aggregated into read-only regional interference maps.</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#fbbf24" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#f87171" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#f87171" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">1960</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Transit Doppler</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#f87171" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#f87171" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">1978</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">First Navstar GPS</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#f87171" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#f87171" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">1995</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Full GPS IOC</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#f87171" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#f87171" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">2000</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">SA Turned Off</text>
+
+      <circle cx="816" cy="530" r="7" fill="#f87171" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#f87171" font-size="13" font-weight="700">2010s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Multi-GNSS L5</text>
+  </g>
+</svg>
