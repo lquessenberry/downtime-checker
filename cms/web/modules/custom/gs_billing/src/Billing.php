@@ -1612,16 +1612,13 @@ final class Billing {
         return $node;
       }
     }
+    // Most specific id first. One Stripe customer can hold several
+    // subscriptions (two Commerce packages, or a package and Member), so the
+    // customer id is only a last resort.
     $ids = [];
-    foreach (['customer' => 'cus_', 'subscription' => 'sub_', 'id' => 'cs_'] as $key => $prefix) {
-      $val = $obj[$key] ?? '';
-      if (is_array($val)) {
-        $val = (string) ($val['id'] ?? '');
-      }
-      $val = (string) $val;
-      if (str_starts_with($val, $prefix)) {
-        $ids[] = $val;
-      }
+    $objectId = (string) (is_string($obj['id'] ?? NULL) ? $obj['id'] : '');
+    if (str_starts_with($objectId, 'sub_')) {
+      $ids[] = $objectId;
     }
     // Older invoices keep subscription on the object. Newer APIs nest it.
     foreach ([
@@ -1636,6 +1633,17 @@ final class Billing {
         $ids[] = (string) $nested['id'];
       }
     }
+    if (str_starts_with($objectId, 'cs_')) {
+      $ids[] = $objectId;
+    }
+    $customer = $obj['customer'] ?? '';
+    if (is_array($customer)) {
+      $customer = (string) ($customer['id'] ?? '');
+    }
+    if (is_string($customer) && str_starts_with($customer, 'cus_')) {
+      $ids[] = $customer;
+    }
+    $ids = array_values(array_unique(array_filter($ids, static fn ($v) => $v !== '')));
     foreach ($ids as $ref) {
       $found = $this->nodes()->getQuery()->accessCheck(FALSE)
         ->condition('type', 'gs_subscription')
@@ -1743,7 +1751,91 @@ final class Billing {
       ->condition('type', 'gs_payment')
       ->condition('field_gateway_ref', $ref)
       ->range(0, 1)->execute();
-    return (bool) $ids;
+    if ($ids) {
+      return TRUE;
+    }
+    // A Checkout payment is stored under its cs_ id. Its first invoice (in_)
+    // and payment intent are remembered in the ref map, so the first
+    // invoice.paid after checkout.session.completed is not a second payment.
+    $nid = (int) \Drupal::keyValue('gs_billing_payment_refs')->get($ref, 0);
+    if ($nid > 0) {
+      $node = $this->nodes()->load($nid);
+      return $node !== NULL && $node->bundle() === 'gs_payment';
+    }
+    return FALSE;
+  }
+
+  /**
+   * Remembers extra Stripe ids (invoice, payment intent) for a recorded payment.
+   *
+   * @param array<string, mixed> $obj
+   */
+  public function linkPaymentRefs(string $primary, array $obj): void {
+    $this->rememberPaymentRefs($primary, $obj);
+  }
+
+  /**
+   * Fills in Stripe customer and subscription ids from the Checkout session.
+   *
+   * Commerce subscriptions created before this fix stored only the cs_ id,
+   * so the cancel form and billing portal could not reach Stripe. Safe to
+   * call more than once; does nothing without a test key.
+   */
+  public function ensureStripeRefs(NodeInterface $sub): string {
+    $ref = (string) $sub->get('field_gateway_ref')->value;
+    if ($sub->get('field_gateway')->value !== 'stripe') {
+      return $ref;
+    }
+    $parsed = StripeGateway::parseRef($ref);
+    if (($parsed['subscription'] !== '' && $parsed['customer'] !== '') || $parsed['session'] === '') {
+      return $ref;
+    }
+    $gw = $this->stripeGateway();
+    if ($gw->isStub() || $gw->blockedLiveKey()) {
+      return $ref;
+    }
+    $remote = $gw->retrieve('/checkout/sessions/' . rawurlencode($parsed['session']));
+    if (!empty($remote['livemode'])) {
+      return $ref;
+    }
+    $customer = is_array($remote['customer'] ?? NULL) ? (string) ($remote['customer']['id'] ?? '') : (string) ($remote['customer'] ?? '');
+    $stripeSub = is_array($remote['subscription'] ?? NULL) ? (string) ($remote['subscription']['id'] ?? '') : (string) ($remote['subscription'] ?? '');
+    $packed = StripeGateway::packRef(
+      $parsed['customer'] ?: (str_starts_with($customer, 'cus_') ? $customer : ''),
+      $parsed['subscription'] ?: (str_starts_with($stripeSub, 'sub_') ? $stripeSub : ''),
+      $parsed['session'],
+    );
+    if ($packed !== $ref) {
+      $sub->set('field_gateway_ref', $packed)->save();
+      $this->logger->notice('Subscription @id: Stripe customer and subscription ids filled in from its Checkout session.', ['@id' => $sub->id()]);
+    }
+    return $packed;
+  }
+
+  /**
+   * Stops renewal of a subscription at the end of its paid period.
+   *
+   * Used when a newer purchase replaces it (upgrade to Member, downgrade to
+   * one package, or buying the same package again). Access is kept until the
+   * period ends, and Stripe stops charging it. Returns 'scheduled',
+   * 'already', or 'error'.
+   */
+  public function scheduleEndAtPeriodEnd(NodeInterface $sub): string {
+    if (in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE) || $sub->get('field_cancel_at_period_end')->value) {
+      return 'already';
+    }
+    if ($sub->get('field_gateway')->value === 'stripe') {
+      $stripeId = StripeGateway::parseRef($this->ensureStripeRefs($sub))['subscription'];
+      if ($stripeId !== '') {
+        $result = $this->stripeGateway()->cancelAtPeriodEnd($stripeId);
+        if (!empty($result['error']) || (empty($result['cancel_at_period_end']) && ($result['status'] ?? '') !== 'canceled')) {
+          $this->logger->error('Subscription @id could not be set to end at period end in Stripe: @e', ['@id' => $sub->id(), '@e' => (string) ($result['error'] ?? 'not_confirmed')]);
+          return 'error';
+        }
+      }
+    }
+    $sub->set('field_cancel_at_period_end', TRUE)->save();
+    return 'scheduled';
   }
 
   /**

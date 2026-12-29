@@ -19,7 +19,44 @@ Nothing here deploys. `GS_COMMERCE_ENABLED` defaults to `0`. Visitor `/store` ro
 
 SQLite is acceptable for staging and low write volume. Concurrent checkout writes are a remaining risk if Commerce is turned on for all nine brand databases at once.
 
-`commerce_stripe` 2.2.3 still trips a Drush `hook_requirements` autoload bug. Enablement loads the requirements class first, and Composer autoloads `Drupal\commerce_stripe\`.
+`commerce_stripe` 2.2.3 trips a Drush `hook_requirements` autoload bug: the pre-install requirements check includes `commerce_stripe.install`, which uses `Drupal\commerce_stripe\Install\Requirements\CommerceStripeRequirements` before the uninstalled module's namespace is registered. `cms/composer.json` now maps `Drupal\commerce_stripe\Install\` to `web/modules/contrib/commerce_stripe/src/Install/`, so `composer install` / `composer dump-autoload` makes plain `drush en gs_commerce` work (the command `docker/start.sh` runs).
+
+## Commerce fixes (Dec 28, 2026)
+
+### Stripe ids on Commerce subscriptions
+
+`checkout.session.completed` carries the Stripe customer (`cus_`), subscription (`sub_`) and first invoice (`in_`) ids. Commerce used to store only the Checkout session id (`cs_`) in `field_gateway_ref`. The cancel form, the billing portal and the `gs_billing` webhook handlers look subscriptions up through `StripeGateway::parseRef()`, which reads `cus_|sub_|cs_`, so a Commerce subscription could not be canceled in Stripe and had no portal.
+
+- `Checkout::stripeRefs()` extracts the ids, and `EntitlementBridge::grantPaid()` stores them with `StripeGateway::packRef()` as `cus_|sub_|cs_`. The `cs_` id stays in the ref, so refund lookups by session id and the `gs_commerce_grants` map keep working.
+- Subscriptions created before this fix still hold only `cs_`. `Billing::ensureStripeRefs()` retrieves that Checkout session from Stripe (test mode only; it does nothing with the stub or a live key) and fills in the customer and subscription ids. The cancel form, cancel submit and portal controller call it.
+- `Billing::subscriptionFromStripe()` now tries ids from most to least specific: the subscription id, then nested invoice subscription ids, then the session id, and the customer id last. One Stripe customer can hold several subscriptions (two packages, or a package and Member), so matching on the customer first could pick the wrong one.
+
+### First invoice is not a second payment
+
+The Commerce checkout payment is recorded under the `cs_` id. Stripe then sends `invoice.paid` for the first invoice (`billing_reason=subscription_create`) with the `in_` id. `grantPaid()` now links the first invoice and payment intent ids to that payment in `gs_billing_payment_refs`, and `Billing::paymentWithRef()` checks that map, so the first `invoice.paid` is treated as a duplicate instead of recording a second payment. Later renewal invoices are still recorded normally.
+
+### Replaced subscriptions (upgrade, downgrade, repeat purchase)
+
+`EntitlementBridge::supersede()` runs after a paid, non-one-time package or Member grant for a signed-in user. It only considers live package and Member subscriptions (`Packages::ALL_PLAN` and the package plans in `Packages::all()`); other plans are left alone.
+
+| New purchase | Earlier subscription | Result |
+| --- | --- | --- |
+| Member | any live package | package stops renewing |
+| one package | live Member | Member stops renewing (downgrade) |
+| one package | same package again | older one stops renewing |
+| one package | a different package | both keep renewing |
+
+"Stops renewing" means `Billing::scheduleEndAtPeriodEnd()`: Stripe is set to `cancel_at_period_end` and the local `field_cancel_at_period_end` flag is set. Access from the replaced subscription lasts until its paid period ends. If Stripe does not confirm, the result is recorded in `gs_commerce_supersede_errors` for review.
+
+**Policy decision for Lee:** there is no proration or refund. On an upgrade or downgrade the old subscription stops renewing at the end of its paid period, so the customer pays both plans for that month without proration. The alternative (cancel the old subscription immediately, with or without a prorated credit) is not implemented. Lee should confirm which policy he wants before Commerce is turned on.
+
+### Package plans on older databases
+
+`Catalog::plans()` reads `gs_plan` nodes from the database only. A database that already had `gs_plan` nodes before the package plans were added has no `pkg-*` plans, so the package products were never seeded. `Installer::enableStack()` now calls gs_auth's existing create-once `_gs_auth_ensure_plans()` before seeding the catalog. It does not change package names, layers or prices.
+
+### Test fixtures
+
+`tests/billing/partial-refund-test.php` Commerce refund events now include `livemode: FALSE`, because `StripeGuard::refuseLiveEvent()` refuses events without a `livemode` field (added in 6fbc4ed64). The partial/full refund behavior itself is unchanged.
 
 ## What stays the same
 

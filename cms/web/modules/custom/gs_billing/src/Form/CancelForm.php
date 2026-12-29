@@ -46,7 +46,7 @@ final class CancelForm extends FormBase {
       return $form;
     }
     $form['what'] = ['#markup' => '<p>' . $this->t('Plan: %plan. You keep access until @d, and you will not be charged again.', ['%plan' => $s->get('field_plan')->entity?->label() ?? '', '@d' => $end]) . '</p>'];
-    $customer = StripeGateway::parseRef((string) $s->get('field_gateway_ref')->value)['customer'];
+    $customer = StripeGateway::parseRef(\Drupal::service('gs_billing.billing')->ensureStripeRefs($s))['customer'];
     if ($s->get('field_gateway')->value === 'stripe' && $customer !== '') {
       $form['portal'] = ['#markup' => '<p>' . $this->t('<a href=":url">Manage your payment method</a> in the Stripe customer portal (test mode).', [
         ':url' => Url::fromRoute('gs_billing.stripe_portal', ['nid' => $s->id(), 'token' => $token])->toString(),
@@ -61,6 +61,7 @@ final class CancelForm extends FormBase {
     if (!$s || $s->bundle() !== 'gs_subscription') {
       throw new NotFoundHttpException();
     }
+    \Drupal::service('gs_billing.billing')->ensureStripeRefs($s);
     $status = (string) $s->get('field_sub_status')->value;
     $trial = $status === 'trial';
     $stripeId = StripeGateway::parseRef((string) $s->get('field_gateway_ref')->value)['subscription'];

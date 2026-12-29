@@ -132,6 +132,78 @@ foreach (\Drupal::entityTypeManager()->getStorage('node')->loadMultiple($ids) as
 $onceUser = User::load($onceUser->id());
 $ok('cancel revokes one-time package access', !in_array('home', $ent->packages($onceUser), TRUE));
 
+// Stripe ids on Commerce subscriptions, first invoice dedupe, and replaced
+// package subscriptions (cancel/portal fix and double-billing fix).
+$nodes = \Drupal::entityTypeManager()->getStorage('node');
+$mk = static function (string $name) use ($suffix): User {
+  $u = User::create(['name' => $name . '_' . $suffix, 'mail' => $name . '+' . $suffix . '@example.com', 'status' => 1]);
+  $u->save();
+  return $u;
+};
+$subsOf = static function (int $uid) use ($nodes): array {
+  $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')->condition('field_account', $uid)->sort('nid')->execute();
+  $out = [];
+  foreach ($nodes->loadMultiple($ids) as $n) {
+    $out[(string) $n->get('field_plan')->entity?->get('field_machine_name')->value][] = $n;
+  }
+  return $out;
+};
+$packUser = $mk('commerce_pack');
+$pk = 'pack' . $suffix;
+$packed = $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+  'id' => 'cs_test_' . $pk, 'object' => 'checkout.session', 'mode' => 'subscription',
+  'customer' => 'cus_test_' . $pk, 'subscription' => 'sub_test_' . $pk, 'invoice' => 'in_test_' . $pk,
+  'metadata' => ['gs_sku' => 'pkg-roads', 'gs_kind' => 'package', 'drupal_uid' => (string) $packUser->id()],
+  'customer_email' => (string) $packUser->getEmail(), 'amount_total' => 300,
+]]]);
+$roads = $subsOf((int) $packUser->id())['pkg-roads'][0] ?? NULL;
+$ok('commerce checkout grant is recorded', $packed === 'granted', $packed);
+$ok('commerce subscription keeps Stripe customer, subscription and session ids', $roads && $roads->get('field_gateway_ref')->value === 'cus_test_' . $pk . '|sub_test_' . $pk . '|cs_test_' . $pk, $roads ? (string) $roads->get('field_gateway_ref')->value : 'none');
+$firstInvoice = $checkout->handleStripeEvent(['type' => 'invoice.paid', 'livemode' => FALSE, 'data' => ['object' => [
+  'id' => 'in_test_' . $pk, 'object' => 'invoice', 'subscription' => 'sub_test_' . $pk, 'customer' => 'cus_test_' . $pk,
+  'amount_paid' => 300, 'billing_reason' => 'subscription_create',
+]]]);
+$payCount = 0;
+if ($roads) {
+  $inv = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_invoice')->condition('field_subscription', $roads->id())->execute();
+  $payCount = $inv ? (int) $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_payment')->condition('field_invoice', array_values($inv), 'IN')->count()->execute() : 0;
+}
+$ok('first invoice.paid after a Commerce checkout is not a second payment', $firstInvoice === 'duplicate' && $payCount === 1, $firstInvoice . ' payments=' . $payCount);
+$portalCancel = $checkout->handleStripeEvent(['type' => 'customer.subscription.updated', 'livemode' => FALSE, 'data' => ['object' => [
+  'id' => 'sub_test_' . $pk, 'object' => 'subscription', 'customer' => 'cus_test_' . $pk, 'status' => 'active', 'cancel_at_period_end' => TRUE,
+]]]);
+$roads = $roads ? $nodes->load($roads->id()) : NULL;
+$ok('a Stripe-side cancel reaches the Commerce subscription', $portalCancel === 'cancel_at_period_end' && $roads && (bool) $roads->get('field_cancel_at_period_end')->value, $portalCancel);
+
+if ($gw->isStub()) {
+  $up = $mk('commerce_upgrade');
+  $checkout->start('pkg-home', (string) $up->getEmail(), 'subscription', 0, (int) $up->id());
+  $checkout->start('pkg-roads', (string) $up->getEmail(), 'subscription', 0, (int) $up->id());
+  $s = $subsOf((int) $up->id());
+  $ok('two different packages both keep renewing', isset($s['pkg-home'][0], $s['pkg-roads'][0]) && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-roads'][0]->get('field_cancel_at_period_end')->value);
+  $checkout->start('member-all-packages', (string) $up->getEmail(), 'subscription', 0, (int) $up->id());
+  $s = $subsOf((int) $up->id());
+  $ok('upgrade to Member stops the package subscriptions renewing', $s['pkg-home'][0]->get('field_cancel_at_period_end')->value && $s['pkg-roads'][0]->get('field_cancel_at_period_end')->value && !$s['member-all-packages'][0]->get('field_cancel_at_period_end')->value);
+  $ok('upgrade keeps every package unlocked', count($ent->packages(User::load($up->id()))) === 6);
+
+  $down = $mk('commerce_downgrade');
+  $checkout->start('member-all-packages', (string) $down->getEmail(), 'subscription', 0, (int) $down->id());
+  $checkout->start('pkg-sky', (string) $down->getEmail(), 'subscription', 0, (int) $down->id());
+  $s = $subsOf((int) $down->id());
+  $ok('downgrade stops Member renewing and keeps the new package', $s['member-all-packages'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][0]->get('field_cancel_at_period_end')->value);
+  $ok('Member access lasts until its period ends', count($ent->packages(User::load($down->id()))) === 6);
+  \Drupal::service('gs_commerce.entitlements')->revokeSubscription($nodes->load($s['member-all-packages'][0]->id()), 'expired');
+  $after = $ent->packages(User::load($down->id()));
+  sort($after);
+  $ok('after the downgrade takes effect only the kept package (plus free Classroom) stays', $after === ['classroom', 'sky'], implode(',', $after));
+
+  $again = $mk('commerce_again');
+  $checkout->start('pkg-radio', (string) $again->getEmail(), 'subscription', 0, (int) $again->id());
+  $checkout->start('pkg-radio', (string) $again->getEmail(), 'subscription', 0, (int) $again->id());
+  $s = $subsOf((int) $again->id());
+  $ok('buying the same package twice leaves one renewing', count($s['pkg-radio'] ?? []) === 2 && $s['pkg-radio'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-radio'][1]->get('field_cancel_at_period_end')->value);
+}
+
 $store = $k->handle(Request::create('/store', 'GET'));
 $ok('store page renders when the flag is on', $store->getStatusCode() === 200, (string) $store->getStatusCode());
 

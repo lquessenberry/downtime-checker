@@ -33,6 +33,11 @@
     "conflict": {
         "drupal/drupal": "*"
     },
+    "autoload": {
+        "psr-4": {
+            "Drupal\\commerce_stripe\\Install\\": "web/modules/contrib/commerce_stripe/src/Install/"
+        }
+    },
     "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {

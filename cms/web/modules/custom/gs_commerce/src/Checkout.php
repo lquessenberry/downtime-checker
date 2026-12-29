@@ -102,7 +102,7 @@ final class Checkout {
    *
    * @param array<string, mixed> $offer
    */
-  public function completePaid(object $order, string $ref, array $offer, string $email, int $uid): string {
+  public function completePaid(object $order, string $ref, array $offer, string $email, int $uid, array $stripe = []): string {
     if (method_exists($order, 'set')) {
       $order->set('state', 'completed');
       $order->save();
@@ -116,7 +116,7 @@ final class Checkout {
       'kind' => (string) ($offer['kind'] ?? 'subscription'),
       'gateway_ref' => $ref,
       'interval' => (string) ($offer['interval'] ?? 'month'),
-    ]);
+    ] + $stripe);
   }
 
   /**
@@ -191,8 +191,9 @@ final class Checkout {
       $uid = $found ? (int) reset($found) : 0;
     }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
+    $stripe = self::stripeRefs($obj);
     if ($order) {
-      return $this->completePaid($order, $ref, $offer, $email, $uid);
+      return $this->completePaid($order, $ref, $offer, $email, $uid, $stripe);
     }
     return $this->entitlements->grantPaid([
       'sku' => (string) ($offer['sku'] ?? ''),
@@ -202,7 +203,37 @@ final class Checkout {
       'amount_cents' => (int) ($offer['price_cents'] ?? $obj['amount_total'] ?? 0),
       'kind' => (string) ($offer['kind'] ?? 'subscription'),
       'gateway_ref' => $ref,
-    ]);
+    ] + $stripe);
+  }
+
+  /**
+   * Stripe ids from a completed Checkout Session.
+   *
+   * The Stripe customer and subscription ids are what the existing cancel
+   * form, billing portal and gs_billing webhooks look up, so a Commerce
+   * subscription must keep them next to the session id.
+   *
+   * @param array<string, mixed> $obj
+   *
+   * @return array{stripe_customer: string, stripe_subscription: string, stripe_invoice: string, stripe_payment_intent: string}
+   */
+  public static function stripeRefs(array $obj): array {
+    $id = static function (mixed $v): string {
+      if (is_array($v)) {
+        $v = $v['id'] ?? '';
+      }
+      return is_string($v) ? $v : '';
+    };
+    $customer = $id($obj['customer'] ?? '');
+    $subscription = $id($obj['subscription'] ?? '');
+    $invoice = $id($obj['invoice'] ?? '');
+    $intent = $id($obj['payment_intent'] ?? '');
+    return [
+      'stripe_customer' => str_starts_with($customer, 'cus_') ? $customer : '',
+      'stripe_subscription' => str_starts_with($subscription, 'sub_') ? $subscription : '',
+      'stripe_invoice' => str_starts_with($invoice, 'in_') ? $invoice : '',
+      'stripe_payment_intent' => str_starts_with($intent, 'pi_') ? $intent : '',
+    ];
   }
 
   /**

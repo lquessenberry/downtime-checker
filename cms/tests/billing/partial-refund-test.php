@@ -160,22 +160,22 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce')) {
   $cref = 'cs_commerce' . $tag;
   \Drupal::keyValue('gs_commerce_grants')->set($cref, ['kind' => 'subscription', 'subscription' => (int) $csub->id(), 'uid' => 0]);
   $cev = ['type' => 'charge.refunded', 'data' => ['object' => ['id' => 'ch_commerce' . $tag, 'payment_intent' => 'pi_commerce' . $tag, 'refunded' => FALSE, 'amount' => 300, 'amount_refunded' => 100, 'metadata' => ['checkout_session' => $cref]]]];
-  $res = $checkout->handleStripeEvent($cev);
+  $res = $checkout->handleStripeEvent(['livemode' => FALSE] + $cev);
   $ok('commerce: a partial refund reports partially_refunded', $res === 'partially_refunded', $res);
   $ok('commerce: a partial refund keeps the subscription active', $live($csub), (string) $reload($csub)->get('field_sub_status')->value);
   $ok('commerce: a partial refund does not cancel in Stripe', !$deleted('sub_commerce' . $tag));
   $ok('commerce: a partial refund does not mark the grant refunded', empty(\Drupal::keyValue('gs_commerce_grants')->get($cref)['refunded']));
-  $checkout->handleStripeEvent($cev);
+  $checkout->handleStripeEvent(['livemode' => FALSE] + $cev);
   $ok('commerce: a replayed partial refund keeps the subscription active', $live($csub));
   $ok('commerce: a partial refund records 100 refunded cents', $cpay && $billing->refundedCentsForPayment((int) $cpay->id()) === 100);
-  $res = $checkout->handleStripeEvent(['type' => 'charge.refunded', 'data' => ['object' => ['id' => 'ch_commerce' . $tag, 'payment_intent' => 'pi_commerce' . $tag, 'refunded' => TRUE, 'amount' => 300, 'amount_refunded' => 300, 'metadata' => ['checkout_session' => $cref]]]]);
+  $res = $checkout->handleStripeEvent(['livemode' => FALSE, 'type' => 'charge.refunded', 'data' => ['object' => ['id' => 'ch_commerce' . $tag, 'payment_intent' => 'pi_commerce' . $tag, 'refunded' => TRUE, 'amount' => 300, 'amount_refunded' => 300, 'metadata' => ['checkout_session' => $cref]]]]);
   $ok('commerce: partial refunds adding up to full revoke the grant', $res === 'refunded' && $reload($csub)->get('field_sub_status')->value === 'canceled' && $deleted('sub_commerce' . $tag), $res);
   $ok('commerce: the completed refund marks the grant refunded', !empty(\Drupal::keyValue('gs_commerce_grants')->get($cref)['refunded']));
 
   [$fsub] = $make('commercefull', 300);
   $fref = 'cs_commercefull' . $tag;
   \Drupal::keyValue('gs_commerce_grants')->set($fref, ['kind' => 'subscription', 'subscription' => (int) $fsub->id(), 'uid' => 0]);
-  $res = $checkout->handleStripeEvent(['type' => 'charge.refunded', 'data' => ['object' => ['id' => 'ch_commercefull' . $tag, 'payment_intent' => 'pi_commercefull' . $tag, 'refunded' => TRUE, 'amount' => 300, 'amount_refunded' => 300, 'metadata' => ['checkout_session' => $fref]]]]);
+  $res = $checkout->handleStripeEvent(['livemode' => FALSE, 'type' => 'charge.refunded', 'data' => ['object' => ['id' => 'ch_commercefull' . $tag, 'payment_intent' => 'pi_commercefull' . $tag, 'refunded' => TRUE, 'amount' => 300, 'amount_refunded' => 300, 'metadata' => ['checkout_session' => $fref]]]]);
   $ok('commerce: a full refund still revokes the grant and cancels Stripe', $res === 'refunded' && $reload($fsub)->get('field_sub_status')->value === 'canceled' && $deleted('sub_commercefull' . $tag), $res);
   $ok('commerce: direct refundByRef still revokes (full by default)', $bridge->refundByRef('cs_missing' . $tag) === 'unknown');
 }

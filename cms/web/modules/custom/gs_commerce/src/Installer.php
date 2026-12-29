@@ -56,7 +56,31 @@ final class Installer {
     $this->ensureStore();
     $this->ensureSchedules();
     $this->ensureGateway();
+    $this->ensurePackagePlans();
     $this->seedCatalog();
+  }
+
+  /**
+   * Makes sure gs_auth's TEST package plans exist before the catalog is seeded.
+   *
+   * A database that already had gs_plan nodes when the packages were added has
+   * no pkg-* plans, and Catalog::plans() reads the database only, so pkg-home
+   * and the other package products were never created. gs_auth owns these
+   * placeholder plans (names and prices from Packages::plans()); this only
+   * calls its existing create-once helper.
+   */
+  public function ensurePackagePlans(): void {
+    $handler = \Drupal::moduleHandler();
+    if (!$handler->moduleExists('gs_auth')) {
+      return;
+    }
+    $handler->loadInclude('gs_auth', 'install');
+    if (function_exists('_gs_auth_ensure_plans')) {
+      $made = _gs_auth_ensure_plans();
+      if ($made) {
+        $this->logger->notice('Created missing gs_auth package plans: @p', ['@p' => implode(', ', $made)]);
+      }
+    }
   }
 
   public function ensureStore(): void {

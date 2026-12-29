@@ -11,6 +11,7 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\gs_auth\Addons;
 use Drupal\gs_auth\Packages;
 use Drupal\gs_billing\Billing;
+use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\gs_crm\Crm;
 use Drupal\node\NodeInterface;
 use Drupal\user\UserInterface;
@@ -90,6 +91,16 @@ final class EntitlementBridge {
     ]);
     $interval = (string) ($plan->get('field_billing_interval')->value ?: 'month');
     $one_time = $kind === 'one_time';
+    // Keep the Stripe customer and subscription ids next to the session id so
+    // the cancel form, billing portal and gs_billing webhooks can find it.
+    $subRef = $ref;
+    if (str_starts_with($ref, 'cs_')) {
+      $subRef = StripeGateway::packRef(
+        (string) ($order['stripe_customer'] ?? ''),
+        (string) ($order['stripe_subscription'] ?? ''),
+        $ref,
+      );
+    }
     $sub = $this->etm->getStorage('node')->create([
       'type' => 'gs_subscription',
       'uid' => 0,
@@ -99,7 +110,7 @@ final class EntitlementBridge {
       'field_plan' => $plan,
       'field_account' => $uid ?: NULL,
       'field_gateway' => 'stripe',
-      'field_gateway_ref' => $ref,
+      'field_gateway_ref' => $subRef,
       'field_starts_on' => Billing::iso($now),
       'field_sub_status' => 'active',
       'field_period_end' => Billing::iso(Billing::addInterval($now, $interval)),
@@ -121,9 +132,86 @@ final class EntitlementBridge {
     ])->save();
     if ($ref !== '') {
       $this->remember($ref, ['kind' => $kind, 'subscription' => (int) $sub->id(), 'uid' => $uid]);
+      // The first Stripe invoice and payment intent belong to this payment.
+      $this->billing->linkPaymentRefs($ref, array_filter([
+        'invoice' => (string) ($order['stripe_invoice'] ?? ''),
+        'payment_intent' => (string) ($order['stripe_payment_intent'] ?? ''),
+      ]));
+    }
+    if (!$one_time && $uid) {
+      $this->supersede($uid, $sub);
     }
     $this->billing->syncTier($sub);
     return 'granted';
+  }
+
+  /**
+   * Ends earlier package subscriptions that the new one replaces.
+   *
+   * Rules (layer packages and Member only; other plans are left alone):
+   * - Member bought while packages are live: each package stops renewing.
+   * - A package bought while Member is live: Member stops renewing
+   *   (downgrade). Member access lasts until its paid period ends.
+   * - The same package bought again: the older one stops renewing.
+   * Two different packages (for example Home and Roads) both stay.
+   * Replaced subscriptions keep access until their paid period ends, and
+   * Stripe stops charging them, so the customer is never billed twice for
+   * the same layers in a later period.
+   *
+   * @return array<int, string>
+   *   Replaced subscription id => scheduled | already | error.
+   */
+  public function supersede(int $uid, NodeInterface $new): array {
+    $newPlan = (string) ($new->get('field_plan')->entity?->get('field_machine_name')->value ?? '');
+    $newKind = self::packagePlanKind($newPlan);
+    if ($newKind === '') {
+      return [];
+    }
+    $out = [];
+    $ids = $this->etm->getStorage('node')->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'gs_subscription')
+      ->condition('field_account', $uid)
+      ->condition('field_sub_status', Billing::LIVE, 'IN')
+      ->condition('nid', (int) $new->id(), '<>')
+      ->execute();
+    foreach ($this->etm->getStorage('node')->loadMultiple($ids) as $old) {
+      if ($old->get('field_cancel_at_period_end')->value) {
+        continue;
+      }
+      $oldPlan = (string) ($old->get('field_plan')->entity?->get('field_machine_name')->value ?? '');
+      $oldKind = self::packagePlanKind($oldPlan);
+      $replace = $oldKind !== '' && ($oldPlan === $newPlan || $newKind === 'all' || $oldKind === 'all');
+      if (!$replace) {
+        continue;
+      }
+      $out[(int) $old->id()] = $this->billing->scheduleEndAtPeriodEnd($old);
+      $this->logger->notice('Subscription @old (@op) set to end at period end: replaced by @new (@np) for user @uid.', [
+        '@old' => $old->id(), '@op' => $oldPlan, '@new' => $new->id(), '@np' => $newPlan, '@uid' => $uid,
+      ]);
+    }
+    if (in_array('error', $out, TRUE)) {
+      \Drupal::keyValue('gs_commerce_supersede_errors')->set((string) $new->id(), [
+        'uid' => $uid,
+        'replaced' => $out,
+        'at' => Billing::iso($this->time->getRequestTime()),
+      ]);
+    }
+    return $out;
+  }
+
+  /**
+   * 'all' for Member, 'package' for one layer package, '' for any other plan.
+   */
+  public static function packagePlanKind(string $machine): string {
+    if ($machine === Packages::ALL_PLAN) {
+      return 'all';
+    }
+    foreach (Packages::all() as $p) {
+      if (($p['plan'] ?? '') !== '' && $p['plan'] === $machine) {
+        return 'package';
+      }
+    }
+    return '';
   }
 
   public function revokeSubscription(NodeInterface $sub, string $status = 'canceled'): void {

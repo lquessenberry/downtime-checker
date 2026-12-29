@@ -68,7 +68,7 @@ final class StripeController extends ControllerBase {
     if ($this->billing->stripeGateway()->isStub()) {
       return new RedirectResponse(Url::fromRoute('gs_billing.stub_portal', ['nid' => $nid, 'token' => $token])->toString());
     }
-    $customer = StripeGateway::parseRef((string) $node->get('field_gateway_ref')->value)['customer'];
+    $customer = StripeGateway::parseRef($this->billing->ensureStripeRefs($node))['customer'];
     $return = \Drupal\gs_billing\StripeRedirect::route('gs_billing.pricing');
     $session = $this->billing->stripeGateway()->createPortalSession($customer, $return);
     if (empty($session['url']) || !\Drupal\gs_billing\StripeRedirect::allowed((string) $session['url'])) {
