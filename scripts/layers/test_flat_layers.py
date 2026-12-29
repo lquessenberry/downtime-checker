@@ -1,5 +1,5 @@
-"""Static checks for the flat LAYERS picker, open-category switch colours, boot splash
-switches and the icon-only desktop header. Offline: reads files in globalstatus/ only."""
+"""Static checks for the flat LAYERS picker, open-category switch colours, splash-free startup
+and the icon-only desktop header. Offline: reads files in globalstatus/ only."""
 import re
 import unittest
 from pathlib import Path
@@ -47,13 +47,16 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
         self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261222sp1")
 
-    def test_boot_splash_switch_is_neutral_then_green(self):
-        # Off switches on the boot splash are neutral slate (Will, Dec 14 2026), on is green.
-        self.assertRegex(read("index.html"), r"#boot-layers \.bl-switch \{[^}]*background: #243038")
-        self.assertNotRegex(read("index.html"), r"#boot-layers \.bl-switch \{[^}]*background: #d92d20")
-        self.assertIn('#boot-layers .bl-switch { background: #243038;', read("flat-earth.css"))
-        for name in ("index.html", "cesium.css"):
-            self.assertRegex(read(name), r"#boot-layers \.bl-row\.on \.bl-switch \{ background: #12b76a; \}")
+    def test_app_opens_without_boot_splash(self):
+        # #809 (Dec 26 2026) removed the opening splash: /app/ opens straight into the globe
+        # and shows the welcome picker unless it was dismissed or welcome=0 is set.
+        html = read("index.html")
+        self.assertNotIn('id="boot-splash"', html)
+        self.assertNotIn('id="boot-layers"', html)
+        self.assertNotIn("SPLASH_MODE", html)
+        self.assertIn('<div id="cesium"></div>', html)
+        self.assertIn('var skipWelcome = location.search.indexOf("welcome=0") !== -1;', html)
+        self.assertIn('if (!welcomeOff && !skipWelcome) document.documentElement.classList.add("welcome-pending");', html)
 
     def test_pins_unclamped_off_the_3d_globe(self):
         js = read("cesium.js")
