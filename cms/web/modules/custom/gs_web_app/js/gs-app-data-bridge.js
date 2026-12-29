@@ -531,6 +531,67 @@
 
   // Standing rule: launching /app/globe/ from a pre-selected layer card opens
   // the 3D globe with its left layers sidebar collapsed by default.
+  // #959: put sidebar=collapsed on the link itself, not only at click time.
+  function collapseEnabled() {
+    var state = window.GS_APP_DATA_STATE;
+    return !(state && state.siteCatalog && state.siteCatalog.globe_sidebar_collapsed_on_card_launch === false);
+  }
+  function withCollapsed(href) {
+    if (!href || href.indexOf('sidebar=') !== -1) return href;
+    var sep = href.indexOf('?') === -1 ? '?' : '&';
+    var hashIdx = href.indexOf('#');
+    if (hashIdx !== -1) return href.slice(0, hashIdx) + sep + 'sidebar=collapsed' + href.slice(hashIdx);
+    return href + sep + 'sidebar=collapsed';
+  }
+  function isGlobeHref(href) {
+    return /(?:^|\/)app\/globe(?:\/|\?|#|$)/.test(href) || /(?:^|\/)globe(?:\/|\?|#|$)/.test(href);
+  }
+  function isBibleSite() {
+    var shell = document.querySelector('[data-gs-web-app], .gs-web-app-shell');
+    var key = (shell && (shell.getAttribute('data-gs-web-app') || shell.className)) || '';
+    var cfgKey = (window.drupalSettings && window.drupalSettings.gsWebApp && window.drupalSettings.gsWebApp.siteKey) || '';
+    return /globalbiblehistory/.test(key) || /globalbiblehistory/.test(cfgKey) || /globalbiblehistory/.test(location.hostname);
+  }
+  function shouldCollapseLink(link) {
+    var href = link.getAttribute('href') || '';
+    if (!isGlobeHref(href)) return false;
+    if (link.closest('.card, .layer-card, .sim-card, .tool-card, .gs-sa-card, article.feature, a.pictured-card, .feature, .era')) return true;
+    var label = (link.textContent || '').replace(/\s+/g, ' ').trim();
+    if (/open in 3d/i.test(label)) return true;
+    if (isBibleSite()) return true;
+    if (/[?&](layer|sim|on|entry)=/.test(href)) return true;
+    return false;
+  }
+  function stampCollapsedGlobeLinks(root) {
+    if (!collapseEnabled()) return;
+    var scope = root && root.querySelectorAll ? root : document;
+    var links = scope.querySelectorAll('a[href*="globe"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (!shouldCollapseLink(link)) continue;
+      var href = link.getAttribute('href') || '';
+      var next = withCollapsed(href);
+      if (next !== href) link.setAttribute('href', next);
+    }
+  }
+  window.GS_STAMP_COLLAPSED_GLOBE_LINKS = stampCollapsedGlobeLinks;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { stampCollapsedGlobeLinks(document); }, { once: true });
+  } else {
+    stampCollapsedGlobeLinks(document);
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    var stampTimer = 0;
+    var stampObs = new MutationObserver(function () {
+      if (stampTimer) return;
+      stampTimer = window.setTimeout(function () {
+        stampTimer = 0;
+        stampCollapsedGlobeLinks(document);
+      }, 80);
+    });
+    stampObs.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   document.addEventListener('click', function (ev) {
     var link = ev.target && ev.target.closest ? ev.target.closest('a[href*="/app/globe"], a[href*="/globe"]') : null;
     if (!link) return;

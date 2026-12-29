@@ -1,0 +1,15 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'SDR CB Scanner'
+status: stable
+description: 'Receive-only CB scanner inside the sdr-mesh.app one-page SDR Workbench. Behaviour and markup are built by its script inside the workbench section.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
+libraryOverrides:
+  css:
+    component:
+      sdr-cb-scanner.css: {}
+  js:
+    sdr-cb-scanner.js: { attributes: { defer: true } }
