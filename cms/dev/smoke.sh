@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Smoke test for a running dev environment.
+#   BASE=https://globalstatus-cms-dev.fly.dev dev/smoke.sh public
+#   BASE=http://127.0.0.1:8080 GS_DEV_AUTH_PASSWORD=... dev/smoke.sh full
+set -uo pipefail
+cd "$(dirname "$0")/.."
+MODE="${1:-public}"
+BASE="${BASE:?set BASE}"
+FLY_HOST="${GS_DEV_FLY_HOST:-globalstatus-cms-dev.fly.dev}"
+fails=0
+ok() { echo "ok   $*"; }
+no() { echo "FAIL $*"; fails=$((fails + 1)); }
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+
+# get HOST PATH [curl args]: leaves body in $tmp/b and headers in $tmp/h, prints the status.
+get() {
+  local host=$1 path=$2; shift 2
+  local extra=()
+  case "$BASE" in http://*) extra=(-H "Host: $host" -H "X-Forwarded-Proto: https") ;; esac
+  curl -sS -m 90 -o "$tmp/b" -D "$tmp/h" -w '%{http_code}' "${extra[@]}" "$@" "$BASE$path" || true
+}
+expect() { [ "$2" = "$3" ] && ok "$1 -> $3" || no "$1 -> $3 (wanted $2)"; }
+authed() { get "$1" "$2" -K "$tmp/netrc" "${@:3}"; }
+
+deadline=$((SECONDS + ${WAIT_SECONDS:-1500}))
+while :; do
+  body=$(curl -s -m 60 -H "Host: $FLY_HOST" "$BASE/_dev/ready" || true)
+  [ "$body" = ok ] && { ok "dev database ready"; break; }
+  [ "$body" = failed ] && { no "dev database setup failed"; exit 1; }
+  [ $SECONDS -ge $deadline ] && { no "timed out waiting for /_dev/ready"; exit 1; }
+  sleep 10
+done
+
+expect "health" 200 "$(get "$FLY_HOST" /healthz.php)"
+grep -qi '^x-robots-tag: noindex' "$tmp/h" && ok "X-Robots-Tag noindex" || no "X-Robots-Tag missing"
+expect "robots.txt" 200 "$(get "$FLY_HOST" /robots.txt)"
+grep -q 'Disallow: /$' "$tmp/b" && ok "robots.txt disallows all" || no "robots.txt"
+for p in /start /app /app/ /api/v1/app-config.json /_dev/ /globe; do
+  expect "no password $p" 401 "$(get "$FLY_HOST" "$p")"
+  grep -qi '^www-authenticate: basic' "$tmp/h" || no "$p has no basic auth challenge"
+  grep -qi '^x-robots-tag: noindex' "$tmp/h" || no "$p missing X-Robots-Tag"
+  if grep -qi 'set-cookie: gsdev_auth' "$tmp/h"; then no "$p leaked a session cookie"; fi
+done
+expect "wrong password" 401 "$(get "$FLY_HOST" /start -u dev:definitely-wrong-password)"
+if grep -qi 'set-cookie: gsdev_auth' "$tmp/h"; then no "wrong password leaked a session cookie"; fi
+
+if [ "$MODE" = full ]; then
+  printf 'user = "%s:%s"\n' "${GS_DEV_AUTH_USER:-dev}" "${GS_DEV_AUTH_PASSWORD:?}" > "$tmp/netrc"
+  pages="/ /start"
+  [ -d web/modules/custom/gs_web_app ] && pages="$pages /app/"
+  for d in $(sed -nE "s/^  '([^']+)' =>.*/\1/p" dev/domains.php); do
+    for p in $pages; do
+      code=$(authed "dev.$d" "$p")
+      if [ "$code" = 200 ] && grep -q "data-gs-brand=\"$d\"" "$tmp/b"; then ok "dev.$d$p -> $d"; else no "dev.$d$p -> $code"; fi
+    done
+    grep -qi '^x-robots-tag: noindex' "$tmp/h" || no "dev.$d missing X-Robots-Tag"
+    # Same host, different picks: proves brands do not leak through the cache.
+    code=$(authed "$FLY_HOST" /start -H "Cookie: gsdev_site=$d")
+    if [ "$code" = 200 ] && grep -q "data-gs-brand=\"$d\"" "$tmp/b"; then ok "picker $d"; else no "picker $d -> $code"; fi
+  done
+  code=$(authed "$FLY_HOST" /start -H "Cookie: gsdev_site=globalstatus.app")
+  grep -q 'data-gs-brand="globalstatus.app"' "$tmp/b" || no "picker leaked a previous brand"
+  expect "unknown host" 421 "$(authed noglobe.app /start)"
+  expect "export" 200 "$(authed dev.noglobe.app /api/v1/app-config.json)"
+  token=$(grep -io 'gsdev_auth=[0-9a-f]*' "$tmp/h" | head -1 || true)
+  expect "session cookie" 200 "$(get dev.noglobe.app /start -H "Cookie: $token")"
+  expect "forged cookie" 401 "$(get dev.noglobe.app /start -H "Cookie: gsdev_auth=abc")"
+fi
+[ "$fails" = 0 ] || { echo "$fails check(s) failed"; exit 1; }
+echo "all checks passed"
