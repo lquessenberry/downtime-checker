@@ -13,6 +13,7 @@
   if (!shell || !main || !workspace || !document.getElementById("leaflet-map")) return;
 
   var POPUPS = ["sdr-freq-search-popup", "sdr-tv-popup", "sdr-fpv-popout", "rf-cov-popup"];
+  var entered = false;
   var section = null, mapSlot = null, wbSlot = null, popSlot = null, titleEl = null;
   var wsAnchor = null, open = false, scheduled = false;
 
@@ -85,6 +86,12 @@
       if (p && p.parentElement !== popSlot) popSlot.appendChild(p);
       if (p) p.classList.add("sdr-onepage-popup");
     });
+    if (section) {
+      // Window controls (minimize, full screen) make no sense for a page section.
+      section.querySelectorAll(".gsr-wb-min, .gsa-fs-btn, .gsr-wb-fs").forEach(function (b) {
+        if (!b.hidden) b.hidden = true;
+      });
+    }
   }
 
   function enter() {
@@ -99,6 +106,10 @@
     }
     if (wb.parentElement !== wbSlot) wbSlot.appendChild(wb);
     wb.classList.add("sdr-onepage-wb-card");
+    if (!entered) {
+      entered = true;
+      setTimeout(function () { section.scrollIntoView({ block: "start", behavior: "smooth" }); }, 120);
+    }
     wb.classList.remove("is-min");
     section.hidden = false;
     document.body.classList.add("sdr-onepage-open");
@@ -117,6 +128,7 @@
     wsAnchor = null;
     if (section) section.hidden = true;
     document.body.classList.remove("sdr-onepage-open");
+    entered = false;
     refreshMap();
   }
 

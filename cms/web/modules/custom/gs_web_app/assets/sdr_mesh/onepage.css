@@ -80,3 +80,15 @@
   .intro-actions { display: flex; flex-wrap: wrap; }
   .intro-actions .btn { min-width: 170px; }
 }
+
+/* Phone: give the frequency readout the full row so all digits show. */
+@media (max-width: 700px) {
+  .sdr-onepage .gsr-tune { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+  .sdr-onepage .gsr-tune select { grid-column: 1 / -1; min-height: 44px; }
+  .sdr-onepage .gsr-freq input { font-size: 30px; min-width: 0; width: 100%; }
+  .sdr-onepage .gsr-wb-head { gap: 8px; }
+  .sdr-onepage .gsr-wb-title { flex: 1 1 140px; }
+  .sdr-onepage .gsr-wb-title strong { white-space: nowrap; }
+}
+.sdr-onepage .gsr-wb-title strong { white-space: nowrap; }
+.sdr-onepage { scroll-margin-top: 150px; }
