@@ -131,7 +131,8 @@ function timelineSvg(kind, steps, active, attr) {
     var n0 = findStep(steps, /663/), n1 = findStep(steps, /612/);
     if (n0 >= 0 && n1 > n0) spans.push({ a: n0, b: n1, h: 80, label: lab('nineveh_span'), col: '#f87171' });
   }
-  var h = 150 + 118 + 10;
+  var top = spans.length ? 70 : 0; y = y + top;
+  var h = 150 + top + 118 + 10;
   var s = '<svg class="gbv-svg" viewBox="0 0 ' + W + ' ' + h + '" role="group" aria-label="' + esc(lab(kind + '_title')) + '">' +
     '<rect x="2" y="2" width="' + (W - 4) + '" height="' + (h - 4) + '" rx="14" fill="#0B1120" stroke="#3a4a6b" stroke-width="1.5"/>' +
     '<text x="' + W / 2 + '" y="34" text-anchor="middle" fill="#f3d58a" font-family="Georgia,serif" font-size="24" font-weight="700">' + esc(lab(kind + '_title')) + '</text>';
@@ -228,7 +229,7 @@ function prophecyMap(el, steps, places, routeText, active, onPick) {
   return makeMap(el).then(function (mm) {
     if (!mm) { el.innerHTML = '<p class="muted">The map could not be loaded.</p>'; return null; }
     var L = mm.L, map = mm.map, pts = [], markers = [];
-        var rp = String(route || '').split(';').map(function (p) { return p.split(',').map(Number); }).filter(function (c) { return c.length === 2 && isFinite(c[0]) && isFinite(c[1]); });
+        var rp = String(routeText || '').split(';').map(function (p) { return p.split(',').map(Number); }).filter(function (c) { return c.length === 2 && isFinite(c[0]) && isFinite(c[1]); });
     if (rp.length > 1) L.polyline(rp, { color: '#e2b857', weight: 3, dashArray: '6 5' }).addTo(map);
     var seen = {};
     steps.forEach(function (st, i) {
