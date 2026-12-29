@@ -1,0 +1,18 @@
+/* Keep map gestures on the map. Pages outside these containers scroll normally. */
+body:has(.gs-web-app-shell) :is(
+  .leaflet-container,
+  .leaflet-container .leaflet-map-pane,
+  .map-wrap,
+  .map-body,
+  #disc,
+  #sims-map-host,
+  #sims-map,
+  #sims-tiles,
+  .map-stage,
+  .sp-map-stage,
+  .sp-map-canvas,
+  #sp-leaflet-map
+) {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
