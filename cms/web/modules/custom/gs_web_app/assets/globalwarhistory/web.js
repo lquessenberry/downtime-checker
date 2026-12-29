@@ -519,6 +519,7 @@
     });
     $("eras").innerHTML=html||'<div class="empty">No entries match these filters. Try another search or reset the filters.</div>';
     $("timeline-title").textContent=state.country?state.country+" — war history by historical age":"War history by historical age";
+    updateSpecialVisibility();
     const start=filtered.length?state.page*PAGE+1:0;
     $("result-status").textContent="Showing "+start.toLocaleString()+"–"+Math.min(filtered.length,(state.page+1)*PAGE).toLocaleString()+" of "+filtered.length.toLocaleString()+" entries, in chronological order";
     $("era-nav").innerHTML='<button type="button" class="era-btn" data-era-filter="all" aria-pressed="'+(state.era==="all")+'"><strong>All historical ages</strong><span>'+base.length.toLocaleString()+' entries</span></button>'+
@@ -661,15 +662,46 @@
     chooseCountry("Khazar Khaganate");scrollToTimeline();
   });
 
+
+  // Disputed-viewpoint blocks follow the Country/Region and era filters.
+  // Each comparison entry carries its own tags in the data: viewpoint_regions (Country/Region
+  // names it concerns) and viewpoint_eras (era ids whose span overlaps its period).
+  // Untagged blocks stay visible.
+  let specialShown=null,specialLoaded=false;
+  function viewpointVisible(regions,eraIds) {
+    if(state.country&&Array.isArray(regions)&&regions.length&&!regions.includes(state.country))return false;
+    if(state.era!=="all"&&Array.isArray(eraIds)&&eraIds.length) {
+      const era=eras[Number(state.era)];
+      if(!era||!eraIds.includes(era.id))return false;
+    }
+    return true;
+  }
+  function visibleSpecial() {
+    return entries.filter(e=>e.views&&viewpointVisible(e.viewpoint_regions,e.viewpoint_eras));
+  }
+  function updateSpecialVisibility() {
+    const shown=visibleSpecial();
+    const section=$("khazar");
+    if(section)section.hidden=shown.length===0;
+    document.querySelectorAll('a[href="#khazar"]').forEach(a=>{a.hidden=shown.length===0;});
+    const key=shown.map(e=>e.id).join("|");
+    if(specialLoaded&&specialShown!==key)renderSpecial().catch(()=>toast("The viewpoint comparison could not be loaded."));
+  }
+  let specialBound=false;
   async function renderSpecial() {
-    const views=entries.filter(e=>e.views);
+    const views=visibleSpecial();
+    specialLoaded=true;specialShown=views.map(e=>e.id).join("|");
     const loaded=await Promise.all(views.map(e=>detailsFor(e)));
     $("khazar-comparisons").innerHTML=views.map((e,i)=>comparisonHTML(e,loaded[i],"all")).join("");
-    $("khazar-comparisons").addEventListener("click",e=>{
+    if(specialBound)return;
+    specialBound=true;
+    $("khazar-comparisons").addEventListener("click",async e=>{
       const b=e.target.closest("[data-view]");if(!b)return;
       const box=b.closest("[data-comparison]");
-      const i=views.findIndex(v=>v.id===box.dataset.comparison);
-      box.outerHTML=comparisonHTML(views[i],loaded[i],b.dataset.view);
+      const entry=byId.get(box.dataset.comparison);
+      if(!entry)return;
+      const d=await detailsFor(entry);
+      box.outerHTML=comparisonHTML(entry,d,b.dataset.view);
     });
   }
 
