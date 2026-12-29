@@ -1,0 +1,142 @@
+/* SDR / Mesh Workbench as one normal page section on the sdr-mesh Website View.
+ * Website View only (this file is attached to the sdr_mesh Website View library).
+ * The Cesium globe keeps its own floating workbench unchanged.
+ * The engine still builds and runs the workbench; this file only moves it, the
+ * map and the tool popups into one in-flow section, so nothing floats over the page.
+ */
+(function () {
+  "use strict";
+  if (window.SdrOnePage) return;
+  var shell = document.querySelector('[data-gs-web-app="sdr_mesh"]');
+  var main = document.getElementById("main");
+  var workspace = document.getElementById("workspace");
+  if (!shell || !main || !workspace || !document.getElementById("leaflet-map")) return;
+
+  var POPUPS = ["sdr-freq-search-popup", "sdr-tv-popup", "sdr-fpv-popout", "rf-cov-popup"];
+  var section = null, mapSlot = null, wbSlot = null, popSlot = null, titleEl = null;
+  var wsAnchor = null, open = false, scheduled = false;
+
+  function settings() {
+    var s = window.drupalSettings && window.drupalSettings.gsWebApp;
+    return (s && (s.workbench || (s.labels && s.labels.workbench))) || {};
+  }
+
+  function build() {
+    if (section) return section;
+    section = document.createElement("section");
+    section.id = "sdr-onepage";
+    section.className = "sdr-onepage";
+    section.hidden = true;
+    section.setAttribute("aria-labelledby", "sdr-onepage-title");
+    section.innerHTML =
+      '<div class="sdr-onepage-head">' +
+        '<button type="button" class="btn small sdr-onepage-back" data-onepage-back>← Back to layers</button>' +
+        '<h2 id="sdr-onepage-title">SDR Workbench</h2>' +
+      '</div>' +
+      '<div class="sdr-onepage-grid">' +
+        '<div class="sdr-onepage-map" data-onepage-map></div>' +
+        '<div class="sdr-onepage-wb" data-onepage-wb></div>' +
+      '</div>' +
+      '<div class="sdr-onepage-popups" data-onepage-popups></div>';
+    main.insertBefore(section, workspace);
+    mapSlot = section.querySelector("[data-onepage-map]");
+    wbSlot = section.querySelector("[data-onepage-wb]");
+    popSlot = section.querySelector("[data-onepage-popups]");
+    titleEl = section.querySelector("#sdr-onepage-title");
+    section.querySelector("[data-onepage-back]").addEventListener("click", function () {
+      var wb = document.getElementById("sdr-workbench");
+      var close = wb && wb.querySelector('[data-gsr="close"]');
+      if (close) close.click();
+      else leave();
+      var tools = document.getElementById("tools");
+      if (tools && tools.scrollIntoView) tools.scrollIntoView({ block: "start" });
+    });
+    return section;
+  }
+
+  function refreshMap() {
+    setTimeout(function () {
+      try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+      try {
+        var m = window.GsaMap2d || window.SdrMap2d;
+        if (m && m.invalidateSize) m.invalidateSize();
+      } catch (e) {}
+    }, 80);
+  }
+
+  function isMesh() {
+    var t = document.querySelector("#sdr-workbench [data-gsr-wbtitle]");
+    return Boolean(t && /MESH/i.test(t.textContent || ""));
+  }
+
+  function updateTitle() {
+    if (!titleEl) return;
+    var cfg = settings();
+    var mesh = isMesh();
+    var text = mesh ? (cfg.mesh_title || "Mesh Workbench") : (cfg.sdr_title || "SDR Workbench");
+    if (titleEl.textContent !== text) titleEl.textContent = text;
+    section.classList.toggle("is-mesh", mesh);
+  }
+
+  function dockPopups() {
+    if (!open) return;
+    POPUPS.forEach(function (id) {
+      var p = document.getElementById(id);
+      if (p && p.parentElement !== popSlot) popSlot.appendChild(p);
+      if (p) p.classList.add("sdr-onepage-popup");
+    });
+  }
+
+  function enter() {
+    var wb = document.getElementById("sdr-workbench");
+    if (!wb || wb.hidden) return;
+    build();
+    if (!open) {
+      wsAnchor = document.createComment("sdr-onepage-map-home");
+      workspace.parentNode.insertBefore(wsAnchor, workspace);
+      mapSlot.appendChild(workspace);
+      open = true;
+    }
+    if (wb.parentElement !== wbSlot) wbSlot.appendChild(wb);
+    wb.classList.add("sdr-onepage-wb-card");
+    wb.classList.remove("is-min");
+    section.hidden = false;
+    document.body.classList.add("sdr-onepage-open");
+    dockPopups();
+    updateTitle();
+    refreshMap();
+  }
+
+  function leave() {
+    if (!open) return;
+    open = false;
+    if (wsAnchor && wsAnchor.parentNode) {
+      wsAnchor.parentNode.insertBefore(workspace, wsAnchor);
+      wsAnchor.parentNode.removeChild(wsAnchor);
+    }
+    wsAnchor = null;
+    if (section) section.hidden = true;
+    document.body.classList.remove("sdr-onepage-open");
+    refreshMap();
+  }
+
+  function sync() {
+    scheduled = false;
+    var wb = document.getElementById("sdr-workbench");
+    if (wb && !wb.hidden) enter();
+    else leave();
+    dockPopups();
+    if (open) updateTitle();
+  }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(sync, 0);
+  }
+
+  var mo = new MutationObserver(schedule);
+  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+  document.addEventListener("click", function () { setTimeout(schedule, 0); }, true);
+  window.SdrOnePage = { sync: sync, isOpen: function () { return open; } };
+  schedule();
+})();
