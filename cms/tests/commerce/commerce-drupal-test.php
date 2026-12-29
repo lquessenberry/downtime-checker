@@ -12,6 +12,7 @@
 declare(strict_types=1);
 
 use Drupal\gs_auth\Entitlements;
+use Drupal\gs_billing\Billing;
 use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\gs_commerce\Flag;
 use Drupal\user\Entity\User;
@@ -56,15 +57,29 @@ $sub = $checkout->start('member-all-packages', (string) $user->getEmail(), 'subs
 $ok('subscription checkout completes in stub/test mode', empty($sub['error']), json_encode($sub));
 $user = User::load($user->id());
 $ent = new Entitlements(\Drupal::entityTypeManager());
-$owned = $ent->packages($user);
-$ok('paid member subscription grants every package', count($owned) === 6, implode(',', $owned));
+$stubGateway = StripeGateway::fromEnvironment()->isStub();
+if (!$stubGateway) {
+  // Real Stripe test mode waits for the hosted payment, so nothing is granted yet.
+  $count++;
+  echo "ok $count - paid member subscription grants every package # SKIP gateway is not the stub; hosted payment grants later\n";
+}
+else {
+  $owned = $ent->packages($user);
+  $ok('paid member subscription grants every package', count($owned) === 6, implode(',', $owned));
+}
 
 $onceUser = User::create(['name' => 'commerce_once_' . $suffix, 'mail' => 'once+' . $suffix . '@example.com', 'status' => 1]);
 $onceUser->save();
 $once = $checkout->start('pkg-home', (string) $onceUser->getEmail(), 'one_time', 0, (int) $onceUser->id());
 $ok('one-time package purchase completes', empty($once['error']), json_encode($once));
 $onceUser = User::load($onceUser->id());
-$ok('one-time purchase grants the home package', in_array('home', $ent->packages($onceUser), TRUE));
+if (!$stubGateway) {
+  $count++;
+  echo "ok $count - one-time purchase grants the home package # SKIP gateway is not the stub; hosted payment grants later\n";
+}
+else {
+  $ok('one-time purchase grants the home package', in_array('home', $ent->packages($onceUser), TRUE));
+}
 
 $donate = $checkout->start('donation', 'donor+' . $suffix . '@example.com', 'donation', 500, (int) $user->id());
 $ok('donation checkout completes', empty($donate['error']), json_encode($donate));
@@ -202,6 +217,133 @@ if ($gw->isStub()) {
   $checkout->start('pkg-radio', (string) $again->getEmail(), 'subscription', 0, (int) $again->id());
   $s = $subsOf((int) $again->id());
   $ok('buying the same package twice leaves one renewing', count($s['pkg-radio'] ?? []) === 2 && $s['pkg-radio'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-radio'][1]->get('field_cancel_at_period_end')->value);
+}
+
+// Cross-path replacement: gs_billing /subscribe and Commerce purchases of the
+// same package or Member must leave exactly one renewing subscription, in
+// either order. Renewals of an older subscription must not stop a newer one.
+$billing = \Drupal::service('gs_billing.billing');
+$bill = static function (User $u, string $slug) use ($billing): array {
+  $plan = $billing->plan($slug);
+  return $plan ? $billing->subscribe($plan, (string) $u->getEmail(), ['account' => (int) $u->id(), 'gateway' => 'test']) : ['result' => 'no_plan'];
+};
+$renewing = static function (array $s): int {
+  $n = 0;
+  foreach ($s as $list) {
+    foreach ($list as $node) {
+      if (in_array($node->get('field_sub_status')->value, ['active', 'trial', 'past_due'], TRUE) && !$node->get('field_cancel_at_period_end')->value) {
+        $n++;
+      }
+    }
+  }
+  return $n;
+};
+$reloadAll = static function (int $uid) use ($subsOf, $nodes): array {
+  $nodes->resetCache();
+  return $subsOf($uid);
+};
+// Records a later paid invoice on $sub, the way a renewal payment does.
+$renewInvoice = static function ($sub) use ($nodes, $billing): void {
+  $end = Billing::ts($sub->get('field_period_end')->value);
+  $next = Billing::addInterval($end, (string) ($sub->get('field_plan')->entity?->get('field_billing_interval')->value ?: 'month'));
+  $inv = $nodes->create([
+    'type' => 'gs_invoice', 'uid' => 0, 'status' => 1, 'title' => 'Invoice · renewal test · ' . $sub->id(),
+    'field_subscription' => $sub, 'field_contact' => $sub->get('field_contact')->target_id,
+    'field_amount_cents' => 300, 'field_invoice_status' => 'open',
+    'field_period_start' => Billing::iso($end), 'field_period_end' => Billing::iso($next), 'field_due_on' => Billing::iso($end),
+  ]);
+  $inv->save();
+  $nodes->create([
+    'type' => 'gs_payment', 'uid' => 0, 'status' => 1, 'title' => 'Renewal test payment · ' . $sub->id(),
+    'field_invoice' => $inv, 'field_amount_cents' => 300, 'field_gateway' => 'test',
+    'field_payment_status' => 'completed', 'field_gateway_ref' => 'renew-test-' . $inv->id(),
+    'field_occurred_on' => Billing::iso($end),
+  ])->save();
+};
+
+if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
+  // Billing /subscribe after a Commerce purchase of the same package.
+  $bc = $mk('billing_after_commerce');
+  if ($stubGateway) {
+    $checkout->start('pkg-home', (string) $bc->getEmail(), 'subscription', 0, (int) $bc->id());
+  }
+  else {
+    $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+      'id' => 'cs_test_bc' . $suffix, 'object' => 'checkout.session', 'mode' => 'subscription',
+      'customer' => 'cus_test_bc' . $suffix, 'subscription' => 'sub_test_bc' . $suffix,
+      'metadata' => ['gs_sku' => 'pkg-home', 'gs_kind' => 'package', 'drupal_uid' => (string) $bc->id()],
+      'customer_email' => (string) $bc->getEmail(), 'amount_total' => 300,
+    ]]]);
+  }
+  $r = $bill($bc, 'pkg-home');
+  $s = $reloadAll((int) $bc->id());
+  $ok('billing /subscribe after Commerce leaves exactly one Home subscription renewing', ($r['result'] ?? '') === 'active' && count($s['pkg-home'] ?? []) === 2 && $renewing($s) === 1 && !$s['pkg-home'][1]->get('field_cancel_at_period_end')->value, ($r['result'] ?? '') . ' renewing=' . $renewing($s));
+
+  // Commerce purchase after a billing /subscribe of the same package.
+  $cb = $mk('commerce_after_billing');
+  $r = $bill($cb, 'pkg-roads');
+  if ($stubGateway) {
+    $checkout->start('pkg-roads', (string) $cb->getEmail(), 'subscription', 0, (int) $cb->id());
+  }
+  else {
+    $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+      'id' => 'cs_test_cb' . $suffix, 'object' => 'checkout.session', 'mode' => 'subscription',
+      'customer' => 'cus_test_cb' . $suffix, 'subscription' => 'sub_test_cb' . $suffix,
+      'metadata' => ['gs_sku' => 'pkg-roads', 'gs_kind' => 'package', 'drupal_uid' => (string) $cb->id()],
+      'customer_email' => (string) $cb->getEmail(), 'amount_total' => 300,
+    ]]]);
+  }
+  $s = $reloadAll((int) $cb->id());
+  $ok('Commerce after billing /subscribe leaves exactly one Roads subscription renewing', ($r['result'] ?? '') === 'active' && count($s['pkg-roads'] ?? []) === 2 && $renewing($s) === 1 && !$s['pkg-roads'][1]->get('field_cancel_at_period_end')->value, ($r['result'] ?? '') . ' renewing=' . $renewing($s));
+
+  // A renewal payment on the older subscription must not stop the newer one.
+  // The older one is put back to renewing first, so only the renewal guard
+  // (not its own cancel-at-period-end flag) protects the newer subscription.
+  $older = $s['pkg-roads'][0] ?? NULL;
+  $newer = $s['pkg-roads'][1] ?? NULL;
+  if ($older && $newer) {
+    $older = $nodes->load($older->id());
+    $older->set('field_cancel_at_period_end', FALSE)->save();
+    $renewInvoice($nodes->load($older->id()));
+    $newer = $nodes->load($newer->id());
+    $older = $nodes->load($older->id());
+    $ok('a renewal of the older subscription does not stop the newer one renewing', !$newer->get('field_cancel_at_period_end')->value && $older->get('field_sub_status')->value === 'active', 'newer cape=' . (int) $newer->get('field_cancel_at_period_end')->value);
+    // Replaying the first payment of the older subscription must not stop the newer one either.
+    $firstInv = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_invoice')->condition('field_subscription', $older->id())->sort('nid')->range(0, 1)->execute();
+    if ($firstInv) {
+      $nodes->create([
+        'type' => 'gs_payment', 'uid' => 0, 'status' => 1, 'title' => 'Replay test payment · ' . $older->id(),
+        'field_invoice' => (int) reset($firstInv), 'field_amount_cents' => 300, 'field_gateway' => 'test',
+        'field_payment_status' => 'completed', 'field_gateway_ref' => 'replay-test-' . $older->id(),
+        'field_occurred_on' => Billing::iso(\Drupal::time()->getRequestTime()),
+      ])->save();
+    }
+    $newer = $nodes->load($newer->id());
+    $ok('a re-saved first payment of the older subscription does not stop the newer one', !$newer->get('field_cancel_at_period_end')->value);
+  }
+  else {
+    $ok('a renewal of the older subscription does not stop the newer one renewing', FALSE, 'missing subscriptions');
+  }
+
+  // Two different packages, one through each path, both keep renewing.
+  $dp = $mk('billing_commerce_different');
+  $r = $bill($dp, 'pkg-home');
+  if ($stubGateway) {
+    $checkout->start('pkg-sky', (string) $dp->getEmail(), 'subscription', 0, (int) $dp->id());
+  }
+  else {
+    $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+      'id' => 'cs_test_dp' . $suffix, 'object' => 'checkout.session', 'mode' => 'subscription',
+      'customer' => 'cus_test_dp' . $suffix, 'subscription' => 'sub_test_dp' . $suffix,
+      'metadata' => ['gs_sku' => 'pkg-sky', 'gs_kind' => 'package', 'drupal_uid' => (string) $dp->id()],
+      'customer_email' => (string) $dp->getEmail(), 'amount_total' => 300,
+    ]]]);
+  }
+  $s = $reloadAll((int) $dp->id());
+  $ok('two different packages, one billing and one Commerce, both keep renewing', ($r['result'] ?? '') === 'active' && isset($s['pkg-home'][0], $s['pkg-sky'][0]) && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][0]->get('field_cancel_at_period_end')->value, ($r['result'] ?? ''));
+  $bill($dp, 'pkg-sky');
+  $s = $reloadAll((int) $dp->id());
+  $ok('billing Sky after Commerce Sky leaves one Sky renewing and keeps Home renewing', count($s['pkg-sky'] ?? []) === 2 && $s['pkg-sky'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][1]->get('field_cancel_at_period_end')->value && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value);
 }
 
 $store = $k->handle(Request::create('/store', 'GET'));

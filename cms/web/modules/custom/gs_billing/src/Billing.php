@@ -286,6 +286,73 @@ final class Billing {
       $this->crm->touch('purchase', $this->nodes()->load($contact->id()), [], ['value_cents' => $amount, 'at' => $at, 'path' => '/subscribe']);
       $this->recordMaConversion((string) $contact->get('field_email')->value, 'subscription', $amount, '/subscribe', $at);
     }
+    $this->supersedeReplacedPackages($sub, $invoice);
+  }
+
+  /**
+   * The first paid invoice of a gs_billing /subscribe plan for a layer package
+   * or Member replaces the account's overlapping package subscriptions
+   * (Commerce or gs_billing), the same way a Commerce purchase does. Without
+   * this, buying a package in Commerce and then again through /subscribe left
+   * both Stripe subscriptions renewing. Replaced subscriptions stop renewing
+   * but keep access until their paid period ends. Other plans (Supporter, Pro,
+   * Org) are left alone.
+   *
+   * markPaid() also runs for every renewal payment, so this only acts on the
+   * subscription's first paid (non-trial) invoice, and only once per
+   * subscription. A renewal of an older subscription therefore never stops a
+   * newer one, and neither does a replayed or re-saved first payment.
+   * One-time purchases are created with cancel at period end and, like a
+   * one-time Commerce purchase, do not replace anything.
+   */
+  private function supersedeReplacedPackages(NodeInterface $sub, NodeInterface $invoice): void {
+    if (!\Drupal::hasService('gs_commerce.entitlements') || !\Drupal::moduleHandler()->moduleExists('gs_commerce')) {
+      return;
+    }
+    $uid = (int) ($sub->get('field_account')->target_id ?? 0);
+    if (!$uid || !in_array($sub->get('field_sub_status')->value, ['active', 'past_due'], TRUE)) {
+      return;
+    }
+    if ($sub->get('field_cancel_at_period_end')->value) {
+      return;
+    }
+    if (!$this->isFirstPaidInvoice($sub, $invoice)) {
+      return;
+    }
+    $done = \Drupal::keyValue('gs_billing_supersede_done');
+    if ($done->get((string) $sub->id())) {
+      return;
+    }
+    $done->set((string) $sub->id(), \Drupal::time()->getRequestTime());
+    \Drupal::service('gs_commerce.entitlements')->supersede($uid, $sub);
+  }
+
+  /**
+   * TRUE when $invoice is the earliest paid invoice of $sub, ignoring $0
+   * Stripe trial invoices (a trial conversion is the first real payment).
+   */
+  private function isFirstPaidInvoice(NodeInterface $sub, NodeInterface $invoice): bool {
+    $ids = $this->nodes()->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'gs_invoice')
+      ->condition('field_subscription', $sub->id())
+      ->condition('field_invoice_status', 'paid')
+      ->sort('nid')
+      ->execute();
+    // loadMultiple() does not keep the query's nid order (cached entities come
+    // first), so pick the lowest nid explicitly instead of trusting iteration.
+    $first = NULL;
+    foreach ($this->nodes()->loadMultiple($ids) as $paid) {
+      if ((int) $paid->get('field_amount_cents')->value === 0 && str_starts_with((string) $paid->label(), 'Stripe trial invoice')) {
+        continue;
+      }
+      if ($first === NULL || (int) $paid->id() < $first) {
+        $first = (int) $paid->id();
+      }
+    }
+    if ($first !== NULL) {
+      return $first === (int) $invoice->id();
+    }
+    return FALSE;
   }
 
   /**

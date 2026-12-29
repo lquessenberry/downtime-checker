@@ -50,6 +50,23 @@ The Commerce checkout payment is recorded under the `cs_` id. Stripe then sends 
 
 **Policy decision for Lee:** there is no proration or refund. On an upgrade or downgrade the old subscription stops renewing at the end of its paid period, so the customer pays both plans for that month without proration. The alternative (cancel the old subscription immediately, with or without a prorated credit) is not implemented. Lee should confirm which policy he wants before Commerce is turned on.
 
+### Cross-path replacement (/subscribe and Commerce)
+
+A layer package or Member can be bought two ways: the gs_billing `/subscribe` flow or a Commerce checkout. `EntitlementBridge::supersede()` only ran after a Commerce grant, so buying a package in Commerce and then buying the same package (or Member) through `/subscribe` left both Stripe subscriptions renewing.
+
+`Billing::markPaid()` now calls `supersedeReplacedPackages()` after the first paid invoice of a gs_billing subscription. It hands the account and the new subscription to the same `EntitlementBridge::supersede()`, so both paths follow the same replacement table above, and the replaced subscription stops renewing at the end of its paid period (no proration, same policy decision as above).
+
+Why the guards are there:
+
+- **Only the earliest paid invoice.** `markPaid()` also runs for every renewal payment. Without this guard, a renewal of an older subscription would treat itself as a new purchase and stop the newer subscription that replaced it. The earliest paid invoice is chosen by lowest nid, not by `loadMultiple()` order, because `loadMultiple()` returns cached entities first. $0 invoices titled "Stripe trial invoice" are ignored, so a trial conversion counts as the first real payment.
+- **Only once per subscription.** The key-value store `gs_billing_supersede_done` records each subscription that has been processed. A replayed or re-saved first payment therefore cannot run the replacement again later, after the customer has bought something newer.
+- **Skip subscriptions already set to cancel at period end.** One-time purchases are created with cancel at period end, and a subscription that is itself already scheduled to end should not replace anything.
+- **Only when gs_commerce is installed.** With Commerce absent, billing behaves as before.
+
+Commerce grants also record a payment, which reaches `markPaid()`, so a Commerce purchase may run the replacement through both paths. That is harmless: `supersede()` skips subscriptions already set to cancel at period end.
+
+`tests/commerce/commerce-drupal-test.php` covers both orderings, a renewal and a replayed first payment on the older subscription, and two different packages bought one through each path. On a real Stripe test gateway the two grant checks that expect an immediate stub payment are skipped, because the hosted payment grants later.
+
 ### Package plans on older databases
 
 `Catalog::plans()` reads `gs_plan` nodes from the database only. A database that already had `gs_plan` nodes before the package plans were added has no `pkg-*` plans, so the package products were never seeded. `Installer::enableStack()` now calls gs_auth's existing create-once `_gs_auth_ensure_plans()` before seeding the catalog. It does not change package names, layers or prices.
