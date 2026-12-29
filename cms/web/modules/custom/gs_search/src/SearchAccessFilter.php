@@ -240,7 +240,8 @@ final class SearchAccessFilter {
   }
 
   /**
-   * Live hosts default to their own domain when the client omitted domain=.
+   * Live and tier (stage./dev.) hosts default to their own domain when the
+   * client omitted domain=.
    * Staging control hosts keep the unscoped search unless the client asks.
    */
   public static function domainFromRequest(?string $requested, string $host): string {
@@ -249,9 +250,8 @@ final class SearchAccessFilter {
       return $requested;
     }
     $h = strtolower(preg_replace('/:\d+$/', '', trim($host)) ?? '');
-    if (str_starts_with($h, 'www.')) {
-      $h = substr($h, 4);
-    }
+    // stage.<domain> and dev.<domain> are scoped like the live brand host.
+    $h = preg_replace('/^(?:www|stage|dev)\./', '', $h) ?? $h;
     if (in_array($h, SearchDocumentBuilder::ALL_DOMAINS, TRUE)) {
       return $h;
     }

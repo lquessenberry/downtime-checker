@@ -148,11 +148,15 @@ final class DomainRegistry {
   }
 
   /**
-   * Resolves a domain from a Host header (supports Fly hostnames & www prefix).
+   * Resolves a domain from a Host header (supports Fly hostnames and the www,
+   * stage and dev prefixes).
    * Returns NULL for the staging control-plane host unless a brand is matched.
    */
   public static function domainFromHost(string $host): ?string {
     $h = strtolower(preg_replace('/:\d+$/', '', trim($host)) ?? '');
+    if (preg_match('/^(?:stage|dev)\.(.+)$/', $h, $m)) {
+      return isset(self::DOMAINS[$m[1]]) ? $m[1] : NULL;
+    }
     if (str_starts_with($h, 'www.')) {
       $h = substr($h, 4);
     }

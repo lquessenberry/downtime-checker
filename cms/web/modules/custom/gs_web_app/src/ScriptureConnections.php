@@ -197,6 +197,10 @@ final class ScriptureConnections {
       }
     }
     \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+    // Config stays aligned on every site; only the content import is scoped.
+    if (!ImportScope::wanted(ImportScope::BIBLE_HISTORY)) {
+      return 'Scripture Connections content skipped on this domain site.';
+    }
     if (\Drupal::state()->get(self::STATE, FALSE)) {
       return 'Scripture Connections was imported before.';
     }

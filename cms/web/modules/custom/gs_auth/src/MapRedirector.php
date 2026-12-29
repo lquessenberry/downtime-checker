@@ -27,6 +27,22 @@ final class MapRedirector {
     return $h;
   }
 
+  /**
+   * Tier prefix ("stage." or "dev.") when $host is a tier host of a brand.
+   */
+  public static function tierPrefix(string $host): string {
+    $h = self::normalizeHost($host);
+    return preg_match('/^((?:stage|dev)\.)(.+)$/', $h, $m) && in_array($m[2], SoftGateEvaluator::ALL_DOMAINS, TRUE) ? $m[1] : '';
+  }
+
+  /**
+   * The brand domain behind a live or tier host; other hosts pass through.
+   */
+  public static function brandFromHost(string $host): string {
+    $prefix = self::tierPrefix($host);
+    return (string) substr(self::normalizeHost($host), strlen($prefix));
+  }
+
   public static function isControlHost(string $host): bool {
     return in_array(self::normalizeHost($host), self::CONTROL_HOSTS, TRUE);
   }
@@ -45,7 +61,8 @@ final class MapRedirector {
     string $preview = '',
     bool $stagingProxyAllDomains = TRUE,
   ): array {
-    $host = self::normalizeHost($requestHost);
+    $tierPrefix = self::tierPrefix($requestHost);
+    $host = self::brandFromHost($requestHost);
     $domain = strtolower(trim($domain));
     if (!in_array($domain, SoftGateEvaluator::ALL_DOMAINS, TRUE)) {
       $domain = (string) ($target['domain'] ?? 'globalstatus.app');
@@ -76,6 +93,8 @@ final class MapRedirector {
 
     // Cross-domain: land on the destination wrapper so gs_sg is host-scoped
     // to the map that actually opens, then that host redirects to /globe.
+    // Stay in the same tier: stage.a.app hops to stage.b.app, not live.
+    $destHost = $tierPrefix . $domain;
     $mapUrl = 'https://' . $domain . $mapPath;
     $q = ['u=' . rawurlencode($mapUrl)];
     if ($slug !== '' && preg_match('/^[a-z0-9][a-z0-9\-]{0,160}$/', $slug)) {
@@ -86,7 +105,7 @@ final class MapRedirector {
       $q[] = 'brand_preview=' . rawurlencode($preview);
     }
     return [
-      'url' => 'https://' . $domain . '/go/map?' . implode('&', $q),
+      'url' => 'https://' . $destHost . '/go/map?' . implode('&', $q),
       'same_origin' => FALSE,
       'external' => TRUE,
       'map_path' => $mapPath,
@@ -97,7 +116,7 @@ final class MapRedirector {
     if (!preg_match('#^https://([a-z0-9.-]+)(/.*)?$#i', $url, $m)) {
       return FALSE;
     }
-    $host = self::normalizeHost($m[1]);
+    $host = self::brandFromHost($m[1]);
     return in_array($host, SoftGateEvaluator::ALL_DOMAINS, TRUE);
   }
 

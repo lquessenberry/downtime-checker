@@ -15,6 +15,9 @@ use Drupal\Core\Cache\Cache;
 final class GenealogyPeopleSeeder {
 
   public static function run(): string {
+    if (!ImportScope::wanted(ImportScope::BIBLE_HISTORY)) {
+      return 'Genealogy content skipped on this domain site.';
+    }
     $etm = \Drupal::entityTypeManager();
     if (!$etm->getStorage('node_type')->load(GenealogyPeople::BUNDLE)) {
       return 'Genealogy person content type is missing.';

@@ -408,6 +408,9 @@ final class MapWrapperController extends ControllerBase {
 
   private function requestDomain(Request $request): string {
     $host = strtolower($request->getHost());
+    if (MapRedirector::tierPrefix($host) !== '') {
+      $host = MapRedirector::brandFromHost($host);
+    }
     if (in_array($host, SoftGateEvaluator::ALL_DOMAINS, TRUE)) {
       return $host;
     }
