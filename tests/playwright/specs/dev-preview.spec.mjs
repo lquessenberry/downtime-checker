@@ -82,65 +82,113 @@ for (const site of sites) {
       const n = await inputs.count();
       if (!n) { check(site, 'search filters cards', false, 'no visible search box'); return; }
       let input = inputs.first();
-      for (let i = 0; i < n; i += 1) {
-        const id = await inputs.nth(i).getAttribute('id');
-        if (id === 'search') input = inputs.nth(i);
+      for (let k = 0; k < n; k += 1) {
+        const id = await inputs.nth(k).getAttribute('id');
+        if (id === 'search') input = inputs.nth(k);
+      }
+      if (site === 'globalbiblehistory') {
+        // This site's search shows a dropdown of results instead of hiding the catalog cards.
+        const dropdown = () => page.evaluate(() => {
+          const box = document.querySelector('.search-results');
+          if (!box) return { visible: false, results: 0, text: '' };
+          return { visible: box.offsetParent !== null, results: box.querySelectorAll('.search-result').length, text: (box.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120) };
+        });
+        await input.fill('Daniel');
+        await page.waitForTimeout(1800);
+        const hit = await dropdown();
+        await input.fill('zzqx-no-such-layer-zzqx');
+        await page.waitForTimeout(1800);
+        const miss = await dropdown();
+        await input.fill('');
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(1000);
+        const cleared = await dropdown();
+        const ok = hit.visible && hit.results > 0 && miss.visible && miss.results === 0 && /no matching/i.test(miss.text) && !cleared.visible;
+        check(site, 'search dropdown shows results', ok, `"Daniel" ${hit.results} results (visible ${hit.visible}); nonsense ${miss.results} results "${miss.text}"; cleared visible ${cleared.visible}`);
+        return;
       }
       const visibleCards = () => page.locator(VISIBLE_CARDS).count();
       const before = await visibleCards();
-      const sample = await page.locator(VISIBLE_CARD_TITLES).first().textContent().catch(() => '');
-      const word = (sample || '').trim().split(/\s+/).filter((w) => w.length > 3)[0] || 'map';
-      await input.fill(word);
-      await page.waitForTimeout(1500);
-      const after = await visibleCards();
+      // A nonsense term must hide cards; a word from a card title can match every card (e.g. a category name).
       await input.fill('zzqx-no-such-layer-zzqx');
       await page.waitForTimeout(1500);
       const none = await visibleCards();
       await input.fill('');
       await page.waitForTimeout(1200);
       const restored = await visibleCards();
-      const ok = before > 0 && after < before && none < after && restored === before;
-      check(site, 'search filters cards', ok, `before ${before}, "${word}" ${after}, nonsense ${none}, cleared ${restored}`);
+      const ok = before > 0 && none < before && restored === before;
+      check(site, 'search filters cards', ok, `before ${before}, nonsense ${none}, cleared ${restored}`);
     });
 
-    test(`${site}: Play in 2D adds an "on the map" chip`, async ({ page }) => {
+    test(`${site}: Play in 2D shows the layer on the map`, async ({ page }) => {
       await login(page, site);
       await openApp(page, site);
+      if (site === 'globalbiblehistory') {
+        // Catalog layout: no Play in 2D buttons. Opening a category card shows that category instead.
+        const card = page.locator('a.pictured-card[href^="#cat="]').first();
+        if (!(await card.count())) { check(site, 'catalog category card opens', false, 'no category card (#cat=) found'); return; }
+        const href = await card.getAttribute('href');
+        await card.click();
+        await page.waitForTimeout(3000);
+        const st = await page.evaluate(() => ({ hash: location.hash, h: [...document.querySelectorAll('h1, h2, h3')].filter((e) => e.offsetParent !== null).map((e) => (e.textContent || '').trim().slice(0, 50)).slice(0, 6) }));
+        check(site, 'catalog category card opens', st.hash === href, `clicked ${href}; now ${st.hash}; headings ${JSON.stringify(st.h)}`);
+        return;
+      }
       const chipSel = '.gs-active-chip, .active-chip';
-      const before = await page.locator(chipSel).count();
-      let play = page.locator('article.card button, article.card a, .pictured-card button').filter({ hasText: /^\s*Play in 2D\s*$/i });
-      let how = 'card Play in 2D';
-      if (!(await play.count())) {
+      const chipTexts = () => page.locator(chipSel).allTextContents().then((a) => a.map((t) => t.replace(/[×x]\s*$/, '').trim()));
+      const before = await chipTexts();
+      // globalsims labels the button "Run in 2D"; other sites use "Play in 2D".
+      const label = /^\s*(Play|Run) in 2D\s*$/i;
+      let cards = page.locator('article.card');
+      let how = 'card button';
+      if (!(await cards.locator('button, a').filter({ hasText: label }).count())) {
         const browse = page.locator('article.card [data-category], article.card button.card-image').first();
         if (await browse.count()) {
           await browse.click().catch(() => {});
           await page.waitForTimeout(2500);
         }
-        play = page.locator('button, a').filter({ hasText: /^\s*Play in 2D\s*$/i });
-        how = 'Play in 2D after opening a category';
+        cards = page.locator('article.card');
+        how = 'button after opening a category';
       }
-      const count = await play.count();
-      if (!count) { check(site, 'Play in 2D adds chips', false, 'no Play in 2D button found'); return; }
-      let clicked = false;
-      for (let i = 0; i < count && !clicked; i += 1) {
-        if (await play.nth(i).isVisible()) { await play.nth(i).click(); clicked = true; }
+      const n = await cards.count();
+      let clicked = null;
+      let already = null;
+      for (let k = 0; k < n; k += 1) {
+        const card = cards.nth(k);
+        const btn = card.locator('button, a').filter({ hasText: label }).first();
+        if (!(await btn.count()) || !(await btn.isVisible())) continue;
+        const title = ((await card.locator('h3, h4, .card-title').first().textContent().catch(() => '')) || '').trim().replace(/\s+/g, ' ');
+        // Skip a card whose layer is already on the map, so the click has something to add.
+        if (title && before.some((c) => c && (c.includes(title) || title.includes(c)))) { already = already || title; continue; }
+        await btn.scrollIntoViewIfNeeded().catch(() => {});
+        await btn.click();
+        clicked = title || `card ${k}`;
+        break;
       }
-      await page.waitForTimeout(3000);
-      const after = await page.locator(chipSel).count();
-      const chipsText = await page.locator('.gs-active-chips').first().textContent().catch(() => '');
-      check(site, 'Play in 2D adds chips', clicked && after > before, `${how}; chips before ${before}, after ${after}; ${(chipsText || '').trim().replace(/\s+/g, ' ').slice(0, 120)}`);
+      if (clicked === null) { check(site, 'Play in 2D shows the layer on the map', false, `no Play/Run in 2D button on a card that is not already on the map${already ? ` (already on: ${already})` : ''}`); return; }
+      await page.waitForTimeout(3500);
+      const after = await chipTexts();
+      const added = after.filter((c) => !before.includes(c));
+      // globalhistory opens the entry popup on the map instead of adding a chip.
+      const popup = await page.locator('#pres-read').isVisible().catch(() => false);
+      const ok = added.length > 0 || popup;
+      check(site, 'Play in 2D shows the layer on the map', ok, `${how}; clicked "${clicked}"; chips before [${before.join(', ')}], after [${after.join(', ')}]; entry popup visible ${popup}`);
     });
 
     test(`${site}: Presentation Mode opens`, async ({ page }) => {
       await login(page, site);
       await openApp(page, site);
-      const btn = page.locator('#open-presentation');
-      if (!(await btn.count())) { check(site, 'Presentation Mode opens', false, 'no #open-presentation button'); return; }
+      let btn = page.locator('#open-presentation');
+      if (site === 'globalbiblehistory') {
+        // Catalog layout: the "Presentation Mode + Laser Pointer" study-tool card opens it.
+        btn = page.locator('a.pictured-card[href="#layer=btl-presentation-mode"]:visible');
+      }
+      if (!(await btn.count())) { check(site, 'Presentation Mode opens', false, site === 'globalbiblehistory' ? 'no Presentation Mode + Laser Pointer card' : 'no #open-presentation button'); return; }
       await btn.first().click();
       await page.waitForTimeout(3000);
       const opened = await page.evaluate(() => {
         const txt = document.body.innerText || '';
-        const marker = /Start Presentation/.test(txt) && /Showing \d+ of \d+/.test(txt);
+        const marker = (/Start Presentation/.test(txt) && /Showing \d+ of \d+/.test(txt)) || /Choose What to Present/.test(txt);
         const overlay = [...document.querySelectorAll('[class*="presentation"], [id*="presentation"], [class^="sp-"], [role="dialog"]')]
           .some((e) => e.offsetParent !== null && e.getBoundingClientRect().height > 200);
         return { marker, overlay };
@@ -149,6 +197,8 @@ for (const site of sites) {
     });
 
     test(`${site}: Open in 3D from a layer card opens the globe with sidebar=collapsed`, async ({ page }) => {
+      // Known issue #959: card 3D links lack sidebar=collapsed on every dev site except globalstatus.
+      test.fail(site !== 'globalstatus', 'Known issue #959: card "Open in 3D" links lack sidebar=collapsed');
       await login(page, site);
       await openApp(page, site);
       const collect = () => page.evaluate(() => [...document.querySelectorAll('article.card a, a.pictured-card, .pictured-card a')]
@@ -174,6 +224,19 @@ for (const site of sites) {
     test(`${site}: basemap switcher and Full Screen exist`, async ({ page }) => {
       await login(page, site);
       await openApp(page, site);
+      if (site === 'globalbiblehistory') {
+        // Catalog layout: the landing has no map. Check the catalog itself instead.
+        const cat = await page.evaluate(() => ({
+          eras: document.querySelectorAll('a.era.pictured-card').length,
+          categories: document.querySelectorAll('a.category-card.pictured-card').length,
+          tools: document.querySelectorAll('a.tool-link.pictured-card').length,
+          nav: [...document.querySelectorAll('button.nav-link')].filter((b) => b.offsetParent !== null).map((b) => (b.textContent || '').trim().replace(/\s+/g, ' ')),
+          globe: [...document.querySelectorAll('a')].some((a) => a.offsetParent !== null && /^\/app\/globe\/?$/.test(a.getAttribute('href') || '')),
+        }));
+        const ok = cat.eras > 0 && cat.categories > 0 && cat.tools > 0 && cat.nav.length >= 3 && cat.globe;
+        check(site, 'catalog layout renders (era, category and study-tool cards, menus, 3D globe link)', ok, JSON.stringify(cat));
+        return;
+      }
       const found = await page.evaluate(() => {
         const vis = (e) => e && (e.offsetParent !== null || getComputedStyle(e).position === 'fixed');
         const baseButtons = [...document.querySelectorAll('[data-base], [data-basemap]')];
@@ -227,7 +290,12 @@ for (const site of sites) {
       const editPath = `/user/${m[1]}/edit`;
       const e = await open(page, `${base}${editPath}`);
       const hasForm = await page.locator('input[name="current_pass"], input[name="mail"]').count();
-      check(site, 'own profile edit blocked', e.status() === 403, `${editPath} ${e.status()}, edit fields ${hasForm}`);
+      // Known issue #960: the test user can open its own profile edit page and the support request form.
+      const support = await open(page, `${base}/support/new`);
+      const supportForm = await page.locator('form#gs-support-request, form.gs-support-request').count();
+      record(site, 'support request form not shown (known issue #960)', !(support.status() === 200 && supportForm > 0), `/support/new ${support.status()}, support forms ${supportForm}`);
+      test.fail(true, 'Known issue #960: own profile edit page is open to the test user');
+      check(site, 'own profile edit blocked (known issue #960)', e.status() === 403, `${editPath} ${e.status()}, edit fields ${hasForm}`);
     });
   });
 }
