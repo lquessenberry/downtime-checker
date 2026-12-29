@@ -92,3 +92,13 @@
 }
 .sdr-onepage .gsr-wb-title strong { white-space: nowrap; }
 .sdr-onepage { scroll-margin-top: 150px; }
+
+/* Workbench header: status on its own line, buttons on the next, nothing overlapping. */
+.sdr-onepage .gsr-wb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-title { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-title strong { flex: 0 0 auto; }
+.sdr-onepage .gsr-wb-head .gsr-wb-title span { white-space: normal; overflow: visible; }
+.sdr-onepage .gsr-wb-head .gsr-wb-decpill { margin-left: 0; white-space: nowrap; }
+.sdr-onepage .gsr-wb-head .rf-btn { order: 2; margin-right: 0; min-height: 40px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-mute { order: 3; margin-left: auto; min-height: 40px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-close { order: 4; width: 40px; height: 40px; }
