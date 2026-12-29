@@ -1,0 +1,1989 @@
+{
+  "bp-daniel-11-north-south": {
+    "title": "Daniel 11: Kings of the North & South (539–164 BC)",
+    "yearStart": -539,
+    "yearEnd": -164,
+    "intro": "Daniel received this vision in the third year of Cyrus (about 536 BC; Daniel 10:1). Daniel 11:2–35 describes the Persian Empire, Alexander the Great, and the wars between the King of the South (Ptolemaic Egypt) and the King of the North (Seleucid Syria), with Judea between them. Select a stop to compare Scripture with history.",
+    "separation": "This period is separate from Daniel 9's 70 Weeks, which run from Artaxerxes's decree in 457 BC to Jesus's ministry, the Cross, and Stephen in AD 34.",
+    "rule": {
+      "title": "Scripture vs. History — Daniel 11:1–35",
+      "formula": "Persia → Greece → Egypt (South) and Syria (North) → Rome intervenes → the Maccabees restore the Temple. Routes on the map are simplified.",
+      "refs": [
+        "Daniel 10:1",
+        "Daniel 11:1",
+        "Daniel 8:20-22"
+      ],
+      "breakdown": [
+        {
+          "label": "Persia",
+          "calc": "539–480 BC",
+          "span": "Daniel 11:2",
+          "color": "#f59e0b"
+        },
+        {
+          "label": "Greece",
+          "calc": "334–301 BC",
+          "span": "Daniel 11:3–4",
+          "color": "#38bdf8"
+        },
+        {
+          "label": "South & North",
+          "calc": "305–190 BC",
+          "span": "Daniel 11:5–19",
+          "color": "#22c55e"
+        },
+        {
+          "label": "Antiochus IV",
+          "calc": "187–164 BC",
+          "span": "Daniel 11:20–35",
+          "color": "#a855f7"
+        }
+      ]
+    },
+    "overview": {
+      "label": "View Near East & Mediterranean",
+      "lat": 35.0,
+      "lon": 31.5,
+      "height": 6200000
+    },
+    "arcs": [
+      {
+        "from": 0,
+        "to": 7,
+        "h": 132,
+        "label": "Daniel 11:2–35 · 539–164 BC",
+        "color": "#eab308",
+        "fill": "#fde68a",
+        "bracket": true
+      },
+      {
+        "from": 2,
+        "to": 4,
+        "h": 64,
+        "label": "South vs. North",
+        "color": "#22c55e",
+        "fill": "#86efac",
+        "bracket": true
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "h": 64,
+        "label": "Antiochus IV",
+        "color": "#a855f7",
+        "fill": "#e9d5ff",
+        "bracket": true
+      }
+    ],
+    "milestones": [
+      {
+        "id": "d11-persia",
+        "dateLabel": "539–480 BC",
+        "name": "Four Persian Kings & Xerxes I",
+        "shortLabel": "Susa — Four Persian Kings & Xerxes I",
+        "line1": "Persian Kings",
+        "line2": "& Xerxes I",
+        "height": 2600000,
+        "color": "#f59e0b",
+        "place": "Susa, Persia; Greece (Thermopylae & Salamis)",
+        "verseLabel": "Daniel 11:2",
+        "verseText": "“Behold, there shall stand up yet three kings in Persia; and the fourth shall be far richer than they all: and by his strength through his riches he shall stir up all against the realm of Grecia.”",
+        "scripture": "After Cyrus, three more kings would rise in Persia. A fourth would be far richer than all of them and would use his wealth to stir up everyone against Greece.",
+        "rulers": "Cyrus the Great; Cambyses II; Bardiya (Smerdis); Darius I; Xerxes I",
+        "history": "Cyrus the Great took Babylon in 539 BC. After him came Cambyses II (530 BC), Bardiya/Smerdis (522 BC), and Darius I (522 BC). The fourth, the enormously wealthy Xerxes I (486–465 BC), invaded Greece in 480 BC, fighting at Thermopylae and losing much of his fleet at Salamis.",
+        "shortScripture": "Three more Persian kings, then a fourth, far richer, stirs up all against Greece.",
+        "shortHistory": "Cambyses II, Bardiya, Darius I, and Xerxes I; Xerxes invades Greece in 480 BC.",
+        "secondary": [
+          {
+            "name": "Babylon — Cyrus Takes the City",
+            "dateLabel": "539 BC",
+            "lon": 44.4209,
+            "lat": 32.5355,
+            "labelOffset": [
+              0,
+              20
+            ]
+          },
+          {
+            "name": "Thermopylae — Xerxes Invades Greece",
+            "dateLabel": "480 BC",
+            "lon": 22.536,
+            "lat": 38.796,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          },
+          {
+            "name": "Salamis — Persian Fleet Defeated",
+            "dateLabel": "480 BC",
+            "lon": 23.49,
+            "lat": 37.95,
+            "labelOffset": [
+              0,
+              22
+            ]
+          }
+        ],
+        "step": 1,
+        "lon": 48.2578,
+        "lat": 32.19,
+        "yearStart": -539,
+        "yearEnd": -480,
+        "chartDate": "539–480 BC",
+        "mathBadge": "Daniel 11:2",
+        "summary": "Cyrus the Great took Babylon in 539 BC. After him came Cambyses II (530 BC), Bardiya/Smerdis (522 BC), and Darius I (522 BC). The fourth, the enormously wealthy Xerxes I (486–465 BC), invaded Greece in 480 BC, fighting at Thermopylae and losing much of his fleet at Salamis.",
+        "refs": [
+          "Daniel 11:2"
+        ],
+        "scenePic": {
+          "src": "empire-susa-palace-darius-ruins.jpg",
+          "title": "Palace of Darius at Susa",
+          "ref": "Daniel 11:2",
+          "caption": "Susa was one of the royal capitals of the Persian Empire."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/xerxes.webp",
+            "caption": "Darius I and Xerxes I — relief at Persepolis",
+            "kind": "art",
+            "width": 297,
+            "height": 676
+          },
+          {
+            "src": "/bible-release5/img/darius.webp",
+            "caption": "Darius I — Behistun relief",
+            "kind": "bust",
+            "width": 608,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "d11-alexander",
+        "dateLabel": "334–301 BC",
+        "name": "Alexander the Great & Four Generals",
+        "shortLabel": "Babylon — Alexander Dies & Empire Divided",
+        "line1": "Alexander",
+        "line2": "& Four Generals",
+        "height": 3200000,
+        "color": "#38bdf8",
+        "place": "Pella, Macedonia; Babylon; Ipsus",
+        "verseLabel": "Daniel 11:3–4",
+        "verseText": "“And a mighty king shall stand up, that shall rule with great dominion, and do according to his will. And when he shall stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity…”",
+        "scripture": "A mighty king would rule a vast empire as he pleased. At the height of his power his kingdom would break apart toward the four winds of heaven, and it would not pass to his own descendants.",
+        "rulers": "Alexander the Great; Ptolemy, Seleucus, Cassander, Lysimachus",
+        "history": "Alexander the Great set out from Macedonia in 334 BC and conquered the Persian Empire. He died suddenly in Babylon in 323 BC at age 32. His sons Alexander IV and Heracles were later murdered. After years of war among his generals and the Battle of Ipsus (301 BC), the empire was divided among four of them: Ptolemy (Egypt), Seleucus (Syria and the East), Cassander (Macedonia and Greece), and Lysimachus (Thrace and Asia Minor).",
+        "shortScripture": "A mighty king rules widely; his kingdom breaks toward the four winds, not to his posterity.",
+        "shortHistory": "Alexander conquers Persia and dies in Babylon (323 BC); four generals divide his empire by 301 BC.",
+        "labelOffset": [
+          0,
+          -16
+        ],
+        "secondary": [
+          {
+            "name": "Pella — Alexander's Macedonian Capital",
+            "dateLabel": "334 BC",
+            "lon": 22.5236,
+            "lat": 40.7617,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          },
+          {
+            "name": "Ipsus — Battle Decides the Four Kingdoms",
+            "dateLabel": "301 BC",
+            "lon": 30.55,
+            "lat": 38.75,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          },
+          {
+            "name": "Egypt — Ptolemy's Kingdom",
+            "dateLabel": "323–301 BC",
+            "lon": 29.9187,
+            "lat": 31.2001,
+            "labelOffset": [
+              0,
+              22
+            ]
+          },
+          {
+            "name": "Lysimachia — Lysimachus in Thrace",
+            "dateLabel": "309–301 BC",
+            "lon": 26.77,
+            "lat": 40.57,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          },
+          {
+            "name": "Syria — Seleucus's Kingdom",
+            "dateLabel": "312–301 BC",
+            "lon": 36.1606,
+            "lat": 36.2021,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          }
+        ],
+        "step": 2,
+        "lon": 44.4209,
+        "lat": 32.5355,
+        "yearStart": -334,
+        "yearEnd": -301,
+        "chartDate": "334–301 BC",
+        "mathBadge": "Daniel 11:3–4",
+        "summary": "Alexander the Great set out from Macedonia in 334 BC and conquered the Persian Empire. He died suddenly in Babylon in 323 BC at age 32. His sons Alexander IV and Heracles were later murdered. After years of war among his generals and the Battle of Ipsus (301 BC), the empire was divided among four of them: Ptolemy (Egypt), Seleucus (Syria and the East), Cassander (Macedonia and Greece), and Lysimachus (Thrace and Asia Minor).",
+        "refs": [
+          "Daniel 11:3-4"
+        ],
+        "scenePic": {
+          "src": "empire-alexander-the-great-bust.jpg",
+          "title": "Alexander the Great",
+          "ref": "Daniel 11:3–4",
+          "caption": "From Pella, Alexander launched the conquest of Persia; his generals divided his empire after his death."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/alexander.webp",
+            "caption": "Bust of Alexander the Great",
+            "kind": "bust",
+            "width": 635,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/alexander-mosaic.webp",
+            "caption": "Alexander the Great — detail of the Alexander Mosaic",
+            "kind": "bust",
+            "width": 570,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "d11-berenice",
+        "dateLabel": "305–246 BC",
+        "name": "King of the South vs. North & Berenice's Marriage",
+        "shortLabel": "Antioch — Berenice's Marriage & Betrayal",
+        "line1": "South & North",
+        "line2": "Berenice",
+        "height": 2400000,
+        "color": "#f472b6",
+        "place": "Alexandria, Egypt ↔ Antioch, Syria",
+        "verseLabel": "Daniel 11:5–6",
+        "verseText": "“And the king of the south shall be strong, and one of his princes; and he shall be strong above him… for the king’s daughter of the south shall come to the king of the north to make an agreement: but she shall not retain the power of the arm…”",
+        "scripture": "The King of the South would become strong, and one of his princes would become even stronger. Later the daughter of the King of the South would go to the King of the North to make an agreement, but she and those who supported her would be given up.",
+        "rulers": "Ptolemy I, Seleucus I, Ptolemy II, Berenice, Antiochus II, Laodice",
+        "history": "Ptolemy I ruled Egypt from Alexandria, and Seleucus I, who had taken refuge with him, founded an even larger kingdom, with Antioch as its capital. In 252 BC Ptolemy II gave his daughter Berenice in marriage to Antiochus II to make peace. In 246 BC Antiochus II died, and Berenice and her infant son were murdered. Ancient accounts blame Antiochus's former wife Laodice, accusing her of poisoning him and arranging their deaths.",
+        "shortScripture": "The South grows strong; one prince grows stronger. The South's daughter marries the North and is betrayed.",
+        "shortHistory": "Ptolemy I and Seleucus I; Berenice marries Antiochus II (252 BC) and is murdered (246 BC).",
+        "secondary": [
+          {
+            "name": "Alexandria — Ptolemy I, King of the South",
+            "dateLabel": "305–282 BC",
+            "lon": 29.9187,
+            "lat": 31.2001,
+            "labelOffset": [
+              0,
+              22
+            ]
+          },
+          {
+            "name": "Antioch — Seleucus I, King of the North",
+            "dateLabel": "300 BC",
+            "lon": 36.1606,
+            "lat": 36.2021,
+            "labelOffset": [
+              0,
+              -34
+            ]
+          }
+        ],
+        "labelOffset": [
+          0,
+          22
+        ],
+        "step": 3,
+        "lon": 36.1606,
+        "lat": 36.2021,
+        "yearStart": -305,
+        "yearEnd": -246,
+        "chartDate": "305–246 BC",
+        "mathBadge": "Daniel 11:5–6",
+        "summary": "Ptolemy I ruled Egypt from Alexandria, and Seleucus I, who had taken refuge with him, founded an even larger kingdom, with Antioch as its capital. In 252 BC Ptolemy II gave his daughter Berenice in marriage to Antiochus II to make peace. In 246 BC Antiochus II died, and Berenice and her infant son were murdered. Ancient accounts blame Antiochus's former wife Laodice, accusing her of poisoning him and arranging their deaths.",
+        "refs": [
+          "Daniel 11:5-6"
+        ],
+        "scenePic": {
+          "src": "empire-seleucus-i-nicator-bust.jpg",
+          "title": "Seleucus I Nicator",
+          "ref": "Daniel 11:5–6",
+          "caption": "Seleucus I founded the northern Seleucid kingdom and its capital, Antioch."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/ptolemy1.webp",
+            "caption": "Bust of Ptolemy I Soter — Louvre",
+            "kind": "bust",
+            "width": 507,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/seleucus.webp",
+            "caption": "Bronze bust of Seleucus I Nicator — Naples",
+            "kind": "bust",
+            "width": 533,
+            "height": 760
+          },
+          {
+            "src": "/bible-release5/img/ptolemy2.webp",
+            "caption": "Head of Ptolemy II Philadelphus — Walters Art Museum",
+            "kind": "bust",
+            "width": 676,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "d11-raphia",
+        "dateLabel": "246–217 BC",
+        "name": "Revenge Invasion & Battle of Raphia",
+        "shortLabel": "Raphia — Ptolemy IV Defeats Antiochus III",
+        "line1": "Revenge &",
+        "line2": "Battle of Raphia",
+        "height": 1800000,
+        "color": "#22c55e",
+        "place": "Raphia, near Gaza; Antioch; Alexandria",
+        "verseLabel": "Daniel 11:7–12",
+        "verseText": "“But out of a branch of her roots shall one stand up in his estate, which shall come with an army, and shall enter into the fortress of the king of the north… And the king of the south shall be moved with choler, and shall come forth and fight with him… but the multitude shall be given into his hand.”",
+        "scripture": "One from her own family would invade the fortress of the King of the North and carry treasure back to Egypt. Later the North would gather a huge army, and the enraged King of the South would defeat it, yet gain no lasting strength from his victory.",
+        "rulers": "Ptolemy III Euergetes; Seleucus II; Ptolemy IV Philopator; Antiochus III the Great",
+        "history": "In 246 BC Berenice's brother Ptolemy III invaded the Seleucid kingdom, took Antioch, and brought a great amount of treasure back to Egypt. Decades later Antiochus III advanced south. On June 22, 217 BC, Ptolemy IV defeated Antiochus III at the Battle of Raphia near Gaza, one of the largest battles of the ancient world, in which both armies used war elephants. Ptolemy IV did not follow up his victory, and Egypt soon faced internal revolt.",
+        "shortScripture": "Her kinsman invades the North and carries spoils to Egypt; later the South defeats a huge northern army.",
+        "shortHistory": "Ptolemy III invades Antioch (246 BC); Ptolemy IV defeats Antiochus III at Raphia (217 BC).",
+        "secondary": [
+          {
+            "name": "Antioch — Ptolemy III's Revenge Invasion",
+            "dateLabel": "246 BC",
+            "lon": 36.1606,
+            "lat": 36.2021,
+            "labelOffset": [
+              0,
+              -34
+            ]
+          },
+          {
+            "name": "Alexandria — Egyptian Spoils Brought Home",
+            "dateLabel": "246–245 BC",
+            "lon": 29.9187,
+            "lat": 31.2001,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          }
+        ],
+        "step": 4,
+        "lon": 34.255,
+        "lat": 31.287,
+        "yearStart": -246,
+        "yearEnd": -217,
+        "chartDate": "246–217 BC",
+        "mathBadge": "Daniel 11:7–12",
+        "summary": "In 246 BC Berenice's brother Ptolemy III invaded the Seleucid kingdom, took Antioch, and brought a great amount of treasure back to Egypt. Decades later Antiochus III advanced south. On June 22, 217 BC, Ptolemy IV defeated Antiochus III at the Battle of Raphia near Gaza, one of the largest battles of the ancient world, in which both armies used war elephants. Ptolemy IV did not follow up his victory, and Egypt soon faced internal revolt.",
+        "refs": [
+          "Daniel 11:7-12"
+        ],
+        "scenePic": {
+          "src": "empire-alexandria-ptolemy-bust-ruins.jpg",
+          "title": "Ptolemy I Soter, Founder of the Ptolemaic Dynasty",
+          "ref": "Daniel 11:7–12",
+          "caption": "Ptolemy's descendants Ptolemy III and Ptolemy IV ruled Egypt during these wars."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/ptolemy3.webp",
+            "caption": "Coin of Ptolemy III Euergetes",
+            "kind": "coin",
+            "width": 720,
+            "height": 397
+          },
+          {
+            "src": "/bible-release5/img/ptolemy4.webp",
+            "caption": "Gold coin of Ptolemy IV Philopator",
+            "kind": "coin",
+            "width": 720,
+            "height": 720
+          },
+          {
+            "src": "/bible-release5/img/antiochus3.webp",
+            "caption": "Portrait of Antiochus III the Great — historical engraving",
+            "kind": "bust",
+            "width": 457,
+            "height": 599
+          }
+        ]
+      },
+      {
+        "id": "d11-panium",
+        "dateLabel": "200–190 BC",
+        "name": "Battle of Panium, Cleopatra I & Rome at Magnesia",
+        "shortLabel": "Panium — Antiochus III Defeats Egypt",
+        "line1": "Panium &",
+        "line2": "Magnesia",
+        "height": 2200000,
+        "color": "#fb923c",
+        "place": "Panium (Banias); Jerusalem; Alexandria; Magnesia, Asia Minor",
+        "verseLabel": "Daniel 11:13–19",
+        "verseText": "“For the king of the north shall return, and shall set forth a multitude greater than the former… and he shall stand in the glorious land… and he shall give him the daughter of women… but she shall not stand on his side… After this shall he turn his face unto the isles… but a prince for his own behalf shall cause the reproach offered by him to cease…”",
+        "scripture": "The King of the North would return with a greater army and stand in the Glorious Land. He would give his daughter in marriage to gain control over Egypt, but she would not side with him. He would then turn to the coastlands, where a commander would end his arrogance.",
+        "rulers": "Antiochus III the Great; Ptolemy V; Cleopatra I; Lucius Cornelius Scipio",
+        "history": "Antiochus III defeated the Egyptian army at Panium in 200 BC, and by 198 BC Judea was under Seleucid rule. He gave his daughter Cleopatra I to Ptolemy V (winter of 194–193 BC), but she sided with her husband and Egypt. Antiochus then seized islands and coastal cities in the Aegean and crossed into Greece. The Roman consul Lucius Cornelius Scipio crushed him at the Battle of Magnesia in 190 BC. Antiochus III was killed in 187 BC while trying to plunder a temple in the East.",
+        "shortScripture": "The North returns, takes the Glorious Land, and gives his daughter in marriage; a commander stops him in the coastlands.",
+        "shortHistory": "Panium (200 BC); Cleopatra I marries Ptolemy V (194–193 BC); Rome wins at Magnesia (190 BC).",
+        "secondary": [
+          {
+            "name": "Jerusalem — Judea Passes to the Seleucids",
+            "dateLabel": "200–198 BC",
+            "lon": 35.2353,
+            "lat": 31.778,
+            "labelOffset": [
+              0,
+              22
+            ]
+          },
+          {
+            "name": "Alexandria — Cleopatra I Marries Ptolemy V",
+            "dateLabel": "194–193 BC",
+            "lon": 29.9187,
+            "lat": 31.2001,
+            "labelOffset": [
+              0,
+              22
+            ]
+          },
+          {
+            "name": "Magnesia — Rome Defeats Antiochus III",
+            "dateLabel": "190 BC",
+            "lon": 27.428,
+            "lat": 38.614,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          }
+        ],
+        "step": 5,
+        "lon": 35.6944,
+        "lat": 33.2486,
+        "yearStart": -200,
+        "yearEnd": -190,
+        "chartDate": "200–190 BC",
+        "mathBadge": "Daniel 11:13–19",
+        "summary": "Antiochus III defeated the Egyptian army at Panium in 200 BC, and by 198 BC Judea was under Seleucid rule. He gave his daughter Cleopatra I to Ptolemy V (winter of 194–193 BC), but she sided with her husband and Egypt. Antiochus then seized islands and coastal cities in the Aegean and crossed into Greece. The Roman consul Lucius Cornelius Scipio crushed him at the Battle of Magnesia in 190 BC. Antiochus III was killed in 187 BC while trying to plunder a temple in the East.",
+        "refs": [
+          "Daniel 11:13-19"
+        ],
+        "scenePic": {
+          "src": "pergamum-acropolis-altar-hill.jpg",
+          "title": "Pergamum in Asia Minor",
+          "ref": "Daniel 11:13–19",
+          "caption": "Pergamum, near Magnesia, allied with Rome against Antiochus III before his defeat at Magnesia in 190 BC."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/antiochus3.webp",
+            "caption": "Portrait of Antiochus III the Great — historical engraving",
+            "kind": "bust",
+            "width": 457,
+            "height": 599
+          },
+          {
+            "src": "/bible-release5/img/antiochus3-coin.webp",
+            "caption": "Coin of Antiochus III the Great",
+            "kind": "coin",
+            "width": 720,
+            "height": 701
+          },
+          {
+            "src": "/bible-release5/img/scipio.webp",
+            "caption": "Bust traditionally identified as Scipio Africanus — historical engraving",
+            "kind": "bust",
+            "width": 584,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "d11-antiochus4",
+        "dateLabel": "187–169 BC",
+        "name": "Tax Collector & Antiochus IV Epiphanes",
+        "shortLabel": "Memphis — Antiochus IV Invades Egypt",
+        "line1": "Seleucus IV &",
+        "line2": "Antiochus IV",
+        "height": 2200000,
+        "color": "#a855f7",
+        "place": "Antioch → Jerusalem → Memphis, Egypt",
+        "verseLabel": "Daniel 11:20–28",
+        "verseText": "“Then shall stand up in his estate a raiser of taxes… within few days he shall be destroyed, neither in anger, nor in battle. And in his estate shall stand up a vile person, to whom they shall not give the honour of the kingdom… obtain the kingdom by flatteries… Then shall he return into his land with great riches; and his heart shall be against the holy covenant…”",
+        "scripture": "A raiser of taxes would fall, neither in anger nor in battle. A contemptible person who had not been given royal honor would seize the kingdom by flattery, invade Egypt with deceit, and return with great riches, hostile to the holy covenant.",
+        "rulers": "Seleucus IV Philopator; Heliodorus; Antiochus IV Epiphanes; Ptolemy VI",
+        "history": "Seleucus IV needed money to pay Rome and sent Heliodorus to seize the treasury of the Jerusalem Temple. Seleucus IV was assassinated in 175 BC, not killed in battle. His brother Antiochus IV Epiphanes bypassed the rightful heir, Demetrius, and won the throne through alliances and intrigue. In 170–169 BC he invaded Egypt and took Memphis. Returning north in 169 BC, he plundered the Temple in Jerusalem.",
+        "shortScripture": "A raiser of taxes falls quietly; a contemptible ruler takes power by flattery and invades Egypt.",
+        "shortHistory": "Seleucus IV is assassinated (175 BC); Antiochus IV takes the throne and invades Egypt (170–169 BC).",
+        "secondary": [
+          {
+            "name": "Antioch — Seleucus IV Assassinated",
+            "dateLabel": "175 BC",
+            "lon": 36.1606,
+            "lat": 36.2021,
+            "labelOffset": [
+              0,
+              -34
+            ]
+          },
+          {
+            "name": "Jerusalem — Heliodorus Sent to the Temple",
+            "dateLabel": "c. 178–175 BC",
+            "lon": 35.2353,
+            "lat": 31.778,
+            "labelOffset": [
+              0,
+              -34
+            ]
+          }
+        ],
+        "step": 6,
+        "lon": 31.2508,
+        "lat": 29.8447,
+        "yearStart": -187,
+        "yearEnd": -169,
+        "chartDate": "187–169 BC",
+        "mathBadge": "Daniel 11:20–28",
+        "summary": "Seleucus IV needed money to pay Rome and sent Heliodorus to seize the treasury of the Jerusalem Temple. Seleucus IV was assassinated in 175 BC, not killed in battle. His brother Antiochus IV Epiphanes bypassed the rightful heir, Demetrius, and won the throne through alliances and intrigue. In 170–169 BC he invaded Egypt and took Memphis. Returning north in 169 BC, he plundered the Temple in Jerusalem.",
+        "refs": [
+          "Daniel 11:20-28"
+        ],
+        "scenePic": {
+          "src": "ancient-jerusalem-second-temple-model.jpg",
+          "title": "Jerusalem and the Second Temple",
+          "ref": "Daniel 11:20–28",
+          "caption": "An illustration of the later Second Temple in Jerusalem, the sanctuary Antiochus IV plundered in 169 BC."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/antiochus4-coin.webp",
+            "caption": "Coin of Antiochus IV Epiphanes",
+            "kind": "coin",
+            "width": 720,
+            "height": 359
+          },
+          {
+            "src": "/bible-release5/img/dore-heliodorus.webp",
+            "caption": "Heliodorus driven from the Temple",
+            "kind": "art",
+            "width": 607,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "d11-chittim",
+        "dateLabel": "168 BC",
+        "name": "“Ships of Chittim” & the Circle in the Sand",
+        "shortLabel": "Eleusis — Rome Forces Antiochus IV Out",
+        "line1": "Ships of",
+        "line2": "Chittim",
+        "height": 1800000,
+        "color": "#ef4444",
+        "place": "Eleusis, near Alexandria, Egypt",
+        "verseLabel": "Daniel 11:29–30",
+        "verseText": "“At the time appointed he shall return, and come toward the south; but it shall not be as the former, or as the latter. For the ships of Chittim shall come against him: therefore he shall be grieved, and return, and have indignation against the holy covenant…”",
+        "scripture": "He would return to attack the South, but this time it would go differently. Ships of Chittim (Kittim) from the west would confront him, and he would turn back humiliated and vent his anger against the holy covenant.",
+        "rulers": "Antiochus IV Epiphanes; Gaius Popillius Laenas; Ptolemy VI",
+        "history": "In 168 BC Antiochus IV invaded Egypt again and approached Alexandria. At Eleusis, just outside Alexandria, the Roman envoy Gaius Popillius Laenas handed him the Senate's demand to leave Egypt. When Antiochus asked for time to consider, Popillius drew a circle around him on the ground and told him to answer before stepping out of it. Antiochus withdrew, and his anger turned against Judea and the Jewish covenant.",
+        "shortScripture": "Ships of Chittim confront him on his return to the South; he retreats and rages against the holy covenant.",
+        "shortHistory": "Roman envoy Popillius Laenas draws a circle around Antiochus IV near Alexandria and forces him out (168 BC).",
+        "secondary": [
+          {
+            "name": "Rome — Senate Sends Popillius Laenas",
+            "dateLabel": "168 BC",
+            "lon": 12.4964,
+            "lat": 41.8902,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          },
+          {
+            "name": "Alexandria — Antiochus IV Withdraws",
+            "dateLabel": "168 BC",
+            "lon": 29.9187,
+            "lat": 31.2001,
+            "labelOffset": [
+              -20,
+              34
+            ]
+          },
+          {
+            "name": "Jerusalem — Antiochus IV Turns on Judea",
+            "dateLabel": "168 BC",
+            "lon": 35.2353,
+            "lat": 31.778,
+            "labelOffset": [
+              0,
+              -34
+            ]
+          }
+        ],
+        "step": 7,
+        "lon": 29.97,
+        "lat": 31.195,
+        "yearStart": -168,
+        "yearEnd": -168,
+        "chartDate": "168 BC",
+        "mathBadge": "Daniel 11:29–30",
+        "summary": "In 168 BC Antiochus IV invaded Egypt again and approached Alexandria. At Eleusis, just outside Alexandria, the Roman envoy Gaius Popillius Laenas handed him the Senate's demand to leave Egypt. When Antiochus asked for time to consider, Popillius drew a circle around him on the ground and told him to answer before stepping out of it. Antiochus withdrew, and his anger turned against Judea and the Jewish covenant.",
+        "refs": [
+          "Daniel 11:29-30"
+        ],
+        "scenePic": {
+          "src": "danite-phoenician-mediterranean-ships.jpg",
+          "title": "Ancient Ships of the Mediterranean",
+          "ref": "Daniel 11:29–30",
+          "caption": "An illustration of ancient Mediterranean shipping, the sea route by which Rome's envoys reached Egypt."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/scipio.webp",
+            "caption": "Bust traditionally identified as Scipio Africanus — historical engraving",
+            "kind": "bust",
+            "width": 584,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "id": "d11-maccabees",
+        "dateLabel": "167–164 BC",
+        "name": "Temple Desecrated & Maccabean Revolt",
+        "shortLabel": "Jerusalem — Second Temple Desecrated & Rededicated",
+        "line1": "Temple &",
+        "line2": "Maccabees",
+        "height": 700000,
+        "color": "#2dd4bf",
+        "place": "Jerusalem — Second Temple; Modi'in, Judea",
+        "verseLabel": "Daniel 11:31–35",
+        "verseText": "“And arms shall stand on his part, and they shall pollute the sanctuary of strength, and shall take away the daily sacrifice, and they shall place the abomination that maketh desolate… but the people that do know their God shall be strong, and do exploits.”",
+        "scripture": "His forces would profane the sanctuary fortress, stop the daily sacrifice, and set up the abomination that makes desolate. Yet the people who know their God would stand firm and act, even though some of the wise would suffer and fall.",
+        "rulers": "Antiochus IV Epiphanes; Mattathias; Judas Maccabeus",
+        "history": "In December 167 BC Antiochus IV outlawed worship according to the Torah, halted the daily sacrifices, and erected an altar to Zeus Olympios on the Temple altar in Jerusalem. The priest Mattathias began the Maccabean Revolt at Modi'in, and his son Judas Maccabeus led the Jewish fighters to victory. They cleansed and rededicated the Temple in December 164 BC, the first Hanukkah (John 10:22). Antiochus IV died in Persia the same year.",
+        "shortScripture": "The sanctuary is profaned and daily sacrifice stopped; those who know their God stand firm.",
+        "shortHistory": "Antiochus IV desecrates the Temple (167 BC); the Maccabees rededicate it (December 164 BC).",
+        "extraNote": "Jesus later used the words “the abomination of desolation, spoken of by Daniel the prophet” to warn of a further desolation of Jerusalem (Matthew 24:15; Luke 21:20), which came with the Roman armies in AD 66–70.",
+        "refs": [
+          "Daniel 11:31-35",
+          "Daniel 8:11-13",
+          "John 10:22"
+        ],
+        "secondary": [
+          {
+            "name": "Modi'in — Mattathias Begins the Revolt",
+            "dateLabel": "167 BC",
+            "lon": 35.043,
+            "lat": 31.933,
+            "labelOffset": [
+              0,
+              -16
+            ]
+          },
+          {
+            "name": "Antioch — Antiochus IV's Decrees",
+            "dateLabel": "167 BC",
+            "lon": 36.1606,
+            "lat": 36.2021,
+            "labelOffset": [
+              0,
+              -34
+            ]
+          }
+        ],
+        "step": 8,
+        "lon": 35.2353,
+        "lat": 31.778,
+        "yearStart": -167,
+        "yearEnd": -164,
+        "chartDate": "167–164 BC",
+        "mathBadge": "Daniel 11:31–35",
+        "summary": "In December 167 BC Antiochus IV outlawed worship according to the Torah, halted the daily sacrifices, and erected an altar to Zeus Olympios on the Temple altar in Jerusalem. The priest Mattathias began the Maccabean Revolt at Modi'in, and his son Judas Maccabeus led the Jewish fighters to victory. They cleansed and rededicated the Temple in December 164 BC, the first Hanukkah (John 10:22). Antiochus IV died in Persia the same year.",
+        "scenePic": {
+          "src": "maccabees-temple-hanukkah.jpg",
+          "title": "The Maccabees Rededicate the Temple · 164 BC",
+          "ref": "Daniel 11:31–35",
+          "caption": "Judas Maccabeus and his followers restored worship in the Second Temple in December 164 BC."
+        },
+        "visuals": [
+          {
+            "src": "/bible-release5/img/maccabees.webp",
+            "caption": "Judas Maccabeus before the army of Nicanor",
+            "kind": "art",
+            "width": 720,
+            "height": 580
+          },
+          {
+            "src": "/bible-release5/img/menorah.webp",
+            "caption": "Temple menorah carried in triumph — Arch of Titus",
+            "kind": "art",
+            "width": 455,
+            "height": 694
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "name": "Xerxes I Invades Greece",
+        "dateLabel": "481–480 BC",
+        "color": "#f59e0b",
+        "to": 0,
+        "points": [
+          [
+            48.2578,
+            32.19
+          ],
+          [
+            44.4209,
+            32.5355
+          ],
+          [
+            41.0,
+            36.5
+          ],
+          [
+            36.5,
+            38.0
+          ],
+          [
+            32.5,
+            39.5
+          ],
+          [
+            26.4,
+            40.1
+          ],
+          [
+            23.5,
+            40.6
+          ],
+          [
+            22.9,
+            39.6
+          ],
+          [
+            22.536,
+            38.796
+          ],
+          [
+            23.49,
+            37.95
+          ]
+        ],
+        "desc": "Xerxes marched from Persia across Asia Minor and the Hellespont into Greece."
+      },
+      {
+        "name": "Alexander the Great Conquers Persia",
+        "dateLabel": "334–331 BC",
+        "color": "#38bdf8",
+        "to": 1,
+        "points": [
+          [
+            22.5236,
+            40.7617
+          ],
+          [
+            26.4,
+            40.1
+          ],
+          [
+            27.3,
+            40.2
+          ],
+          [
+            29.0,
+            37.8
+          ],
+          [
+            32.5,
+            37.3
+          ],
+          [
+            36.2,
+            36.8
+          ],
+          [
+            35.5,
+            33.5
+          ],
+          [
+            34.4,
+            31.5
+          ],
+          [
+            32.3,
+            31.1
+          ],
+          [
+            31.2508,
+            29.8447
+          ],
+          [
+            34.5,
+            31.3
+          ],
+          [
+            35.8,
+            34.0
+          ],
+          [
+            36.2,
+            36.2
+          ],
+          [
+            39.0,
+            36.8
+          ],
+          [
+            43.3,
+            36.4
+          ],
+          [
+            44.4209,
+            32.5355
+          ],
+          [
+            48.2578,
+            32.19
+          ]
+        ],
+        "desc": "Alexander advanced from Pella through Asia Minor and Egypt, defeated Darius III, and entered Babylon and Susa."
+      },
+      {
+        "name": "Division — Ptolemy in Egypt",
+        "dateLabel": "323–301 BC",
+        "color": "#22c55e",
+        "to": 1,
+        "points": [
+          [
+            44.4209,
+            32.5355
+          ],
+          [
+            43.5302,
+            32.2821
+          ],
+          [
+            42.6373,
+            32.0513
+          ],
+          [
+            41.7424,
+            31.8432
+          ],
+          [
+            40.8454,
+            31.6578
+          ],
+          [
+            39.9463,
+            31.495
+          ],
+          [
+            39.0452,
+            31.3549
+          ],
+          [
+            38.1419,
+            31.2375
+          ],
+          [
+            37.2366,
+            31.1427
+          ],
+          [
+            36.3291,
+            31.0706
+          ],
+          [
+            35.4196,
+            31.0211
+          ],
+          [
+            34.508,
+            30.9943
+          ],
+          [
+            33.5943,
+            30.9901
+          ],
+          [
+            32.6786,
+            31.0086
+          ],
+          [
+            31.7607,
+            31.0498
+          ],
+          [
+            30.8407,
+            31.1136
+          ],
+          [
+            29.9187,
+            31.2001
+          ]
+        ],
+        "desc": "Ptolemy took Egypt."
+      },
+      {
+        "name": "Division — Seleucus in Syria",
+        "dateLabel": "312–301 BC",
+        "color": "#fb923c",
+        "to": 1,
+        "points": [
+          [
+            44.4209,
+            32.5355
+          ],
+          [
+            43.9476,
+            32.8615
+          ],
+          [
+            43.4686,
+            33.1745
+          ],
+          [
+            42.9838,
+            33.4747
+          ],
+          [
+            42.4933,
+            33.7619
+          ],
+          [
+            41.9971,
+            34.0362
+          ],
+          [
+            41.4952,
+            34.2977
+          ],
+          [
+            40.9875,
+            34.5462
+          ],
+          [
+            40.4741,
+            34.7818
+          ],
+          [
+            39.9549,
+            35.0045
+          ],
+          [
+            39.4301,
+            35.2143
+          ],
+          [
+            38.8995,
+            35.4112
+          ],
+          [
+            38.3632,
+            35.5952
+          ],
+          [
+            37.8211,
+            35.7663
+          ],
+          [
+            37.2733,
+            35.9245
+          ],
+          [
+            36.7198,
+            36.0697
+          ],
+          [
+            36.1606,
+            36.2021
+          ]
+        ],
+        "desc": "Seleucus took Syria and the East."
+      },
+      {
+        "name": "Division — Cassander in Macedonia",
+        "dateLabel": "323–301 BC",
+        "color": "#38bdf8",
+        "to": 1,
+        "points": [
+          [
+            44.4209,
+            32.5355
+          ],
+          [
+            42.8981,
+            32.6391
+          ],
+          [
+            41.3958,
+            32.7974
+          ],
+          [
+            39.9141,
+            33.0104
+          ],
+          [
+            38.453,
+            33.2782
+          ],
+          [
+            37.0124,
+            33.6007
+          ],
+          [
+            35.5924,
+            33.978
+          ],
+          [
+            34.193,
+            34.4101
+          ],
+          [
+            32.8142,
+            34.8968
+          ],
+          [
+            31.4559,
+            35.4383
+          ],
+          [
+            30.1181,
+            36.0346
+          ],
+          [
+            28.801,
+            36.6856
+          ],
+          [
+            27.5044,
+            37.3913
+          ],
+          [
+            26.2283,
+            38.1518
+          ],
+          [
+            24.9728,
+            38.967
+          ],
+          [
+            23.7379,
+            39.837
+          ],
+          [
+            22.5236,
+            40.7617
+          ]
+        ],
+        "desc": "Cassander held Macedonia and Greece."
+      },
+      {
+        "name": "Division — Lysimachus in Thrace",
+        "dateLabel": "323–301 BC",
+        "color": "#a855f7",
+        "to": 1,
+        "points": [
+          [
+            44.4209,
+            32.5355
+          ],
+          [
+            43.3554,
+            33.1204
+          ],
+          [
+            42.2848,
+            33.6943
+          ],
+          [
+            41.2093,
+            34.2571
+          ],
+          [
+            40.1287,
+            34.8089
+          ],
+          [
+            39.0431,
+            35.3497
+          ],
+          [
+            37.9525,
+            35.8794
+          ],
+          [
+            36.8568,
+            36.3981
+          ],
+          [
+            35.7561,
+            36.9058
+          ],
+          [
+            34.6504,
+            37.4024
+          ],
+          [
+            33.5397,
+            37.888
+          ],
+          [
+            32.424,
+            38.3626
+          ],
+          [
+            31.3032,
+            38.8261
+          ],
+          [
+            30.1775,
+            39.2787
+          ],
+          [
+            29.0467,
+            39.7201
+          ],
+          [
+            27.9108,
+            40.1506
+          ],
+          [
+            26.77,
+            40.57
+          ]
+        ],
+        "desc": "Lysimachus held Thrace."
+      },
+      {
+        "name": "Berenice Travels to Antioch for Marriage",
+        "dateLabel": "252 BC",
+        "color": "#f472b6",
+        "to": 2,
+        "points": [
+          [
+            29.9187,
+            31.2001
+          ],
+          [
+            32.5,
+            31.2
+          ],
+          [
+            34.4,
+            31.6
+          ],
+          [
+            35.1,
+            32.8
+          ],
+          [
+            35.6,
+            33.9
+          ],
+          [
+            35.9,
+            34.9
+          ],
+          [
+            36.1606,
+            36.2021
+          ]
+        ],
+        "desc": "Ptolemy II sent his daughter Berenice from Alexandria to marry Antiochus II."
+      },
+      {
+        "name": "Seleucus I Returns from Egypt",
+        "dateLabel": "312 BC",
+        "color": "#fb923c",
+        "to": 2,
+        "points": [
+          [
+            29.9187,
+            31.2001
+          ],
+          [
+            30.4143,
+            31.3811
+          ],
+          [
+            30.8959,
+            31.5796
+          ],
+          [
+            31.3634,
+            31.7956
+          ],
+          [
+            31.8168,
+            32.0293
+          ],
+          [
+            32.2562,
+            32.2805
+          ],
+          [
+            32.6815,
+            32.5492
+          ],
+          [
+            33.0927,
+            32.8355
+          ],
+          [
+            33.4898,
+            33.1393
+          ],
+          [
+            33.8729,
+            33.4607
+          ],
+          [
+            34.2419,
+            33.7997
+          ],
+          [
+            34.5969,
+            34.1562
+          ],
+          [
+            34.9378,
+            34.5303
+          ],
+          [
+            35.2646,
+            34.9219
+          ],
+          [
+            35.5773,
+            35.3311
+          ],
+          [
+            35.876,
+            35.7578
+          ],
+          [
+            36.1606,
+            36.2021
+          ]
+        ],
+        "desc": "Seleucus, who had found refuge with Ptolemy I in Egypt, returned east to recover and expand his kingdom."
+      },
+      {
+        "name": "Ptolemy III Invades the North",
+        "dateLabel": "246 BC",
+        "color": "#22c55e",
+        "to": 3,
+        "points": [
+          [
+            29.9187,
+            31.2001
+          ],
+          [
+            32.5,
+            31.2
+          ],
+          [
+            34.4,
+            31.6
+          ],
+          [
+            35.1,
+            32.8
+          ],
+          [
+            35.6,
+            33.9
+          ],
+          [
+            35.9,
+            34.9
+          ],
+          [
+            36.1606,
+            36.2021
+          ]
+        ],
+        "desc": "Ptolemy III invaded Syria to avenge his sister Berenice."
+      },
+      {
+        "name": "Ptolemy III Carries Spoils to Egypt",
+        "dateLabel": "246–245 BC",
+        "color": "#86efac",
+        "to": 3,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            35.8643,
+            35.7724
+          ],
+          [
+            35.5554,
+            35.3584
+          ],
+          [
+            35.2341,
+            34.9599
+          ],
+          [
+            34.9002,
+            34.5771
+          ],
+          [
+            34.5539,
+            34.2098
+          ],
+          [
+            34.195,
+            33.8582
+          ],
+          [
+            33.8237,
+            33.5222
+          ],
+          [
+            33.4398,
+            33.2017
+          ],
+          [
+            33.0434,
+            32.8969
+          ],
+          [
+            32.6346,
+            32.6077
+          ],
+          [
+            32.2132,
+            32.3341
+          ],
+          [
+            31.7793,
+            32.0761
+          ],
+          [
+            31.3329,
+            31.8337
+          ],
+          [
+            30.874,
+            31.6069
+          ],
+          [
+            30.4026,
+            31.3957
+          ],
+          [
+            29.9187,
+            31.2001
+          ]
+        ],
+        "desc": "Ptolemy III returned to Egypt with captives, idols, and treasure."
+      },
+      {
+        "name": "Antiochus III Advances to Raphia",
+        "dateLabel": "219–217 BC",
+        "color": "#fb923c",
+        "to": 3,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            35.9,
+            34.9
+          ],
+          [
+            35.6,
+            33.9
+          ],
+          [
+            35.1,
+            32.8
+          ],
+          [
+            34.5,
+            31.6
+          ],
+          [
+            34.255,
+            31.287
+          ]
+        ],
+        "desc": "Antiochus III marched south through Coele-Syria to Raphia."
+      },
+      {
+        "name": "Ptolemy IV Marches to Raphia",
+        "dateLabel": "217 BC",
+        "color": "#22c55e",
+        "to": 3,
+        "points": [
+          [
+            29.9187,
+            31.2001
+          ],
+          [
+            32.55,
+            31.05
+          ],
+          [
+            34.255,
+            31.287
+          ]
+        ],
+        "desc": "Ptolemy IV met and defeated Antiochus III at Raphia."
+      },
+      {
+        "name": "Antiochus III Takes Judea after Panium",
+        "dateLabel": "200–198 BC",
+        "color": "#fb923c",
+        "to": 4,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            36.3,
+            34.8
+          ],
+          [
+            36.0,
+            33.8
+          ],
+          [
+            35.6944,
+            33.2486
+          ],
+          [
+            35.5,
+            32.7
+          ],
+          [
+            35.2353,
+            31.778
+          ]
+        ],
+        "desc": "After defeating Egypt at Panium, Antiochus III took control of Judea."
+      },
+      {
+        "name": "Cleopatra I Goes to Egypt",
+        "dateLabel": "194–193 BC",
+        "color": "#f472b6",
+        "to": 4,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            35.6415,
+            36.0504
+          ],
+          [
+            35.1396,
+            35.8772
+          ],
+          [
+            34.655,
+            35.6826
+          ],
+          [
+            34.1875,
+            35.4666
+          ],
+          [
+            33.7372,
+            35.229
+          ],
+          [
+            33.3041,
+            34.97
+          ],
+          [
+            32.8881,
+            34.6896
+          ],
+          [
+            32.4894,
+            34.3877
+          ],
+          [
+            32.1079,
+            34.0644
+          ],
+          [
+            31.7436,
+            33.7195
+          ],
+          [
+            31.3964,
+            33.3533
+          ],
+          [
+            31.0665,
+            32.9656
+          ],
+          [
+            30.7538,
+            32.5564
+          ],
+          [
+            30.4582,
+            32.1257
+          ],
+          [
+            30.1799,
+            31.6736
+          ],
+          [
+            29.9187,
+            31.2001
+          ]
+        ],
+        "desc": "Antiochus III gave his daughter Cleopatra I in marriage to Ptolemy V."
+      },
+      {
+        "name": "Antiochus III Turns West to the Coastlands",
+        "dateLabel": "197–190 BC",
+        "color": "#fb923c",
+        "to": 4,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            35.0,
+            36.6
+          ],
+          [
+            32.0,
+            36.4
+          ],
+          [
+            28.0,
+            37.0
+          ],
+          [
+            26.5,
+            38.5
+          ],
+          [
+            26.2,
+            40.0
+          ],
+          [
+            23.5,
+            38.8
+          ]
+        ],
+        "desc": "Antiochus III seized coastal cities and islands and crossed into Greece."
+      },
+      {
+        "name": "Roman Army Marches to Magnesia",
+        "dateLabel": "190 BC",
+        "color": "#ef4444",
+        "to": 4,
+        "points": [
+          [
+            12.4964,
+            41.8902
+          ],
+          [
+            18.5,
+            40.4
+          ],
+          [
+            20.0,
+            40.6
+          ],
+          [
+            23.0,
+            40.6
+          ],
+          [
+            26.4,
+            40.1
+          ],
+          [
+            27.0,
+            39.4
+          ],
+          [
+            27.428,
+            38.614
+          ]
+        ],
+        "desc": "The Roman army under Lucius Cornelius Scipio crossed into Asia Minor and defeated Antiochus III at Magnesia."
+      },
+      {
+        "name": "Heliodorus Sent to the Jerusalem Temple",
+        "dateLabel": "c. 178–175 BC",
+        "color": "#fb923c",
+        "to": 5,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            36.2,
+            34.8
+          ],
+          [
+            35.9,
+            33.5
+          ],
+          [
+            35.4,
+            32.6
+          ],
+          [
+            35.2353,
+            31.778
+          ]
+        ],
+        "desc": "Seleucus IV sent Heliodorus to take the Temple treasury."
+      },
+      {
+        "name": "Antiochus IV Invades Egypt",
+        "dateLabel": "170–169 BC",
+        "color": "#a855f7",
+        "to": 5,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            35.9,
+            34.9
+          ],
+          [
+            35.6,
+            33.9
+          ],
+          [
+            35.1,
+            32.8
+          ],
+          [
+            34.4,
+            31.5
+          ],
+          [
+            33.0,
+            31.1
+          ],
+          [
+            32.55,
+            31.05
+          ],
+          [
+            31.8,
+            30.6
+          ],
+          [
+            31.2508,
+            29.8447
+          ]
+        ],
+        "desc": "Antiochus IV invaded Egypt and reached Memphis."
+      },
+      {
+        "name": "Antiochus IV Returns through Jerusalem",
+        "dateLabel": "169 BC",
+        "color": "#ef4444",
+        "to": 5,
+        "points": [
+          [
+            31.2508,
+            29.8447
+          ],
+          [
+            32.0,
+            30.8
+          ],
+          [
+            33.5,
+            31.2
+          ],
+          [
+            34.6,
+            31.5
+          ],
+          [
+            35.2353,
+            31.778
+          ],
+          [
+            35.4,
+            32.6
+          ],
+          [
+            35.9,
+            33.5
+          ],
+          [
+            36.2,
+            34.8
+          ],
+          [
+            36.1606,
+            36.2021
+          ]
+        ],
+        "desc": "On his way back to Syria, Antiochus IV plundered the Temple in Jerusalem."
+      },
+      {
+        "name": "Roman Envoys Sail to Egypt",
+        "dateLabel": "168 BC",
+        "color": "#ef4444",
+        "to": 6,
+        "points": [
+          [
+            12.4964,
+            41.8902
+          ],
+          [
+            14.5,
+            40.3
+          ],
+          [
+            15.8,
+            38.0
+          ],
+          [
+            19.0,
+            36.5
+          ],
+          [
+            23.0,
+            35.0
+          ],
+          [
+            26.5,
+            33.5
+          ],
+          [
+            29.97,
+            31.195
+          ]
+        ],
+        "desc": "Gaius Popillius Laenas and the Roman delegation reached Egypt by sea."
+      },
+      {
+        "name": "Antiochus IV Withdraws from Egypt",
+        "dateLabel": "168 BC",
+        "color": "#fb923c",
+        "to": 6,
+        "points": [
+          [
+            29.97,
+            31.195
+          ],
+          [
+            31.5,
+            31.3
+          ],
+          [
+            32.55,
+            31.05
+          ],
+          [
+            34.25,
+            31.3
+          ],
+          [
+            34.8,
+            31.6
+          ],
+          [
+            35.2353,
+            31.778
+          ],
+          [
+            35.4,
+            32.6
+          ],
+          [
+            35.9,
+            33.5
+          ],
+          [
+            36.2,
+            34.8
+          ],
+          [
+            36.1606,
+            36.2021
+          ]
+        ],
+        "desc": "Forced out of Egypt, Antiochus IV withdrew north and turned his anger against Judea."
+      },
+      {
+        "name": "Antiochus IV's Forces March on Jerusalem",
+        "dateLabel": "167 BC",
+        "color": "#ef4444",
+        "to": 7,
+        "points": [
+          [
+            36.1606,
+            36.2021
+          ],
+          [
+            36.2,
+            34.8
+          ],
+          [
+            35.9,
+            33.5
+          ],
+          [
+            35.4,
+            32.6
+          ],
+          [
+            35.2353,
+            31.778
+          ]
+        ],
+        "desc": "Seleucid forces enforced the decrees that desecrated the Temple."
+      },
+      {
+        "name": "Maccabees Retake Jerusalem",
+        "dateLabel": "167–164 BC",
+        "color": "#2dd4bf",
+        "to": 7,
+        "points": [
+          [
+            35.043,
+            31.933
+          ],
+          [
+            35.118,
+            31.883
+          ],
+          [
+            35.18,
+            31.82
+          ],
+          [
+            35.2353,
+            31.778
+          ]
+        ],
+        "desc": "The revolt began at Modi'in, and Judas Maccabeus led his followers into Jerusalem to cleanse the Temple."
+      }
+    ],
+    "notes": [
+      {
+        "title": "Why Even Skeptics Admitted Daniel 11 Matches History (Porphyry, 3rd Century AD)",
+        "paragraphs": [
+          {
+            "label": "",
+            "text": "The 3rd-century AD pagan philosopher Porphyry recognized that Daniel 11:1–35 matched Persian, Greek, Ptolemaic, and Seleucid history down to specific marriages, battles, and betrayals. His account survives mainly through Jerome's Commentary on Daniel. Porphyry did not dispute the match; he argued that the detail meant the book must have been written after the events, in the time of Antiochus IV. Christians who hold to the book's own account understand it as prophecy given to Daniel in the 6th century BC."
+          }
+        ],
+        "refs": [
+          "Daniel 10:1"
+        ]
+      },
+      {
+        "title": "What About Verses 36–45? Viewpoints on the Final 10 Verses",
+        "paragraphs": [
+          {
+            "label": "",
+            "text": "Christians differ on these final ten verses. The eight stops above cover Daniel 11:1–35, where the correspondence with ancient history is most widely agreed. The labeled readings below set out the main viewpoints in full, so a reader can compare them and decide."
+          }
+        ],
+        "refs": [
+          "Daniel 11:36-45"
+        ],
+        "viewpoints": [
+          {
+            "label": "Antiochus IV View",
+            "span": "About 175–164 BC",
+            "paragraphs": [
+              "This reading keeps verses 36–45 with Antiochus IV Epiphanes, the Seleucid king already in view in verses 21–35. The king who “shall do according to his will” and “exalt himself, and magnify himself above every god” is the same ruler who stopped the daily sacrifice and placed the abomination of desolation in the Temple.",
+              "Verses 37–39 are read against his religious policy. He did not regard the God of his fathers, magnified himself above all, and honored “the God of forces” and a god his fathers knew not, with gold, silver, precious stones, and pleasant things. He dealt with strongholds by means of a strange god, caused those who acknowledged him to rule over many, and divided the land for gain. His coins style him Theos Epiphanes, “God Manifest,” and in December 167 BC an altar to Zeus Olympios was set on the altar of the Jerusalem Temple.",
+              "Verses 40–43 are read as his later wars: the king of the south pushes at him, the king of the north comes against him, he enters the glorious land, stretches out his hand over the countries, and Egypt does not escape. He takes power over the treasures of Egypt, and the Libyans and Ethiopians are at his steps.",
+              "Verse 45 says he plants the tabernacles of his palace between the seas in the glorious holy mountain, yet comes to his end, and none shall help him. Ancient accounts say Antiochus died in Persia in 164 BC, not between the seas on the holy mountain. Readers who hold this view treat the closing verse as a statement of his downfall rather than a precise place of death. Critics have used the mismatch to argue that the chapter was written near his lifetime and looked for an end that did not arrive as the verse describes. Those who hold the book’s own date, in the sixth century BC, still read the verses as prophecy, and they note that the place of his death is the point where this reading is hardest to match."
+            ]
+          },
+          {
+            "label": "Herod the Great View",
+            "span": "About 37–4 BC",
+            "paragraphs": [
+              "A smaller number of readers see verse 36 as a turn from Antiochus IV to Herod the Great, the Idumean king who ruled Judea under Rome from 37 to 4 BC.",
+              "Herod did according to his own will inside his kingdom. He magnified himself, rebuilt the Temple in Jerusalem on a grand scale, and at the same time served Rome and honored Roman power. Readers of this view connect “the desire of women” and the disregard of the God of his fathers with his marriages, his suspicion, and his violence toward his own household. Matthew 2 records that, after the wise men did not return to him, he killed the male children in Bethlehem and its borders.",
+              "The later verses, the clash of the king of the south and the king of the north, the entry into the glorious land, Egypt, and the end “between the seas in the glorious holy mountain,” are harder to fit to Herod’s reign. He died at Jericho in 4 BC, and no campaign of his matches verses 40–45 in the way verses 21–35 match Antiochus. This view is therefore usually limited to the opening verses of the passage, and it is included here so the minority reading can be compared with the others."
+            ]
+          },
+          {
+            "label": "First-Century Rome View",
+            "span": "Pagan Rome, ending AD 70",
+            "paragraphs": [
+              "This reading sees verse 36 as a transition from the Seleucid kings to pagan Rome. The king who does according to his will is the Roman power. Rome exalted itself, its emperors received divine honors, and it spoke against the God of gods. It prospered “till the indignation be accomplished.”",
+              "Verses 37–39 are read as Rome’s religion and rule: it did not regard the God of its fathers in the sense of the covenant God, honored the god of forces, held the strongholds, caused its clients to rule over many, and divided the land for gain.",
+              "The “time of the end” in verse 40 is read as the end of the Jewish age, not the end of the world. The king of the south and the king of the north push and come against him, he enters the glorious land, and many countries are overthrown. Edom, Moab, and the chief of the children of Ammon escape. He stretches out his hand on the countries, Egypt does not escape, and he has power over Egypt’s treasures. Tidings out of the east and out of the north trouble him, and he goes forth with great fury.",
+              "The sequence is carried to the Roman war and the fall of Jerusalem in AD 70. Jesus spoke of “the abomination of desolation, spoken of by Daniel the prophet,” standing in the holy place, and told those in Judea to flee to the mountains (Matthew 24:15–16). Verse 45, the end of the king with none to help him, is read as the end of that Roman assault on the holy city and the close of the age that followed the ministry of Jesus."
+            ]
+          },
+          {
+            "label": "Historicist View",
+            "span": "Pagan Rome through medieval Christendom, to 1798",
+            "paragraphs": [
+              "This reading follows the power of Daniel 11 past pagan Rome into the long period of medieval Christendom. After Rome, the king of verses 36–39 is a later religious and political power that did according to its will, exalted itself, and magnified itself above every god.",
+              "Verse 36 says he shall speak marvelous things against the God of gods and prosper till the indignation is accomplished. Verses 37–38 say he shall not regard the God of his fathers, nor the desire of women, nor any god, but shall honor the God of forces, a god whom his fathers knew not, with gold, silver, precious stones, and pleasant things. Verse 39 says he shall act in the strongest holds with a strange god, acknowledge and increase it with glory, cause them to rule over many, and divide the land for gain. Historicist readers apply these marks to the medieval church-state power that claimed authority over kings and divided lands.",
+              "Verses 40–45 move to “the time of the end.” The king of the south pushes at him, and the king of the north comes against him like a whirlwind, with chariots, horsemen, and many ships, overflowing the countries. He enters the glorious land, and many are overthrown, while Edom, Moab, and Ammon escape. Egypt does not escape, and the Libyans and Ethiopians are at his steps. Tidings from the east and the north trouble him, and he goes out with great fury to destroy many. He plants the tabernacles of his palace between the seas in the glorious holy mountain, yet he comes to his end, and none shall help him.",
+              "The historicist timeline carries this power to 1798, when it received a deadly wound and the long prophetic period associated with it closed. The kings of the south and of the north in these last verses are read as later powers pressing that ruler at the time of the end, and verse 45 is read as his final overthrow, when none shall help him."
+            ]
+          },
+          {
+            "label": "Futurist View",
+            "span": "A future king at the time of the end",
+            "paragraphs": [
+              "This reading treats verses 36–45 as still future. The willful king is an end-time ruler, often called the antichrist, who has not yet appeared in the way these verses describe.",
+              "He shall do according to his will, exalt himself, and magnify himself above every god, and speak marvelous things against the God of gods. He shall not regard the God of his fathers, nor the desire of women, nor any god, for he shall magnify himself above all. In his estate he shall honor the God of forces, and a god whom his fathers knew not, with gold, silver, precious stones, and pleasant things. He shall deal with the strongest holds by a strange god, cause those who acknowledge him to rule over many, and divide the land for gain.",
+              "Verse 40 opens “at the time of the end.” The king of the south pushes at him, and the king of the north comes against him like a whirlwind, with chariots, horsemen, and many ships. He enters the countries and overflows them, enters the glorious land, and overthrows many countries, while Edom, Moab, and the chief of the children of Ammon escape. Egypt does not escape. He has power over the treasures of gold and silver and all the precious things of Egypt, and the Libyans and Ethiopians are at his steps. Tidings out of the east and out of the north trouble him, and he goes forth with great fury to destroy and utterly to make away many. He plants the tabernacles of his palace between the seas in the glorious holy mountain, yet he comes to his end, and none shall help him.",
+              "Futurist readers connect this king with the end-time ruler in Daniel 7, with the covenant and the abomination in Daniel 9:27, and with the man of sin who opposes and exalts himself above all that is called God and sits in the temple of God, showing himself that he is God (2 Thessalonians 2:3–4). Daniel 12 follows at once with a time of trouble such as never was, and with the resurrection. In this view, that close belongs to the same end-time sequence as verses 36–45."
+            ]
+          }
+        ]
+      }
+    ],
+    "credit": ""
+  }
+}
