@@ -41,20 +41,47 @@ The Commerce checkout payment is recorded under the `cs_` id. Stripe then sends 
 
 | New purchase | Earlier subscription | Result |
 | --- | --- | --- |
-| Member | any live package | package stops renewing |
-| one package | live Member | Member stops renewing (downgrade) |
-| one package | same package again | older one stops renewing |
+| Member | any live package | package ends now, unused time credited |
+| one package | live Member | Member ends now, unused time credited (downgrade) |
+| one package | same package again | refused before Checkout; in a race the older one ends now with credit |
 | one package | a different package | both keep renewing |
 
-"Stops renewing" means `Billing::scheduleEndAtPeriodEnd()`: Stripe is set to `cancel_at_period_end` and the local `field_cancel_at_period_end` flag is set. Access from the replaced subscription lasts until its paid period ends. If Stripe does not confirm, the replacement is retried (see below).
-
-**Policy decision for Lee:** there is no proration or refund. On an upgrade or downgrade the old subscription stops renewing at the end of its paid period, so the customer pays both plans for that month without proration. The alternative (cancel the old subscription immediately, with or without a prorated credit) is not implemented. Lee should confirm which policy he wants before Commerce is turned on.
+Replaced subscriptions now end immediately and the unused paid time is credited (see "Prorated plan switches" below). A signed-in buyer who already pays for the same plan is turned away before Checkout; replacement of the same plan only handles two checkouts paid in a race. `Billing::scheduleEndAtPeriodEnd()` survives only for replacement lists saved before this change.
+### Prorated plan switches
+On Dec 28, 2026 Lee chose: "Prorate the switch so they only pay the difference." `gs_commerce\src\PlanSwitch.php` runs the switch and `gs_billing\src\Proration.php` holds the arithmetic (integer cents). It applies to the store and `/subscribe` alike.
+How it works:
+1. **Quote.** Before Checkout, `PlanSwitch::quote()` reads each subscription the purchase would replace from Stripe. Credit is the unused share of the current period, measured from the latest paid invoice: invoice value × time left ÷ period length, rounded to the nearest cent. Switch credit that funded the current period counts as paid value.
+2. **Charge the difference.** The credit becomes a single-use, fixed-amount Stripe coupon (`duration=once`, named "Prorated plan credit") on the new Checkout Session. Moving from two $3 packages to the $9 Member plan at the start of the period charges $3 now. Checkout still collects a card (`payment_method_collection=always`) so renewals can be charged.
+3. **Nothing ends early.** The old subscriptions keep running, and abandoning Checkout changes nothing.
+4. **Retire.** After the new plan is paid, `supersede()` saves the list, stores each valuation before touching Stripe, cancels each old Stripe subscription at once and revokes its local access. The amount shown at Checkout is kept when the period and invoice value have not changed.
+5. **Settle.** Credit owed minus credit given goes to the new Stripe customer's balance. A positive amount (typical on a downgrade: $9 Member to a $3 package leaves $6) pays later invoices automatically. A negative amount, possible only if the old plan lost value after the quote, is added to a later invoice. The result is saved in `gs_commerce_switches`.
+The quoted credit is trusted only when the quote matches that buyer, plan and Checkout Session. A first invoice fully covered by credit starts as active, not as a trial. The local `gs_payment` records what was actually charged.
+Safeguards against spending credit twice:
+- One quoted Checkout per buyer can be payable. Starting another expires the earlier session. If the earlier one is already paid but not settled, or an earlier switch is unfinished, the new Checkout charges full price and its credit settles as balance afterwards.
+- Quoted sessions expire after one hour, and the coupon ten minutes after that.
+- The same per-account lock serialises quoting and settlement, and each balance change is applied once per key.
+- A repeat purchase of an active or past-due plan is refused with "You already subscribe to this plan. You have not been charged." and sent to the account page.
+Why this design:
+- **Coupon on a new Checkout instead of editing the old subscription in place.** One Member upgrade can replace several package subscriptions on separate Stripe customers. A single new Checkout funded by one coupon handles that, and the existing checkout, webhook and cross-path flow stays as it is.
+- **Ending the old plan at once.** If the old plan kept running after its unused time was credited, the customer would get that time twice.
+- **Hour-long quote.** A quote that stayed payable for a day would be stale. Stripe's minimum session life is 30 minutes.
+- **$0.50 minimum charge.** Stripe does not collect card charges under 50 cents. If the charge would fall below that, 50 cents is charged and the rest moves to the balance.
+Caveats:
+- The new plan starts a fresh billing period on the day of the switch. "The difference" is the new plan's full period price less the unused value of the old plans, not a charge aligned to the old renewal date.
+- A downgrade takes effect immediately. Member access ends when the downgrade completes, and leftover credit pays future invoices. It is not refunded to the card.
+- Leftover balance stays on that Stripe customer. Switching again moves it to the new one. If the customer simply cancels, unused balance remains on the old Stripe customer.
+- Refunding the new plan's first payment returns only the card amount charged. Credit used for it is not restored, and the replaced plans stay ended. Existing partial and full refund rules are unchanged.
+- No credit for trials, past-due or unpaid periods, refunded amounts, or non-USD invoices. Subscriptions already set to end at period end are not replaced or credited. One-time purchases never take part. A new plan with trial days gets no up-front discount.
+- Only signed-in buyers get credit, and only layer packages and Member take part. Supporter, Pro and Org plans are outside this.
+- If Stripe cannot price a switch (`switch_unavailable`) or another switch for the account holds the lock (`switch_pending`), Checkout does not start and the customer is not charged.
+- An old subscription whose Stripe id cannot be resolved does not block the purchase. The buyer pays full price and the replacement and credit are retried. The new Stripe calls refuse live keys and live objects.
+- With the local stub, leftover credit is only recorded in `gs_commerce_switches` and carried into a later switch.
 
 ### Cross-path replacement (/subscribe and Commerce)
 
 A layer package or Member can be bought two ways: the gs_billing `/subscribe` flow or a Commerce checkout. `EntitlementBridge::supersede()` only ran after a Commerce grant, so buying a package in Commerce and then buying the same package (or Member) through `/subscribe` left both Stripe subscriptions renewing.
 
-`Billing::markPaid()` now calls `supersedeReplacedPackages()` after the first paid invoice of a gs_billing subscription. It hands the account and the new subscription to the same `EntitlementBridge::supersede()`, so both paths follow the same replacement table above, and the replaced subscription stops renewing at the end of its paid period (no proration, same policy decision as above).
+`Billing::markPaid()` now calls `supersedeReplacedPackages()` after the first paid invoice of a gs_billing subscription. It hands the account and the new subscription to the same `EntitlementBridge::supersede()`, so both paths follow the same replacement table above, and the replaced subscription ends at once with prorated credit, whichever path sold either plan.
 
 Why the guards are there:
 
@@ -82,12 +109,12 @@ Signed-out checkout and donations still work, and a signed-out purchase still at
 Before calling Stripe, `supersede()` saves the chosen subscriptions in `gs_commerce_supersede_errors`. The entry is removed once all of them are done, and kept if any call fails.
 
 - `gs_billing_cron()` retries every entry. Non-refund webhooks on either endpoint retry up to three entries, with a backoff from 30 seconds up to an hour.
-- Retries use only the saved list, skip targets that are already ending, have ended or moved to another account, and hold a per-account lock. They are dropped if the replacing subscription itself has ended.
-- Failures are logged as errors and listed on the Commerce admin dashboard.
+- Retries use only the saved list, skip targets that are already ending, have ended or moved to another account, and hold a per-account lock. They are dropped if the replacing subscription itself has ended. A prorated switch finishes any subscription it has already valued.
+- Failures are logged as errors and listed on the Commerce admin dashboard under "Unfinished plan switches", including credit that could not yet be applied.
 
 ### Plan tier with several subscriptions
 
-`Billing::syncTier()` uses the highest-ranked tier (`field_rank`: free < trial < member < partner) among all live subscriptions. After a downgrade, the member tier and `gs_member` role therefore last until the paid Member period ends. This also applies with Commerce off.
+`Billing::syncTier()` uses the highest-ranked tier (`field_rank`: free < trial < member < partner) among all live subscriptions. A prorated downgrade ends Member at once, so the tier follows the new plan. This rule still protects any other live tier and also applies with Commerce off.
 
 ### Unresolved legacy references
 
@@ -154,6 +181,8 @@ New lines:
 - Thanks. If the payment went through, access updates in a moment (Stripe test mode). If you canceled Checkout, you have not been charged.
 - Back to plans
 - Checkout could not be started. You have not been charged.
+- You already subscribe to this plan. You have not been charged.
+- Prorated plan credit (Stripe Checkout discount line)
 
 ## Lee credentials still needed
 

@@ -60,12 +60,12 @@ final class AdminController extends ControllerBase {
     $pending = \Drupal::hasService('gs_commerce.entitlements') ? \Drupal::service('gs_commerce.entitlements')->pendingReplacements() : [];
     if ($pending) {
       $link = static fn ($n): string => '<a href="/node/' . (int) $n . '">#' . (int) $n . '</a>';
-      $html .= '<section class="gs-commerce-admin__card"><h2>Replaced subscriptions still renewing in Stripe (' . count($pending) . ')</h2>';
-      $html .= '<p>Stripe did not confirm the stop at period end. Cron and later webhooks retry these.</p><ul class="gs-commerce-admin__list">';
+      $html .= '<section class="gs-commerce-admin__card"><h2>Unfinished plan switches (' . count($pending) . ')</h2>';
+      $html .= '<p>Stripe did not confirm ending a replaced subscription or applying its prorated credit. Cron and later webhooks retry these.</p><ul class="gs-commerce-admin__list">';
       foreach ($pending as $id => $row) {
         $open = array_keys(array_filter((array) ($row['replaced'] ?? []), static fn ($v): bool => in_array($v, ['pending', 'error'], TRUE)));
         $uid = (int) ($row['uid'] ?? 0);
-        $html .= '<li>User <a href="/user/' . $uid . '">' . $uid . '</a>: ' . implode(', ', array_map($link, $open)) . ' replaced by ' . $link($id)
+        $html .= '<li>User <a href="/user/' . $uid . '">' . $uid . '</a>: ' . (empty($row['settle_error']) ? implode(', ', array_map($link, $open)) . ' still renewing in Stripe, replaced by ' : 'prorated credit not yet applied to ') . $link($id)
           . ' · since ' . htmlspecialchars((string) ($row['at'] ?? ''), ENT_QUOTES) . ' · attempts ' . (int) ($row['attempts'] ?? 1) . '</li>';
       }
       $html .= '</ul></section>';

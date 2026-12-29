@@ -60,6 +60,11 @@ final class BuyForm extends FormBase {
       0,
       (int) $this->currentUser()->id(),
     );
+    if (($result['error'] ?? '') === 'already_subscribed') {
+      $this->messenger()->addWarning($this->t('You already subscribe to this plan. You have not been charged.'));
+      $form_state->setRedirect('gs_auth.account');
+      return;
+    }
     if (!empty($result['url']) && \Drupal\gs_billing\StripeRedirect::allowed((string) $result['url'])) {
       $form_state->setResponse(\Drupal\gs_billing\StripeRedirect::response((string) $result['url']));
       return;

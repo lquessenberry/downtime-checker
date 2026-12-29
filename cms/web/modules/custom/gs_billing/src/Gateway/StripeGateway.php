@@ -190,6 +190,134 @@ final class StripeGateway implements GatewayInterface {
     return ['error' => 'not_confirmed'];
   }
 
+  /**
+   * One Stripe call for plan-switch proration. Test keys only.
+   *
+   * @return array{ok: bool, body?: array<string, mixed>, error?: string, missing?: bool}
+   */
+  public function call(string $method, string $path, array $fields = [], string $idempotencyKey = ''): array {
+    if ($this->blockedLiveKey()) {
+      return ['ok' => FALSE, 'error' => 'live_key_blocked'];
+    }
+    if ($this->stub || (!$this->transport && !$this->isConfigured())) {
+      return ['ok' => FALSE, 'error' => 'not_configured'];
+    }
+    try {
+      $res = $this->request($method, $path, $fields, $idempotencyKey);
+    }
+    catch (\RuntimeException $e) {
+      return ['ok' => FALSE, 'error' => $e->getMessage(), 'missing' => str_starts_with(strtolower($e->getMessage()), 'no such ')];
+    }
+    if (!empty($res['livemode'])) {
+      return ['ok' => FALSE, 'error' => 'live_object_blocked'];
+    }
+    if (!$res) {
+      return ['ok' => FALSE, 'error' => 'empty_response'];
+    }
+    return ['ok' => TRUE, 'body' => $res];
+  }
+
+  /**
+   * Single-use, fixed-amount coupon that only touches the first invoice.
+   *
+   * @return array{id?: string, error?: string}
+   */
+  public function createSwitchCoupon(int $cents, string $key, int $redeemBy): array {
+    if ($cents <= 0) {
+      return ['error' => 'no_credit'];
+    }
+    $r = $this->call('POST', '/coupons', [
+      'amount_off' => $cents,
+      'currency' => 'usd',
+      'duration' => 'once',
+      'max_redemptions' => 1,
+      'redeem_by' => $redeemBy,
+      'name' => 'Prorated plan credit',
+      'metadata' => ['gs_test' => '1', 'gs_switch' => $key],
+    ], 'gs-switch-coupon-' . $key);
+    if (!$r['ok']) {
+      return ['error' => (string) $r['error']];
+    }
+    $id = (string) ($r['body']['id'] ?? '');
+    return $id !== '' ? ['id' => $id] : ['error' => 'no_coupon'];
+  }
+
+  /**
+   * Expires an unpaid Checkout Session.
+   *
+   * @return string
+   *   expired, complete or error.
+   */
+  public function expireCheckoutSession(string $sessionId): string {
+    if (!str_starts_with($sessionId, 'cs_')) {
+      return 'error';
+    }
+    if ($this->stub) {
+      $stub = \Drupal\gs_billing\StripeStub::create();
+      $s = $stub->session($sessionId);
+      if (($s['status'] ?? '') === 'complete') {
+        return 'complete';
+      }
+      $stub->cancelSession($sessionId);
+      return 'expired';
+    }
+    $path = '/checkout/sessions/' . rawurlencode($sessionId);
+    $r = $this->call('POST', $path . '/expire');
+    if (!$r['ok']) {
+      $r = $this->call('GET', $path);
+      if (!empty($r['missing'])) {
+        return 'expired';
+      }
+    }
+    $status = (string) ($r['body']['status'] ?? '');
+    return in_array($status, ['expired', 'complete'], TRUE) ? $status : 'error';
+  }
+
+  /**
+   * Adjusts a customer's Stripe balance once per $key.
+   *
+   * Positive $credit adds credit for future invoices; negative collects it
+   * back on the next one. The key is also kept in metadata because Stripe
+   * forgets idempotency keys after a day.
+   *
+   * @return array{id?: string, error?: string}
+   */
+  public function adjustCredit(string $customer, int $credit, string $key): array {
+    if (!str_starts_with($customer, 'cus_') || $credit === 0 || $key === '') {
+      return ['error' => 'bad_adjustment'];
+    }
+    $path = '/customers/' . rawurlencode($customer) . '/balance_transactions';
+    $after = '';
+    for ($page = 0; $page < 20; $page++) {
+      $list = $this->call('GET', $path . '?limit=100' . ($after !== '' ? '&starting_after=' . rawurlencode($after) : ''));
+      if (!$list['ok'] || !is_array($list['body']['data'] ?? NULL)) {
+        return ['error' => (string) ($list['error'] ?? 'bad_list')];
+      }
+      $after = '';
+      foreach ($list['body']['data'] as $tx) {
+        $after = (string) ($tx['id'] ?? '');
+        if (($tx['metadata']['gs_switch'] ?? '') === $key) {
+          return ['id' => $after];
+        }
+      }
+      if (empty($list['body']['has_more']) || $after === '') {
+        break;
+      }
+    }
+    // In Stripe a negative balance is credit owed to the customer.
+    $r = $this->call('POST', $path, [
+      'amount' => -$credit,
+      'currency' => 'usd',
+      'description' => 'Prorated plan credit',
+      'metadata' => ['gs_test' => '1', 'gs_switch' => $key],
+    ], 'gs-switch-' . $key);
+    if (!$r['ok']) {
+      return ['error' => (string) $r['error']];
+    }
+    $id = (string) ($r['body']['id'] ?? '');
+    return $id !== '' ? ['id' => $id] : ['error' => 'no_transaction'];
+  }
+
   public function hasWebhookSecret(): bool {
     return str_starts_with($this->webhookSecret, 'whsec_') && strlen($this->webhookSecret) >= 16;
   }
@@ -223,6 +351,9 @@ final class StripeGateway implements GatewayInterface {
    *   cancel_url: string,
    *   reference: string,
    *   trial_days?: int,
+   *   switch_coupon?: string,
+   *   switch_credit?: int,
+   *   expires_at?: int,
    *   metadata?: array<string, string>
    * } $params
    *
@@ -265,6 +396,15 @@ final class StripeGateway implements GatewayInterface {
     ];
     if ($trial > 0) {
       $fields['subscription_data']['trial_period_days'] = $trial;
+    }
+    elseif (!empty($params['switch_coupon'])) {
+      // Plan-switch credit comes off the first invoice only. A card is still
+      // collected when nothing is due, so the renewal can be charged.
+      $fields['discounts'] = [['coupon' => (string) $params['switch_coupon']]];
+      $fields['payment_method_collection'] = 'always';
+      if (!empty($params['expires_at'])) {
+        $fields['expires_at'] = (int) $params['expires_at'];
+      }
     }
     try {
       $res = $this->request('POST', '/checkout/sessions', $fields);
@@ -506,7 +646,7 @@ final class StripeGateway implements GatewayInterface {
    *
    * @return array<string, mixed>
    */
-  private function request(string $method, string $path, array $fields): array {
+  private function request(string $method, string $path, array $fields, string $idempotencyKey = ''): array {
     if (is_callable($this->transport)) {
       $res = ($this->transport)($method, $path, $fields);
       if (!is_array($res)) {
@@ -527,7 +667,7 @@ final class StripeGateway implements GatewayInterface {
         'headers' => [
           'Stripe-Version' => '2024-11-20.acacia',
           'User-Agent' => 'globalstatus-cms-stripe/test',
-        ],
+        ] + ($idempotencyKey !== '' && $method === 'POST' ? ['Idempotency-Key' => $idempotencyKey] : []),
         'http_errors' => FALSE,
         'timeout' => 20,
       ]);

@@ -300,9 +300,10 @@ final class Billing {
    * or Member replaces the account's overlapping package subscriptions
    * (Commerce or gs_billing), the same way a Commerce purchase does. Without
    * this, buying a package in Commerce and then again through /subscribe left
-   * both Stripe subscriptions renewing. Replaced subscriptions stop renewing
-   * but keep access until their paid period ends. Other plans (Supporter, Pro,
-   * Org) are left alone.
+   * both Stripe subscriptions renewing. Replaced subscriptions end at once and
+   * their unused paid time is credited toward the new plan (see
+   * \Drupal\gs_commerce\PlanSwitch). Other plans (Supporter, Pro, Org) are
+   * left alone.
    *
    * markPaid() also runs for every renewal payment, so this only acts on the
    * subscription's first paid (non-trial) invoice, and only once per
@@ -355,6 +356,28 @@ final class Billing {
 
   public function hasVerifiedBuyer(NodeInterface $sub, int $uid): bool {
     return $uid > 0 && (int) \Drupal::keyValue('gs_billing_verified_buyer')->get((string) $sub->id(), 0) === $uid;
+  }
+
+  /**
+   * TRUE when this signed-in buyer already pays for the same package plan.
+   */
+  public function alreadySubscribed(int $uid, string $plan): bool {
+    return $uid > 0 && $this->replacementAvailable() && \Drupal::service('gs_commerce.entitlements')->planSwitch()->existing($uid, $plan) !== NULL;
+  }
+
+  private function planSwitch(): ?object {
+    return $this->replacementAvailable() ? \Drupal::service('gs_commerce.entitlements')->planSwitch() : NULL;
+  }
+
+  /**
+   * Switch credit taken off this subscription's first payment, in cents.
+   */
+  private function switchCredit(NodeInterface $sub, string $session = ''): int {
+    if (!$this->replacementAvailable() || !$this->hasVerifiedBuyer($sub, (int) ($sub->get('field_account')->target_id ?? 0))) {
+      return 0;
+    }
+    $q = $this->planSwitch()->quoteFor($sub, $session);
+    return $q ? (int) $q['discount'] : 0;
   }
 
   /**
@@ -446,8 +469,9 @@ final class Billing {
   /**
    * Sets the linked account's plan tier from its live subscriptions.
    *
-   * The highest tier among them wins. A replaced Member plan stays live until
-   * its paid period ends, so a newer single-package plan must not lower it.
+   * The highest tier among them wins, so a newer single-package plan cannot
+   * lower the tier of another subscription that is still live (for example
+   * one set to end at period end, or a plan switch still being retried).
    */
   public function syncTier(NodeInterface $sub): void {
     $account = $sub->get('field_account')->entity;
@@ -574,7 +598,17 @@ final class Billing {
     $plan = $sub->get('field_plan')->entity;
     $email = (string) ($sub->get('field_contact')->entity?->get('field_email')->value ?? '');
     $amount = self::priceFor($plan, $sub->get('field_coupon')->entity);
-    $session = $this->stripeGateway()->createCheckoutSession([
+    $buyer = (int) ($sub->get('field_account')->target_id ?? 0);
+    $quote = [];
+    $switch = $this->hasVerifiedBuyer($sub, $buyer) ? $this->planSwitch() : NULL;
+    $gw = $this->stripeGateway();
+    if ($switch && ($gw->isConfigured() || $gw->isStub())) {
+      $quote = $switch->quote($buyer, (string) $plan->get('field_machine_name')->value, $amount, (int) $plan->get('field_trial_days')->value);
+      if (!empty($quote['error'])) {
+        return ['error' => (string) $quote['error']];
+      }
+    }
+    $session = $this->stripeGateway()->createCheckoutSession(($quote ? $switch::checkoutParams($quote) : []) + [
       'amount_cents' => $amount,
       'interval' => (string) ($plan->get('field_billing_interval')->value ?: 'month'),
       'email' => $email,
@@ -589,6 +623,9 @@ final class Billing {
         'drupal_uid' => (string) ($sub->get('field_account')->target_id ?? ''),
       ],
     ]);
+    if ($quote) {
+      $switch->bind($quote, (string) ($session['id'] ?? ''), (int) $sub->id());
+    }
     if (!empty($session['id'])) {
       $existing = (string) $sub->get('field_gateway_ref')->value;
       $parsed = StripeGateway::parseRef($existing);
@@ -653,7 +690,9 @@ final class Billing {
     }
     $this->replayPendingInvoices($sub, $now);
     $amountTotal = array_key_exists('amount_total', $obj) ? (int) $obj['amount_total'] : NULL;
-    $trialCheckout = $amountTotal === 0
+    // A first invoice fully covered by switch credit is a paid start, not a trial.
+    $credit = $this->switchCredit($sub, $session);
+    $trialCheckout = ($amountTotal === 0 && !$credit)
       || ((int) $sub->get('field_plan')->entity?->get('field_trial_days')->value > 0
         && $sub->get('field_sub_status')->value === 'trial'
         && ($amountTotal === NULL || $amountTotal === 0));
@@ -671,7 +710,7 @@ final class Billing {
           'type' => 'gs_payment', 'uid' => 0, 'status' => 1,
           'title' => mb_substr('Stripe test payment · ' . $invoice->label(), 0, 255),
           'field_invoice' => $invoice,
-          'field_amount_cents' => (int) $invoice->get('field_amount_cents')->value,
+          'field_amount_cents' => max(0, (int) $invoice->get('field_amount_cents')->value - $credit),
           'field_gateway' => 'stripe',
           'field_payment_status' => 'completed',
           'field_gateway_ref' => $session ?: $stripe_sub,
@@ -794,7 +833,18 @@ final class Billing {
     }
     $amountPaid = array_key_exists('amount_paid', $obj) ? (int) $obj['amount_paid'] : NULL;
     $trialDays = (int) ($sub->get('field_plan')->entity?->get('field_trial_days')->value ?? 0);
-    $zeroTrial = $amountPaid === 0 && ($sub->get('field_sub_status')->value === 'trial' || $trialDays > 0 || (($obj['billing_reason'] ?? '') === 'subscription_create' && (int) ($obj['amount_due'] ?? 0) === 0));
+    $switchStart = ($obj['billing_reason'] ?? '') === 'subscription_create' && $trialDays === 0 && $this->switchCredit($sub) > 0;
+    if ($this->replacementAvailable() && $this->hasVerifiedBuyer($sub, (int) ($sub->get('field_account')->target_id ?? 0))) {
+      // invoice.paid can arrive before Checkout links the Stripe ids, and a
+      // plan switch needs them to settle credit.
+      $known = StripeGateway::parseRef((string) $sub->get('field_gateway_ref')->value);
+      $cus = $this->stripeObjectId($obj['customer'] ?? '');
+      $sid = $this->stripeObjectId($obj['subscription'] ?? $obj['parent']['subscription_details']['subscription'] ?? '');
+      if ($known['customer'] === '' && str_starts_with($cus, 'cus_') && str_starts_with($sid, 'sub_')) {
+        \Drupal::keyValue('gs_billing_seen_refs')->set((string) $sub->id(), ['customer' => $cus, 'subscription' => $sid]);
+      }
+    }
+    $zeroTrial = $amountPaid === 0 && !$switchStart && ($sub->get('field_sub_status')->value === 'trial' || $trialDays > 0 || (($obj['billing_reason'] ?? '') === 'subscription_create' && (int) ($obj['amount_due'] ?? 0) === 0));
     if ($zeroTrial) {
       return $this->stripeTrialInvoicePaid($sub, $obj, $now, $ref);
     }
@@ -1964,9 +2014,9 @@ final class Billing {
   /**
    * Stops renewal of a subscription at the end of its paid period.
    *
-   * Used when a newer purchase replaces it (upgrade to Member, downgrade to
-   * one package, or buying the same package again). Access is kept until the
-   * period ends, and Stripe stops charging it. Returns 'scheduled',
+   * Kept only for replacement lists saved before prorated plan switches;
+   * new switches end the replaced subscription at once. Access is kept
+   * until the period ends, and Stripe stops charging it. Returns 'scheduled',
    * 'already', or 'error'.
    */
   public function scheduleEndAtPeriodEnd(NodeInterface $sub): string {

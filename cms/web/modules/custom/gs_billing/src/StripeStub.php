@@ -88,7 +88,7 @@ final class StripeStub {
       'customer_email' => (string) ($s['email'] ?? ''),
       'customer_details' => ['email' => (string) ($s['email'] ?? '')],
       'subscription' => self::rid('sub_stub_'),
-      'amount_total' => (int) ($s['amount_cents'] ?? 0),
+      'amount_total' => max(0, (int) ($s['amount_cents'] ?? 0) - (int) ($s['switch_credit'] ?? 0)),
       'currency' => 'usd',
       'metadata' => $meta + ['gs_test' => '1', 'gs_stub' => '1'],
     ];

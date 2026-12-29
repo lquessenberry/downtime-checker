@@ -139,6 +139,11 @@ final class SubscribeForm extends FormBase {
       $utm[$k] = (string) $form_state->getValue($k, '');
     }
     $h = (string) $form_state->getValue('ref_host', '');
+    if ($this->currentUser()->isAuthenticated() && $this->billing->alreadySubscribed((int) $this->currentUser()->id(), (string) $plan->get('field_machine_name')->value)) {
+      $this->messenger()->addWarning($this->t('You already subscribe to this plan. You have not been charged.'));
+      $form_state->setRedirect('gs_auth.account');
+      return;
+    }
     $r = $this->billing->subscribe($plan, (string) $form_state->getValue('email'), [
       'name' => trim((string) $form_state->getValue('name')),
       'consent' => !empty($form_state->getValue('consent')),

@@ -125,5 +125,56 @@ $rank = [\Drupal\gs_billing\Billing::class, 'tierRank'];
 $ok('configured tier rank is used', $rank('custom', 5) === 5);
 $ok('unranked seeded tiers keep their order', $rank('free', 0) < $rank('trial', 0) && $rank('trial', 0) < $rank('member', 0) && $rank('member', 0) < $rank('partner', 0));
 
+// Prorated plan switches.
+require $root . '/gs_billing/src/Proration.php';
+use Drupal\gs_billing\Proration;
+$ok('full period left credits the full value', Proration::unused(300, 1000, 2000, 1000) === 300);
+$ok('half the period left credits half', Proration::unused(900, 1000, 2000, 1500) === 450);
+$ok('credit rounds to the nearest cent', Proration::unused(100, 0, 3, 1) === 67 && Proration::unused(100, 0, 3, 2) === 33);
+$ok('no credit after the period or for nothing paid', Proration::unused(300, 1000, 2000, 2000) === 0 && Proration::unused(0, 1000, 2000, 1500) === 0 && Proration::unused(300, 2000, 2000, 1500) === 0);
+$ok('upgrade charges only the difference', 900 - Proration::discount(300, 900) === 600);
+$ok('credit on checkout never exceeds the price', Proration::discount(900, 300) === 300 && Proration::discount(-50, 300) === 0);
+$ok('a charge below the Stripe minimum is avoided', Proration::discount(880, 900) === 850 && Proration::discount(850, 900) === 850);
+$ok('only paid invoices have value', Proration::invoiceValue(['status' => 'open', 'total' => 300]) === 0 && Proration::invoiceValue(['status' => 'paid', 'total' => 300]) === 300);
+$ok('switch-funded value counts and refunds do not', Proration::invoiceValue(['status' => 'paid', 'total' => 600, 'charge' => ['amount_refunded' => 200]], 300) === 700);
+$ok('period is read from older and newer shapes', Proration::period(['current_period_start' => 1, 'current_period_end' => 2]) === [1, 2] && Proration::period(['items' => ['data' => [['current_period_start' => 3, 'current_period_end' => 4]]]]) === [3, 4]);
+
+$seen = (object) ['calls' => [], 'tx' => []];
+$sw = new StripeGateway('sk_test_' . str_repeat('a', 24), '', NULL, static function (string $m, string $p, array $f) use ($seen): array {
+  $seen->calls[] = [$m, $p, $f];
+  if (str_contains($p, 'sub_missing')) {
+    return ['_error' => 'No such subscription: sub_missing'];
+  }
+  if (str_contains($p, 'cus_live')) {
+    return ['id' => 'cus_live', 'livemode' => TRUE];
+  }
+  if (str_contains($p, 'balance_transactions')) {
+    if ($m === 'GET') {
+      return ['data' => $seen->tx];
+    }
+    return $seen->tx[] = ['id' => 'cbtxn_1'] + $f;
+  }
+  return ['id' => 'x1', 'url' => 'https://checkout.stripe.com/x'];
+});
+$sw->createSwitchCoupon(300, 'k1', 5000);
+$c = end($seen->calls)[2];
+$ok('switch coupon is fixed, once-only and single use', $c['amount_off'] === 300 && $c['duration'] === 'once' && $c['max_redemptions'] === 1 && $c['redeem_by'] === 5000);
+$sw->adjustCredit('cus_1', 250, 'k1');
+$sw->adjustCredit('cus_1', 250, 'k1');
+$ok('credit is a negative Stripe balance entry, applied once', count($seen->tx) === 1 && $seen->tx[0]['amount'] === -250);
+$base = ['amount_cents' => 900, 'interval' => 'month', 'email' => 'a@example.com', 'plan_name' => 'M', 'success_url' => 'https://e.test/s', 'cancel_url' => 'https://e.test/c', 'reference' => 'r'];
+$sw->createCheckoutSession($base);
+$plain = end($seen->calls)[2];
+$sw->createCheckoutSession($base + ['switch_coupon' => 'x1', 'expires_at' => 4000]);
+$disc = end($seen->calls)[2];
+$sw->createCheckoutSession($base + ['switch_coupon' => 'x1', 'trial_days' => 7]);
+$trialed = end($seen->calls)[2];
+$ok('ordinary and trial checkouts carry no switch discount', !isset($plain['discounts']) && !isset($plain['expires_at']) && !isset($trialed['discounts']));
+$ok('switch checkout keeps the recurring price and attaches the coupon', $disc['discounts'] === [['coupon' => 'x1']] && $disc['line_items'][0]['price_data']['unit_amount'] === 900 && $disc['expires_at'] === 4000);
+$ok('missing subscriptions are told apart from failures', !empty($sw->call('GET', '/subscriptions/sub_missing')['missing']));
+$ok('live objects are refused', !$sw->call('GET', '/customers/cus_live')['ok']);
+$liveSw = new StripeGateway('sk_live_' . str_repeat('a', 24), '', NULL, static fn () => ['id' => 'nope']);
+$ok('live keys cannot prorate', isset($liveSw->createSwitchCoupon(300, 'k', 1)['error']) && isset($liveSw->adjustCredit('cus_1', 1, 'k')['error']));
+
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);

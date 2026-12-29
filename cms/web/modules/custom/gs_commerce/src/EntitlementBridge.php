@@ -122,6 +122,9 @@ final class EntitlementBridge {
     $buyer = (int) ($order['buyer_uid'] ?? $uid);
     if (!$one_time && $uid && $buyer === $uid) {
       $this->billing->rememberVerifiedBuyer($sub, $uid);
+      if (!empty($order['switch_quote'])) {
+        $this->planSwitch()->bindNode((string) $order['switch_quote'], (int) $sub->id());
+      }
     }
     $invoice = $this->billing->invoice($sub, $now, Billing::addInterval($now, $interval));
     $this->etm->getStorage('node')->create([
@@ -144,28 +147,32 @@ final class EntitlementBridge {
         'payment_intent' => (string) ($order['stripe_payment_intent'] ?? ''),
       ]));
     }
-    if (!$one_time && $uid) {
+    $current = in_array($sub->get('field_sub_status')->value, Billing::LIVE, TRUE);
+    if (!$one_time && $uid && $current) {
       $this->supersede($uid, $sub);
     }
     $this->billing->syncTier($sub);
     return 'granted';
   }
 
+  public function planSwitch(): PlanSwitch {
+    return new PlanSwitch($this->etm, $this->billing, $this->time, $this->logger);
+  }
+
   /**
    * Ends earlier package subscriptions that the new one replaces.
    *
    * Rules (layer packages and Member only; other plans are left alone):
-   * - Member bought while packages are live: each package stops renewing.
-   * - A package bought while Member is live: Member stops renewing
-   *   (downgrade). Member access lasts until its paid period ends.
-   * - The same package bought again: the older one stops renewing.
+   * - Member bought while packages are live: each package is replaced.
+   * - A package bought while Member is live: Member is replaced (downgrade).
+   * - The same package paid for twice: the older one is replaced.
    * Two different packages (for example Home and Roads) both stay.
-   * Replaced subscriptions keep access until their paid period ends, and
-   * Stripe stops charging them, so the customer is never billed twice for
-   * the same layers in a later period.
+   * Replaced subscriptions end now and their unused paid time is credited
+   * toward the new plan (see PlanSwitch), so access matches what is paid.
    *
    * @return array<int, string>
-   *   Replaced subscription id => scheduled | already | error | gone | pending.
+   *   Replaced subscription id => prorated | error | gone | pending
+   *   (scheduled | already for lists saved before proration).
    *   Does nothing unless $uid was the signed-in buyer, and runs once per new
    *   subscription. Failures are kept for retrySupersede().
    */
@@ -185,28 +192,17 @@ final class EntitlementBridge {
     // failed call leaves this exact list for retries.
     $row = $store->get($key);
     if (!is_array($row)) {
-      $out = [];
-      $ids = $this->etm->getStorage('node')->getQuery()->accessCheck(FALSE)
-        ->condition('type', 'gs_subscription')
-        ->condition('field_account', $uid)
-        ->condition('field_sub_status', Billing::LIVE, 'IN')
-        ->condition('nid', (int) $new->id(), '<>')
-        ->execute();
-      foreach ($this->etm->getStorage('node')->loadMultiple($ids) as $old) {
-        if ($old->get('field_cancel_at_period_end')->value) {
-          continue;
-        }
-        $oldPlan = (string) ($old->get('field_plan')->entity?->get('field_machine_name')->value ?? '');
-        $oldKind = self::packagePlanKind($oldPlan);
-        if ($oldKind !== '' && ($oldPlan === $newPlan || $newKind === 'all' || $oldKind === 'all')) {
-          $out[(int) $old->id()] = 'pending';
-        }
-      }
-      if (!$out) {
+      $switch = $this->planSwitch();
+      $targets = array_keys($switch->targets($uid, $newPlan, (int) $new->id()));
+      $state = $switch->begin($new);
+      $quote = $state['quote'] !== '' ? $switch->quoteById($state['quote'], $uid) : NULL;
+      // Credit already given covers these even if they were set to end since.
+      $targets = array_values(array_unique(array_merge($targets, array_map('intval', array_keys($quote['items'] ?? [])))));
+      if (!$targets) {
         $done->set($key, $this->time->getRequestTime());
         return [];
       }
-      $row = ['uid' => $uid, 'replaced' => $out, 'at' => Billing::iso($this->time->getRequestTime()), 'attempts' => 0, 'last' => 0];
+      $row = ['uid' => $uid, 'replaced' => array_fill_keys($targets, 'pending'), 'switch' => $state, 'at' => Billing::iso($this->time->getRequestTime()), 'attempts' => 0, 'last' => 0];
       $store->set($key, $row);
     }
     $done->set($key, $this->time->getRequestTime());
@@ -272,10 +268,13 @@ final class EntitlementBridge {
       $new = $nodes->load((int) $key);
       // A failed replacement whose new subscription was since refunded or
       // canceled no longer replaces anything.
-      if (($row['attempts'] ?? 1) > 0 && !$live($new)) {
+      if (($row['attempts'] ?? 1) > 0 && !$live($new) && empty($row['switch']['items'])) {
         $store->delete($key);
         $this->logger->notice('Dropped pending replacement by subscription @new: it is no longer live on that account.', ['@new' => $key]);
         return [];
+      }
+      if (isset($row['switch'])) {
+        return $this->runSwitch($key, $uid, $row, $new, $live);
       }
       $out = (array) ($row['replaced'] ?? []);
       foreach ($out as $id => $state) {
@@ -315,6 +314,90 @@ final class EntitlementBridge {
     finally {
       $lock->release($name);
     }
+  }
+
+  /**
+   * Retires each replaced subscription with credit, then settles the total.
+   */
+  private function runSwitch(string $key, int $uid, array $row, ?NodeInterface $new, callable $live): array {
+    $store = \Drupal::keyValue('gs_commerce_supersede_errors');
+    $switch = $this->planSwitch();
+    $out = (array) $row['replaced'];
+    $state = $row['switch'];
+    $save = static function (array $out, array $state) use ($store, $key, &$row): void {
+      $row['replaced'] = $out;
+      $row['switch'] = $state;
+      unset($row['settle_error']);
+      $store->set($key, $row);
+    };
+    $failed = FALSE;
+    try {
+      $state = $switch->prepare($new, $state);
+      $save($out, $state);
+    }
+    catch (\Throwable $e) {
+      $failed = TRUE;
+      $out = array_map(static fn ($v) => $v === 'pending' ? 'error' : $v, $out);
+      $this->logger->error('Plan switch to @new for user @uid could not start: @e. It will be retried.', ['@new' => $key, '@uid' => $uid, '@e' => $e->getMessage()]);
+    }
+    if (!$failed) {
+      foreach ($out as $id => $result) {
+        if (!in_array($result, ['pending', 'error'], TRUE)) {
+          continue;
+        }
+        $old = $this->nodes($id);
+        $ctx = ['@old' => $id, '@new' => $key, '@uid' => $uid];
+        // Once valued and begun, finish it even if Stripe's deletion event
+        // has meanwhile ended it here.
+        if (!isset($state['items'][$id]) && (!$live($old) || (!$live($new) && ($row['attempts'] ?? 0) > 0))) {
+          $out[$id] = 'gone';
+          continue;
+        }
+        try {
+          if (!isset($state['items'][$id])) {
+            $state['items'][$id] = $switch->plan($old, $state);
+            $save($out, $state);
+          }
+          $switch->retire($old, $state['items'][$id], $state['key']);
+          $this->revokeSubscription($old, 'canceled');
+          $out[$id] = 'prorated';
+          $save($out, $state);
+          $this->logger->notice('Subscription @old ended: replaced by @new for user @uid with @c cents prorated credit.', $ctx + ['@c' => $state['items'][$id]['credit']]);
+        }
+        catch (\Throwable $e) {
+          $failed = TRUE;
+          $out[$id] = 'error';
+          $this->logger->error('Subscription @old could not be replaced by @new for user @uid: @e. It will be retried.', $ctx + ['@e' => $e->getMessage()]);
+        }
+      }
+    }
+    unset($row['settle_error']);
+    if (!$failed) {
+      try {
+        $switch->settle((int) $key, $uid, $state);
+      }
+      catch (\Throwable $e) {
+        $failed = TRUE;
+        $row['settle_error'] = TRUE;
+        $this->logger->error('Prorated credit for the switch to @new (user @uid) was not applied in Stripe: @e. It will be retried.', ['@new' => $key, '@uid' => $uid, '@e' => $e->getMessage()]);
+      }
+    }
+    if ($failed) {
+      $row['replaced'] = $out;
+      $row['switch'] = $state;
+      $row['attempts'] = (int) ($row['attempts'] ?? 0) + 1;
+      $row['last'] = $this->time->getRequestTime();
+      $store->set($key, $row);
+    }
+    else {
+      $store->delete($key);
+    }
+    return $out;
+  }
+
+  private function nodes($id): ?NodeInterface {
+    $n = $this->etm->getStorage('node')->load((int) $id);
+    return $n instanceof NodeInterface ? $n : NULL;
   }
 
   /**

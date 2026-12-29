@@ -190,33 +190,61 @@ $portalCancel = $checkout->handleStripeEvent(['type' => 'customer.subscription.u
 $roads = $roads ? $nodes->load($roads->id()) : NULL;
 $ok('a Stripe-side cancel reaches the Commerce subscription', $portalCancel === 'cancel_at_period_end' && $roads && (bool) $roads->get('field_cancel_at_period_end')->value, $portalCancel);
 
+$gone = static fn ($n): bool => $n && $nodes->load($n->id())->get('field_sub_status')->value === 'canceled';
+$on = static fn ($n): bool => $n && in_array($nodes->load($n->id())->get('field_sub_status')->value, Billing::LIVE, TRUE) && !$nodes->load($n->id())->get('field_cancel_at_period_end')->value;
+$paidOn = static function ($n) use ($nodes): int {
+  $inv = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_invoice')->condition('field_subscription', $n->id())->sort('nid')->range(0, 1)->execute();
+  $pay = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_payment')->condition('field_invoice', (int) reset($inv))->sort('nid')->range(0, 1)->execute();
+  return $pay ? (int) $nodes->load(reset($pay))->get('field_amount_cents')->value : -1;
+};
+$switched = static fn ($n): ?array => Drupal::service('gs_commerce.entitlements')->planSwitch()->record((int) $n->id());
 if ($gw->isStub()) {
   $up = $mk('commerce_upgrade');
   $checkout->start('pkg-home', (string) $up->getEmail(), 'subscription', 0, (int) $up->id());
   $checkout->start('pkg-roads', (string) $up->getEmail(), 'subscription', 0, (int) $up->id());
   $s = $subsOf((int) $up->id());
   $ok('two different packages both keep renewing', isset($s['pkg-home'][0], $s['pkg-roads'][0]) && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-roads'][0]->get('field_cancel_at_period_end')->value);
+  $ok('stub: a second, different package pays full price with no switch', $paidOn($s['pkg-roads'][0]) === 300 && !$switched($s['pkg-roads'][0]));
   $checkout->start('member-all-packages', (string) $up->getEmail(), 'subscription', 0, (int) $up->id());
   $s = $subsOf((int) $up->id());
-  $ok('upgrade to Member stops the package subscriptions renewing', $s['pkg-home'][0]->get('field_cancel_at_period_end')->value && $s['pkg-roads'][0]->get('field_cancel_at_period_end')->value && !$s['member-all-packages'][0]->get('field_cancel_at_period_end')->value);
+  $ok('stub: Member after two $3 packages charges the $3 difference', $paidOn($s['member-all-packages'][0]) === 300 && ($switched($s['member-all-packages'][0])['owed'] ?? 0) === 600, json_encode($switched($s['member-all-packages'][0])));
+  $ok('upgrade to Member ends the package subscriptions', $gone($s['pkg-home'][0]) && $gone($s['pkg-roads'][0]) && $on($s['member-all-packages'][0]));
   $ok('upgrade keeps every package unlocked', count($ent->packages(User::load($up->id()))) === 6);
 
   $down = $mk('commerce_downgrade');
   $checkout->start('member-all-packages', (string) $down->getEmail(), 'subscription', 0, (int) $down->id());
   $checkout->start('pkg-sky', (string) $down->getEmail(), 'subscription', 0, (int) $down->id());
   $s = $subsOf((int) $down->id());
-  $ok('downgrade stops Member renewing and keeps the new package', $s['member-all-packages'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][0]->get('field_cancel_at_period_end')->value);
-  $ok('Member access lasts until its period ends', count($ent->packages(User::load($down->id()))) === 6);
-  \Drupal::service('gs_commerce.entitlements')->revokeSubscription($nodes->load($s['member-all-packages'][0]->id()), 'expired');
+  $ok('downgrade ends Member now and keeps the new package', $gone($s['member-all-packages'][0]) && $on($s['pkg-sky'][0]));
+  $ok('stub: downgrade charges nothing now and keeps $6 for later invoices', $paidOn($s['pkg-sky'][0]) === 0 && ($switched($s['pkg-sky'][0])['balance'] ?? 0) === 600, json_encode($switched($s['pkg-sky'][0])));
   $after = $ent->packages(User::load($down->id()));
   sort($after);
-  $ok('after the downgrade takes effect only the kept package (plus free Classroom) stays', $after === ['classroom', 'sky'], implode(',', $after));
+  $ok('after the prorated downgrade only the kept package (plus free Classroom) stays', $after === ['classroom', 'sky'], implode(',', $after));
+  $checkout->start('member-all-packages', (string) $down->getEmail(), 'subscription', 0, (int) $down->id());
+  $s = $subsOf((int) $down->id());
+  $ok('stub: switching straight back recovers all earlier credit', $paidOn($s['member-all-packages'][1]) === 600 && ($switched($s['member-all-packages'][1])['balance'] ?? 0) === 600, json_encode($switched($s['member-all-packages'][1])));
 
   $again = $mk('commerce_again');
   $checkout->start('pkg-radio', (string) $again->getEmail(), 'subscription', 0, (int) $again->id());
-  $checkout->start('pkg-radio', (string) $again->getEmail(), 'subscription', 0, (int) $again->id());
+  $r = $checkout->start('pkg-radio', (string) $again->getEmail(), 'subscription', 0, (int) $again->id());
   $s = $subsOf((int) $again->id());
-  $ok('buying the same package twice leaves one renewing', count($s['pkg-radio'] ?? []) === 2 && $s['pkg-radio'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-radio'][1]->get('field_cancel_at_period_end')->value);
+  $ok('buying the same package twice is refused before checkout', ($r['error'] ?? '') === 'already_subscribed' && count($s['pkg-radio'] ?? []) === 1 && $on($s['pkg-radio'][0]), json_encode($r));
+  \Drupal::service('gs_commerce.entitlements')->grantPaid(['sku' => 'pkg-radio', 'email' => (string) $again->getEmail(), 'uid' => (int) $again->id(), 'amount_cents' => 300, 'kind' => 'package', 'gateway_ref' => 'stub-race-' . $suffix]);
+  $s = $subsOf((int) $again->id());
+  $ok('a duplicate that is paid anyway leaves one renewing and credits the overlap', count($s['pkg-radio'] ?? []) === 2 && $gone($s['pkg-radio'][0]) && $on($s['pkg-radio'][1]) && ($switched($s['pkg-radio'][1])['balance'] ?? 0) === 300);
+
+  $half = $mk('commerce_half');
+  $checkout->start('pkg-home', (string) $half->getEmail(), 'subscription', 0, (int) $half->id());
+  $h = $subsOf((int) $half->id())['pkg-home'][0];
+  $nowT = \Drupal::time()->getRequestTime();
+  $len = Billing::addInterval($nowT, 'month') - $nowT;
+  $h->set('field_period_end', Billing::iso($nowT + intdiv($len, 2)))->save();
+  $viaStub = \Drupal\gs_billing\StripeStub::create()->purchase((int) $half->id(), \Drupal::service('gs_billing.billing')->plan('member-all-packages'))['subscription'];
+  $ok('stub: /subscribe upgrade halfway through a package credits half of it', abs($paidOn($viaStub) - 750) <= 1 && $viaStub->get('field_sub_status')->value === 'active' && $gone($h), (string) $paidOn($viaStub));
+  $full = $mk('commerce_full');
+  $checkout->start('member-all-packages', (string) $full->getEmail(), 'subscription', 0, (int) $full->id());
+  $viaStub = \Drupal\gs_billing\StripeStub::create()->purchase((int) $full->id(), \Drupal::service('gs_billing.billing')->plan('pkg-roads'))['subscription'];
+  $ok('stub: a /subscribe checkout fully paid by credit is active, not a trial', $viaStub->get('field_sub_status')->value === 'active' && $paidOn($viaStub) === 0, (string) $viaStub->get('field_sub_status')->value);
 }
 
 // Cross-path replacement: gs_billing /subscribe and Commerce purchases of the
@@ -277,13 +305,13 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
   }
   $r = $bill($bc, 'pkg-home');
   $s = $reloadAll((int) $bc->id());
-  $ok('billing /subscribe after Commerce leaves exactly one Home subscription renewing', ($r['result'] ?? '') === 'active' && count($s['pkg-home'] ?? []) === 2 && $renewing($s) === 1 && !$s['pkg-home'][1]->get('field_cancel_at_period_end')->value, ($r['result'] ?? '') . ' renewing=' . $renewing($s));
+  $ok('billing /subscribe after Commerce leaves exactly one Home subscription renewing', ($r['result'] ?? '') === 'active' && count($s['pkg-home'] ?? []) === 2 && $renewing($s) === 1 && $gone($s['pkg-home'][0]) && !$s['pkg-home'][1]->get('field_cancel_at_period_end')->value, ($r['result'] ?? '') . ' renewing=' . $renewing($s));
 
   // Commerce purchase after a billing /subscribe of the same package.
   $cb = $mk('commerce_after_billing');
   $r = $bill($cb, 'pkg-roads');
   if ($stubGateway) {
-    $checkout->start('pkg-roads', (string) $cb->getEmail(), 'subscription', 0, (int) $cb->id());
+    \Drupal::service('gs_commerce.entitlements')->grantPaid(['sku' => 'pkg-roads', 'email' => (string) $cb->getEmail(), 'uid' => (int) $cb->id(), 'amount_cents' => 300, 'kind' => 'package', 'gateway_ref' => 'stub-cb-' . $suffix]);
   }
   else {
     $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
@@ -298,16 +326,16 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
 
   // A renewal payment on the older subscription must not stop the newer one.
   // The older one is put back to renewing first, so only the renewal guard
-  // (not its own cancel-at-period-end flag) protects the newer subscription.
+  // protects the newer subscription.
   $older = $s['pkg-roads'][0] ?? NULL;
   $newer = $s['pkg-roads'][1] ?? NULL;
   if ($older && $newer) {
     $older = $nodes->load($older->id());
-    $older->set('field_cancel_at_period_end', FALSE)->save();
+    $older->set('field_sub_status', 'active')->set('field_ended_on', NULL)->set('field_cancel_at_period_end', FALSE)->save();
     $renewInvoice($nodes->load($older->id()));
     $newer = $nodes->load($newer->id());
     $older = $nodes->load($older->id());
-    $ok('a renewal of the older subscription does not stop the newer one renewing', !$newer->get('field_cancel_at_period_end')->value && $older->get('field_sub_status')->value === 'active', 'newer cape=' . (int) $newer->get('field_cancel_at_period_end')->value);
+    $ok('a renewal of the older subscription does not stop the newer one renewing', $on($newer) && $older->get('field_sub_status')->value === 'active', 'newer cape=' . (int) $newer->get('field_cancel_at_period_end')->value);
     // Replaying the first payment of the older subscription must not stop the newer one either.
     $firstInv = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_invoice')->condition('field_subscription', $older->id())->sort('nid')->range(0, 1)->execute();
     if ($firstInv) {
@@ -319,7 +347,7 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
       ])->save();
     }
     $newer = $nodes->load($newer->id());
-    $ok('a re-saved first payment of the older subscription does not stop the newer one', !$newer->get('field_cancel_at_period_end')->value);
+    $ok('a re-saved first payment of the older subscription does not stop the newer one', $on($newer));
   }
   else {
     $ok('a renewal of the older subscription does not stop the newer one renewing', FALSE, 'missing subscriptions');
@@ -343,7 +371,7 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
   $ok('two different packages, one billing and one Commerce, both keep renewing', ($r['result'] ?? '') === 'active' && isset($s['pkg-home'][0], $s['pkg-sky'][0]) && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][0]->get('field_cancel_at_period_end')->value, ($r['result'] ?? ''));
   $bill($dp, 'pkg-sky');
   $s = $reloadAll((int) $dp->id());
-  $ok('billing Sky after Commerce Sky leaves one Sky renewing and keeps Home renewing', count($s['pkg-sky'] ?? []) === 2 && $s['pkg-sky'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][1]->get('field_cancel_at_period_end')->value && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value);
+  $ok('billing Sky after Commerce Sky leaves one Sky renewing and keeps Home renewing', count($s['pkg-sky'] ?? []) === 2 && $gone($s['pkg-sky'][0]) && !$s['pkg-sky'][1]->get('field_cancel_at_period_end')->value && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value);
 }
 
 // Regression checks for: signed-in-only replacement (/store and /subscribe,
@@ -352,20 +380,86 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
 // same way with the stub or a real test key and never reach Stripe.
 $bridge = \Drupal::service('gs_commerce.entitlements');
 $realGateway = $billing->stripeGateway();
-$mock = (object) ['fail' => FALSE, 'calls' => [], 'sessions' => []];
+// Stateful fake of the Stripe calls plan switching makes.
+$mock = (object) ['fail' => FALSE, 'failOn' => '', 'loseReply' => '', 'calls' => [], 'sessions' => [], 'subs' => [], 'coupons' => [], 'checkouts' => [], 'balance' => [], 'tx' => []];
+$mockSub = static function (string $t, int $price, array $extra = [], array $invExtra = []) use ($mock): void {
+  $now = \Drupal::time()->getRequestTime();
+  $mock->subs['sub_' . $t] = $extra + [
+    'id' => 'sub_' . $t, 'object' => 'subscription', 'customer' => 'cus_' . $t, 'status' => 'active',
+    'current_period_start' => $now, 'current_period_end' => $now + 2592000,
+    'latest_invoice' => $invExtra + ['id' => 'in_' . $t, 'status' => 'paid', 'currency' => 'usd', 'total' => $price, 'amount_paid' => $price, 'billing_reason' => 'subscription_create', 'charge' => ['id' => 'ch_' . $t, 'amount_refunded' => 0]],
+  ];
+};
+// Pretend $share of the period has been used.
+$age = static function ($n, float $share) use ($mock, $nodes): void {
+  $id = StripeGateway::parseRef((string) $nodes->load($n->id())->get('field_gateway_ref')->value)['subscription'];
+  $start = \Drupal::time()->getRequestTime() - (int) round(2592000 * $share);
+  $mock->subs[$id] = ['current_period_start' => $start, 'current_period_end' => $start + 2592000] + $mock->subs[$id];
+};
 $billing->setStripeGateway(new StripeGateway('sk_test_mock_local_only_key', 'whsec_' . str_repeat('m', 24), NULL, static function (string $m, string $p, array $f) use ($mock): array {
+  $p = (string) strtok($p, '?');
   $mock->calls[] = "$m $p";
-  if ($mock->fail) {
+  if ($mock->fail || ($mock->failOn !== '' && str_starts_with("$m $p", $mock->failOn))) {
     return ['_error' => 'stripe_down'];
   }
-  if ($m === 'GET' && str_starts_with($p, '/checkout/sessions/')) {
-    return $mock->sessions[basename($p)] ?? ['_error' => 'lookup failed'];
+  $rid = substr($p, strrpos($p, '/') + 1);
+  if (preg_match('#^/checkout/sessions/([^/]+)(/expire)?$#', $p, $x)) {
+    if (isset($mock->checkouts[$x[1]])) {
+      if (!empty($x[2])) {
+        if ($mock->checkouts[$x[1]]['status'] !== 'open') {
+          return ['_error' => 'Only open sessions can be expired'];
+        }
+        $mock->checkouts[$x[1]]['status'] = 'expired';
+      }
+      return $mock->checkouts[$x[1]];
+    }
+    return $mock->sessions[$x[1]] ?? ['_error' => 'lookup failed'];
   }
-  if ($m === 'POST' && str_starts_with($p, '/subscriptions/')) {
-    return ['id' => basename($p), 'status' => 'active', 'cancel_at_period_end' => TRUE];
+  if ($p === '/coupons') {
+    $cid = 'co' . bin2hex(random_bytes(4));
+    return $mock->coupons[$cid] = ['id' => $cid] + $f;
   }
   if ($m === 'POST' && $p === '/checkout/sessions') {
-    return ['id' => 'cs_test_mock' . bin2hex(random_bytes(6)), 'url' => 'https://checkout.stripe.com/c/pay/mock'];
+    $sid = 'cs_test_mock' . bin2hex(random_bytes(6));
+    $off = isset($f['discounts']) ? (int) $mock->coupons[$f['discounts'][0]['coupon']]['amount_off'] : 0;
+    $price = (int) $f['line_items'][0]['price_data']['unit_amount'];
+    $mock->checkouts[$sid] = ['id' => $sid, 'status' => 'open', 'price' => $price, 'off' => $off, 'fields' => $f];
+    return ['id' => $sid, 'url' => 'https://checkout.stripe.com/c/pay/mock'];
+  }
+  if (str_starts_with($p, '/subscriptions/')) {
+    $id = $rid;
+    if (!isset($mock->subs[$id])) {
+      return ['_error' => 'No such subscription'];
+    }
+    if ($m === 'DELETE') {
+      $mock->subs[$id]['status'] = 'canceled';
+      if ($mock->loseReply === 'DELETE') {
+        $mock->loseReply = '';
+        return ['_error' => 'http'];
+      }
+    }
+    if ($m === 'POST') {
+      $mock->subs[$id]['cancel_at_period_end'] = TRUE;
+    }
+    return $mock->subs[$id];
+  }
+  if (preg_match('#^/customers/([^/]+)(/balance_transactions)?$#', $p, $x)) {
+    $c = $x[1];
+    $mock->balance[$c] ??= 0;
+    if (empty($x[2])) {
+      return ['id' => $c, 'object' => 'customer', 'balance' => $mock->balance[$c]];
+    }
+    if ($m === 'GET') {
+      return ['object' => 'list', 'has_more' => FALSE, 'data' => $mock->tx[$c] ?? []];
+    }
+    $tx = ['id' => 'cbtxn_' . bin2hex(random_bytes(4))] + $f;
+    $mock->tx[$c][] = $tx;
+    $mock->balance[$c] += (int) $f['amount'];
+    if ($mock->loseReply === 'credit') {
+      $mock->loseReply = '';
+      return ['_error' => 'http'];
+    }
+    return $tx;
   }
   return ['_error' => 'not found'];
 }, FALSE));
@@ -385,36 +479,56 @@ $findSub = static function (string $session) use ($nodes) {
   $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')->condition('field_gateway_ref', $session, 'ENDS_WITH')->execute();
   return $ids ? $nodes->load(reset($ids)) : NULL;
 };
-// A Commerce purchase through start() and the matching completed webhook.
-$buy = static function ($u, string $sku, bool $signedIn = TRUE) use ($checkout, $event, $tag, $findSub) {
-  $uid = $signedIn ? (int) $u->id() : 0;
-  $r = $checkout->start($sku, (string) $u->getEmail(), 'subscription', 0, $uid);
+// Pays an open fake Commerce checkout and delivers its completed webhook.
+$complete = static function (array $r, $u, string $sku) use ($checkout, $event, $tag, $findSub, $mock, $mockSub) {
   $t = $tag();
+  $due = $mock->checkouts[$r['id']]['price'] - $mock->checkouts[$r['id']]['off'];
+  $mock->checkouts[$r['id']]['status'] = 'complete';
+  $mockSub($t, $due);
   $checkout->handleStripeEvent($event('checkout.session.completed', [
-    'id' => (string) ($r['id'] ?? ''), 'mode' => 'subscription', 'customer' => 'cus_' . $t, 'subscription' => 'sub_' . $t, 'invoice' => 'in_' . $t,
-    'metadata' => ['commerce_order_id' => (string) ($r['order_id'] ?? 0), 'gs_sku' => $sku, 'gs_kind' => 'subscription', 'drupal_uid' => (string) $uid],
-    'customer_email' => (string) $u->getEmail(), 'amount_total' => 300,
+    'id' => $r['id'], 'mode' => 'subscription', 'customer' => 'cus_' . $t, 'subscription' => 'sub_' . $t, 'invoice' => 'in_' . $t,
+    'metadata' => $mock->checkouts[$r['id']]['fields']['metadata'], 'customer_email' => (string) $u->getEmail(), 'amount_total' => $due,
   ]));
-  return $findSub((string) ($r['id'] ?? 'missing'));
+  return $findSub($r['id']);
+};
+$open = static fn ($u, string $sku, bool $signedIn = TRUE): array => $checkout->start($sku, (string) $u->getEmail(), 'subscription', 0, $signedIn ? (int) $u->id() : 0);
+// A Commerce purchase through start() and the matching completed webhook.
+$buy = static fn ($u, string $sku, bool $signedIn = TRUE) => $complete($open($u, $sku, $signedIn), $u, $sku);
+$openBilling = static function ($u, string $sku, bool $signedIn = TRUE) use ($billing) {
+  $n = $billing->subscribe($billing->plan($sku), (string) $u->getEmail(), ['account' => $signedIn ? $u->id() : NULL, 'gateway' => 'stripe'])['subscription'];
+  return [$n, $billing->startStripeCheckout($n, 'https://example.com/ok', 'https://example.com/no')];
 };
 // A /subscribe purchase delivered by webhooks in the given order.
-$subscribeVia = static function ($u, string $sku, bool $signedIn, bool $invoiceFirst) use ($billing, $event, $tag, $nodes) {
-  $n = $billing->subscribe($billing->plan($sku), (string) $u->getEmail(), ['account' => $signedIn ? $u->id() : NULL, 'gateway' => 'stripe'])['subscription'];
+$payBilling = static function ($n, array $r, $u, bool $invoiceFirst = FALSE) use ($billing, $event, $tag, $nodes, $mock, $mockSub) {
   $t = $tag();
-  $meta = ['subscription_nid' => (string) $n->id(), 'drupal_uid' => $signedIn ? (string) $u->id() : ''];
-  $cs = $event('checkout.session.completed', ['id' => 'cs_test_' . $t, 'mode' => 'subscription', 'customer' => 'cus_' . $t, 'subscription' => 'sub_' . $t, 'invoice' => 'in_' . $t, 'metadata' => $meta, 'customer_details' => ['email' => (string) $u->getEmail()], 'amount_total' => 300]);
-  $inv = $event('invoice.paid', ['id' => 'in_' . $t, 'object' => 'invoice', 'customer' => 'cus_' . $t, 'amount_paid' => 300, 'amount_due' => 300, 'billing_reason' => 'subscription_create', 'parent' => ['subscription_details' => ['subscription' => 'sub_' . $t, 'metadata' => $meta]]]);
+  $meta = $mock->checkouts[$r['id']]['fields']['metadata'];
+  $due = $mock->checkouts[$r['id']]['price'] - $mock->checkouts[$r['id']]['off'];
+  $mock->checkouts[$r['id']]['status'] = 'complete';
+  $mockSub($t, $due);
+  $cs = $event('checkout.session.completed', ['id' => $r['id'], 'mode' => 'subscription', 'customer' => 'cus_' . $t, 'subscription' => 'sub_' . $t, 'invoice' => 'in_' . $t, 'metadata' => $meta, 'customer_details' => ['email' => (string) $u->getEmail()], 'amount_total' => $due]);
+  $inv = $event('invoice.paid', ['id' => 'in_' . $t, 'object' => 'invoice', 'customer' => 'cus_' . $t, 'amount_paid' => $due, 'amount_due' => $due, 'billing_reason' => 'subscription_create', 'parent' => ['subscription_details' => ['subscription' => 'sub_' . $t, 'metadata' => $meta]]]);
   foreach ($invoiceFirst ? [$inv, $cs] : [$cs, $inv] as $e) {
     $billing->handleStripeEvent($e);
   }
   return $nodes->load($n->id());
 };
-$ending = static fn ($n): bool => $n && (bool) $nodes->load($n->id())->get('field_cancel_at_period_end')->value;
+$subscribeVia = static function ($u, string $sku, bool $signedIn, bool $invoiceFirst) use ($openBilling, $payBilling) {
+  [$n, $r] = $openBilling($u, $sku, $signedIn);
+  return $payBilling($n, $r, $u, $invoiceFirst);
+};
+$ending = $gone;
+$sid = static fn ($n): string => StripeGateway::parseRef((string) $nodes->load($n->id())->get('field_gateway_ref')->value)['subscription'];
+$cus = static fn ($n): string => StripeGateway::parseRef((string) $nodes->load($n->id())->get('field_gateway_ref')->value)['customer'];
+$credit = static fn ($n): int => -($mock->balance[$cus($n)] ?? 0);
+$writes = static fn (): int => count(array_filter($mock->calls, static fn ($c) => !str_starts_with($c, 'GET ') && $c !== 'POST /checkout/sessions'));
 $linked = static fn ($n, $u): bool => $n && (int) $nodes->load($n->id())->get('field_account')->target_id === (int) $u->id();
 
 $v = $uacct();
 $old = $buy($v, 'member-all-packages');
+$w0 = $writes();
 $anon = $buy($v, 'pkg-home', FALSE);
+$anonSame = $buy($v, 'member-all-packages', FALSE);
+$ok('signed-out store checkouts get no credit and make no Stripe change, even for the same plan', $writes() === $w0 && $paidOn($anon) === 300 && $paidOn($anonSame) === 900 && !$switched($anon) && $on($old) && $mock->subs[$sid($old)]['status'] === 'active');
 $ok('a signed-out store purchase still attaches to the account by email', $linked($anon, $v));
 $ok('a signed-out store purchase with a Member email does not stop Member renewing', $old && !$ending($old) && $bridge->supersede((int) $v->id(), $anon) === [] && !$ending($old));
 $t = $tag();
@@ -427,7 +541,9 @@ foreach ([FALSE, TRUE] as $invoiceFirst) {
   $order = $invoiceFirst ? 'invoice first' : 'checkout first';
   $v = $uacct();
   $old = $buy($v, 'member-all-packages');
+  $w0 = $writes();
   $anon = $subscribeVia($v, 'pkg-home', FALSE, $invoiceFirst);
+  $ok("signed-out /subscribe ($order) gets no credit and makes no Stripe change", $writes() === $w0 && !$switched($anon) && $paidOn($anon) === 300);
   $ok("signed-out /subscribe ($order) is linked and paid but replaces nothing", $linked($anon, $v) && $nodes->load($anon->id())->get('field_sub_status')->value === 'active' && !$ending($old));
   $v = $uacct();
   $old = $buy($v, 'member-all-packages');
@@ -437,32 +553,25 @@ foreach ([FALSE, TRUE] as $invoiceFirst) {
 
 // Failed replacement is queued, shown, and retried once.
 $kv = \Drupal::keyValue('gs_commerce_supersede_errors');
-$calls = static fn ($n): int => count(array_keys($mock->calls, 'POST /subscriptions/' . StripeGateway::parseRef((string) $nodes->load($n->id())->get('field_gateway_ref')->value)['subscription'], TRUE));
+$calls = static fn ($n): int => count(array_keys($mock->calls, 'DELETE /subscriptions/' . $sid($n), TRUE));
 foreach (['store' => FALSE, 'subscribe' => TRUE] as $path => $viaBilling) {
   $v = $uacct();
   $old = $buy($v, 'pkg-home');
+  $pendingBuy = $viaBilling ? $openBilling($v, 'member-all-packages') : $open($v, 'member-all-packages');
   $mock->fail = TRUE;
-  if ($viaBilling) {
-    $new = $subscribeVia($v, 'pkg-home', TRUE, FALSE);
-  }
-  else {
-    $mock->fail = FALSE;
-    $saved = $checkout->start('pkg-home', (string) $v->getEmail(), 'subscription', 0, (int) $v->id());
-    $mock->fail = TRUE;
-    $t = $tag();
-    $checkout->handleStripeEvent($event('checkout.session.completed', ['id' => $saved['id'], 'customer' => 'cus_' . $t, 'subscription' => 'sub_' . $t, 'metadata' => ['commerce_order_id' => (string) $saved['order_id']], 'amount_total' => 300]));
-    $new = $findSub($saved['id']);
-  }
+  $new = $viaBilling ? $payBilling($pendingBuy[0], $pendingBuy[1], $v) : $complete($pendingBuy, $v, 'member-all-packages');
   $row = $new ? $kv->get((string) $new->id()) : NULL;
-  $ok("$path: a failed Stripe call is queued once and not marked ended", !$ending($old) && ($row['replaced'][(int) $old->id()] ?? '') === 'error' && ($row['attempts'] ?? 0) === 1 && $calls($old) === 1, json_encode($row));
+  $ok("$path: a failed Stripe call is queued once and not marked ended", !$ending($old) && ($row['replaced'][(int) $old->id()] ?? '') === 'error' && ($row['attempts'] ?? 0) === 1 && $calls($old) === 0 && $on($new), json_encode($row));
   $dash = \Drupal\gs_commerce\Controller\AdminController::create(\Drupal::getContainer())->dashboard();
   $ok("$path: admins see the pending replacement", str_contains((string) $dash['#markup'], 'still renewing in Stripe') && str_contains((string) $dash['#markup'], '/node/' . $old->id() . '"'));
+  $mock->fail = FALSE;
+  $mock->failOn = 'DELETE ';
   $billing->retryReplacements();
-  $ok("$path: a failed retry stays queued", ((int) ($kv->get((string) $new->id())['attempts'] ?? 0)) === 2 && !$ending($old));
+  $ok("$path: a failed retry stays queued", ((int) ($kv->get((string) $new->id())['attempts'] ?? 0)) === 2 && !$ending($old) && $calls($old) === 1);
   // A later purchase must be outside the saved retry list.
   $later = $nodes->create(['type' => 'gs_subscription', 'uid' => 0, 'status' => 1, 'title' => 'later ' . $tag(), 'field_plan' => $billing->plan('pkg-home'), 'field_account' => $v->id(), 'field_gateway' => 'stripe', 'field_gateway_ref' => 'cus_l|sub_l' . $tag(), 'field_sub_status' => 'active', 'field_period_end' => Billing::iso(time() + 86400)]);
   $later->save();
-  $mock->fail = FALSE;
+  $mock->failOn = '';
   $before = $calls($old);
   if ($viaBilling) {
     $billing->handleStripeEvent($event('invoice.paid', ['id' => 'in_' . $tag()]));
@@ -480,27 +589,20 @@ foreach (['store' => FALSE, 'subscribe' => TRUE] as $path => $viaBilling) {
   }
   $billing->retryReplacements();
   $bridge->supersede((int) $v->id(), $nodes->load($new->id()));
-  $ok("$path: no second cancel call and newer purchases are untouched", $calls($old) === $before + 1 && !$ending($later) && $calls($later) === 0);
+  $sw = $switched($new);
+  $ok("$path: no second cancel call and newer purchases are untouched", $calls($old) === $before + 1 && $on($later) && $calls($later) === 0);
+  $ok("$path: the retried switch keeps the credit given at checkout", ($sw['owed'] ?? 0) === 300 && $sw['given'] === 300 && $sw['balance'] === 0, json_encode($sw));
 }
 
 $v = $uacct();
 $old = $buy($v, 'pkg-roads');
+[$n, $r] = $openBilling($v, 'member-all-packages');
 $mock->fail = TRUE;
-$new = $subscribeVia($v, 'pkg-roads', TRUE, FALSE);
-$mock->fail = FALSE;
-$nodes->load($old->id())->set('field_cancel_at_period_end', TRUE)->save();
-$before = $calls($old);
-$billing->retryReplacements();
-$ok('a target already ending is not sent to Stripe again', $calls($old) === $before && !$kv->has((string) $new->id()));
-
-$v = $uacct();
-$old = $buy($v, 'pkg-roads');
-$mock->fail = TRUE;
-$new = $subscribeVia($v, 'member-all-packages', TRUE, FALSE);
+$new = $payBilling($n, $r, $v);
 $mock->fail = FALSE;
 $bridge->revokeSubscription($nodes->load($new->id()));
 $billing->retryReplacements();
-$ok('a retry is dropped when the replacing subscription has ended', !$ending($old) && !$kv->has((string) $new->id()));
+$ok('a retry is dropped when the replacing subscription has ended', !$ending($old) && !$kv->has((string) $new->id()) && $calls($old) === 0);
 
 // Tier follows the best live subscription.
 $tierOf = static function ($u): string {
@@ -516,7 +618,11 @@ foreach ([FALSE, TRUE] as $viaBilling) {
   // Load the package first, the order that used to decide the tier.
   $nodes->resetCache();
   $billing->syncTier($nodes->load($new->id()));
-  $ok(($viaBilling ? 'subscribe' : 'store') . ': Member tier and role last until the paid period ends', $ending($old) && $tierOf($v) === 'member+gs_member', $tierOf($v));
+  $ok(($viaBilling ? 'subscribe' : 'store') . ': tier follows the access still paid for after a prorated downgrade', $ending($old) && $tierOf($v) === 'free', $tierOf($v));
+  $nodes->load($old->id())->set('field_sub_status', 'active')->set('field_cancel_at_period_end', TRUE)->save();
+  $nodes->resetCache();
+  $billing->syncTier($nodes->load($new->id()));
+  $ok(($viaBilling ? 'subscribe' : 'store') . ': Member tier and role last while a paid Member period is still live', $tierOf($v) === 'member+gs_member', $tierOf($v));
   $bridge->revokeSubscription($nodes->load($old->id()), 'expired');
   $ok(($viaBilling ? 'subscribe' : 'store') . ': tier falls back when the Member period is over', $tierOf($v) === 'free', $tierOf($v));
 }
@@ -539,9 +645,169 @@ $form->setValues([])->setProgrammed()->addBuildInfo('args', [(int) $old->id(), B
 \Drupal::formBuilder()->submitForm(\Drupal\gs_billing\Form\CancelForm::class, $form);
 \Drupal::messenger()->deleteAll();
 $ok('the cancel form does not mark an unresolved cs_ subscription ended', !$ending($old));
+$ok('checkout went ahead at full price while the old reference was unresolved', $paidOn($new) === 900);
+$mockSub('legacy' . $suffix, 300);
 $mock->sessions[$legacy] = ['id' => $legacy, 'customer' => 'cus_legacy' . $suffix, 'subscription' => 'sub_legacy' . $suffix, 'livemode' => FALSE];
 $billing->retryReplacements();
-$ok('the retry backfills the cs_ subscription and stops it in Stripe', $ending($old) && in_array('POST /subscriptions/sub_legacy' . $suffix, $mock->calls, TRUE) && !$kv->has((string) $new->id()));
+$ok('the retry backfills the cs_ subscription and stops it in Stripe', $ending($old) && in_array('DELETE /subscriptions/sub_legacy' . $suffix, $mock->calls, TRUE) && !$kv->has((string) $new->id()));
+$ok('credit not given at checkout is added to the new Stripe balance', $credit($new) === 300);
+// Prorated plan switches against the fake Stripe.
+$offOf = static fn (array $r): int => $mock->checkouts[$r['id'] ?? '']['off'] ?? -1;
+$activeInStripe = static function (array $list) use ($mock, $sid): int {
+  return count(array_filter($list, static fn ($n) => $mock->subs[$sid($n)]['status'] === 'active'));
+};
+
+$v = $uacct();
+$old = $buy($v, 'pkg-home');
+$r = $open($v, 'member-all-packages');
+$coupon = $mock->coupons[$mock->checkouts[$r['id']]['fields']['discounts'][0]['coupon']] ?? [];
+$ok('upgrade: checkout carries a single-use, one-invoice $3 coupon', $offOf($r) === 300 && $coupon['duration'] === 'once' && $coupon['max_redemptions'] === 1 && isset($mock->checkouts[$r['id']]['fields']['expires_at']));
+$ok('upgrade: nothing changes on the old plan before payment', $on($old) && $calls($old) === 0);
+$new = $complete($r, $v, 'member-all-packages');
+$ok('upgrade: $6 charged for Member and one subscription renews', $paidOn($new) === 600 && $gone($old) && $activeInStripe([$old, $new]) === 1 && $credit($new) === 0 && $tierOf($v) === 'member+gs_member');
+
+$v = $uacct();
+$a = $buy($v, 'pkg-home');
+$w0 = $writes();
+$r = $open($v, 'pkg-roads');
+$bsub = $complete($r, $v, 'pkg-roads');
+$ok('different packages: no coupon, both active, no credit moved', $offOf($r) === 0 && $writes() === $w0 && $activeInStripe([$a, $bsub]) === 2 && $on($a) && $on($bsub) && !$switched($bsub));
+$age($a, 0.5);
+$r = $open($v, 'member-all-packages');
+$ok('several packages: credit is the sum of each unused share', $offOf($r) === 450, (string) $offOf($r));
+$new = $complete($r, $v, 'member-all-packages');
+$ok('several packages: all replaced and only Member renews', $activeInStripe([$a, $bsub, $new]) === 1 && $on($new) && ($switched($new)['owed'] ?? 0) === 450);
+
+$v = $uacct();
+$four = array_map(static fn ($sku) => $buy($v, $sku), ['pkg-home', 'pkg-roads', 'pkg-sky', 'pkg-radio']);
+$new = $buy($v, 'member-all-packages');
+$ok('credit above the Member price: $0 now, $3 kept as Stripe balance', $paidOn($new) === 0 && $on($new) && $credit($new) === 300 && $activeInStripe(array_merge($four, [$new])) === 1);
+
+$v = $uacct();
+$old = $buy($v, 'member-all-packages');
+$age($old, 0.5);
+$r = $open($v, 'pkg-sky');
+$ok('downgrade: checkout still collects a card when nothing is due', $offOf($r) === 300 && ($mock->checkouts[$r['id']]['fields']['payment_method_collection'] ?? '') === 'always');
+$new = $complete($r, $v, 'pkg-sky');
+$ok('downgrade: unused Member time pays for the package and $1.50 stays as balance', $paidOn($new) === 0 && $credit($new) === 150 && $activeInStripe([$old, $new]) === 1);
+$left = $ent->packages(User::load($v->id()));
+sort($left);
+$ok('downgrade: access and tier match the plan now paid for', $left === ['classroom', 'sky'] && $tierOf($v) === 'free', implode(',', $left));
+$gone_evt = $billing->handleStripeEvent($event('customer.subscription.deleted', ['id' => $sid($old), 'customer' => $cus($old)]));
+$ren = $billing->handleStripeEvent($event('invoice.paid', ['id' => 'in_' . $tag(), 'object' => 'invoice', 'customer' => $cus($new), 'subscription' => $sid($new), 'amount_paid' => 150, 'amount_due' => 150, 'total' => 300, 'billing_reason' => 'subscription_cycle', 'lines' => ['data' => [['period' => ['start' => time() + 2592000, 'end' => time() + 5184000]]]]]));
+$ok("downgrade: Stripe's deletion event and a credit-funded renewal keep the package", $gone_evt === 'canceled' && $ren === 'paid' && $on($new), "$gone_evt $ren");
+
+$v = $uacct();
+$buy($v, 'member-all-packages');
+$mid = $buy($v, 'pkg-sky');
+$r = $open($v, 'member-all-packages');
+$back = $complete($r, $v, 'member-all-packages');
+$ok('switching back: credit-funded time counts and leftover balance moves over', $offOf($r) === 300 && $credit($mid) === 0 && $credit($back) === 600, json_encode($switched($back)));
+
+$v = $uacct();
+$r1 = $open($v, 'pkg-radio');
+$r2 = $open($v, 'pkg-radio');
+$first = $complete($r1, $v, 'pkg-radio');
+$w0 = count($mock->checkouts);
+$r = $open($v, 'pkg-radio');
+$ok('duplicate: store checkout is refused for a signed-in owner', ($r['error'] ?? '') === 'already_subscribed' && count($mock->checkouts) === $w0, json_encode($r));
+[, $r] = $openBilling($v, 'pkg-radio');
+$ok('duplicate: /subscribe checkout is refused too', ($r['error'] ?? '') === 'already_subscribed' && count($mock->checkouts) === $w0);
+$second = $complete($r2, $v, 'pkg-radio');
+$ok('duplicate: two checkouts paid in a race leave one renewing and credit the first', $activeInStripe([$first, $second]) === 1 && $on($second) && $credit($second) === 300);
+
+// The same guard through the real forms.
+\Drupal::service('account_switcher')->switchTo($v);
+\Drupal::database()->delete('flood')->condition('event', \Drupal\gs_billing\Form\SubscribeForm::FLOOD)->execute();
+$countBefore = count($subsOf((int) $v->id())['pkg-radio']);
+$fs = (new \Drupal\Core\Form\FormState())->setValues(['email' => (string) $v->getEmail(), 'name' => '', 'coupon' => '', 'consent' => NULL, 'website' => ''])->setProgrammed()->addBuildInfo('args', ['pkg-radio']);
+$warned = static fn (): int => count(array_filter(\Drupal::messenger()->deleteByType('warning'), static fn ($m) => str_contains((string) $m, 'already subscribe')));
+\Drupal::formBuilder()->submitForm(\Drupal\gs_billing\Form\SubscribeForm::class, $fs);
+$warnedForms = $warned();
+$fb = (new \Drupal\Core\Form\FormState())->setValues(['email' => (string) $v->getEmail()])->setProgrammed()->addBuildInfo('args', ['pkg-radio']);
+\Drupal::formBuilder()->submitForm(\Drupal\gs_commerce\Form\BuyForm::class, $fb);
+$warnedForms += $warned();
+\Drupal::service('account_switcher')->switchBack();
+\Drupal::messenger()->deleteAll();
+$ok('duplicate: both forms refuse without a new purchase', $warnedForms === 2 && $fs->get('subscription') === NULL && count($subsOf((int) $v->id())['pkg-radio']) === $countBefore, (string) $warnedForms);
+
+foreach ([FALSE, TRUE] as $invoiceFirst) {
+  $order = $invoiceFirst ? 'invoice first' : 'checkout first';
+  $v = $uacct();
+  $old = $buy($v, 'pkg-home');
+  [$n, $r] = $openBilling($v, 'member-all-packages');
+  $new = $payBilling($n, $r, $v, $invoiceFirst);
+  $ok("store -> /subscribe upgrade ($order): $6 charged, one renews", $offOf($r) === 300 && $paidOn($new) === 600 && $activeInStripe([$old, $new]) === 1 && ($switched($new)['balance'] ?? 1) === 0);
+  [$n, $r] = $openBilling($v, 'pkg-roads');
+  $down2 = $payBilling($n, $r, $v, $invoiceFirst);
+  $ok("/subscribe downgrade ($order): fully covered checkout is active and $6 is kept", $nodes->load($down2->id())->get('field_sub_status')->value === 'active' && $paidOn($down2) === 0 && $credit($down2) === 600 && $activeInStripe([$old, $new, $down2]) === 1, json_encode($switched($down2)));
+}
+$v = $uacct();
+$old = $subscribeVia($v, 'pkg-home', TRUE, FALSE);
+$r = $open($v, 'member-all-packages');
+$new = $complete($r, $v, 'member-all-packages');
+$ok('/subscribe -> store upgrade: $6 charged, one renews', $offOf($r) === 300 && $paidOn($new) === 600 && $activeInStripe([$old, $new]) === 1);
+
+// Refunds and unpaid time are never credited.
+$v = $uacct();
+$old = $buy($v, 'pkg-home');
+$mock->subs[$sid($old)]['latest_invoice']['charge']['amount_refunded'] = 100;
+$ok('a partial refund reduces the credit', $offOf($open($v, 'member-all-packages')) === 200);
+$v = $uacct();
+$old = $buy($v, 'pkg-home');
+$mock->subs[$sid($old)]['status'] = 'past_due';
+$r = $open($v, 'member-all-packages');
+$new = $complete($r, $v, 'member-all-packages');
+$ok('an unpaid old subscription is replaced without credit', $offOf($r) === 0 && $gone($old) && $credit($new) === 0);
+
+// One payable quote at a time.
+$v = $uacct();
+$buy($v, 'member-all-packages');
+$r1 = $open($v, 'pkg-home');
+$r2 = $open($v, 'pkg-sky');
+$ok('opening another switch checkout expires the earlier one', $mock->checkouts[$r1['id']]['status'] === 'expired' && $offOf($r2) === 300);
+$mock->checkouts[$r2['id']]['status'] = 'complete';
+$r3 = $open($v, 'pkg-roads');
+$ok('credit in a paid but unsettled checkout is not offered again', $offOf($r3) === 0);
+
+// Credit given but no longer owed.
+$v = $uacct();
+$old = $buy($v, 'pkg-home');
+$r = $open($v, 'member-all-packages');
+$bridge->revokeSubscription($nodes->load($old->id()));
+$new = $complete($r, $v, 'member-all-packages');
+$ok('credit for an old plan that ended before payment is owed back', $credit($new) === -300 && $calls($old) === 0);
+
+// Failures.
+$v = $uacct();
+$old = $buy($v, 'member-all-packages');
+$mock->failOn = 'GET /subscriptions/';
+$w0 = count($mock->checkouts);
+$r = $open($v, 'pkg-sky');
+$mock->failOn = '';
+$ok('no switch checkout opens when the old plan cannot be read', ($r['error'] ?? '') === 'switch_unavailable' && count($mock->checkouts) === $w0 && $on($old));
+$mock->loseReply = 'DELETE';
+$new = $buy($v, 'pkg-sky');
+$billing->handleStripeEvent($event('customer.subscription.deleted', ['id' => $sid($old), 'customer' => $cus($old)]));
+$mock->failOn = 'POST /customers/';
+$billing->retryReplacements();
+$dash = \Drupal\gs_commerce\Controller\AdminController::create(\Drupal::getContainer())->dashboard();
+$ok('admins see switch credit Stripe has not applied', $kv->has((string) $new->id()) && str_contains((string) $dash['#markup'], 'prorated credit not yet applied'));
+$mock->failOn = '';
+$mock->loseReply = 'credit';
+$billing->retryReplacements();
+$billing->retryReplacements();
+$ok('lost Stripe replies on cancel and credit neither lose nor double the credit', !$kv->has((string) $new->id()) && $credit($new) === 600 && count($mock->tx[$cus($new)]) === 1);
+
+// A forged or leaked quote id does nothing for someone else.
+$v = $uacct();
+$buy($v, 'pkg-home');
+$r = $open($v, 'member-all-packages');
+$thief = $uacct();
+$qid = \Drupal::keyValue(\Drupal\gs_commerce\PlanSwitch::INDEX)->get('cs:' . $r['id']);
+$bridge->grantPaid(['sku' => 'member-all-packages', 'email' => (string) $thief->getEmail(), 'uid' => (int) $thief->id(), 'amount_cents' => 900, 'kind' => 'subscription', 'gateway_ref' => 'forged-' . $suffix, 'switch_quote' => $qid]);
+$ok("another account cannot use a buyer's switch credit", !$switched($subsOf((int) $thief->id())['member-all-packages'][0]) && $on($subsOf((int) $v->id())['pkg-home'][0]));
+
 $kv->deleteAll();
 $kv->setMultiple($queuedBefore);
 $billing->setStripeGateway($realGateway);

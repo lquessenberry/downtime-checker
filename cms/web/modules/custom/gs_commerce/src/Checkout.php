@@ -42,6 +42,16 @@ final class Checkout {
     if (!$offer) {
       return ['error' => 'unknown_sku'];
     }
+    // $uid is the signed-in buyer (0 when signed out); never an email match.
+    $switch = $this->entitlements->planSwitch();
+    $quote = [];
+    if ($uid > 0 && in_array($offer['kind'] ?? '', ['subscription', 'package'], TRUE)
+      && ($this->billing->stripeGateway()->isConfigured() || ($this->billing->stripeGateway()->isStub() && \Drupal\gs_billing\Gateway\StripeGateway::stubEnvironmentAllowed()))) {
+      $quote = $switch->quote($uid, (string) ($offer['source_sku'] ?? $offer['sku']), (int) $offer['price_cents'], (int) ($offer['trial_days'] ?? 0));
+      if (!empty($quote['error'])) {
+        return ['error' => $quote['error']];
+      }
+    }
     $order = $this->createOrder($offer, $email, $uid);
     $success = \Drupal\gs_billing\StripeRedirect::route('gs_commerce.thanks') . '?session_id={CHECKOUT_SESSION_ID}';
     $cancel = \Drupal\gs_billing\StripeRedirect::route('gs_commerce.store', [], ['query' => ['canceled' => '1']]);
@@ -54,7 +64,10 @@ final class Checkout {
         return ['error' => 'not_configured'];
       }
       $ref = 'stub-' . $order->id() . '-' . bin2hex(random_bytes(4));
-      $granted = $this->completePaid($order, $ref, $offer, $email, $uid);
+      if ($quote) {
+        $switch->bind($quote, $ref);
+      }
+      $granted = $this->completePaid($order, $ref, $offer, $email, $uid, $quote ? ['switch_quote' => $quote['id'], 'switch_credit' => (int) $quote['discount']] : []);
       return ['id' => $ref, 'order_id' => (int) $order->id(), 'granted' => $granted, 'url' => Url::fromRoute('gs_commerce.thanks')->toString()];
     }
     if (!$gw->isConfigured()) {
@@ -77,7 +90,8 @@ final class Checkout {
         'reference' => 'commerce-' . $order->id(),
         'trial_days' => (int) ($offer['trial_days'] ?? 0),
         'metadata' => $meta,
-      ]);
+      ] + PlanSwitch::checkoutParams($quote));
+      $switch->bind($quote, (string) ($session['id'] ?? ''));
     }
     else {
       $session = $gw->createDonationSession([
@@ -112,10 +126,11 @@ final class Checkout {
       'source_sku' => (string) ($offer['source_sku'] ?? $offer['sku'] ?? ''),
       'email' => $email,
       'uid' => $uid,
-      'amount_cents' => (int) ($offer['price_cents'] ?? 0),
+      'amount_cents' => max(0, (int) ($offer['price_cents'] ?? 0) - (int) ($stripe['switch_credit'] ?? 0)),
       'kind' => (string) ($offer['kind'] ?? 'subscription'),
       'gateway_ref' => $ref,
       'interval' => (string) ($offer['interval'] ?? 'month'),
+      'switch_quote' => (string) ($stripe['switch_quote'] ?? ''),
     ] + $stripe);
   }
 
@@ -197,6 +212,12 @@ final class Checkout {
     }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     $stripe = self::stripeRefs($obj) + ['buyer_uid' => $buyer];
+    if ($order && $buyer > 0) {
+      $qid = \Drupal::keyValue(PlanSwitch::INDEX)->get('cs:' . $ref);
+      if ($qid && ($quote = $this->entitlements->planSwitch()->quoteById((string) $qid, $buyer))) {
+        $stripe += ['switch_quote' => $quote['id'], 'switch_credit' => (int) $quote['discount']];
+      }
+    }
     if ($order) {
       return $this->completePaid($order, $ref, $offer, $email, $uid, $stripe);
     }
