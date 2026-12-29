@@ -498,11 +498,11 @@
     var h = Math.min(vh - 16, Math.max(320, Math.min(r.height || 560, vh - 60)));
     if (vw < 700) w = vw - 16;
     p.classList.add("is-floating");
-    p.style.setProperty("width", w + "px", "important");
-    p.style.setProperty("height", h + "px", "important");
-    p.style.setProperty("left", Math.max(8, (vw - w) / 2) + "px", "important");
-    p.style.setProperty("top", Math.max(8, (vh - h) / 2) + "px", "important");
-    p.style.setProperty("z-index", String(++z), "important");
+    p.style.setProperty("width", w + "px");
+    p.style.setProperty("height", h + "px");
+    p.style.setProperty("left", Math.max(8, (vw - w) / 2) + "px");
+    p.style.setProperty("top", Math.max(8, (vh - h) / 2) + "px");
+    p.style.setProperty("z-index", String(++z));
     syncPanels();
     setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 30);
   }
@@ -533,11 +533,11 @@
       p._ngFull = true;
       p.classList.remove("ng-min");
       p.classList.add("ng-full");
-      p.style.setProperty("left", "0", "important");
-      p.style.setProperty("top", "0", "important");
-      p.style.setProperty("width", "100vw", "important");
-      p.style.setProperty("height", CSS.supports("height", "100svh") ? "100svh" : "100%", "important");
-      p.style.setProperty("z-index", "2147483000", "important");
+      p.style.setProperty("left", "0");
+      p.style.setProperty("top", "0");
+      p.style.setProperty("width", "100vw");
+      p.style.setProperty("height", CSS.supports("height", "100svh") ? "100svh" : "100%");
+      p.style.setProperty("z-index", "2147483000");
     } else {
       p._ngFull = false;
       p.classList.remove("ng-full");
@@ -555,9 +555,9 @@
     var min = p.classList.toggle("ng-min");
     if (min) {
       p._ngMinHeight = p.style.getPropertyValue("height");
-      p.style.setProperty("height", "auto", "important");
+      p.style.setProperty("height", "auto");
     } else if (p._ngMinHeight) {
-      p.style.setProperty("height", p._ngMinHeight, "important");
+      p.style.setProperty("height", p._ngMinHeight);
       p._ngMinHeight = "";
     } else {
       p.style.removeProperty("height");
@@ -607,7 +607,7 @@
     head.appendChild(controls);
 
     p.addEventListener("pointerdown", function () {
-      if (p.classList.contains("is-floating")) p.style.setProperty("z-index", String(++z), "important");
+      if (p.classList.contains("is-floating")) p.style.setProperty("z-index", String(++z));
     });
     head.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || e.target.closest("button,input,select,a,textarea")) return;
@@ -627,8 +627,8 @@
         }
         var x = Math.max(0, Math.min(window.innerWidth - 80, ev.clientX - ox));
         var y = Math.max(0, Math.min(window.innerHeight - 44, ev.clientY - oy));
-        p.style.setProperty("left", x + "px", "important");
-        p.style.setProperty("top", y + "px", "important");
+        p.style.setProperty("left", x + "px");
+        p.style.setProperty("top", y + "px");
       }
       function up() {
         head.removeEventListener("pointermove", move);
@@ -657,10 +657,10 @@
           if (dir.indexOf("s") >= 0) b = Math.min(window.innerHeight, Math.max(t + 160, r.bottom + dy));
           if (dir.indexOf("w") >= 0) l = Math.max(0, Math.min(r.right - 260, r.left + dx));
           if (dir.indexOf("n") >= 0) t = Math.max(0, Math.min(r.bottom - 160, r.top + dy));
-          p.style.setProperty("left", l + "px", "important");
-          p.style.setProperty("top", t + "px", "important");
-          p.style.setProperty("width", (rr - l) + "px", "important");
-          p.style.setProperty("height", (b - t) + "px", "important");
+          p.style.setProperty("left", l + "px");
+          p.style.setProperty("top", t + "px");
+          p.style.setProperty("width", (rr - l) + "px");
+          p.style.setProperty("height", (b - t) + "px");
         }
         function up() {
           h.removeEventListener("pointermove", move);
