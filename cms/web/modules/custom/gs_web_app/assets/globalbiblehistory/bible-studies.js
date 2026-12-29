@@ -32,6 +32,8 @@ function addTo(cat) {
     cat.layers[s.id] = { id: s.id, name: s.title, category: c.id, sub: s.sub || '', desc: s.desc || '', group: s.group || '', color: '#e2b857', credit: '', kind: 'bible-study-card', webOnly: true, cmsStudy: true, thumb: local(s.picture) };
     if (c.layers.indexOf(s.id) < 0) c.layers.push(s.id);
   });
+  var V = window.GsBibleStudyVisuals;
+  if (V && V.categoryId && !cat.layers[V.categoryId]) cat.layers[V.categoryId] = { id: V.categoryId, name: L('parables_title'), category: CAT, sub: '', desc: '', group: '', color: '#e2b857', credit: '', kind: 'bible-study-card', webOnly: true, cmsStudy: true };
   return cat;
 }
 function owns(id) { return Object.prototype.hasOwnProperty.call(owned, id) || !!(window.GsSalvation && window.GsSalvation.owns(id)); }

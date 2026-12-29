@@ -118,3 +118,6 @@
 .gbv-pstep{min-width:0;flex:1 1 0}
 .gbv-plabel{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:0 3px}
 @media(max-width:760px){.gbv-pline{overflow-x:auto}.gbv-pstep{flex:0 0 92px;min-width:92px}}
+
+.gbv-parables > .map-toolbar > .actions{flex:none;margin-left:auto;display:flex;align-items:center}
+.gbv-parables > .map-toolbar > .actions .gs-launch-presentation{white-space:nowrap}

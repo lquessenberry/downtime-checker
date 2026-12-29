@@ -580,7 +580,7 @@ function mountCategory() {
   var grp = main.querySelector('.gbs-group'); if (!grp || main.querySelector('#gbv-panel')) return;
   var sec = document.createElement('section');
   sec.className = 'map-panel gbv gbv-parables'; sec.id = 'gbv-panel';
-  sec.innerHTML = '<div class="map-toolbar"><h2>🕰 ' + esc(lab('parables_title')) + ' <span>— ' + esc(lab('parables_hint')) + '</span></h2></div><div class="gbv-body"></div>';
+  sec.innerHTML = '<div class="map-toolbar"><h2>🕰 ' + esc(lab('parables_title')) + ' <span>— ' + esc(lab('parables_hint')) + '</span></h2><div class="actions">' + categoryLaunchHtml() + '</div></div><div class="gbv-body"></div>';
   grp.before(sec);
   mountParablesInto(sec.querySelector('.gbv-body'), '', 'cat');
 }
@@ -740,11 +740,54 @@ function presentParable(id) {
     };
   });
 }
+var CAT_PRESENT = 'parables-where-and-when';
+function presentCategory() {
+  return allParables().then(function (list) {
+    var infos = parableInfo(list);
+    return {
+      label: 'Parables Map', eyebrow: lab('parables_title'), hint: lab('parables_present_hint'),
+      mount: function (host) {
+        var pick = '';
+        host.classList.add('gbv', 'gbv-present', 'gbv-parables');
+        present.pick = function (pid) { pick = pid; draw(); };
+        function draw() {
+          var attr = function (pid) { return 'data-gbv-parable="' + esc(pid) + '" data-gbv-key="present"'; };
+          var p = infos.filter(function (x) { return x.id === pick; })[0];
+          host.innerHTML = '<div class="gbv-mapwrap"><h3>' + esc(lab('v_map')) + ' · ' + esc(lab('parables_regions')) + '</h3>' + legendHtml() + '<div class="gbv-map" data-gbv-pmap="present"></div></div>' +
+            '<div class="gbv-tlwrap"><h3>' + esc(lab('parables_timeline')) + '</h3>' + parablesTimeline(infos, pick, attr) + '</div>' +
+            parableDetail(p, '', false) +
+            (p ? '<button type="button" class="btn small gold" data-gbv-open="' + esc(pick) + '">' + esc(lab('parables_open')) + '</button>' : '');
+          var el = host.querySelector('[data-gbv-pmap]');
+          parablesMap(el, infos, pick, function (items) { present.pick(items[0].id); }).then(function (m) { if (m) m.update(pick); });
+          var ob = host.querySelector('[data-gbv-open]');
+          if (ob) ob.addEventListener('click', function () {
+            var R = window.BibleReader;
+            if (R && R.studyPresentation && R.studyPresentation.play) R.studyPresentation.play([ob.getAttribute('data-gbv-open')]);
+          });
+        }
+        draw();
+        return { update: function () {}, destroy: function () {} };
+      }
+    };
+  });
+}
+function categoryModel() {
+  var R = window.BibleReader, m = R.newModel();
+  m.cmsStudy = true;
+  var title = lab('parables_title');
+  m.custom = '<section class="panel gbv"><h2>' + esc(title) + '</h2><p>' + esc(lab('parables_hint')) + '</p></section>';
+  return presentCategory().then(function (v) { m.visual = v; return m; });
+}
+function categoryLaunchHtml() {
+  var LP = window.GSLaunchPresentation;
+  if (!LP) return '';
+  return LP.html({ id: CAT_PRESENT, title: lab('parables_title'), bible: { id: CAT_PRESENT } });
+}
 function attach(m, d) {
   if (!m || !d || !owns(d.id)) return Promise.resolve(m);
   var p = PROPHECIES[d.id] ? presentProphecy(d.id, PROPHECIES[d.id]) : presentParable(d.id);
   return p.then(function (v) { m.visual = v; return m; }).catch(function () { return m; });
 }
 
-window.GsBibleStudyVisuals = { attach: attach, owns: owns, defaults: DEFAULTS, placeDefaults: PLACE_DEFAULTS, phaseDefaults: PHASE_DEFAULTS, stepsOf: stepsOf, parableInfo: parableInfo, gospelList: gospelList };
+window.GsBibleStudyVisuals = { categoryId: CAT_PRESENT, categoryModel: categoryModel, attach: attach, owns: owns, defaults: DEFAULTS, placeDefaults: PLACE_DEFAULTS, phaseDefaults: PHASE_DEFAULTS, stepsOf: stepsOf, parableInfo: parableInfo, gospelList: gospelList };
 })();
