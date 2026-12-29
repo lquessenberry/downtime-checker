@@ -1,0 +1,34 @@
+/* Bible study cards. Colors read the Drupal theme tokens; navy/slate values are fallbacks. */
+.gbs{--gbs-bg:var(--app-bg,var(--gs-bg,#0B1120));--gbs-card:var(--app-surface,var(--gs-card-bg,#131b29));--gbs-line:var(--app-line,var(--gs-line,var(--line,#22304c)));--gbs-muted:var(--app-muted,var(--gs-muted,#9aa8c0));min-width:0}
+.features.gbs-prophecy-grid{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.features.gbs-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.gbs-prophecy-grid>.feature,.gbs-grid>.feature{height:100%}
+.gbs-grid .feature-img.prophecy-thumb{aspect-ratio:16/10;height:auto;object-position:center}
+.gbs-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.gbs-group,.gbs-page>section{scroll-margin-top:calc(var(--header-h,150px) + 12px)}
+.gbs-group{margin-bottom:34px}
+.gbs-lead{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:18px}
+.gbs-lead>:only-child{grid-column:1/-1}
+.gbs-figure{margin:0;border:1px solid var(--gbs-line);border-radius:10px;overflow:hidden;background:var(--gbs-bg)}
+.gbs-figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.gbs-figure figcaption{padding:6px 10px;font-size:12px;color:var(--gbs-muted)}
+.gbs-attrib{font-size:14px;color:var(--gbs-muted)}
+.gbs-passages{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+.gbs-passages.gbs-n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gbs-passages.gbs-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gbs-passage,.gbs-view{background:var(--gbs-bg);border:1px solid var(--gbs-line);border-radius:10px;padding:16px 18px;min-width:0}
+.gbs-passage h3{font-size:16px;margin:0 0 8px}
+.gbs-kjv{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.75;max-width:80ch}
+.gbs-kjv sup{font-family:system-ui,sans-serif;font-size:11px;color:var(--gbs-muted);margin-right:4px}
+.gbs-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.gbs-view h4{margin-top:20px}
+.gbs-verse{margin:8px 0;padding:6px 12px;border-left:2px solid var(--gbs-line);font-size:15px}
+.gbs-verse .scripture{display:block;font-weight:600}
+.gbs-list{margin:8px 0 12px;padding-left:22px}
+.gbs-list li{margin:6px 0}
+.gbs-more{margin:14px 0 0;padding:10px 14px;border:1px solid var(--gbs-line);border-radius:8px}
+.gbs-more summary{cursor:pointer;font-weight:600}
+.gbs-src{font-size:13px}
+@media(max-width:1499px){.features.gbs-prophecy-grid,.features.gbs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.gbs-passages.gbs-n3,.gbs-views{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.features.gbs-prophecy-grid,.features.gbs-grid,.gbs-lead,.gbs-passages.gbs-n2{grid-template-columns:minmax(0,1fr)}.gbs-passage,.gbs-view{padding:12px}.gbs-group,.gbs-page>section{scroll-margin-top:12px}}

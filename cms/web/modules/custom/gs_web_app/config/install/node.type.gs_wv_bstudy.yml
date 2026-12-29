@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+name: Bible study card
+type: gs_wv_bstudy
+description: 'Prophecy studies and parables on the globalbiblehistory.app Website View (/app/). Each published item is one picture card and its page. Unpublish an item to hide it.'
+help: ''
+new_revision: false
+preview_mode: 0
+display_submitted: false

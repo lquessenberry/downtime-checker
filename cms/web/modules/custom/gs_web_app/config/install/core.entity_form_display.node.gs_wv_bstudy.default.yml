@@ -1,0 +1,167 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - node.type.gs_wv_bstudy
+  - field.field.node.gs_wv_bstudy.field_wvb_id
+  - field.field.node.gs_wv_bstudy.field_wvb_category
+  - field.field.node.gs_wv_bstudy.field_wvb_group
+  - field.field.node.gs_wv_bstudy.field_wvb_sub
+  - field.field.node.gs_wv_bstudy.field_wvb_weight
+  - field.field.node.gs_wv_bstudy.field_wvb_desc
+  - field.field.node.gs_wv_bstudy.field_wvb_picture
+  - field.field.node.gs_wv_bstudy.field_wvb_credit
+  - field.field.node.gs_wv_bstudy.field_wvb_intro
+  - field.field.node.gs_wv_bstudy.field_wvb_passages
+  - field.field.node.gs_wv_bstudy.field_wvb_meaning
+  - field.field.node.gs_wv_bstudy.field_wvb_view1
+  - field.field.node.gs_wv_bstudy.field_wvb_view2
+  - field.field.node.gs_wv_bstudy.field_wvb_timeline
+  - field.field.node.gs_wv_bstudy.field_wvb_places
+  - field.field.node.gs_wv_bstudy.field_wvb_route
+  - field.field.node.gs_wv_bstudy.field_wvb_notes
+  - field.field.node.gs_wv_bstudy.field_wvb_sources
+  - field.field.node.gs_wv_bstudy.field_wvb_labels
+id: node.gs_wv_bstudy.default
+targetEntityType: node
+bundle: gs_wv_bstudy
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_wvb_id:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_category:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_group:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_sub:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_weight:
+    type: number
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_desc:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 3
+    third_party_settings: {}
+  field_wvb_picture:
+    type: image_image
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_credit:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvb_intro:
+    type: string_textarea
+    weight: 8
+    region: content
+    settings:
+      rows: 6
+    third_party_settings: {}
+  field_wvb_passages:
+    type: string_textarea
+    weight: 9
+    region: content
+    settings:
+      rows: 14
+    third_party_settings: {}
+  field_wvb_meaning:
+    type: string_textarea
+    weight: 10
+    region: content
+    settings:
+      rows: 10
+    third_party_settings: {}
+  field_wvb_view1:
+    type: string_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 8
+    third_party_settings: {}
+  field_wvb_view2:
+    type: string_textarea
+    weight: 12
+    region: content
+    settings:
+      rows: 8
+    third_party_settings: {}
+  field_wvb_timeline:
+    type: string_textarea
+    weight: 13
+    region: content
+    settings:
+      rows: 12
+    third_party_settings: {}
+  field_wvb_places:
+    type: string_textarea
+    weight: 14
+    region: content
+    settings:
+      rows: 4
+    third_party_settings: {}
+  field_wvb_route:
+    type: string_textarea
+    weight: 15
+    region: content
+    settings:
+      rows: 2
+    third_party_settings: {}
+  field_wvb_notes:
+    type: string_textarea
+    weight: 16
+    region: content
+    settings:
+      rows: 6
+    third_party_settings: {}
+  field_wvb_sources:
+    type: string_textarea
+    weight: 17
+    region: content
+    settings:
+      rows: 2
+    third_party_settings: {}
+  field_wvb_labels:
+    type: string_textarea
+    weight: 18
+    region: content
+    settings:
+      rows: 6
+    third_party_settings: {}
+hidden: {}

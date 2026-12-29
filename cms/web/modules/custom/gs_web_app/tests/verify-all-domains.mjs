@@ -170,6 +170,15 @@ const server = http.createServer((req, res) => {
   }
   // Stand-in for Drupal's genealogy person records (gs_wv_person nodes), from the same seed.
   if (p === '/app/genealogy-people.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(fs.readFileSync(path.join(WEB_APP_DIR, 'seed/genealogy/people.json'))); return; }
+  // Stand-in for Drupal's Bible study cards (gs_wv_bstudy nodes), from the same seed.
+  if (p === '/app/bible-studies.json') {
+    const bs = JSON.parse(fs.readFileSync(path.join(WEB_APP_DIR, 'seed/bible_studies/studies.json'), 'utf8'));
+    const list = bs.studies.map((s) => ({ ...s, picture: '/modules/custom/gs_web_app/seed/bible_studies/' + s.picture }));
+    const one = u.searchParams.get('id');
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(one ? list.find((s) => s.id === one) : { source: 'cms', url: '/app/bible-studies.json', labels: bs.labels, studies: list }));
+    return;
+  }
   if (p === '/app/catalog.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(gsCatalog())); return; }
   if (p.startsWith(GS_PIC) && fs.existsSync(path.join(GS_SEED_DIR, 'img', p.slice(GS_PIC.length)))) { res.writeHead(200, { 'Content-Type': 'image/webp' }); fs.createReadStream(path.join(GS_SEED_DIR, 'img', p.slice(GS_PIC.length))).pipe(res); return; }
   if (p === '/api/v1/' + HASHES['site-catalogs']) {
@@ -356,6 +365,7 @@ async function run() {
       if (spec.key === 'globalbiblehistory') {
         const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #nav a, #nav button").length > 5');
         check(ok, '[globalbiblehistory] Bible catalog did not render');
+        check(await cdp.eval('document.querySelectorAll(".gbs-prophecy-grid .feature").length === 10 && document.querySelectorAll(".gbs-home .feature").length === 6'), '[globalbiblehistory] Bible study cards missing');
       }
       if (spec.key === 'sdr_mesh') {
         const sdr = await cdp.eval('(() => ({ rf: document.querySelectorAll("#group-sdr [data-rf-layer]").length, scripts: JSON.parse(document.getElementById("sm-scripts").textContent).length, hasCatalog: typeof window.SdrCatalog !== "undefined", rows: document.querySelectorAll("#layer-groups .layer-row, #tool-cards .card").length }))()');

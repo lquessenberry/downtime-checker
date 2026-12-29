@@ -678,6 +678,7 @@ function presentation(pics){
 
 R.loadSpecial=async function(id){
  R.atlasPictureLayer=null;
+ if(window.GsBibleStudies&&window.GsBibleStudies.owns(id))return window.GsBibleStudies.model(id);
  if(window.GsScriptureConnections&&window.GsScriptureConnections.owns(id))return window.GsScriptureConnections.model();
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();

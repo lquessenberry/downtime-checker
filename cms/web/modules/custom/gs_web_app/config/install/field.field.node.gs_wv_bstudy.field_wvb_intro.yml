@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_intro
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_intro
+field_name: field_wvb_intro
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Overview'
+description: 'Opening text. Formatting: ## heading, ### subheading, - bullet, > quotation, @ Reference | verse text, ~ small note. Wrap a fold-out section in a line starting +++ Title and a closing line +++.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long
