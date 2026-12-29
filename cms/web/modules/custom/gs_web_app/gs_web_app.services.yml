@@ -5,3 +5,6 @@ services:
   gs_web_app.catalog:
     class: Drupal\gs_web_app\WebsiteViewCatalog
     arguments: ['@gs_core.field_reader', '@config.factory', '@entity_type.manager', '@cache.data', '@state', '@extension.list.module', '@database', '@file_url_generator']
+  gs_web_app.genealogy:
+    class: Drupal\gs_web_app\GenealogyPeople
+    arguments: ['@entity_type.manager', '@database', '@cache.data', '@extension.list.module']

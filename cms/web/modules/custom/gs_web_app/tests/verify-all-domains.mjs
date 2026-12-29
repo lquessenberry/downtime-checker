@@ -168,6 +168,8 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ schema_version: 1, files }));
     return;
   }
+  // Stand-in for Drupal's genealogy person records (gs_wv_person nodes), from the same seed.
+  if (p === '/app/genealogy-people.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(fs.readFileSync(path.join(WEB_APP_DIR, 'seed/genealogy/people.json'))); return; }
   if (p === '/app/catalog.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(gsCatalog())); return; }
   if (p.startsWith(GS_PIC) && fs.existsSync(path.join(GS_SEED_DIR, 'img', p.slice(GS_PIC.length)))) { res.writeHead(200, { 'Content-Type': 'image/webp' }); fs.createReadStream(path.join(GS_SEED_DIR, 'img', p.slice(GS_PIC.length))).pipe(res); return; }
   if (p === '/api/v1/' + HASHES['site-catalogs']) {

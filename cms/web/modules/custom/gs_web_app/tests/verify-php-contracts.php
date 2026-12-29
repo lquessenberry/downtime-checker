@@ -172,6 +172,36 @@ $assert(is_file($webAppDir . '/assets/quietearth/catalog.json'), 'Missing quiete
 $assert(is_file($webAppDir . '/assets/globalsims/sims/nuke-weapons.json'), 'Missing globalsims/sims/nuke-weapons.json');
 $assert(is_file($webAppDir . '/assets/shared/geo/countries.geojson'), 'Missing shared/geo/countries.geojson');
 
+// Genealogy person panels (globalbiblehistory.app): content type, seed and panel assets.
+$gpSeed = json_decode((string) @file_get_contents($webAppDir . '/seed/genealogy/people.json'), TRUE);
+$assert(is_array($gpSeed) && count($gpSeed['people'] ?? []) === 136, 'genealogy seed must hold all 136 person blocks');
+$gpIds = array_column($gpSeed['people'] ?? [], 'id');
+$assert(count($gpIds) === count(array_unique($gpIds)), 'genealogy person IDs must be unique');
+$assert(count($gpSeed['tree']['matthew'] ?? []) === 41 && count($gpSeed['tree']['luke'] ?? []) === 77, 'genealogy tree map must cover Matthew 41 and Luke 77 entries');
+foreach (array_merge($gpSeed['tree']['matthew'] ?? [], $gpSeed['tree']['luke'] ?? [], [$gpSeed['tree']['mary'] ?? '']) as $gpId) {
+  $assert(in_array($gpId, $gpIds, TRUE), "genealogy tree maps to unknown person {$gpId}");
+}
+foreach ($gpSeed['people'] ?? [] as $gpP) {
+  $assert(empty($gpP['see']) || in_array($gpP['see'], $gpIds, TRUE), 'genealogy alias points nowhere: ' . $gpP['id']);
+  $assert(!preg_match('~https?://|www\\.~i', json_encode($gpP)), 'genealogy person has an outside link: ' . $gpP['id']);
+}
+$assert(is_file($webAppDir . '/config/install/node.type.gs_wv_person.yml'), 'Genealogy person content type config missing');
+foreach (['id', 'see', 'other_names', 'meaning', 'line', 'position', 'father', 'mother', 'spouses', 'children', 'era', 'role', 'summary', 'events', 'references', 'lessons', 'prophecy', 'disputed', 'confidence', 'slots', 'weight'] as $gpF) {
+  $assert(is_file($webAppDir . "/config/install/field.field.node.gs_wv_person.field_wvp_{$gpF}.yml"), "genealogy field field_wvp_{$gpF} missing");
+}
+$assert(str_contains((string) file_get_contents($webAppDir . '/gs_web_app.install'), 'gs_web_app_update_11002'), 'genealogy update hook missing');
+$assert(str_contains((string) file_get_contents($webAppDir . '/gs_web_app.routing.yml'), '/app/genealogy-people.json'), 'genealogy people route missing');
+$gpLib = (string) file_get_contents($webAppDir . '/gs_web_app.libraries.yml');
+$assert(str_contains($gpLib, 'globalbiblehistory/genealogy-people.js') && str_contains($gpLib, 'globalbiblehistory/genealogy-people.css'), 'genealogy panel assets not attached to globalbiblehistory');
+$gpJs = (string) file_get_contents($webAppDir . '/assets/globalbiblehistory/genealogy-people.js');
+foreach (['Side by side', 'data-gfp-act="full"', 'data-gfp-act="min"', 'data-gfp-act="close"', "ev.key === \"Escape\""] as $gpNeed) {
+  $assert(str_contains($gpJs, $gpNeed), "genealogy panel missing {$gpNeed}");
+}
+$gpCss = (string) file_get_contents($webAppDir . '/assets/globalbiblehistory/genealogy-people.css');
+$assert(!str_contains($gpCss, '!important'), 'genealogy-people.css must not use !important');
+$assert(str_contains($gpCss, 'resize:both') || str_contains($gpCss, 'resize: both'), 'genealogy panel must be resizable');
+$assert(str_contains((string) file_get_contents($webAppDir . '/assets/globalbiblehistory/family-trees.js'), 'GsGenealogyPeople.open'), 'family tree must open person panels');
+
 if ($failures) {
   fwrite(STDERR, "PHP contract test FAILED (" . count($failures) . " failures):\n - " . implode("\n - ", $failures) . "\n");
   exit(1);
