@@ -923,6 +923,7 @@ async function startGlobe() {
   initEarthSpin(viewer);
   initEarthZoom(viewer);
   initGlobeLevelControls(viewer);
+  initPinZoomAndLabels(viewer);
   if (window.GsaStreet) window.GsaStreet.attach(viewer);
   if (window.GsaMeasure) window.GsaMeasure.attach(viewer);
   // Flat Earth view: adds the FLAT button; its code loads only when FLAT is pressed (?flat=0 turns it off).
@@ -2782,6 +2783,143 @@ function initEarthLevelUi(viewer) {
     if (!earthLevel.dragging) paintEarthLevel();
   });
   paintEarthLevel();
+}
+
+// Issue #84: mobile pinch-zoom, icons that scale with zoom, short labels under icons.
+// Pinch stays a zoom gesture. Cesium lists PINCH under both zoom and tilt, so a
+// two-finger pinch that drifts up or down also tilts (and twists) the globe, which
+// is what makes pinch-zoom feel awkward on a phone in 3D and 2D. Drop PINCH from
+// tilt only; wheel, right-drag, middle-drag, Ctrl-drag and Shift-drag tilt as before.
+const PIN_ZOOM_SCALE = Object.freeze({ near: 2.5e5, nearValue: 1.3, far: 2.0e7, farValue: 0.6 });
+const PIN_LABEL_MAX_CHARS = 22;
+const PIN_LABEL_FAR = 1.2e6; // labels hide when the camera is farther than this from the pin
+const PIN_LABEL_GAP = 4;
+// Mesh chat dots belong to the mesh chat code; leave them exactly as drawn.
+const PIN_SKIP_SOURCES = new Set(["gs-mesh-chat"]);
+const pinDecorated = new WeakSet();
+const pinWatched = new WeakSet();
+
+function pinchZoomsOnly(viewer) {
+  const controller = viewer && viewer.scene && viewer.scene.screenSpaceCameraController;
+  if (!controller || !window.Cesium) return;
+  const isPinch = (item) => item === Cesium.CameraEventType.PINCH
+    || Boolean(item && typeof item === "object" && item.eventType === Cesium.CameraEventType.PINCH);
+  const types = controller.tiltEventTypes;
+  if (Array.isArray(types)) controller.tiltEventTypes = types.filter((item) => !isPinch(item));
+  else if (isPinch(types)) controller.tiltEventTypes = [];
+}
+
+function pinZoomScalar() {
+  return new Cesium.NearFarScalar(PIN_ZOOM_SCALE.near, PIN_ZOOM_SCALE.nearValue, PIN_ZOOM_SCALE.far, PIN_ZOOM_SCALE.farValue);
+}
+
+function pinPropNumber(prop, time, fallback) {
+  try {
+    const value = prop && typeof prop.getValue === "function" ? prop.getValue(time) : prop;
+    return Number.isFinite(value) ? value : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function pinLabelText(entity, time) {
+  let raw = "";
+  try {
+    const name = entity.name;
+    raw = name && typeof name.getValue === "function" ? name.getValue(time) : name;
+  } catch (error) {
+    raw = "";
+  }
+  if (typeof raw !== "string") raw = raw == null ? "" : String(raw);
+  raw = raw.replace(/\s+/g, " ").trim();
+  if (!raw) {
+    const live = entity._live || entity._pin;
+    const alt = live && (live.callsign || live.name || live.title);
+    if (typeof alt === "string") raw = alt.replace(/\s+/g, " ").trim();
+  }
+  if (!raw) return "";
+  return raw.length > PIN_LABEL_MAX_CHARS ? raw.slice(0, PIN_LABEL_MAX_CHARS - 1).trimEnd() + "\u2026" : raw;
+}
+
+// Distance in pixels from the pin position down to the bottom of its icon.
+function pinLabelDrop(entity, time) {
+  const billboard = entity.billboard;
+  if (billboard) {
+    const height = pinPropNumber(billboard.height, time, 0) || PIN_SIZE;
+    const scale = pinPropNumber(billboard.scale, time, 1) || 1;
+    const origin = pinPropNumber(billboard.verticalOrigin, time, Cesium.VerticalOrigin.CENTER);
+    const size = height * scale;
+    if (origin === Cesium.VerticalOrigin.BOTTOM) return PIN_LABEL_GAP;
+    if (origin === Cesium.VerticalOrigin.TOP) return size + PIN_LABEL_GAP;
+    return size / 2 + PIN_LABEL_GAP;
+  }
+  const point = entity.point;
+  const pixelSize = pinPropNumber(point && point.pixelSize, time, MARKER_SIZE) || MARKER_SIZE;
+  const outline = pinPropNumber(point && point.outlineWidth, time, 0) || 0;
+  return (pixelSize / 2 + outline) * PIN_ZOOM_SCALE.nearValue + PIN_LABEL_GAP;
+}
+
+function decoratePinEntity(entity) {
+  if (!entity || pinDecorated.has(entity) || !window.Cesium) return;
+  const point = entity.point;
+  const billboard = entity.billboard;
+  if (!point && !billboard) return;
+  pinDecorated.add(entity);
+  // Icons scale with zoom. Keep any scale-by-distance a layer already set (satellites).
+  if (point && !point.scaleByDistance) point.scaleByDistance = pinZoomScalar();
+  if (billboard && !billboard.scaleByDistance) billboard.scaleByDistance = pinZoomScalar();
+  if (entity.label) return; // keep existing captions (visitor location)
+  const time = state.viewer ? state.viewer.clock.currentTime : Cesium.JulianDate.now();
+  const text = pinLabelText(entity, time);
+  if (!text) return;
+  const drop = pinLabelDrop(entity, time);
+  entity.label = {
+    text,
+    font: '600 11px "IBM Plex Mono", ui-monospace, monospace',
+    fillColor: Cesium.Color.fromCssColorString("#e6f1f5"),
+    outlineColor: Cesium.Color.fromCssColorString("#070b10"),
+    outlineWidth: 3,
+    style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+    showBackground: true,
+    backgroundColor: Cesium.Color.fromCssColorString("rgba(7,11,16,0.72)"),
+    backgroundPadding: new Cesium.Cartesian2(4, 2),
+    horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+    verticalOrigin: Cesium.VerticalOrigin.TOP,
+    pixelOffset: new Cesium.Cartesian2(0, drop),
+    // Keep the label just under the icon as the icon grows or shrinks with zoom.
+    pixelOffsetScaleByDistance: pinZoomScalar(),
+    scaleByDistance: pinZoomScalar(),
+    distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, PIN_LABEL_FAR),
+    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+  };
+  entity._gs84Label = true;
+}
+
+function watchPinCollection(collection, sourceName) {
+  if (!collection || pinWatched.has(collection) || PIN_SKIP_SOURCES.has(sourceName)) return;
+  pinWatched.add(collection);
+  collection.values.forEach(decoratePinEntity);
+  collection.collectionChanged.addEventListener((coll, added) => {
+    if (added) added.forEach(decoratePinEntity);
+  });
+}
+
+function watchPinDataSource(dataSource) {
+  if (dataSource) watchPinCollection(dataSource.entities, dataSource.name);
+}
+
+function initPinZoomAndLabels(viewer) {
+  if (!viewer || !window.Cesium) return;
+  pinchZoomsOnly(viewer);
+  watchPinCollection(viewer.entities, "");
+  const sources = viewer.dataSources;
+  for (let i = 0; i < sources.length; i++) watchPinDataSource(sources.get(i));
+  sources.dataSourceAdded.addEventListener((coll, dataSource) => watchPinDataSource(dataSource));
+  window.GsaPinZoom = {
+    scale: PIN_ZOOM_SCALE,
+    labelFar: PIN_LABEL_FAR,
+    tiltEventTypes: () => viewer.scene.screenSpaceCameraController.tiltEventTypes,
+  };
 }
 
 function initGlobeLevelControls(viewer) {
