@@ -28,6 +28,7 @@ async function refreshCatalog(){
    if(res.ok){
      const c=await res.json();
      if(c&&c.layers){
+       if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(c);
        S.catalog=c;
        if(R.catalog){
          Object.assign(R.catalog.layers,c.layers);
@@ -571,7 +572,7 @@ function attachVisualData(id,l,m,out){
      return p;
    });
  }
- out.visual={pins,lines,shapes,statue:statue&&parts.some(Boolean),parts};
+ out.visual={pins,lines,shapes,statue:statue&&parts.some(Boolean),parts,custom:m.visual||null};
 }
 function isGeographicStudy(id){
  const l=layer(id)||{};
@@ -590,6 +591,7 @@ function isGeographicStudy(id){
 function visualModes(seg){
  const v=seg.slides.visual||{};
  const modes=[];
+ if(v.custom)modes.push('custom');
  if(danielMapping(seg))modes.push('daniel');
  if(v.statue)modes.push('statue');
  const hasMap=Boolean((v.pins&&v.pins.length)||(v.lines&&v.lines.length)||(v.shapes&&v.shapes.length));
@@ -603,7 +605,8 @@ function visualMode(seg){
  const modes=visualModes(seg);
  return modes.includes(seg.visualMode)?seg.visualMode:modes[0];
 }
-function visualLabel(mode){
+function visualLabel(mode,seg){
+ if(mode==='custom')return (seg&&seg.slides.visual.custom.label)||'Visual';
  return {daniel:'Timeline',timeline:'Timeline',map:'Map',statue:'Statue'}[mode]||'Timeline';
 }
 function stopStrip(seg){
@@ -652,6 +655,7 @@ function mapHtmlPresentation(seg){
 function disposeVisual(panel){
  if(!panel||panel._disposed)return;
  panel._disposed=true;
+ if(panel._custom){panel._custom.destroy();panel._custom=null;}
  const m=panel._map;
  if(m){
    if(m.observer)m.observer.disconnect();
@@ -949,6 +953,10 @@ function updateSpecialVisual(panel,ctx){
     if(key===active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
    });
  }
+ if(panel._mode==='custom'){
+   if(panel._custom)panel._custom.update(i);
+   else panel._custom=ctx.seg.slides.visual.custom.mount($('.sp-custom-stage',panel),i,jumpTimeline);
+ }
  if(panel._mode==='map'){
    if(panel._map){
      panel._map.map.invalidateSize({animate:false,pan:false});
@@ -986,19 +994,19 @@ function presentationMapAction(a,b){
 function timelinePanel(ctx){
  const seg=ctx.seg,mode=visualMode(seg),dm=mode==='daniel'?danielMapping(seg):null;
  const panel=document.createElement('aside');
- panel.className='sp-timeline sp-timeline-'+({daniel:'daniel',timeline:'generic',map:'map',statue:'statue'}[mode]);
- panel.setAttribute('aria-label','Interactive study '+visualLabel(mode).toLowerCase());
+ panel.className='sp-timeline sp-timeline-'+({daniel:'daniel',timeline:'generic',map:'map',statue:'statue',custom:'custom'}[mode]);
+ panel.setAttribute('aria-label','Interactive study '+visualLabel(mode,seg).toLowerCase());
  panel._segment=seg;panel._slides=seg.slides;panel._daniel=dm;panel._mode=mode;
  const modes=visualModes(seg);
- const eyebrow={daniel:'Interactive Timeline',timeline:'Interactive Timeline',map:'Interactive 2D Map',statue:'Interactive Statue · Daniel 2'}[mode];
- const hint={daniel:'Select any point on the timeline to go to that stop.',timeline:'Select any point on the timeline to go to that stop.',map:'Select any map pin or stop to go to that slide.',statue:'Select any part of the statue or any stop to go to that slide.'}[mode];
+ const eyebrow={daniel:'Interactive Timeline',timeline:'Interactive Timeline',map:'Interactive 2D Map',statue:'Interactive Statue · Daniel 2',custom:mode==='custom'?esc(seg.slides.visual.custom.eyebrow):''}[mode];
+ const hint={daniel:'Select any point on the timeline to go to that stop.',timeline:'Select any point on the timeline to go to that stop.',map:'Select any map pin or stop to go to that slide.',statue:'Select any part of the statue or any stop to go to that slide.',custom:mode==='custom'?esc(seg.slides.visual.custom.hint):''}[mode];
  panel.innerHTML=
   '<div class="sp-tl-head"><div><span class="sp-tl-eyebrow">'+eyebrow+'</span><h3>'+esc(name(seg.id))+'</h3></div>'+
    '<button type="button" class="btn small gold sp-tl-expand" data-sp="timeline-full" aria-pressed="false">⛶ Full-Screen Timeline</button></div>'+
-  (modes.length>1?'<div class="sp-visual-switch" role="group" aria-label="Choose study visual">'+modes.map(m=>'<button type="button" data-sp="visual-switch" data-mode="'+m+'" aria-pressed="'+(m===mode)+'">'+visualLabel(m)+'</button>').join('')+'</div>':'')+
+  (modes.length>1?'<div class="sp-visual-switch" role="group" aria-label="Choose study visual">'+modes.map(m=>'<button type="button" data-sp="visual-switch" data-mode="'+m+'" aria-pressed="'+(m===mode)+'">'+esc(visualLabel(m,seg))+'</button>').join('')+'</div>':'')+
   '<div class="sp-tl-active"><span class="sp-tl-active-date"></span><strong class="sp-tl-active-title"></strong></div>'+
   '<div class="sp-tl-progress-row"><div class="sp-tl-progress" role="progressbar" aria-label="Study progress" aria-valuemin="1" aria-valuemax="'+seg.slides.length+'"><span></span></div><span class="sp-tl-count"></span></div>'+
-  '<div class="sp-tl-scroll">'+(mode==='daniel'?danielSvg(seg,dm):mode==='map'?mapHtmlPresentation(seg):mode==='statue'?statueHtml(seg):genericTimeline(seg))+'</div>'+
+  '<div class="sp-tl-scroll">'+(mode==='custom'?'<div class="sp-custom-stage"></div>'+stopStrip(seg):mode==='daniel'?danielSvg(seg,dm):mode==='map'?mapHtmlPresentation(seg):mode==='statue'?statueHtml(seg):genericTimeline(seg))+'</div>'+
   '<div class="sp-tl-hint">'+hint+'</div>';
  return panel;
 }
@@ -1027,7 +1035,7 @@ function centerTimeline(panel=S.dialog&&$('.sp-timeline',S.dialog)){
  const box=$('.sp-tl-scroll',panel);
  const active=$('.sp-tl-node.is-active',panel);
  if(!box||!active)return;
- if(panel._mode!=='timeline'){if(panel._mode==='map'||panel._mode==='statue')centerStrip(panel);return;}
+ if(panel._mode!=='timeline'){if(panel._mode==='map'||panel._mode==='statue'||panel._mode==='custom')centerStrip(panel);return;}
  const b=box.getBoundingClientRect(),a=active.getBoundingClientRect();
  if(!b.height||!b.width)return;
  if(box.scrollHeight>box.clientHeight+1){
@@ -1041,7 +1049,7 @@ function updateTimeline(panel,ctx){
  const i=ctx.local,n=ctx.seg.slides.length,info=timelineInfo(ctx.seg.slides[i]);
  panel.classList.toggle('is-expanded',Boolean(S.timelineFull));
  const button=$('.sp-tl-expand',panel);
- const fullName=(panel._mode==='map'||panel._mode==='statue')?'Visual':'Timeline';
+ const fullName=(panel._mode==='map'||panel._mode==='statue'||panel._mode==='custom')?'Visual':'Timeline';
  button.textContent=S.timelineFull?'✕ Exit Full-Screen '+fullName:'⛶ Full-Screen '+fullName;
  button.setAttribute('aria-pressed',String(Boolean(S.timelineFull)));
  $('.sp-tl-active-date',panel).textContent=timelineDate(info,i);
@@ -1064,7 +1072,7 @@ function updateTimeline(panel,ctx){
    for(let j=lo;j<=hi;j++){const el=panel._nodes.get(j);if(el)set(el,j);}
  }
  panel._active=i;
- if(panel._mode==='map'||panel._mode==='statue')updateSpecialVisual(panel,ctx);
+ if(panel._mode==='map'||panel._mode==='statue'||panel._mode==='custom')updateSpecialVisual(panel,ctx);
  if(panel._daniel){
    const dm=panel._daniel;
    $$('.sp-d-span',panel).forEach(el=>{

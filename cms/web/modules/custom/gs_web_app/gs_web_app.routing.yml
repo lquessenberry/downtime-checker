@@ -7,6 +7,14 @@ gs_web_app.app:
   requirements:
     _access: 'TRUE'
 
+gs_web_app.scripture_connections:
+  path: '/app/scripture-connections.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\ScriptureConnectionsController::json'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+
 gs_web_app.config:
   path: '/app/config.json'
   defaults:
