@@ -128,7 +128,8 @@ function timelineSvg(kind, steps, active, attr) {
     var c0 = 0, c1 = findStep(steps, /539/);
     if (c1 > c0) spans.push({ a: c0, b: c1, h: 92, label: lab('cyrus_gap'), sub: 'c. 700 BC → 539 BC', col: '#f87171' });
   } else if (kind === 'nineveh') {
-    var n0 = findStep(steps, /663/), n1 = findStep(steps, /612/);
+    var n0 = findStep(steps, /663/), n1 = findStep(steps, /Nineveh falls/i);
+    if (n1 < 0) n1 = findStep(steps, /^612 BC/);
     if (n0 >= 0 && n1 > n0) spans.push({ a: n0, b: n1, h: 80, label: lab('nineveh_span'), col: '#f87171' });
   }
   var top = spans.length ? 92 : 0; y = y + top;
@@ -252,7 +253,7 @@ function prophecyMap(el, steps, places, routeText, active, onPick) {
       m.on('click', function () { if (mk.owners.length && onPick) onPick(mk.owners[0]); });
     });
     if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 13 }); else map.setView([33, 35], 6);
-    setTimeout(function () { map.invalidateSize(); }, 60);
+    setTimeout(function () { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: el.closest('.gbv-present') ? 8 : 13 }); }, 80);
     return { update: function (a) {
       markers.forEach(function (mk) { var on = a >= 0 && mk.owners.indexOf(a) >= 0; mk.layer.setIcon(pinIcon(L, on ? '#fde047' : '#e2b857', on, '')); if (on) mk.layer.setZIndexOffset(1000); });
       if (a >= 0 && steps[a] && isFinite(steps[a].lat) && steps[a].lat !== null && pts.length > 1) map.panTo([steps[a].lat, steps[a].lon], { animate: true });
@@ -340,7 +341,7 @@ function parablesMap(el, infos, sel, onPick) {
       layers.push({ g: g, k: k, m: m });
     });
     if (pts.length) map.fitBounds(pts, { padding: [26, 26] });
-    setTimeout(function () { map.invalidateSize(); }, 60);
+    setTimeout(function () { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 9 }); }, 80);
     return { groups: groups, update: function (id) {
       layers.forEach(function (x) {
         var has = x.g.items.some(function (p) { return p.id === id; });
