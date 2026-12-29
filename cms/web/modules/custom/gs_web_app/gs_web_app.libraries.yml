@@ -43,11 +43,13 @@ app_globalbiblehistory:
       assets/globalbiblehistory/reader.css: {}
       assets/globalbiblehistory/scripture-connections.css: {}
       assets/globalbiblehistory/bible-studies.css: {}
+      assets/globalbiblehistory/bible-study-visuals.css: {}
       assets/globalbiblehistory/family-trees.css: {}
       assets/globalbiblehistory/genealogy-people.css: {}
       assets/globalbiblehistory/presentation.css: {}
   js:
     assets/globalbiblehistory/scripture-connections.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/bible-study-visuals.js: { attributes: { defer: true } }
     assets/globalbiblehistory/bible-studies.js: { attributes: { defer: true } }
     assets/globalbiblehistory/reader.js: { attributes: { defer: true } }
     assets/globalbiblehistory/genealogy-people.js: { attributes: { defer: true } }

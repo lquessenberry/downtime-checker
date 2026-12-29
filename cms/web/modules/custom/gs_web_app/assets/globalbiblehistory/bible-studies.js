@@ -91,7 +91,12 @@ function get(id) {
   if (!cache[id]) cache[id] = fetchJson((local(cfg && cfg.url) || URL_) + '?id=' + encodeURIComponent(id)).catch(function (e) { delete cache[id]; throw e; });
   return cache[id];
 }
-function model(id) { return get(id).then(build); }
+function model(id) {
+  return get(id).then(function (d) {
+    var m = build(d), V = window.GsBibleStudyVisuals;
+    return V && V.owns(id) ? V.attach(m, Object.assign({}, d, { id: id })) : m;
+  });
+}
 function build(d) {
   var R = window.BibleReader, esc = R.esc, m = R.newModel();
   var pic = local(d.picture) ? [{ src: d.picture, title: d.title, caption: '' }] : [];
