@@ -1,0 +1,27 @@
+{# Pure semantic 2D /app/ mount container for globalbiblehistory — rendered inside Drupal gs_brand_* theme shell. #}
+<header class="top" id="top">
+  <div class="row1">
+    <a class="brand" href="#home" aria-label="Global Bible History home"><span class="logo">GB</span><span><span class="brand-name">Global Bible History</span><span class="brand-sub">globalbiblehistory.app</span></span></a>
+    <div class="search-wrap">
+      <form id="search-form" role="search" class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" autocomplete="off" placeholder="Search 145 layers, 365 prophecies, 7 churches, people, eras…" aria-label="Search all Bible history" aria-controls="search-results">
+        <kbd>/</kbd>
+      </form>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <a class="btn globe" id="open-globe" href="/app/globe/"><span aria-hidden="true">🌐</span> Open 3D Globe</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Categories"></nav>
+  <div class="substrip" id="substrip" hidden></div>
+</header>
+<main id="main" tabindex="-1"><div class="loading">Loading Bible history…</div></main>
+<dialog id="image-dialog" aria-label="Enlarged image">
+ <div class="dialog-head"><strong id="image-title">Image</strong><div>
+ <button type="button" data-dialog="min" aria-label="Minimize image window">—</button>
+ <button type="button" data-dialog="full" aria-label="Full screen image window">⛶</button>
+ <button type="button" data-dialog="close" aria-label="Close image window">×</button>
+ </div></div>
+ <div class="dialog-body"><img id="dialog-image" alt=""><p id="dialog-caption"></p></div>
+</dialog>
+<noscript><p>Please enable JavaScript to browse Global Bible History.</p></noscript>
