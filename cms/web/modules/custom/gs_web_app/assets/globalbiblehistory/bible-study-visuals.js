@@ -777,7 +777,9 @@ function categoryModel() {
   var title = lab('parables_title');
   m.custom = '<section class="panel gbv"><h2>' + esc(title) + '</h2><p>' + esc(lab('parables_hint')) + '</p></section>';
   // Presentation Mode attaches a custom visual only when the slide count matches the entries.
+  // Presentation Mode shows the visual panel only for studies with two or more slides.
   R.addEntry(m, { name: title, desc: '' }, { title: title, pin: false, images: [], html: '<p>' + esc(lab('parables_hint')) + '</p>' });
+  R.addEntry(m, { name: lab('parables_timeline'), desc: '' }, { title: lab('parables_timeline'), pin: false, images: [], html: '<p>' + esc(lab('parables_present_hint')) + '</p>' });
   return presentCategory().then(function (v) { m.visual = v; return m; });
 }
 function categoryLaunchHtml() {
