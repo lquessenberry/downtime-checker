@@ -35,6 +35,12 @@ var DEFAULTS = {
   lazarus_title: 'The Rich Man and Lazarus — Two Interpretations',
   lazarus_view1: 'Interpretation 1', lazarus_view2: 'Matthew Henry’s view', lazarus_both: 'Side by Side',
   lazarus_note: 'Two interpretations are laid out here for your own study. You decide which reading you find best.',
+  prodigal_title: 'The Prodigal Son — A Step-Through Story Path',
+  prodigal_hint: 'Use Prev and Next, or select a step on the progress line, to follow the story.',
+  prodigal_bg: 'Everyday background',
+  prodigal_trio: 'Luke 15 trio',
+  prodigal_trio_note: 'Luke 15 tells three parables about what was lost and found: the lost sheep, the lost coin and the lost (prodigal) son.',
+  prodigal_steps: 'Luke 15:12|The younger son asks for his share|The younger son asks his father for the portion of goods that would fall to him, and the father divides his living between his sons.|Inheritance: a younger son of two would receive one third of the estate (Deuteronomy 21:17), normally at the father’s death. Asking for it while the father was still alive was unusual.\nLuke 15:13|The far country and wasting it|Not many days later the younger son gathers all together, journeys into a far country and wastes his substance with riotous living.|Far country: leaving the family land meant living among Gentiles, outside the community.\nLuke 15:14–16|The famine and feeding swine|When he has spent all, a mighty famine arises and he begins to be in want. He joins himself to a citizen of that country, who sends him into his fields to feed swine, and he longs to fill his belly with the husks the swine ate.|Feeding swine: pigs were unclean under the law (Leviticus 11:7), so this was a low point for a Jewish listener. The husks were likely carob pods.\nLuke 15:17–19|Coming to himself|He comes to himself and remembers that his father’s hired servants have bread enough and to spare, while he perishes with hunger. He decides to arise, go to his father and ask to be made as one of his hired servants.|Hired servants: day laborers worked for wages and were not part of the household as sons were.\nLuke 15:20|The father sees him “a great way off” and runs|He arises and comes to his father. While he is yet a great way off, his father sees him, has compassion, runs, falls on his neck and kisses him.|Running: for an older man of standing to run was unusual in that culture; the father does not wait for the son to reach the house.\nLuke 15:22–24|The robe, ring, shoes and feast|The son confesses, but the father tells his servants to bring the best robe, a ring for his hand and shoes for his feet, and to kill the fatted calf, “for this my son was dead, and is alive again; he was lost, and is found.”|Robe, ring and shoes: signs that he was restored as a son, not hired as a servant. Servants usually went barefoot; the fatted calf was kept for special feasts.\nLuke 15:25–32|The elder brother and the father’s answer|The elder son comes in from the field, hears music and dancing, and is angry and will not go in. His father comes out and entreats him: “Son, thou art ever with me, and all that I have is thine,” and says it was fitting to be glad, for his brother was dead and is alive again.|Elder brother: the older son would normally receive two thirds of the estate (Deuteronomy 21:17). The parable ends without saying whether he went in.',
   lazarus_points: 'Points to weigh|Jesus told this account to the Pharisees (Luke 16:14), and one reading holds that he used their own beliefs to make his point.|The phrase "Abraham’s bosom" appears nowhere else in Scripture (only Luke 16:22–23). Some believe it was a place where the faithful went before Jesus came.|Hebrews 9:27: "it is appointed unto men once to die, but after this the judgment."|No one is sent to punishment without first being judged.|Matthew Henry’s statements about the soul at death are his own view.'
 };
 /* Ministry placement of each parable: phase | region. Editable in the Drupal shared wording. */
@@ -70,6 +76,8 @@ var PHASE_DEFAULTS = {
 };
 var PROPHECIES = { 'bp-fall-of-tyre': 'tyre', 'bp-cyrus-named': 'cyrus', 'bp-fall-of-nineveh': 'nineveh' };
 var LAZARUS = 'parable-rich-man-lazarus';
+var PRODIGAL = 'parable-prodigal-son';
+var TRIO = ['parable-lost-sheep', 'parable-lost-coin', 'parable-prodigal-son'];
 var COLORS = ['#f59e0b', '#38bdf8', '#a78bfa', '#f87171', '#34d399', '#f472b6', '#fbbf24'];
 var REGION_COLORS = { galilee: '#38bdf8', judea: '#f59e0b', perea: '#a78bfa' };
 
@@ -278,6 +286,67 @@ function lazarusHtml(d, mode, key) {
     '<div class="gbv-points"><h4>' + esc(pts[0]) + '</h4><ul class="gbs-list">' + pts.slice(1).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></div>';
 }
 
+/* ---------- Prodigal Son step-through story path ---------- */
+function kjvVerses(d) {
+  var out = {}, m = /##\s*Luke 15[^\n]*\n([\s\S]*?)(?=\n##\s|$)/.exec(String((d && d.passages) || ''));
+  if (!m) return out;
+  m[1].split(/\r?\n/).forEach(function (ln) { var v = /^\s*(\d+)\s+(.*\S)/.exec(ln); if (v) out[Number(v[1])] = v[2].replace(/\s+,/g, ',').trim(); });
+  return out;
+}
+function prodigalSteps() {
+  return String(lab('prodigal_steps')).split(/\r?\n|\\n|\s*\|\|\s*/).map(function (ln) { var p = ln.split('|'); return { ref: p[0] || '', title: p[1] || '', sum: p[2] || '', note: p[3] || '' }; }).filter(function (x) { return x.ref; });
+}
+function refRange(ref) {
+  var m = /(\d+)(?:\s*[–-]\s*(\d+))?\s*$/.exec(ref || '');
+  if (!m) return [];
+  var a = Number(m[1]), b = m[2] ? Number(m[2]) : a, out = [];
+  for (var i = a; i <= b; i++) out.push(i);
+  return out;
+}
+function prodigalHtml(d, step, key, linkTrio) {
+  var steps = prodigalSteps(), n = steps.length, vs = kjvVerses(d);
+  step = Math.max(0, Math.min(n - 1, step || 0));
+  var st = steps[step] || {};
+  var attr = function (v) { return 'data-gbv-prodigal="' + v + '" data-gbv-key="' + key + '"'; };
+  var verses = refRange(st.ref).map(function (v) { return vs[v] ? '<span class="gbv-pv"><sup>' + v + '</sup> ' + esc(vs[v]) + '</span> ' : ''; }).join('');
+  var line = steps.map(function (x, i) {
+    return '<li class="gbv-pstep' + (i === step ? ' is-active' : (i < step ? ' is-done' : '')) + '"><button type="button" ' + attr(i) + ' aria-current="' + (i === step) + '" title="' + esc(x.ref + ' · ' + x.title) + '"><span class="gbv-pnum">' + (i + 1) + '</span><span class="gbv-plabel">' + esc(x.title) + '</span></button></li>';
+  }).join('');
+  var trio = TRIO.map(function (id) {
+    var s = (cfg().studies || []).filter(function (x) { return x.id === id; })[0];
+    var name = s ? s.title : id, sub = s && s.sub ? ' · ' + s.sub : '';
+    if (id === PRODIGAL) return '<span class="gbv-chip is-active" aria-current="true">' + esc(name + sub) + '</span>';
+    return linkTrio ? '<a class="gbv-chip" href="#layer=' + id + '">' + esc(name + sub) + '</a>' : '<button type="button" class="gbv-chip" data-gbv-ptrio="' + id + '">' + esc(name + sub) + '</button>';
+  }).join('');
+  return '<div class="gbv-prodigal" data-gbv-prodigal-box="' + key + '"><div class="gbv-lhead"><h3 class="gbv-ltitle">' + esc(lab('prodigal_title')) + '</h3><span class="muted">' + esc(lab('prodigal_hint')) + '</span></div>' +
+    '<ol class="gbv-pline" aria-label="' + esc(lab('prodigal_title')) + '">' + line + '</ol>' +
+    '<div class="gbv-controls"><button type="button" class="btn small" ' + attr('prev') + (step === 0 ? ' disabled' : '') + '>' + esc(lab('v_prev')) + '</button>' +
+    '<span class="gbv-indicator" aria-live="polite">' + esc(lab('v_step')) + ' ' + (step + 1) + ' ' + esc(lab('v_of')) + ' ' + n + '</span>' +
+    '<button type="button" class="btn small gold" ' + attr('next') + (step === n - 1 ? ' disabled' : '') + '>' + esc(lab('v_next')) + '</button></div>' +
+    '<div class="gbv-now gbv-pnow"><span class="eyebrow scripture">' + esc(st.ref) + ' · ' + esc(lab('kjv') || 'King James Version') + '</span><h3>' + esc(st.title) + '</h3>' +
+    (verses ? '<blockquote class="gbv-pverse">' + verses + '</blockquote>' : '') +
+    (st.sum ? '<p>' + esc(st.sum) + '</p>' : '') +
+    (st.note ? '<div class="gbv-side"><h4>' + esc(lab('prodigal_bg')) + '</h4><p>' + esc(st.note) + '</p></div>' : '') + '</div>' +
+    '<div class="gbv-trio"><b>' + esc(lab('prodigal_trio')) + ':</b> <div class="gbv-chips">' + trio + '</div><p class="muted">' + esc(lab('prodigal_trio_note')) + '</p></div></div>';
+}
+function prodigalMountPage(d) {
+  var panel = document.getElementById('gbv-panel');
+  if (!panel || document.querySelector('[data-gbv-prodigal-box="page"]')) return;
+  var box = document.createElement('section');
+  box.className = 'map-panel gbv gbv-prodigal-panel';
+  box.innerHTML = '<div class="gbv-body">' + prodigalHtml(d, page.pstep, 'page', true) + '</div>';
+  panel.before(box);
+}
+function prodigalGo(key, v) {
+  var n = prodigalSteps().length;
+  var cur = key === 'page' ? page.pstep : (present.pstep || 0), next = cur;
+  if (v === 'prev') next = Math.max(0, cur - 1); else if (v === 'next') next = Math.min(n - 1, cur + 1); else next = Number(v) || 0;
+  if (key === 'page') {
+    page.pstep = next;
+    detail(PRODIGAL).then(function (d) { var box = document.querySelector('[data-gbv-prodigal-box="page"]'); if (box) { var f = document.createElement('div'); f.innerHTML = prodigalHtml(d, next, 'page', true); box.replaceWith(f.firstChild); } });
+  } else if (present.prodigal) present.prodigal(next);
+}
+
 /* ---------- parables shared visual ---------- */
 function gospelList(sub) {
   var out = [];
@@ -357,7 +426,7 @@ function parablesMap(el, infos, sel, onPick) {
 }
 
 /* ---------- page (normal view) ---------- */
-var page = { key: '', active: -1, playing: false, timer: null, map: null, d: null, steps: [], sel: '', infos: null, lmode: 'both' };
+var page = { key: '', active: -1, playing: false, timer: null, map: null, d: null, steps: [], sel: '', infos: null, lmode: 'both', pstep: 0 };
 function stopPlay() { if (page.timer) { clearInterval(page.timer); page.timer = null; } page.playing = false; }
 function scrollToEntry(i) {
   var el = document.getElementById('entry-' + i);
@@ -446,7 +515,7 @@ function mountPage(id) {
   } else if (isParable(id)) {
     detail(id).then(function (d) {
       var m = document.getElementById('main'); if (!m || m.querySelector('#gbv-panel')) return;
-      if (page.key !== id) { page.key = id; page.lmode = 'both'; }
+      if (page.key !== id) { page.key = id; page.lmode = 'both'; page.pstep = 0; }
       var sec = document.createElement('section');
       sec.className = 'map-panel gbv gbv-parables'; sec.id = 'gbv-panel';
       sec.innerHTML = '<div class="map-toolbar"><h2>🕰 ' + esc(lab('parables_title')) + ' <span>— ' + esc(lab('parables_hint')) + '</span></h2></div><div class="gbv-body"></div>';
@@ -454,6 +523,7 @@ function mountPage(id) {
       if (anchor) anchor.before(sec); else m.appendChild(sec);
       mountParablesInto(sec.querySelector('.gbv-body'), id, 'page');
       if (id === LAZARUS) lazarusMountPage(d);
+      if (id === PRODIGAL) prodigalMountPage(d);
     }).catch(function () {});
   }
 }
@@ -499,6 +569,14 @@ function onClick(e) {
       page.lmode = mode;
       detail(LAZARUS).then(function (d) { var box = document.querySelector('[data-gbv-lazarus-box="page"]'); if (box) { var f = document.createElement('div'); f.innerHTML = lazarusHtml(d, mode, 'page'); box.replaceWith(f.firstChild); } });
     } else if (present.lazarus) present.lazarus(mode);
+    return;
+  }
+  var pr = t.closest('[data-gbv-prodigal]');
+  if (pr) { if (!pr.disabled) prodigalGo(pr.getAttribute('data-gbv-key'), pr.getAttribute('data-gbv-prodigal')); return; }
+  var pt = t.closest('[data-gbv-ptrio]');
+  if (pt) {
+    var tid = pt.getAttribute('data-gbv-ptrio'), R = window.BibleReader;
+    if (R && R.studyPresentation && R.studyPresentation.play) R.studyPresentation.play([tid]);
     return;
   }
   var pb = t.closest('[data-gbv-parable]');
@@ -549,7 +627,7 @@ if (document.addEventListener) {
 }
 
 /* ---------- Presentation Mode ---------- */
-var present = { jump: null, pick: null, lazarus: null };
+var present = { jump: null, pick: null, lazarus: null, prodigal: null, pstep: 0 };
 function presentProphecy(id, kind) {
   return detail(id).then(function (d) {
     var steps = stepsOf(d);
@@ -581,7 +659,8 @@ function presentParable(id) {
     return {
       label: 'Parables Map', eyebrow: lab('parables_title'), hint: lab('parables_present_hint'),
       mount: function (host, index, jump) {
-        var pick = id, mode = 'both';
+        var pick = id, mode = 'both', pstep = 0;
+        present.pstep = 0;
         host.classList.add('gbv', 'gbv-present', 'gbv-parables');
         function goTo(pid) {
           var R = window.BibleReader;
@@ -593,10 +672,11 @@ function presentParable(id) {
           draw();
         };
         present.lazarus = function (m) { mode = m; draw(); };
+        present.prodigal = function (s) { pstep = s; present.pstep = s; draw(); };
         function draw() {
           var attr = function (pid) { return 'data-gbv-parable="' + esc(pid) + '" data-gbv-key="present"'; };
           var p = infos.filter(function (x) { return x.id === pick; })[0];
-          host.innerHTML = (id === LAZARUS ? lazarusHtml(d, mode, 'present') : '') +
+          host.innerHTML = (id === LAZARUS ? lazarusHtml(d, mode, 'present') : '') + (id === PRODIGAL ? prodigalHtml(d, pstep, 'present', false) : '') +
             '<div class="gbv-mapwrap"><h3>' + esc(lab('v_map')) + ' · ' + esc(lab('parables_regions')) + '</h3>' + legendHtml() + '<div class="gbv-map" data-gbv-pmap="present"></div></div>' +
             '<div class="gbv-tlwrap"><h3>' + esc(lab('parables_timeline')) + '</h3>' + parablesTimeline(infos, pick, attr) + '</div>' +
             parableDetail(p, id, false) +

@@ -310,9 +310,9 @@ function switcher(options,current,action='view'){
 
 const GROUPS=[
  {id:'time',name:'Time Periods',cats:['bible-timeline','bible-era-0','bible-era-1','bible-era-2','bible-era-3','bible-era-4','bible-era-5','biblical-footsteps','bible-era-6','bible-era-7']},
+ {id:'people',name:'People & Events',cats:['bible-events','bible-migrations']},
  {id:'prophecy',name:'Prophecy',cats:['bible-prophecy']},
  {id:'parables',name:'Parables',cats:['bible-parables']},
- {id:'people',name:'People & Events',cats:['bible-events','bible-migrations']},
  {id:'atlas',name:'Atlas & Archaeology',cats:['bible-geography','bible-archaeology']},
  {id:'tools',name:'Study Tools',cats:['bible-study-tools']}
 ];
@@ -1714,16 +1714,19 @@ function bind(){
    if(menu){
      const d=$('#menu-'+menu.dataset.menu),open=d.hidden;
      closeMenus();d.hidden=!open;menu.setAttribute('aria-expanded',String(open));
+     // The category row scrolls sideways, so menus are placed fixed under their button and are never clipped by it.
+     d.style.position='';d.style.left='';d.style.right='';d.style.top='';
      if(open&&window.innerWidth<=700){
        d.style.position='fixed';d.style.left='8px';d.style.right='8px';
        d.style.top=($('#top').getBoundingClientRect().bottom+4)+'px';
      }
      if(open&&window.innerWidth>700){
-       d.style.left='0';d.style.right='auto';
-       const r=d.getBoundingClientRect();
-       if(r.right>window.innerWidth-12){d.style.left='auto';d.style.right='0';}
-       const r2=d.getBoundingClientRect();
-       if(r2.left<12){d.style.position='fixed';d.style.left='12px';d.style.right='auto';d.style.top=($('#nav').getBoundingClientRect().bottom)+'px';}
+       const b=menu.getBoundingClientRect(),nav=$('#nav').getBoundingClientRect();
+       d.style.position='fixed';d.style.top=(nav.bottom+5)+'px';d.style.right='auto';
+       const w=d.getBoundingClientRect().width;
+       let left=b.left;
+       if(left+w>window.innerWidth-12)left=b.right-w;
+       d.style.left=Math.max(12,left)+'px';
      }
      return;
    }
@@ -1787,6 +1790,11 @@ function bind(){
      }
    }
  });
+ (()=>{const nav=document.getElementById('nav');if(!nav)return;
+   nav.addEventListener('scroll',()=>{if(nav.querySelector('.dropdown:not([hidden])'))closeMenus();},{passive:true});
+   window.addEventListener('resize',()=>{if(nav.querySelector('.dropdown:not([hidden])'))closeMenus();});
+   nav.addEventListener('keydown',ev=>{if(ev.key==='Escape'){const open=nav.querySelector('[data-menu][aria-expanded="true"]');closeMenus();if(open)open.focus();}});
+ })();
  document.addEventListener('keydown',ev=>{
    if(ev.key==='Escape'){closeMenus();$('#search-results').hidden=true;if($('#pin-popover')){$('#pin-popover').hidden=true;R.state.selected=null;}}
    if(ev.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ev.preventDefault();$('#search').focus();}

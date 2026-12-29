@@ -75,3 +75,28 @@
 .gbv-present .gbv-chip{font-size:12px;padding:3px 7px}
 @media(max-width:1000px){.gbv-lower.has-side,.gbv-pgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.gbv-chart{display:none}.gbv-list{display:block}.gbv-compare,.gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}.gbv-map{height:280px}.gbv-body,.gbv-pbody{padding:10px}}
+.gbv-prodigal-panel{margin:0 0 22px}
+.gbv-prodigal{min-width:0}
+.gbv-pline{display:flex;list-style:none;margin:12px 0 10px;padding:0;gap:0;overflow-x:auto;scrollbar-width:thin}
+.gbv-pstep{flex:1 1 0;min-width:96px;position:relative;text-align:center}
+.gbv-pstep::before{content:'';position:absolute;top:15px;left:0;right:0;height:3px;background:#3a4a6b}
+.gbv-pstep:first-child::before{left:50%}
+.gbv-pstep:last-child::before{right:50%}
+.gbv-pstep.is-done::before,.gbv-pstep.is-active::before{background:var(--gbv-gold)}
+.gbv-pstep button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;border:0;background:none;color:inherit;cursor:pointer;padding:0 4px;font:inherit}
+.gbv-pnum{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gbv-card);border:2px solid #3a4a6b;font-weight:800;font-size:13px}
+.gbv-pstep.is-done .gbv-pnum{border-color:var(--gbv-gold);color:#f3d58a}
+.gbv-pstep.is-active .gbv-pnum{background:#fde047;border-color:#fde047;color:#05070d;box-shadow:0 0 0 4px rgba(253,224,71,.3)}
+.gbv-plabel{font-size:12px;line-height:1.25;color:var(--gbv-muted)}
+.gbv-pstep.is-active .gbv-plabel{color:#fde047;font-weight:700}
+.gbv-pstep button:focus-visible .gbv-pnum{outline:2px solid #fde047;outline-offset:2px}
+.gbv-pverse{margin:6px 0 10px;padding:8px 12px;border-left:3px solid var(--gbv-gold);background:var(--gbv-bg);border-radius:6px;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.gbv-pverse sup{color:#f3d58a;font-size:11px;margin-right:2px}
+.gbv-pnow .gbv-side{margin-top:8px}
+.gbv-trio{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gbv-trio p{flex-basis:100%;margin:0;font-size:13px}
+.gbv-trio a.gbv-chip{text-decoration:none}
+.gbv-controls button[disabled]{opacity:.45;cursor:default}
+.gbv-present .gbv-prodigal{margin-bottom:12px}
+.gbv-present .gbv-pstep{min-width:40px}
+.gbv-present .gbv-plabel{display:none}

@@ -374,3 +374,11 @@ html.map-fullscreen-lock,html.map-fullscreen-lock body{overflow:hidden!important
   .tool-grid,
   .category-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Category dropdowns: one compact row, left-aligned under the search. Menus are placed fixed by reader.js so the sideways scroll never clips them. */
+.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#34425e transparent;-webkit-overflow-scrolling:touch}
+.nav>.nav-link,.nav>.menu{flex:0 0 auto}
+.nav>.nav-total{flex:0 0 auto;margin-left:auto;padding-left:12px}
+.nav::-webkit-scrollbar{height:6px}
+.nav::-webkit-scrollbar-thumb{background:#34425e;border-radius:3px}
+@media(max-width:700px){.nav{flex-wrap:nowrap;padding:4px 8px}.nav>.nav-total{display:none}}
