@@ -202,6 +202,10 @@ $assert(!str_contains($gpCss, '!important'), 'genealogy-people.css must not use 
 $assert(str_contains($gpCss, 'resize:both') || str_contains($gpCss, 'resize: both'), 'genealogy panel must be resizable');
 $assert(str_contains((string) file_get_contents($webAppDir . '/assets/globalbiblehistory/family-trees.js'), 'GsGenealogyPeople.open'), 'family tree must open person panels');
 
+// Bible study cards (prophecy studies and parables).
+$assert(is_file($webAppDir . '/config/install/node.type.gs_wv_bstudy.yml') && is_file($webAppDir . '/seed/bible_studies/studies.json'), 'Bible study card config or seed missing');
+$assert(!str_contains((string) file_get_contents($webAppDir . '/assets/globalbiblehistory/bible-studies.css'), '!important'), 'bible-studies.css must not use !important');
+
 if ($failures) {
   fwrite(STDERR, "PHP contract test FAILED (" . count($failures) . " failures):\n - " . implode("\n - ", $failures) . "\n");
   exit(1);

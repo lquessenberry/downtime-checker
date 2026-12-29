@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_category
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_category
+field_name: field_wvb_category
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Category ID'
+description: 'bible-prophecy for Featured Prophecy Studies, bible-parables for Parables, or another globalbiblehistory.app category ID.'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

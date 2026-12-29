@@ -32,6 +32,12 @@ fi
 
 drush status --field=bootstrap | grep -q Successful
 drush php:script scripts/enable-brand-themes.php
+# The Website View module is enabled here on dev; gs_web_app does not edit
+# the shared enable-brand-themes.php.
+if has gs_web_app && has gs_app_data; then
+  drush pm:install gs_web_app -y
+  drush php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }'
+fi
 drush gs:export > /dev/null
 drush cache:rebuild
 rm -f "$SEEDING"

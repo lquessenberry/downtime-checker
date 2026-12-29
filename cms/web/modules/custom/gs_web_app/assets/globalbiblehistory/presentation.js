@@ -29,6 +29,7 @@ async function refreshCatalog(){
      const c=await res.json();
      if(c&&c.layers){
        if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(c);
+       if(window.GsBibleStudies)window.GsBibleStudies.addTo(c);
        S.catalog=c;
        if(R.catalog){
          Object.assign(R.catalog.layers,c.layers);
