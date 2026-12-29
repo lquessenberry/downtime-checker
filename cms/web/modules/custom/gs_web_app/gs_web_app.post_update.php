@@ -100,3 +100,30 @@ function gs_web_app_post_update_salvation_and_parables(array &$sandbox): string 
   }
   return $result;
 }
+
+/**
+ * Brings the approved step 7 wording and red-letter marks to the salvation study.
+ *
+ * A field is replaced only while it still holds the text first imported.
+ */
+function gs_web_app_post_update_salvation_step_seven(array &$sandbox): string {
+  $result = \Drupal\gs_web_app\BibleStudies::install();
+  $first = ['meaning' => '1d4a5d473225788d5b1cf7777cae94465961c4717ef86466c1846d7bbb47af38', 'notes' => '311182078413b45a448622349586af73b557ba27744711aaf4d794bb98af95bc'];
+  $seed = array_column(\Drupal\gs_web_app\BibleStudies::seed()['studies'], NULL, 'id')['what-must-i-do-to-be-saved'] ?? [];
+  $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => \Drupal\gs_web_app\BibleStudies::BUNDLE, 'field_wvb_id' => 'what-must-i-do-to-be-saved']);
+  foreach ($nodes as $node) {
+    $dirty = FALSE;
+    foreach ($first as $k => $hash) {
+      $f = \Drupal\gs_web_app\BibleStudies::FIELDS[$k];
+      $now = str_replace("\r\n", "\n", trim((string) $node->get($f)->value));
+      if (isset($seed[$k]) && hash('sha256', $now) === $hash) {
+        $node->set($f, $seed[$k]);
+        $dirty = TRUE;
+      }
+    }
+    if ($dirty) {
+      $node->save();
+    }
+  }
+  return $result;
+}

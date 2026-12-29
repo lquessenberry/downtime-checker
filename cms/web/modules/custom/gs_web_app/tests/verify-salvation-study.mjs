@@ -58,4 +58,24 @@ assert.deepEqual(luke, [...luke].sort((a, b) => a - b), 'Luke chapters in order'
 assert.ok(names.findIndex((n) => n.includes('Mount of Olives')) < names.findIndex((n) => n.includes('John 15')));
 const thief = parables.find((s) => s.id === 'parable-thief-in-the-night').meaning;
 for (const t of ['unexpectedly on those who are not prepared', '1 Thessalonians 5:2', 'Revelation 3:3', '2 Peter 3:10', 'Matthew 24:42']) assert.ok(thief.includes(t), t);
+const kjv = Object.fromEntries(JSON.parse(read(asset + 'bible-release3/data/kjv.json')).books.map((b) => [b[0], b[2]]));
+const seven = steps[6].blocks.find((b) => b.type === 'verses').items;
+assert.deepEqual([...seven.map((v) => v.ref)], ['Romans 3:10', 'Isaiah 64:6', 'Romans 3:23', 'Philippians 3:9', '2 Corinthians 5:21', 'Romans 3:22', 'Isaiah 61:10', 'Galatians 3:26', '1 John 3:1']);
+for (const v of seven) { const [, b, c, n] = /^(.+) (\d+):(\d+)$/.exec(v.ref); assert.equal(v.text, kjv[b][c - 1][n - 1].trim().replace(/\s+([,;:.?!])/g, '$1'), v.ref); }
+
+vm.runInContext(read(asset + 'words-of-christ.js'), ctx);
+const W = window.GsWordsOfChrist;
+W.init(JSON.parse(read(asset + 'data/words-of-christ.json')));
+assert.ok(/^#[0-9a-f]{6}$/i.test(seed.labels.words_of_christ_color));
+assert.ok(!read(asset + 'words-of-christ.css').includes('!important') && lib.includes('words-of-christ.js'));
+const red = (h) => [...h.matchAll(/<span class="gbh-woc">([^<]*)<\/span>/g)].map((m) => m[1]).join(' ');
+assert.equal(red(W.verse(kjv.Matthew[2][14], 'Matthew', 3, 15)), 'Suffer it to be so now: for thus it becometh us to fulfil all righteousness.');
+assert.equal(red(W.verse(kjv.Luke[14][2], 'Luke', 15, 3)), '');
+assert.equal(red(W.html('I am the way, the truth, and the life', 'John 14:6')), 'I am the way, the truth, and the life');
+assert.equal(W.find('“Go ye into all the world, and preach the gospel to every creature.”').length, 1);
+assert.equal(W.find('“In the beginning God created the heaven and the earth.” (Genesis 1:1)').length, 0);
+for (const s of parables) {
+  const marked = window.GsBibleStudies.parse.passages(s.passages).some((p) => p.verses.some((v) => red(W.html(v[1], p.ref.replace(/:.*/, ':' + v[0])))));
+  assert.ok(marked, s.id + ' has red-letter words');
+}
 console.log('Salvation study OK: 9 steps, ' + parables.length + ' parables in order.');

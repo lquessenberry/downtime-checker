@@ -1,0 +1,3 @@
+/* Words of Christ. One color for the whole site; the CMS shared wording (words_of_christ_color) overrides this fallback. */
+:root{--gbh-words-of-christ:#f54040}
+html body span.gbh-woc,html body span.gsv-jesus{color:var(--gbh-words-of-christ,#f54040)}

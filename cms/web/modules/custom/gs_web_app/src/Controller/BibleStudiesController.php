@@ -24,6 +24,15 @@ final class BibleStudiesController extends ControllerBase {
       }
       $out = $doc['studies'][$id];
     }
+    elseif (($category = (string) $request->query->get('places', '')) !== '') {
+      // The map pins of a whole category in one response.
+      $out = ['places' => []];
+      foreach ($doc['studies'] as $key => $s) {
+        if ($s['category'] === $category) {
+          $out['places'][$key] = (string) ($s['places'] ?? '');
+        }
+      }
+    }
     else {
       $out = BibleStudies::cards($doc);
     }

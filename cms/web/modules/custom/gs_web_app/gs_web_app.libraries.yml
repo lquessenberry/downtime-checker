@@ -48,7 +48,9 @@ app_globalbiblehistory:
       assets/globalbiblehistory/family-trees.css: {}
       assets/globalbiblehistory/genealogy-people.css: {}
       assets/globalbiblehistory/presentation.css: {}
+      assets/globalbiblehistory/words-of-christ.css: {}
   js:
+    assets/globalbiblehistory/words-of-christ.js: { attributes: { defer: true } }
     assets/globalbiblehistory/scripture-connections.js: { attributes: { defer: true } }
     assets/globalbiblehistory/bible-study-visuals.js: { attributes: { defer: true } }
     assets/globalbiblehistory/salvation-study.js: { attributes: { defer: true } }

@@ -104,8 +104,13 @@ function detail(id) {
 function parableList() {
   return (cfg().studies || []).filter(function (s) { return s && s.category === 'bible-parables'; });
 }
+// One request for the places of every parable, instead of one per parable.
+var placesLoad = null;
 function allParables() {
-  return Promise.all(parableList().map(function (s) { return detail(s.id).catch(function () { return s; }); }));
+  var u = (cfg().url && /^\/(?!\/)/.test(cfg().url)) ? cfg().url : '/app/bible-studies.json';
+  if (!placesLoad) placesLoad = fetch(u + '?places=bible-parables', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(function () { placesLoad = null; return { places: {} }; });
+  return placesLoad.then(function (r) { return parableList().map(function (s) { return Object.assign({}, s, { places: (r.places || {})[s.id] || '' }); }); });
 }
 
 /* ---------- prophecy timeline model ---------- */
@@ -219,7 +224,7 @@ function nowHtml(steps, active, readAttr) {
   var st = steps[active];
   h += '<div class="eyebrow">' + esc(lab('v_step')) + ' ' + (active + 1) + ' ' + esc(lab('v_of')) + ' ' + n + ' · ' + esc(st.date) + '</div><h3>' + esc(st.title) + '</h3>' +
     (st.place ? '<p class="muted">📍 ' + esc(st.place) + '</p>' : '') +
-    '<div class="gbv-compare"><div class="gbv-side"><h4>' + esc(lab('v_fulfills')) + '</h4>' + (st.ref ? '<p class="scripture">' + esc(st.ref) + '</p>' : '') + (st.verse ? '<blockquote>“' + esc(st.verse) + '”</blockquote>' : '') + (st.scripture ? '<p>' + esc(st.scripture) + '</p>' : '') + '</div>' +
+    '<div class="gbv-compare"><div class="gbv-side"><h4>' + esc(lab('v_fulfills')) + '</h4>' + (st.ref ? '<p class="scripture">' + esc(st.ref) + '</p>' : '') + (st.verse ? '<blockquote>“' + (window.GsWordsOfChrist ? window.GsWordsOfChrist.html(st.verse, st.ref, esc) : esc(st.verse)) + '”</blockquote>' : '') + (st.scripture ? '<p>' + esc(st.scripture) + '</p>' : '') + '</div>' +
     '<div class="gbv-side"><h4>' + esc(lab('v_history')) + '</h4>' + (st.history ? '<p>' + esc(st.history) + '</p>' : '') + (st.source ? '<p class="muted gbv-src">' + esc(lab('v_sources')) + ': ' + esc(st.source) + '</p>' : '') + '</div></div>' +
     (readAttr ? '<button type="button" class="btn small ghost" ' + readAttr + '>' + esc(lab('v_read')) + '</button>' : '');
   return h + '</div>';
@@ -349,7 +354,7 @@ function prodigalHtml(d, step, key, linkTrio) {
   step = Math.max(0, Math.min(n - 1, step || 0));
   var st = steps[step] || {};
   var attr = function (v) { return 'data-gbv-prodigal="' + v + '" data-gbv-key="' + key + '"'; };
-  var verses = refRange(st.ref).map(function (v) { return vs[v] ? '<span class="gbv-pv"><sup>' + v + '</sup> ' + esc(vs[v]) + '</span> ' : ''; }).join('');
+  var verses = refRange(st.ref).map(function (v) { return vs[v] ? '<span class="gbv-pv"><sup>' + v + '</sup> ' + (window.GsWordsOfChrist ? window.GsWordsOfChrist.verse(vs[v], 'Luke', 15, v, esc) : esc(vs[v])) + '</span> ' : ''; }).join('');
   var line = steps.map(function (x, i) {
     return '<li class="gbv-pstep' + (i === step ? ' is-active' : (i < step ? ' is-done' : '')) + '"><button type="button" ' + attr(i) + ' aria-current="' + (i === step) + '" title="' + esc(x.ref + ' · ' + x.title) + '"><span class="gbv-pnum">' + (i + 1) + '</span><span class="gbv-plabel">' + esc(x.title) + '</span></button></li>';
   }).join('');

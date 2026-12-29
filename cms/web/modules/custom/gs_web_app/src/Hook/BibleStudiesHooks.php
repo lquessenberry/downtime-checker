@@ -35,7 +35,7 @@ final class BibleStudiesHooks {
       $node = $form_state->getFormObject()->getEntity();
       if ($node->hasField('field_wvb_category') && $node->get('field_wvb_category')->value === 'guided-study') {
         if (isset($form['field_wvb_meaning']['widget'][0]['value'])) {
-          $form['field_wvb_meaning']['widget'][0]['value']['#description'] = t('Guided study steps. Start each step with ## and its short name. Then one item per line: image: file | position, caption:, kicker:, title:, answer:, text:, note:, verse: Reference | words, point: Title | words, how: Title (then - lines), prayer: line | reference, back:, stay: (a button that stays on the step), next:, opens: Book chapter. Wrap the words of Jesus in {{ }}. The wording of the links to this study is in the shared wording item.');
+          $form['field_wvb_meaning']['widget'][0]['value']['#description'] = t('Guided study steps. Start each step with ## and its short name. Then one item per line: image: file | position (or focus 40% 50% to keep that point in view), caption:, kicker:, title:, answer:, text:, note:, verse: Reference | words, point: Title | words, how: Title (then - lines), prayer: line | reference, back:, stay: (a button that stays on the step), next:, opens: Book chapter. Wrap the words of Jesus in {{ }} to show them in red (the color is words_of_christ_color in the shared wording). The wording of the links to this study is in the shared wording item.');
         }
         if (isset($form['field_wvb_notes']['widget'][0]['value'])) {
           $form['field_wvb_notes']['widget'][0]['value']['#description'] = t('Leader notes, shown only when L is pressed. Start each group with ## and the step number.');

@@ -176,8 +176,9 @@ async function buildSlides(id){
  }
  if(id==='btl-kjv-reader'){
    const d=await R.get('/bible-release3/data/kjv.json');
-   const out=[];
-   for(const b of d.books)b[2].forEach((ch,i)=>out.push(simple(id,b[0]+' '+(i+1),'King James Version',ch.map((v,j)=>'<p><sup>'+(j+1)+'</sup> '+esc(v)+'</p>').join(''))));
+   const out=[],W=window.GsWordsOfChrist;
+   if(W)await W.load();
+   for(const b of d.books)b[2].forEach((ch,i)=>out.push(simple(id,b[0]+' '+(i+1),'King James Version',ch.map((v,j)=>'<p><sup>'+(j+1)+'</sup> '+(W?W.verse(v,b[0],i+1,j+1,esc):esc(v))+'</p>').join(''))));
    return out;
  }
  if(id==='btl-jesus-genealogy'&&window.BibleFamilyTrees){
@@ -1213,8 +1214,6 @@ let loadingChain=Promise.resolve();
 function play(ids){
  ids=(ids||[]).filter(id=>layer(id));
  if(!ids.length){status('Choose a study first.');return;}
- // One guided study on its own opens its own full screen, the same screen a class sees.
- if(ids.length===1&&!embedded&&window.GsSalvation&&window.GsSalvation.owns(ids[0])){if(S.dialog)closePlayer();window.GsSalvation.present();return;}
  openPlayer();
  stopAuto();
  const generation=++S.generation;
@@ -1353,6 +1352,7 @@ function openPlayer(){
 }
 function closePlayer(){
  const d=S.dialog;if(!d)return;
+ const back=S.layerReturn&&window.GsSalvation&&window.GsSalvation.owns(d.getAttribute('data-sp-layer'))?S.index:-1;
  stopAuto();
  disposeVisual($('.sp-timeline',d));
  if(native()===document.documentElement)exitNative();
@@ -1366,6 +1366,7 @@ function closePlayer(){
    if(ret.trigger&&ret.trigger.isConnected){try{ret.trigger.focus({preventScroll:true});}catch(e){}}
    if(Math.abs(window.scrollY-ret.y)>1)window.scrollTo(window.scrollX,ret.y);
  }
+ if(back>=0)window.GsSalvation.returned(back);
  if(embedded)window.parent.postMessage({type:'gbh-presentation-close'},location.origin);
 }
 function selectedFrom(el){
@@ -1491,6 +1492,7 @@ window.addEventListener('keydown',e=>{
    jumpTimeline(Number(t.closest('[data-sp="timeline-jump"]').dataset.index));
    return;
  }
+ if(window.GsSalvation&&window.GsSalvation.stageKey(e)){e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();e.stopImmediatePropagation();move(1);}
  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();e.stopImmediatePropagation();move(-1);}
  else if(e.key==='Home'&&flat().length){e.preventDefault();e.stopImmediatePropagation();S.index=0;renderSlide();}

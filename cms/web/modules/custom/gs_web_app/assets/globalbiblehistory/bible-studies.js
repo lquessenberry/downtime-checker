@@ -62,6 +62,7 @@ function places(t) {
 function route(t) {
   return String(t || '').split(';').map(function (p) { var c = p.split(',').map(function (x) { return num(x.trim()); }); return c.length === 2 && c[0] !== null && c[1] !== null ? c : null; }).filter(Boolean);
 }
+function said(t, ref) { var W = window.GsWordsOfChrist, esc = window.BibleReader.esc; return W ? W.html(t, ref, esc) : esc(t); }
 function markup(t) {
   var esc = window.BibleReader.esc, h = '', ul = false, open = false;
   var close = function () { if (ul) { h += '</ul>'; ul = false; } };
@@ -82,7 +83,7 @@ function markup(t) {
     else if ((m = /^##\s+(.*)$/.exec(x))) h += '<h3>' + esc(m[1]) + '</h3>';
     else if ((m = /^>\s*(.*)$/.exec(x))) h += '<blockquote class="gbs-quote">“' + esc(m[1]) + '”</blockquote>';
     else if ((m = /^~\s*(.*)$/.exec(x))) h += '<p class="gbs-attrib">' + esc(m[1]) + '</p>';
-    else if ((m = /^@\s*([^|]+)\|\s*(.*)$/.exec(x))) h += '<div class="gbs-verse"><span class="scripture">' + esc(m[1]) + '</span> <span>' + esc(m[2]) + '</span></div>';
+    else if ((m = /^@\s*([^|]+)\|\s*(.*)$/.exec(x))) h += '<div class="gbs-verse"><span class="scripture">' + esc(m[1]) + '</span> <span>' + said(m[2], m[1]) + '</span></div>';
     else h += '<p>' + esc(x) + '</p>';
   });
   close();
@@ -93,7 +94,9 @@ function get(id) {
   return cache[id];
 }
 function model(id) {
-  return get(id).then(function (d) {
+  var W = window.GsWordsOfChrist;
+  return Promise.all([get(id), W ? W.load() : null]).then(function (r) {
+    var d = r[0];
     if (window.GsSalvation && window.GsSalvation.owns(id)) return window.GsSalvation.model(d);
     var m = build(d), V = window.GsBibleStudyVisuals;
     return V && V.owns(id) ? V.attach(m, Object.assign({}, d, { id: id })) : m;
@@ -122,7 +125,7 @@ function build(d) {
     m.listTitle = L('timeline');
     m.cardClass = view === 'both' ? 'single' : '';
     tl.forEach(function (e, i) {
-      var sc = para(e.ref, 'scripture') + (e.verse ? '<blockquote>' + esc(e.verse) + '</blockquote>' : '') + para(e.scripture);
+      var sc = para(e.ref, 'scripture') + (e.verse ? '<blockquote>' + said(e.verse, e.ref) + '</blockquote>' : '') + para(e.scripture);
       var hi = para(e.history) + (e.source ? '<p class="muted gbs-src">' + esc(L('sources')) + ': ' + esc(e.source) + '</p>' : '');
       var body = view === 'both' ? '<div class="compare">' + small(L('scripture'), sc) + small(L('history'), hi) + '</div>' : view === 'first' ? sc : hi;
       R.addEntry(m, { name: e.title, dateLabel: e.date, desc: e.history || e.scripture || '', ref: e.ref || '', place: e.place }, { coords: at(e) || undefined, images: i === 0 ? pic : [], html: '<div class="gbs">' + para(e.place ? '📍 ' + e.place : '', 'muted') + body + '</div>' });
@@ -146,7 +149,7 @@ function build(d) {
   ps.forEach(function (p) { var b = books.filter(function (x) { return x.book === p.book; })[0]; if (!b) books.push(b = { book: p.book, items: [] }); b.items.push(p); });
   var text = books.map(function (b) {
     return '<div class="gbs-passage">' + b.items.map(function (p) {
-      return '<h3 class="scripture">' + esc(p.ref) + '</h3><p class="gbs-kjv">' + p.verses.map(function (v) { return (v[0] ? '<sup>' + esc(v[0]) + '</sup>' : '') + esc(v[1]); }).join(' ') + '</p>';
+      return '<h3 class="scripture">' + esc(p.ref) + '</h3><p class="gbs-kjv">' + p.verses.map(function (v) { return (v[0] ? '<sup>' + esc(v[0]) + '</sup>' : '') + said(v[1], v[0] ? p.ref.replace(/:.*/, ':' + v[0]) : p.ref); }).join(' ') + '</p>';
     }).join('') + '</div>';
   }).join('');
   var first = pl.filter(at)[0];
