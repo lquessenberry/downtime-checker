@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test for a running dev environment.
 #   BASE=https://globalstatus-cms-dev.fly.dev dev/smoke.sh public
-#   BASE=http://127.0.0.1:8080 GS_DEV_AUTH_PASSWORD=... dev/smoke.sh full
+#   BASE=http://127.0.0.1:8080 dev/smoke.sh full   (full needs DRUSH, e.g. DRUSH='docker exec dev drush')
 set -uo pipefail
 cd "$(dirname "$0")/.."
 MODE="${1:-public}"
@@ -20,7 +20,24 @@ get() {
   curl -sS -m 90 -o "$tmp/b" -D "$tmp/h" -w '%{http_code}' "${extra[@]}" "$@" "$BASE$path" || true
 }
 expect() { [ "$2" = "$3" ] && ok "$1 -> $3" || no "$1 -> $3 (wanted $2)"; }
-authed() { get "$1" "$2" -K "$tmp/netrc" "${@:3}"; }
+# signed-in request: uses the Drupal session cookie jar made by login().
+authed() {
+  local host=$1 path=$2; shift 2
+  local pick=""
+  if [ "${1:-}" = -H ] && [[ "${2:-}" == Cookie:\ gsdev_site=* ]]; then pick="; ${2#Cookie: }"; shift 2; fi
+  get "$host" "$path" -b "$tmp/jar-$host$pick" "$@"
+}
+DRUSH="${DRUSH:-drush}"
+# login HOST: follows a one-time Drupal login link for user 1 into a cookie jar.
+login() {
+  local host=$1 link
+  link=$($DRUSH user:login --no-browser --uri="https://$host" 2>/dev/null | grep -o 'https\?://[^ ]*/user/reset/[^ ]*' | head -1)
+  [ -n "$link" ] || { no "no one-time login link for $host"; return; }
+  link=${link/http:\/\//https:\/\/}
+  local path=${link#https://$host}
+  get "$host" "$path" -c "$tmp/jar-$host" -b "$tmp/jar-$host" -L >/dev/null
+  grep -q 'SESS' "$tmp/jar-$host" && ok "Drupal login on $host" || no "Drupal login on $host failed"
+}
 
 deadline=$((SECONDS + ${WAIT_SECONDS:-1500}))
 while :; do
@@ -36,16 +53,16 @@ grep -qi '^x-robots-tag: noindex' "$tmp/h" && ok "X-Robots-Tag noindex" || no "X
 expect "robots.txt" 200 "$(get "$FLY_HOST" /robots.txt)"
 grep -q 'Disallow: /$' "$tmp/b" && ok "robots.txt disallows all" || no "robots.txt"
 for p in /start /app /app/ /api/v1/app-config.json /_dev/ /globe; do
-  expect "no password $p" 401 "$(get "$FLY_HOST" "$p")"
-  grep -qi '^www-authenticate: basic' "$tmp/h" || no "$p has no basic auth challenge"
+  code=$(get "$FLY_HOST" "$p")
+  if [ "$code" = 302 ] && grep -qi '^location: /user/login' "$tmp/h"; then ok "anonymous $p -> Drupal login"; else no "anonymous $p -> $code (wanted redirect to /user/login)"; fi
+  if grep -qi '^www-authenticate:' "$tmp/h"; then no "$p still sends a basic-auth challenge"; fi
   grep -qi '^x-robots-tag: noindex' "$tmp/h" || no "$p missing X-Robots-Tag"
-  if grep -qi 'set-cookie: gsdev_auth' "$tmp/h"; then no "$p leaked a session cookie"; fi
 done
-expect "wrong password" 401 "$(get "$FLY_HOST" /start -u dev:definitely-wrong-password)"
-if grep -qi 'set-cookie: gsdev_auth' "$tmp/h"; then no "wrong password leaked a session cookie"; fi
+expect "login page" 200 "$(get "$FLY_HOST" /user/login)"
 
 if [ "$MODE" = full ]; then
-  printf 'user = "%s:%s"\n' "${GS_DEV_AUTH_USER:-dev}" "${GS_DEV_AUTH_PASSWORD:?}" > "$tmp/netrc"
+  login "$FLY_HOST"
+  for d in $(sed -nE "s/^  '([^']+)' =>.*/\1/p" dev/domains.php); do login "dev.$d"; done
   pages="/ /start"
   [ -d web/modules/custom/gs_web_app ] && pages="$pages /app/"
   for d in $(sed -nE "s/^  '([^']+)' =>.*/\1/p" dev/domains.php); do
@@ -62,9 +79,8 @@ if [ "$MODE" = full ]; then
   grep -q 'data-gs-brand="globalstatus.app"' "$tmp/b" || no "picker leaked a previous brand"
   expect "unknown host" 421 "$(authed noglobe.app /start)"
   expect "export" 200 "$(authed dev.noglobe.app /api/v1/app-config.json)"
-  token=$(grep -io 'gsdev_auth=[0-9a-f]*' "$tmp/h" | head -1 || true)
-  expect "session cookie" 200 "$(get dev.noglobe.app /start -H "Cookie: $token")"
-  expect "forged cookie" 401 "$(get dev.noglobe.app /start -H "Cookie: gsdev_auth=abc")"
+  code=$(get dev.noglobe.app /start -H "Cookie: SSESS$(printf %s dev.noglobe.app | sha256sum | cut -c1-32)=forged")
+  [ "$code" = 302 ] && ok "forged session -> login" || no "forged session -> $code"
 fi
 [ "$fails" = 0 ] || { echo "$fails check(s) failed"; exit 1; }
 echo "all checks passed"

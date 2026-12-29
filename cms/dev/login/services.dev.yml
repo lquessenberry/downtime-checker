@@ -1,0 +1,7 @@
+# Dev sandbox only. Registered from settings.local.php in the dev image.
+services:
+  gs_dev_login.subscriber:
+    class: Drupal\gs_dev_login\DevLoginSubscriber
+    arguments: ['@current_user']
+    tags:
+      - { name: event_subscriber }

@@ -12,8 +12,7 @@ case "${FLY_APP_NAME:-}" in
   *) echo "gs-dev: refusing to run on Fly app ${FLY_APP_NAME}"; exit 1 ;;
 esac
 [ "${DRUPAL_ENV:-}" = "dev" ] || { echo "gs-dev: DRUPAL_ENV must be dev"; exit 1; }
-pw="${GS_DEV_AUTH_PASSWORD:-}"
-[ "${#pw}" -ge 16 ] && [ "${#pw}" -le 72 ] || { echo "gs-dev: GS_DEV_AUTH_PASSWORD (16-72 chars) is required"; exit 1; }
+# Access is controlled by Drupal accounts (see dev/login/); no separate password.
 salt="${DRUPAL_HASH_SALT:-}"
 [ "${#salt}" -ge 32 ] || { echo "gs-dev: DRUPAL_HASH_SALT is required"; exit 1; }
 

@@ -37,4 +37,11 @@ $config['system.site']['page']['front'] = '/start';
 $config['system.mail']['interface']['default'] = 'test_mail_collector';
 $config['system.mail']['mailer_dsn'] = ['scheme' => 'null', 'host' => 'null', 'user' => NULL, 'password' => NULL, 'port' => NULL, 'options' => []];
 
+// Dev access uses Drupal accounts only (no separate password). Anonymous
+// visitors are sent to Drupal's login page by a dev-only request subscriber.
+if (isset($class_loader) && (getenv('DRUPAL_ENV') ?: '') === 'dev') {
+  $class_loader->addPsr4('Drupal\\gs_dev_login\\', dirname($app_root) . '/dev/login');
+  $settings['container_yamls'][] = dirname($app_root) . '/dev/login/services.dev.yml';
+}
+
 unset($gs_dev_domains, $gs_dev_host, $gs_dev_pick, $gs_dev_bin);
