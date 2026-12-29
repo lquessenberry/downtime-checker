@@ -1,0 +1,56 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - taxonomy.vocabulary.gs_wv_category
+  - field.field.taxonomy_term.gs_wv_category.field_wv_key
+  - field.field.taxonomy_term.gs_wv_category.field_wv_picture
+  - field.field.taxonomy_term.gs_wv_category.field_wv_icon
+  - field.field.taxonomy_term.gs_wv_category.field_wv_color
+  - field.field.taxonomy_term.gs_wv_category.field_wv_first
+  - field.field.taxonomy_term.gs_wv_category.field_wv_optional
+id: taxonomy_term.gs_wv_category.default
+targetEntityType: taxonomy_term
+bundle: gs_wv_category
+mode: default
+content:
+  field_wv_key:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wv_picture:
+    type: entity_reference_autocomplete
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wv_icon:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wv_color:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wv_first:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wv_optional:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}
