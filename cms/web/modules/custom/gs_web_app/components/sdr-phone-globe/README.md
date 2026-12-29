@@ -13,7 +13,7 @@ pin label runs off the left edge. On frames narrower than 480px the script:
   whole globe and the full pin label are in view;
 - removes the grey header band, leaving the top controls usable.
 
-Wider frames (desktop) are not changed. The camera is set once per loaded frame, so
+Wider frames (desktop) are not changed. The camera is set once per loaded frame, after the startup location pin and the SDR/Mesh pins have had time to load (bounded wait), so
 the user can still move and zoom the globe afterwards.
 
 It works with the `/app/globe/` to `/globe/` redirect because it only reads the frame
