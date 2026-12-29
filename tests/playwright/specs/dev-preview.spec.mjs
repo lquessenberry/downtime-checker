@@ -65,6 +65,9 @@ for (const site of sites) {
       check(site, 'layer cards render', cards.length > 0, `${cards.length} cards`);
       const withImg = cards.filter((c) => c.src);
       // Wait for visible card pictures to finish decoding in the browser, then read their loaded state again.
+      // Lazy pictures can still be loading after the scroll; wait up to 30 s for them to settle.
+      await page.waitForFunction((sel) => [...document.querySelectorAll(sel)].filter((c) => c.offsetParent !== null)
+        .map((c) => c.querySelector('img')).filter(Boolean).every((img) => img.complete), CARD_SEL, { timeout: 30_000 }).catch(() => {});
       await page.evaluate(async (sel) => {
         const imgs = [...document.querySelectorAll(sel)].filter((c) => c.offsetParent !== null).map((c) => c.querySelector('img')).filter(Boolean);
         await Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
