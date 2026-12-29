@@ -652,3 +652,51 @@ html.btl-presenting .cesium-viewer-toolbar { display: none !important; }
   .btl-present-bar { flex-wrap: wrap; justify-content: center; border-radius: 16px; }
   .btl-present-bar button { padding: 5px 8px; font-size: 11px; }
 }
+
+/* Seven Churches comparison: city history and local photographs */
+.btl-scc-city { margin-top: 10px; padding: 10px; border: 1px solid rgba(234,179,8,.35); border-radius: 9px; background: rgba(15,23,42,.65); min-width: 0; box-sizing: border-box; color: #e2e8f0; text-align: left; }
+.btl-scc-city-title { color: #fde68a; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.btl-scc-city-pairs { display: grid; gap: 6px; }
+.btl-scc-city-pair { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 6px; }
+.btl-scc-city-verse, .btl-scc-city-fact { min-width: 0; padding: 8px; border-radius: 6px; background: rgba(30,41,59,.8); font-size: 12.5px; line-height: 1.5; overflow-wrap: break-word; white-space: normal; }
+.btl-scc-city-verse { border-left: 3px solid #a78bfa; font-style: italic; }
+.btl-scc-city-ref { color: #c4b5fd; font-weight: 800; font-style: normal; margin-bottom: 3px; }
+.btl-scc-city-fact { border-left: 3px solid #eab308; }
+.btl-scc-city-fact b { display: block; color: #fde68a; margin-bottom: 3px; }
+.btl-scc-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 8px; margin-top: 9px; }
+.btl-scc-gallery figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 7px; background: #080d16; border: 1px solid rgba(148,163,184,.25); }
+.btl-scc-gallery img { display: block; width: 100%; height: 240px; object-fit: contain; background: #080d16; }
+.btl-scc-gallery figcaption { padding: 5px 7px; color: #e2e8f0; font-size: 11px; line-height: 1.35; }
+.btl-scc-gallery.is-compact { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.btl-scc-gallery.is-compact img { width: 100%; min-width: 84px; max-width: 140px; height: 76px; object-fit: cover; }
+.btl-scc-city-details { margin: 5px 0; min-width: 0; }
+.btl-scc-city-details > summary { cursor: pointer; color: #fde68a; font-weight: 700; font-size: 12px; padding: 4px 0; }
+.btl-scc-city-credits { color: #cbd5e1; font-size: 11px; line-height: 1.4; margin-top: 6px; }
+.btl-scc-city-credits summary { cursor: pointer; }
+.btl-scc-large .btl-scc-city-verse, .btl-scc-large .btl-scc-city-fact { font-size: 17px; }
+.btl-scc-large .btl-scc-city-title { font-size: 19px; }
+@media (max-width: 640px) {
+ .btl-scc-city { padding: 7px; }
+ .btl-scc-city-pair { grid-template-columns: minmax(0,1fr); gap: 3px; }
+ .btl-scc-gallery { grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); }
+ .btl-scc-gallery img { height: 160px; }
+ .btl-scc-gallery.is-compact { flex-direction: row; flex-wrap: wrap; }
+ .btl-scc-table .btl-scc-city-row > td::before { content: none !important; display: none; }
+}
+@media (max-width: 720px) {
+ .btl-panel.btl-scc-panel.btl-wide:not(.is-full) { width: auto; max-width: calc(100vw - 20px); }
+}
+.btl-scc-city { container-type: inline-size; }
+@container (max-width: 480px) {
+ .btl-scc-city-pair { grid-template-columns: minmax(0,1fr); gap: 3px; }
+}
+
+/* Study presentations launched from the 3D globe. */
+.btl-study-frame-host { position: fixed; inset: 0; z-index: 2147483200; background: #08101f; }
+.btl-study-frame-host iframe { display: block; width: 100%; height: 100%; border: 0; background: #08101f; }
+.btl-study-frame-host.is-minimized { inset: auto 12px 12px auto; width: min(420px, calc(100vw - 24px)); height: 64px; background: transparent; }
+.btl-study-frame-host.is-minimized iframe { background: transparent; }
+.btl-present-bar .btl-study-picker { max-width: 260px; min-width: 0; padding: 6px 10px; border: 1px solid #8a6a25; border-radius: 999px; background: #101c31; color: #f8fafc; font: inherit; font-size: 12px; }
+@media (max-width: 700px) {
+  .btl-present-bar .btl-study-picker { flex: 1 1 100%; max-width: 100%; }
+}

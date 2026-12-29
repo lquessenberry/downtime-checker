@@ -14,7 +14,7 @@
   var KEY = "bg-play-life-of-jesus";
   var NAME = "Play Timeline: Life of Jesus (3 BC – AD 31)";
   var DESC = "Play the Life of Jesus step by step from His birth in Bethlehem (Sept 11, 3 BC · Feast of Trumpets / Rev 12:1–5), Flight to Egypt, Nazareth, and Jordan Baptism (AD 27 · Dan 9:25), through 18 Miracles & Parables across Galilee, Samaria, Perea, and Judea, and all 12 day-by-day Passion Week, Resurrection, and Ascension stops in Jerusalem (AD 31 · Dan 9:26–27).";
-  var CREDIT = "Sources: Matthew, Mark, Luke, John; Bruce Gore Gospel series (Matthew, Mark, Luke, John). Chronology: Birth Sept 11, 3 BC; Baptism AD 27; Crucifixion & Ascension AD 31. Zero outbound links.";
+  var CREDIT = "Sources: Matthew, Mark, Luke, John; Baptism AD 27; Crucifixion & Ascension AD 31. Zero outbound links.";
 
   if (!REG.layers.some(function (x) { return x.key === KEY; })) {
     REG.layers.push({
@@ -56,7 +56,7 @@
       sQuote: "“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” (Luke 2:11)",
       sNote: "On Tishri 1 (Sept 11, 3 BC), the Feast of Trumpets, the sun stood in Virgo with the crescent moon at her feet and Jupiter–Regulus in Leo (Rev 12:1–5), while shepherds watched their flocks by night in the warm autumn fields.",
       hText: "Born in Bethlehem during the census decree, fulfilling Micah 5:2. A Sept 11, 3 BC birth makes Jesus 29 turning 30 at His fall AD 27 baptism (Luke 3:23), aligning with Daniel 9:25's 69 weeks from 457 BC to AD 27.",
-      witnesses: "Luke 2; Matthew 1–2; Revelation 12:1–5; Bruce Gore, Gospel of Luke",
+      witnesses: "Luke 2; Matthew 1–2; Revelation 12:1–5",
       eraKey: "birth",
       flyAlt: 42000
     },
@@ -71,7 +71,7 @@
       sQuote: "“Out of Egypt have I called my son.” (Matt 2:15; Hos 11:1)",
       sNote: "Warned in a dream after the Magi's visit, Joseph took Mary and the child Jesus to Egypt until Herod's death, recapitulating Israel's Exodus story.",
       hText: "Following the well-traveled coastal Via Maris into Egypt where a large Jewish community lived, the Holy Family remained safe until an angel announced Herod's death and directed them back to Nazareth in Galilee.",
-      witnesses: "Matthew 2:13–23; Bruce Gore, Gospel of Matthew",
+      witnesses: "Matthew 2:13–23",
       eraKey: "birth",
       flyAlt: 360000
     },
@@ -86,7 +86,7 @@
       sQuote: "“Wist ye not that I must be about my Father's business?... And Jesus increased in wisdom and stature, and in favour with God and man.” (Luke 2:49, 52)",
       sNote: "At age twelve Jesus amazed the Temple teachers with His understanding of Scripture while submitting faithfully to Joseph and Mary in Nazareth.",
       hText: "Raised in the quiet hilltop village of Nazareth as a carpenter (tekton), Jesus traveled each year with His family to Jerusalem for Passover, demonstrating early His conscious identity as the Son of God.",
-      witnesses: "Luke 2:40–52; Bruce Gore, Gospel of Luke",
+      witnesses: "Luke 2:40–52",
       eraKey: "birth",
       flyAlt: 55000
     },
@@ -101,7 +101,7 @@
       sQuote: "“This is my beloved Son, in whom I am well pleased.” (Matt 3:17)",
       sNote: "In the fifteenth year of Tiberius (AD 27)—exactly 483 years (69 prophetic weeks) from Artaxerxes's 457 BC decree (Dan 9:25)—the Spirit descended upon Jesus as Messiah and He overcame Satan in the wilderness with Scripture.",
       hText: "Baptized by John at the Jordan River near Jericho, Jesus inaugurated His 3.5-year public ministry (AD 27–31) and immediately fasted 40 days in the Judean wilderness, prevailing where Adam and Israel had failed.",
-      witnesses: "Matthew 3–4; Luke 3–4; John 1:28–34; Daniel 9:25; Bruce Gore, Gospel of Luke & Mark",
+      witnesses: "Matthew 3–4; Luke 3–4; John 1:28–34; Daniel 9:25",
       eraKey: "birth",
       flyAlt: 48000
     }
