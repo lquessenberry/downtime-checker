@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_data
+  - node.type.gs_wv_layer
+id: node.gs_wv_layer.field_wv_data
+field_name: field_wv_data
+entity_type: node
+bundle: gs_wv_layer
+label: Map data settings (JSON)
+description: Technical settings for catalog layers, such as tile source or data file. Leave empty for built-in layers.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

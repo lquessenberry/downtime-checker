@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+name: Website View categories
+vid: gs_wv_category
+description: Category cards on the globalstatus.app 2D Website View (/app/). Drag to reorder; unpublish to hide a category and its layers.
+weight: 0
+new_revision: false

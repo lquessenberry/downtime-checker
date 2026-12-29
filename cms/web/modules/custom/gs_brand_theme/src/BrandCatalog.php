@@ -30,7 +30,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-globalstatus.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/globe',
+      'map_path' => '/app/',
       'map_cta' => 'Launch the globe',
       'action_mode' => 'signin',
       'action_label' => 'Sign in',
@@ -62,7 +62,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-noglobe.fly.dev',
       'map_mode' => 'flat_map',
       'map_mode_label' => 'Flat Map',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Test the Flat Earth',
       'action_mode' => 'signin',
       'action_label' => 'Sign in',
@@ -94,7 +94,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-quietearth.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Enter the aftermath',
       'action_mode' => 'signin',
       'action_label' => 'Sign in',
@@ -126,7 +126,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-sdrmesh.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Open the map',
       'action_mode' => 'preview',
       'action_label' => 'Request preview',
@@ -158,7 +158,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-sims.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Run scenario',
       'action_mode' => 'preview',
       'action_label' => 'Request preview',
@@ -190,7 +190,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-history.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Open the map',
       'action_mode' => 'signin',
       'action_label' => 'Sign in',
@@ -222,7 +222,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-bible.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Open the atlas',
       'action_mode' => 'preview',
       'action_label' => 'Request preview',
@@ -254,7 +254,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-war.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Open the campaigns',
       'action_mode' => 'preview',
       'action_label' => 'Request preview',
@@ -286,7 +286,7 @@ final class BrandCatalog {
       'fly_host' => 'gsapp-bigfoot.fly.dev',
       'map_mode' => 'globe',
       'map_mode_label' => '3D Globe',
-      'map_path' => '/index.html',
+      'map_path' => '/app/',
       'map_cta' => 'Open the map',
       'action_mode' => 'preview',
       'action_label' => 'Request preview',
@@ -320,7 +320,11 @@ final class BrandCatalog {
   }
 
   public function domainFromHost(string $host): ?string {
-    $h = strtolower(trim($host));
+    $h = strtolower(rtrim((string) preg_replace('/:\d+$/', '', trim($host)), '.'));
+    // stage.<domain> and dev.<domain> show the same brand in their tier.
+    if (preg_match('/^(?:stage|dev)\.(.+)$/', $h, $m)) {
+      return isset(self::DOMAINS[$m[1]]) ? $m[1] : NULL;
+    }
     $h = preg_replace('/^www\./', '', $h) ?? $h;
     if (isset(self::DOMAINS[$h])) {
       return $h;
@@ -445,7 +449,7 @@ final class BrandCatalog {
       $actionUrl = $onRealHost ? ('/' . $meta['action_path']) : ('https://' . $domain . '/' . $meta['action_path']);
     }
 
-    $mapUrl = $onRealHost ? $meta['map_path'] : ($domain === 'globalstatus.app' ? '/globe' : ('https://' . $domain . '/'));
+    $mapUrl = $onRealHost ? $meta['map_path'] : $this->appendPreview('/app/', $previewDomain);
 
     $footerLinks = [
       ['title' => $meta['map_cta'], 'url' => $mapUrl],

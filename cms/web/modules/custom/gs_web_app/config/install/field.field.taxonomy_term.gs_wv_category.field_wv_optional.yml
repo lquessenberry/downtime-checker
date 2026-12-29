@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.taxonomy_term.field_wv_optional
+  - taxonomy.vocabulary.gs_wv_category
+id: taxonomy_term.gs_wv_category.field_wv_optional
+field_name: field_wv_optional
+entity_type: taxonomy_term
+bundle: gs_wv_category
+label: Optional category
+description: Keep these layers out of the full layers list until a visitor opens the category.
+required: false
+translatable: true
+default_value:
+- value: 0
+default_value_callback: ''
+settings: {}
+field_type: boolean

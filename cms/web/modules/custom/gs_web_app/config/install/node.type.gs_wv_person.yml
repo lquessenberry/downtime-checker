@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+name: Genealogy person
+type: gs_wv_person
+description: 'A person on the globalbiblehistory.app genealogy page (Website View /app/, Jesus genealogy family trees of Joseph in Matthew 1 and Mary in Luke 3). Clicking the person on the tree opens these details.'
+help: ''
+new_revision: false
+preview_mode: 0
+display_submitted: false

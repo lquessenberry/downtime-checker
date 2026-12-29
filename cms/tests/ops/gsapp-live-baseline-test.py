@@ -76,7 +76,8 @@ for app in APPS:
     new_entry = (GSAPP / app / "entrypoint.sh").read_text()
     new_cron = (GSAPP / app / "crontab").read_text()
 
-    ok(f"{app} keeps the live CMS upstream", new_proxy == live_proxy)
+    # Baselines predate the Dec 28, 2026 cutover; only the CMS app name changed.
+    ok(f"{app} keeps the live CMS upstream", new_proxy == live_proxy.replace("globalstatus-cms-stage", "globalstatus-cms-prod"))
     ok(f"{app} keeps the live entrypoint", new_entry == live_entry)
     ok(f"{app} keeps the live crontab", new_cron == live_cron)
     ok(f"{app} keeps 64m uploads", "client_max_body_size 64m;" in new_conf)
@@ -122,7 +123,7 @@ for app in APPS:
     if app in HTTPS_CMS:
         ok(f"{app} keeps HTTPS CMS upstream", "proxy_pass https://$gs_cms_upstream;" in new_proxy)
     else:
-        ok(f"{app} keeps internal CMS upstream", "globalstatus-cms-stage.internal" in new_proxy and "proxy_pass http://$gs_cms_upstream:8080;" in new_proxy)
+        ok(f"{app} keeps internal CMS upstream", "globalstatus-cms-prod.internal" in new_proxy and "proxy_pass http://$gs_cms_upstream:8080;" in new_proxy)
     if app in VOLUME_APPS:
         ok(f"{app} volume nginx stays image-owned", "/etc/nginx/conf.d/default.conf" not in summary["machine_file_paths"])
         ok(f"{app} keeps background crond", "crond -b" in new_entry)

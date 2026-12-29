@@ -67,3 +67,33 @@
     bottom: auto !important;
   }
 }
+
+/* GS-342: show complete museum objects, coins, and monuments without cropping. */
+.bsp-img[src*="/intertest-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-343: show complete paintings, artifacts, and monuments of the Life of Jesus. */
+.bsp-img[src*="/life-jesus-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-344: show complete paintings, artifacts, and monuments of the Early Church & Revelation. */
+.bsp-img[src*="/early-church-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-345: show complete Church History, archaeological, and manuscript images. */
+.bsp-img[src*="/church-history-arch-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-346: show complete images of Creation, Flood, Babel, and the Patriarchs. */
+.bsp-img[src*="/creation-patriarchs-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-347: show complete images of the Exodus, Conquest, and Judges. */
+.bsp-img[src*="/exodus-judges-"] { object-fit: contain; background: #080e1b; }
+
+/* GS-348: show complete images of the United Kingdom and Divided Kingdom & Exile. */
+.bsp-img[src*="/kingdoms-"] { object-fit: contain; background: #080e1b; }
+
+.bsp-study-thumb{display:block;max-width:280px;margin:6px 0;white-space:normal;text-align:left}
+.bsp-study-thumb img{display:block;width:100%;height:auto;max-height:180px;aspect-ratio:16/10;object-fit:contain;background:#0f172a;border-radius:6px}
+.bsp-study-caption{display:block;font-size:11px;line-height:1.3;font-weight:400;color:#cbd5e1;margin-top:2px}
+
+/* New study tool illustrations */
+.bsp-img[src*="/card-"] { aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+#btl-panel-btl-jesus-genealogy .btl-body > .bsp-card { order: 10; }
+.btl-body > .bsp-card:has(.bsp-img[src*="/card-"]) { width: min(100%, 680px); align-self: center; margin-left: auto; margin-right: auto; }

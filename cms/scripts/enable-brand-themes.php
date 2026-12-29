@@ -55,6 +55,11 @@ if (!\Drupal::moduleHandler()->moduleExists('gs_brand_theme')) {
   echo "Installed module gs_brand_theme on {$site_domain}\n";
 }
 
+if (\Drupal::moduleHandler()->moduleExists('gs_app_data') && !\Drupal::moduleHandler()->moduleExists('gs_web_app')) {
+  $module_installer->install(['gs_web_app']);
+  echo "Installed module gs_web_app on {$site_domain}\n";
+}
+
 $theme_cfg = \Drupal::configFactory()->getEditable('system.theme');
 $theme_cfg->set('default', $default_theme);
 if (in_array('gs_admin', array_keys(\Drupal::config('core.extension')->get('theme') ?: []), TRUE)) {

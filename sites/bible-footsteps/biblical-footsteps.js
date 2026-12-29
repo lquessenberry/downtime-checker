@@ -208,7 +208,7 @@
       }
       if (item.name === "Bethlehem") {
         out.push('<span class="bf-alt-note" data-year-start="-3" data-year-end="-3"><span class="bf-alt-title">Birth of Jesus: September 11, 3 BC (Tishri 1 — Feast of Trumpets) · Revelation 12:1–5 Celestial Sign</span>' +
-          '<span class="bf-text">This site dates the birth of Jesus to September 11, 3 BC, Tishri 1, the Feast of Trumpets (the chronology proposed by Ernest L. Martin and supported in various forms by Michael Heiser and Andrew Steinmann). The traditional view places the birth in c. 6–4 BC, before the death of Herod the Great in 4 BC.</span>' +
+          '<span class="bf-text">This site dates the birth of Jesus to September 11, 3 BC, Tishri 1, the Feast of Trumpets. The traditional view places the birth in c. 6–4 BC, before the death of Herod the Great in 4 BC.</span>' +
           (root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "") +
           '<span class="bf-text"><b>Astronomical alignment (Sept 11, 3 BC):</b> proponents point to the sky on Tishri 1: the sun in Virgo (the virgin), a crescent moon at Virgo’s feet, and a Jupiter–Regulus conjunction in Leo (the lion, the tribe of Judah). They compare this with Revelation 12:1–5, the woman “clothed with the sun, and the moon under her feet,” who brings forth a man child.</span>' +
           '<span class="bf-text"><b>Fit with Daniel’s 70 Weeks:</b> counting from Artaxerxes I’s decree in 457 BC to the baptism in the fall of AD 27 gives 483 years (69 weeks). A birth on Tishri 1, 3 BC makes Jesus 29, turning 30, at his baptism, matching Luke 3:23 (“about thirty years of age”). A September birth also fits shepherds staying in the fields at night (Luke 2:8).</span>' +

@@ -1,0 +1,619 @@
+{
+  "credit": "Seven Churches Side-by-Side Study Table · Revelation 2–3 · King James Version · First-century city settings · Zero outbound links",
+  "intro": "The risen Christ sent a letter to each of seven churches in the Roman province of Asia (Revelation 2–3). Each letter follows a similar pattern: Christ's title, a commendation, a warning or reproof, a call to action, and a promise to the overcomer. Compare all seven side by side, or focus on one church for class. John wrote from Patmos (Revelation 1:9–11), and the letters follow the clockwise road through Asia: Ephesus → Smyrna → Pergamum → Thyatira → Sardis → Philadelphia → Laodicea.",
+  "columns": [
+    {
+      "key": "context",
+      "label": "City & 1st-Century Context"
+    },
+    {
+      "key": "title",
+      "label": "Christ's Title"
+    },
+    {
+      "key": "commend",
+      "label": "Commendation"
+    },
+    {
+      "key": "warn",
+      "label": "Warning / Reproof"
+    },
+    {
+      "key": "call",
+      "label": "Call to Action"
+    },
+    {
+      "key": "promise",
+      "label": "Promise to Overcomers"
+    }
+  ],
+  "churches": [
+    {
+      "id": "ephesus",
+      "name": "Ephesus",
+      "ref": "Revelation 2:1–7",
+      "context": "Leading city of Roman Asia and home of the great Temple of Artemis. Paul ministered there about two years (Acts 19). By the time of the letter the church was a generation old. Its harbor gradually filled with silt from the Cayster River, and the sanctuary of Artemis offered asylum.",
+      "title": "“He that holdeth the seven stars in his right hand, who walketh in the midst of the seven golden candlesticks.” (Rev 2:1)",
+      "commend": "Works, labour and patience; cannot bear them which are evil; tried false apostles; hated the deeds of the Nicolaitans. (Rev 2:2–3, 6)",
+      "warn": "“Thou hast left thy first love.” (Rev 2:4)",
+      "call": "“Remember therefore from whence thou art fallen, and repent, and do the first works.” (Rev 2:5)",
+      "promise": "“To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God.” (Rev 2:7)",
+      "lat": 37.9497,
+      "lon": 27.3639,
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:5",
+          "quote": "I will … remove thy candlestick out of his place, except thou repent.",
+          "title": "A harbor slowly filling with silt",
+          "history": "Ephesus owed much of its wealth to its harbor, but the Cayster River continually carried silt into it. The city dredged and rebuilt the harbor repeatedly, and over the following centuries the coastline moved farther west. Today the ruins lie several miles inland. The silting harbor is a striking parallel to Christ’s warning, although the warning itself concerns the church’s faithfulness."
+        },
+        {
+          "ref": "Revelation 2:7",
+          "quote": "To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God.",
+          "title": "The Temple of Artemis and sacred asylum",
+          "history": "The Temple of Artemis at Ephesus was one of the Seven Wonders of the Ancient World and the center of the city’s religious and economic life (Acts 19:23–28). Its sanctuary offered asylum to those seeking protection, and nearby Ortygia had a sacred grove associated with the goddess. Against this famous sanctuary, Christ promises overcomers eternal life from the tree of life in God’s paradise."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-ephesus-artemis.jpg",
+          "caption": "Remains of the Temple of Artemis at Ephesus",
+          "kind": "photo",
+          "width": 720,
+          "height": 568,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-ephesus-theater.jpg",
+          "caption": "Great Theater of Ephesus, looking toward the plain of its former harbor",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "id": "smyrna",
+      "name": "Smyrna",
+      "ref": "Revelation 2:8–11",
+      "context": "A proud, loyal ally of Rome that built the first temple in Asia to the goddess Roma (195 BC) and a temple to Tiberius (AD 26). Christians who refused to honor the emperor faced slander, prison and death. Destroyed by the Lydians centuries earlier, Smyrna was rebuilt as a thriving city and was known for its “crown” of buildings and its athletic games.",
+      "title": "“The first and the last, which was dead, and is alive.” (Rev 2:8)",
+      "commend": "Christ knows their works and poverty: “(but thou art rich).” (Rev 2:9)",
+      "warn": "No rebuke is given. Christ warns of coming suffering: “the devil shall cast some of you into prison, that ye may be tried.” (Rev 2:10)",
+      "call": "“Fear none of those things which thou shalt suffer… be thou faithful unto death.” (Rev 2:10)",
+      "promise": "“I will give thee a crown of life.” “He that overcometh shall not be hurt of the second death.” (Rev 2:10–11)",
+      "lat": 38.4192,
+      "lon": 27.1384,
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:8",
+          "quote": "These things saith the first and the last, which was dead, and is alive.",
+          "title": "A destroyed city that lived again",
+          "history": "Old Smyrna was captured and devastated by the Lydians around 600 BC and declined for centuries. It was refounded in the late fourth and early third centuries BC, under Alexander’s successors, and grew into one of the richest cities of Asia. To a city proud of its revival, Christ speaks as the one who truly died and rose again."
+        },
+        {
+          "ref": "Revelation 2:10",
+          "quote": "be thou faithful unto death, and I will give thee a crown of life.",
+          "title": "The crown of Smyrna",
+          "history": "The Greek word for crown here, stephanos, was used for the wreath given to victors in athletic games, and Smyrna hosted such games. Ancient writers also called the city’s ring of public buildings and temples around Mount Pagos the “crown of Smyrna.” Christ promises a crown that does not fade."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-smyrna-agora.jpg",
+          "caption": "Ruins of the ancient Agora of Smyrna in modern İzmir",
+          "kind": "photo",
+          "width": 720,
+          "height": 405,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "id": "pergamum",
+      "name": "Pergamum",
+      "ref": "Revelation 2:12–17",
+      "context": "The old royal capital and the first city in Asia with a provincial temple of the imperial cult, to Roma and Augustus (29 BC). Its acropolis held the Great Altar of Zeus and temples of Athena and Asclepius. The Roman governor of Asia held the “right of the sword,” and Pergamum was renowned for its library and parchment.",
+      "title": "“He which hath the sharp sword with two edges.” (Rev 2:12)",
+      "commend": "“Thou holdest fast my name, and hast not denied my faith,” even where Antipas, Christ's faithful martyr, was slain. (Rev 2:13)",
+      "warn": "Some there hold the doctrine of Balaam and the doctrine of the Nicolaitans. (Rev 2:14–15)",
+      "call": "“Repent; or else I will come unto thee quickly, and will fight against them with the sword of my mouth.” (Rev 2:16)",
+      "promise": "“To him that overcometh will I give to eat of the hidden manna, and will give him a white stone, and in the stone a new name written.” (Rev 2:17)",
+      "lat": 39.132,
+      "lon": 27.184,
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:12",
+          "quote": "These things saith he which hath the sharp sword with two edges.",
+          "title": "Rome’s right of the sword",
+          "history": "Pergamum was the former capital of the Attalid kingdom and remained an important Roman administrative and judicial center. The Roman governor of Asia held the ius gladii, the “right of the sword,” meaning the authority to impose the death penalty. Christ introduces Himself with a sword greater than any earthly ruler’s."
+        },
+        {
+          "ref": "Revelation 2:13",
+          "quote": "I know thy works, and where thou dwellest, even where Satan’s seat is.",
+          "title": "Altars, emperor worship, and Asclepius",
+          "history": "A massive altar, commonly identified as the Great Altar of Zeus, rose like a throne on the hillside of Pergamum’s acropolis. The city also had the first provincial temple in Asia dedicated to Roma and Augustus (29 BC). Outside the acropolis, the healing sanctuary of Asclepius honored a god whose emblem was the serpent. The letter does not identify one monument as “Satan’s seat”; these are the main settings readers have proposed."
+        },
+        {
+          "ref": "Revelation 2:17",
+          "quote": "will give him a white stone, and in the stone a new name written.",
+          "title": "White stones and a city of learning",
+          "history": "In the ancient world, white pebbles or stones could signify acquittal in court, and small tokens were used for admission to banquets and public events. Commentators have connected Christ’s white stone with both customs. Pergamum was also famous for its great library, rivaling Alexandria’s, and gave its name to pergamena, or parchment."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-pergamon-altar.jpg",
+          "caption": "Reconstructed Pergamon Altar, commonly called the Altar of Zeus, in the Pergamon Museum, Berlin",
+          "kind": "photo",
+          "width": 720,
+          "height": 220,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-pergamon-asclepieion.jpg",
+          "caption": "Sacred way of the Asclepieion, the healing sanctuary of Pergamum",
+          "kind": "photo",
+          "width": 720,
+          "height": 463,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "id": "thyatira",
+      "name": "Thyatira",
+      "ref": "Revelation 2:18–29",
+      "context": "An inland manufacturing and trade city known for its trade guilds, including dyers of purple; Lydia, “a seller of purple,” came from Thyatira (Acts 16:14). Guild feasts were tied to pagan temples, putting Christian artisans under economic pressure. Inscriptions also record bronze workers and many other guilds, and dyers used madder root for red and purple colors.",
+      "title": "“The Son of God, who hath his eyes like unto a flame of fire, and his feet are like fine brass.” (Rev 2:18)",
+      "commend": "Works, charity, service, faith and patience; “the last to be more than the first.” (Rev 2:19)",
+      "warn": "“Thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants.” (Rev 2:20)",
+      "call": "“That which ye have already hold fast till I come.” (Rev 2:25)",
+      "promise": "“To him will I give power over the nations… And I will give him the morning star.” (Rev 2:26, 28)",
+      "lat": 38.9206,
+      "lon": 27.8369,
+      "cityHistory": [
+        {
+          "ref": "Revelation 2:18",
+          "quote": "his feet are like fine brass.",
+          "title": "Bronze workers and dyers",
+          "history": "Inscriptions from Thyatira record many trade guilds, including bronze workers, wool workers, linen workers, and dyers. The region’s dyers used madder root to produce red and purple shades. Lydia, a seller of purple from Thyatira, heard Paul at Philippi (Acts 16:14). In this city of metalworkers, Christ is described with feet like fine brass."
+        },
+        {
+          "ref": "Revelation 2:20",
+          "quote": "thou sufferest that woman Jezebel … to teach and to seduce my servants to commit fornication, and to eat things sacrificed unto idols.",
+          "title": "The pressure of trade-guild feasts",
+          "history": "Each trade guild honored a patron deity, and guild gatherings commonly included sacrifices and meals of meat offered to idols. Joining these guilds was important for finding work and maintaining business connections. Christians who refused to take part could lose customers and income, which helps explain the pressure to compromise that Christ condemns in this letter."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-thyatira-basilica.jpg",
+          "caption": "Remains of the basilica at ancient Thyatira, modern Akhisar",
+          "kind": "photo",
+          "width": 720,
+          "height": 480,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-thyatira-madder.jpg",
+          "caption": "Madder plant and its root, a source of red dye",
+          "kind": "photo",
+          "width": 720,
+          "height": 936,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "id": "sardis",
+      "name": "Sardis",
+      "ref": "Revelation 3:1–6",
+      "context": "Former wealthy capital of Lydia under King Croesus. Its acropolis fell twice, to Cyrus (546 BC) and Antiochus III (214 BC), when its walls were left unguarded. Damaged by the earthquake of AD 17 and rebuilt with help from Tiberius. Sardis was also known for gold from the Pactolus River and for its wool and textile industry.",
+      "title": "“He that hath the seven Spirits of God, and the seven stars.” (Rev 3:1)",
+      "commend": "“Thou hast a few names even in Sardis which have not defiled their garments.” (Rev 3:4)",
+      "warn": "“Thou hast a name that thou livest, and art dead.” “I have not found thy works perfect before God.” (Rev 3:1–2)",
+      "call": "“Be watchful, and strengthen the things which remain… Remember therefore how thou hast received and heard, and hold fast, and repent.” (Rev 3:2–3)",
+      "promise": "“The same shall be clothed in white raiment; and I will not blot out his name out of the book of life.” (Rev 3:5)",
+      "lat": 38.4883,
+      "lon": 28.0403,
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:2-3",
+          "quote": "Be watchful … If therefore thou shalt not watch, I will come on thee as a thief.",
+          "title": "A fortress taken twice by surprise",
+          "history": "Sardis stood beneath a high acropolis with steep cliffs, and its defenders believed some sides were impossible to climb. Around 546 BC, a soldier of Cyrus the Great saw a defender climb down an unguarded cliff to retrieve a fallen helmet, and the Persians used that route to enter (Herodotus 1.84). In 214 BC, troops of Antiochus III again climbed a section of the wall that had been left unguarded (Polybius 7.15–18)."
+        },
+        {
+          "ref": "Revelation 3:4-5",
+          "quote": "He that overcometh, the same shall be clothed in white raiment; and I will not blot out his name out of the book of life.",
+          "title": "Gold, wool, and the city’s records",
+          "history": "Sardis, the former capital of Lydia, became famous for the gold of King Croesus and the electrum washed down by the Pactolus River. It was also a center of wool and textile production, with dyed and finely made garments. Christ promises faithful believers white raiment, a purity that wealth and fine clothing could not give."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-sardis-acropolis.jpg",
+          "caption": "Steep cliffs of the acropolis of Sardis",
+          "kind": "photo",
+          "width": 720,
+          "height": 775,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "ref": "Revelation 3:7–13",
+      "context": "Founded by Attalus II of Pergamum as a “gateway” to spread Greek culture eastward. Destroyed by the earthquake of AD 17, after which many lived outside the walls for fear of aftershocks; it took the name Neocaesarea in honor of Tiberius. Later in the first century the city also took the name Flavia in honor of the Flavian emperors.",
+      "title": "“He that is holy, he that is true, he that hath the key of David, he that openeth, and no man shutteth.” (Rev 3:7)",
+      "commend": "“Thou hast a little strength, and hast kept my word, and hast not denied my name.” (Rev 3:8)",
+      "warn": "No rebuke is given. Christ promises to keep them “from the hour of temptation.” (Rev 3:10)",
+      "call": "“Behold, I come quickly: hold that fast which thou hast, that no man take thy crown.” (Rev 3:11)",
+      "promise": "“Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out.” (Rev 3:12)",
+      "lat": 38.35,
+      "lon": 28.517,
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:8",
+          "quote": "behold, I have set before thee an open door, and no man can shut it.",
+          "title": "A gateway into the interior",
+          "history": "Philadelphia stood in the Cogamus valley near the route between the Hermus and Maeander valleys, leading from the Aegean coast toward the interior of Anatolia. Founded by Attalus II of Pergamum, it served as a gateway for spreading Greek language and culture eastward."
+        },
+        {
+          "ref": "Revelation 3:12",
+          "quote": "Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out.",
+          "title": "Earthquakes that drove people outside",
+          "history": "The great earthquake of AD 17 devastated Philadelphia and other cities of Asia. Strabo wrote that tremors continued so often that walls cracked and many residents lived outside the city in the countryside. To people accustomed to unstable ground, Christ promises a permanent place as a pillar in God’s temple."
+        },
+        {
+          "ref": "Revelation 3:12",
+          "quote": "I will write upon him my new name.",
+          "title": "A city renamed for emperors",
+          "history": "After Tiberius granted tax relief and aid following the AD 17 earthquake, Philadelphia took the name Neocaesarea (“new city of Caesar”). Later in the first century it was also called Flavia, honoring the Flavian emperors, beginning with Vespasian. It eventually returned to its original name. Christ promises His own lasting name."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-philadelphia-pillars.jpg",
+          "caption": "Surviving pillars of the later Byzantine Church of St. John at Philadelphia, modern Alaşehir",
+          "kind": "photo",
+          "width": 720,
+          "height": 482,
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "id": "laodicea",
+      "name": "Laodicea",
+      "ref": "Revelation 3:14–22",
+      "context": "A rich banking and textile city famous for black wool and for an eye salve. Its aqueduct water arrived lukewarm, unlike the hot springs of Hierapolis and the cold water of Colossae. After the earthquake of AD 60 it rebuilt from its own wealth (Tacitus, Annals 14.27). Its mineral-rich water was carried from springs south of the city through stone and clay pipes, where limestone deposits built up.",
+      "title": "“The Amen, the faithful and true witness, the beginning of the creation of God.” (Rev 3:14)",
+      "commend": "No commendation is given.",
+      "warn": "“Thou art lukewarm, and neither cold nor hot.” “Thou sayest, I am rich… and knowest not that thou art wretched, and miserable, and poor, and blind, and naked.” (Rev 3:16–17)",
+      "call": "“Buy of me gold tried in the fire… and white raiment… and anoint thine eyes with eyesalve.” “Be zealous therefore, and repent.” (Rev 3:18–19)",
+      "promise": "“To him that overcometh will I grant to sit with me in my throne.” (Rev 3:21)",
+      "lat": 37.836,
+      "lon": 29.1075,
+      "cityHistory": [
+        {
+          "ref": "Revelation 3:15-16",
+          "quote": "thou art neither cold nor hot … because thou art lukewarm … I will spue thee out of my mouth.",
+          "title": "Lukewarm water from a long aqueduct",
+          "history": "Laodicea depended on water carried by aqueduct from springs about five miles to the south, near modern Denizli. The water crossed a valley through a pressurized siphon made of hollowed stone blocks and terracotta pipes. It was rich in minerals, which left thick limestone deposits inside the pipes. Nearby Hierapolis, about six miles to the north, was known for its hot springs, while Colossae to the east had cold, fresh water."
+        },
+        {
+          "ref": "Revelation 3:17-18",
+          "quote": "thou sayest, I am rich … buy of me gold tried in the fire.",
+          "title": "Wealth that rebuilt the city",
+          "history": "Laodicea was a wealthy center of banking and trade at the junction of major roads. Tacitus records that after an earthquake in AD 60 destroyed the city, it recovered through its own resources, without assistance from Rome (Annals 14.27)."
+        },
+        {
+          "ref": "Revelation 3:18",
+          "quote": "white raiment, that thou mayest be clothed … and anoint thine eyes with eyesalve, that thou mayest see.",
+          "title": "Black wool and medicine for the eyes",
+          "history": "Strabo notes that Laodicea’s sheep produced soft, glossy black wool, which brought the city great profit. Christ offers white raiment instead. Strabo also mentions a medical school between Laodicea and nearby Carura, and the region was associated with “Phrygian powder,” a remedy used for the eyes. Christ counsels the church to receive true eyesalve from Him."
+        }
+      ],
+      "cityVisuals": [
+        {
+          "src": "/bible-release5/img/church-laodicea-aqueduct.jpg",
+          "caption": "Remains of Laodicea’s aqueduct tower, with ancient water pipes still embedded in the masonry",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": ""
+        },
+        {
+          "src": "/bible-release5/img/church-hierapolis-springs.jpg",
+          "caption": "Thermal springs and white travertine terraces of Hierapolis, modern Pamukkale",
+          "kind": "photo",
+          "width": 720,
+          "height": 540,
+          "credit": ""
+        }
+      ]
+    }
+  ],
+  "patmos": {
+    "name": "Patmos",
+    "ref": "Revelation 1:9–11",
+    "cityHistory": [
+      {
+        "ref": "Revelation 1:9",
+        "quote": "I John … was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.",
+        "title": "Exile on Patmos",
+        "history": "Patmos is a small, rocky island in the Aegean Sea, off the coast of the Roman province of Asia. John says he was there because of the word of God and the testimony of Jesus Christ. From this island the message was to be sent across the sea to the seven churches."
+      },
+      {
+        "ref": "Revelation 1:11",
+        "quote": "What thou seest, write in a book, and send it unto the seven churches which are in Asia.",
+        "title": "The circular road through Asia",
+        "history": "The seven cities are named in exact clockwise order along the main Roman road circuit of western Asia Minor: Ephesus → Smyrna → Pergamum → Thyatira → Sardis → Philadelphia → Laodicea. A messenger landing at Ephesus, the nearest major port to Patmos, could travel north along the coast and then inland, carrying the letters from city to city along the roads also used by Roman couriers."
+      }
+    ],
+    "cityVisuals": [
+      {
+        "src": "/bible-release5/img/church-patmos-view.jpg",
+        "caption": "The island of Patmos, seen from the Monastery of Saint John",
+        "kind": "photo",
+        "width": 720,
+        "height": 405,
+        "credit": ""
+      }
+    ]
+  },
+  "churchAges": {
+    "title": "Seven Churches: Historical Cities & Church Ages",
+    "pattern": {
+      "title": "A historical pattern: persecution, comfort, and faithfulness",
+      "intro": "The churches under the greatest pressure received Christ’s strongest praise, while the most comfortable churches received His harshest rebuke.",
+      "groups": [
+        {
+          "kind": "praise",
+          "title": "Only praise — Smyrna & Philadelphia",
+          "text": "These two churches were under the heaviest persecution and pressure."
+        },
+        {
+          "kind": "rebuke",
+          "title": "No praise / harshest rebuke — Sardis & Laodicea",
+          "text": "These two churches were comfortable and wealthy and had escaped persecution."
+        },
+        {
+          "kind": "mixed",
+          "title": "Mixed review — Ephesus, Pergamum & Thyatira",
+          "text": "These three churches received both commendation and correction."
+        }
+      ],
+      "focusIntro": "Seven areas of spiritual focus"
+    },
+    "intro": "Seven approximate eras of church history, compared with the seven churches of Revelation 2–3. This reading follows the overall decline from the fire of Pentecost to lukewarm self-sufficiency, while recognizing the faithful believers and revivals that God preserved.",
+    "overlap": "Balance note — David Guzik: The boundaries between these eras are approximate, and the eras overlap. In particular, the final four church conditions — Thyatira, Sardis, Philadelphia, and Laodicea — continue alongside one another to the end. Each letter also remains a message to the original church and a lesson for believers in every age.",
+    "ages": [
+      {
+        "id": "ephesus",
+        "name": "Ephesus",
+        "title": "The Apostolic Church",
+        "dates": "AD 30–100",
+        "stage": "Cooling love",
+        "level": 78,
+        "faithful": false,
+        "ref": "Revelation 2:4",
+        "quote": "Nevertheless I have somewhat against thee, because thou hast left thy first love.",
+        "text": "Beginning with the fire of Pentecost, the apostles preached Christ and established churches throughout the Roman world. The early church held strong doctrine and worked tirelessly to spread the gospel, yet by the end of the first century its devotion had begun to cool from its first love into routine.",
+        "parallel": "Like the original Ephesian church, the apostolic generation tested false teaching and labored without fainting, but needed Christ’s call to remember, repent, and do its first works.",
+        "remnant": "Christ calls the church to return to its first love (Revelation 2:5).",
+        "focus": "Love",
+        "verdict": "Mixed review",
+        "note": "Ephesus was praised for its work and sound doctrine, but rebuked for leaving its first love.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-ephesus.jpg",
+            "caption": "Pentecost — the disciples filled with the Holy Spirit",
+            "kind": "art",
+            "width": 800,
+            "height": 710,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "smyrna",
+        "name": "Smyrna",
+        "title": "The Persecuted / Martyr Church",
+        "dates": "AD 100–313",
+        "stage": "Purified by persecution",
+        "level": 88,
+        "faithful": true,
+        "ref": "Revelation 2:10",
+        "quote": "be thou faithful unto death, and I will give thee a crown of life.",
+        "text": "The church was purified by ten waves of Roman imperial persecution, ending with the persecution begun under Diocletian and followed by Constantine’s Edict of Milan (AD 313). Believers faced imprisonment, loss of property, and death for refusing to worship the emperor or the Roman gods. Christ gives this church no rebuke.",
+        "parallel": "Smyrna was poor in the world’s eyes yet spiritually rich. Martyrs such as Polycarp of Smyrna showed the same faithfulness unto death.",
+        "remnant": "Faithful remnant: persecuted believers and martyrs held fast to Christ.",
+        "focus": "Suffering",
+        "verdict": "Only praise",
+        "note": "Smyrna faced heavy persecution and poverty, yet received only praise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-smyrna.jpg",
+            "caption": "The Christian martyrs’ last prayer",
+            "kind": "art",
+            "width": 800,
+            "height": 467,
+            "credit": ""
+          },
+          {
+            "src": "/bible-pictures/img/church-age-smyrna-catacombs.jpg",
+            "caption": "The Catacombs of Rome, burial places of early Christians",
+            "kind": "art",
+            "width": 540,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "pergamum",
+        "name": "Pergamum",
+        "title": "The Compromising (“Politically Correct”) State-Married Church",
+        "dates": "AD 313–565",
+        "stage": "State compromise",
+        "level": 62,
+        "faithful": false,
+        "ref": "Revelation 2:13",
+        "quote": "I know thy works, and where thou dwellest, even where Satan’s seat is: and thou holdest fast my name, and hast not denied my faith …",
+        "text": "After Constantine legalized Christianity, church and Roman state merged. Imperial favor brought worldly power and social acceptance, and the church increasingly adapted to the surrounding culture. Cultural compromise and pagan customs entered the church, while emperors took a growing role in church affairs, including Constantine’s convening of the Council of Nicaea in AD 325.",
+        "parallel": "Pergamum lived where Satan’s seat was and tolerated teachings that accommodated the surrounding culture. In the same way, this era exchanged much of its separation from the world for political favor.",
+        "remnant": "Some believers continued to hold fast to Christ’s name despite the growing compromise.",
+        "focus": "Truth",
+        "verdict": "Mixed review",
+        "note": "Pergamum held fast to Christ’s name even when Antipas was killed, but tolerated compromise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-pergamum.jpg",
+            "caption": "The First Council of Nicaea (AD 325), convened by Emperor Constantine",
+            "kind": "art",
+            "width": 597,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "thyatira",
+        "name": "Thyatira",
+        "title": "The Corrupted Medieval Church",
+        "dates": "AD 565–1517",
+        "stage": "Doctrinal corruption",
+        "level": 45,
+        "faithful": false,
+        "ref": "Revelation 2:20",
+        "quote": "Notwithstanding I have a few things against thee, because thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants …",
+        "text": "For nearly a millennium, doctrinal corruption spread from within the church. Pagan rituals, image veneration, and the combination of religious and political control obscured the simplicity of the gospel, while a faithful remnant endured.",
+        "parallel": "Thyatira was commended for love, service, faith, and patience, yet tolerated false teaching and idolatry. The medieval church likewise did many works while tolerating practices contrary to Scripture.",
+        "remnant": "Faithful remnant: believers who held to Scripture, including the Waldensians, endured and held fast (Revelation 2:24–25).",
+        "focus": "Holiness",
+        "verdict": "Mixed review",
+        "note": "Thyatira grew in love and service, but was rebuked for tolerating false teaching.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-thyatira.jpg",
+            "caption": "Choir of Chartres Cathedral, a great medieval church",
+            "kind": "art",
+            "width": 548,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "sardis",
+        "name": "Sardis",
+        "title": "The Dead Reformation State-Church Era",
+        "dates": "AD 1517–1750",
+        "stage": "Dead formalism",
+        "level": 32,
+        "faithful": false,
+        "ref": "Revelation 3:1",
+        "quote": "I know thy works, that thou hast a name that thou livest, and art dead.",
+        "text": "The Reformation began in 1517 and broke away from medieval corruption, restoring emphasis on Scripture and salvation by faith. Yet Protestant state churches soon hardened into cold, lifeless outward formalism, leaving only a faithful few.",
+        "parallel": "Sardis had a reputation for being alive while it was spiritually dead. The later Reformation churches likewise kept the name and forms of reform while losing living faith.",
+        "remnant": "Faithful remnant: “Thou hast a few names even in Sardis which have not defiled their garments” (Revelation 3:4).",
+        "focus": "Authenticity",
+        "verdict": "No praise / harshest rebuke",
+        "note": "Comfortable Sardis rested on its reputation and received Christ’s harshest rebuke; only a few individuals remained faithful.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-sardis.jpg",
+            "caption": "Martin Luther posting his Ninety-five Theses at Wittenberg, 1517",
+            "kind": "art",
+            "width": 800,
+            "height": 460,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "philadelphia",
+        "name": "Philadelphia",
+        "title": "The Faithful Missionary Revival Church",
+        "dates": "AD 1750–1900, remnant continuing",
+        "stage": "Missionary revival",
+        "level": 52,
+        "faithful": true,
+        "ref": "Revelation 3:8",
+        "quote": "behold, I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word, and hast not denied my name.",
+        "text": "The Great Awakenings and worldwide Bible-preaching missions walked through Christ’s “open door.” Preachers called people to repentance, and missionaries and Bible societies carried and translated Scripture across the world. This church receives no rebuke. Toward the end of the era, higher criticism eroded confidence in Scripture.",
+        "parallel": "Philadelphia had little strength but kept Christ’s word and did not deny His name. The revival and missionary churches showed the same brotherly love and faithfulness.",
+        "remnant": "Faithful remnant: the missionary and revival witness continues in believers who keep Christ’s word.",
+        "focus": "Mission",
+        "verdict": "Only praise",
+        "note": "Philadelphia faced pressure despite having little strength, yet received only praise.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-philadelphia.jpg",
+            "caption": "An open-air camp meeting revival in North America, 1819",
+            "kind": "art",
+            "width": 800,
+            "height": 538,
+            "credit": ""
+          },
+          {
+            "src": "/bible-pictures/img/church-age-philadelphia-mission.jpg",
+            "caption": "David Livingstone preaching from a wagon — London Missionary Society",
+            "kind": "art",
+            "width": 615,
+            "height": 800,
+            "credit": ""
+          }
+        ]
+      },
+      {
+        "id": "laodicea",
+        "name": "Laodicea",
+        "title": "The Lukewarm Modern & Prosperity Gospel Church",
+        "dates": "AD 1900–Present",
+        "stage": "Lukewarm self-sufficiency",
+        "level": 15,
+        "faithful": false,
+        "ref": "Revelation 3:17",
+        "quote": "Because thou sayest, I am rich, and increased with goods, and have need of nothing; and knowest not that thou art wretched, and miserable, and poor, and blind, and naked.",
+        "text": "Modern Christianity has often become affluent, self-sufficient, and lukewarm, neither cold nor hot. Laodicea is the only church with zero commendation.",
+        "parallel": "Wealthy Laodicea prided itself on needing nothing, just as its city rebuilt after an earthquake with its own money. The modern church similarly mistakes material abundance for spiritual health.",
+        "remnant": "Christ still calls individuals to hear His voice, open the door, and repent (Revelation 3:19–20).",
+        "focus": "True worship vs. trusting wealth",
+        "verdict": "No praise / harshest rebuke",
+        "note": "Wealthy Laodicea trusted its riches and received no praise; Christ counseled it to receive true riches from Him.",
+        "visuals": [
+          {
+            "src": "/bible-pictures/img/church-age-laodicea.jpg",
+            "caption": "Christ knocking at the door — “Behold, I stand at the door, and knock” (Revelation 3:20). Christ knocks at a door with no outside handle; it must be opened from within.",
+            "kind": "art",
+            "width": 403,
+            "height": 800,
+            "credit": ""
+          }
+        ],
+        "prosperity": "The Prosperity Gospel equates material wealth, status, and comfortable mega-entertainment with God’s blessing. It repeats Laodicea’s boast, “I am rich, and increased with goods, and have need of nothing” (Revelation 3:17), while those who follow it may be spiritually wretched, poor, blind, and naked.",
+        "cure": [
+          {
+            "title": "Gold tried in the fire",
+            "text": "True spiritual riches from Christ, instead of trusting material wealth."
+          },
+          {
+            "title": "White raiment",
+            "text": "The righteousness of Christ, to cover spiritual nakedness."
+          },
+          {
+            "title": "Eyesalve",
+            "text": "Spiritual sight from Christ, to see one’s true condition."
+          }
+        ],
+        "knock": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+# Global Status CMS production. Mirrors the live globalstatus-cms-prod machine
+# as recorded on Dec 28, 2026. Compare with `flyctl config show -a globalstatus-cms-prod`
+# before any use. Deploy only with approval: flyctl deploy -c fly.prod.toml --ha=false
+app = 'globalstatus-cms-prod'
+primary_region = 'iad'
+kill_signal = 'SIGTERM'
+kill_timeout = '20s'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  PORT = '8080'
+  DRUPAL_ENV = 'prod'
+  DB_DRIVER = 'sqlite'
+  DRUPAL_SQLITE_PATH = '/data/db/gs.sqlite'
+  DRUPAL_PRIVATE_PATH = '/data/private'
+  DRUPAL_TRUSTED_HOSTS = '^globalstatus-cms-prod\.fly\.dev$'
+  DRUPAL_RUN_UPDATES = '1'
+  GS_APP_UPSTREAM = 'globalstatus-stage.internal:8080'
+  GS_GLOBE_PATH = '/globe'
+  GS_GATING_ENFORCED = '1'
+  GS_AUTH_KEY_DIR = '/data/keys'
+  GS_FUNNEL_BASE_URL = 'https://globalstatus.app'
+  GS_WIKI_ASTRO = '0'
+  GS_WIKI_FRONT_UPSTREAM = '127.0.0.1:4321'
+  GS_PUBLIC_INDEX = '0'
+  GS_COMMERCE_ENABLED = '0'
+  # Keep equal to docker/env/tiers/globalstatus-cms-prod.env.
+  # GS_WEB_APP_ENABLE stays off until the production promotion is approved.
+  GS_FLAGS_TIER = 'prod'
+  GS_ENV_HOSTS = '0'
+  GS_WEB_APP_ENABLE = '0'
+  GS_PUSH_DRY_RUN = '1'
+  GS_RESEND_DRY_RUN = '1'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 25
+    hard_limit = 50
+
+  [[http_service.checks]]
+    grace_period = '30s'
+    interval = '30s'
+    timeout = '5s'
+    method = 'GET'
+    path = '/healthz.php'
+
+[mounts]
+  source = 'gs_cms_data'
+  destination = '/data'
+  initial_size = '3gb'
+  snapshot_retention = 14
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

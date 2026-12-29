@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Wrapper for the 2D Website View. Attributes and classes are the contract
+ * js/gs-app-data-bridge.js reads.
+ */
+#}
+<div{{ attributes.addClass('gs-web-app-shell', 'gs-web-app-shell--' ~ (site_key|clean_class))
+  .setAttribute('data-gs-web-app', site_key)
+  .setAttribute('data-gs-domain', domain)
+  .setAttribute('data-gs-brand-theme', theme|default(''))
+  .setAttribute('data-gs-asset-base', asset_base|default(''))
+  .setAttribute('data-gs-shared-base', shared_base|default(''))
+  .setAttribute('data-gs-image-base', image_base|default(''))
+  .setAttribute('data-gs-globe-url', globe_url|default('/app/globe/'))
+  .setAttribute('data-version', app_version|default('cms-1')) }}>
+  {% block mount %}{% endblock %}
+</div>

@@ -15,7 +15,7 @@
   var KEY = "bch-play-church-history";
   var NAME = "Play Timeline: Church History (AD 100 – Present)";
   var DESC = "Play Church History step by step from Ignatius of Antioch (c. AD 107) to the present: 64 dated pins across Early Church, Fathers & Councils (AD 100–600), Medieval Church, Monasteries & Pre-Reformers (AD 600–1500), Reformation, Awakenings & Global Missions (AD 1500–1900) and Modern Church, Bible Translation & Israel (AD 1900–Present), flying smoothly from pin to pin with each pin's date, era and summary.";
-  var CREDIT = "Sources: Bruce Gore, Church History and Highlights from the History of God's People. Dates are approximate. Zero outbound links.";
+  var CREDIT = "Dates are approximate. Zero outbound links.";
   var ORDER = ["bch-early-church-councils", "bch-medieval-pre-reformers", "bch-reformation-missions", "bch-modern-church"];
   var ERA_SHORT = {
     "bch-early-church-councils": "AD 100–600 · Early Church, Fathers & Councils",

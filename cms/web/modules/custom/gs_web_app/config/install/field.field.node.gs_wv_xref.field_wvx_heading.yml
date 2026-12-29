@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvx_heading
+  - node.type.gs_wv_xref
+id: node.gs_wv_xref.field_wvx_heading
+field_name: field_wvx_heading
+entity_type: node
+bundle: gs_wv_xref
+label: 'Chart heading'
+description: 'Leave empty to use the card title.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string
