@@ -1,0 +1,128 @@
+{# Pure semantic 2D /app/ mount container for sdr_mesh — rendered inside Drupal gs_brand_* theme shell. #}
+<header class="top" id="top">
+  <div class="row1">
+    <a class="brand" href="/" aria-label="SDR Mesh home"><img src="/favicon.png?v={{ app_version }}" alt="" width="40" height="40"><span><span class="brand-name">SDR Mesh</span><span class="brand-sub">sdr-mesh.app</span></span></a>
+    <form id="search-form" role="search" class="search">
+      <input id="search" type="search" autocomplete="off" placeholder="Search radio layers, mesh or tools…" aria-label="Search radio layers, mesh or tools">
+      <div id="search-results" class="search-results" hidden></div>
+    </form>
+    <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D View</a>
+  </div>
+  <nav class="nav" id="nav" aria-label="Categories"></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intro" id="home">
+    <div>
+      <h1>Listen to the world of radio</h1>
+      <p>Explore signals received by your SDR, public radio and mesh networks, amateur repeaters and broadcasting sites. Connect a HackRF, PortaPack, RTL-SDR, Meshtastic or MeshCore radio whenever you are ready.</p>
+    </div>
+    <div class="intro-actions">
+      <button type="button" class="btn primary" data-tool="devices">Connect devices</button>
+      <button type="button" class="btn" data-tool="tuner">SDR Workbench</button>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace" aria-label="Interactive 2D map">
+    <div class="workspace-head">
+      <h2>Interactive 2D map</h2>
+      <div class="map-tools">
+        <label class="tool-select">Region
+          <select id="region">
+            <option value="world">Whole world</option>
+            <option value="na">North America</option>
+            <option value="us">United States</option>
+            <option value="sa">South America</option>
+            <option value="eu">Europe</option>
+            <option value="af">Africa</option>
+            <option value="as">Asia</option>
+            <option value="oc">Australia &amp; Pacific</option>
+          </select>
+        </label>
+        <label class="tool-select">Base map
+          <select id="base-map"><option value="satellite">Aerial / Satellite</option><option value="street">Street / Map</option><option value="topo">Topographic / Terrain</option><option value="dark">Dark</option></select>
+        </label>
+        <button type="button" class="btn small" id="grid-toggle" aria-pressed="false">Grid</button>
+        <button type="button" class="btn small" id="measure-toggle" aria-pressed="false">Measure</button>
+        <button type="button" class="btn small" id="copy-link">Copy link</button>
+        <button type="button" class="btn small" id="map-fullscreen-tool" aria-pressed="false">Full screen</button>
+      </div>
+    </div>
+    <div class="workspace-body" id="map-stage">
+      <div class="map-wrap" id="map-wrap">
+        <div id="leaflet-map" aria-label="Interactive 2D world map"></div>
+        <canvas id="map" aria-hidden="true"></canvas>
+        <div id="base-attribution" class="base-attribution"></div>
+        <div class="map-full-bar" id="map-full-bar" hidden>
+          <label class="tool-select">Base map
+            <select id="full-base-map" aria-label="Full screen base map"><option value="satellite">Aerial / Satellite</option><option value="street">Street / Map</option><option value="topo">Topographic / Terrain</option><option value="dark">Dark</option></select>
+          </label>
+          <button type="button" class="btn small" id="full-grid-toggle" aria-pressed="false">Grid</button>
+          <button type="button" class="btn small" id="map-full-close">Exit full screen</button>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-reset" aria-label="Show the whole world">⤢</button>
+          <button type="button" id="locate" aria-label="Show my location">◎</button>
+          <button type="button" id="map-fullscreen" aria-label="Full screen map" title="Full screen map" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+        </div>
+        <div class="map-foot"><span id="map-hint">Drag to pan · Double-click to zoom</span><span id="map-coords"></span></div>
+      </div>
+      <aside class="panel" id="panel" aria-label="Active layer details">
+        <div id="panel-active" hidden>
+          <div class="active-head"><h3>Active layers</h3><button type="button" class="btn small" id="clear-all">Clear all</button></div>
+          <div id="active-list"></div>
+          <div id="layer-detail" class="layer-detail"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="layers" aria-labelledby="layers-title">
+    <div class="section-head">
+      <h2 id="layers-title">Radio and mesh map layers</h2>
+      <div class="filter-tools">
+        <select id="category-filter" aria-label="Filter by category"></select>
+        <button type="button" class="btn" id="multi-toggle" aria-pressed="false">Select multiple</button>
+      </div>
+    </div>
+    <div class="directory-bar"><p id="directory-status" aria-live="polite"></p><button type="button" class="btn small" id="reset-filters">Show all layers</button></div>
+    <div class="multi-bar" id="multi-bar" hidden>
+      <span id="multi-count">0 selected</span>
+      <button type="button" class="btn small primary" id="multi-play">Play selected in 2D</button>
+      <a class="btn small" id="multi-globe" href="/app/globe/">Open selected in 3D</a>
+      <button type="button" class="btn small" id="multi-clear">Clear selection</button>
+    </div>
+    <div id="layer-groups"></div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="section-head"><h2 id="tools-title">SDR, HackRF and mesh tools</h2><p id="tools-count"></p></div>
+    <div class="cards" id="tool-cards"></div>
+  </section>
+</main>
+<div id="sm-engine" hidden>
+  <div id="group-sdr"><button type="button" class="layer gsr-rail-layer" data-sdr-toggle="hfspots" data-rf-layer="hfspots" aria-pressed="false"></button><button type="button" class="layer gsr-rail-layer" data-sdr-toggle="repeaters" data-rf-layer="repeaters" aria-pressed="false"></button><button type="button" class="layer gsr-rail-layer" data-sdr-toggle="rfcov" data-rf-layer="rfcov" aria-pressed="false"></button></div>
+  <div id="group-community"></div>
+  <button type="button" data-layer-toggle="mesh" aria-pressed="false"></button>
+  <button type="button" data-layer-toggle="amfm" aria-pressed="false"></button>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="sm-scripts">[
+  "{{ site.asset_base }}engine/sdr-driver.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-remote-bridge.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-layers.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-popup.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-mayhem.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-workbench-extras.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-tx.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-scanbank.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/sdr-rf-layers.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/mesh-chat.js?v={{ app_version }}",
+  "{{ site.asset_base }}engine/community-layers.js?v={{ app_version }}",
+  "{{ site.asset_base }}drag-popups.js?v={{ app_version }}",
+  "{{ site.asset_base }}fullscreen-popups.js?v={{ app_version }}",
+  "{{ site.asset_base }}popup-resize.js?v={{ app_version }}"
+]</script>
+
