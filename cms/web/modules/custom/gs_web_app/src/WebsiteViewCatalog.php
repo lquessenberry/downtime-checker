@@ -76,7 +76,14 @@ final class WebsiteViewCatalog {
     }
     $found = $this->etm->getStorage('media')->loadByProperties(['uuid' => $uuid]);
     $media = reset($found);
-    return $media ? $this->relative($this->read->mediaFiles([(int) $media->id()])[(int) $media->id()]['url'] ?? '') : '';
+    if (!$media) {
+      return '';
+    }
+    $url = $this->relative($this->read->mediaFiles([(int) $media->id()])[(int) $media->id()]['url'] ?? '');
+    $fid = $media->getSource()->getSourceFieldValue($media);
+    $file = $fid ? $this->etm->getStorage('file')->load($fid) : NULL;
+    $uri = $file ? (string) $file->getFileUri() : '';
+    return $this->shippedPicture($uri, $url);
   }
 
   /**
@@ -306,9 +313,48 @@ final class WebsiteViewCatalog {
     $q->condition('i.entity_id', $mids, 'IN')->condition('i.delta', 0)->condition('i.deleted', 0)->condition('m.status', 1);
     $out = [];
     foreach ($q->execute()->fetchAllKeyed() as $mid => $uri) {
-      $out[(int) $mid] = $this->relative($this->urls->generateString($uri));
+      $out[(int) $mid] = $this->shippedPicture($uri, $this->relative($this->urls->generateString($uri)));
     }
     return $out;
+  }
+
+
+  /**
+   * Seeded Website View pictures are copied into public://gs/website-view.
+   * That directory lives on the environment's files volume, so a later
+   * environment can have the media record without the file. When the stored
+   * file is the shipped seed picture, or that copy is missing, serve the
+   * picture from the module, which is in git and deploys with the code.
+   * A picture an editor replaced stays on its public file URL.
+   */
+  private function shippedPicture(string $uri, string $url): string {
+    $uri = trim($uri);
+    if (!str_starts_with($uri, 'public://gs/website-view/')) {
+      return $url;
+    }
+    $name = basename($uri);
+    $seedRel = NULL;
+    if ($name === 'overview.webp') {
+      $seedRel = 'seed/globalstatus/img/overview.webp';
+    }
+    elseif (str_starts_with($name, 'category-') && str_ends_with($name, '.webp')) {
+      $seedRel = 'seed/globalstatus/img/' . substr($name, strlen('category-'));
+    }
+    elseif (str_starts_with($name, 'layer-') && str_ends_with($name, '.webp')) {
+      $seedRel = 'seed/globalstatus/img/layers/' . substr($name, strlen('layer-'));
+    }
+    if ($seedRel === NULL) {
+      return $url;
+    }
+    $seed = $this->base() . '/' . $seedRel;
+    if (!is_file($seed)) {
+      return $url;
+    }
+    $public = \Drupal::service('file_system')->realpath($uri);
+    if (is_string($public) && is_file($public) && hash_file('sha256', $public) !== hash_file('sha256', $seed)) {
+      return $url;
+    }
+    return '/' . ltrim($this->moduleList->getPath('gs_web_app'), '/') . '/' . $seedRel;
   }
 
   /**
