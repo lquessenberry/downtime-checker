@@ -7,7 +7,7 @@
  *    /bible-atlas/, /bible-release3/, /bible-release5/, /geo/, /sdrmesh-web/,
  *    /sims-web/, /quietearth-web/, /globalhistory-web/, /globalwarhistory-web/,
  *    /bigfoot-web/, /web-view/) to the Drupal module's assetBase/sharedBase
- *    (keeping heavy historical photography on imageBase proxied by Caddy).
+ *    (keeping heavy historical photography on imageBase, passed through from the app).
  * 3. Resolves content-hashed gs_app_data export filenames through
  *    /api/v1/app-config.json (files[key].path) with consistent, non-fatal
  *    fallback to drupalSettings.gsWebApp.catalog across all 9 domains.
@@ -89,7 +89,7 @@
       var entry = prefixEntries[i];
       if (url.indexOf(entry.prefix) === 0) {
         var rest = url.slice(entry.prefix.length);
-        // Keep heavy historical photography on imageBase (Caddy proxy to GS_APP_UPSTREAM).
+        // Keep heavy historical photography on imageBase (passed through from the app).
         if (rest.indexOf('img/') === 0 && imageBase && imageBase.indexOf(assetBase) !== 0) {
           return imageBase + rest.slice(4);
         }
@@ -260,6 +260,8 @@
 
       var fetches = keysToFetch.map(function (item) {
         var url = resolveExportUrl(appConfig, item.key, apiBase);
+        // Site catalogs come from gs_web_app unless the shared export lists them.
+        if (!url && item.slot === 'siteCatalogs' && cfg.endpoints && cfg.endpoints.siteCatalogs) url = cfg.endpoints.siteCatalogs;
         if (url) {
           resolvedFiles[item.key] = url;
           return fetchJsonStrict(url, item.key, errors);
@@ -531,4 +533,60 @@
       }
     }
   }, true);
+})();
+
+/**
+ * Lets stylesheet state rules (full screen, minimized) win over the inline
+ * position and size that dragging and resizing write on a window. While a
+ * state applies, those inline values are set aside; they come back when the
+ * state ends. Replaces the forced CSS overrides these rules used before.
+ */
+(function () {
+  'use strict';
+  var BOX = ['left', 'top', 'width', 'height'];
+  var ALL = ['position', 'left', 'top', 'right', 'bottom', 'width', 'height', 'max-width', 'max-height', 'min-width', 'min-height', 'margin', 'transform', 'overflow', 'z-index', 'padding'];
+  var RULES = {
+    globalhistory: [['#popup.full', BOX.concat('transform')], ['#popup.minimized', ['height']]],
+    globalwarhistory: [['.win.fullscreen', BOX], ['.win.minimized', ['height']]],
+    quietearth: [['.qe-window.fullscreen', BOX], ['.qe-window.minimized', ['height']]],
+    globalbigfootsightings: [['.popup.is-full', BOX]],
+    globalsims: [['body.sims-web .sw-window.is-floating', ALL], ['body.sims-web .sw-window.sw-primary', ALL]],
+    sdr_mesh: [
+      ['.sm-window.sm-full', BOX], ['.sm-window.sm-min', ['height']],
+      ['.sh-win.is-fullscreen', BOX], ['.sh-win.is-minimized', BOX.concat('bottom')]]
+  };
+  function start() {
+    var shell = document.querySelector('[data-gs-web-app]');
+    var rules = RULES[(shell && shell.getAttribute('data-gs-web-app')) || (window.GS_WEB_APP && window.GS_WEB_APP.siteKey) || ''];
+    if (!rules || window.GS_SYNC_WINDOW_STATE) return;
+    var any = rules.map(function (r) { return r[0]; }).join(',');
+    var parked = new WeakMap();
+    function sync(el) {
+      if (!el || el.nodeType !== 1 || !el.style) return;
+      var saved = parked.get(el);
+      if (!saved && !el.matches(any)) return;
+      var want = {};
+      rules.forEach(function (r) {
+        if (!el.matches(r[0])) return;
+        r[1].forEach(function (p) { want[p] = true; });
+      });
+      saved = saved || {};
+      Object.keys(want).forEach(function (p) {
+        var v = el.style.getPropertyValue(p);
+        if (v) { saved[p] = v; el.style.removeProperty(p); }
+      });
+      Object.keys(saved).forEach(function (p) {
+        if (want[p]) return;
+        if (!el.style.getPropertyValue(p)) el.style.setProperty(p, saved[p]);
+        delete saved[p];
+      });
+      if (Object.keys(saved).length) parked.set(el, saved); else parked.delete(el);
+    }
+    window.GS_SYNC_WINDOW_STATE = sync;
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) sync(list[i].target);
+    }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    document.querySelectorAll(any).forEach(sync);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

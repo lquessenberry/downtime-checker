@@ -15,6 +15,9 @@ gs_web_app.config:
   requirements:
     _access: 'TRUE'
 
+route_callbacks:
+  - '\Drupal\gs_web_app\Routing\OptionalRoutes::routes'
+
 gs_web_app.catalog:
   path: '/app/catalog.json'
   defaults:
