@@ -16,6 +16,7 @@ use Drupal\gs_web_app\WebsiteViewSeeder;
 function gs_web_app_install(bool $is_syncing): void {
   if (!$is_syncing) {
     gs_web_app_sync();
+    \Drupal\gs_web_app\ScriptureConnections::install();
   }
 }
 

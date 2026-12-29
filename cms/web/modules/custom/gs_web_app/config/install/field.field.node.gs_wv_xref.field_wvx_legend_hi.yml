@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvx_legend_hi
+  - node.type.gs_wv_xref
+id: node.gs_wv_xref.field_wvx_legend_hi
+field_name: field_wvx_legend_hi
+entity_type: node
+bundle: gs_wv_xref
+label: 'Legend: end label'
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

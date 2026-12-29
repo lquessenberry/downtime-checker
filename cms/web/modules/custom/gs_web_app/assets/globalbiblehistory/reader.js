@@ -1636,7 +1636,7 @@ async function route(){
    }catch(e){
      if(token!==R.state.token)return;
      console.error(e);
-     main().innerHTML='<div class="panel"><h1>'+esc(l.name)+'</h1><p>'+esc(l.desc)+'</p><p>This study could not be loaded. Please try again.</p><button class="btn" data-action="retry">Try again</button> '+globeButton(null,'🌐 Open Layer on 3D Globe')+' '+biblePresentationHtml(p.id,l.name)+'</div>';
+     main().innerHTML='<div class="panel"><h1>'+esc(l.name)+'</h1><p>'+esc(l.desc)+'</p><p>This study could not be loaded. Please try again.</p><button class="btn" data-action="retry">Try again</button> '+(l.webOnly?'':globeButton(null,'🌐 Open Layer on 3D Globe'))+' '+biblePresentationHtml(p.id,l.name)+'</div>';
    }
  }else if(p.route==='cat'&&cat(p.cat)){
    renderNav();categoryPage(p.cat);document.title=cat(p.cat).label+' — Global Bible History';
@@ -1682,7 +1682,9 @@ function addBibleLayerPresentation(id,l){
  if(head){
    const row=document.createElement('div');
    row.className='gs-launch-bible-head';
-   row.innerHTML=globeButton(null,'🌐 Open Layer on 3D Globe','btn small globe')+LP.html(spec);
+   // Tools that exist only on the Website View have no globe layer to open.
+   if(l.webOnly){row.classList.add('gsc-launch');row.innerHTML=LP.html(spec);}
+   else row.innerHTML=globeButton(null,'🌐 Open Layer on 3D Globe','btn small globe')+LP.html(spec);
    head.insertAdjacentElement('afterend',row);
  }
 }
@@ -1817,6 +1819,7 @@ async function init(){
  if(/^\/app\/globe(?:\.html|\/|\/index\.html)?$/.test(location.pathname))return;
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
+   if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);
