@@ -68,6 +68,8 @@
 .gbv-present{font-size:14px}
 .gbv-present .gbv-map{height:220px}
 .gbv-present .gbv-svg text{font-size:15px}
+.gbv-present .gbv-svg .gbv-title{font-size:22px}
+.gbv-present .gbv-svg .gbv-span{font-size:16px}
 .gbv-present .gbv-now{margin-top:10px}
 .gbv-present .gbv-compare{grid-template-columns:minmax(0,1fr)}
 .gbv-present .gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}

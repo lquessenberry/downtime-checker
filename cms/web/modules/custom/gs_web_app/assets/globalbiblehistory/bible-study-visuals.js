@@ -123,46 +123,77 @@ function arcPath(x1, x2, y, h) {
   var c = (x1 + x2) / 2, rx = (x2 - x1) / 2, k = 0.5523;
   return 'M ' + x1 + ' ' + y + ' C ' + x1 + ' ' + (y - h * k) + ' ' + (c - rx * k) + ' ' + (y - h) + ' ' + c + ' ' + (y - h) + ' C ' + (c + rx * k) + ' ' + (y - h) + ' ' + x2 + ' ' + (y - h * k) + ' ' + x2 + ' ' + y;
 }
+function textW(t, fs, bold) { return String(t || '').length * fs * (bold ? 0.6 : 0.54); }
+function fitLines(text, maxW, fs, bold) {
+  var words = String(text || '').split(/\s+/).filter(Boolean), lines = [], cur = '';
+  words.forEach(function (w) { var t = (cur + ' ' + w).trim(); if (cur && textW(t, fs, bold) > maxW) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [''];
+}
 function timelineSvg(kind, steps, active, attr) {
-  var n = steps.length, W = 760, x0 = 70, x1 = 690, y = 150;
+  var n = steps.length, W = 760, pad = 22, x0 = 84, x1 = 676;
   var X = steps.map(function (s, i) { return n === 1 ? W / 2 : x0 + i * (x1 - x0) / (n - 1); });
   var spans = [];
   if (kind === 'tyre') {
-    var a = findStep(steps, /586/), b = findStep(steps, /causeway|island city falls|332/i);
-    var fall = -1; steps.forEach(function (s, i) { if (/332/.test(s.date) && /falls/i.test(s.title)) fall = i; });
-    if (fall >= 0) b = fall;
-    if (a >= 0 && b > a) spans.push({ a: a, b: b, h: 92, label: lab('tyre_span'), col: '#f87171' });
+    var a = findStep(steps, /Ezekiel announces|586/i), b = -1;
+    steps.forEach(function (s, i) { if (/332/.test(s.date) && /falls/i.test(s.title)) b = i; });
+    if (b < 0) b = findStep(steps, /island city falls/i);
+    if (a >= 0 && b > a) spans.push({ a: a, b: b, label: 'Prophecy → fulfillment: ' + lab('tyre_span'), col: '#f87171' });
   } else if (kind === 'cyrus') {
-    var c0 = 0, c1 = findStep(steps, /539/);
-    if (c1 > c0) spans.push({ a: c0, b: c1, h: 92, label: lab('cyrus_gap'), sub: 'c. 700 BC → 539 BC', col: '#f87171' });
+    var c0 = findStep(steps, /Isaiah names/i); if (c0 < 0) c0 = 0;
+    var c1 = findStep(steps, /Babylon falls/i); if (c1 < 0) c1 = findStep(steps, /539/);
+    if (c1 > c0) spans.push({ a: c0, b: c1, label: 'Prophecy → fulfillment: ' + lab('cyrus_gap') + ' (c. 700 BC → 539 BC)', col: '#f87171' });
   } else if (kind === 'nineveh') {
-    var n0 = findStep(steps, /663/), n1 = findStep(steps, /Nineveh falls/i);
+    var n0 = findStep(steps, /Nahum|flood|663\s*[–-]\s*612/i);
+    if (n0 < 0) n0 = findStep(steps, /663/);
+    var n1 = findStep(steps, /Nineveh falls/i);
     if (n1 < 0) n1 = findStep(steps, /^612 BC/);
-    if (n0 >= 0 && n1 > n0) spans.push({ a: n0, b: n1, h: 80, label: lab('nineveh_span'), col: '#f87171' });
+    if (n0 >= 0 && n1 > n0) spans.push({ a: n0, b: n1, label: 'Prophecy → fulfillment: ' + lab('nineveh_span'), col: '#f87171' });
   }
-  var top = spans.length ? 92 : 0; y = y + top;
-  var h = 150 + top + 118 + 10;
+  // Title: wraps to fit inside the card.
+  var titleFs = 24, titleLines = fitLines(lab(kind + '_title'), W - 2 * pad - 8, titleFs, true);
+  var titleY = 16 + titleFs;
+  var cursor = titleY + (titleLines.length - 1) * (titleFs + 6) + 14;
+  // Span labels sit above their arc, wrapped and kept inside the card.
+  spans.forEach(function (sp) {
+    sp.lines = fitLines(sp.label, W - 2 * pad - 8, 17, true);
+    sp.labelTop = cursor;
+    cursor += sp.lines.length * 21 + 6;
+    sp.h = 64;
+    sp.base = cursor + sp.h;
+    cursor = sp.base;
+  });
+  var y = spans.length ? cursor : cursor + 26;
+  // Step labels under the line, each kept inside the card and clear of its neighbours.
+  var slot = n > 1 ? (x1 - x0) / (n - 1) : W - 2 * pad;
+  var dateFs = n > 6 ? 13 : 15, titleFs2 = 12.5;
+  var labs = steps.map(function (st, i) {
+    var maxW = Math.min(slot - 6, 2 * Math.min(X[i] - pad, W - pad - X[i]));
+    return { dl: fitLines(st.date, maxW, dateFs, true), tl: fitLines(st.title, maxW, titleFs2, false) };
+  });
+  var below = 0;
+  labs.forEach(function (l) { below = Math.max(below, 50 + (l.dl.length - 1) * 18 + 4 + l.tl.length * 15); });
+  var h = y + below + 16;
   var s = '<svg class="gbv-svg" viewBox="0 0 ' + W + ' ' + h + '" role="group" aria-label="' + esc(lab(kind + '_title')) + '">' +
     '<rect x="2" y="2" width="' + (W - 4) + '" height="' + (h - 4) + '" rx="14" fill="#0B1120" stroke="#3a4a6b" stroke-width="1.5"/>' +
-    '<text x="' + W / 2 + '" y="34" text-anchor="middle" fill="#f3d58a" font-family="Georgia,serif" font-size="24" font-weight="700">' + esc(lab(kind + '_title')) + '</text>';
+    titleLines.map(function (t, j) { return '<text class="gbv-title" x="' + W / 2 + '" y="' + (titleY + j * (titleFs + 6)) + '" text-anchor="middle" fill="#f3d58a" font-family="Georgia,serif" font-size="' + titleFs + '" font-weight="700">' + esc(t) + '</text>'; }).join('');
   spans.forEach(function (sp) {
-    var lab_ = wrap(sp.label, 62), lx = Math.min(Math.max((X[sp.a] + X[sp.b]) / 2, 250), W - 250), ly = y - sp.h - 8 - (lab_.length - 1) * 20 - (sp.sub ? 18 : 0);
-    s += '<path d="' + arcPath(X[sp.a], X[sp.b], y, sp.h) + '" fill="none" stroke="' + sp.col + '" stroke-width="3.5"/>' +
-      lab_.map(function (t, j) { return '<text x="' + lx + '" y="' + (ly + j * 20) + '" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="800">' + esc(t) + '</text>'; }).join('') +
-      (sp.sub ? '<text x="' + lx + '" y="' + (ly + lab_.length * 20) + '" text-anchor="middle" fill="#fecaca" font-size="14">' + esc(sp.sub) + '</text>' : '');
+    s += sp.lines.map(function (t, j) { return '<text class="gbv-span" x="' + W / 2 + '" y="' + (sp.labelTop + 16 + j * 21) + '" text-anchor="middle" fill="#fca5a5" font-size="17" font-weight="800">' + esc(t) + '</text>'; }).join('') +
+      '<path class="gbv-arc" data-gbv-arc="' + sp.a + '-' + sp.b + '" d="' + arcPath(X[sp.a], X[sp.b], sp.base, sp.h) + '" fill="none" stroke="' + sp.col + '" stroke-width="3.5"/>' +
+      '<circle cx="' + X[sp.a] + '" cy="' + sp.base + '" r="4" fill="' + sp.col + '"/><circle cx="' + X[sp.b] + '" cy="' + sp.base + '" r="4" fill="' + sp.col + '"/>';
   });
   s += '<line x1="' + (X[0] - 24) + '" y1="' + y + '" x2="' + (X[n - 1] + 24) + '" y2="' + y + '" stroke="rgba(255,255,255,0.18)" stroke-width="6" stroke-linecap="round"/>';
   if (active > 0) s += '<line class="gbv-progress" x1="' + X[0] + '" y1="' + y + '" x2="' + X[active] + '" y2="' + y + '" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>';
   steps.forEach(function (st, i) {
     var on = i === active, reached = active >= 0 && i < active, col = COLORS[i % COLORS.length], x = X[i];
-    var dl = wrap(st.date, n > 6 ? 9 : 14), tl = wrap(st.title, n > 6 ? 13 : 17).slice(0, 4), base = y + 50, fs = n > 6 ? 13 : 15;
+    var dl = labs[i].dl, tl = labs[i].tl, base = y + 50;
     s += '<g class="gbv-node' + (on ? ' is-active' : reached ? ' is-reached' : '') + '" role="button" tabindex="0" ' + attr(i) + ' aria-label="' + esc(st.date + ' — ' + st.title) + '">' +
-      '<rect x="' + (x - 50) + '" y="' + (y - 22) + '" width="100" height="' + (72 + tl.length * 16) + '" rx="8" fill="transparent"/>' +
+      '<rect x="' + (x - slot / 2 + 2) + '" y="' + (y - 22) + '" width="' + (slot - 4) + '" height="' + (below - 20) + '" rx="8" fill="transparent"/>' +
       (on ? '<circle class="gbv-pulse" cx="' + x + '" cy="' + y + '" r="15" fill="none" stroke="#fde047" stroke-width="3"/>' : '') +
       '<circle cx="' + x + '" cy="' + y + '" r="' + (on ? 13 : 9) + '" fill="' + col + '" stroke="' + (on ? '#fde047' : '#ffffff') + '" stroke-width="' + (on ? 3.5 : 2.5) + '"/>' +
       '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" fill="#05070d" font-size="12" font-weight="800">' + (i + 1) + '</text>';
-    dl.forEach(function (t, j) { s += '<text x="' + x + '" y="' + (base + j * 18) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#f8fafc') + '" font-size="' + fs + '" font-weight="800">' + esc(t) + '</text>'; });
-    tl.forEach(function (t, j) { s += '<text x="' + x + '" y="' + (base + dl.length * 18 + 4 + j * 15) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#cbd5e1') + '" font-size="12.5">' + esc(t) + '</text>'; });
+    dl.forEach(function (t, j) { s += '<text class="gbv-date" x="' + x + '" y="' + (base + j * 18) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#f8fafc') + '" font-size="' + dateFs + '" font-weight="800">' + esc(t) + '</text>'; });
+    tl.forEach(function (t, j) { s += '<text class="gbv-stitle" x="' + x + '" y="' + (base + dl.length * 18 + 4 + j * 15) + '" text-anchor="middle" fill="' + (on ? '#fde047' : '#cbd5e1') + '" font-size="' + titleFs2 + '">' + esc(t) + '</text>'; });
     s += '</g>';
   });
   return s + '</svg>';
