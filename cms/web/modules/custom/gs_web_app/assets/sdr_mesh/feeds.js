@@ -125,7 +125,8 @@ function meshKeys(id){
 }
 async function meshData(init){
  if(!meshCache||meshCache.until<Date.now()){
-  const version=new URL(document.getElementById("sm-feed-fallback").src).search;
+  const fallbackEl=document.getElementById("sm-feed-fallback");
+  const version=fallbackEl&&fallbackEl.src?new URL(fallbackEl.src).search:"";
   const p=(async()=>{
    const [r,c]=await Promise.all([
     original("/sdrmesh-web/fallback/mesh.json"+version),
