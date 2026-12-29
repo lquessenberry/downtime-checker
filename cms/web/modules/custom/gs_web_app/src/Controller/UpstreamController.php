@@ -69,7 +69,7 @@ final class UpstreamController implements ContainerInjectionInterface {
     }
     foreach ($sources as $url) {
       try {
-        $res = $this->http->request('GET', $url, ['http_errors' => FALSE, 'allow_redirects' => FALSE, 'connect_timeout' => 4, 'timeout' => 20, 'headers' => ['Accept' => 'image/*']]);
+        $res = $this->http->request('GET', $url, ['http_errors' => FALSE, 'allow_redirects' => FALSE, 'connect_timeout' => 4, 'timeout' => 20, 'stream' => TRUE, 'headers' => ['Accept' => 'image/*']]);
       }
       catch (GuzzleException) {
         continue;
@@ -77,7 +77,20 @@ final class UpstreamController implements ContainerInjectionInterface {
       if ($res->getStatusCode() !== 200 || !str_starts_with(strtolower($res->getHeaderLine('Content-Type')), 'image/')) {
         continue;
       }
-      $body = (string) $res->getBody();
+      $length = $res->getHeaderLine('Content-Length');
+      if ($length !== '' && ctype_digit($length) && (int) $length > self::MAX_BYTES) {
+        continue;
+      }
+      $stream = $res->getBody();
+      $body = '';
+      while (!$stream->eof() && strlen($body) <= self::MAX_BYTES) {
+        $chunk = $stream->read(65536);
+        if ($chunk === '') {
+          break;
+        }
+        $body .= $chunk;
+      }
+      $stream->close();
       if ($body === '' || strlen($body) > self::MAX_BYTES) {
         continue;
       }

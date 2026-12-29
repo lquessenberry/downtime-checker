@@ -567,7 +567,9 @@
     globalsims: [['body.sims-web .sw-window.is-floating', ALL], ['body.sims-web .sw-window.sw-primary', ALL]],
     sdr_mesh: [
       ['.sm-window.sm-full', BOX], ['.sm-window.sm-min', ['height']],
-      ['.sh-win.is-fullscreen', BOX], ['.sh-win.is-minimized', BOX.concat('bottom')]]
+      ['.sh-win.is-fullscreen', BOX], ['.sh-win.is-minimized', BOX.concat('bottom')],
+      ['#rf-cov-popup.is-fullscreen', BOX.concat('right', 'bottom')],
+      ['#sdr-fpv-popout.is-fullscreen', BOX]]
   };
   function start() {
     var shell = document.querySelector('[data-gs-web-app]');
@@ -587,16 +589,22 @@
       saved = saved || {};
       Object.keys(want).forEach(function (p) {
         var v = el.style.getPropertyValue(p);
-        if (v) { saved[p] = v; el.style.removeProperty(p); }
+        // Keep the value from before the state started. Later inline writes
+        // while the state is active are dropped, not saved over it.
+        if (!Object.prototype.hasOwnProperty.call(saved, p)) saved[p] = v;
+        if (v) el.style.removeProperty(p);
       });
       Object.keys(saved).forEach(function (p) {
         if (want[p]) return;
-        if (!el.style.getPropertyValue(p)) el.style.setProperty(p, saved[p]);
+        if (saved[p] && !el.style.getPropertyValue(p)) el.style.setProperty(p, saved[p]);
         delete saved[p];
       });
       if (Object.keys(saved).length) parked.set(el, saved); else parked.delete(el);
     }
     window.GS_SYNC_WINDOW_STATE = sync;
+    window.GS_DISCARD_WINDOW_STATE = function (el) {
+      if (el) parked.delete(el);
+    };
     new MutationObserver(function (list) {
       for (var i = 0; i < list.length; i++) sync(list[i].target);
     }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
