@@ -48,12 +48,16 @@ class FlatLayersTest(unittest.TestCase):
         self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261222sp1")
 
     def test_boot_splash_switch_is_neutral_then_green(self):
-        # Off switches on the boot splash are neutral slate (Will, Dec 14 2026), on is green.
-        self.assertRegex(read("index.html"), r"#boot-layers \.bl-switch \{[^}]*background: #243038")
-        self.assertNotRegex(read("index.html"), r"#boot-layers \.bl-switch \{[^}]*background: #d92d20")
+        # The opening splash was removed from index.html on purpose (Will, 10b94eced,
+        # Dec 26 2026; Lee and Will agreed), so index.html must not bring it back.
+        html = read("index.html")
+        for marker in ("boot-splash", "boot-layers", "SPLASH_MODE"):
+            self.assertNotIn(marker, html)
+        # The splash switch colours that remain in the stylesheets are unchanged:
+        # off is neutral slate (Will, Dec 14 2026), on is green.
         self.assertIn('#boot-layers .bl-switch { background: #243038;', read("flat-earth.css"))
-        for name in ("index.html", "cesium.css"):
-            self.assertRegex(read(name), r"#boot-layers \.bl-row\.on \.bl-switch \{ background: #12b76a; \}")
+        self.assertNotIn('#boot-layers .bl-switch { background: #d92d20;', read("flat-earth.css"))
+        self.assertRegex(read("cesium.css"), r"#boot-layers \.bl-row\.on \.bl-switch \{ background: #12b76a; \}")
 
     def test_pins_unclamped_off_the_3d_globe(self):
         js = read("cesium.js")
