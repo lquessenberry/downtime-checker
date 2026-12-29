@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Maritime AIS &amp; Self-Organized TDMA">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#a5b4fc" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#a5b4fc"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Maritime AIS &amp; Self-Organized TDMA</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Dual VHF marine channels (161.975 &amp; 162.025 MHz) with 2,250 synchronized time slots/min</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <text x="54" y="142" fill="#a5b4fc" font-size="15" font-weight="700">1-Minute AIS Frame = 2,250 Slots (26.67 ms per slot, GPS-synced)</text>
+    <rect x="54" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="81" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="114" y="164" width="54" height="58" rx="6" fill="#a5b4fc" fill-opacity="0.28" stroke="#a5b4fc" stroke-width="1.8"/>
+      <text x="141" y="198" text-anchor="middle" fill="#f0faf5" font-size="11.5" font-weight="600">Ship</text><rect x="174" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="201" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="234" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="261" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="294" y="164" width="54" height="58" rx="6" fill="#a5b4fc" fill-opacity="0.28" stroke="#a5b4fc" stroke-width="1.8"/>
+      <text x="321" y="198" text-anchor="middle" fill="#f0faf5" font-size="11.5" font-weight="600">Ship</text><rect x="354" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="381" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="414" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="441" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="474" y="164" width="54" height="58" rx="6" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="501" y="198" text-anchor="middle" fill="#f0faf5" font-size="11.5" font-weight="600">Ship</text><rect x="534" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="561" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="594" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="621" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="654" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="681" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="714" y="164" width="54" height="58" rx="6" fill="#a5b4fc" fill-opacity="0.28" stroke="#a5b4fc" stroke-width="1.8"/>
+      <text x="741" y="198" text-anchor="middle" fill="#f0faf5" font-size="11.5" font-weight="600">Ship</text><rect x="774" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="801" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text><rect x="834" y="164" width="54" height="58" rx="6" fill="#0d221b" fill-opacity="1" stroke="#1e3d32" stroke-width="1.8"/>
+      <text x="861" y="198" text-anchor="middle" fill="#6b9384" font-size="11.5" font-weight="600">Free</text>
+
+    <rect x="54" y="248" width="416" height="194" rx="10" fill="#0b1d18" stroke="#a5b4fc" stroke-opacity="0.45"/>
+    <text x="74" y="278" fill="#a5b4fc" font-size="14.5" font-weight="700">GMSK 9,600 bps Modulation</text>
+    <text x="74" y="308" fill="#d9ece3" font-size="12.5">• Channel A: 161.975 MHz (VHF 87B)</text>
+    <text x="74" y="334" fill="#d9ece3" font-size="12.5">• Channel B: 162.025 MHz (VHF 88B)</text>
+    <text x="74" y="360" fill="#d9ece3" font-size="12.5">• Class A (12.5 W commercial) · Class B (2 W leisure)</text>
+    <text x="74" y="386" fill="#d9ece3" font-size="12.5">• Broadcasts MMSI, Lat/Lon, SOG, COG, Heading & Cargo</text>
+
+    <rect x="492" y="248" width="410" height="194" rx="10" fill="#0b1d18" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="512" y="278" fill="#38bdf8" font-size="14.5" font-weight="700">Collision Avoidance Without Base Stations</text>
+    <text x="512" y="308" fill="#d9ece3" font-size="12.5">• Ships listen for 1 minute to map occupied slots</text>
+    <text x="512" y="334" fill="#d9ece3" font-size="12.5">• Each vessel reserves future slots automatically</text>
+    <text x="512" y="360" fill="#d9ece3" font-size="12.5">• Coastal range: 20–40 NM · Satellite AIS: Global</text>
+    <text x="512" y="386" fill="#d9ece3" font-size="12.5">• Also carries Aids to Navigation (AtoN) & SART beacons</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#a5b4fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#a5b4fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700">1950s</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Marine Radar</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#a5b4fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#a5b4fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700">1990s</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VHF DSC</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#a5b4fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#a5b4fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700">2000</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">ITU-R M.1371 AIS</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#a5b4fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#a5b4fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700">2004</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">SOLAS Mandate</text>
+
+      <circle cx="816" cy="530" r="7" fill="#a5b4fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700">2010s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Satellite S-AIS</text>
+  </g>
+</svg>
