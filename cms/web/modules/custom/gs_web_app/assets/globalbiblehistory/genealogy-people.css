@@ -67,6 +67,7 @@
 .gft .gft-detail .gft-open-person{margin-top:6px}
 @media(max-width:700px){
   .gfp-dialog:not(.is-full){width:calc(100vw - 12px);height:calc(100svh - 16px)}
+  .gfp-dialog.is-min:not(.is-full){height:auto}
   .gfp-dialog h2.gfp-title{font-size:19px}
   .gfp-body{padding:12px 12px 20px}
   .gfp-views.side{grid-template-columns:minmax(0,1fr)}
