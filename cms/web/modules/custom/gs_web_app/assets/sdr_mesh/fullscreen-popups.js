@@ -158,8 +158,8 @@
     var side = r.width > r.height * 1.8 ? r.height : r.width;
     r = { left: r.right - side, right: r.right, top: r.top, width: side, height: r.height, wide: r.width > r.height * 1.8 };
     b._gsaWide = r.wide;
-    s.setProperty("width", Math.round(r.width) + "px", "important");
-    s.setProperty("height", Math.round(r.height) + "px", "important");
+    s.setProperty("width", Math.round(r.width) + "px");
+    s.setProperty("height", Math.round(r.height) + "px");
     s.setProperty("background", cs.backgroundColor === "rgba(0, 0, 0, 0)" && cs.backgroundImage === "none" ? "transparent" : cs.background, "");
     s.setProperty("border", cs.borderTopWidth + " " + cs.borderTopStyle + " " + cs.borderTopColor);
     s.setProperty("border-radius", cs.borderRadius);
@@ -190,12 +190,12 @@
       var right = or.right - (rr.left - gap) ;
       // borders of the offset parent
       right -= parseFloat(getComputedStyle(op).borderRightWidth) || 0;
-      b.style.setProperty("position", "absolute", "important");
-      b.style.setProperty("right", Math.round(right) + "px", "important");
-      b.style.setProperty("left", "auto", "important");
-      b.style.setProperty("top", cs.top, "important");
-      b.style.setProperty("bottom", "auto", "important");
-      b.style.setProperty("margin", "0", "important");
+      b.style.setProperty("position", "absolute");
+      b.style.setProperty("right", Math.round(right) + "px");
+      b.style.setProperty("left", "auto");
+      b.style.setProperty("top", cs.top);
+      b.style.setProperty("bottom", "auto");
+      b.style.setProperty("margin", "0");
       b._gsaAbs = true;
       b._gsaShift = Math.round(w + gap);
     } else {
@@ -207,11 +207,11 @@
       var pcs = getComputedStyle(anchor.parentNode);
       if (pcs.display.indexOf("flex") >= 0 && pcs.flexDirection.indexOf("column") === 0) {
         // stacked bar (full-width close on top): put the button at the right end of that bar
-        b.style.setProperty("position", "absolute", "important");
-        b.style.setProperty("right", "6px", "important");
-        b.style.setProperty("margin", "0", "important");
+        b.style.setProperty("position", "absolute");
+        b.style.setProperty("right", "6px");
+        b.style.setProperty("margin", "0");
         var ar2 = anchor.getBoundingClientRect(), pr2 = anchor.parentNode.getBoundingClientRect();
-        b.style.setProperty("top", Math.round(ar2.top - pr2.top + (ar2.height - b.getBoundingClientRect().height) / 2) + "px", "important");
+        b.style.setProperty("top", Math.round(ar2.top - pr2.top + (ar2.height - b.getBoundingClientRect().height) / 2) + "px");
         if (getComputedStyle(anchor.parentNode).position === "static") anchor.parentNode.style.position = "relative";
       }
       b._gsaAbs = false;
@@ -241,7 +241,7 @@
       var innerRight = cr0(card).right - (parseFloat(ccs.borderRightWidth) || 0) - padR;
       if (innerRight > br.left + 1 && padR > 0) {
         if (!card._gsaPadSaved) { card._gsaPadSaved = true; card._gsaPad0 = padR; }
-        card.style.setProperty("padding-right", Math.round(card._gsaPad0 + b._gsaShift) + "px", "important");
+        card.style.setProperty("padding-right", Math.round(card._gsaPad0 + b._gsaShift) + "px");
         b._gsaCardPad = card;
       }
     }
@@ -262,7 +262,7 @@
         var pcs = getComputedStyle(e);
         if (e.children.length || /^(H1|H2|H3|H4|SPAN|DIV|P|STRONG|HEADER)$/.test(e.tagName)) {
           if (prev.indexOf(e) < 0) e._gsaPad0 = parseFloat(pcs.paddingRight) || 0;
-          e.style.setProperty("padding-right", Math.round((e._gsaPad0 || 0) + b._gsaShift) + "px", "important");
+          e.style.setProperty("padding-right", Math.round((e._gsaPad0 || 0) + b._gsaShift) + "px");
           shifted.push(e);
         }
       }
@@ -374,17 +374,17 @@
     return best;
   }
 
-  // drag-popups.js writes inline !important position/size on a dragged card, and inline
-  // !important beats a stylesheet rule, so full screen writes its own inline !important values.
+  // drag-popups.js and popup-resize.js write inline position/size/stacking on a card, and
+  // inline styles beat a stylesheet rule, so full screen writes its own inline values.
   var FS_INLINE = {
     position: "fixed", left: "env(safe-area-inset-left, 0px)", top: "env(safe-area-inset-top, 0px)",
     right: "env(safe-area-inset-right, 0px)", bottom: "calc(var(--gsa-fs-bottom, 0px) + env(safe-area-inset-bottom, 0px))",
     width: "auto", height: "auto", "max-width": "none", "max-height": "none", "min-width": "0", "min-height": "0",
-    margin: "0", transform: "none", inset: null
+    margin: "0", transform: "none", "border-radius": "0", "z-index": "2147483000", overflow: "auto", "box-sizing": "border-box", inset: null
   };
   function applyFsInline(card) {
     card.style.removeProperty("inset");
-    for (var k in FS_INLINE) if (FS_INLINE[k] !== null) card.style.setProperty(k, FS_INLINE[k], "important");
+    for (var k in FS_INLINE) if (FS_INLINE[k] !== null) card.style.setProperty(k, FS_INLINE[k]);
   }
 
   function enterFs(card, b) {
@@ -459,16 +459,18 @@
     var st = document.createElement("style");
     st.id = "gsa-fullscreen-popups-css";
     st.textContent = [
-      "." + BTN + "{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;cursor:pointer;z-index:6;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}",
-      "." + BTN + "[hidden]{display:none!important}",
+      "." + BTN + "{box-sizing:border-box;align-items:center;justify-content:center;cursor:pointer;z-index:6;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}",
+      "." + BTN + ":not(#gs-p):not(#gs-p):not(#gs-p){display:inline-flex;padding:0}",
+      "." + BTN + "[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}",
       "." + BTN + " svg{width:62%;height:62%;display:block;pointer-events:none}",
       "." + BTN + ":hover{filter:brightness(1.25)}",
       "." + BTN + ":focus-visible{outline:2px solid #9fd4e2;outline-offset:1px}",
-      "." + FS + "{position:fixed!important;left:env(safe-area-inset-left,0px)!important;top:env(safe-area-inset-top,0px)!important;",
-      "right:env(safe-area-inset-right,0px)!important;bottom:calc(var(--gsa-fs-bottom,0px) + env(safe-area-inset-bottom,0px))!important;",
-      "width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;",
-      "margin:0!important;transform:none!important;border-radius:0!important;z-index:2147483000!important;overflow:auto!important;",
-      "-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box!important}",
+      "." + FS + "{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}",
+      "." + FS + ":not(#gs-p):not(#gs-p):not(#gs-p){position:fixed;left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px);",
+      "right:env(safe-area-inset-right,0px);bottom:calc(var(--gsa-fs-bottom,0px) + env(safe-area-inset-bottom,0px));",
+      "width:auto;height:auto;max-width:none;max-height:none;min-width:0;min-height:0;",
+      "margin:0;transform:none;border-radius:0;z-index:2147483000;overflow:auto;",
+      "box-sizing:border-box}",
       "." + FS + " > *{max-width:none}"
     ].join("");
     document.head.appendChild(st);
