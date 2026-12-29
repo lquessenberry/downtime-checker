@@ -18,23 +18,37 @@ get() {
   local extra=() url="$BASE$path"
   case "$BASE" in
     http://*)
-      # Address the host by name (mapped to the local port) so curl keeps that
-      # host's Drupal session cookie, which it drops for a bare 127.0.0.1 URL.
+      # Address the host by name, mapped to the local port.
       extra=(-H "X-Forwarded-Proto: https" --resolve "$host:${BASE##*:}:127.0.0.1")
       url="http://$host:${BASE##*:}$path" ;;
   esac
   curl -sS -m 90 -o "$tmp/b" -D "$tmp/h" -w '%{http_code}' "${extra[@]}" "$@" "$url" || true
 }
 expect() { [ "$2" = "$3" ] && ok "$1 -> $3" || no "$1 -> $3 (wanted $2)"; }
-# signed-in request: uses the Drupal session cookie jar made by login().
+# Cookies are carried by hand: Drupal marks its session cookie Secure (we send
+# X-Forwarded-Proto: https), and curl neither stores nor sends Secure cookies over
+# the plain http used in CI. Each jar holds one "name=value" pair per line.
+cookies() { if [ -f "$tmp/jar-$1" ]; then paste -sd ';' "$tmp/jar-$1" | sed 's/;/; /g'; fi; }
+keep_cookies() {
+  local jar="$tmp/jar-$1" pair name
+  touch "$jar"
+  while IFS= read -r pair; do
+    [ -n "$pair" ] || continue
+    name=${pair%%=*}
+    grep -v "^$name=" "$jar" > "$jar.new" || true
+    case "$pair" in *=deleted|*=) ;; *) echo "$pair" >> "$jar.new" ;; esac
+    mv "$jar.new" "$jar"
+  done < <(grep -i '^set-cookie:' "$tmp/h" | tr -d '\r' | sed -E 's/^[^:]+: *//; s/;.*//')
+}
+# signed-in request: uses the Drupal session cookies kept by login().
 authed() {
   local host=$1 path=$2; shift 2
-  local pick=""
-  if [ "${1:-}" = -H ] && [[ "${2:-}" == Cookie:\ gsdev_site=* ]]; then pick="; ${2#Cookie: }"; shift 2; fi
-  get "$host" "$path" -b "$tmp/jar-$host$pick" "$@"
+  local c; c=$(cookies "$host")
+  if [ "${1:-}" = -H ] && [[ "${2:-}" == Cookie:\ gsdev_site=* ]]; then c="${c:+$c; }${2#Cookie: }"; shift 2; fi
+  if [ -n "$c" ]; then get "$host" "$path" -H "Cookie: $c" "$@"; else get "$host" "$path" "$@"; fi
 }
 DRUSH="${DRUSH:-drush}"
-# login HOST: follows a one-time Drupal login link for user 1 into a cookie jar.
+# login HOST: follows a one-time Drupal login link for user 1 and keeps the cookies.
 login() {
   local host=$1 link
   link=$($DRUSH user:login --no-browser --uri="https://$host" 2>/dev/null | grep -o 'https\?://[^ ]*/user/reset/[^ ]*' | head -1)
@@ -43,16 +57,17 @@ login() {
   local path=${link#https://$host}
   # Follow redirects by hand so an https:// Location stays on $BASE (plain http in CI).
   local code loc n=0
-  code=$(get "$host" "$path" -c "$tmp/jar-$host" -b "$tmp/jar-$host")
+  rm -f "$tmp/jar-$host"
+  code=$(get "$host" "$path"); keep_cookies "$host"
   while [ "$code" = 301 ] || [ "$code" = 302 ] || [ "$code" = 303 ]; do
     n=$((n + 1)); [ $n -gt 5 ] && break
     loc=$(grep -i '^location:' "$tmp/h" | tr -d '\r' | cut -d' ' -f2)
-    loc=${loc#http://$host}; loc=${loc#https://$host}
+    loc=$(printf %s "$loc" | sed -E "s#^https?://$host(:[0-9]+)?##")
     case "$loc" in /*) ;; *) break ;; esac
     case "$loc" in /user/login*) break ;; esac
-    code=$(get "$host" "$loc" -c "$tmp/jar-$host" -b "$tmp/jar-$host")
+    code=$(authed "$host" "$loc"); keep_cookies "$host"
   done
-  grep -q 'SESS' "$tmp/jar-$host" && ok "Drupal login on $host" || no "Drupal login on $host failed"
+  grep -q '^S\{0,1\}SESS' "$tmp/jar-$host" && ok "Drupal login on $host" || no "Drupal login on $host failed (last status $code)"
 }
 
 deadline=$((SECONDS + ${WAIT_SECONDS:-1500}))
