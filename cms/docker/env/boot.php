@@ -5,6 +5,7 @@
  * Per-boot setup for the tier switches. Run by docker/start.sh as root, after
  * the volume's multisite restore and before FrankenPHP.
  *
+ *   php boot.php defaults  print "export NAME=value" for this Fly app's flags
  *   php boot.php prepare   guard the environment, append includes to sites
  *   php boot.php stamp     print a short stamp of the active switches, or ''
  *   php boot.php serve     render the Caddyfile; print "caddyfile= upstream="
@@ -15,7 +16,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/hosts.php';
+require_once __DIR__ . '/recipe-lib.php';
 
 function gs_boot_fail(string $m): never {
   fwrite(STDERR, "gs-env: $m\n");
@@ -60,6 +61,17 @@ function gs_boot_append(string $file, string $include): void {
 }
 
 switch ($argv[1] ?? '') {
+  case 'defaults':
+    $from = (string) getenv('GS_FLAGS_TIER');
+    if ($from !== '' && gs_env('FLY_APP_NAME') !== '' && $from !== $tier) {
+      fwrite(STDERR, "gs-env: ignoring feature switches from another tier's fly config\n");
+    }
+    // Names and values are validated in gs_env_tier_defaults().
+    foreach (gs_env_tier_defaults() as $k => $v) {
+      echo "export $k=$v\n";
+    }
+    exit(0);
+
   case 'stamp':
     echo $active ? "$tier-" . implode('-', $active) : '';
     exit(0);

@@ -39,6 +39,9 @@ fi
 # stops the boot rather than serving tier hosts without their front door.
 env_stamp=""
 if [ -f /app/docker/env/boot.php ]; then
+  # Per-tier defaults from docker/env/tiers/<FLY_APP_NAME>.env.
+  env_defaults=$(php /app/docker/env/boot.php defaults)
+  eval "$env_defaults"
   php /app/docker/env/boot.php prepare
   env_stamp=$(php /app/docker/env/boot.php stamp)
 fi
@@ -97,26 +100,10 @@ elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec a
       }
     fi
   done
-  # GS_WEB_APP_ENABLE=1 applies recipes/gs_web_app to every multisite database.
-  case "-$env_stamp-" in
-    *-webapp-*)
-      for domain in globalstatus.app $brand_domains; do
-        if [ "$domain" = "globalstatus.app" ]; then
-          drush_logged "" php:script /app/docker/env/apply-recipe.php || updates_ok=0
-        elif [ -f "/app/web/sites/$domain/settings.php" ]; then
-          drush_logged "https://$domain" php:script /app/docker/env/apply-recipe.php || updates_ok=0
-        fi
-      done
-      ;;
-  esac
   if [ "$updates_ok" = "1" ]; then
     [ -n "$image" ] && printf '%s' "$image" > "$marker" && chown app:app "$marker"
   fi
   su-exec app drush cache:rebuild || true
-else
-  case "-$env_stamp-" in
-    *-webapp-*) echo "gs-env: GS_WEB_APP_ENABLE needs database updates on boot (DRUPAL_RUN_UPDATES=1) and an installed site" >&2 ;;
-  esac
 fi
 
 # Staging pilot only: enable preview modules on the control-plane database.
@@ -159,6 +146,21 @@ if [ "$installed" = "1" ]; then
   done
 fi
 
+# GS_WEB_APP_ENABLE=1 applies recipes/gs_web_app in the background. Checked on
+# every boot, so work cut short by autostop or a restart resumes by itself.
+recipe_left=""
+case "-$env_stamp-" in
+  *-webapp-*)
+    if [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ]; then
+      mkdir -p /tmp/gs-env/pending
+      chown app:app /tmp/gs-env/pending
+      recipe_left=$(su-exec app php /app/docker/env/recipe-worker.php plan) || echo "gs-env: recipe plan failed" >&2
+    else
+      echo "gs-env: GS_WEB_APP_ENABLE needs database updates on boot (DRUPAL_RUN_UPDATES=1) and an installed site" >&2
+    fi
+    ;;
+esac
+
 caddyfile=/etc/frankenphp/Caddyfile
 case "-$env_stamp-" in
   *-hosts-*|*-bridge-*)
@@ -173,5 +175,10 @@ case "-$env_stamp-" in
     fi
     ;;
 esac
+
+if [ -n "$recipe_left" ]; then
+  echo "gs-env: Website View install continues in the background: $recipe_left"
+  su-exec app nice -n 10 php /app/docker/env/recipe-worker.php run </dev/null &
+fi
 
 exec su-exec app frankenphp run --config "$caddyfile"

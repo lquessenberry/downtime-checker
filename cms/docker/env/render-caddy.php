@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/hosts.php';
+require_once __DIR__ . '/recipe-lib.php';
 
 return static function (string $base): array {
   if (preg_match('/^\s*route\b/m', $base)) {
@@ -106,6 +106,25 @@ CADDY;
       $base = rtrim($base);
       $base = substr($base, 0, -1) . "\thandle_errors {\n\t\t$err\n\t}\n}\n";
     }
+  }
+  // Sites whose Website View is still installing answer 503 on its routes
+  // only. Every other path is served as before. The worker removes the file.
+  $hold = gs_recipe_hold_dir();
+  $held = array_map('basename', glob("$hold/*") ?: []);
+  if (gs_env_flag('GS_WEB_APP_ENABLE') && $held) {
+    $paths = '(?i)^(/index[.]php)?/(app|app/(scripture-connections|config|catalog|genealogy-people)[.]json|admin/config/content/website-view)/?$';
+    $front .= "\t\t@gsRecipePath path_regexp $paths\n\t\troute @gsRecipePath {\n\t\t\tvars gs_recipe_site default\n";
+    $i = 0;
+    foreach (gs_env_domains() as $d => $app) {
+      if ($d !== 'globalstatus.app' && is_file(gs_env('GS_ENV_ROOT', dirname(__DIR__, 2)) . "/web/sites/$d/settings.php")) {
+        $front .= "\t\t\t@gsRecipeSite$i host $d www.$d $app.fly.dev stage.$d dev.$d\n\t\t\tvars @gsRecipeSite$i gs_recipe_site $d\n";
+        $i++;
+      }
+    }
+    $front .= "\t\t\t@gsRecipeHeld file {\n\t\t\t\troot $hold\n\t\t\t\ttry_files {http.vars.gs_recipe_site}\n\t\t\t}\n"
+      . "\t\t\troute @gsRecipeHeld {\n"
+      . "\t\t\t\theader {\n\t\t\t\t\tRetry-After 60\n\t\t\t\t\tCache-Control \"no-store\"\n\t\t\t\t\tX-GS-Website-View pending\n\t\t\t\t\tX-Robots-Tag \"noindex, nofollow\"\n\t\t\t\t}\n"
+      . "\t\t\t\trespond \"\" 503\n\t\t\t}\n\t\t}\n";
   }
   $front .= "\t}\n\t# ---- end of generated front door ----\n";
 

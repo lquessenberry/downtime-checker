@@ -11,8 +11,53 @@ declare(strict_types=1);
 if (!function_exists('gs_env_domains')) {
 
   function gs_env(string $name, string $default = ''): string {
+    $tier = gs_env_tier_defaults();
+    if (isset($tier[$name])) {
+      return $tier[$name];
+    }
     $v = getenv($name);
     return ($v === FALSE || $v === '') ? $default : (string) $v;
+  }
+
+  /**
+   * Flags this boot must set, chosen only by the exact Fly app name.
+   *
+   * Fills in flags a deploy left unset. If the environment came from another
+   * tier's fly config (GS_FLAGS_TIER differs), that config's feature switches
+   * are replaced by this tier's own.
+   */
+  function gs_env_tier_defaults(): array {
+    static $cache = [];
+    $app = (string) getenv('FLY_APP_NAME');
+    $from = (string) getenv('GS_FLAGS_TIER');
+    $key = "$app|$from";
+    if (isset($cache[$key])) {
+      return $cache[$key];
+    }
+    $tiers = ['globalstatus-cms-prod' => 'prod', 'globalstatus-cms-stage' => 'stage', 'globalstatus-cms-dev' => 'dev'];
+    $out = [];
+    if ($app !== '') {
+      $own = [];
+      $file = __DIR__ . "/tiers/$app.env";
+      if (isset($tiers[$app]) && is_file($file)) {
+        foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+          if (preg_match('/^(GS_[A-Z_]+)=([01])$/', trim($line), $m)) {
+            $own[$m[1]] = $m[2];
+          }
+        }
+      }
+      foreach ($own as $k => $v) {
+        if ((string) getenv($k) === '') {
+          $out[$k] = $v;
+        }
+      }
+      if ($from !== '' && $from !== ($tiers[$app] ?? '')) {
+        foreach (['GS_ENV_HOSTS', 'GS_ENV_LOGIN_GATE', 'GS_WEB_APP_ENABLE', 'GS_APP_BRIDGE', 'GS_PROD_ENV_OVERRIDES'] as $k) {
+          $out[$k] = $own[$k] ?? '0';
+        }
+      }
+    }
+    return $cache[$key] = $out;
   }
 
   /**

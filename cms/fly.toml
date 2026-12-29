@@ -34,6 +34,14 @@ kill_timeout = '20s'
   GS_PUBLIC_INDEX = '0'
   # Drupal Commerce stays off until Lee sets this to 1. Do not raise CMS RAM.
   GS_COMMERCE_ENABLED = '0'
+  # Tier flags for staging only (docs/ENV-ALIGN.md). Production uses fly.prod.toml.
+  # On any other Fly app the feature switches below are ignored at boot.
+  # Keep equal to docker/env/tiers/globalstatus-cms-stage.env.
+  GS_FLAGS_TIER = 'stage'
+  GS_ENV_HOSTS = '1'
+  GS_WEB_APP_ENABLE = '1'
+  GS_PUSH_DRY_RUN = '1'
+  GS_RESEND_DRY_RUN = '1'
   # Secrets set with `flyctl secrets set` (names only): DRUPAL_HASH_SALT,
   # GS_WIKI_FRONT_SECRET, and DATABASE_URL if DB_DRIVER=pgsql.
 

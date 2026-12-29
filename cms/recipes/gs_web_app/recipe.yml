@@ -1,7 +1,7 @@
 # Applies the same Website View module set to each of the 9 multisite databases.
 #
 # Use: drush --uri=https://<domain> php:script /app/docker/env/apply-recipe.php
-# (docker/start.sh does this once per image when GS_WEB_APP_ENABLE=1).
+# (docker/env/recipe-worker.php does this in the background when GS_WEB_APP_ENABLE=1).
 #
 # Drupal recipes install modules in sync mode, which skips the setup and
 # starting content in the gs_core, gs_app_data and gs_web_app install hooks.
