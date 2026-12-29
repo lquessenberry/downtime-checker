@@ -37,7 +37,7 @@ bridge:
     - core/drupalSettings
 
 app_globalbiblehistory:
-  version: '1.0.0'
+  version: '1.0.1'
   css:
     component:
       assets/globalbiblehistory/reader.css: {}

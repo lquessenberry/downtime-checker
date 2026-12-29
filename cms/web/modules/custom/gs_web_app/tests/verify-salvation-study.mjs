@@ -35,6 +35,7 @@ assert.ok(G.bandHtml().includes(seed.labels.salvation_question));
 assert.ok(G.endHtml({ id: 'x', category: 'bible-parables' }) && G.endHtml({ id: 'x', category: 'bible-prophecy' }));
 const steps = G.parse(d);
 assert.equal(steps.length, 9);
+assert.equal(new Set(steps.map((s) => s.image)).size, 9, 'each step has its own picture');
 for (const s of steps) assert.ok(s.title && s.next && fs.existsSync(path.join(root, s.image.replace('/modules/custom/gs_web_app/', ''))), 'step ' + s.n);
 assert.ok(steps[4].stay, 'step 5 has a real stop');
 assert.equal(steps[5].prayer.length, 7);
