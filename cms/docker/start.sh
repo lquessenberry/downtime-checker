@@ -34,6 +34,18 @@ if [ -x /app/docker/keep-image-code.sh ]; then
   /app/docker/keep-image-code.sh restore-image || echo "gs-cms: could not restore image module copy"
 fi
 
+# Tier switches, all off by default (see docs/ENV-ALIGN.md): GS_ENV_HOSTS,
+# GS_WEB_APP_ENABLE, GS_APP_BRIDGE and GS_PROD_ENV_OVERRIDES. A failure here
+# stops the boot rather than serving tier hosts without their front door.
+env_stamp=""
+if [ -f /app/docker/env/boot.php ]; then
+  # Per-tier defaults from docker/env/tiers/<FLY_APP_NAME>.env.
+  env_defaults=$(php /app/docker/env/boot.php defaults)
+  eval "$env_defaults"
+  php /app/docker/env/boot.php prepare
+  env_stamp=$(php /app/docker/env/boot.php stamp)
+fi
+
 installed=1
 if [ "${DB_DRIVER:-sqlite}" = "sqlite" ] && [ ! -s "${DRUPAL_SQLITE_PATH:-/data/db/gs.sqlite}" ]; then installed=0; fi
 # Backup + updatedb + cache rebuild only when the image changed (a deploy), not on
@@ -41,6 +53,10 @@ if [ "${DB_DRIVER:-sqlite}" = "sqlite" ] && [ ! -s "${DRUPAL_SQLITE_PATH:-/data/
 # Fly sets FLY_IMAGE_REF; without it (local Docker) the old always-run behaviour stays.
 marker=/data/.gs-booted-image
 image="${FLY_IMAGE_REF:-}"
+# Changing a tier switch without a new image must also rerun updates and caches.
+if [ -n "$image" ] && [ -n "$env_stamp" ]; then
+  image="$image+$env_stamp"
+fi
 brand_domains="noglobe.app quietearth.app sdr-mesh.app globalsims.app globalhistory.app globalbiblehistory.app globalwarhistory.app globalbigfootsightings.app"
 brand_flag=$(printf '%s' "${GS_BRAND_BOOTSTRAP:-}" | tr '[:upper:]' '[:lower:]')
 commerce_flag=$(printf '%s' "${GS_COMMERCE_ENABLED:-0}" | tr '[:upper:]' '[:lower:]')
@@ -68,15 +84,38 @@ if [ -n "$image" ] && [ -f "$marker" ] && [ "$(cat "$marker")" = "$image" ] && [
 elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec app drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
   su-exec app gs-backup pre-deploy || echo "gs-cms: backup skipped"
   updates_ok=1
-  if su-exec app drush updatedb -y; then
-    :
-  else
-    echo "gs-cms: updatedb failed, serving anyway (will retry next boot)"
+  # Finish any Website View module install cut short on an earlier boot before
+  # updatedb sees it. A site that cannot be repaired skips updatedb this boot.
+  unrepaired=""
+  case "-$env_stamp-" in
+    *-webapp-*)
+      unrepaired=$(su-exec app php /app/docker/env/recipe-worker.php repair) || {
+        echo "gs-env: recipe repair check failed" >&2
+        unrepaired=""
+      }
+      ;;
+  esac
+  if [ -n "$unrepaired" ]; then
+    echo "gs-env: skipping updatedb until repaired: $unrepaired" >&2
     updates_ok=0
   fi
+  case " $unrepaired " in
+    *" globalstatus.app "*) ;;
+    *)
+      if su-exec app drush updatedb -y; then
+        :
+      else
+        echo "gs-cms: updatedb failed, serving anyway (will retry next boot)"
+        updates_ok=0
+      fi
+      ;;
+  esac
   # Brand databases keep their own schema history. Default-site updatedb does
   # not apply gs_funnel_update_11001, gs_billing_update_11006, or gs_ma updates.
   for domain in $brand_domains; do
+    case " $unrepaired " in
+      *" $domain "*) continue ;;
+    esac
     if su-exec app drush --uri="https://${domain}" status --field=bootstrap 2>/dev/null | grep -q Successful; then
       su-exec app drush --uri="https://${domain}" updatedb -y || {
         echo "gs-cms: ${domain} updatedb failed"
@@ -130,4 +169,39 @@ if [ "$installed" = "1" ]; then
   done
 fi
 
-exec su-exec app frankenphp run --config /etc/frankenphp/Caddyfile
+# GS_WEB_APP_ENABLE=1 applies recipes/gs_web_app in the background. Checked on
+# every boot, so work cut short by autostop or a restart resumes by itself.
+recipe_left=""
+case "-$env_stamp-" in
+  *-webapp-*)
+    if [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ]; then
+      mkdir -p /tmp/gs-env/pending
+      chown app:app /tmp/gs-env/pending
+      recipe_left=$(su-exec app php /app/docker/env/recipe-worker.php plan) || echo "gs-env: recipe plan failed" >&2
+    else
+      echo "gs-env: GS_WEB_APP_ENABLE needs database updates on boot (DRUPAL_RUN_UPDATES=1) and an installed site" >&2
+    fi
+    ;;
+esac
+
+caddyfile=/etc/frankenphp/Caddyfile
+case "-$env_stamp-" in
+  *-hosts-*|*-bridge-*)
+    env_serve=$(php /app/docker/env/boot.php serve)
+    GS_ENV_CADDYFILE=""
+    GS_ENV_UPSTREAM=""
+    eval "$env_serve"
+    caddyfile=$GS_ENV_CADDYFILE
+    if [ -n "$GS_ENV_UPSTREAM" ]; then
+      GS_APP_UPSTREAM=$GS_ENV_UPSTREAM
+      export GS_APP_UPSTREAM
+    fi
+    ;;
+esac
+
+if [ -n "$recipe_left" ]; then
+  echo "gs-env: Website View install continues in the background: $recipe_left"
+  su-exec app nice -n 10 php /app/docker/env/recipe-worker.php run </dev/null &
+fi
+
+exec su-exec app frankenphp run --config "$caddyfile"

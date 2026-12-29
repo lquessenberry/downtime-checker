@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvx_weight
+  - node.type.gs_wv_xref
+id: node.gs_wv_xref.field_wvx_weight
+field_name: field_wvx_weight
+entity_type: node
+bundle: gs_wv_xref
+label: 'Position in category'
+description: '1 puts the card first, 2 second, and so on. Leave empty or 0 to put it last.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

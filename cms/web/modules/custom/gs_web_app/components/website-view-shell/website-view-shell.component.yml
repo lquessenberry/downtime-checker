@@ -1,0 +1,73 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Website View shell'
+status: stable
+description: 'Wraps one brand''s 2D Website View and exposes its asset and map settings.'
+group: 'Global Status'
+props:
+  type: object
+  required:
+    - attributes
+    - site_key
+    - domain
+  additionalProperties: false
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'Attributes'
+      description: 'Wrapper attributes.'
+    site_key:
+      type: string
+      title: 'Site key'
+      description: 'Machine key of the brand, for CSS hooks and scripts.'
+      examples:
+        - 'globalstatus'
+    domain:
+      type: string
+      title: 'Domain'
+      description: 'Canonical brand domain.'
+      examples:
+        - 'globalstatus.app'
+    theme:
+      type: string
+      title: 'Brand theme'
+      description: 'gs_brand_* child theme the view inherits.'
+      examples:
+        - 'gs_brand_globalstatus'
+    asset_base:
+      type: string
+      title: 'Asset base'
+      description: 'URL of this brand''s bundled assets.'
+      examples:
+        - '/modules/custom/gs_web_app/assets/globalstatus/'
+    shared_base:
+      type: string
+      title: 'Shared base'
+      description: 'URL of the assets shared by all brands.'
+      examples:
+        - '/modules/custom/gs_web_app/assets/shared/'
+    image_base:
+      type: string
+      title: 'Image base'
+      description: 'URL of this brand''s pictures.'
+      examples:
+        - '/sites/default/files/gs/website-view/'
+    globe_url:
+      type: string
+      title: 'Globe URL'
+      description: 'Link to the 3D map.'
+      examples:
+        - '/app/globe/'
+    app_version:
+      type: string
+      title: 'App version'
+      description: 'Release stamp of the 2D view.'
+      examples:
+        - 'cms-1'
+slots:
+  mount:
+    title: 'Brand mount'
+    required: true
+    description: 'Markup of the active brand''s Website View.'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/bridge

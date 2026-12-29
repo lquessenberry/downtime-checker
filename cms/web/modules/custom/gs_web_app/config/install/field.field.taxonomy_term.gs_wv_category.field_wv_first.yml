@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.taxonomy_term.field_wv_first
+  - taxonomy.vocabulary.gs_wv_category
+id: taxonomy_term.gs_wv_category.field_wv_first
+field_name: field_wv_first
+entity_type: taxonomy_term
+bundle: gs_wv_category
+label: Featured layer key
+description: 'The layer key that plays from this category card. Leave empty to use the first layer. <span class="gs-more">Example: <code>quakes</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

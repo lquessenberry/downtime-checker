@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="UAT 978 MHz Aviation &amp; FIS-B Weather Link">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#7dd3fc" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#7dd3fc"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">UAT 978 MHz Aviation &amp; FIS-B Weather Link</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">US General Aviation 1.041667 Mbps CPFSK data link below 18,000 ft (FL180)</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <rect x="52" y="132" width="416" height="310" rx="10" fill="#0b1d18" stroke="#7dd3fc" stroke-opacity="0.45"/>
+    <text x="74" y="162" fill="#7dd3fc" font-size="15" font-weight="700">1-Second UAT Frame Timing</text>
+    <rect x="74" y="186" width="126" height="68" rx="8" fill="#123026" stroke="#34d399" stroke-width="2"/>
+    <text x="137" y="216" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Ground Uplink</text>
+    <text x="137" y="236" text-anchor="middle" fill="#c6ded4" font-size="11.5">176 ms · FIS-B/TIS-B</text>
+    <rect x="208" y="186" width="238" height="68" rx="8" fill="#102536" stroke="#7dd3fc" stroke-width="2"/>
+    <text x="327" y="216" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Aircraft ADS-B Segment</text>
+    <text x="327" y="236" text-anchor="middle" fill="#c6ded4" font-size="11.5">800 ms · Random MSO Slots</text>
+    <text x="74" y="294" fill="#d9ece3" font-size="12.5">• Continuous-Phase FSK (±312.5 kHz shift)</text>
+    <text x="74" y="320" fill="#d9ece3" font-size="12.5">• Reed-Solomon forward error correction</text>
+    <text x="74" y="346" fill="#d9ece3" font-size="12.5">• Relieves congestion on 1090 MHz channel</text>
+    <text x="74" y="372" fill="#d9ece3" font-size="12.5">• Free subscriptionless cockpit weather</text>
+
+    <rect x="492" y="132" width="414" height="310" rx="10" fill="#0b1d18" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="514" y="162" fill="#34d399" font-size="15" font-weight="700">FIS-B Weather &amp; TIS-B Traffic Products</text>
+    
+      <rect x="514" y="188" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="530" y="207" fill="#8ee0b5" font-size="13" font-weight="700">NEXRAD Radar</text>
+      <text x="530" y="224" fill="#d9ece3" font-size="11.5">Regional &amp; CONUS precipitation mosaics</text>
+      <rect x="514" y="242" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="530" y="261" fill="#8ee0b5" font-size="13" font-weight="700">METAR / TAF</text>
+      <text x="530" y="278" fill="#d9ece3" font-size="11.5">Airport surface observations &amp; forecasts</text>
+      <rect x="514" y="296" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="530" y="315" fill="#8ee0b5" font-size="13" font-weight="700">NOTAM / TFR</text>
+      <text x="530" y="332" fill="#d9ece3" font-size="11.5">Temporary flight restrictions &amp; runway status</text>
+      <rect x="514" y="350" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="530" y="369" fill="#8ee0b5" font-size="13" font-weight="700">TIS-B Relay</text>
+      <text x="530" y="386" fill="#d9ece3" font-size="11.5">1090 MHz traffic rebroadcast to 978 MHz pilots</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#7dd3fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">1990s</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Capstone Alaska</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#7dd3fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">2002</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">UAT 978 Standard</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#7dd3fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">2009</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">NextGen Ground Net</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#7dd3fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">2014</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Full CONUS FIS-B</text>
+
+      <circle cx="816" cy="530" r="7" fill="#7dd3fc" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">2020</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">US ADS-B Mandate</text>
+  </g>
+</svg>

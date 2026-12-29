@@ -1,6 +1,6 @@
 /* globalbiblehistory.app only — Fall of Jerusalem & First Jewish–Roman War (AD 64–74) (GS-275, expanded GS-297).
  * Dedicated dated map layer. Every pin card pairs "What Scripture Said" with
- * "What Happened (Historical Fulfillment)" drawn from Bruce Gore's lectures
+ * "What Happened (Historical Fulfillment)" drawn from the historical record
  * "37. The Fall of Jerusalem and the Apocalypse" and "1. Historical Setting of the Book of Revelation",
  * with the historical witnesses named (Josephus, Tacitus, Eusebius, Suetonius, Arch of Titus).
  * Crimson arrows = Roman military advances; emerald arrows = Christian evacuation;
@@ -31,8 +31,8 @@
       color: "#ef4444"
     }
   ];
-  var DESC = "Dated pins from Nero's persecution (July AD 64) through the Roman–Jewish War battles (Jotapata, Tarichaeae, Mount Tabor, Gamla), the Jerusalem civil war and false messiahs, the Arch of Titus, Machaerus (AD 72) and Masada (AD 73–74). Every pin pairs What Scripture Said with What Happened (Historical Fulfillment) from Bruce Gore's lectures, naming Josephus, Tacitus, Eusebius and the Arch of Titus. Crimson Roman advances, emerald Christian escape routes, amber refugee inflow.";
-  var CREDIT = "Sources: Bruce Gore lectures; Josephus, Wars of the Jews; Tacitus, Histories; Eusebius, Church History 3.5.3. Zero outbound links.";
+  var DESC = "Dated pins from Nero's persecution (July AD 64) through the Roman–Jewish War battles (Jotapata, Tarichaeae, Mount Tabor, Gamla), the Jerusalem civil war and false messiahs, the Arch of Titus, Machaerus (AD 72) and Masada (AD 73–74). Every pin pairs What Scripture Said with What Happened (Historical Fulfillment) alongside the ancient witnesses, naming Josephus, Tacitus, Eusebius and the Arch of Titus. Crimson Roman advances, emerald Christian escape routes, amber refugee inflow.";
+  var CREDIT = "Sources: Josephus, Wars of the Jews; Tacitus, Histories; Eusebius, Church History 3.5.3. Zero outbound links.";
 
   LAYER_DEFS.forEach(function (def) {
     if (REG.layers.some(function (x) { return x.key === def.key; })) return;
@@ -55,7 +55,7 @@
       sQuote: "“I saw under the altar the souls of them that were slain for the word of God… and it was said unto them, that they should rest yet for a little season.” (Rev 6:9–11) · “Five are fallen, and one is, and the other is not yet come.” (Rev 17:10)",
       sNote: "The fifth seal shows martyrs under the altar; Revelation 17 counts the Caesars, with Nero the sixth (“one is”).",
       hText: "In July AD 64 the Great Fire destroyed about a third of Rome. Nero blamed the Christians, and in the summer of AD 64 an imperial persecution began that continued for about seven years. Nero (AD 54–68) was the sixth Caesar. Peter and Paul were executed in Rome in AD 66–67, and Christian leaders across the empire were imprisoned or exiled.",
-      witnesses: "Tacitus, Annals 15.44; Suetonius, Nero 16 & 38; Bruce Gore, “Historical Setting of the Book of Revelation”"
+      witnesses: "Tacitus, Annals 15.44; Suetonius, Nero 16 & 38"
     },
     {
       id: "patmos", n: 2, short: "Patmos — John's Exile & Apocalypse", lat: 37.3095, lon: 26.5475, color: "#a78bfa",
@@ -64,10 +64,10 @@
       sRef: "Revelation 1:1, 9",
       sQuote: "“The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass.” (Rev 1:1) · “I John… was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.” (Rev 1:9)",
       sNote: "John writes from exile “for the word of God,” about things that “must shortly come to pass.”",
-      hText: "Patmos was a Roman prison island, “something like Alcatraz.” John was exiled there around the same time Peter and Paul were executed (AD 66–67), under the persecution Nero launched. Gore dates Revelation to about AD 65, written under Nero's persecution and describing the convulsion of both Jerusalem and Rome.",
-      witnesses: "Bruce Gore, “Historical Setting of the Book of Revelation”",
+      hText: "Patmos was a Roman prison island, “something like Alcatraz.” John was exiled there around the same time Peter and Paul were executed (AD 66–67), under the persecution Nero launched. One view dates Revelation to about AD 65, written under Nero's persecution and describing the convulsion of both Jerusalem and Rome.",
+      witnesses: "",
       dating: [
-        ["Early date · c. AD 65–66 (Reign of Nero)", "Gore's working view, held by a robust body of scholars on internal and external evidence: Revelation was written under Nero's persecution, just before the Jewish War of AD 66–70. Bruce Gore (Apocalypse in Space and Time), Kenneth Gentry, R. C. Sproul and Milton Terry hold this early date. It points to the Jerusalem Temple still standing (Rev 11:1–2); Nero as the sixth king of Rome, “five are fallen, and one is” — Julius Caesar, Augustus, Tiberius, Caligula, Claudius, then Nero (Rev 17:10); the Greek/Hebrew gematria of “Nero Caesar” (NRON QSR = 666; Latin NRO QSR = 616, matching the ancient Papyrus 115 variant); “things which must shortly take place” (Rev 1:1; 22:6); and the Syriac Peshitta superscription naming Nero."],
+        ["Early date · c. AD 65–66 (Reign of Nero)", "The early-date view, held by a robust body of scholars on internal and external evidence: Revelation was written under Nero's persecution, just before the Jewish War of AD 66–70. Many careful readers of Revelation hold this early date. It points to the Jerusalem Temple still standing (Rev 11:1–2); Nero as the sixth king of Rome, “five are fallen, and one is” — Julius Caesar, Augustus, Tiberius, Caligula, Claudius, then Nero (Rev 17:10); the Greek/Hebrew gematria of “Nero Caesar” (NRON QSR = 666; Latin NRO QSR = 616, matching the ancient Papyrus 115 variant); “things which must shortly take place” (Rev 1:1; 22:6); and the Syriac Peshitta superscription naming Nero."],
         ["Late date · c. AD 95–96 (Reign of Domitian)", "Based largely on a somewhat ambiguous statement by Irenaeus (2nd century, Against Heresies), placing Revelation under a brief, severe persecution by Domitian. This is the traditional view of the early church writers Irenaeus (Against Heresies 5.30.3), Eusebius and Victorinus. It points to Irenaeus's statement that the vision was seen “almost in our day, towards the end of Domitian's reign”; widespread imperial-cult pressure in Asia Minor under Domitian, who was addressed as “Dominus et Deus” (Lord and God); the spiritual maturity and decline of the Seven Churches (Laodicea rebuilt and wealthy after the AD 60 earthquake; Ephesus losing its first love); and the Nero Redivivus traditions."]
       ]
     },
@@ -96,7 +96,7 @@
       sQuote: "“And ye shall hear of wars and rumours of wars: see that ye be not troubled: for all these things must come to pass, but the end is not yet. For nation shall rise against nation, and kingdom against kingdom.” (Matt 24:6–7)",
       sNote: "Jesus warned of rising wars and upheaval before the end of the Temple age.",
       hText: "A string of corrupt Roman procurators (governors) pushed the Jewish people toward hostility with Rome, and Judea was deeply polarized between moderates and the militant Zealots. Gessius Florus, procurator AD 64–66, drove Israel to the boiling point. In the fall of AD 66 a few incidents in Caesarea spread to Jerusalem, and open revolt broke out.",
-      witnesses: "Josephus, Wars 2.14; Tacitus, Histories 5.9–10; Bruce Gore, “The Fall of Jerusalem and the Apocalypse”"
+      witnesses: "Josephus, Wars 2.14; Tacitus, Histories 5.9–10"
     },
     {
       id: "florus", n: 5, short: "Temple Treasury — Florus's Raid", lat: 31.7775, lon: 35.2345, labelOffset: [-120, -70], labelH: "RIGHT", labelV: "BOTTOM", color: "#ef4444",
@@ -106,7 +106,7 @@
       sQuote: "“Behold, your house is left unto you desolate.” (Matt 23:38) · “For these be the days of vengeance, that all things which are written may be fulfilled.” (Luke 21:22)",
       sNote: "The Temple itself became the scene of sacrilege and bloodshed as the “days of vengeance” drew near.",
       hText: "Florus plundered the Temple treasury, taking money from it, and in AD 66 gratuitously killed about 3,600 peaceful Jewish citizens, a reign of terror. His actions gave the Zealots growing support. The Jewish people drove the Roman garrison out of Jerusalem, and Herod Agrippa II, the seventh and last of the Herods, and Bernice were forced to flee to Rome, where they lived out their days.",
-      witnesses: "Tacitus (the Temple plunder, noted by Gore as coming from the Roman historian); Josephus, Wars 2.14–15; Bruce Gore"
+      witnesses: "Tacitus (the Temple plunder, the Roman historian); Josephus, Wars 2.14–15"
     },
     {
       id: "cestius", n: 6, short: "★ Jerusalem Surrounded — Cestius Gallus", lat: 31.7700, lon: 35.2230, labelOffset: [-130, -10], labelH: "RIGHT", labelV: "CENTER", color: "#dc2626", highlight: "Jerusalem Surrounded",
@@ -117,7 +117,7 @@
       sNote: "Jesus gave the sign: Jerusalem surrounded by armies. Matthew 24:15–16 adds, “When ye therefore shall see the abomination of desolation… flee into the mountains.”",
       hText: "Cestius Gallus, the Roman governor of Syria, marched south and put Jerusalem under siege. He had the city locked up tight and looked ready to starve it out. Then, after 6 days, for reasons that remain a historical mystery, he withdrew and his forces left with him. The Zealots took the withdrawal as divine intervention.",
       signBox: "Cestius Gallus's sudden, unexplained withdrawal from Jerusalem in November AD 66 was the exact sign Jesus foretold — “when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. Then let them which are in Judaea flee to the mountains” (Luke 21:20–21; Matt 24:15–16). When the surrounding army left, Jerusalem's Christians had their open window to flee across the Jordan to Pella — right as the Jewish rebels chased and ambushed Gallus's retreating legion (XII Fulminata) at Beth-Horon, and before Vespasian (AD 67) and Titus (AD 70) returned.",
-      witnesses: "Josephus, Wars 2.19; Eusebius, Church History 3.5.3; Bruce Gore"
+      witnesses: "Josephus, Wars 2.19; Eusebius, Church History 3.5.3"
     },
     {
       id: "beth-horon", n: 7, short: "Beth-Horon — Defeat of Cestius", lat: 31.8760, lon: 35.1170, color: "#b91c1c",
@@ -127,7 +127,7 @@
       sQuote: "“Ye shall hear of wars and rumours of wars… but the end is not yet.” (Matt 24:6) · “Then let them which be in Judaea flee into the mountains.” (Matt 24:16)",
       sNote: "The Zealot victory convinced Jerusalem that God would fight for Israel; the Christians read the same events as the warning to flee.",
       hText: "The Zealots mustered forces, chased the retreating Romans, and won a conspicuous victory at the Battle of Beth-Horon, leaving several thousand Roman bodies in the pass. Rome\'s Twelfth Legion, Legio XII Fulminata (armed with lightning), bore the brunt of the retreat: Josephus counts about 5,300 Roman infantry and 380 cavalry killed, nearly 6,000 Roman troops, and records that the Jews captured the legion\'s eagle standard, a humiliation Rome rarely suffered. The moderates in Jerusalem were fully discredited and the militant Zealots took control, locking the city into revolt. This pause, while the Zealots pursued Gallus, opened the window for the Christians to escape.",
-      witnesses: "Josephus, Wars 2.19.8–9 (XII Fulminata, the eagle, about 5,300 foot and 380 horse lost); Bruce Gore"
+      witnesses: "Josephus, Wars 2.19.8–9 (XII Fulminata, the eagle, about 5,300 foot and 380 horse lost)"
     },
     {
       id: "escape", n: 8, short: "★ Christians Leaving Before Rome Returned", lat: 31.7860, lon: 35.2470, labelOffset: [130, 30], labelH: "LEFT", labelV: "CENTER", color: "#22c55e", highlight: "Christians Leaving Before Rome Returned",
@@ -137,7 +137,7 @@
       sQuote: "“When ye shall see Jerusalem compassed with armies… then let them which are in Judaea flee to the mountains.” (Luke 21:20–21) · “Pray ye that your flight be not in the winter, neither on the sabbath day.” (Matt 24:20) · “Come out of her, my people, that ye be not partakers of her sins.” (Rev 18:4)",
       sNote: "Jesus told His followers to flee the moment they saw Jerusalem surrounded. The command seemed impossible until the besieging army unexpectedly left.",
       hText: "The Christians in Jerusalem remembered Jesus' words from the Olivet Discourse. They saw Jerusalem surrounded by armies, and then, for no apparent reason, the armies left. Every last one of them left town before Rome returned under Vespasian and Titus. Many went north toward Syria and Antioch, most went south into the Judean Wilderness and Idumea, some went into Egypt, and the church settled at Pella across the Jordan. At the same time, thousands of Jewish refugees fled into Jerusalem, believing it would be safe. The Christians escaped the horrific savagery unleashed on Jerusalem over the next several years.",
-      witnesses: "Eusebius, Church History 3.5.3; Josephus, Wars 2.19.6–7; Bruce Gore (both lectures)",
+      witnesses: "Eusebius, Church History 3.5.3; Josephus, Wars 2.19.6–7",
       signBox: "The sign was Cestius Gallus. His sudden, unexplained withdrawal from Jerusalem in November AD 66 was exactly what Jesus foretold in Luke 21:20–21 and Matthew 24:15–16 — Jerusalem compassed with armies, then the chance to flee. While the Jewish rebels chased Gallus's retreating legion and ambushed it at Beth-Horon, the Christians left Jerusalem and crossed the Jordan to Pella, before Vespasian returned in AD 67 and Titus came back in AD 70.",
     },
     {
@@ -159,7 +159,7 @@
       sQuote: "“And the second angel sounded, and as it were a great mountain burning with fire was cast into the sea: and the third part of the sea became blood; And the third part of the creatures which were in the sea… died.” (Rev 8:8–9) · “There shall be… great distress in the land, and wrath upon this people.” (Luke 21:23)",
       sNote: "Revelation's images of blood in the waters match the eyewitness descriptions of the Galilee slaughter.",
       hText: "Nero summoned Vespasian, the most competent general in the Roman world, who mustered about 60,000 elite, disciplined troops. Starting in Galilee in AD 67, he worked systematically south toward Jerusalem, crushing each town in a scorched-earth bloodbath. Josephus describes bloated bodies floating on the Sea of Galilee and blood flowing down the Jordan River. Thousands of Jewish people fled ahead of him into Jerusalem, which became bloated and overpopulated.",
-      witnesses: "Josephus, Wars 3.10.9 (Sea of Galilee); Bruce Gore"
+      witnesses: "Josephus, Wars 3.10.9 (Sea of Galilee)"
     },
     {
       id: "jotapata", n: 11, short: "Jotapata (Yodfat) — Josephus Surrenders", lat: 32.837, lon: 35.273, color: "#ef4444",
@@ -236,7 +236,7 @@
       sQuote: "“For the days shall come upon thee, that thine enemies shall cast a trench about thee, and compass thee round, and keep thee in on every side.” (Luke 19:43) · “Their torment was as the torment of a scorpion… and their power was to hurt men five months.” (Rev 9:5, 10)",
       sNote: "Jesus foretold Jerusalem compassed on every side with siege works; Revelation highlights a five-month period.",
       hText: "Vespasian left his son Titus to finish the war, but took the best troops with him to Rome, so Titus hired mercenaries. Titus laid siege to Jerusalem in April AD 70, the second time the city was completely besieged. Jerusalem fell only five months later, a period Revelation makes prominent mention of.",
-      witnesses: "Josephus, Wars 5.1–2; Bruce Gore"
+      witnesses: "Josephus, Wars 5.1–2"
     },
     {
       id: "famine", n: 18, short: "★ Famine & Worst Tribulation", lat: 31.7660, lon: 35.2380, labelOffset: [0, 80], labelH: "CENTER", labelV: "TOP", color: "#991b1b", highlight: "Worst Tribulation Ever & Famine",
@@ -246,7 +246,7 @@
       sQuote: "“There shall be famines, and pestilences, and earthquakes, in divers places.” (Matt 24:7) · “For then shall be great tribulation, such as was not since the beginning of the world to this time, no, nor ever shall be.” (Matt 24:21) · “Thou shalt eat the fruit of thine own body, the flesh of thy sons and of thy daughters… in the siege.” (Deut 28:53) · “Daughters of Jerusalem, weep not for me, but weep for yourselves, and for your children.” (Luke 23:28)",
       sNote: "Jesus foretold famine and a tribulation greater than any before or after; Moses foretold parents eating their own children in the siege.",
       hText: "Jerusalem was heavily provisioned and could have survived a siege for several years. But during the internal civil war the Zealot factions burned the stored food to force a violent response, turning years of provisions into a crisis overnight. The famine became unspeakable, with well-documented cannibalism, including parents eating their children. Josephus, an eyewitness, gives an extensive account, including Mary of Bethezuba, and calls Jerusalem's suffering unmatched. Josephus counts about 1.1 million dead and 97,000 taken captive.",
-      witnesses: "Josephus, Wars 5.1.4 (food burned), 5.10 & 6.3.4 (Mary of Bethezuba), 6.9.3 (death toll); Bruce Gore"
+      witnesses: "Josephus, Wars 5.1.4 (food burned), 5.10 & 6.3.4 (Mary of Bethezuba), 6.9.3 (death toll)"
     },
     {
       id: "temple", n: 19, short: "Herod's Temple Burned", lat: 31.7786, lon: 35.2362, labelOffset: [120, -70], labelH: "LEFT", labelV: "BOTTOM", color: "#f59e0b",
@@ -256,7 +256,7 @@
       sQuote: "“See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down.” (Matt 24:2) · “And shall lay thee even with the ground, and thy children within thee.” (Luke 19:44) · “The people of the prince that shall come shall destroy the city and the sanctuary.” (Dan 9:26)",
       sNote: "Jesus foretold that not one stone of the Temple would be left upon another.",
       hText: "In August AD 70 the walls were breached. The mercenaries with Titus went wild looting, burning and pillaging, and Herod's Temple was set on fire and fully destroyed, fulfilling Jesus' words that not one stone would be left upon another and “your house is left unto you desolate.” Titus was very upset; he had wanted to preserve the Temple as one of the most magnificent structures of the ancient world. It was the paradigm-changing moment when the Old Covenant era and temple-centric worship came to a definitive end, and the Temple has never been rebuilt.",
-      witnesses: "Josephus, Wars 6.4; 6.9.1; 7.1.1; Bruce Gore",
+      witnesses: "Josephus, Wars 6.4; 6.9.1; 7.1.1",
       signBox: "Nearly four years before this destruction, Cestius Gallus surrounded Jerusalem and then suddenly, without explanation, withdrew. That withdrawal was the sign Jesus gave: “when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. Then let them which are in Judaea flee to the mountains” (Luke 21:20–21; Matt 24:15–16). As the Jewish rebels chased and ambushed Gallus's retreating legion at Beth-Horon, Jerusalem's Christians fled across the Jordan to Pella — before Vespasian (AD 67) and Titus (AD 70) returned. Eusebius records that the Christians of Jerusalem left for Pella before the war.",
       antoniaBox: true
     },
@@ -278,7 +278,7 @@
       sQuote: "“Jerusalem shall be trodden down of the Gentiles, until the times of the Gentiles be fulfilled.” (Luke 21:24) · “The kings of the earth… shall bewail her, and lament for her, when they shall see the smoke of her burning.” (Rev 18:9)",
       sNote: "The Temple's treasures were carried off to Rome, where they are still carved in stone.",
       hText: "Titus celebrated his triumph in AD 71. The Arch of Titus, built for his triumph, still shows the artifacts taken from the Temple: the seven-branched lampstand (menorah) and the table of showbread. Other artifacts were taken to Rome and many were melted down. Tacitus tells us Titus did not view this as a great victory; he felt the catastrophe was so horrific that it must have been the judgment of the Jewish God.",
-      witnesses: "Arch of Titus (Rome); Tacitus; Josephus, Wars 7.5; Bruce Gore"
+      witnesses: "Arch of Titus (Rome); Tacitus; Josephus, Wars 7.5"
     },
     {
       id: "machaerus", n: 22, short: "Machaerus — Bassus's Siege", lat: 31.5667, lon: 35.6236, color: "#b91c1c",
@@ -439,7 +439,7 @@
     out.push('<div class="fjo-banner-title">Olivet Discourse: Destruction of the Temple (AD 70), Not a Future Tribulation</div>');
     out.push('<p>Jesus spoke Matthew 24, Mark 13, and Luke 21 directly in answer to the disciples admiring Herod&rsquo;s Temple (<b>Matt 24:1&ndash;3; Mark 13:1&ndash;4; Luke 21:5&ndash;7</b>). He explicitly sealed the timeframe: <q>This generation shall not pass, till all these things be fulfilled</q> (<b>Matt 24:34; Mark 13:30; Luke 21:32</b>). Spoken in <b>AD 30</b> and fulfilled in <b>AD 70</b> &mdash; <b>40 years</b>, one biblical generation.</p>');
     out.push('<p class="fjo-parallel"><b>Key Gospel parallel:</b> <b>Luke 21:20</b> explicitly defines <b>Matthew 24:15 / Mark 13:14&rsquo;s</b> &ldquo;abomination of desolation&rdquo; as <q>when ye shall see Jerusalem compassed with armies</q> &mdash; the Roman legions surrounding Jerusalem in AD 66&ndash;70.</p>');
-    out.push('<p class="fjo-gore"><b>Bruce Gore &mdash; Apocalypse in Space and Time:</b> Gore reads the Olivet Discourse and Revelation together in their first-century setting. The disciples&rsquo; question was about the Temple they were looking at, and Jesus answered that it would fall within that generation &mdash; fulfilled when Rome destroyed Jerusalem and the Temple in AD 70, not in a distant future tribulation.</p>');
+    out.push('<p class="fjo-setting"><b>First-century setting:</b> The Olivet Discourse and Revelation are read together in their first-century setting. The disciples&rsquo; question was about the Temple they were looking at, and Jesus answered that it would fall within that generation &mdash; fulfilled when Rome destroyed Jerusalem and the Temple in AD 70, not in a distant future tribulation.</p>');
     out.push('</div>');
     out.push('<div class="fjo-table-wrap"><table class="fjo-table"><thead><tr><th>Prophecy Topic</th><th>&#128220; Scripture (Matt 24 · Mark 13 · Luke 21)</th><th>&#127963; What Actually Happened (AD 30&ndash;70 + Eyewitnesses)</th></tr></thead><tbody>');
     OLIVET_ROWS.forEach(function (r, i) {
@@ -457,7 +457,7 @@
         '</tr>');
     });
     out.push('</tbody></table></div>');
-    out.push('<div class="fjo-foot">Josephus, a Jewish commander who surrendered to Rome and witnessed the siege, recorded these events in <i>The Jewish War</i> and <i>The Antiquities of the Jews</i>. Framing follows Bruce Gore&rsquo;s <i>Apocalypse in Space and Time</i> and his lectures on the Fall of Jerusalem.</div>');
+    out.push('<div class="fjo-foot">Josephus, a Jewish commander who surrendered to Rome and witnessed the siege, recorded these events in <i>The Jewish War</i> and <i>The Antiquities of the Jews</i>. These events are set alongside the Olivet Discourse and Revelation in their first-century setting.</div>');
     out.push('</div>');
     return out.join("");
   }
@@ -761,6 +761,325 @@
     return "";
   }
 
+  // Captioned local historical visuals for each stage.
+  var FJ_HISTORICAL_VISUALS = {
+    "rome-fire": [
+      {
+        "src": "/bible-release5/img/rome-fire.jpg",
+        "caption": "The Fire of Rome",
+        "kind": "art",
+        "width": 720,
+        "height": 579
+      },
+      {
+        "src": "/bible-release5/img/nero.webp",
+        "caption": "Bust of Nero",
+        "kind": "bust",
+        "width": 558,
+        "height": 760
+      }
+    ],
+    "patmos": [
+      {
+        "src": "/bible-pictures/img/john-writing-revelation-patmos.jpg",
+        "caption": "John writing the Revelation on Patmos",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "false-messiahs": [
+      {
+        "src": "/bible-release5/img/josephus-title.jpg",
+        "caption": "Title page of the English edition of Josephus — London, 1602",
+        "kind": "art",
+        "width": 534,
+        "height": 800
+      }
+    ],
+    "caesarea": [
+      {
+        "src": "/bible-pictures/img/empire-caesarea-maritima-ruins.jpg",
+        "caption": "Ruins of Caesarea Maritima",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "florus": [
+      {
+        "src": "/bible-pictures/img/ancient-biblical-coins-weights-shekel.jpg",
+        "caption": "Ancient coins, weights, and Temple shekels",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/bible-pictures/img/herod-rebuilding-second-temple.jpg",
+        "caption": "Herod’s Temple under construction",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "cestius": [
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      }
+    ],
+    "beth-horon": [
+      {
+        "src": "/bible-pictures/img/judas-maccabeus-beth-horon-166bc.jpg",
+        "caption": "The Pass of Beth-horon, where Jewish forces had defeated invading armies before the ambush of Cestius Gallus",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      }
+    ],
+    "escape": [
+      {
+        "src": "/bible-pictures/img/cestius-gallus-retreat-pella.jpg",
+        "caption": "Christians leave Jerusalem after the withdrawal of Cestius Gallus and flee to Pella (Luke 21:20–21)",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "signs": [
+      {
+        "src": "/bible-pictures/img/ancient-jerusalem-second-temple-model.jpg",
+        "caption": "Jerusalem and the Second Temple, where Josephus recorded heavenly signs",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/bible-release5/img/josephus-title.jpg",
+        "caption": "Title page of the English edition of Josephus — London, 1602",
+        "kind": "art",
+        "width": 534,
+        "height": 800
+      }
+    ],
+    "galilee": [
+      {
+        "src": "/bible-release5/img/vespasian.webp",
+        "caption": "Bust of Vespasian",
+        "kind": "bust",
+        "width": 380,
+        "height": 760
+      },
+      {
+        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+        "caption": "Ancient Roman road through the land",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "jotapata": [
+      {
+        "src": "/bible-pictures/img/jerusalem-jotapata.jpg",
+        "caption": "Ruins of ancient Jotapata in Galilee, besieged by Vespasian in AD 67",
+        "kind": "art",
+        "width": 800,
+        "height": 578
+      },
+      {
+        "src": "/bible-release5/img/josephus-title.jpg",
+        "caption": "Title page of the English edition of Josephus — London, 1602",
+        "kind": "art",
+        "width": 534,
+        "height": 800
+      }
+    ],
+    "tarichaeae": [
+      {
+        "src": "/bible-pictures/img/jordan-river-sea-of-galilee-waters.jpg",
+        "caption": "The Jordan River and the Sea of Galilee",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "tabor": [
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      },
+      {
+        "src": "/bible-pictures/img/ancient-roman-road-via-maris.jpg",
+        "caption": "Ancient Roman road through Galilee and Judea",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gamla": [
+      {
+        "src": "/bible-pictures/img/intertest-gamla.jpg",
+        "caption": "Ancient Gamla, the fortified town on a ridge of the Golan",
+        "kind": "art",
+        "width": 800,
+        "height": 598
+      },
+      {
+        "src": "/bible-release5/img/titus.webp",
+        "caption": "Bust of Titus",
+        "kind": "bust",
+        "width": 507,
+        "height": 760
+      }
+    ],
+    "civil-war": [
+      {
+        "src": "/bible-pictures/img/ancient-jerusalem-second-temple-model.jpg",
+        "caption": "Jerusalem and the Second Temple",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "wars-rumors": [
+      {
+        "src": "/bible-release5/img/galba-coin.jpg",
+        "caption": "Gold aureus of Emperor Galba, AD 68–69",
+        "kind": "coin",
+        "width": 720,
+        "height": 729
+      },
+      {
+        "src": "/bible-release5/img/vespasian.webp",
+        "caption": "Bust of Vespasian",
+        "kind": "bust",
+        "width": 380,
+        "height": 760
+      }
+    ],
+    "siege": [
+      {
+        "src": "/bible-release5/img/titus.webp",
+        "caption": "Bust of Titus",
+        "kind": "bust",
+        "width": 507,
+        "height": 760
+      },
+      {
+        "src": "/bible-pictures/img/antonia-retaining-wall.jpg",
+        "caption": "Temple platform retaining wall and the Antonia Fortress",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "famine": [
+      {
+        "src": "/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg",
+        "caption": "The fall of Jerusalem in AD 70",
+        "kind": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "temple": [
+      {
+        "src": "/bible-release5/img/jerusalem.webp",
+        "caption": "The destruction of the Temple of Jerusalem",
+        "kind": "art",
+        "width": 720,
+        "height": 518
+      }
+    ],
+    "captives": [
+      {
+        "src": "/bible-release5/img/judea-capta.jpg",
+        "caption": "Judea Capta coin of Vespasian — Münzkabinett, Berlin",
+        "kind": "coin",
+        "width": 720,
+        "height": 344
+      },
+      {
+        "src": "/bible-release5/img/menorah.webp",
+        "caption": "Temple menorah carried in triumph — Arch of Titus",
+        "kind": "art",
+        "width": 455,
+        "height": 694
+      }
+    ],
+    "arch": [
+      {
+        "src": "/bible-release5/img/arch-titus.jpg",
+        "caption": "The Arch of Titus in Rome — historical photograph, Library of Congress",
+        "kind": "art",
+        "width": 720,
+        "height": 452
+      },
+      {
+        "src": "/bible-release5/img/menorah.webp",
+        "caption": "Temple menorah carried in triumph — Arch of Titus",
+        "kind": "art",
+        "width": 455,
+        "height": 694
+      },
+      {
+        "src": "/bible-release5/img/titus.webp",
+        "caption": "Bust of Titus",
+        "kind": "bust",
+        "width": 507,
+        "height": 760
+      }
+    ],
+    "machaerus": [
+      {
+        "src": "/bible-release5/img/machaerus.jpg",
+        "caption": "Machaerus fortress above the Dead Sea",
+        "kind": "art",
+        "width": 720,
+        "height": 480
+      }
+    ],
+    "masada": [
+      {
+        "src": "/bible-release5/img/judea-capta.jpg",
+        "caption": "Judea Capta coin of Vespasian — Münzkabinett, Berlin",
+        "kind": "coin",
+        "width": 720,
+        "height": 344
+      },
+      {
+        "src": "/bible-release5/img/eagle.webp",
+        "caption": "Roman golden eagle standard ornament, AD 100–200",
+        "kind": "art",
+        "width": 571,
+        "height": 760
+      }
+    ]
+  };
+
+  function historicalVisualsHtml(p) {
+    var items = FJ_HISTORICAL_VISUALS[p.id] || [];
+    if (!items.length) return "";
+    return '<div class="fj-history-gallery">' + items.map(function (im) {
+      return '<figure class="fj-history-figure fj-history-' + esc(im.kind) + '"><img src="' + esc(im.src) +
+        '" alt="' + esc(im.caption) + '" width="' + esc(im.width) + '" height="' + esc(im.height) +
+        '" loading="lazy" decoding="async"><figcaption>' + esc(im.caption) + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
+
   function cardHtml(p, opts) {
     opts = opts || {};
     var out = [];
@@ -768,6 +1087,7 @@
     out.push('<div class="fj-top"><span class="fj-step">Stage ' + p.n + ' of ' + PINS.length + '</span><span class="fj-date">' + esc(p.date) + '</span></div>');
     if (p.highlight && opts.badge !== false) out.push('<div class="fj-highlight-badge">&#9733; Highlight: ' + esc(p.highlight) + '</div>');
     out.push('<div class="fj-place">' + esc(p.place) + '</div>');
+    out.push(historicalVisualsHtml(p));
     out.push('<div class="fj-olivet-row">' + olivetButtonHtml() + '</div>');
     if (p.dating) {
       out.push('<div class="fj-dating"><div class="fj-dating-title">Dating of Revelation — two views: Nero (c. AD 65–66) vs. Domitian (c. AD 95–96)</div><div class="fj-dating-grid">' +
@@ -775,7 +1095,7 @@
     }
     out.push('<div class="fj-compare">');
     out.push('<div class="fj-box fj-scripture"><div class="fj-box-title">&#128220; What Scripture Said</div><div class="fj-ref">' + esc(p.sRef) + '</div><div class="fj-quote">' + esc(p.sQuote) + '</div>' + (p.sNote ? '<div class="fj-note">' + esc(p.sNote) + '</div>' : "") + '</div>');
-    out.push('<div class="fj-box fj-history"><div class="fj-box-title">&#127963; What Happened (Historical Fulfillment)</div><div class="fj-hdate">' + esc(p.date) + '</div><div class="fj-htext">' + esc(p.hText) + '</div><div class="fj-wit"><b>Witnesses:</b> ' + esc(p.witnesses) + '</div></div>');
+    out.push('<div class="fj-box fj-history"><div class="fj-box-title">&#127963; What Happened (Historical Fulfillment)</div><div class="fj-hdate">' + esc(p.date) + '</div><div class="fj-htext">' + esc(p.hText) + '</div>' + (p.witnesses ? '<div class="fj-wit"><b>Witnesses:</b> ' + esc(p.witnesses) + '</div>' : '') + '</div>');
     out.push('</div>');
     // GS-297: dedicated callout boxes.
     if (p.signBox) out.push('<div class="fj-x fj-sign"><div class="fj-x-title">&#9733; Cestius Gallus Was the Sign When the Christians Left</div><div>' + esc(p.signBox) + '</div></div>');

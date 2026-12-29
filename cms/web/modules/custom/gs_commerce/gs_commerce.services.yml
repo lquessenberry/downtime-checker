@@ -22,6 +22,11 @@ services:
     arguments: ['@current_route_match', '@path.matcher']
     tags:
       - { name: event_subscriber }
+  gs_commerce.native_guard:
+    class: Drupal\gs_commerce\EventSubscriber\NativeCommerceGuard
+    arguments: ['@current_user']
+    tags:
+      - { name: event_subscriber }
   logger.channel.gs_commerce:
     parent: logger.channel_base
     arguments: ['gs_commerce']

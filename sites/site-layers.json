@@ -502,7 +502,7 @@
     },
     {
       "group": "bible-study-tools",
-      "name": "Genealogy of Jesus: Matthew vs. Luke",
+      "name": "Jesus, Mary & Joseph Genealogy Family Trees",
       "attrs": "data-xl-toggle=btl-jesus-genealogy data-xl-sub=Study Tools & Timelines"
     },
     {
@@ -562,8 +562,8 @@
     },
     {
       "group": "bible-prophecy",
-      "name": "Nebuchadnezzar's Kingdoms (Babylon → Papal Rome)",
-      "attrs": "data-xl-toggle=bp-nebuchadnezzar-kingdoms data-xl-sub=Daniel 2, 7, 8 & 11"
+      "name": "Kingdoms of Prophecy (Daniel 2, 7, 8, 11 & Revelation 13, 17, 18)",
+      "attrs": "data-xl-toggle=bp-nebuchadnezzar-kingdoms data-xl-sub=Daniel 2, 7, 8 & 11 · Revelation 13, 17 & 18"
     },
     {
       "group": "bible-prophecy",
@@ -572,13 +572,28 @@
     },
     {
       "group": "bible-prophecy",
+      "name": "Daniel 11: Kings of the North & South (539–164 BC)",
+      "attrs": "data-xl-toggle=bp-daniel-11-north-south data-xl-sub=Daniel 11:1–35 · Scripture vs. History"
+    },
+    {
+      "group": "bible-prophecy",
+      "name": "The 1,260 Prophecy (Days vs. Years)",
+      "attrs": "data-xl-toggle=bp-1260-prophecy data-xl-sub=Daniel 12 · Revelation 11–13 · Days vs. Years"
+    },
+    {
+      "group": "bible-prophecy",
+      "name": "Prophecies Fulfilled by Jesus",
+      "attrs": "data-xl-toggle=bp-jesus-fulfilled-prophecies data-xl-sub=365 Old Testament Prophecies · New Testament Fulfillments"
+    },
+    {
+      "group": "bible-prophecy",
       "name": "Fall of Jerusalem & First Jewish–Roman War (AD 64–74)",
       "attrs": "data-xl-toggle=fj-prophecy-fall-jerusalem data-xl-sub=Matthew 24, Luke 21 & Revelation · AD 64–81"
     },
     {
       "group": "bible-prophecy",
-      "name": "Revelation: 7 Churches by Prophetic Era",
-      "attrs": "data-xl-toggle=bp-rev-seven-eras data-xl-sub=Revelation 1–3 · AD 31–Present"
+      "name": "Seven Churches: Historical Cities & Church Ages",
+      "attrs": "data-xl-toggle=bp-rev-seven-eras data-xl-sub=Revelation 1–3 · AD 30–Present"
     },
     {
       "group": "bible-era-4",
@@ -602,7 +617,7 @@
     },
     {
       "group": "bible-era-6",
-      "name": "Daniel's Kingdoms: Rome, 10 Divisions & Papal Rome (168 BC–AD 1798)",
+      "name": "Daniel's Kingdoms: Rome, 10 Divisions & Medieval Christendom (168 BC–AD 1500)",
       "attrs": "data-xl-toggle=bp-age-rome-divided data-xl-sub=Prophetic Empires"
     },
     {
@@ -846,6 +861,11 @@
       "group": "paranormal",
       "name": "NANDI BEAR (EAST AFRICA)",
       "attrs": "data-layer-toggle=crnandibear"
+    },
+    {
+      "group": "paranormal",
+      "name": "UFO SIGHTINGS",
+      "attrs": "data-layer-toggle=ufo"
     }
   ],
   "globalsims": [
@@ -908,6 +928,16 @@
   "globalwarhistory": [
     {
       "group": "history-archaeology",
+      "name": "Military History and Historical Context",
+      "attrs": "data-xl-toggle=war-web-history data-xl-sub=War History"
+    },
+    {
+      "group": "conflict-military",
+      "name": "World Wars and Battles",
+      "attrs": "data-xl-toggle=war-web-conflicts data-xl-sub=War History"
+    },
+    {
+      "group": "history-archaeology",
       "name": "American Civil War Part 1 (1861-1863)",
       "attrs": "data-xl-toggle=cp-american-civil-war-part-1 data-xl-sub=Battles, Wars & Conquerors"
     },
@@ -968,11 +998,6 @@
     },
     {
       "group": "conflict-military",
-      "name": "Global Five Eyes STONEGHOST Surveillance Network",
-      "attrs": "data-xl-toggle=cp-five-eyes-signals-network data-xl-sub=Radar, Air Defense & Drones"
-    },
-    {
-      "group": "conflict-military",
       "name": "Global Lasers and Directed-Energy Weapons",
       "attrs": "data-xl-toggle=cp-global-lasers-directed-energy data-xl-sub=Radar, Air Defense & Drones"
     },
@@ -1002,49 +1027,29 @@
       "attrs": "data-xl-toggle=cp-uav-drone-strikes-pakistan data-xl-sub=Radar, Air Defense & Drones"
     },
     {
-      "group": "conflict-military",
-      "name": "UAV Drones over the USA",
-      "attrs": "data-xl-toggle=cp-uav-drones-over-usa data-xl-sub=Radar, Air Defense & Drones"
-    },
-    {
-      "group": "transportation",
+      "group": "history-archaeology",
       "name": "Malaysia Airlines MH17 Shot Down by SA-11 Buk (2014)",
       "attrs": "data-xl-toggle=cp-mh17-shootdown-2014 data-xl-sub=Historic Air & Rail Disasters"
     },
     {
-      "group": "environment-energy",
+      "group": "conflict-military",
       "name": "2017 North Korean Nuclear Test Mountain Collapse",
       "attrs": "data-xl-toggle=cp-north-korea-2017-test-collapse data-xl-sub=Nuclear Disasters & Tests"
     },
     {
-      "group": "environment-energy",
+      "group": "conflict-military",
       "name": "Global Nuclear Detonations and Test Sites",
       "attrs": "data-xl-toggle=cp-global-nuclear-detonations data-xl-sub=Nuclear Disasters & Tests"
     },
     {
-      "group": "environment-energy",
+      "group": "history-archaeology",
       "name": "Global Nuclear Nightmares (Hibakusha)",
       "attrs": "data-xl-toggle=cp-global-nuclear-nightmares-hibakusha data-xl-sub=Nuclear Disasters & Tests"
     },
     {
-      "group": "militias",
-      "name": "INACTIVE GROUPS",
-      "attrs": "data-layer-toggle=militiainactive"
-    },
-    {
-      "group": "militias",
-      "name": "LOCAL GROUPS",
-      "attrs": "data-layer-toggle=militialocal"
-    },
-    {
-      "group": "militias",
-      "name": "NATIONAL GROUPS",
-      "attrs": "data-layer-toggle=militianational"
-    },
-    {
-      "group": "militias",
-      "name": "STATEWIDE GROUPS",
-      "attrs": "data-layer-toggle=militiastate"
+      "group": "history-archaeology",
+      "name": "Classic European Castles",
+      "attrs": "data-xl-toggle=cp-classic-european-castles data-xl-sub=Ancient Ruins, Castles & Ghost Towns"
     }
   ],
   "globalhistory": [
@@ -1312,191 +1317,6 @@
       "group": "history-archaeology",
       "name": "WWII Battles: The Western Front (1939-1945)",
       "attrs": "data-xl-toggle=cp-wwii-western-front-battles data-xl-sub=Battles, Wars & Conquerors"
-    },
-    {
-      "group": "transportation",
-      "name": "Commercial Propeller-Driven Airplane Crashes (1920-1960)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-1920-1960 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Commercial Aviation Crashes (1961-1970)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-1961-1970 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Commercial Aviation Crashes (1971-1980)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-1971-1980 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Commercial Aviation Crashes (1981-1990)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-1981-1990 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Commercial Aviation Crashes (1991-2000)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-1991-2000 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Commercial Aviation Crashes (2001-2010)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-2001-2010 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Commercial Aviation Crashes (2011-2013)",
-      "attrs": "data-xl-toggle=cp-aviation-crashes-2011-2013 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Great Train Wrecks (1930-1949)",
-      "attrs": "data-xl-toggle=cp-train-wrecks-1930-1949 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Global Plane Wrecks and Boneyards Seen by Satellite",
-      "attrs": "data-xl-toggle=cp-plane-wrecks-satellite data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Great Train Wrecks (1830-1930)",
-      "attrs": "data-xl-toggle=cp-train-wrecks-1830-1930 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Great Train Wrecks (2010-2014)",
-      "attrs": "data-xl-toggle=cp-train-wrecks-2010-2014 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "transportation",
-      "name": "Malaysia Airlines MH17 Shot Down by SA-11 Buk (2014)",
-      "attrs": "data-xl-toggle=cp-mh17-shootdown-2014 data-xl-sub=Historic Air & Rail Disasters"
-    },
-    {
-      "group": "environment-energy",
-      "name": "1979 Three Mile Island Meltdown",
-      "attrs": "data-xl-toggle=cp-three-mile-island-1979 data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "1986 Chernobyl Radioactive Fallout",
-      "attrs": "data-xl-toggle=cp-chernobyl-1986-fallout data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "1986 Chernobyl Reactor Meltdown",
-      "attrs": "data-xl-toggle=cp-chernobyl-1986-meltdown data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "2011 Fukushima Daiichi Radioactive Fallout",
-      "attrs": "data-xl-toggle=cp-fukushima-2011-fallout data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "2011 Fukushima Daiichi Reactor Meltdown",
-      "attrs": "data-xl-toggle=cp-fukushima-2011-meltdown data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "2014 Honeywell UF6 Processing Facility Radiation Release",
-      "attrs": "data-xl-toggle=cp-honeywell-uf6-2014 data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "2017 North Korean Nuclear Test Mountain Collapse",
-      "attrs": "data-xl-toggle=cp-north-korea-2017-test-collapse data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "2018 Westinghouse Columbia Uranium Leak",
-      "attrs": "data-xl-toggle=cp-westinghouse-columbia-2018-leak data-xl-sub=Nuclear Disasters & Tests"
-    },
-    {
-      "group": "environment-energy",
-      "name": "Global Environmental Disasters",
-      "attrs": "data-xl-toggle=cp-global-environmental-disasters data-xl-sub=Pollution & Toxic Sites"
-    },
-    {
-      "group": "environment-energy",
-      "name": "Global Worst Oil Spill Disasters",
-      "attrs": "data-xl-toggle=cp-global-worst-oil-spills data-xl-sub=Oil, Gas, Coal & Fracking"
-    },
-    {
-      "group": "health",
-      "name": "Global Candida auris Outbreaks",
-      "attrs": "data-xl-toggle=cp-candida-auris-outbreaks data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "health",
-      "name": "Global SARS Outbreak (2002-2003)",
-      "attrs": "data-xl-toggle=cp-global-sars-outbreak data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "health",
-      "name": "Mad Cow Disease (BSE) Outbreaks",
-      "attrs": "data-xl-toggle=cp-mad-cow-disease-outbreaks data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "health",
-      "name": "Middle East Respiratory Syndrome (MERS) Outbreaks",
-      "attrs": "data-xl-toggle=cp-mers-outbreaks data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "health",
-      "name": "Spread of Ebola Outbreaks (1976-2015)",
-      "attrs": "data-xl-toggle=cp-ebola-outbreaks-1976-2015 data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "health",
-      "name": "U.S. Fungal Meningitis Outbreak (2012-2013)",
-      "attrs": "data-xl-toggle=cp-us-meningitis-outbreak-2012 data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "health",
-      "name": "U.S. Measles Outbreaks (2012-2019)",
-      "attrs": "data-xl-toggle=cp-us-measles-outbreaks-2012-2019 data-xl-sub=Historic Disease Outbreaks"
-    },
-    {
-      "group": "government-infrastructure",
-      "name": "Effects of a No-Deal Brexit",
-      "attrs": "data-xl-toggle=cp-brexit-no-deal-effects data-xl-sub=Government, Borders & Society"
-    },
-    {
-      "group": "government-infrastructure",
-      "name": "Effects of the U.S. Government Shutdown (2018-2019)",
-      "attrs": "data-xl-toggle=cp-us-government-shutdown-2018-2019 data-xl-sub=Government, Borders & Society"
-    },
-    {
-      "group": "government-infrastructure",
-      "name": "History of Company Towns in the United States",
-      "attrs": "data-xl-toggle=cp-us-company-towns-history data-xl-sub=Government, Borders & Society"
-    },
-    {
-      "group": "government-infrastructure",
-      "name": "Places Affected by the 2013 U.S. Government Shutdown",
-      "attrs": "data-xl-toggle=cp-us-government-shutdown-2013 data-xl-sub=Government, Borders & Society"
-    },
-    {
-      "group": "government-infrastructure",
-      "name": "The Italian Renaissance",
-      "attrs": "data-xl-toggle=cp-italian-renaissance data-xl-sub=Government, Borders & Society"
-    },
-    {
-      "group": "government-infrastructure",
-      "name": "U.S. Violence in the Cause for a Purer Community",
-      "attrs": "data-xl-toggle=cp-us-violence-for-purer-community data-xl-sub=Government, Borders & Society"
-    },
-    {
-      "group": "earth-oceans",
-      "name": "Global History of Climate Change (2000-2012)",
-      "attrs": "data-xl-toggle=cp-global-climate-change-history-2000-2012 data-xl-sub=Climate, Biomes & Geology"
-    },
-    {
-      "group": "earth-oceans",
-      "name": "Global Origins of Darwin's The Origin of Species",
-      "attrs": "data-xl-toggle=cp-darwin-origin-of-species data-xl-sub=Climate, Biomes & Geology"
     }
   ],
   "sdr-mesh": [

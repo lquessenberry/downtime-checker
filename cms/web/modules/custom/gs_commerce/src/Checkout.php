@@ -185,51 +185,69 @@ final class Checkout {
    */
   private function sessionCompleted(array $obj): string {
     $meta = is_array($obj['metadata'] ?? NULL) ? $obj['metadata'] : [];
-    $order_id = (int) ($meta['commerce_order_id'] ?? 0);
-    $order = $order_id ? $this->etm->getStorage('commerce_order')->load($order_id) : NULL;
-    $data = $order && method_exists($order, 'get') ? (array) $order->get('data')->first()?->getValue() : [];
-    // Order data field may be a map.
-    if ($order && method_exists($order, 'getData')) {
-      $data = [
-        'offer' => $order->getData('offer'),
-        'email' => $order->getData('email'),
-        'uid' => $order->getData('uid'),
-      ];
+    $ref = is_string($obj['id'] ?? NULL) ? $obj['id'] : '';
+    $order_id = self::metaInt($meta['commerce_order_id'] ?? NULL);
+    $order = ($ref !== '' && $order_id) ? $this->etm->getStorage('commerce_order')->load($order_id) : NULL;
+    if (!$order) {
+      return $this->rejectSession('unknown_order');
     }
-    $offer = is_array($data['offer'] ?? NULL) ? $data['offer'] : [
-      'sku' => (string) ($meta['gs_sku'] ?? ''),
-      'kind' => (string) ($meta['gs_kind'] ?? 'subscription'),
-      'price_cents' => (int) ($obj['amount_total'] ?? 0),
-    ];
-    $email = (string) ($data['email'] ?? $obj['customer_email'] ?? $obj['customer_details']['email'] ?? '');
-    $uid = (int) ($data['uid'] ?? $meta['drupal_uid'] ?? 0);
+    // Only a session this site opened for this order may complete it. Other
+    // environments can share the Stripe test account and reuse these ids.
+    $stored = $order->getData('stripe_session');
+    if (!is_string($stored) || $stored === '' || !hash_equals($stored, $ref)) {
+      return $this->rejectSession('session_mismatch');
+    }
+    $offer = $order->getData('offer');
+    $buyer = self::metaInt($order->getData('uid'));
+    if (!is_array($offer) || $buyer === NULL) {
+      return $this->rejectSession('incomplete_order');
+    }
+    if (self::metaInt($meta['drupal_uid'] ?? NULL) !== $buyer || (int) $order->getCustomerId() !== $buyer) {
+      return $this->rejectSession('user_mismatch');
+    }
+    $reference = $obj['client_reference_id'] ?? NULL;
+    if (($reference !== NULL && $reference !== '' && $reference !== 'commerce-' . $order_id)
+      || (isset($meta['gs_sku']) && $meta['gs_sku'] !== (string) ($offer['sku'] ?? ''))
+      || (isset($meta['gs_kind']) && $meta['gs_kind'] !== (string) ($offer['kind'] ?? ''))) {
+      return $this->rejectSession('order_mismatch');
+    }
+    $email = (string) ($order->getData('email') ?? '');
     // start() stores the signed-in buyer's id (0 when signed out). Only that
     // id may replace subscriptions; an email match only receives access.
-    $buyer = $uid;
+    $uid = $buyer;
     if (!$uid && $email !== '') {
       $found = $this->etm->getStorage('user')->getQuery()->accessCheck(FALSE)->condition('mail', $email)->range(0, 1)->execute();
       $uid = $found ? (int) reset($found) : 0;
     }
-    $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     $stripe = self::stripeRefs($obj) + ['buyer_uid' => $buyer];
-    if ($order && $buyer > 0) {
+    if ($buyer > 0) {
       $qid = \Drupal::keyValue(PlanSwitch::INDEX)->get('cs:' . $ref);
       if ($qid && ($quote = $this->entitlements->planSwitch()->quoteById((string) $qid, $buyer))) {
         $stripe += ['switch_quote' => $quote['id'], 'switch_credit' => (int) $quote['discount']];
       }
     }
-    if ($order) {
-      return $this->completePaid($order, $ref, $offer, $email, $uid, $stripe);
+    return $this->completePaid($order, $ref, $offer, $email, $uid, $stripe);
+  }
+
+  /**
+   * A non-negative id from metadata or order data, or NULL when malformed.
+   */
+  private static function metaInt(mixed $v): ?int {
+    if (is_int($v)) {
+      return $v >= 0 ? $v : NULL;
     }
-    return $this->entitlements->grantPaid([
-      'sku' => (string) ($offer['sku'] ?? ''),
-      'source_sku' => (string) ($offer['source_sku'] ?? $offer['sku'] ?? ''),
-      'email' => $email,
-      'uid' => $uid,
-      'amount_cents' => (int) ($offer['price_cents'] ?? $obj['amount_total'] ?? 0),
-      'kind' => (string) ($offer['kind'] ?? 'subscription'),
-      'gateway_ref' => $ref,
-    ] + $stripe);
+    return is_string($v) && preg_match('/^(0|[1-9][0-9]{0,17})$/D', $v) ? (int) $v : NULL;
+  }
+
+  /**
+   * Ignores a completed session that does not belong to a local order.
+   *
+   * The webhook still answers 200, so Stripe does not keep retrying events
+   * from another environment on the same account.
+   */
+  private function rejectSession(string $reason): string {
+    \Drupal::logger('gs_commerce')->warning('Ignored a completed Stripe Checkout session: @r.', ['@r' => $reason]);
+    return 'rejected';
   }
 
   /**

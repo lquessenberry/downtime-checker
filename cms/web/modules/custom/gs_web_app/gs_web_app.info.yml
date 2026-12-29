@@ -1,0 +1,9 @@
+name: 'Global Status 2D Web App'
+type: module
+description: 'Drupal-owned /app/ 2D Website Views across all 9 Global Status brand domains, inheriting each domain gs_brand_* child theme, attaching interactive Leaflet + Presentation Mode bundles via Drupal libraries, and syncing layer/site catalogs with gs_app_data.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:system
+  - gs_brand_theme:gs_brand_theme
+  - gs_app_data:gs_app_data

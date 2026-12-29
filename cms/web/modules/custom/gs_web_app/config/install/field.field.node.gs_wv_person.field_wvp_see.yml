@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvp_see
+  - node.type.gs_wv_person
+id: node.gs_wv_person.field_wvp_see
+field_name: field_wvp_see
+entity_type: node
+bundle: gs_wv_person
+label: 'Same person as (ID)'
+description: 'For a repeated list entry (e.g. luke-43-david), the ID of the shared record that opens instead.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

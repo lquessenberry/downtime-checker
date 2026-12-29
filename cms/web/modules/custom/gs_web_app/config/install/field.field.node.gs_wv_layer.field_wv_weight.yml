@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_weight
+  - node.type.gs_wv_layer
+id: node.gs_wv_layer.field_wv_weight
+field_name: field_wv_weight
+entity_type: node
+bundle: gs_wv_layer
+label: Order
+description: Lower numbers come first inside a category.
+required: false
+translatable: true
+default_value:
+- value: 10000
+default_value_callback: ''
+settings: {}
+field_type: integer

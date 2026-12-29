@@ -31,6 +31,14 @@ function gs_commerce_enable_stack(): void {
 }
 
 /**
+ * Clears Stripe secrets that older code stored in the gateway config.
+ */
+function gs_commerce_update_11001(): string {
+  $cleared = \Drupal\gs_commerce\GatewaySecrets::scrub();
+  return $cleared ? 'Cleared stored Stripe gateway secrets.' : 'No stored Stripe gateway secrets found.';
+}
+
+/**
  * Implements hook_uninstall().
  *
  * Does not delete gs_billing plans, subscriptions, invoices, or payments.

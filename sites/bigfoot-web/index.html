@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Global Bigfoot Sightings: explore reported Bigfoot sightings and cryptid accounts around the world on an interactive 2D map or 3D globe.">
+<meta name="theme-color" content="#0b1510">
+<title>Global Bigfoot Sightings — Website View</title>
+<link rel="icon" href="/favicon.png?v=__VERSION__" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=__VERSION__">
+<link rel="stylesheet" href="/bigfoot-web/vendor/leaflet.css?v=__VERSION__">
+<link rel="stylesheet" href="/bigfoot-web/web.css?v=__VERSION__">
+<script src="/bigfoot-web/vendor/leaflet.js?v=__VERSION__" defer></script>
+<script src="/bigfoot-web/data/catalog.js?v=__VERSION__" defer></script>
+<script src="/bigfoot-web/web.js?v=__VERSION__" defer></script>
+<link rel="stylesheet" href="/bigfoot-web/presentation.css?v=__VERSION__">
+</head>
+<body data-version="__VERSION__">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="container top-row">
+  <a class="brand" href="/app/" aria-label="Global Bigfoot Sightings Website View"><img src="/site-logo.png?v=__VERSION__" alt="" width="34" height="52"><span><strong>Global Bigfoot Sightings</strong><small>globalbigfootsightings.app</small></span></a>
+  <nav aria-label="Page sections"><a href="#workspace">Map</a><a href="#collections">Collections</a><a href="#reports">Reports</a></nav>
+  <div class="top-actions"><button type="button" class="btn" id="header-board">Discussion Board</button><button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D View</a></div>
+ </div>
+</header>
+<main id="main" class="container" tabindex="-1">
+ <section class="intro">
+  <div><p class="eyebrow">SIGHTINGS &amp; FOLKLORE AROUND THE WORLD</p><h1>Follow the tracks around the world</h1><p id="intro-text">Explore reported Bigfoot sightings, famous encounters and regional cryptid accounts. Read each report here in 2D or open its collection on the 3D globe.</p></div>
+  <div class="stats" id="stats"></div>
+ </section>
+
+ <section id="workspace" class="workspace" aria-label="Interactive sightings map">
+  <div class="workspace-head">
+   <h2>Interactive 2D map</h2>
+   <div class="map-tools">
+    <div class="base-label">Base map</div>
+    <div class="base-switch" id="base-map" role="group" aria-label="Base map">
+     <button type="button" data-base="satellite" aria-pressed="true">Aerial / Satellite</button>
+     <button type="button" data-base="street" aria-pressed="false">Street / Map</button>
+     <button type="button" data-base="topo" aria-pressed="false">Topographic / Terrain</button>
+     <button type="button" data-base="dark" aria-pressed="false">Dark</button>
+    </div>
+    <button type="button" class="btn small" id="grid-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button>
+    <button type="button" class="btn small" id="map-fullscreen-tool" aria-pressed="false">Full screen</button>
+   </div>
+  </div>
+  <div class="filters" role="search" aria-label="Filter sightings">
+   <label class="search-field"><span class="sr">Search sightings</span><input id="search" type="search" autocomplete="off" placeholder="Search places, creatures, dates or reports…" aria-label="Search sightings"></label>
+   <label><span class="sr">Region</span><select id="region" aria-label="Filter by region"></select></label>
+   <label><span class="sr">State or country</span><select id="place-filter" aria-label="Filter by state or country"><option value="">All states &amp; countries</option></select></label>
+   <label><span class="sr">Category</span><select id="category" aria-label="Filter by category">
+    <option value="">All categories</option>
+    <option value="Sighting">Sightings</option>
+    <option value="Sounds heard">Sounds heard</option>
+    <option value="Tracks or sign">Tracks or sign</option>
+    <option value="Report">Other reports</option>
+    <option value="Cryptid account">Cryptid accounts</option>
+    <option value="UFO report">UFO reports</option>
+    <optgroup label="Bigfoot report classification">
+     <option value="class:A">Class A — clear sighting</option>
+     <option value="class:B">Class B — heard or unclear</option>
+     <option value="class:C">Class C — second-hand report</option>
+    </optgroup>
+   </select></label>
+   <button type="button" class="btn small" id="reset-filters">Reset filters</button>
+  </div>
+  <div class="workspace-body">
+   <div class="map-wrap" id="map-wrap">
+    <div id="leaflet-map" aria-label="Interactive 2D sightings map"></div>
+    <div class="map-full-bar" id="map-full-bar" hidden>
+     <select id="full-base-map" aria-label="Full screen base map"><option value="satellite">Aerial / Satellite</option><option value="street">Street / Map</option><option value="topo">Topographic / Terrain</option><option value="dark">Dark</option></select>
+     <button type="button" class="btn small" id="full-grid-toggle" aria-pressed="false">Grid</button>
+     <button type="button" class="btn small" id="map-full-close">Exit full screen</button>
+    </div>
+    <div class="zoom-controls">
+     <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+     <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+     <button type="button" id="zoom-reset" aria-label="Show North America" title="Show North America">⌂</button>
+     <button type="button" id="zoom-world" aria-label="Show the whole world" title="Show the whole world">◎</button>
+     <button type="button" id="map-fullscreen" aria-label="Full screen map" title="Full screen map" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+    </div>
+    <div id="attribution" class="attribution"></div>
+    <div class="map-status" id="map-status" aria-live="polite">Loading sightings…</div>
+   </div>
+   <aside class="discussion" id="discussion" aria-label="Live discussion board">
+    <div class="feed-head"><div><h3>Live Discussion Board</h3><p>Share sightings, sounds and strange encounters.</p></div><span class="feed-live" id="feed-live"><i></i><span>Connecting</span></span></div>
+    <div class="feed-list" id="feed-list"><p class="muted">Loading recent discussions…</p></div>
+    <div class="feed-foot">
+     <button type="button" class="feed-pins" id="feed-pins" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>Show discussion pins on map</button>
+     <div class="feed-actions"><button type="button" class="btn primary" id="feed-open">Open Discussion Board</button><button type="button" class="btn" id="feed-join">Join the Discussion</button></div>
+    </div>
+   </aside>
+  </div>
+  <div class="map-bottom"><div id="legend" class="legend"></div><div class="map-bottom-actions"><button type="button" class="btn small" id="show-cryptids">Show all cryptids</button><button type="button" class="btn small" id="clear-layers">Clear map</button></div></div>
+ </section>
+
+ <section id="collections" aria-labelledby="collections-title">
+  <div class="section-head"><div><h2 id="collections-title">Explore sightings and cryptids</h2><p>Play a collection in 2D, or use its icon to combine collections on the map.</p></div><p id="catalog-count"></p></div>
+  <div class="cards" id="cards"></div>
+  <p class="empty" id="cards-empty" hidden>No collections match these filters.</p>
+ </section>
+
+ <section id="reports" aria-labelledby="reports-title">
+  <div class="section-head"><div><h2 id="reports-title">Browse sighting reports</h2><p id="reports-status" aria-live="polite">Loading reports…</p></div>
+   <div class="report-tools">
+    <select id="report-scope" aria-label="Reports to browse"><option value="active">Collections on the map</option><option value="all">All collections</option></select>
+    <select id="report-sort" aria-label="Sort reports"><option value="default">Default order</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="place">Place A–Z</option></select>
+   </div>
+  </div>
+  <div class="report-grid" id="report-grid"></div>
+  <div class="pagination"><button type="button" class="btn" id="prev-page">Previous</button><span id="page-label"></span><button type="button" class="btn" id="next-page">Next</button></div>
+ </section>
+</main>
+<footer class="container"><span>Each pin represents a report or a traditional account, not a confirmed animal. Illustrations depict the creatures as described in those accounts.</span><nav aria-label="Footer"><a href="/">Home</a><a href="/app/">Website View</a><a href="/app/globe/">3D Globe</a></nav></footer>
+<div id="popups"></div>
+<noscript><p class="container">Enable JavaScript to explore the interactive sightings map.</p></noscript>
+<script src="/bigfoot-web/presentation.js?v=__VERSION__" defer></script>
+<script src="/bigfoot-web/pres.js?v=__VERSION__" defer></script>
+</body>
+</html>
