@@ -102,3 +102,21 @@
 .sdr-onepage .gsr-wb-head .rf-btn { order: 2; margin-right: 0; min-height: 40px; }
 .sdr-onepage .gsr-wb-head .gsr-wb-mute { order: 3; margin-left: auto; min-height: 40px; }
 .sdr-onepage .gsr-wb-head .gsr-wb-close { order: 4; width: 40px; height: 40px; }
+
+/* Invisible native full screen stand-in: tells the popup full screen helper that this
+   page section needs no full screen button of its own. Kept in the layout (not hidden,
+   not display:none) so the helper can measure it. */
+.sdr-onepage .gsr-wb-head { position: relative; }
+.sdr-onepage .gsr-wb-head .sdr-onepage-fs-standin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

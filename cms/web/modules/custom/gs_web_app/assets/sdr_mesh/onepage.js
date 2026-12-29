@@ -79,8 +79,49 @@
     section.classList.toggle("is-mesh", mesh);
   }
 
+  // The shared full screen helper adds its own full screen button to popup title bars and
+  // un-hides it on every scan; hiding it again a moment later made it blink in the header.
+  // A page section has no full screen, so give the workbench header a native "Full screen"
+  // stand-in that the helper recognises (it then removes its own button). The stand-in is
+  // invisible and takes no space. Removed again when the workbench closes, so the globe
+  // view keeps its normal full screen button.
+  function markNativeFs(wb) {
+    var head = wb.querySelector(".gsr-wb-head");
+    if (!head || head.querySelector("[data-onepage-fs-standin]")) return;
+    var m = document.createElement("button");
+    m.type = "button";
+    m.className = "sdr-onepage-fs-standin";
+    m.setAttribute("data-onepage-fs-standin", "");
+    m.setAttribute("aria-label", "Full screen");
+    m.setAttribute("aria-hidden", "true");
+    m.tabIndex = -1;
+    // Placed inline as well as in onepage.css, because dev serves CSS aggregated.
+    // It must sit within 70px of the card top, where the helper looks for native buttons.
+    var st = m.style;
+    head.style.position = head.style.position || "relative";
+    st.position = "absolute";
+    st.top = "0";
+    st.left = "0";
+    st.width = "1px";
+    st.height = "1px";
+    st.padding = "0";
+    st.margin = "0";
+    st.border = "0";
+    st.opacity = "0";
+    st.overflow = "hidden";
+    st.pointerEvents = "none";
+    head.appendChild(m);
+  }
+  function unmarkNativeFs() {
+    document.querySelectorAll("[data-onepage-fs-standin]").forEach(function (m) {
+      if (m.parentNode) m.parentNode.removeChild(m);
+    });
+  }
+
   function dockPopups() {
     if (!open) return;
+    var wbNow = document.getElementById("sdr-workbench");
+    if (wbNow) markNativeFs(wbNow);
     POPUPS.forEach(function (id) {
       var p = document.getElementById(id);
       if (p && p.parentElement !== popSlot) popSlot.appendChild(p);
@@ -127,6 +168,7 @@
     }
     wsAnchor = null;
     if (section) section.hidden = true;
+    unmarkNativeFs();
     document.body.classList.remove("sdr-onepage-open");
     entered = false;
     refreshMap();
