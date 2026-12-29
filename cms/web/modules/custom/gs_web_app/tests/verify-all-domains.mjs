@@ -321,6 +321,7 @@ async function run() {
           const out = {
             cats: document.querySelectorAll('#cards [data-card]').length, layers: A.layers.length, cards: cards.length,
             quick: document.querySelectorAll('#quick [data-quick]').length,
+            chooseBox: document.querySelectorAll('#panel-empty').length + (document.body.textContent.includes('Choose a layer') ? 1 : 0),
             cardPics: cards.every(c => img(c).includes('/sites/default/files/gs/website-view/layers/' + c.dataset.layer + '.webp')),
             allPics: new Set(A.layers.map(l => l.picture)).size === A.layers.length,
             globe: cards.every(c => /sidebar=collapsed/.test((c.querySelector('a[href*="/app/globe/"]') || {}).href || '')),
@@ -347,7 +348,7 @@ async function run() {
           await sleep(200);
           return out;
         })()`);
-        check(gs.cats === 20 && gs.layers > 500 && gs.cards === 12 && gs.more === 24 && gs.quick === 6 && gs.cardPics && gs.allPics && gs.globe && gs.present && gs.hiddenCommunity && gs.community === 7 && gs.bases === 4 && gs.slidePic.includes('/gs/website-view/layers/bases.webp') && gs.slideStatus.includes('Stub records drawn'), '[globalstatus] Incomplete startup: ' + JSON.stringify(gs));
+        check(gs.cats === 20 && gs.layers > 500 && gs.cards === 12 && gs.more === 24 && gs.quick === 0 && gs.chooseBox === 0 && gs.cardPics && gs.allPics && gs.globe && gs.present && gs.hiddenCommunity && gs.community === 7 && gs.bases === 4 && gs.slidePic.includes('/gs/website-view/layers/bases.webp') && gs.slideStatus.includes('Stub records drawn'), '[globalstatus] Incomplete startup: ' + JSON.stringify(gs));
         check(pageErrors.length === 0, '[globalstatus] interaction pageErrors: ' + pageErrors.join(' | '));
       }
       if (spec.key === 'globalbiblehistory') {

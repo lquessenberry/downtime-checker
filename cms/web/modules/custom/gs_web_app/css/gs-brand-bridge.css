@@ -197,3 +197,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* No "Choose a layer" box: while no layer is on, the details panel stays
+   hidden and the 2D map uses the full workspace width. The panel returns
+   with the active layer details as soon as a layer is turned on. */
+.gs-web-app-shell .workspace-body > .panel:has(> #panel-active[hidden]) {
+  display: none;
+}
+
+.gs-web-app-shell .workspace-body:has(> .panel > #panel-active[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
