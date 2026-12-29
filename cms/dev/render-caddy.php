@@ -146,8 +146,7 @@ $inner1
 		# (dev/preview/app-preview.php). Still behind the Drupal login above.
 		@gsdevAppPreview path /_dev/app-preview /_dev/app-preview/*
 		handle @gsdevAppPreview {
-			request_header X-Gsdev-Preview-Uri {http.request.uri}
-			rewrite * /gs-dev-app-preview.php
+			rewrite * /gs-dev-app-preview.php?gsdev_path={http.request.uri.path}&{http.request.uri.query}
 			reverse_proxy 127.0.0.1:{$inner} {
 				header_up -Authorization
 				header_down Cache-Control "public" "private"
