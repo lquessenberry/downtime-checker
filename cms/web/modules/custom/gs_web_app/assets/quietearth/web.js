@@ -803,7 +803,7 @@
   }
   function renderPanel(){
     const has=active.size>0;
-    $("panel-empty").hidden=has;$("panel-active").hidden=!has;
+    $("panel-active").hidden=!has;
     if(!has)return;
     $("active-list").innerHTML=Array.from(active.values()).map(s=>'<div class="active-chip '+(s.L.id===selected?"selected":"")+'"><button type="button" class="select-layer" data-select="'+esc(s.L.id)+'"><span style="color:#22c55e" aria-hidden="true">●</span> '+esc(s.L.name)+'</button><button type="button" class="remove-layer" data-remove="'+esc(s.L.id)+'" aria-label="Turn off '+esc(s.L.name)+'">×</button></div>').join("");
     const s=active.get(selected);if(!s)return;
@@ -1081,7 +1081,6 @@
       $("category-filter").innerHTML='<option value="">All categories</option>'+Object.entries(CATS).map(([g,c])=>'<option value="'+g+'">'+esc(c[0])+'</option>').join("");
       $("nav").innerHTML='<button type="button" class="nav-link active" data-nav="">All layers</button>'+Object.entries(CATS).map(([g,c])=>'<button type="button" class="nav-link" data-nav="'+g+'">'+esc(c[0])+'</button>').join("");
       $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
-      $("quick").innerHTML=[["quakes","Earthquakes"],["radar","Weather radar"],["volcanoes","Volcanoes"],["iss","Space station"]].filter(([k])=>byId.has(k)).map(([k,n])=>'<button type="button" class="btn" data-quick="'+k+'" aria-pressed="false">'+n+'</button>').join("");
       renderCards();fillSubs();renderDirectory();
       const q=new URLSearchParams(location.search);
       if(q.get("base"))setBase(q.get("base"));

@@ -355,7 +355,6 @@ function sync(force){
  $("open-globe").href=globeUrl(ids);
  if(!force&&sig===lastSync)return;
  lastSync=sig;
- $("panel-empty").hidden=active.length>0;
  $("panel-active").hidden=active.length===0;
  if(!active.some(l=>l.id===selected))selected=active.length?active[active.length-1].id:null;
  $("active-list").innerHTML=active.map(l=>'<div class="active-row'+(l.id===selected?" selected":"")+'"><button type="button" class="active-name" data-select="'+l.id+'">'+icon+'<span>'+esc(l.title)+'</span><small>'+esc(l.type==="sdr"?"":statusOf(l))+'</small></button><button type="button" class="active-off" data-off="'+l.id+'" aria-label="Turn off '+esc(l.title)+'">×</button></div>').join("");

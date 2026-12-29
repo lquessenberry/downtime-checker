@@ -816,7 +816,7 @@
   }
   function renderPanel(){
     const has=active.size>0;
-    $("panel-empty").hidden=has;$("panel-active").hidden=!has;
+    $("panel-active").hidden=!has;
     if(!has)return;
     $("active-list").innerHTML=Array.from(active.values()).map(s=>'<div class="active-chip '+(s.L.id===selected?"selected":"")+'"><button type="button" class="select-layer" data-select="'+esc(s.L.id)+'"><span style="color:#12b76a" aria-hidden="true">●</span> '+esc(s.L.name)+'</button><button type="button" class="remove-layer" data-remove="'+esc(s.L.id)+'" aria-label="Turn off '+esc(s.L.name)+'">×</button></div>').join("");
     const s=active.get(selected);if(!s)return;
@@ -1160,7 +1160,6 @@
     $("catalog-count").textContent=layers.length+" layers in "+used.length+" categories";
     $("category-filter").innerHTML=option("",txt("all_categories"))+used.map(([g,k])=>option(g,k[0])).join("");
     $("nav").innerHTML='<button type="button" class="nav-link" data-nav="">'+esc(txt("all_layers"))+'</button>'+used.map(([g,k])=>'<button type="button" class="nav-link" data-nav="'+esc(g)+'">'+esc(k[0])+'</button>').join("");
-    $("quick").innerHTML=layers.filter(l=>l.featured&&!CATS[l.group][7]).slice(0,Number.isInteger(c.quick_count)?c.quick_count:6).map(l=>'<button type="button" class="btn" data-quick="'+esc(l.id)+'" aria-pressed="false">'+esc(l.name)+'</button>').join("");
     if(str(c.label))$("gs-title").textContent=str(c.label);
     if(str(c.focus))$("gs-sa-sub").textContent=str(c.focus);
     const shot=$("overview-image");
