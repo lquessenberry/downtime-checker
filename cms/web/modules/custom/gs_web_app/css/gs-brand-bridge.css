@@ -208,3 +208,35 @@
 .gs-web-app-shell .workspace-body:has(> .panel > #panel-active[hidden]) {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* One search pill: the globalbiblehistory Website View search is a pill
+   (.search-wrap > form.search) with the magnifier and a borderless input.
+   Lee's gs_brand_* theme styles every input inside .gsb-main
+   (.gsb-main input[type="search"]: border, fill, radius, padding, min-height),
+   which draws a second rounded box inside the pill. These selectors are more
+   specific, so the input goes back to transparent and borderless inside the
+   pill. Only .search-wrap pills are targeted; on the other sites the input
+   itself is the single search box and keeps its styling. Focus stays visible
+   on the pill through its own :focus-within border. */
+.gs-web-app-shell .search-wrap .search input[type="search"],
+.gs-web-app-shell .search-wrap .search input[type="text"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  height: auto;
+  box-shadow: none;
+  align-self: center;
+}
+
+.gs-web-app-shell .search-wrap .search input[type="search"]:focus,
+.gs-web-app-shell .search-wrap .search input[type="search"]:focus-visible,
+.gs-web-app-shell .search-wrap .search input[type="text"]:focus,
+.gs-web-app-shell .search-wrap .search input[type="text"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
