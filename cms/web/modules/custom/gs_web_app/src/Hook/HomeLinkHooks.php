@@ -13,10 +13,10 @@ use Drupal\Core\Hook\Attribute\Hook;
  * live domain) are replaced, so any other target chosen in gs_brand_theme
  * still wins. Runs after the theme's preprocess and edits none of its files.
  *
- * Also applies the approved Website View home copy: map card small label
- * "Web Map View" on all 9 sites, globalstatus.app button "Open the map",
- * card title "Briefing, then the map", hero line "Live across one map.",
- * and QuietEarth "Open the map" so that label stays consistent.
+ * Approved Website View home copy is applied only on home pages: map card
+ * small label "Web Map View" on all 9 sites, globalstatus.app button
+ * "Open the map", card title "Briefing, then the map", hero line
+ * "Live across one map.", and QuietEarth "Open the map".
  */
 final class HomeLinkHooks {
 
@@ -29,22 +29,30 @@ final class HomeLinkHooks {
     }
   }
 
-  public static function afterPreprocess(array &$variables): void {
-    $brand = $variables['brand'] ?? NULL;
-    if (!is_array($brand) || !isset($brand['domain'])) {
-      return;
-    }
-    $domain = (string) $brand['domain'];
+  /**
+   * Home pages that show the brand hero, card, and map button.
+   */
+  public static function isHomePage(string $route, string $path): bool {
+    return in_array($route, ['gs_brand_theme.home', 'gs_start.page', 'gs_apps.home'], TRUE)
+      || $path === '/'
+      || $path === '/start';
+  }
+
+  /**
+   * Applies the approved home-page wording. Call only for home pages.
+   *
+   * @param array<string, mixed> $brand
+   * @param array<string, mixed> $variables
+   */
+  public static function applyHomeCopy(array &$brand, array &$variables): void {
+    $domain = (string) ($brand['domain'] ?? '');
     $oldCta = (string) ($brand['map_cta'] ?? '');
 
-    // Map card small label on every brand home.
     $brand['map_mode_label'] = 'Web Map View';
 
-    // globalstatus.app home button, including the gs_brand_base fallback.
     if ($oldCta === 'Launch the globe') {
       $brand['map_cta'] = 'Open the map';
     }
-    // QuietEarth keeps "Open the map" consistent with the other map buttons.
     if ($domain === 'quietearth.app' && $oldCta === 'Enter the aftermath') {
       $brand['map_cta'] = 'Open the map';
     }
@@ -58,6 +66,21 @@ final class HomeLinkHooks {
       if (($variables['card_title'] ?? NULL) === 'Email, then the globe') {
         $variables['card_title'] = 'Briefing, then the map';
       }
+    }
+  }
+
+  public static function afterPreprocess(array &$variables): void {
+    $brand = $variables['brand'] ?? NULL;
+    if (!is_array($brand) || !isset($brand['domain'])) {
+      return;
+    }
+    $domain = (string) $brand['domain'];
+    $oldCta = (string) ($brand['map_cta'] ?? '');
+    $route = (string) \Drupal::routeMatch()->getRouteName();
+    $path = \Drupal::request()->getPathInfo();
+
+    if (self::isHomePage($route, $path)) {
+      self::applyHomeCopy($brand, $variables);
     }
 
     $cta = (string) ($brand['map_cta'] ?? $oldCta);

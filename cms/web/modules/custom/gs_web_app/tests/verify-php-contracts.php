@@ -226,6 +226,8 @@ $assert(str_contains($homeLinkHooks, "'Live across one map.'"), 'HomeLinkHooks m
 $assert(str_contains($homeLinkHooks, "Launch the globe"), 'HomeLinkHooks must rewrite the previous globalstatus button label');
 $assert(!str_contains($homeLinkHooks, 'globalstatus stays "Launch the globe"'), 'HomeLinkHooks must not keep Launch the globe');
 $assert(str_contains($homeLinkHooks, "quietearth.app") && str_contains($homeLinkHooks, 'Enter the aftermath'), 'HomeLinkHooks must keep QuietEarth Open the map consistent');
+$assert(str_contains($homeLinkHooks, 'isHomePage($route, $path)'), 'HomeLinkHooks must apply the new wording only on home pages');
+$assert(is_file($webAppDir . '/tests/verify-home-copy.php'), 'home vs non-home copy test missing');
 
 if ($failures) {
   fwrite(STDERR, "PHP contract test FAILED (" . count($failures) . " failures):\n - " . implode("\n - ", $failures) . "\n");
