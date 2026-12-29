@@ -287,7 +287,7 @@
       try {
         var d = globeFrame.contentDocument;
         var link = d && d.getElementById("sm-website-view");
-        if (link && link.style.display !== "none") link.style.display = "none";
+        if (link && link.style.visibility !== "hidden") link.style.visibility = "hidden";
       } catch (e) {}
     }, 1500);
   }
