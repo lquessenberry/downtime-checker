@@ -102,3 +102,14 @@
 .gbv-present .gbv-prodigal{margin-bottom:12px}
 .gbv-present .gbv-pstep{min-width:40px}
 .gbv-present .gbv-plabel{display:none}
+/* Parables map and timeline: header wraps, chips wrap inside their column, map fills the left column and stays in view. */
+.gbv .map-toolbar h2{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.gbv .map-toolbar h2 span{display:block;font-weight:400}
+.gbv-pgrid{align-items:stretch}
+.gbv-pgrid>*{min-width:0}
+.gbv-tlwrap,.gbv-phases,.gbv-chips,.gbv-phase{min-width:0;max-width:100%}
+.gbv-chip{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-mapwrap{display:flex;flex-direction:column;position:sticky;top:calc(var(--header-h,150px) + 10px);align-self:start;height:calc(100svh - var(--header-h,150px) - 24px);min-height:420px}
+.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:300px}
+@media(max-width:1000px){.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-mapwrap{position:static;height:auto;min-height:0}.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{flex:none;height:360px}}
+@media(max-width:760px){.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{height:300px}}
