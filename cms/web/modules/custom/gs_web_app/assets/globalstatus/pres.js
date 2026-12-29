@@ -27,7 +27,7 @@
   function ll(c) { return c.map(function (p) { return [p[1], p[0]]; }); }
 
   window.SitePresentation.init({
-    siteTitle: (window.GS_WEB_APP && window.GS_WEB_APP.label) || "Global Status",
+    siteTitle: A.label || (window.GS_WEB_APP && window.GS_WEB_APP.label) || "Global Status",
     alwaysRefresh: true,
     getData: async function () {
       await ready();

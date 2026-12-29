@@ -7,6 +7,11 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\gs_web_app\WebsiteViewCatalog;
+
 /**
  * Implements hook_theme().
  */
@@ -26,4 +31,89 @@ function gs_web_app_theme(array $existing, string $type, string $theme, string $
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ */
+function gs_web_app_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if (gs_web_app_owns($entity_type->id(), $bundle) && isset($fields['field_wv_key'])) {
+    $fields['field_wv_key']->addConstraint('UniqueField', []);
+  }
+}
+
+/**
+ * Whether a bundle belongs to the Website View catalog.
+ */
+function gs_web_app_owns(string $type, string $bundle): bool {
+  return ($type === 'node' && $bundle === WebsiteViewCatalog::BUNDLE) || ($type === 'taxonomy_term' && $bundle === WebsiteViewCatalog::VOCAB);
+}
+
+/**
+ * Implements hook_gs_export_files_alter().
+ */
+function gs_web_app_gs_export_files_alter(array &$files, $read = NULL): void {
+  if (!isset($files['site-catalogs']['sites']['globalstatus'])) {
+    return;
+  }
+  $catalog = \Drupal::service('gs_web_app.catalog');
+  if ($catalog->isSeeded()) {
+    $files['site-catalogs']['sites']['globalstatus'] = $catalog->siteCatalog($files['site-catalogs']['sites']['globalstatus']);
+  }
+}
+
+/**
+ * Re-runs the export when Website View content changes.
+ */
+function gs_web_app_export_touch(EntityInterface $entity): void {
+  if (gs_web_app_owns($entity->getEntityTypeId(), $entity->bundle())) {
+    \Drupal::service('gs_core.export_scheduler')->markDirty();
+  }
+}
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_web_app_entity_insert(EntityInterface $entity): void {
+  gs_web_app_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_web_app_entity_update(EntityInterface $entity): void {
+  gs_web_app_export_touch($entity);
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_web_app_entity_delete(EntityInterface $entity): void {
+  gs_web_app_export_touch($entity);
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function gs_web_app_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (isset($form['field_wv_key'])) {
+    $form['#validate'][] = 'gs_web_app_validate_content';
+  }
+}
+
+/**
+ * Checks the values the map reads from Website View content.
+ */
+function gs_web_app_validate_content(array &$form, FormStateInterface $form_state): void {
+  $get = static fn (string $f): string => trim((string) $form_state->getValue([$f, 0, 'value']));
+  $key = $get('field_wv_key');
+  if ($key !== '' && !preg_match('/^[a-z0-9][a-z0-9_-]*$/', $key)) {
+    $form_state->setErrorByName('field_wv_key', t('Use only lowercase letters, numbers and dashes in the key.'));
+  }
+  if ($get('field_wv_color') !== '' && WebsiteViewCatalog::color($get('field_wv_color')) === '') {
+    $form_state->setErrorByName('field_wv_color', t('Enter a hex color such as #60a5fa.'));
+  }
+  if ($get('field_wv_data') !== '' && !(json_decode($get('field_wv_data')) instanceof \stdClass)) {
+    $form_state->setErrorByName('field_wv_data', t('Map data settings must be one valid JSON object, inside { and }.'));
+  }
 }

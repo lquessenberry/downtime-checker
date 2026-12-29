@@ -146,7 +146,7 @@
       "datasets": [
         {
           "key": "globalstatus-catalog",
-          "bundled": "assets/globalstatus/catalog.json"
+          "endpoint": "/app/catalog.json"
         },
         {
           "key": "layer-status",

@@ -21,7 +21,7 @@ Every brand under `gs_app_data.site_catalogs.sites.<site_key>` drives the follow
 
 | Brand (`site_key`) | Primary CMS Fields Rendered |
 | --- | --- |
-| `globalstatus` | `label`, `focus` (hero subtitle), `announcement`, `ticker_enabled` + live `ticker` strip, `categories` (which groups show, in order), `featured_cards` (quick launches and first cards), `datasets` (`globalstatus-catalog`, default `assets/globalstatus/catalog.json`), `hidden_layers`, `layer_overrides`, live `layer-status` badges, `presentation_mode`, `basemaps`, `grid_default_on`, `globe_sidebar_collapsed_on_card_launch` |
+| `globalstatus` | Drupal content and config (see below); `gs_app_data.site_catalogs` overrides such as `hidden_layers` and `layer_overrides` still apply |
 | `noglobe` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides`, `globe_sidebar_collapsed_on_card_launch` |
 | `quietearth` | `label`, `focus`, `announcement`, `ticker_enabled` + live `ticker`, live `layer-status` badges, `hidden_layers`, `layer_overrides`, `presentation_mode`, `basemaps` |
 | `sdr_mesh` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides`, live `layer-status` badges |
@@ -50,3 +50,19 @@ Run the automated 9-domain regression suite (startup, hashed `app-config.json` s
 ```sh
 node cms/web/modules/custom/gs_web_app/tests/verify-all-domains.mjs
 ```
+
+## globalstatus: content managed in Drupal
+
+The globalstatus.app Website View is Drupal content. `drush updatedb` (or installing `gs_web_app`) creates the content model and imports `seed/globalstatus/` once. Later runs never overwrite or restore edited or deleted items.
+
+- **Categories**: taxonomy `gs_wv_category` (`/admin/structure/taxonomy/manage/gs_wv_category/overview`). Drag to reorder, unpublish to hide.
+- **Layer cards**: node type `gs_wv_layer` (`/admin/content?type=gs_wv_layer`). Title, text, category, picture, badge, color, order, featured flag and map data settings.
+- **Pictures**: `gs_image` media, chosen with the media library.
+- **Settings and interface text**: config `gs_web_app.globalstatus` at `/admin/config/content/website-view`.
+- **Globe layers**: cards are linked to the `gs_layer` node with the same key and hide when that layer is unpublished or not active. `gs_layer` itself is unchanged.
+
+`/app/catalog.json` serves the result immediately after an edit, and the `globalstatus` entry of the `site-catalogs` export is derived from it. Module JS only draws the map and UI from that data; its built-in values are fallbacks.
+
+Sites with `gs_apps_control_plane` off are only filled when `gs_app_domain` is globalstatus.app.
+
+Test against a disposable site: `drush php:script web/modules/custom/gs_web_app/tests/verify-cms-content.php`.

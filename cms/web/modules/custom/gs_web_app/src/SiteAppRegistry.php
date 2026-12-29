@@ -15,7 +15,7 @@ use Drupal\gs_brand_theme\BrandCatalog;
  */
 final class SiteAppRegistry {
 
-  public const APP_VERSION = 'cms-20261228c';
+  public const APP_VERSION = 'cms-20261228d';
 
   /**
    * Per-domain 2D Website View descriptors aligned 1:1 with BrandCatalog::DOMAINS.

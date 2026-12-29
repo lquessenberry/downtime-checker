@@ -45,10 +45,11 @@ $assert(!empty($seed['sites']['globalstatus']['featured_cards']), 'globalstatus 
 $gsWebJs = (string) file_get_contents($webAppDir . '/assets/globalstatus/web.js');
 $assert(!str_contains($gsWebJs, 'var CORE_FEEDS'), 'globalstatus/web.js must not hardcode CORE_FEEDS');
 
-// globalstatus 2D Website View: full layer catalog with local pictures.
+// globalstatus 2D Website View: seed content imported into Drupal.
 $gsDir = $webAppDir . '/assets/globalstatus';
+$gsSeedDir = $webAppDir . '/seed/globalstatus';
 $gsSeed = $seed['sites']['globalstatus'] ?? [];
-$gsCat = json_decode((string) @file_get_contents($gsDir . '/catalog.json'), TRUE);
+$gsCat = json_decode((string) @file_get_contents($gsSeedDir . '/catalog.json'), TRUE);
 $assert(is_array($gsCat) && !empty($gsCat['layers']) && !empty($gsCat['categories']), 'globalstatus/catalog.json must define categories and layers');
 $gsCat = is_array($gsCat) ? $gsCat + ['layers' => [], 'categories' => []] : ['layers' => [], 'categories' => []];
 $assert(($gsSeed['layer_count'] ?? 0) === count($gsCat['layers']), 'globalstatus seed layer_count must match catalog.json');
@@ -58,12 +59,12 @@ $gsIsWebp = static function (string $f): bool {
   $h = is_file($f) ? (string) file_get_contents($f, FALSE, NULL, 0, 12) : '';
   return strlen($h) === 12 && substr($h, 0, 4) === 'RIFF' && substr($h, 8, 4) === 'WEBP';
 };
-$assert($gsIsWebp($gsDir . '/img/overview.webp'), 'globalstatus overview picture missing');
+$assert($gsIsWebp($gsSeedDir . '/img/overview.webp'), 'globalstatus overview picture missing');
 $gsGroups = [];
 foreach ($gsCat['categories'] as $c) {
   $gsGroups[$c['id']] = TRUE;
   $assert(!in_array($c['id'], ['simulators', 'sdr', 'flat-earth', 'history-archaeology', 'paranormal'], TRUE), "globalstatus category belongs on another site: {$c['id']}");
-  $assert($gsIsWebp($gsDir . '/img/' . $c['id'] . '.webp'), "globalstatus category picture missing: {$c['id']}");
+  $assert($gsIsWebp($gsSeedDir . '/img/' . $c['id'] . '.webp'), "globalstatus category picture missing: {$c['id']}");
 }
 $gsIds = [];
 foreach ($gsCat['layers'] as $l) {
@@ -75,11 +76,33 @@ foreach ($gsCat['layers'] as $l) {
   $assert(!preg_match('/simulat|\bnuke\b|\bsims?\b/i', ($l['name'] ?? '') . ' ' . ($l['desc'] ?? '') . ' ' . ($l['sub'] ?? '')), "globalstatus layer {$id} mentions simulators");
   $assert(!in_array($id, ['mesh', 'cf-mesh', 'stream', 'amfm'], TRUE), "globalstatus layer {$id} belongs on another site");
   $img = (string) ($l['img'] ?? '');
-  $assert(preg_match('/^[A-Za-z0-9_.-]+$/', $img) === 1 && $gsIsWebp($gsDir . '/img/layers/' . $img . '.webp'), "globalstatus layer {$id} missing local picture");
+  $assert(preg_match('/^[A-Za-z0-9_.-]+$/', $img) === 1 && $gsIsWebp($gsSeedDir . '/img/layers/' . $img . '.webp'), "globalstatus layer {$id} missing local picture");
 }
 foreach ($gsSeed['featured_cards'] ?? [] as $card) {
   $assert(isset($gsIds[$card['layer'] ?? '']), 'globalstatus featured card points at unknown layer: ' . ($card['layer'] ?? ''));
 }
+// The catalog is Drupal content and config, not a bundled asset.
+$assert(!is_file($gsDir . '/catalog.json') && !is_dir($gsDir . '/img'), 'globalstatus catalog must not ship as a browser asset');
+$assert(!str_contains($gsWebJs, 'D.assets + "catalog.json"') && !str_contains($gsWebJs, 'D.assets+"catalog.json"') && str_contains($gsWebJs, '/app/catalog.json'), 'globalstatus/web.js must read the Drupal catalog');
+$gsDs = array_column($gsSeed['datasets'] ?? [], 'endpoint', 'key');
+$assert(($gsDs['globalstatus-catalog'] ?? '') === '/app/catalog.json', 'globalstatus dataset must point at /app/catalog.json');
+foreach (['config/install/node.type.gs_wv_layer.yml', 'config/install/taxonomy.vocabulary.gs_wv_category.yml', 'config/install/core.entity_form_display.node.gs_wv_layer.default.yml', 'config/install/core.entity_form_display.taxonomy_term.gs_wv_category.default.yml', 'config/install/gs_web_app.globalstatus.yml', 'config/schema/gs_web_app.schema.yml', 'src/WebsiteViewCatalog.php', 'src/WebsiteViewSeeder.php', 'src/Form/WebsiteViewSettingsForm.php', 'gs_web_app.install', 'gs_web_app.links.menu.yml', 'help/editor-help.yml'] as $f) {
+  $assert(is_file($webAppDir . '/' . $f), "globalstatus CMS content model missing {$f}");
+}
+$gsSettings = (string) @file_get_contents($webAppDir . '/config/install/gs_web_app.globalstatus.yml');
+$gsSchema = (string) @file_get_contents($webAppDir . '/config/schema/gs_web_app.schema.yml');
+$gsKinds = (string) @file_get_contents($webAppDir . '/config/install/field.storage.node.field_wv_kind.yml');
+foreach (array_unique(array_column($gsCat['layers'], 'attr')) as $k) {
+  $assert(str_contains($gsKinds, 'value: ' . $k), "layer type {$k} is not an allowed value");
+}
+preg_match_all('/app_config\.catalog\.labels\.([a-z0-9_]+)/', (string) file_get_contents($webAppDir . '/templates/mounts/mount-globalstatus.html.twig'), $gsKeys);
+preg_match_all('/\btxt\((?:"([a-z0-9_]+)"|[^)?]+\?"([a-z0-9_]+)":"([a-z0-9_]+)")\)/', $gsWebJs, $gsJsKeys);
+$gsUsed = array_unique(array_filter(array_merge($gsKeys[1], $gsJsKeys[1], $gsJsKeys[2], $gsJsKeys[3])));
+$assert(count($gsUsed) > 30, 'globalstatus text must be editable in Drupal');
+foreach ($gsUsed as $k) {
+  $assert(str_contains($gsSettings, "  {$k}:") && str_contains($gsSchema, "      {$k}:"), "globalstatus label {$k} missing from config or schema");
+}
+$assert(str_contains($gsSettings, 'ticker-nuke-sim'), 'globalstatus must hide the simulator ticker message by default');
 $gsReg = (string) file_get_contents($webAppDir . '/src/SiteAppRegistry.php');
 $assert((bool) preg_match("/'key' => 'globalstatus',.*?'image_base' => '',/s", substr($gsReg, 0, (int) strpos($gsReg, "'noglobe.app'"))), 'globalstatus images must come from the module');
 $assert(!str_contains((string) file_get_contents($webAppDir . '/assets/shared/map-touch.css'), 'globalstatus'), 'map-touch.css must apply to globalstatus');
@@ -87,7 +110,9 @@ $gsLib = (string) file_get_contents($webAppDir . '/gs_web_app.libraries.yml');
 $gsLibPos = (int) strpos($gsLib, 'app_globalstatus:');
 $gsLibBlock = substr($gsLib, $gsLibPos, 500);
 $assert((bool) preg_match('~globalstatus/data\.js.*globalstatus/web\.js.*globalstatus/pres\.js.*gs_web_app/map_touch~s', $gsLibBlock), 'app_globalstatus library order/dependencies invalid');
-$assert(!str_contains((string) file_get_contents($gsDir . '/web.css'), '!important'), 'globalstatus/web.css must not use !important');
+$gsCss = (string) file_get_contents($gsDir . '/web.css');
+$assert(!str_contains($gsCss, '!important'), 'globalstatus/web.css must not use !important');
+$assert(!preg_match('/\.(nav|brand)(?![\w-])/', $gsCss) && !preg_match('/^\s*(a|button|main|select|section)[,{]/m', $gsCss), 'globalstatus/web.css must not touch the brand theme header');
 foreach (['lib/satellite.min.js', 'lib/astronomy.browser.min.js', 'data/us-states.json'] as $f) {
   $assert(is_file($gsDir . '/' . $f), "globalstatus missing {$f}");
 }

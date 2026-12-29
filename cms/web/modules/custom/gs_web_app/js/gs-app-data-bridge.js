@@ -303,6 +303,8 @@
   function buildState(source, siteCatalogsDoc, layerStatusDoc, tickerDoc, simsDoc, nukeDoc, resolvedFiles, errors) {
     var liveSite = (siteCatalogsDoc && siteCatalogsDoc.sites && siteCatalogsDoc.sites[cfg.siteKey]) || null;
     var mergedCatalog = mergeCatalog(cfg.catalog || { key: cfg.siteKey }, liveSite);
+    // Settings read live from Drupal content beat the debounced export copy.
+    if (window.GS_WEB_APP_LIVE_SETTINGS) mergedCatalog = mergeCatalog(mergedCatalog, window.GS_WEB_APP_LIVE_SETTINGS);
 
     var state = {
       syncedAt: new Date().toISOString(),
@@ -347,13 +349,16 @@
     existing.textContent = clean;
   }
 
-  function renderTicker(root, enabled, tickerDoc) {
+  function renderTicker(root, enabled, tickerDoc, hiddenKeys) {
     var existing = root.querySelector('.gs-cms-ticker');
     var rawItems = [];
     if (tickerDoc && Array.isArray(tickerDoc.items)) {
       rawItems = tickerDoc.items;
     } else if (tickerDoc && Array.isArray(tickerDoc.messages)) {
       rawItems = tickerDoc.messages;
+    }
+    if (Array.isArray(hiddenKeys) && hiddenKeys.length) {
+      rawItems = rawItems.filter(function (it) { return !(it && typeof it === 'object' && hiddenKeys.indexOf(it.key) !== -1); });
     }
     var labels = rawItems.map(function (it) {
       if (typeof it === 'string') return it.trim();
@@ -430,7 +435,7 @@
 
     // 1. Optional CMS announcement banner & live ticker strip.
     renderAnnouncement(root, catalog.announcement);
-    renderTicker(root, catalog.ticker_enabled !== false && Boolean(catalog.ticker_enabled), state.ticker);
+    renderTicker(root, catalog.ticker_enabled !== false && Boolean(catalog.ticker_enabled), state.ticker, catalog.hidden_ticker);
 
     // 2. Hero label / focus subtitle when driven by CMS fields.
     if (typeof catalog.focus === 'string' && catalog.focus.trim()) {

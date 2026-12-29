@@ -3,16 +3,12 @@
 body:has(.gs-web-app-shell--globalstatus) [hidden]:not(#gs-none):not(#gs-none-2){display:none}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-button,input,select,textarea{font-family:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.skip{position:fixed;top:-100px;left:10px;z-index:2000;background:var(--panel);padding:10px}.skip:focus{top:5px}
+:where(.gs-web-app-shell,.qe-window) a{color:var(--accent);text-decoration:none}:where(.gs-web-app-shell,.qe-window) a:hover{text-decoration:underline}
+:where(.gs-web-app-shell,.qe-window) button,:where(.gs-web-app-shell,.qe-window) input,:where(.gs-web-app-shell,.qe-window) select,:where(.gs-web-app-shell,.qe-window) textarea{font-family:inherit}
+:where(.gs-web-app-shell,.qe-window) button{cursor:pointer}
+:where(.gs-web-app-shell,.qe-window) :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 5px 25px #0005}
 .row1{max-width:1600px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 26px}
-.brand{display:flex;align-items:center;gap:10px;flex:none}.brand img{width:40px;height:40px;object-fit:cover;border-radius:50%}
-.brand-name{display:block;font:700 19px/1.1 Georgia,serif;text-transform:uppercase;letter-spacing:.4px;color:var(--accent)}
-.brand-sub{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 .search{position:relative;flex:1;max-width:720px;margin:auto}
 .search input{width:100%;height:42px;padding:0 14px;border:1px solid var(--line,#22304c);border-radius:10px;background:var(--app-void,#05070d);color:var(--text);font-size:15px}
 .search-results{position:absolute;top:48px;left:0;right:0;max-height:60svh;overflow:auto;background:var(--panel);border:1px solid var(--app-line-strong,#334669);border-radius:10px;padding:6px;box-shadow:0 15px 40px #0009;z-index:60}
@@ -23,11 +19,11 @@ button{cursor:pointer}
 .btn.primary,.btn.globe{background:var(--app-cta,#0EA5E9);border-color:transparent;color:var(--app-cta-ink,#05070d)}
 .btn.small{min-height:32px;padding:4px 10px;font-size:13px}
 .btn[aria-pressed=true],#grid-toggle[aria-pressed=true]{border-color:var(--green);color:#86efac;background:#123b25}
-.nav{max-width:1600px;margin:auto;display:flex;align-items:center;gap:6px;padding:5px 22px;overflow-x:auto}
+.gs-cat-nav{max-width:1600px;margin:auto;display:flex;align-items:center;gap:6px;padding:5px 22px;overflow-x:auto}
 .nav-link{display:flex;align-items:center;min-height:36px;padding:5px 13px;border:0;border-radius:8px;background:none;color:var(--text);font-size:14px;font-weight:600;white-space:nowrap}
 .nav-link:hover{background:var(--app-surface-hover,#182338)}.nav-link.active{color:var(--app-cta-ink,#05070d);background:var(--accent)}
-main{width:100%;max-width:1600px;margin:0 auto;padding:28px 26px 50px;outline:none}
-section{scroll-margin-top:125px}
+:where(.gs-web-app-shell,.qe-window) main{width:100%;max-width:1600px;margin:0 auto;padding:28px 26px 50px;outline:none}
+:where(.gs-web-app-shell,.qe-window) section{scroll-margin-top:125px}
 .intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
 .intro h1{font:600 34px/1.15 Georgia,serif;color:var(--accent);margin:0 0 8px}
 .intro p{margin:0;color:var(--muted);max-width:950px}
@@ -37,7 +33,7 @@ section{scroll-margin-top:125px}
 .workspace-head h2{font:600 21px/1.2 Georgia,serif;margin:0}
 .map-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tool-select{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
-select,input[type=search],input[type=text],input[type=date]{background:var(--app-void,#05070d);color:var(--text);border:1px solid var(--line,#22304c);border-radius:7px;padding:6px 8px;min-height:32px;max-width:100%;color-scheme:dark}
+:where(.gs-web-app-shell,.qe-window) select,:where(.gs-web-app-shell,.qe-window) input[type=search],:where(.gs-web-app-shell,.qe-window) input[type=text],:where(.gs-web-app-shell,.qe-window) input[type=date]{background:var(--app-void,#05070d);color:var(--text);border:1px solid var(--line,#22304c);border-radius:7px;padding:6px 8px;min-height:32px;max-width:100%;color-scheme:dark}
 .workspace-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;padding:14px;height:720px;position:relative}
 .map-wrap{position:relative;min-width:0;min-height:0;border-radius:10px;overflow:hidden;background:#102b3b;border:1px solid var(--line)}
 #map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#map.dragging{cursor:grabbing}
@@ -127,9 +123,9 @@ select,input[type=search],input[type=text],input[type=date]{background:var(--app
  .row1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 12px}
  .search{grid-column:1/-1;grid-row:2;max-width:none;width:100%}
  .search input{height:38px}
- .nav{padding:5px 8px;gap:3px}.nav-link{padding:4px 10px;font-size:13px}
- main{padding:18px 12px 35px}
- section{scroll-margin-top:155px}
+ .gs-cat-nav{padding:5px 8px;gap:3px}.nav-link{padding:4px 10px;font-size:13px}
+ :where(.gs-web-app-shell,.qe-window) main{padding:18px 12px 35px}
+ :where(.gs-web-app-shell,.qe-window) section{scroll-margin-top:155px}
  .intro{display:block;margin-bottom:16px}.intro h1{font-size:27px}.intro p{font-size:14px}
  .intro-actions{margin-top:12px}.intro-actions .btn{flex:1}
  .workspace-head{padding:10px}.workspace-head h2{font-size:18px}

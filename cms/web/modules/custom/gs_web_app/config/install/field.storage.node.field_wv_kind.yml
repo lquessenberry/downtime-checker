@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  module:
+  - options
+id: node.field_wv_kind
+field_name: field_wv_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: data-layer-toggle
+    label: Built-in layer
+  - value: data-xl-toggle
+    label: Catalog layer
+  - value: data-lc-toggle
+    label: Live cameras
+  - value: data-gn-toggle
+    label: Global news
+  - value: data-cf-toggle
+    label: Community feed
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

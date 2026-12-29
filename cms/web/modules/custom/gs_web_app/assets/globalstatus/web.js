@@ -1,18 +1,29 @@
 /* globalstatus.app Website View. Leaflet 2D tiles; the 3D globe is a separate page.
-   Catalog, categories and featured layers come from Drupal gs_app_data; bundled data is the fallback. */
+   Categories, layers, pictures and settings are Drupal content and config served at /app/catalog.json. */
 (function () {
   "use strict";
   if(!window.GSData||!window.L||!document.getElementById("leaflet-map"))return;
   const D=window.GSData, $=id=>document.getElementById(id);
-  const V=D.version;
   const clamp=D.clamp, D2R=Math.PI/180;
   const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let CATS={};
-  const PAGE=12;
-  const pic=name=>D.assets+"img/"+name+".webp?v="+encodeURIComponent(V);
-  const layerPic=l=>l.img?pic("layers/"+l.img):pic(CATS[l.group]?l.group:"overview");
-  function cms(){const st=window.GS_APP_DATA_STATE;return (st&&st.siteCatalog)||(window.GS_WEB_APP&&window.GS_WEB_APP.catalog)||{};}
+  let PAGE=12;
+  const APP=window.GS_WEB_APP||{};
+  const sameOrigin=u=>typeof u==="string"&&/^\/(?![\/\\])/.test(u);
+  const picUrl=u=>sameOrigin(u)?u:"";
+  let rawCatalog=null;
+  // Settings served with the CMS-built catalog are fresher than the export copy; JS values are fallbacks.
+  function cms(){
+    const st=window.GS_APP_DATA_STATE,c=(st&&st.siteCatalog)||APP.catalog||{};
+    if(!rawCatalog||!rawCatalog.settings)return c;
+    if(rawCatalog.source==="cms")return Object.assign({},c,rawCatalog.settings);
+    return Object.assign({},rawCatalog.settings,c);
+  }
   function liveStatus(id){const st=window.GS_APP_DATA_STATE,m=st&&st.layerStatus&&st.layerStatus.layers,x=m&&typeof m==="object"?m[id]:null;return x&&x.status?String(x.status):"";}
+  const TEXT={"measure_hint":"Select points on the map to measure distance","fullscreen":"Full screen","exit_fullscreen":"Exit full screen","map_hint":"Drag to pan · Double-click to zoom","layers_title":"All map layers","all_layers":"All layers","all_categories":"All categories","all_subcategories":"All subcategories","no_results":"No layers match your search.","browse":"Browse","play":"Play in 2D","hide":"Hide from 2D map","open_3d":"Open in 3D","live":"Live","refresh":"Refresh","fit":"Fit to data","nearby_title":"Find nearby events","nearby_text":"Find events and places from the layers currently on the map. If no layers are on, earthquakes and volcano alerts will be turned on.","feeds":"Live feeds","map_title":"Interactive 2D map"};
+  const txt=k=>{const m=cms().labels;return m&&typeof m[k]==="string"&&m[k].trim()?m[k].trim():TEXT[k];};
+  const catPic=g=>picUrl(CATS[g]&&CATS[g][5])||picUrl(cms().picture);
+  const layerPic=l=>picUrl(l.picture)||catPic(l.group);
   let layers=[],byId=new Map(),selected=null,category="",limit=PAGE;
   const active=new Map();
   let toastTimer=0;
@@ -43,15 +54,15 @@
     topo:{label:"Topographic / Terrain",url:esri("World_Topo_Map"),max:19,attr:"Esri, USGS, NOAA"},
     dark:{label:"Dark Map",url:esri("Canvas/World_Dark_Gray_Base"),max:16,attr:"Esri, HERE, Garmin",labels:esri("Canvas/World_Dark_Gray_Reference")}
   };
-  let baseLayers=[],baseName="satellite";
+  let baseLayers=[],baseName="satellite",baseDefault="satellite";
   function setBase(name){
-    if(!BASES[name])name="satellite";
+    if(!BASES[name])name=baseDefault;
     baseLayers.forEach(l=>map.removeLayer(l));baseLayers=[];
     baseName=name;const b=BASES[name];
     const main=L.tileLayer(b.url,{maxZoom:19,maxNativeZoom:b.max,keepBuffer:2,updateWhenIdle:false});
     main.addTo(map);baseLayers.push(main);
     if(b.labels){const lab=L.tileLayer(b.labels,{maxZoom:19,maxNativeZoom:b.max,opacity:.9});lab.addTo(map);baseLayers.push(lab);}
-    $("base-map").value=name;if($("full-base-map"))$("full-base-map").value=name;$("base-attribution").textContent=b.attr;
+    $("base-map").value=name;if($("full-base-map"))$("full-base-map").value=name;$("base-attribution").textContent=b.attr||"";
   }
   let W=800,H=600,dpr=1,grid=false,drawPending=false;
   function resize(){
@@ -68,7 +79,7 @@
   function worldView(){
     const z=fitZoom();
     map.setMinZoom(Math.max(0,Math.min(z,2)-1));
-    map.setView([15,-20],z,{animate:false});
+    const c=cms().center;map.setView(Array.isArray(c)&&isFinite(c[0])&&isFinite(c[1])?[+c[0],+c[1]]:[15,-20],z,{animate:false});
   }
   setBase("satellite");
   resize();worldView();
@@ -662,7 +673,7 @@
     if(it.camera)media='<div id="camera-media"></div>';
     const html=media+'<dl>'+fs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(D.plain(v))+'</dd>').join("")+'</dl><div class="detail-actions">'+
       (!it.unmapped?'<button type="button" class="btn primary" id="item-zoom">Zoom to location</button><a class="btn" href="'+esc(globeUrl([s.L.id],it))+'">View in 3D</a>':'')+
-      (LP?LP.html({id:s.L.id,title:name,itemFirst:true,fallback:{title:name,desc:fs.filter(f=>f[0]!=="Coordinates").slice(0,3).map(f=>f[0]+": "+D.plain(f[1])).join(" · ")||s.L.desc||"",image:layerPic(s.L),categoryLabel:s.L.name,lat:it.unmapped?NaN:Number(it.lat),lon:it.unmapped?NaN:Number(it.lon),meta:fs.slice(0,8).map(f=>[f[0],D.plain(f[1])]),globeUrl:globeUrl([s.L.id],it)}}):"")+'</div>';
+      (LP&&cms().presentation_mode!==false?LP.html({id:s.L.id,title:name,itemFirst:true,fallback:{title:name,desc:fs.filter(f=>f[0]!=="Coordinates").slice(0,3).map(f=>f[0]+": "+D.plain(f[1])).join(" · ")||s.L.desc||"",image:layerPic(s.L),categoryLabel:s.L.name,lat:it.unmapped?NaN:Number(it.lat),lon:it.unmapped?NaN:Number(it.lon),meta:fs.slice(0,8).map(f=>[f[0],D.plain(f[1])]),globeUrl:globeUrl([s.L.id],it)}}):"")+'</div>';
     let cleanup=()=>{};
     const win=openWindow("item",name,html,{onClose:()=>{cleanup();highlight=null;requestDraw();}});
     const zoom=win.body.querySelector("#item-zoom");
@@ -686,7 +697,7 @@
     const frame=document.createElement("div");frame.className="media-frame";
     const fallback=()=>{
       if(stopped)return;
-      frame.innerHTML='<img src="'+layerPic(s.L)+'" alt="">';
+      frame.innerHTML=layerPic(s.L)?'<img src="'+esc(layerPic(s.L))+'" alt="">':"";
       const p=document.createElement("p");p.className="status";p.textContent="The camera picture is unavailable right now.";
       if(!host.querySelector(".camera-note")){p.classList.add("camera-note");host.appendChild(p);}
     };
@@ -735,24 +746,24 @@
     const q=new URLSearchParams();
     if(active.size)q.set("on",Array.from(active.values()).map(s=>linkKey(s.L)).join(","));
     const v=view();q.set("lat",v.lat.toFixed(3));q.set("lon",v.lon.toFixed(3));q.set("zoom",String(v.zoom));
-    if(baseName!=="satellite")q.set("base",baseName);
+    if(baseName!==baseDefault)q.set("base",baseName);
     return "/app/?"+q.toString();
   }
   function updateLinks(){$("open-globe").href=active.size?globeUrl():"/app/globe/";}
   function scrollToMap(){$("workspace").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
 
   // ---------------- Rendering UI ----------------
-  const imgTag=src=>'<img src="'+src+'" alt="" width="640" height="400" loading="lazy" decoding="async">';
+  const imgTag=src=>!src?'':'<img src="'+esc(src)+'" alt="" width="640" height="400" loading="lazy" decoding="async">';
   function layerButton(l){
-    const c=CATS[l.group]||["","●"],on=isOn(l.id),badge=liveStatus(l.id)||l.status||(l.live?"Live":"");
+    const c=CATS[l.group]||["","●"],on=isOn(l.id),badge=liveStatus(l.id)||l.status||(l.live?txt("live"):"");
     const pic2=layerPic(l);
-    return '<article class="card layer-card gs-sa-card'+(on?' is-on':'')+'" data-layer="'+esc(l.id)+'"><button type="button" class="card-image" data-quick="'+esc(l.id)+'" data-scroll="1" aria-label="Show '+esc(l.name)+' on the map">'+imgTag(esc(pic2))+'</button><div class="card-body"><div class="card-meta"><span class="card-kicker">'+esc(l.sub||c[0])+'</span>'+(badge?'<span class="gs-sa-badge">'+esc(badge)+'</span>':'')+'<button type="button" class="layer-toggle" data-toggle="'+esc(l.id)+'" aria-pressed="'+on+'" aria-label="'+esc(l.name)+'"><span class="layer-icon" aria-hidden="true">'+c[1]+'</span><span class="switch" aria-hidden="true"></span></button></div><h3>'+esc(l.name)+'</h3><p title="'+esc(l.desc)+'">'+esc(l.desc)+'</p></div><div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-card-toggle="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button><a class="btn" href="'+esc(globeUrl([l.id]))+'">Open in 3D</a>'+presentLayer(l)+'</div></article>';
+    return '<article class="card layer-card gs-sa-card'+(on?' is-on':'')+'" data-layer="'+esc(l.id)+'"><button type="button" class="card-image" data-quick="'+esc(l.id)+'" data-scroll="1" aria-label="Show '+esc(l.name)+' on the map">'+imgTag(pic2)+'</button><div class="card-body"><div class="card-meta"><span class="card-kicker">'+esc(l.sub||c[0])+'</span>'+(badge?'<span class="gs-sa-badge">'+esc(badge)+'</span>':'')+'<button type="button" class="layer-toggle" data-toggle="'+esc(l.id)+'" aria-pressed="'+on+'" aria-label="'+esc(l.name)+'"><span class="layer-icon" aria-hidden="true">'+esc(c[1])+'</span><span class="switch" aria-hidden="true"></span></button></div><h3>'+esc(l.name)+'</h3><p title="'+esc(l.desc)+'">'+esc(l.desc)+'</p></div><div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-card-toggle="'+esc(l.id)+'" aria-pressed="'+on+'">'+esc(txt(on?'hide':'play'))+'</button><a class="btn" href="'+esc(globeUrl([l.id]))+'">'+esc(txt("open_3d"))+'</a>'+presentLayer(l)+'</div></article>';
   }
   const LP=window.GSLaunchPresentation;
   function presentLayer(l){
-    if(!LP||!l)return "";
+    if(!LP||!l||cms().presentation_mode===false)return "";
     return LP.html({id:l.id,title:l.name,fallback:function(){
-      const c=CATS[l.group]||["", "", "", 20, 0];
+      const c=CATS[l.group]||["","","",""];
       return {title:l.name,desc:l.desc||"",image:layerPic(l),categoryLabel:c[0],color:c[2],icon:c[1],globeUrl:globeUrl([l.id])};
     }});
   }
@@ -760,7 +771,7 @@
     $("cards").innerHTML=Object.entries(CATS).map(([g,c])=>{
       const ls=layers.filter(l=>l.group===g);if(!ls.length)return "";
       const first=c[4]&&byId.has(c[4])&&byId.get(c[4]).group===g?c[4]:ls[0].id;
-      return '<article class="card" data-card="'+g+'"><button type="button" class="card-image" data-category="'+g+'" aria-label="Browse '+esc(c[0])+'">'+imgTag(pic(g))+'</button><div class="card-body"><div class="card-meta"><span class="card-kicker">'+ls.length+(ls.length===1?' layer':' layers')+'</span><button type="button" class="btn small" data-category="'+g+'">Browse</button></div><h3><button type="button" class="card-title" data-category="'+g+'">'+esc(c[0])+'</button></h3><p>'+esc(c[3])+'</p></div><div class="card-actions"><button type="button" class="btn primary" data-card-toggle="'+esc(first)+'" aria-pressed="false">Play in 2D</button><a class="btn" href="'+esc(globeUrl([first]))+'">Open in 3D</a>'+presentLayer(byId.get(first))+'</div></article>';
+      return '<article class="card" data-card="'+esc(g)+'"><button type="button" class="card-image" data-category="'+esc(g)+'" aria-label="Browse '+esc(c[0])+'">'+imgTag(catPic(g))+'</button><div class="card-body"><div class="card-meta"><span class="card-kicker">'+ls.length+(ls.length===1?' layer':' layers')+'</span><button type="button" class="btn small" data-category="'+esc(g)+'">'+esc(txt("browse"))+'</button></div><h3><button type="button" class="card-title" data-category="'+esc(g)+'">'+esc(c[0])+'</button></h3><p>'+esc(c[3])+'</p></div><div class="card-actions"><button type="button" class="btn primary" data-card-toggle="'+esc(first)+'" aria-pressed="false">'+esc(txt("play"))+'</button><a class="btn" href="'+esc(globeUrl([first]))+'">'+esc(txt("open_3d"))+'</a>'+presentLayer(byId.get(first))+'</div></article>';
     }).join("");
   }
 
@@ -773,9 +784,9 @@
   function renderDirectory(){
     const list=filteredLayers();
     $("layer-list").innerHTML=list.map((l,i)=>i<limit?layerButton(l):"").join("");
-    $("directory-status").textContent=list.length?("Showing "+Math.min(limit,list.length)+" of "+list.length+" layers"):"No layers match your search.";
+    $("directory-status").textContent=list.length?("Showing "+Math.min(limit,list.length)+" of "+list.length+" layers"):txt("no_results");
     $("show-more").hidden=list.length<=limit;
-    $("layers-title").textContent=category?CATS[category][0]+" layers":"All map layers";
+    $("layers-title").textContent=category?CATS[category][0]+" layers":txt("layers_title");
   }
   function setCategory(g,scroll){
     category=CATS[g]?g:"";limit=PAGE;
@@ -786,7 +797,7 @@
   }
   function fillSubs(){
     const subs=Array.from(new Set(layers.filter(l=>category?l.group===category:!CATS[l.group][7]).map(l=>l.sub||CATS[l.group][0]))).sort();
-    $("sub-filter").innerHTML='<option value="">All subcategories</option>'+subs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
+    $("sub-filter").innerHTML='<option value="">'+esc(txt("all_subcategories"))+'</option>'+subs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
   }
   function sync(){
     document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("is-on",isOn(b.dataset.layer)));
@@ -797,7 +808,7 @@
     });
     document.querySelectorAll("[data-card-toggle]").forEach(b=>{
       const on=isOn(b.dataset.cardToggle);b.setAttribute("aria-pressed",on?"true":"false");
-      b.textContent=on?"Hide from 2D map":"Play in 2D";
+      b.textContent=txt(on?"hide":"play");
       b.classList.toggle("primary",!on);
     });
     document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",isOn(b.dataset.quick)?"true":"false"));
@@ -812,7 +823,7 @@
     const l=s.L,d=s.data;
     let h='<div class="layer-detail"><h3>'+esc(l.name)+'</h3>';
     if(l.desc&&l.desc.toLowerCase()!==l.name.toLowerCase())h+='<p>'+esc(l.desc)+'</p>';
-    h+='<div class="detail-actions"><button type="button" class="btn small" id="refresh-layer">Refresh</button><button type="button" class="btn small" id="fit-layer">Fit to data</button><a class="btn small" href="'+esc(globeUrl([l.id]))+'">Open in 3D</a>'+presentLayer(l)+'</div>';
+    h+='<div class="detail-actions"><button type="button" class="btn small" id="refresh-layer">'+esc(txt("refresh"))+'</button><button type="button" class="btn small" id="fit-layer">'+esc(txt("fit"))+'</button><a class="btn small" href="'+esc(globeUrl([l.id]))+'">'+esc(txt("open_3d"))+'</a>'+presentLayer(l)+'</div>';
     if(s.loading)h+='<p class="status" role="status">Loading layer…</p>';
     if(s.error)h+='<p class="status" role="status">'+esc(s.error)+'</p>';
     if(s.gated){const safe=(u,d)=>typeof u==="string"&&/^\/(?!\/)/.test(u)?u:d;h+='<div class="gs-gated"><a class="btn small primary" href="'+esc(safe(s.gated.signIn,"/user/login"))+'">Sign in</a><a class="btn small" href="'+esc(safe(s.gated.pricing,"/pricing"))+'">See packages</a></div>';}
@@ -911,11 +922,13 @@
     html+=matches.map(c=>'<button type="button" data-city-lat="'+c[0]+'" data-city-lon="'+c[1]+'"><span>'+esc(c[2])+'</span><small>'+esc(c[4]||c[3])+'</small></button>').join("");
     box.innerHTML=html||'<button type="button" disabled>No matching layers or cities</button>';
   }
+  const FEEDS=[["gdeltnews","News"],["quakes","Earthquakes"],["conflicts","Conflicts"],["outages","Outages"],["aircraft","Aircraft"],["airemerg","Emergencies"],["ships","Ships"]];
+  function feedList(){const f=cms().feeds;return Array.isArray(f)?f.filter(x=>x&&x.layer).map(x=>[String(x.layer),String(x.label||x.layer)]):FEEDS;}
   function openFeeds(initial){
-    const feeds=[["gdeltnews","News"],["quakes","Earthquakes"],["conflicts","Conflicts"],["outages","Outages"],["aircraft","Aircraft"],["airemerg","Emergencies"],["ships","Ships"]].filter(([k])=>byId.has(k));
+    const feeds=feedList().filter(([k])=>byId.has(k));
     if(!feeds.length)return;
     let current=initial||feeds[0][0],seq=0;
-    const win=openWindow("feeds","Live feeds",'<div class="feed-tabs">'+feeds.map(([k,n])=>'<button type="button" class="btn small" data-feed="'+k+'">'+n+'</button>').join("")+'</div><div id="feed-content"></div>');
+    const win=openWindow("feeds",txt("feeds"),'<div class="feed-tabs">'+feeds.map(([k,n])=>'<button type="button" class="btn small" data-feed="'+esc(k)+'">'+esc(n)+'</button>').join("")+'</div><div id="feed-content"></div>');
     async function show(k){
       current=k;const mySeq=++seq;
       win.body.querySelectorAll("[data-feed]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.feed===k)));
@@ -941,7 +954,7 @@
     });
   }
   function openNearby(){
-    const win=openWindow("nearby","Find nearby events",'<p>Find events and places from the layers currently on the map. If no layers are on, earthquakes and volcano alerts will be turned on.</p><label class="control">Center <select id="near-center"><option value="map">Center of the map</option><option value="me">My location</option></select></label><label class="control">Radius <select id="near-radius">'+[10,25,50,100,250,500,1000].map(n=>'<option value="'+n+'"'+(n===100?" selected":"")+'>'+n+' miles</option>').join("")+'</select></label><div class="detail-actions"><button type="button" class="btn primary" id="near-go">Find events</button><button type="button" class="btn" id="near-clear">Clear radius</button></div><div id="near-results"></div>');
+    const win=openWindow("nearby",txt("nearby_title"),'<p>'+esc(txt("nearby_text"))+'</p><label class="control">Center <select id="near-center"><option value="map">Center of the map</option><option value="me">My location</option></select></label><label class="control">Radius <select id="near-radius">'+[10,25,50,100,250,500,1000].map(n=>'<option value="'+n+'"'+(n===100?" selected":"")+'>'+n+' miles</option>').join("")+'</select></label><div class="detail-actions"><button type="button" class="btn primary" id="near-go">Find events</button><button type="button" class="btn" id="near-clear">Clear radius</button></div><div id="near-results"></div>');
     win.body.querySelector("#near-clear").addEventListener("click",()=>{radiusScope=null;requestDraw();win.body.querySelector("#near-results").innerHTML="";});
     win.body.querySelector("#near-go").addEventListener("click",async()=>{
       const out=win.body.querySelector("#near-results");out.innerHTML='<p>Searching…</p>';
@@ -950,7 +963,7 @@
         if(win.body.querySelector("#near-center").value==="me"){c=await getLocation();locationMarker=c;}
         else{const v=view();c={lat:v.lat,lon:v.lon};}
         const miles=Number(win.body.querySelector("#near-radius").value);
-        if(!active.size)await Promise.all([enable("quakes"),enable("volcanoes")]);
+        if(!active.size)await Promise.all((Array.isArray(cms().nearby_layers)?cms().nearby_layers:["quakes","volcanoes"]).map(k=>enable(k)));
         await Promise.all(Array.from(active.values()).map(s=>s.promise));
         radiusScope={lat:c.lat,lon:c.lon,miles};
         const found=[];
@@ -971,7 +984,7 @@
     if(windows.has("map")){closeWindow("map");return;}
     const placeholder=document.createElement("div");placeholder.style.minHeight=wrap.offsetHeight+"px";
     wrap.parentNode.insertBefore(placeholder,wrap);
-    openWindow("map","Interactive 2D map",wrap,{map:true,onClose:()=>{placeholder.parentNode.insertBefore(wrap,placeholder);placeholder.remove();setTimeout(resize,0);}});
+    openWindow("map",txt("map_title"),wrap,{map:true,onClose:()=>{placeholder.parentNode.insertBefore(wrap,placeholder);placeholder.remove();setTimeout(resize,0);}});
     setTimeout(resize,0);
   }
 
@@ -1022,7 +1035,7 @@
       $(id).title=on?"Exit full screen map":"Full screen map";
       $(id).setAttribute("aria-label",$(id).title);
     }
-    $("map-fullscreen-tool").textContent=on?"Exit full screen":"Full screen";
+    $("map-fullscreen-tool").textContent=txt(on?"exit_fullscreen":"fullscreen");
     resize();requestAnimationFrame(resize);
   }
   for(const id of ["map-fullscreen","map-fullscreen-tool"])$(id).addEventListener("click",()=>setMapFullscreen(!wrap.classList.contains("map-fullscreen")));
@@ -1032,7 +1045,7 @@
   L.DomEvent.disableScrollPropagation($("map-full-bar"));
   $("measure-toggle").addEventListener("click",e=>{
     measuring=!measuring;measure=[];e.currentTarget.setAttribute("aria-pressed",String(measuring));
-    $("map-hint").textContent=measuring?"Select points on the map to measure distance":"Drag to pan · Double-click to zoom";requestDraw();
+    $("map-hint").textContent=txt(measuring?"measure_hint":"map_hint");requestDraw();
   });
   $("zoom-in").addEventListener("click",()=>map.zoomIn());
   $("zoom-out").addEventListener("click",()=>map.zoomOut());
@@ -1041,8 +1054,9 @@
     try{locationMarker=await getLocation();map.setView([locationMarker.lat,locationMarker.lon],10);requestDraw();}
     catch(e){toast("Your location is unavailable. Search for a city or choose a region.");}
   });
+  let REGIONS={na:[45,-100,3],us:[39,-98,4],sa:[-15,-60,3],eu:[52,15,4],af:[2,20,3],as:[35,90,3],oc:[-25,135,3.5],nyc:[40.758,-73.9855,15]};
   $("region").addEventListener("change",e=>{
-    const r={na:[45,-100,3],us:[39,-98,4],sa:[-15,-60,3],eu:[52,15,4],af:[2,20,3],as:[35,90,3],oc:[-25,135,3.5],nyc:[40.758,-73.9855,15]}[e.target.value];
+    const r=REGIONS[e.target.value];
     if(r)map.setView([r[0],r[1]],r[2]);else worldView();
   });
   $("copy-link").addEventListener("click",async()=>{
@@ -1071,57 +1085,102 @@
     if(raw==="1"&&token.startsWith("gn"))return "gdeltnews";
     return null;
   }
-  let rawCatalog=null,applied="";
+  let applied="",mapDefaults="",appliedState=null;
   const str=v=>typeof v==="string"?v.trim():"";
-  const sameOrigin=u=>/^\/(?!\/)/.test(u);
+  const REGION_NAMES={na:"North America",us:"United States",sa:"South America",eu:"Europe",af:"Africa",as:"Asia",oc:"Australia & Pacific",nyc:"New York City streets"};
+  const REGION_DEFAULTS=REGIONS,BASE_DEFAULTS=Object.assign({},BASES);
+  const option=(k,n)=>'<option value="'+esc(k)+'">'+esc(n)+'</option>';
+  function applyMapSettings(c){
+    const sig=JSON.stringify([c.basemap_defs,c.basemaps,c.default_basemap,c.center,c.regions,c.grid_default_on,c.labels]);
+    if(sig===mapDefaults)return;
+    mapDefaults=sig;
+    const tile=u=>typeof u==="string"&&(/^https:\/\//.test(u)||sameOrigin(u));
+    let defs=BASE_DEFAULTS;
+    if(Array.isArray(c.basemap_defs)&&c.basemap_defs.some(b=>b&&b.key&&tile(b.url))){
+      defs={};
+      for(const b of c.basemap_defs)if(b&&b.key&&tile(b.url))defs[b.key]={label:str(b.label)||b.key,url:b.url,max:Number(b.max_zoom)||19,attr:str(b.credit),labels:tile(b.labels_url)?b.labels_url:""};
+    }
+    let keys=Object.keys(defs);
+    if(Array.isArray(c.basemaps)&&keys.some(k=>c.basemaps.includes(k)))keys=keys.filter(k=>c.basemaps.includes(k));
+    for(const k of Object.keys(BASES))delete BASES[k];
+    for(const k of keys)BASES[k]=defs[k];
+    baseDefault=BASES[c.default_basemap]?c.default_basemap:BASES.satellite?"satellite":keys[0];
+    for(const id of ["base-map","full-base-map"])if($(id))$(id).innerHTML=keys.map(k=>option(k,BASES[k].label)).join("");
+    const q=new URLSearchParams(location.search);
+    setBase(BASES[q.get("base")]?q.get("base"):baseDefault);
+    if(Array.isArray(c.regions)){
+      REGIONS={};let h='<option value="world">'+esc($("region").options[0].textContent)+'</option>';
+      for(const r of c.regions)if(r&&r.key&&isFinite(r.lat)&&isFinite(r.lon)){REGIONS[r.key]=[+r.lat,+r.lon,+r.zoom||4];h+=option(r.key,r.label);}
+      $("region").innerHTML=h;
+    }else{
+      REGIONS=REGION_DEFAULTS;
+      $("region").innerHTML='<option value="world">'+esc($("region").options[0].textContent)+'</option>'+Object.keys(REGION_NAMES).map(k=>option(k,REGION_NAMES[k])).join("");
+    }
+    if(!(q.has("lat")&&q.has("lon")))worldView();
+    if((c.grid_default_on===true)!==grid)toggleGrid();
+  }
   function applyCatalog(){
     if(!rawCatalog)return;
-    const c=cms();
-    const sig=JSON.stringify([c.categories,c.hidden_layers,c.layer_overrides,c.featured_cards,c.globe_sidebar_collapsed_on_card_launch,c.grid_default_on,c.basemaps,str(c.label)]);
+    const c=cms(),managed=rawCatalog.source==="cms";
+    const st=window.GS_APP_DATA_STATE;
+    // Keep the shared bridge (announcement, ticker, per-layer overrides) on the same fresh settings.
+    if(managed){window.GS_WEB_APP_LIVE_SETTINGS=rawCatalog.settings;if(st&&window.GS_APPLY_CMS_OVERRIDES&&(st!==appliedState)){st.siteCatalog=Object.assign({},st.siteCatalog,rawCatalog.settings);appliedState=st;window.GS_APPLY_CMS_OVERRIDES(st);}}
+    const sig=JSON.stringify(c);
     if(sig===applied)return;
     applied=sig;
+    PAGE=Number(c.page_size)>=1?Math.floor(Number(c.page_size)):12;
     const hidden=new Set(Array.isArray(c.hidden_layers)?c.hidden_layers:[]);
     const ov=c.layer_overrides&&typeof c.layer_overrides==="object"?c.layer_overrides:{};
     const defs=rawCatalog.categories||[];
-    const wanted=Array.isArray(c.categories)?c.categories.map(x=>str(x).toLowerCase()):[];
-    let order=wanted.map(w=>defs.find(d=>d.id===w||d.title.toLowerCase()===w)).filter(Boolean);
-    // Ignore legacy placeholder category lists that name categories this catalog does not have.
-    if(!order.length||(order.length<wanted.length&&new Set(wanted).has("power grid")))order=defs;
+    let order=defs;
+    if(!managed){
+      const wanted=Array.isArray(c.categories)?c.categories.map(x=>str(x).toLowerCase()):[];
+      order=wanted.map(x=>defs.find(d=>d.id===x||d.title.toLowerCase()===x)).filter(Boolean);
+      // Ignore legacy placeholder category lists that name categories this catalog does not have.
+      if(!order.length||(order.length<wanted.length&&new Set(wanted).has("power grid")))order=defs;
+    }
     CATS={};
-    for(const d of order)CATS[d.id]=[d.title,d.icon,d.color,d.desc,d.first,d.lat,d.lon,!!d.optional];
+    for(const d of order)CATS[d.id]=[d.title,d.icon,d.color,d.desc,d.first,d.picture,"",!!d.optional];
+    // Once the catalog is Drupal content, order and featured flags come from that content.
     const featured=new Map(),known=new Set(rawCatalog.layers.map(l=>l.id));
-    for(const f of Array.isArray(c.featured_cards)?c.featured_cards:[]){
+    if(!managed)for(const f of Array.isArray(c.featured_cards)?c.featured_cards:[]){
       const id=f&&(f.layer||f.key);if(!id)continue;
       if(hidden.has(f.key)||(ov[f.key]&&ov[f.key].hidden===true)){hidden.add(id);continue;}
       if(known.has(id))featured.set(id,f);
     }
     const rank=new Map(Array.from(featured.keys()).map((id,i)=>[id,i])),groups=Object.keys(CATS);
-    const key=l=>rank.has(l.id)?rank.get(l.id):1e4+groups.indexOf(l.group);
+    const key=l=>managed?0:rank.has(l.id)?rank.get(l.id):1e4+groups.indexOf(l.group);
     layers=rawCatalog.layers.filter(l=>CATS[l.group]&&!hidden.has(l.id)&&!(ov[l.id]&&ov[l.id].hidden===true)).map(l=>{
       const f=featured.get(l.id)||{},o=ov[l.id]||ov[f.key]||{};
-      return Object.assign({},l,{name:str(o.title)||str(f.title)||l.name,desc:str(o.summary)||str(f.summary)||l.desc,status:str(f.status),featured:!!f.key,color:(l.reg&&(l.reg.color||l.reg.stroke||l.reg.fill))||CATS[l.group][2]});
+      return Object.assign({},l,{name:str(o.title)||str(f.title)||l.name,desc:str(o.summary)||str(f.summary)||l.desc,status:str(l.badge)||str(f.status),featured:managed?!!l.featured:!!f.key,color:str(l.color)||(l.reg&&(l.reg.color||l.reg.stroke||l.reg.fill))||CATS[l.group][2]});
     }).map((l,i)=>[l,i]).sort((a,b)=>key(a[0])-key(b[0])||a[1]-b[1]).map(x=>x[0]);
     byId=new Map(layers.map(l=>[l.id,l]));
     for(const id of Array.from(active.keys())){if(byId.has(id))active.get(id).L=byId.get(id);else disable(id);}
     const used=Object.entries(CATS).filter(([g])=>layers.some(l=>l.group===g));
     $("catalog-count").textContent=layers.length+" layers in "+used.length+" categories";
-    $("category-filter").innerHTML='<option value="">All categories</option>'+used.map(([g,k])=>'<option value="'+g+'">'+esc(k[0])+'</option>').join("");
-    $("nav").innerHTML='<button type="button" class="nav-link" data-nav="">All layers</button>'+used.map(([g,k])=>'<button type="button" class="nav-link" data-nav="'+g+'">'+esc(k[0])+'</button>').join("");
-    $("quick").innerHTML=layers.filter(l=>l.featured&&!CATS[l.group][7]).slice(0,6).map(l=>'<button type="button" class="btn" data-quick="'+esc(l.id)+'" aria-pressed="false">'+esc(l.name)+'</button>').join("");
+    $("category-filter").innerHTML=option("",txt("all_categories"))+used.map(([g,k])=>option(g,k[0])).join("");
+    $("nav").innerHTML='<button type="button" class="nav-link" data-nav="">'+esc(txt("all_layers"))+'</button>'+used.map(([g,k])=>'<button type="button" class="nav-link" data-nav="'+esc(g)+'">'+esc(k[0])+'</button>').join("");
+    $("quick").innerHTML=layers.filter(l=>l.featured&&!CATS[l.group][7]).slice(0,Number.isInteger(c.quick_count)?c.quick_count:6).map(l=>'<button type="button" class="btn" data-quick="'+esc(l.id)+'" aria-pressed="false">'+esc(l.name)+'</button>').join("");
     if(str(c.label))$("gs-title").textContent=str(c.label);
+    if(str(c.focus))$("gs-sa-sub").textContent=str(c.focus);
+    const shot=$("overview-image");
+    if(shot){const u=picUrl(c.picture);if(u)shot.src=u;shot.hidden=!u;}
+    $("open-feeds").hidden=!feedList().some(([k])=>byId.has(k));
+    if($("open-presentation"))$("open-presentation").hidden=c.presentation_mode===false;
     renderCards();setCategory(category,false);
-    if(c.grid_default_on===true&&!grid)toggleGrid();
-    if(Array.isArray(c.basemaps)&&c.basemaps.length&&!c.basemaps.includes(baseName))setBase(c.basemaps[0]);
+    applyMapSettings(c);
     sync();
   }
   async function init(){
     try{
       const c=cms();
-      // A same-origin catalog endpoint set in gs_app_data wins over the bundled fallback catalog.
       const ds=(Array.isArray(c.datasets)?c.datasets:[]).find(d=>d&&d.key==="globalstatus-catalog");
-      let data=null;
-      if(ds&&sameOrigin(str(ds.endpoint))){try{const r=await fetch(str(ds.endpoint));if(r.ok)data=await r.json();}catch(e){}}
-      rawCatalog=data&&Array.isArray(data.layers)&&Array.isArray(data.categories)?data:await D.get(D.assets+"catalog.json");
+      const url=(APP.endpoints&&APP.endpoints.catalog)||(ds&&str(ds.endpoint))||"/app/catalog.json";
+      const r=await fetch(sameOrigin(url)?url:"/app/catalog.json",{credentials:"same-origin",headers:{Accept:"application/json"}});
+      if(!r.ok)throw new Error("Catalog request failed: "+r.status);
+      const data=await r.json();
+      if(!data||!Array.isArray(data.layers)||!Array.isArray(data.categories))throw new Error("Catalog response is invalid");
+      rawCatalog=data;
       $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
       applyCatalog();
       if(window.GS_APP_DATA_SYNC)window.GS_APP_DATA_SYNC.then(applyCatalog,applyCatalog);
@@ -1144,6 +1203,6 @@
       console.error(e);
     }
   }
-  window.GlobalStatusWeb={map,view,globeUrl,layerPic,get cats(){return CATS;},enable,disable,toggle,active,get layers(){return layers;},showItem,fitLayer,setBase,openWindow,closeWindow,draw:requestDraw};
+  window.GlobalStatusWeb={get label(){return str(cms().label);},map,view,globeUrl,layerPic,get cats(){return CATS;},enable,disable,toggle,active,get layers(){return layers;},showItem,fitLayer,setBase,openWindow,closeWindow,draw:requestDraw};
   init();
 })();
