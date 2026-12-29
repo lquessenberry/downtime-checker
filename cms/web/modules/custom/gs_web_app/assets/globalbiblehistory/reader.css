@@ -382,3 +382,6 @@ html.map-fullscreen-lock,html.map-fullscreen-lock body{overflow:hidden!important
 .nav::-webkit-scrollbar{height:6px}
 .nav::-webkit-scrollbar-thumb{background:#34425e;border-radius:3px}
 @media(max-width:700px){.nav{flex-wrap:nowrap;padding:4px 8px}.nav>.nav-total{display:none}}
+/* The site header stylesheet sets .nav to display:grid; the category row needs a flex row. ID selector outranks it without !important. */
+#nav.nav{display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:6px;max-width:none;margin:0;overflow-x:auto;overflow-y:hidden}
+@media(max-width:700px){#nav.nav{gap:3px;padding:4px 8px}}
