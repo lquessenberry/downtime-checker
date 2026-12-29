@@ -1,0 +1,60 @@
+# Global Status CMS dev sandbox. Separate app and volume from cms/fly.toml (stage).
+# Deploy with dev/build.sh (generates the Dockerfile) or the "Deploy CMS dev" workflow.
+# See docs/DEV-ENV.md.
+app = 'globalstatus-cms-dev'
+primary_region = 'dfw'
+kill_signal = 'SIGTERM'
+kill_timeout = '20s'
+
+[build]
+  dockerfile = 'dev/Dockerfile.generated'
+
+[env]
+  DRUPAL_ENV = 'dev'
+  DB_DRIVER = 'sqlite'
+  DRUPAL_SQLITE_PATH = '/data/db/gs.sqlite'
+  DRUPAL_PRIVATE_PATH = '/data/private'
+  GS_DEV_FLY_HOST = 'globalstatus-cms-dev.fly.dev'
+  DRUPAL_TRUSTED_HOSTS = '^globalstatus-cms-dev[.]fly[.]dev$,^dev[.](globalstatus|noglobe|quietearth|sdr-mesh|globalsims|globalhistory|globalbiblehistory|globalwarhistory|globalbigfootsightings)[.]app$'
+  DRUPAL_RUN_UPDATES = '1'
+  # 'public' = read-only (GET/HEAD) bridge to each brand's live app for images,
+  # feeds and the 3D view. 'off' disables it. 'host:port' uses that upstream.
+  GS_DEV_UPSTREAM = 'public'
+  GS_GLOBE_PATH = '/globe'
+  # Same switch as stage. '0' opens gated layers for previewing.
+  GS_GATING_ENFORCED = '1'
+  GS_AUTH_KEY_DIR = '/data/keys'
+  GS_RESEND_DRY_RUN = '1'
+  GS_STRIPE_STUB = '1'
+  # Fly secrets (names only): DRUPAL_HASH_SALT. Access uses Drupal accounts; there is no separate password.
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 50
+    hard_limit = 100
+
+  [[http_service.checks]]
+    grace_period = '60s'
+    interval = '30s'
+    timeout = '5s'
+    method = 'GET'
+    path = '/healthz.php'
+
+[mounts]
+  source = 'gs_cms_dev_data'
+  destination = '/data'
+  initial_size = '1gb'
+  snapshot_retention = 1
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1
