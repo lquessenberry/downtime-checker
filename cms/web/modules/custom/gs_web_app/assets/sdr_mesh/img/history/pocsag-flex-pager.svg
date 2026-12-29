@@ -36,7 +36,7 @@
 
     <rect x="54" y="256" width="848" height="186" rx="10" fill="#0b1d18" stroke="#1e3d32"/>
     <text x="76" y="286" fill="#38bdf8" font-size="14.5" font-weight="700">POCSAG (±4.5 kHz 2-FSK) vs FLEX (4-Level FSK up to 6,400 bps)</text>
-    <text x="76" y="320" fill="#d9ece3" font-size="13">• Simulcast 100–500 W transmitters penetrate deep inside concrete hospitals & basements</text>
+    <text x="76" y="320" fill="#d9ece3" font-size="13">• Simulcast 100–500 W transmitters penetrate deep inside concrete hospitals &amp; basements</text>
     <text x="76" y="348" fill="#d9ece3" font-size="13">• FLEX adds 4-minute synchronized sleep cycles so a single AA battery lasts months</text>
     <text x="76" y="376" fill="#d9ece3" font-size="13">• Waterfall shows loud, crisp dual-rail (POCSAG) or quad-rail (FLEX) vertical bursts</text>
     <text x="76" y="404" fill="#9bc2b3" font-size="12">Common bands: 152–158 MHz, 454 MHz, and 929–931 MHz.</text>

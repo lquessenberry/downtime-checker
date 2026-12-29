@@ -31,10 +31,10 @@
     <text x="74" y="400" fill="#d9ece3" font-size="12">• VHF Ch 2–13 (54–216 MHz) · UHF Ch 14–36 (470–608 MHz)</text>
 
     <rect x="492" y="132" width="414" height="310" rx="10" fill="#0b1d18" stroke="#fbbf24" stroke-opacity="0.45"/>
-    <text x="514" y="162" fill="#fbbf24" font-size="15" font-weight="700">ATSC 3.0 (NextGen TV) & DVB-T2</text>
+    <text x="514" y="162" fill="#fbbf24" font-size="15" font-weight="700">ATSC 3.0 (NextGen TV) &amp; DVB-T2</text>
     <text x="514" y="206" fill="#d9ece3" font-size="12.5">• Switches from single-carrier 8-VSB to OFDM</text>
-    <text x="514" y="236" fill="#d9ece3" font-size="12.5">• Resists multipath reflections & mobile fading</text>
-    <text x="514" y="266" fill="#d9ece3" font-size="12.5">• Native IP transport supports 4K HDR & alerts</text>
+    <text x="514" y="236" fill="#d9ece3" font-size="12.5">• Resists multipath reflections &amp; mobile fading</text>
+    <text x="514" y="266" fill="#d9ece3" font-size="12.5">• Native IP transport supports 4K HDR &amp; alerts</text>
     <text x="514" y="296" fill="#d9ece3" font-size="12.5">• Directional Yagi/bowtie antennas boost fringe</text>
     <text x="514" y="326" fill="#d9ece3" font-size="12.5">  rural reception by +10 to +16 dB</text>
     

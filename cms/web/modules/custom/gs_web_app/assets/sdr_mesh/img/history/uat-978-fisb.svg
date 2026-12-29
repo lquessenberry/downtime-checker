@@ -33,17 +33,17 @@
     <text x="74" y="372" fill="#d9ece3" font-size="12.5">• Free subscriptionless cockpit weather</text>
 
     <rect x="492" y="132" width="414" height="310" rx="10" fill="#0b1d18" stroke="#34d399" stroke-opacity="0.45"/>
-    <text x="514" y="162" fill="#34d399" font-size="15" font-weight="700">FIS-B Weather & TIS-B Traffic Products</text>
+    <text x="514" y="162" fill="#34d399" font-size="15" font-weight="700">FIS-B Weather &amp; TIS-B Traffic Products</text>
     
       <rect x="514" y="188" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
       <text x="530" y="207" fill="#8ee0b5" font-size="13" font-weight="700">NEXRAD Radar</text>
-      <text x="530" y="224" fill="#d9ece3" font-size="11.5">Regional & CONUS precipitation mosaics</text>
+      <text x="530" y="224" fill="#d9ece3" font-size="11.5">Regional &amp; CONUS precipitation mosaics</text>
       <rect x="514" y="242" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
       <text x="530" y="261" fill="#8ee0b5" font-size="13" font-weight="700">METAR / TAF</text>
-      <text x="530" y="278" fill="#d9ece3" font-size="11.5">Airport surface observations & forecasts</text>
+      <text x="530" y="278" fill="#d9ece3" font-size="11.5">Airport surface observations &amp; forecasts</text>
       <rect x="514" y="296" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
       <text x="530" y="315" fill="#8ee0b5" font-size="13" font-weight="700">NOTAM / TFR</text>
-      <text x="530" y="332" fill="#d9ece3" font-size="11.5">Temporary flight restrictions & runway status</text>
+      <text x="530" y="332" fill="#d9ece3" font-size="11.5">Temporary flight restrictions &amp; runway status</text>
       <rect x="514" y="350" width="370" height="44" rx="7" fill="#0f2820" stroke="#34d399" stroke-opacity="0.5"/>
       <text x="530" y="369" fill="#8ee0b5" font-size="13" font-weight="700">TIS-B Relay</text>
       <text x="530" y="386" fill="#d9ece3" font-size="11.5">1090 MHz traffic rebroadcast to 978 MHz pilots</text>

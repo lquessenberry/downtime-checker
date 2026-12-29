@@ -25,11 +25,11 @@
     <path d="M72,368 Q264,350 456,368" fill="#123127" stroke="#8ee0b5" stroke-width="2"/>
     <path d="M90,360 L155,228 L225,356 L295,228 L365,356 L435,228" fill="none" stroke="#a9c4d6" stroke-width="2.6"/>
     <text x="264" y="206" text-anchor="middle" fill="#7dd3fc" font-size="12">D-Layer Reflection (~70 km)</text>
-    <text x="72" y="405" fill="#d9ece3" font-size="12">• Penetrates seawater for submarine comms & time signals</text>
-    <text x="72" y="427" fill="#d9ece3" font-size="12">• Massive kilometer-scale valley & tower antenna arrays</text>
+    <text x="72" y="405" fill="#d9ece3" font-size="12">• Penetrates seawater for submarine comms &amp; time signals</text>
+    <text x="72" y="427" fill="#d9ece3" font-size="12">• Massive kilometer-scale valley &amp; tower antenna arrays</text>
 
     <rect x="496" y="130" width="410" height="314" rx="10" fill="#0b1d18" stroke="#38bdf8" stroke-opacity="0.45"/>
-    <text x="516" y="158" fill="#38bdf8" font-size="14.5" font-weight="700">Ionosondes, SuperDARN & HAARP</text>
+    <text x="516" y="158" fill="#38bdf8" font-size="14.5" font-weight="700">Ionosondes, SuperDARN &amp; HAARP</text>
     
       <rect x="516" y="184" width="370" height="44" rx="7" fill="#0f2820" stroke="#8ee0b5" stroke-opacity="0.6"/>
       <text x="532" y="203" fill="#8ee0b5" font-size="13" font-weight="700">Ionosonde Network</text>

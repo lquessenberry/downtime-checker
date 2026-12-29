@@ -33,7 +33,7 @@
       <text x="836" y="196" text-anchor="middle" fill="#fb7185" font-size="12" font-weight="700">16-Bit FCS CRC</text>
 
     <rect x="54" y="246" width="848" height="196" rx="10" fill="#0b1d18" stroke="#1e3d32"/>
-    <text x="76" y="276" fill="#8ee0b5" font-size="14.5" font-weight="700">Digipeater & APRS-IS iGate Relay Path</text>
+    <text x="76" y="276" fill="#8ee0b5" font-size="14.5" font-weight="700">Digipeater &amp; APRS-IS iGate Relay Path</text>
     
       <circle cx="140" cy="345" r="22" fill="#07120f" stroke="#fbbf24" stroke-width="3"/>
       <text x="140" y="387" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">Mobile / HT</text>

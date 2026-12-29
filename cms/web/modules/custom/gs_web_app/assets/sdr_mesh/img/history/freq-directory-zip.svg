@@ -31,10 +31,10 @@
       <text x="74" y="293" fill="#d9ece3" font-size="12">70cm Ham, Radiosondes, Digital TV, Trunked P25/DMR, 915 MHz LoRa, 1090 ADS-B, GPS</text>
       <rect x="54" y="314" width="852" height="44" rx="8" fill="#0d221b" stroke="#c4b5fd" stroke-opacity="0.7"/>
       <text x="74" y="333" fill="#c4b5fd" font-size="13.5" font-weight="700">SHF (3 – 30 GHz)</text>
-      <text x="74" y="351" fill="#d9ece3" font-size="12">Weather Radar, 5.8 GHz FPV & Wi-Fi, Satellite Downlinks, Radio Astronomy</text>
+      <text x="74" y="351" fill="#d9ece3" font-size="12">Weather Radar, 5.8 GHz FPV &amp; Wi-Fi, Satellite Downlinks, Radio Astronomy</text>
       <rect x="54" y="372" width="852" height="54" rx="8" fill="#0d221b" stroke="#fbbf24" stroke-opacity="0.7"/>
-      <text x="74" y="391" fill="#fbbf24" font-size="13.5" font-weight="700">ZIP Code & Regional Lookup</text>
-      <text x="74" y="409" fill="#d9ece3" font-size="12">Maps FCC & public safety allocations, repeaters, airfields and broadcast towers near your receiver</text>
+      <text x="74" y="391" fill="#fbbf24" font-size="13.5" font-weight="700">ZIP Code &amp; Regional Lookup</text>
+      <text x="74" y="409" fill="#d9ece3" font-size="12">Maps FCC &amp; public safety allocations, repeaters, airfields and broadcast towers near your receiver</text>
     
 
     <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>

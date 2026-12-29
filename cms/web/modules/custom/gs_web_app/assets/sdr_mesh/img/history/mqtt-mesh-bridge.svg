@@ -23,7 +23,7 @@
       <rect x="64" y="210" width="210" height="150" rx="12" fill="#0d221b" stroke="#12b76a" stroke-width="2"/>
       <text x="169" y="244" text-anchor="middle" fill="#12b76a" font-size="15" font-weight="700">Local LoRa RF Mesh</text>
       <text x="169" y="276" text-anchor="middle" fill="#e6f5ee" font-size="12.5">906.875 / 868 MHz</text>
-      <text x="169" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Battery & solar nodes</text>
+      <text x="169" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Battery &amp; solar nodes</text>
       <text x="169" y="332" text-anchor="middle" fill="#9bc2b3" font-size="12">Encrypted channel packets</text>
       <rect x="374" y="210" width="212" height="150" rx="12" fill="#0d221b" stroke="#a78bfa" stroke-width="2"/>
       <text x="480" y="244" text-anchor="middle" fill="#a78bfa" font-size="15" font-weight="700">MQTT Gateway Node</text>
@@ -33,8 +33,8 @@
       <rect x="686" y="210" width="210" height="150" rx="12" fill="#0d221b" stroke="#38bdf8" stroke-width="2"/>
       <text x="791" y="244" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">Global MQTT Broker</text>
       <text x="791" y="276" text-anchor="middle" fill="#e6f5ee" font-size="12.5">Topic: msh/US/2/e/...</text>
-      <text x="791" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Live map & chat feeds</text>
-      <text x="791" y="332" text-anchor="middle" fill="#9bc2b3" font-size="12">Node telemetry & positions</text>
+      <text x="791" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Live map &amp; chat feeds</text>
+      <text x="791" y="332" text-anchor="middle" fill="#9bc2b3" font-size="12">Node telemetry &amp; positions</text>
     <path d="M276,285 L370,285 M588,285 L682,285" stroke="#8ee0b5" stroke-width="3" stroke-dasharray="7 5"/>
     <text x="323" y="272" text-anchor="middle" fill="#8ee0b5" font-size="12" font-weight="700">RF Hop</text>
     <text x="635" y="272" text-anchor="middle" fill="#8ee0b5" font-size="12" font-weight="700">TCP / TLS</text>

@@ -33,7 +33,7 @@
     <text x="240" y="390" text-anchor="middle" fill="#fbbf24" font-size="12">Ground Beacon 1</text>
     <text x="480" y="376" text-anchor="middle" fill="#fbbf24" font-size="12">Ground Beacon 2</text>
     <text x="720" y="390" text-anchor="middle" fill="#fbbf24" font-size="12">Ground Beacon 3</text>
-    <text x="480" y="424" text-anchor="middle" fill="#d9ece3" font-size="12.5">Dual frequencies cancel ionospheric delay, achieving ~1 cm radial orbit accuracy for sea-level altimetry & plate tectonics.</text>
+    <text x="480" y="424" text-anchor="middle" fill="#d9ece3" font-size="12.5">Dual frequencies cancel ionospheric delay, achieving ~1 cm radial orbit accuracy for sea-level altimetry &amp; plate tectonics.</text>
     
 
     <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#8ee0b5" stroke-opacity="0.3"/>

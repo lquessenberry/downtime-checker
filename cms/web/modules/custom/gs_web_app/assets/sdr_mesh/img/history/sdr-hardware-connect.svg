@@ -21,7 +21,7 @@
     
     
       <rect x="54" y="148" width="268" height="276" rx="12" fill="#0b1d18" stroke="#8ee0b5" stroke-width="2"/>
-      <text x="188" y="186" text-anchor="middle" fill="#8ee0b5" font-size="15" font-weight="700">HackRF One & PortaPack</text>
+      <text x="188" y="186" text-anchor="middle" fill="#8ee0b5" font-size="15" font-weight="700">HackRF One &amp; PortaPack</text>
       <text x="188" y="222" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="600">1 MHz – 6 GHz</text>
       <text x="74" y="268" fill="#d9ece3" font-size="12.5">• 20 MHz Instant Bandwidth</text>
       <text x="74" y="308" fill="#d9ece3" font-size="12.5">• Half-duplex RX / Legal TX</text>
@@ -37,7 +37,7 @@
       <text x="772" y="222" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="600">433 / 868 / 915 MHz</text>
       <text x="658" y="268" fill="#d9ece3" font-size="12.5">• SX1262 LoRa Transceiver</text>
       <text x="658" y="308" fill="#d9ece3" font-size="12.5">• WebSerial / Bluetooth / HTTP</text>
-      <text x="658" y="348" fill="#d9ece3" font-size="12.5">• Solar & handheld off-grid nodes</text>
+      <text x="658" y="348" fill="#d9ece3" font-size="12.5">• Solar &amp; handheld off-grid nodes</text>
     
 
     <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>

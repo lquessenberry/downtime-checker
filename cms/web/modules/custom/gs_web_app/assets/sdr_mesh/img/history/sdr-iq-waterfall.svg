@@ -21,11 +21,11 @@
     
     
       <rect x="48" y="170" width="146" height="110" rx="10" fill="#0d221b" stroke="#fbbf24" stroke-width="2"/>
-      <text x="121" y="204" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="700">1. Antenna & LNA</text>
+      <text x="121" y="204" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="700">1. Antenna &amp; LNA</text>
       <text x="121" y="234" text-anchor="middle" fill="#e6f5ee" font-size="12">RF Input</text>
       <text x="121" y="258" text-anchor="middle" fill="#9bc2b3" font-size="11.5">1 MHz – 6 GHz</text>
       <rect x="226" y="170" width="166" height="110" rx="10" fill="#0d221b" stroke="#38bdf8" stroke-width="2"/>
-      <text x="309" y="204" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="700">2. I/Q Mixer & ADC</text>
+      <text x="309" y="204" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="700">2. I/Q Mixer &amp; ADC</text>
       <text x="309" y="234" text-anchor="middle" fill="#e6f5ee" font-size="12">90° Quadrature</text>
       <text x="309" y="258" text-anchor="middle" fill="#9bc2b3" font-size="11.5">2–20 MSPS Raw</text>
       <rect x="424" y="170" width="166" height="110" rx="10" fill="#0d221b" stroke="#8ee0b5" stroke-width="2"/>
@@ -39,7 +39,7 @@
     <path d="M196,225 L224,225 M394,225 L422,225 M592,225 L620,225" stroke="#8ee0b5" stroke-width="2.5"/>
 
     <rect x="48" y="308" width="860" height="136" rx="10" fill="#0b1d18" stroke="#1e3d32"/>
-    <text x="70" y="336" fill="#8ee0b5" font-size="14" font-weight="700">Live Spectrum & Waterfall Display</text>
+    <text x="70" y="336" fill="#8ee0b5" font-size="14" font-weight="700">Live Spectrum &amp; Waterfall Display</text>
     <path d="M70,418 L150,414 L185,365 L220,414 L340,416 L385,342 L430,416 L580,414 L630,378 L680,414 L886,418" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2.5"/>
     <text x="185" y="356" text-anchor="middle" fill="#fbbf24" font-size="11.5">Narrow FM</text>
     <text x="385" y="334" text-anchor="middle" fill="#8ee0b5" font-size="11.5">Wideband Signal</text>

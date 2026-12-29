@@ -41,14 +41,14 @@
     <text x="74" y="308" fill="#d9ece3" font-size="12.5">• Channel A: 161.975 MHz (VHF 87B)</text>
     <text x="74" y="334" fill="#d9ece3" font-size="12.5">• Channel B: 162.025 MHz (VHF 88B)</text>
     <text x="74" y="360" fill="#d9ece3" font-size="12.5">• Class A (12.5 W commercial) · Class B (2 W leisure)</text>
-    <text x="74" y="386" fill="#d9ece3" font-size="12.5">• Broadcasts MMSI, Lat/Lon, SOG, COG, Heading & Cargo</text>
+    <text x="74" y="386" fill="#d9ece3" font-size="12.5">• Broadcasts MMSI, Lat/Lon, SOG, COG, Heading &amp; Cargo</text>
 
     <rect x="492" y="248" width="410" height="194" rx="10" fill="#0b1d18" stroke="#38bdf8" stroke-opacity="0.45"/>
     <text x="512" y="278" fill="#38bdf8" font-size="14.5" font-weight="700">Collision Avoidance Without Base Stations</text>
     <text x="512" y="308" fill="#d9ece3" font-size="12.5">• Ships listen for 1 minute to map occupied slots</text>
     <text x="512" y="334" fill="#d9ece3" font-size="12.5">• Each vessel reserves future slots automatically</text>
     <text x="512" y="360" fill="#d9ece3" font-size="12.5">• Coastal range: 20–40 NM · Satellite AIS: Global</text>
-    <text x="512" y="386" fill="#d9ece3" font-size="12.5">• Also carries Aids to Navigation (AtoN) & SART beacons</text>
+    <text x="512" y="386" fill="#d9ece3" font-size="12.5">• Also carries Aids to Navigation (AtoN) &amp; SART beacons</text>
     
 
     <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>

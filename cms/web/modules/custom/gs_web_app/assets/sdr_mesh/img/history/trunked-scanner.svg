@@ -35,7 +35,7 @@
     <path d="M306,222 L370,180 M306,269 L370,282 M306,316 L370,382" stroke="#8ee0b5" stroke-width="2" stroke-dasharray="6 4"/>
 
     <rect x="372" y="132" width="532" height="310" rx="10" fill="#0b1d18" stroke="#1e3d32"/>
-    <text x="396" y="162" fill="#8ee0b5" font-size="15" font-weight="700">Voice & Data Channel Pool (VHF / UHF / 700–800 MHz)</text>
+    <text x="396" y="162" fill="#8ee0b5" font-size="15" font-weight="700">Voice &amp; Data Channel Pool (VHF / UHF / 700–800 MHz)</text>
     
       <rect x="396" y="184" width="484" height="44" rx="7" fill="#0f2820" stroke="#fb7185" stroke-opacity="0.7"/>
       <text x="414" y="204" fill="#fb7185" font-size="13.5" font-weight="700">CH 1 · P25 Phase I</text>

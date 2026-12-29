@@ -35,12 +35,12 @@
       <text x="366" y="298" fill="#d9ece3" font-size="12.5">• Adaptive Frequency Hopping</text>
       <text x="366" y="336" fill="#d9ece3" font-size="12.5">• 3 Advertising Channels (37/38/39)</text>
       <rect x="636" y="132" width="272" height="310" rx="12" fill="#0b1d18" stroke="#8ee0b5" stroke-width="2"/>
-      <text x="772" y="170" text-anchor="middle" fill="#8ee0b5" font-size="15.5" font-weight="700">Rail, NOAA & Voice</text>
+      <text x="772" y="170" text-anchor="middle" fill="#8ee0b5" font-size="15.5" font-weight="700">Rail, NOAA &amp; Voice</text>
       <rect x="656" y="190" width="232" height="32" rx="6" fill="#0f2820" stroke="#8ee0b5" stroke-opacity="0.5"/>
       <text x="772" y="211" text-anchor="middle" fill="#f0faf5" font-size="12.5" font-weight="600">160–162 MHz VHF</text>
       <text x="658" y="260" fill="#d9ece3" font-size="12.5">• 12.5 kHz Narrowband FM</text>
-      <text x="658" y="298" fill="#d9ece3" font-size="12.5">• AAR 97 Rail Channels & EOT</text>
-      <text x="658" y="336" fill="#d9ece3" font-size="12.5">• NOAA Weather & SAME Alerts</text>
+      <text x="658" y="298" fill="#d9ece3" font-size="12.5">• AAR 97 Rail Channels &amp; EOT</text>
+      <text x="658" y="336" fill="#d9ece3" font-size="12.5">• NOAA Weather &amp; SAME Alerts</text>
     
 
     <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#fbbf24" stroke-opacity="0.3"/>

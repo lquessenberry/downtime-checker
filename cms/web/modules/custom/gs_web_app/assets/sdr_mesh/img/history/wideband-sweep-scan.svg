@@ -34,7 +34,7 @@
       <rect x="740" y="170" width="140" height="190" rx="6" fill="#fda4af" fill-opacity="0.12" stroke="#fda4af" stroke-opacity="0.6"/>
       <text x="810" y="196" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="700">1090 ADS-B</text>
     <path d="M60,352 L110,350 L135,235 L160,350 L245,350 L265,270 L285,350 L365,350 L385,250 L405,350 L500,350 L520,245 L540,350 L640,350 L665,230 L690,350 L795,350 L815,218 L835,350 L900,352" fill="none" stroke="#8ee0b5" stroke-width="2.6"/>
-    <text x="480" y="400" text-anchor="middle" fill="#e6f5ee" font-size="13">HackRF sweeps up to 8 GHz/sec (20 MHz steps); Scan Bank hops saved analog & trunked channels.</text>
+    <text x="480" y="400" text-anchor="middle" fill="#e6f5ee" font-size="13">HackRF sweeps up to 8 GHz/sec (20 MHz steps); Scan Bank hops saved analog &amp; trunked channels.</text>
     <text x="480" y="426" text-anchor="middle" fill="#9bc2b3" font-size="12">Peak-hold traces reveal intermittent bursts like pagers, utility meters, and aircraft transponders.</text>
     
 

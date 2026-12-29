@@ -30,7 +30,7 @@
     <text x="572" y="395" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">EDFA Amp</text>
     <text x="150" y="266" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">Landing Station A</text>
     <text x="810" y="266" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">Landing Station B</text>
-    <text x="480" y="176" text-anchor="middle" fill="#e6f5ee" font-size="14.5" font-weight="700">98%+ of Intercontinental Internet & Radio Backhaul Travels Undersea</text>
+    <text x="480" y="176" text-anchor="middle" fill="#e6f5ee" font-size="14.5" font-weight="700">98%+ of Intercontinental Internet &amp; Radio Backhaul Travels Undersea</text>
     <text x="480" y="206" text-anchor="middle" fill="#9bc2b3" font-size="12.5">Dense Wavelength Division Multiplexing (DWDM) sends 100+ laser colors per fiber pair with erbium repeaters every 60–80 km.</text>
     
 

@@ -20,7 +20,7 @@
     <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
     
     <rect x="52" y="130" width="380" height="314" rx="10" fill="#0b1d18" stroke="#f0abfc" stroke-opacity="0.45"/>
-    <text x="72" y="158" fill="#f0abfc" font-size="14.5" font-weight="700">Ascent, Burst & Parachute Descent</text>
+    <text x="72" y="158" fill="#f0abfc" font-size="14.5" font-weight="700">Ascent, Burst &amp; Parachute Descent</text>
     <path d="M90,415 Q165,245 235,178 Q305,240 375,415" fill="none" stroke="#f0abfc" stroke-width="2.5" stroke-dasharray="6 4"/>
     <circle cx="235" cy="178" r="14" fill="#f0abfc" fill-opacity="0.3" stroke="#f0abfc" stroke-width="2"/>
     <text x="235" y="170" text-anchor="middle" fill="#f5d0fe" font-size="11.5" font-weight="700">Burst ~30 km</text>

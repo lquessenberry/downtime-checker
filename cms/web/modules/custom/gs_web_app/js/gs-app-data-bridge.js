@@ -21,6 +21,20 @@
   'use strict';
 
   var cfg = (window.drupalSettings && window.drupalSettings.gsWebApp) || {};
+  // Drupal may aggregate this file ahead of the script that parses the
+  // drupal-settings-json element. Read that element directly so the legacy
+  // asset prefix map is not lost (otherwise /sdrmesh-web/... images 404).
+  if (!cfg.siteKey) {
+    var settingsEl = document.querySelector('script[data-drupal-selector="drupal-settings-json"]');
+    if (settingsEl) {
+      try {
+        var parsedSettings = JSON.parse(settingsEl.textContent || '{}');
+        if (parsedSettings && parsedSettings.gsWebApp) {
+          cfg = parsedSettings.gsWebApp;
+        }
+      } catch (e) { /* fall back to the shell attributes below */ }
+    }
+  }
   var shell = document.querySelector('[data-gs-web-app]');
   if (!cfg.siteKey && shell) {
     cfg = {
