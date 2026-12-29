@@ -356,3 +356,21 @@ html.map-fullscreen-lock,html.map-fullscreen-lock body{overflow:hidden!important
  #map-panel.map-fullscreen .map-toolbar h2 span{display:none}
  #map-panel.map-fullscreen .map-legend{padding:5px 8px;gap:4px 10px}
 }
+
+/* Website View picture-card grids: 3 columns on wide screens, 2 on laptops, 1 on phones. */
+.features,
+.timeline-grid,
+.tool-grid,
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+@media(max-width:1599px){
+  .features,
+  .timeline-grid,
+  .tool-grid,
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .features,
+  .timeline-grid,
+  .tool-grid,
+  .category-grid{grid-template-columns:minmax(0,1fr)}
+}
