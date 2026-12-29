@@ -564,6 +564,7 @@
     globalwarhistory: [['.win.fullscreen', BOX], ['.win.minimized', ['height']]],
     quietearth: [['.qe-window.fullscreen', BOX], ['.qe-window.minimized', ['height']]],
     globalbigfootsightings: [['.popup.is-full', BOX]],
+    globalbiblehistory: [['dialog.minimized', ['width', 'height']]],
     globalsims: [['body.sims-web .sw-window.is-floating', ALL], ['body.sims-web .sw-window.sw-primary', ALL]],
     sdr_mesh: [
       ['.sm-window.sm-full', BOX], ['.sm-window.sm-min', ['height']],
