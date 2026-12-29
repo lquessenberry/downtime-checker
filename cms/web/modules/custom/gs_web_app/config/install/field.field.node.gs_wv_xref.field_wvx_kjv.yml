@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvx_kjv
+  - node.type.gs_wv_xref
+  module:
+  - file
+id: node.gs_wv_xref.field_wvx_kjv
+field_name: field_wvx_kjv
+entity_type: node
+bundle: gs_wv_xref
+label: 'Bible text dataset (optional)'
+description: 'Leave empty to use the site''s built-in King James Version. A replacement must use the same JSON layout and the same chapters and verses.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {}
+  file_directory: gs/scripture-connections
+  file_extensions: json
+  max_filesize: 20 MB
+  description_field: false
+field_type: file
