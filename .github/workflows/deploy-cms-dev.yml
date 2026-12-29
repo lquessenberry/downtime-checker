@@ -55,22 +55,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: bash cms/dev/build.sh build
-      - name: Run with throwaway credentials
+      - name: Run with a throwaway hash salt
         run: |
           set -euo pipefail
-          GS_DEV_AUTH_PASSWORD=$(openssl rand -hex 16)
           DRUPAL_HASH_SALT=$(openssl rand -hex 32)
-          echo "::add-mask::$GS_DEV_AUTH_PASSWORD"
           echo "::add-mask::$DRUPAL_HASH_SALT"
-          echo "GS_DEV_AUTH_PASSWORD=$GS_DEV_AUTH_PASSWORD" >> "$GITHUB_ENV"
-          export GS_DEV_AUTH_PASSWORD DRUPAL_HASH_SALT
+          export DRUPAL_HASH_SALT
           python3 -c 'import tomllib; e=tomllib.load(open("cms/fly.dev.toml","rb"))["env"]; print("\n".join(f"{k}={v}" for k,v in e.items()))' > /tmp/dev.env
-          if docker run --rm --env-file /tmp/dev.env -e DRUPAL_HASH_SALT gs-cms-dev:local; then echo "::error::started without a password"; exit 1; fi
-          docker run -d --name dev -p 127.0.0.1:8080:8080 --env-file /tmp/dev.env -e FLY_IMAGE_REF=ci -e GS_DEV_AUTH_PASSWORD -e DRUPAL_HASH_SALT gs-cms-dev:local
+          docker run -d --name dev -p 127.0.0.1:8080:8080 --env-file /tmp/dev.env -e FLY_IMAGE_REF=ci -e DRUPAL_HASH_SALT gs-cms-dev:local
       - name: Smoke test
         env:
           BASE: http://127.0.0.1:8080
           WAIT_SECONDS: "1800"
+          DRUSH: docker exec -u app dev drush
         run: bash cms/dev/smoke.sh full
       - if: always()
         run: docker logs dev 2>&1 | grep -viE 'password|user/reset' | grep -v '"level":"info"' | tail -150 || true
@@ -106,11 +103,21 @@ jobs:
             echo ready=false >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo ready=true >> "$GITHUB_OUTPUT"
+      - name: Keep builds without gs_web_app off dev
+        id: webapp
+        if: steps.app.outputs.ready == 'true'
+        run: |
+          if [ -f cms/web/modules/custom/gs_web_app/gs_web_app.info.yml ]; then
+            echo deploy=true >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::This build has no gs_web_app, so deploying it would break /app/ on dev. Skipping; deploy a combined build manually (see cms/docs/DEV-ENV.md)."
+            echo deploy=false >> "$GITHUB_OUTPUT"
+          fi
       - name: Deploy
-        if: steps.app.outputs.ready == 'true'
+        if: steps.app.outputs.ready == 'true' && steps.webapp.outputs.deploy == 'true'
         run: bash cms/dev/build.sh deploy --local-only --wait-timeout 10m
-      - name: Wait for readiness and check the password gate
-        if: steps.app.outputs.ready == 'true'
+      - name: Wait for readiness and check the Drupal login gate
+        if: steps.app.outputs.ready == 'true' && steps.webapp.outputs.deploy == 'true'
         env:
           BASE: https://globalstatus-cms-dev.fly.dev
           WAIT_SECONDS: "1800"

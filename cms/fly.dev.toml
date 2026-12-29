@@ -26,7 +26,7 @@ kill_timeout = '20s'
   GS_AUTH_KEY_DIR = '/data/keys'
   GS_RESEND_DRY_RUN = '1'
   GS_STRIPE_STUB = '1'
-  # Fly secrets (names only): DRUPAL_HASH_SALT, GS_DEV_AUTH_PASSWORD. Optional env: GS_DEV_AUTH_USER (default 'dev').
+  # Fly secrets (names only): DRUPAL_HASH_SALT. Access uses Drupal accounts; there is no separate password.
 
 [http_service]
   internal_port = 8080
