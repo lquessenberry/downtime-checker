@@ -64,11 +64,17 @@ return static function (string $base): array {
     // The standard asks for noindex on every dev.*/stage.* host. On dev the
     // whole app is covered, as in the #890 sandbox; stage keeps its other hosts.
     $scope = $tier === 'dev' ? '' : '@gsEnvHost ';
+    // Direct visits to the staging fly.dev host are noindex too. Requests a
+    // proxy forwards for another host are left alone.
+    $flyHost = $tier === 'stage' ? "{\n\t\t\thost globalstatus-cms-stage.fly.dev\n\t\t\tnot header_regexp X-Forwarded-Host (?i)[.]app\n\t\t}" : '';
     if ($scope !== '') {
       $front .= "\t\t@gsEnvHost host $hosts\n";
     }
     $front .= "\t\theader {$scope}X-Robots-Tag \"noindex, nofollow\"\n";
-    $front .= "\t\theader {$scope}>X-Robots-Tag \"noindex, nofollow\"\n";
+$front .= "\t\theader {$scope}>X-Robots-Tag \"noindex, nofollow\"\n";
+    if ($flyHost !== '') {
+      $front .= "\t\t@gsEnvFly $flyHost\n\t\theader @gsEnvFly X-Robots-Tag \"noindex, nofollow\"\n\t\theader @gsEnvFly >X-Robots-Tag \"noindex, nofollow\"\n";
+    }
     $front .= <<<CADDY
 		route {$scope}{
 			request_header -X-Forwarded-Host
@@ -98,7 +104,10 @@ CADDY;
     // Error responses skip the deferred headers above.
     $errMatcher = $scope !== '' ? "@gsEnvErrHost host $hosts\n\t\t" : '';
     $errScope = $scope !== '' ? '@gsEnvErrHost ' : '';
-    $err = "{$errMatcher}header {$errScope}X-Robots-Tag \"noindex, nofollow\"";
+$err = "{$errMatcher}header {$errScope}X-Robots-Tag \"noindex, nofollow\"";
+    if ($flyHost !== '') {
+      $err .= "\n\t\t@gsEnvErrFly $flyHost\n\t\theader @gsEnvErrFly X-Robots-Tag \"noindex, nofollow\"";
+    }
     if (str_contains($base, "\thandle_errors {\n")) {
       $base = str_replace("\thandle_errors {\n", "\thandle_errors {\n\t\t$err\n", $base);
     }

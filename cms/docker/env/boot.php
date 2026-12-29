@@ -77,6 +77,14 @@ switch ($argv[1] ?? '') {
     exit(0);
 
   case 'prepare':
+    // The live-key guard holds on non-production tiers even with GS_ENV_HOSTS off.
+    if (in_array($tier, ['dev', 'stage'], TRUE) && gs_env_flag('GS_COMMERCE_ENABLED')) {
+      foreach (getenv() as $name => $value) {
+        if (preg_match('/^(sk|pk|rk)_live_/', trim((string) $value))) {
+          gs_boot_fail("$name holds a live Stripe key, which is not allowed on $tier");
+        }
+      }
+    }
     if ($prefix !== '') {
       if (strlen(gs_env('DRUPAL_HASH_SALT')) < 32) {
         gs_boot_fail('DRUPAL_HASH_SALT is missing or too short');

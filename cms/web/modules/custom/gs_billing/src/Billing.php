@@ -608,6 +608,10 @@ final class Billing {
         return ['error' => (string) $quote['error']];
       }
     }
+    // Random per checkout. Lets an invoice that arrives before
+    // checkout.session.completed prove it came from this site's checkout.
+    $bind = bin2hex(random_bytes(16));
+    \Drupal::keyValue('gs_billing_checkout_bind')->set($bind, ['nid' => (int) $sub->id(), 'uid' => $buyer]);
     $session = $this->stripeGateway()->createCheckoutSession(($quote ? $switch::checkoutParams($quote) : []) + [
       'amount_cents' => $amount,
       'interval' => (string) ($plan->get('field_billing_interval')->value ?: 'month'),
@@ -621,12 +625,15 @@ final class Billing {
         'subscription_nid' => (string) $sub->id(),
         'plan' => (string) $plan->get('field_machine_name')->value,
         'drupal_uid' => (string) ($sub->get('field_account')->target_id ?? ''),
+        'gs_bind' => $bind,
       ],
     ]);
     if ($quote) {
       $switch->bind($quote, (string) ($session['id'] ?? ''), (int) $sub->id());
     }
     if (!empty($session['id'])) {
+      \Drupal::keyValue('gs_billing_checkout_sessions')->set($sub->id() . ':' . $session['id'], ['uid' => $buyer, 'bind' => $bind]);
+      \Drupal::keyValue('gs_billing_checkout_bound')->set((string) $sub->id(), TRUE);
       $existing = (string) $sub->get('field_gateway_ref')->value;
       $parsed = StripeGateway::parseRef($existing);
       $sub->set('field_gateway', 'stripe')
@@ -671,7 +678,7 @@ final class Billing {
     if (($obj['mode'] ?? '') === 'payment' || (($meta['gs_kind'] ?? '') === 'donation')) {
       return $this->stripeDonationCompleted($obj, $now);
     }
-    $sub = $this->subscriptionFromStripe($obj);
+    $sub = $this->subscriptionForCheckout($obj);
     if (!$sub) {
       $this->logger->warning('Stripe Checkout completed for an unknown subscription (metadata only).');
       return 'unknown';
@@ -681,7 +688,9 @@ final class Billing {
     $session = (string) ($obj['id'] ?? '');
     $sub->set('field_gateway', 'stripe')
       ->set('field_gateway_ref', StripeGateway::packRef($customer, $stripe_sub, $session));
-    if (!$sub->get('field_account')->target_id && ($uid = $this->payerAccount($obj))) {
+    // The stored account was empty when this checkout opened, so a uid in
+    // metadata cannot be ours. Only the payer email may link an account.
+    if (!$sub->get('field_account')->target_id && ($uid = $this->payerAccount(['metadata' => []] + $obj))) {
       $sub->set('field_account', $uid);
     }
     $sub->save();
@@ -1783,6 +1792,84 @@ final class Billing {
   }
 
   /**
+   * The subscription this site opened the given Checkout session for.
+   *
+   * @param array<string, mixed> $obj
+   */
+  private function subscriptionForCheckout(array $obj): ?\Drupal\node\NodeInterface {
+    $session = is_string($obj['id'] ?? NULL) ? $obj['id'] : '';
+    if ($session === '') {
+      return NULL;
+    }
+    $meta = $this->stripeMetadata($obj);
+    $nid = (int) ($meta['subscription_nid'] ?? 0);
+    $reference = is_string($obj['client_reference_id'] ?? NULL) ? $obj['client_reference_id'] : '';
+    if ($reference !== '') {
+      if (!preg_match('/^sub-(\d+)$/', $reference, $m) || ($nid && $nid !== (int) $m[1])) {
+        return NULL;
+      }
+      $nid = (int) $m[1];
+    }
+    $node = NULL;
+    if ($nid) {
+      $node = $this->nodes()->load($nid);
+    }
+    elseif (str_starts_with($session, 'cs_')) {
+      $found = $this->nodes()->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_subscription')
+        ->condition('field_gateway_ref', $session, 'CONTAINS')->execute();
+      foreach ($this->nodes()->loadMultiple($found) as $candidate) {
+        if (StripeGateway::parseRef((string) $candidate->get('field_gateway_ref')->value)['session'] === $session) {
+          $node = $candidate;
+          break;
+        }
+      }
+    }
+    if (!$node || $node->bundle() !== 'gs_subscription') {
+      return NULL;
+    }
+    $issued = \Drupal::keyValue('gs_billing_checkout_sessions')->get($node->id() . ':' . $session);
+    $stored = StripeGateway::parseRef((string) $node->get('field_gateway_ref')->value)['session'];
+    if (!is_array($issued) && ($stored === '' || !hash_equals($stored, $session))) {
+      return NULL;
+    }
+    $claimed = (int) ($meta['drupal_uid'] ?? 0);
+    $account = (int) ($node->get('field_account')->target_id ?? 0);
+    if (is_array($issued)) {
+      if ($claimed !== (int) $issued['uid']) {
+        return NULL;
+      }
+    }
+    elseif ($claimed > 0 && $claimed !== $account) {
+      return NULL;
+    }
+    return $node;
+  }
+
+  /**
+   * Whether an invoice or subscription event may use its metadata node id.
+   *
+   * @param array<string, mixed> $obj
+   * @param array<string, string> $meta
+   */
+  private function metadataMatches(\Drupal\node\NodeInterface $node, array $obj, array $meta): bool {
+    $known = StripeGateway::parseRef((string) $node->get('field_gateway_ref')->value);
+    $id = is_string($obj['id'] ?? NULL) ? $obj['id'] : '';
+    $sid = str_starts_with($id, 'sub_') ? $id : $this->stripeObjectId($obj['subscription'] ?? $obj['subscription_details']['subscription'] ?? $obj['parent']['subscription_details']['subscription'] ?? '');
+    if ($known['subscription'] !== '' && $sid !== '') {
+      return $known['subscription'] === $sid;
+    }
+    $bind = (string) ($meta['gs_bind'] ?? '');
+    if ($bind !== '') {
+      $row = \Drupal::keyValue('gs_billing_checkout_bind')->get($bind);
+      return is_array($row) && (int) $row['nid'] === (int) $node->id();
+    }
+    // Checkouts opened since binding was added always carry gs_bind. An
+    // invoice without it waits until checkout.session.completed links it.
+    return !\Drupal::keyValue('gs_billing_checkout_bound')->has((string) $node->id());
+  }
+
+  /**
    * @param array<string, mixed> $obj
    */
   private function subscriptionFromStripe(array $obj): ?\Drupal\node\NodeInterface {
@@ -1794,7 +1881,7 @@ final class Billing {
     if ($nid) {
       $node = $this->nodes()->load($nid);
       if ($node && $node->bundle() === 'gs_subscription') {
-        return $node;
+        return $this->metadataMatches($node, $obj, $meta) ? $node : NULL;
       }
     }
     // Most specific id first. One Stripe customer can hold several
