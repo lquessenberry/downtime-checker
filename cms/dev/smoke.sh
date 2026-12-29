@@ -35,7 +35,17 @@ login() {
   [ -n "$link" ] || { no "no one-time login link for $host"; return; }
   link=${link/http:\/\//https:\/\/}
   local path=${link#https://$host}
-  get "$host" "$path" -c "$tmp/jar-$host" -b "$tmp/jar-$host" -L >/dev/null
+  # Follow redirects by hand so an https:// Location stays on $BASE (plain http in CI).
+  local code loc n=0
+  code=$(get "$host" "$path" -c "$tmp/jar-$host" -b "$tmp/jar-$host")
+  while [ "$code" = 301 ] || [ "$code" = 302 ] || [ "$code" = 303 ]; do
+    n=$((n + 1)); [ $n -gt 5 ] && break
+    loc=$(grep -i '^location:' "$tmp/h" | tr -d '\r' | cut -d' ' -f2)
+    loc=${loc#http://$host}; loc=${loc#https://$host}
+    case "$loc" in /*) ;; *) break ;; esac
+    case "$loc" in /user/login*) break ;; esac
+    code=$(get "$host" "$loc" -c "$tmp/jar-$host" -b "$tmp/jar-$host")
+  done
   grep -q 'SESS' "$tmp/jar-$host" && ok "Drupal login on $host" || no "Drupal login on $host failed"
 }
 
