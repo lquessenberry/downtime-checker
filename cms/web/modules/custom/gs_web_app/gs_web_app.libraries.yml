@@ -204,6 +204,11 @@ app_globalbigfootsightings:
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
+sdr_globe_aerial:
+  version: '1.0.0'
+  js:
+    components/sdr-globe-aerial/sdr-globe-aerial.js: { attributes: { defer: true } }
+
 sdr_phone_globe:
   version: '1.0.0'
   js:
@@ -235,6 +240,7 @@ app_sdr_mesh:
     - gs_web_app/leaflet
     - gs_web_app/presentation
     - gs_web_app/sdr_phone_globe
+    - gs_web_app/sdr_globe_aerial
 
 app_globalstatus:
   version: '1.2.0'

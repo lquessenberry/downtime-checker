@@ -1,0 +1,12 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'SDR workbench globe Aerial default'
+status: stable
+description: 'Opens the 3D globe beside the sdr-mesh.app one-page SDR / Mesh Workbench on the Aerial photo basemap, on desktop and phone. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
+libraryOverrides:
+  js:
+    sdr-globe-aerial.js: { attributes: { defer: true } }
