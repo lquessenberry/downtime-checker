@@ -274,7 +274,7 @@ function ensureDialog() {
     if (act) {
       const a = act.dataset.gfpAct;
       if (a === "close") close();
-      if (a === "min") { if (!dlg.classList.contains("is-min")) rememberSize(); dlg.classList.toggle("is-min"); if (!dlg.classList.contains("is-min")) restoreSize(); if (dlg.classList.contains("is-min")) dlg.classList.remove("is-full"); act.setAttribute("aria-label", dlg.classList.contains("is-min") ? "Restore person panel" : "Minimize person panel"); }
+      if (a === "min") { if (!dlg.classList.contains("is-min")) rememberSize(); dlg.classList.toggle("is-min"); if (!dlg.classList.contains("is-min")) restoreSize(); else clearSize(); if (dlg.classList.contains("is-min")) dlg.classList.remove("is-full"); act.setAttribute("aria-label", dlg.classList.contains("is-min") ? "Restore person panel" : "Minimize person panel"); }
       if (a === "full") toggleFull();
       if (a === "back") back();
       return;
