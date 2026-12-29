@@ -594,17 +594,6 @@ function update(){
  $("feed-pins").setAttribute("aria-pressed",String(active.has("board")));
  $("map-status").textContent=fmt(visible.length)+(visible.length===1?" report":" reports")+" · Select a pin for details";
  const keys=Array.from(active);
- if(window.GSLaunchPresentation){
-   let box=document.getElementById("gs-bigfoot-layer-presentations");
-   if(!box){box=document.createElement("div");box.id="gs-bigfoot-layer-presentations";box.className="gs-launch-layer-list";const bottom=legend.parentElement;bottom.insertAdjacentElement("afterend",box);}
-   const shown=keys.filter(k=>byKey.has(k));
-   const signature=shown.join("|");
-   if(box.dataset.signature!==signature){
-     box.dataset.signature=signature;box.replaceChildren();
-     shown.forEach(k=>{const btn=window.GSLaunchPresentation.create(bigfootPresentation(k));if(shown.length>1)btn.querySelector("span").textContent="Launch Presentation · "+byKey.get(k).title;box.appendChild(btn);});
-   }
-   box.hidden=!shown.length;
- }
  if(window.GSActiveChips){
    const onKeys=keys.filter(k=>byKey.has(k));
    window.GSActiveChips.update({anchor:"#workspace .workspace-body",

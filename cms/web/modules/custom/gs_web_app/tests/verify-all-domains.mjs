@@ -460,7 +460,7 @@ async function run() {
       { domain: 'globalsims.app', open: '[data-card="earthquake"] .card-actions [data-start]', target: '.gs-launch-panel [data-gs-present]', id: 'earthquake' },
       { domain: 'globalhistory.app', open: '.card .card-title', target: '.detail-actions [data-gs-present]' },
       { domain: 'globalwarhistory.app', open: '.card .card-title', target: '.detail-actions [data-gs-present]' },
-      { domain: 'globalbigfootsightings.app', open: '.card .card-footer .btn', target: '.gs-launch-layer-list [data-gs-present]', id: 'cat-bigfoot' },
+      { domain: 'globalbigfootsightings.app', open: '.card .card-footer .btn', target: '.card .card-footer [data-gs-present]', id: 'cat-bigfoot' },
       { domain: 'sdr-mesh.app', open: '[data-play="core-amfm"]', target: '.gs-launch-pair [data-gs-present]', id: 'core-amfm' },
     ];
     const waitMs = ms => new Promise(r => setTimeout(r, ms));

@@ -37,29 +37,6 @@
   function presentEntry(e){
     return LP?LP.html({id:e.id,title:e.title,fallback:function(){return {title:e.title,desc:e.summary,date:e.date,location:e.location,image:e.image?url(e.image):"",lat:e.lat,lon:e.lon,globeUrl:globeURL(e)};}}):"";
   }
-  function presentHistoryLayer(k){
-    const title=k==="archaeology"?"Archaeology":"History";
-    const list=(filtered.length?filtered:entries).filter(e=>e.layer===k);
-    const all=list.length?list:entries.filter(e=>e.layer===k);
-    return {id:k,ids:all.slice(0,20).map(e=>e.id),title:title,fallback:function(){
-      const e=all[0];
-      return {title:title,desc:e?e.summary:"",image:e&&e.image?url(e.image):"",lat:e?e.lat:NaN,lon:e?e.lon:NaN};
-    }};
-  }
-  function renderHistoryLayerLaunchers(){
-    if(!LP)return;
-    const toggles=document.querySelector(".layer-toggles");if(!toggles)return;
-    let box=document.getElementById("gs-history-layer-presentations");
-    if(!box){box=document.createElement("div");box.id="gs-history-layer-presentations";box.className="gs-launch-layer-list";toggles.insertAdjacentElement("afterend",box);}
-    const keys=["history","archaeology"].filter(k=>state.layers[k]);
-    box.hidden=!keys.length||!entries.length;
-    box.replaceChildren();
-    keys.forEach(k=>{
-      const b=LP.create(presentHistoryLayer(k));
-      b.querySelector("span").textContent="Launch Presentation · "+(k==="archaeology"?"Archaeology":"History");
-      box.appendChild(b);
-    });
-  }
   let limits={},observer=null,searchIndex=new Map(),fullSearchLoaded=false,fullSearchPromise=null;
   let presentation=null,playTimer=null,lastFocus=null,currentPopup=null;
 
@@ -211,7 +188,6 @@
     $("result-count").textContent=shown.length.toLocaleString()+" of "+entries.length.toLocaleString()+" entries";
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
     renderChips();renderEraNav();renderEras();renderPins();
-    renderHistoryLayerLaunchers();
     renderViewpoints();
     if(presentation)closePresentation();
     selectedLayer.clearLayers();
