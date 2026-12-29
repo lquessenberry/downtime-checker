@@ -18,8 +18,10 @@
       <p>Explore signals received by your SDR, public radio and mesh networks, amateur repeaters and broadcasting sites. Connect a HackRF, PortaPack, RTL-SDR, Meshtastic or MeshCore radio whenever you are ready.</p>
     </div>
     <div class="intro-actions">
-      <button type="button" class="btn primary" data-tool="devices">Connect devices</button>
-      <button type="button" class="btn" data-tool="tuner">SDR Workbench</button>
+      {# Button names come from the CMS site catalog (labels) when set; these are fallbacks only. #}
+      <button type="button" class="btn primary" data-tool="devices">{{ app_config.catalog.labels.sdr_connect_devices|default('Connect devices') }}</button>
+      <button type="button" class="btn" data-tool="tuner">{{ app_config.catalog.labels.sdr_workbench|default('SDR Workbench') }}</button>
+      <button type="button" class="btn" data-tool="mesh">{{ app_config.catalog.labels.mesh_workbench|default('Mesh Workbench') }}</button>
     </div>
   </section>
 
