@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_kind
+  - node.type.gs_wv_layer
+  module:
+  - options
+id: node.gs_wv_layer.field_wv_kind
+field_name: field_wv_kind
+entity_type: node
+bundle: gs_wv_layer
+label: Layer type
+description: How the 3D globe names this layer.
+required: true
+translatable: true
+default_value:
+- value: data-xl-toggle
+default_value_callback: ''
+settings: {}
+field_type: list_string

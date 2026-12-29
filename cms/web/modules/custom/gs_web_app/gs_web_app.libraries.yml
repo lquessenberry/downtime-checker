@@ -1,0 +1,240 @@
+leaflet:
+  version: '1.9.4'
+  css:
+    component:
+      assets/vendor/leaflet/leaflet.css: { minified: true }
+  js:
+    assets/vendor/leaflet/leaflet.js: { minified: true }
+
+presentation:
+  version: '1.0.0'
+  css:
+    component:
+      assets/shared/presentation.css: {}
+  js:
+    assets/shared/presentation.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+
+map_touch:
+  version: '1.0.1'
+  css:
+    theme:
+      assets/shared/map-touch.css: { weight: 120 }
+
+bridge:
+  version: '1.0.1'
+  css:
+    theme:
+      css/gs-brand-bridge.css: { weight: 100 }
+      assets/shared/launch-presentation.css: { weight: 110 }
+  js:
+    js/gs-app-data-bridge.js: { weight: -50 }
+    assets/shared/launch-presentation.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+
+app_globalbiblehistory:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalbiblehistory/reader.css: {}
+      assets/globalbiblehistory/scripture-connections.css: {}
+      assets/globalbiblehistory/family-trees.css: {}
+      assets/globalbiblehistory/genealogy-people.css: {}
+      assets/globalbiblehistory/presentation.css: {}
+  js:
+    assets/globalbiblehistory/scripture-connections.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/reader.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/genealogy-people.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/family-trees.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/presentation.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/studies.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+
+app_noglobe:
+  version: '1.0.0'
+  css:
+    component:
+      assets/noglobe/flat-earth-tests.css: {}
+      assets/noglobe/flat-earth-seasons.css: {}
+      assets/noglobe/board.css: {}
+      assets/noglobe/web.css: {}
+  js:
+    assets/noglobe/boot.js: { attributes: { defer: true } }
+    assets/noglobe/tiles.js: { attributes: { defer: true } }
+    assets/noglobe/flat2d.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-proj.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-geom.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-seasons.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-tests.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-tests-b1.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-tests-b2.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-tests-b3.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-tests-b4.js: { attributes: { defer: true } }
+    assets/noglobe/flat-earth-airmap.js: { attributes: { defer: true } }
+    assets/noglobe/board.js: { attributes: { defer: true } }
+    assets/noglobe/web.js: { attributes: { defer: true } }
+    assets/noglobe/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_quietearth:
+  version: '1.0.0'
+  css:
+    component:
+      assets/quietearth/web.css: {}
+  js:
+    assets/quietearth/data.js: { attributes: { defer: true } }
+    assets/quietearth/web.js: { attributes: { defer: true } }
+    assets/quietearth/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_globalsims:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalsims/engine/controls.css: {}
+      assets/globalsims/engine/hazard-sim.css: {}
+      assets/globalsims/engine/sim-ui.css: {}
+      assets/globalsims/engine/tornado-sim.css: {}
+      assets/globalsims/engine/sim-common.css: {}
+      assets/globalsims/engine/asteroid-sim.css: {}
+      assets/globalsims/engine/volcano-sim.css: {}
+      assets/globalsims/engine/wildfire-sim.css: {}
+      assets/globalsims/engine/hurricane-sim.css: {}
+      assets/globalsims/engine/flood-sim.css: {}
+      assets/globalsims/engine/dambreak-sim.css: {}
+      assets/globalsims/engine/nuke-picker.css: {}
+      assets/globalsims/web.css: {}
+  js:
+    assets/globalsims/boot.js: { attributes: { defer: true } }
+    assets/globalsims/map2d.js: { attributes: { defer: true } }
+    assets/globalsims/engine/mushroom-cloud.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-damage.js: { attributes: { defer: true } }
+    assets/globalsims/engine/blast-infra.js: { attributes: { defer: true } }
+    assets/globalsims/engine/sim-ui.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-blast-fx.js: { attributes: { defer: true } }
+    assets/globalsims/engine/effects-radius.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-picker.js: { attributes: { defer: true } }
+    assets/globalsims/engine/land-mask.js: { attributes: { defer: true } }
+    assets/globalsims/engine/tornado-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/tornado-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/sim-common.js: { attributes: { defer: true } }
+    assets/globalsims/engine/nuke-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/asteroid-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/asteroid-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/volcano-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/volcano-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/wildfire-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/wildfire-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/flood-grid.js: { attributes: { defer: true } }
+    assets/globalsims/engine/hurricane-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/hurricane-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/flood-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/flood-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/dam-break-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/dambreak-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/earthquake-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/earthquake-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/disease-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/chem-bio-history.js: { attributes: { defer: true } }
+    assets/globalsims/engine/chembio-cloud-fx.js: { attributes: { defer: true } }
+    assets/globalsims/engine/hazard-sim.js: { attributes: { defer: true } }
+    assets/globalsims/engine/us-population.js: { attributes: { defer: true } }
+    assets/globalsims/engine/world-population.js: { attributes: { defer: true } }
+    assets/globalsims/web.js: { attributes: { defer: true } }
+    assets/globalsims/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_globalhistory:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalhistory/web.css: {}
+  js:
+    assets/globalhistory/web.js: { attributes: { defer: true } }
+    assets/globalhistory/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_globalwarhistory:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalwarhistory/web.css: {}
+  js:
+    assets/globalwarhistory/web.js: { attributes: { defer: true } }
+    assets/globalwarhistory/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_globalbigfootsightings:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalbigfootsightings/web.css: {}
+  js:
+    assets/globalbigfootsightings/data/catalog.js: { attributes: { defer: true } }
+    assets/globalbigfootsightings/web.js: { attributes: { defer: true } }
+    assets/globalbigfootsightings/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_sdr_mesh:
+  version: '1.0.0'
+  css:
+    component:
+      assets/sdr_mesh/web.css: {}
+      assets/sdr_mesh/signal-history.css: {}
+  js:
+    assets/sdr_mesh/map2d.js: { attributes: { defer: true } }
+    assets/sdr_mesh/feeds.js: { attributes: { defer: true } }
+    assets/sdr_mesh/catalog.js: { attributes: { defer: true } }
+    assets/sdr_mesh/signal-history-data.js: { attributes: { defer: true } }
+    assets/sdr_mesh/signal-history.js: { attributes: { defer: true } }
+    assets/sdr_mesh/web.js: { attributes: { defer: true } }
+    assets/sdr_mesh/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation
+
+app_globalstatus:
+  version: '1.2.0'
+  css:
+    component:
+      assets/globalstatus/web.css: {}
+  js:
+    assets/globalstatus/data.js: { attributes: { defer: true } }
+    assets/globalstatus/web.js: { attributes: { defer: true } }
+    assets/globalstatus/pres.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/bridge
+    - gs_web_app/map_touch
+    - gs_web_app/leaflet
+    - gs_web_app/presentation

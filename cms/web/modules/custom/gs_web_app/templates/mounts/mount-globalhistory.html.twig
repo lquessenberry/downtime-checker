@@ -1,0 +1,128 @@
+{# Pure semantic 2D /app/ mount container for globalhistory — rendered inside Drupal gs_brand_* theme shell. #}
+<header class="top">
+ <div class="container top-row">
+  <a class="brand" href="#home" aria-label="Global History home"><span class="logo" aria-hidden="true">GH</span><span><span class="brand-name">Global History</span><span class="brand-sub">globalhistory.app</span></span></a>
+  <nav class="top-nav" aria-label="Main navigation">
+   <a href="#map-section">Map</a>
+   <a href="#timeline">Historical ages</a>
+   <a href="#khazar-section" id="khazar-nav">Khazar studies</a>
+  </nav>
+  <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
+    <a class="btn primary" id="open-globe" href="/app/globe/">Open 3D Globe</a>
+ </div>
+</header>
+<main id="main" class="container" tabindex="-1">
+ <section class="intro" id="home">
+  <p class="eyebrow">History &amp; Archaeology</p>
+  <h1>The history of the world</h1>
+  <p>Travel from the earliest human settlements to the modern era. Explore civilizations, inventions, ancient ruins, and the turning points that shaped nations and empires.</p>
+ </section>
+
+ <section class="filters panel" aria-label="Filter history">
+  <div class="filter-grid">
+   <div class="field picker">
+    <label for="country-search">Country &amp; Empire</label>
+    <div class="picker-input">
+     <input id="country-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-list" autocomplete="off" placeholder="Search countries, kingdoms, and empires…">
+     <button type="button" id="country-toggle" aria-label="Show countries and empires">▾</button>
+    </div>
+    <div id="country-list" class="country-list" role="listbox" aria-label="Countries and empires" hidden></div>
+   </div>
+   <div class="field">
+    <label for="category">Category</label>
+    <select id="category"></select>
+   </div>
+   <div class="field">
+    <label for="search">Search history</label>
+    <input id="search" type="search" autocomplete="off" placeholder="Search events, places, people, or dates…">
+   </div>
+  </div>
+  <div class="chips" id="country-chips" aria-label="Quick country and empire selection"></div>
+  <div class="filter-bottom">
+   <div class="layer-toggles" aria-label="Map layers">
+    <span class="small-label">Layers</span>
+    <button type="button" class="btn layer-btn" data-layer="history" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3zM4 16a3 3 0 0 1 3-3h12M8 8h7"/></svg>History</button>
+    <button type="button" class="btn layer-btn" data-layer="archaeology" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 10v8m5-8v8m4-8v8m5-8v8M3 20h18"/></svg>Archaeology</button>
+   </div>
+   <div class="result-line"><span id="result-count" role="status" aria-live="polite">Loading history…</span><button type="button" class="link-btn" id="reset">Reset filters</button></div>
+  </div>
+ </section>
+
+ <section id="map-section" class="map-section" aria-label="Interactive 2D map">
+  <div id="map-shell" class="map-shell">
+   <div class="map-head">
+    <div><h2>Historical world map</h2><p id="map-count"></p></div>
+    <div class="map-tools">
+     <label class="base-label" for="base-map">Base map
+      <select id="base-map">
+       <option value="satellite">Aerial / Satellite</option>
+       <option value="street">Street / Map</option>
+       <option value="topo">Topographic / Terrain</option>
+       <option value="dark">Dark Atlas</option>
+      </select>
+     </label>
+     <button type="button" class="btn" id="grid-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Grid</button>
+     <button type="button" class="btn" id="map-reset">Reset view</button>
+     <button type="button" class="btn" id="map-fullscreen" aria-pressed="false">⛶ Full screen</button>
+    </div>
+   </div>
+   <div class="map-body">
+    <div id="leaflet-map" aria-label="Zoomable historical map"></div>
+    <div class="map-attribution" id="map-attribution"></div>
+    <div id="presentation" class="presentation" hidden>
+     <div class="presentation-info"><span id="presentation-step"></span><strong id="presentation-title"></strong><p id="presentation-text"></p></div>
+     <div class="presentation-actions">
+      <button type="button" class="btn" id="pres-prev" aria-label="Previous entry">←</button>
+      <button type="button" class="btn" id="pres-play" aria-pressed="false">Play</button>
+      <button type="button" class="btn" id="pres-next" aria-label="Next entry">→</button>
+      <button type="button" class="btn" id="pres-read">Read study</button>
+      <button type="button" class="btn" id="pres-close" aria-label="Close presentation">×</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="timeline" aria-labelledby="timeline-title">
+  <div class="section-head">
+   <div><p class="eyebrow">Chronological timeline</p><h2 id="timeline-title">History through the ages</h2></div>
+   <button type="button" class="btn" id="start-presentation">Play timeline in 2D</button>
+  </div>
+  <nav id="era-nav" class="era-nav" aria-label="Historical ages"></nav>
+  <div id="eras"><p class="loading">Loading history…</p></div>
+ </section>
+
+ <section id="khazar-section" class="khazar-section" aria-labelledby="khazar-title">
+  <div class="section-head">
+   <div><p class="eyebrow">Disputed viewpoints</p><h2 id="khazar-title">Khazar Khaganate: comparing the viewpoints</h2></div>
+   <button type="button" class="btn" id="khazar-filter">Browse Khazar history</button>
+  </div>
+  <p class="section-intro">The Khazar Khaganate fell as a major power in 965–969. In 1016, a joint Rus'–Byzantine force defeated its remaining Crimean ruler. Read each viewpoint individually or compare them side by side.</p>
+  <div id="khazar-views"></div>
+ </section>
+
+ <section id="existing-section" aria-labelledby="existing-title">
+  <div class="section-head">
+   <div><p class="eyebrow">Explore in 3D</p><h2 id="existing-title">More History &amp; Archaeology layers</h2></div>
+  </div>
+  <details id="existing-details" class="panel existing">
+   <summary>Show additional globe layers</summary>
+   <div id="existing-layers" class="existing-grid"></div>
+  </details>
+ </section>
+</main>
+<noscript><p class="container">Please enable JavaScript to browse Global History.</p></noscript>
+
+<section id="popup" class="popup" role="dialog" aria-modal="false" aria-labelledby="popup-title" hidden>
+ <div class="popup-head" id="popup-head">
+  <h2 id="popup-title"></h2>
+  <div class="popup-controls">
+   <button type="button" id="popup-min" aria-label="Minimize window" title="Minimize">—</button>
+   <button type="button" id="popup-full" aria-label="Full screen window" title="Full screen">⛶</button>
+   <button type="button" id="popup-close" aria-label="Close window" title="Close">×</button>
+  </div>
+ </div>
+ <div class="popup-body" id="popup-body"></div>
+ <div class="popup-resize" id="popup-resize" aria-label="Resize window" title="Drag to resize"></div>
+</section>
+

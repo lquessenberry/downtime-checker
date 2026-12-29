@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvx_palette
+  - node.type.gs_wv_xref
+id: node.gs_wv_xref.field_wvx_palette
+field_name: field_wvx_palette
+entity_type: node
+bundle: gs_wv_xref
+label: 'Arc colors, nearest to farthest'
+description: 'Two to ten hex colors separated by commas.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

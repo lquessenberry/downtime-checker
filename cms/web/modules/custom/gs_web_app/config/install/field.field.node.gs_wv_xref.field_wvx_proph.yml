@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvx_proph
+  - node.type.gs_wv_xref
+id: node.gs_wv_xref.field_wvx_proph
+field_name: field_wvx_proph
+entity_type: node
+bundle: gs_wv_xref
+label: 'Prophecy to Fulfillment pairs'
+description: 'One per line: Isaiah 53:5 => 1 Peter 2:24 | Topic. Ranges such as Matthew 2:1-6 work. Started from this site''s prophecy studies.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="DORIS Satellite Orbit Determination System">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#c3b2f0" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#c3b2f0"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">DORIS Satellite Orbit Determination System</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Global dual-frequency (2036.25 MHz &amp; 401.25 MHz) ground beacons measuring cm-level orbits</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <path d="M120,385 Q480,310 840,385" fill="#123127" stroke="#8ee0b5" stroke-width="2"/>
+    <path d="M160,210 Q480,130 800,210" fill="none" stroke="#c3b2f0" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="480" cy="170" r="14" fill="#c3b2f0"/>
+    <text x="480" y="145" text-anchor="middle" fill="#c3b2f0" font-size="13.5" font-weight="700">Altimetry Satellite (Jason / Sentinel-6 / SWOT)</text>
+    
+      <line x1="240" y1="358" x2="480" y2="176" stroke="#8ee0b5" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="240" cy="358" r="8" fill="#fbbf24"/>
+      <line x1="480" y1="358" x2="480" y2="176" stroke="#8ee0b5" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="358" r="8" fill="#fbbf24"/>
+      <line x1="720" y1="358" x2="480" y2="176" stroke="#8ee0b5" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="720" cy="358" r="8" fill="#fbbf24"/>
+    <text x="240" y="390" text-anchor="middle" fill="#fbbf24" font-size="12">Ground Beacon 1</text>
+    <text x="480" y="376" text-anchor="middle" fill="#fbbf24" font-size="12">Ground Beacon 2</text>
+    <text x="720" y="390" text-anchor="middle" fill="#fbbf24" font-size="12">Ground Beacon 3</text>
+    <text x="480" y="424" text-anchor="middle" fill="#d9ece3" font-size="12.5">Dual frequencies cancel ionospheric delay, achieving ~1 cm radial orbit accuracy for sea-level altimetry &amp; plate tectonics.</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#8ee0b5" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1958</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Doppler Tracking</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1986</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">CNES DORIS Design</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1990</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">SPOT-2 First Flight</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1992</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">TOPEX/Poseidon</text>
+
+      <circle cx="816" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">2020s</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">55+ Global Beacons</text>
+  </g>
+</svg>

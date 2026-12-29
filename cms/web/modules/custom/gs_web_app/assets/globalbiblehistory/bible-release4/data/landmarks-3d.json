@@ -1,0 +1,670 @@
+{
+  "credit": "Curated Biblical Architecture & Archaeological Reconstructions (Dated · Zero Outbound Links)",
+  "sites": [
+    {
+      "id": "tabernacle",
+      "name": "The Tabernacle in the Wilderness (Shiloh)",
+      "dateLabel": "c. 1445–1080 BC",
+      "era": "Exodus & Judges",
+      "lat": 32.0558,
+      "lon": 35.2896,
+      "location": "Shiloh, Ephraim Hill Country (also erected at Sinai & Gilgal)",
+      "dimensions": "Courtyard 100 × 50 cubits (45 × 22.5 m); Tent 30 × 10 × 10 cubits",
+      "scripture": "Exodus 25–27, 40; Joshua 18:1",
+      "cameraRange": 260,
+      "cameraPitch": -34,
+      "cameraHeading": 35,
+      "summary": "The portable sanctuary built at Mount Sinai according to God's pattern given to Moses, later set up at Shiloh for over three centuries during the era of Joshua and the Judges.",
+      "features": [
+        "Outer white linen courtyard fence (100 × 50 cubits) with single eastern gate",
+        "Bronze Altar of Burnt Offering & Bronze Laver in the eastern court",
+        "Tent of Meeting divided into the Holy Place (Menorah, Showbread, Incense Altar) and Most Holy Place (Ark of the Covenant)",
+        "Layered coverings of fine twined linen, goat hair, ram skins, and outer hides"
+      ],
+      "parts": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "w": 68,
+          "l": 38,
+          "h": 1,
+          "baseH": 0,
+          "color": "#d6c39c",
+          "alpha": 0.92,
+          "label": "Sanctuary Platform"
+        },
+        {
+          "dx": 0,
+          "dy": 18,
+          "w": 64,
+          "l": 1.4,
+          "h": 4.5,
+          "baseH": 1,
+          "color": "#f8fafc",
+          "alpha": 0.95,
+          "label": "North Courtyard Wall"
+        },
+        {
+          "dx": 0,
+          "dy": -18,
+          "w": 64,
+          "l": 1.4,
+          "h": 4.5,
+          "baseH": 1,
+          "color": "#f8fafc",
+          "alpha": 0.95,
+          "label": "South Courtyard Wall"
+        },
+        {
+          "dx": -32,
+          "dy": 0,
+          "w": 1.4,
+          "l": 37,
+          "h": 4.5,
+          "baseH": 1,
+          "color": "#f8fafc",
+          "alpha": 0.95,
+          "label": "West Courtyard Wall"
+        },
+        {
+          "dx": 32,
+          "dy": 12.5,
+          "w": 1.4,
+          "l": 12,
+          "h": 4.5,
+          "baseH": 1,
+          "color": "#f8fafc",
+          "alpha": 0.95,
+          "label": "East Wall North"
+        },
+        {
+          "dx": 32,
+          "dy": -12.5,
+          "w": 1.4,
+          "l": 12,
+          "h": 4.5,
+          "baseH": 1,
+          "color": "#f8fafc",
+          "alpha": 0.95,
+          "label": "East Wall South"
+        },
+        {
+          "dx": 32,
+          "dy": 0,
+          "w": 1.6,
+          "l": 12,
+          "h": 4.8,
+          "baseH": 1,
+          "color": "#3b82f6",
+          "alpha": 0.92,
+          "label": "Eastern Gate Curtain (Blue/Purple/Scarlet)"
+        },
+        {
+          "dx": 18,
+          "dy": 0,
+          "w": 5.5,
+          "l": 5.5,
+          "h": 3.4,
+          "baseH": 1,
+          "color": "#b45309",
+          "alpha": 0.98,
+          "label": "Bronze Altar of Burnt Offering"
+        },
+        {
+          "dx": 8,
+          "dy": 0,
+          "w": 3.2,
+          "l": 3.2,
+          "h": 2.6,
+          "baseH": 1,
+          "color": "#d97706",
+          "alpha": 0.98,
+          "label": "Bronze Laver"
+        },
+        {
+          "dx": -11,
+          "dy": 0,
+          "w": 22,
+          "l": 9.5,
+          "h": 8.5,
+          "baseH": 1,
+          "color": "#92400e",
+          "alpha": 0.96,
+          "label": "Tent of Meeting (Holy Place)"
+        },
+        {
+          "dx": -18,
+          "dy": 0,
+          "w": 8.5,
+          "l": 8.5,
+          "h": 9.4,
+          "baseH": 1,
+          "color": "#f59e0b",
+          "alpha": 0.98,
+          "label": "Most Holy Place (Ark of the Covenant)"
+        }
+      ]
+    },
+    {
+      "id": "solomons-temple",
+      "name": "Solomon's Temple (First Temple)",
+      "dateLabel": "c. 957–586 BC",
+      "era": "United & Divided Monarchy",
+      "lat": 31.7781,
+      "lon": 35.2354,
+      "location": "Mount Moriah (Temple Mount), Jerusalem",
+      "dimensions": "Main House 60 × 20 × 30 cubits (~27 × 9 × 13.5 m) + Porch & Side Chambers",
+      "scripture": "1 Kings 6–8; 2 Chronicles 3–5",
+      "cameraRange": 340,
+      "cameraPitch": -34,
+      "cameraHeading": 40,
+      "summary": "Built by King Solomon on Mount Moriah using dressed limestone and cedar of Lebanon overlaid with pure gold. Stood for nearly four centuries until destroyed by Nebuchadnezzar II in 586 BC.",
+      "features": [
+        "Twin freestanding bronze pillars Jachin and Boaz flanking the eastern porch (Ulam)",
+        "Great Bronze Sea resting on twelve oxen and the massive Bronze Altar in the inner court",
+        "Three-story limestone side chambers wrapping north, west, and south walls",
+        "Cedar-lined Holy Place (Hekhal) and gold-overlaid Holy of Holies (Debir) housing the Ark"
+      ],
+      "parts": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "w": 120,
+          "l": 84,
+          "h": 4,
+          "baseH": 0,
+          "color": "#cbd5e1",
+          "alpha": 0.92,
+          "label": "Inner Court Platform"
+        },
+        {
+          "dx": 0,
+          "dy": 41,
+          "w": 120,
+          "l": 3,
+          "h": 9,
+          "baseH": 4,
+          "color": "#e2e8f0",
+          "alpha": 0.95,
+          "label": "North Court Wall"
+        },
+        {
+          "dx": 0,
+          "dy": -41,
+          "w": 120,
+          "l": 3,
+          "h": 9,
+          "baseH": 4,
+          "color": "#e2e8f0",
+          "alpha": 0.95,
+          "label": "South Court Wall"
+        },
+        {
+          "dx": -59,
+          "dy": 0,
+          "w": 3,
+          "l": 84,
+          "h": 9,
+          "baseH": 4,
+          "color": "#e2e8f0",
+          "alpha": 0.95,
+          "label": "West Court Wall"
+        },
+        {
+          "dx": 59,
+          "dy": 24,
+          "w": 3,
+          "l": 34,
+          "h": 9,
+          "baseH": 4,
+          "color": "#e2e8f0",
+          "alpha": 0.95,
+          "label": "East Wall North"
+        },
+        {
+          "dx": 59,
+          "dy": -24,
+          "w": 3,
+          "l": 34,
+          "h": 9,
+          "baseH": 4,
+          "color": "#e2e8f0",
+          "alpha": 0.95,
+          "label": "East Wall South"
+        },
+        {
+          "dx": 28,
+          "dy": 0,
+          "w": 14,
+          "l": 14,
+          "h": 8,
+          "baseH": 4,
+          "color": "#b45309",
+          "alpha": 0.98,
+          "label": "Great Bronze Altar"
+        },
+        {
+          "dx": 24,
+          "dy": -18,
+          "w": 9,
+          "l": 9,
+          "h": 5.5,
+          "baseH": 4,
+          "color": "#0284c7",
+          "alpha": 0.95,
+          "label": "The Molten Sea (Bronze Basin)"
+        },
+        {
+          "dx": -10,
+          "dy": 0,
+          "w": 46,
+          "l": 26,
+          "h": 14,
+          "baseH": 4,
+          "color": "#e5d5b5",
+          "alpha": 0.96,
+          "label": "Three-Story Side Chambers"
+        },
+        {
+          "dx": -10,
+          "dy": 0,
+          "w": 42,
+          "l": 18,
+          "h": 24,
+          "baseH": 4,
+          "color": "#fef3c7",
+          "alpha": 0.98,
+          "label": "Main Sanctuary (Hekhal)"
+        },
+        {
+          "dx": -24,
+          "dy": 0,
+          "w": 15,
+          "l": 15,
+          "h": 25.5,
+          "baseH": 4,
+          "color": "#f59e0b",
+          "alpha": 0.98,
+          "label": "Holy of Holies (Debir)"
+        },
+        {
+          "dx": 13,
+          "dy": 0,
+          "w": 8,
+          "l": 18,
+          "h": 29,
+          "baseH": 4,
+          "color": "#fde68a",
+          "alpha": 0.98,
+          "label": "Ulam Entrance Porch"
+        },
+        {
+          "dx": 18.5,
+          "dy": 5.5,
+          "w": 2.6,
+          "l": 2.6,
+          "h": 19,
+          "baseH": 4,
+          "color": "#d97706",
+          "alpha": 1,
+          "label": "Pillar Boaz (North)"
+        },
+        {
+          "dx": 18.5,
+          "dy": -5.5,
+          "w": 2.6,
+          "l": 2.6,
+          "h": 19,
+          "baseH": 4,
+          "color": "#d97706",
+          "alpha": 1,
+          "label": "Pillar Jachin (South)"
+        }
+      ]
+    },
+    {
+      "id": "herods-temple",
+      "name": "Herod's Temple (Second Temple Expansion)",
+      "dateLabel": "c. 20 BC – AD 70",
+      "era": "Gospels & Apostolic Age",
+      "lat": 31.7781,
+      "lon": 35.2354,
+      "location": "Temple Mount, Jerusalem",
+      "dimensions": "Platform ~480 × 280 m (36 acres); Sanctuary facade ~50 m high",
+      "scripture": "John 2:13–20; Matthew 24:1–2; Acts 3:1–11",
+      "cameraRange": 620,
+      "cameraPitch": -35,
+      "cameraHeading": 25,
+      "summary": "King Herod's monumental expansion of the Second Temple complex — the Temple visited by Jesus, his disciples, and the apostles, destroyed by Roman legions under Titus in AD 70.",
+      "features": [
+        "Enormous 36-acre esplanade (Court of the Gentiles) supported by Herodian retaining walls (including today's Western Wall)",
+        "Royal Stoa (basilica colonnade) along the southern rim & Solomon's Portico along the eastern wall",
+        "Elevated white-marble & gold Sanctuary soaring ~50 m above the inner courts",
+        "Fortress of Antonia overlooking the northwest corner where Roman cohorts stood watch"
+      ],
+      "parts": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "w": 210,
+          "l": 330,
+          "h": 8,
+          "baseH": 0,
+          "color": "#d6d3d1",
+          "alpha": 0.92,
+          "label": "Herodian Temple Mount Platform"
+        },
+        {
+          "dx": 0,
+          "dy": -150,
+          "w": 204,
+          "l": 28,
+          "h": 24,
+          "baseH": 8,
+          "color": "#cbd5e1",
+          "alpha": 0.97,
+          "label": "Royal Stoa (Southern Basilica)"
+        },
+        {
+          "dx": 96,
+          "dy": 0,
+          "w": 14,
+          "l": 285,
+          "h": 17,
+          "baseH": 8,
+          "color": "#e2e8f0",
+          "alpha": 0.96,
+          "label": "Solomon's Portico (East Colonnade)"
+        },
+        {
+          "dx": -96,
+          "dy": 0,
+          "w": 14,
+          "l": 285,
+          "h": 17,
+          "baseH": 8,
+          "color": "#e2e8f0",
+          "alpha": 0.96,
+          "label": "Western Colonnade"
+        },
+        {
+          "dx": 0,
+          "dy": 155,
+          "w": 204,
+          "l": 14,
+          "h": 17,
+          "baseH": 8,
+          "color": "#e2e8f0",
+          "alpha": 0.96,
+          "label": "Northern Colonnade"
+        },
+        {
+          "dx": -10,
+          "dy": 12,
+          "w": 92,
+          "l": 64,
+          "h": 11,
+          "baseH": 8,
+          "color": "#f1f5f9",
+          "alpha": 0.97,
+          "label": "Inner Courts (Women & Israel)"
+        },
+        {
+          "dx": -22,
+          "dy": 12,
+          "w": 48,
+          "l": 32,
+          "h": 36,
+          "baseH": 19,
+          "color": "#f8fafc",
+          "alpha": 0.99,
+          "label": "The Sanctuary (Heichal)"
+        },
+        {
+          "dx": 4,
+          "dy": 12,
+          "w": 10,
+          "l": 44,
+          "h": 42,
+          "baseH": 19,
+          "color": "#f59e0b",
+          "alpha": 0.99,
+          "label": "Golden Eastern Facade"
+        },
+        {
+          "dx": -82,
+          "dy": 178,
+          "w": 58,
+          "l": 36,
+          "h": 30,
+          "baseH": 8,
+          "color": "#94a3b8",
+          "alpha": 0.98,
+          "label": "Antonia Fortress (Roman Garrison)"
+        },
+        {
+          "dx": -106,
+          "dy": 192,
+          "w": 12,
+          "l": 12,
+          "h": 42,
+          "baseH": 8,
+          "color": "#64748b",
+          "alpha": 0.99,
+          "label": "Antonia SE Watchtower"
+        }
+      ]
+    },
+    {
+      "id": "qumran",
+      "name": "Qumran Settlement & Dead Sea Scroll Caves",
+      "dateLabel": "c. 150 BC – AD 68",
+      "era": "Intertestamental & New Testament",
+      "lat": 31.7413,
+      "lon": 35.459,
+      "location": "Northwest Shore of the Dead Sea, Judean Wilderness",
+      "dimensions": "Main Compound ~80 × 65 m + Marl Terrace Cave 4 nearby",
+      "scripture": "Isaiah 40:3 (Community motto); Great Isaiah Scroll (1QIsa-a)",
+      "cameraRange": 300,
+      "cameraPitch": -34,
+      "cameraHeading": 315,
+      "summary": "Desert monastic settlement overlooking the Dead Sea where scribes copied and preserved the Dead Sea Scrolls — the oldest surviving manuscripts of the Hebrew Bible — before hiding them in nearby caves ahead of the Roman Tenth Legion in AD 68.",
+      "features": [
+        "Fortified two-story watchtower guarding the northwest entrance",
+        "Scriptorium hall where plaster writing tables and inkwells were excavated",
+        "Aqueduct channel feeding multiple stepped ritual immersion pools (mikva'ot) and cisterns",
+        "Marl terrace Cave 4 immediately southwest, where over 15,000 manuscript fragments were found"
+      ],
+      "parts": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "w": 74,
+          "l": 60,
+          "h": 1.5,
+          "baseH": 0,
+          "color": "#d6c39c",
+          "alpha": 0.9,
+          "label": "Qumran Marl Plateau"
+        },
+        {
+          "dx": -18,
+          "dy": 18,
+          "w": 13,
+          "l": 13,
+          "h": 14,
+          "baseH": 1.5,
+          "color": "#a8a29e",
+          "alpha": 0.98,
+          "label": "Northwest Watchtower"
+        },
+        {
+          "dx": -4,
+          "dy": 6,
+          "w": 22,
+          "l": 12,
+          "h": 8,
+          "baseH": 1.5,
+          "color": "#d6d3d1",
+          "alpha": 0.97,
+          "label": "The Scriptorium (Scroll Copying Hall)"
+        },
+        {
+          "dx": 8,
+          "dy": -16,
+          "w": 28,
+          "l": 10,
+          "h": 6.5,
+          "baseH": 1.5,
+          "color": "#e7e5e4",
+          "alpha": 0.96,
+          "label": "Communal Refectory (Dining Hall)"
+        },
+        {
+          "dx": 20,
+          "dy": 10,
+          "w": 12,
+          "l": 18,
+          "h": 5.5,
+          "baseH": 1.5,
+          "color": "#cbd5e1",
+          "alpha": 0.95,
+          "label": "Pottery Workshop & Kilns"
+        },
+        {
+          "dx": -16,
+          "dy": -10,
+          "w": 14,
+          "l": 8,
+          "h": 2.2,
+          "baseH": 1.5,
+          "color": "#0ea5e9",
+          "alpha": 0.92,
+          "label": "Stepped Mikveh & Cisterns"
+        },
+        {
+          "dx": 14,
+          "dy": -2,
+          "w": 10,
+          "l": 7,
+          "h": 2.2,
+          "baseH": 1.5,
+          "color": "#0284c7",
+          "alpha": 0.92,
+          "label": "Main Water Cistern"
+        },
+        {
+          "dx": -54,
+          "dy": -36,
+          "w": 18,
+          "l": 14,
+          "h": 9,
+          "baseH": 0,
+          "color": "#b45309",
+          "alpha": 0.96,
+          "label": "Cave 4 Marl Terrace (15,000+ Scroll Fragments)"
+        }
+      ]
+    },
+    {
+      "id": "capernaum",
+      "name": "Capernaum Synagogue & Peter's House",
+      "dateLabel": "c. AD 27–33 (1st-Century Basalt Foundation)",
+      "era": "Ministry of Jesus in Galilee",
+      "lat": 32.8806,
+      "lon": 35.5751,
+      "location": "Northwest Shore of the Sea of Galilee",
+      "dimensions": "Synagogue ~24 × 18 m; Insula Sacra / Peter's House ~30 m south",
+      "scripture": "Mark 1:21–34; Matthew 4:13; John 6:59",
+      "cameraRange": 250,
+      "cameraPitch": -34,
+      "cameraHeading": 20,
+      "summary": "Jesus' home base during his Galilean ministry ('his own city', Matt 9:1). Excavations uncovered the 1st-century black-basalt synagogue pavement directly beneath the famous white-limestone synagogue, alongside the revered House of Simon Peter.",
+      "features": [
+        "Synagogue prayer hall where Jesus taught the Bread of Life discourse (John 6:59)",
+        "1st-century black-basalt foundation directly beneath the later white-limestone colonnade",
+        "Insula Sacra — courtyard house of Simon Peter where Jesus healed Peter's mother-in-law (Mark 1:29–31)",
+        "Galilean basalt residential quarter and stone fishing harbor along the lakefront"
+      ],
+      "parts": [
+        {
+          "dx": 0,
+          "dy": 16,
+          "w": 28,
+          "l": 32,
+          "h": 2.5,
+          "baseH": 0,
+          "color": "#475569",
+          "alpha": 0.95,
+          "label": "1st-Century Black Basalt Foundation"
+        },
+        {
+          "dx": -4,
+          "dy": 16,
+          "w": 18,
+          "l": 24,
+          "h": 12,
+          "baseH": 2.5,
+          "color": "#f8fafc",
+          "alpha": 0.98,
+          "label": "Capernaum Synagogue Prayer Hall"
+        },
+        {
+          "dx": 11,
+          "dy": 16,
+          "w": 11,
+          "l": 22,
+          "h": 8,
+          "baseH": 2.5,
+          "color": "#e2e8f0",
+          "alpha": 0.96,
+          "label": "Eastern Synagogue Courtyard"
+        },
+        {
+          "dx": 0,
+          "dy": -22,
+          "w": 22,
+          "l": 22,
+          "h": 5.5,
+          "baseH": 0,
+          "color": "#78716c",
+          "alpha": 0.96,
+          "label": "Insula Sacra — House of Simon Peter"
+        },
+        {
+          "dx": 0,
+          "dy": -22,
+          "w": 10,
+          "l": 10,
+          "h": 7.2,
+          "baseH": 0,
+          "color": "#f59e0b",
+          "alpha": 0.96,
+          "label": "Central Meeting Room (Domus Ecclesia)"
+        },
+        {
+          "dx": -26,
+          "dy": -18,
+          "w": 16,
+          "l": 18,
+          "h": 4.5,
+          "baseH": 0,
+          "color": "#57534e",
+          "alpha": 0.95,
+          "label": "Basalt Village Houses"
+        },
+        {
+          "dx": 24,
+          "dy": -36,
+          "w": 30,
+          "l": 6,
+          "h": 2.2,
+          "baseH": 0,
+          "color": "#94a3b8",
+          "alpha": 0.94,
+          "label": "Sea of Galilee Fishing Pier"
+        }
+      ]
+    }
+  ]
+}
