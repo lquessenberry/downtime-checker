@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+id: node.field_wvp_other_names
+field_name: field_wvp_other_names
+entity_type: node
+type: string_long
+settings: {}
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

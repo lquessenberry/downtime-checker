@@ -1,0 +1,83 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_web_app.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+use Drupal\gs_web_app\GenealogyPeopleSeeder;
+use Drupal\gs_web_app\WebsiteViewSeeder;
+
+/**
+ * Implements hook_install().
+ */
+function gs_web_app_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    gs_web_app_sync();
+  }
+}
+
+/**
+ * Creates missing config and imports the starting content. Safe to re-run.
+ *
+ * Never overwrites config or content that already exists.
+ */
+function gs_web_app_sync(): string {
+  $source = new FileStorage(__DIR__ . '/config/install');
+  $order = ['node.type.', 'taxonomy.vocabulary.', 'field.storage.', 'field.field.', 'core.'];
+  $rank = static function (string $n) use ($order): int {
+    foreach ($order as $i => $p) {
+      if (str_starts_with($n, $p)) {
+        return $i;
+      }
+    }
+    return 9;
+  };
+  $names = $source->listAll();
+  usort($names, static fn ($a, $b) => [$rank($a), $a] <=> [$rank($b), $b]);
+  $etm = \Drupal::entityTypeManager();
+  $cf = \Drupal::configFactory();
+  $cm = \Drupal::service('config.manager');
+  foreach ($names as $name) {
+    if (!$cf->get($name)->isNew()) {
+      continue;
+    }
+    $data = $source->read($name);
+    $type = $cm->getEntityTypeIdByName($name);
+    if ($type) {
+      $etm->getStorage($type)->createFromStorageRecord($data)->save();
+    }
+    else {
+      $cf->getEditable($name)->setData($data)->save();
+    }
+  }
+  // Let gs_web_app enrich the site-catalogs file after gs_app_data adds it.
+  module_set_weight('gs_web_app', max(10, (int) $cf->get('core.extension')->get('module.gs_app_data') + 1, (int) $cf->get('core.extension')->get('module.gs_web_app')));
+  if (\Drupal::moduleHandler()->moduleExists('media_library')) {
+    foreach ($etm->getStorage('entity_form_display')->loadMultiple(['node.gs_wv_layer.default', 'taxonomy_term.gs_wv_category.default']) as $display) {
+      $c = $display->getComponent('field_wv_picture');
+      if ($c && $c['type'] === 'entity_reference_autocomplete') {
+        $display->setComponent('field_wv_picture', ['type' => 'media_library_widget', 'weight' => $c['weight'], 'region' => 'content', 'settings' => ['media_types' => []]])->save();
+      }
+    }
+  }
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  return WebsiteViewSeeder::run() . ' ' . GenealogyPeopleSeeder::run();
+}
+
+/**
+ * Moves the globalstatus Website View catalog into Drupal content and config.
+ */
+function gs_web_app_update_11001(): string {
+  return gs_web_app_sync();
+}
+
+/**
+ * Adds the Genealogy person content type and imports the family tree people.
+ */
+function gs_web_app_update_11002(): string {
+  return gs_web_app_sync();
+}
