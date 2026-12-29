@@ -24,7 +24,7 @@ final class StoreCopy {
   /** Not supplied by WOPR: the signed-in state of the Classroom card. */
   public const CLASSROOM_UNLOCKED = 'Unlocked on your account';
 
-  public const PRORATION = 'Plan upgrades and downgrades are prorated automatically so members only pay the difference for the remainder of the current billing cycle.';
+  public const PRORATION = 'Only signed-in members switching from individual layer packages to Member, or from Member down to a single layer package, receive automatic credit for unused prepaid time; the new plan starts a fresh billing period when the switch completes with that credit subtracted from its price, downgrades take effect immediately with only leftover credit applied toward future invoices (never refunded to your card), buying a different individual layer package adds a separate subscription, and Supporter, Pro, and Org plans do not participate in this automatic credit while other subscriptions continue renewing unless canceled.';
 
   public const STORE_PATH = '/store';
 
