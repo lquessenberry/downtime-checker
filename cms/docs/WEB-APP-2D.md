@@ -21,7 +21,7 @@ Every brand under `gs_app_data.site_catalogs.sites.<site_key>` drives the follow
 
 | Brand (`site_key`) | Primary CMS Fields Rendered |
 | --- | --- |
-| `globalstatus` | `label`, `focus` (hero subtitle), `announcement`, `ticker_enabled` + live `ticker` strip, `featured_cards` (replaces hard-coded feeds), `hidden_layers`, `layer_overrides`, live `layer-status` badges, `presentation_mode`, `basemaps` |
+| `globalstatus` | `label`, `focus` (hero subtitle), `announcement`, `ticker_enabled` + live `ticker` strip, `categories` (which groups show, in order), `featured_cards` (quick launches and first cards), `datasets` (`globalstatus-catalog`, default `assets/globalstatus/catalog.json`), `hidden_layers`, `layer_overrides`, live `layer-status` badges, `presentation_mode`, `basemaps`, `grid_default_on`, `globe_sidebar_collapsed_on_card_launch` |
 | `noglobe` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides`, `globe_sidebar_collapsed_on_card_launch` |
 | `quietearth` | `label`, `focus`, `announcement`, `ticker_enabled` + live `ticker`, live `layer-status` badges, `hidden_layers`, `layer_overrides`, `presentation_mode`, `basemaps` |
 | `sdr_mesh` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides`, live `layer-status` badges |

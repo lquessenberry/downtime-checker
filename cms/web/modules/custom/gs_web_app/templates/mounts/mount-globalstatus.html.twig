@@ -2,43 +2,107 @@
 <header class="top" id="top">
   <div class="row1">
     <form id="search-form" role="search" class="search">
-      <input id="search" type="search" autocomplete="off" placeholder="Search live situational awareness layers, alerts, or regions…" aria-label="Search live layers">
+      <input id="search" type="search" autocomplete="off" placeholder="Search layers or find a city…" aria-label="Search layers or find a city">
+      <div id="search-results" class="search-results" hidden></div>
     </form>
     <button type="button" class="btn sp-launch-btn" id="open-presentation">Presentation Mode</button>
     <a class="btn globe" id="open-globe" href="/app/globe/">Open 3D Globe</a>
   </div>
   <nav class="nav" id="nav" aria-label="Categories"></nav>
 </header>
-<main id="main" class="gs-sa-main" tabindex="-1">
-  <section class="gs-sa-hero" id="home">
+<main id="main" tabindex="-1">
+  <section class="intro" id="home">
     <div>
-      <h1>Global Status — Live Situational Awareness</h1>
-      <p id="gs-sa-sub">Fast 2D overview of live global feeds synced with Drupal gs_app_data — aviation, maritime, weather, disasters, space, and power. Specialized SDR, Mesh, simulators, history, and research live on their dedicated sites.</p>
+      <h1 id="gs-title" data-gs-cms-field="label">Global Status</h1>
+      <p id="gs-sa-sub" data-gs-cms-field="focus">Fast global situational awareness: live news, aircraft, ships, weather, disasters, outages and conflicts on one 2D map. Every layer also opens on the 3D globe.</p>
     </div>
-    <div class="gs-sa-metrics" id="gs-sa-metrics" aria-live="polite">
-      <span class="gs-sa-pill" id="gs-sa-sync-pill">Syncing gs_app_data…</span>
+    <div class="intro-actions">
+      <button type="button" class="btn" id="open-feeds">Live feeds</button>
+      <button type="button" class="btn" id="open-nearby">Nearby events</button>
     </div>
   </section>
-  <section class="gs-sa-workspace" id="workspace" aria-label="Interactive 2D global map">
-    <div class="gs-sa-map-bar">
-      <div class="base-switch" id="base-map" role="group" aria-label="Base map">
-        <button type="button" class="btn small active" data-base="satellite">Satellite</button>
-        <button type="button" class="btn small" data-base="street">Street</button>
-        <button type="button" class="btn small" data-base="topo">Topo</button>
-        <button type="button" class="btn small" data-base="dark">Dark</button>
-      </div>
-      <div class="gs-sa-map-actions">
+
+  <section class="workspace" id="workspace" aria-label="Interactive 2D map">
+    <div class="workspace-head">
+      <h2>Interactive 2D map</h2>
+      <div class="map-tools">
+        <label class="tool-select">Region
+          <select id="region">
+            <option value="world">Whole world</option>
+            <option value="na">North America</option>
+            <option value="us">United States</option>
+            <option value="sa">South America</option>
+            <option value="eu">Europe</option>
+            <option value="af">Africa</option>
+            <option value="as">Asia</option>
+            <option value="oc">Australia &amp; Pacific</option>
+            <option value="nyc">New York City streets</option>
+          </select>
+        </label>
+        <label class="tool-select">Base map
+          <select id="base-map"><option value="satellite">Aerial / Satellite</option><option value="street">Street Map</option><option value="topo">Topographic / Terrain</option><option value="dark">Dark Map</option></select>
+        </label>
         <button type="button" class="btn small" id="grid-toggle" aria-pressed="false">Grid</button>
-        <button type="button" class="btn small" id="map-fullscreen" aria-pressed="false">Full screen</button>
+        <button type="button" class="btn small" id="measure-toggle" aria-pressed="false">Measure</button>
+        <button type="button" class="btn small" id="copy-link">Copy link</button>
+        <button type="button" class="btn small" id="pop-map">Pop out map</button>
+        <button type="button" class="btn small" id="map-fullscreen-tool" aria-pressed="false">Full screen</button>
       </div>
     </div>
-    <div id="gs-sa-map" class="gs-sa-map" role="region" aria-label="2D global situational awareness map"></div>
-  </section>
-  <section class="gs-sa-section" id="layers-section" aria-label="Live global categories">
-    <div class="gs-sa-section-head">
-      <h2>Core Global Awareness Feeds</h2>
-      <p class="gs-sa-muted">Select any feed to inspect live status or launch directly into the 3D globe with the layers sidebar collapsed.</p>
+    <div class="workspace-body" id="stage">
+      <div class="map-wrap" id="map-wrap">
+        <div id="leaflet-map" aria-label="Interactive 2D world map"></div>
+        <canvas id="map" aria-hidden="true"></canvas>
+        <div id="base-attribution" class="base-attribution"></div>
+        <div class="map-full-bar" id="map-full-bar" hidden>
+          <label class="tool-select">Base map
+            <select id="full-base-map" aria-label="Full screen base map"><option value="satellite">Aerial / Satellite</option><option value="street">Street Map</option><option value="topo">Topographic / Terrain</option><option value="dark">Dark Map</option></select>
+          </label>
+          <button type="button" class="btn small" id="full-grid-toggle" aria-pressed="false">Grid</button>
+          <button type="button" class="btn small" id="map-full-close">Exit full screen</button>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-reset" aria-label="Show the whole world">⤢</button>
+          <button type="button" id="locate" aria-label="Show my location">◎</button>
+          <button type="button" id="map-fullscreen" aria-label="Full screen map" title="Full screen map" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+        </div>
+        <div class="map-foot"><span id="map-hint">Drag to pan · Double-click to zoom</span><span id="map-coords"></span></div>
+      </div>
+      <aside class="panel" id="panel" aria-label="Active layer details">
+        <div id="panel-empty" class="panel-empty">
+          <img src="{{ site.asset_base }}img/overview.webp?v={{ app_version }}" alt="" width="960" height="600">
+          <h3>Choose a layer</h3>
+          <p>Turn on any layer below to draw it on the map. Combine several layers, change their opacity, and select a marker to read its details.</p>
+          <div class="quick" id="quick"></div>
+        </div>
+        <div id="panel-active" hidden>
+          <div class="active-head"><h3>Active layers</h3><button type="button" class="btn small" id="clear-all">Clear all</button></div>
+          <div id="active-list"></div>
+          <div id="layer-detail"></div>
+        </div>
+      </aside>
     </div>
-    <div class="gs-sa-grid" id="gs-sa-grid"></div>
+  </section>
+
+  <section id="categories" aria-labelledby="categories-title">
+    <div class="section-head"><h2 id="categories-title">Explore by category</h2><p id="catalog-count"></p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="layers" aria-labelledby="layers-title">
+    <div class="section-head">
+      <h2 id="layers-title">All map layers</h2>
+      <div class="filter-tools">
+        <select id="category-filter" aria-label="Filter by category"></select>
+        <select id="sub-filter" aria-label="Filter by subcategory"></select>
+      </div>
+    </div>
+    <div class="directory-bar"><p id="directory-status" aria-live="polite"></p><button type="button" class="btn small" id="reset-filters">Show all layers</button></div>
+    <div class="cards layer-cards" id="layer-list"></div>
+    <div class="more-wrap"><button type="button" class="btn" id="show-more" hidden>Show more layers</button></div>
   </section>
 </main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+

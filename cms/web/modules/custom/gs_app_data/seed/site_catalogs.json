@@ -19,67 +19,135 @@
       ],
       "grid_default_on": false,
       "globe_sidebar_collapsed_on_card_launch": true,
+      "layer_count": 528,
+      "category_count": 20,
       "categories": [
-        "Aviation",
-        "Maritime",
+        "Transportation",
+        "News",
+        "Live Cams",
+        "Space",
         "Weather",
-        "Disasters",
-        "Power Grid",
-        "Space"
+        "Natural Disasters",
+        "Floods & Water",
+        "Power & Communications",
+        "Emergency Services",
+        "Surveillance",
+        "Live Conflict & Military",
+        "Health & Humanitarian",
+        "Crime",
+        "Firearms",
+        "Environment & Energy",
+        "Earth & Oceans",
+        "Government & Infrastructure",
+        "Militias",
+        "Population",
+        "Community Feed"
       ],
       "hidden_layers": [],
       "featured_cards": [
         {
-          "key": "aviation",
-          "title": "Global Aviation",
-          "summary": "Live commercial and regional air traffic corridors, airport status, and advisories.",
+          "key": "aircraft",
+          "title": "Live Air Traffic",
+          "summary": "Live aircraft positions, altitude, speed and identification.",
           "status": "Live",
-          "category": "Aviation",
-          "layer": "aviation"
+          "category": "Transportation",
+          "layer": "aircraft"
         },
         {
-          "key": "maritime",
-          "title": "Maritime & Shipping",
-          "summary": "Major shipping lanes, port status, and vessel movement awareness.",
+          "key": "conflicts",
+          "title": "Global Conflict Tracker",
+          "summary": "Active conflicts and crises around the world, with their type, trend and impact.",
           "status": "Live",
-          "category": "Maritime",
-          "layer": "maritime"
+          "category": "Live Conflict & Military",
+          "layer": "conflicts"
         },
         {
-          "key": "weather",
-          "title": "Severe Weather & Radar",
-          "summary": "Active storms, radar reflectivity, hurricane tracks, and national weather alerts.",
+          "key": "quakes",
+          "title": "Global Earthquakes",
+          "summary": "Earthquakes of magnitude 2.5 and above recorded during the past day.",
+          "status": "Live",
+          "category": "Natural Disasters",
+          "layer": "quakes"
+        },
+        {
+          "key": "radar",
+          "title": "Global Weather Radar",
+          "summary": "Animated precipitation radar from recent observations around the world.",
           "status": "Live",
           "category": "Weather",
-          "layer": "weather"
+          "layer": "radar"
+        },
+        {
+          "key": "gdeltnews",
+          "title": "Live Global News",
+          "summary": "Recent news events located on the world map.",
+          "status": "Live",
+          "category": "News",
+          "layer": "gdeltnews"
+        },
+        {
+          "key": "outages",
+          "title": "Power Outages",
+          "summary": "Reported electricity outages and the number of customers affected.",
+          "status": "Live",
+          "category": "Power & Communications",
+          "layer": "outages"
+        },
+        {
+          "key": "ships",
+          "title": "Global Maritime Traffic",
+          "summary": "Maritime vessel positions, speed and course.",
+          "status": "Live",
+          "category": "Transportation",
+          "layer": "ships"
         },
         {
           "key": "disasters",
-          "title": "Earthquakes & Hazards",
-          "summary": "Real-time seismic events, wildfire perimeters, and volcanic advisories.",
+          "title": "Global Disasters",
+          "summary": "Current natural disasters reported by global monitoring systems.",
           "status": "Live",
-          "category": "Disasters",
+          "category": "Natural Disasters",
           "layer": "disasters"
         },
         {
-          "key": "power",
-          "title": "Power Grid & Outages",
-          "summary": "Regional electrical outages, grid status, and infrastructure disruptions.",
+          "key": "nwsalerts",
+          "title": "US Weather Alerts",
+          "summary": "Active watches, warnings and advisories issued by the National Weather Service.",
           "status": "Live",
-          "category": "Power Grid",
-          "layer": "power"
+          "category": "Weather",
+          "layer": "nwsalerts"
         },
         {
-          "key": "space",
-          "title": "Satellites & Space Weather",
-          "summary": "Active orbital tracks, geomagnetic storms, and solar activity.",
+          "key": "iss",
+          "title": "ISS Position",
+          "summary": "The current position and orbital track of the International Space Station.",
           "status": "Live",
           "category": "Space",
-          "layer": "space"
+          "layer": "iss"
+        },
+        {
+          "key": "wildfires",
+          "title": "Global Wildfires",
+          "summary": "Active fires detected by satellite during the past 24 hours.",
+          "status": "Live",
+          "category": "Natural Disasters",
+          "layer": "wildfires"
+        },
+        {
+          "key": "hurricanes",
+          "title": "Hurricanes",
+          "summary": "Active hurricanes and tropical storms, with wind speed and movement.",
+          "status": "Live",
+          "category": "Weather",
+          "layer": "hurricanes"
         }
       ],
       "layer_overrides": {},
       "datasets": [
+        {
+          "key": "globalstatus-catalog",
+          "bundled": "assets/globalstatus/catalog.json"
+        },
         {
           "key": "layer-status",
           "export_key": "layer-status"

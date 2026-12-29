@@ -1,5 +1,5 @@
 /* Keep map gestures on the map. Pages outside these containers scroll normally. */
-body:has(.gs-web-app-shell:not(.gs-web-app-shell--globalstatus)) :is(
+body:has(.gs-web-app-shell) :is(
   .leaflet-container,
   .leaflet-container .leaflet-map-pane,
   .map-wrap,

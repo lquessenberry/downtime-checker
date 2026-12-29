@@ -17,7 +17,7 @@ presentation:
     - gs_web_app/bridge
 
 map_touch:
-  version: '1.0.0'
+  version: '1.0.1'
   css:
     theme:
       assets/shared/map-touch.css: { weight: 120 }
@@ -221,13 +221,16 @@ app_sdr_mesh:
     - gs_web_app/presentation
 
 app_globalstatus:
-  version: '1.0.0'
+  version: '1.1.0'
   css:
     component:
       assets/globalstatus/web.css: {}
   js:
+    assets/globalstatus/data.js: { attributes: { defer: true } }
     assets/globalstatus/web.js: { attributes: { defer: true } }
+    assets/globalstatus/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation

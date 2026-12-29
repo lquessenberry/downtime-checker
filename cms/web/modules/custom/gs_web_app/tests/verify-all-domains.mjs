@@ -60,7 +60,7 @@ function resolveLibraryAssets(libName) {
 }
 
 const SITE_SPECS = [
-  { domain: 'globalstatus.app', key: 'globalstatus', legacyPrefixes: ['/globalstatus-web/'], extraSubdirs: {}, imageBase: '/images/' },
+  { domain: 'globalstatus.app', key: 'globalstatus', legacyPrefixes: ['/globalstatus-web/'], extraSubdirs: {}, imageBase: '' },
   { domain: 'noglobe.app', key: 'noglobe', legacyPrefixes: ['/web-view/'], extraSubdirs: { '/assets/flat-earth/': 'flat-earth/' }, imageBase: '/images/' },
   { domain: 'quietearth.app', key: 'quietearth', legacyPrefixes: ['/quietearth-web/'], extraSubdirs: {}, imageBase: '' },
   { domain: 'sdr-mesh.app', key: 'sdr_mesh', legacyPrefixes: ['/sdrmesh-web/'], extraSubdirs: {}, imageBase: '' },
@@ -146,13 +146,20 @@ const server = http.createServer((req, res) => {
   }
   if (p === '/api/v1/' + HASHES['site-catalogs']) {
     const payload = structuredClone(SEED);
+    if (serverMode === 'cms_categories') {
+      const g = payload.sites.globalstatus;
+      g.categories = ['Space', 'Weather'];
+      g.featured_cards = [{ key: 'feat-sats', title: 'CMS Featured Satellites', summary: 'Featured from Drupal.', status: 'Watch', category: 'Space', layer: 'sats' }];
+      g.globe_sidebar_collapsed_on_card_launch = false;
+      g.grid_default_on = true;
+    }
     if (serverMode === 'cms_override') {
       for (const s of Object.values(payload.sites)) {
         s.announcement = 'CMS Override Banner for ' + s.label;
         s.focus = 'CMS Overridden Focus for ' + s.label;
       }
-      payload.sites.globalstatus.hidden_layers = ['space'];
-      payload.sites.globalstatus.layer_overrides = { aviation: { title: 'CMS Aviation Override', summary: 'Updated via Drupal gs_app_data.' } };
+      payload.sites.globalstatus.hidden_layers = ['iss'];
+      payload.sites.globalstatus.layer_overrides = { aircraft: { title: 'CMS Aviation Override', summary: 'Updated via Drupal gs_app_data.' } };
     }
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(payload));
@@ -160,7 +167,7 @@ const server = http.createServer((req, res) => {
   }
   if (p === '/api/v1/' + HASHES['layer-status']) {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ layers: { aviation: { status: 'Online' }, weather: { status: 'Degraded' } } }));
+    res.end(JSON.stringify({ layers: { aircraft: { status: 'Online' }, radar: { status: 'Degraded' } } }));
     return;
   }
   if (p === '/api/v1/' + HASHES['ticker']) {
@@ -284,6 +291,45 @@ async function run() {
       check(/\/api\/v1\/site-catalogs\.[0-9a-f]{16}\.json$/.test(info.resolvedCatalog), '[' + spec.domain + '] Bad resolvedCatalog: ' + info.resolvedCatalog);
       check(info.bodyVersion === 'test-20261228', '[' + spec.domain + '] body.dataset.version missing');
       check(info.hasSearch, '[' + spec.domain + '] Missing search input');
+      if (spec.key === 'globalstatus') {
+        const gs = await cdp.eval(`(async () => {
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          const A = window.GlobalStatusWeb;
+          if (!A) return { missing: 'GlobalStatusWeb' };
+          const cards = Array.from(document.querySelectorAll('#layer-list .layer-card'));
+          const img = c => (c.querySelector('.card-image img') || {}).src || '';
+          const out = {
+            cats: document.querySelectorAll('#cards [data-card]').length, layers: A.layers.length, cards: cards.length,
+            quick: document.querySelectorAll('#quick [data-quick]').length,
+            cardPics: cards.every(c => img(c).includes('/assets/globalstatus/img/layers/' + c.dataset.layer + '.webp')),
+            allPics: new Set(A.layers.map(l => l.img)).size === A.layers.length,
+            globe: cards.every(c => /sidebar=collapsed/.test((c.querySelector('a[href*="/app/globe/"]') || {}).href || '')),
+            present: cards.every(c => !!c.querySelector('[data-gs-present]')),
+            hiddenCommunity: !cards.some(c => c.dataset.layer.startsWith('cf-')),
+          };
+          document.getElementById('show-more').click(); await sleep(50);
+          out.more = document.querySelectorAll('#layer-list .layer-card').length;
+          document.querySelector('[data-nav="community"]').click(); await sleep(50);
+          out.community = document.querySelectorAll('#layer-list .layer-card[data-layer^="cf-"]').length;
+          document.querySelector('[data-nav=""]').click();
+          const bases = ['street', 'topo', 'dark', 'satellite'].map(b => { A.setBase(b); return document.getElementById('base-attribution').textContent; });
+          out.bases = new Set(bases).size;
+          // Presentation Mode: a slide carries the layer picture and draws the layer's points on the map.
+          A.active.set('bases', { L: A.layers.find(l => l.id === 'bases'), data: { items: [{ lat: 35, lon: -100, name: 'A' }, { lat: 45, lon: 10, name: 'B' }], note: 'Stub records drawn' } });
+          document.querySelector('[data-nav="conflict-military"]').click(); await sleep(50);
+          const pb = document.querySelector('#layer-list [data-gs-present-id="bases"]');
+          if (pb) { pb.click(); await sleep(1500); }
+          A.active.delete('bases');
+          const ov = document.getElementById('sp-overlay');
+          out.slidePic = ((ov && ov.querySelector('.sp-slide-figure img')) || {}).src || '';
+          out.slideStatus = ((ov && ov.querySelector('[data-sp-vis-status]')) || {}).textContent || '';
+          const close = ov && ov.querySelector('[data-sp="close"]'); if (close) close.click();
+          await sleep(200);
+          return out;
+        })()`);
+        check(gs.cats === 20 && gs.layers > 500 && gs.cards === 12 && gs.more === 24 && gs.quick === 6 && gs.cardPics && gs.allPics && gs.globe && gs.present && gs.hiddenCommunity && gs.community === 7 && gs.bases === 4 && gs.slidePic.includes('/img/layers/bases.webp') && gs.slideStatus.includes('Stub records drawn'), '[globalstatus] Incomplete startup: ' + JSON.stringify(gs));
+        check(pageErrors.length === 0, '[globalstatus] interaction pageErrors: ' + pageErrors.join(' | '));
+      }
       if (spec.key === 'globalbiblehistory') {
         const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #nav a, #nav button").length > 5');
         check(ok, '[globalbiblehistory] Bible catalog did not render');
@@ -310,7 +356,7 @@ async function run() {
     // GS-390: Presentation Mode must open full-viewport (never as a floating popup), keep its
     // Leaflet basemap tiles, and never get the generic popup full-screen button on its top bar.
     const presSizes = [[1920, 1080], [1440, 900], [1024, 768], [390, 844]];
-    for (const domain of ['noglobe.app', 'globalsims.app', 'sdr-mesh.app']) {
+    for (const domain of ['globalstatus.app', 'noglobe.app', 'globalsims.app', 'sdr-mesh.app']) {
       const before = failures.length;
       for (const [w, h] of presSizes) {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 });
@@ -374,6 +420,7 @@ async function run() {
 
     // Launch Presentation: opening a layer never opens Presentation Mode; only its own button does.
     const launchCases = [
+      { domain: 'globalstatus.app', open: '#cards [data-card-toggle="quakes"]', target: '.detail-actions [data-gs-present]', id: 'quakes' },
       { domain: 'globalbiblehistory.app', bible: 'bp-daniel-70-weeks', target: '#cross-timeline [data-gs-present], #map-panel [data-gs-present], .gs-launch-bible-head [data-gs-present]', id: 'bp-daniel-70-weeks' },
       { domain: 'noglobe.app', open: '[data-play="fe-sightline"]', target: '.gs-launch-panel [data-gs-present]', id: 'fe-sightline' },
       { domain: 'quietearth.app', open: '[data-card-toggle]', target: '.detail-actions [data-gs-present]', id: 'quakes' },
@@ -680,9 +727,42 @@ async function run() {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
     await loadDomain('globalstatus.app', 'cms_override');
-    const ov = await cdp.eval('(() => { const ann = (document.querySelector(".gs-cms-announcement") || {}).textContent || ""; const tick = (document.querySelector(".gs-cms-ticker") || {}).textContent || ""; const sub = (document.getElementById("gs-sa-sub") || {}).textContent || ""; const cards = Array.from(document.querySelectorAll("#gs-sa-grid .gs-sa-card")).map(c => ({ key: c.getAttribute("data-layer"), title: (c.querySelector("h3") || {}).textContent, badge: (c.querySelector(".gs-sa-badge") || {}).textContent })); const s = document.getElementById("search"); s.value = "Aviation"; s.dispatchEvent(new Event("input", { bubbles: true })); return { ann, tick, sub, cards, filtered: document.querySelectorAll("#gs-sa-grid .gs-sa-card").length }; })()');
-    check(ov.ann.includes('CMS Override Banner') && ov.tick.includes('CMS Live Ticker') && ov.sub.includes('CMS Overridden Focus') && !ov.cards.some(c => c.key === 'space') && ov.cards.some(c => c.key === 'aviation' && c.title === 'CMS Aviation Override' && c.badge === 'Online') && ov.filtered === 1, '[cms_override] Failed: ' + JSON.stringify(ov));
+    const ov = await cdp.eval('(async () => { const ann = (document.querySelector(".gs-cms-announcement") || {}).textContent || ""; const tick = (document.querySelector(".gs-cms-ticker") || {}).textContent || ""; const sub = (document.getElementById("gs-sa-sub") || {}).textContent || ""; const cards = Array.from(document.querySelectorAll("#layer-list .gs-sa-card")).map(c => ({ key: c.getAttribute("data-layer"), title: (c.querySelector("h3") || {}).textContent, badge: (c.querySelector(".gs-sa-badge") || {}).textContent })); const s = document.getElementById("search"); s.value = "CMS Aviation"; s.dispatchEvent(new Event("input", { bubbles: true })); await new Promise(r => setTimeout(r, 300)); return { ann, tick, sub, cards, filtered: document.querySelectorAll("#layer-list .gs-sa-card").length }; })()');
+    check(ov.ann.includes('CMS Override Banner') && ov.tick.includes('CMS Live Ticker') && ov.sub.includes('CMS Overridden Focus') && ov.cards.length === 12 && !ov.cards.some(c => c.key === 'iss') && ov.cards.some(c => c.key === 'aircraft' && c.title === 'CMS Aviation Override' && c.badge === 'Online') && ov.filtered === 1, '[cms_override] Failed: ' + JSON.stringify(ov));
     console.log('  [PASS] CMS field overrides & search filtering');
+    await freshDomain('globalstatus.app');
+    for (const [w, h, cols] of [[1920, 1080, 3], [1366, 768, 2], [390, 844, 1]]) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+      await waitMs(250);
+      const lay = await runInPage(() => {
+        const grid = (sel, card) => {
+          const cs = Array.from(document.querySelectorAll(sel + ' ' + card));
+          const columns = getComputedStyle(document.querySelector(sel)).gridTemplateColumns.split(' ').length;
+          const row = cs.slice(0, columns).map(c => c.getBoundingClientRect().height);
+          return { columns, even: Math.max(...row) - Math.min(...row) < 2 };
+        };
+        const box = document.querySelector('#layer-list .card-image'); const r = box.getBoundingClientRect();
+        const ov = document.getElementById('sp-overlay');
+        return { layers: grid('#layer-list', '.layer-card'), cats: grid('#cards', '[data-card]'), ratio: r.width / r.height,
+          fit: getComputedStyle(box.querySelector('img')).objectFit, overflow: document.documentElement.scrollWidth - window.innerWidth,
+          grid: document.getElementById('grid-toggle').getAttribute('aria-pressed'),
+          open: !!(ov && !ov.hidden && ov.getClientRects().length),
+          outbound: Array.from(document.querySelectorAll('#layer-list a[href], #cards a[href]')).filter(a => /^https?:/.test(a.getAttribute('href'))).length };
+      });
+      check(lay.layers.columns === cols && lay.cats.columns === cols && lay.layers.even && lay.cats.even && Math.abs(lay.ratio - 1.6) < 0.05 && lay.fit === 'cover' && lay.overflow <= 1 && lay.grid === 'false' && !lay.open && !lay.outbound, '[globalstatus layout ' + w + '] ' + JSON.stringify(lay));
+    }
+    console.log('  [PASS] globalstatus 1920/1366/390 layouts');
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await loadDomain('globalstatus.app', 'cms_categories');
+    const gc = await cdp.eval(`(() => ({
+      cats: Array.from(document.querySelectorAll('#cards [data-card]')).map(c => c.dataset.card).join(','),
+      first: (document.querySelector('#layer-list .layer-card h3') || {}).textContent,
+      badge: (document.querySelector('#layer-list .layer-card .gs-sa-badge') || {}).textContent,
+      grid: document.getElementById('grid-toggle').getAttribute('aria-pressed'),
+      globe: window.GlobalStatusWeb.globeUrl(['sats']),
+    }))()`);
+    check(gc.cats === 'space,weather' && gc.first === 'CMS Featured Satellites' && gc.badge === 'Watch' && gc.grid === 'true' && !gc.globe.includes('sidebar=collapsed') && pageErrors.length === 0, '[cms_categories] Failed: ' + JSON.stringify(gc) + pageErrors.join(';'));
+    console.log('  [PASS] globalstatus CMS categories, featured cards, grid and sidebar flags');
     check(unhashedApiHits.length === 0, 'Unhashed /api/v1 hits: ' + unhashedApiHits.join(', '));
   } finally {
     if (cdp) cdp.close();

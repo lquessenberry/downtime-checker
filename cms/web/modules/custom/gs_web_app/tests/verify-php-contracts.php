@@ -45,6 +45,53 @@ $assert(!empty($seed['sites']['globalstatus']['featured_cards']), 'globalstatus 
 $gsWebJs = (string) file_get_contents($webAppDir . '/assets/globalstatus/web.js');
 $assert(!str_contains($gsWebJs, 'var CORE_FEEDS'), 'globalstatus/web.js must not hardcode CORE_FEEDS');
 
+// globalstatus 2D Website View: full layer catalog with local pictures.
+$gsDir = $webAppDir . '/assets/globalstatus';
+$gsSeed = $seed['sites']['globalstatus'] ?? [];
+$gsCat = json_decode((string) @file_get_contents($gsDir . '/catalog.json'), TRUE);
+$assert(is_array($gsCat) && !empty($gsCat['layers']) && !empty($gsCat['categories']), 'globalstatus/catalog.json must define categories and layers');
+$gsCat = is_array($gsCat) ? $gsCat + ['layers' => [], 'categories' => []] : ['layers' => [], 'categories' => []];
+$assert(($gsSeed['layer_count'] ?? 0) === count($gsCat['layers']), 'globalstatus seed layer_count must match catalog.json');
+$assert(($gsSeed['category_count'] ?? 0) === count($gsCat['categories']), 'globalstatus seed category_count must match catalog.json');
+$assert(($gsSeed['categories'] ?? []) === array_column($gsCat['categories'], 'title'), 'globalstatus seed categories must match catalog.json');
+$gsIsWebp = static function (string $f): bool {
+  $h = is_file($f) ? (string) file_get_contents($f, FALSE, NULL, 0, 12) : '';
+  return strlen($h) === 12 && substr($h, 0, 4) === 'RIFF' && substr($h, 8, 4) === 'WEBP';
+};
+$assert($gsIsWebp($gsDir . '/img/overview.webp'), 'globalstatus overview picture missing');
+$gsGroups = [];
+foreach ($gsCat['categories'] as $c) {
+  $gsGroups[$c['id']] = TRUE;
+  $assert(!in_array($c['id'], ['simulators', 'sdr', 'flat-earth', 'history-archaeology', 'paranormal'], TRUE), "globalstatus category belongs on another site: {$c['id']}");
+  $assert($gsIsWebp($gsDir . '/img/' . $c['id'] . '.webp'), "globalstatus category picture missing: {$c['id']}");
+}
+$gsIds = [];
+foreach ($gsCat['layers'] as $l) {
+  $id = (string) ($l['id'] ?? '');
+  $assert($id !== '' && !isset($gsIds[$id]), "globalstatus layer id missing or duplicated: {$id}");
+  $gsIds[$id] = TRUE;
+  $assert(isset($gsGroups[$l['group'] ?? '']), "globalstatus layer {$id} has unknown group");
+  $assert(!empty($l['name']) && !empty($l['desc']), "globalstatus layer {$id} missing name or desc");
+  $assert(!preg_match('/simulat|\bnuke\b|\bsims?\b/i', ($l['name'] ?? '') . ' ' . ($l['desc'] ?? '') . ' ' . ($l['sub'] ?? '')), "globalstatus layer {$id} mentions simulators");
+  $assert(!in_array($id, ['mesh', 'cf-mesh', 'stream', 'amfm'], TRUE), "globalstatus layer {$id} belongs on another site");
+  $img = (string) ($l['img'] ?? '');
+  $assert(preg_match('/^[A-Za-z0-9_.-]+$/', $img) === 1 && $gsIsWebp($gsDir . '/img/layers/' . $img . '.webp'), "globalstatus layer {$id} missing local picture");
+}
+foreach ($gsSeed['featured_cards'] ?? [] as $card) {
+  $assert(isset($gsIds[$card['layer'] ?? '']), 'globalstatus featured card points at unknown layer: ' . ($card['layer'] ?? ''));
+}
+$gsReg = (string) file_get_contents($webAppDir . '/src/SiteAppRegistry.php');
+$assert((bool) preg_match("/'key' => 'globalstatus',.*?'image_base' => '',/s", substr($gsReg, 0, (int) strpos($gsReg, "'noglobe.app'"))), 'globalstatus images must come from the module');
+$assert(!str_contains((string) file_get_contents($webAppDir . '/assets/shared/map-touch.css'), 'globalstatus'), 'map-touch.css must apply to globalstatus');
+$gsLib = (string) file_get_contents($webAppDir . '/gs_web_app.libraries.yml');
+$gsLibPos = (int) strpos($gsLib, 'app_globalstatus:');
+$gsLibBlock = substr($gsLib, $gsLibPos, 500);
+$assert((bool) preg_match('~globalstatus/data\.js.*globalstatus/web\.js.*globalstatus/pres\.js.*gs_web_app/map_touch~s', $gsLibBlock), 'app_globalstatus library order/dependencies invalid');
+$assert(!str_contains((string) file_get_contents($gsDir . '/web.css'), '!important'), 'globalstatus/web.css must not use !important');
+foreach (['lib/satellite.min.js', 'lib/astronomy.browser.min.js', 'data/us-states.json'] as $f) {
+  $assert(is_file($gsDir . '/' . $f), "globalstatus missing {$f}");
+}
+
 $schemaYml = (string) file_get_contents($appDataDir . '/config/schema/gs_app_data.schema.yml');
 $assert(str_contains($schemaYml, "gs_app_data.site_catalogs:"), 'gs_app_data.schema.yml missing gs_app_data.site_catalogs');
 $assert(str_contains($schemaYml, "featured_cards:"), 'gs_app_data.schema.yml missing featured_cards mapping');

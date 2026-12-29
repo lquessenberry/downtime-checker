@@ -15,7 +15,7 @@ use Drupal\gs_brand_theme\BrandCatalog;
  */
 final class SiteAppRegistry {
 
-  public const APP_VERSION = 'cms-20261228b';
+  public const APP_VERSION = 'cms-20261228c';
 
   /**
    * Per-domain 2D Website View descriptors aligned 1:1 with BrandCatalog::DOMAINS.
@@ -25,7 +25,7 @@ final class SiteAppRegistry {
       'key' => 'globalstatus',
       'library' => 'gs_web_app/app_globalstatus',
       'legacy_prefixes' => ['/globalstatus-web/'],
-      'image_base' => '/images/',
+      'image_base' => '',
       'globe_url' => '/app/globe/',
       'subtitle' => 'Fast global situational awareness — live status, weather, aviation, maritime, power, and alerts.',
       'dataset_key' => 'globalstatus',
