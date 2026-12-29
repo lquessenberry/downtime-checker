@@ -105,7 +105,12 @@
         var rest = url.slice(entry.prefix.length);
         // Keep heavy historical photography on imageBase (Caddy proxy to GS_APP_UPSTREAM).
         if (rest.indexOf('img/') === 0 && imageBase && imageBase.indexOf(assetBase) !== 0) {
-          return imageBase + rest.slice(4);
+          // imageBase points at pictures the live app serves (for example
+          // /bible-pictures/ or /images/). Those legacy image paths already
+          // resolve through the front door, while dropping the img/ folder
+          // produced 404s (noglobe card pictures, Bible study pictures).
+          // Keep the original path so the live copy is served.
+          return url;
         }
         return entry.target + rest;
       }
