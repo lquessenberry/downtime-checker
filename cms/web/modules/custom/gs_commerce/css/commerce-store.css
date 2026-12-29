@@ -24,3 +24,18 @@
 .gs-store__price { font-weight: 700; }
 .gs-store a { color: var(--primary, #0ea5e9); }
 .gs-store__note { color: var(--muted, #94a3b8); font-size: 0.9rem; }
+.gs-proration-note {
+  margin: 1.25rem 0;
+  color: var(--muted, #94a3b8);
+}
+.gs-store__owned { font-weight: 700; }
+.gs-store-cta {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  color: var(--text, #f8fafc);
+  background: var(--gs-card-bg, #0d1424);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius, 16px);
+}
+.gs-store-cta > p:first-child { margin-top: 0; }
+.gs-store-cta > p:last-child { margin-bottom: 0; }

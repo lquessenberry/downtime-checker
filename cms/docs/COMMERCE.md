@@ -168,6 +168,21 @@ Migration copies `gs_subscription` IDs into `gs_commerce_migration` and does not
 - `/admin/gs-commerce/addons` package sale switches and patron bonuses
 - Native Commerce screens remain at `/admin/commerce` when the stack is enabled
 
+## Classroom item, store links and proration note (WOPR copy, Dec 28, 2026)
+
+All of this lives in `gs_commerce\src\StoreCopy.php`, using WOPR's approved wording exactly. It appears only when `gs_commerce` is installed and `Flag::enabled()` is true. With Commerce off, `/` and `/pricing` render exactly as before.
+
+- **Classroom.** `/store` shows a "Classroom Layer Package" card, and `/store/classroom` is its detail page. It points at Will's existing `classroom` package. Signed-out visitors get "Sign in to unlock", which goes to `/user/login` and returns. Access comes from `gs_auth` `Entitlements` (`free_with_signin`). No product, plan, order, subscription or Stripe session exists for it, and checkout refuses the SKU.
+- **Store links.** `StoreLinksSubscriber` appends a call to action below the front page content (and `/start`) and above the Donate line on `/pricing`. Links are always same-origin `/store`.
+- **Proration note.** Shown on `/store` and `/pricing`. It is gated too, because proration only runs when gs_commerce is installed. Note the caveats above: the new plan starts a fresh billing period, and Supporter, Pro and Org switches are not prorated.
+- **QuietEarth.** quietearth.app (also quietearth.us, gsapp-quietearth.fly.dev and the staging `brand_preview`) gets its own copy, which never appears on other domains. The links stay inside that site's own database, theme and cookies. They carry no ad code, and `/store` is outside `AdRules::ALLOWED_ROOTS`. They contain no form and enroll nobody; list enrollment still needs explicit consent, and a purchase only marks existing contacts. Private add-ons stay off the store.
+
+Limits to know before going live:
+
+- QuietEarth's `/store` runs in its own database with its own admin package switches, but lists the same layer packages. There is no distinct QuietEarth package catalog yet, although the approved copy says "separate from the main Global Status catalog" and "eligible add-ons".
+- Brand sites only get gs_commerce when `GS_BRAND_BOOTSTRAP=1` is also set. Until then their links stay hidden.
+- These links are on the CMS home page. The static `brand-home.html` pages on the Fly apps are unchanged.
+
 ## Visitor copy pending WOPR review
 
 Reused existing lines where possible: Donate, Amount in US dollars, Enter the amount you want to give. Stripe Checkout collects the card.
@@ -183,6 +198,7 @@ New lines:
 - Checkout could not be started. You have not been charged.
 - You already subscribe to this plan. You have not been charged.
 - Prorated plan credit (Stripe Checkout discount line)
+- Unlocked on your account (signed-in Classroom card)
 
 ## Lee credentials still needed
 
@@ -197,4 +213,5 @@ php cms/tests/commerce/commerce-unit.php
 php cms/tests/billing/donation-unit.php
 # Drupal:
 # GS_COMMERCE_ENABLED=1 vendor/bin/drush php:script tests/commerce/commerce-drupal-test.php
+# GS_COMMERCE_ENABLED=1 vendor/bin/drush php:script tests/commerce/store-links-test.php
 ```

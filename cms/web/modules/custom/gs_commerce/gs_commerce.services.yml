@@ -17,6 +17,11 @@ services:
     class: Drupal\gs_commerce\Access\FlagAccessCheck
     tags:
       - { name: access_check, applies_to: _gs_commerce_enabled }
+  gs_commerce.store_links:
+    class: Drupal\gs_commerce\EventSubscriber\StoreLinksSubscriber
+    arguments: ['@current_route_match', '@path.matcher']
+    tags:
+      - { name: event_subscriber }
   logger.channel.gs_commerce:
     parent: logger.channel_base
     arguments: ['gs_commerce']

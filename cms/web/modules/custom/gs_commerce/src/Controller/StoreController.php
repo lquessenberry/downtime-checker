@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace Drupal\gs_commerce\Controller;
 
+use Drupal\Component\Utility\Xss;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Link;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
 use Drupal\gs_auth\Packages;
 use Drupal\gs_billing\Billing;
 use Drupal\gs_commerce\Catalog;
+use Drupal\gs_commerce\EventSubscriber\StoreLinksSubscriber;
 use Drupal\gs_commerce\Flag;
+use Drupal\gs_commerce\StoreCopy;
 use Drupal\gs_commerce\StripeGuard;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -35,7 +40,7 @@ final class StoreController extends ControllerBase {
     }
     $build = [
       '#attached' => ['library' => ['gs_commerce/store']],
-      '#cache' => ['max-age' => 0],
+      '#cache' => ['max-age' => 0, 'contexts' => ['user', 'url.site', 'url.query_args:brand_preview']],
       '#attributes' => ['class' => ['gs-store']],
     ];
     $mode = $this->stripe->modeLabel();
@@ -68,10 +73,65 @@ final class StoreController extends ControllerBase {
       $html .= '<p>' . Link::fromTextAndUrl($this->t('Buy one period'), Url::fromRoute('gs_commerce.buy', ['sku' => $plan['sku']], ['query' => ['kind' => 'one_time']]))->toString() . '</p>';
       $html .= '</article>';
     }
-    $html .= '</div>';
+    $slot = 'gs-slot-' . bin2hex(random_bytes(8));
+    $html .= $slot . '-a</div>' . $slot . '-b';
     $html .= '<p class="gs-store__donate"><a href="' . Url::fromRoute('gs_commerce.donate')->toString() . '">' . $this->t('Donate') . '</a></p></div>';
+    // The existing store keeps the admin filter #markup would apply. The
+    // Classroom card and proration note are built from escaped values.
+    $html = Markup::create(strtr(Xss::filterAdmin($html), [
+      $slot . '-a' => $this->classroomCard(FALSE),
+      $slot . '-b' => StoreCopy::prorationHtml(Flag::enabled()),
+    ]));
     $build['store'] = ['#markup' => $html];
     return $build;
+  }
+
+  /**
+   * Detail page for the free Classroom package. It has no checkout.
+   */
+  public function classroom(): array {
+    $card = Flag::enabled() ? $this->classroomCard(TRUE) : '';
+    if ($card === '') {
+      throw new NotFoundHttpException();
+    }
+    $back = (StoreLinksSubscriber::brand($this->storeRequest())['url'])(StoreCopy::STORE_PATH);
+    return [
+      '#attached' => ['library' => ['gs_commerce/store']],
+      '#cache' => ['max-age' => 0, 'contexts' => ['user', 'url.site', 'url.query_args:brand_preview']],
+      '#markup' => Markup::create('<div class="gs-store">' . $card . '<p><a href="' . htmlspecialchars($back, ENT_QUOTES) . '">' . $this->t('Back to plans') . '</a></p></div>'),
+    ];
+  }
+
+  private function storeRequest(): Request {
+    $stack = \Drupal::requestStack();
+    return $stack->getMainRequest() ?? $stack->getCurrentRequest();
+  }
+
+  /**
+   * Classroom is opened by signing in (gs_auth Entitlements), not by buying.
+   *
+   * No product, order or subscription is created for it. The admin package
+   * switch for this site can hide it.
+   */
+  private function classroomCard(bool $detail): string {
+    if (empty(Packages::all()[StoreCopy::CLASSROOM]['free_with_signin'])) {
+      return '';
+    }
+    $sale = $this->config('gs_commerce.settings')->get('package_sale') ?: [];
+    if (array_key_exists(StoreCopy::CLASSROOM, $sale) && empty($sale[StoreCopy::CLASSROOM])) {
+      return '';
+    }
+    $user = $this->currentUser();
+    $owned = $user->isAuthenticated() && in_array(StoreCopy::CLASSROOM, \Drupal::service('gs_auth.entitlements')->packages($user), TRUE);
+    $brand = StoreLinksSubscriber::brand($this->storeRequest());
+    $url = $brand['url'];
+    return StoreCopy::classroomHtml($owned, [
+      'login' => Url::fromRoute('user.login', [], ['query' => ['destination' => $url($detail ? StoreCopy::CLASSROOM_PATH : StoreCopy::STORE_PATH)]])->toString(),
+      'detail' => $url(StoreCopy::CLASSROOM_PATH),
+      'map' => $brand['map'],
+      'map_label' => $brand['map_label'],
+      'account' => $url('/account'),
+    ], $detail);
   }
 
   public function thanks(): array {

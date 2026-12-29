@@ -31,6 +31,17 @@ gs_commerce.store:
     _permission: 'access content'
     _gs_commerce_enabled: 'TRUE'
 
+gs_commerce.classroom:
+  path: '/store/classroom'
+  defaults:
+    _controller: '\Drupal\gs_commerce\Controller\StoreController::classroom'
+    _title: 'Classroom Layer Package'
+  requirements:
+    _permission: 'access content'
+    _gs_commerce_enabled: 'TRUE'
+  options:
+    no_cache: TRUE
+
 gs_commerce.buy:
   path: '/store/buy/{sku}'
   defaults:

@@ -15,6 +15,10 @@ require $root . '/gs_commerce/src/Flag.php';
 require $root . '/gs_commerce/src/StripeGuard.php';
 require $root . '/gs_commerce/src/Catalog.php';
 require $root . '/gs_commerce/src/SameSitePath.php';
+require $root . '/gs_commerce/src/StoreCopy.php';
+require_once $root . '/gs_ads/src/AdRules.php';
+require_once $root . '/gs_ma/src/Engine/Catalog.php';
+require_once $root . '/gs_marketing/src/Autopilot/BrandRules.php';
 require $root . '/gs_billing/src/Gateway/GatewayInterface.php';
 require $root . '/gs_billing/src/Gateway/StripeGateway.php';
 
@@ -23,6 +27,10 @@ use Drupal\gs_billing\Gateway\StripeGateway;
 use Drupal\gs_commerce\Catalog;
 use Drupal\gs_commerce\SameSitePath;
 use Drupal\gs_commerce\Flag;
+use Drupal\gs_commerce\StoreCopy;
+use Drupal\gs_ads\AdRules;
+use Drupal\gs_ma\Engine\Catalog as MaCatalog;
+use Drupal\gs_marketing\Autopilot\BrandRules;
 use Drupal\gs_commerce\StripeGuard;
 
 $fails = 0;
@@ -175,6 +183,41 @@ $ok('missing subscriptions are told apart from failures', !empty($sw->call('GET'
 $ok('live objects are refused', !$sw->call('GET', '/customers/cus_live')['ok']);
 $liveSw = new StripeGateway('sk_live_' . str_repeat('a', 24), '', NULL, static fn () => ['id' => 'nope']);
 $ok('live keys cannot prorate', isset($liveSw->createSwitchCoupon(300, 'k', 1)['error']) && isset($liveSw->adjustCredit('cus_1', 1, 'k')['error']));
+
+// WOPR-approved store copy.
+$esc = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES);
+$approved = [
+  ['globalstatus.app', 'home', 'Browse layer packages', 'Explore individual map add-ons in the Layer Package Store—including Radio (with PyrateRadio guides), Response, Roads, Sky, and Classroom—without leaving the main globe.'],
+  ['globalstatus.app', 'pricing', 'Compare single packages in /store', 'Prefer one focused slice over a full membership? Head to the Layer Package Store to pick up individual packages or sign in for the Classroom layer package.'],
+  ['quietearth.app', 'home', 'Inspect sector packs', 'Pull individual recovery, signal, and terrain layers from the store—separate from the main Global Status catalog—to match your own briefing stack.'],
+  ['quietearth.app', 'pricing', 'Open QuietEarth store packs', 'If you only need targeted package access instead of a full tier, check the store for eligible add-ons while keeping QuietEarth dispatches on their own list.'],
+];
+$disclosure = 'Plan upgrades and downgrades are prorated automatically so members only pay the difference for the remainder of the current billing cycle.';
+foreach ($approved as [$domain, $page, $label, $intro]) {
+  $h = StoreCopy::linkHtml($page, $domain, TRUE);
+  $qe = $domain === 'quietearth.app';
+  $ok("$domain $page shows the approved store link", str_contains($h, 'href="/store">' . $esc($label) . '</a>') && str_contains($h, $esc($intro)));
+  $ok("$domain $page hides the store link with Commerce off", StoreCopy::linkHtml($page, $domain, FALSE) === '');
+  $ok("$domain $page copy passes that brand's rules", !BrandRules::blocked(BrandRules::check("$label $intro", $qe ? BrandRules::QUIETEARTH : BrandRules::GLOBALSTATUS, 'landing')));
+  $ok("$domain $page shows the proration note only on pricing", str_contains($h, $disclosure) === ($page === 'pricing'));
+}
+$ok('proration note hidden with Commerce off', StoreCopy::prorationHtml(FALSE) === '' && str_contains(StoreCopy::prorationHtml(TRUE), $disclosure));
+foreach (['globalstatus.app', 'noglobe.app', 'sdr-mesh.app', 'globalsims.app'] as $d) {
+  $ok("$d never shows QuietEarth store copy", !str_contains(StoreCopy::linkHtml('home', $d, TRUE) . StoreCopy::linkHtml('pricing', $d, TRUE), 'QuietEarth'));
+}
+$ok('every QuietEarth host gets the QuietEarth variant', StoreCopy::isQuietEarth('www.quietearth.app') && StoreCopy::isQuietEarth('quietearth.us') && StoreCopy::isQuietEarth('gsapp-quietearth.fly.dev') && !StoreCopy::isQuietEarth('notquietearth.app'));
+$qeHtml = StoreCopy::linkHtml('home', 'quietearth.app', TRUE, 'https://globalstatus.app/store') . StoreCopy::linkHtml('pricing', 'quietearth.app', TRUE, '//globalstatus.app/store');
+$ok('QuietEarth store links stay on the QuietEarth site', substr_count($qeHtml, 'href="/store"') === 2 && !str_contains($qeHtml, 'globalstatus.app'));
+$ok('QuietEarth store links carry no ad code and land where ads never show', !preg_match('/script|iframe|adsense|adsterra|googlesyndication/i', $qeHtml) && !AdRules::withinAllowedRoots(StoreCopy::STORE_PATH) && !AdRules::withinAllowedRoots(StoreCopy::CLASSROOM_PATH) && !in_array('adsense', AdRules::BRAND_NETWORKS['quietearth'], TRUE));
+$ok('QuietEarth store links enroll no one and the domain keeps its own list', !str_contains($qeHtml, '<form') && !str_contains($qeHtml, 'funnel') && MaCatalog::listForDomain('quietearth.app') === MaCatalog::LIST_QE);
+
+$urls = ['login' => '/user/login?destination=%2Fstore', 'detail' => '/store/classroom', 'map' => '/globe', 'map_label' => 'Launch the globe'];
+$card = StoreCopy::classroomHtml(FALSE, $urls);
+$ok('Classroom card uses the approved copy and sign-in', empty(Packages::all()['classroom']['plan']) && !empty(Packages::all()['classroom']['free_with_signin']) && str_contains($card, 'Classroom Layer Package') && str_contains($card, $esc('Unlock Will\'s existing Classroom layer package with a free account sign-in. Built for lessons, study sessions, and map-based reference without adding extra checkout steps.')) && str_contains($card, 'href="/user/login?destination=%2Fstore">Sign in to unlock</a>'));
+$ok('Classroom detail uses the approved description', str_contains(StoreCopy::classroomHtml(FALSE, $urls, TRUE), $esc('Adds access to the existing Classroom layer package on your account once signed in, keeping classroom map views grouped in one place alongside linked wiki notes and daily digests.')));
+$owned = StoreCopy::classroomHtml(TRUE, $urls);
+$ok('signed-in Classroom card shows it unlocked', str_contains($owned, StoreCopy::CLASSROOM_UNLOCKED) && !str_contains($owned, '/user/login') && str_contains($owned, '/globe'));
+$ok('Classroom never reaches checkout', !preg_match('#/store/buy|/subscribe|stripe|<form#i', $card . $owned) && (new Catalog())->plan('classroom') === NULL && (new Catalog())->oneTimeOffer('classroom') === NULL);
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);
