@@ -46,7 +46,7 @@ The Commerce checkout payment is recorded under the `cs_` id. Stripe then sends 
 | one package | same package again | older one stops renewing |
 | one package | a different package | both keep renewing |
 
-"Stops renewing" means `Billing::scheduleEndAtPeriodEnd()`: Stripe is set to `cancel_at_period_end` and the local `field_cancel_at_period_end` flag is set. Access from the replaced subscription lasts until its paid period ends. If Stripe does not confirm, the result is recorded in `gs_commerce_supersede_errors` for review.
+"Stops renewing" means `Billing::scheduleEndAtPeriodEnd()`: Stripe is set to `cancel_at_period_end` and the local `field_cancel_at_period_end` flag is set. Access from the replaced subscription lasts until its paid period ends. If Stripe does not confirm, the replacement is retried (see below).
 
 **Policy decision for Lee:** there is no proration or refund. On an upgrade or downgrade the old subscription stops renewing at the end of its paid period, so the customer pays both plans for that month without proration. The alternative (cancel the old subscription immediately, with or without a prorated credit) is not implemented. Lee should confirm which policy he wants before Commerce is turned on.
 
@@ -61,11 +61,37 @@ Why the guards are there:
 - **Only the earliest paid invoice.** `markPaid()` also runs for every renewal payment. Without this guard, a renewal of an older subscription would treat itself as a new purchase and stop the newer subscription that replaced it. The earliest paid invoice is chosen by lowest nid, not by `loadMultiple()` order, because `loadMultiple()` returns cached entities first. $0 invoices titled "Stripe trial invoice" are ignored, so a trial conversion counts as the first real payment.
 - **Only once per subscription.** The key-value store `gs_billing_supersede_done` records each subscription that has been processed. A replayed or re-saved first payment therefore cannot run the replacement again later, after the customer has bought something newer.
 - **Skip subscriptions already set to cancel at period end.** One-time purchases are created with cancel at period end, and a subscription that is itself already scheduled to end should not replace anything.
-- **Only when gs_commerce is installed.** With Commerce absent, billing behaves as before.
+- **Only for a signed-in buyer.** See below.
+- **Only when gs_commerce is installed.** With Commerce absent, no replacement runs.
 
-Commerce grants also record a payment, which reaches `markPaid()`, so a Commerce purchase may run the replacement through both paths. That is harmless: `supersede()` skips subscriptions already set to cancel at period end.
+Commerce grants also record a payment, which reaches `markPaid()`, so a Commerce purchase may reach the replacement through both paths. `supersede()` itself runs once per subscription, so the second call does nothing.
 
 `tests/commerce/commerce-drupal-test.php` covers both orderings, a renewal and a replayed first payment on the older subscription, and two different packages bought one through each path. On a real Stripe test gateway the two grant checks that expect an immediate stub payment are skipped, because the hosted payment grants later.
+
+### Who may replace a subscription
+
+Signed-out checkout and donations still work, and a signed-out purchase still attaches to the account with the given email so the access is delivered. An email address proves nothing about who paid, so **only a purchase made while signed in as that account can stop its other subscriptions.**
+
+- `Checkout::sessionCompleted()` passes the id saved on the order at checkout (`buyer_uid`, 0 when signed out) separately from the account found by email.
+- `Billing::subscribe()` and `EntitlementBridge::grantPaid()` record the signed-in buyer in the key-value store `gs_billing_verified_buyer` before any payment is applied. `supersede()` refuses every subscription without that record.
+- Because a signed-in `/subscribe` purchase has its account from the start and a signed-out one never replaces anything, the outcome no longer depends on whether `invoice.paid` or `checkout.session.completed` arrives first.
+- Consequence: a customer who buys again while signed out keeps both subscriptions renewing until they sign in and cancel one. A subscription started before this change also has no buyer record, so it will not replace others when its first payment arrives.
+
+### Retrying failed replacements
+
+Before calling Stripe, `supersede()` saves the chosen subscriptions in `gs_commerce_supersede_errors`. The entry is removed once all of them are done, and kept if any call fails.
+
+- `gs_billing_cron()` retries every entry. Non-refund webhooks on either endpoint retry up to three entries, with a backoff from 30 seconds up to an hour.
+- Retries use only the saved list, skip targets that are already ending, have ended or moved to another account, and hold a per-account lock. They are dropped if the replacing subscription itself has ended.
+- Failures are logged as errors and listed on the Commerce admin dashboard.
+
+### Plan tier with several subscriptions
+
+`Billing::syncTier()` uses the highest-ranked tier (`field_rank`: free < trial < member < partner) among all live subscriptions. After a downgrade, the member tier and `gs_member` role therefore last until the paid Member period ends. This also applies with Commerce off.
+
+### Unresolved legacy references
+
+If an active or past-due Stripe subscription still has only a `cs_` reference after `ensureStripeRefs()`, replacement and the cancel form report an error instead of marking it ended locally. Replacement then retries. Refund cancellation and webhook matching still do not backfill these references.
 
 ### Package plans on older databases
 

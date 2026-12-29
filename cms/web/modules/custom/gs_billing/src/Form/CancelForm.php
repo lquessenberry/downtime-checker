@@ -65,6 +65,12 @@ final class CancelForm extends FormBase {
     $status = (string) $s->get('field_sub_status')->value;
     $trial = $status === 'trial';
     $stripeId = StripeGateway::parseRef((string) $s->get('field_gateway_ref')->value)['subscription'];
+    if ($stripeId === '' && \Drupal::service('gs_billing.billing')->stripeRefUnresolved($s)) {
+      \Drupal::logger('gs_billing')->error('Subscription @id could not be canceled: its Stripe subscription id could not be found.', ['@id' => $s->id()]);
+      \Drupal\gs_billing\DonateSession::keep($this->getRequest());
+      $this->messenger()->addError($this->t('The subscription could not be canceled with Stripe. It is still active. Please try again.'));
+      return;
+    }
     if ($s->get('field_gateway')->value === 'stripe' && $stripeId !== '') {
       $gateway = \Drupal::service('gs_billing.billing')->stripeGateway();
       // A trial must be canceled before Stripe charges it. A paid period

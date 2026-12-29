@@ -129,6 +129,8 @@ final class Checkout {
     $type = (string) ($event['type'] ?? '');
     $obj = is_array($event['data']['object'] ?? NULL) ? $event['data']['object'] : [];
     if ($type === 'checkout.session.completed') {
+      // Other event types reach the same retry in Billing::handleStripeEvent().
+      $this->billing->retryReplacements(TRUE);
       return $this->sessionCompleted($obj);
     }
     if (in_array($type, ['charge.refunded', 'charge.refund.updated', 'refund.created', 'refund.updated'], TRUE)) {
@@ -186,12 +188,15 @@ final class Checkout {
     ];
     $email = (string) ($data['email'] ?? $obj['customer_email'] ?? $obj['customer_details']['email'] ?? '');
     $uid = (int) ($data['uid'] ?? $meta['drupal_uid'] ?? 0);
+    // start() stores the signed-in buyer's id (0 when signed out). Only that
+    // id may replace subscriptions; an email match only receives access.
+    $buyer = $uid;
     if (!$uid && $email !== '') {
       $found = $this->etm->getStorage('user')->getQuery()->accessCheck(FALSE)->condition('mail', $email)->range(0, 1)->execute();
       $uid = $found ? (int) reset($found) : 0;
     }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
-    $stripe = self::stripeRefs($obj);
+    $stripe = self::stripeRefs($obj) + ['buyer_uid' => $buyer];
     if ($order) {
       return $this->completePaid($order, $ref, $offer, $email, $uid, $stripe);
     }

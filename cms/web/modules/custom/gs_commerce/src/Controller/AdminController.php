@@ -57,6 +57,19 @@ final class AdminController extends ControllerBase {
     $html .= $this->stat('gs_billing subscriptions', (string) $subs);
     $html .= $this->stat('Donations recorded', (string) $donations);
     $html .= '</div>';
+    $pending = \Drupal::hasService('gs_commerce.entitlements') ? \Drupal::service('gs_commerce.entitlements')->pendingReplacements() : [];
+    if ($pending) {
+      $link = static fn ($n): string => '<a href="/node/' . (int) $n . '">#' . (int) $n . '</a>';
+      $html .= '<section class="gs-commerce-admin__card"><h2>Replaced subscriptions still renewing in Stripe (' . count($pending) . ')</h2>';
+      $html .= '<p>Stripe did not confirm the stop at period end. Cron and later webhooks retry these.</p><ul class="gs-commerce-admin__list">';
+      foreach ($pending as $id => $row) {
+        $open = array_keys(array_filter((array) ($row['replaced'] ?? []), static fn ($v): bool => in_array($v, ['pending', 'error'], TRUE)));
+        $uid = (int) ($row['uid'] ?? 0);
+        $html .= '<li>User <a href="/user/' . $uid . '">' . $uid . '</a>: ' . implode(', ', array_map($link, $open)) . ' replaced by ' . $link($id)
+          . ' · since ' . htmlspecialchars((string) ($row['at'] ?? ''), ENT_QUOTES) . ' · attempts ' . (int) ($row['attempts'] ?? 1) . '</li>';
+      }
+      $html .= '</ul></section>';
+    }
     $html .= '<section class="gs-commerce-admin__card"><h2>Catalog</h2><ul class="gs-commerce-admin__list">';
     foreach ($this->catalog->plans() as $plan) {
       $html .= '<li><strong>' . htmlspecialchars($plan['label'], ENT_QUOTES) . '</strong> · ' . htmlspecialchars($plan['sku'], ENT_QUOTES) . ' · ' . ((int) $plan['price_cents'] / 100) . ' USD</li>';

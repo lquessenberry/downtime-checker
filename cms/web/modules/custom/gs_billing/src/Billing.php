@@ -182,6 +182,12 @@ final class Billing {
       'field_period_end' => self::iso($trial > 0 ? $now + $trial * 86400 : $now),
     ]);
     $sub->save();
+    // Only an account given by the caller (SubscribeForm passes the signed-in
+    // user) may replace other subscriptions. Recorded before collect(), which
+    // can take the first payment at once.
+    if ($buyer = (int) ($sub->get('field_account')->target_id ?? 0)) {
+      $this->rememberVerifiedBuyer($sub, $buyer);
+    }
     $utm = $data['utm'] ?? [];
     $this->crm->touch($trial > 0 ? 'trial' : 'signup', $contact, $utm, ['path' => '/subscribe/' . $plan->get('field_machine_name')->value, 'referer' => $data['referer'] ?? NULL, 'at' => $now]);
     if ($trial > 0) {
@@ -316,15 +322,55 @@ final class Billing {
     if ($sub->get('field_cancel_at_period_end')->value) {
       return;
     }
-    if (!$this->isFirstPaidInvoice($sub, $invoice)) {
+    if (!$this->hasVerifiedBuyer($sub, $uid) || !$this->isFirstPaidInvoice($sub, $invoice)) {
       return;
     }
     $done = \Drupal::keyValue('gs_billing_supersede_done');
     if ($done->get((string) $sub->id())) {
       return;
     }
-    $done->set((string) $sub->id(), \Drupal::time()->getRequestTime());
+    // supersede() saves its list of targets before calling Stripe, and any
+    // failure stays in that list for retries. Once that is saved, the full
+    // scan never runs again, so a replay cannot hit a newer purchase.
     \Drupal::service('gs_commerce.entitlements')->supersede($uid, $sub);
+    $done->set((string) $sub->id(), \Drupal::time()->getRequestTime());
+  }
+
+  private function replacementAvailable(): bool {
+    return \Drupal::hasService('gs_commerce.entitlements') && \Drupal::moduleHandler()->moduleExists('gs_commerce');
+  }
+
+  /**
+   * Records that $uid was signed in when this subscription was bought.
+   *
+   * An account linked later by email alone (payerAccount(), or the Commerce
+   * email fallback) proves nothing about who paid. Only this record lets a
+   * purchase stop the account's other subscriptions.
+   */
+  public function rememberVerifiedBuyer(NodeInterface $sub, int $uid): void {
+    if ($uid > 0 && $this->replacementAvailable()) {
+      \Drupal::keyValue('gs_billing_verified_buyer')->set((string) $sub->id(), $uid);
+    }
+  }
+
+  public function hasVerifiedBuyer(NodeInterface $sub, int $uid): bool {
+    return $uid > 0 && (int) \Drupal::keyValue('gs_billing_verified_buyer')->get((string) $sub->id(), 0) === $uid;
+  }
+
+  /**
+   * Retries replacements Stripe did not confirm. Never fails the caller.
+   */
+  public function retryReplacements(bool $fromWebhook = FALSE): int {
+    if (!$this->replacementAvailable()) {
+      return 0;
+    }
+    try {
+      return (int) \Drupal::service('gs_commerce.entitlements')->retrySupersede($fromWebhook);
+    }
+    catch (\Throwable $e) {
+      $this->logger->error('Retrying failed subscription replacements failed: @e', ['@e' => $e->getMessage()]);
+      return 0;
+    }
   }
 
   /**
@@ -399,6 +445,9 @@ final class Billing {
 
   /**
    * Sets the linked account's plan tier from its live subscriptions.
+   *
+   * The highest tier among them wins. A replaced Member plan stays live until
+   * its paid period ends, so a newer single-package plan must not lower it.
    */
   public function syncTier(NodeInterface $sub): void {
     $account = $sub->get('field_account')->entity;
@@ -406,12 +455,19 @@ final class Billing {
       return;
     }
     $tier = NULL;
+    $best = -1;
     $ids = $this->nodes()->getQuery()->accessCheck(FALSE)->condition('type', 'gs_subscription')
       ->condition('field_account', $account->id())->condition('field_sub_status', self::LIVE, 'IN')->sort('changed', 'DESC')->execute();
     foreach ($this->nodes()->loadMultiple($ids) as $live) {
-      if ($t = $live->get('field_plan')->entity?->get('field_min_tier')->target_id) {
-        $tier = (int) $t;
-        break;
+      $t = (int) ($live->get('field_plan')->entity?->get('field_min_tier')->target_id ?? 0);
+      $term = $t && $t !== $tier ? $this->etm->getStorage('taxonomy_term')->load($t) : NULL;
+      if (!$term) {
+        continue;
+      }
+      $rank = self::tierRank((string) ($term->get('field_machine_name')->value ?? ''), $term->hasField('field_rank') ? (int) $term->get('field_rank')->value : 0);
+      if ($rank > $best) {
+        $tier = $t;
+        $best = $rank;
       }
     }
     if ($tier === NULL) {
@@ -445,6 +501,13 @@ final class Billing {
     if ($changed) {
       $account->save();
     }
+  }
+
+  /**
+   * Rank of a plan tier; the seeded ranks apply when field_rank is unset.
+   */
+  public static function tierRank(string $machine, int $rank): int {
+    return $rank > 0 ? $rank : (['trial' => 1, 'member' => 2, 'partner' => 3][$machine] ?? 0);
   }
 
   /**
@@ -545,6 +608,11 @@ final class Billing {
     $now ??= $this->time->getRequestTime();
     $type = (string) ($event['type'] ?? '');
     $obj = is_array($event['data']['object'] ?? NULL) ? $event['data']['object'] : [];
+    // Retry earlier failures before this event is applied, so a failure in
+    // this event waits for a later one. Refund handling is left untouched.
+    if (!str_contains($type, 'refund')) {
+      $this->retryReplacements(TRUE);
+    }
     return match ($type) {
       'checkout.session.completed' => $this->stripeCheckoutCompleted($obj, $now),
       'invoice.paid', 'invoice.payment_succeeded' => $this->stripeInvoicePaid($obj, $now),
@@ -1880,6 +1948,20 @@ final class Billing {
   }
 
   /**
+   * TRUE when a paid subscription still has only a cs_ ref after backfill.
+   *
+   * Stripe may still be billing it, so it must not be marked ended locally.
+   * Trials are left out: an abandoned /subscribe trial also holds only cs_.
+   */
+  public function stripeRefUnresolved(NodeInterface $sub): bool {
+    if ($sub->get('field_gateway')->value !== 'stripe' || !in_array($sub->get('field_sub_status')->value, ['active', 'past_due'], TRUE)) {
+      return FALSE;
+    }
+    $parsed = StripeGateway::parseRef((string) $sub->get('field_gateway_ref')->value);
+    return $parsed['subscription'] === '' && $parsed['session'] !== '' && !$this->stripeGateway()->isStub();
+  }
+
+  /**
    * Stops renewal of a subscription at the end of its paid period.
    *
    * Used when a newer purchase replaces it (upgrade to Member, downgrade to
@@ -1893,6 +1975,10 @@ final class Billing {
     }
     if ($sub->get('field_gateway')->value === 'stripe') {
       $stripeId = StripeGateway::parseRef($this->ensureStripeRefs($sub))['subscription'];
+      if ($stripeId === '' && $this->stripeRefUnresolved($sub)) {
+        $this->logger->error('Subscription @id could not be set to end at period end: its Stripe subscription id could not be found from its Checkout session.', ['@id' => $sub->id()]);
+        return 'error';
+      }
       if ($stripeId !== '') {
         $result = $this->stripeGateway()->cancelAtPeriodEnd($stripeId);
         if (!empty($result['error']) || (empty($result['cancel_at_period_end']) && ($result['status'] ?? '') !== 'canceled')) {

@@ -76,6 +76,7 @@ function _gs_billing_saved(NodeInterface $node, ?NodeInterface $before): void {
  * Implements hook_cron().
  */
 function gs_billing_cron(): void {
+  \Drupal::service('gs_billing.billing')->retryReplacements();
   $state = \Drupal::state();
   $now = \Drupal::time()->getRequestTime();
   if ($now - (int) $state->get('gs_billing.renewed_at', 0) >= 3600) {

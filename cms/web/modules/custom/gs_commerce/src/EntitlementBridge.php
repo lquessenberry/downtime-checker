@@ -65,7 +65,8 @@ final class EntitlementBridge {
 
   /**
    * @param array<string, mixed> $order
-   *   sku, email, uid, amount_cents, kind, gateway_ref, interval
+   *   sku, email, uid, amount_cents, kind, gateway_ref, interval, buyer_uid.
+   *   buyer_uid is the account signed in at checkout, or 0 if there was none.
    */
   public function grantPaid(array $order): string {
     $kind = (string) ($order['kind'] ?? 'subscription');
@@ -117,6 +118,11 @@ final class EntitlementBridge {
       'field_cancel_at_period_end' => $one_time,
     ]);
     $sub->save();
+    // Before the invoice or payment is saved: both can trigger replacement.
+    $buyer = (int) ($order['buyer_uid'] ?? $uid);
+    if (!$one_time && $uid && $buyer === $uid) {
+      $this->billing->rememberVerifiedBuyer($sub, $uid);
+    }
     $invoice = $this->billing->invoice($sub, $now, Billing::addInterval($now, $interval));
     $this->etm->getStorage('node')->create([
       'type' => 'gs_payment',
@@ -159,44 +165,156 @@ final class EntitlementBridge {
    * the same layers in a later period.
    *
    * @return array<int, string>
-   *   Replaced subscription id => scheduled | already | error.
+   *   Replaced subscription id => scheduled | already | error | gone | pending.
+   *   Does nothing unless $uid was the signed-in buyer, and runs once per new
+   *   subscription. Failures are kept for retrySupersede().
    */
   public function supersede(int $uid, NodeInterface $new): array {
     $newPlan = (string) ($new->get('field_plan')->entity?->get('field_machine_name')->value ?? '');
     $newKind = self::packagePlanKind($newPlan);
-    if ($newKind === '') {
+    if ($newKind === '' || !$this->billing->hasVerifiedBuyer($new, $uid)) {
       return [];
     }
-    $out = [];
-    $ids = $this->etm->getStorage('node')->getQuery()->accessCheck(FALSE)
-      ->condition('type', 'gs_subscription')
-      ->condition('field_account', $uid)
-      ->condition('field_sub_status', Billing::LIVE, 'IN')
-      ->condition('nid', (int) $new->id(), '<>')
-      ->execute();
-    foreach ($this->etm->getStorage('node')->loadMultiple($ids) as $old) {
-      if ($old->get('field_cancel_at_period_end')->value) {
+    $key = (string) $new->id();
+    $done = \Drupal::keyValue('gs_billing_supersede_done');
+    if ($done->get($key)) {
+      return [];
+    }
+    $store = \Drupal::keyValue('gs_commerce_supersede_errors');
+    // Fix the targets and save them before calling Stripe. A crash or a
+    // failed call leaves this exact list for retries.
+    $row = $store->get($key);
+    if (!is_array($row)) {
+      $out = [];
+      $ids = $this->etm->getStorage('node')->getQuery()->accessCheck(FALSE)
+        ->condition('type', 'gs_subscription')
+        ->condition('field_account', $uid)
+        ->condition('field_sub_status', Billing::LIVE, 'IN')
+        ->condition('nid', (int) $new->id(), '<>')
+        ->execute();
+      foreach ($this->etm->getStorage('node')->loadMultiple($ids) as $old) {
+        if ($old->get('field_cancel_at_period_end')->value) {
+          continue;
+        }
+        $oldPlan = (string) ($old->get('field_plan')->entity?->get('field_machine_name')->value ?? '');
+        $oldKind = self::packagePlanKind($oldPlan);
+        if ($oldKind !== '' && ($oldPlan === $newPlan || $newKind === 'all' || $oldKind === 'all')) {
+          $out[(int) $old->id()] = 'pending';
+        }
+      }
+      if (!$out) {
+        $done->set($key, $this->time->getRequestTime());
+        return [];
+      }
+      $row = ['uid' => $uid, 'replaced' => $out, 'at' => Billing::iso($this->time->getRequestTime()), 'attempts' => 0, 'last' => 0];
+      $store->set($key, $row);
+    }
+    $done->set($key, $this->time->getRequestTime());
+    // If another process holds the account, the saved list waits for a retry.
+    return $this->runReplacement($key, $uid) ?? (array) $row['replaced'];
+  }
+
+  /**
+   * Replacements still waiting for Stripe, keyed by the replacing subscription.
+   *
+   * @return array<int|string, array<string, mixed>>
+   */
+  public function pendingReplacements(): array {
+    return array_filter(\Drupal::keyValue('gs_commerce_supersede_errors')->getAll(), 'is_array');
+  }
+
+  /**
+   * Retries replacements that Stripe did not confirm.
+   *
+   * Only the subscriptions chosen at purchase time are retried, and those
+   * already ending or ended are skipped. A webhook retries at most three
+   * entries with a backoff; cron retries all of them.
+   *
+   * @return int
+   *   Number of entries resolved.
+   */
+  public function retrySupersede(bool $fromWebhook = FALSE): int {
+    $store = \Drupal::keyValue('gs_commerce_supersede_errors');
+    $now = $this->time->getRequestTime();
+    $resolved = $tried = 0;
+    foreach ($this->pendingReplacements() as $key => $row) {
+      $attempts = (int) ($row['attempts'] ?? 1);
+      if ($fromWebhook && ($tried >= 3 || $now < (int) ($row['last'] ?? 0) + min(3600, 30 << min(7, max(0, $attempts - 1))))) {
         continue;
       }
-      $oldPlan = (string) ($old->get('field_plan')->entity?->get('field_machine_name')->value ?? '');
-      $oldKind = self::packagePlanKind($oldPlan);
-      $replace = $oldKind !== '' && ($oldPlan === $newPlan || $newKind === 'all' || $oldKind === 'all');
-      if (!$replace) {
-        continue;
+      $tried++;
+      $result = $this->runReplacement((string) $key, (int) ($row['uid'] ?? 0));
+      if ($result !== NULL && !$store->has((string) $key)) {
+        $resolved++;
       }
-      $out[(int) $old->id()] = $this->billing->scheduleEndAtPeriodEnd($old);
-      $this->logger->notice('Subscription @old (@op) set to end at period end: replaced by @new (@np) for user @uid.', [
-        '@old' => $old->id(), '@op' => $oldPlan, '@new' => $new->id(), '@np' => $newPlan, '@uid' => $uid,
-      ]);
     }
-    if (in_array('error', $out, TRUE)) {
-      \Drupal::keyValue('gs_commerce_supersede_errors')->set((string) $new->id(), [
-        'uid' => $uid,
-        'replaced' => $out,
-        'at' => Billing::iso($this->time->getRequestTime()),
-      ]);
+    return $resolved;
+  }
+
+  /**
+   * @return array<int, string>|null
+   *   NULL when another process is working on this account.
+   */
+  private function runReplacement(string $key, int $uid): ?array {
+    $lock = \Drupal::lock();
+    $name = 'gs_commerce_supersede:' . $uid;
+    if (!$lock->acquire($name, 120.0)) {
+      return NULL;
     }
-    return $out;
+    try {
+      $store = \Drupal::keyValue('gs_commerce_supersede_errors');
+      $row = $store->get($key);
+      if (!is_array($row)) {
+        return [];
+      }
+      $nodes = $this->etm->getStorage('node');
+      $live = static fn ($n): bool => $n && in_array($n->get('field_sub_status')->value, Billing::LIVE, TRUE) && (int) ($n->get('field_account')->target_id ?? 0) === $uid;
+      $new = $nodes->load((int) $key);
+      // A failed replacement whose new subscription was since refunded or
+      // canceled no longer replaces anything.
+      if (($row['attempts'] ?? 1) > 0 && !$live($new)) {
+        $store->delete($key);
+        $this->logger->notice('Dropped pending replacement by subscription @new: it is no longer live on that account.', ['@new' => $key]);
+        return [];
+      }
+      $out = (array) ($row['replaced'] ?? []);
+      foreach ($out as $id => $state) {
+        if (!in_array($state, ['pending', 'error'], TRUE)) {
+          continue;
+        }
+        $old = $nodes->load((int) $id);
+        if (!$live($old)) {
+          $out[$id] = 'gone';
+          continue;
+        }
+        $ctx = ['@old' => $id, '@op' => (string) ($old->get('field_plan')->entity?->get('field_machine_name')->value ?? ''), '@new' => $key, '@uid' => $uid];
+        try {
+          $out[$id] = $this->billing->scheduleEndAtPeriodEnd($old);
+        }
+        catch (\Throwable $e) {
+          $out[$id] = 'error';
+        }
+        if ($out[$id] === 'error') {
+          $this->logger->error('Subscription @old (@op) is still renewing in Stripe although @new replaced it for user @uid. It will be retried.', $ctx);
+        }
+        elseif ($out[$id] === 'scheduled') {
+          $this->logger->notice('Subscription @old (@op) set to end at period end: replaced by @new for user @uid.', $ctx);
+        }
+      }
+      if (in_array('error', $out, TRUE)) {
+        $row['replaced'] = $out;
+        $row['attempts'] = (int) ($row['attempts'] ?? 1) + 1;
+        $row['last'] = $this->time->getRequestTime();
+        $store->set($key, $row);
+      }
+      else {
+        $store->delete($key);
+      }
+      return $out;
+    }
+    finally {
+      $lock->release($name);
+    }
   }
 
   /**

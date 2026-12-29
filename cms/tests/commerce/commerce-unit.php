@@ -119,5 +119,11 @@ $ok('protocol-relative redirect is rejected', !SameSitePath::allowed('//other-ho
 $ok('backslash redirect is rejected', !SameSitePath::allowed('/\\other-host'));
 $ok('control character redirect is rejected', !SameSitePath::allowed("/store/\nhttps://evil.example"));
 
+// Plan tier ranking used by Billing::syncTier().
+require $root . '/gs_billing/src/Billing.php';
+$rank = [\Drupal\gs_billing\Billing::class, 'tierRank'];
+$ok('configured tier rank is used', $rank('custom', 5) === 5);
+$ok('unranked seeded tiers keep their order', $rank('free', 0) < $rank('trial', 0) && $rank('trial', 0) < $rank('member', 0) && $rank('member', 0) < $rank('partner', 0));
+
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);
