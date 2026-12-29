@@ -5,6 +5,7 @@
 - [Feature Branch Naming](Feature-Branch-Naming)
 - [PRs and Reviewing](PRs-and-Reviewing)
 - [Nightly Builds](Nightly-Builds)
+- [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards)
 
 **Reference**
 - [Sigmap](Sigmap)

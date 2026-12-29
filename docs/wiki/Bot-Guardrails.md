@@ -25,8 +25,25 @@ Checklist for Will's bots working in `lquessenberry/downtime-checker`. Also read
 - **Never** change `.github/workflows/**`, rulesets, Fly apps/machines/volumes/secrets, DNS, GoDaddy hosting, or AdSense without Lee's explicit yes.
 - **Never** deploy to production by hand (FTP or `fly deploy`).
 - **Never** use a church FTP account.
-- **Never** run `drush cim` or `drush migrate:import --group=gs_seed --update` on shared environments, or billing tests on staging.
+- **Never** run `drush cim` or `drush migrate:import --group=gs_seed --update` by hand on shared environments, or billing tests on staging. (Deploy automation may run `drush updb` and `drush cim` as part of a code deploy; it never imports content.)
 - **Never** post comments, issues, emails, or chat messages on Lee's or Will's behalf without approval.
+- **Never** hardcode passwords, commit credentials, or add login bypasses or test-only auth routes. Dev uses CMS logins: always use `drush --uri=<domain> uli --name=<test_account>` when building and testing with a CMS account.
+- **Never** commit a blind full `drush cex` dump. Commit only the config that belongs to your feature.
+- **Never** (content bots) push content to `config/sync` or `config/sync/<site_key>/`, or to protected branches. Write content only through JSON:API, REST, Drush content commands, or Drupal Recipes.
+- **Never** add inline CDN `<script>` tags to CMS components. Declare every dependency in `*.libraries.yml` and `libraryOverrides.dependencies`.
+- **Never** create Fly apps, volumes, certificates, or DNS records (including the new `globalstatus-cms-prod`), or put live Stripe keys outside prod.
+- **Never** promote garbage to stage or prod: untested WIP, debug/stub/test-only routes, `sk_test_` fixtures or test data, files only on the ephemeral root filesystem, unreviewed public copy, DB migrations without a backup, or mixed unrelated experiments in one PR.
+
+## CMS: Drupal multisite, SDC, and dev login
+
+Full rules: [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards).
+
+- **Option A:** one Drupal multisite per tier, 3 max: dev `globalstatus-cms-dev` (`dev.<domain>`), stage `globalstatus-cms-stage` (`stage.<domain>`, planned), and the new `globalstatus-cms-prod` (live domains; not created yet).
+- **Code and config go up** (local → dev → stage → prod). **Content comes down** (prod → stage → dev → multidev, sanitized). A code deploy runs `drush updb` and `drush cim` but never imports content; a content sync never changes code or config.
+- `config_ignore` protects UI-editable placement settings; `config_split` holds per-tier differences (`config/splits/dev`, `config/splits/stage`, `config/splits/prod`); `config/sync/<site_key>/` keeps each brand's config separate.
+- One feature = one self-contained SDC with exportable config and explicit libraries.
+- Each active feature or bot gets its own isolated multidev DB (and subdomain where one exists), cloned from a sanitized prod DB. CI runs `drush cim --dry-run` against a prod-config baseline.
+- **Permanent dev-login rule:** dev uses CMS logins instead of the old dev password box. Always use `drush --uri=<domain> uli --name=<test_account>`, for example `drush --uri=https://dev.globalstatus.app uli --name=<test_account>`. Never hardcode passwords or add login bypasses.
 
 ## Writing PRs
 

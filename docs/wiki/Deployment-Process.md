@@ -17,6 +17,8 @@ Repo: `lquessenberry/downtime-checker` only. Never the upstream `willlccasey/dow
 - `stage/globalstatus` is what gets built for the FrankenPHP staging app `globalstatus-stage`. `stage/cms` feeds the CMS staging app `globalstatus-cms-stage`. Lee's sync routine owns both.
 - `feat/globalstatus-dev` is the dev branch (protected by the `dev` ruleset). The CMS dev sandbox workflow (**Deploy CMS dev**, Fly `globalstatus-cms-dev`) deploys pushes to `feat/globalstatus-dev`. That workflow currently lives on `feat/cms-dev-env` (PR #890), not yet on the default branch.
 
+For the Drupal CMS, Lee finalized **Option A**: one Drupal multisite per tier, 3 max (dev `globalstatus-cms-dev`, stage `globalstatus-cms-stage`, and a new `globalstatus-cms-prod`). Code and config move up through these four stages; content moves down. The CMS rules (SDC packaging, content/code separation, multidev isolation, release gates, dev login) are in [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards).
+
 Older docs in the repo (`CONTRIBUTING.md`, `docs/CONTRIBUTING-WILL.md`, the PR template) describe the earlier shortcut "open a PR into `feat/globalstatus-prod`, merge when CI is green, merge deploys". **That shortcut is superseded by this four-stage process.** Those docs also still describe GoDaddy FTP as the production deploy. Production now goes to Fly through **Deploy Fly (globe files only)**, and the three FTP workflows are manual-dispatch only.
 
 ## Current state to know (Dec 28, 2026, CT)
@@ -67,6 +69,10 @@ python3 verify_all_layers.py --no-network
    - Globe + PHP API: `php -S 127.0.0.1:8080 -t globalstatus globalstatus/dev-router.php`, then open http://127.0.0.1:8080/
    - Sister sites: `python3 sites/build.py` builds `sites/<folder>/` from `globalstatus/`
    - CMS (on CMS branches): use the CMS test suites under `cms/tests/` locally only. Never run billing tests on staging.
+   - CMS features: package each feature as a Drupal 11 SDC (`*.component.yml` with JSON Schema props/slots and `libraryOverrides.dependencies`, `*.twig`, auto-attached CSS/JS, `README.md`), with exportable config (a Drupal Recipe or `config/install/` with `uuid` and `_core.default_config_hash` stripped) and every JS/CSS dependency declared in `*.libraries.yml`. No inline CDN `<script>` tags.
+   - CMS config: never commit a blind full `drush cex` dump. Diff `config/sync` (or the per-site `config/sync/<site_key>/`) and commit only this feature's config. Run `drush config:status` and, where available, `drush cim --dry-run`.
+   - Multidev: work against your own isolated SQLite DB (and files), cloned from a sanitized prod DB, not a shared dev DB that another feature depends on.
+   - CMS login while testing locally or on dev: `drush --uri=<domain> uli --name=<test_account>`. Never hardcode passwords or add login bypasses.
 5. Scan your diff for secrets: `git diff --cached | grep -inE 'sk_live|sk_test|rk_|whsec_|api[_-]?key|password|token|BEGIN .*PRIVATE'`
 6. Commit with a clear message and push **your feature branch**:
 
@@ -81,6 +87,7 @@ git push -u origin feat/<area>-<slug>
 > **NEVER** commit on `main`, `feat/globalstatus-prod`, `feat/globalstatus-dev`, or a `stage/*` branch directly. Always work on a feature branch.
 > **NEVER** `git push --force` or `--force-with-lease`.
 > **NEVER** deploy from your machine to production (no manual FTP, no `fly deploy` to `gsapp-*`).
+> **NEVER** commit a blind full `drush cex` dump, hardcoded passwords, or login bypasses.
 
 ---
 
@@ -98,15 +105,18 @@ gh pr create -R lquessenberry/downtime-checker \
 
 2. Wait for **PR CI** to finish. The real checks are **Web, PHP and Python checks**, **Rust fmt, clippy, test**, and **WebAssembly build and size budget**. All must be green.
 3. Once the PR is merged into `feat/globalstatus-dev` (Lee, or whoever Lee authorizes for dev), check the feature in the dev environment:
-   - CMS: **Deploy CMS dev** deploys `feat/globalstatus-dev` to `globalstatus-cms-dev`. Check https://globalstatus-cms-dev.fly.dev/_dev/ and the `dev.<domain>` hosts. There is one sandbox, so the latest deploy replaces the previous one.
+   - CMS: **Deploy CMS dev** deploys `feat/globalstatus-dev` to `globalstatus-cms-dev`. Check https://globalstatus-cms-dev.fly.dev/_dev/ and the `dev.<domain>` hosts. There is one sandbox, so the latest deploy replaces the previous one. If your PR preview deployed to dev, say in the PR which SHA is on dev.
+   - **Dev login (permanent rule for Will's bots):** dev now uses CMS (Drupal) logins; the separate dev password box was removed. When building and testing with a CMS account, always use `drush --uri=<domain> uli --name=<test_account>`, for example `drush --uri=https://dev.globalstatus.app uli --name=<test_account>` (or on the dev machine: `flyctl ssh console -a globalstatus-cms-dev -u app -C "drush user:login --no-browser --uri=https://dev.globalstatus.app <test_account>"`). Use a dedicated test account per role and change the `--uri` host for each `dev.<domain>`, because sessions are per host. **Never hardcode passwords, never commit credentials, and never add login bypasses** or test-only auth routes.
    - Globe: if no globe dev deploy exists for your change, run it locally against the merged dev commit and say so in the PR.
 4. Check dev-only concerns: environment variables and Fly secrets by **name**, config, caches, data files, and that nothing else broke.
-5. Watch the next [nightly build](Nightly-Builds). A red nightly blocks promotion.
+5. Watch the next [nightly build](Nightly-Builds). A red nightly blocks promotion. The planned CMS nightly integration build runs `drush cim` plus smoke tests on all 9 `dev.*` hosts (no nightly workflow exists yet; see [Nightly Builds](Nightly-Builds)).
+6. CMS dev gate: CI green, noindex, and dry-run mail/push. Dev may use feature flags, stub/test gateways, and an auto-resettable DB.
 
 **Exit gate for Stage 2:** merged into dev, CI green, verified in the dev environment, nightly green, and the PR records what was tested.
 
 > **NEVER** open the first PR for new work straight into `stage/*` or `feat/globalstatus-prod`.
 > **NEVER** push directly to `feat/globalstatus-dev`. It requires PRs (ruleset `dev`).
+> **NEVER** log in to dev with a hardcoded password or a login bypass. Use `drush uli`.
 
 ---
 
@@ -132,6 +142,7 @@ gh pr create -R lquessenberry/downtime-checker --base stage/globalstatus --head 
 3. **Lee's sync routine owns `stage/globalstatus` and `stage/cms`.** Bots prepare the single-feature PR. They do not merge it unless Lee says so for that PR.
 4. After it lands, staging is deployed by Lee's procedure (Fly `globalstatus-stage` / `globalstatus-cms-stage`, with the deploy lock, rollback image recorded first, `--local-only --ha=false`). Bots do not redeploy staging on their own.
 5. Verify **that one feature** end to end on staging: the feature itself, the pages around it, `/api` routes it touches, and the browser console.
+   - CMS stage gate (release candidate only): CI green (Web/PHP/Python, Rust, Wasm); independent code/security review; WOPR sign-off on public strings; real Stripe **test mode** end-to-end check; staff-wiki 403 check; DB backup and rollback SHA recorded; nightly green; noindex. Note that today all 9 live domains proxy their CMS paths to `globalstatus-cms-stage`, so a stage CMS change can be visible on live until `globalstatus-cms-prod` exists.
 6. Only after that feature passes on stage do you start promoting the **next** feature.
 
 **Exit gate for Stage 3:** the single feature is verified on staging, CI is green, the nightly is green, and the result is written on the PR.
@@ -150,6 +161,7 @@ gh pr create -R lquessenberry/downtime-checker --base stage/globalstatus --head 
 1. Open a PR for **that single feature** into `feat/globalstatus-prod`. Reference the dev PR and the stage PR, and include the stage verification.
 2. CI must be green on the current head. Review comments must be resolved.
 3. **Lee merges.** Bots do not merge into `feat/globalstatus-prod`. Bots do not enable auto-merge on live PRs.
+   - CMS prod gate: explicit Lee approval; the verified stage image SHA, never built ad hoc; live Stripe only after a full stage pass; `DEPLOY.lock`; pre-deploy volume backup; post-deploy smoke test across all 9 domains; instant rollback runbook. See the no-garbage list in [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards), section 5.
 4. After Lee merges, **Deploy Fly (globe files only)** runs automatically and syncs the globe files to the nine `gsapp-*` apps. Watch it: https://github.com/lquessenberry/downtime-checker/actions/workflows/deploy-fly.yml
 5. Check the live site for the feature. Record the result.
 6. Clean up the feature branch (see [Feature Branch Naming](Feature-Branch-Naming)).
@@ -176,3 +188,4 @@ gh pr create -R lquessenberry/downtime-checker --base stage/globalstatus --head 
 - [ ] Stage 3 stage: **only this feature** promoted to `stage/globalstatus` or `stage/cms`, verified end to end on staging
 - [ ] Stage 4 live: single-feature PR into `feat/globalstatus-prod`, CI green, **waiting for Lee to merge**
 - [ ] No force-push, no direct commits to shared branches, nothing sent to upstream
+- [ ] CMS only: SDC + exportable config + declared libraries; no blind `drush cex` dump; no content written to `config/sync`; dev testing logged in with `drush uli`, no hardcoded passwords or bypasses

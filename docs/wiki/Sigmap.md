@@ -281,7 +281,8 @@ CMS gitflow from `cms/docs/DEV-ENV.md`: feature branch → PR → `feat/globalst
 | `GLOBALSTATUS_FTP_*` or `~/.config/globalstatus/netrc` | `scripts/ftp_prod.py` | Legacy GoDaddy FTP (production environment secrets) |
 | `FLY_API_TOKEN` (repo secret) | Deploy Fly | Fly deploy token |
 | `FLY_DEV_API_TOKEN` (repo secret), `GS_DEV_ALLOW_SHARED_FLY_TOKEN` (variable) | Deploy CMS dev | Dev-scoped token |
-| `DRUPAL_HASH_SALT`, `GS_DEV_AUTH_PASSWORD`, `GS_DEV_AUTH_USER`, `GS_DEV_UPSTREAM` | CMS dev | Dev sandbox config |
+| `DRUPAL_HASH_SALT`, `GS_DEV_UPSTREAM` | CMS dev | Dev sandbox config |
+| `GS_DEV_AUTH_PASSWORD`, `GS_DEV_AUTH_USER` | CMS dev | Leftover from the basic-auth gate removed in c352d33ba. Dev now uses Drupal CMS logins; bots use `drush uli` (see [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards)) |
 | `GS_RESEND_DRY_RUN`, `GS_ADS_ENABLED` | CMS | Mail stays dry-run; ads stay off unless Lee approves |
 
 Never print or commit values.
