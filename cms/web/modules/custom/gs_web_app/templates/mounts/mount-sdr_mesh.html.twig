@@ -115,7 +115,11 @@
 <div id="sdr-onepage-labels" hidden
      data-globe-title="{{ app_config.catalog.labels.sdr_globe_title|default('3D globe') }}"
      data-map-switch="{{ app_config.catalog.labels.sdr_2d_map|default('2D Map') }}"
-     data-globe-switch="{{ app_config.catalog.labels.sdr_globe|default('Globe') }}"></div>
+     data-globe-switch="{{ app_config.catalog.labels.sdr_globe|default('Globe') }}"
+     data-cb-title="{{ app_config.catalog.labels.sdr_cb_scanner|default('CB Scanner') }}"
+     data-cb-rxonly="{{ app_config.catalog.labels.sdr_cb_receive_only|default('Receive only') }}"
+     data-cb-emergency="{{ app_config.catalog.labels.sdr_cb_emergency|default('Emergency') }}"
+     data-cb-highway="{{ app_config.catalog.labels.sdr_cb_highway|default('Highway') }}"></div>
 <script type="application/json" id="sm-scripts">[
   "{{ site.asset_base }}engine/sdr-driver.js?v={{ app_version }}",
   "{{ site.asset_base }}engine/sdr-remote-bridge.js?v={{ app_version }}",

@@ -200,6 +200,14 @@ app_globalbigfootsightings:
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
+sdr_cb_scanner:
+  version: '1.0.0'
+  css:
+    component:
+      components/sdr-cb-scanner/sdr-cb-scanner.css: {}
+  js:
+    components/sdr-cb-scanner/sdr-cb-scanner.js: { attributes: { defer: true } }
+
 app_sdr_mesh:
   version: '1.0.0'
   css:
@@ -225,6 +233,7 @@ app_sdr_mesh:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/sdr_cb_scanner
 
 app_globalstatus:
   version: '1.2.0'
