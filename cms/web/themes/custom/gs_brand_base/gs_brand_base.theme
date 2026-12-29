@@ -24,7 +24,7 @@ function _gs_brand_base_context(): array {
     'short' => 'Global Status',
     'theme' => 'gs_brand_globalstatus',
     'tagline' => 'Satellites, flights, ships, mesh, disasters, power, and radio. Public layers are on when you arrive.',
-    'map_url' => '/app/',
+    'map_url' => '/globe',
     'map_cta' => 'Launch the globe',
     'action_mode' => 'signin',
     'action_label' => 'Sign in',
@@ -183,7 +183,6 @@ function gs_brand_base_preprocess_page(array &$variables): void {
     'gs_digest.wiki_domain',
     'gs_support.wiki',
     'gs_support.wiki_page',
-    'gs_web_app.app',
   ], TRUE);
   $variables['#cache']['contexts'][] = 'url.site';
   $variables['#cache']['contexts'][] = 'theme';
