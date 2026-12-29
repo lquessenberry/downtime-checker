@@ -7,9 +7,14 @@ which `app_sdr_mesh` depends on, so it loads only on the sdr-mesh.app Website Vi
 
 On phones the globe frame is narrow, so the globe page uses its phone layout: a shaded
 header band covers the top controls, and the start view is zoomed in so the location
-pin label runs off the left edge. The script pulls the phone view back to the globe's
-own overview height, centred on the pins, and removes the band. It only acts on frames
-narrower than 480px, so the desktop globe is unchanged.
+pin label runs off the left edge. On frames narrower than 480px the script:
+
+- pulls the view back to the globe's own overview height, centred on the pins, so the
+  whole globe and the full pin label are in view;
+- removes the grey header band, leaving the top controls usable.
+
+Wider frames (desktop) are not changed. The camera is set once per loaded frame, so
+the user can still move and zoom the globe afterwards.
 
 It works with the `/app/globe/` to `/globe/` redirect because it only reads the frame
 after it has loaded. `onepage.js`, `/app/globe/`, `cesium.css` and `sky.js` are unchanged.

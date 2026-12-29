@@ -57,41 +57,15 @@
     if (res === "done") done = true;
   }
 
-  // Aerial (satellite imagery) by default in the workbench globe, desktop and phone
-  // (Will, Dec 29 2026). Uses the globe page's own "Aerial photo" basemap (satellite),
-  // switched through its own basemap menu, so the globe keeps its imagery and token handling.
-  // Applied once per loaded frame; if the user picks another basemap afterwards, it stays.
-  var aerialDone = false, aerialTries = 0;
-  function aerial(f) {
-    if (aerialDone) return;
-    var w, d;
-    try { w = f.contentWindow; d = f.contentDocument; } catch (e) { return; }
-    if (!w || !d) return;
-    try {
-      var ready = w.eval("typeof state !== 'undefined' && !!state.viewer && !!state.mapReady && document.readyState === 'complete'");
-      if (!ready) return;
-      var sel = d.getElementById("basemap");
-      if (!sel) { aerialDone = true; return; }
-      var base = w.eval("state.basemap");
-      if (base === "satellite") { aerialDone = true; return; }
-      // Wait until the globe's own startup basemap has settled before switching.
-      if (!base || ++aerialTries < 2) return;
-      sel.value = "satellite";
-      sel.dispatchEvent(new w.Event("change", { bubbles: true }));
-      aerialDone = true;
-    } catch (e) {}
-  }
-
   function watch() {
     var f = document.querySelector(".sdr-onepage-globe-iframe");
     if (!f) return;
     if (f !== frame) {
       frame = f;
       done = false;
-      aerialDone = false;
-      aerialTries = 0;
-      f.addEventListener("load", function () { done = false; aerialDone = false; aerialTries = 0; start(); });
+      f.addEventListener("load", function () { done = false; start(); });
     }
+    if (!phoneMq.matches) return;
     start();
   }
 
@@ -100,18 +74,15 @@
     tries = 0;
     timer = setInterval(function () {
       if (!frame || !frame.isConnected) { clearInterval(timer); timer = null; return; }
-      aerial(frame);
-      if (phoneMq.matches) {
-        tidy(frame);
-        fit(frame);
-      }
+      tidy(frame);
+      fit(frame);
       // Keep tidying for a while (the globe adds markup after load), then stop.
-      if (++tries > 150 || (aerialDone && (done || !phoneMq.matches) && tries > 20)) { clearInterval(timer); timer = null; }
+      if (++tries > 90 || (done && tries > 20)) { clearInterval(timer); timer = null; }
     }, 1000);
   }
 
   document.addEventListener("click", function () { setTimeout(watch, 100); }, true);
-  window.addEventListener("resize", function () { if (frame) { tidy(frame); } });
+  window.addEventListener("resize", function () { if (frame) { tidy(frame); if (phoneMq.matches) start(); } });
   setInterval(watch, 1500);
   window.SdrPhoneGlobe = { watch: watch };
 })();
