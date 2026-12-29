@@ -73,7 +73,7 @@ function gs_web_app_gs_export_files_alter(array &$files, $read = NULL): void {
  */
 function gs_web_app_export_touch(EntityInterface $entity): void {
   if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === \Drupal\gs_web_app\GenealogyPeople::BUNDLE) {
-    \Drupal::service('cache.data')->invalidateTags([\Drupal\gs_web_app\GenealogyPeople::CACHE_TAG]);
+    \Drupal\Core\Cache\Cache::invalidateTags([\Drupal\gs_web_app\GenealogyPeople::CACHE_TAG]);
     return;
   }
   if (gs_web_app_owns($entity->getEntityTypeId(), $entity->bundle())) {
