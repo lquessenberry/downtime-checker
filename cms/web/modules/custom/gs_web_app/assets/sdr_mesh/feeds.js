@@ -84,11 +84,12 @@ async function browserData(urls,signal){
   }
  }));
 }
-async function rf(target,init){
+async function rf(target,init,rfOriginal){
  const signal=init&&init.signal;
  const hit=cache.get(target);
  if(hit&&hit.until>Date.now())return jsonResponse(hit.data);
- const response=await original(target,Object.assign({},init||{},{cache:"no-store"}));
+ let response=await fetchLive(target,null,Object.assign({},init||{},{cache:"no-store"}));
+ if(!usableJson(response))response=await original(rfOriginal,Object.assign({},init||{},{cache:"no-store"}));
  let d;
  try{d=await response.clone().json();}catch(e){return response;}
  if(d&&Array.isArray(d.smNeedBrowser)){
@@ -114,6 +115,26 @@ async function rf(target,init){
  return jsonResponse(d,response.status);
 }
 
+// The dev front door does not serve /sdrmesh-live-386.php (root .php files are
+// not passed on to the live app), so a rewritten request can come back 404 or
+// as the login page. Detect that and use the original /api/ request instead,
+// which dev serves. Where the live endpoint answers with JSON, nothing changes.
+function usableJson(r){
+ if(!r||!r.ok)return false;
+ if(r.redirected&&/\/user\/login/.test(r.url||""))return false;
+ const ct=(r.headers&&r.headers.get("content-type"))||"";
+ return /json/i.test(ct);
+}
+async function fetchLive(target,input,init){
+ try{
+  if(input instanceof Request)return await original(new Request(new URL(target,location.href),input),init);
+  return await original(target,init);
+ }catch(e){
+  if(e&&e.name==="AbortError")throw e;
+  return null;
+ }
+}
+
 let meshCache=null;
 function meshKeys(id){
  const s=String(id==null?"":id).toLowerCase();
@@ -130,7 +151,7 @@ async function meshData(init){
   const p=(async()=>{
    const [r,c]=await Promise.all([
     original("/sdrmesh-web/fallback/mesh.json"+version),
-    original(endpoint+"?sm=community-feed&k=mesh",{credentials:"omit",cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)
+    fetchLive(endpoint+"?sm=community-feed&k=mesh",null,{credentials:"omit",cache:"no-store"}).then(r=>usableJson(r)?r:original("/api/community/feed?k=mesh",{cache:"no-store"})).then(r=>r.ok?r.json():null).catch(()=>null)
    ]);
    if(!r.ok)throw new Error("Mesh data unavailable");
    const d=await r.json();
@@ -173,9 +194,10 @@ window.fetch=async function(input,init){
  if(!target)return original(input,init);
  if(p==="/api/mesh")return meshData(input instanceof Request?{signal:input.signal}:init);
  if(p==="/api/rf-feeds.php"||p==="/api/rf-feeds"){
-  return rf(target,input instanceof Request?{signal:input.signal}:init);
+  return rf(target,input instanceof Request?{signal:input.signal}:init,u.pathname+u.search);
  }
- if(input instanceof Request)return original(new Request(new URL(target,location.href),input),init);
- return original(target,init);
+ const live=await fetchLive(target,input,init);
+ if(usableJson(live))return live;
+ return original(input,init);
 };
 })();
