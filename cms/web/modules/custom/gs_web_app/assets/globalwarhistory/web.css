@@ -207,3 +207,9 @@ footer nav{display:flex;gap:18px}
  .win-head{padding:8px}.win-head h2{font-size:16px}.win-body{padding:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-image img{transition:none}}
+
+/* Map layers panel removed: the 2D map uses the full workspace width. */
+.workspace-body{grid-template-columns:minmax(0,1fr)}
+.layer-cards-section{margin-top:40px}
+.layer-card.is-on{border-color:#22c55e}
+@media(min-width:701px) and (max-width:1100px){.workspace-body{grid-template-columns:minmax(0,1fr)}}

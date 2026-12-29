@@ -605,6 +605,13 @@ function update(){
    }
    box.hidden=!shown.length;
  }
+ if(window.GSActiveChips){
+   const onKeys=keys.filter(k=>byKey.has(k));
+   window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+    items:onKeys.map(k=>({id:k,name:byKey.get(k).title})),
+    off:k=>setLayer(k,false),
+    clear:()=>{active.clear();page=1;update();}});
+ }
  $("open-globe").href=keys.length?"/app/globe/?splash=0&welcome=0&layer="+encodeURIComponent(keys[0])+"&on="+encodeURIComponent(keys.join(",")):"/app/globe/";
  renderReports();requestDraw();
 }
@@ -647,7 +654,7 @@ async function setLayer(k,on){
  else if(on){try{await ensure([k]);}catch(e){}update();}
 }
 async function play(k){
- active.clear();active.add(k);
+ active.add(k);
  // A collection chosen directly should remain visible even if another collection's filters excluded it.
  const f=filters();
  if(f.q||f.region||f.area||f.cat){

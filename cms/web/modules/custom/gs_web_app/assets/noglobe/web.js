@@ -465,7 +465,16 @@
     }
     syncPanels();
     syncNoglobePresentation();
+    chips();
     M.request();
+  }
+  function chips() {
+    if (!window.GSActiveChips) return;
+    var on = ORDER.filter(function (k) { return LAYERS[k] && isOn(k); });
+    window.GSActiveChips.update({anchor: "#workspace .workspace-body",
+      items: on.map(function (k) { return {id: k, name: titleCase(LAYERS[k].title)}; }),
+      off: function (k) { activate(k, false, false); },
+      clear: function () { on.forEach(function (k) { activate(k, false, false); }); }});
   }
   function syncNoglobePresentation() {
     var P = window.GSLaunchPresentation;

@@ -740,11 +740,12 @@
   function scrollToMap(){$("workspace").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
 
   // ---------------- Rendering UI ----------------
+  const LAYER_PIC="/modules/custom/gs_web_app/seed/globalstatus/img/layers/";
   function layerButton(l){
-    const c=CATS[l.group]||["","●"];
+    const c=CATS[l.group]||["","\u25cf"];
+    const on=isOn(l.id);
     const sub=l.sub||c[0];
-    const showSub=sub&&sub.toLowerCase()!==l.name.toLowerCase();
-    return '<button type="button" class="layer-row" data-layer="'+esc(l.id)+'" aria-pressed="'+(isOn(l.id)?"true":"false")+'"><span class="layer-icon" aria-hidden="true">'+c[1]+'</span><span class="layer-text"><span class="layer-name">'+esc(l.name)+'</span>'+(showSub?'<span class="layer-sub">'+esc(sub)+'</span>':'')+'</span><span class="switch" aria-hidden="true"></span></button>';
+    return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'"><button type="button" class="card-image" data-card-toggle="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+LAYER_PIC+encodeURIComponent(l.id)+'.webp?v='+encodeURIComponent(V)+'" alt="" width="560" height="350" loading="lazy" decoding="async"></button><div class="card-body"><div class="card-meta"><span class="card-kicker">'+esc(sub)+'</span></div><h3>'+esc(l.name)+'</h3><p title="'+esc(l.desc||'')+'">'+esc(l.desc||'')+'</p></div><div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-card-toggle="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button><a class="btn" href="'+esc(globeUrl([l.id]))+'">Open in 3D</a>'+presentLayer(l)+'</div></article>';
   }
   const LP=window.GSLaunchPresentation;
   function presentLayer(l){
@@ -793,13 +794,21 @@
       const g=c.dataset.card;
       c.classList.toggle("is-on",Array.from(active.values()).some(s=>s.L.group===g));
     });
-    document.querySelectorAll("[data-card-toggle]").forEach(b=>{
+    document.querySelectorAll("button.btn[data-card-toggle]").forEach(b=>{
       const on=isOn(b.dataset.cardToggle);b.setAttribute("aria-pressed",on?"true":"false");
       b.textContent=on?"Hide from 2D map":"Play in 2D";
       b.classList.toggle("primary",!on);
     });
     document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",isOn(b.dataset.quick)?"true":"false"));
     renderPanel();updateLinks();
+    chips();
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+      items:Array.from(active.values()).map(s=>({id:s.L.id,name:s.L.name})),
+      off:id=>disable(id),
+      clear:()=>{for(const id of Array.from(active.keys()))disable(id);}});
   }
   function renderPanel(){
     const has=active.size>0;

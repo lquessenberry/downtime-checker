@@ -813,6 +813,14 @@
     });
     document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",isOn(b.dataset.quick)?"true":"false"));
     renderPanel();updateLinks();
+    chips();
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+      items:Array.from(active.values()).map(s=>({id:s.L.id,name:s.L.name})),
+      off:id=>disable(id),
+      clear:()=>{for(const id of Array.from(active.keys()))disable(id);}});
   }
   function renderPanel(){
     const has=active.size>0;
