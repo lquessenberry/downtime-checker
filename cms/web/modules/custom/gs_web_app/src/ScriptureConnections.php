@@ -163,8 +163,12 @@ final class ScriptureConnections {
         foreach (self::FILES as $k => $f) {
           $file = $node->hasField($f) ? $node->get($f)->entity : NULL;
           if ($file) {
-            $url = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+            $uri = (string) $file->getFileUri();
+            $url = \Drupal::service('file_url_generator')->generateString($uri);
             $cms[$k] = preg_match('#^https?://[^/]+(/sites/.+)$#', $url, $m) ? $m[1] : $url;
+            if ($k === 'picture') {
+              $cms[$k] = self::shippedPicture($uri, $cms[$k]);
+            }
           }
         }
         $doc = self::compose($seed, $cms, 'cms');
@@ -172,6 +176,29 @@ final class ScriptureConnections {
     }
     $cache->set(self::CID, $doc ?? FALSE, CacheBackendInterface::CACHE_PERMANENT, self::tags());
     return $doc;
+  }
+
+
+  /**
+   * The seeded chart picture is copied to public://gs/scripture-connections,
+   * which is on the files volume. Serve the module copy when that file is the
+   * shipped picture or the volume copy is missing, so stage and prod do not
+   * depend on dev's volume. An editor replacement stays on its public URL.
+   */
+  private static function shippedPicture(string $uri, string $url): string {
+    if (!str_starts_with($uri, 'public://gs/scripture-connections/')) {
+      return $url;
+    }
+    $name = basename($uri);
+    $seed = DRUPAL_ROOT . '/' . self::path() . $name;
+    if (!is_file($seed)) {
+      return $url;
+    }
+    $public = \Drupal::service('file_system')->realpath($uri);
+    if (is_string($public) && is_file($public) && hash_file('sha256', $public) !== hash_file('sha256', $seed)) {
+      return $url;
+    }
+    return '/' . ltrim(self::path(), '/') . $name;
   }
 
   public static function tags(): array {
