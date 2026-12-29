@@ -142,3 +142,8 @@
   .sdr-onepage.show-globe .sdr-onepage-map { display: none; }
   .sdr-onepage-globe-frame { height: min(110vw, 560px); }
 }
+
+/* Desktop: let the left column run the full height of the workbench row so the globe can stick. */
+@media (min-width: 1001px) {
+  .sdr-onepage-left { align-self: stretch; }
+}
