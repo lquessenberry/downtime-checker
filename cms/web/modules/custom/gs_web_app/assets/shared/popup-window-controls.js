@@ -222,7 +222,7 @@
   var DIRS = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
   function addHandles(root) {
     if (root.dataset.gspResize === "1") return;
-    if (root.querySelector("[class*='resize'], .gsa-rz, [data-resize]")) { root.dataset.gspResize = "native"; return; }
+    if (root.querySelector("[class*='resize']:not(.gsp-rz), .gsa-rz, [data-resize]")) { root.dataset.gspResize = "native"; return; }
     root.dataset.gspResize = "1";
     root.classList.add("gsp-resizable");
     DIRS.forEach(function (d) {
@@ -366,6 +366,32 @@
     addHandles(root);
   }
 
+
+  /* Site scripts (noglobe, globalsims, SDR) add their own window controls after
+   * ours may already be in place. Drop any added control the window now has itself. */
+  function dedupe(root) {
+    var group = root.querySelector(":scope .gsp-controls");
+    var btns = ownButtons(root).filter(function (b) { return !b.classList.contains("gsp-ctl"); });
+    if (group) {
+      [["gsp-full", isFull], ["gsp-min", isMin], ["gsp-close", isClose]].forEach(function (pair) {
+        var mine = group.querySelector("." + pair[0]);
+        if (mine && btns.some(pair[1])) mine.remove();
+      });
+      if (!group.children.length) group.remove();
+    }
+    if (root.dataset.gspResize === "1" && root.querySelector("[class*='resize']:not(.gsp-rz), .gsa-rz, [data-resize]")) {
+      root.querySelectorAll(":scope > .gsp-rz").forEach(function (h) { h.remove(); });
+      root.classList.remove("gsp-resizable");
+      root.dataset.gspResize = "native";
+    } else if (root.dataset.gspResize === "native" && !root.querySelector("[class*='resize']:not(.gsp-rz), .gsa-rz, [data-resize]") && !phone()) {
+      root.dataset.gspResize = "";
+      addHandles(root);
+    }
+  }
+  function dedupeAll() {
+    document.querySelectorAll(".gsp-win").forEach(dedupe);
+  }
+
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
     trackMaps();
@@ -431,6 +457,7 @@
         r.addedNodes.forEach(function (n) { if (n.nodeType === 1) { scan(n); added = true; } });
         r.removedNodes.forEach(function (n) { if (n === cssFull || (cssFull && n.contains && n.contains(cssFull))) cssFull = null; });
       });
+      dedupeAll();
       if (!added) {
         // A window shown by removing [hidden] still needs its controls checked once.
         document.querySelectorAll(ROOTS).forEach(function (n) { if (n.dataset.gspReady !== "1") enhance(n); });
