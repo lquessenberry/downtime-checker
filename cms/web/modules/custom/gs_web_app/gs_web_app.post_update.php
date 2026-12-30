@@ -13,3 +13,12 @@ declare(strict_types=1);
 function gs_web_app_post_update_scripture_connections(array &$sandbox): string {
   return \Drupal\gs_web_app\ScriptureConnections::install();
 }
+
+/**
+ * Refreshes fifteen replaced globalstatus card pictures on earlier-seeded sites.
+ *
+ * Only untouched copies of the first pictures change; edited ones are logged.
+ */
+function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
+  return \Drupal\gs_web_app\SeedPictures::refresh();
+}
