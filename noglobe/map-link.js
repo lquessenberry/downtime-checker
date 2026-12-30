@@ -7,6 +7,7 @@
                 bare key = map layer, x: = extra layer, c: = live cams, f: = community feed
      sim        simulator to open (allowlisted passive simulators only)
      sdr        comma-separated passive RF map layers (hfspots, repeaters, rfcov)
+     pin        optional pin name to open inside an enabled extra layer
    splash= and welcome= stay in the URL. A visit with no lat/lon/z is unchanged.
    SDR hardware radio stays out of the link so opening one never starts a radio. */
 (function (root) {
@@ -26,6 +27,7 @@
   var allowWrite = false;
   var timer = 0;
   var copyTimer = 0;
+  var pinTimer = 0;
 
   function params() {
     try { return new URLSearchParams(root.location.search); }
@@ -287,14 +289,83 @@
     deepTimer = root.setTimeout(tick, 150);
   }
 
+  function applyPinLink(spec) {
+    var q = params();
+    var wantPin = String(q.get("pin") || "").trim();
+    if (!wantPin) return;
+    var pendingExtra = spec && spec.extra ? spec.extra.slice() : [];
+    var donePin = false;
+    var tries = 0;
+    var maxTries = 60; // up to ~18s for late-registered layers & async packs
+
+    function tick() {
+      tries += 1;
+      var remainingExtra = [];
+      if (pendingExtra.length && root.GsaExtraLayers && root.GsaExtraLayers.setActive) {
+        for (var i = 0; i < pendingExtra.length; i += 1) {
+          var ek = pendingExtra[i];
+          if (root.GsaExtraLayers.isOn(ek)) continue;
+          // Retry late-registered extra layers (e.g. Bible History dynamic layers).
+          var hasReg = Boolean(root.GsaExtraLayers.registry && root.GsaExtraLayers.registry.layers &&
+            root.GsaExtraLayers.registry.layers.some(function (l) { return l.key === ek; }));
+          if (hasReg || (root.GsaExtraLayers.state && Object.prototype.hasOwnProperty.call(root.GsaExtraLayers.state, ek))) {
+            applying = true;
+            try { root.GsaExtraLayers.setActive(ek, true); } finally { applying = false; }
+          } else {
+            remainingExtra.push(ek);
+          }
+        }
+        pendingExtra = remainingExtra;
+      }
+
+      if (!donePin && root.GsaExtraLayers && root.GsaExtraLayers.findPin && root.GsaMap && root.GsaMap.showCard) {
+        var found = root.GsaExtraLayers.findPin(wantPin, spec ? spec.extra : []);
+        if (found) {
+          donePin = true;
+          if (!hasView(q) && viewer && root.Cesium && Number.isFinite(found.lat) && Number.isFinite(found.lon)) {
+            if (root.GsaWelcome && root.GsaWelcome.releaseCamera) root.GsaWelcome.releaseCamera();
+            viewer.camera.setView({
+              destination: root.Cesium.Cartesian3.fromDegrees(found.lon, found.lat, 450000),
+              orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-90), roll: 0 },
+            });
+          }
+          try {
+            // showCard takes card HTML, not the pin object.
+            var pinEsc = (root.GsaExtraLayers && root.GsaExtraLayers.esc) || function (s) {
+              return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+              });
+            };
+            var pinExtra = "";
+            try { pinExtra = (root.GsaExtraLayers.popupHtml && root.GsaExtraLayers.popupHtml(found)) || ""; } catch (e2) {}
+            var pinHtml = "<b>" + pinEsc(found.kind || "") + "</b> " + pinEsc(found.name || wantPin);
+            if (Number.isFinite(found.lat) && Number.isFinite(found.lon)) {
+              pinHtml += "<br>" + Number(found.lat).toFixed(2) + ", " + Number(found.lon).toFixed(2);
+            }
+            root.GsaMap.showCard(pinHtml + pinExtra);
+          } catch (e) {}
+          var hostPin = document.getElementById("cesium");
+          if (hostPin) hostPin.dataset.mapLinkPin = found.name || wantPin;
+        }
+      }
+
+      if ((!donePin || pendingExtra.length) && tries < maxTries) {
+        pinTimer = root.setTimeout(tick, 300);
+      }
+    }
+
+    root.clearTimeout(pinTimer);
+    pinTimer = root.setTimeout(tick, 150);
+  }
+
   function applyLayers() {
     var q = params();
+    var hasPin = Boolean(String(q.get("pin") || "").trim());
     if (!q.has("on")) {
-      if (q.get("sim") || q.get("sdr")) {
-        applyDeepFeatures();
-        return true;
-      }
-      return false;
+      var hasDeep = Boolean(q.get("sim") || q.get("sdr"));
+      if (hasDeep) applyDeepFeatures();
+      if (hasPin) applyPinLink({ built: [], extra: [], cams: [], feed: [] });
+      return hasPin || hasDeep;
     }
     var spec = splitOn(q.get("on"));
     applying = true;
@@ -333,6 +404,7 @@
       applying = false;
     }
     applyDeepFeatures();
+    if (hasPin) applyPinLink(spec);
     return true;
   }
 
