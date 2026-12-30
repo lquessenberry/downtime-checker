@@ -129,19 +129,26 @@
     });
   }
 
+  // Where each docked tool popup came from, so leaving can put it back.
+  var popupHomes = {};
+  var DOCK_PROPS = ["position", "left", "top", "right", "bottom", "width", "height"];
+
   function dockPopups() {
     if (!open) return;
     var wbNow = document.getElementById("sdr-workbench");
     if (wbNow) markNativeFs(wbNow);
     POPUPS.forEach(function (id) {
       var p = document.getElementById(id);
-      if (p && p.parentElement !== popSlot) popSlot.appendChild(p);
+      if (p && p.parentElement !== popSlot) {
+        if (!popupHomes[id]) popupHomes[id] = { parent: p.parentNode, next: p.nextSibling };
+        popSlot.appendChild(p);
+      }
       if (p) p.classList.add("sdr-onepage-popup");
     });
     if (section) {
       // Window controls (minimize, full screen) make no sense for a page section.
       section.querySelectorAll(".gsr-wb-min, .gsa-fs-btn, .gsr-wb-fs").forEach(function (b) {
-        if (!b.hidden) b.hidden = true;
+        if (!b.hidden) { b.hidden = true; b.setAttribute("data-onepage-hid", ""); }
       });
     }
   }
@@ -173,9 +180,37 @@
     if (mapDirty) { mapDirty = false; refreshMap(); }
   }
 
+  // Put docked tool popups back where the engine created them and undo the
+  // inline floating layout the TV engine wrote, so the map can reopen them.
+  function undockPopups() {
+    if (section) {
+      section.querySelectorAll("[data-onepage-hid]").forEach(function (b) {
+        b.hidden = false;
+        b.removeAttribute("data-onepage-hid");
+      });
+    }
+    POPUPS.forEach(function (id) {
+      var p = document.getElementById(id);
+      var home = popupHomes[id];
+      if (!p) return;
+      if (home && home.parent && p.parentElement === popSlot) {
+        if (home.next && home.next.parentNode === home.parent) home.parent.insertBefore(p, home.next);
+        else home.parent.appendChild(p);
+      }
+      p.classList.remove("sdr-onepage-popup");
+      if (id === "sdr-tv-popup") {
+        DOCK_PROPS.forEach(function (prop) {
+          if (p.style.getPropertyValue(prop)) p.style.removeProperty(prop);
+        });
+      }
+    });
+    popupHomes = {};
+  }
+
   function leave() {
     if (!open) return;
     open = false;
+    undockPopups();
     if (wsAnchor && wsAnchor.parentNode) {
       wsAnchor.parentNode.insertBefore(workspace, wsAnchor);
       wsAnchor.parentNode.removeChild(wsAnchor);
@@ -198,6 +233,17 @@
 
   function activeLayerIds() {
     var ids = [];
+    // Read the catalog and the Website View's own layer state, not the cards on
+    // screen: a category or search filter removes cards without turning layers off.
+    try {
+      var C = window.SdrCatalog;
+      if (C && C.layers && window.SdrWeb && window.SdrWeb.isOn) {
+        C.layers.forEach(function (l) {
+          if (l && l.id && window.SdrWeb.isOn(l.id) && ids.indexOf(l.id) < 0) ids.push(l.id);
+        });
+        return ids;
+      }
+    } catch (e) {}
     document.querySelectorAll('.layer-switch[aria-pressed="true"][data-toggle]').forEach(function (b) {
       var id = b.getAttribute("data-toggle");
       if (id && ids.indexOf(id) < 0) ids.push(id);
@@ -223,6 +269,24 @@
   }
   function globeButton(doc, id) {
     var k = globeKey(id);
+    var type = "";
+    try {
+      var C = window.SdrCatalog;
+      var l = C && C.resolve ? C.resolve(id) : null;
+      if (l && l.type) type = l.type;
+    } catch (e) {}
+    // Pick the control for this layer's own kind, so a local SDR layer and a
+    // community layer that share a key are not mixed up.
+    var attr = { core: "data-layer-toggle", sdr: "data-sdr-toggle", cf: "data-cf-toggle", xl: "data-xl-toggle" }[type];
+    if (type === "mqtt") {
+      return doc.querySelector('[data-sdr-act="mqtt-toggle"], [data-mqtt-toggle]');
+    }
+    if (attr) {
+      var hit = doc.querySelector("[" + attr + '="' + k + '"]');
+      if (hit) return hit;
+      if (type === "sdr") return doc.querySelector('[data-rf-layer="' + k + '"]');
+      return null;
+    }
     return doc.querySelector('[data-layer-toggle="' + k + '"], [data-sdr-toggle="' + k + '"], [data-cf-toggle="' + k + '"], [data-xl-toggle="' + k + '"]');
   }
   function globeButtonOn(b) {
