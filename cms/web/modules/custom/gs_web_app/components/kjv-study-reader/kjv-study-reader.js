@@ -45,7 +45,7 @@
     return {
       apiBase: cfg.apiBase || '/app/kjv-study',
       wordsOfChristColor: color,
-      wordsOfChristData: woc.data || cfg.wordsOfChristData || (assetBase + 'kjv-study/words-of-christ.json'),
+      wordsOfChristData: woc.data || cfg.wordsOfChristData || (assetBase + 'data/words-of-christ.json'),
       defaultBook: cfg.defaultBook || 'Genesis',
       defaultChapter: Number(cfg.defaultChapter) || 1
     };
@@ -258,10 +258,10 @@
   function attributionHtml() {
     return '<footer class="kjv-attribution" aria-label="Data sources and attribution">'
       + '<h4>Sources &amp; Attribution</h4>'
-      + '<p><strong>King James Version (1769) with Apocrypha.</strong> Public domain. Text from <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener">scrollmapper/bible_databases</a> (KJVA).</p>'
-      + '<p><strong>Strong’s Hebrew and Greek dictionary</strong> © Open Scriptures, used under CC BY-SA. <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noopener">github.com/openscriptures/strongs</a></p>'
-      + '<p><strong>Webster’s 1828 dictionary.</strong> The 1828 text is public domain. Electronic file from <a href="https://github.com/akaitsurugi/webster1828" target="_blank" rel="noopener">akaitsurugi/webster1828</a>, CC BY-SA 4.0.</p>'
-      + '<p><strong>Matthew Henry’s Commentary on the Whole Bible (1708–1710).</strong> Public domain. Markdown edition by <a href="https://github.com/lyteword/mhenry-complete" target="_blank" rel="noopener">lyteword/mhenry-complete</a>, formatting CC0. Henry covers the 66 Old and New Testament books (no commentary on the Apocrypha).</p>'
+      + '<p><strong>King James Version (1769) with Apocrypha.</strong> Public domain. Digital text: <a href="https://github.com/scrollmapper/bible_databases/blob/master/formats/json/KJVA.json" target="_blank" rel="noopener">scrollmapper/bible_databases KJVA.json</a> (repository license MIT; the 1769 KJV text itself is public domain).</p>'
+      + '<p><strong>Strong’s Hebrew and Greek dictionary.</strong> Open Scriptures digital edition, CC BY-SA 4.0: <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noopener">https://github.com/openscriptures/strongs</a>.</p>'
+      + '<p><strong>Webster’s 1828 dictionary.</strong> The 1828 text is public domain. Digital edition from akaitsurugi/webster1828, CC BY-SA 4.0: <a href="https://github.com/akaitsurugi/webster1828" target="_blank" rel="noopener">https://github.com/akaitsurugi/webster1828</a>.</p>'
+      + '<p><strong>Matthew Henry’s Commentary on the Whole Bible (1708–1710).</strong> Public domain. Markdown edition, CC0: <a href="https://github.com/lyteword/mhenry-complete" target="_blank" rel="noopener">https://github.com/lyteword/mhenry-complete</a>. Henry covers the 66 Old and New Testament books (no commentary on the Apocrypha).</p>'
       + '<p><em>Clicking a word looks up Webster’s 1828 and Strong’s entries for that English word. The verses are not marked with a Strong’s number on each word.</em></p>'
       + '</footer>';
   }
