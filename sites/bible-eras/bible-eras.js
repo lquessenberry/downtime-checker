@@ -44,7 +44,8 @@
     credit: "Dates are approximate and follow the traditional chronology of Genesis.",
     pins: [
       P("Ur of the Chaldeans", 30.9626, 46.1031, "Southern Mesopotamia (modern Iraq)", [
-        E(-2091, -2091, "c. 2091 BC", "Abraham's family lives in Ur, a great city of the Chaldeans, before Terah leads them toward Canaan and they settle for a time in Haran.", "Genesis 11:28-31; Acts 7:2-4")]),
+        E(-2091, -2091, "c. 2091 BC", "Abraham's family lives in Ur, a great city of the Chaldeans, before Terah leads them toward Canaan and they settle for a time in Haran.", "Genesis 11:28-31; Acts 7:2-4"),
+        E(-2091, -2091, "c. 2091 BC", "Study note: Ur was a major city of ancient Sumer in southern Mesopotamia. God called Abram to leave his country and family and promised to make him a great nation, to bless him, and to bless all families of the earth through him. Abram went out by faith, ”not knowing whither he went“ (Hebrews 11:8).", "Genesis 12:1-4; Hebrews 11:8")]),
       P("Haran (Padan-Aram)", 36.8644, 39.0314, "Upper Mesopotamia (modern Turkey)", [
         E(-2091, -2091, "c. 2091 BC", "Terah's family settles in Haran on the way from Ur. After Terah dies, God calls Abram to leave for the land He will show him.", "Genesis 11:31-12:4"),
         E(-1929, -1909, "c. 1929–1909 BC", "Jacob flees here to his uncle Laban, works fourteen years for Leah and Rachel, and raises most of his twelve sons before returning to Canaan.", "Genesis 28:10; Genesis 29-31")]),
@@ -72,20 +73,25 @@
       P("Salem (Jerusalem)", 31.7780, 35.2354, "Jerusalem", [
         E(-2080, -2080, "c. 2080 BC", "After the rescue of Lot, Melchizedek, king of Salem and priest of God Most High, brings out bread and wine and blesses Abram.", "Genesis 14:17-20")]),
       P("Mount Moriah", 31.7780, 35.2354, "Jerusalem", [
-        E(-2050, -2050, "c. 2050 BC", "God tests Abraham by asking him to offer Isaac on a mountain in the land of Moriah. An angel stops him, a ram is provided, and God renews His covenant.", "Genesis 22:1-18")]),
+        E(-2050, -2050, "c. 2050 BC", "God tests Abraham by asking him to offer Isaac on a mountain in the land of Moriah. An angel stops him, a ram is provided, and God renews His covenant.", "Genesis 22:1-18"),
+        E(-2050, -2050, "c. 2050 BC", "Study note: Isaac was the son of promise, born to Abraham and Sarah in their old age. On Moriah God provided a ram in Isaac's place, and Abraham called the place ”Jehovah-jireh,“ the LORD will provide. God renewed His promise that through Abraham's offspring all nations would be blessed.", "Genesis 21:1-7; Genesis 22:1-18")]),
       P("Beersheba", 31.2449, 34.8408, "Negev", [
         E(-2060, -2000, "c. 2060–2000 BC", "Abraham makes a treaty with Abimelech at Beersheba and plants a tamarisk tree, calling on the name of the LORD.", "Genesis 21:22-33"),
         E(-2000, -1990, "c. 2000 BC", "Isaac settles at Beersheba, where the LORD appears to him and he builds an altar.", "Genesis 26:23-25"),
         E(-1930, -1930, "c. 1930 BC", "Jacob leaves Beersheba on his journey to Haran.", "Genesis 28:10"),
         E(-1876, -1876, "c. 1876 BC", "On the way to Egypt, God speaks to Jacob in visions at Beersheba and promises to go with him.", "Genesis 46:1-4")]),
       P("Gerar", 31.3800, 34.6100, "Western Negev", [
-        E(-2000, -2000, "c. 2000 BC", "During a famine Isaac lives in Gerar among the Philistines. He prospers, reopens his father's wells, and makes peace with Abimelech.", "Genesis 26:1-31")]),
+        E(-2000, -2000, "c. 2000 BC", "During a famine Isaac lives in Gerar among the Philistines. He prospers, reopens his father's wells, and makes peace with Abimelech.", "Genesis 26:1-31"),
+        E(-2000, -2000, "c. 2000 BC", "Study note: Isaac, Abraham's son, inherited God's covenant promise. When the Philistines envied him and stopped up his wells, Isaac kept moving and digging new wells rather than fighting, and in the end Abimelech made peace with him, saying, ”we saw certainly that the LORD was with thee.“", "Genesis 26:1-31")]),
       P("Jabbok River (Peniel)", 32.1900, 35.6900, "East of the Jordan, Gilead", [
-        E(-1906, -1906, "c. 1906 BC", "Returning from Haran, Jacob wrestles through the night with a man at the Jabbok crossing. He is renamed Israel and calls the place Peniel.", "Genesis 32:22-32")]),
+        E(-1906, -1906, "c. 1906 BC", "Returning from Haran, Jacob wrestles through the night with a man at the Jabbok crossing. He is renamed Israel and calls the place Peniel.", "Genesis 32:22-32"),
+        E(-1906, -1906, "c. 1906 BC", "Study note: Jacob, Isaac's younger son, had deceived his father to receive the blessing and fled to Haran for twenty years. At the Jabbok, on his way home to meet Esau, he wrestled until daybreak and was given the new name Israel, ”for as a prince hast thou power with God and with men.“ His twelve sons became the twelve tribes of Israel.", "Genesis 32:24-30; Genesis 35:22-26")]),
       P("Dothan", 32.4122, 35.2408, "Northern hill country, near the Jezreel Valley", [
-        E(-1898, -1898, "c. 1898 BC", "Joseph's brothers throw him into a cistern near Dothan and sell him to traders, who take him to Egypt.", "Genesis 37:17-28")]),
+        E(-1898, -1898, "c. 1898 BC", "Joseph's brothers throw him into a cistern near Dothan and sell him to traders, who take him to Egypt.", "Genesis 37:17-28"),
+        E(-1898, -1898, "c. 1898 BC", "Study note: Joseph, Jacob's beloved son, was hated by his brothers because of his dreams and his father's favor. Sold into Egypt, he served in Potiphar's house and in prison, then interpreted Pharaoh's dreams and became governor of Egypt. Years later he told his brothers, ”ye thought evil against me; but God meant it unto good.“", "Genesis 37; Genesis 39-41; Genesis 50:20")]),
       P("Goshen", 30.8000, 31.8300, "Eastern Nile Delta, Egypt", [
-        E(-1876, -1876, "c. 1876 BC", "Joseph settles his father and brothers in Goshen, the best part of the land, where they prosper and multiply.", "Genesis 46:28-34; Genesis 47:1-6, 27")])
+        E(-1876, -1876, "c. 1876 BC", "Joseph settles his father and brothers in Goshen, the best part of the land, where they prosper and multiply.", "Genesis 46:28-34; Genesis 47:1-6, 27"),
+        E(-1876, -1876, "c. 1876 BC", "Study note: Goshen, in the eastern Nile Delta, was good pasture land where Jacob's family settled and grew into a great people. Generations later a new king who did not know Joseph made them slaves there, setting the stage for the Exodus.", "Genesis 47:27; Exodus 1:7-14")])
     ],
     routes: [
       { name: "Abraham's journey", color: "#ffb347", stops: ["Ur of the Chaldeans", "Haran (Padan-Aram)", "Shechem", "Bethel", "Hebron (Mamre)", "Egypt (Nile Valley)", "Bethel", "Hebron (Mamre)", "Dan", "Salem (Jerusalem)", "Hebron (Mamre)", "Dead Sea region (Sodom and Gomorrah)", "Gerar", "Beersheba", "Mount Moriah", "Hebron (Mamre)"] },
@@ -102,11 +108,13 @@
     credit: "Dates are approximate and follow the traditional early chronology of the Exodus. Site identifications follow long-standing tradition.",
     pins: [
       P("Pi-Ramesses (Raamses)", 30.8031, 31.8378, "Nile Delta, Egypt", [
-        E(-1446, -1446, "c. 1446 BC", "The Israelites, forced to labor on Pharaoh's store cities Raamses and Pithom, set out from Rameses at the start of the Exodus.", "Exodus 1:11; Exodus 12:37")]),
+        E(-1446, -1446, "c. 1446 BC", "The Israelites, forced to labor on Pharaoh's store cities Raamses and Pithom, set out from Rameses at the start of the Exodus.", "Exodus 1:11; Exodus 12:37"),
+        E(-1446, -1446, "c. 1446 BC", "Study note: When Pharaoh refused to let Israel go, God sent ten plagues on Egypt, but He set apart the land of Goshen, where Israel lived, so that the plagues did not strike there. On the night of the tenth plague, the death of the firstborn, Israelite families put lamb's blood on their doorposts and ate the Passover meal in haste. The Passover became a lasting memorial of God's deliverance.", "Exodus 8:22-23; Exodus 9:26; Exodus 12:1-28")]),
       P("Pithom / Succoth", 30.5519, 32.0986, "Eastern Nile Delta, Egypt", [
         E(-1446, -1446, "c. 1446 BC", "Succoth is the first camp after leaving Rameses. Pithom is one of the store cities the Israelites built for Pharaoh.", "Exodus 1:11; Exodus 12:37")]),
       P("Red Sea Crossing", 28.7500, 33.0000, "Gulf of Suez region", [
-        E(-1446, -1446, "c. 1446 BC", "With Pharaoh's army behind them, the Israelites cross the sea on dry ground. The waters return and sweep away the pursuing Egyptians, and Miriam leads the people in song.", "Exodus 14-15")]),
+        E(-1446, -1446, "c. 1446 BC", "With Pharaoh's army behind them, the Israelites cross the sea on dry ground. The waters return and sweep away the pursuing Egyptians, and Miriam leads the people in song.", "Exodus 14-15"),
+        E(-1446, -1446, "c. 1446 BC", "Study note: Trapped between Pharaoh's chariots and the sea, the people were told by Moses, ”Fear ye not, stand still, and see the salvation of the LORD.“ The LORD drove the sea back with a strong east wind, Israel crossed on dry ground, and the waters returned over the pursuing army. This site follows the traditional route; other proposed crossing locations are shown in the Proposed Exodus Routes layer.", "Exodus 14:13-31")]),
       P("Marah (Springs of Moses)", 29.8769, 32.6583, "Western Sinai", [
         E(-1446, -1446, "c. 1446 BC", "After three days without water the people find bitter water at Marah. God shows Moses a piece of wood that makes the water sweet.", "Exodus 15:22-25")]),
       P("Elim", 29.2000, 32.9500, "Western Sinai", [
@@ -116,7 +124,8 @@
       P("Rephidim", 28.7100, 33.6500, "Southwestern Sinai", [
         E(-1446, -1446, "c. 1446 BC", "Moses strikes the rock and water flows out. Joshua fights the Amalekites while Aaron and Hur hold up Moses's hands.", "Exodus 17")]),
       P("Mount Sinai (Jabal Musa)", 28.5394, 33.9754, "Southern Sinai", [
-        E(-1446, -1445, "c. 1446–1445 BC", "God meets Israel at Mount Sinai, gives the Ten Commandments and makes His covenant with the people. The golden calf rebellion and the building of the tabernacle also happen here.", "Exodus 19-20; Exodus 24; Exodus 32; Exodus 40")]),
+        E(-1446, -1445, "c. 1446–1445 BC", "God meets Israel at Mount Sinai, gives the Ten Commandments and makes His covenant with the people. The golden calf rebellion and the building of the tabernacle also happen here.", "Exodus 19-20; Exodus 24; Exodus 32; Exodus 40"),
+        E(-1446, -1445, "c. 1446–1445 BC", "Study note: About three months after leaving Egypt, Israel camped at Mount Sinai, where God came down in thunder, lightning and smoke. There God gave the Ten Commandments and the covenant, calling Israel ”a kingdom of priests, and an holy nation,“ and gave Moses the pattern for the tabernacle, where He would dwell among His people. Israel stayed at Sinai about a year.", "Exodus 19:4-6; Exodus 20:1-17; Exodus 25:8-9; Numbers 10:11-12")]),
       P("Kadesh-barnea", 30.6425, 34.4136, "Northern Sinai / Negev border", [
         E(-1445, -1407, "c. 1445–1407 BC", "From Kadesh the twelve spies are sent into Canaan. After the people refuse to enter the land, Israel spends most of its forty wilderness years in this region.", "Numbers 13; Numbers 14:25-35; Deuteronomy 1:46")]),
       P("Mount Hor", 30.3169, 35.4069, "Near Petra, Jordan", [
@@ -484,13 +493,17 @@
     pins: [
       P("Jerusalem (Pentecost)", 31.7767, 35.2345, "Jerusalem", [
         E(30, 30, "c. AD 30", "At Pentecost the Holy Spirit fills the disciples, and Peter preaches to crowds from many nations. About three thousand people are baptized.", "Acts 2"),
-        E(32, 34, "c. AD 32–34", "Stephen, one of the seven chosen to serve, is stoned outside the city. A great persecution scatters believers throughout Judea and Samaria.", "Acts 6:8-8:4")]),
+        E(30, 30, "c. AD 30", "Study note: Pentecost was the Jewish Feast of Weeks, fifty days after Passover, when pilgrims from many lands filled Jerusalem. The promised Holy Spirit came on the disciples with the sound of a rushing wind and tongues of fire, and people from many nations heard God's wonders in their own languages. This day marks the public beginning of the church.", "Acts 2:1-41"),
+        E(32, 34, "c. AD 32–34", "Stephen, one of the seven chosen to serve, is stoned outside the city. A great persecution scatters believers throughout Judea and Samaria.", "Acts 6:8-8:4"),
+        E(32, 34, "c. AD 32–34", "Study note: Stephen, a man full of faith and the Holy Spirit, retold Israel's history before the council and saw Jesus standing at the right hand of God. As he was stoned he prayed, ”Lord, lay not this sin to their charge,“ and Saul stood by consenting. The persecution that followed scattered believers, and the gospel spread to Samaria and beyond.", "Acts 6:8-8:4")]),
       P("Damascus", 33.5130, 36.2920, "Syria", [
         E(34, 35, "c. AD 34", "Saul sets out for Damascus with letters to arrest followers of the Way, and believers are scattered as far as Phoenicia, Cyprus and Antioch.", "Acts 9:1-2; Acts 11:19")]),
       P("Samaria", 32.2760, 35.1950, "Central Palestine", [
-        E(34, 35, "c. AD 34–35", "Philip preaches Christ in Samaria with signs and healings, and many believe. Peter and John come from Jerusalem and pray for the new believers to receive the Holy Spirit.", "Acts 8:5-17")]),
+        E(34, 35, "c. AD 34–35", "Philip preaches Christ in Samaria with signs and healings, and many believe. Peter and John come from Jerusalem and pray for the new believers to receive the Holy Spirit.", "Acts 8:5-17"),
+        E(34, 35, "c. AD 34–35", "Study note: Jews and Samaritans had long kept apart, so Philip preaching Christ in Samaria was a big step beyond Jerusalem. Jesus had told the apostles they would be His witnesses ”in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth“ (Acts 1:8), and here that promise begins to unfold.", "Acts 1:8; Acts 8:5-17")]),
       P("Gaza Road", 31.6000, 34.7500, "Road south-west from Jerusalem", [
-        E(35, 35, "c. AD 35", "On the desert road to Gaza, Philip meets an Ethiopian court official reading Isaiah, explains the good news about Jesus, and baptizes him.", "Acts 8:26-39")]),
+        E(35, 35, "c. AD 35", "On the desert road to Gaza, Philip meets an Ethiopian court official reading Isaiah, explains the good news about Jesus, and baptizes him.", "Acts 8:26-39"),
+        E(35, 35, "c. AD 35", "Study note: The Ethiopian official, a treasurer of Candace queen of the Ethiopians, was reading Isaiah 53 on his way home from worship in Jerusalem. Philip explained that the passage speaks of Jesus, and the man asked to be baptized. The gospel thus traveled south toward Africa.", "Acts 8:26-39; Isaiah 53:7-8")]),
       P("Azotus (Ashdod)", 31.8000, 34.6500, "Coastal plain", [
         E(35, 35, "c. AD 35", "Philip is found at Azotus and preaches in all the towns on his way north to Caesarea.", "Acts 8:40")]),
       P("Lydda", 31.9510, 34.8950, "Coastal plain", [
@@ -499,6 +512,7 @@
         E(38, 40, "c. AD 38–40", "Peter raises Tabitha (Dorcas) from the dead at Joppa. Staying with Simon the tanner, he sees a vision of a sheet let down from heaven, teaching that God accepts Gentiles.", "Acts 9:36-43; Acts 10:9-16")]),
       P("Caesarea", 32.5000, 34.8900, "Mediterranean coast", [
         E(40, 40, "c. AD 40", "Peter goes to the house of the Roman centurion Cornelius in Caesarea and preaches. The Holy Spirit falls on the Gentile listeners, and they are baptized.", "Acts 10:1-48"),
+        E(40, 40, "c. AD 40", "Study note: Cornelius was a Roman centurion in Caesarea, the Roman capital of Judea, who prayed to God and gave generously to the poor. While Peter preached, the Holy Spirit fell on the Gentile listeners just as at Pentecost, showing that God welcomes people of every nation. Peter later told the Jerusalem church, ”God also to the Gentiles granted repentance unto life“ (Acts 11:18).", "Acts 10:1-48; Acts 11:1-18"),
         E(35, 58, "c. AD 35–58", "Philip the evangelist settles in Caesarea, where Paul later stays at his house.", "Acts 8:40; Acts 21:8")]),
       P("Antioch (Syria)", 36.2000, 36.1600, "Syria", [
         E(40, 44, "c. AD 40–44", "Believers scattered after Stephen's death reach Antioch and share the good news with Greeks. A great number believe, and the disciples are first called Christians there.", "Acts 11:19-26")])
@@ -518,9 +532,12 @@
       P("Jerusalem", 31.7767, 35.2345, "Judea", [
         E(34, 34, "c. AD 34", "Saul approves of Stephen's death and begins ravaging the church, dragging men and women off to prison.", "Acts 8:1-3"),
         E(49, 49, "c. AD 49", "Paul and Barnabas attend the council in Jerusalem, which decides that Gentile believers need not follow the whole law of Moses.", "Acts 15:1-29"),
-        E(57, 57, "c. AD 57", "Paul arrives in Jerusalem with the collection for the poor. He is seized in the Temple and rescued by Roman soldiers.", "Acts 21:17-36")]),
+        E(49, 49, "c. AD 49", "Study note: Some believers taught that Gentile converts must be circumcised and keep the law of Moses to be saved. After much discussion, Peter, Paul, Barnabas and James agreed that Gentiles are saved by the grace of the Lord Jesus, and the council sent a letter asking them only to avoid food offered to idols, blood, and sexual immorality.", "Acts 15:1-29"),
+        E(57, 57, "c. AD 57", "Paul arrives in Jerusalem with the collection for the poor. He is seized in the Temple and rescued by Roman soldiers.", "Acts 21:17-36"),
+        E(57, 57, "c. AD 57", "Study note: Paul was falsely accused of bringing Greeks into the Temple, and Roman soldiers rescued him from the mob. He defended himself before the Jewish council, then before the governors Felix and Festus and King Agrippa in Caesarea. As a Roman citizen he appealed to Caesar, which set him on the road to Rome.", "Acts 21:27-23:35; Acts 24-26")]),
       P("Damascus", 33.5130, 36.2920, "Syria", [
-        E(34, 35, "c. AD 34", "Near Damascus a light from heaven flashes around Saul and the risen Jesus speaks to him. Blinded, he is led into the city, healed and baptized by Ananias, and begins preaching that Jesus is the Son of God.", "Acts 9:1-22")]),
+        E(34, 35, "c. AD 34", "Near Damascus a light from heaven flashes around Saul and the risen Jesus speaks to him. Blinded, he is led into the city, healed and baptized by Ananias, and begins preaching that Jesus is the Son of God.", "Acts 9:1-22"),
+        E(34, 35, "c. AD 34", "Study note: Saul of Tarsus was a Pharisee trained under Gamaliel who hunted down followers of Jesus. On the Damascus road the risen Jesus asked, ”Saul, Saul, why persecutest thou me?“ Blinded and led into the city, Saul was healed and baptized by Ananias, and the church's fiercest opponent became its missionary to the Gentiles.", "Acts 9:1-22; Acts 22:3-16")]),
       P("Arabia (Nabataea)", 30.3285, 35.4444, "Arabia (modern Jordan)", [
         E(35, 37, "c. AD 35–37", "After his conversion near Damascus, Paul withdraws into Arabia before returning to Damascus and later going up to Jerusalem to visit Cephas (Peter).", "Galatians 1:17-18; Acts 9:23-26")]),
       P("Tarsus", 36.9167, 34.8950, "Cilicia (modern Turkey)", [
@@ -571,7 +588,8 @@
       P("Tyre", 33.2700, 35.1960, "Phoenicia (modern Lebanon)", [
         E(57, 57, "c. AD 57", "Paul stays seven days with the disciples at Tyre, who urge him through the Spirit not to go on to Jerusalem. They all kneel on the beach to pray.", "Acts 21:3-6")]),
       P("Caesarea", 32.5000, 34.8900, "Judean coast", [
-        E(57, 59, "c. AD 57–59", "The prophet Agabus warns Paul in Caesarea. After his arrest in Jerusalem, Paul is held here two years and appeals to Caesar before Festus.", "Acts 21:8-14; Acts 24:27; Acts 25:10-12")]),
+        E(57, 59, "c. AD 57–59", "The prophet Agabus warns Paul in Caesarea. After his arrest in Jerusalem, Paul is held here two years and appeals to Caesar before Festus.", "Acts 21:8-14; Acts 24:27; Acts 25:10-12"),
+        E(57, 59, "c. AD 57–59", "Study note: Caesarea Maritima, built by Herod the Great, was the seat of the Roman governors of Judea. Paul spent two years in custody here, speaking before Felix, Festus and King Agrippa, and his appeal to Caesar led to the voyage to Rome.", "Acts 23:23-35; Acts 24:27; Acts 25:11-12")]),
       P("Sidon", 33.5600, 35.3700, "Phoenicia (modern Lebanon)", [
         E(59, 59, "c. AD 59", "On the voyage to Rome the ship lands at Sidon, and Julius kindly lets Paul visit his friends.", "Acts 27:3")]),
       P("Myra", 36.2590, 29.9850, "Lycia (modern Turkey)", [
@@ -579,7 +597,8 @@
       P("Fair Havens (Crete)", 34.9300, 24.8000, "Southern coast of Crete", [
         E(59, 59, "c. AD 59", "The ship reaches Fair Havens on Crete. Paul warns that the voyage will be dangerous, but the pilot decides to sail on, and a violent storm strikes.", "Acts 27:8-15")]),
       P("Malta", 35.8990, 14.5150, "Central Mediterranean", [
-        E(60, 60, "c. AD 60", "After fourteen days in the storm the ship runs aground on Malta. Paul is unharmed by a viper's bite and heals the father of Publius and others.", "Acts 27:39-28:10")]),
+        E(60, 60, "c. AD 60", "After fourteen days in the storm the ship runs aground on Malta. Paul is unharmed by a viper's bite and heals the father of Publius and others.", "Acts 27:39-28:10"),
+        E(60, 60, "c. AD 60", "Study note: When the storm drove the ship for fourteen days and all hope was lost, an angel told Paul that God would spare everyone on board, and all 276 people reached land safely. The islanders of Malta showed unusual kindness, and Paul stayed three months, healing the sick, before sailing on to Rome.", "Acts 27:20-44; Acts 28:1-11")]),
       P("Syracuse", 37.0600, 15.2900, "Sicily", [
         E(60, 60, "c. AD 60", "From Malta the travelers sail to Syracuse and stay three days.", "Acts 28:11-12")]),
       P("Puteoli", 40.8230, 14.1220, "Bay of Naples, Italy", [
@@ -598,23 +617,44 @@
 
   L({
     key: "be-churches", name: "7 Churches of Revelation", group: "bible-era-6", color: "#d7a8ff",
-    desc: "The seven churches of Asia addressed in Revelation 2-3, joined by a circular route line in the order a messenger would have carried the letters. Each pin card gives the date, the message to that church, and the Scripture reference.",
+    desc: "The seven churches of Asia addressed in Revelation 2-3, joined by a circular route line in the order a messenger would have carried the letters, the old postal route from Ephesus to Laodicea. Each pin card gives the date, the message to that church, and the Scripture reference, followed by study notes on the city and its name, the letter itself (what Christ commends, what He reproves, and what He promises), and a lesson for today.",
     credit: "Revelation is traditionally dated to about AD 95, during the reign of the emperor Domitian.",
     pins: [
       P("Ephesus", 37.9410, 27.3410, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "The church in Ephesus is praised for hard work, endurance and testing false apostles, but is warned that it has left its first love. Those who overcome are promised the tree of life.", "Revelation 2:1-7")]),
+        E(95, 95, "c. AD 95", "The church in Ephesus is praised for hard work, endurance and testing false apostles, but is warned that it has left its first love. Those who overcome are promised the tree of life.", "Revelation 2:1-7"),
+        E(95, 95, "c. AD 95", "City and name: Ephesus was a prosperous harbor city, and its name was understood to mean “desirable.” It was famous for the great temple of Artemis (Diana), and the silversmiths who made silver shrines of Diana stirred up a riot against Paul in the huge theater (Acts 19). The marble Curetes Street, lined with statues of leading citizens, is still visible among the ruins. Over the centuries the harbor silted up, and by about AD 800 Ephesus was no longer a port.", "Revelation 2:1-7"),
+        E(95, 95, "c. AD 95", "The letter: Christ, who holds the seven stars and walks among the seven golden candlesticks, commends Ephesus for its works, labor and patience, for not bearing those who are evil, for testing false apostles and finding them liars, and for hating the deeds of the Nicolaitans, which He also hates. The reproof: “thou hast left thy first love.” The counsel: remember, repent, and do the first works, or the candlestick will be removed. The promise to the one who overcomes: to eat of the tree of life in the paradise of God.", "Revelation 2:1-7"),
+        E(95, 95, "c. AD 95", "Study note: Each of the seven letters follows the same pattern: a description of Christ, a commendation, a reproof, counsel, and a promise to the overcomer. Ephesus shows a church that still worked hard and knew right from wrong, yet had cooled from its first warm love for Jesus. Read as a picture of church history, many Bible teachers see Ephesus as the apostolic church of the first century, up to about AD 100.", "Revelation 2:1-7")]),
       P("Smyrna", 38.4192, 27.1384, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "The church in Smyrna is told that it is rich despite its poverty and suffering, and is urged to be faithful unto death to receive the crown of life.", "Revelation 2:8-11")]),
+        E(95, 95, "c. AD 95", "The church in Smyrna is told that it is rich despite its poverty and suffering, and is urged to be faithful unto death to receive the crown of life.", "Revelation 2:8-11"),
+        E(95, 95, "c. AD 95", "City and name: Smyrna is linked with myrrh, the sweet-smelling spice used for burial, so its name suggests a fragrant offering. Today the city is called Izmir, and only a small part of ancient Smyrna remains. Polycarp, an early leader of the church in Smyrna, was martyred there about AD 155 because he would not deny Christ.", "Revelation 2:8-11"),
+        E(95, 95, "c. AD 95", "The letter: Christ, the first and the last, who was dead and is alive, says, “I know thy works, and tribulation, and poverty, (but thou art rich).” He warns that some will be put in prison and have tribulation ten days, and urges, “be thou faithful unto death, and I will give thee a crown of life.” The overcomer “shall not be hurt of the second death.” Smyrna is one of only two churches that receive no reproof.", "Revelation 2:8-11"),
+        E(95, 95, "c. AD 95", "Study note: Hard times can purify faith: those who stand firm in trouble need to know what they believe and why. Read as a picture of church history, many Bible teachers see Smyrna as the persecuted church from about AD 100 to 313, ending with the severe persecution under the emperor Diocletian (AD 303–313).", "Revelation 2:8-11")]),
       P("Pergamum", 39.1320, 27.1840, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "Pergamum, where Satan's throne is, is commended for holding to Christ's name even when Antipas was killed, but is rebuked for tolerating false teaching.", "Revelation 2:12-17")]),
+        E(95, 95, "c. AD 95", "Pergamum, where Satan's throne is, is commended for holding to Christ's name even when Antipas was killed, but is rebuked for tolerating false teaching.", "Revelation 2:12-17"),
+        E(95, 95, "c. AD 95", "City and name: Pergamum, whose name suggests “elevation,” was the old royal capital of the Attalid kingdom and an important city of the Roman province of Asia. It had a great altar to Zeus, temples of the emperor, and a famous healing shrine of Asclepius, whose sign was a serpent coiled around a pole. Christ calls it the place “where Satan’s seat is.”", "Revelation 2:12-17"),
+        E(95, 95, "c. AD 95", "The letter: Christ, who has the sharp sword with two edges, commends them: “thou holdest fast my name, and hast not denied my faith,” even when Antipas, His faithful martyr, was killed. The reproof: some held the doctrine of Balaam, who taught Balak to put a stumbling block before Israel, and some held the doctrine of the Nicolaitans. The counsel: repent. The promise to the overcomer: hidden manna, a white stone, and a new name written on it.", "Revelation 2:12-17"),
+        E(95, 95, "c. AD 95", "Study note: The warning is against compromise, mixing the worship of God with the ways of the world around us. Read as a picture of church history, many Bible teachers see Pergamum as the period after AD 313, when the church was favored by the Roman Empire and compromise became a danger.", "Revelation 2:12-17")]),
       P("Thyatira", 38.9210, 27.8360, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "Thyatira is praised for love, faith, service and growing deeds, but rebuked for tolerating the false prophetess Jezebel. Those who overcome are promised authority and the morning star.", "Revelation 2:18-29")]),
+        E(95, 95, "c. AD 95", "Thyatira is praised for love, faith, service and growing deeds, but rebuked for tolerating the false prophetess Jezebel. Those who overcome are promised authority and the morning star.", "Revelation 2:18-29"),
+        E(95, 95, "c. AD 95", "City and name: Thyatira was a working city known for its trade guilds and purple dye. Lydia, “a seller of purple, of the city of Thyatira,” heard Paul preach at Philippi and opened her heart to the Lord (Acts 16:14). The name has been understood to mean “sweet savor of labor.”", "Revelation 2:18-29"),
+        E(95, 95, "c. AD 95", "The letter: Christ, the Son of God, whose eyes are like a flame of fire and whose feet are like fine brass, commends their works, charity, service, faith and patience, and says their last works were more than the first. The rebuke: they tolerated “that woman Jezebel,” who called herself a prophetess and taught God’s servants to commit fornication and eat things sacrificed to idols, though God gave her space to repent. To the rest He says, “hold fast till I come,” the first of the letters to point ahead to Christ’s coming. The overcomer is promised power over the nations and the morning star.", "Revelation 2:18-29"),
+        E(95, 95, "c. AD 95", "Study note: Love and service are good, but they do not excuse putting up with teaching that leads people away from God. Read as a picture of church history, many Bible teachers see Thyatira as the long medieval period of the church.", "Revelation 2:18-29")]),
       P("Sardis", 38.4883, 28.0400, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "Sardis has a reputation for being alive but is dead. It is told to wake up and strengthen what remains. Those who overcome will walk with Christ in white.", "Revelation 3:1-6")]),
+        E(95, 95, "c. AD 95", "Sardis has a reputation for being alive but is dead. It is told to wake up and strengthen what remains. Those who overcome will walk with Christ in white.", "Revelation 3:1-6"),
+        E(95, 95, "c. AD 95", "City and name: Sardis was built on a steep hill that seemed impossible to capture, yet it was taken more than once when its watchmen were careless. Its ruins include a great temple of Artemis and a large ancient synagogue. The name has been understood to mean “that which remains,” or renewal.", "Revelation 3:1-6"),
+        E(95, 95, "c. AD 95", "The letter: Christ, who has the seven Spirits of God and the seven stars, says, “thou hast a name that thou livest, and art dead.” The counsel: be watchful and strengthen the things which remain, remember how thou hast received and heard, hold fast and repent, or He will come as a thief. Yet a few names in Sardis had not defiled their garments, and they shall walk with Him in white. The overcomer is clothed in white raiment, and Christ will not blot his name out of the book of life.", "Revelation 3:1-6"),
+        E(95, 95, "c. AD 95", "Study note: A good reputation is not the same as a living faith, and a church must stay awake. Read as a picture of church history, many Bible teachers see Sardis as the Reformation era, a time of renewal that still needed to finish returning fully to God’s Word.", "Revelation 3:1-6")]),
       P("Philadelphia", 38.3500, 28.5170, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "Philadelphia, though it has little strength, has kept Christ's word. It is promised an open door and protection in the coming hour of trial.", "Revelation 3:7-13")]),
+        E(95, 95, "c. AD 95", "Philadelphia, though it has little strength, has kept Christ's word. It is promised an open door and protection in the coming hour of trial.", "Revelation 3:7-13"),
+        E(95, 95, "c. AD 95", "City and name: Philadelphia means “brotherly love.” It was founded by Attalus II of Pergamum, who was known for his love for his brother Eumenes, and it stood at a gateway through the mountains, like an open door between regions.", "Revelation 3:7-13"),
+        E(95, 95, "c. AD 95", "The letter: Christ, who is holy and true and has the key of David, says, “I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word, and hast not denied my name.” There is no reproof. He promises to keep them from the hour of temptation and says, “Behold, I come quickly: hold that fast which thou hast, that no man take thy crown.” The overcomer will be made a pillar in the temple of God and will receive the name of God, the name of the New Jerusalem, and Christ’s new name.", "Revelation 3:7-13"),
+        E(95, 95, "c. AD 95", "Study note: Little strength is no barrier when a church keeps Christ’s word. Read as a picture of church history, many Bible teachers see Philadelphia as a later period of brotherly love, Bible societies and worldwide missions, when the Scriptures went out through an open door.", "Revelation 3:7-13")]),
       P("Laodicea", 37.8360, 29.1070, "Asia (modern Turkey)", [
-        E(95, 95, "c. AD 95", "Laodicea is rebuked as lukewarm and as claiming to be rich while being wretched and poor. Christ stands at the door and knocks, and promises the one who overcomes a seat on his throne.", "Revelation 3:14-22")])
+        E(95, 95, "c. AD 95", "Laodicea is rebuked as lukewarm and as claiming to be rich while being wretched and poor. Christ stands at the door and knocks, and promises the one who overcomes a seat on his throne.", "Revelation 3:14-22"),
+        E(95, 95, "c. AD 95", "City and name: Laodicea was founded by the Seleucid king Antiochus II and named after his wife Laodice. It was a wealthy banking city, known for its medical school and an eye salve. It was badly damaged by an earthquake about AD 60 and rebuilt with its own money, which fits the boast “I am rich, and increased with goods, and have need of nothing.” Nearby Hierapolis had hot springs and Colossae had cold water, but the water piped to Laodicea arrived lukewarm. The name has been understood to mean “judgment of the people.”", "Revelation 3:14-22"),
+        E(95, 95, "c. AD 95", "The letter: Christ, the Amen, the faithful and true witness, says they are neither cold nor hot but lukewarm, and He will spue them out of His mouth. Laodicea is the only one of the seven churches that receives no commendation. They say they are rich, but they are “wretched, and miserable, and poor, and blind, and naked.” His counsel: buy gold tried in the fire, white raiment, and eyesalve. “As many as I love, I rebuke and chasten: be zealous therefore, and repent.” “Behold, I stand at the door, and knock.” The overcomer will sit with Him on His throne.", "Revelation 3:14-22"),
+        E(95, 95, "c. AD 95", "Study note: Having much, or knowing much, is not the same as having Jesus at the center of our lives. He never forces the door; He knocks and waits to be welcomed in. Read as a picture of church history, many Bible teachers see Laodicea as the last period of the church, from about AD 1844 to the present.", "Revelation 3:14-22")])
     ],
     routes: [
       { name: "Circuit of the seven churches", color: "#d7a8ff", loop: true, stops: ["Ephesus", "Smyrna", "Pergamum", "Thyatira", "Sardis", "Philadelphia", "Laodicea"] }
@@ -884,6 +924,7 @@
         E(-536, -444, "c. 536–444 BC", "Adversaries in Samaria and neighboring districts, later led by Sanballat and Tobiah, oppose the rebuilding of both the Temple and Jerusalem's walls.", "Ezra 4:1-24; Nehemiah 4:1-8")]),
       P("Jerusalem (Rebuilt Temple & Walls)", 31.7767, 35.2345, "Yehud / Judea", [
         E(-537, -516, "537–516 BC", "Zerubbabel and Jeshua rebuild the altar and lay the Temple foundation. Encouraged by the prophets Haggai and Zechariah, the Second Temple is completed and dedicated in 516 BC.", "Ezra 3:1-13; Ezra 6:14-18; Haggai 1-2; Zechariah 1-8"),
+        E(-520, -516, "520–516 BC", "Study note: Haggai preached in 520 BC, in the second year of King Darius, urging the returned exiles to stop caring only for their own houses and to rebuild the LORD's house. He promised, ”The glory of this latter house shall be greater than of the former.“ Zechariah, his contemporary, encouraged the builders with night visions and promised that Zerubbabel would finish the Temple, and he foretold a humble king coming to Zion ”riding upon an ass.“", "Haggai 1:1-8; Haggai 2:9; Zechariah 4:9; Zechariah 9:9"),
         E(-458, -458, "458 BC", "Ezra arrives in Jerusalem, leads the people in confession, and restores public instruction in the Law of Moses.", "Ezra 7:8-10; Ezra 9-10"),
         E(-444, -444, "444 BC", "Nehemiah inspects the broken walls by night and organizes the families to rebuild Jerusalem's walls in fifty-two days, followed by Ezra's public reading of the Law.", "Nehemiah 2:11-6:16; Nehemiah 8:1-12")])
     ],
@@ -974,7 +1015,8 @@
         E(-1446, -1406, "c. 1446–1406 BC", "Moses writes the five books of the Law—Genesis, Exodus, Leviticus, Numbers, and Deuteronomy—during the wilderness journey from Mount Sinai to the plains of Moab.", "Exodus 24:4; Deuteronomy 31:9, 24")]),
       P("Jerusalem (Psalms, Proverbs, Isaiah & James)", 31.7767, 35.2345, "Judea", [
         E(-1000, -700, "c. 1000–700 BC", "David, Solomon, and prophets such as Isaiah compose many Psalms, Proverbs, Ecclesiastes, Song of Songs, and prophetic scrolls in Jerusalem.", "Psalm 72:20; Proverbs 1:1; Isaiah 1:1"),
-        E(45, 49, "c. AD 45–49", "James, the brother of Jesus and leader of the Jerusalem church, writes the Epistle of James to Jewish believers scattered among the nations.", "James 1:1; Acts 15:13")]),
+        E(45, 49, "c. AD 45–49", "James, the brother of Jesus and leader of the Jerusalem church, writes the Epistle of James to Jewish believers scattered among the nations.", "James 1:1; Acts 15:13"),
+         E(45, 48, "c. AD 45–48", "Study note: James, the brother of Jesus and a leader of the Jerusalem church, wrote from Jerusalem around AD 45–48 to the twelve tribes scattered abroad. Many consider it the earliest New Testament letter. It is a practical letter about faith in action, teaching that faith without works is dead, warning against favoritism toward the rich, and urging believers to be doers of the word and not hearers only, to bridle the tongue, and to pray in times of trouble.", "James 1:1; James 1:22; James 2:1-5; James 2:14-17; James 5:13-16")]),
       P("Anathoth & Egypt (Jeremiah & Lamentations)", 31.8140, 35.2630, "Benjamin near Jerusalem", [
         E(-627, -585, "c. 627–585 BC", "Jeremiah dictates his prophecies to his scribe Baruch in Judah and composes Lamentations after Jerusalem falls, before continuing his ministry in Egypt.", "Jeremiah 1:1; Jeremiah 36:1-4; Lamentations 1:1")]),
       P("Babylon & Kebar Canal (Ezekiel & Daniel)", 32.5363, 44.4208, "Babylonia (modern Iraq)", [
@@ -982,18 +1024,26 @@
       P("Susa (Book of Esther)", 32.1890, 48.2430, "Persia (modern Iran)", [
         E(-470, -460, "c. 470–460 BC", "The account of Esther, Mordecai, and the deliverance of the Jewish people in Persia is recorded with detailed knowledge of the royal palace at Susa.", "Esther 1:1-2; Esther 9:20-32")]),
       P("Antioch of Syria (Galatians & Gospel of Matthew)", 36.2000, 36.1600, "Syria", [
-        E(48, 60, "c. AD 48–60", "Paul likely writes Galatians from Antioch before the Jerusalem Council, and early tradition associates Antioch with the circulation of the Gospel of Matthew.", "Galatians 1:1-2; Acts 11:26; Matthew 1:1")]),
+        E(48, 60, "c. AD 48–60", "Paul likely writes Galatians from Antioch before the Jerusalem Council, and early tradition associates Antioch with the circulation of the Gospel of Matthew.", "Galatians 1:1-2; Acts 11:26; Matthew 1:1"),
+        E(48, 60, "c. AD 48–60", "Study note: Paul wrote Galatians to churches he had founded in Galatia because teachers were insisting that Gentile believers must be circumcised and keep the law of Moses. He defended the gospel he had received from Christ and taught that people are justified by faith in Christ, not by works of the law.", "Galatians 1:6-12; Galatians 2:16; Galatians 3:1-5")]),
       P("Corinth (1 & 2 Thessalonians, Romans)", 37.9060, 22.8800, "Achaia (Greece)", [
-        E(51, 57, "c. AD 51–57", "During his eighteen-month stay in Corinth Paul writes 1 and 2 Thessalonians, and on his later visit he dictates the Epistle to the Romans with Phoebe of Cenchreae carrying the letter.", "1 Thessalonians 1:1; Romans 16:1, 23")]),
+        E(51, 57, "c. AD 51–57", "During his eighteen-month stay in Corinth Paul writes 1 and 2 Thessalonians, and on his later visit he dictates the Epistle to the Romans with Phoebe of Cenchreae carrying the letter.", "1 Thessalonians 1:1; Romans 16:1, 23"),
+        E(51, 57, "c. AD 51–57", "Study note: Paul wrote 1 and 2 Thessalonians from Corinth during his second journey, soon after leaving Thessalonica, to encourage new believers facing persecution and to teach them about the Lord's return; in the second letter he corrected the claim that the day of the Lord had already come. He wrote Romans from Corinth near the end of his third journey, explaining the gospel of salvation by faith for Jew and Gentile and asking the Roman church to support his planned journey to Spain.", "1 Thessalonians 3:1-6; 2 Thessalonians 2:1-3; Romans 1:15-17; Romans 15:23-28")]),
       P("Ephesus (1 Corinthians, Gospel & Letters of John)", 37.9410, 27.3410, "Asia (modern Turkey)", [
         E(55, 55, "c. AD 55", "While ministering in Ephesus for nearly three years, Paul writes 1 Corinthians to address divisions and questions in the church at Corinth.", "1 Corinthians 16:8; Acts 19:8-10"),
-        E(85, 95, "c. AD 85–95", "Early church writers report that the apostle John settled in Ephesus in his later years, where his Gospel and three letters (1, 2, and 3 John) were written.", "John 20:31; 1 John 1:1-4")]),
+        E(55, 55, "c. AD 55", "Study note: Paul wrote 1 Corinthians from Ephesus after hearing of quarrels in the church at Corinth, and he answered questions the Corinthians had sent him about marriage, food offered to idols, worship and the resurrection. The letter includes the well-known chapter on love (1 Corinthians 13) and Paul's summary of the gospel: Christ died for our sins, was buried, and rose again the third day.", "1 Corinthians 1:11; 1 Corinthians 7:1; 1 Corinthians 13; 1 Corinthians 15:3-4"),
+        E(85, 95, "c. AD 85–95", "Early church writers report that the apostle John settled in Ephesus in his later years, where his Gospel and three letters (1, 2, and 3 John) were written.", "John 20:31; 1 John 1:1-4"),
+         E(85, 90, "c. AD 85–90", "Study note: The aging apostle John wrote 1 John from Ephesus around AD 85–90 to believers he loved as little children. He wrote so that they might know they have eternal life, and to guard them against early teachers who denied that Jesus Christ had come in the flesh. He reminds them of what was from the beginning, which the apostles heard, saw and handled, and teaches that God is light and God is love, so those who know Him walk in the light and love one another.", "1 John 1:1-3; 1 John 2:22-23; 1 John 4:1-3; 1 John 4:7-8; 1 John 5:13")]),
       P("Philippi / Macedonia (2 Corinthians & 1 Timothy)", 41.0130, 24.2860, "Macedonia (Greece)", [
-        E(55, 64, "c. AD 55–64", "Traveling through Macedonia after leaving Ephesus, Paul writes 2 Corinthians after meeting Titus, and later sends 1 Timothy to guide the church in Ephesus.", "2 Corinthians 2:13; 2 Corinthians 7:5; 1 Timothy 1:3")]),
+        E(55, 64, "c. AD 55–64", "Traveling through Macedonia after leaving Ephesus, Paul writes 2 Corinthians after meeting Titus, and later sends 1 Timothy to guide the church in Ephesus.", "2 Corinthians 2:13; 2 Corinthians 7:5; 1 Timothy 1:3"),
+        E(55, 64, "c. AD 55–64", "Study note: Paul wrote 2 Corinthians from Macedonia after Titus brought news that the church had responded well to his earlier, painful letter. He wrote to express his relief and joy, to defend his ministry as an apostle, and to encourage the collection for the poor believers in Jerusalem.", "2 Corinthians 2:12-13; 2 Corinthians 7:5-7; 2 Corinthians 8:1-4")]),
       P("Caesarea Maritima (Luke's Research)", 32.5000, 34.8900, "Judean coast", [
         E(58, 60, "c. AD 58–60", "While Paul is held in custody at Caesarea for two years, Luke has opportunity to interview eyewitnesses in Judea and Galilee for his Gospel and the Book of Acts.", "Luke 1:1-4; Acts 24:27")]),
       P("Rome (Prison Epistles, Mark, Acts & 1–2 Peter)", 41.9028, 12.4964, "Italy", [
-        E(60, 67, "c. AD 60–67", "During his Roman imprisonments Paul writes Ephesians, Philippians, Colossians, Philemon, and 2 Timothy. Luke completes Acts, Mark records Peter's preaching, and Peter writes from Rome (called Babylon).", "Ephesians 3:1; Philippians 1:13; 2 Timothy 1:17; 1 Peter 5:13; Acts 28:30-31")]),
+        E(60, 67, "c. AD 60–67", "During his Roman imprisonments Paul writes Ephesians, Philippians, Colossians, Philemon, and 2 Timothy. Luke completes Acts, Mark records Peter's preaching, and Peter writes from Rome (called Babylon).", "Ephesians 3:1; Philippians 1:13; 2 Timothy 1:17; 1 Peter 5:13; Acts 28:30-31"),
+        E(60, 67, "c. AD 60–67", "Study note: Paul wrote Ephesians and Philippians while a prisoner, chained for the gospel. Ephesians teaches that Jews and Gentiles are united in Christ and calls believers to live worthy of their calling and to put on the whole armor of God. Philippians is a joyful thank-you letter to the church at Philippi for the gift it sent by Epaphroditus, urging them to rejoice in the Lord always.", "Ephesians 3:1; Ephesians 6:10-11; Philippians 1:3-7; Philippians 4:4, 18"),
+         E(62, 64, "c. AD 62–64", "Study note: Peter wrote 1 Peter from Rome, which he calls Babylon, around AD 62–64, as pressure on believers in the empire was rising. He wrote to Christians scattered across Pontus, Galatia, Cappadocia, Asia and Bithynia to encourage them as strangers and pilgrims, to stand firm in the true grace of God through fiery trials, and to live holy lives so that their good conduct would answer those who spoke against them.", "1 Peter 1:1; 1 Peter 1:6-7; 1 Peter 2:11-12; 1 Peter 4:12-16; 1 Peter 5:12-13"),
+         E(65, 67, "c. AD 65–67", "Study note: Peter wrote 2 Peter from Rome around AD 65–67, near the end of his life, knowing that he would soon put off his earthly tent. It is his final letter, warning believers against false teachers who would secretly bring in destructive teachings, and pointing to the certainty of Scripture, which came not by the will of man but as holy men of God spoke as they were moved by the Holy Ghost. He also assures readers that the Lord is not slack concerning His promise and calls them to grow in grace.", "2 Peter 1:13-14; 2 Peter 1:16-21; 2 Peter 2:1-3; 2 Peter 3:9; 2 Peter 3:18")]),
       P("Island of Patmos (Book of Revelation)", 37.3167, 26.5500, "Aegean Sea (Greece)", [
         E(95, 95, "c. AD 95", "Exiled to the rocky island of Patmos because of the word of God and the testimony of Jesus, the apostle John receives and writes the visions of the Book of Revelation.", "Revelation 1:9-11")])
     ]
@@ -1308,6 +1358,44 @@
     } catch (e) {}
   }
 
+  // GS-306: Will's original Batch 2 illustrations (copyright-free), via the shared Bible Scene Pictures helper.
+  var SCENE_PICS = {
+    "be-flood-babel|Plain of Shinar & Tower of Babel": { src: "babel-tower-scattering.jpg", title: "The Tower of Babel & the Scattering of the Nations",
+      ref: "Genesis 11:1\u20139",
+      caption: "The whole earth was of one language, and the people built a city and a tower whose top reached unto heaven. The LORD confounded their language and scattered them abroad upon the face of all the earth." },
+    "cp-exodus-route-traditional-sites|Red Sea Crossing": { src: "red-sea-crossing.jpg", title: "Israel Crosses the Red Sea on Dry Ground",
+      ref: "Exodus 14:21\u201329",
+      caption: "Moses stretched out his hand over the sea, and the LORD caused the sea to go back and made the sea dry land. The children of Israel went through the midst of the sea on dry ground, with the waters a wall unto them on their right hand and on their left." },
+    "cp-exodus-route-traditional-sites|Mount Sinai (Jabal Musa)": { src: "mount-sinai-ten-commandments.jpg", title: "Mount Sinai \u00b7 The LORD Descends in Fire & Gives the Law",
+      ref: "Exodus 19:16\u201320; 20:1\u201317",
+      caption: "Mount Sinai was altogether on a smoke, because the LORD descended upon it in fire, and the LORD spoke the Ten Commandments to Israel and made His covenant with them." },
+    "be-joshua|Jericho": { src: "jericho-walls-falling.jpg", title: "The Walls of Jericho Fall Flat",
+      ref: "Joshua 6:1\u201320",
+      caption: "On the seventh day the priests blew the trumpets, the people shouted with a great shout, and the wall of Jericho fell down flat, so that the people went up into the city." },
+    "be-exile|Babylon": { src: "daniel-lions-den-babylon.jpg", title: "Daniel in the Lions' Den in Babylon",
+      ref: "Daniel 6:16\u201323",
+      caption: "Daniel, carried to Babylon in the exile, was cast into the den of lions for praying to his God. \"My God hath sent his angel, and hath shut the lions' mouths, that they have not hurt me.\" (Dan 6:22)" },
+    "be-bible-books|Babylon & Kebar Canal (Ezekiel & Daniel)": { src: "daniel-lions-den-babylon.jpg", title: "Daniel in the Lions' Den in Babylon",
+      ref: "Daniel 6:16\u201323",
+      caption: "During the Babylonian exile Daniel served in the royal courts of Babylon and was kept safe by God's angel in the den of lions." },
+    "be-apostles|Jerusalem (Pentecost)": { src: "pentecost-upper-room.jpg", title: "The Day of Pentecost \u00b7 The Holy Spirit in the Upper Room",
+      ref: "Acts 2:1\u20134",
+      caption: "When the day of Pentecost was fully come, there came a sound from heaven as of a rushing mighty wind, and cloven tongues like as of fire sat upon each of them, and they were all filled with the Holy Ghost." },
+    "be-paul|Athens": { src: "paul-mars-hill-athens.jpg", title: "Paul on Mars Hill (the Areopagus), Athens",
+      ref: "Acts 17:16\u201334",
+      caption: "Paul stood in the midst of Mars' hill and declared to the Athenians the God \"whom therefore ye ignorantly worship\", the Lord of heaven and earth who \"giveth to all life, and breath, and all things.\"" }
+  };
+  function scenePicHtml(item) {
+    var one = root.GsaBibleScenePicHtml;
+    if (!one) return "";
+    var key = (item.beLayer || item.xlKey || "") + "|" + (item.name || "");
+    var pic = SCENE_PICS[key];
+    var html = pic ? one(pic) : "";
+    // GS-309: Batches 3-5 scene pictures.
+    if (root.GsaBibleScenesHtml) html += root.GsaBibleScenesHtml("era:" + key);
+    return html;
+  }
+
   var loader = {
     add: function (Lr, s, api) {
       var def = byLayer[Lr.key];
@@ -1340,6 +1428,8 @@
           return '<span class="be-legend-item"><i style="background:' + esc(r.color) + '"></i>' + esc(r.name) + "</span>";
         }).join("") + "</span>");
       }
+      var pic = scenePicHtml(item);
+      if (pic) out.push(pic);
       if (def.credit) out.push('<span class="gsx-card-credit">' + esc(def.credit) + "</span>");
       return out.map(function (x) { return "<br>" + x; }).join("");
     }

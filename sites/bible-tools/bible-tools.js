@@ -19,7 +19,7 @@
     { key: "btl-kings-prophets", name: "Kings & Prophets Synchronism", group: CAT_ID, sub: "Study Tools & Timelines", color: "#22c55e",
       desc: "Side-by-side Israel & Judah kings (1050–586 BC) with dynasties, co-regencies, Did Right/Did Evil ratings, and aligned prophets." },
     { key: "btl-parallel-timeline", name: "Parallel Bible & World History Timeline", group: CAT_ID, sub: "Study Tools & Timelines", color: "#38bdf8",
-      desc: "Synchronized 4-track timeline (4004 BC – AD 100) comparing Biblical Eras, Reigns, Bible Books Written, and World Empires." },
+      desc: "Synchronized 4-track timeline (4004 BC – Present) comparing Biblical Eras, Reigns, Bible Books Written, and World Empires." },
     { key: "btl-genealogy", name: "Genealogy & Lifespan Overlap Bars", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
       desc: "Family trees (Matthew vs. Luke, 12 Tribes, House of David, Herodians), BFS Connection Finder across 2,500+ Biblical people, and scaled Genesis 5 & 11 lifespan overlap bars." },
     { key: "btl-distance", name: "Distance & Travel-Time Calculator", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f59e0b",
@@ -29,7 +29,21 @@
     { key: "btl-smart-search", name: "Smart Search (Verse, Topic, Modern & 30 km)", group: CAT_ID, sub: "Study Tools & Timelines", color: "#06b6d4",
       desc: "Search 1,335 Biblical places, modern site names (Tell Balata), 8,742 verse mentions, and topics with Nearby Biblical Places within 30 km." },
     { key: "btl-guided-stories", name: "Guided Study & Kids Story Mode", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f43f5e",
-      desc: "Step-by-step interactive 3D tours: Kids 'Start at the Beginning' (20 stops), Life of Jesus (12 sessions), Footsteps of Paul, and Where God Dwells." }
+      desc: "Step-by-step interactive 3D tours: Kids 'Start at the Beginning' (20 stops), Life of Jesus (12 sessions), Footsteps of Paul, and Where God Dwells." },
+    { key: "btl-tabernacle-priesthood", name: "Tabernacle & Priesthood Study Tool", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f59e0b",
+      desc: "Walk through the Tabernacle built at Mount Sinai (c. 1445 BC): Outer Court (Gate, Brazen Altar, Laver), Holy Place (Lampstand, Showbread, Incense Altar), and Most Holy Place (Veil, Ark, Mercy Seat, Day of Atonement), with how each points to Christ as Great High Priest (Hebrews 4–10)." },
+    { key: "btl-messianic-prophecies", name: "Messianic Prophecies Fulfilled", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "27 classic Old Testament prophecies of the Messiah side by side with their New Testament fulfillments, grouped by Lineage & Birth, Ministry & Character, Betrayal & Trial, Crucifixion & Burial, and Resurrection & Ascension. Filterable and searchable, with KJV reading buttons." },
+    { key: "btl-revelation-ot-roots", name: "Old Testament Roots of Revelation", group: CAT_ID, sub: "Study Tools & Timelines", color: "#f97316",
+      desc: "32 Revelation symbols set beside their Old Testament roots, grouped by Sanctuary & Worship, Creation & Eden, Exodus & Plagues, Prophets & Kingdoms, and New Jerusalem: lampstands, living creatures, the slain Lamb, hidden manna, the tree of life, the plagues, Daniel's beasts, Babylon, and the river of life. Scripture-to-Scripture study with category filters, search and KJV reading buttons." },
+    { key: "btl-seven-churches-compare", name: "Seven Churches Side-by-Side Study Table", group: CAT_ID, sub: "Study Tools & Timelines", color: "#eab308",
+      desc: "Revelation 2–3 side by side: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea compared by city and first-century setting, Christ's title, commendation, warning or reproof, call to action, and promise to overcomers. Focus on one church for class, with search and KJV reading buttons." },
+    { key: "btl-image-gallery", name: "Bible Image Gallery", group: CAT_ID, sub: "Study Tools & Timelines", color: "#ec4899",
+      desc: "Browse and search every Bible painting on the site by era or topic. Open a full-screen slideshow with auto-play, or show a painting's pin on the map." },
+    { key: "btl-presentation-mode", name: "Presentation Mode + Laser Pointer", group: CAT_ID, sub: "Study Tools & Timelines", color: "#ef4444",
+      desc: "Hide the menus for a clean TV or projector view. Use a red laser pointer or a spotlight to teach; press Escape to exit." },
+    { key: "btl-jesus-genealogy", name: "Jesus, Mary & Joseph Genealogy Family Trees", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "Visual family trees of Jesus, Mary, and Joseph: Matthew 1 follows Joseph’s legal and royal line through Solomon, and Luke 3 follows Mary’s biological line through Nathan, back to Adam and God." },
   ];
 
   var defByKey = {};
@@ -276,6 +290,21 @@
    * TOOL 1: Kings & Prophets Side-by-Side Synchronism (1050–586 BC)
    * ========================================================================= */
   var kpTimer = null;
+  function studyPic(key, compact) {
+    return root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html(key, compact !== false) : "";
+  }
+  function studyPlacePic(name, lat, lon) {
+    return root.GsaBibleStudyPic ? root.GsaBibleStudyPic.placeHtml(name, lat, lon, true) : "";
+  }
+  function searchPic(rec) {
+    if (!root.GsaBibleStudyPic) return "";
+    if (rec.picLayer) {
+      var h = root.GsaBibleStudyPic.eventHtml(rec.picLayer, rec.name, true);
+      if (h) return h;
+    }
+    return studyPlacePic(rec.kind === "Place" ? rec.name : "", rec.lat, rec.lon);
+  }
+
   function openKingsProphets() {
     var key = "btl-kings-prophets";
     var p = createPanel(key, "Kings & Prophets Synchronism (1050–586 BC)", { wide: true });
@@ -376,6 +405,13 @@
             return '<span class="btl-badge btl-badge-prophet" title="' + esc(pr.note + " (" + pr.ref + ")") + '">Prophet ' + esc(pr.name) + ' (' + esc(pr.dateLabel) + ')</span>';
           }).join("") + '</div>';
         }
+        var activePictures = actUnited.concat(actIsr, actJud, actPro);
+        var seenPictures = {};
+        html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + activePictures.map(function (k) {
+          if (seenPictures[k.name]) return "";
+          seenPictures[k.name] = true;
+          return '<div style="flex:1 1 120px;min-width:0;"><strong>' + esc(k.name) + '</strong>' + studyPic("btl-kings-prophets|" + k.name) + '</div>';
+        }).join("") + '</div>';
         activeBox.innerHTML = html;
 
         function renderCol(list, el, accent) {
@@ -388,6 +424,7 @@
               '</div>' +
               '<div class="btl-meta">' + esc(k.dateLabel) + ' · ' + esc(k.dynasty) + ' · Capital: ' + esc(k.capital) + '</div>' +
               (k.coreg ? '<div class="btl-meta" style="color:#fcd34d;">Co-regency / Rival: ' + esc(k.coreg) + '</div>' : '') +
+              studyPic("btl-kings-prophets|" + k.name) +
               '<div class="btl-note">' + esc(k.note) + '</div>' +
               '<div class="btl-ref">' + esc(k.ref) + '</div>' +
             '</button>';
@@ -432,11 +469,11 @@
   }
 
   /* =========================================================================
-   * TOOL 2: Parallel Bible + World History Multi-Track Timeline (4004 BC – AD 100)
+   * TOOL 2: Parallel Bible + World History Multi-Track Timeline (4004 BC – Present)
    * ========================================================================= */
   function openParallelTimeline() {
     var key = "btl-parallel-timeline";
-    var p = createPanel(key, "Parallel Bible & World History Timeline (4004 BC – AD 100)", { wide: true });
+    var p = createPanel(key, "Parallel Bible & World History Timeline (4004 BC – Present)", { wide: true });
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading multi-track timeline...</div>';
 
@@ -457,8 +494,13 @@
             '<button type="button" class="btl-btn is-muted btl-pt-z" data-z="1">1×</button>' +
             '<button type="button" class="btl-btn is-active btl-pt-z" data-z="2">2×</button>' +
             '<button type="button" class="btl-btn is-muted btl-pt-z" data-z="4">4×</button>' +
+            '<button type="button" class="btl-btn btl-pt-jump" data-jump="start" title="Scroll to Creation">Creation</button>' +
+            '<button type="button" class="btl-btn btl-pt-jump" data-jump="post100" title="Scroll to the AD 100 – Present Church History bands">AD 100 – Present</button>' +
           '</div>' +
         '</div>' +
+        '<div class="btl-pt-band-legend" aria-label="Church History era bands, AD 100 to Present">' + (Array.isArray(data.churchBands) ? data.churchBands : []).map(function (b) {
+          return '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + studyPic("btl-parallel-church|" + b.label) + '</span>';
+        }).join("") + '</div>' +
         '<div class="btl-pt-wrap"></div>' +
         '<div class="btl-card btl-pt-detail"><div class="btl-meta">Click any timeline bar to fly the 3D globe to its region and view dated details.</div></div>' +
         '<div class="btl-credit">' + esc(data.credit) + '</div>';
@@ -486,8 +528,10 @@
             '<span class="btl-badge ' + badgeCls(it.badge) + '">' + esc(it.badge) + '</span>' +
           '</div>' +
           '<div class="btl-meta">' + esc(it.dl) + ' · ' + esc(it.region) + '</div>' +
+          studyPic("btl-parallel-timeline|" + it.name, false) +
           '<div class="btl-note">' + esc(it.summary) + '</div>' +
-          (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '');
+          (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '') +
+          (it.name === "Birth of Jesus in Bethlehem" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
 
         clearToolEntities(key);
         if (viewerRef && root.Cesium && typeof it.lat === "number") {
@@ -515,11 +559,21 @@
         var widthPx = Math.round(920 * zoom);
         function xOf(y) { return Math.max(0, Math.min(widthPx - 6, ((y - minY) / span) * widthPx)); }
 
-        var ticks = [-4000, -3500, -3000, -2500, -2000, -1500, -1000, -500, 0, 100];
+        var ticks = [-4000, -3500, -3000, -2500, -2000, -1500, -1000, -500, 0, 100, 500, 1000, 1500, 1900, 2026];
         var html = '<div style="width:' + widthPx + 'px;">';
         html += '<div class="btl-pt-axis">' + ticks.map(function (t) {
-          return '<span class="btl-pt-tick" style="left:' + xOf(t) + 'px;">' + esc(t === 0 ? "1 BC/AD" : fmtYear(t)) + '</span>';
+          return '<span class="btl-pt-tick" style="left:' + xOf(t) + 'px;">' + esc(t === 0 ? "1 BC/AD" : (t >= 2026 ? "Present" : fmtYear(t))) + '</span>';
         }).join("") + '</div>';
+
+        // GS-283: four dated Church History era bands from AD 100 to Present.
+        var bands = Array.isArray(data.churchBands) ? data.churchBands : [];
+        if (bands.length) {
+          html += '<div class="btl-pt-bands" aria-label="Church History era bands, AD 100 to Present">' + bands.map(function (b) {
+            var l = xOf(b.ys), r = xOf(b.ye);
+            var shortLabel = String(b.label).split(" · ")[0];
+            return '<span class="btl-pt-band" data-band-start="' + b.ys + '" style="left:' + l + 'px;width:' + Math.max(4, r - l) + 'px;background:' + b.color + ';" title="' + esc(b.label) + '">' + esc(shortLabel) + '</span>';
+          }).join("") + '</div>';
+        }
 
         var clickMap = [];
         trackMeta.forEach(function (tm) {
@@ -562,6 +616,18 @@
           badgeFilter = b.getAttribute("data-bf");
           p.body.querySelectorAll("[data-bf]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
           render();
+        });
+      });
+      p.body.querySelectorAll(".btl-pt-jump").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.getAttribute("data-jump") === "post100") {
+            var inner = wrap.firstElementChild;
+            var innerW = inner ? inner.offsetWidth : wrap.scrollWidth;
+            var frac = (100 - data.minYear) / (data.maxYear - data.minYear);
+            wrap.scrollLeft = Math.max(0, Math.round(frac * innerW) - 12);
+          } else {
+            wrap.scrollLeft = 0;
+          }
         });
       });
       p.body.querySelectorAll(".btl-pt-z").forEach(function (b) {
@@ -697,6 +763,7 @@
           '</div>' +
           '<div class="btl-card">' +
             '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lin.title) + ' <span class="btl-badge btl-badge-chron">' + esc(lin.dateLabel) + '</span></div>' +
+            studyPic("btl-genealogy|" + lin.title, false) +
             '<div class="btl-note">' + esc(lin.summary) + '</div>' +
             '<div class="btl-ref">' + esc(lin.ref) + '</div>' +
             lin.branches.map(function (br) {
@@ -732,7 +799,7 @@
             if (idx > 0) {
               html += '<span class="btl-gen-edge">&rarr; ' + esc(step.rel) + (step.ref ? ' (' + esc(step.ref) + ')' : '') + ' &rarr;</span>';
             }
-            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + '</span>';
+            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.personHtml(step.idx) : "") + '</span>';
           });
           html += '</div>';
           resEl.innerHTML = html;
@@ -787,6 +854,7 @@
           });
           det.innerHTML =
             '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lf.name) + ' — ' + lf.lifespan + ' years <span class="btl-badge btl-badge-chron">' + esc(lf.dateLabel) + '</span></div>' +
+            studyPic("btl-genealogy-lifespans|" + lf.name, false) +
             '<div class="btl-note">' + esc(lf.note) + ' (' + esc(lf.ref) + ')</div>' +
             '<div class="btl-meta" style="margin-top:4px;"><strong>Lived at the same time as (' + ov.length + '):</strong> ' + esc(ov.join(", ")) + '</div>';
         }
@@ -900,7 +968,7 @@
           ? '<div style="font-size:11.5px;font-weight:700;color:#93c5fd;margin-bottom:4px;">Route Waypoints (' + waypoints.length + ')</div>' +
             waypoints.map(function (w, idx) {
               return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:2px 0;">' +
-                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span></span>' +
+                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span>' + studyPlacePic(w.name, w.lat, w.lon) + '</span>' +
                 '<button type="button" class="btl-btn is-muted" style="padding:2px 6px;font-size:10.5px;" data-rm="' + idx + '">&times;</button>' +
               '</div>';
             }).join("")
@@ -1207,6 +1275,10 @@
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Distance</div><div class="btl-stat-val">' + totalMi.toFixed(1) + ' mi</div><div class="btl-stat-sub">' + totalKm.toFixed(1) + ' km</div></div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Elevation Range</div><div class="btl-stat-val">' + minM + ' m to ' + maxM + ' m</div><div class="btl-stat-sub">' + Math.round(minM * 3.28084) + ' ft to ' + Math.round(maxM * 3.28084) + ' ft</div></div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Ascent</div><div class="btl-stat-val">+' + Math.round(ascent) + ' m</div><div class="btl-stat-sub">+' + Math.round(ascent * 3.28084) + ' ft climb</div></div>' +
+        '<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;">' + pts.map(function (pt) {
+        var h = studyPic("btl-elevation|" + pt.name) || studyPlacePic(pt.name || "", pt.lat, pt.lon);
+        return '<div style="flex:1 1 140px;min-width:0;"><strong>' + esc(pt.name || "") + '</strong>' + h + '</div>';
+      }).join("") + '</div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Descent</div><div class="btl-stat-val">−' + Math.round(descent) + ' m</div><div class="btl-stat-sub">−' + Math.round(descent * 3.28084) + ' ft drop</div></div>';
     }
 
@@ -1286,6 +1358,7 @@
         var lay = evData.layers[lk];
         (lay.pins || []).forEach(function (pin) {
           records.push({
+            picLayer: lk,
             kind: "Event",
             name: pin.name,
             modern: pin.place || "",
@@ -1308,6 +1381,7 @@
         var j = jrnData.journeys[jk];
         (j.stops || []).forEach(function (st) {
           records.push({
+            picLayer: jk,
             kind: "Journey Stop",
             name: st.name,
             modern: j.name || "",
@@ -1390,6 +1464,7 @@
           '</div>' +
           '<div class="btl-meta">' + esc(rec.dl) + ' · ' + esc(rec.kind) + ' (' + esc(rec.type) + ')' + (rec.modern ? ' · <strong>Modern:</strong> ' + esc(rec.modern) : '') + '</div>' +
           (rec.alts && rec.alts.length ? '<div class="btl-meta"><strong>Alternate Spellings:</strong> ' + esc(rec.alts.join(", ")) + '</div>' : '') +
+          searchPic(rec) +
           (rec.desc ? '<div class="btl-note">' + esc(rec.desc) + '</div>' : '') +
           (rec.verses && rec.verses.length ? '<div class="btl-ref">Scripture (' + rec.vc + '): ' + esc(rec.verses.slice(0, 8).join(", ")) + (rec.vc > 8 ? " (+" + (rec.vc - 8) + " more)" : "") + '</div>' : '') +
           '<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.2);">' +
@@ -1421,6 +1496,7 @@
               '<strong style="font-size:12.5px;color:#f8fafc;">' + esc(r.name) + '</strong>' +
               '<span class="btl-badge ' + confBadge(r.conf) + '">' + esc(r.kind) + ' · ' + esc(r.conf) + '</span>' +
             '</div>' +
+            searchPic(r) +
             '<div class="btl-meta">' + esc(r.dl) + (r.modern ? ' · Modern: ' + esc(r.modern) : '') + '</div>' +
             (r.verses && r.verses.length ? '<div class="btl-ref">' + esc(r.verses.slice(0, 4).join(", ")) + '</div>' : '') +
           '</button>';
@@ -1519,8 +1595,10 @@
           '</div>' +
           '<div style="font-size:14px;font-weight:800;color:#f8fafc;margin-top:6px;">' + esc(st.name) + '</div>' +
           '<div class="btl-meta">' + esc(st.place) + '</div>' +
+          studyPic("btl-guided-stories|" + st.name, false) +
           '<div class="btl-note" style="font-size:12.5px;color:#e2e8f0;margin-top:6px;">' + esc(st.story) + '</div>' +
-          '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>';
+          '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>' +
+          (/Birth in Bethlehem|Born in Bethlehem/.test(st.name || "") && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
 
         clearToolEntities(key);
         if (viewerRef && root.Cesium) {
@@ -1620,6 +1698,1275 @@
   }
 
   /* =========================================================================
+   * TOOL 8: Tabernacle & Priesthood Study Tool (GS-322)
+   * Exodus 25–40, Leviticus 16, Hebrews 4–10. No denomination-specific framing.
+   * ========================================================================= */
+  function openVerseRef(ref) {
+    var first = String(ref || "").split(";")[0].trim();
+    if (typeof root.GBH_OPEN_VERSE === "function") { root.GBH_OPEN_VERSE(first); return; }
+    if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) root.GsaExtraLayers.setActive("btl-kjv-reader", true);
+  }
+  function refButtons(ref) {
+    return String(ref || "").split(";").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      return '<button type="button" class="btl-btn btl-ref-btn" data-ref="' + esc(s) + '" title="Read ' + esc(s) + ' in the KJV Bible Reader">Read ' + esc(s) + ' (KJV)</button>';
+    }).join("");
+  }
+  function wireRefButtons(scope) {
+    scope.querySelectorAll(".btl-ref-btn").forEach(function (b) {
+      b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-ref")); });
+    });
+  }
+
+  function openTabernacle() {
+    var key = "btl-tabernacle-priesthood";
+    var p = createPanel(key, "Tabernacle & Priesthood Study (c. 1445 BC · Exodus 25–40 · Hebrews 4–10)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading the Tabernacle study...</div>';
+    return fetchJson("/bible-tools/data/tabernacle-priesthood.json").then(function (data) {
+      p.inited = true;
+      var zones = data.zones || [];
+      var tabs = zones.map(function (z) { return { id: z.id, name: z.name }; }).concat([{ id: "priest", name: "Christ as Great High Priest" }]);
+      var cur = "court";
+      var selItem = {};
+
+      p.body.innerHTML =
+        '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="btl-tabs btl-tab-tabs">' +
+          tabs.map(function (t) { return '<button type="button" class="btl-tab" data-zone="' + esc(t.id) + '">' + esc(t.name) + '</button>'; }).join("") +
+        '</div>' +
+        '<div class="btl-tab-diagram" aria-label="Tabernacle layout diagram"></div>' +
+        '<div class="btl-tab-detail"></div>' +
+        '<div class="btl-row" style="justify-content:space-between;">' +
+          '<button type="button" class="btl-btn is-muted btl-tab-prev">&larr; Previous</button>' +
+          '<button type="button" class="btl-btn btl-tab-next">Next &rarr;</button>' +
+        '</div>' +
+        '<div class="btl-card">' +
+          '<div class="btl-kp-col-title">See it on the globe</div>' +
+          '<div class="btl-row">' +
+            '<button type="button" class="btl-btn is-amber btl-tab-fly3d">Show the 3D Tabernacle (Shiloh)</button>' +
+            '<button type="button" class="btl-btn btl-tab-sinai">Fly to Mount Sinai</button>' +
+            '<button type="button" class="btl-btn is-green btl-tab-dwell">Open the Where God Dwells tour</button>' +
+          '</div>' +
+          '<div class="btl-meta btl-tab-status"></div>' +
+        '</div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+
+      var diagram = p.body.querySelector(".btl-tab-diagram");
+      var detail = p.body.querySelector(".btl-tab-detail");
+      var status = p.body.querySelector(".btl-tab-status");
+
+      function zoneById(id) { return zones.filter(function (z) { return z.id === id; })[0]; }
+
+      function renderDiagram() {
+        // East is on the right: gate -> altar -> laver -> tent (Holy Place, veil, Most Holy Place)
+        function box(zoneId, itemId, label) {
+          var z = zoneById(zoneId);
+          var it = (z.items || []).filter(function (x) { return x.id === itemId; })[0];
+          if (!it) return "";
+          var active = cur === zoneId && selItem[zoneId] === itemId;
+          return '<button type="button" class="btl-tab-piece' + (active ? " is-active" : "") + '" data-zone="' + zoneId + '" data-item="' + itemId + '">' + esc(label || it.name) + '</button>';
+        }
+        diagram.innerHTML =
+          '<div class="btl-tab-court' + (cur === "court" ? " is-zone" : "") + '">' +
+            '<div class="btl-tab-tent' + ((cur === "holy" || cur === "mostholy") ? " is-zone" : "") + '">' +
+              '<div class="btl-tab-mh' + (cur === "mostholy" ? " is-zone" : "") + '">' +
+                '<span class="btl-tab-lbl">Most Holy Place</span>' + box("mostholy", "ark", "Ark & Mercy Seat") +
+              '</div>' +
+              '<div class="btl-tab-veil">' + box("mostholy", "veil", "Veil") + '</div>' +
+              '<div class="btl-tab-hp' + (cur === "holy" ? " is-zone" : "") + '">' +
+                '<span class="btl-tab-lbl">Holy Place</span>' +
+                box("holy", "incense", "Incense Altar") + box("holy", "showbread", "Showbread") + box("holy", "lampstand", "Lampstand") +
+              '</div>' +
+            '</div>' +
+            '<div class="btl-tab-yard">' +
+              '<span class="btl-tab-lbl">Outer Court</span>' +
+              box("court", "laver", "Laver") + box("court", "altar", "Brazen Altar") + box("court", "gate", "Gate") +
+            '</div>' +
+          '</div>' +
+          '<div class="btl-meta" style="text-align:center;">West &larr; &nbsp; East (entrance) &rarr; &nbsp;·&nbsp; tap any piece</div>';
+      }
+
+      function render() {
+        p.body.querySelectorAll(".btl-tab-tabs .btl-tab").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-zone") === cur);
+        });
+        renderDiagram();
+        if (cur === "priest") {
+          var pr = data.priest || {};
+          detail.innerHTML =
+            '<div style="font-size:15px;font-weight:800;color:#f8fafc;">' + esc(pr.name) + '</div>' +
+            (pr.points || []).map(function (pt, pi) {
+              return '<div class="btl-card" style="margin-top:7px;">' +
+                '<div style="font-weight:700;color:#fde68a;">' + esc(pt.title) + '</div>' +
+                studyPic("btl-tabernacle-priesthood|priest-" + pi, false) +
+                '<div class="btl-note">' + esc(pt.text) + '</div>' +
+                '<div class="btl-row" style="margin-top:5px;">' + refButtons(pt.ref) + '</div>' +
+              '</div>';
+            }).join("") +
+            '<div class="btl-card is-highlight" style="margin-top:8px;"><div class="btl-note">' + esc(pr.lesson) + '</div></div>';
+          wireRefButtons(detail);
+          return;
+        }
+        var z = zoneById(cur);
+        if (!z) return;
+        var items = z.items || [];
+        if (!selItem[cur]) selItem[cur] = items[0] && items[0].id;
+        var it = items.filter(function (x) { return x.id === selItem[cur]; })[0] || items[0];
+        detail.innerHTML =
+          '<div class="btl-row" style="justify-content:space-between;">' +
+            '<span style="font-size:15px;font-weight:800;color:#f8fafc;">' + esc(z.name) + '</span>' +
+            '<span class="btl-badge btl-badge-chron">' + esc(z.ref) + '</span>' +
+          '</div>' +
+          '<div class="btl-note">' + esc(z.summary) + '</div>' +
+          '<div class="btl-row" style="margin-top:7px;">' +
+            items.map(function (x) {
+              return '<button type="button" class="btl-btn' + (x.id === it.id ? " is-active" : " is-muted") + '" data-item="' + esc(x.id) + '">' + esc(x.name) + '</button>';
+            }).join("") +
+          '</div>' +
+          '<div class="btl-card" style="margin-top:8px;">' +
+            '<div style="font-weight:800;color:#f8fafc;">' + esc(it.name) + '</div>' +
+            studyPic("btl-tabernacle-priesthood|" + it.id, false) +
+            '<div class="btl-note">' + esc(it.desc) + '</div>' +
+            '<div class="btl-row" style="margin-top:5px;">' + refButtons(it.ref) + '</div>' +
+            '<div class="btl-note" style="margin-top:8px;"><b style="color:#86efac;">How it points to Jesus:</b> ' + esc(it.christ) + '</div>' +
+            '<div class="btl-row" style="margin-top:5px;">' + refButtons(it.christRef) + '</div>' +
+          '</div>';
+        detail.querySelectorAll("button[data-item]").forEach(function (b) {
+          b.addEventListener("click", function () { selItem[cur] = b.getAttribute("data-item"); render(); });
+        });
+        wireRefButtons(detail);
+      }
+
+      p.body.querySelector(".btl-tab-tabs").addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-zone]");
+        if (!b) return;
+        cur = b.getAttribute("data-zone");
+        render();
+      });
+      diagram.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-item]");
+        if (!b) return;
+        cur = b.getAttribute("data-zone");
+        selItem[cur] = b.getAttribute("data-item");
+        render();
+      });
+      function step(d) {
+        var i = tabs.map(function (t) { return t.id; }).indexOf(cur);
+        cur = tabs[(i + d + tabs.length) % tabs.length].id;
+        render();
+      }
+      p.body.querySelector(".btl-tab-prev").addEventListener("click", function () { step(-1); });
+      p.body.querySelector(".btl-tab-next").addEventListener("click", function () { step(1); });
+
+      p.body.querySelector(".btl-tab-fly3d").addEventListener("click", function () {
+        var XL = root.GsaExtraLayers;
+        if (XL && XL.setActive) {
+          try { XL.setActive("ba-3d-landmarks", true); } catch (_) {}
+        }
+        // The 3D landmarks panel opens on Solomon's Temple; fly on to the Tabernacle at Shiloh.
+        setTimeout(function () { flyTo(32.0558, 35.2896, 900); }, XL && XL.setActive ? 900 : 0);
+        status.textContent = "Flying to the 3D Tabernacle at Shiloh (c. 1445–1080 BC). Use its Tabernacle button to see the model details.";
+      });
+      p.body.querySelector(".btl-tab-sinai").addEventListener("click", function () {
+        flyTo(28.539, 33.975, 120000);
+        status.textContent = "Mount Sinai, where the Tabernacle was built (Exodus 25–40, c. 1445 BC).";
+      });
+      p.body.querySelector(".btl-tab-dwell").addEventListener("click", function () {
+        if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) root.GsaExtraLayers.setActive("btl-guided-stories", true);
+        var tries = 0;
+        (function pick() {
+          var sel = document.querySelector("#btl-panel-btl-guided-stories .btl-gs-sel");
+          if (sel) {
+            for (var i = 0; i < sel.options.length; i += 1) {
+              if (/Where God Dwells/i.test(sel.options[i].textContent)) {
+                if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); }
+                break;
+              }
+            }
+            status.textContent = "Opened Guided Study: Where God Dwells (Sinai to AD 70).";
+            return;
+          }
+          if (++tries < 40) setTimeout(pick, 100);
+        })();
+      });
+
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the Tabernacle study.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 9: Messianic Prophecies Fulfilled (GS-322) — OT -> NT side by side
+   * ========================================================================= */
+  function openMessianic() {
+    var key = "btl-messianic-prophecies";
+    var p = createPanel(key, "Messianic Prophecies Fulfilled (Old Testament → New Testament)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading Messianic prophecies...</div>';
+    return fetchJson("/bible-tools/data/messianic-prophecies.json").then(function (data) {
+      p.inited = true;
+      var items = data.items || [];
+      var cats = data.categories || [];
+      var cat = "all";
+      var q = "";
+      p.body.innerHTML =
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-mp-search" placeholder="Search topic, Scripture, or takeaway (e.g. Bethlehem, Psalm 22)" aria-label="Search Messianic prophecies" />' +
+          '<select class="btl-select btl-mp-cat" aria-label="Filter by category">' +
+            '<option value="all">All categories (' + items.length + ')</option>' +
+            cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + items.filter(function (x) { return x.category === c; }).length + ')</option>'; }).join("") +
+          '</select>' +
+        '</div>' +
+        '<div class="btl-meta btl-mp-count"></div>' +
+        '<div class="btl-mp-table-wrap"><table class="btl-mp-table">' +
+          '<thead><tr><th>Prophecy Topic</th><th>Old Testament Prophecy</th><th>New Testament Fulfillment</th><th>Sunday-School Takeaway</th></tr></thead>' +
+          '<tbody class="btl-mp-body"></tbody>' +
+        '</table></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+      var search = p.body.querySelector(".btl-mp-search");
+      var sel = p.body.querySelector(".btl-mp-cat");
+      var tbody = p.body.querySelector(".btl-mp-body");
+      var count = p.body.querySelector(".btl-mp-count");
+
+      function render() {
+        var needle = q.trim().toLowerCase();
+        var shown = 0;
+        var html = "";
+        var lastCat = null;
+        items.forEach(function (it) {
+          if (cat !== "all" && it.category !== cat) return;
+          if (needle) {
+            var hay = [it.topic, it.category, it.ot, it.otDate, it.nt, it.takeaway].join(" ").toLowerCase();
+            if (hay.indexOf(needle) === -1) return;
+          }
+          if (it.category !== lastCat) {
+            html += '<tr class="btl-mp-group"><td colspan="4">' + esc(it.category) + '</td></tr>';
+            lastCat = it.category;
+          }
+          shown += 1;
+          html += '<tr>' +
+            '<td data-label="Prophecy Topic"><b>' + esc(it.topic) + '</b>' + studyPic("btl-messianic-prophecies|" + it.topic) + '</td>' +
+            '<td data-label="Old Testament Prophecy"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-meta">' + esc(it.otDate) + '</div><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
+            '<td data-label="New Testament Fulfillment"><span class="btl-ref">' + esc(it.nt) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.nt) + '</div></td>' +
+            '<td data-label="Sunday-School Takeaway">' + esc(it.takeaway) + '</td>' +
+          '</tr>';
+        });
+        if (!shown) html = '<tr><td colspan="4" class="btl-meta">No prophecies match that search.</td></tr>';
+        tbody.innerHTML = html;
+        count.textContent = "Showing " + shown + " of " + items.length + " prophecies" + (cat !== "all" ? " · " + cat : "");
+        wireRefButtons(tbody);
+      }
+      search.addEventListener("input", function () { q = search.value; render(); });
+      sel.addEventListener("change", function () { cat = sel.value; render(); });
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the prophecies.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 10: Old Testament Roots of Revelation (GS-325)
+   * Scripture-to-Scripture cross-references only; no end-times timeline claims.
+   * ========================================================================= */
+  function openRevOtRoots() {
+    var key = "btl-revelation-ot-roots";
+    var p = createPanel(key, "Old Testament Roots of Revelation (Scripture interprets Scripture)", { wide: true });
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading Old Testament roots of Revelation...</div>';
+    return fetchJson("/bible-tools/data/revelation-ot-roots.json").then(function (data) {
+      p.inited = true;
+      var items = data.items || [];
+      var cats = data.categories || [];
+      var cat = "all";
+      var q = "";
+      p.body.innerHTML =
+        '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="btl-row btl-ror-chips" role="group" aria-label="Filter by category">' +
+          '<button type="button" class="btl-btn btl-ror-chip is-active" data-cat="all">All (' + items.length + ')</button>' +
+          cats.map(function (c) { return '<button type="button" class="btl-btn is-muted btl-ror-chip" data-cat="' + esc(c) + '">' + esc(c) + ' (' + items.filter(function (x) { return x.category === c; }).length + ')</button>'; }).join("") +
+        '</div>' +
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-ror-search" placeholder="Search symbol, passage or note (e.g. lampstand, manna, Ezekiel 47)" aria-label="Search Old Testament roots of Revelation" />' +
+        '</div>' +
+        '<div class="btl-meta btl-ror-count"></div>' +
+        '<div class="btl-mp-table-wrap"><table class="btl-mp-table btl-ror-table">' +
+          '<thead><tr><th>Revelation Symbol</th><th>In Revelation</th><th>Old Testament Roots</th><th>Teaching Note</th></tr></thead>' +
+          '<tbody class="btl-ror-body"></tbody>' +
+        '</table></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+      var search = p.body.querySelector(".btl-ror-search");
+      var tbody = p.body.querySelector(".btl-ror-body");
+      var count = p.body.querySelector(".btl-ror-count");
+      var chips = p.body.querySelectorAll(".btl-ror-chip");
+
+      function render() {
+        var needle = q.trim().toLowerCase();
+        var shown = 0;
+        var html = "";
+        var lastCat = null;
+        items.forEach(function (it) {
+          if (cat !== "all" && it.category !== cat) return;
+          if (needle) {
+            var hay = [it.symbol, it.category, it.rev, it.ot, it.note].join(" ").toLowerCase();
+            if (hay.indexOf(needle) === -1) return;
+          }
+          if (it.category !== lastCat) {
+            html += '<tr class="btl-mp-group"><td colspan="4">' + esc(it.category) + '</td></tr>';
+            lastCat = it.category;
+          }
+          shown += 1;
+          html += '<tr>' +
+            '<td data-label="Revelation Symbol"><b>' + esc(it.symbol) + '</b>' + studyPic("btl-revelation-ot-roots|" + it.symbol) + '</td>' +
+            '<td data-label="In Revelation"><span class="btl-ref">' + esc(it.rev) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.rev) + '</div></td>' +
+            '<td data-label="Old Testament Roots"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
+            '<td data-label="Teaching Note">' + esc(it.note) + '</td>' +
+          '</tr>';
+        });
+        if (!shown) html = '<tr><td colspan="4" class="btl-meta">No symbols match that search.</td></tr>';
+        tbody.innerHTML = html;
+        count.textContent = "Showing " + shown + " of " + items.length + " symbols" + (cat !== "all" ? " · " + cat : "");
+        wireRefButtons(tbody);
+      }
+      search.addEventListener("input", function () { q = search.value; render(); });
+      chips.forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.getAttribute("data-cat");
+          chips.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            x.classList.toggle("is-muted", !on);
+          });
+          render();
+        });
+      });
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the study.") + '</div>';
+    });
+  }
+
+  /* =========================================================================
+   * TOOL 11: Seven Churches Side-by-Side Study Table (GS-325)
+   * The text of Revelation 2–3, first-century city settings, and the Church Ages.
+   * ========================================================================= */
+  function sccCityGallery(c, compact) {
+    var visuals = c.cityVisuals || [];
+    if (!visuals.length) return "";
+    return '<div class="btl-scc-gallery' + (compact ? ' is-compact' : '') + '">' + visuals.map(function (v) {
+      return '<figure><img src="' + esc(v.src) + '" alt="' + esc(v.caption) + '" title="' + esc(v.caption) + '" width="' + esc(v.width) + '" height="' + esc(v.height) + '" loading="lazy" decoding="async">' +
+        (compact ? '' : '<figcaption>' + esc(v.caption) + '</figcaption>') + '</figure>';
+    }).join("") + '</div>';
+  }
+
+  function sccCityHistory(c) {
+    if (!c.cityHistory || !c.cityHistory.length) return "";
+    var visuals = c.cityVisuals || [];
+    return '<section class="btl-scc-city">' +
+      '<div class="btl-scc-city-title">Scripture vs. 1st-Century City History — ' + esc(c.name) + '</div>' +
+      '<div class="btl-scc-city-pairs">' + c.cityHistory.map(function (h) {
+        return '<div class="btl-scc-city-pair"><div class="btl-scc-city-verse"><div class="btl-scc-city-ref">' + esc(h.ref) + '</div>“' + esc(h.quote) + '”</div>' +
+          '<div class="btl-scc-city-fact"><b>' + esc(h.title) + '</b><div>' + esc(h.history) + '</div></div></div>';
+      }).join("") + '</div>' +
+      sccCityGallery(c, false) +
+      (visuals.some(function (v) { return v.credit; }) ? '<details class="btl-scc-city-credits"><summary>Image credits</summary>' + visuals.filter(function (v) { return v.credit; }).map(function (v) {
+        return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
+      }).join("") + '</details>' : '') +
+    '</section>';
+  }
+
+  function openSevenChurchesCompare() {
+    var key = "btl-seven-churches-compare";
+    var p = createPanel(key, "Seven Churches Side-by-Side Study Table — Historical Cities & Church Ages", { wide: true });
+    p.root.classList.add("btl-scc-panel");
+    if (p.inited) return Promise.resolve();
+    p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
+    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227n-338").then(function (data) {
+      p.inited = true;
+      var churches = data.churches || [];
+      var cols = data.columns || [];
+      var focus = "all";
+      var q = "";
+      var big = false;
+      var view = "first";
+      var G = root.GsaChurchAges;
+      var ages = data.churchAges;
+      p.body.innerHTML = '<div class="gca-root">' +
+        '<div class="gca-switch-host">' + G.switcher(view) + '</div>' +
+        '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="gca-overview"></div>' +
+        (data.patmos ? '<details class="btl-scc-city-details"><summary>Patmos and the road through the seven churches (Revelation 1:9–11)</summary>' + sccCityHistory(data.patmos) + '</details>' : '') +
+        '<div class="btl-row btl-scc-chips" role="group" aria-label="Focus on one church">' +
+          '<button type="button" class="btl-btn btl-scc-chip is-active" data-church="all">All 7 churches</button>' +
+          churches.map(function (c, i) { return '<button type="button" class="btl-btn is-muted btl-scc-chip" data-church="' + esc(c.id) + '">' + (i + 1) + '. ' + esc(c.name) + '</button>'; }).join("") +
+        '</div>' +
+        '<div class="btl-row">' +
+          '<input type="search" class="btl-input btl-scc-search" placeholder="Search a word or phrase (e.g. morning star, lukewarm, repent)" aria-label="Search the seven churches table" />' +
+          '<button type="button" class="btl-btn is-muted btl-scc-prev" title="Previous church">&larr; Previous</button>' +
+          '<button type="button" class="btl-btn is-muted btl-scc-next" title="Next church">Next &rarr;</button>' +
+          '<button type="button" class="btl-btn is-amber btl-scc-big" title="Larger text for projecting in class">Large text</button>' +
+        '</div>' +
+        '<div class="btl-meta btl-scc-count"></div>' +
+        '<div class="btl-mp-table-wrap"><table class="btl-mp-table btl-scc-table">' +
+          '<thead><tr><th>Church</th>' + cols.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join("") + '</tr></thead>' +
+          '<tbody class="btl-scc-body"></tbody>' +
+        '</table></div>' +
+        '<div class="btl-scc-cards"></div>' +
+        '<div class="gca-list gca-study-views"></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div></div>';
+      var switchHost = p.body.querySelector(".gca-switch-host");
+      var overview = p.body.querySelector(".gca-overview");
+      var alternate = p.body.querySelector(".gca-study-views");
+      var search = p.body.querySelector(".btl-scc-search");
+      var tbody = p.body.querySelector(".btl-scc-body");
+      var cards = p.body.querySelector(".btl-scc-cards");
+      var wrap = p.body.querySelector(".btl-mp-table-wrap");
+      var count = p.body.querySelector(".btl-scc-count");
+      var chips = p.body.querySelectorAll(".btl-scc-chip");
+      var bigBtn = p.body.querySelector(".btl-scc-big");
+
+      function setFocus(id) {
+        focus = id;
+        chips.forEach(function (x) {
+          var on = x.getAttribute("data-church") === focus;
+          x.classList.toggle("is-active", on);
+          x.classList.toggle("is-muted", !on);
+        });
+        render();
+      }
+      function step(dir) {
+        var idx = -1;
+        churches.forEach(function (c, i) { if (c.id === focus) idx = i; });
+        var next = idx < 0 ? (dir > 0 ? 0 : churches.length - 1) : (idx + dir + churches.length) % churches.length;
+        setFocus(churches[next].id);
+      }
+      function matches(c, needle) {
+        if (!needle) return true;
+        var a = G.find(ages, c.name);
+        var ageText = a ? [a.title, a.dates, a.stage, a.text, a.parallel, a.remnant, a.prosperity || "", a.quote, a.focus, a.verdict, a.note].join(" ") : "";
+        var hay = [c.name, c.ref, ageText].concat(cols.map(function (col) { return c[col.key]; }))
+          .concat((c.cityHistory || []).map(function (h) { return [h.ref, h.quote, h.title, h.history].join(" "); })).join(" ").toLowerCase();
+        return hay.indexOf(needle) !== -1;
+      }
+      function render() {
+        switchHost.innerHTML = G.switcher(view);
+        overview.innerHTML = view === "first" ? G.pattern(ages) : G.decline(ages);
+        wireShared(overview);
+        if (view !== "first") {
+          var term = q.trim().toLowerCase();
+          var selected = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, term); });
+          wrap.style.display = "none";
+          cards.style.display = "none";
+          alternate.style.display = "";
+          alternate.innerHTML = selected.length ? selected.map(function (c) {
+            var a = G.find(ages, c.name);
+            var i = churches.indexOf(c);
+            return view === "historicist" ? '<div data-gca-church="' + esc(a.id) + '">' + G.age(a, i) + '</div>' : G.pair(c, a, i);
+          }).join("") : '<div class="btl-meta">No churches match that search.</div>';
+          wireShared(alternate);
+          count.textContent = "Showing " + selected.length + " of " + churches.length + " churches";
+          return;
+        }
+        alternate.style.display = "none";
+        alternate.innerHTML = "";
+        var needle = q.trim().toLowerCase();
+        var shown = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, needle); });
+        var one = focus !== "all";
+        wrap.style.display = one ? "none" : "";
+        cards.style.display = one ? "block" : "none";
+        if (one) {
+          var c = shown[0];
+          cards.innerHTML = c ?
+            '<div class="btl-card btl-scc-focus">' +
+              '<div class="btl-scc-focus-head"><span class="btl-scc-focus-name">' + c_n(c) + '. ' + esc(c.name) + '</span><span class="btl-ref">' + esc(c.ref) + '</span></div>' +
+              '<div class="btl-row">' + refButtons(c.ref) + '<button type="button" class="btl-btn is-green btl-scc-fly" data-lat="' + c.lat + '" data-lon="' + c.lon + '">Show ' + esc(c.name) + ' on the globe</button></div>' +
+              G.assessment(G.find(ages, c.name)) +
+              '<div class="btl-scc-focus-grid">' + cols.map(function (col) {
+                return '<div class="btl-scc-cell btl-scc-' + esc(col.key) + '"><div class="btl-scc-cell-label">' + esc(col.label) + '</div><div>' + esc(c[col.key]) + '</div></div>';
+              }).join("") + '</div>' +
+              sccCityHistory(c) +
+            '</div>'
+            : '<div class="btl-meta">This church does not match that search.</div>';
+          var fb = cards.querySelector(".btl-scc-fly");
+          if (fb) fb.addEventListener("click", function () { flyTo(Number(fb.getAttribute("data-lat")), Number(fb.getAttribute("data-lon")), 120000); });
+          wireRefButtons(cards);
+        } else {
+          var html = shown.map(function (c) {
+            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div>' + G.assessment(G.find(ages, c.name)) + sccCityGallery(c, true) + '</td>' +
+              cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>' +
+              (c.cityHistory ? '<tr class="btl-scc-city-row"><td colspan="' + (cols.length + 1) + '"><details class="btl-scc-city-details"' + (needle ? ' open' : '') + '><summary>Scripture vs. 1st-Century City History — ' + esc(c.name) + '</summary>' + sccCityHistory(c) + '</details></td></tr>' : '');
+          }).join("");
+          if (!shown.length) html = '<tr><td colspan="' + (cols.length + 1) + '" class="btl-meta">No churches match that search.</td></tr>';
+          tbody.innerHTML = html;
+          tbody.querySelectorAll(".btl-scc-name").forEach(function (b) {
+            b.addEventListener("click", function () { setFocus(b.getAttribute("data-church")); });
+          });
+        }
+        count.textContent = one ? "Focused on " + (churches.filter(function (c) { return c.id === focus; })[0] || {}).name + " · use Previous / Next to move through the seven" : "Showing " + shown.length + " of " + churches.length + " churches · click a church name to focus on it";
+      }
+      function wireShared(scope) {
+        scope.querySelectorAll("[data-gca-ref]").forEach(function (b) {
+          b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-gca-ref")); });
+        });
+        scope.querySelectorAll("[data-gca-jump]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-gca-jump");
+            if (focus !== "all" || q.trim()) {
+              q = "";
+              search.value = "";
+              setFocus("all");
+            }
+            G.jump(p.body, id);
+          });
+        });
+      }
+      switchHost.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-gca-view]");
+        if (!b) return;
+        view = b.getAttribute("data-gca-view");
+        render();
+        p.body.scrollTop = 0;
+        G.restoreFocus(p.body, view);
+      });
+      function c_n(c) { return churches.indexOf(c) + 1; }
+      search.addEventListener("input", function () { q = search.value; render(); });
+      chips.forEach(function (b) { b.addEventListener("click", function () { setFocus(b.getAttribute("data-church")); }); });
+      p.body.querySelector(".btl-scc-prev").addEventListener("click", function () { step(-1); });
+      p.body.querySelector(".btl-scc-next").addEventListener("click", function () { step(1); });
+      bigBtn.addEventListener("click", function () {
+        big = !big;
+        p.root.classList.toggle("btl-scc-large", big);
+        bigBtn.classList.toggle("is-active", big);
+      });
+      render();
+    }).catch(function (e) {
+      p.body.innerHTML = '<div class="btl-meta">' + esc(e && e.message ? e.message : "Could not load the study table.") + '</div>';
+    });
+  }
+
+
+  /* =========================================================================
+   * GS-328: Bible Image Gallery, Presentation Mode, Genealogy of Jesus
+   * ========================================================================= */
+  function gsViewer() {
+    var v = viewerRef;
+    try {
+      if (typeof v === "function") v = v();
+      if (!v && root.viewer) v = root.viewer;
+      if (v && (!v.isDestroyed || !v.isDestroyed())) return v;
+    } catch (_) {}
+    return null;
+  }
+  function gsFly(lat, lon, height) {
+    var v = gsViewer();
+    if (!v || !root.Cesium) return;
+    try {
+      if (v.camera.cancelFlight) v.camera.cancelFlight();
+      v.camera.flyTo({
+        destination: root.Cesium.Cartesian3.fromDegrees(lon, lat, height || 450000),
+        orientation: { heading: 0, pitch: root.Cesium.Math.toRadians(-88), roll: 0 },
+        duration: 1.1
+      });
+    } catch (_) {}
+  }
+  function gsClose(key) {
+    if (root.GsaExtraLayers && root.GsaExtraLayers.setActive) root.GsaExtraLayers.setActive(key, false);
+    else hidePanel(key);
+  }
+  function gsRestore(p, full) {
+    p.root.classList.remove("is-hidden", "is-min");
+    p.state.minimized = false;
+    var m = p.root.querySelector(".btl-min");
+    if (m) { m.innerHTML = "&minus;"; m.title = "Minimize"; }
+    if (full && !p.state.fullscreen) p.root.querySelector(".btl-fs").click();
+    p.root.style.zIndex = String(++topZ);
+  }
+  function gsLayer(key) {
+    var list = (root.GSX_REGISTRY && root.GSX_REGISTRY.layers) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
+  function gsLayerByName(name) {
+    var list = (root.GSX_REGISTRY && root.GSX_REGISTRY.layers) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
+    return null;
+  }
+  function gsAllowed(key) {
+    if (!key || !gsLayer(key)) return false;
+    // The built page only keeps the toggles allowed for this site.
+    var any = document.querySelector("[data-xl-toggle]");
+    if (!any) return true;
+    return !!document.querySelector('[data-xl-toggle="' + key + '"]');
+  }
+
+
+  function classifyPicture(p) {
+    var f = p.file.replace(/\.jpg$/, "");
+    var ref = p.ref || "";
+    var first = ref.split(";")[0].trim();
+    var book = (first.match(/^((?:[1-3]\s)?[A-Za-z]+)/) || ["", ""])[1];
+    var cats = [];
+    function has(re, s) { return re.test(s); }
+    var america = /^(lex-rex|colonial-pastors|lexington-concord|constitutional-convention|great-awakening|mayflower|liberty-bell|us-supreme-court|american-frontier)/.test(f);
+    var church = america ? false : /^(council-of-nicaea|declaration-of-arbroath|wycliffe|constantine|gutenberg|king-james|smyrna-polycarp|waldensians|iona|martin-luther|magna-carta|battle-of-tours|first-crusade|hattin|fall-of-constantinople|battle-of-lepanto|battle-of-vienna|women-of-god-faith-history)/.test(f);
+    if (/^(antonia-retaining-wall|cestius-gallus-retreat-pella|fall-of-jerusalem-ad70-temple|masada-roman-ramp|temple-burning-ad70|empire-caesarea-maritima-ruins)$/.test(f)) {
+      return ["Early Church & Revelation"];
+    }
+    if (america) cats.push("American Liberty");
+    else if (church) cats.push("Church History & Crusades");
+    else if (book === "Genesis") cats.push("Genesis/Creation");
+    else if (/^(Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth)$/.test(book)) cats.push("Exodus & Plagues");
+    else if (/^(Matthew|Mark|Luke|John)$/.test(book)) cats.push("Life of Jesus");
+    else if (/^(Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation)$/.test(book)) cats.push("Early Church & Revelation");
+    else if (book && /^(1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalm|Psalms|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|1 Maccabees|2 Maccabees|2 Esdras|Josephus|Letter)$/.test(book)) cats.push("Kingdom & Prophets");
+    if (/^(adam-to-jesus|noahs-ark|tower-of-babel|covenant-rainbow)/.test(f) && cats.indexOf("Genesis/Creation") < 0) cats.push("Genesis/Creation");
+    if (/^(bible-timeline-eras|where-bible-books)/.test(f) && !cats.length) cats.push("Kingdom & Prophets");
+    if (/^(ruth|esther|queen-esther|hannah|lydia|deborah|queen-of-sheba|jesus-woman-at-jacobs-well|women-of-god|nativity)/.test(f)) cats.push("Women of God");
+    return cats;
+  }
+
+  var GAL_KEY = "btl-image-gallery";
+  var GAL_CATS = ["All", "Genesis/Creation", "Exodus & Plagues", "Kingdom & Prophets", "Life of Jesus", "Early Church & Revelation", "Church History & Crusades", "American Liberty", "Women of God"];
+  var galIndex = null;
+  var galAtlasLoaded = false;
+  var galSlide = null;
+  var galTimer = null;
+  var galList = [];
+  var galPos = 0;
+  var galNavToken = 0;
+
+  function gsCoords(p) {
+    if (!p || typeof p !== "object") return null;
+    var lat = p.lat != null ? p.lat : p.la;
+    var lon = p.lon != null ? p.lon : (p.lng != null ? p.lng : p.lo);
+    if (typeof lat !== "number" || typeof lon !== "number" || !isFinite(lat) || !isFinite(lon)) return null;
+    return [lat, lon];
+  }
+  function gsPictureFiles(html) {
+    var out = [];
+    if (typeof html !== "string") return out;
+    var re = /data-bsp-src="\/bible-pictures\/img\/([^"?#]+)"/g, m;
+    while ((m = re.exec(html))) if (out.indexOf(m[1]) < 0) out.push(m[1]);
+    return out;
+  }
+  function gsAddTarget(file, t) {
+    if (!galIndex) galIndex = {};
+    if (!t || !gsAllowed(t.layer)) return;
+    if (!gsCoords(t.pin)) return;
+    if (!galIndex[file]) galIndex[file] = [];
+    var exists = galIndex[file].some(function (x) { return x.layer === t.layer && x.pin === t.pin; });
+    if (!exists) galIndex[file].push(t);
+  }
+
+  function gsBuildIndex() {
+    gsBuildIndexBase();
+    gsResolveRemainingKeys();
+  }
+  function gsBuildIndexBase() {
+    galIndex = {};
+    var names = Object.keys(root).filter(function (k) { return /^GsaBible/.test(k); });
+    // Prefer the original story layers; the False Gods layer reuses some of their paintings.
+    names.sort(function (a, b) { return (a === "GsaBibleFalseGods" ? 1 : 0) - (b === "GsaBibleFalseGods" ? 1 : 0); });
+    names.forEach(function (name) {
+      var m = root[name];
+      if (!m || typeof m !== "object" || !m.pins || typeof m.cardHtml !== "function") return;
+      var groups = Array.isArray(m.pins) ? { "": m.pins } : m.pins;
+      Object.keys(groups).forEach(function (lk) {
+        if (!Array.isArray(groups[lk])) return;
+        groups[lk].forEach(function (p) {
+          if (!gsCoords(p)) return;
+          var layer = p.layerKey || lk;
+          if (name === "GsaBibleCreationFlood") layer = "bcf-creation-flood";
+          if (name === "GsaBibleFallJerusalem") {
+            layer = ["fj-era6-fall-jerusalem", "fj-prophecy-fall-jerusalem", "fj-fall-jerusalem"].filter(gsAllowed)[0];
+          }
+          var html = "";
+          try { html = m.cardHtml(p); } catch (_) { return; }
+          gsPictureFiles(html).forEach(function (file) {
+            gsAddTarget(file, { layer: layer, pin: p, module: name });
+          });
+        });
+      });
+    });
+
+    var api = root.BIBLE_PICTURES;
+    if (!api) return;
+    var keys = api.getSceneKeys();
+    var E = root.GsaBibleEras;
+    Object.keys(keys).forEach(function (k) {
+      if (k.indexOf("era:") === 0 && E && E.byLayer) {
+        var rest = k.slice(4), cut = rest.indexOf("|");
+        var layer = rest.slice(0, cut), pname = rest.slice(cut + 1);
+        var def = E.byLayer[layer];
+        if (!def && layer === "cp-exodus-route-traditional-sites") { layer = "be-exodus"; def = E.byLayer[layer]; }
+        if (!def) return;
+        var p = (def.pins || []).filter(function (x) { return x.name === pname; })[0];
+        if (!p) return;
+        var item = { lat: p.lat, lon: p.lon, name: p.name, region: p.region, events: p.events, yearStart: p.yearStart,
+          yearEnd: p.yearEnd, dateLabel: p.dateLabel, beLayer: def.key, xlKey: def.key, xl: true,
+          layer: "xl:" + def.key, kind: (gsLayer(def.key) || def).name };
+        keys[k].forEach(function (file) { gsAddTarget(file, { layer: def.key, pin: p, item: item }); });
+      } else if (k.indexOf("bm:") === 0 && root.GsaBibleMigrations) {
+        var M = root.GsaBibleMigrations, id = k.slice(3), found = null;
+        ["tribes", "docs", "danTrailPins", "evidencePins", "globalPins"].forEach(function (g) {
+          (M[g] || []).forEach(function (x) { if (!found && x.id === id) found = x; });
+        });
+        if (found) keys[k].forEach(function (file) {
+          gsAddTarget(file, { layer: "bm-tribes-heraldry", pin: found, migration: id });
+        });
+      }
+    });
+  }
+
+  // Resolve any remaining scene keys directly against exported pin data.
+  function gsResolveRemainingKeys() {
+    var api = root.BIBLE_PICTURES;
+    if (!api) return;
+    var keys = api.getSceneKeys();
+    var prefixes = { bcf: "GsaBibleCreationFlood", bgc: "GsaBibleGenesisContext", bej: "GsaBibleEgyptJudges", bjb: "GsaBibleJob",
+      bld: "GsaBibleLifeOfDavid", bwp: "GsaBibleProphets", bec: "GsaBibleEmpiresContext", bgr: "GsaBibleGreeceRomeContext",
+      bsy: "GsaBibleSilentYears", bch: "GsaBibleChurchHistory", bg: "GsaBibleGospels", brc: "GsaBibleRevelationContext",
+      bam: "GsaBibleAmericanMissions", bla: "GsaBibleLawAmerica", blr: "GsaBibleLawAmerica", bwg: "GsaBibleWomenOfGod",
+      bex: "GsaBibleTenPlagues", bfg: "GsaBibleFalseGods" };
+    Object.keys(keys).forEach(function (k) {
+      var cut = k.indexOf(":");
+      if (cut < 0) return;
+      var name = prefixes[k.slice(0, cut)], id = k.slice(cut + 1);
+      var m = name && root[name];
+      if (!m || !m.pins) return;
+      var groups = Array.isArray(m.pins) ? { "": m.pins } : m.pins;
+      Object.keys(groups).forEach(function (lk) {
+        if (!Array.isArray(groups[lk])) return;
+        groups[lk].forEach(function (p) {
+          if (!p || p.id !== id) return;
+          var layer = p.layerKey || lk || (name === "GsaBibleCreationFlood" ? "bcf-creation-flood" : "");
+          keys[k].forEach(function (file) { gsAddTarget(file, { layer: layer, pin: p, module: name }); });
+        });
+      });
+    });
+  }
+
+  function gsLoadAtlasIndex() {
+    if (galAtlasLoaded || !root.BIBLE_PICTURES) return Promise.resolve();
+    var auto = root.BIBLE_PICTURES.getAutoSelected();
+    var files = ["events", "roads", "waters", "boundaries", "journeys"];
+    return Promise.all(files.map(function (n) {
+      return fetchJson("/bible-atlas/data/" + n + ".json").catch(function () { return null; });
+    })).then(function (docs) {
+      galAtlasLoaded = true;
+      if (!galIndex) gsBuildIndex();
+      Object.keys(auto).forEach(function (k) {
+        var cut = k.indexOf("||"), lname = k.slice(0, cut), pname = k.slice(cut + 2);
+        var L = gsLayerByName(lname);
+        if (!L) return;
+        var missing = auto[k].filter(function (f) { return !galIndex[f] || !galIndex[f].length; });
+        if (!missing.length) return;
+        var found = null, seen = typeof WeakSet === "function" ? new WeakSet() : null;
+        function walk(o, depth) {
+          if (found || !o || typeof o !== "object" || depth > 7) return;
+          if (seen) { if (seen.has(o)) return; seen.add(o); }
+          if (!Array.isArray(o) && gsCoords(o) && (o.name === pname || o.label === pname || o.title === pname)) { found = o; return; }
+          var arr = Array.isArray(o) ? o : Object.keys(o).map(function (x) { return o[x]; });
+          for (var i = 0; i < arr.length && !found; i++) walk(arr[i], depth + 1);
+        }
+        if (pname !== "*") docs.forEach(function (d) { walk(d, 0); });
+        if (!found) {
+          // Search other exported map modules for a pin with the same name.
+          Object.keys(root).forEach(function (name) {
+            if (found || !/^GsaBible/.test(name)) return;
+            var m = root[name];
+            if (!m || typeof m !== "object") return;
+            [m.pins, m.layers, m.byLayer].forEach(function (v) { if (v && pname !== "*") walk(v, 0); });
+          });
+        }
+        if (!found && pname === "*" && root.GsaBibleEras && root.GsaBibleEras.byLayer[L.key]) {
+          found = (root.GsaBibleEras.byLayer[L.key].pins || [])[0] || null;
+        }
+        if (found) missing.forEach(function (f) { gsAddTarget(f, { layer: L.key, pin: found }); });
+      });
+    });
+  }
+
+  function gsTarget(file) {
+    if (!galIndex) gsBuildIndex();
+    var list = galIndex[file] || [];
+    return list[0] || null;
+  }
+
+  function gsShowOnMap(pic) {
+    var t = gsTarget(pic.file);
+    if (!t) return;
+    var X = root.GsaExtraLayers;
+    var token = ++galNavToken;
+    gsCloseSlide();
+    gsClose(GAL_KEY);
+    if (root.GsaWelcome && root.GsaWelcome.close) {
+      try { root.GsaWelcome.close(); } catch (_) {}
+    }
+    var wasOn = X && X.isOn && X.isOn(t.layer);
+    if (X && !wasOn) X.setActive(t.layer, true);
+    var tries = 0;
+    function finish() {
+      if (token !== galNavToken) return;
+      var st = X && X.state && X.state[t.layer];
+      if (st && st.loading && tries++ < 60) { setTimeout(finish, 100); return; }
+      var p = t.pin, c = gsCoords(p);
+      var m = t.module && root[t.module];
+      try {
+        if (m && typeof m.openPin === "function") {
+          m.openPin(t.module === "GsaBibleFallJerusalem" ? p.id : t.layer + "|" + p.id);
+        } else if (t.item && typeof root.gsShowLive === "function") {
+          root.gsShowLive(t.item);
+        } else if (t.migration && root.GsaBibleMigrations && root.GsaBibleMigrations.byId && root.GsaBibleMigrations.byId[t.migration]) {
+          root.GsaBibleMigrations.openTribe(t.migration, t.layer);
+        } else {
+          var L = gsLayer(t.layer) || {};
+          var card = document.getElementById("selected"), body = document.getElementById("selected-body");
+          if (card && body) {
+            body.innerHTML = "<b>" + esc(L.name || "Bible") + "</b> " + esc(p.name || pic.title) + "<br>" +
+              (p.dateLabel || p.date ? '<span class="bf-date-main">' + esc(p.dateLabel || p.date) + "</span><br>" : "") +
+              (root.GsaBibleScenePicHtml ? root.GsaBibleScenePicHtml({ src: pic.file, title: pic.title, ref: pic.ref, caption: pic.caption }) : "");
+            card.hidden = false;
+            card.classList.add("is-open");
+          }
+        }
+      } catch (e) {
+        var card2 = document.getElementById("selected"), body2 = document.getElementById("selected-body");
+        if (card2 && body2) {
+          body2.innerHTML = "<b>" + esc(pic.title) + "</b><br>" + (root.GsaBibleScenePicHtml ? root.GsaBibleScenePicHtml({ src: pic.file, title: pic.title, ref: pic.ref, caption: pic.caption }) : "");
+          card2.hidden = false;
+        }
+      }
+      gsFly(c[0], c[1], 450000);
+    }
+    setTimeout(finish, wasOn ? 0 : 60);
+  }
+
+  function gsStopAuto() {
+    if (galTimer) { clearInterval(galTimer); galTimer = null; }
+    if (galSlide) {
+      var b = galSlide.root.querySelector(".btl-gal-auto");
+      if (b) { b.textContent = "▶ Auto-Play Slideshow"; b.setAttribute("aria-pressed", "false"); b.classList.remove("is-active"); }
+    }
+  }
+  function gsStartAuto() {
+    gsStopAuto();
+    if (!galSlide || galList.length < 2) return;
+    galTimer = setInterval(function () { gsStep(1); }, 5000);
+    var b = galSlide.root.querySelector(".btl-gal-auto");
+    if (b) { b.textContent = "❚❚ Pause Slideshow"; b.setAttribute("aria-pressed", "true"); b.classList.add("is-active"); }
+  }
+  function gsSlideOpen() {
+    return !!(galSlide && !galSlide.root.classList.contains("is-hidden"));
+  }
+  function gsCloseSlide() {
+    gsStopAuto();
+    if (galSlide) galSlide.root.classList.add("is-hidden");
+  }
+  function gsStep(dir) {
+    if (!galList.length) return;
+    galPos = (galPos + dir + galList.length) % galList.length;
+    gsRenderSlide();
+  }
+  function gsRenderSlide() {
+    if (!galSlide || !galList.length) return;
+    var pic = galList[galPos];
+    var body = galSlide.body;
+    var img = body.querySelector(".btl-gal-fullimg");
+    img.src = pic.src;
+    img.alt = pic.title;
+    galSlide.root.querySelector(".btl-title").textContent = pic.title;
+    galSlide.root.setAttribute("aria-label", pic.title + ", slideshow");
+    body.querySelector(".btl-gal-slide-title").textContent = pic.title;
+    body.querySelector(".btl-gal-slide-ref").textContent = pic.ref;
+    body.querySelector(".btl-gal-slide-cap").textContent = pic.caption;
+    body.querySelector(".btl-gal-slide-count").textContent = (galPos + 1) + " / " + galList.length;
+    var t = gsTarget(pic.file);
+    var map = body.querySelector(".btl-gal-map");
+    map.hidden = !t;
+    if (t) {
+      var L = gsLayer(t.layer);
+      map.title = "Show on Map" + (L ? " · " + L.name : "");
+    }
+    body.querySelector(".btl-gal-prev").disabled = galList.length < 2;
+    body.querySelector(".btl-gal-next").disabled = galList.length < 2;
+  }
+  function gsOpenSlide(list, index, auto) {
+    if (!list.length) return;
+    galList = list.slice();
+    galPos = Math.max(0, index || 0);
+    if (!galSlide) {
+      galSlide = createPanel("btl-image-gallery-slideshow", "Bible Image Slideshow", { wide: true });
+      galSlide.root.classList.add("btl-gal-slide");
+      galSlide.body.innerHTML =
+        '<div class="btl-gal-stage">' +
+          '<button type="button" class="btl-btn btl-gal-prev" title="Previous (Left arrow)" aria-label="Previous picture">&#8249;</button>' +
+          '<img class="btl-gal-fullimg" alt="" />' +
+          '<button type="button" class="btl-btn btl-gal-next" title="Next (Right arrow)" aria-label="Next picture">&#8250;</button>' +
+        '</div>' +
+        '<div class="btl-gal-slide-info"><div class="btl-gal-slide-title"></div><div class="btl-ref btl-gal-slide-ref"></div><div class="btl-note btl-gal-slide-cap"></div></div>' +
+        '<div class="btl-row btl-gal-slide-actions">' +
+          '<span class="btl-meta btl-gal-slide-count" aria-live="polite"></span>' +
+          '<button type="button" class="btl-btn btl-gal-map">Show on Map</button>' +
+          '<button type="button" class="btl-btn btl-gal-auto" aria-pressed="false">▶ Auto-Play Slideshow</button>' +
+          '<button type="button" class="btl-btn is-muted btl-gal-back">Back to Gallery</button>' +
+        '</div>';
+      var oldClose = galSlide.root.querySelector(".btl-close");
+      var close = oldClose.cloneNode(true);
+      oldClose.parentNode.replaceChild(close, oldClose);
+      close.addEventListener("click", gsCloseSlide);
+      galSlide.body.querySelector(".btl-gal-prev").addEventListener("click", function () { gsStep(-1); });
+      galSlide.body.querySelector(".btl-gal-next").addEventListener("click", function () { gsStep(1); });
+      galSlide.body.querySelector(".btl-gal-back").addEventListener("click", gsCloseSlide);
+      galSlide.body.querySelector(".btl-gal-map").addEventListener("click", function () { if (galList[galPos]) gsShowOnMap(galList[galPos]); });
+      galSlide.body.querySelector(".btl-gal-auto").addEventListener("click", function () { if (galTimer) gsStopAuto(); else gsStartAuto(); });
+      galSlide.root.querySelector(".btl-min").addEventListener("click", function () { if (galSlide.state.minimized) gsStopAuto(); });
+    }
+    gsRestore(galSlide, true);
+    gsRenderSlide();
+    if (auto) gsStartAuto();
+    try { galSlide.root.querySelector(".btl-gal-next").focus({ preventScroll: true }); } catch (_) {}
+  }
+
+  function openImageGallery() {
+    var p = createPanel(GAL_KEY, "Bible Image Gallery", { wide: true });
+    p.root.classList.add("btl-gal-panel");
+    if (!p.inited) {
+      p.inited = true;
+      p.body.innerHTML =
+        '<div class="btl-row"><input type="search" class="btl-input btl-gal-search" placeholder="Search paintings, Scripture, or topics" aria-label="Search Bible paintings" />' +
+        '<button type="button" class="btl-btn is-amber btl-gal-play">▶ Auto-Play Slideshow</button></div>' +
+        '<div class="btl-row btl-gal-chips" role="group" aria-label="Filter by era or topic">' +
+          GAL_CATS.map(function (c) { return '<button type="button" class="btl-btn btl-gal-chip' + (c === "All" ? " is-active" : " is-muted") + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === "All" ? "true" : "false") + '">' + esc(c) + '</button>'; }).join("") +
+        '</div><div class="btl-meta btl-gal-count" aria-live="polite"></div><div class="btl-gal-grid"></div>';
+      var cat = "All", query = "", shown = [];
+      var grid = p.body.querySelector(".btl-gal-grid");
+      function render() {
+        var catalog = root.BIBLE_PICTURES && root.BIBLE_PICTURES.getCatalog ? root.BIBLE_PICTURES.getCatalog() : [];
+        var words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        shown = catalog.filter(function (pic) {
+          var cats = classifyPicture(pic);
+          if (cat !== "All" && cats.indexOf(cat) < 0) return false;
+          var hay = [pic.title, pic.ref, pic.caption, cats.join(" ")].join(" ").toLowerCase();
+          return words.every(function (w) { return hay.indexOf(w) >= 0; });
+        });
+        p.body.querySelector(".btl-gal-count").textContent = "Showing " + shown.length + " of " + catalog.length + " paintings";
+        grid.innerHTML = shown.length ? shown.map(function (pic, i) {
+          var cats = classifyPicture(pic);
+          return '<button type="button" class="btl-gal-thumb" data-gal-index="' + i + '" title="' + esc(pic.title) + '">' +
+            '<img src="' + esc(pic.src) + '" alt="' + esc(pic.title) + '" loading="lazy" decoding="async" width="320" height="180" />' +
+            '<span class="btl-gal-thumb-title">' + esc(pic.title) + '</span>' +
+            '<span class="btl-gal-tag">' + esc(pic.ref.split(";")[0]) + '</span>' +
+            '<span class="btl-gal-era">' + esc(cats[0] || "Bible History") + '</span></button>';
+        }).join("") : '<div class="btl-meta">No paintings match your search.</div>';
+      }
+      p.renderGallery = render;
+      p.body.querySelector(".btl-gal-search").addEventListener("input", function (ev) { query = ev.target.value; render(); });
+      p.body.querySelectorAll(".btl-gal-chip").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.getAttribute("data-cat");
+          p.body.querySelectorAll(".btl-gal-chip").forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            x.classList.toggle("is-muted", !on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          render();
+        });
+      });
+      grid.addEventListener("click", function (ev) {
+        var b = ev.target.closest ? ev.target.closest("[data-gal-index]") : null;
+        if (b) gsOpenSlide(shown, Number(b.getAttribute("data-gal-index")), false);
+      });
+      p.body.querySelector(".btl-gal-play").addEventListener("click", function () { gsOpenSlide(shown, 0, true); });
+      gsRestore(p, true);
+    } else {
+      gsRestore(p, false);
+    }
+    gsBuildIndex();
+    p.renderGallery();
+    gsLoadAtlasIndex().then(function () { if (gsSlideOpen()) gsRenderSlide(); }).catch(function () {});
+    return Promise.resolve();
+  }
+
+  /* ---------------- Presentation Mode + Laser Pointer ---------------- */
+  var PRES_KEY = "btl-presentation-mode";
+  var pres = { on: false, laser: false, spot: false, bar: null, overlay: null, observer: null, x: 0, y: 0, lastTrail: 0 };
+
+  function presKeep(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(el.tagName)) return true;
+    if (el.matches("main.stage, #cesium, #selected, .btl-present-ui, .gsa-rz, .btl-panel")) return true;
+    if (el.matches("#welcome, .welcome, .rail, .feed-col, .hud-top, .hud-bot, #panel-backdrop, #level-panel, #view-settings, #zoom-slider, .gs305-tl-nav, #bcf-chart-launch, #fj-olivet-launch")) return false;
+    if (el.matches('[role="dialog"], [role="alertdialog"], [class*="-panel"], [id*="-panel"], [id$="-lightbox"], [class*="-lightbox"], [class*="-popup"], [id$="-popup"], .gsa-popup-card')) return true;
+    return false;
+  }
+  function presScan() {
+    if (!pres.on) return;
+    var containers = [document.body, document.querySelector("main.stage")];
+    containers.forEach(function (c) {
+      if (!c) return;
+      Array.prototype.forEach.call(c.children, function (el) {
+        if (!presKeep(el)) el.classList.add("btl-present-hidden");
+        else el.classList.remove("btl-present-hidden");
+      });
+    });
+  }
+  function presResize() {
+    setTimeout(function () {
+      try {
+        var v = gsViewer();
+        if (v && v.resize) v.resize();
+        if (v && v.scene && v.scene.requestRender) v.scene.requestRender();
+        root.dispatchEvent(new Event("resize"));
+      } catch (_) {}
+    }, 30);
+  }
+  function presMove(ev) {
+    if (!pres.on || !pres.overlay) return;
+    var pt = ev.touches && ev.touches.length ? ev.touches[0] : ev;
+    if (typeof pt.clientX !== "number") return;
+    pres.x = pt.clientX; pres.y = pt.clientY;
+    var dot = pres.overlay.querySelector(".btl-laser-dot");
+    var spot = pres.overlay.querySelector(".btl-spotlight");
+    dot.style.display = pres.laser ? "block" : "none";
+    spot.style.display = pres.spot ? "block" : "none";
+    dot.style.transform = "translate(" + pres.x + "px," + pres.y + "px)";
+    spot.style.background = "radial-gradient(circle at " + pres.x + "px " + pres.y + "px, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 95px, rgba(0,0,0,0.72) 165px)";
+    if (pres.laser) {
+      var now = Date.now();
+      if (now - pres.lastTrail > 28) {
+        pres.lastTrail = now;
+        var tr = document.createElement("span");
+        tr.className = "btl-laser-trail";
+        tr.style.left = pres.x + "px";
+        tr.style.top = pres.y + "px";
+        pres.overlay.appendChild(tr);
+        setTimeout(function () { if (tr.parentNode) tr.parentNode.removeChild(tr); }, 450);
+      }
+    }
+  }
+  function presSync() {
+    if (!pres.bar) return;
+    [["laser", "Laser Pointer"], ["spot", "Spotlight"]].forEach(function (pair) {
+      var b = pres.bar.querySelector('[data-pres="' + pair[0] + '"]');
+      b.setAttribute("aria-pressed", pres[pair[0]] ? "true" : "false");
+      b.classList.toggle("is-active", !!pres[pair[0]]);
+    });
+    var dot = pres.overlay.querySelector(".btl-laser-dot");
+    var spot = pres.overlay.querySelector(".btl-spotlight");
+    if (!pres.laser) {
+      dot.style.display = "none";
+      pres.overlay.querySelectorAll(".btl-laser-trail").forEach(function (x) { x.remove(); });
+    }
+    if (pres.spot) presMove({ clientX: pres.x || root.innerWidth / 2, clientY: pres.y || root.innerHeight / 2 });
+    else spot.style.display = "none";
+  }
+
+  /* Study presentations: reuse the Website View presentation in an isolated frame. */
+  var studyFrameHost = null;
+  function closeStudyFrame() {
+    if (studyFrameHost) studyFrameHost.remove();
+    studyFrameHost = null;
+    if (pres.bar) {
+      var picker = pres.bar.querySelector("[data-btl-study-picker]");
+      if (picker) picker.value = "";
+    }
+  }
+  function openStudyFrame(id) {
+    closeStudyFrame();
+    var host = document.createElement("div");
+    host.className = "btl-present-ui btl-study-frame-host";
+    var frame = document.createElement("iframe");
+    frame.title = "Study Presentation";
+    frame.setAttribute("allow", "fullscreen");
+    frame.setAttribute("allowfullscreen", "");
+    frame.src = "/app/?presentation=embed" + (id ? "&study=" + encodeURIComponent(id) : "") + (pres.laser ? "&laser=1" : "");
+    host.appendChild(frame);
+    document.body.appendChild(host);
+    studyFrameHost = host;
+    ["pointerdown", "mousedown", "touchstart", "wheel", "dblclick", "keydown"].forEach(function (type) {
+      host.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
+    });
+    frame.addEventListener("load", function () { try { frame.contentWindow.focus(); } catch (_) {} });
+  }
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin || !studyFrameHost) return;
+    var frame = studyFrameHost.querySelector("iframe");
+    if (!frame || ev.source !== frame.contentWindow || !ev.data) return;
+    if (ev.data.type === "gbh-presentation-close") closeStudyFrame();
+    else if (ev.data.type === "gbh-presentation-minimize") studyFrameHost.classList.toggle("is-minimized", Boolean(ev.data.minimized));
+  });
+  function addStudyPicker(bar) {
+    var picker = document.createElement("select");
+    picker.setAttribute("data-btl-study-picker", "");
+    picker.setAttribute("aria-label", "Study Picker");
+    picker.className = "btl-study-picker";
+    var initial = document.createElement("option");
+    initial.value = ""; initial.textContent = "Study Picker…";
+    picker.appendChild(initial);
+    bar.insertBefore(picker, bar.firstChild);
+
+    var browse = document.createElement("button");
+    browse.type = "button";
+    browse.setAttribute("data-btl-study-browse", "");
+    browse.textContent = "Browse Studies & Playlist";
+    bar.insertBefore(browse, picker.nextSibling);
+    browse.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openStudyFrame("");
+    });
+    picker.addEventListener("change", function () {
+      if (picker.value) openStudyFrame(picker.value);
+    });
+    fetch("/bible-reader/data/catalog.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("Catalog unavailable");
+      return r.json();
+    }).then(function (c) {
+      var layers = c.layers || {}, seen = Object.create(null);
+      function group(label, ids) {
+        ids = ids.filter(function (id) {
+          if (!layers[id] || seen[id] || id === "btl-presentation-mode") return false;
+          seen[id] = true; return true;
+        });
+        if (!ids.length) return;
+        var g = document.createElement("optgroup");
+        g.label = label;
+        ids.forEach(function (id) {
+          var o = document.createElement("option");
+          o.value = id; o.textContent = layers[id].name || id;
+          g.appendChild(o);
+        });
+        picker.appendChild(g);
+      }
+      (c.categories || []).forEach(function (g) { group(g.label || g.name || g.id, g.layers || []); });
+      group("More Studies", Object.keys(layers));
+    }).catch(function () {
+      initial.textContent = "Study Picker unavailable";
+    });
+  }
+
+  function startPresentation() {
+    if (pres.on) return Promise.resolve();
+    pres.on = true;
+    pres.laser = false;
+    pres.spot = false;
+    document.documentElement.classList.add("btl-presenting");
+
+    var overlay = document.createElement("div");
+    overlay.className = "btl-present-ui btl-present-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.innerHTML = '<div class="btl-spotlight"></div><div class="btl-laser-dot"></div>';
+    document.body.appendChild(overlay);
+    pres.overlay = overlay;
+
+    var bar = document.createElement("div");
+    bar.className = "btl-present-ui btl-present-bar";
+    bar.setAttribute("role", "toolbar");
+    bar.setAttribute("aria-label", "Presentation controls");
+    bar.innerHTML =
+      '<button type="button" data-pres="laser" aria-pressed="false"><span class="btl-present-red"></span>Laser Pointer</button>' +
+      '<button type="button" data-pres="spot" aria-pressed="false">Spotlight</button>' +
+      '<button type="button" data-pres="exit">Exit Presentation (Esc)</button>';
+    document.body.appendChild(bar);
+    pres.bar = bar;
+    addStudyPicker(bar);
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-pres]") : null;
+      if (!b) return;
+      var a = b.getAttribute("data-pres");
+      if (a === "exit") { gsClose(PRES_KEY); stopPresentation(); return; }
+      pres[a] = !pres[a];
+      presSync();
+    });
+    ["pointerdown", "mousedown", "touchstart", "wheel", "dblclick"].forEach(function (type) {
+      bar.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
+    });
+    presScan();
+    if (root.MutationObserver) {
+      pres.observer = new MutationObserver(presScan);
+      pres.observer.observe(document.body, { childList: true });
+      var stage = document.querySelector("main.stage");
+      if (stage) pres.observer.observe(stage, { childList: true });
+    }
+    document.addEventListener("pointermove", presMove, true);
+    document.addEventListener("pointerdown", presMove, true);
+    document.addEventListener("touchmove", presMove, { capture: true, passive: true });
+    presResize();
+    return Promise.resolve();
+  }
+  function stopPresentation() {
+    if (!pres.on) return;
+    pres.on = false; pres.laser = false; pres.spot = false;
+    if (pres.observer) { pres.observer.disconnect(); pres.observer = null; }
+    document.removeEventListener("pointermove", presMove, true);
+    document.removeEventListener("pointerdown", presMove, true);
+    document.removeEventListener("touchmove", presMove, true);
+    document.documentElement.classList.remove("btl-presenting");
+    document.querySelectorAll(".btl-present-hidden").forEach(function (el) { el.classList.remove("btl-present-hidden"); });
+    closeStudyFrame();
+    if (pres.bar) pres.bar.remove();
+    if (pres.overlay) pres.overlay.remove();
+    pres.bar = null; pres.overlay = null;
+    presResize();
+  }
+
+  root.addEventListener("keydown", function (ev) {
+    var k = ev.key;
+    if (gsSlideOpen()) {
+      var t = ev.target;
+      var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+      if (k === "Escape") {
+        ev.preventDefault(); ev.stopImmediatePropagation(); gsCloseSlide(); return;
+      }
+      if (!typing && !galSlide.state.minimized && (k === "ArrowLeft" || k === "ArrowRight")) {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        gsStep(k === "ArrowLeft" ? -1 : 1);
+        return;
+      }
+    }
+    if (pres.on && studyFrameHost && k === "Escape") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeStudyFrame();
+      return;
+    }
+    if (pres.on && k === "Escape") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      gsClose(PRES_KEY);
+      stopPresentation();
+    }
+  }, true);
+
+
+  /* ---------------- Genealogy of Jesus ---------------- */
+  var JESUS_GENEALOGY = {"shared":[{"name":"Adam","ref":"Genesis 1:27; 2:7; Luke 3:38","luke":"Luke 3:38","note":"","major":true},{"name":"Seth","ref":"Genesis 5","luke":"Luke 3:38","note":"","major":false},{"name":"Enos (Enosh)","ref":"Genesis 5","luke":"Luke 3:38","note":"","major":false},{"name":"Cainan","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Maleleel (Mahalalel)","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Jared","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Enoch","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Mathusala (Methuselah)","ref":"Genesis 5","luke":"Luke 3:37","note":"","major":false},{"name":"Lamech","ref":"Genesis 5","luke":"Luke 3:36","note":"","major":false},{"name":"Noe (Noah)","ref":"Genesis 5","luke":"Luke 3:36","note":"","major":false},{"name":"Sem (Shem)","ref":"Genesis 5:32; 11:10","luke":"Luke 3:36","note":"","major":false},{"name":"Arphaxad","ref":"Genesis 11:10–26","luke":"Luke 3:36","note":"","major":false},{"name":"Cainan","ref":"Genesis 11:10–26","luke":"Luke 3:36","note":"","major":false},{"name":"Sala (Salah)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Heber (Eber)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Phalec (Peleg)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Ragau (Reu)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Saruch (Serug)","ref":"Genesis 11:10–26","luke":"Luke 3:35","note":"","major":false},{"name":"Nachor (Nahor)","ref":"Genesis 11:10–26","luke":"Luke 3:34","note":"","major":false},{"name":"Thara (Terah)","ref":"Genesis 11:10–26","luke":"Luke 3:34","note":"","major":false},{"name":"Abraham","ref":"Genesis 11:10–26","luke":"Luke 3:34","note":"","major":true},{"name":"Isaac","ref":"Genesis 21:3; 25:19–26","luke":"Luke 3:34","note":"","major":true},{"name":"Jacob","ref":"Genesis 25:26; 29:35","luke":"Luke 3:34","note":"","major":true},{"name":"Juda (Judah)","ref":"Genesis 29:35; 49:10","luke":"Luke 3:33","note":"","major":true},{"name":"Phares (Perez)","ref":"Genesis 38:29","luke":"Luke 3:33","note":"Son of Judah and Tamar (Matthew 1:3)","major":false},{"name":"Esrom (Hezron)","ref":"Ruth 4:18–19","luke":"Luke 3:33","note":"","major":false},{"name":"Aram (Ram)","ref":"Ruth 4:19","luke":"Luke 3:33","note":"","major":false},{"name":"Aminadab","ref":"Ruth 4:19–20","luke":"Luke 3:33","note":"","major":false},{"name":"Naasson (Nahshon)","ref":"Ruth 4:20","luke":"Luke 3:32","note":"","major":false},{"name":"Salmon","ref":"Ruth 4:20–21","luke":"Luke 3:32","note":"Father of Boaz by Rahab (Matthew 1:5)","major":false},{"name":"Booz (Boaz) & Ruth","ref":"Ruth 4:13–21","luke":"Luke 3:32","note":"Ruth the Moabitess, mother of Obed (Ruth 4:13–17)","major":true},{"name":"Obed","ref":"Ruth 4:17, 21–22","luke":"Luke 3:32","note":"","major":false},{"name":"Jesse","ref":"Ruth 4:22; 1 Samuel 16:11–13","luke":"Luke 3:32","note":"","major":true},{"name":"King David","ref":"1 Samuel 16:13; 2 Samuel 7:12–16","luke":"Luke 3:31","note":"The two Gospel accounts branch here.","major":true}],"left":[{"name":"Solomon","ref":"Matthew 1:6","group":2,"note":"King of Israel; son of David and Bathsheba"},{"name":"Roboam (Rehoboam)","ref":"Matthew 1:7","group":2,"note":"King of Judah"},{"name":"Abia (Abijam)","ref":"Matthew 1:7","group":2,"note":"King of Judah"},{"name":"Asa","ref":"Matthew 1:7","group":2,"note":"King of Judah"},{"name":"Josaphat (Jehoshaphat)","ref":"Matthew 1:8","group":2,"note":"King of Judah"},{"name":"Joram","ref":"Matthew 1:8","group":2,"note":"King of Judah"},{"name":"Ozias (Uzziah)","ref":"Matthew 1:8","group":2,"note":"King of Judah; Matthew passes over several intervening kings (1 Chronicles 3:11–12)"},{"name":"Joatham (Jotham)","ref":"Matthew 1:9","group":2,"note":"King of Judah"},{"name":"Achaz (Ahaz)","ref":"Matthew 1:9","group":2,"note":"King of Judah"},{"name":"Ezekias (Hezekiah)","ref":"Matthew 1:9","group":2,"note":"King of Judah"},{"name":"Manasses (Manasseh)","ref":"Matthew 1:10","group":2,"note":"King of Judah"},{"name":"Amon","ref":"Matthew 1:10","group":2,"note":"King of Judah"},{"name":"Josias (Josiah)","ref":"Matthew 1:10","group":2,"note":"King of Judah"},{"name":"Jechonias (Jeconiah)","ref":"Matthew 1:11","group":2,"note":"King at the carrying away to Babylon; see Jeremiah 22:28–30"},{"name":"Salathiel (Shealtiel)","ref":"Matthew 1:12","group":3,"note":"Born after the carrying away to Babylon"},{"name":"Zorobabel (Zerubbabel)","ref":"Matthew 1:12","group":3,"note":"Led the return from exile and helped rebuild the Temple (Ezra 3:2)"},{"name":"Abiud","ref":"Matthew 1:13","group":3,"note":""},{"name":"Eliakim","ref":"Matthew 1:13","group":3,"note":""},{"name":"Azor","ref":"Matthew 1:13","group":3,"note":""},{"name":"Sadoc (Zadok)","ref":"Matthew 1:14","group":3,"note":""},{"name":"Achim","ref":"Matthew 1:14","group":3,"note":""},{"name":"Eliud","ref":"Matthew 1:14","group":3,"note":""},{"name":"Eleazar","ref":"Matthew 1:15","group":3,"note":""},{"name":"Matthan","ref":"Matthew 1:15","group":3,"note":""},{"name":"Jacob","ref":"Matthew 1:15","group":2,"note":"Father of Joseph in Matthew's account"},{"name":"Joseph, husband of Mary","ref":"Matthew 1:16","group":3,"note":"Legal father of Jesus; Jesus was conceived by the Holy Ghost (Matthew 1:18–25)"},{"name":"Jesus Christ","ref":"Matthew 1:16","group":3,"note":"Born of Mary, the promised Son of David (Matthew 1:16)"}],"right":[{"name":"Nathan","ref":"Luke 3:31","note":"Son of David (2 Samuel 5:14)"},{"name":"Mattatha","ref":"Luke 3:31","note":""},{"name":"Menan","ref":"Luke 3:31","note":""},{"name":"Melea","ref":"Luke 3:31","note":""},{"name":"Eliakim","ref":"Luke 3:30","note":""},{"name":"Jonan","ref":"Luke 3:30","note":""},{"name":"Joseph","ref":"Luke 3:30","note":""},{"name":"Juda (Judah)","ref":"Luke 3:30","note":""},{"name":"Simeon","ref":"Luke 3:30","note":""},{"name":"Levi","ref":"Luke 3:29","note":""},{"name":"Matthat","ref":"Luke 3:29","note":""},{"name":"Jorim","ref":"Luke 3:29","note":""},{"name":"Eliezer","ref":"Luke 3:29","note":""},{"name":"Jose","ref":"Luke 3:29","note":""},{"name":"Er","ref":"Luke 3:28","note":""},{"name":"Elmodam","ref":"Luke 3:28","note":""},{"name":"Cosam","ref":"Luke 3:28","note":""},{"name":"Addi","ref":"Luke 3:28","note":""},{"name":"Melchi","ref":"Luke 3:28","note":""},{"name":"Neri","ref":"Luke 3:27","note":""},{"name":"Salathiel (Shealtiel)","ref":"Luke 3:27","note":"This name also appears in Matthew's list"},{"name":"Zorobabel (Zerubbabel)","ref":"Luke 3:27","note":"This name also appears in Matthew's list"},{"name":"Rhesa","ref":"Luke 3:27","note":""},{"name":"Joanna","ref":"Luke 3:27","note":""},{"name":"Juda (Judah)","ref":"Luke 3:26","note":""},{"name":"Joseph","ref":"Luke 3:26","note":""},{"name":"Semei","ref":"Luke 3:26","note":""},{"name":"Mattathias","ref":"Luke 3:26","note":""},{"name":"Maath","ref":"Luke 3:26","note":""},{"name":"Nagge","ref":"Luke 3:25","note":""},{"name":"Esli","ref":"Luke 3:25","note":""},{"name":"Naum","ref":"Luke 3:25","note":""},{"name":"Amos","ref":"Luke 3:25","note":""},{"name":"Mattathias","ref":"Luke 3:25","note":""},{"name":"Joseph","ref":"Luke 3:24","note":""},{"name":"Janna","ref":"Luke 3:24","note":""},{"name":"Melchi","ref":"Luke 3:24","note":""},{"name":"Levi","ref":"Luke 3:24","note":""},{"name":"Matthat","ref":"Luke 3:24","note":""},{"name":"Heli","ref":"Luke 3:23","note":"Commonly understood as Mary's father, making Joseph his son-in-law"},{"name":"Joseph (as was supposed)","ref":"Luke 3:23","note":"Luke notes that Jesus was regarded as Joseph's son (Luke 3:23)"},{"name":"Mary","ref":"Luke 1:26–38; Luke 2:7","note":"Mother of Jesus. Luke does not repeat her name in 3:23–38; the classic explanation places her between Heli and Jesus.","inferred":true},{"name":"Jesus Christ","ref":"Luke 3:23; Luke 1:35","note":"Son of David according to the flesh, and the Son of God"}]};
+
+  function openJesusGenealogy() {
+    var key = "btl-jesus-genealogy";
+    var p = createPanel(key, "Jesus, Mary & Joseph Genealogy Family Trees", { wide: true });
+    p.root.classList.add("btl-jg-panel");
+    gsRestore(p, false);
+    if (p.inited) return Promise.resolve();
+    p.inited = true;
+    var host = document.createElement("div");
+    p.body.appendChild(host);
+    var old = [].concat(JESUS_GENEALOGY.shared || [], JESUS_GENEALOGY.left || [], JESUS_GENEALOGY.right || []);
+    root.BibleFamilyTrees.mount(host, { picture: function (n) {
+      var names = [n.base.toLowerCase()];
+      if (n.base === "David the king") names.push("king david");
+      var candidates = old.filter(function (o) {
+        var on = String(o.name).toLowerCase();
+        return names.some(function (x) { return on === x || on.indexOf(x + " ") === 0 || on.indexOf("(" + x + ")") >= 0; });
+      });
+      var chosen = candidates.find(function (o) { return n.refs.indexOf(o.ref) >= 0 || n.refs.indexOf(o.luke) >= 0; }) || (candidates.length === 1 ? candidates[0] : null);
+      if (!chosen || !root.GsaBibleStudyPic) return "";
+      var pic = root.GsaBibleStudyPic.get("btl-jesus-genealogy|" + chosen.name + "|" + chosen.ref);
+      return pic ? '<img src="' + esc(pic.src) + '" alt="' + esc(pic.title || n.name) + '" loading="lazy">' : "";
+    } });
+    return Promise.resolve();
+  }
+
+  /* =========================================================================
    * ExtraLayers Loader Integration
    * ========================================================================= */
   function addLayer(Lr, s, api) {
@@ -1633,6 +2980,13 @@
     else if (key === "btl-elevation") prom = openElevationProfile();
     else if (key === "btl-smart-search") prom = openSmartSearch();
     else if (key === "btl-guided-stories") prom = openGuidedStories();
+    else if (key === "btl-tabernacle-priesthood") prom = openTabernacle();
+    else if (key === "btl-messianic-prophecies") prom = openMessianic();
+    else if (key === "btl-revelation-ot-roots") prom = openRevOtRoots();
+    else if (key === "btl-seven-churches-compare") prom = openSevenChurchesCompare();
+    else if (key === "btl-image-gallery") prom = openImageGallery();
+    else if (key === "btl-presentation-mode") prom = startPresentation();
+    else if (key === "btl-jesus-genealogy") prom = openJesusGenealogy();
     else prom = Promise.resolve();
 
     return prom.then(function () {
@@ -1642,6 +2996,8 @@
 
   function removeLayer(Lr) {
     var key = Lr.key;
+    if (key === "btl-image-gallery") gsCloseSlide();
+    if (key === "btl-presentation-mode") stopPresentation();
     if (key === "btl-kings-prophets" && kpTimer) { clearInterval(kpTimer); kpTimer = null; }
     if (key === "btl-guided-stories") { if (gsTimer) { clearInterval(gsTimer); gsTimer = null; } if (root.GBH_SPEAK && root.GBH_SPEAK.stop) root.GBH_SPEAK.stop(); }
     hidePanel(key);

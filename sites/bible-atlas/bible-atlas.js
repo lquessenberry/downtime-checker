@@ -553,6 +553,7 @@
         '<div class="ba-exp-item-mod">' +
           (it.modernName ? 'Modern: ' + esc(it.modernName) + ' · ' : '') + esc(it.dateLabel) +
         '</div>' +
+        atlasPictureHtml(it,true) +
         '<div class="ba-exp-item-ref">' + esc(it.verseText) + '</div>' +
       '</button>';
     }).join("");
@@ -600,7 +601,42 @@
   // =========================================================================
   // GsaExtraLayers Loader
   // =========================================================================
-  function addLayer(Lr, s, api) {
+  var atlasPicData=null,atlasPicIndex=null,atlasPicPromise=null;
+  function loadAtlasPictures(){
+    if(!atlasPicPromise){
+      atlasPicPromise=fetchJson('pictures').then(function(d){
+        atlasPicData=d;atlasPicIndex=Object.create(null);
+        d.names.split('|').forEach(function(n,i){atlasPicIndex[n]=i;});
+        return d;
+      }).catch(function(e){atlasPicPromise=null;delete cache.pictures;throw e;});
+    }
+    return atlasPicPromise;
+  }
+  function atlasPicture(item){
+    if(!atlasPicData||!item)return null;
+    var layer=item.baLayer||item.xlKey,v;
+    if(item.baKind==='gazetteer'){
+      var i=atlasPicIndex[item.name];
+      if(i!=null)v=parseInt(atlasPicData.places[i],36);
+    }else if(atlasPicData.layers[layer])v=atlasPicData.layers[layer][item.name];
+    if(v==null||isNaN(v))return null;
+    var im=atlasPicData.images[Math.floor(v/2)];
+    if(!im)return null;
+    return {src:'/bible-pictures/img/'+im[0],title:im[1],ref:'',caption:(v%2?'':'Regional view: ')+im[2]};
+  }
+  function atlasPictureHtml(item,compact){
+    var p=atlasPicture(item);
+    if(!p)return '';
+    if(!compact&&root.GsaBibleScenePicHtml)return root.GsaBibleScenePicHtml(p).replace('<figure ','<figure data-ba-atlas-picture="1" ');
+    return '<div data-ba-atlas-picture="1" class="ba-exp-picture"><img src="'+esc(p.src)+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async"><span>'+esc(p.caption)+'</span></div>';
+  }
+  function addLayer(Lr,s,api){
+    if(['ba-gazetteer','ba-book-explorer','ba-roads','ba-waters','ba-land-bounds'].indexOf(Lr.key)>=0){
+      return loadAtlasPictures().then(function(){return addAtlasLayer(Lr,s,api);});
+    }
+    return addAtlasLayer(Lr,s,api);
+  }
+  function addAtlasLayer(Lr, s, api) {
     viewerRef = api.viewer();
     var Cesium = root.Cesium;
     var key = Lr.key;
@@ -875,6 +911,19 @@
       if (item.ref) out.push('<span class="bf-ref">Scripture: ' + esc(item.ref) + "</span>");
     }
 
+    var atlasPic=atlasPictureHtml(item,false);
+    if(atlasPic)out.splice(1,0,atlasPic);
+
+    if (((item.baLayer || item.xlKey) === "ba-jrn-gospel-harmony" || (item.baLayer || item.xlKey) === "ba-jrn-peter" || (item.baLayer || item.xlKey) === "ba-jrn-jacob" || (item.baLayer || item.xlKey) === "ba-jrn-stations42" || (item.baLayer || item.xlKey) === "ba-jrn-samson" || (item.baLayer || item.xlKey) === "ba-jrn-david-saul") && root.GsaBibleScenesHtml) {
+      var harmonyPic = root.GsaBibleScenesHtml((item.baLayer || item.xlKey) + "|" + item.name);
+      if (harmonyPic) out.splice(1, 0, harmonyPic);
+    }
+    var eventLayer = item.baLayer || item.xlKey;
+    if (["ba-ev-covenants", "ba-ev-prophecies", "ba-ev-visions", "ba-ev-judgments", "ba-ev-miracles-battles"].indexOf(eventLayer) >= 0 && root.GsaBibleStudyPic) {
+      var eventPic = root.GsaBibleStudyPic.eventHtml(eventLayer, item.name, false);
+      if (eventPic) out.splice(1, 0, eventPic);
+    }
+    if (item.name === "Phase 1: Birth in Bethlehem" && root.GsaRev12BirthSkyHtml) out.push(root.GsaRev12BirthSkyHtml());
     if (def.credit) out.push('<span class="gsx-card-credit">' + esc(def.credit) + "</span>");
     return out.map(function (x) { return "<br>" + x; }).join("");
   }
@@ -898,6 +947,8 @@
     kind: KIND,
     layers: LAYER_DEFS,
     fetchJson: fetchJson,
+    loadPictures: loadAtlasPictures,
+    picture: atlasPicture,
     showCandidatesForPlace: showCandidatesForPlace,
     clearCandidates: clearCandidates,
     openExplorer: function () {

@@ -80,7 +80,7 @@ BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
 BIBLE_RELEASE4_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
 # globalbiblehistory only (Will, Dec 25 2026, GS-265): Release 5 — Prophecy category
-# (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+# (Nebuchadnezzar's Kingdoms -> Medieval Christendom, 7 Churches by Era), Competing Exodus Routes,
 # Animated Biblical Battles & Bonus Atlas.
 BIBLE_RELEASE5_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE5_DIR = os.path.join(OUT, "bible-release5")
@@ -105,20 +105,8 @@ BOARD_FILES = ("board.php", "board-seed.php", "board.js", "board.css", "board-ad
 # WORLD CRYPTIDS layers (globalstatus/cryptids.js, GS-212, Will Dec 16 2026): only on these sites.
 # Every other site is built without them, byte for byte as before (drop_cryptids).
 CRYPTID_SITES = {"globalbigfootsightings"}
-# globalbigfootsightings only (Will, Dec 16 2026, 9:19-9:27 PM CT): opening splash from his video (no sound);
-# the text from his "Do You Believe?" image fades in over the end of the video (sites/bigfoot-splash/).
-# globalsims only (Will, Dec 17 2026, 7:08 AM CT): opening splash from his video (no sound), no text
-# overlay because the video has its own title (sites/sims-splash/).
-# sdr-mesh only (Will, Dec 22 2026): opening splash from the approved sdr-mesh-splash-v3 video
-# (silent, no audio track; SKIP button; sites/sdrmesh-splash/). The same MP4 is also
-# copied to the site root as /sdr-mesh-splash.mp4 so it can be downloaded directly.
-SPLASH_SITES = {"globalbigfootsightings": "bigfoot-splash", "globalsims": "sims-splash", "sdr-mesh": "sdrmesh-splash", "globalbiblehistory": "bible-splash"}
-SPLASH_NOTE = {
-    "globalbigfootsightings": 'Opening splash (Will\'s video, text from his "Do You Believe?" image fading in at the end, no sound)',
-    "globalsims": "Opening splash (Will\'s video, no sound)",
-    "sdr-mesh": "Opening splash (approved sdr-mesh-splash-v3 video, silent, SKIP button)",
-    "globalbiblehistory": "Opening splash (Will's Global Bible History video, Sound toggle + SKIP button)",
-}
+# GS-314 (Will, Dec 26 2026): the opening splash videos (bigfoot, sims, sdr-mesh, bible) are removed;
+# every site now opens straight into the globe from its landing page.
 SKIP_TOP = {"media_splash", "sw.js", "dev-router.php", "README.md", "SNAPSHOT.md"}
 
 
@@ -159,19 +147,26 @@ def build_index(site, groups):
 
     # Loading splash: head scripts, then the splash markup before the header.
     a = page.find("  <script>\n    // SPLASH_MODE picks")
-    if a < 0:
-        raise SystemExit("splash head script not found")
-    b = page.find("</script>", a) + len("</script>\n")
-    page = page[:a] + page[b:]
+    if a >= 0:
+        b = page.find("</script>", a) + len("</script>\n")
+        page = page[:a] + page[b:]
     a = page.find("  <script>\n    // After the viewport meta")
     if a >= 0:
         b = page.find("</script>", a) + len("</script>\n")
         page = page[:a] + page[b:]
     a = page.find('  <div id="boot-splash"')
     b = page.find('  <header class="hud-top">')
-    if a < 0 or b < 0 or a > b:
-        raise SystemExit("splash markup not found")
-    page = page[:a] + page[b:]
+    if b < 0:
+        raise SystemExit("header markup not found")
+    if a >= 0:
+        if a > b:
+            raise SystemExit("splash markup after header")
+        page = page[:a] + page[b:]
+    # Inline splash CSS (GS-314: the loading splash is gone from every site).
+    a = page.find("  <style>\n    /* Splash: html[data-splash]")
+    if a >= 0:
+        b = page.find("  </style>\n", a) + len("  </style>\n")
+        page = page[:a] + page[b:]
 
     page = replace_once(page, "<title>Global Status App</title>", "<title>%s</title>" % title, "title")
     page = replace_once(page, '<meta name="apple-mobile-web-app-title" content="Global Status" />',
@@ -308,14 +303,77 @@ def build_layers(site, layers):
         add_bible_release5(site, dest)
     if folder in BIBLE_MIGRATIONS_SITES:
         add_bible_migrations(site, dest)
+    if folder == "globalbiblehistory":
+        add_bible_pictures(site, dest)
+        add_bible_fall_jerusalem(site, dest)
+        add_bible_egypt_judges(site, dest)
+        add_bible_genesis_context(site, dest)
+        add_bible_empires_context(site, dest)
+        add_bible_greece_rome_context(site, dest)
+        add_bible_church_history(site, dest)
+        add_bible_revelation_context(site, dest)
+        add_bible_american_missions(site, dest)
+        add_bible_law_america(site, dest)
+        add_bible_women_of_god(site, dest)
+        add_bible_ten_plagues(site, dest)
+        add_bible_false_gods(site, dest)
+        add_bible_rev12_sky(site, dest)
+        add_bible_creation_flood(site, dest)
+        add_bible_gospels(site, dest)
+        add_bible_life_of_david(site, dest)
+        add_bible_silent_years(site, dest)
+        add_bible_prophets(site, dest)
+        add_bible_job(site, dest)
+        add_bible_timeline_nav(site, dest)
     # Grid Tester belongs ONLY on globalstatus.app (Will, Dec 24 2026).
     drop_grid_tester(dest)
     if folder == "globalsims":
         customize_sims_welcome(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sims_web_build", os.path.join(OUT, "globalsims-web", "integrate.py"))
+        sims_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sims_build)
+        sims_build.add_sims_web(site, dest)
     if folder == "globalbiblehistory":
         customize_bible_regions(dest)
-    if folder in SPLASH_SITES:
-        add_splash(site, dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gbh_reader_build", os.path.join(OUT, "bible-reader", "integrate.py"))
+        reader_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reader_build)
+        reader_build.add_bible_reader(site, dest)
+    if folder == "quietearth":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("qe_web_build", os.path.join(OUT, "quietearth-web", "integrate.py"))
+        qe_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(qe_build)
+        qe_build.add_quietearth_web(site, dest)
+    if folder == "globalwarhistory":
+        drop_feed_panel(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("war_web_build", os.path.join(OUT, "globalwarhistory-web", "integrate.py"))
+        war_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(war_build)
+        war_build.add_war_web(site, dest)
+    if folder == "globalhistory":
+        drop_bible_grid_and_feed(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gh_web_build", os.path.join(OUT, "globalhistory-web", "integrate.py"))
+        gh_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gh_build)
+        gh_build.add_globalhistory_web(site, dest)
+    if folder == "globalbigfootsightings":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bf_web_build", os.path.join(OUT, "bigfoot-web", "integrate.py"))
+        bf_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bf_build)
+        bf_build.add_bigfoot_web(site, dest)
+    if folder == "sdr-mesh":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sdrmesh_web_build", os.path.join(OUT, "sdrmesh-web", "integrate.py"))
+        sm_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sm_build)
+        sm_build.add_sdrmesh_web(site, dest)
+    # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
 
@@ -341,7 +399,7 @@ def drop_cryptids(dest):
                       r'        <p class="sw-note" data-cryptid-note="cr[a-z]+" hidden></p>\n', "", page)
     if n < 1:
         raise SystemExit("cryptid rows not found")
-    page, n1 = re.subn(r'  <script src="/cryptids\.js\?v=[^"]+"><\/script>\n', "", page)
+    page, n1 = re.subn(r'  <script src="/cryptids\.js\?v=[^"]+"></script>\n', "", page)
     page, n2 = re.subn(r'  <link rel="stylesheet" href="/cryptids\.css\?v=[^"]+" />\n', "", page)
     if n1 != 1 or n2 != 1:
         raise SystemExit("cryptid script/css tags not found")
@@ -657,7 +715,7 @@ def add_bible_tools(site, dest):
     """Interactive Bible Study Tools & Timelines (Release 2) — globalbiblehistory only (sites/bible-tools/).
     Loads after bible-atlas.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-tools.js", "bible-tools.css"):
+    for name in ("family-trees.js", "family-trees.css", "bible-tools.js", "bible-tools.css"):
         shutil.copyfile(os.path.join(BIBLE_TOOLS_DIR, name), os.path.join(dest, name))
     data_src = os.path.join(BIBLE_TOOLS_DIR, "data")
     data_dst = os.path.join(dest, "bible-tools", "data")
@@ -666,9 +724,9 @@ def add_bible_tools(site, dest):
     shutil.copytree(data_src, data_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         ('  <script src="/family-trees.js?v=%s"></script>\n  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v)),
          "bible tools script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n</head>' % v, "bible tools css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n  <link rel="stylesheet" href="/family-trees.css?v=%s" />\n</head>' % (v, v), "bible tools css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-geography", group: "group-bible-geography",',
@@ -793,26 +851,32 @@ def add_bible_release4(site, dest):
 
 
 def add_bible_release5(site, dest):
-    """Prophecy (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+    """Prophecy (Nebuchadnezzar's Kingdoms -> Medieval Christendom, 7 Churches by Era), Competing Exodus Routes,
     Animated Biblical Battles & Bonus Atlas (Release 5) — globalbiblehistory only.
     Loads after bible-release4.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-release5.js", "bible-release5.css"):
+    for name in ("bible-release5.js", "bible-release5.css", "church-ages.js", "church-ages.css"):
         shutil.copyfile(os.path.join(BIBLE_RELEASE5_DIR, name), os.path.join(dest, name))
     data_src = os.path.join(BIBLE_RELEASE5_DIR, "data")
     data_dst = os.path.join(dest, "bible-release5", "data")
     if os.path.isdir(data_dst):
         shutil.rmtree(data_dst)
     shutil.copytree(data_src, data_dst)
+    img_src = os.path.join(BIBLE_RELEASE5_DIR, "img")
+    img_dst = os.path.join(dest, "bible-release5", "img")
+    if os.path.isdir(img_dst):
+        shutil.rmtree(img_dst)
+    if os.path.isdir(img_src):
+        shutil.copytree(img_src, img_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-release5.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         '  <script src="/church-ages.js?v=%(v)s"></script><script src="/bible-release5.js?v=%(v)s"></script>\n  <script src="/extra-layers.js?' % {'v': v},
          "bible release5 script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" />\n</head>' % v, "bible release5 css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" /><link rel="stylesheet" href="/church-ages.css?v=%s" />\n</head>' % (v, v), "bible release5 css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
-         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Papal Rome) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Kingdoms of Prophecy in Daniel & Revelation with an interactive statue, timeline & two views to compare, plus the 1,260 Prophecy and Seven Churches: Historical Cities & Church Ages", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
          '    { id: "bible-study-tools", group: "group-bible-study-tools",',
          "bible prophecy welcome category"),
     ])
@@ -823,7 +887,7 @@ def add_bible_migrations(site, dest):
     & Country Coats of Arms, plus placement in 930-586 BC Divided Kingdom & Exile) — globalbiblehistory only.
     Loads after bible-release5.js and before extra-layers.js. All images hosted locally; zero outbound links."""
     v = site["v"]
-    for name in ("bible-migrations.js", "bible-migrations.css"):
+    for name in ("bible-migrations.js", "bible-migrations.css", "bible-migrations-timeline.js", "bible-migrations-timeline.css"):
         shutil.copyfile(os.path.join(BIBLE_MIGRATIONS_DIR, name), os.path.join(dest, name))
     img_src = os.path.join(BIBLE_MIGRATIONS_DIR, "img")
     img_dst = os.path.join(dest, "bible-migrations", "img")
@@ -832,9 +896,9 @@ def add_bible_migrations(site, dest):
     shutil.copytree(img_src, img_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-migrations.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         '  <script src="/bible-migrations.js?v=%s"></script>\n  <script src="/bible-migrations-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
          "bible migrations script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-migrations.css?v=%s" />\n</head>' % v, "bible migrations css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-migrations.css?v=%s" />\n  <link rel="stylesheet" href="/bible-migrations-timeline.css?v=%s" />\n</head>' % (v, v), "bible migrations css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-prophecy", group: "group-bible-prophecy",',
@@ -844,27 +908,399 @@ def add_bible_migrations(site, dest):
     ])
 
 
-def add_splash(site, dest):
-    """Opening video splash, for SPLASH_SITES only (globalstatus/ and the other sites are untouched)."""
+BIBLE_FALL_JERUSALEM_DIR = os.path.join(OUT, "bible-fall-jerusalem")
+
+
+def add_bible_fall_jerusalem(site, dest):
+    """Fall of Jerusalem & First Jewish-Roman War (AD 64-70) map layer + Play Timeline (GS-275),
+    globalbiblehistory only. Loads after bible-migrations and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    splash_dir = os.path.join(OUT, SPLASH_SITES[site["folder"]])
-    out = os.path.join(dest, "assets", "splash")
-    os.makedirs(out, exist_ok=True)
-    for name in sorted(os.listdir(os.path.join(splash_dir, "assets", "splash"))):
-        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", name), os.path.join(out, name))
-    shutil.copyfile(os.path.join(splash_dir, "splash.js"), os.path.join(dest, "splash.js"))
-    if site["folder"] == "sdr-mesh":
-        shutil.copyfile(os.path.join(splash_dir, "assets", "splash", "sdr-mesh-splash.mp4"),
-                        os.path.join(dest, "sdr-mesh-splash.mp4"))
-    page_path = os.path.join(dest, "index.html")
-    with open(page_path, encoding="utf-8") as fh:
-        page = fh.read()
-    tag = ('<body>\n  <!-- ' + SPLASH_NOTE[site["folder"]] + '; '
-           'splash.js shows it once per session and never blocks the site. -->\n'
-           '  <script src="/splash.js?v=%s"></script>\n' % v)
-    page = replace_once(page, "<body>\n", tag, "body start")
-    with open(page_path, "w", encoding="utf-8") as fh:
-        fh.write(page)
+    for name in ("bible-fall-jerusalem.js", "bible-fall-jerusalem.css", "bible-fall-jerusalem-timeline.js", "bible-fall-jerusalem-timeline.css",
+                "sky-sign-chariots-ad66.jpg", "sky-sign-sword-star-ad66.jpg"):
+        shutil.copyfile(os.path.join(BIBLE_FALL_JERUSALEM_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-fall-jerusalem.js?v=%s"></script>\n  <script src="/bible-fall-jerusalem-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
+         "bible fall jerusalem script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-fall-jerusalem.css?v=%s" />\n  <link rel="stylesheet" href="/bible-fall-jerusalem-timeline.css?v=%s" />\n</head>' % (v, v), "bible fall jerusalem css"),
+    ])
+
+
+BIBLE_EGYPT_JUDGES_DIR = os.path.join(OUT, "bible-egypt-judges")
+
+
+def add_bible_egypt_judges(site, dest):
+    """Step 1 (GS-276), globalbiblehistory only: Joseph & the Hyksos Pharaohs (2100-1500 BC),
+    Israel's Slavery & the 18th Dynasty Exodus and Egypt, Hittites & the Judges World (1500-1050 BC).
+    Loads after bible-fall-jerusalem and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-egypt-judges.js", "bible-egypt-judges.css"):
+        shutil.copyfile(os.path.join(BIBLE_EGYPT_JUDGES_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-egypt-judges.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible egypt judges script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-egypt-judges.css?v=%s" />\n</head>' % v, "bible egypt judges css"),
+    ])
+
+
+
+BIBLE_GENESIS_CONTEXT_DIR = os.path.join(OUT, "bible-genesis-context")
+
+
+def add_bible_genesis_context(site, dest):
+    """Step 2 (GS-278), globalbiblehistory only: Ancient Near East & Genesis Context (c. 4000-1750 BC)
+    in c. 4000-2100 BC Creation, Flood & Babel. Loads after bible-egypt-judges and before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-genesis-context.js", "bible-genesis-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_GENESIS_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-genesis-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible genesis context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-genesis-context.css?v=%s" />\n</head>' % v, "bible genesis context css"),
+    ])
+
+BIBLE_EMPIRES_CONTEXT_DIR = os.path.join(OUT, "bible-empires-context")
+
+
+def add_bible_empires_context(site, dest):
+    """Step 3 (GS-279), globalbiblehistory only: Assyrian Empire & Fall of Samaria and Babylonian Exile &
+    Fall of Jerusalem (930-586 BC Divided Kingdom & Exile), and Persian Empire, Cyrus & Return from Exile
+    (586-5 BC Return, Empires & Maccabees). Loads after bible-genesis-context and before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-empires-context.js", "bible-empires-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_EMPIRES_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-empires-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible empires context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-empires-context.css?v=%s" />\n</head>' % v, "bible empires context css"),
+    ])
+
+BIBLE_GREECE_ROME_CONTEXT_DIR = os.path.join(OUT, "bible-greece-rome-context")
+
+
+def add_bible_greece_rome_context(site, dest):
+    """Step 4 (GS-280), globalbiblehistory only: Alexander, Septuagint & Intertestamental Judea
+    (586-5 BC Return, Empires & Maccabees), Herod the Great & Roman Judea (5 BC - AD 33 Life of Jesus), and
+    Rome, Paul & Nero's Persecution (AD 30 - AD 100 Early Church & Revelation). Loads after
+    bible-empires-context and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-greece-rome-context.js", "bible-greece-rome-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_GREECE_ROME_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-greece-rome-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible greece rome context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-greece-rome-context.css?v=%s" />\n</head>' % v, "bible greece rome context css"),
+    ])
+
+BIBLE_CHURCH_HISTORY_DIR = os.path.join(OUT, "bible-church-history")
+
+
+def add_bible_church_history(site, dest):
+    """Step 5 (GS-281), globalbiblehistory only: the AD 100 - Present Church History category
+    (bible-era-7) right after AD 30 - AD 100 Early Church & Revelation, with Early Church, Fathers & Councils;
+    Medieval Church, Monasteries & Pre-Reformers; Reformation, Awakenings & Global Missions; and Modern Church,
+    Bible Translation & Israel. Loads after bible-greece-rome-context and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-church-history.js", "bible-church-history.css", "bible-church-history-timeline.js", "bible-church-history-timeline.css"):
+        shutil.copyfile(os.path.join(BIBLE_CHURCH_HISTORY_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-church-history.js?v=%s"></script>\n  <script src="/bible-church-history-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
+         "bible church history script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-church-history.css?v=%s" />\n  <link rel="stylesheet" href="/bible-church-history-timeline.css?v=%s" />\n</head>' % (v, v), "bible church history css"),
+    ])
+    # Church History category right after the Early Church & Revelation category.
+    path = os.path.join(dest, "welcome.js")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    a = text.find('    { id: "bible-era-6", group: "group-bible-era-6",')
+    b = text.find("\n", a) + 1
+    if a < 0 or b <= 0:
+        raise SystemExit("missing Early Church category")
+    col = 'view: [33.0, 29.0, 37.0, 34.0], icon: I.column },\n'
+    text = text[:b] + '    { id: "bible-era-7", group: "group-bible-era-7", title: "AD 100 – Present · Church History", sub: "Post-apostolic church, councils, medieval pre-reformers, Reformation, awakenings, global missions & modern Bible history (AD 100–Present)", ' + col + text[b:]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+BIBLE_REVELATION_CONTEXT_DIR = os.path.join(OUT, "bible-revelation-context")
+
+
+def add_bible_revelation_context(site, dest):
+    """Revelation additions (GS-284), globalbiblehistory only: Revelation & First-Century Context
+    (AD 65-96) under AD 30 - AD 100 Early Church & Revelation (bible-era-6), with the Patmos Nero vs. Domitian
+    date comparison. Loads after bible-church-history and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-revelation-context.js", "bible-revelation-context.css"):
+        shutil.copyfile(os.path.join(BIBLE_REVELATION_CONTEXT_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-revelation-context.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible revelation context script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-revelation-context.css?v=%s" />\n</head>' % v, "bible revelation context css"),
+    ])
+
+
+BIBLE_AMERICAN_MISSIONS_DIR = os.path.join(OUT, "bible-american-missions")
+
+
+def add_bible_american_missions(site, dest):
+    """Item 5 (GS-291), globalbiblehistory only: American & Frontier Missions (1607-1900)
+    under AD 100 - Present Church History (bible-era-7), 16 dated pins and the Oregon Trail / Whitman &
+    Spalding Frontier Mission Route (1836). Loads after bible-revelation-context and before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-american-missions.js", "bible-american-missions.css"):
+        shutil.copyfile(os.path.join(BIBLE_AMERICAN_MISSIONS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-american-missions.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible american missions script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-american-missions.css?v=%s" />\n</head>' % v, "bible american missions css"),
+    ])
+
+
+BIBLE_WOMEN_OF_GOD_DIR = os.path.join(OUT, "bible-women-of-god")
+
+
+def add_bible_women_of_god(site, dest):
+    """List Item 4 (GS-290), globalbiblehistory only: Women of God Who Shaped History (AD 326-1940),
+    12 dated pins following a 12-part series, under AD 100 - Present Church History (bible-era-7).
+    Loads after bible-revelation-context and before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-women-of-god.js", "bible-women-of-god.css"):
+        shutil.copyfile(os.path.join(BIBLE_WOMEN_OF_GOD_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-women-of-god.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible women of god script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-women-of-god.css?v=%s" />\n</head>' % v, "bible women of god css"),
+    ])
+
+
+BIBLE_TEN_PLAGUES_DIR = os.path.join(OUT, "bible-ten-plagues")
+
+
+def add_bible_ten_plagues(site, dest):
+    """GS-327, globalbiblehistory only: Ten Plagues of Egypt (Exodus 7-12), 10 numbered dated (1446 BC) pins
+    across Egypt, under 1500-1050 BC Exodus, Conquest & Judges (bible-era-2). Loads before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-ten-plagues.js", "bible-ten-plagues.css"):
+        shutil.copyfile(os.path.join(BIBLE_TEN_PLAGUES_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-ten-plagues.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible ten plagues script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-ten-plagues.css?v=%s" />\n</head>' % v, "bible ten plagues css"),
+    ])
+
+BIBLE_FALSE_GODS_DIR = os.path.join(OUT, "bible-false-gods")
+
+
+def add_bible_false_gods(site, dest):
+    """GS-328, globalbiblehistory only: False Gods & Idols of the Bible, 14 dated pins
+    under Biblical Events by Type (bible-events). Loads before extra-layers.js.
+    Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-false-gods.js", "bible-false-gods.css"):
+        shutil.copyfile(os.path.join(BIBLE_FALSE_GODS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-false-gods.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible false gods script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-false-gods.css?v=%s" />\n</head>' % v, "bible false gods css"),
+    ])
+
+BIBLE_LAW_AMERICA_DIR = os.path.join(OUT, "bible-law-america")
+
+
+def add_bible_law_america(site, dest):
+    """"Law and Legal Theory in America" (GS-299), globalbiblehistory only: Law & Legal Theory in America
+    (c. 1446 BC-Present), 17 dated pins from Sinai to Washington, D.C. with lineage arcs, under AD 100 - Present
+    Church History (bible-era-7). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-law-america.js", "bible-law-america.css"):
+        shutil.copyfile(os.path.join(BIBLE_LAW_AMERICA_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-law-america.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible law america script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-law-america.css?v=%s" />\n</head>' % v, "bible law america css"),
+    ])
+
+
+BIBLE_REV12_SKY_DIR = os.path.join(OUT, "bible-rev12-sky")
+
+
+def add_bible_rev12_sky(site, dest):
+    """Revelation 12:1-5 celestial star chart for Birth of Jesus popups (GS-298), globalbiblehistory only.
+    Shared helper window.GsaRev12BirthSkyHtml(). Popup only: nothing is added to the 3D globe.
+    Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("rev12-birth-sky.js", "rev12-birth-sky.css", "rev12-birth-of-the-king-3bc.jpg"):
+        shutil.copyfile(os.path.join(BIBLE_REV12_SKY_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/rev12-birth-sky.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "rev12 birth sky script"),
+        ("</head>", '  <link rel="stylesheet" href="/rev12-birth-sky.css?v=%s" />\n</head>' % v, "rev12 birth sky css"),
+    ])
+
+
+BIBLE_PICTURES_DIR = os.path.join(OUT, "bible-pictures")
+
+
+def add_bible_pictures(site, dest):
+    """Bible Scene Pictures helper (GS-302), globalbiblehistory only: reusable framed 16:9
+    illustration cards (window.GsaBibleScenePicHtml / GsaBibleSceneGalleryHtml) with title, Scripture /
+    historical reference, caption and an Enlarge lightbox. Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-pictures.js", "bible-pictures.css"):
+        shutil.copyfile(os.path.join(BIBLE_PICTURES_DIR, name), os.path.join(dest, name))
+    img_dest = os.path.join(dest, "bible-pictures", "img")
+    os.makedirs(img_dest, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(BIBLE_PICTURES_DIR, "img"))):
+        if name.endswith(".jpg"):
+            shutil.copyfile(os.path.join(BIBLE_PICTURES_DIR, "img", name), os.path.join(img_dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-pictures.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible pictures script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-pictures.css?v=%s" />\n</head>' % v, "bible pictures css"),
+    ])
+
+
+BIBLE_CREATION_FLOOD_DIR = os.path.join(OUT, "bible-creation-flood")
+
+
+def add_bible_creation_flood(site, dest):
+    """Creation & Global Flood Evidence (c. 4004-2348 BC) under bible-era-0 and Standalone Interactive
+    Adam to Jesus Chronology & Lifespans (4004 BC - Sept 11, 3 BC) under bible-timeline (GS-286),
+    globalbiblehistory only. Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-creation-flood.js", "bible-creation-flood.css"):
+        shutil.copyfile(os.path.join(BIBLE_CREATION_FLOOD_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-creation-flood.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible creation flood script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-creation-flood.css?v=%s" />\n</head>' % v, "bible creation flood css"),
+    ])
+
+
+BIBLE_GOSPELS_DIR = os.path.join(OUT, "bible-gospels")
+
+
+def add_bible_gospels(site, dest):
+    """Life of Jesus / Gospels Expansion (Miracles & Parables, Passion Week Day by Day)
+    and Play Timeline: Life of Jesus (3 BC - AD 31) (GS-296), globalbiblehistory only.
+    Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-gospels.js", "bible-gospels.css", "bible-gospels-timeline.js", "bible-gospels-timeline.css"):
+        shutil.copyfile(os.path.join(BIBLE_GOSPELS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-gospels.js?v=%s"></script>\n  <script src="/bible-gospels-timeline.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v),
+         "bible gospels script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-gospels.css?v=%s" />\n  <link rel="stylesheet" href="/bible-gospels-timeline.css?v=%s" />\n</head>' % (v, v), "bible gospels css"),
+    ])
+
+
+BIBLE_TIMELINE_NAV_DIR = os.path.join(OUT, "bible-timeline-nav")
+
+
+def add_bible_timeline_nav(site, dest):
+    """Chronological Previous / Next Timeline switcher across every Play Timeline (GS-305),
+    globalbiblehistory only. Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-timeline-nav.js", "bible-timeline-nav.css"):
+        shutil.copyfile(os.path.join(BIBLE_TIMELINE_NAV_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-timeline-nav.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible timeline nav script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-timeline-nav.css?v=%s" />\n</head>' % v, "bible timeline nav css"),
+    ])
+
+
+BIBLE_LIFE_OF_DAVID_DIR = os.path.join(OUT, "bible-life-of-david")
+
+
+def add_bible_life_of_david(site, dest):
+    """The Life of David & United Kingdom (c. 1040-930 BC) (GS-295), globalbiblehistory only:
+    18 dated pins following the Life of David series plus Solomon and the Tel Dan Stele,
+    under 1050-930 BC United Kingdom (bible-era-3). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-life-of-david.js", "bible-life-of-david.css"):
+        shutil.copyfile(os.path.join(BIBLE_LIFE_OF_DAVID_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-life-of-david.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible life of david script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-life-of-david.css?v=%s" />\n</head>' % v, "bible life of david css"),
+    ])
+
+
+BIBLE_SILENT_YEARS_DIR = os.path.join(OUT, "bible-silent-years")
+
+
+def add_bible_silent_years(site, dest):
+    """400 Silent Years / Intertestamental Period (c. 430-5 BC) (GS-300), globalbiblehistory only:
+    16 dated pins from Malachi (c. 430 BC) to the Pax Romana before the Birth of Jesus (Sept 11, 3 BC),
+    under 586-5 BC Return, Empires & Maccabees (bible-era-5). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-silent-years.js", "bible-silent-years.css"):
+        shutil.copyfile(os.path.join(BIBLE_SILENT_YEARS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-silent-years.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible silent years script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-silent-years.css?v=%s" />\n</head>' % v, "bible silent years css"),
+    ])
+
+
+BIBLE_PROPHETS_DIR = os.path.join(OUT, "bible-prophets")
+
+
+def add_bible_prophets(site, dest):
+    """Divided Kingdom Writing Prophets (930-586 BC) (GS-304), globalbiblehistory only: 14 dated pins in
+    chronological order from Obadiah (c. 845 BC) to Jeremiah in Egypt (c. 585 BC), with prophetic mission / oracle
+    arcs and Prev / Next study buttons, under 930-586 BC Divided Kingdom & Exile (bible-era-4).
+    Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-prophets.js", "bible-prophets.css"):
+        shutil.copyfile(os.path.join(BIBLE_PROPHETS_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-prophets.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible prophets script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-prophets.css?v=%s" />\n</head>' % v, "bible prophets css"),
+    ])
+
+
+BIBLE_JOB_DIR = os.path.join(OUT, "bible-job")
+
+
+def add_bible_job(site, dest):
+    """Book of Job & Land of Uz (c. 2100-1900 BC) (GS-307), globalbiblehistory only: 10 dated Patriarchal-era pins
+    from Job's homeland in Uz to his restoration, with 4 regional arcs into Uz and Prev / Next study buttons,
+    under Patriarchs & Egypt (bible-era-1). Loads before extra-layers.js. Zero outbound links."""
+    v = site["v"]
+    for name in ("bible-job.js", "bible-job.css"):
+        shutil.copyfile(os.path.join(BIBLE_JOB_DIR, name), os.path.join(dest, name))
+    patch_file(os.path.join(dest, "index.html"), [
+        ('  <script src="/extra-layers.js?',
+         '  <script src="/bible-job.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         "bible job script"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-job.css?v=%s" />\n</head>' % v, "bible job css"),
+    ])
 
 
 def add_board(site, dest):
@@ -1027,6 +1463,20 @@ def add_board(site, dest):
 
 
 def main(argv):
+    # Accept both the original positional form and --site <name>.
+    normalized = []
+    it = iter(argv)
+    for arg in it:
+        if arg == "--site":
+            value = next(it, None)
+            if not value:
+                raise SystemExit("--site requires a site name")
+            normalized.append(value)
+        elif arg.startswith("--site="):
+            normalized.append(arg.split("=", 1)[1])
+        else:
+            normalized.append(arg)
+    argv = normalized
     with open(os.path.join(OUT, "sites.json"), encoding="utf-8") as fh:
         sites = json.load(fh)
     with open(os.path.join(OUT, "site-layers.json"), encoding="utf-8") as fh:

@@ -265,6 +265,8 @@
   }
 
   function setup(card, close) {
+    // GS-313: mark popups so popup-resize.js can add resize handles to every one of them.
+    if (!card.classList.contains("gsa-popup-card")) card.classList.add("gsa-popup-card");
     var btns = buttonsIn(card);
     var min = null, cl = null;
     var cr = card.getBoundingClientRect();

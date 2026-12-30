@@ -15,7 +15,7 @@
 
   // Chronological order used to sort the events on a pin card.
   var ORDER = {
-    "c. 6–4 BC": 1, "c. 5–4 BC": 2, "c. 4 BC – AD 27": 3, "c. AD 6–8": 4,
+    "Sept 11, 3 BC": 0, "c. 6–4 BC": 1, "c. 5–4 BC": 2, "c. 4 BC – AD 27": 3, "c. AD 6–8": 4,
     "c. AD 26–27": 5, "c. AD 27": 6, "c. AD 27–29": 7, "c. AD 28": 8, "c. AD 29": 9,
     "c. AD 29–30": 10, "AD 30 / 33": 11, "AD 30 / 33, Passion Week": 12,
     "AD 30 / 33, after the resurrection": 13
@@ -29,8 +29,8 @@
       { yearStart: -6, yearEnd: -5, dateLabel: "c. 6–4 BC", event: "After the angel Gabriel announces Jesus's birth, Mary journeys from Nazareth into the hill country of Judea to visit Elizabeth and Zechariah and sings the Magnificat.", scripture: "Luke 1:39-56" } ]],
     ["East (Journey of the Magi)", { lat: 32.5363, lon: 44.4208, region: "Babylonia / Persia (the East)", yearStart: -6, yearEnd: -4 }, [
       { yearStart: -6, yearEnd: -4, dateLabel: "c. 6–4 BC", event: "Wise men (Magi) from the East see Jesus's star, travel to Jerusalem asking for the newborn King of the Jews, and follow the star to Bethlehem with gifts of gold, frankincense, and myrrh before returning home by another route.", scripture: "Matthew 2:1-12" } ]],
-    ["Bethlehem", { lat: 31.70539, lon: 35.20989, region: "Judea", yearStart: -6, yearEnd: -4 }, [
-      { yearStart: -6, yearEnd: -4, dateLabel: "c. 6–4 BC", event: "Jesus is born in Bethlehem, the town of David, during the census under Caesar Augustus. Shepherds come to see him, and later wise men from the east arrive with gifts.", scripture: "Luke 2:1-20; Matthew 2:1-12; Micah 5:2" } ]],
+    ["Bethlehem", { lat: 31.70539, lon: 35.20989, region: "Judea", yearStart: -3, yearEnd: -3 }, [
+      { yearStart: -3, yearEnd: -3, dateLabel: "Sept 11, 3 BC", event: "Jesus is born in Bethlehem, the town of David, during the census under Caesar Augustus. Shepherds come to see him, and later wise men from the east arrive with gifts.", scripture: "Luke 2:1-20; Matthew 2:1-12; Micah 5:2" } ]],
     ["Egypt", { lat: 30.10809, lon: 31.33822, region: "Egypt", yearStart: -5, yearEnd: -4 }, [
       { yearStart: -5, yearEnd: -4, dateLabel: "c. 5–4 BC", event: "Warned in a dream that King Herod wants to kill the child, Joseph takes Mary and the infant Jesus to Egypt. After Herod dies, the family returns and settles in Nazareth.", scripture: "Matthew 2:13-23" } ]],
     ["Nazareth", { lat: 32.70693, lon: 35.30165, region: "Galilee", yearStart: -4, yearEnd: 29 }, [
@@ -203,6 +203,17 @@
           '<span class="bf-text">' + esc(e.event) + "</span>" +
           '<span class="bf-ref">Scripture: ' + esc(e.scripture) + "</span></span>");
       });
+      if (item.name === "Bethlehem" || item.name === "East (Journey of the Magi)" || item.name === "Judea (region)") {
+        if (item.name !== "Bethlehem") out.push((root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : ""));
+      }
+      if (item.name === "Bethlehem") {
+        out.push('<span class="bf-alt-note" data-year-start="-3" data-year-end="-3"><span class="bf-alt-title">Birth of Jesus: September 11, 3 BC (Tishri 1 — Feast of Trumpets) · Revelation 12:1–5 Celestial Sign</span>' +
+          '<span class="bf-text">This site dates the birth of Jesus to September 11, 3 BC, Tishri 1, the Feast of Trumpets. The traditional view places the birth in c. 6–4 BC, before the death of Herod the Great in 4 BC.</span>' +
+          (root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "") +
+          '<span class="bf-text"><b>Astronomical alignment (Sept 11, 3 BC):</b> proponents point to the sky on Tishri 1: the sun in Virgo (the virgin), a crescent moon at Virgo’s feet, and a Jupiter–Regulus conjunction in Leo (the lion, the tribe of Judah). They compare this with Revelation 12:1–5, the woman “clothed with the sun, and the moon under her feet,” who brings forth a man child.</span>' +
+          '<span class="bf-text"><b>Fit with Daniel’s 70 Weeks:</b> counting from Artaxerxes I’s decree in 457 BC to the baptism in the fall of AD 27 gives 483 years (69 weeks). A birth on Tishri 1, 3 BC makes Jesus 29, turning 30, at his baptism, matching Luke 3:23 (“about thirty years of age”). A September birth also fits shepherds staying in the fields at night (Luke 2:8).</span>' +
+          '<span class="bf-text"><b>Scholarly debates:</b> most scholars date the death of Herod the Great to 4 BC, which would place a 3 BC birth after Herod’s death; the minority view dates Herod’s death to early 1 BC. Many interpreters also read Revelation 12 symbolically, with the woman as Israel (or God’s people) echoing Joseph’s dream of the sun, moon and eleven stars in Genesis 37:9, rather than as a literal sky sign of the nativity.</span></span>');
+      }
       out.push('<span class="gsx-card-credit">Dates are approximate and follow the traditional chronology of the Gospels.</span>');
       return out.map(function (x) { return "<br>" + x; }).join("");
     }
