@@ -96,7 +96,7 @@ function renderPageHtml(spec) {
     const isSync = j === 'js/gs-app-data-bridge.js' || j.includes('leaflet.js');
     return '<script src="' + MODULE_URL_PREFIX + '/' + j + '"' + (isSync ? '' : ' defer') + '></script>';
   }).join('\n  ');
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + catalog.label + ' — Website View</title>' + cssTags + '<script>window.drupalSettings = { gsWebApp: ' + JSON.stringify(appConfig) + ', gsHistoryAtlas: { site: "' + spec.key + '", url: "/app/history-atlas.json?site=' + spec.key + '" } };</script></head><body><div class="gs-web-app-shell gs-web-app-shell--' + spec.key.replace(/_/g, '-') + '" data-gs-web-app="' + spec.key + '" data-gs-domain="' + spec.domain + '" data-gs-brand-theme="' + catalog.brand_theme + '" data-gs-asset-base="' + assetBase + '" data-gs-shared-base="' + sharedBase + '" data-gs-image-base="' + imageBase + '" data-gs-globe-url="/app/globe/" data-version="' + version + '">' + mount + '</div>' + jsTags + '</body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + catalog.label + ' — Website View</title>' + cssTags + '<script>window.drupalSettings = { gsWebApp: ' + JSON.stringify(appConfig) + ', gsHistoryAtlas: { site: "' + spec.key + '", url: "/app/history-atlas.json?site=' + spec.key + '", globe: "/app/history-atlas/globe" } };</script></head><body><div class="gs-web-app-shell gs-web-app-shell--' + spec.key.replace(/_/g, '-') + '" data-gs-web-app="' + spec.key + '" data-gs-domain="' + spec.domain + '" data-gs-brand-theme="' + catalog.brand_theme + '" data-gs-asset-base="' + assetBase + '" data-gs-shared-base="' + sharedBase + '" data-gs-image-base="' + imageBase + '" data-gs-globe-url="/app/globe/" data-version="' + version + '">' + mount + '</div>' + jsTags + '</body></html>';
 }
 
 
@@ -131,7 +131,28 @@ for (const { key } of SPECS) {
   }
   const entries = json('assets/' + key + '/data/index.json').entries;
   entries.forEach((en, n) => { if (n) assert.ok(entries[n - 1].year <= en.year, key + ': out of order at ' + en.id); });
+
+  // Every entry is CMS content, countries have one name each, and shared wars carry dates per country.
+  const rows = new Map(ATLAS.filter(i => i.site === key).map(i => [i.id, i]));
+  const split = t => String(t || '').split(',').map(s => s.trim()).filter(Boolean);
+  const alias = new Set(rows.get('atlas-settings').timeline.split('\n').flatMap(l => split(l.split('|')[1])));
+  assert.ok(alias.has('Great Britain') && alias.has('United Kingdom'), key + ': aliases');
+  for (const en of entries) assert.ok(rows.has(en.id) && rows.get(en.id).summary, key + ': entry not in the CMS seed ' + en.id);
+  for (const r of rows.values()) {
+    const cs = split(r.countries);
+    for (const c of cs) assert.ok(!alias.has(c), key + ': alias ' + c + ' on ' + r.id);
+    if (r.involvement || (r.kind === 'item' && split(r.category).includes('wars') && cs.length > 1) || (r.id.startsWith('war-') && cs.length > 1)) {
+      const inv = String(r.involvement || '').split('\n').map(l => l.split('|').map(s => s.trim()));
+      assert.deepEqual(inv.map(c => c[0]).sort(), cs.slice().sort(), key + ': involvement missing on ' + r.id);
+      for (const c of inv) assert.ok(Number(r.start) <= Number(c[1]) && Number(c[1]) <= Number(c[2]) && Number(c[2]) <= Number(r.end), key + ': involvement outside ' + r.id);
+    }
+  }
 }
+for (const f of ['eastfront', 'vietnamwar']) {
+  const sets = [json('assets/globalwarhistory/data/layers/' + f + '.json'), json('assets/globalhistory/data/existing-layer-cards.json').find(c => c.id === f).points];
+  for (const pts of sets) assert.deepEqual(pts.filter(p => !p[4]).map(p => p[2]), [], f + ': undated battles');
+}
+assert.ok(json('assets/globalwarhistory/data/layers/bases.json').filter(p => p[4]).length > 500, 'bases have dates');
 assert.ok(!fs.readFileSync(path.join(WEB_APP_DIR, 'assets/shared/history-atlas.css'), 'utf8').includes('!important'));
 
 let override = null;
@@ -212,7 +233,7 @@ try {
           box.querySelector('[data-ha="next"]').click();
           if (box.querySelector('.ha-step-title').textContent !== steps[1].title) bad.push(it.id + ': wrong second step');
         }
-        if (it.o.order !== 'route' && steps.length < 5000 && it.o.builtin !== 'yes') {
+        if (it.o.order !== 'route' && it.o.builtin !== 'yes') {
           let last = -Infinity;
           for (const s of steps) { const k = s.key == null ? Infinity : s.key; if (k < last) { bad.push(it.id + ': steps out of order at ' + s.title); break; } last = k; }
         }
@@ -224,6 +245,64 @@ try {
     });
     assert.deepEqual(result.bad, [], key);
     assert.ok(result.n > 20);
+
+    // Every country view: only that country's cards, in date order, with buttons for each card.
+    const audit = await page.evaluate(async () => {
+      const HA = window.GSHistoryAtlas, bad = [];
+      const entries = (await HA.pickerData()).entries;
+      const K = 'nations' in entries[0] ? 'nations' : 'countries';
+      const names = new Set([...entries.flatMap(e => e[K]), ...HA.all().flatMap(i => i.countries)]);
+      for (const country of ['', ...names]) {
+        const f = { country, category: 'all', query: '', era: -1 };
+        HA.render(f);
+        const list = HA.merge(entries.filter(e => !country || e[K].includes(country)), f);
+        list.forEach((e, n) => { if (n && list[n - 1].year > e.year) bad.push(country + ': order at ' + e.id); });
+        let last = -Infinity;
+        document.querySelectorAll('.ha-card').forEach(c => {
+          const it = HA.get(c.dataset.layerCard);
+          if (country && !it.countries.includes(country)) bad.push(country + ': ' + it.id);
+          if (c.closest('#section-wars')) { const s = Number(c.dataset.haStart); if (s < last) bad.push(country + ': war order ' + it.id); last = s; }
+          if (c.querySelector('[data-ha-play]').dataset.haPlay !== it.id) bad.push(it.id + ': play');
+        });
+      }
+      for (const it of HA.all()) {
+        if (!it.globe && it.authored) {
+          HA.render({ country: '', category: 'all', query: '', era: -1 });
+          const box = document.createElement('div'); box.innerHTML = HA.card(it);
+          const u = new URL(box.querySelector('a').getAttribute('href'), location.href);
+          if (u.pathname !== '/app/history-atlas/globe' || u.searchParams.get('atlas') !== it.id) bad.push(it.id + ': no 3D pins');
+        }
+        for (const c of it.inv.keys()) if (!(await HA.steps(it.id, c)).length) bad.push(it.id + ': empty under ' + c);
+      }
+      for (const e of entries) {
+        const s = HA.scope(e.id, entries);
+        if (!s || s.list[s.at] !== e || s.list.some(x => x.era !== e.era)) bad.push(e.id + ': scope');
+      }
+      return { n: names.size, bad: bad.slice(0, 20) };
+    });
+    assert.deepEqual(audit.bad, [], key);
+
+    // An ordinary card opens its own event inside its own era.
+    await open(key, '&country=Great+Britain');
+    assert.equal(await page.inputValue('#country-search'), 'Britain', key + ': old country name');
+    const plain = page.locator('#eras .card[data-id]').nth(2);
+    const eid = await plain.getAttribute('data-id');
+    const etitle = (await plain.locator('.card-title').textContent()).trim();
+    assert.equal(new URL(await plain.locator('a.btn').getAttribute('href'), base).searchParams.get('entry'), eid);
+    await plain.locator('[data-play]').click();
+    await page.waitForSelector('#ha-player[data-ha-step="' + eid + '"]');
+    assert.equal(await page.textContent('#ha-player .ha-step-title'), etitle);
+    assert.ok((await page.textContent('#ha-player .ha-player-name')).startsWith('Britain · '), key + ': scope label');
+    assert.ok((await page.textContent('#ha-player .ha-count')).startsWith('3 / '), key + ': starts at the chosen event');
+    await plain.locator('[data-gs-present]').click();
+    await page.waitForSelector('#sp-overlay .sp-slide-title');
+    assert.equal(await page.getAttribute('#sp-overlay', 'data-sp-layer'), eid);
+    override = items => items.map(i => i.id === eid ? { ...i, title: 'Edited entry', countries: 'Lemuria', summary: 'Edited summary.', details: '## Edited heading\nEdited text.' } : i);
+    await open(key, '&country=Lemuria&entry=' + eid);
+    await page.waitForSelector('text=Edited text.');
+    assert.equal((await page.textContent('#eras .card-title')).trim(), 'Edited entry');
+    override = null;
+    await open(key);
 
     // A real click, then Launch Presentation for that one item.
     const first = page.locator('#section-wars .ha-card').first();
@@ -241,7 +320,7 @@ try {
     await open(key, '&country=Atlantis');
     assert.equal((await page.textContent('.ha-card .card-title')).trim(), 'Edited in the CMS');
     override = null;
-    console.log('[PASS] ' + key + ': ' + result.n + ' layer cards play their own items');
+    console.log('[PASS] ' + key + ': ' + result.n + ' layer cards play their own items, ' + audit.n + ' country views checked');
   }
   assert.deepEqual(errors, []);
 } finally {

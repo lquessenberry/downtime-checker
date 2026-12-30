@@ -12,7 +12,7 @@ field_name: field_wvh_involvement
 entity_type: node
 bundle: gs_wv_hist
 label: 'Dates by country'
-description: 'When a country took part for only part of the span, one per line: Country | Start year | End year | Date shown | Title shown (optional). Under that country only stops in those years are shown.'
+description: 'One per line for each country: Country | Start year | End year | Date shown | Title shown (optional). When a country took part for only part of the span, only stops in those years are shown under it.'
 required: false
 translatable: true
 default_value: []

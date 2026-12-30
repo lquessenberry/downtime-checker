@@ -34,7 +34,8 @@ foreach ($seed['items'] as $row) {
   foreach (array_intersect_key($row, $short) as $k => $v) {
     $check(mb_strlen((string) $v) <= 255, "$k too long in " . $row['id']);
   }
-  if ($row['kind'] === 'item') {
+  $check(mb_strlen($row['title']) <= 255, 'title too long in ' . $row['id']);
+  if ($row['kind'] === 'item' || $row['kind'] === 'entry') {
     $check(!empty($row['countries']) && !empty($row['date']) && is_numeric($row['start'] ?? NULL), 'no placement for ' . $row['id']);
   }
 }
@@ -52,5 +53,7 @@ foreach (HistoryAtlas::SITES as $site) {
   $check($cms['source'] === 'cms' && count($cms['items']) === 1, "$site cms only");
   $check($cms['items'][0]['countries'] === 'Edited' && $cms['items'][0]['weight'] === 7, "$site cms wins");
   $check(in_array($rows[1]['id'], $cms['hidden'], TRUE), "$site unpublished stays hidden");
+  $part = HistoryAtlas::compose($seed, [$rows[0]], $site, ["$site:" . $rows[0]['id'] => TRUE]);
+  $check(count($part['items']) === count($doc['items']) && !$part['hidden'] && $part['items'][0]['countries'] === 'Edited', "$site rows not imported yet use the fallback");
 }
 echo "History atlas CMS checks OK.\n";

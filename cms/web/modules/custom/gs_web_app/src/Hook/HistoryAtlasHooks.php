@@ -25,7 +25,7 @@ final class HistoryAtlasHooks {
       return;
     }
     $attachments['#cache']['contexts'] = array_merge($attachments['#cache']['contexts'] ?? [], ['url.site', 'url.query_args:brand_preview']);
-    $attachments['#attached']['drupalSettings']['gsHistoryAtlas'] = ['site' => $key, 'url' => '/app/history-atlas.json?site=' . $key];
+    $attachments['#attached']['drupalSettings']['gsHistoryAtlas'] = ['site' => $key, 'url' => '/app/history-atlas.json?site=' . $key, 'globe' => '/app/history-atlas/globe'];
   }
 
   #[Hook('form_alter')]
@@ -41,7 +41,7 @@ final class HistoryAtlasHooks {
       $form_state->setErrorByName(HistoryAtlas::FIELDS['site'], t('Use globalhistory or globalwarhistory.'));
     }
     if (!in_array($get('kind'), HistoryAtlas::KINDS, TRUE)) {
-      $form_state->setErrorByName(HistoryAtlas::FIELDS['kind'], t('Use item, section, category, register or settings.'));
+      $form_state->setErrorByName(HistoryAtlas::FIELDS['kind'], t('Use one of: @kinds.', ['@kinds' => implode(', ', HistoryAtlas::KINDS)]));
     }
     foreach (['id', 'parent'] as $k) {
       if ($get($k) !== '' && !HistoryAtlas::validId($get($k))) {

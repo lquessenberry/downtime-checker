@@ -12,7 +12,7 @@ field_name: field_wvh_options
 entity_type: node
 bundle: gs_wv_hist
 label: 'Options'
-description: 'One per line as name = value. Sections: placement (above, below or inline), sort (date, alpha or weight), limit, eyebrow. Items: badge, order (date or route), lat, lon, layer.'
+description: 'One per line as name = value. Sections: placement (above, below or inline), sort (date, alpha or weight), limit, eyebrow. Items and entries: badge, order (date or route), lat, lon, layer, color (pin color such as #fbbf24), visible (yes or no, whether the layer starts on the map).'
 required: false
 translatable: true
 default_value: []

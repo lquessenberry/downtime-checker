@@ -23,7 +23,8 @@ final class HistoryAtlas {
   public const STATE = 'gs_web_app.history_atlas_seeded';
   public const PICTURE = 'field_wvh_picture';
   public const SITES = ['globalhistory', 'globalwarhistory'];
-  public const KINDS = ['item', 'section', 'category', 'register', 'settings'];
+  public const KINDS = ['item', 'entry', 'section', 'category', 'era', 'layer', 'viewpoint', 'register', 'settings'];
+  public const HIDEABLE = ['item', 'entry', 'viewpoint'];
   private const CID = 'gs_web_app:history_atlas';
   private const DIR = 'public://gs/history-atlas';
 
@@ -69,7 +70,7 @@ final class HistoryAtlas {
    * Once imported, only CMS items are served. Seeded items that editors
    * unpublished or deleted are listed as hidden.
    */
-  public static function compose(array $seed, ?array $cms, string $site): array {
+  public static function compose(array $seed, ?array $cms, string $site, ?array $imported = NULL): array {
     $byId = [];
     foreach ((array) ($seed['items'] ?? []) as $row) {
       if (($row['site'] ?? '') === $site) {
@@ -77,7 +78,16 @@ final class HistoryAtlas {
       }
     }
     $items = [];
-    foreach ($cms ?? array_values($byId) as $row) {
+    $rows = $cms ?? array_values($byId);
+    if ($cms !== NULL && $imported !== NULL) {
+      // Seed rows that have not been imported yet still use the fallback.
+      foreach ($byId as $id => $row) {
+        if (!isset($imported[$site . ':' . $id])) {
+          $rows[] = $row;
+        }
+      }
+    }
+    foreach ($rows as $row) {
       $id = trim((string) ($row['id'] ?? ''));
       $kind = trim((string) ($row['kind'] ?? ''));
       if (trim((string) ($row['site'] ?? '')) !== $site || !self::validId($id) || !in_array($kind, self::KINDS, TRUE) || isset($items[$id])) {
@@ -101,7 +111,7 @@ final class HistoryAtlas {
     }
     $hidden = [];
     foreach ($byId as $id => $row) {
-      if (!isset($items[$id]) && ($row['kind'] ?? '') === 'item') {
+      if (!isset($items[$id]) && in_array($row['kind'] ?? '', self::HIDEABLE, TRUE)) {
         $hidden[] = (string) $id;
       }
     }
@@ -128,22 +138,25 @@ final class HistoryAtlas {
       $rows = [];
       $nodes = $etm->getStorage('node');
       $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition('status', 1)->condition(self::FIELDS['site'], $site)->sort('nid')->execute();
-      foreach ($nodes->loadMultiple($ids) as $node) {
-        $row = ['title' => (string) $node->label()];
-        foreach (self::FIELDS as $k => $f) {
-          if ($node->hasField($f)) {
-            $row[$k] = trim((string) $node->get($f)->value);
+      foreach (array_chunk(array_values($ids), 200) as $chunk) {
+        foreach ($nodes->loadMultiple($chunk) as $node) {
+          $row = ['title' => (string) $node->label()];
+          foreach (self::FIELDS as $k => $f) {
+            if ($node->hasField($f)) {
+              $row[$k] = trim((string) $node->get($f)->value);
+            }
           }
+          $file = $node->hasField(self::PICTURE) ? $node->get(self::PICTURE)->entity : NULL;
+          if ($file) {
+            $url = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+            $row['picture'] = preg_match('#^https?://[^/]+(/sites/.+)$#', $url, $m) ? $m[1] : $url;
+          }
+          $rows[] = $row;
         }
-        $file = $node->hasField(self::PICTURE) ? $node->get(self::PICTURE)->entity : NULL;
-        if ($file) {
-          $url = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
-          $row['picture'] = preg_match('#^https?://[^/]+(/sites/.+)$#', $url, $m) ? $m[1] : $url;
-        }
-        $rows[] = $row;
+        $nodes->resetCache($chunk);
       }
     }
-    $doc = self::compose($seed, $rows, $site);
+    $doc = self::compose($seed, $rows, $site, $rows === NULL ? NULL : \Drupal::keyValue('gs_web_app.history_atlas_imported')->getAll());
     $cache->set($cid, $doc, CacheBackendInterface::CACHE_PERMANENT, self::tags());
     return $doc;
   }
@@ -157,7 +170,8 @@ final class HistoryAtlas {
    *
    * Imported IDs are remembered, so edits and deletions by editors are kept.
    */
-  public static function install(): string {
+  public static function install(?int $limit = NULL, ?int &$left = NULL): string {
+    $left = 0;
     $source = new FileStorage(DRUPAL_ROOT . '/' . \Drupal::service('extension.list.module')->getPath('gs_web_app') . '/config/install');
     $etm = \Drupal::entityTypeManager();
     $manager = \Drupal::service('config.manager');
@@ -181,9 +195,14 @@ final class HistoryAtlas {
     $dir = self::DIR;
     $fs->prepareDirectory($dir, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
     $count = 0;
+    $seen = $done->getAll();
     foreach ($seed['items'] as $s) {
       $key = $s['site'] . ':' . $s['id'];
-      if ($done->get($key)) {
+      if (isset($seen[$key])) {
+        continue;
+      }
+      if ($limit !== NULL && $count >= $limit) {
+        $left++;
         continue;
       }
       if (!$nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition(self::FIELDS['site'], $s['site'])->condition(self::FIELDS['id'], $s['id'])->count()->execute()) {
@@ -199,14 +218,29 @@ final class HistoryAtlas {
           $file->save();
           $values[self::PICTURE] = ['target_id' => $file->id(), 'alt' => $s['title']];
         }
-        $nodes->create($values)->save();
+        $node = $nodes->create($values);
+        $node->save();
         $count++;
+        if ($count % 100 === 0) {
+          $nodes->resetCache();
+        }
       }
       $done->set($key, TRUE);
     }
     \Drupal::state()->set(self::STATE, TRUE);
     Cache::invalidateTags(self::tags());
     return "History atlas: imported {$count} items.";
+  }
+
+  /**
+   * Runs the import in steps for post updates.
+   */
+  public static function installBatch(array &$sandbox): string {
+    $left = 0;
+    $message = self::install(250, $left);
+    $sandbox['total'] ??= max(1, $left + 250);
+    $sandbox['#finished'] = $left ? max(0.01, 1 - $left / $sandbox['total']) : 1;
+    return $message;
   }
 
 }

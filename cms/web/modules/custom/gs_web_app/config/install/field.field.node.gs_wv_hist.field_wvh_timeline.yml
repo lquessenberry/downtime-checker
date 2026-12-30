@@ -12,7 +12,7 @@ field_name: field_wvh_timeline
 entity_type: node
 bundle: gs_wv_hist
 label: 'Timeline'
-description: 'One stop per line: Date | Title | Place | Latitude | Longitude | Text | Commanders | Casualties | Linked entry ID | Countries. Later parts are optional. Stops are sorted by date. Leave empty to use the map layer''s own places. For a register: Entry ID | Start year | Weight | Countries | Categories.'
+description: 'One stop per line: Date | Title | Place | Latitude | Longitude | Text | Commanders | Casualties | Linked entry ID | Countries. Later parts are optional. Stops are sorted by date. Leave empty to use the map layer''s own places. For a register: Entry ID | Start year | Weight | Countries | Categories. For settings, other names for a country: Country | Other name, Other name.'
 required: false
 translatable: true
 default_value: []

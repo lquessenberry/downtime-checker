@@ -20,7 +20,8 @@
       var data = await loadIndex();
       var eras = data.eras || [];
       var ha = window.GSHistoryAtlas ? await window.GSHistoryAtlas.pickerData() : { categories: [], items: [], taken: new Set() };
-      var entries = (data.entries || []).filter(function (e) { return !ha.taken.has(e.id); });
+      if (ha.eras) eras = ha.eras;
+      var entries = ha.entries || (data.entries || []).filter(function (e) { return !ha.taken.has(e.id); });
       var categories = eras.map(function (er) {
         return { id: er.id, title: er.name + " (" + er.range + ")", color: "#e2bd7d" };
       });
@@ -35,7 +36,7 @@
           id: e.id,
           title: e.title,
           date: e.date || "",
-          desc: e.excerpt || e.summary || "",
+          desc: e._desc || e.excerpt || e.summary || "",
           category: er.id,
           categoryLabel: er.name,
           badge: e.type || e.layer || "Conflict",
@@ -47,7 +48,7 @@
           location: e.location || countries,
           meta: countries ? [["Countries & Empires", countries], ["Layer", e.layer || "Conflict"]] : [["Layer", e.layer || "Conflict"]],
           searchText: countries + " " + (e.cats || []).join(" ") + " " + (e.type || ""),
-          globeUrl: "/app/globe/?layer=" + encodeURIComponent((e.layer || "conflict").toLowerCase()) + "&entry=" + encodeURIComponent(e.id)
+          globeUrl: e._globe || ("/app/globe/?layer=" + encodeURIComponent((e.layer || "conflict").toLowerCase()) + "&entry=" + encodeURIComponent(e.id))
         };
         items.push(baseItem);
         if (Array.isArray(e.cats) && e.cats.includes("disarmament")) {

@@ -12,7 +12,7 @@ field_name: field_wvh_globe
 entity_type: node
 bundle: gs_wv_hist
 label: '3D globe layer'
-description: 'ID of the layer to open on the 3D globe.'
+description: 'ID of the layer to open on the 3D globe. Leave empty on an item to show its own stops as pins on the globe.'
 required: false
 translatable: true
 default_value: []

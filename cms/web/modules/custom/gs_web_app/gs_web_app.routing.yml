@@ -64,3 +64,11 @@ gs_web_app.history_atlas:
   methods: [GET, HEAD]
   requirements:
     _access: 'TRUE'
+
+gs_web_app.history_atlas_globe:
+  path: '/app/history-atlas/globe'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\HistoryAtlasController::globe'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

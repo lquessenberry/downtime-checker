@@ -156,5 +156,12 @@ function gs_web_app_post_update_salvation_step_two_framing(array &$sandbox): str
  * Adds the History atlas content type and imports its starting items.
  */
 function gs_web_app_post_update_history_atlas(array &$sandbox): string {
-  return \Drupal\gs_web_app\HistoryAtlas::install();
+  return \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+}
+
+/**
+ * Imports the remaining history entries, eras and layer settings.
+ */
+function gs_web_app_post_update_history_atlas_entries(array &$sandbox): string {
+  return \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
 }
