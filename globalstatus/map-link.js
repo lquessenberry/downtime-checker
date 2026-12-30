@@ -5,13 +5,21 @@
      hd, pt     heading and pitch in degrees, only when the view is not straight down
      on         comma-separated layers that are on
                 bare key = map layer, x: = extra layer, c: = live cams, f: = community feed
+     sim        simulator to open (allowlisted passive simulators only)
+     sdr        comma-separated passive RF map layers (hfspots, repeaters, rfcov)
    splash= and welcome= stay in the URL. A visit with no lat/lon/z is unchanged.
-   SDR stays out of the link so opening one never starts a radio. */
+   SDR hardware radio stays out of the link so opening one never starts a radio. */
 (function (root) {
   "use strict";
 
   var KEY = /^[a-z0-9][a-z0-9_-]{0,80}$/i;
-  var RAW = { lat: 1, lon: 1, z: 1, hd: 1, pt: 1, on: 1 };
+  var RAW = { lat: 1, lon: 1, z: 1, hd: 1, pt: 1, on: 1, sim: 1, sdr: 1 };
+  var ALLOWED_SIMS = {
+    disease: 1, chembio: 1, tornado: 1, asteroid: 1, volcano: 1,
+    wildfire: 1, hurricane: 1, flood: 1, dambreak: 1, earthquake: 1,
+  };
+  var ALLOWED_SDR_RF = { hfspots: 1, repeaters: 1, rfcov: 1 };
+  var deepTimer = 0;
   var viewer = null;
   var armed = false;
   var applying = false;
@@ -229,9 +237,65 @@
     return true;
   }
 
+  function applyDeepFeatures() {
+    var q = params();
+    var wantSim = String(q.get("sim") || "").trim().toLowerCase();
+    if (!Object.prototype.hasOwnProperty.call(ALLOWED_SIMS, wantSim)) wantSim = "";
+    var wantSdr = String(q.get("sdr") || "").split(",").map(function (s) {
+      return s.trim().toLowerCase();
+    }).filter(function (s) { return Object.prototype.hasOwnProperty.call(ALLOWED_SDR_RF, s); });
+    if (!wantSim && !wantSdr.length) return;
+
+    var doneSim = !wantSim;
+    var doneSdr = {};
+    var tries = 0;
+    var maxTries = 60; // up to ~18s for late-loaded controls
+
+    function tick() {
+      tries += 1;
+      if (!doneSim) {
+        var simBtn = document.querySelector('[data-sim-toggle="' + wantSim + '"]');
+        if (simBtn) {
+          if (simBtn.getAttribute("aria-pressed") !== "true") simBtn.click();
+          doneSim = true;
+          var hostSim = document.getElementById("cesium");
+          if (hostSim) hostSim.dataset.mapLinkSim = wantSim;
+        }
+      }
+
+      var sdrLeft = false;
+      for (var j = 0; j < wantSdr.length; j += 1) {
+        var sk = wantSdr[j];
+        if (Object.prototype.hasOwnProperty.call(doneSdr, sk)) continue;
+        var sdrBtn = document.querySelector('[data-sdr-toggle="' + sk + '"], [data-rf-layer="' + sk + '"]');
+        if (sdrBtn) {
+          if (sdrBtn.getAttribute("aria-pressed") !== "true") sdrBtn.click();
+          doneSdr[sk] = true;
+          var hostSdr = document.getElementById("cesium");
+          if (hostSdr) hostSdr.dataset.mapLinkSdr = wantSdr.join(",");
+        } else {
+          sdrLeft = true;
+        }
+      }
+
+      if ((!doneSim || sdrLeft) && tries < maxTries) {
+        deepTimer = root.setTimeout(tick, 300);
+      }
+    }
+
+    root.clearTimeout(deepTimer);
+    deepTimer = root.setTimeout(tick, 150);
+  }
+
   function applyLayers() {
     var q = params();
-    if (!q.has("on")) return false;
+    if (!q.has("on")) {
+      if (q.get("sim") || q.get("sdr")) {
+        applyDeepFeatures();
+        return true;
+      }
+      return false;
+    }
     var spec = splitOn(q.get("on"));
     applying = true;
     try {
@@ -268,6 +332,7 @@
     } finally {
       applying = false;
     }
+    applyDeepFeatures();
     return true;
   }
 
