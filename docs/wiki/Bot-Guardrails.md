@@ -16,8 +16,8 @@ Checklist for Will's bots working in `lquessenberry/downtime-checker`. Also read
 - **Never** commit directly to `main`, `feat/globalstatus-prod`, `feat/globalstatus-dev`, `feat/globalstatus-test`, `stage/globalstatus`, or `stage/cms`.
 - **Never** merge into `feat/globalstatus-prod`. Lee owns live merges, and a merge there deploys production.
 - **Never** merge into `stage/globalstatus` or `stage/cms` unless Lee says so for that PR.
-- **Never** bulk-merge dev into stage, or bundle several features into one stage or live PR.
-- **Never** skip a stage: local → dev → stage (one feature at a time) → live.
+- **Never** bulk-merge all of `feat/globalstatus-dev` into `stage/globalstatus` or `stage/cms`.
+- **Never** skip a stage. Rapid changes go through the release candidate, then one freeze, one full test run, and one staging deploy (Lee, Dec 30, 2026). See **Release candidate** below.
 - **Never** promote while CI or the nightly is red.
 - **Never** touch shelved work: `rust/later`, `rust/native-core`, `cursor/rust-wasm-scaffold-a477`, the Rust/WASM PR stack (#1, #97–#106). Rust/WASM is no longer a goal. The offline app is a "later" goal (issue #67 and related low-bandwidth issues stay open as later work).
 - **Never** merge `feat/globalstatus-prod` into `deploy/globalstatus-live`.
@@ -33,6 +33,18 @@ Checklist for Will's bots working in `lquessenberry/downtime-checker`. Also read
 - **Never** add inline CDN `<script>` tags to CMS components. Declare every dependency in `*.libraries.yml` and `libraryOverrides.dependencies`.
 - **Never** create Fly apps, volumes, certificates, or DNS records (including the new `globalstatus-cms-prod`), or put live Stripe keys outside prod.
 - **Never** promote garbage to stage or prod: untested WIP, debug/stub/test-only routes, `sk_test_` fixtures or test data, files only on the ephemeral root filesystem, unreviewed public copy, DB migrations without a backup, or mixed unrelated experiments in one PR.
+
+## Release candidate (Lee, Dec 30, 2026)
+
+The release candidate is storage for rapid changes. Lee wants the easiest, cheapest way to test and deploy stacked PRs.
+
+- Each feature PR still holds one feature.
+- Before opening a feature PR, run the existing pre-PR gate: local Playwright, DDEV, Composer, and PHPUnit. Put the results in the PR description.
+- Stack only PRs that depend on each other. Independent PRs can go straight into the release candidate.
+- Merge each group as its own merge commit so it can be reverted.
+- Freeze the batch, then run the full test suite once and deploy to staging once.
+- Ship risky changes such as migrations or payments separately.
+- Merging into `feat/globalstatus-prod` still needs Lee's explicit approval.
 
 ## CMS: Drupal multisite, SDC, and dev login
 
@@ -56,9 +68,9 @@ Full rules: [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standa
 
 | Moving to | Must be true |
 | --- | --- |
-| Dev | Local checks pass (`node --check`, `php -l`, Python unit tests, `verify_all_layers.py --no-network`), feature works locally, no secrets |
-| Stage | Merged to dev, verified in dev, CI green, nightly green, PR carries only this feature |
-| Live | Passed stage as a single feature, verified end to end on staging, CI green on current head, nightly green, Lee approves and merges |
+| Dev | Local checks pass (`node --check`, `php -l`, Python unit tests, `verify_all_layers.py --no-network`), pre-PR gate results are in the PR description (local Playwright, DDEV, Composer, PHPUnit), feature works locally, no secrets |
+| Stage | Release-candidate batch is frozen, full test suite ran once, staging deployed once, CI green, nightly green. Risky changes (migrations, payments) shipped separately |
+| Live | Frozen release-candidate batch passed staging, CI green on current head, nightly green, Lee explicitly approves and merges |
 
 ## Rollback protocol
 
