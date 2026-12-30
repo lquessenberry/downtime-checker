@@ -131,7 +131,7 @@
 
   // Where each docked tool popup came from, so leaving can put it back.
   var popupHomes = {};
-  var DOCK_PROPS = ["position", "inset", "left", "top", "right", "bottom", "width", "max-width", "height", "transform", "z-index"];
+  var DOCK_PROPS = ["position", "inset", "left", "top", "right", "bottom", "width", "min-width", "max-width", "height", "max-height", "transform", "z-index"];
 
   // The TV engine and the drag helper write inline floating positions with
   // "important", which beats any stylesheet rule without !important. While a
@@ -155,8 +155,36 @@
     home.inline = null;
   }
 
-  function dockPopups() {
+  // Keep the workbench and tools inside the element that currently owns full screen.
+  // Docking resumes when that full screen ends.
+  function preservedFullscreen() {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!fs && workspace.classList.contains("is-full")) fs = workspace;
+    if (!fs || fs === document.documentElement || fs === document.body) return null;
+    if (section && fs.contains(section)) return null;
+    return fs;
+  }
+
+  function keepInFullscreen(fs) {
+    var wb = document.getElementById("sdr-workbench");
+    if (fs !== workspace) return;
+    if (wb && !wb.hidden && !fs.contains(wb)) fs.appendChild(wb);
     if (!open) return;
+    POPUPS.forEach(function (id) {
+      var p = document.getElementById(id);
+      if (!p) return;
+      var home = popupHomes[id];
+      if (p.classList.contains("sdr-onepage-popup")) {
+        p.classList.remove("sdr-onepage-popup");
+        restoreFloatingInline(p, home);
+      }
+      if (!fs.contains(p)) fs.appendChild(p);
+      if (home) home.fullscreen = true;
+    });
+  }
+
+  function dockPopups() {
+    if (!open || preservedFullscreen()) return;
     var wbNow = document.getElementById("sdr-workbench");
     if (wbNow) markNativeFs(wbNow);
     POPUPS.forEach(function (id) {
@@ -165,6 +193,7 @@
         if (!popupHomes[id]) popupHomes[id] = { parent: p.parentNode, next: p.nextSibling };
         popSlot.appendChild(p);
       }
+      if (p && popupHomes[id]) popupHomes[id].fullscreen = false;
       if (p) {
         p.classList.add("sdr-onepage-popup");
         if (!popupHomes[id]) popupHomes[id] = { parent: null, next: null };
@@ -181,7 +210,7 @@
 
   function enter() {
     var wb = document.getElementById("sdr-workbench");
-    if (!wb || wb.hidden) return;
+    if (!wb || wb.hidden || preservedFullscreen()) return;
     build();
     if (!open) {
       wsAnchor = document.createComment("sdr-onepage-map-home");
@@ -219,7 +248,7 @@
       var p = document.getElementById(id);
       var home = popupHomes[id];
       if (!p) return;
-      if (home && home.parent && p.parentElement === popSlot) {
+      if (home && home.parent && (p.parentElement === popSlot || home.fullscreen)) {
         if (home.next && home.next.parentNode === home.parent) home.parent.insertBefore(p, home.next);
         else home.parent.appendChild(p);
       }
@@ -312,29 +341,72 @@
     return doc.querySelector('[data-layer-toggle="' + k + '"], [data-sdr-toggle="' + k + '"], [data-cf-toggle="' + k + '"], [data-xl-toggle="' + k + '"]');
   }
   function globeButtonOn(b) {
-    return b.getAttribute("aria-pressed") === "true" || b.classList.contains("on") || b.classList.contains("sm-active");
+    if (b.hasAttribute("aria-pressed")) return b.getAttribute("aria-pressed") === "true";
+    if (b.matches("input[type='checkbox']")) return b.checked;
+    return b.classList.contains("on");
   }
 
+  // The globe's engine state changes before its delayed highlight classes do.
+  function globeLayerState(id, doc, b) {
+    try {
+      var w = doc.defaultView;
+      var C = window.SdrCatalog;
+      var l = C && C.resolve ? C.resolve(id) : null;
+      if (w && l) {
+        if (l.type === "core" && w.GsaMap && w.GsaMap.isOn) return Boolean(w.GsaMap.isOn(l.key));
+        if (l.type === "xl" && w.GsaExtraLayers && w.GsaExtraLayers.isOn) return Boolean(w.GsaExtraLayers.isOn(l.key));
+        if (l.type === "cf" && w.GsaCommunity && w.GsaCommunity.isOn) return Boolean(w.GsaCommunity.isOn(l.key));
+        if (l.type === "mqtt" && w.GsaSdr && w.GsaSdr.mqttState) return Boolean(w.GsaSdr.mqttState().on);
+        if (l.type === "sdr") {
+          var rf = w.GsaRfLayers;
+          var rfKey = { hfspots: "hf", repeaters: "rep", rfcov: "cov" }[l.key];
+          if (rfKey && rf && rf.state && rf.state[rfKey]) return Boolean(rf.state[rfKey].on);
+          if (!rfKey && w.GsaSdr && w.GsaSdr.isOn) return Boolean(w.GsaSdr.isOn(l.key));
+        }
+      }
+    } catch (e) {}
+    return b ? globeButtonOn(b) : null;
+  }
+
+  function disableGlobeLayer(id, doc, b) {
+    if (b) { b.click(); return; }
+    try {
+      var w = doc.defaultView;
+      var l = window.SdrCatalog && window.SdrCatalog.resolve(id);
+      if (!l) return;
+      if (l.type === "core" && w.GsaMap && w.GsaMap.setLayer) w.GsaMap.setLayer(l.key, false, { fly: false });
+      else if (l.type === "xl" && w.GsaExtraLayers && w.GsaExtraLayers.setActive) w.GsaExtraLayers.setActive(l.key, false);
+      else if (l.type === "cf" && w.GsaCommunity && w.GsaCommunity.setLayer) w.GsaCommunity.setLayer(l.key, false);
+    } catch (e) {}
+  }
+
+  // Initial URL layers and every later selection are checked against the live
+  // globe. The iframe may enable an initial layer after the 2D map turned it off.
+  var globeManaged = {};
   function syncGlobeLayers() {
     if (!globeFrame) return;
     var ids = activeLayerIds();
     var key = ids.join(",");
-    if (key === globeLayers) return;
+    (globeLayers ? globeLayers.split(",") : []).concat(ids).forEach(function (id) {
+      if (id) globeManaged[id] = true;
+    });
     var doc;
     try { doc = globeFrame.contentDocument; } catch (e) { return; }
     if (!doc || !globeFrame.contentWindow || !globeFrame.contentWindow.Cesium) return;
-    var before = globeLayers ? globeLayers.split(",") : [];
-    before.forEach(function (id) {
-      if (!id || ids.indexOf(id) >= 0) return;
-      var b = globeButton(doc, id);
-      if (b && globeButtonOn(b)) b.click();
-    });
     var ok = true;
-    ids.forEach(function (id) {
-      if (before.indexOf(id) >= 0) return;
+    Object.keys(globeManaged).forEach(function (id) {
+      var want = ids.indexOf(id) >= 0;
       var b = globeButton(doc, id);
-      if (b) { if (!globeButtonOn(b)) b.click(); }
-      else ok = false;
+      var on = globeLayerState(id, doc, b);
+      if (on === want) return;
+      if (!want) {
+        if (on === true) disableGlobeLayer(id, doc, b);
+      } else if (b) {
+        b.click();
+      } else {
+        ok = false;
+      }
+      if (globeLayerState(id, doc, b) !== want) ok = false;
     });
     if (ok) globeLayers = key;
   }
@@ -361,6 +433,7 @@
             d.head.appendChild(st);
           }
         } catch (e) {}
+        syncGlobeLayers();
       });
       slot.appendChild(globeFrame);
     } else {
@@ -410,9 +483,15 @@
     // sync pass cannot keep re-triggering itself.
     mo.disconnect();
     var wb = document.getElementById("sdr-workbench");
-    if (wb && !wb.hidden) enter();
-    else leave();
-    dockPopups();
+    var fs = preservedFullscreen();
+    if (fs) {
+      if (open && (!wb || wb.hidden)) leave();
+      else keepInFullscreen(fs);
+    } else {
+      if (wb && !wb.hidden) enter();
+      else leave();
+      dockPopups();
+    }
     if (open) updateTitle();
     updateGlobe();
     mo.takeRecords();
@@ -426,6 +505,20 @@
 
   var mo = new MutationObserver(schedule);
   mo.observe(document.body, OBS);
+  document.addEventListener("fullscreenchange", schedule);
+  document.addEventListener("webkitfullscreenchange", schedule);
+  // Engines can write floating inline geometry after a popup has been docked.
+  new MutationObserver(function (records) {
+    if (!open || preservedFullscreen()) return;
+    for (var i = 0; i < records.length; i++) {
+      var el = records[i].target;
+      if (POPUPS.indexOf(el.id) >= 0 && el.classList.contains("sdr-onepage-popup") &&
+          DOCK_PROPS.some(function (prop) { return Boolean(el.style.getPropertyValue(prop)); })) {
+        schedule();
+        return;
+      }
+    }
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["style"] });
   document.addEventListener("click", function () { setTimeout(schedule, 0); }, true);
   window.SdrOnePage = { sync: sync, isOpen: function () { return open; } };
   schedule();
