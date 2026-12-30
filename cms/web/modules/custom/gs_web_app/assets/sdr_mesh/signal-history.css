@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 /* Signal History & How It Works — Uniform Dark Navy/Slate Palette (#05070d / #0B1120 / #131b29)
  * Matches noglobe.app, globalbiblehistory.app, and gs_brand_sdr_mesh tokens. Zero green overrides. */
 
@@ -56,22 +58,26 @@
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow: hidden;
 }
-.sh-win.is-fullscreen {
-  left: 0 !important;
-  top: 0 !important;
-  width: 100vw !important;
-  height: 100svh !important;
+.sh-win.is-fullscreen{
   border-radius: 0;
   border: 0;
 }
-.sh-win.is-minimized {
-  height: 52px !important;
-  min-height: 52px !important;
-  width: min(420px, calc(100vw - 24px)) !important;
-  top: auto !important;
-  bottom: 14px !important;
-  left: 14px !important;
+.sh-win.is-fullscreen:not(#gs-p):not(#gs-p):not(#gs-p){
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100svh;
+}
+.sh-win.is-minimized{
   border-radius: 12px;
+}
+.sh-win.is-minimized:not(#gs-p):not(#gs-p):not(#gs-p){
+  height: 52px;
+  min-height: 52px;
+  width: min(420px, calc(100vw - 24px));
+  top: auto;
+  bottom: 14px;
+  left: 14px;
 }
 .sh-win.is-minimized .sh-body,
 .sh-win.is-minimized .sh-foot,

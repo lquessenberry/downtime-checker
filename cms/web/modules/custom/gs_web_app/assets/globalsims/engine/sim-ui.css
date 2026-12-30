@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 /* Global Status · shared simulator controls (sim-ui.js). Same look in every
    simulator panel: dark slate, IBM Plex Mono (var(--font)), #12b76a when on. */
 .sim-run { display: grid; gap: 6px; margin: 0 0 10px; }
@@ -5,7 +7,7 @@
 .sim-go { width: 100%; min-height: 42px; }
 .sim-go:disabled { opacity: 0.45; cursor: default; }
 .sim-tl { display: grid; gap: 6px; margin: 0 0 8px; }
-.sim-tl-span[hidden], .sim-tl [hidden] { display: none !important; }
+.sim-tl-span[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),.sim-tl [hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 .sim-tl-label { display: block; margin: 0 0 4px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .sim-tl-row { display: flex; gap: 6px; }
 .sim-tl-n { flex: 0 0 96px; min-width: 0; position: relative; }
@@ -26,10 +28,10 @@
 .sim-tl.is-off .sim-tl-readout { color: var(--dim); }
 .sim-tl button:disabled { opacity: 0.45; cursor: default; }
 /* Native selects behind the shared picker stay in the form but out of sight. */
-select.nuke-select-hidden { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+select.nuke-select-hidden:not(#gs-p):not(#gs-p):not(#gs-p){position: absolute;width: 1px;height: 1px;opacity: 0;pointer-events: none}
 .effects-hud .sim-drop { margin: 0; }
 .nuke-tl-box { margin: 10px 0 0; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: rgba(16, 24, 32, 0.7); }
-.nuke-tl-box[hidden] { display: none !important; }
+.nuke-tl-box[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 .nuke-tl-text p { margin: 0 0 4px; font-size: 11px; line-height: 1.45; }
 .nuke-tl-text .hz-when { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #12b76a; }
 @media (max-width: 800px) {
@@ -40,4 +42,4 @@ select.nuke-select-hidden { position: absolute !important; width: 1px !important
 /* Same height for every picker and text box in a simulator panel. */
 .effects-hud .hz-drop-btn { min-height: 42px; }
 .effects-hud .sim-tl-slider { min-height: 0; padding: 0; border: 0; background: transparent; }
-.effects-hud select.nuke-select-hidden { min-height: 0 !important; padding: 0 !important; border: 0 !important; }
+.effects-hud select.nuke-select-hidden:not(#gs-p):not(#gs-p):not(#gs-p){min-height: 0;padding: 0;border: 0}

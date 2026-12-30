@@ -1,0 +1,12 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'SDR phone globe layout'
+status: stable
+description: 'Phone layout fix for the 3D globe shown beside the sdr-mesh.app one-page SDR / Mesh Workbench. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
+libraryOverrides:
+  js:
+    sdr-phone-globe.js: { attributes: { defer: true } }

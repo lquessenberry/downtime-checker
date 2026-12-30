@@ -211,6 +211,7 @@
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
     renderChips();renderEraNav();renderEras();renderPins();
     renderHistoryLayerLaunchers();
+    renderViewpoints();
     if(presentation)closePresentation();
     selectedLayer.clearLayers();
     if(options.fit!==false)fitMap();
@@ -456,6 +457,7 @@
   // Popups
   const popup=$("popup");
   function resetPopupPosition(){
+    if(window.GS_DISCARD_WINDOW_STATE)window.GS_DISCARD_WINDOW_STATE(popup);
     popup.classList.remove("full","minimized");
     popup.removeAttribute("style");
     $("popup-min").setAttribute("aria-label","Minimize window");
@@ -511,6 +513,7 @@
     const min=!popup.classList.contains("minimized");
     if(min&&popup.classList.contains("full"))popup.classList.remove("full");
     popup.classList.toggle("minimized",min);
+    if(window.GS_SYNC_WINDOW_STATE)window.GS_SYNC_WINDOW_STATE(popup);
     if(min){
       const r=popup.getBoundingClientRect();
       place(Math.max(8,Math.min(r.left,window.innerWidth-r.width-8)),Math.max(8,window.innerHeight-popup.offsetHeight-8));
@@ -570,6 +573,30 @@
     if(shell.classList.contains("map-fullscreen"))setFullscreen(false);
   });
 
+
+  // Disputed-viewpoint blocks follow the Country/Region and era filters.
+  // Each block carries its own tags in the data: regions (Country/Region names it concerns)
+  // and eras (era ids whose span overlaps its period). Untagged blocks stay visible.
+  function viewpointVisible(regions,eraIds){
+    if(state.country&&Array.isArray(regions)&&regions.length&&!regions.includes(state.country))return false;
+    if(state.era>=0&&Array.isArray(eraIds)&&eraIds.length){
+      const era=eras[state.era];
+      if(!era||!eraIds.includes(era.id))return false;
+    }
+    return true;
+  }
+  function renderViewpoints(){
+    const shown=viewpoints.filter(v=>viewpointVisible(v.regions,v.eras));
+    const box=$("khazar-views");
+    if(box){
+      const key=shown.map(v=>v.id).join("|");
+      if(box.dataset.shown!==key){box.innerHTML=shown.map(v=>debateHTML(v,"page")).join("");box.dataset.shown=key;}
+    }
+    const section=$("khazar-section");
+    if(section)section.hidden=shown.length===0;
+    const nav=$("khazar-nav");
+    if(nav)nav.hidden=shown.length===0;
+  }
   // Disputed viewpoints
   function debateHTML(v,prefix){
     return '<article class="debate" data-debate="'+esc(v.id)+'"><div class="debate-head"><h3>'+esc(v.title)+'</h3><div class="view-switch" role="group" aria-label="Choose viewpoint">'+
@@ -614,7 +641,6 @@
       if(q.get("q"))state.query=q.get("q");
       const ei=eras.findIndex(e=>e.id===q.get("era"));if(ei>=0)state.era=ei;
       $("country-search").value=state.country;$("category").value=state.category;$("search").value=state.query;
-      $("khazar-views").innerHTML=viewpoints.map(v=>debateHTML(v,"page")).join("");
       apply();
       if(state.query)loadAllDetails().then(()=>apply({fit:false})).catch(()=>{});
       document.body.dataset.ready="true";

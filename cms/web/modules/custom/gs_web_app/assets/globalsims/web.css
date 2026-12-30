@@ -1,6 +1,8 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 :root{--bg:#070d1a;--panel:#0d1628;--panel2:#111d33;--line:#22304c;--gold:#e2b857;--gold2:#f3d58a;--text:#e8edf6;--muted:#9aa8c0;--green:#22c55e;--header-h:116px;color-scheme:dark}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
+[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:radial-gradient(ellipse at top,#0d1830 0,var(--bg) 55%);color:var(--text);font:16px/1.55 Inter,"Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
@@ -92,11 +94,13 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .map-legend{display:flex;justify-content:center;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .map-legend>span{display:inline-flex;align-items:center;gap:7px}
 .map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
-.effects-reopen{display:flex!important;position:static!important;gap:6px;margin:0!important;padding:0!important;transform:none!important}
-.effects-reopen>button{position:static!important;width:34px;height:34px;padding:5px;border:1px solid #344765;border-radius:7px;background:#13213a;color:var(--text)}
-.effects-reopen>button[hidden]{display:none!important}
+.effects-reopen{gap:6px}
+.effects-reopen:not(#gs-p):not(#gs-p):not(#gs-p){display:flex;position:static;margin:0;padding:0;transform:none}
+.effects-reopen>button{width:34px;height:34px;padding:5px;border:1px solid #344765;border-radius:7px;background:#13213a;color:var(--text)}
+.effects-reopen>button:not(#gs-p):not(#gs-p):not(#gs-p){position:static}
+.effects-reopen>button[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 .effects-reopen svg{width:20px;height:20px;max-width:22px;max-height:22px}
-#open-grid-tester{display:none!important}
+#open-grid-tester:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 
 .layer-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .layer-toggle{display:flex;align-items:center;gap:10px;min-width:0;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#dce4f1;text-align:left;font-size:13px;font-weight:600;line-height:1.25}
@@ -173,20 +177,25 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 
 /* Simulator panels */
 body.sims-web .sw-window{box-sizing:border-box;color:var(--text);background:#0b1424;border:1px solid #30415f;font-family:var(--font);font-size:13px;line-height:1.45;letter-spacing:0}
-body.sims-web .sw-window.sw-primary:not(.is-floating){position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;margin:0!important;flex:1 1 auto;overflow:auto!important;border-radius:10px;z-index:1!important;padding:0 16px 18px!important}
-body.sims-web .sw-window .sw-drag{position:sticky!important;top:0;z-index:12;display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 4px 8px 8px!important;margin:0 0 12px!important;background:#13213a;border-bottom:1px solid #30415f;cursor:move;touch-action:none;user-select:none;flex:none;flex-wrap:wrap}
-body.sims-web .sw-window .sw-drag h2{order:-1;flex:1 1 150px;min-width:0;margin:0!important;padding:0!important;font:600 16px/1.3 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--text)!important;display:flex;align-items:center;gap:8px}
+body.sims-web .sw-window.sw-primary:not(.is-floating){flex:1 1 auto;border-radius:10px}
+body.sims-web .sw-window.sw-primary:not(.is-floating):not(#gs-p):not(#gs-p):not(#gs-p){position:relative;inset:auto;transform:none;width:100%;height:100%;max-width:none;max-height:none;min-width:0;margin:0;overflow:auto;z-index:1;padding:0 16px 18px}
+body.sims-web .sw-window .sw-drag{top:0;z-index:12;align-items:center;justify-content:space-between;gap:8px;min-height:52px;background:#13213a;border-bottom:1px solid #30415f;cursor:move;touch-action:none;user-select:none;flex:none;flex-wrap:wrap}
+body.sims-web .sw-window .sw-drag:not(#gs-p):not(#gs-p):not(#gs-p){position:sticky;display:flex;padding:8px 4px 8px 8px;margin:0 0 12px}
+body.sims-web .sw-window .sw-drag h2{order:-1;flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:8px}
+body.sims-web .sw-window .sw-drag h2:not(#gs-p):not(#gs-p):not(#gs-p){margin:0;padding:0;font:600 16px/1.3 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--text)}
 body.sims-web .sw-window .sw-drag h2 svg{width:20px;height:20px;flex:none}
-body.sims-web .sw-window .sw-old-control{display:none!important}
+body.sims-web .sw-window .sw-old-control:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 .sw-controls{display:flex;align-items:center;gap:5px;flex:none;margin-left:auto;order:3}
-body.sims-web .sw-ctl{display:inline-flex!important;align-items:center;justify-content:center;position:static!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;margin:0!important;border:1px solid #3a4d70!important;border-radius:7px!important;background:#0d1628!important;color:#e8edf6!important;font:16px/1 system-ui,sans-serif!important;cursor:pointer}
-body.sims-web .sw-ctl:hover{border-color:var(--gold2)!important}
-body.sims-web .sw-window.is-floating{position:fixed!important;left:var(--sw-x)!important;top:var(--sw-y)!important;right:auto!important;bottom:auto!important;width:var(--sw-w)!important;height:var(--sw-h)!important;transform:none!important;margin:0!important;padding:0 14px 16px!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;overflow:auto!important;border-radius:12px!important;box-shadow:0 20px 70px #000b;background:#0b1424!important;z-index:var(--sw-z,100)!important}
-body.sims-web .sw-window.is-floating.sw-full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0!important;z-index:2147483000!important}
-body.sims-web .sw-window.sw-min{height:auto!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
-body.sims-web .sw-window.sw-min>:not(.sw-drag){display:none!important}
-body.sims-web .sw-window.sw-min>.sw-drag{margin-bottom:0!important}
-body.sims-web .sw-window[hidden]{display:none!important}
+body.sims-web .sw-ctl{align-items:center;justify-content:center;cursor:pointer}
+body.sims-web .sw-ctl:not(#gs-p):not(#gs-p):not(#gs-p){display:inline-flex;position:static;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;margin:0;border:1px solid #3a4d70;border-radius:7px;background:#0d1628;color:#e8edf6;font:16px/1 system-ui,sans-serif}
+body.sims-web .sw-ctl:hover:not(#gs-p):not(#gs-p):not(#gs-p){border-color:var(--gold2)}
+body.sims-web .sw-window.is-floating{box-shadow:0 20px 70px #000b}
+body.sims-web .sw-window.is-floating:not(#gs-p):not(#gs-p):not(#gs-p){position:fixed;left:var(--sw-x);top:var(--sw-y);right:auto;bottom:auto;width:var(--sw-w);height:var(--sw-h);transform:none;margin:0;padding:0 14px 16px;max-width:none;max-height:none;min-width:0;min-height:0;overflow:auto;border-radius:12px;background:#0b1424;z-index:var(--sw-z,100)}
+body.sims-web .sw-window.is-floating.sw-full:not(#gs-p):not(#gs-p):not(#gs-p){left:0;top:0;width:100vw;height:100svh;border-radius:0;z-index:2147483000}
+body.sims-web .sw-window.sw-min:not(#gs-p):not(#gs-p):not(#gs-p){height:auto;min-height:0;overflow:hidden;padding-bottom:0}
+body.sims-web .sw-window.sw-min>:not(.sw-drag):not(#gs-p):not(#gs-p):not(#gs-p){display:none}
+body.sims-web .sw-window.sw-min>.sw-drag:not(#gs-p):not(#gs-p):not(#gs-p){margin-bottom:0}
+body.sims-web .sw-window[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 .sw-resize{display:none;position:absolute;z-index:30;touch-action:none}
 body.sims-web .sw-window.is-floating:not(.sw-full):not(.sw-min)>.sw-resize{display:block}
 .sw-resize-n{top:0;left:12px;right:12px;height:6px;cursor:ns-resize}
@@ -217,17 +226,18 @@ body.sims-web .sw-window .chip.on{border-color:#22c55e;color:#86efac}
 #effects-calc .effects-span{grid-column:1/-1}
 #effects-calc input,#effects-calc select{width:100%;min-height:38px;padding:6px 8px}
 #effects-presets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-body.sims-web .sim-lb-credit{display:none!important}
+body.sims-web .sim-lb-credit:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 body.sims-web .sim-lb{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65)}
-body.sims-web .sim-lb .sw-lightbox{display:flex;flex-direction:column;z-index:10001!important}
-body.sims-web .sim-lb .sw-lightbox.sw-full{z-index:2147483000!important}
+body.sims-web .sim-lb .sw-lightbox{display:flex;flex-direction:column}
+body.sims-web .sim-lb .sw-lightbox:not(#gs-p):not(#gs-p):not(#gs-p){z-index:10001}
+body.sims-web .sim-lb .sw-lightbox.sw-full:not(#gs-p):not(#gs-p):not(#gs-p){z-index:2147483000}
 body.sims-web .sim-lb .sim-lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 body.sims-web .sim-lb .sim-lb-img{max-width:100%;max-height:100%;object-fit:contain}
 body.sims-web .sw-window img{max-width:100%}
 
 /* Remove duplicate headings and dates rendered inside historical detail cards. */
-body.sims-web .sw-duplicate{display:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body.sims-web .sw-duplicate:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*:not(#gs-p):not(#gs-p):not(#gs-p){transition:none}}
 
 /* Tiled base map and simulator overlay. */
 #sims-tiles{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;background:#123653}
@@ -243,9 +253,10 @@ body.sims-web .sw-duplicate{display:none!important}
 }
 
 /* Keep the simulator title bar visible while its controls scroll. */
-body.sims-web .sw-window.sw-primary:not(.is-floating)>.sw-drag{margin-left:-16px!important;margin-right:-16px!important}
-body.sims-web .sw-window.is-floating>.sw-drag{margin-left:-14px!important;margin-right:-14px!important}
-.layer-toggle[aria-pressed="true"] svg{color:#22c55e!important;stroke:currentColor}
+body.sims-web .sw-window.sw-primary:not(.is-floating)>.sw-drag:not(#gs-p):not(#gs-p):not(#gs-p){margin-left:-16px;margin-right:-16px}
+body.sims-web .sw-window.is-floating>.sw-drag:not(#gs-p):not(#gs-p):not(#gs-p){margin-left:-14px;margin-right:-14px}
+.layer-toggle[aria-pressed="true"] svg{stroke:currentColor}
+.layer-toggle[aria-pressed="true"] svg:not(#gs-p):not(#gs-p):not(#gs-p){color:#22c55e}
 
 /* Center incomplete rows while keeping every card the same width. */
 .cards{--cols:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:20px}
@@ -263,9 +274,9 @@ body.sims-web .sw-window.is-floating>.sw-drag{margin-left:-14px!important;margin
  .cards>.card{flex-basis:100%;max-width:100%}
  .cards .card-body,.cards .card-body p{min-height:0}
 }
-body.sims-web .hz-fig figcaption{display:none!important}
-body.sims-web .sw-window .hz-counter{position:static!important}
-body.sims-web .sw-window>.sw-drag{order:-10!important;flex:0 0 auto!important;visibility:visible!important}
+body.sims-web .hz-fig figcaption:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
+body.sims-web .sw-window .hz-counter:not(#gs-p):not(#gs-p):not(#gs-p){position:static}
+body.sims-web .sw-window>.sw-drag:not(#gs-p):not(#gs-p):not(#gs-p){order:-10;flex:0 0 auto;visibility:visible}
 
 body.sims-web .sw-window.sw-primary:not(.is-floating)>.sw-resize-se{display:block}
 
@@ -275,8 +286,8 @@ body.sims-web .sw-window.sw-primary:not(.is-floating)>.sw-resize-se{display:bloc
 
 .card-actions > .btn{flex:1 1 0;min-width:0}
 .zoom-controls button{display:inline-flex;align-items:center;justify-content:center;padding:0}
-#map-wrap.map-fullscreen{position:fixed!important;inset:0!important;z-index:90!important;width:100vw!important;height:100svh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
-html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
+#map-wrap.map-fullscreen:not(#gs-p):not(#gs-p):not(#gs-p){position:fixed;inset:0;z-index:90;width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:0;border-radius:0}
+html.map-full-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-full-lock body:not(#gs-p):not(#gs-p):not(#gs-p){overflow:hidden}
 .map-full-bar{position:absolute;top:12px;left:12px;right:60px;z-index:9;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
 .map-full-bar>*{pointer-events:auto;box-shadow:0 4px 18px #0006}
 #full-base-map{background:#0d1628f2;border:1px solid var(--line);border-radius:10px;padding:6px;flex:1}

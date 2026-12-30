@@ -1,0 +1,2 @@
+# These fallback files are gzip-compressed; keep Git from normalizing them as text.
+*.json -text -diff

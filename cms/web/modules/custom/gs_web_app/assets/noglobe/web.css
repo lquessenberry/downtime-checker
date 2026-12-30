@@ -1,6 +1,8 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 :root{--bg:#070d1a;--panel:#0d1628;--panel2:#111d33;--line:#22304c;--gold:#e2b857;--gold2:#f3d58a;--text:#e8edf6;--muted:#9aa8c0;--green:#22c55e;--header-h:116px;color-scheme:dark}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
+[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:radial-gradient(ellipse at top,#0d1830 0,var(--bg) 55%);color:var(--text);font:16px/1.55 Inter,"Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
@@ -54,9 +56,12 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .map-legend i,.flight-legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
 
 /* Docked experiment panels */
-.ng-window:not(.is-floating){position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;margin:0!important;flex:1 1 auto;overflow:auto!important;border-radius:10px;z-index:1!important}
-.gs-fet.ng-window,.gs-seas.ng-window{padding:0 16px 16px!important;background:#0b1424!important;border:1px solid #30415f;font-size:13px;line-height:1.45;color:var(--text)}
-.gs-fet.ng-window .gs-fet-head,.gs-seas.ng-window .ng-extra-head,.custom-panel .ng-extra-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 12px;padding:10px 12px 10px 16px!important;min-height:52px;background:#13213a;border-bottom:1px solid #30415f}
+.ng-window:not(.is-floating){flex:1 1 auto;border-radius:10px}
+.ng-window:not(.is-floating):not(#gs-p):not(#gs-p):not(#gs-p){position:relative;inset:auto;transform:none;width:100%;height:100%;max-width:none;max-height:none;min-width:0;margin:0;overflow:auto;z-index:1}
+.gs-fet.ng-window,.gs-seas.ng-window{border:1px solid #30415f;font-size:13px;line-height:1.45;color:var(--text)}
+.gs-fet.ng-window:not(#gs-p):not(#gs-p):not(#gs-p),.gs-seas.ng-window:not(#gs-p):not(#gs-p):not(#gs-p){padding:0 16px 16px;background:#0b1424}
+.gs-fet.ng-window .gs-fet-head,.gs-seas.ng-window .ng-extra-head,.custom-panel .ng-extra-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 12px;min-height:52px;background:#13213a;border-bottom:1px solid #30415f}
+.gs-fet.ng-window .gs-fet-head:not(#gs-p):not(#gs-p):not(#gs-p),.gs-seas.ng-window .ng-extra-head:not(#gs-p):not(#gs-p):not(#gs-p),.custom-panel .ng-extra-head:not(#gs-p):not(#gs-p):not(#gs-p){padding:10px 12px 10px 16px}
 .gs-fet.ng-window .gs-fet-title{font-size:15px;font-weight:700;letter-spacing:.04em;line-height:1.3}
 .gs-fet.ng-window .gs-fet-sub,.gs-fet.ng-window .gs-fet-hint{font-size:13px;color:#b6c4d8}
 .gs-fet.ng-window .gs-fet-controls{gap:10px;margin:8px 0 12px}
@@ -67,7 +72,7 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .gs-fet.ng-window .gs-fet-rows{margin-top:8px}
 .gs-fet.ng-window .gs-fet-row{font-size:12px;overflow-wrap:anywhere}
 .gs-seas.ng-window .gs-seas-row:first-of-type{margin-top:4px}
-.panel-displaced{display:none!important}
+.panel-displaced:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 .custom-panel{background:#0b1424;border:1px solid #30415f;padding:0 16px 16px;color:var(--text)}
 .ng-extra-head strong{font-size:15px;letter-spacing:.04em}
 .custom-body{display:flex;flex-direction:column;gap:10px}
@@ -121,16 +126,18 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 26px;color:var(--muted);font-size:13px;max-width:1600px;margin:auto}
 
 /* Floating windows */
-.ng-window .ng-old-control{display:none!important}
+.ng-window .ng-old-control:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 .ng-controls{display:flex;align-items:center;gap:5px;flex:none;margin-left:auto}
-.ng-ctl{display:inline-flex!important;align-items:center;justify-content:center;position:static!important;width:32px;height:32px;min-width:32px;padding:0!important;margin:0;border:1px solid #3a4d70!important;border-radius:7px!important;background:#0d1628!important;color:#e8edf6!important;font:16px/1 system-ui,sans-serif!important;cursor:pointer}
-.ng-ctl:hover{border-color:var(--gold2)!important}
+.ng-ctl{align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;margin:0;cursor:pointer}
+.ng-ctl:not(#gs-p):not(#gs-p):not(#gs-p){display:inline-flex;position:static;padding:0;border:1px solid #3a4d70;border-radius:7px;background:#0d1628;color:#e8edf6;font:16px/1 system-ui,sans-serif}
+.ng-ctl:hover:not(#gs-p):not(#gs-p):not(#gs-p){border-color:var(--gold2)}
 .ng-drag{cursor:move;touch-action:none;user-select:none}
-.ng-window.is-floating{position:fixed!important;right:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:none!important;max-height:none!important;min-width:0!important;overflow:auto!important;border-radius:12px!important;box-shadow:0 20px 70px #000b;background:#0b1424;border:1px solid #496083}
-.ng-window.ng-full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0!important;z-index:2147483000!important}
-.ng-window.ng-min{height:auto!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
-.ng-window.ng-min>:not(.ng-drag){display:none!important}
-.ng-window.ng-min .ng-drag{margin-bottom:0!important}
+.ng-window.is-floating{box-shadow:0 20px 70px #000b;background:#0b1424;border:1px solid #496083}
+.ng-window.is-floating:not(#gs-p):not(#gs-p):not(#gs-p){position:fixed;right:auto;bottom:auto;transform:none;margin:0;max-width:none;max-height:none;min-width:0;overflow:auto;border-radius:12px}
+.ng-window.ng-full:not(#gs-p):not(#gs-p):not(#gs-p){left:0;top:0;width:100vw;height:100svh;border-radius:0;z-index:2147483000}
+.ng-window.ng-min:not(#gs-p):not(#gs-p):not(#gs-p){height:auto;min-height:0;overflow:hidden;padding-bottom:0}
+.ng-window.ng-min>:not(.ng-drag):not(#gs-p):not(#gs-p):not(#gs-p){display:none}
+.ng-window.ng-min .ng-drag:not(#gs-p):not(#gs-p):not(#gs-p){margin-bottom:0}
 .ng-resize{display:none;position:absolute;z-index:20;touch-action:none}
 .ng-window.is-floating:not(.ng-full):not(.ng-min)>.ng-resize{display:block}
 .ng-resize-n{top:0;left:12px;right:12px;height:6px;cursor:ns-resize}
@@ -151,13 +158,13 @@ select,input[type=search],input[type=text]{color-scheme:dark}
 .map-holder .map-wrap{flex:1;width:100%}
 #gs-airmap-box.ng-window{z-index:200}
 #ngb-board.ng-window,#ngb-pincard.ng-window,.ngb-spotcard.ng-window{display:block}
-#ngb-board.ng-window[hidden],#ngb-pincard.ng-window[hidden],.ngb-spotcard.ng-window[hidden]{display:none!important}
+#ngb-board.ng-window[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),#ngb-pincard.ng-window[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),.ngb-spotcard.ng-window[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 #ngb-board.ng-window{display:flex;flex-direction:column}
 #ngb-board.ng-window .ngb-scroll{flex:1;min-height:0;overflow:auto}
 .ngb-spotcard.ng-window{padding:0 16px 16px}
 .ngb-spotcard .ng-extra-head{display:flex;align-items:center;justify-content:space-between;margin:0 -16px 12px;padding:10px 12px 10px 16px;background:#13213a}
-#board-open{display:none!important}
-.gs-seas-pill{display:none!important}
+#board-open:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
+.gs-seas-pill:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 
 @media(min-width:1500px){.cards{--cols:3}}
 @media(max-width:1100px){.layer-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -189,19 +196,20 @@ select,input[type=search],input[type=text]{color-scheme:dark}
  .layer-list{grid-template-columns:minmax(0,1fr)}
  .cards{--cols:1;gap:16px}.cards>.card{flex-basis:100%;max-width:100%}
  .section-head h2{font-size:21px}
- .gs-fet.ng-window,.gs-seas.ng-window,.custom-panel{padding-left:10px!important;padding-right:10px!important}
- .gs-fet.ng-window .gs-fet-head,.gs-seas.ng-window .ng-extra-head,.custom-panel .ng-extra-head{margin-left:-10px;margin-right:-10px;padding-left:10px!important;padding-right:8px!important;flex-wrap:wrap}
+ .gs-fet.ng-window:not(#gs-p):not(#gs-p):not(#gs-p),.gs-seas.ng-window:not(#gs-p):not(#gs-p):not(#gs-p),.custom-panel:not(#gs-p):not(#gs-p):not(#gs-p){padding-left:10px;padding-right:10px}
+ .gs-fet.ng-window .gs-fet-head,.gs-seas.ng-window .ng-extra-head,.custom-panel .ng-extra-head{margin-left:-10px;margin-right:-10px;flex-wrap:wrap}
+.gs-fet.ng-window .gs-fet-head:not(#gs-p):not(#gs-p):not(#gs-p),.gs-seas.ng-window .ng-extra-head:not(#gs-p):not(#gs-p):not(#gs-p),.custom-panel .ng-extra-head:not(#gs-p):not(#gs-p):not(#gs-p){padding-left:10px;padding-right:8px}
  .gs-fet.ng-window .gs-fet-title{font-size:13px}
  .custom-field{grid-template-columns:95px minmax(0,1fr)}
  .facts{grid-template-columns:105px minmax(0,1fr)}
  .footer{padding:20px 12px;justify-content:center;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*:not(#gs-p):not(#gs-p):not(#gs-p){transition:none}}
 
 /* Full-screen and minimized windows override the floating window geometry. */
-body .ng-window.is-floating.ng-full{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0!important;z-index:2147483000!important}
-body .ng-window.is-floating.ng-min,body .ng-window.ng-min{height:auto!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
-body .ng-window.ng-min>:not(.ng-drag){display:none!important}
+body .ng-window.is-floating.ng-full:not(#gs-p):not(#gs-p):not(#gs-p){left:0;top:0;width:100vw;height:100svh;border-radius:0;z-index:2147483000}
+body .ng-window.is-floating.ng-min:not(#gs-p):not(#gs-p):not(#gs-p),body .ng-window.ng-min:not(#gs-p):not(#gs-p):not(#gs-p){height:auto;min-height:0;overflow:hidden;padding-bottom:0}
+body .ng-window.ng-min>:not(.ng-drag):not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 
 /* Base map switcher */
 .base-switch{display:flex;align-items:stretch;border:1px solid #344765;border-radius:8px;overflow:hidden;background:#08111f}
@@ -235,8 +243,9 @@ body .ng-window.ng-min>:not(.ng-drag){display:none!important}
 
 /* Map full screen */
 .zoom-controls button{display:inline-flex;align-items:center;justify-content:center;padding:0}
-#map-wrap.map-fullscreen,#map-wrap:fullscreen,#map-wrap:-webkit-full-screen{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100svh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#07101e}
-html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
+#map-wrap.map-fullscreen,#map-wrap:fullscreen,#map-wrap:-webkit-full-screen{background:#07101e}
+#map-wrap.map-fullscreen:not(#gs-p):not(#gs-p):not(#gs-p),#map-wrap:fullscreen:not(#gs-p):not(#gs-p):not(#gs-p),#map-wrap:-webkit-full-screen:not(#gs-p):not(#gs-p):not(#gs-p){position:fixed;inset:0;z-index:2147483000;width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:0;border-radius:0}
+html.map-full-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-full-lock body:not(#gs-p):not(#gs-p):not(#gs-p){overflow:hidden}
 .map-full-bar{position:absolute;top:12px;left:12px;right:60px;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
 .map-full-bar>*{pointer-events:auto;box-shadow:0 4px 18px #0006}
 #full-base-map{background:#0d1628f2}
@@ -290,7 +299,7 @@ html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
 .feed-actions .btn{width:100%;text-align:center}
 .feed-pins{border:0;background:none;padding:2px 0;color:var(--gold2);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .feed-pins[aria-pressed="true"]{color:#4ade80}
-#layer-list{display:none!important}
+#layer-list:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 @media(max-width:700px){
  .feed-actions .btn{padding:8px 5px;font-size:13px;white-space:nowrap;min-width:0}
  .feed-prompt{align-items:center}

@@ -32,7 +32,7 @@ final class WebsiteViewCatalog {
   public const ENDPOINT = '/app/catalog.json';
   public const STATE_SEEDED = 'gs_web_app.globalstatus_seeded';
   public const CACHE_TAG = 'gs_web_app_catalog';
-  public const TAGS = [self::CACHE_TAG, 'config:' . self::CONFIG, 'config:gs_app_data.site_catalogs', 'node_list:' . self::BUNDLE, 'node_list:gs_layer', 'taxonomy_term_list:' . self::VOCAB, 'media_list:gs_image'];
+  public const TAGS = [self::CACHE_TAG, 'config:' . self::CONFIG, 'config:gs_web_app.site_catalogs', 'node_list:' . self::BUNDLE, 'node_list:gs_layer', 'taxonomy_term_list:' . self::VOCAB, 'media_list:gs_image'];
   private const CID = 'gs_web_app:globalstatus_catalog';
 
   private ?array $defaults = NULL;
@@ -98,7 +98,7 @@ final class WebsiteViewCatalog {
   }
 
   /**
-   * Rewrites the globalstatus entry of gs_app_data's site-catalogs export.
+   * Rewrites the globalstatus entry of the site catalogs.
    */
   public function siteCatalog(array $base): array {
     $doc = $this->build();
@@ -156,7 +156,7 @@ final class WebsiteViewCatalog {
       'layer_overrides' => (object) [],
     ];
     // Overrides an administrator saved in gs_app_data keep working.
-    $override = $this->configFactory->get('gs_app_data.site_catalogs')->get('sites.globalstatus');
+    $override = $this->configFactory->get('gs_web_app.site_catalogs')->get('sites.globalstatus');
     foreach (is_array($override) ? $override : [] as $k => $v) {
       if ($k === 'layer_overrides') {
         $out[$k] = (object) (array) $v;
