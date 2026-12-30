@@ -358,9 +358,10 @@ final class HistoryAtlas {
         $before[$field] = $value;
       }
       $knownSeeds = [self::seedHash($before), self::seedHash($s)];
-      $batch = self::batchOneSnapshot();
-      if (isset($batch[$key])) {
-        $knownSeeds[] = self::seedHash($batch[$key]);
+      foreach ([self::batchOneSnapshot(), self::jacksonSnapshot()] as $snapshot) {
+        if (isset($snapshot[$key])) {
+          $knownSeeds[] = self::seedHash($snapshot[$key]);
+        }
       }
       $current = self::nodeHash($node);
       if (in_array($current, $knownSeeds, TRUE)) {
@@ -452,6 +453,22 @@ final class HistoryAtlas {
       Cache::invalidateTags(self::tags());
     }
     return "History atlas: source fields set on {$changed} items; skipped " . count($skipped) . ' edited items.';
+  }
+
+  /**
+   * Seed rows as they were after the Andrew Jackson batch.
+   */
+  private static function jacksonSnapshot(): array {
+    static $rows = NULL;
+    if ($rows === NULL) {
+      $file = DRUPAL_ROOT . '/' . self::path() . 'us-seed-jackson.json';
+      $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+      $rows = [];
+      foreach ((array) ($doc['items'] ?? []) as $row) {
+        $rows[$row['site'] . ':' . $row['id']] = $row;
+      }
+    }
+    return $rows;
   }
 
   /**

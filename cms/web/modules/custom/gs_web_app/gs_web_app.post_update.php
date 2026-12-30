@@ -206,3 +206,15 @@ function gs_web_app_post_update_us_history_jackson(&$sandbox): string {
   }
   return $message;
 }
+
+/**
+ * Imports the Money & Banking in America collection and its entries, and
+ * links earlier money and banking items to it, unless editors changed them.
+ */
+function gs_web_app_post_update_us_history_money_banking(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}

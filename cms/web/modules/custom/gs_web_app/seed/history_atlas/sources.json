@@ -713,5 +713,157 @@
    "rights": "No known restrictions on publication.",
    "catalog_id": "loc:2018654849"
   }
+ ],
+ "globalhistory:us-continental-currency": [
+  {
+   "source_url": "https://www.loc.gov/item/2016817339/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016817339"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/464820321",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:464820321"
+  }
+ ],
+ "globalhistory:us-free-banking-era": [
+  {
+   "source_url": "https://www.loc.gov/item/2016801818/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016801818"
+  }
+ ],
+ "globalhistory:us-greenbacks-national-banks": [
+  {
+   "source_url": "https://www.loc.gov/item/95507498/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:95507498"
+  }
+ ],
+ "globalhistory:us-coinage-act-1873": [
+  {
+   "source_url": "https://www.loc.gov/item/2018757413/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018757413"
+  }
+ ],
+ "globalhistory:us-gold-standard-act-1900": [
+  {
+   "source_url": "https://www.loc.gov/item/2016808322/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016808322"
+  }
+ ],
+ "globalhistory:us-panic-of-1907": [
+  {
+   "source_url": "https://www.loc.gov/item/2002724020/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2002724020"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/92517707/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:92517707"
+  }
+ ],
+ "globalhistory:us-bank-holiday-1933": [
+  {
+   "source_url": "https://www.loc.gov/item/2016894434/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016894434"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/96521489/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96521489"
+  }
+ ],
+ "globalhistory:us-gold-recall-1933": [
+  {
+   "source_url": "https://www.loc.gov/item/2016871112/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016871112"
+  }
+ ],
+ "globalhistory:us-fdic-1933": [
+  {
+   "source_url": "https://www.loc.gov/item/96521489/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96521489"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/283112690",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:283112690"
+  }
+ ],
+ "globalhistory:us-nixon-gold-window": [
+  {
+   "source_url": "https://www.loc.gov/item/96522669/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96522669"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2013646542/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2013646542"
+  }
+ ],
+ "globalhistory:us-money-banking-america": [
+  {
+   "source_url": "https://www.loc.gov/item/2011633532/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2011633532"
+  }
+ ],
+ "globalhistory:us-first-bank-of-the-united-states": [
+  {
+   "source_url": "https://www.loc.gov/item/2016816336/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016816336"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2011633532/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2011633532"
+  }
+ ],
+ "globalhistory:us-part3-united-states-mint-1792": [
+  {
+   "source_url": "https://www.loc.gov/item/2016808322/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016808322"
+  }
+ ],
+ "globalhistory:us-federal-reserve-act": [
+  {
+   "source_url": "https://www.loc.gov/item/2018704326/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018704326"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2002724020/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2002724020"
+  }
+ ],
+ "globalhistory:modern-wall-street-crash-1929": [
+  {
+   "source_url": "https://www.loc.gov/item/93511787/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:93511787"
+  }
+ ],
+ "globalhistory:bretton-woods-conference": [
+  {
+   "source_url": "https://www.loc.gov/item/2013646542/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2013646542"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2016806268/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016806268"
+  }
  ]
 }

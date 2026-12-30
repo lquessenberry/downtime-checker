@@ -253,11 +253,13 @@
  },
  "globalhistory:us-part2-bank-war": {
   "details": "## Historical significance\nThe Bank War destroyed the Second Bank of the United States and shaped the party conflict between Democrats and Whigs.\n\n## Key figures\nAndrew Jackson, Nicholas Biddle, Henry Clay, Daniel Webster",
-  "options": "lat = 38.89\nlon = -77.04\nlayer = history"
+  "options": "lat = 38.89\nlon = -77.04\nlayer = history",
+  "related": ""
  },
  "globalhistory:us-part2-second-bank-united-states": {
   "details": "## Historical significance\nThe Second Bank of the United States was central to early American finance and to the Bank War that reshaped national politics.\n\n## Key figures\nNicholas Biddle, Andrew Jackson, James Madison",
-  "options": "lat = 39.95\nlon = -75.15\nlayer = history"
+  "options": "lat = 39.95\nlon = -75.15\nlayer = history",
+  "related": ""
  },
  "globalhistory:us-indian-removal-act": {
   "details": "## Historical significance\nThe Indian Removal Act led to the forced relocation of tens of thousands of Native Americans and the Trail of Tears.",
@@ -278,5 +280,35 @@
  "globalwarhistory:battle-of-new-orleans": {
   "details": "## War / conflict\nWar of 1812\n\n## Belligerents\nUnited States vs. Great Britain\n\n## Commanders\nAndrew Jackson vs. Edward Pakenham\n\n## Forces\nUnited States: about 4,000–5,000; Britain: about 8,000\n\n## Outcome\nAmerican victory; Pakenham killed\n\n## Significance\nThe battle was fought after the Treaty of Ghent had been signed but before news reached America. It made Andrew Jackson a national hero.",
   "options": "lat = 29.94\nlon = -89.99\nlayer = Conflict\nbadge = War and battle"
+ },
+ "globalhistory:us-first-bank-of-the-united-states": {
+  "details": "## Historical significance\nThe bank debate shaped early American political divisions and established the principle of implied constitutional powers.",
+  "related": "",
+  "options": "lat = 39.95\nlon = -75.15\nlayer = history"
+ },
+ "globalhistory:us-part3-united-states-mint-1792": {
+  "details": "## Historical significance\nThe Coinage Act created a national currency and the United States Mint, giving the new republic control over its own money.\n\n## Key figures\nGeorge Washington, Alexander Hamilton, David Rittenhouse",
+  "related": "",
+  "options": "lat = 39.95\nlon = -75.145\nlayer = history"
+ },
+ "globalhistory:us-jackson-bank-veto": {
+  "details": "## The Bank War\nAfter the veto, Jackson's administration removed federal deposits from the Second Bank in 1833 and placed them in selected state banks, often called \"pet banks.\" The Senate censured Jackson in March 1834 for removing the deposits, and the Senate expunged the censure in January 1837.\n\n## Outcome\nThe Second Bank's federal charter expired in 1836, and it continued as a state bank in Pennsylvania until it failed in 1841.\n\n## Significance\nThe Bank War helped define the Democratic Party and the opposing Whig Party. The end of the national bank was followed by rapid growth of state banks and financial instability, including the Panic of 1837.",
+  "related": "",
+  "options": "lat = 39.948\nlon = -75.148\nlayer = history\nbadge = United States history\nsource_url = https://www.loc.gov/item/2018654849/\nrights = No known restrictions on publication.\ncatalog_id = loc:2018654849"
+ },
+ "globalhistory:us-federal-reserve-act": {
+  "details": "## Historical significance\nThe Federal Reserve Act created the modern American central bank and reshaped the nation's financial system.",
+  "related": "",
+  "options": "lat = 38.89\nlon = -77.01\nlayer = history"
+ },
+ "globalhistory:modern-wall-street-crash-1929": {
+  "details": "## Historical significance\nThe Wall Street Crash marked the start of the Great Depression and led to major reforms in banking and financial regulation.",
+  "related": "",
+  "options": "lat = 40.707\nlon = -74.011\nlayer = history"
+ },
+ "globalhistory:bretton-woods-conference": {
+  "details": "## Historical significance\nBretton Woods created the institutions and rules of the postwar international financial order. Its legacy continues in global economic governance.",
+  "related": "",
+  "options": "lat = 44.26\nlon = -71.44\nlayer = history"
  }
 }
