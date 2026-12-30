@@ -43,9 +43,9 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
       ':layers' => Url::fromUserInput('/admin/content', ['query' => ['type' => WebsiteViewCatalog::BUNDLE]])->toString(),
       ':add' => '/node/add/' . WebsiteViewCatalog::BUNDLE,
     ]) . '</p>'];
-    $override = array_diff_key((array) $this->config('gs_app_data.site_catalogs')->get('sites.globalstatus'), array_flip(['categories', 'featured_cards', 'datasets', 'layer_count', 'category_count']));
+    $override = array_diff_key((array) $this->config('gs_web_app.site_catalogs')->get('sites.globalstatus'), array_flip(['categories', 'featured_cards', 'datasets', 'layer_count', 'category_count']));
     if (is_array($override) && $override) {
-      $this->messenger()->addWarning($this->t('Overrides saved in gs_app_data.site_catalogs take priority for: @keys', ['@keys' => implode(', ', array_keys($override))]));
+      $this->messenger()->addWarning($this->t('Overrides saved in gs_web_app.site_catalogs take priority for: @keys', ['@keys' => implode(', ', array_keys($override))]));
     }
 
     $form['page'] = $box('Page', TRUE);

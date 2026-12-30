@@ -1,0 +1,137 @@
+gs_web_app.site_catalogs:
+  type: config_object
+  label: '9-domain 2D /app/ Website View site catalogs'
+  mapping:
+    schema_version:
+      type: integer
+      label: 'Schema version'
+    sites:
+      type: sequence
+      label: 'Per-site 2D /app/ catalog overrides'
+      sequence:
+        type: mapping
+        label: 'Site catalog entry'
+        mapping:
+          key:
+            type: string
+            label: 'Site key'
+          domain:
+            type: string
+            label: 'Canonical domain'
+          label:
+            type: label
+            label: 'Brand display label'
+          brand_theme:
+            type: string
+            label: 'Drupal gs_brand_* theme machine name'
+          focus:
+            type: text
+            label: 'Editorial focus / hero subtitle'
+          announcement:
+            type: text
+            label: 'Optional CMS announcement banner text'
+          ticker_enabled:
+            type: boolean
+            label: 'Show live gs_app_data ticker strip'
+          presentation_mode:
+            type: boolean
+            label: 'Enable Presentation Mode'
+          basemaps:
+            type: sequence
+            label: 'Enabled 2D basemaps'
+            sequence:
+              type: string
+              label: 'Basemap key'
+          grid_default_on:
+            type: boolean
+            label: 'Show coordinate grid by default'
+          globe_sidebar_collapsed_on_card_launch:
+            type: boolean
+            label: 'Collapse 3D globe layers sidebar when launched from a card'
+          layer_count:
+            type: integer
+            label: 'Catalog layer count'
+          category_count:
+            type: integer
+            label: 'Catalog category count'
+          tool_count:
+            type: integer
+            label: 'Catalog tool count'
+          simulator_count:
+            type: integer
+            label: 'Catalog simulator count'
+          entry_count:
+            type: integer
+            label: 'Catalog entry count'
+          era_count:
+            type: integer
+            label: 'Catalog era count'
+          categories:
+            type: sequence
+            label: 'Display categories'
+            sequence:
+              type: label
+              label: 'Category label'
+          hidden_layers:
+            type: sequence
+            label: 'Layer keys hidden in 2D Website View'
+            sequence:
+              type: string
+              label: 'Layer key'
+          featured_cards:
+            type: sequence
+            label: 'CMS-managed featured cards'
+            sequence:
+              type: mapping
+              mapping:
+                key:
+                  type: string
+                  label: 'Card / layer key'
+                title:
+                  type: label
+                  label: 'Card title'
+                summary:
+                  type: text
+                  label: 'Card summary'
+                status:
+                  type: string
+                  label: 'Default status badge'
+                category:
+                  type: label
+                  label: 'Category label'
+                layer:
+                  type: string
+                  label: '3D globe layer parameter'
+          layer_overrides:
+            type: sequence
+            label: 'Per-layer title/summary overrides keyed by layer id'
+            sequence:
+              type: mapping
+              mapping:
+                title:
+                  type: label
+                  label: 'Override title'
+                summary:
+                  type: text
+                  label: 'Override summary'
+                hidden:
+                  type: boolean
+                  label: 'Hide layer'
+          datasets:
+            type: sequence
+            label: 'Registered datasets'
+            sequence:
+              type: mapping
+              mapping:
+                key:
+                  type: string
+                  label: 'Dataset key'
+                bundled:
+                  type: string
+                  label: 'Bundled asset path'
+                export_key:
+                  type: string
+                  label: 'app-config.json files key'
+                endpoint:
+                  type: string
+                  label: 'Runtime API endpoint'

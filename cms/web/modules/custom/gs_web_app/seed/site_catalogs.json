@@ -1,5 +1,5 @@
 {
-  "note": "Canonical 9-domain 2D /app/ Website View catalog registry for Drupal gs_app_data. Exported via app-config.json (files['site-catalogs'].path) and consumed by gs_web_app.",
+  "note": "Canonical 9-domain 2D /app/ Website View catalog registry managed by Drupal gs_web_app.",
   "schema_version": 1,
   "sites": {
     "globalstatus": {

@@ -183,7 +183,6 @@ function gs_brand_base_preprocess_page(array &$variables): void {
     'gs_digest.wiki_domain',
     'gs_support.wiki',
     'gs_support.wiki_page',
-    'gs_web_app.app',
   ], TRUE);
   $variables['#cache']['contexts'][] = 'url.site';
   $variables['#cache']['contexts'][] = 'theme';

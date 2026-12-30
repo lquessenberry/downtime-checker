@@ -71,6 +71,7 @@ final class WebAppController extends ControllerBase {
         'siteConfig' => '/app/config.json' . ($preview ? '?brand_preview=' . rawurlencode($preview) : ''),
         'apiBase' => '/api/v1/',
         'appConfig' => '/api/v1/app-config.json',
+        'siteCatalogs' => '/app/site-catalogs.json',
       ],
       'exportKeys' => [
         'siteCatalogs' => 'site-catalogs',
@@ -91,7 +92,7 @@ final class WebAppController extends ControllerBase {
       ],
     ];
 
-    $tags = ['config:gs_app_data.site_catalogs', 'config:gs_app_data.layer_panel'];
+    $tags = ['config:gs_web_app.site_catalogs', 'config:gs_app_data.layer_panel'];
     if ($site['key'] === 'globalbiblehistory') {
       // Person records for the genealogy family trees, read from Drupal content.
       $appConfig['endpoints']['genealogyPeople'] = GenealogyPeople::ENDPOINT;
@@ -187,22 +188,22 @@ final class WebAppController extends ControllerBase {
   }
 
   /**
-   * Loads this domain's catalog metadata from gs_app_data seed merged with
+   * Loads this domain's catalog metadata from the module seed merged with
    * optional Drupal config overrides (identical merge semantics to
-   * AppDataExport::siteCatalogs()).
+   * SiteCatalogs::build()).
    *
    * @return array<string, mixed>
    */
   private function loadSiteCatalog(string $datasetKey): array {
     $base = ['key' => $datasetKey];
-    $seedPath = DRUPAL_ROOT . '/' . $this->moduleList->getPath('gs_app_data') . '/seed/site_catalogs.json';
+    $seedPath = DRUPAL_ROOT . '/' . $this->moduleList->getPath('gs_web_app') . '/seed/site_catalogs.json';
     if (is_file($seedPath)) {
       $decoded = json_decode((string) file_get_contents($seedPath), TRUE);
       if (is_array($decoded) && isset($decoded['sites'][$datasetKey]) && is_array($decoded['sites'][$datasetKey])) {
         $base = array_merge($base, $decoded['sites'][$datasetKey]);
       }
     }
-    $override = $this->config('gs_app_data.site_catalogs')->get('sites.' . $datasetKey);
+    $override = $this->config('gs_web_app.site_catalogs')->get('sites.' . $datasetKey);
     if (is_array($override) && !empty($override)) {
       $base = array_merge($base, $override);
     }
