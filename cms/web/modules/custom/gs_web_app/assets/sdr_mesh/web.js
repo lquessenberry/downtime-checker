@@ -258,6 +258,7 @@ async function setLayer(l,on){
  if(typeof l==="string")l=C.resolve(l);
  if(!l)return;
  on=on===undefined?!isOn(l):!!on;
+ if(on){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(l.title);}
  if(l.type==="core"||l.type==="xl"){
    let st=data.get(l.id);
    if(!st){st={on:false,items:[],status:""};data.set(l.id,st);}
@@ -772,4 +773,15 @@ function startIdle(){engine().catch(()=>{});}
 if(document.readyState==="complete")setTimeout(startIdle,300);
 else window.addEventListener("load",()=>setTimeout(startIdle,300),{once:true});
 setInterval(()=>{if(ready)sync();},1000);
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.sdr_mesh = function () {
+   if (!ready || !window.GSCategoryNav) return null;
+   var defs=C.groups.map(function(g){return {id:g[0],label:g[1]};});
+   var items=C.layers.map(function(l){return {id:l.id,label:l.title,group:l.group,open:function(){play(l);}};});
+   if(!defs.some(function(d){return d.id==="tools";}) && C.tools.length)defs.push({id:"tools",label:"SDR, HackRF and mesh tools"});
+   C.tools.forEach(function(t){
+     items.push({id:"tool:"+t.id,label:t.title,group:"tools",open:function(){openTool(t.id);}});
+   });
+   return window.GSCategoryNav.group(defs,items);
+  };
 })();

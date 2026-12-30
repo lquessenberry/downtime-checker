@@ -1,0 +1,23 @@
+{# Moved into the inherited brand header by category-nav.js. #}
+<div class="gsn" data-gs-category-nav="{{ site_key }}" hidden>
+  <template data-gsn-template="dropdown">
+    <div class="gsn-dropdown">
+      <button type="button" class="gsn-toggle" aria-expanded="false"><span class="gsn-label"></span><span class="gsn-caret" aria-hidden="true">▾</span></button>
+      <div class="gsn-panel" hidden>
+        <div class="gsn-panel-title"></div>
+        <input type="search" class="gsn-filter" hidden>
+        <div class="gsn-content"></div>
+        <p class="gsn-empty" hidden>{{ 'No matching items.'|t }}</p>
+      </div>
+    </div>
+  </template>
+  <template data-gsn-template="section">
+    <section class="gsn-section"><div class="gsn-section-head"></div><ul class="gsn-list"></ul></section>
+  </template>
+  <template data-gsn-template="link">
+    <a class="gsn-item"></a>
+  </template>
+  <template data-gsn-template="button">
+    <button type="button" class="gsn-item"></button>
+  </template>
+</div>

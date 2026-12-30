@@ -41,3 +41,6 @@
 /wiki-front/.astro/
 /wiki-front/.cache/
 .stub-local/
+/.phpunit.cache/
+/.phpcs-changed.list
+/.phpcs-changed.tmp.*/

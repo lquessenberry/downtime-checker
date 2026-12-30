@@ -1,0 +1,16 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Category and layer title'
+status: stable
+description: 'Shows only the selected category or layer title on single-page Website View brands.'
+group: 'Global Status'
+props:
+  type: object
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'Attributes'
+libraryOverrides:
+  css: {}
+  js: {}
+  dependencies:
+    - gs_web_app/detail_header

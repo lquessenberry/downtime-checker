@@ -1602,6 +1602,8 @@ async function route(){
  disposeTiledMap();
  if(p.route!=='layer'||p.id!=='bp-daniel-70-weeks'){crossStop();R.crossStep=-1;}
  R.state={...p,token,view:null,chapter:'all',selected:null,limit:60,filter:''};
+ const detailHeader=window.GSDetailHeader;
+ if(detailHeader)detailHeader.bible((p.route==='layer'&&!!R.catalog.layers[p.id])||(p.route==='cat'&&!!cat(p.cat)));
  if(p.route==='layer'&&R.catalog.layers[p.id]){
    const l=R.catalog.layers[p.id];
    if(!p.cat||!cat(p.cat)?.layers.includes(p.id))R.state.cat=l.category;
@@ -1800,4 +1802,9 @@ async function init(){
 }
 Object.assign(R,{clean,esc,label,num,valid,year,short,versioned,imagePath,img,pic,gallery,get,layerHash,globe,globeButton,titleOf,dateOf,coords,imagesOf,valueHtml,details,newModel,addEntry,addPin,points,line,polygon,midpoint,card,table,switcher,connect,addGeometryEntries,generic,gazetteer,addGaz,renderLayer,refreshSpecial,drawMap,mapHtml,jump,selectPin,main,feature,layerThumbnail,resizeMap:()=>resizeTiledMap()});
 document.addEventListener('DOMContentLoaded',init);
+window.GSCategoryNavProviders=window.GSCategoryNavProviders||{};
+window.GSCategoryNavProviders.globalbiblehistory=function(){
+ if(!R.catalog||!R.state||!R.state.route||!window.GSCategoryNav)return null;
+ return window.GSCategoryNav.bible(R.catalog);
+};
 })();
