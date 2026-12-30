@@ -68,7 +68,7 @@ Both read the app without writing to it.
 
 | Item | Why |
 |---|---|
-| API keys and tokens (`/home/box/.geo-keys/`, Fly secrets) | Secrets. Drupal stores only the env var or key-file name (`field_secret_ref`) |
+| API keys and tokens (`~/.geo-keys/`, Fly secrets) | Secrets. Drupal stores only the env var or key-file name (`field_secret_ref`) |
 | Mapbox token in `geocoder.js`, Cesium Ion token in client JS | Flagged in STACK-EVALUATION.md. Move behind a server proxy; never into the CMS |
 | Will's nuke calculator and simulator source | Private code. Only catalog metadata is in Drupal |
 | Sex-offender records, RadioReference data, SPLC/ADL exports | NSOPW link only; RadioReference link only; SPLC/ADL manual exports only |

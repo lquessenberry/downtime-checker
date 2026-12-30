@@ -12,7 +12,7 @@ Status: **created Sun Nov 29, 2026, ~6:35–6:45 PM CT, with Lee's approval (t11
 | IPs | shared IPv4 + dedicated IPv6 (both free; flyctl adds them on first deploy) | no dedicated IPv4 |
 
 The one-time admin login link from the first install is stored on the box at
-`/home/box/.geo-keys/cms-stage-login.txt` (chmod 600). It expires after first use. Get a new one with
+`~/.geo-keys/cms-stage-login.txt` (chmod 600). It expires after first use. Get a new one with
 `flyctl ssh console -a globalstatus-cms-stage -u app -C "drush user:login --uri=https://globalstatus-cms-stage.fly.dev"`.
 
 Anything beyond these resources (dedicated IPv4, Postgres, buckets, more machines or volumes) still needs
