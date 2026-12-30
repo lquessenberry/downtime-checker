@@ -1,0 +1,153 @@
+/* Interactive visuals for prophecy studies and parables. Theme tokens first; navy/slate fallbacks. */
+.gbv{--gbv-bg:var(--app-bg,var(--gs-bg,#0B1120));--gbv-card:var(--app-surface,var(--gs-card-bg,#131b29));--gbv-line:var(--app-line,var(--gs-line,var(--line,#22304c)));--gbv-muted:var(--app-muted,var(--gs-muted,#9aa8c0));--gbv-gold:#e2b857;min-width:0}
+.gbv-body,.gbv-pbody{padding:12px 14px 16px;background:var(--gbv-bg)}
+.gbv h3{font-family:Georgia,"Times New Roman",serif}
+.gbv-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.gbv-indicator{font-size:13px;color:var(--gbv-muted)}
+.gbv-chart{display:block}
+.gbv-svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto;font-family:system-ui,Arial,sans-serif}
+.gbv-node{cursor:pointer;outline:none}
+.gbv-node:hover text,.gbv-node:focus-visible text{fill:#fde047}
+.gbv-node:focus-visible rect{stroke:#fde047;stroke-width:1.5}
+.gbv-pulse{animation:gbv-pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gbv-pulse{0%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.gbv-pulse{animation:none}}
+.gbv-list{display:none;list-style:none;margin:0;padding:0}
+.gbv-list li{margin:0 0 6px}
+.gbv-stop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--gbv-line);background:var(--gbv-card);color:inherit;cursor:pointer}
+.gbv-stop .gbv-dot{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c,#e2b857);color:#05070d;font-weight:800;font-size:13px}
+.gbv-stop .gbv-txt{display:flex;flex-direction:column;min-width:0}
+.gbv-stop .gbv-txt span{font-size:13px;color:var(--gbv-muted)}
+.gbv-stop.is-reached{border-color:#6b5a2e}
+.gbv-stop.is-active{border-color:#fde047;box-shadow:0 0 0 1px #fde047}
+.gbv-stop.is-active .gbv-txt b{color:#fde047}
+.gbv-lower{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
+.gbv-lower.has-side{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.gbv-now{background:var(--gbv-card);border:1px solid var(--gbv-line);border-radius:10px;padding:12px 14px;min-width:0}
+.gbv-now h3{margin:4px 0 6px}
+.gbv-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gbv-side{background:var(--gbv-bg);border:1px solid var(--gbv-line);border-radius:8px;padding:10px 12px;min-width:0}
+.gbv-side h4{margin:0 0 6px}
+.gbv-side blockquote{margin:6px 0;font-family:Georgia,"Times New Roman",serif}
+.gbv-src{font-size:13px}
+.gbv-side-visual h3,.gbv-mapwrap h3,.gbv-tlwrap h3{margin:0 0 8px;font-size:17px}
+.gbv-fig{margin:0}
+.gbv-diagram{display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,Arial,sans-serif}
+.gbv-fig figcaption{font-size:12.5px;color:var(--gbv-muted);margin-top:6px}
+.gbv-note{margin:10px 0 0;padding:8px 12px;border-left:3px solid #f87171;background:var(--gbv-card);border-radius:6px}
+.gbv-mapwrap{margin-top:14px}
+.gbv-map{height:340px;border-radius:10px;border:1px solid var(--gbv-line);background:#05070d;overflow:hidden}
+.gbv-pin span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--p,#e2b857);border:2px solid #fff;color:#05070d;font-size:11px;font-weight:800;box-shadow:0 0 0 2px rgba(5,7,13,.6)}
+.gbv-pin.is-active span{border-color:#fde047;box-shadow:0 0 0 4px rgba(253,224,71,.45)}
+.gbv-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:0 0 8px}
+.gbv-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #fff}
+.gbv-pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.gbv-pgrid .gbv-mapwrap{margin-top:0}
+.gbv-phases{position:relative;padding-left:16px;border-left:3px solid #3a4a6b}
+.gbv-phase{position:relative;margin:0 0 10px}
+.gbv-phase-name{font-size:13px;font-weight:700;color:#cbd5e1;margin:0 0 5px}
+.gbv-phase-dot{position:absolute;left:-24px;top:4px;width:13px;height:13px;border-radius:50%;background:#3a4a6b;border:2px solid #0B1120}
+.gbv-phase.is-hot .gbv-phase-dot{background:#fde047}
+.gbv-phase.is-hot .gbv-phase-name{color:#fde047}
+.gbv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gbv-chip{border:1px solid var(--gbv-line);border-left:4px solid var(--r,#e2b857);background:var(--gbv-card);color:inherit;border-radius:8px;padding:4px 9px;font-size:13px;cursor:pointer}
+.gbv-chip:hover,.gbv-chip:focus-visible{border-color:#fde047}
+.gbv-chip.is-active{background:#fde047;color:#05070d;font-weight:700;border-color:#fde047}
+.gbv-group{margin-top:8px}
+.gbv-parallels{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.gbv-gospel{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--gbv-line);color:var(--gbv-muted)}
+.gbv-gospel.is-on{border-color:var(--gbv-gold);color:#f3d58a;background:rgba(226,184,87,.1)}
+.gbv-refs{flex-basis:100%;font-size:13px}
+.gbv-lazarus{margin-top:12px}
+.gbv-lhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.gbv-ltitle{margin:0}
+.gbv-lviews{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.gbv-lviews.is-both{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gbv-points{margin-top:12px;background:var(--gbv-card);border:1px solid var(--gbv-line);border-radius:10px;padding:10px 14px}
+.gbv-points h4{margin:0 0 6px}
+.gbv-present{font-size:14px}
+.gbv-present .gbv-map{height:220px}
+.gbv-present .gbv-svg text{font-size:15px}
+.gbv-present .gbv-svg .gbv-title{font-size:22px}
+.gbv-present .gbv-svg .gbv-span{font-size:16px}
+.gbv-present .gbv-now{margin-top:10px}
+.gbv-present .gbv-compare{grid-template-columns:minmax(0,1fr)}
+.gbv-present .gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}
+.gbv-present .gbv-phase-name{font-size:12px}
+.gbv-present .gbv-chip{font-size:12px;padding:3px 7px}
+@media(max-width:1000px){.gbv-lower.has-side,.gbv-pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.gbv-chart{display:none}.gbv-list{display:block}.gbv-compare,.gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}.gbv-map{height:280px}.gbv-body,.gbv-pbody{padding:10px}}
+.gbv-prodigal-panel{margin:0 0 22px}
+.gbv-prodigal{min-width:0}
+.gbv-pline{display:flex;list-style:none;margin:12px 0 10px;padding:0;gap:0;overflow-x:auto;scrollbar-width:thin}
+.gbv-pstep{flex:1 1 0;min-width:96px;position:relative;text-align:center}
+.gbv-pstep::before{content:'';position:absolute;top:15px;left:0;right:0;height:3px;background:#3a4a6b}
+.gbv-pstep:first-child::before{left:50%}
+.gbv-pstep:last-child::before{right:50%}
+.gbv-pstep.is-done::before,.gbv-pstep.is-active::before{background:var(--gbv-gold)}
+.gbv-pstep button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;border:0;background:none;color:inherit;cursor:pointer;padding:0 4px;font:inherit}
+.gbv-pnum{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gbv-card);border:2px solid #3a4a6b;font-weight:800;font-size:13px}
+.gbv-pstep.is-done .gbv-pnum{border-color:var(--gbv-gold);color:#f3d58a}
+.gbv-pstep.is-active .gbv-pnum{background:#fde047;border-color:#fde047;color:#05070d;box-shadow:0 0 0 4px rgba(253,224,71,.3)}
+.gbv-plabel{font-size:12px;line-height:1.25;color:var(--gbv-muted)}
+.gbv-pstep.is-active .gbv-plabel{color:#fde047;font-weight:700}
+.gbv-pstep button:focus-visible .gbv-pnum{outline:2px solid #fde047;outline-offset:2px}
+.gbv-pverse{margin:6px 0 10px;padding:8px 12px;border-left:3px solid var(--gbv-gold);background:var(--gbv-bg);border-radius:6px;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.gbv-pverse sup{color:#f3d58a;font-size:11px;margin-right:2px}
+.gbv-pnow .gbv-side{margin-top:8px}
+.gbv-trio{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gbv-trio p{flex-basis:100%;margin:0;font-size:13px}
+.gbv-trio a.gbv-chip{text-decoration:none}
+.gbv-controls button[disabled]{opacity:.45;cursor:default}
+.gbv-present .gbv-prodigal{margin-bottom:12px}
+.gbv-present .gbv-pstep{min-width:40px}
+.gbv-present .gbv-plabel{display:none}
+/* Parables map and timeline: header wraps, chips wrap inside their column, map fills the left column and stays in view. */
+.gbv .map-toolbar h2{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.gbv .map-toolbar h2 span{display:block;font-weight:400}
+.gbv-pgrid{align-items:stretch}
+.gbv-pgrid>*{min-width:0}
+.gbv-tlwrap,.gbv-phases,.gbv-chips,.gbv-phase{min-width:0;max-width:100%}
+.gbv-chip{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-mapwrap{display:flex;flex-direction:column;position:sticky;top:calc(var(--header-h,150px) + 10px);align-self:start;height:calc(100svh - var(--header-h,150px) - 24px);min-height:420px}
+.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:300px}
+@media(max-width:1000px){.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-mapwrap{position:static;height:auto;min-height:0}.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{flex:none;height:360px}}
+@media(max-width:760px){.gbv-parables:not(.gbv-present) .gbv-pgrid .gbv-map{height:300px}}
+/* Prodigal Son progress line: step names wrap under their numbers and stay inside the card. */
+.gbv-pline{padding:0 6px;overflow-x:visible;flex-wrap:nowrap}
+.gbv-pstep{min-width:0;flex:1 1 0}
+.gbv-plabel{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:0 3px}
+/* Phones: seven steps in one row leave each name ~36px wide, so long words spill out or split. Use two rows of four instead. */
+@media(max-width:760px){.gbv-pline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;overflow-x:visible}.gbv-pstep{min-width:0}.gbv-pstep button{padding:0 3px}.gbv-plabel{font-size:12px;padding:0 2px;overflow-wrap:normal;word-break:normal;hyphens:manual}}
+@media(max-width:340px){.gbv-pline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Parables category in Presentation Mode: the map fills the visual panel; the timeline sits beside it when the panel is wide, below it when narrow. */
+.sp-timeline-custom .sp-tl-scroll:has(> .gbv-cat-present){overflow:hidden}
+.gbv-cat-present{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0;height:100%;min-height:0;container-type:inline-size}
+.gbv-cat-present > .gbv-pgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;align-items:stretch}
+.gbv-cat-present .gbv-pgrid > .gbv-mapwrap{display:flex;flex-direction:column;margin-top:0;min-height:0}
+.gbv-cat-present .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:200px}
+.gbv-cat-present .gbv-pgrid > .gbv-tlwrap{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+.gbv-cat-present > .gbv-now,.gbv-cat-present > [data-gbv-open]{flex:none}
+.gbv-cat-present > .gbv-now{max-height:38%;overflow-y:auto;margin-top:0}
+.gbv-cat-present > [data-gbv-open]{align-self:flex-start}
+@container (max-width:620px){.gbv-cat-present > .gbv-pgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}}
+@media(max-width:800px){
+ .sp-timeline-custom .sp-tl-scroll:has(> .gbv-cat-present){height:auto;overflow:visible}
+ .gbv-cat-present{height:auto}
+ .gbv-cat-present > .gbv-pgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .gbv-cat-present .gbv-pgrid .gbv-map{flex:none;height:58svh;min-height:320px}
+ .gbv-cat-present .gbv-pgrid > .gbv-tlwrap{overflow:visible}
+ .gbv-cat-present > .gbv-now{max-height:none}
+ /* Full-Screen Visual keeps the panel at screen height on narrow screens too, so fit map and timeline inside it. */
+ .sp-expanded-timeline .sp-timeline-custom .sp-tl-scroll:has(> .gbv-cat-present){height:auto;flex:1 1 0%;min-height:0;overflow:hidden}
+ .sp-expanded-timeline .gbv-cat-present{height:100%}
+ .sp-expanded-timeline .gbv-cat-present > .gbv-pgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)}
+ .sp-expanded-timeline .gbv-cat-present .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:0}
+ .sp-expanded-timeline .sp-tl-scroll:has(> .gbv-cat-present) > .sp-visual-stops{display:none}
+ .sp-expanded-timeline .gbv-cat-present .gbv-pgrid > .gbv-tlwrap{overflow-y:auto}
+}
+
+
+.gbv-parables > .map-toolbar > .actions{flex:none;margin-left:auto;display:flex;align-items:center}
+.gbv-parables > .map-toolbar > .actions .gs-launch-presentation{white-space:nowrap}

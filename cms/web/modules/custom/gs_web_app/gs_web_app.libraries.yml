@@ -59,6 +59,32 @@ gbh_salvation_study:
     - core/drupalSettings
     - gs_web_app/gbh_bible_studies
 
+# Words of Christ in red. Same library as the red-letters PR (#977); identical
+# files, so the two merge cleanly in either order. Loads before the study scripts.
+words_of_christ:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalbiblehistory/words-of-christ.css: {}
+  js:
+    assets/globalbiblehistory/words-of-christ.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+
+# Parable visuals and the Prodigal Son step-through. Single Directory Component
+# gs_web_app:gbh-parable-visuals.
+gbh_parable_visuals:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-parable-visuals/gbh-parable-visuals.css: {}
+  js:
+    components/gbh-parable-visuals/gbh-parable-visuals.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/words_of_christ
+
 app_globalbiblehistory:
   version: '1.0.0'
   css:
@@ -81,6 +107,8 @@ app_globalbiblehistory:
     - gs_web_app/leaflet
     - gs_web_app/gbh_bible_studies
     - gs_web_app/gbh_salvation_study
+    - gs_web_app/gbh_parable_visuals
+    - gs_web_app/words_of_christ
 
 app_noglobe:
   version: '1.0.0'
