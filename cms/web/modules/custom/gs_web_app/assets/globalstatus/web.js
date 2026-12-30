@@ -792,7 +792,6 @@
     category=CATS[g]?g:"";limit=PAGE;
     $("category-filter").value=category;
     fillSubs();renderDirectory();
-    document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.nav===category));
     if(scroll)$("layers").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function fillSubs(){
@@ -1159,7 +1158,6 @@
     const used=Object.entries(CATS).filter(([g])=>layers.some(l=>l.group===g));
     $("catalog-count").textContent=layers.length+" layers in "+used.length+" categories";
     $("category-filter").innerHTML=option("",txt("all_categories"))+used.map(([g,k])=>option(g,k[0])).join("");
-    $("nav").innerHTML='<button type="button" class="nav-link" data-nav="">'+esc(txt("all_layers"))+'</button>'+used.map(([g,k])=>'<button type="button" class="nav-link" data-nav="'+esc(g)+'">'+esc(k[0])+'</button>').join("");
     if(str(c.label))$("gs-title").textContent=str(c.label);
     if(str(c.focus))$("gs-sa-sub").textContent=str(c.focus);
     const shot=$("overview-image");
@@ -1180,7 +1178,6 @@
       const data=await r.json();
       if(!data||!Array.isArray(data.layers)||!Array.isArray(data.categories))throw new Error("Catalog response is invalid");
       rawCatalog=data;
-      $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
       applyCatalog();
       if(window.GS_APP_DATA_SYNC)window.GS_APP_DATA_SYNC.then(applyCatalog,applyCatalog);
       window.addEventListener("gs:app-data-synced",applyCatalog);

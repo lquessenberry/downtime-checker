@@ -336,13 +336,6 @@
     } };
   }
 
-  var navItems = [["all", "All"], ["horizon", "Horizon & distance"], ["sky", "Sun, Moon & stars"], ["maps", "Maps, travel & motion"]];
-  navItems.forEach(function (n) {
-    var b = button(n[1], "nav-link", function () { category = n[0]; filter(); });
-    b.dataset.category = n[0];
-    $("nav").appendChild(b);
-  });
-  var mapNav = el("a", "nav-link", "2D disc"); mapNav.href = "#workspace"; $("nav").appendChild(mapNav);
 
   ORDER.forEach(function (k) {
     var L = LAYERS[k];

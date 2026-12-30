@@ -316,26 +316,7 @@ const GROUPS=[
  {id:'tools',name:'Study Tools',cats:['bible-study-tools']}
 ];
 function cat(id){return R.catalog.categories.find(c=>c.id===id);}
-function closeMenus(){
- $$('.dropdown').forEach(d=>d.hidden=true);
- $$('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));
-}
 function renderNav(){
- const activeCat=R.state.cat;
- const known=new Set(GROUPS.flatMap(g=>g.cats));
- const extra=R.catalog.categories.filter(c=>!known.has(c.id)).map(c=>c.id);
- const groups=extra.length?GROUPS.map(g=>g.id==='tools'?{...g,cats:[...g.cats,...extra]}:g):GROUPS;
- $('#nav').innerHTML='<a class="nav-link '+(!activeCat&&R.state.route==='home'?'active':'')+'" href="#home">⌂ Home</a>'+groups.map(g=>{
-   const cs=g.cats.map(cat).filter(Boolean);
-   const count=cs.reduce((n,c)=>n+c.layers.length,0);
-   return '<div class="menu"><button type="button" class="nav-link '+(g.cats.includes(activeCat)?'active':'')+'" data-menu="'+g.id+'" aria-expanded="false" aria-controls="menu-'+g.id+'">'+esc(g.name)+' <span class="count">'+count+'</span> <span aria-hidden="true">▾</span></button>'+
-   '<div class="dropdown '+(cs.length>1?'wide':'')+'" id="menu-'+g.id+'" hidden>'+cs.map(c=>'<section><a class="drop-heading" href="#cat='+encodeURIComponent(c.id)+'">'+esc(c.label)+'</a>'+c.layers.map(id=>'<a class="drop-link '+(R.state.id===id?'active':'')+'" href="'+layerHash(id,c.id)+'">'+esc(R.catalog.layers[id].name)+'</a>').join('')+'</section>').join('')+'</div></div>';
- }).join('')+'<span class="nav-total">'+R.catalog.categories.length+' categories · '+Object.keys(R.catalog.layers).length+' layers</span>';
- const c=cat(activeCat),strip=$('#substrip');
- strip.hidden=!c;
- if(c){
-   strip.innerHTML='<a class="strip-label" href="#cat='+encodeURIComponent(c.id)+'">'+esc(c.label)+'</a><div class="strip-links">'+c.layers.map(id=>'<a class="chip '+(R.state.id===id?'active':'')+'" '+(R.state.id===id?'aria-current="page"':'')+' href="'+layerHash(id,c.id)+'">'+esc(R.catalog.layers[id].name)+'</a>').join('')+'</div>';
- }
  const gl=R.state.id?globe(R.state.id):'/app/globe/';
  $('#open-globe').setAttribute('href',gl);
  document.documentElement.style.setProperty('--header-h',$('#top').offsetHeight+'px');
@@ -1612,7 +1593,7 @@ function parseHash(){
 }
 let sequence=0;
 async function route(){
- closeMenus();$('#search-results').hidden=true;
+ $('#search-results').hidden=true;
  const p=parseHash(),token=++sequence;
  disposeTiledMap();
  if(p.route!=='layer'||p.id!=='bp-daniel-70-weeks'){crossStop();R.crossStep=-1;}
@@ -1706,25 +1687,6 @@ function bind(){
  }).observe(main(),{childList:true,subtree:true});
  document.addEventListener('click',ev=>{
    const t=ev.target;
-   const menu=t.closest('[data-menu]');
-   if(menu){
-     const d=$('#menu-'+menu.dataset.menu),open=d.hidden;
-     closeMenus();d.hidden=!open;menu.setAttribute('aria-expanded',String(open));
-     if(open&&window.innerWidth<=700){
-       d.style.position='fixed';d.style.left='8px';d.style.right='8px';
-       d.style.top=($('#top').getBoundingClientRect().bottom+4)+'px';
-     }
-     if(open&&window.innerWidth>700){
-       d.style.left='0';d.style.right='auto';
-       const r=d.getBoundingClientRect();
-       if(r.right>window.innerWidth-12){d.style.left='auto';d.style.right='0';}
-       const r2=d.getBoundingClientRect();
-       if(r2.left<12){d.style.position='fixed';d.style.left='12px';d.style.right='auto';d.style.top=($('#nav').getBoundingClientRect().bottom)+'px';}
-     }
-     return;
-   }
-   if(!t.closest('.dropdown'))closeMenus();
-   if(t.closest('.dropdown a'))closeMenus();
    if(t.closest('.search-result,.search-all'))$('#search-results').hidden=true;
    if(!t.closest('.search-wrap'))$('#search-results').hidden=true;
    const skip=t.closest('.skip');if(skip){ev.preventDefault();main().focus();main().scrollIntoView();return;}
@@ -1784,7 +1746,7 @@ function bind(){
    }
  });
  document.addEventListener('keydown',ev=>{
-   if(ev.key==='Escape'){closeMenus();$('#search-results').hidden=true;if($('#pin-popover')){$('#pin-popover').hidden=true;R.state.selected=null;}}
+   if(ev.key==='Escape'){$('#search-results').hidden=true;if($('#pin-popover')){$('#pin-popover').hidden=true;R.state.selected=null;}}
    if(ev.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ev.preventDefault();$('#search').focus();}
    if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-pin]')){ev.preventDefault();selectPin(Number(ev.target.dataset.pin));}
  });
