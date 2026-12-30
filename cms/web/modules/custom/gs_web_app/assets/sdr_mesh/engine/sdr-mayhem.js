@@ -815,6 +815,8 @@
   function placeTvPopupBeside(wb) {
     const pop = st.tvPop;
     if (!pop || pop.classList.contains("gsa-popup-fs")) return;
+    // Docked Digital TV stays in the one-page flow.
+    if (pop.classList.contains("sdr-onepage-popup")) return;
     const vw = window.innerWidth, vh = window.innerHeight;
     pop.style.setProperty("position", "fixed");
     pop.style.setProperty("right", "auto");
