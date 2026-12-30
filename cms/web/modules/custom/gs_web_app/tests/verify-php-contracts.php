@@ -217,6 +217,20 @@ $assert(!str_contains($gpCss, '!important'), 'genealogy-people.css must not use 
 $assert(str_contains($gpCss, 'resize:both') || str_contains($gpCss, 'resize: both'), 'genealogy panel must be resizable');
 $assert(str_contains((string) file_get_contents($webAppDir . '/assets/globalbiblehistory/family-trees.js'), 'GsGenealogyPeople.open'), 'family tree must open person panels');
 
+// Approved Website View home copy lives in HomeLinkHooks, not the brand themes.
+$homeLinkHooks = (string) file_get_contents($webAppDir . '/src/Hook/HomeLinkHooks.php');
+$assert(str_contains($homeLinkHooks, "'Web Map View'"), 'HomeLinkHooks must set the map card small label to Web Map View');
+$assert(str_contains($homeLinkHooks, "'Open the map'"), 'HomeLinkHooks must set the globalstatus home button to Open the map');
+$assert(str_contains($homeLinkHooks, "'Briefing, then the map'"), 'HomeLinkHooks must set the globalstatus card title to Briefing, then the map');
+$assert(str_contains($homeLinkHooks, "'Live across one map.'"), 'HomeLinkHooks must set the globalstatus hero line to Live across one map.');
+$assert(str_contains($homeLinkHooks, "Launch the globe"), 'HomeLinkHooks must rewrite the previous globalstatus button label');
+$assert(!str_contains($homeLinkHooks, 'globalstatus stays "Launch the globe"'), 'HomeLinkHooks must not keep Launch the globe');
+$assert(str_contains($homeLinkHooks, "quietearth.app") && str_contains($homeLinkHooks, 'Enter the aftermath'), 'HomeLinkHooks must keep QuietEarth Open the map consistent');
+$assert(str_contains($homeLinkHooks, 'isHomePage($route, $path)'), 'HomeLinkHooks must apply the new wording only on home pages');
+$assert(is_file($webAppDir . '/tests/verify-home-copy.php'), 'home vs non-home copy test missing');
+$homeCopyTest = (string) file_get_contents($webAppDir . '/tests/verify-home-copy.php');
+$assert(str_contains($homeCopyTest, 'HomeLinkHooks::afterPreprocess'), 'home copy test must call the production afterPreprocess callback');
+
 if ($failures) {
   fwrite(STDERR, "PHP contract test FAILED (" . count($failures) . " failures):\n - " . implode("\n - ", $failures) . "\n");
   exit(1);
