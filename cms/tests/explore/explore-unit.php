@@ -85,5 +85,20 @@ $ok('History and War History are separate tours', isset($seed['tours']['globalhi
 $ok('migration heraldry emblems are not used as images', !str_contains((string) $blob, 'bible-migrations/'));
 $ok('results form consent is required in copy', str_contains((string) ($seed['forms']['results']['consent'] ?? ''), 'unsubscribe'));
 
+$css = (string) file_get_contents($root . '/css/admin.css');
+preg_match('/\.gsx-admin-hero\s*\{[^}]*linear-gradient\([^,]+,\s*(#[0-9a-fA-F]{6}),\s*(#[0-9a-fA-F]{6})\)/', $css, $hero);
+$contrast = static function (string $hex): float {
+  $channel = static function (int $value): float {
+    $c = $value / 255;
+    return $c <= 0.04045 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4;
+  };
+  $r = $channel((int) hexdec(substr($hex, 1, 2)));
+  $g = $channel((int) hexdec(substr($hex, 3, 2)));
+  $b = $channel((int) hexdec(substr($hex, 5, 2)));
+  $lum = 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+  return 1.05 / ($lum + 0.05);
+};
+$ok('explore admin hero keeps white text at WCAG AA contrast', isset($hero[1], $hero[2]) && $contrast($hero[1]) >= 4.5 && $contrast($hero[2]) >= 4.5, isset($hero[1], $hero[2]) ? $hero[1] . ' ' . round($contrast($hero[1]), 2) . ' ' . $hero[2] . ' ' . round($contrast($hero[2]), 2) : 'gradient missing');
+
 echo $fails ? "FAILED $fails of $count\n" : "OK $count\n";
 exit($fails ? 1 : 0);
