@@ -192,6 +192,14 @@ function homeHtml() {
   c.layers.forEach(function (id) { if (pick.length < 6 && pick.indexOf(id) < 0) pick.push(id); });
   return '<section class="home-section gbs-home"><div class="section-head"><h2>' + R.esc(L('home_title')) + '</h2><a href="#cat=' + CAT + '">' + R.esc(L('all_parables')) + '</a></div>' + grid(pick.slice(0, 6)) + '</section>';
 }
+// Studies featured beside the category cards in the home page's People, Atlas & Archaeology section.
+function atlasCardsHtml() {
+  var R = window.BibleReader;
+  return String(L('gsp_home_atlas')).split(',').map(function (x) { return x.trim(); }).filter(function (id) { return owned[id]; }).map(function (id) {
+    var s = owned[id], pic = local(s.picture);
+    return '<a class="category-card pictured-card gsp-home-card" href="#layer=' + encodeURIComponent(id) + '">' + (pic ? R.img(pic, s.title, 'feature-img card-thumb') : '') + '<h3>' + R.esc(s.title) + '</h3><p>' + R.esc(s.sub || s.desc || '') + '</p><span>' + R.esc(L('gsp_home_cta')) + '</span></a>';
+  }).join('');
+}
 // Keeps the prophecy grid in full rows when the number of studies changes.
 function prophecyGrid(n) { return 'gbs-prophecy-grid' + (n % 5 && n % 3 === 0 ? ' gbs-prophecy-grid3' : ''); }
 function categoryHtml(c) {
@@ -206,5 +214,5 @@ if (document.addEventListener) document.addEventListener('click', function (e) {
   var t = b && document.getElementById(b.getAttribute('data-gbs-jump'));
   if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, prophecyGrid: prophecyGrid, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
+window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, atlasCardsHtml: atlasCardsHtml, prophecyGrid: prophecyGrid, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
 })();
