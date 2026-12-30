@@ -1,0 +1,97 @@
+/* Shared Seven Churches comparison — globalbiblehistory.app ONLY */
+.br5-panel.gca-panel { width: min(940px, calc(100vw - 24px)); }
+.gca-root { container-type: inline-size; min-width: 0; color: #e2e8f0; }
+.gca-root *, .gca-root *::before, .gca-root *::after { box-sizing: border-box; }
+.gca-views { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; margin-bottom: 10px; position: sticky; top: 0; z-index: 4; background: #0a0f18; padding: 4px 0; }
+.gca-views .gca-view { border: 1px solid rgba(148,163,184,.32); background: #1e293b; color: #e2e8f0; border-radius: 7px; padding: 7px 6px; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.3; cursor: pointer; white-space: normal; }
+.gca-views .gca-view.is-active { background: #15803d; border-color: #4ade80; color: #fff; box-shadow: 0 0 0 1px rgba(74,222,128,.25); }
+.gca-views .gca-view.bru-first.is-active { background: #c2410c; border-color: #fb923c; box-shadow: none; }
+.gca-views .gca-view.bru-historicist.is-active { background: #7e22ce; border-color: #c084fc; box-shadow: none; }
+.gca-root p { margin: 6px 0; font-size: 12.5px; line-height: 1.55; }
+.gca-heading { color: #fde68a; font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+.gca-pattern, .gca-decline { margin: 0 0 10px; padding: 11px; border: 1px solid rgba(234,179,8,.35); border-radius: 9px; background: rgba(15,23,42,.8); }
+.gca-pattern-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 8px 0; }
+.gca-group, .gca-assessment { padding: 8px; border-radius: 6px; background: rgba(30,41,59,.8); border-left: 3px solid #fbbf24; font-size: 12px; line-height: 1.45; }
+.gca-group b { display: block; margin-bottom: 3px; }
+.gca-praise { border-left-color: #4ade80; }
+.gca-rebuke { border-left-color: #f87171; }
+.gca-mixed { border-left-color: #fbbf24; }
+.gca-assessment { margin: 7px 0; }
+.gca-assessment > div { margin-top: 3px; color: #cbd5e1; }
+.gca-focus-title { font-size: 12px; font-weight: 700; color: #93c5fd; margin: 8px 0 5px; }
+.gca-focus-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.gca-focus-list span { background: #1e293b; border-radius: 5px; padding: 4px 7px; font-size: 11.5px; }
+.gca-decline { border-color: rgba(168,85,247,.45); }
+.gca-direction { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: #fdba74; }
+.gca-chart { height: 76px; margin: 5px 0; }
+.gca-chart svg { display: block; width: 100%; height: 100%; }
+.gca-steps { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+.gca-step { min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 6px 5px; border: 1px solid rgba(148,163,184,.25); border-top: 3px solid #f59e0b; border-radius: 5px; background: #1e293b; color: #e2e8f0; font: inherit; font-size: 11px; line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; }
+.gca-step:nth-child(n+3) { border-top-color: #f97316; }
+.gca-step:nth-child(n+5) { border-top-color: #ef4444; }
+.gca-step.is-faithful { border-color: #4ade80; background: rgba(20,83,45,.65); }
+.gca-step small { color: #cbd5e1; font-size: 10px; }
+.gca-step em { color: #86efac; font-style: normal; font-weight: 700; font-size: 10.5px; }
+.gca-legend { font-size: 11px; color: #cbd5e1; margin-top: 7px; line-height: 1.4; }
+.gca-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 3px; }
+.gca-root .gca-overlap { color: #cbd5e1; font-size: 12px; border-top: 1px solid rgba(148,163,184,.2); padding-top: 7px; margin-bottom: 0; }
+.gca-list { display: flex; flex-direction: column; gap: 10px; }
+.gca-card { min-width: 0; padding: 11px; border-radius: 9px; background: rgba(15,23,42,.86); border: 1px solid rgba(148,163,184,.22); overflow-wrap: anywhere; }
+.gca-age { border-top: 3px solid #a855f7; }
+.gca-age.is-faithful { border-top-color: #4ade80; }
+.gca-historical { border-top: 3px solid #f97316; }
+.gca-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+.gca-orange { color: #fdba74; }
+.gca-purple { color: #d8b4fe; }
+.gca-title { font-size: 15px; font-weight: 800; color: #f8fafc; line-height: 1.35; margin-bottom: 6px; }
+.gca-small { font-size: 11.5px; color: #cbd5e1; }
+.gca-quote { margin: 8px 0; padding: 8px; border-radius: 6px; background: rgba(30,41,59,.8); border-left: 3px solid #a78bfa; color: #fef9c3; font-size: 12.5px; line-height: 1.5; }
+.gca-quote > div { margin-top: 5px; font-style: italic; }
+.gca-ref { display: inline-block; border: 1px solid rgba(167,139,250,.4); border-radius: 5px; background: rgba(139,92,246,.15); color: #ddd6fe; padding: 2px 6px; font: inherit; font-size: 11px; cursor: pointer; }
+.gca-parallel, .gca-remnant, .gca-prosperity, .gca-cure, .gca-letter { margin: 8px 0; padding: 8px; border-radius: 6px; background: rgba(30,41,59,.65); font-size: 12.5px; line-height: 1.5; }
+.gca-parallel > b { display: block; color: #d8b4fe; margin-bottom: 3px; }
+.gca-remnant { border-left: 3px solid #4ade80; }
+.gca-prosperity { border-left: 3px solid #f87171; }
+.gca-prosperity > b { color: #fca5a5; }
+.gca-cure { border-left: 3px solid #eab308; }
+.gca-cure ol { margin: 6px 0 0; padding-left: 20px; }
+.gca-cure li { margin: 3px 0; }
+.gca-letter > div + div { margin-top: 5px; }
+.gca-matches { display: grid; gap: 6px; margin-top: 8px; }
+.gca-matches > div { padding: 8px; border-radius: 6px; background: rgba(30,41,59,.65); border-left: 3px solid #eab308; font-size: 12.5px; line-height: 1.5; }
+.gca-matches b { color: #fde68a; }
+.gca-matches div div { margin-top: 3px; }
+.gca-gallery { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-top: 10px; }
+.gca-gallery.gca-multi { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.gca-gallery figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 7px; border: 1px solid rgba(148,163,184,.25); background: #080d16; }
+.gca-gallery img { display: block; width: 100%; height: 280px; object-fit: contain; background: #080d16; }
+.gca-gallery figcaption { padding: 6px 7px; color: #e2e8f0; font-size: 11px; line-height: 1.4; }
+.gca-credits { color: #cbd5e1; font-size: 11px; line-height: 1.4; margin-top: 6px; }
+.gca-credits summary { cursor: pointer; }
+.gca-read { margin-top: 8px; }
+.gca-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; align-items: start; }
+.gca-pair-title { font-size: 15px; font-weight: 800; color: #fde68a; margin: 4px 0 6px; }
+.gca-root [data-gca-church] { scroll-margin-top: 52px; }
+.btl-scc-large .gca-root p, .btl-scc-large .gca-quote, .btl-scc-large .gca-parallel, .btl-scc-large .gca-remnant, .btl-scc-large .gca-prosperity, .btl-scc-large .gca-cure, .btl-scc-large .gca-letter, .btl-scc-large .gca-matches > div, .btl-scc-large .gca-assessment, .btl-scc-large .gca-group { font-size: 17px; }
+@container (max-width: 620px) {
+ .gca-pattern-grid { grid-template-columns: minmax(0,1fr); }
+ .gca-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
+ .gca-pair { grid-template-columns: minmax(0,1fr); }
+ .gca-gallery img { height: 230px; }
+}
+@container (max-width: 420px) {
+ .gca-views { position: static; }
+ .gca-views .gca-view { font-size: 11px; padding: 7px 3px; }
+ .gca-card, .gca-pattern, .gca-decline { padding: 8px; }
+ .gca-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .gca-gallery img { height: 200px; }
+ .gca-root [data-gca-church] { scroll-margin-top: 0; }
+}
+@media (max-width: 640px) {
+ .br5-panel.gca-panel { width: auto !important; }
+}
+@container (max-width: 420px) {
+ .gca-direction { display: grid; grid-template-columns: 1fr 1fr; }
+ .gca-direction span:nth-child(2) { display: none; }
+ .gca-direction span:last-child { text-align: right; }
+}

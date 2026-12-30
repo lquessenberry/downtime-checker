@@ -42,8 +42,8 @@
       desc: "Browse and search every Bible painting on the site by era or topic. Open a full-screen slideshow with auto-play, or show a painting's pin on the map." },
     { key: "btl-presentation-mode", name: "Presentation Mode + Laser Pointer", group: CAT_ID, sub: "Study Tools & Timelines", color: "#ef4444",
       desc: "Hide the menus for a clean TV or projector view. Use a red laser pointer or a spotlight to teach; press Escape to exit." },
-    { key: "btl-jesus-genealogy", name: "Genealogy of Jesus: Matthew vs. Luke", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
-      desc: "Side-by-side family tree and comparison table of Matthew 1 and Luke 3, from Adam and Abraham through David to Jesus, with the women Matthew names and an explanation of the two lines." },
+    { key: "btl-jesus-genealogy", name: "Jesus, Mary & Joseph Genealogy Family Trees", group: CAT_ID, sub: "Study Tools & Timelines", color: "#a855f7",
+      desc: "Visual family trees of Jesus, Mary, and Joseph: Matthew 1 follows Joseph’s legal and royal line through Solomon, and Luke 3 follows Mary’s biological line through Nathan, back to Adam and God." },
   ];
 
   var defByKey = {};
@@ -290,6 +290,21 @@
    * TOOL 1: Kings & Prophets Side-by-Side Synchronism (1050–586 BC)
    * ========================================================================= */
   var kpTimer = null;
+  function studyPic(key, compact) {
+    return root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html(key, compact !== false) : "";
+  }
+  function studyPlacePic(name, lat, lon) {
+    return root.GsaBibleStudyPic ? root.GsaBibleStudyPic.placeHtml(name, lat, lon, true) : "";
+  }
+  function searchPic(rec) {
+    if (!root.GsaBibleStudyPic) return "";
+    if (rec.picLayer) {
+      var h = root.GsaBibleStudyPic.eventHtml(rec.picLayer, rec.name, true);
+      if (h) return h;
+    }
+    return studyPlacePic(rec.kind === "Place" ? rec.name : "", rec.lat, rec.lon);
+  }
+
   function openKingsProphets() {
     var key = "btl-kings-prophets";
     var p = createPanel(key, "Kings & Prophets Synchronism (1050–586 BC)", { wide: true });
@@ -390,6 +405,13 @@
             return '<span class="btl-badge btl-badge-prophet" title="' + esc(pr.note + " (" + pr.ref + ")") + '">Prophet ' + esc(pr.name) + ' (' + esc(pr.dateLabel) + ')</span>';
           }).join("") + '</div>';
         }
+        var activePictures = actUnited.concat(actIsr, actJud, actPro);
+        var seenPictures = {};
+        html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + activePictures.map(function (k) {
+          if (seenPictures[k.name]) return "";
+          seenPictures[k.name] = true;
+          return '<div style="flex:1 1 120px;min-width:0;"><strong>' + esc(k.name) + '</strong>' + studyPic("btl-kings-prophets|" + k.name) + '</div>';
+        }).join("") + '</div>';
         activeBox.innerHTML = html;
 
         function renderCol(list, el, accent) {
@@ -402,6 +424,7 @@
               '</div>' +
               '<div class="btl-meta">' + esc(k.dateLabel) + ' · ' + esc(k.dynasty) + ' · Capital: ' + esc(k.capital) + '</div>' +
               (k.coreg ? '<div class="btl-meta" style="color:#fcd34d;">Co-regency / Rival: ' + esc(k.coreg) + '</div>' : '') +
+              studyPic("btl-kings-prophets|" + k.name) +
               '<div class="btl-note">' + esc(k.note) + '</div>' +
               '<div class="btl-ref">' + esc(k.ref) + '</div>' +
             '</button>';
@@ -476,7 +499,7 @@
           '</div>' +
         '</div>' +
         '<div class="btl-pt-band-legend" aria-label="Church History era bands, AD 100 to Present">' + (Array.isArray(data.churchBands) ? data.churchBands : []).map(function (b) {
-          return '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + '</span>';
+          return '<span><i style="background:' + b.color + '"></i>' + esc(b.label) + studyPic("btl-parallel-church|" + b.label) + '</span>';
         }).join("") + '</div>' +
         '<div class="btl-pt-wrap"></div>' +
         '<div class="btl-card btl-pt-detail"><div class="btl-meta">Click any timeline bar to fly the 3D globe to its region and view dated details.</div></div>' +
@@ -505,6 +528,7 @@
             '<span class="btl-badge ' + badgeCls(it.badge) + '">' + esc(it.badge) + '</span>' +
           '</div>' +
           '<div class="btl-meta">' + esc(it.dl) + ' · ' + esc(it.region) + '</div>' +
+          studyPic("btl-parallel-timeline|" + it.name, false) +
           '<div class="btl-note">' + esc(it.summary) + '</div>' +
           (it.ref ? '<div class="btl-ref">Scripture: ' + esc(it.ref) + '</div>' : '') +
           (it.name === "Birth of Jesus in Bethlehem" && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
@@ -739,6 +763,7 @@
           '</div>' +
           '<div class="btl-card">' +
             '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lin.title) + ' <span class="btl-badge btl-badge-chron">' + esc(lin.dateLabel) + '</span></div>' +
+            studyPic("btl-genealogy|" + lin.title, false) +
             '<div class="btl-note">' + esc(lin.summary) + '</div>' +
             '<div class="btl-ref">' + esc(lin.ref) + '</div>' +
             lin.branches.map(function (br) {
@@ -774,7 +799,7 @@
             if (idx > 0) {
               html += '<span class="btl-gen-edge">&rarr; ' + esc(step.rel) + (step.ref ? ' (' + esc(step.ref) + ')' : '') + ' &rarr;</span>';
             }
-            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + '</span>';
+            html += '<span class="btl-gen-node">' + esc(people[step.idx][1]) + (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.personHtml(step.idx) : "") + '</span>';
           });
           html += '</div>';
           resEl.innerHTML = html;
@@ -829,6 +854,7 @@
           });
           det.innerHTML =
             '<div style="font-size:12.5px;font-weight:700;color:#f8fafc;">' + esc(lf.name) + ' — ' + lf.lifespan + ' years <span class="btl-badge btl-badge-chron">' + esc(lf.dateLabel) + '</span></div>' +
+            studyPic("btl-genealogy-lifespans|" + lf.name, false) +
             '<div class="btl-note">' + esc(lf.note) + ' (' + esc(lf.ref) + ')</div>' +
             '<div class="btl-meta" style="margin-top:4px;"><strong>Lived at the same time as (' + ov.length + '):</strong> ' + esc(ov.join(", ")) + '</div>';
         }
@@ -942,7 +968,7 @@
           ? '<div style="font-size:11.5px;font-weight:700;color:#93c5fd;margin-bottom:4px;">Route Waypoints (' + waypoints.length + ')</div>' +
             waypoints.map(function (w, idx) {
               return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:2px 0;">' +
-                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span></span>' +
+                '<span><strong>' + (idx + 1) + '. ' + esc(w.name) + '</strong> <span style="color:#94a3b8;">(' + w.lat.toFixed(3) + ', ' + w.lon.toFixed(3) + (w.dl ? ' · ' + esc(w.dl) : '') + ')</span>' + studyPlacePic(w.name, w.lat, w.lon) + '</span>' +
                 '<button type="button" class="btl-btn is-muted" style="padding:2px 6px;font-size:10.5px;" data-rm="' + idx + '">&times;</button>' +
               '</div>';
             }).join("")
@@ -1249,6 +1275,10 @@
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Distance</div><div class="btl-stat-val">' + totalMi.toFixed(1) + ' mi</div><div class="btl-stat-sub">' + totalKm.toFixed(1) + ' km</div></div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Elevation Range</div><div class="btl-stat-val">' + minM + ' m to ' + maxM + ' m</div><div class="btl-stat-sub">' + Math.round(minM * 3.28084) + ' ft to ' + Math.round(maxM * 3.28084) + ' ft</div></div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Ascent</div><div class="btl-stat-val">+' + Math.round(ascent) + ' m</div><div class="btl-stat-sub">+' + Math.round(ascent * 3.28084) + ' ft climb</div></div>' +
+        '<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;">' + pts.map(function (pt) {
+        var h = studyPic("btl-elevation|" + pt.name) || studyPlacePic(pt.name || "", pt.lat, pt.lon);
+        return '<div style="flex:1 1 140px;min-width:0;"><strong>' + esc(pt.name || "") + '</strong>' + h + '</div>';
+      }).join("") + '</div>' +
         '<div class="btl-stat-box"><div class="btl-stat-label">Total Descent</div><div class="btl-stat-val">−' + Math.round(descent) + ' m</div><div class="btl-stat-sub">−' + Math.round(descent * 3.28084) + ' ft drop</div></div>';
     }
 
@@ -1328,6 +1358,7 @@
         var lay = evData.layers[lk];
         (lay.pins || []).forEach(function (pin) {
           records.push({
+            picLayer: lk,
             kind: "Event",
             name: pin.name,
             modern: pin.place || "",
@@ -1350,6 +1381,7 @@
         var j = jrnData.journeys[jk];
         (j.stops || []).forEach(function (st) {
           records.push({
+            picLayer: jk,
             kind: "Journey Stop",
             name: st.name,
             modern: j.name || "",
@@ -1432,6 +1464,7 @@
           '</div>' +
           '<div class="btl-meta">' + esc(rec.dl) + ' · ' + esc(rec.kind) + ' (' + esc(rec.type) + ')' + (rec.modern ? ' · <strong>Modern:</strong> ' + esc(rec.modern) : '') + '</div>' +
           (rec.alts && rec.alts.length ? '<div class="btl-meta"><strong>Alternate Spellings:</strong> ' + esc(rec.alts.join(", ")) + '</div>' : '') +
+          searchPic(rec) +
           (rec.desc ? '<div class="btl-note">' + esc(rec.desc) + '</div>' : '') +
           (rec.verses && rec.verses.length ? '<div class="btl-ref">Scripture (' + rec.vc + '): ' + esc(rec.verses.slice(0, 8).join(", ")) + (rec.vc > 8 ? " (+" + (rec.vc - 8) + " more)" : "") + '</div>' : '') +
           '<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.2);">' +
@@ -1463,6 +1496,7 @@
               '<strong style="font-size:12.5px;color:#f8fafc;">' + esc(r.name) + '</strong>' +
               '<span class="btl-badge ' + confBadge(r.conf) + '">' + esc(r.kind) + ' · ' + esc(r.conf) + '</span>' +
             '</div>' +
+            searchPic(r) +
             '<div class="btl-meta">' + esc(r.dl) + (r.modern ? ' · Modern: ' + esc(r.modern) : '') + '</div>' +
             (r.verses && r.verses.length ? '<div class="btl-ref">' + esc(r.verses.slice(0, 4).join(", ")) + '</div>' : '') +
           '</button>';
@@ -1561,6 +1595,7 @@
           '</div>' +
           '<div style="font-size:14px;font-weight:800;color:#f8fafc;margin-top:6px;">' + esc(st.name) + '</div>' +
           '<div class="btl-meta">' + esc(st.place) + '</div>' +
+          studyPic("btl-guided-stories|" + st.name, false) +
           '<div class="btl-note" style="font-size:12.5px;color:#e2e8f0;margin-top:6px;">' + esc(st.story) + '</div>' +
           '<div class="btl-ref" style="margin-top:6px;">Scripture: ' + esc(st.ref) + '</div>' +
           (/Birth in Bethlehem|Born in Bethlehem/.test(st.name || "") && root.GsaRev12BirthSkyHtml ? root.GsaRev12BirthSkyHtml() : "");
@@ -1760,9 +1795,10 @@
           var pr = data.priest || {};
           detail.innerHTML =
             '<div style="font-size:15px;font-weight:800;color:#f8fafc;">' + esc(pr.name) + '</div>' +
-            (pr.points || []).map(function (pt) {
+            (pr.points || []).map(function (pt, pi) {
               return '<div class="btl-card" style="margin-top:7px;">' +
                 '<div style="font-weight:700;color:#fde68a;">' + esc(pt.title) + '</div>' +
+                studyPic("btl-tabernacle-priesthood|priest-" + pi, false) +
                 '<div class="btl-note">' + esc(pt.text) + '</div>' +
                 '<div class="btl-row" style="margin-top:5px;">' + refButtons(pt.ref) + '</div>' +
               '</div>';
@@ -1789,6 +1825,7 @@
           '</div>' +
           '<div class="btl-card" style="margin-top:8px;">' +
             '<div style="font-weight:800;color:#f8fafc;">' + esc(it.name) + '</div>' +
+            studyPic("btl-tabernacle-priesthood|" + it.id, false) +
             '<div class="btl-note">' + esc(it.desc) + '</div>' +
             '<div class="btl-row" style="margin-top:5px;">' + refButtons(it.ref) + '</div>' +
             '<div class="btl-note" style="margin-top:8px;"><b style="color:#86efac;">How it points to Jesus:</b> ' + esc(it.christ) + '</div>' +
@@ -1909,7 +1946,7 @@
           }
           shown += 1;
           html += '<tr>' +
-            '<td data-label="Prophecy Topic"><b>' + esc(it.topic) + '</b></td>' +
+            '<td data-label="Prophecy Topic"><b>' + esc(it.topic) + '</b>' + studyPic("btl-messianic-prophecies|" + it.topic) + '</td>' +
             '<td data-label="Old Testament Prophecy"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-meta">' + esc(it.otDate) + '</div><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
             '<td data-label="New Testament Fulfillment"><span class="btl-ref">' + esc(it.nt) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.nt) + '</div></td>' +
             '<td data-label="Sunday-School Takeaway">' + esc(it.takeaway) + '</td>' +
@@ -1980,7 +2017,7 @@
           }
           shown += 1;
           html += '<tr>' +
-            '<td data-label="Revelation Symbol"><b>' + esc(it.symbol) + '</b></td>' +
+            '<td data-label="Revelation Symbol"><b>' + esc(it.symbol) + '</b>' + studyPic("btl-revelation-ot-roots|" + it.symbol) + '</td>' +
             '<td data-label="In Revelation"><span class="btl-ref">' + esc(it.rev) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.rev) + '</div></td>' +
             '<td data-label="Old Testament Roots"><span class="btl-ref">' + esc(it.ot) + '</span><div class="btl-row" style="margin-top:4px;">' + refButtons(it.ot) + '</div></td>' +
             '<td data-label="Teaching Note">' + esc(it.note) + '</td>' +
@@ -2011,23 +2048,54 @@
 
   /* =========================================================================
    * TOOL 11: Seven Churches Side-by-Side Study Table (GS-325)
-   * The text of Revelation 2–3 plus first-century city settings; no era claims.
+   * The text of Revelation 2–3, first-century city settings, and the Church Ages.
    * ========================================================================= */
+  function sccCityGallery(c, compact) {
+    var visuals = c.cityVisuals || [];
+    if (!visuals.length) return "";
+    return '<div class="btl-scc-gallery' + (compact ? ' is-compact' : '') + '">' + visuals.map(function (v) {
+      return '<figure><img src="' + esc(v.src) + '" alt="' + esc(v.caption) + '" title="' + esc(v.caption) + '" width="' + esc(v.width) + '" height="' + esc(v.height) + '" loading="lazy" decoding="async">' +
+        (compact ? '' : '<figcaption>' + esc(v.caption) + '</figcaption>') + '</figure>';
+    }).join("") + '</div>';
+  }
+
+  function sccCityHistory(c) {
+    if (!c.cityHistory || !c.cityHistory.length) return "";
+    var visuals = c.cityVisuals || [];
+    return '<section class="btl-scc-city">' +
+      '<div class="btl-scc-city-title">Scripture vs. 1st-Century City History — ' + esc(c.name) + '</div>' +
+      '<div class="btl-scc-city-pairs">' + c.cityHistory.map(function (h) {
+        return '<div class="btl-scc-city-pair"><div class="btl-scc-city-verse"><div class="btl-scc-city-ref">' + esc(h.ref) + '</div>“' + esc(h.quote) + '”</div>' +
+          '<div class="btl-scc-city-fact"><b>' + esc(h.title) + '</b><div>' + esc(h.history) + '</div></div></div>';
+      }).join("") + '</div>' +
+      sccCityGallery(c, false) +
+      (visuals.some(function (v) { return v.credit; }) ? '<details class="btl-scc-city-credits"><summary>Image credits</summary>' + visuals.filter(function (v) { return v.credit; }).map(function (v) {
+        return '<div>' + esc(v.caption) + ': ' + esc(v.credit) + '</div>';
+      }).join("") + '</details>' : '') +
+    '</section>';
+  }
+
   function openSevenChurchesCompare() {
     var key = "btl-seven-churches-compare";
-    var p = createPanel(key, "Seven Churches Side-by-Side Study Table (Revelation 2–3)", { wide: true });
+    var p = createPanel(key, "Seven Churches Side-by-Side Study Table — Historical Cities & Church Ages", { wide: true });
     p.root.classList.add("btl-scc-panel");
     if (p.inited) return Promise.resolve();
     p.body.innerHTML = '<div class="btl-meta">Loading the seven churches study table...</div>';
-    return fetchJson("/bible-tools/data/seven-churches-compare.json").then(function (data) {
+    return fetchJson("/bible-tools/data/seven-churches-compare.json?v=bh20261227n-338").then(function (data) {
       p.inited = true;
       var churches = data.churches || [];
       var cols = data.columns || [];
       var focus = "all";
       var q = "";
       var big = false;
-      p.body.innerHTML =
+      var view = "first";
+      var G = root.GsaChurchAges;
+      var ages = data.churchAges;
+      p.body.innerHTML = '<div class="gca-root">' +
+        '<div class="gca-switch-host">' + G.switcher(view) + '</div>' +
         '<div class="btl-note">' + esc(data.intro) + '</div>' +
+        '<div class="gca-overview"></div>' +
+        (data.patmos ? '<details class="btl-scc-city-details"><summary>Patmos and the road through the seven churches (Revelation 1:9–11)</summary>' + sccCityHistory(data.patmos) + '</details>' : '') +
         '<div class="btl-row btl-scc-chips" role="group" aria-label="Focus on one church">' +
           '<button type="button" class="btl-btn btl-scc-chip is-active" data-church="all">All 7 churches</button>' +
           churches.map(function (c, i) { return '<button type="button" class="btl-btn is-muted btl-scc-chip" data-church="' + esc(c.id) + '">' + (i + 1) + '. ' + esc(c.name) + '</button>'; }).join("") +
@@ -2044,7 +2112,11 @@
           '<tbody class="btl-scc-body"></tbody>' +
         '</table></div>' +
         '<div class="btl-scc-cards"></div>' +
-        '<div class="btl-credit">' + esc(data.credit) + '</div>';
+        '<div class="gca-list gca-study-views"></div>' +
+        '<div class="btl-credit">' + esc(data.credit) + '</div></div>';
+      var switchHost = p.body.querySelector(".gca-switch-host");
+      var overview = p.body.querySelector(".gca-overview");
+      var alternate = p.body.querySelector(".gca-study-views");
       var search = p.body.querySelector(".btl-scc-search");
       var tbody = p.body.querySelector(".btl-scc-body");
       var cards = p.body.querySelector(".btl-scc-cards");
@@ -2070,24 +2142,49 @@
       }
       function matches(c, needle) {
         if (!needle) return true;
-        var hay = [c.name, c.ref].concat(cols.map(function (col) { return c[col.key]; })).join(" ").toLowerCase();
+        var a = G.find(ages, c.name);
+        var ageText = a ? [a.title, a.dates, a.stage, a.text, a.parallel, a.remnant, a.prosperity || "", a.quote, a.focus, a.verdict, a.note].join(" ") : "";
+        var hay = [c.name, c.ref, ageText].concat(cols.map(function (col) { return c[col.key]; }))
+          .concat((c.cityHistory || []).map(function (h) { return [h.ref, h.quote, h.title, h.history].join(" "); })).join(" ").toLowerCase();
         return hay.indexOf(needle) !== -1;
       }
       function render() {
+        switchHost.innerHTML = G.switcher(view);
+        overview.innerHTML = view === "first" ? G.pattern(ages) : G.decline(ages);
+        wireShared(overview);
+        if (view !== "first") {
+          var term = q.trim().toLowerCase();
+          var selected = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, term); });
+          wrap.style.display = "none";
+          cards.style.display = "none";
+          alternate.style.display = "";
+          alternate.innerHTML = selected.length ? selected.map(function (c) {
+            var a = G.find(ages, c.name);
+            var i = churches.indexOf(c);
+            return view === "historicist" ? '<div data-gca-church="' + esc(a.id) + '">' + G.age(a, i) + '</div>' : G.pair(c, a, i);
+          }).join("") : '<div class="btl-meta">No churches match that search.</div>';
+          wireShared(alternate);
+          count.textContent = "Showing " + selected.length + " of " + churches.length + " churches";
+          return;
+        }
+        alternate.style.display = "none";
+        alternate.innerHTML = "";
         var needle = q.trim().toLowerCase();
         var shown = churches.filter(function (c) { return (focus === "all" || c.id === focus) && matches(c, needle); });
         var one = focus !== "all";
         wrap.style.display = one ? "none" : "";
-        cards.style.display = one ? "" : "none";
+        cards.style.display = one ? "block" : "none";
         if (one) {
           var c = shown[0];
           cards.innerHTML = c ?
             '<div class="btl-card btl-scc-focus">' +
               '<div class="btl-scc-focus-head"><span class="btl-scc-focus-name">' + c_n(c) + '. ' + esc(c.name) + '</span><span class="btl-ref">' + esc(c.ref) + '</span></div>' +
               '<div class="btl-row">' + refButtons(c.ref) + '<button type="button" class="btl-btn is-green btl-scc-fly" data-lat="' + c.lat + '" data-lon="' + c.lon + '">Show ' + esc(c.name) + ' on the globe</button></div>' +
+              G.assessment(G.find(ages, c.name)) +
               '<div class="btl-scc-focus-grid">' + cols.map(function (col) {
                 return '<div class="btl-scc-cell btl-scc-' + esc(col.key) + '"><div class="btl-scc-cell-label">' + esc(col.label) + '</div><div>' + esc(c[col.key]) + '</div></div>';
               }).join("") + '</div>' +
+              sccCityHistory(c) +
             '</div>'
             : '<div class="btl-meta">This church does not match that search.</div>';
           var fb = cards.querySelector(".btl-scc-fly");
@@ -2095,8 +2192,9 @@
           wireRefButtons(cards);
         } else {
           var html = shown.map(function (c) {
-            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div></td>' +
-              cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>';
+            return '<tr><td data-label="Church"><button type="button" class="btl-btn btl-scc-name" data-church="' + esc(c.id) + '">' + c_n(c) + '. ' + esc(c.name) + '</button><div class="btl-meta">' + esc(c.ref) + '</div>' + G.assessment(G.find(ages, c.name)) + sccCityGallery(c, true) + '</td>' +
+              cols.map(function (col) { return '<td data-label="' + esc(col.label) + '">' + esc(c[col.key]) + '</td>'; }).join("") + '</tr>' +
+              (c.cityHistory ? '<tr class="btl-scc-city-row"><td colspan="' + (cols.length + 1) + '"><details class="btl-scc-city-details"' + (needle ? ' open' : '') + '><summary>Scripture vs. 1st-Century City History — ' + esc(c.name) + '</summary>' + sccCityHistory(c) + '</details></td></tr>' : '');
           }).join("");
           if (!shown.length) html = '<tr><td colspan="' + (cols.length + 1) + '" class="btl-meta">No churches match that search.</td></tr>';
           tbody.innerHTML = html;
@@ -2106,6 +2204,30 @@
         }
         count.textContent = one ? "Focused on " + (churches.filter(function (c) { return c.id === focus; })[0] || {}).name + " · use Previous / Next to move through the seven" : "Showing " + shown.length + " of " + churches.length + " churches · click a church name to focus on it";
       }
+      function wireShared(scope) {
+        scope.querySelectorAll("[data-gca-ref]").forEach(function (b) {
+          b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-gca-ref")); });
+        });
+        scope.querySelectorAll("[data-gca-jump]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-gca-jump");
+            if (focus !== "all" || q.trim()) {
+              q = "";
+              search.value = "";
+              setFocus("all");
+            }
+            G.jump(p.body, id);
+          });
+        });
+      }
+      switchHost.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-gca-view]");
+        if (!b) return;
+        view = b.getAttribute("data-gca-view");
+        render();
+        p.body.scrollTop = 0;
+        G.restoreFocus(p.body, view);
+      });
       function c_n(c) { return churches.indexOf(c) + 1; }
       search.addEventListener("input", function () { q = search.value; render(); });
       chips.forEach(function (b) { b.addEventListener("click", function () { setFocus(b.getAttribute("data-church")); }); });
@@ -2640,6 +2762,90 @@
     if (pres.spot) presMove({ clientX: pres.x || root.innerWidth / 2, clientY: pres.y || root.innerHeight / 2 });
     else spot.style.display = "none";
   }
+
+  /* Study presentations: reuse the Website View presentation in an isolated frame. */
+  var studyFrameHost = null;
+  function closeStudyFrame() {
+    if (studyFrameHost) studyFrameHost.remove();
+    studyFrameHost = null;
+    if (pres.bar) {
+      var picker = pres.bar.querySelector("[data-btl-study-picker]");
+      if (picker) picker.value = "";
+    }
+  }
+  function openStudyFrame(id) {
+    closeStudyFrame();
+    var host = document.createElement("div");
+    host.className = "btl-present-ui btl-study-frame-host";
+    var frame = document.createElement("iframe");
+    frame.title = "Study Presentation";
+    frame.setAttribute("allow", "fullscreen");
+    frame.setAttribute("allowfullscreen", "");
+    frame.src = "/app/?presentation=embed" + (id ? "&study=" + encodeURIComponent(id) : "") + (pres.laser ? "&laser=1" : "");
+    host.appendChild(frame);
+    document.body.appendChild(host);
+    studyFrameHost = host;
+    ["pointerdown", "mousedown", "touchstart", "wheel", "dblclick", "keydown"].forEach(function (type) {
+      host.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
+    });
+    frame.addEventListener("load", function () { try { frame.contentWindow.focus(); } catch (_) {} });
+  }
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin || !studyFrameHost) return;
+    var frame = studyFrameHost.querySelector("iframe");
+    if (!frame || ev.source !== frame.contentWindow || !ev.data) return;
+    if (ev.data.type === "gbh-presentation-close") closeStudyFrame();
+    else if (ev.data.type === "gbh-presentation-minimize") studyFrameHost.classList.toggle("is-minimized", Boolean(ev.data.minimized));
+  });
+  function addStudyPicker(bar) {
+    var picker = document.createElement("select");
+    picker.setAttribute("data-btl-study-picker", "");
+    picker.setAttribute("aria-label", "Study Picker");
+    picker.className = "btl-study-picker";
+    var initial = document.createElement("option");
+    initial.value = ""; initial.textContent = "Study Picker…";
+    picker.appendChild(initial);
+    bar.insertBefore(picker, bar.firstChild);
+
+    var browse = document.createElement("button");
+    browse.type = "button";
+    browse.setAttribute("data-btl-study-browse", "");
+    browse.textContent = "Browse Studies & Playlist";
+    bar.insertBefore(browse, picker.nextSibling);
+    browse.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openStudyFrame("");
+    });
+    picker.addEventListener("change", function () {
+      if (picker.value) openStudyFrame(picker.value);
+    });
+    fetch("/bible-reader/data/catalog.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("Catalog unavailable");
+      return r.json();
+    }).then(function (c) {
+      var layers = c.layers || {}, seen = Object.create(null);
+      function group(label, ids) {
+        ids = ids.filter(function (id) {
+          if (!layers[id] || seen[id] || id === "btl-presentation-mode") return false;
+          seen[id] = true; return true;
+        });
+        if (!ids.length) return;
+        var g = document.createElement("optgroup");
+        g.label = label;
+        ids.forEach(function (id) {
+          var o = document.createElement("option");
+          o.value = id; o.textContent = layers[id].name || id;
+          g.appendChild(o);
+        });
+        picker.appendChild(g);
+      }
+      (c.categories || []).forEach(function (g) { group(g.label || g.name || g.id, g.layers || []); });
+      group("More Studies", Object.keys(layers));
+    }).catch(function () {
+      initial.textContent = "Study Picker unavailable";
+    });
+  }
+
   function startPresentation() {
     if (pres.on) return Promise.resolve();
     pres.on = true;
@@ -2664,6 +2870,7 @@
       '<button type="button" data-pres="exit">Exit Presentation (Esc)</button>';
     document.body.appendChild(bar);
     pres.bar = bar;
+    addStudyPicker(bar);
     bar.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest("[data-pres]") : null;
       if (!b) return;
@@ -2697,6 +2904,7 @@
     document.removeEventListener("touchmove", presMove, true);
     document.documentElement.classList.remove("btl-presenting");
     document.querySelectorAll(".btl-present-hidden").forEach(function (el) { el.classList.remove("btl-present-hidden"); });
+    closeStudyFrame();
     if (pres.bar) pres.bar.remove();
     if (pres.overlay) pres.overlay.remove();
     pres.bar = null; pres.overlay = null;
@@ -2717,6 +2925,11 @@
         return;
       }
     }
+    if (pres.on && studyFrameHost && k === "Escape") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeStudyFrame();
+      return;
+    }
     if (pres.on && k === "Escape") {
       ev.preventDefault(); ev.stopImmediatePropagation();
       gsClose(PRES_KEY);
@@ -2730,158 +2943,26 @@
 
   function openJesusGenealogy() {
     var key = "btl-jesus-genealogy";
-    var p = createPanel(key, "Genealogy of Jesus: Matthew vs. Luke", { wide: true });
+    var p = createPanel(key, "Jesus, Mary & Joseph Genealogy Family Trees", { wide: true });
     p.root.classList.add("btl-jg-panel");
     gsRestore(p, false);
     if (p.inited) return Promise.resolve();
     p.inited = true;
-    var D = JESUS_GENEALOGY;
-    var query = "", view = "tree", fullRoot = false;
-    var women = [
-      ["Tamar", "Matthew 1:3", "Mother of Phares and Zara by Judah (Genesis 38)."],
-      ["Rahab", "Matthew 1:5", "The woman of Jericho who trusted the God of Israel; mother of Boaz (Joshua 2; 6:25)."],
-      ["Ruth", "Matthew 1:5", "The faithful Moabitess, wife of Boaz and great-grandmother of David (Ruth 4:13–17)."],
-      ["Bathsheba", "Matthew 1:6", "Named by Matthew as “her that had been the wife of Urias”; mother of Solomon (2 Samuel 12:24)."],
-      ["Mary", "Matthew 1:16", "The virgin mother of Jesus, who was conceived by the Holy Ghost (Matthew 1:18–23; Luke 1:26–38)."]
-    ];
-    p.body.innerHTML =
-      '<div class="btl-note">Two Gospel accounts, one Savior. Matthew presents Jesus as the promised King, the son of David and of Abraham. Luke traces His human ancestry back through David to Adam, and to God.</div>' +
-      '<div class="btl-row"><input type="search" class="btl-input btl-jg-search" placeholder="Search a name (e.g. David, Ruth, Nathan, Zerubbabel)" aria-label="Search the genealogy of Jesus" />' +
-      '<select class="btl-select btl-jg-filter" aria-label="Filter genealogy"><option value="all">All names</option><option value="women">Women named by Matthew</option><option value="kings">Kings of Judah</option><option value="both">Names in both branches</option></select></div>' +
-      '<div class="btl-row" role="group" aria-label="Genealogy view"><button type="button" class="btl-btn is-active" data-jg-view="tree">Family Tree</button><button type="button" class="btl-btn is-muted" data-jg-view="table">Comparison Table</button><button type="button" class="btl-btn is-muted" data-jg-view="why">Why Do Matthew &amp; Luke Differ?</button></div>' +
-      '<div class="btl-meta btl-jg-count" aria-live="polite"></div><div class="btl-jg-content"></div>';
-    var content = p.body.querySelector(".btl-jg-content");
-    var filter = p.body.querySelector(".btl-jg-filter");
-
-    function norm(s) { return String(s || "").toLowerCase(); }
-    function base(n) { return norm(n).replace(/\s*\(.*$/, "").trim(); }
-    function both(x) {
-      var b = base(x.name);
-      if (b === "jesus christ") return true;
-      return D.left.some(function (a) { return base(a.name) === b; }) && D.right.some(function (a) { return base(a.name) === b; });
-    }
-    function match(x) {
-      var f = filter.value;
-      if (f === "women") return false;
-      if (f === "kings" && !(D.left.indexOf(x) >= 0 && /King/.test(x.note || ""))) return false;
-      if (f === "both" && !( (D.left.indexOf(x) >= 0 || D.right.indexOf(x) >= 0) && both(x))) return false;
-      var q = norm(query).trim();
-      return !q || norm([x.name, x.ref, x.luke || "", x.note || ""].join(" ")).indexOf(q) >= 0;
-    }
-    function filtering() { return !!norm(query).trim() || filter.value !== "all"; }
-    function node(x, cls) {
-      return '<button type="button" class="btl-jg-node ' + (cls || "") + (x.inferred ? " is-inferred" : "") + '" data-jg-ref="' + esc(x.ref) + '" title="Read ' + esc(x.ref) + '">' +
-        '<span class="btl-jg-name">' + esc(x.name) + '</span>' +
-        '<span class="btl-jg-ref">' + esc(x.ref) + (x.luke ? ' · ' + esc(x.luke) : '') + '</span>' +
-        (x.note ? '<span class="btl-jg-note">' + esc(x.note) + '</span>' : '') + '</button>';
-    }
-    function womenHtml() {
-      var q = norm(query).trim();
-      var list = women.filter(function (w) {
-        if (filter.value === "kings" || filter.value === "both") return false;
-        return !q || norm(w.join(" ")).indexOf(q) >= 0;
+    var host = document.createElement("div");
+    p.body.appendChild(host);
+    var old = [].concat(JESUS_GENEALOGY.shared || [], JESUS_GENEALOGY.left || [], JESUS_GENEALOGY.right || []);
+    root.BibleFamilyTrees.mount(host, { picture: function (n) {
+      var names = [n.base.toLowerCase()];
+      if (n.base === "David the king") names.push("king david");
+      var candidates = old.filter(function (o) {
+        var on = String(o.name).toLowerCase();
+        return names.some(function (x) { return on === x || on.indexOf(x + " ") === 0 || on.indexOf("(" + x + ")") >= 0; });
       });
-      if (!list.length) return "";
-      return '<div class="btl-jg-section"><div class="btl-jg-heading">The Women Matthew Names</div><div class="btl-jg-women">' +
-        list.map(function (w) { return node({ name: w[0], ref: w[1], note: w[2] }, "is-woman"); }).join("") + '</div></div>';
-    }
-    function whyHtml() {
-      return '<div class="btl-jg-section btl-jg-why"><div class="btl-jg-heading">Why Do Matthew &amp; Luke Differ?</div>' +
-        '<p><b>Matthew 1 — the royal, legal line through Joseph.</b> Matthew begins with Abraham and follows David’s son Solomon through the kings of Judah to Joseph, the husband of Mary. By naming Jesus as His son and taking Mary as his wife, Joseph gave Jesus the legal right to the throne of David (Matthew 1:20–25).</p>' +
-        '<p><b>Luke 3 — the biological line through Mary.</b> Luke names a different father, Heli, and follows David’s son Nathan all the way back to Adam, “the son of God.” The classic explanation is that Heli was Mary’s father. Luke carefully says Jesus was “as was supposed” the son of Joseph, and the rest of the list traces Mary’s family. This shows that Jesus was truly descended from David according to the flesh (Romans 1:3).</p>' +
-        '<p><b>The curse on Jeconiah.</b> Jeremiah 22:30 declared that no descendant of Jeconiah would prosper sitting on the throne of David. Joseph belonged to Jeconiah’s line, but Jesus was not Joseph’s biological son. He was conceived by the Holy Ghost and born of Mary (Matthew 1:18–20; Luke 1:34–35). Through Mary, Jesus descended from David by way of Nathan, not through Jeconiah. Thus He received the legal right to David’s throne through Joseph, while His birth did not come under the curse pronounced on Jeconiah’s offspring.</p>' +
-        '<p><b>Other differences.</b> Matthew arranges his list into three sets of fourteen generations (Matthew 1:17) and leaves out some intervening kings, as a comparison with 1 Chronicles 3 shows. Luke gives a fuller list and reads backward in time. Both Gospels agree that Jesus is the Son of David, born of the virgin Mary, and the Christ.</p>' +
-        '<p class="btl-meta">Scripture does not explicitly call Heli the father of Mary; this is the widely held classic explanation. Some Christians instead understand Luke as recording Joseph’s legal ancestry in another way. Either reading affirms the same truth about Jesus.</p>' +
-        '<div class="btl-row">' + refButtons("Matthew 1:1–17; Luke 3:23–38; Jeremiah 22:28–30; Luke 1:30–35") + '</div></div>';
-    }
-    function column(list, side) {
-      var out = [];
-      var lastGroup = 0;
-      list.forEach(function (x) {
-        if (!match(x)) return;
-        if (side === "left" && x.group !== lastGroup) {
-          lastGroup = x.group;
-          out.push('<div class="btl-jg-group">' + (x.group === 2 ? "Set 2 of 14 · Solomon to Jeconiah and the Babylonian captivity" : "Set 3 · From the Babylonian captivity to Christ") + '</div>');
-        }
-        out.push(node(x, side === "left" ? "is-matthew" : "is-luke"));
-      });
-      return out.length ? out.join("") : '<div class="btl-meta">No matching names.</div>';
-    }
-    function render() {
-      var filteringNow = filtering();
-      var rootList = D.shared.filter(function (x) { return filteringNow ? match(x) : (fullRoot || x.major); });
-      var lc = D.left.filter(match).length, rc = D.right.filter(match).length;
-      var sc = D.shared.filter(match).length;
-      p.body.querySelector(".btl-jg-count").textContent = filteringNow ?
-        (filter.value === "women" ? "Showing the women named in Matthew 1." : "Matches: " + sc + " in the shared root · " + lc + " in Matthew’s branch · " + rc + " in Luke’s branch") :
-        "Names follow the KJV, with familiar Old Testament spellings in parentheses. Select a name to read its Scripture.";
-      if (view === "why") { content.innerHTML = whyHtml(); wire(); return; }
-      var html = "";
-      if (view === "tree") {
-        if (rootList.length) {
-          html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div>' +
-            '<div class="btl-jg-root">' + rootList.map(function (x, i) {
-              return (i ? '<span class="btl-jg-arrow" aria-hidden="true">→</span>' : '') + node(x, "is-root");
-            }).join("") + '</div>';
-          if (!filteringNow) html += '<div class="btl-row"><button type="button" class="btl-btn is-muted btl-jg-expand">' + (fullRoot ? "Show main ancestors only" : "Show all " + D.shared.length + " ancestors from Adam to David") + '</button></div>';
-          html += '<div class="btl-meta">Matthew’s first set of 14 generations runs from Abraham to David (Matthew 1:2–6, 17). Luke continues before Abraham back to Adam, “the son of God” (Luke 3:34–38).</div></div>';
-        }
-        html += '<div class="btl-jg-cols">' +
-          '<div class="btl-jg-col"><div class="btl-jg-heading is-matthew">Matthew 1 · Royal Legal Line</div><div class="btl-meta">Solomon → Kings of Judah → Jeconiah → Zerubbabel → Joseph, legal father of Jesus</div>' + column(D.left, "left") + '</div>' +
-          '<div class="btl-jg-col"><div class="btl-jg-heading is-luke">Luke 3 · Biological Line</div><div class="btl-meta">Nathan → Heli → Mary → Jesus</div>' + column(D.right, "right") + '</div>' +
-          '</div>';
-        html += '<div class="btl-jg-final">Jesus Christ · Son of David, Son of Abraham, Son of God</div>';
-        html += womenHtml();
-        html += '<details class="btl-jg-details"><summary>Why Do Matthew &amp; Luke Differ?</summary>' + whyHtml() + '</details>';
-      } else {
-        html += '<div class="btl-jg-section"><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th></th><th>Matthew 1</th><th>Luke 3</th></tr></thead><tbody>' +
-          '<tr><td>Line traced</td><td>Royal, legal line through Joseph</td><td>Biological line through Mary</td></tr>' +
-          '<tr><td>Son of David</td><td>Solomon</td><td>Nathan</td></tr>' +
-          '<tr><td>Direction</td><td>Forward, from Abraham to Jesus</td><td>Backward, from Jesus to Adam and God</td></tr>' +
-          '<tr><td>Emphasis</td><td>Jesus, the promised King and Messiah</td><td>Jesus, the Savior of all mankind</td></tr>' +
-          '</tbody></table></div></div>';
-        if (rootList.length) {
-          html += '<div class="btl-jg-section"><div class="btl-jg-heading">Shared Root · Adam to King David</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>Name</th><th>Scripture</th></tr></thead><tbody>' +
-            (filteringNow ? rootList : D.shared).map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.ref) + ' · ' + esc(x.luke) + '</td></tr>'; }).join("") +
-            '</tbody></table></div></div>';
-        }
-        var L = D.left.filter(match), R = D.right.filter(match);
-        html += '<div class="btl-jg-section"><div class="btl-jg-heading">From King David to Jesus</div><div class="btl-mp-table-wrap"><table class="btl-mp-table btl-jg-table"><thead><tr><th>#</th><th>Matthew 1 · Solomon</th><th>Luke 3 · Nathan</th></tr></thead><tbody>';
-        for (var i = 0; i < Math.max(L.length, R.length); i++) {
-          html += '<tr><td>' + (i + 1) + '</td><td>' + (L[i] ? node(L[i], "is-matthew") : "") + '</td><td>' + (R[i] ? node(R[i], "is-luke") : "") + '</td></tr>';
-        }
-        if (!L.length && !R.length) html += '<tr><td colspan="3">No matching names in either branch.</td></tr>';
-        html += '</tbody></table></div></div>' + womenHtml();
-      }
-      content.innerHTML = html;
-      wire();
-    }
-    function wire() {
-      wireRefButtons(content);
-      content.querySelectorAll("[data-jg-ref]").forEach(function (b) {
-        b.addEventListener("click", function () { openVerseRef(b.getAttribute("data-jg-ref")); });
-      });
-      var ex = content.querySelector(".btl-jg-expand");
-      if (ex) ex.addEventListener("click", function () { fullRoot = !fullRoot; render(); });
-    }
-    p.body.querySelector(".btl-jg-search").addEventListener("input", function (ev) {
-      query = ev.target.value;
-      if (view === "why") setView("tree"); else render();
-    });
-    filter.addEventListener("change", function () { if (view === "why") setView("tree"); else render(); });
-    function setView(v) {
-      view = v;
-      p.body.querySelectorAll("[data-jg-view]").forEach(function (b) {
-        var on = b.getAttribute("data-jg-view") === v;
-        b.classList.toggle("is-active", on);
-        b.classList.toggle("is-muted", !on);
-      });
-      render();
-    }
-    p.body.querySelectorAll("[data-jg-view]").forEach(function (b) {
-      b.addEventListener("click", function () { setView(b.getAttribute("data-jg-view")); });
-    });
-    render();
+      var chosen = candidates.find(function (o) { return n.refs.indexOf(o.ref) >= 0 || n.refs.indexOf(o.luke) >= 0; }) || (candidates.length === 1 ? candidates[0] : null);
+      if (!chosen || !root.GsaBibleStudyPic) return "";
+      var pic = root.GsaBibleStudyPic.get("btl-jesus-genealogy|" + chosen.name + "|" + chosen.ref);
+      return pic ? '<img src="' + esc(pic.src) + '" alt="' + esc(pic.title || n.name) + '" loading="lazy">' : "";
+    } });
     return Promise.resolve();
   }
 

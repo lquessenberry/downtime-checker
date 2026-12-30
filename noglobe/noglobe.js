@@ -17,9 +17,15 @@
     if (++tries < 300) setTimeout(go, 100);
   }
   // Desktop: the FLAT EARTH layer list stays docked on the left. Phones use the LAYERS button.
+  // A pre-selected layer starts with the list closed; the Layers button can still open it.
   function openLayers() {
     var W = window.GsaWelcome;
     if (!W || window.matchMedia("(max-width: 800px)").matches) return;
+    var q = new URLSearchParams(window.location.search);
+    var selected = [q.get("layer"), q.get("on"), q.get("layers")].some(function (v) {
+      return !!(v && v.split(",").some(function (k) { return k.trim(); }));
+    });
+    if (selected) return;
     setTimeout(function () { try { if (!W.isOpen()) W.open({ noFocus: true }); } catch (e) { /* the LAYERS button still opens it */ } }, 600);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);

@@ -855,11 +855,11 @@
         var t = tribeById(S.tribe) || {};
         sum.innerHTML =
           '<div class="bmt-heraldry">' +
-            '<figure><img src="' + IMG_BASE + esc(t.tribalImg || "") + '" alt="' + esc(t.tribalCap || t.tribe) + '" /><figcaption>' + esc(t.tribalCap || t.tribe) + '</figcaption></figure>' +
+            '<figure><img src="' + IMG_BASE + esc(t.tribalImg || "") + (t.tribalImg === "tribe-reuben.png" ? "?v=reuben-mandrake-20261227" : (t.tribalImg === "tribe-ephraim.png" || t.tribalImg === "tribe-manasseh.png") ? "?v=ephraim-manasseh-20261227" : "") + '" alt="' + esc(t.tribalCap || t.tribe) + '" /><figcaption>' + esc(t.tribalCap || t.tribe) + '</figcaption></figure>' +
             '<span class="bmt-arrow" style="color:' + css(S.tribe) + '">&#10142;</span>' +
             '<figure><img src="' + IMG_BASE + esc(t.countryImg || "") + '" alt="' + esc(t.countryCap || "") + '" /><figcaption>' + esc(t.countryCap || "") + '</figcaption></figure>' +
           '</div>' +
-          '<div class="bmt-sum-text"><b style="color:' + css(S.tribe) + '">' + esc(META[S.tribe].label) + '</b><br/>Start: c. 1400–930 BC · ' + esc(t.tribe) + ' in Israel<br/>Route: ' + (t.corridor === "sea" ? "Mediterranean sea lanes" : "Overland via Assyria, the Caucasus &amp; the Danube") + '<br/>End: ' + esc(META[S.tribe].destName) + '</div>';
+          '<div class="bmt-sum-text"><b style="color:' + css(S.tribe) + '">' + esc(META[S.tribe].label) + '</b><br/>' + (["reuben", "ephraim", "manasseh"].includes(S.tribe) ? esc(t.tribalSub || "") + '<br/>' : '') + 'Start: c. 1400–930 BC · ' + esc(t.tribe) + ' in Israel<br/>Route: ' + (t.corridor === "sea" ? "Mediterranean sea lanes" : "Overland via Assyria, the Caucasus &amp; the Danube") + '<br/>End: ' + esc(META[S.tribe].destName) + '</div>';
       }
     }
     var era = el.querySelector("#bmt-era");
@@ -867,7 +867,8 @@
       var who = S.tribe === "all" ? "All Tribes" : META[S.tribe].label;
       era.innerHTML = '<div class="bmt-era-date">' + esc(yearLabel(yearAt(S.t))) + ' · ' + Math.round(S.t * 100) + '%</div>' +
         '<div class="bmt-era-title">' + esc(stage.title) + '</div>' +
-        '<div class="bmt-era-text"><b>' + esc(who) + ':</b> ' + esc(stage.text) + '</div>';
+        '<div class="bmt-era-text"><b>' + esc(who) + ':</b> ' + esc(stage.text) + '</div>' +
+        (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("migration-stage|" + STAGES.indexOf(stage), true) : "");
     }
     var bl = el.querySelector("#bmt-battle-list");
     if (bl) {
@@ -920,6 +921,7 @@
     S.card.querySelector(".bmt-body").innerHTML =
       '<div class="bmt-battle-card">' +
         '<div class="bmt-battle-head"><img class="bmt-battle-icon" src="' + swordIcon(S.tribe === "all" ? "#f3c969" : css(S.tribe)) + '" alt="Crossed swords" /><div><div class="bmt-battle-name">' + esc(b.name) + '</div><div class="bmt-battle-date">' + esc(b.date) + '</div></div></div>' +
+        (root.GsaBibleStudyPic ? root.GsaBibleStudyPic.html("bm-play-tribe-migrations|" + b.name, false) : "") +
         '<dl>' +
           '<dt>Date</dt><dd>' + esc(b.date) + '</dd>' +
           '<dt>Tribe(s) / Migrating People</dt><dd>' + cols + ' ' + esc(names.join(", ")) + '</dd>' +
