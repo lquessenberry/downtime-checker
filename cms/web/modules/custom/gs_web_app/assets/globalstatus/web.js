@@ -45,7 +45,8 @@
 
   // ---------------- Leaflet map ----------------
   const wrap=$("map-wrap"),canvas=$("map"),ctx=canvas.getContext("2d");
-  const map=L.map("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  let mobileCityMap=false;
   map.createPane("qeRaster");map.getPane("qeRaster").style.zIndex=350;map.getPane("qeRaster").style.pointerEvents="none";
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -194,6 +195,7 @@
 
   let rendered=0;
   function draw(){
+    if(!GSMobileView.visible())return;
     transform();
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const sh=shifts();
@@ -824,6 +826,8 @@
   }
   function renderPanel(){
     const has=active.size>0;
+    if(has)mobileCityMap=false;
+    GSMobileView.set(has||mobileCityMap);
     $("panel-active").hidden=!has;
     if(!has)return;
     $("active-list").innerHTML=Array.from(active.values()).map(s=>'<div class="active-chip '+(s.L.id===selected?"selected":"")+'"><button type="button" class="select-layer" data-select="'+esc(s.L.id)+'"><span style="color:#12b76a" aria-hidden="true">●</span> '+esc(s.L.name)+'</button><button type="button" class="remove-layer" data-remove="'+esc(s.L.id)+'" aria-label="Turn off '+esc(s.L.name)+'">×</button></div>').join("");
@@ -1014,6 +1018,7 @@
       renderDirectory();enable(id,{scroll:true});return;
     }
     if(t.dataset.cityLat){
+      mobileCityMap=true;GSMobileView.show();
       map.setView([Number(t.dataset.cityLat),Number(t.dataset.cityLon)],11);
       $("search-results").hidden=true;$("search").value="";renderDirectory();scrollToMap();return;
     }

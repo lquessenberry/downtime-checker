@@ -44,7 +44,7 @@
       <button type="button" class="btn small" data-basemap="topo" aria-pressed="false">Topographic / Terrain</button>
       <button type="button" class="btn small" data-basemap="dark" aria-pressed="false">Dark Map</button>
     </div>
-    <div class="workspace-body" id="workspace-body">
+    <div class="workspace-body" id="workspace-body" data-sims-panel-closed>
       <div id="map-holder" class="map-holder">
         <div class="map-wrap stage" id="map-wrap">
           <div id="sims-map-host"><canvas id="sims-map" tabindex="0" aria-label="2D world map. Tap to choose a location, drag to pan, or use plus and minus to zoom."></canvas></div>
@@ -69,13 +69,6 @@
         </div>
       </div>
       <div class="panel-slot" id="panel-slot">
-        <div class="panel-empty" id="panel-empty">
-          <div>
-            <h3>Choose a simulator</h3>
-            <p>Turn on a simulator below or choose a card. Its controls, timeline and results will appear here.</p>
-            <button type="button" class="btn primary" data-start="earthquake">Start with an earthquake</button>
-          </div>
-        </div>
         <div id="effects-hud" class="effects-hud" hidden>
       <div class="effects-hud-head">
         <button type="button" id="effects-sound" class="effects-sound" aria-pressed="true">Sound on</button>
