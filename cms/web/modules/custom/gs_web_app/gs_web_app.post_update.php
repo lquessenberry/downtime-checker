@@ -145,3 +145,12 @@ function gs_web_app_post_update_secret_rapture(array &$sandbox): string {
 function gs_web_app_post_update_state_of_dead(array &$sandbox): string {
   return StateOfDead::install();
 }
+
+/**
+ * Replaces unreadable satellite data images with clear photographs.
+ *
+ * Only untouched seeded copies change; edited pictures are logged and kept.
+ */
+function gs_web_app_post_update_clear_satellite_card_pictures(array &$sandbox): string {
+  return SeedPictures::refresh();
+}
