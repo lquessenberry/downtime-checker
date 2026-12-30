@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\gs_web_app;
 
-use Drupal\Component\Utility\Html;
 use Drupal\Core\Config\FileStorage;
 use Drupal\file\FileInterface;
 use Drupal\node\Entity\Node;
@@ -15,6 +14,7 @@ use Drupal\node\NodeInterface;
  */
 final class BattleOfBibles {
 
+  public const BUNDLE = 'gs_wv_bstudy';
   public const CONFIG_NAME = 'gs_web_app.battle_of_bibles';
   public const CATEGORY = 'battle-of-bibles';
   public const DEFAULT_LAYER_ID = 'bch-battle-of-bibles';
@@ -26,7 +26,7 @@ final class BattleOfBibles {
   public static function tags(): array {
     return [
       'config:' . self::CONFIG_NAME,
-      'node_list:' . BibleStudyCardsConfig::BUNDLE,
+      'node_list:' . self::BUNDLE,
     ];
   }
 
@@ -60,7 +60,12 @@ final class BattleOfBibles {
   }
 
   public static function installConfig(): void {
-    BibleStudyCardsConfig::installConfig();
+    if (class_exists(BibleStudyCardsConfig::class)) {
+      BibleStudyCardsConfig::installConfig();
+    }
+    elseif (class_exists(BibleStudies::class) && method_exists(BibleStudies::class, 'installConfig')) {
+      BibleStudies::installConfig();
+    }
     $storage = \Drupal::service('config.storage');
     if ($storage->exists(self::CONFIG_NAME)) {
       return;
@@ -78,38 +83,28 @@ final class BattleOfBibles {
   }
 
   /**
-   * Computes a deterministic hash of the seeded field values for one card.
+   * Computes a deterministic SHA-256 hash of the seeded field values for one card.
    */
   public static function cardHash(array $values): string {
     $normalized = [
       'title' => (string) ($values['title'] ?? ''),
       'desc' => (string) ($values['desc'] ?? ''),
-      'order' => (int) ($values['order'] ?? 0),
-      'body' => (string) ($values['body'] ?? ''),
+      'weight' => (int) ($values['weight'] ?? ($values['order'] ?? 0)),
+      'intro' => (string) ($values['intro'] ?? ($values['body'] ?? '')),
+      'view1' => (string) ($values['view1'] ?? ''),
+      'view2' => (string) ($values['view2'] ?? ''),
     ];
     return hash('sha256', (string) json_encode($normalized, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-  }
-
-  private static function formatSeedBody(array $card): string {
-    $parts = [];
-    if (!empty($card['intro'])) {
-      $parts[] = '<p>' . Html::escape((string) $card['intro']) . '</p>';
-    }
-    if (!empty($card['view1'])) {
-      $parts[] = '<p><strong>Traditional / Received Text view:</strong> ' . Html::escape((string) $card['view1']) . '</p>';
-    }
-    if (!empty($card['view2'])) {
-      $parts[] = '<p><strong>Critical-text / modern scholarship view:</strong> ' . Html::escape((string) $card['view2']) . '</p>';
-    }
-    return implode("\n", $parts);
   }
 
   private static function currentNodeHash(NodeInterface $node): string {
     return self::cardHash([
       'title' => $node->label(),
-      'desc' => (string) ($node->get('field_wvb_desc')->value ?? ''),
-      'order' => (int) ($node->get('field_wvb_order')->value ?? 0),
-      'body' => (string) ($node->get('body')->value ?? ''),
+      'desc' => $node->hasField('field_wvb_desc') ? (string) ($node->get('field_wvb_desc')->value ?? '') : '',
+      'weight' => $node->hasField('field_wvb_weight') ? (int) ($node->get('field_wvb_weight')->value ?? 0) : 0,
+      'intro' => $node->hasField('field_wvb_intro') ? (string) ($node->get('field_wvb_intro')->value ?? '') : '',
+      'view1' => $node->hasField('field_wvb_view1') ? (string) ($node->get('field_wvb_view1')->value ?? '') : '',
+      'view2' => $node->hasField('field_wvb_view2') ? (string) ($node->get('field_wvb_view2')->value ?? '') : '',
     ]);
   }
 
@@ -117,7 +112,7 @@ final class BattleOfBibles {
    * Idempotently seeds the 11 Battle of the Bibles cards into gs_wv_bstudy.
    *
    * Keyed on field_wvb_id. Stores a SHA-256 hash of seeded values per entity in
-   * keyValue and skips (and logs) any entity edited by a CMS editor.
+   * keyValue and skips (and logs) any entity edited or deleted by a CMS editor.
    */
   public static function seed(bool $force = FALSE): array {
     $summary = ['created' => 0, 'updated' => 0, 'skipped' => 0];
@@ -147,18 +142,20 @@ final class BattleOfBibles {
         continue;
       }
 
-      $bodyHtml = self::formatSeedBody($card);
       $seedValues = [
         'title' => (string) ($card['title'] ?? ''),
         'desc' => (string) ($card['desc'] ?? ''),
-        'order' => (int) ($card['order'] ?? 0),
-        'body' => $bodyHtml,
+        'weight' => (int) ($card['order'] ?? 0),
+        'intro' => (string) ($card['intro'] ?? ''),
+        'view1' => (string) ($card['view1'] ?? ''),
+        'view2' => (string) ($card['view2'] ?? ''),
       ];
+      $sourcesText = is_array($card['sources'] ?? NULL) ? implode("\n", $card['sources']) : '';
       $newHash = self::cardHash($seedValues);
 
       $existingIds = $storage->getQuery()
         ->accessCheck(FALSE)
-        ->condition('type', BibleStudyCardsConfig::BUNDLE)
+        ->condition('type', self::BUNDLE)
         ->condition('field_wvb_id', $machineId)
         ->range(0, 1)
         ->execute();
@@ -187,9 +184,24 @@ final class BattleOfBibles {
         }
 
         $node->setTitle($seedValues['title']);
-        $node->set('field_wvb_desc', $seedValues['desc']);
-        $node->set('field_wvb_order', $seedValues['order']);
-        $node->set('body', ['value' => $seedValues['body'], 'format' => 'basic_html']);
+        if ($node->hasField('field_wvb_desc')) {
+          $node->set('field_wvb_desc', $seedValues['desc']);
+        }
+        if ($node->hasField('field_wvb_weight')) {
+          $node->set('field_wvb_weight', $seedValues['weight']);
+        }
+        if ($node->hasField('field_wvb_intro')) {
+          $node->set('field_wvb_intro', $seedValues['intro']);
+        }
+        if ($node->hasField('field_wvb_view1')) {
+          $node->set('field_wvb_view1', $seedValues['view1']);
+        }
+        if ($node->hasField('field_wvb_view2')) {
+          $node->set('field_wvb_view2', $seedValues['view2']);
+        }
+        if ($sourcesText !== '' && $node->hasField('field_wvb_sources')) {
+          $node->set('field_wvb_sources', $sourcesText);
+        }
         $node->save();
         $hashes[$machineId] = $newHash;
         $summary['updated']++;
@@ -204,16 +216,22 @@ final class BattleOfBibles {
         continue;
       }
 
-      $node = Node::create([
-        'type' => BibleStudyCardsConfig::BUNDLE,
+      $nodeData = [
+        'type' => self::BUNDLE,
         'title' => $seedValues['title'],
         'status' => 1,
         'field_wvb_id' => $machineId,
         'field_wvb_category' => self::CATEGORY,
-        'field_wvb_order' => $seedValues['order'],
+        'field_wvb_weight' => $seedValues['weight'],
         'field_wvb_desc' => $seedValues['desc'],
-        'body' => ['value' => $seedValues['body'], 'format' => 'basic_html'],
-      ]);
+        'field_wvb_intro' => $seedValues['intro'],
+        'field_wvb_view1' => $seedValues['view1'],
+        'field_wvb_view2' => $seedValues['view2'],
+      ];
+      if ($sourcesText !== '') {
+        $nodeData['field_wvb_sources'] = $sourcesText;
+      }
+      $node = Node::create($nodeData);
       $node->save();
       $hashes[$machineId] = $newHash;
       $summary['created']++;
@@ -257,17 +275,17 @@ final class BattleOfBibles {
       $storage = \Drupal::entityTypeManager()->getStorage('node');
       $ids = $storage->getQuery()
         ->accessCheck(TRUE)
-        ->condition('type', BibleStudyCardsConfig::BUNDLE)
+        ->condition('type', self::BUNDLE)
         ->condition('status', 1)
         ->condition('field_wvb_category', self::CATEGORY)
-        ->sort('field_wvb_order', 'ASC')
+        ->sort('field_wvb_weight', 'ASC')
         ->execute();
       if ($ids !== []) {
         foreach ($storage->loadMultiple($ids) as $node) {
           if (!$node instanceof NodeInterface) {
             continue;
           }
-          $mid = (string) ($node->get('field_wvb_id')->value ?? '');
+          $mid = $node->hasField('field_wvb_id') ? (string) ($node->get('field_wvb_id')->value ?? '') : '';
           if ($mid !== '') {
             $nodeMap[$mid] = $node;
           }
@@ -297,11 +315,39 @@ final class BattleOfBibles {
       if (isset($nodeMap[$mid])) {
         $node = $nodeMap[$mid];
         $item['title'] = $node->label();
-        $desc = (string) ($node->get('field_wvb_desc')->value ?? '');
-        if ($desc !== '') {
-          $item['desc'] = $desc;
+        if ($node->hasField('field_wvb_desc')) {
+          $desc = (string) ($node->get('field_wvb_desc')->value ?? '');
+          if ($desc !== '') {
+            $item['desc'] = $desc;
+          }
         }
-        $item['order'] = (int) ($node->get('field_wvb_order')->value ?? $item['order']);
+        if ($node->hasField('field_wvb_weight')) {
+          $item['order'] = (int) ($node->get('field_wvb_weight')->value ?? $item['order']);
+        }
+        if ($node->hasField('field_wvb_intro')) {
+          $intro = (string) ($node->get('field_wvb_intro')->value ?? '');
+          if ($intro !== '') {
+            $item['intro'] = $intro;
+          }
+        }
+        if ($node->hasField('field_wvb_view1')) {
+          $v1 = (string) ($node->get('field_wvb_view1')->value ?? '');
+          if ($v1 !== '') {
+            $item['view1'] = $v1;
+          }
+        }
+        if ($node->hasField('field_wvb_view2')) {
+          $v2 = (string) ($node->get('field_wvb_view2')->value ?? '');
+          if ($v2 !== '') {
+            $item['view2'] = $v2;
+          }
+        }
+        if ($node->hasField('field_wvb_sources')) {
+          $srcRaw = trim((string) ($node->get('field_wvb_sources')->value ?? ''));
+          if ($srcRaw !== '') {
+            $item['sources'] = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $srcRaw) ?: [])));
+          }
+        }
         if ($node->hasField('field_wvb_picture') && !$node->get('field_wvb_picture')->isEmpty()) {
           $file = $node->get('field_wvb_picture')->entity;
           if ($file instanceof FileInterface) {
