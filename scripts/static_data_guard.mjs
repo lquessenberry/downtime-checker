@@ -95,6 +95,9 @@ export function shrinkReason(prev, next, { meta = false } = {}) {
   if (!next || !next.exists) return "new snapshot is missing";
   if (!next.valid) return `new snapshot is ${next.error}`;
   if (meta) return null;
+  // A pack that should hold a list but has zero records is never usable,
+  // even when there is no previous pack or the previous one was already empty.
+  if (typeof next.records === "number" && next.records === 0) return "new snapshot has 0 records";
   if (!prev || !prev.exists || !prev.valid) return null;
   if (typeof prev.records === "number" && prev.records > 0) {
     if ((next.records ?? 0) < prev.records * SHRINK_RATIO) {
