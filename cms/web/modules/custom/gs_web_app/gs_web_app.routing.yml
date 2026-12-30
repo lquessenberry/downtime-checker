@@ -56,3 +56,19 @@ gs_web_app.bible_studies:
   methods: [GET, HEAD]
   requirements:
     _access: 'TRUE'
+
+gs_web_app.history_atlas:
+  path: '/app/history-atlas.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\HistoryAtlasController::json'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+
+gs_web_app.history_atlas_globe:
+  path: '/app/history-atlas/globe'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\HistoryAtlasController::globe'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

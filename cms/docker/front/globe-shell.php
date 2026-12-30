@@ -117,6 +117,10 @@ if ($inject !== '' && $head_pos !== FALSE) {
   $body = substr_replace($body, $inject, $head_pos, 0);
 }
 $tag = '<script src="/gs-front/globe-nav.js?v=' . GSF_VER . '" defer></script>';
+// History atlas items without a globe layer of their own draw their stops here.
+if (preg_match('/(?:^|&)atlas=[a-z0-9_-]+(?:&|$)/', $qs)) {
+  $tag .= '<link rel="stylesheet" href="/modules/custom/gs_web_app/assets/shared/history-globe.css?v=1"><script src="/modules/custom/gs_web_app/assets/shared/history-globe.js?v=1" defer></script>';
+}
 $pos = strripos($body, '</body>');
 $body = $pos === FALSE ? $body . $tag : substr_replace($body, $tag, $pos, 0);
 echo $body;

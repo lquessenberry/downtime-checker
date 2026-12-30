@@ -1,0 +1,26 @@
+.hg-host{margin:0;height:100vh;overflow:hidden;background:#05070d}
+#hg-frame{position:fixed;inset:0;width:100%;height:100%;border:0}
+.hg-panel{position:fixed;z-index:2147482000;right:14px;top:84px;width:340px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;box-sizing:border-box;padding:14px;border:1px solid #e2b857;border-radius:12px;background:rgba(11,17,32,.94);color:#e8edf6;font:14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hg-panel *{box-sizing:border-box}
+.hg-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.hg-panel h1{margin:0 0 4px;font:600 19px/1.25 Georgia,serif;color:#e8edf6}
+.hg-panel h2{margin:0 0 6px;font:600 17px/1.25 Georgia,serif;color:#e8edf6}
+.hg-panel p{margin:0 0 6px}
+.hg-panel .hg-meta{color:#e2b857;font-size:13px;font-weight:600}
+.hg-body{display:flex;flex-direction:column;gap:8px;min-height:0;margin-top:4px}
+.hg-folded .hg-body{display:none}
+.hg-step{max-height:30vh;overflow-y:auto;flex:none}
+.hg-step:empty{display:none}
+.hg-ctl{display:flex;gap:6px;align-items:center}
+.hg-count{min-width:52px;text-align:center;color:#aab6ca}
+.hg-ctl [data-hg="fit"]{margin-left:auto}
+.hg-btn,.hg-x{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 12px;border:1px solid #3a4a6a;border-radius:8px;background:#131b29;color:#e8edf6;font:600 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.hg-btn:disabled{opacity:.4;cursor:default}
+.hg-x{flex:none;width:32px;min-height:32px;padding:0;font-size:18px}
+.hg-list{position:relative;list-style:none;margin:0;padding:0;overflow-y:auto;min-height:60px;flex:1 1 auto}.hg-ctl,.hg-back{flex:none}
+.hg-list button{display:flex;gap:10px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:none;color:#e8edf6;font:inherit;text-align:left;cursor:pointer}
+.hg-list button:hover{background:#1b2740}
+.hg-list button[aria-current]{background:#1f3a2c}
+.hg-list b{min-width:20px;color:#fbbf24}
+.hg-list small{display:block;color:#aab6ca}
+@media (max-width:700px){.hg-panel{left:8px;right:8px;top:auto;bottom:56px;width:auto;max-height:42vh;padding:10px}.hg-panel h1{font-size:16px}.hg-step{max-height:18vh}.hg-list{display:none}}

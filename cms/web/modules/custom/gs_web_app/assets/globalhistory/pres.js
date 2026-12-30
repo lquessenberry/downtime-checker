@@ -19,7 +19,9 @@
     getData: async function () {
       var data = await loadIndex();
       var eras = data.eras || [];
-      var entries = data.entries || [];
+      var ha = window.GSHistoryAtlas ? await window.GSHistoryAtlas.pickerData() : { categories: [], items: [], taken: new Set() };
+      if (ha.eras) eras = ha.eras;
+      var entries = ha.entries || (data.entries || []).filter(function (e) { return !ha.taken.has(e.id); });
       var categories = eras.map(function (er) {
         return { id: er.id, title: er.name + " (" + er.range + ")", color: "#e2b857" };
       });
@@ -34,7 +36,7 @@
           id: e.id,
           title: e.title,
           date: e.date || "",
-          desc: e.summary || "",
+          desc: e._desc || e.summary || "",
           category: er.id,
           categoryLabel: er.name,
           badge: e.layer === "archaeology" ? "Archaeology" : "History",
@@ -46,7 +48,7 @@
           location: e.location || nations,
           meta: nations ? [["Countries & Empires", nations], ["Layer", e.layer || "History"]] : [],
           searchText: nations + " " + (e.cats || []).join(" "),
-          globeUrl: "/app/globe/?layer=" + encodeURIComponent(e.layer || "history") + "&entry=" + encodeURIComponent(e.id)
+          globeUrl: e._globe || ("/app/globe/?layer=" + encodeURIComponent(e.layer || "history") + "&entry=" + encodeURIComponent(e.id))
         };
         items.push(baseItem);
         if (Array.isArray(e.cats) && e.cats.includes("disarmament")) {
@@ -56,7 +58,7 @@
           items.push(Object.assign({}, baseItem, { id: "khz-" + e.id, category: "khazar", categoryLabel: "Disputed Viewpoints / Khazar Studies" }));
         }
       });
-      return { categories: categories, items: items };
+      return { categories: ha.categories.concat(categories), items: ha.items.concat(items) };
     },
     getVisualModes: function () {
       return [
