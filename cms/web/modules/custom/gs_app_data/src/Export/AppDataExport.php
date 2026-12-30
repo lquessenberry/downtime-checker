@@ -61,7 +61,8 @@ final class AppDataExport {
     $stream = $this->read->single('node', 'field_station_stream', 'uri');
     $weight = $this->read->single('node', 'field_weight');
     $status = $this->read->single('node', 'field_status');
-    $url = static fn ($v): ?string => is_string($v) && preg_match('#^https?://[^\s]+$#i', $v) ? $v : NULL;
+    // Lower-case the scheme so exported links match the case-sensitive ^https?:// schema patterns.
+    $url = static fn ($v): ?string => is_string($v) && preg_match('#^https?://[^\s]+$#i', $v) ? preg_replace_callback('#^https?#i', static fn ($m) => strtolower($m[0]), $v) : NULL;
     $items = [];
     foreach ($this->read->base('node', 'gs_station_link') as $nid => $n) {
       if (!in_array((string) ($status[$nid] ?? 'active'), ['active', ''], TRUE)) {
