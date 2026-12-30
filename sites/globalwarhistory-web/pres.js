@@ -19,7 +19,7 @@
     getData: async function () {
       var data = await loadIndex();
       var eras = data.eras || [];
-      var entries = data.entries || [];
+      var entries = window.GSWarChronology ? window.GSWarChronology.prepare(data.entries || [], eras) : (data.entries || []);
       var categories = eras.map(function (er) {
         return { id: er.id, title: er.name + " (" + er.range + ")", color: "#e2bd7d" };
       });

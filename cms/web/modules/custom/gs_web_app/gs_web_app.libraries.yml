@@ -294,6 +294,7 @@ app_globalwarhistory:
     component:
       assets/globalwarhistory/web.css: {}
   js:
+    assets/globalwarhistory/chronology.js: { attributes: { defer: true } }
     assets/globalwarhistory/web.js: { attributes: { defer: true } }
     assets/globalwarhistory/pres.js: { attributes: { defer: true } }
   dependencies:
