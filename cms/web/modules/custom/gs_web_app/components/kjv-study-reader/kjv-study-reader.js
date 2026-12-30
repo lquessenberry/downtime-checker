@@ -228,6 +228,33 @@
     return html;
   }
 
+  function shortCategory(cat) {
+    var s = String(cat || 'Study').split('·')[0].trim();
+    return s.length > 26 ? s.slice(0, 24) + '…' : s;
+  }
+
+  function renderSitePill(item) {
+    return '<a class="kjv-site-pill" href="' + esc(item.href) + '" data-site-layer="' + esc(item.layerId) + '" title="' + esc(item.category + ' — ' + item.title + ' (' + item.ref + ')') + '">'
+      + '<span class="kjv-site-pill-cat">' + esc(shortCategory(item.category)) + '</span>'
+      + '<span>' + esc(item.title) + '</span>'
+      + '</a>';
+  }
+
+  function renderSiteLinkGroup(items, maxVisible, labelText, wrapperClass, labelClass) {
+    if (!items || !items.length) return '';
+    var shown = items.slice(0, maxVisible);
+    var extra = items.slice(maxVisible);
+    var html = '<div class="' + wrapperClass + '">'
+      + '<span class="' + labelClass + '">' + esc(labelText) + '</span>'
+      + shown.map(renderSitePill).join('');
+    if (extra.length) {
+      html += '<span class="kjv-site-extra" hidden>' + extra.map(renderSitePill).join('') + '</span>'
+        + '<button type="button" class="kjv-site-more-btn" data-site-expand="1">+' + extra.length + ' more</button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   function attributionHtml() {
     return '<footer class="kjv-attribution" aria-label="Data sources and attribution">'
       + '<h4>Sources &amp; Attribution</h4>'
@@ -311,6 +338,7 @@
       + '              </div>'
       + '            </div>'
       + '            <div id="kjv-chapter-notice" class="kjv-notice" hidden></div>'
+      + '            <div id="kjv-site-strip" hidden></div>'
       + '            <div id="kjv-chapter-body" class="kjv-verses">Loading Genesis 1…</div>'
       + '          </div>'
       + '        </div>'
@@ -488,14 +516,28 @@
       }
 
       showNotice(noticeEl, '');
+      var sl = data.siteLinks || { chapter: [], verses: {} };
+      var stripEl = q('#kjv-site-strip');
+      if (stripEl) {
+        if (sl.chapter && sl.chapter.length) {
+          stripEl.hidden = false;
+          stripEl.innerHTML = renderSiteLinkGroup(sl.chapter, 6, 'On this site:', 'kjv-site-strip', 'kjv-site-strip-label');
+        } else {
+          stripEl.hidden = true;
+          stripEl.innerHTML = '';
+        }
+      }
       bodyEl.className = 'kjv-verses';
       bodyEl.innerHTML = data.verses.map(function (v) {
         var isTarget = state.highlightVerse && Number(v.verse) === Number(state.highlightVerse);
         var redRanges = christRangesForVerse(data.book, data.chapter, v.verse, v.text);
-        return '<p class="kjv-verse' + (isTarget ? ' is-target' : '') + '" data-verse="' + v.verse + '">'
+        var vLinks = (sl.verses && sl.verses[String(v.verse)]) ? sl.verses[String(v.verse)] : [];
+        var linksHtml = vLinks.length ? renderSiteLinkGroup(vLinks, 2, 'On this site:', 'kjv-verse-links', 'kjv-verse-links-label') : '';
+        return '<div class="kjv-verse' + (isTarget ? ' is-target' : '') + '" data-verse="' + v.verse + '">'
           + '<span class="kjv-vnum">' + v.verse + '</span>'
           + renderInteractiveVerseHtml(v.text, { redRanges: redRanges, section: data.section })
-          + '</p>';
+          + linksHtml
+          + '</div>';
       }).join('');
 
       if (state.highlightVerse) {
@@ -839,6 +881,16 @@
       if (strongsJump) {
         setTab('dictionary');
         runDictionaryLookup(strongsJump.dataset.strongsJump, 'both');
+        return;
+      }
+      var expandBtn = e.target.closest('[data-site-expand]');
+      if (expandBtn) {
+        var extra = expandBtn.previousElementSibling;
+        if (extra && extra.classList.contains('kjv-site-extra')) {
+          extra.hidden = false;
+          extra.style.display = 'contents';
+        }
+        expandBtn.remove();
         return;
       }
       var dictFull = e.target.closest('[data-dict-full]');

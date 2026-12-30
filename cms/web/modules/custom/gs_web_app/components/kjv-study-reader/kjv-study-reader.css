@@ -698,18 +698,93 @@
 }
 
 @media (max-width: 900px) {
-  .kjv-workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .kjv-word-panel {
-    position: static;
-    max-height: none;
-  }
-  .kjv-browse-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .kjv-book-sidebar {
-    display: none;
-  }
-  .kjv-mobile-book-row {
-    display: flex;
+
+/* "On this site" chapter & verse cross-links */
+.kjv-site-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: #091326;
+  border: 1px solid #2b3e63;
+  border-radius: 10px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12.5px;
+}
+
+.kjv-site-strip-label {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold2, #f3d58a);
+  letter-spacing: 0.3px;
+  margin-right: 4px;
+}
+
+.kjv-site-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 14px;
+  border: 1px solid #3c527a;
+  background: #13213a;
+  color: #e8edf6;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.kjv-site-pill:hover {
+  border-color: var(--gold, #e2b857);
+  background: #1b2f52;
+  color: var(--gold2, #f3d58a);
+  text-decoration: none;
+}
+
+.kjv-site-pill-cat {
+  color: var(--gold, #e2b857);
+  font-weight: 700;
+}
+
+.kjv-verse-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding-left: 28px;
+}
+
+.kjv-verse-links-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--gold, #e2b857);
+}
+
+.kjv-site-more-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 14px;
+  border: 1px dashed #4a618c;
+  background: transparent;
+  color: var(--gold2, #f3d58a);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kjv-site-more-btn:hover {
+  border-color: var(--gold, #e2b857);
+  background: rgba(226, 184, 87, 0.1);
+}

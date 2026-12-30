@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\gs_web_app\Unit;
 
 use Drupal\gs_web_app\KjvStudyRepository;
+use Drupal\gs_web_app\KjvStudySiteIndex;
 use Drupal\Tests\UnitTestCase;
 
 /**
@@ -154,6 +155,23 @@ final class KjvStudyRepositoryTest extends UnitTestCase {
     $tobit = $this->repo->getCommentary('Tobit', 1);
     $this->assertFalse($tobit['hasCommentary']);
     $this->assertStringContainsString('Apocrypha', (string) $tobit['message']);
+  }
+
+  /**
+   * Verifies data-driven "On this site" verse/chapter cross-reference index.
+   */
+  public function testSiteLinksIndex(): void {
+    $idx = new KjvStudySiteIndex($this->repo);
+    $stats = $idx->stats();
+    $this->assertGreaterThan(100, $stats['chaptersIndexed']);
+    $this->assertGreaterThan(500, $stats['totalLinks']);
+
+    $dan2 = $idx->getForChapter('Daniel', 2);
+    $this->assertNotEmpty($dan2['chapter']);
+    $this->assertNotEmpty($dan2['verses']);
+
+    $gen3 = $idx->getForChapter('Genesis', 3);
+    $this->assertNotEmpty($gen3['verses']['15'] ?? []);
   }
 
 }

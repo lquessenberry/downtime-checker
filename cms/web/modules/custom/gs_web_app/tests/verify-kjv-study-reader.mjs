@@ -116,6 +116,29 @@ await page.fill('#kjv-dict-q', 'faith');
 await page.click('#kjv-dict-form button[type="submit"]');
 await page.waitForSelector('#kjv-dict-results .kjv-webster-card', { timeout: 15000 });
 
+// 7b. "On this site" data-driven cross-links (Daniel 2 chapter strip + Genesis 3:15 verse marker)
+await page.click('[data-kjv-tab="browse"]');
+await page.fill('#kjv-ref-input', 'Daniel 2');
+await page.click('#kjv-ref-form button[type="submit"]');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'Daniel 2', { timeout: 15000 });
+const dan2StripPills = await page.locator('#kjv-site-strip .kjv-site-pill').count();
+assert.ok(dan2StripPills > 0, 'Expected "On this site" chapter links on Daniel 2');
+
+await page.fill('#kjv-ref-input', 'Genesis 3:15');
+await page.click('#kjv-ref-form button[type="submit"]');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'Genesis 3', { timeout: 15000 });
+const gen315Pills = await page.locator('.kjv-verse[data-verse="15"] .kjv-site-pill').count();
+assert.ok(gen315Pills > 0, 'Expected "On this site" verse link on Genesis 3:15');
+
+// Click an "On this site" link and confirm it navigates to that layer
+const firstHref = await page.locator('.kjv-verse[data-verse="15"] .kjv-site-pill').first().getAttribute('href');
+assert.ok(firstHref && firstHref.startsWith('#layer='), 'Expected #layer= href, got: ' + firstHref);
+await page.locator('.kjv-verse[data-verse="15"] .kjv-site-pill').first().click();
+await page.waitForFunction((h) => location.hash === h, firstHref, { timeout: 10000 });
+// Return to KJV reader for remaining checks
+await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
+await page.waitForSelector('[data-kjv-study-mounted="1"] .kjv-verse', { timeout: 30000 });
+
 // 8. Attribution visible
 const attrText = await page.locator('.kjv-attribution').innerText();
 assert.ok(attrText.includes('Open Scriptures') && attrText.includes('Matthew Henry') && attrText.includes('Webster'), 'Expected full attribution block');

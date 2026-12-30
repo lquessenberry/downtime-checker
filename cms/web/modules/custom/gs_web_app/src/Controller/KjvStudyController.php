@@ -6,6 +6,7 @@ namespace Drupal\gs_web_app\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\gs_web_app\KjvStudyRepository;
+use Drupal\gs_web_app\KjvStudySiteIndex;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,11 +18,13 @@ final class KjvStudyController extends ControllerBase {
 
   public function __construct(
     private readonly KjvStudyRepository $repository,
+    private readonly KjvStudySiteIndex $siteIndex,
   ) {}
 
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('gs_web_app.kjv_study'),
+      $container->get('gs_web_app.kjv_study_site_index'),
     );
   }
 
@@ -68,7 +71,8 @@ final class KjvStudyController extends ControllerBase {
     if ($highlightVerse !== NULL) {
       $data['highlightVerse'] = $highlightVerse;
     }
-    return $this->cachedJson($data, 3600);
+    $data['siteLinks'] = $this->siteIndex->getForChapter((string) $data['book'], (int) $data['chapter']);
+    return $this->cachedJson($data, 300);
   }
 
   /**
@@ -151,6 +155,15 @@ final class KjvStudyController extends ControllerBase {
     $chapter = max(1, (int) $request->query->get('chapter', 1));
     $data = $this->repository->getCommentary($book, $chapter);
     return $this->cachedJson($data, 3600);
+  }
+
+  /**
+   * Returns site content links ("On this site") for a book and chapter.
+   */
+  public function siteLinks(Request $request): JsonResponse {
+    $book = trim((string) $request->query->get('book', 'Genesis'));
+    $chapter = max(1, (int) $request->query->get('chapter', 1));
+    return $this->cachedJson($this->siteIndex->getForChapter($book, $chapter), 300);
   }
 
   /**

@@ -107,3 +107,11 @@ gs_web_app.kjv_study_commentary:
   methods: [GET, HEAD]
   requirements:
     _access: 'TRUE'
+
+gs_web_app.kjv_study_site_links:
+  path: '/app/kjv-study/site-links'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\KjvStudyController::siteLinks'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
