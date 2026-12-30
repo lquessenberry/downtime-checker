@@ -16,9 +16,9 @@ fail() {
   exit 1
 }
 
-if [ "$#" -gt 0 ]; then
-  fail "This command always checks changed files and takes no arguments. For selected files, run vendor/bin/phpcs --standard=phpcs.xml.dist <files>."
-fi
+# Additional explicit paths are linted together with every changed file.
+# They never replace or bypass the changed-file detection.
+EXTRA_PATHS=("$@")
 
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf -- "$WORK_DIR"' EXIT
@@ -102,6 +102,32 @@ for ((i=2; i<total; i++)); do
   esac
 done
 [ "$ended" -eq 1 ] || fail "Changed-file list is truncated."
+
+declare -A included=()
+for p in "${files[@]}"; do
+  included["$p"]=1
+done
+for p in "${EXTRA_PATHS[@]}"; do
+  [ "$p" = "--" ] && continue
+  case "$p" in
+    -*) fail "Unsupported option: $p. Only additional file paths are accepted." ;;
+  esac
+  p="${p#./}"
+  p="${p#"$(pwd)"/}"
+  p="${p#cms/}"
+  case "$p" in
+    *gs_brand_*) continue ;;
+  esac
+  [ -e "$p" ] || fail "Explicit lint path does not exist: $p"
+  # Preserve the existing exclusions for dependency and seed directories.
+  case "/$p/" in
+    */node_modules/*|*/vendor/*|*/seed/*) continue ;;
+  esac
+  if [ -z "${included[$p]+x}" ]; then
+    included["$p"]=1
+    files+=("$p")
+  fi
+done
 
 if [ "${#files[@]}" -eq 0 ]; then
   echo "phpcs-changed: no new or changed PHP files under web/modules/custom."
