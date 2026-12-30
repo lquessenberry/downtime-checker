@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_weight
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_weight
+field_name: field_wvb_weight
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Order'
+description: 'Lower numbers come first.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

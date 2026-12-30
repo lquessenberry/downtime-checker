@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_passages
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_passages
+field_name: field_wvb_passages
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Scripture passages'
+description: 'Start each passage with ## Reference, then one verse per line beginning with its number. Passages from different Gospels are shown side by side.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long
