@@ -1,0 +1,11 @@
+gs_web_app.globalbiblehistory:
+  type: config_object
+  label: 'Global Bible History Website View settings'
+  mapping:
+    words_of_christ_color:
+      type: string
+      label: 'Color of the words of Christ'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+          message: 'Enter a six-digit hex color such as #f54040.'
