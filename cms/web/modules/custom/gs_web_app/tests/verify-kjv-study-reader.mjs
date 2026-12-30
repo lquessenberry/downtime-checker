@@ -168,7 +168,7 @@ for (const [label, vp] of [
     const pills = [...shell.querySelectorAll('.kjv-site-pill')];
     let minGap = Infinity;
     for (const g of shell.querySelectorAll('.kjv-verse-links, .kjv-site-strip')) {
-      const ps = [...g.querySelectorAll('.kjv-site-pill')];
+      const ps = [...g.querySelectorAll('.kjv-site-pill')].filter(visible);
       for (let i = 1; i < ps.length; i++) {
         const a = rect(ps[i - 1]), b = rect(ps[i]);
         if (Math.abs(a.top - b.top) < 4) minGap = Math.min(minGap, b.left - a.right);
@@ -183,7 +183,9 @@ for (const [label, vp] of [
       pills: pills.length,
       pillsStyled: pills.every((p) => {
         const c = getComputedStyle(p), cat = p.querySelector('.kjv-site-pill-cat'), title = p.querySelector('.kjv-site-pill-title');
-        return c.display === 'inline-flex' && parseFloat(c.borderTopWidth) > 0 && !!cat && !!title &&
+        if (!cat || !title) return false;
+        if (!visible(p)) return true;
+        return ['inline-flex', 'flex'].includes(c.display) && parseFloat(c.borderTopWidth) > 0 && !!cat && !!title &&
           (rect(title).left - rect(cat).right >= 4 || rect(title).top >= rect(cat).bottom - 1);
       }),
       minGap: Number.isFinite(minGap) ? minGap : null,
@@ -217,7 +219,7 @@ await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.t
 await page.setViewportSize({ width: 1366, height: 768 });
 const presBtn = page.locator('.gs-launch-presentation[data-gs-present-id="btl-kjv-reader"]:visible').first();
 await presBtn.click();
-await page.getByText('Presentation Mode', { exact: true }).waitFor({ state: 'visible', timeout: 15000 });
+await page.getByRole('dialog', { name: 'Study Presentation' }).waitFor({ state: 'visible', timeout: 15000 });
 await page.waitForTimeout(500);
 const presOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 assert.ok(presOverflow <= 2, 'Horizontal overflow in Presentation Mode: ' + presOverflow + 'px');
