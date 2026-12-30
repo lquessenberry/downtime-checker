@@ -73,6 +73,10 @@ function gs_web_app_gs_export_files_alter(array &$files, $read = NULL): void {
  */
 function gs_web_app_export_touch(EntityInterface $entity): void {
   if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === \Drupal\gs_web_app\GenealogyPeople::BUNDLE) {
+    // Remember manually created people too, even after the last one is deleted.
+    if (!\Drupal::state()->get(\Drupal\gs_web_app\GenealogyPeople::INITIALIZED, FALSE)) {
+      \Drupal::state()->set(\Drupal\gs_web_app\GenealogyPeople::INITIALIZED, TRUE);
+    }
     \Drupal\Core\Cache\Cache::invalidateTags([\Drupal\gs_web_app\GenealogyPeople::CACHE_TAG]);
     return;
   }
