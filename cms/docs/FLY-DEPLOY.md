@@ -62,6 +62,10 @@ again in `settings.php`, and POST returns 405. Anonymous JSON:API responses carr
 
 On Fly (`FLY_APP_NAME` set), when the image or tier settings changed since the last boot, `cms/docker/start.sh` starts a background keepalive before the pre-deploy backup. It requests `https://${FLY_APP_NAME}.fly.dev/livez.php` about every 20 seconds through the public Fly Proxy, using `curl` or `wget` with a short timeout, so the machine stays awake through backup, database updates and cache rebuilds. It stops before the web server starts or if boot fails, and it never runs for more than 30 minutes. Normal fast wakes and local Docker do not start it. Fly auto-stop remains enabled with `min_machines_running = 0`, so the CMS still stops when dormant.
 
+During the same keepalive window, `cms/docker/start.sh` runs a temporary PHP server as the `app` user on port 8080, the `internal_port` of the Fly HTTP service (using `PORT` when set, as Caddy does). It listens on `[::]` for IPv4 and IPv6, with separate listeners if the system requires IPv6-only sockets and an IPv4 fallback when IPv6 is unavailable. This gives Fly Proxy, which connects over private IPv6, a server to connect to before FrankenPHP starts. `cms/docker/boot-router.php` returns 200 `booting` for `/livez.php`; every other path returns 503 with `Retry-After: 30` and `X-Robots-Tag: noindex`, without booting Drupal or serving files. Keepalive requests are held for 2 seconds. The temporary server is stopped and its port released before FrankenPHP starts, on boot failure or termination, and when the 30-minute cap expires.
+
+Fly's [long-running tasks guide](https://docs.fly.io/blueprints/long-running-tasks) warns that self-pings are not reliable: its test found that a successful request every 60 seconds to the machine's own `fly.dev` hostname did not prevent autostop. Fly Proxy evaluates load periodically and cannot see background work inside the machine. The temporary listener lets these requests reach the machine, but it does not guarantee that Fly will keep the machine running. Check the logs on the next staging deployment.
+
 ## 2. Database decision
 
 | Option | Monthly cost | Pros | Cons |

@@ -62,12 +62,89 @@ brand_flag=$(printf '%s' "${GS_BRAND_BOOTSTRAP:-}" | tr '[:upper:]' '[:lower:]')
 commerce_flag=$(printf '%s' "${GS_COMMERCE_ENABLED:-0}" | tr '[:upper:]' '[:lower:]')
 
 boot_keepalive_pid=""
+boot_keepalive_active=""
+boot_listener_pids=""
+boot_listener_port=""
+boot_listener_failed=0
+
+# Linux /proc lists listening sockets for both IPv4 and IPv6.
+boot_port_listening() {
+  boot_hex_port=$(printf '%04X' "$boot_listener_port")
+  set --
+  [ ! -r /proc/net/tcp ] || set -- "$@" /proc/net/tcp
+  [ ! -r /proc/net/tcp6 ] || set -- "$@" /proc/net/tcp6
+  [ "$#" -gt 0 ] || return 1
+  awk -v p="$boot_hex_port" '
+    $4 == "0A" {
+      n = split($2, addr, ":")
+      if (addr[n] == p) found = 1
+    }
+    END { exit(found ? 0 : 1) }
+  ' "$@"
+}
+
+# An exited child is a zombie until its parent reaps it; its sockets are closed.
+boot_pid_active() {
+  [ -r "/proc/$1/stat" ] || return 1
+  boot_statline=""
+  IFS= read -r boot_statline 2>/dev/null < "/proc/$1/stat" || return 1
+  boot_stat=${boot_statline##*) }
+  case "$boot_stat" in
+    Z*|X*) return 1 ;;
+  esac
+  return 0
+}
+
+boot_listeners_active() {
+  for boot_check_pid in $boot_listener_pids; do
+    if boot_pid_active "$boot_check_pid"; then return 0; fi
+  done
+  return 1
+}
+
+# Used by both the parent and the keepalive loop when it reaches the time cap.
+boot_release_listeners() {
+  [ -n "$boot_listener_pids" ] || return 0
+  for boot_lp in $boot_listener_pids; do
+    if boot_pid_active "$boot_lp"; then kill -TERM "$boot_lp" 2>/dev/null || :; fi
+  done
+  boot_n=0
+  while boot_listeners_active && [ "$boot_n" -lt 20 ]; do
+    sleep 0.1
+    boot_n=$((boot_n + 1))
+  done
+  for boot_lp in $boot_listener_pids; do
+    if boot_pid_active "$boot_lp"; then kill -KILL "$boot_lp" 2>/dev/null || :; fi
+  done
+  boot_n=0
+  while { boot_listeners_active || boot_port_listening; } && [ "$boot_n" -lt 20 ]; do
+    sleep 0.1
+    boot_n=$((boot_n + 1))
+  done
+  if boot_listeners_active || boot_port_listening; then
+    echo "gs-cms: temporary boot listener did not release port $boot_listener_port" >&2
+    return 1
+  fi
+  return 0
+}
 
 stop_boot_keepalive() {
-  if [ -n "$boot_keepalive_pid" ]; then
-    kill "$boot_keepalive_pid" 2>/dev/null || :
-    wait "$boot_keepalive_pid" 2>/dev/null || :
-    boot_keepalive_pid=""
+  if [ -n "$boot_keepalive_active" ]; then
+    if [ -n "$boot_keepalive_pid" ]; then
+      kill "$boot_keepalive_pid" 2>/dev/null || :
+      wait "$boot_keepalive_pid" 2>/dev/null || :
+      boot_keepalive_pid=""
+    fi
+    if [ -n "$boot_listener_pids" ]; then
+      boot_release_listeners || boot_listener_failed=1
+      for boot_lp in $boot_listener_pids; do
+        if ! boot_pid_active "$boot_lp"; then
+          wait "$boot_lp" 2>/dev/null || :
+        fi
+      done
+      boot_listener_pids=""
+    fi
+    boot_keepalive_active=""
     trap - 0 HUP INT TERM
     echo "gs-cms: boot keepalive stopped"
   fi
@@ -93,8 +170,39 @@ start_boot_keepalive() {
     return 0
   fi
   echo "gs-cms: boot keepalive started for https://${FLY_APP_NAME}.fly.dev/livez.php (limit 30 min)"
+  # Same port as Caddy and the Fly http_service internal_port (8080 by default).
+  boot_listener_port="${PORT:-8080}"
+  boot_keepalive_active=1
+  trap boot_keepalive_exit 0
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+
+  # Fly Proxy connects over private IPv6. Like Caddy's :PORT, accept both
+  # IPv6 and IPv4 connections.
+  if [ -r /proc/net/if_inet6 ] && [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null || echo 0)" != 1 ]; then
+    boot_listener_hosts='[::]'
+    if [ "$(cat /proc/sys/net/ipv6/bindv6only 2>/dev/null || echo 0)" = 1 ]; then
+      boot_listener_hosts="$boot_listener_hosts 0.0.0.0"
+    fi
+  else
+    boot_listener_hosts=0.0.0.0
+  fi
+  if boot_port_listening; then
+    echo "gs-cms: temporary boot listener skipped, port $boot_listener_port is already in use" >&2
+  else
+    set -f
+    for boot_host in $boot_listener_hosts; do
+      # A single process releases the listening socket when this PID stops.
+      env PHP_CLI_SERVER_WORKERS=1 su-exec app php -S "$boot_host:$boot_listener_port" /app/docker/boot-router.php </dev/null >/dev/null 2>&1 &
+      boot_listener_pids="$boot_listener_pids $!"
+    done
+    set +f
+    echo "gs-cms: temporary boot listener started on $boot_listener_hosts port $boot_listener_port"
+  fi
+
   (
-    ka_url="https://${FLY_APP_NAME}.fly.dev/livez.php"
+    ka_url="https://${FLY_APP_NAME}.fly.dev/livez.php?gs_boot_keepalive=1"
     ka_parent=$$
     ka_child=""
     trap '
@@ -106,6 +214,17 @@ start_boot_keepalive() {
     ' TERM INT HUP
     ka_start=$(date +%s)
     ka_count=0
+
+    if [ -n "$boot_listener_pids" ]; then
+      ka_ready=0
+      while ! boot_port_listening && [ "$ka_ready" -lt 30 ] && boot_listeners_active; do
+        sleep 0.1
+        ka_ready=$((ka_ready + 1))
+      done
+      if ! boot_port_listening; then
+        echo "gs-cms: temporary boot listener is not ready on port $boot_listener_port" >&2
+      fi
+    fi
 
     ka_run() {
       "$@" </dev/null >/dev/null 2>&1 &
@@ -139,12 +258,10 @@ start_boot_keepalive() {
         ka_run sleep "$ka_sleep"
       fi
     done
+    # The cap ends the whole keepalive window, including the temporary listener.
+    boot_release_listeners || :
   ) </dev/null &
   boot_keepalive_pid=$!
-  trap boot_keepalive_exit 0
-  trap 'exit 129' HUP
-  trap 'exit 130' INT
-  trap 'exit 143' TERM
 }
 
 # Run a drush command and keep the real error in the boot log. A skipped
@@ -293,5 +410,9 @@ fi
 
 # exec does not run exit traps, so stop here before serving normally.
 stop_boot_keepalive
+if [ "$boot_listener_failed" = 1 ]; then
+  echo "gs-cms: cannot start FrankenPHP while the boot listener port is occupied" >&2
+  exit 1
+fi
 
 exec su-exec app frankenphp run --config "$caddyfile"
