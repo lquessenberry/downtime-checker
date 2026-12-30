@@ -78,6 +78,16 @@
 
 		respond /healthz `{"ok":true,"runtime":"frankenphp"}` 200
 
+		# Retrieval-only search sidecar (deploy/frankenphp/rag). Must come before /api/*.
+		handle /api/rag/* {
+			reverse_proxy 127.0.0.1:8791 {
+				transport http {
+					dial_timeout 1s
+					response_header_timeout 20s
+				}
+			}
+		}
+
 		# The always-open result stream is retired (#24). The page no longer opens it.
 		respond /api/events `{"error":"Retired. Read /api/scan-state."}` 410
 
@@ -96,6 +106,25 @@
 			file_server {
 				precompressed zstd br gzip
 			}
+		}
+
+		# CMS export mirror (stage): written by the poller (gsa_cms_mirror) to
+		# data/cms/v1 after a hash check. Hashed files never change; the entry
+		# file is short-lived. Missing files 404 and the globe keeps its bundled
+		# catalogs.
+		@cmsHashed path_regexp cmsh ^/cms/v1/([a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*)?\.[0-9a-f]{16}\.(?:json|geojson))$
+		handle @cmsHashed {
+			rewrite * /data/cms/v1/{re.cmsh.1}
+			header Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+		handle /cms/v1/app-config.json {
+			rewrite * /data/cms/v1/app-config.json
+			header Cache-Control "public, max-age=60, stale-while-revalidate=300"
+			file_server
+		}
+		handle /cms/* {
+			respond `{"error":"Not found"}` 404
 		}
 
 		# CMS pages and endpoints, matching nginx.gsa.conf. Must precede /api/*.
@@ -234,6 +263,32 @@
 				php
 			}
 		}
+		# NTSB aviation accidents, recent weeks: written by the poller at most once
+		# a day (aviation-lib.php). Caddy's ETag follows mtime/size.
+		handle /api/aviation/recent {
+			route {
+				try_files /data/aviation-recent.json /router.php
+				@json path *.json
+				header @json Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+				file_server @json
+				php
+			}
+		}
+		# ALPR cameras (OpenStreetMap, once a day) and agencies (EFF Atlas, weekly): written by the
+		# poller to data/alpr-*.json; the image bakes a first copy in layers-data/alpr/. Caddy's ETag
+		# follows mtime/size, and encode compresses the large camera file on the wire.
+		@alpr path_regexp alpr ^/api/alpr/(cameras|agencies)$
+		handle @alpr {
+			route {
+				try_files /data/alpr-{re.alpr.1}.json /layers-data/alpr/{re.alpr.1}.json /router.php
+				@json path *.json
+				header @json Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+				file_server @json {
+					precompressed zstd br gzip
+				}
+				php
+			}
+		}
 		handle /api/flight-delays {
 			route {
 				try_files /data/flight-delays-cache.json /router.php
@@ -325,8 +380,31 @@
 		header @alprdata Cache-Control "no-cache"
 		@emergencydata path /layers-data/emergency/emergency-sirens.json.gz
 		header @emergencydata Cache-Control "no-cache"
-		@shell path / /index.html /cesium.js /cesium.css /extra-layers.css /blast.js /quakes.js /sats.js /spaceweather.js /mushroom-cloud.js /effects-radius.js /land-mask.js /infra.js /firearms.js /ccw.js /militias.js /internet.js /tfr.js /delays.js /airquality.js /powerlines.js /paranormal.js /geocoder.js /nearby.js /welcome.js /extra-layers-registry.js /extra-layers.js /custom-packs-loader.js /satellite-imagery-loader.js /live-feeds-loader.js /alpr-cameras.js /speed-cameras.js /cctv-cameras.js /emergency-sirens.js /sdr-driver.js /sdr-dsp.worker.js /sdr-dsp2.js /sdr-layers.js /sdr-popup.js /sdr-popup.css /mesh-device.js /mesh-sim.js /community-layers.js /community-layers.css /blast-infra.js /cluster.js /us-population.js /world-population.js /live-cams.js /live-cams.css /gdelt-news.js /gdelt-news.css /crime.js /crime.css /news-ticker.js /hazard-sim.js /hazard-sim.css /sim-ui.js /sim-ui.css /nuke-picker.js /nuke-picker.css /sdr-sats.js /sw.js /manifest.webmanifest
+		@shell path / /index.html /cesium.js /cesium.css /extra-layers.css /blast.js /quakes.js /sats.js /spaceweather.js /mushroom-cloud.js /effects-radius.js /land-mask.js /infra.js /firearms.js /ccw.js /militias.js /internet.js /tfr.js /delays.js /airquality.js /powerlines.js /paranormal.js /geocoder.js /nearby.js /welcome.js /gs-cms-preview.js /gs-cms-embed.js /gs-cms-loader.js /gs-licence-ack.js /extra-layers-registry.js /extra-layers.js /custom-packs-loader.js /satellite-imagery-loader.js /live-feeds-loader.js /alpr-cameras.js /speed-cameras.js /cctv-cameras.js /emergency-sirens.js /sdr-driver.js /sdr-dsp.worker.js /sdr-dsp2.js /sdr-layers.js /sdr-popup.js /sdr-popup.css /mesh-device.js /mesh-sim.js /community-layers.js /community-layers.css /blast-infra.js /cluster.js /us-population.js /world-population.js /live-cams.js /live-cams.css /gdelt-news.js /gdelt-news.css /crime.js /crime.css /news-ticker.js /hazard-sim.js /hazard-sim.css /sim-ui.js /sim-ui.css /nuke-picker.js /nuke-picker.css /sdr-sats.js /sw.js /manifest.webmanifest
 		header @shell Cache-Control "no-cache"
+		# Framing (WOR-33): the page may only be framed by itself, except when the
+		# CMS frames it. Live preview is ?preview=1. Product landings are
+		# ?embed=1 (no token). Both may be framed by the CMS origin. The
+		# preview token travels in the URL fragment, never the query.
+		@pagePreview {
+			path / /index.html
+			query preview=1
+		}
+		@pageEmbed {
+			path / /index.html
+			query embed=1
+		}
+		@pageNormal {
+			path / /index.html
+			not query preview=1
+			not query embed=1
+		}
+		header @pagePreview Content-Security-Policy "frame-ancestors 'self' {$GS_CMS_PREVIEW_ORIGIN:https://globalstatus-cms-stage.fly.dev}"
+		header @pagePreview Cache-Control "no-store"
+		header @pageEmbed Content-Security-Policy "frame-ancestors 'self' {$GS_CMS_PREVIEW_ORIGIN:https://globalstatus-cms-stage.fly.dev}"
+		header @pageEmbed Cache-Control "no-store"
+		header @pageNormal Content-Security-Policy "frame-ancestors 'self'"
+		header @pageNormal X-Frame-Options "SAMEORIGIN"
 		file_server {
 			precompressed zstd br gzip
 		}
