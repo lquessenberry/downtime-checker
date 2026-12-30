@@ -6,9 +6,20 @@ name: Refresh SURVEILLANCE data
 #
 # Sunday 10:17 UTC is 4:17 AM CT in winter (CST) and 5:17 AM CT in summer (CDT).
 # A push made with GITHUB_TOKEN does not start other workflows, so after a
-# data commit this job dispatches "Deploy production FTP" with dry_run=false.
-# That reuses the existing deploy workflow and its secrets; this job has none.
+# data commit this job dispatches "Deploy Fly (globe files only)" on
+# feat/globalstatus-prod with dry_run=false. That reuses the existing Fly
+# sync (scripts/fly_sync_globe.sh) and the repository secret FLY_API_TOKEN;
+# this job never talks to Fly itself and never runs "fly deploy".
+# Live nginx serves /layers-data/alpr/* from /usr/share/nginx/html on the
+# existing gsapp-* machines (globalstatus.app and quietearth.app both read
+# those files). The globe sync writes those paths and skips data/, so the
+# scan-cache volume at /usr/share/nginx/html/data, BusyBox crond, and the
+# PHP 8.3 image stay untouched. Files written onto the existing machine
+# root filesystem persist across restarts. This path does not create apps,
+# machines, volumes, or builders.
 # sw.js is not bumped: it only caches splash media, never layers-data.
+# This workflow file only takes effect after it is promoted to
+# feat/globalstatus-prod, which is the default branch scheduled runs use.
 
 on:
   schedule:
@@ -33,7 +44,7 @@ jobs:
   refresh:
     name: Fetch, commit and deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Checkout production
         uses: actions/checkout@v4
@@ -108,11 +119,28 @@ jobs:
         if: steps.commit.outputs.committed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          # dry_run defaults to true on a manual click; a data refresh must actually publish.
-          gh workflow run "Deploy production FTP" \
+          # A GITHUB_TOKEN merge does not start Deploy Fly. Dispatch the existing
+          # globe-file sync so the committed layers-data files reach the live
+          # Fly machines. dry_run defaults to false; pass it explicitly.
+          before=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run "Deploy Fly (globe files only)" \
             --ref feat/globalstatus-prod \
-            -f dry_run=false \
-            -f with_data=false
-          echo "Dispatched Deploy production FTP (real upload, no scan caches) for the data commit."
+            -f dry_run=false
+          echo "Dispatched Deploy Fly (globe files only) for the data commit."
+          run_id=""
+          for _ in $(seq 1 30); do
+            run_id=$(gh run list --workflow "Deploy Fly (globe files only)" --branch feat/globalstatus-prod --event workflow_dispatch --limit 10 --json databaseId,createdAt | BEFORE="$before" python3 -c 'import json,os,sys; before=os.environ["BEFORE"]; runs=json.load(sys.stdin); print(next((str(r["databaseId"]) for r in runs if r.get("createdAt","")>=before), ""))')
+            if [ -n "$run_id" ]; then
+              break
+            fi
+            sleep 2
+          done
+          if [ -z "$run_id" ]; then
+            echo "::error::Deploy Fly was dispatched but no workflow_dispatch run appeared"
+            exit 1
+          fi
+          echo "Watching Deploy Fly run $run_id"
+          gh run watch "$run_id" --exit-status
