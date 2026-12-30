@@ -297,6 +297,7 @@ function buildModel(d) {
 
   return {
     pins: pins,
+    shapes: [],
     lines: [],
     entries: entries,
     custom: customHtml,
