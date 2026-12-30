@@ -216,7 +216,8 @@ final class SecretRapture {
    * Composes the full document from seed fallback or CMS nodes.
    */
   public static function compose(array $seed, ?array $cms, string $imgBase = ''): array {
-    $category = (array) ($seed['category'] ?? ['id' => self::CATEGORY, 'label' => 'Secret Rapture?', 'intro' => '']);
+    $category = (array) ($seed['category'] ?? ['id' => self::CATEGORY,
+        'thumb' => '/modules/custom/gs_web_app/seed/secret_rapture/img/sr-category-cover.webp', 'label' => 'Secret Rapture?', 'intro' => '']);
     $labels = (array) ($seed['labels'] ?? []);
     $byId = array_column((array) ($seed['studies'] ?? []), NULL, 'id');
     $rows = $cms ?? array_values($byId);
