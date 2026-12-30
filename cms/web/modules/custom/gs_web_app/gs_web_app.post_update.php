@@ -127,3 +127,10 @@ function gs_web_app_post_update_salvation_step_seven(array &$sandbox): string {
   }
   return $result;
 }
+
+/**
+ * Adds the History atlas content type and imports its starting items.
+ */
+function gs_web_app_post_update_history_atlas(array &$sandbox): string {
+  return \Drupal\gs_web_app\HistoryAtlas::install();
+}

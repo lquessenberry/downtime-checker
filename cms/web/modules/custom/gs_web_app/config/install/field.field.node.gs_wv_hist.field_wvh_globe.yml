@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_globe
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_globe
+field_name: field_wvh_globe
+entity_type: node
+bundle: gs_wv_hist
+label: '3D globe layer'
+description: 'ID of the layer to open on the 3D globe.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

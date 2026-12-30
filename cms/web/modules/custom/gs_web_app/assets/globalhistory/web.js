@@ -8,7 +8,7 @@
   const url=p=>p+(p.includes("?")?"&":"?")+"v="+encodeURIComponent(V);
   const getJSON=p=>fetch(url(p)).then(r=>{if(!r.ok)throw new Error("Unable to load "+p+" ("+r.status+")");return r.json();});
 
-  const CATS=[
+  let CATS=[
     ["all","All"],
     ["milestones","Milestones & Civilizations"],
     ["archaeology","Archaeology & Ancient Ruins"],
@@ -19,7 +19,7 @@
     ["empires-regimes","Ottoman Empire & Communist Regimes"],
     ["khazar","Disputed Viewpoints / Khazar Studies"]
   ];
-  const QUICK=["United States","Roman Empire","Greece","Egypt","Mesopotamia","Persia","China","Britain","Ottoman Empire","Khazar Khaganate","Russia / USSR","Germany"];
+  let QUICK=["United States","Roman Empire","Greece","Egypt","Mesopotamia","Persia","China","Britain","Ottoman Empire","Khazar Khaganate","Russia / USSR","Germany"];
   const ALIASES={
     "United States":"USA US America",
     "Roman Empire":"Rome Roman Republic",
@@ -34,7 +34,10 @@
   const state={country:"",category:"all",query:"",era:-1,layers:{history:true,archaeology:true}};
   const detailCache=new Map();
   const LP=window.GSLaunchPresentation;
+  const HA=window.GSHistoryAtlas;
+  let merged={},total=0;
   function presentEntry(e){
+    if(e._atlas&&e._atlas.summary)return LP?LP.html({id:e.id,ids:[],title:e.title,fallback:{id:e.id,title:e.title,desc:e._atlas.summary,date:e.date,location:e.location,image:e.image,lat:e.lat,lon:e.lon,globeUrl:globeURL(e)}}):"";
     return LP?LP.html({id:e.id,title:e.title,fallback:function(){return {title:e.title,desc:e.summary,date:e.date,location:e.location,image:e.image?url(e.image):"",lat:e.lat,lon:e.lon,globeUrl:globeURL(e)};}}):"";
   }
   let limits={},observer=null,searchIndex=new Map(),fullSearchLoaded=false,fullSearchPromise=null;
@@ -46,12 +49,19 @@
     }
     return detailCache.get(i);
   }
-  async function detail(e){const d=await loadEra(e.era);return d[e.id]||{};}
+  async function detail(e){
+    const all=await Promise.all(eras.map((_,i)=>i===e.era?loadEra(i):null));
+    let d=all[e.era][e.id];
+    if(!d){const every=await Promise.all(eras.map((_,i)=>loadEra(i)));d=(every.find(x=>x[e.id])||{})[e.id]||{};}
+    const o=e._atlas;
+    if(o&&(o.summary||o.details.length))d=Object.assign({},d,{summary:o.summary||d.summary,details:o.details.length?o.details:d.details});
+    return d;
+  }
   function loadAllDetails(){
     if(!fullSearchPromise){
       fullSearchPromise=Promise.all(eras.map((_,i)=>loadEra(i))).then(all=>{
         entries.forEach(e=>{
-          const d=all[e.era][e.id];
+          const d=all[e.era][e.id]||(all.find(x=>x[e.id])||{})[e.id];
           if(d)searchIndex.set(e.id,baseSearch(e)+" "+norm(d.summary+" "+(d.details||[]).map(x=>x.join(" ")).join(" ")));
         });
         fullSearchLoaded=true;
@@ -181,11 +191,13 @@
   }
 
   function apply(options={}){
-    renderLayerCards();
-    filtered=entries.filter(e=>matches(e,true));
+    HA.stopPlayer();
+    const af={country:state.country,category:state.category,query:state.query,era:state.era};
+    const extra=HA.render(af);
+    filtered=HA.merge(entries.filter(e=>matches(e,true)),af);
     limits={};
     const shown=mapEntries();
-    $("result-count").textContent=shown.length.toLocaleString()+" of "+entries.length.toLocaleString()+" entries";
+    $("result-count").textContent=(shown.length+extra).toLocaleString()+" of "+total.toLocaleString()+" entries";
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
     renderChips();renderEraNav();renderEras();renderPins();
     renderViewpoints();
@@ -240,7 +252,7 @@
     countryOptions=(q?[]:[""]).concat(found);
     highlight=-1;
     $("country-list").innerHTML=countryOptions.length?countryOptions.map((n,i)=>
-      '<div class="country-option" role="option" id="country-opt-'+i+'" data-index="'+i+'" aria-selected="'+(state.country===n)+'"><b>'+esc(n||"Whole world")+'</b><span>'+(n?nations.get(n):entries.length)+'</span></div>'
+      '<div class="country-option" role="option" id="country-opt-'+i+'" data-index="'+i+'" aria-selected="'+(state.country===n)+'"><b>'+esc(n||"Whole world")+'</b><span>'+(n?nations.get(n):total)+'</span></div>'
     ).join(""):'<div class="country-option">No matching country or empire</div>';
     $("country-list").hidden=false;
     $("country-search").setAttribute("aria-expanded","true");
@@ -320,6 +332,7 @@
     return "/app/globe/?"+q.toString();
   }
   function card(e){
+    if(e._inline)return HA.card(e._inline);
     const special=e.cats.includes("disarmament")||e.cats.includes("khazar");
     const first=special?
       '<button type="button" class="btn" data-read="'+esc(e.id)+'">Read study</button>':
@@ -405,6 +418,8 @@
     mark(e,5);
   }
   function startPresentation(id){
+    if(id&&HA.has(id)){HA.play(id);return;}
+    HA.stopPlayer();
     let list=mapEntries().slice();
     let index=id?list.findIndex(e=>e.id===id):0;
     if(id&&index<0){list=[byId.get(id)];index=0;}
@@ -457,7 +472,9 @@
     if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
   }
   async function openEntry(id){
-    const e=byId.get(id);if(!e)return;
+    id=merged[id]||id;
+    if(HA.has(id)){if(!popup.hidden)closePopup();HA.open(id);return;}
+    const e=filtered.find(x=>x.id===id)||byId.get(id);if(!e)return;
     if(e.id==="khazar-disputed-viewpoints"){
       showPopup(e.title,'<p class="detail-meta">'+esc(e.date)+'</p><p class="detail-text">'+esc(e.summary)+'</p>'+viewpoints.map(v=>debateHTML(v,"popup")).join(""),id);
       return;
@@ -603,13 +620,27 @@
 
   async function init(){
     try{
-      const data=await getJSON("/globalhistory-web/data/index.json");
-      eras=data.eras;entries=data.entries;viewpoints=data.viewpoints||[];
+      const [data,doc,lc]=await Promise.all([getJSON("/globalhistory-web/data/index.json"),HA.load("globalhistory"),getJSON("/globalhistory-web/data/existing-layer-cards.json").catch(()=>[])]);
+      layerCards=Array.isArray(lc)?lc:[];
+      eras=data.eras;viewpoints=data.viewpoints||[];merged=data.merged||{};
+      const lmap=new Map(layerCards.map(l=>[l.id,l]));
+      entries=HA.setup({countryKey:"nations",textKey:"summary",defaultLayer:"history",map,inside:false,
+        layer:id=>lmap.get(id),layerImage:id=>LAYER_IMG+'layer-'+encodeURIComponent(id)+'.jpg',points:id=>(lmap.get(id)||{}).points||[],
+        layerOn:k=>state.layers[k]!==false,globe:globeURL,openEntry,chooseCountry,
+        toggle:id=>setExtra(id,!extraOn.has(id)),isOn:id=>extraOn.has(id),
+        playerHost:()=>document.querySelector("#map-section .map-body"),
+        solo:on=>{if(on){map.removeLayer(pins);map.removeLayer(extraPins);selectedLayer.clearLayers();}else{pins.addTo(map);extraPins.addTo(map);}},
+        beforePlay:()=>{if(presentation)closePresentation();if(!popup.hidden)closePopup();},
+        scrollToMap:()=>$("map-section").scrollIntoView({behavior:"instant",block:"start"})},doc,data.entries);
+      if(HA.categories().length)CATS=[["all","All"]].concat(HA.categories());
+      if(HA.quick())QUICK=HA.quick().map(q=>q[0]);
       entries.forEach(e=>{
         byId.set(e.id,e);searchIndex.set(e.id,baseSearch(e));
         e.nations.forEach(n=>nations.set(n,(nations.get(n)||0)+1));
       });
-      $("category").innerHTML=CATS.map(([k,n])=>'<option value="'+k+'">'+esc(n)+(k==="all"?"":" ("+entries.filter(e=>e.cats.includes(k)).length+")")+'</option>').join("");
+      HA.countries().forEach((n,c)=>nations.set(c,(nations.get(c)||0)+n));
+      total=entries.length+HA.all().filter(i=>!i.parent||!HA.has(i.parent)).length;
+      $("category").innerHTML=CATS.map(([k,n])=>'<option value="'+k+'">'+esc(n)+(k==="all"?"":" ("+(entries.filter(e=>e.cats.includes(k)).length+HA.catCount(k))+")")+'</option>').join("");
       const q=new URLSearchParams(location.search);
       if(q.get("country")&&nations.has(q.get("country")))state.country=q.get("country");
       if(CATS.some(c=>c[0]===q.get("category")))state.category=q.get("category");
@@ -619,7 +650,7 @@
       apply();
       if(state.query)loadAllDetails().then(()=>apply({fit:false})).catch(()=>{});
       document.body.dataset.ready="true";
-      if(q.get("entry")&&byId.has(q.get("entry")))openEntry(q.get("entry"));
+      if(q.get("entry"))openEntry(q.get("entry"));
       loadLayerCards();
     }catch(err){
       $("result-count").textContent="History could not be loaded.";
@@ -632,24 +663,6 @@
   const extraOn=new Map();
   let layerCards=[];
   const LAYER_IMG="/modules/custom/gs_web_app/assets/globalhistory/img/layers/";
-  function layerCardHTML(l){
-    const on=extraOn.has(l.id);
-    return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'">'+
-      '<button type="button" class="card-image" data-layer-add="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg?v='+encodeURIComponent(V)+'" alt="'+esc(l.name)+'" width="800" height="500" loading="lazy" decoding="async"></button>'+
-      '<div class="card-body"><div class="card-meta"><span>'+l.points.length+' places</span><span class="tag">Map layer</span></div>'+
-      '<h4>'+esc(l.name)+'</h4><p class="card-summary">'+esc(l.desc||'')+'</p></div>'+
-      '<div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-layer-toggle-card="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button>'+
-      '<a class="btn primary" href="/app/globe/?'+new URLSearchParams({layer:l.id}).toString()+'">Open in 3D</a>'+
-      (LP?LP.html({id:l.id,title:l.name,fallback:function(){const p=l.points[0]||[];return {title:l.name,desc:l.desc||l.name,image:LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg',lat:p[0],lon:p[1],location:p[3]||'',globeUrl:'/app/globe/?'+new URLSearchParams({layer:l.id}).toString()};}}):'')+
-      '</div></article>';
-  }
-  function renderLayerCards(){
-    const box=$("layer-cards"); if(!box)return;
-    const q=norm(state.query||"").trim();
-    const list=layerCards.filter(l=>!q||norm(l.name+" "+(l.desc||"")).includes(q));
-    box.innerHTML=list.map(layerCardHTML).join("");
-    const sec=$("layer-cards-section"); if(sec)sec.hidden=!list.length;
-  }
   function drawExtra(){
     extraPins.clearLayers();
     extraOn.forEach((l,id)=>{
@@ -661,7 +674,6 @@
         extraPins.addLayer(m);
       });
     });
-    renderLayerCards();
     chips();
   }
   function openExtraPopup(l,p){
@@ -688,20 +700,10 @@
       clear:()=>{extraOn.clear();drawExtra();}});
   }
   function loadLayerCards(){
-    getJSON("/globalhistory-web/data/existing-layer-cards.json").then(list=>{
-      layerCards=Array.isArray(list)?list:[];
-      renderLayerCards();
-      const q=new URLSearchParams(location.search);
-      (q.get("on")||"").split(",").filter(Boolean).forEach(tok=>{const id=tok.replace(/^x:/,"");if(layerCards.some(l=>l.id===id))extraOn.set(id,layerCards.find(l=>l.id===id));});
-      if(extraOn.size)drawExtra();
-    }).catch(()=>{const sec=$("layer-cards-section"); if(sec)sec.hidden=true;});
+    const q=new URLSearchParams(location.search);
+    (q.get("on")||"").split(",").filter(Boolean).forEach(tok=>{const id=tok.replace(/^x:/,"");if(layerCards.some(l=>l.id===id))extraOn.set(id,layerCards.find(l=>l.id===id));});
+    if(extraOn.size)drawExtra();
   }
-  document.addEventListener("click",ev=>{
-    const la=ev.target.closest("[data-layer-add]");
-    if(la){setExtra(la.dataset.layerAdd,true);$("map-section").scrollIntoView({behavior:"smooth",block:"start"});return;}
-    const lt=ev.target.closest("[data-layer-toggle-card]");
-    if(lt){const id=lt.dataset.layerToggleCard;const on=!extraOn.has(id);setExtra(id,on);if(on)$("map-section").scrollIntoView({behavior:"smooth",block:"start"});}
-  });
 
   init();
 })();

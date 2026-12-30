@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_kind
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_kind
+field_name: field_wvh_kind
+entity_type: node
+bundle: gs_wv_hist
+label: 'Kind'
+description: 'item (a card), section (a group of cards), category (a choice in the Category menu), register (placement list for ordinary entries) or settings.'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

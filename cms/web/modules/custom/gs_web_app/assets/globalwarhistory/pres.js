@@ -19,7 +19,8 @@
     getData: async function () {
       var data = await loadIndex();
       var eras = data.eras || [];
-      var entries = data.entries || [];
+      var ha = window.GSHistoryAtlas ? await window.GSHistoryAtlas.pickerData() : { categories: [], items: [], taken: new Set() };
+      var entries = (data.entries || []).filter(function (e) { return !ha.taken.has(e.id); });
       var categories = eras.map(function (er) {
         return { id: er.id, title: er.name + " (" + er.range + ")", color: "#e2bd7d" };
       });
@@ -56,7 +57,7 @@
           items.push(Object.assign({}, baseItem, { id: "khz-" + e.id, category: "khazar", categoryLabel: "Disputed Viewpoints / Khazar Studies" }));
         }
       });
-      return { categories: categories, items: items };
+      return { categories: ha.categories.concat(categories), items: ha.items.concat(items) };
     },
     getVisualModes: function () {
       return [
