@@ -1,9 +1,14 @@
-# Packaging fix for gsapp-sdrmesh. Does not change mesh messaging PHP.
+# Packaging fix for gsapp-sdrmesh: /api/mesh returns 500 on the live image.
+# Does not change mesh messaging PHP and does not copy a replacement site.
 # Build on the current pinned live image so /usr/share/nginx/html stays intact.
 # Live image: registry.fly.io/gsapp-sdrmesh:basemap-aerial-20261226
 FROM registry.fly.io/gsapp-sdrmesh:basemap-aerial-20261226@sha256:fcf370aa4fb8ff05decaacc6bbbd3170959bb22ab563130adfc0da898099609b
 
-# Live php83 is missing ctype and the other extensions present on gsapp-globalstatus.
+# 1) ctype: live php83 has no ctype, so community-feed.php gsa_cf_mesh_keys()
+#    fatals with "Call to undefined function ctype_digit()".
+#    curl/openssl: live php83 has neither, so mesh_snapshot() cannot refresh
+#    from meshmap.net and only serves the bundled cache.
+#    The other packages match the extensions present on gsapp-globalstatus.
 RUN apk add --no-cache \
       php83-ctype \
       php83-curl \
@@ -15,10 +20,41 @@ RUN apk add --no-cache \
       php83-simplexml \
       php83-dom \
       php83-iconv \
-      php83-fileinfo \
-  && mkdir -p /usr/share/nginx/html/data \
-  && chmod 0777 /usr/share/nginx/html/data \
-  && touch /usr/share/nginx/html/data/mesh.lock \
-  && chmod 0666 /usr/share/nginx/html/data/mesh.lock
+      php83-fileinfo
 
-# Keep the live image entrypoint, nginx config, site files, and php-fpm startup.
+# 2) mesh.lock: php-fpm runs as nobody, but /usr/share/nginx/html/data is
+#    root:root 0775, so fopen(data/mesh.lock, 'c') fails with Permission denied.
+#    gsapp-sdrmesh has no volume, so the image layer is the persistent state.
+#    The entrypoint wrapper below repeats this on every start, so the fix also
+#    holds if the directory is ever replaced (for example by a file sync).
+RUN mkdir -p /usr/share/nginx/html/data \
+  && chown nobody:nobody /usr/share/nginx/html/data \
+  && chmod 0775 /usr/share/nginx/html/data \
+  && touch /usr/share/nginx/html/data/mesh.lock \
+  && chown nobody:nobody /usr/share/nginx/html/data/mesh.lock \
+  && chmod 0664 /usr/share/nginx/html/data/mesh.lock \
+  && chown nobody:nobody /usr/share/nginx/html/data/mesh-cache.json \
+  && chmod 0664 /usr/share/nginx/html/data/mesh-cache.json
+
+# Wrap the live entrypoint (/entrypoint.sh starts php-fpm83 and nginx).
+# docker-entrypoint.sh still execs CMD ["/entrypoint.sh"], which is now the wrapper.
+RUN mv /entrypoint.sh /entrypoint.gsapp.sh \
+  && printf '%s\n' \
+    '#!/bin/sh' \
+    '# gsapp-sdrmesh: make the mesh data dir writable by php-fpm (nobody) on every start.' \
+    'set -eu' \
+    'DATA=/usr/share/nginx/html/data' \
+    'mkdir -p "$DATA"' \
+    'chown nobody:nobody "$DATA" 2>/dev/null || chmod 0777 "$DATA"' \
+    'for f in "$DATA"/*.lock "$DATA/mesh-cache.json"; do' \
+    '  if [ -f "$f" ]; then' \
+    '    chown nobody:nobody "$f" 2>/dev/null || chmod 0666 "$f"' \
+    '  fi' \
+    'done' \
+    'touch "$DATA/mesh.lock" 2>/dev/null || true' \
+    'chown nobody:nobody "$DATA/mesh.lock" 2>/dev/null || chmod 0666 "$DATA/mesh.lock" 2>/dev/null || true' \
+    'exec /entrypoint.gsapp.sh "$@"' \
+    > /entrypoint.sh \
+  && chmod 0755 /entrypoint.sh /entrypoint.gsapp.sh
+
+# Keep the live nginx config, site files, and php-fpm startup.
