@@ -1,0 +1,12 @@
+/* Prophecy visuals on the globalbiblehistory.app Website View. The timeline, map and diagram
+ * styles ship with the shared visual engine (gs_web_app/gbh_parable_visuals). This file keeps the
+ * prophecy panels from overflowing narrow screens. */
+.gbv-tyre .gbv-diagram, .gbv-cyrus .gbv-diagram, .gbv-nineveh .gbv-diagram, .gbv-tyre .gbv-chart svg, .gbv-cyrus .gbv-chart svg, .gbv-nineveh .gbv-chart svg { max-width: 100%; height: auto; }
+.gbv-tyre .gbv-map, .gbv-cyrus .gbv-map, .gbv-nineveh .gbv-map { max-width: 100%; }
+/* Words of Christ in blood red where a prophecy study quotes him. The red-letter
+   files and library come from #977; the red-letter setting (--gbh-words-of-christ)
+   wins when it is present, and #f54040 is the fallback until then. */
+html body span.gbh-woc,
+html body span.gsv-jesus {
+  color: var(--gbh-words-of-christ, #f54040);
+}
