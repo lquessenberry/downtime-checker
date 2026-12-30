@@ -1,0 +1,2420 @@
+{
+ "items": [
+  {
+   "id": "country-ad",
+   "label": "Andorra",
+   "iso2": "AD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (1.602 42.546)"
+  },
+  {
+   "id": "country-ae",
+   "label": "United Arab Emirates",
+   "iso2": "AE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (53.848 23.424)"
+  },
+  {
+   "id": "country-af",
+   "label": "Afghanistan",
+   "iso2": "AF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (67.71 33.939)"
+  },
+  {
+   "id": "country-ag",
+   "label": "Antigua and Barbuda",
+   "iso2": "AG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-61.796 17.061)"
+  },
+  {
+   "id": "country-ai",
+   "label": "Anguilla",
+   "iso2": "AI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-63.069 18.221)"
+  },
+  {
+   "id": "country-al",
+   "label": "Albania",
+   "iso2": "AL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (20.168 41.153)"
+  },
+  {
+   "id": "country-am",
+   "label": "Armenia",
+   "iso2": "AM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (45.038 40.069)"
+  },
+  {
+   "id": "country-an",
+   "label": "Netherlands Antilles",
+   "iso2": "AN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-69.06 12.226)"
+  },
+  {
+   "id": "country-ao",
+   "label": "Angola",
+   "iso2": "AO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (17.874 -11.203)"
+  },
+  {
+   "id": "country-aq",
+   "label": "Antarctica",
+   "iso2": "AQ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-0.071 -75.251)"
+  },
+  {
+   "id": "country-ar",
+   "label": "Argentina",
+   "iso2": "AR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-63.617 -38.416)"
+  },
+  {
+   "id": "country-as",
+   "label": "American Samoa",
+   "iso2": "AS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-170.132 -14.271)"
+  },
+  {
+   "id": "country-at",
+   "label": "Austria",
+   "iso2": "AT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (14.55 47.516)"
+  },
+  {
+   "id": "country-au",
+   "label": "Australia",
+   "iso2": "AU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (133.775 -25.274)"
+  },
+  {
+   "id": "country-aw",
+   "label": "Aruba",
+   "iso2": "AW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-69.968 12.521)"
+  },
+  {
+   "id": "country-az",
+   "label": "Azerbaijan",
+   "iso2": "AZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (47.577 40.143)"
+  },
+  {
+   "id": "country-ba",
+   "label": "Bosnia and Herzegovina",
+   "iso2": "BA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (17.679 43.916)"
+  },
+  {
+   "id": "country-bb",
+   "label": "Barbados",
+   "iso2": "BB",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-59.543 13.194)"
+  },
+  {
+   "id": "country-bd",
+   "label": "Bangladesh",
+   "iso2": "BD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (90.356 23.685)"
+  },
+  {
+   "id": "country-be",
+   "label": "Belgium",
+   "iso2": "BE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (4.47 50.504)"
+  },
+  {
+   "id": "country-bf",
+   "label": "Burkina Faso",
+   "iso2": "BF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-1.562 12.238)"
+  },
+  {
+   "id": "country-bg",
+   "label": "Bulgaria",
+   "iso2": "BG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (25.486 42.734)"
+  },
+  {
+   "id": "country-bh",
+   "label": "Bahrain",
+   "iso2": "BH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (50.638 25.93)"
+  },
+  {
+   "id": "country-bi",
+   "label": "Burundi",
+   "iso2": "BI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (29.919 -3.373)"
+  },
+  {
+   "id": "country-bj",
+   "label": "Benin",
+   "iso2": "BJ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (2.316 9.308)"
+  },
+  {
+   "id": "country-bl",
+   "label": "Saint Barthélemy",
+   "iso2": "BL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-62.83 17.9)"
+  },
+  {
+   "id": "country-bm",
+   "label": "Bermuda",
+   "iso2": "BM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-64.757 32.321)"
+  },
+  {
+   "id": "country-bn",
+   "label": "Brunei",
+   "iso2": "BN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (114.728 4.535)"
+  },
+  {
+   "id": "country-bo",
+   "label": "Bolivia",
+   "iso2": "BO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-63.589 -16.29)"
+  },
+  {
+   "id": "country-bq",
+   "label": "Caribbean Netherlands",
+   "iso2": "BQ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-68.24 12.18)"
+  },
+  {
+   "id": "country-br",
+   "label": "Brazil",
+   "iso2": "BR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-51.925 -14.235)"
+  },
+  {
+   "id": "country-bs",
+   "label": "Bahamas",
+   "iso2": "BS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-77.396 25.034)"
+  },
+  {
+   "id": "country-bt",
+   "label": "Bhutan",
+   "iso2": "BT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (90.434 27.514)"
+  },
+  {
+   "id": "country-bv",
+   "label": "Bouvet Island",
+   "iso2": "BV",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (3.413 -54.423)"
+  },
+  {
+   "id": "country-bw",
+   "label": "Botswana",
+   "iso2": "BW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (24.685 -22.328)"
+  },
+  {
+   "id": "country-by",
+   "label": "Belarus",
+   "iso2": "BY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (27.953 53.71)"
+  },
+  {
+   "id": "country-bz",
+   "label": "Belize",
+   "iso2": "BZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-88.498 17.19)"
+  },
+  {
+   "id": "country-ca",
+   "label": "Canada",
+   "iso2": "CA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-106.347 56.13)"
+  },
+  {
+   "id": "country-cc",
+   "label": "Cocos [Keeling] Islands",
+   "iso2": "CC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (96.871 -12.164)"
+  },
+  {
+   "id": "country-cd",
+   "label": "Congo [DRC]",
+   "iso2": "CD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (21.759 -4.038)"
+  },
+  {
+   "id": "country-cf",
+   "label": "Central African Republic",
+   "iso2": "CF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (20.939 6.611)"
+  },
+  {
+   "id": "country-cg",
+   "label": "Congo [Republic]",
+   "iso2": "CG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (15.828 -0.228)"
+  },
+  {
+   "id": "country-ch",
+   "label": "Switzerland",
+   "iso2": "CH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (8.228 46.818)"
+  },
+  {
+   "id": "country-ci",
+   "label": "Côte d'Ivoire",
+   "iso2": "CI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-5.547 7.54)"
+  },
+  {
+   "id": "country-ck",
+   "label": "Cook Islands",
+   "iso2": "CK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-159.778 -21.237)"
+  },
+  {
+   "id": "country-cl",
+   "label": "Chile",
+   "iso2": "CL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-71.543 -35.675)"
+  },
+  {
+   "id": "country-cm",
+   "label": "Cameroon",
+   "iso2": "CM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (12.355 7.37)"
+  },
+  {
+   "id": "country-cn",
+   "label": "China",
+   "iso2": "CN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (104.195 35.862)"
+  },
+  {
+   "id": "country-co",
+   "label": "Colombia",
+   "iso2": "CO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-74.297 4.571)"
+  },
+  {
+   "id": "country-cr",
+   "label": "Costa Rica",
+   "iso2": "CR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-83.753 9.749)"
+  },
+  {
+   "id": "country-cu",
+   "label": "Cuba",
+   "iso2": "CU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-77.781 21.522)"
+  },
+  {
+   "id": "country-cv",
+   "label": "Cape Verde",
+   "iso2": "CV",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-24.013 16.002)"
+  },
+  {
+   "id": "country-cw",
+   "label": "Curaçao",
+   "iso2": "CW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-68.99 12.17)"
+  },
+  {
+   "id": "country-cx",
+   "label": "Christmas Island",
+   "iso2": "CX",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (105.69 -10.448)"
+  },
+  {
+   "id": "country-cy",
+   "label": "Cyprus",
+   "iso2": "CY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (33.43 35.126)"
+  },
+  {
+   "id": "country-cz",
+   "label": "Czech Republic",
+   "iso2": "CZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (15.473 49.817)"
+  },
+  {
+   "id": "country-de",
+   "label": "Germany",
+   "iso2": "DE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (10.452 51.166)"
+  },
+  {
+   "id": "country-dj",
+   "label": "Djibouti",
+   "iso2": "DJ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (42.59 11.825)"
+  },
+  {
+   "id": "country-dk",
+   "label": "Denmark",
+   "iso2": "DK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (9.502 56.264)"
+  },
+  {
+   "id": "country-dm",
+   "label": "Dominica",
+   "iso2": "DM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-61.371 15.415)"
+  },
+  {
+   "id": "country-do",
+   "label": "Dominican Republic",
+   "iso2": "DO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-70.163 18.736)"
+  },
+  {
+   "id": "country-dz",
+   "label": "Algeria",
+   "iso2": "DZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (1.66 28.034)"
+  },
+  {
+   "id": "country-ec",
+   "label": "Ecuador",
+   "iso2": "EC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-78.183 -1.831)"
+  },
+  {
+   "id": "country-ee",
+   "label": "Estonia",
+   "iso2": "EE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (25.014 58.595)"
+  },
+  {
+   "id": "country-eg",
+   "label": "Egypt",
+   "iso2": "EG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (30.802 26.821)"
+  },
+  {
+   "id": "country-eh",
+   "label": "Western Sahara",
+   "iso2": "EH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-12.886 24.216)"
+  },
+  {
+   "id": "country-er",
+   "label": "Eritrea",
+   "iso2": "ER",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (39.782 15.179)"
+  },
+  {
+   "id": "country-es",
+   "label": "Spain",
+   "iso2": "ES",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-3.749 40.464)"
+  },
+  {
+   "id": "country-et",
+   "label": "Ethiopia",
+   "iso2": "ET",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (40.49 9.145)"
+  },
+  {
+   "id": "country-fi",
+   "label": "Finland",
+   "iso2": "FI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (25.748 61.924)"
+  },
+  {
+   "id": "country-fj",
+   "label": "Fiji",
+   "iso2": "FJ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (179.414 -16.578)"
+  },
+  {
+   "id": "country-fk",
+   "label": "Falkland Islands [Islas Malvinas]",
+   "iso2": "FK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-59.524 -51.796)"
+  },
+  {
+   "id": "country-fm",
+   "label": "Micronesia",
+   "iso2": "FM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (150.551 7.426)"
+  },
+  {
+   "id": "country-fo",
+   "label": "Faroe Islands",
+   "iso2": "FO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-6.912 61.893)"
+  },
+  {
+   "id": "country-fr",
+   "label": "France",
+   "iso2": "FR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (2.214 46.228)"
+  },
+  {
+   "id": "country-ga",
+   "label": "Gabon",
+   "iso2": "GA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (11.609 -0.804)"
+  },
+  {
+   "id": "country-gb",
+   "label": "United Kingdom",
+   "iso2": "GB",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-3.436 55.378)"
+  },
+  {
+   "id": "country-gd",
+   "label": "Grenada",
+   "iso2": "GD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-61.604 12.263)"
+  },
+  {
+   "id": "country-ge",
+   "label": "Georgia",
+   "iso2": "GE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (43.357 42.315)"
+  },
+  {
+   "id": "country-gf",
+   "label": "French Guiana",
+   "iso2": "GF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-53.126 3.934)"
+  },
+  {
+   "id": "country-gg",
+   "label": "Guernsey",
+   "iso2": "GG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-2.585 49.466)"
+  },
+  {
+   "id": "country-gh",
+   "label": "Ghana",
+   "iso2": "GH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-1.023 7.947)"
+  },
+  {
+   "id": "country-gi",
+   "label": "Gibraltar",
+   "iso2": "GI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-5.345 36.138)"
+  },
+  {
+   "id": "country-gl",
+   "label": "Greenland",
+   "iso2": "GL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-42.604 71.707)"
+  },
+  {
+   "id": "country-gm",
+   "label": "Gambia",
+   "iso2": "GM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-15.31 13.443)"
+  },
+  {
+   "id": "country-gn",
+   "label": "Guinea",
+   "iso2": "GN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-9.697 9.946)"
+  },
+  {
+   "id": "country-gp",
+   "label": "Guadeloupe",
+   "iso2": "GP",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-62.068 16.996)"
+  },
+  {
+   "id": "country-gq",
+   "label": "Equatorial Guinea",
+   "iso2": "GQ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (10.268 1.651)"
+  },
+  {
+   "id": "country-gr",
+   "label": "Greece",
+   "iso2": "GR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (21.824 39.074)"
+  },
+  {
+   "id": "country-gs",
+   "label": "South Georgia and the South Sandwich Islands",
+   "iso2": "GS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-36.588 -54.43)"
+  },
+  {
+   "id": "country-gt",
+   "label": "Guatemala",
+   "iso2": "GT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-90.231 15.783)"
+  },
+  {
+   "id": "country-gu",
+   "label": "Guam",
+   "iso2": "GU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (144.794 13.444)"
+  },
+  {
+   "id": "country-gw",
+   "label": "Guinea-Bissau",
+   "iso2": "GW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-15.18 11.804)"
+  },
+  {
+   "id": "country-gy",
+   "label": "Guyana",
+   "iso2": "GY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-58.93 4.86)"
+  },
+  {
+   "id": "country-gz",
+   "label": "Gaza Strip",
+   "iso2": "GZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (34.309 31.355)"
+  },
+  {
+   "id": "country-hk",
+   "label": "Hong Kong",
+   "iso2": "HK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (114.109 22.396)"
+  },
+  {
+   "id": "country-hm",
+   "label": "Heard Island and McDonald Islands",
+   "iso2": "HM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (73.504 -53.082)"
+  },
+  {
+   "id": "country-hn",
+   "label": "Honduras",
+   "iso2": "HN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-86.242 15.2)"
+  },
+  {
+   "id": "country-hr",
+   "label": "Croatia",
+   "iso2": "HR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (15.2 45.1)"
+  },
+  {
+   "id": "country-ht",
+   "label": "Haiti",
+   "iso2": "HT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-72.285 18.971)"
+  },
+  {
+   "id": "country-hu",
+   "label": "Hungary",
+   "iso2": "HU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (19.503 47.162)"
+  },
+  {
+   "id": "country-id",
+   "label": "Indonesia",
+   "iso2": "ID",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (113.921 -0.789)"
+  },
+  {
+   "id": "country-ie",
+   "label": "Ireland",
+   "iso2": "IE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-8.244 53.413)"
+  },
+  {
+   "id": "country-il",
+   "label": "Israel",
+   "iso2": "IL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (34.852 31.046)"
+  },
+  {
+   "id": "country-im",
+   "label": "Isle of Man",
+   "iso2": "IM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-4.548 54.236)"
+  },
+  {
+   "id": "country-in",
+   "label": "India",
+   "iso2": "IN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (78.963 20.594)"
+  },
+  {
+   "id": "country-io",
+   "label": "British Indian Ocean Territory",
+   "iso2": "IO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (71.877 -6.343)"
+  },
+  {
+   "id": "country-iq",
+   "label": "Iraq",
+   "iso2": "IQ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (43.679 33.223)"
+  },
+  {
+   "id": "country-ir",
+   "label": "Iran",
+   "iso2": "IR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (53.688 32.428)"
+  },
+  {
+   "id": "country-is",
+   "label": "Iceland",
+   "iso2": "IS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-19.021 64.963)"
+  },
+  {
+   "id": "country-it",
+   "label": "Italy",
+   "iso2": "IT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (12.567 41.872)"
+  },
+  {
+   "id": "country-je",
+   "label": "Jersey",
+   "iso2": "JE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-2.131 49.214)"
+  },
+  {
+   "id": "country-jm",
+   "label": "Jamaica",
+   "iso2": "JM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-77.298 18.11)"
+  },
+  {
+   "id": "country-jo",
+   "label": "Jordan",
+   "iso2": "JO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (36.238 30.585)"
+  },
+  {
+   "id": "country-jp",
+   "label": "Japan",
+   "iso2": "JP",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (138.253 36.205)"
+  },
+  {
+   "id": "country-ke",
+   "label": "Kenya",
+   "iso2": "KE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (37.906 -0.024)"
+  },
+  {
+   "id": "country-kg",
+   "label": "Kyrgyzstan",
+   "iso2": "KG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (74.766 41.204)"
+  },
+  {
+   "id": "country-kh",
+   "label": "Cambodia",
+   "iso2": "KH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (104.991 12.566)"
+  },
+  {
+   "id": "country-ki",
+   "label": "Kiribati",
+   "iso2": "KI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-168.734 -3.37)"
+  },
+  {
+   "id": "country-km",
+   "label": "Comoros",
+   "iso2": "KM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (43.872 -11.875)"
+  },
+  {
+   "id": "country-kn",
+   "label": "Saint Kitts and Nevis",
+   "iso2": "KN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-62.783 17.358)"
+  },
+  {
+   "id": "country-kp",
+   "label": "North Korea",
+   "iso2": "KP",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (127.51 40.34)"
+  },
+  {
+   "id": "country-kr",
+   "label": "South Korea",
+   "iso2": "KR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (127.767 35.908)"
+  },
+  {
+   "id": "country-kw",
+   "label": "Kuwait",
+   "iso2": "KW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (47.482 29.312)"
+  },
+  {
+   "id": "country-ky",
+   "label": "Cayman Islands",
+   "iso2": "KY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-80.567 19.513)"
+  },
+  {
+   "id": "country-kz",
+   "label": "Kazakhstan",
+   "iso2": "KZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (66.924 48.02)"
+  },
+  {
+   "id": "country-la",
+   "label": "Laos",
+   "iso2": "LA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (102.495 19.856)"
+  },
+  {
+   "id": "country-lb",
+   "label": "Lebanon",
+   "iso2": "LB",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (35.862 33.855)"
+  },
+  {
+   "id": "country-lc",
+   "label": "Saint Lucia",
+   "iso2": "LC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-60.979 13.909)"
+  },
+  {
+   "id": "country-li",
+   "label": "Liechtenstein",
+   "iso2": "LI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (9.555 47.166)"
+  },
+  {
+   "id": "country-lk",
+   "label": "Sri Lanka",
+   "iso2": "LK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (80.772 7.873)"
+  },
+  {
+   "id": "country-lr",
+   "label": "Liberia",
+   "iso2": "LR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-9.429 6.428)"
+  },
+  {
+   "id": "country-ls",
+   "label": "Lesotho",
+   "iso2": "LS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (28.234 -29.61)"
+  },
+  {
+   "id": "country-lt",
+   "label": "Lithuania",
+   "iso2": "LT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (23.881 55.169)"
+  },
+  {
+   "id": "country-lu",
+   "label": "Luxembourg",
+   "iso2": "LU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (6.13 49.815)"
+  },
+  {
+   "id": "country-lv",
+   "label": "Latvia",
+   "iso2": "LV",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (24.603 56.88)"
+  },
+  {
+   "id": "country-ly",
+   "label": "Libya",
+   "iso2": "LY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (17.228 26.335)"
+  },
+  {
+   "id": "country-ma",
+   "label": "Morocco",
+   "iso2": "MA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-7.093 31.792)"
+  },
+  {
+   "id": "country-mc",
+   "label": "Monaco",
+   "iso2": "MC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (7.413 43.75)"
+  },
+  {
+   "id": "country-md",
+   "label": "Moldova",
+   "iso2": "MD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (28.37 47.412)"
+  },
+  {
+   "id": "country-me",
+   "label": "Montenegro",
+   "iso2": "ME",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (19.374 42.709)"
+  },
+  {
+   "id": "country-mf",
+   "label": "Saint Martin",
+   "iso2": "MF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-63.05 18.08)"
+  },
+  {
+   "id": "country-mg",
+   "label": "Madagascar",
+   "iso2": "MG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (46.869 -18.767)"
+  },
+  {
+   "id": "country-mh",
+   "label": "Marshall Islands",
+   "iso2": "MH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (171.184 7.131)"
+  },
+  {
+   "id": "country-mk",
+   "label": "Macedonia [FYROM]",
+   "iso2": "MK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (21.745 41.609)"
+  },
+  {
+   "id": "country-ml",
+   "label": "Mali",
+   "iso2": "ML",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-3.996 17.571)"
+  },
+  {
+   "id": "country-mm",
+   "label": "Myanmar [Burma]",
+   "iso2": "MM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (95.956 21.914)"
+  },
+  {
+   "id": "country-mn",
+   "label": "Mongolia",
+   "iso2": "MN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (103.847 46.862)"
+  },
+  {
+   "id": "country-mo",
+   "label": "Macau",
+   "iso2": "MO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (113.544 22.199)"
+  },
+  {
+   "id": "country-mp",
+   "label": "Northern Mariana Islands",
+   "iso2": "MP",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (145.385 17.331)"
+  },
+  {
+   "id": "country-mq",
+   "label": "Martinique",
+   "iso2": "MQ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-61.024 14.642)"
+  },
+  {
+   "id": "country-mr",
+   "label": "Mauritania",
+   "iso2": "MR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-10.941 21.008)"
+  },
+  {
+   "id": "country-ms",
+   "label": "Montserrat",
+   "iso2": "MS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-62.187 16.742)"
+  },
+  {
+   "id": "country-mt",
+   "label": "Malta",
+   "iso2": "MT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (14.375 35.937)"
+  },
+  {
+   "id": "country-mu",
+   "label": "Mauritius",
+   "iso2": "MU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (57.552 -20.348)"
+  },
+  {
+   "id": "country-mv",
+   "label": "Maldives",
+   "iso2": "MV",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (73.221 3.203)"
+  },
+  {
+   "id": "country-mw",
+   "label": "Malawi",
+   "iso2": "MW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (34.302 -13.254)"
+  },
+  {
+   "id": "country-mx",
+   "label": "Mexico",
+   "iso2": "MX",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-102.553 23.635)"
+  },
+  {
+   "id": "country-my",
+   "label": "Malaysia",
+   "iso2": "MY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (101.976 4.21)"
+  },
+  {
+   "id": "country-mz",
+   "label": "Mozambique",
+   "iso2": "MZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (35.53 -18.666)"
+  },
+  {
+   "id": "country-na",
+   "label": "Namibia",
+   "iso2": "NA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (18.49 -22.958)"
+  },
+  {
+   "id": "country-nc",
+   "label": "New Caledonia",
+   "iso2": "NC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (165.618 -20.904)"
+  },
+  {
+   "id": "country-ne",
+   "label": "Niger",
+   "iso2": "NE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (8.082 17.608)"
+  },
+  {
+   "id": "country-nf",
+   "label": "Norfolk Island",
+   "iso2": "NF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (167.955 -29.041)"
+  },
+  {
+   "id": "country-ng",
+   "label": "Nigeria",
+   "iso2": "NG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (8.675 9.082)"
+  },
+  {
+   "id": "country-ni",
+   "label": "Nicaragua",
+   "iso2": "NI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-85.207 12.865)"
+  },
+  {
+   "id": "country-nl",
+   "label": "Netherlands",
+   "iso2": "NL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (5.291 52.133)"
+  },
+  {
+   "id": "country-no",
+   "label": "Norway",
+   "iso2": "NO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (8.469 60.472)"
+  },
+  {
+   "id": "country-np",
+   "label": "Nepal",
+   "iso2": "NP",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (84.124 28.395)"
+  },
+  {
+   "id": "country-nr",
+   "label": "Nauru",
+   "iso2": "NR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (166.932 -0.523)"
+  },
+  {
+   "id": "country-nu",
+   "label": "Niue",
+   "iso2": "NU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-169.867 -19.054)"
+  },
+  {
+   "id": "country-nz",
+   "label": "New Zealand",
+   "iso2": "NZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (174.886 -40.901)"
+  },
+  {
+   "id": "country-om",
+   "label": "Oman",
+   "iso2": "OM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (55.923 21.513)"
+  },
+  {
+   "id": "country-pa",
+   "label": "Panama",
+   "iso2": "PA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-80.782 8.538)"
+  },
+  {
+   "id": "country-pe",
+   "label": "Peru",
+   "iso2": "PE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-75.015 -9.19)"
+  },
+  {
+   "id": "country-pf",
+   "label": "French Polynesia",
+   "iso2": "PF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-149.407 -17.68)"
+  },
+  {
+   "id": "country-pg",
+   "label": "Papua New Guinea",
+   "iso2": "PG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (143.956 -6.315)"
+  },
+  {
+   "id": "country-ph",
+   "label": "Philippines",
+   "iso2": "PH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (121.774 12.88)"
+  },
+  {
+   "id": "country-pk",
+   "label": "Pakistan",
+   "iso2": "PK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (69.345 30.375)"
+  },
+  {
+   "id": "country-pl",
+   "label": "Poland",
+   "iso2": "PL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (19.145 51.919)"
+  },
+  {
+   "id": "country-pm",
+   "label": "Saint Pierre and Miquelon",
+   "iso2": "PM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-56.271 46.942)"
+  },
+  {
+   "id": "country-pn",
+   "label": "Pitcairn Islands",
+   "iso2": "PN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-127.439 -24.704)"
+  },
+  {
+   "id": "country-pr",
+   "label": "Puerto Rico",
+   "iso2": "PR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-66.59 18.221)"
+  },
+  {
+   "id": "country-ps",
+   "label": "Palestinian Territories",
+   "iso2": "PS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (35.233 31.952)"
+  },
+  {
+   "id": "country-pt",
+   "label": "Portugal",
+   "iso2": "PT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-8.224 39.4)"
+  },
+  {
+   "id": "country-pw",
+   "label": "Palau",
+   "iso2": "PW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (134.583 7.515)"
+  },
+  {
+   "id": "country-py",
+   "label": "Paraguay",
+   "iso2": "PY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-58.444 -23.443)"
+  },
+  {
+   "id": "country-qa",
+   "label": "Qatar",
+   "iso2": "QA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (51.184 25.355)"
+  },
+  {
+   "id": "country-re",
+   "label": "Réunion",
+   "iso2": "RE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (55.536 -21.115)"
+  },
+  {
+   "id": "country-ro",
+   "label": "Romania",
+   "iso2": "RO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (24.967 45.943)"
+  },
+  {
+   "id": "country-rs",
+   "label": "Serbia",
+   "iso2": "RS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (21.006 44.017)"
+  },
+  {
+   "id": "country-ru",
+   "label": "Russia",
+   "iso2": "RU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (105.319 61.524)"
+  },
+  {
+   "id": "country-rw",
+   "label": "Rwanda",
+   "iso2": "RW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (29.874 -1.94)"
+  },
+  {
+   "id": "country-sa",
+   "label": "Saudi Arabia",
+   "iso2": "SA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (45.079 23.886)"
+  },
+  {
+   "id": "country-sb",
+   "label": "Solomon Islands",
+   "iso2": "SB",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (160.156 -9.646)"
+  },
+  {
+   "id": "country-sc",
+   "label": "Seychelles",
+   "iso2": "SC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (55.492 -4.68)"
+  },
+  {
+   "id": "country-sd",
+   "label": "Sudan",
+   "iso2": "SD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (30.218 12.863)"
+  },
+  {
+   "id": "country-se",
+   "label": "Sweden",
+   "iso2": "SE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (18.644 60.128)"
+  },
+  {
+   "id": "country-sg",
+   "label": "Singapore",
+   "iso2": "SG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (103.82 1.352)"
+  },
+  {
+   "id": "country-sh",
+   "label": "Saint Helena",
+   "iso2": "SH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-10.031 -24.143)"
+  },
+  {
+   "id": "country-si",
+   "label": "Slovenia",
+   "iso2": "SI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (14.995 46.151)"
+  },
+  {
+   "id": "country-sj",
+   "label": "Svalbard and Jan Mayen",
+   "iso2": "SJ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (23.67 77.554)"
+  },
+  {
+   "id": "country-sk",
+   "label": "Slovakia",
+   "iso2": "SK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (19.699 48.669)"
+  },
+  {
+   "id": "country-sl",
+   "label": "Sierra Leone",
+   "iso2": "SL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-11.78 8.461)"
+  },
+  {
+   "id": "country-sm",
+   "label": "San Marino",
+   "iso2": "SM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (12.458 43.942)"
+  },
+  {
+   "id": "country-sn",
+   "label": "Senegal",
+   "iso2": "SN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-14.452 14.497)"
+  },
+  {
+   "id": "country-so",
+   "label": "Somalia",
+   "iso2": "SO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (46.2 5.152)"
+  },
+  {
+   "id": "country-sr",
+   "label": "Suriname",
+   "iso2": "SR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-56.028 3.919)"
+  },
+  {
+   "id": "country-ss",
+   "label": "South Sudan",
+   "iso2": "SS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (30.0 7.31)"
+  },
+  {
+   "id": "country-st",
+   "label": "São Tomé and Príncipe",
+   "iso2": "ST",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (6.613 0.186)"
+  },
+  {
+   "id": "country-sv",
+   "label": "El Salvador",
+   "iso2": "SV",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-88.897 13.794)"
+  },
+  {
+   "id": "country-sx",
+   "label": "Sint Maarten",
+   "iso2": "SX",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-63.07 18.04)"
+  },
+  {
+   "id": "country-sy",
+   "label": "Syria",
+   "iso2": "SY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (38.997 34.802)"
+  },
+  {
+   "id": "country-sz",
+   "label": "Swaziland",
+   "iso2": "SZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (31.466 -26.523)"
+  },
+  {
+   "id": "country-tc",
+   "label": "Turks and Caicos Islands",
+   "iso2": "TC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-71.798 21.694)"
+  },
+  {
+   "id": "country-td",
+   "label": "Chad",
+   "iso2": "TD",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (18.732 15.454)"
+  },
+  {
+   "id": "country-tf",
+   "label": "French Southern Territories",
+   "iso2": "TF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (69.349 -49.28)"
+  },
+  {
+   "id": "country-tg",
+   "label": "Togo",
+   "iso2": "TG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (0.825 8.62)"
+  },
+  {
+   "id": "country-th",
+   "label": "Thailand",
+   "iso2": "TH",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (100.993 15.87)"
+  },
+  {
+   "id": "country-tj",
+   "label": "Tajikistan",
+   "iso2": "TJ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (71.276 38.861)"
+  },
+  {
+   "id": "country-tk",
+   "label": "Tokelau",
+   "iso2": "TK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-171.856 -8.967)"
+  },
+  {
+   "id": "country-tl",
+   "label": "Timor-Leste",
+   "iso2": "TL",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (125.728 -8.874)"
+  },
+  {
+   "id": "country-tm",
+   "label": "Turkmenistan",
+   "iso2": "TM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (59.556 38.97)"
+  },
+  {
+   "id": "country-tn",
+   "label": "Tunisia",
+   "iso2": "TN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (9.537 33.887)"
+  },
+  {
+   "id": "country-to",
+   "label": "Tonga",
+   "iso2": "TO",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-175.198 -21.179)"
+  },
+  {
+   "id": "country-tr",
+   "label": "Turkey",
+   "iso2": "TR",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (35.243 38.964)"
+  },
+  {
+   "id": "country-tt",
+   "label": "Trinidad and Tobago",
+   "iso2": "TT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-61.223 10.692)"
+  },
+  {
+   "id": "country-tv",
+   "label": "Tuvalu",
+   "iso2": "TV",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (177.649 -7.11)"
+  },
+  {
+   "id": "country-tw",
+   "label": "Taiwan",
+   "iso2": "TW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (120.961 23.698)"
+  },
+  {
+   "id": "country-tz",
+   "label": "Tanzania",
+   "iso2": "TZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (34.889 -6.369)"
+  },
+  {
+   "id": "country-ua",
+   "label": "Ukraine",
+   "iso2": "UA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (31.166 48.379)"
+  },
+  {
+   "id": "country-ug",
+   "label": "Uganda",
+   "iso2": "UG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (32.29 1.373)"
+  },
+  {
+   "id": "country-us",
+   "label": "United States",
+   "iso2": "US",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-95.713 37.09)"
+  },
+  {
+   "id": "country-uy",
+   "label": "Uruguay",
+   "iso2": "UY",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-55.766 -32.523)"
+  },
+  {
+   "id": "country-uz",
+   "label": "Uzbekistan",
+   "iso2": "UZ",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (64.585 41.377)"
+  },
+  {
+   "id": "country-va",
+   "label": "Vatican City",
+   "iso2": "VA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (12.453 41.903)"
+  },
+  {
+   "id": "country-vc",
+   "label": "Saint Vincent and the Grenadines",
+   "iso2": "VC",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-61.287 12.984)"
+  },
+  {
+   "id": "country-ve",
+   "label": "Venezuela",
+   "iso2": "VE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-66.59 6.424)"
+  },
+  {
+   "id": "country-vg",
+   "label": "British Virgin Islands",
+   "iso2": "VG",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-64.64 18.421)"
+  },
+  {
+   "id": "country-vi",
+   "label": "U.S. Virgin Islands",
+   "iso2": "VI",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-64.896 18.336)"
+  },
+  {
+   "id": "country-vn",
+   "label": "Vietnam",
+   "iso2": "VN",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (108.277 14.058)"
+  },
+  {
+   "id": "country-vu",
+   "label": "Vanuatu",
+   "iso2": "VU",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (166.959 -15.377)"
+  },
+  {
+   "id": "country-wf",
+   "label": "Wallis and Futuna",
+   "iso2": "WF",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-177.156 -13.769)"
+  },
+  {
+   "id": "country-ws",
+   "label": "Samoa",
+   "iso2": "WS",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (-172.105 -13.759)"
+  },
+  {
+   "id": "country-xk",
+   "label": "Kosovo",
+   "iso2": "XK",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (20.903 42.603)"
+  },
+  {
+   "id": "country-ye",
+   "label": "Yemen",
+   "iso2": "YE",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (48.516 15.553)"
+  },
+  {
+   "id": "country-yt",
+   "label": "Mayotte",
+   "iso2": "YT",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (45.166 -12.828)"
+  },
+  {
+   "id": "country-za",
+   "label": "South Africa",
+   "iso2": "ZA",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (22.938 -30.559)"
+  },
+  {
+   "id": "country-zm",
+   "label": "Zambia",
+   "iso2": "ZM",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (27.849 -13.134)"
+  },
+  {
+   "id": "country-zw",
+   "label": "Zimbabwe",
+   "iso2": "ZW",
+   "region_type": "country",
+   "parent": "",
+   "wkt": "POINT (29.155 -19.015)"
+  },
+  {
+   "id": "us-al",
+   "label": "AL",
+   "iso2": "US-AL",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-86.71128 32.87862)"
+  },
+  {
+   "id": "us-ak",
+   "label": "AK",
+   "iso2": "US-AK",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-136.2539 60.2242)"
+  },
+  {
+   "id": "us-az",
+   "label": "AZ",
+   "iso2": "US-AZ",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-111.47089 33.67825)"
+  },
+  {
+   "id": "us-ar",
+   "label": "AR",
+   "iso2": "US-AR",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-92.43356 34.91191)"
+  },
+  {
+   "id": "us-ca",
+   "label": "CA",
+   "iso2": "US-CA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-120.74899 37.83822)"
+  },
+  {
+   "id": "us-co",
+   "label": "CO",
+   "iso2": "US-CO",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-105.49101 38.92888)"
+  },
+  {
+   "id": "us-ct",
+   "label": "CT",
+   "iso2": "US-CT",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-72.77179 41.52133)"
+  },
+  {
+   "id": "us-de",
+   "label": "DE",
+   "iso2": "US-DE",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-75.49471 39.11541)"
+  },
+  {
+   "id": "us-dc",
+   "label": "DC",
+   "iso2": "US-DC",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-77.01652 38.90424)"
+  },
+  {
+   "id": "us-fl",
+   "label": "FL",
+   "iso2": "US-FL",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-82.70572 28.93175)"
+  },
+  {
+   "id": "us-ga",
+   "label": "GA",
+   "iso2": "US-GA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-83.57676 32.8067)"
+  },
+  {
+   "id": "us-hi",
+   "label": "HI",
+   "iso2": "US-HI",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-157.39719 21.02917)"
+  },
+  {
+   "id": "us-id",
+   "label": "ID",
+   "iso2": "US-ID",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-114.46154 44.26687)"
+  },
+  {
+   "id": "us-il",
+   "label": "IL",
+   "iso2": "US-IL",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-89.17445 39.84226)"
+  },
+  {
+   "id": "us-in",
+   "label": "IN",
+   "iso2": "US-IN",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-86.21906 39.83864)"
+  },
+  {
+   "id": "us-ia",
+   "label": "IA",
+   "iso2": "US-IA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-93.4661 42.0299)"
+  },
+  {
+   "id": "us-ks",
+   "label": "KS",
+   "iso2": "US-KS",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-98.08533 38.48537)"
+  },
+  {
+   "id": "us-ky",
+   "label": "KY",
+   "iso2": "US-KY",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-85.20172 37.62172)"
+  },
+  {
+   "id": "us-la",
+   "label": "LA",
+   "iso2": "US-LA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-91.81972 31.08096)"
+  },
+  {
+   "id": "us-me",
+   "label": "ME",
+   "iso2": "US-ME",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-69.49704 44.67429)"
+  },
+  {
+   "id": "us-md",
+   "label": "MD",
+   "iso2": "US-MD",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-76.68145 39.00293)"
+  },
+  {
+   "id": "us-ma",
+   "label": "MA",
+   "iso2": "US-MA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-71.45056 42.10674)"
+  },
+  {
+   "id": "us-mi",
+   "label": "MI",
+   "iso2": "US-MI",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-85.19809 44.04902)"
+  },
+  {
+   "id": "us-mn",
+   "label": "MN",
+   "iso2": "US-MN",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-94.43201 45.5467)"
+  },
+  {
+   "id": "us-ms",
+   "label": "MS",
+   "iso2": "US-MS",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-89.64614 32.79094)"
+  },
+  {
+   "id": "us-mo",
+   "label": "MO",
+   "iso2": "US-MO",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-92.48074 38.45002)"
+  },
+  {
+   "id": "us-mt",
+   "label": "MT",
+   "iso2": "US-MT",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-109.70596 46.97086)"
+  },
+  {
+   "id": "us-ne",
+   "label": "NE",
+   "iso2": "US-NE",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-99.0361 41.32118)"
+  },
+  {
+   "id": "us-nv",
+   "label": "NV",
+   "iso2": "US-NV",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-117.55879 39.24605)"
+  },
+  {
+   "id": "us-nh",
+   "label": "NH",
+   "iso2": "US-NH",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-71.57668 43.47456)"
+  },
+  {
+   "id": "us-nj",
+   "label": "NJ",
+   "iso2": "US-NJ",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-74.62094 40.28043)"
+  },
+  {
+   "id": "us-nm",
+   "label": "NM",
+   "iso2": "US-NM",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-105.88714 34.54561)"
+  },
+  {
+   "id": "us-ny",
+   "label": "NY",
+   "iso2": "US-NY",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-75.47726 42.55453)"
+  },
+  {
+   "id": "us-nc",
+   "label": "NC",
+   "iso2": "US-NC",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-79.50235 35.6229)"
+  },
+  {
+   "id": "us-nd",
+   "label": "ND",
+   "iso2": "US-ND",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-100.25135 47.39291)"
+  },
+  {
+   "id": "us-oh",
+   "label": "OH",
+   "iso2": "US-OH",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-82.8313 40.31742)"
+  },
+  {
+   "id": "us-ok",
+   "label": "OK",
+   "iso2": "US-OK",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-97.25335 35.50186)"
+  },
+  {
+   "id": "us-or",
+   "label": "OR",
+   "iso2": "US-OR",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-121.48489 44.4939)"
+  },
+  {
+   "id": "us-pa",
+   "label": "PA",
+   "iso2": "US-PA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-77.61764 40.82024)"
+  },
+  {
+   "id": "us-ri",
+   "label": "RI",
+   "iso2": "US-RI",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-71.46979 41.62991)"
+  },
+  {
+   "id": "us-sc",
+   "label": "SC",
+   "iso2": "US-SC",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-80.98041 33.95521)"
+  },
+  {
+   "id": "us-sd",
+   "label": "SD",
+   "iso2": "US-SD",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-99.30819 44.27082)"
+  },
+  {
+   "id": "us-tn",
+   "label": "TN",
+   "iso2": "US-TN",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-86.10868 35.88464)"
+  },
+  {
+   "id": "us-tx",
+   "label": "TX",
+   "iso2": "US-TX",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-98.65235 31.65817)"
+  },
+  {
+   "id": "us-ut",
+   "label": "UT",
+   "iso2": "US-UT",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-111.60033 39.63565)"
+  },
+  {
+   "id": "us-vt",
+   "label": "VT",
+   "iso2": "US-VT",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-72.68711 44.163)"
+  },
+  {
+   "id": "us-va",
+   "label": "VA",
+   "iso2": "US-VA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-78.51269 37.56543)"
+  },
+  {
+   "id": "us-wa",
+   "label": "WA",
+   "iso2": "US-WA",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-120.73241 47.23705)"
+  },
+  {
+   "id": "us-wv",
+   "label": "WV",
+   "iso2": "US-WV",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-80.61918 38.81191)"
+  },
+  {
+   "id": "us-wi",
+   "label": "WI",
+   "iso2": "US-WI",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-89.77151 44.40707)"
+  },
+  {
+   "id": "us-wy",
+   "label": "WY",
+   "iso2": "US-WY",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-107.14256 43.08787)"
+  },
+  {
+   "id": "us-pr",
+   "label": "PR",
+   "iso2": "US-PR",
+   "region_type": "state",
+   "parent": "country-us",
+   "wkt": "POINT (-66.41268 18.23975)"
+  }
+ ]
+}

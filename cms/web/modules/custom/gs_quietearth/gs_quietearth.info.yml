@@ -1,0 +1,8 @@
+name: 'QuietEarth (stub)'
+type: module
+description: 'Staging stub of QuietEarth, the darker twin brand: a dark-themed front at /quietearth around the same, unmodified globe. Ads come only from the altnet provider (placeholders, off unless GS_ALTNET_ADS=1); AdSense never loads here.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - gs_ads:gs_ads
+  - gs_auth:gs_auth

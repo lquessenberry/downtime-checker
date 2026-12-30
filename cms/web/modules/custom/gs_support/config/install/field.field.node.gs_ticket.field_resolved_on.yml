@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_resolved_on
+  - node.type.gs_ticket
+  module:
+  - datetime
+id: node.gs_ticket.field_resolved_on
+field_name: field_resolved_on
+entity_type: node
+bundle: gs_ticket
+label: Solved on
+description: Set when the ticket is solved or closed. Starts the one-year retention clock.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

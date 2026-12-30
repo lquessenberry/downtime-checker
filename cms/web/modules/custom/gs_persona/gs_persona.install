@@ -1,0 +1,97 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_persona.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\user\Entity\Role;
+
+/**
+ * Bundles that carry the persona tag field (see field.field.node.*.field_personas).
+ */
+const GS_PERSONA_TAG_BUNDLES = [
+  'gs_landing_page', 'gs_wiki_page', 'gs_kb_article', 'gs_content_item', 'gs_campaign', 'gs_inbound_form',
+  'gs_abm_list', 'gs_contact', 'gs_organization', 'gs_opportunity', 'gs_layer',
+];
+
+/**
+ * Implements hook_install().
+ */
+function gs_persona_install(): void {
+  gs_persona_grant_roles();
+  gs_persona_attach_widgets();
+  gs_persona_hide_layer_tag_from_api();
+  \Drupal::service('gs_persona.seeder')->seed();
+  node_access_needs_rebuild(TRUE);
+}
+
+/**
+ * Marketing staff and CRM managers may write personas.
+ */
+function gs_persona_grant_roles(): void {
+  $perms = ['create gs_persona content', 'edit any gs_persona content', 'access content overview'];
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    if ($role = Role::load($rid)) {
+      foreach ($perms as $p) {
+        $role->grantPermission($p);
+      }
+      $role->save();
+    }
+  }
+}
+
+/**
+ * Puts the persona checkboxes on the edit forms of every taggable bundle.
+ *
+ * Only adds the component when it is missing; other modules' form displays
+ * stay as they are.
+ *
+ * @return int
+ *   Widgets placed.
+ */
+function gs_persona_attach_widgets(): int {
+  $placed = 0;
+  foreach (GS_PERSONA_TAG_BUNDLES as $bundle) {
+    if (!FieldConfig::load("node.$bundle.field_personas")) {
+      continue;
+    }
+    $display = EntityFormDisplay::load("node.$bundle.default");
+    if ($display && !$display->getComponent('field_personas')) {
+      $display->setComponent('field_personas', [
+        'type' => 'options_buttons',
+        'weight' => 90,
+        'region' => 'content',
+        'settings' => [],
+        'third_party_settings' => [],
+      ])->save();
+      $placed++;
+    }
+  }
+  return $placed;
+}
+
+/**
+ * Hide the persona tag from the public layer API (JSON:API Extras).
+ *
+ * Layers are served anonymously at /jsonapi/layer; the tag is editor-only.
+ */
+function gs_persona_hide_layer_tag_from_api(): bool {
+  if (!\Drupal::moduleHandler()->moduleExists('jsonapi_extras')) {
+    return FALSE;
+  }
+  $cfg = \Drupal::configFactory()->getEditable('jsonapi_extras.jsonapi_resource_config.node--gs_layer');
+  if ($cfg->isNew()) {
+    return FALSE;
+  }
+  $fields = (array) $cfg->get('resourceFields');
+  if (empty($fields['field_personas']['disabled'])) {
+    $fields['field_personas'] = ['fieldName' => 'field_personas', 'publicName' => 'field_personas', 'enhancer' => ['id' => ''], 'disabled' => TRUE];
+    $cfg->set('resourceFields', $fields)->save();
+  }
+  return TRUE;
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/rag.schema.json",
+  "title": "Public search index (RAG)",
+  "description": "Chunks with context headers for retrieval-only search. Only content that passed the gs_rag allow-list and anonymous access check. Shipped by gs_rag.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "model",
+    "chunker",
+    "dims",
+    "layers",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "model": {
+      "type": "string"
+    },
+    "chunker": {
+      "type": "string"
+    },
+    "dims": {
+      "const": 384
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "tier",
+          "tier_rank"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },
+          "tier_rank": {
+            "type": "integer"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "credit_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licence": {
+            "type": "string"
+          },
+          "live_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "api_path": {
+            "type": "string"
+          },
+          "refresh_s": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "hash",
+          "type",
+          "title",
+          "header",
+          "text",
+          "min_tier",
+          "tier_rank"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "type": {
+            "enum": [
+              "layer",
+              "pin",
+              "source",
+              "provider",
+              "simulator",
+              "sim_place",
+              "blast_zone",
+              "help",
+              "alert",
+              "stream"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "lat": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lon": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "min_tier": {
+            "type": "string"
+          },
+          "tier_rank": {
+            "type": "integer"
+          },
+          "link_only": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

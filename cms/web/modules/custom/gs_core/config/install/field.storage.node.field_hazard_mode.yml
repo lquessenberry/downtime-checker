@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_hazard_mode
+field_name: field_hazard_mode
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: nuclear
+    label: Nuclear
+  - value: chembio
+    label: Chemical / biological agent
+  - value: disease
+    label: Disease
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

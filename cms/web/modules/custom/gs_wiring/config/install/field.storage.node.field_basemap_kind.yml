@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_basemap_kind
+field_name: field_basemap_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: xyz
+    label: XYZ tiles
+  - value: wmts
+    label: WMTS
+  - value: arcgis
+    label: ArcGIS service
+  - value: ion
+    label: Cesium ion asset
+  - value: natural
+    label: Natural Earth (bundled, offline)
+  - value: none
+    label: None (plain globe)
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

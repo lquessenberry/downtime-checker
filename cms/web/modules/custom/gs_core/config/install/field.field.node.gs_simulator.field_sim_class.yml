@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_sim_class
+  - node.type.gs_simulator
+id: node.gs_simulator.field_sim_class
+field_name: field_sim_class
+entity_type: node
+bundle: gs_simulator
+label: Class
+description: 'A one-line plain description of the hazard, shown under the name. <span class="gs-more">Example: <code>Bacterial · spread by fleas and rodents</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

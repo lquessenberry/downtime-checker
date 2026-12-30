@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_caveat
+  - node.type.gs_layer
+  module:
+  - text
+id: node.gs_layer.field_caveat
+field_name: field_caveat
+entity_type: node
+bundle: gs_layer
+label: Caveat text
+description: A warning visitors must read before the layer turns on. Required for crime, designation and violence layers. <span class="gs-more">Explain the data&#039;s limits (for example &quot;county level only&quot;, &quot;allegations, not convictions&quot;) and who designated it. Shown in a confirm dialog the first time the layer is turned on.</span>
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

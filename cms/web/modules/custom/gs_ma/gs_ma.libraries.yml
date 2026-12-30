@@ -1,0 +1,14 @@
+admin:
+  css:
+    theme:
+      css/admin.css: {}
+  js:
+    js/admin.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+track:
+  js:
+    js/track.js: {}
+  dependencies:
+    - core/drupal

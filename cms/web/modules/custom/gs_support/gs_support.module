@@ -1,0 +1,123 @@
+<?php
+
+/**
+ * @file
+ * Wiki, help articles and support tickets.
+ */
+
+declare(strict_types=1);
+
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_gs_private_bundles().
+ */
+function gs_support_gs_private_bundles(): array {
+  return ['gs_ticket' => 'support'];
+}
+
+/**
+ * Implements hook_migration_plugins_alter().
+ */
+function gs_support_migration_plugins_alter(array &$migrations): void {
+  $base = dirname(__FILE__) . '/seed/';
+  foreach ($migrations as &$migration) {
+    if (($migration['migration_group'] ?? '') !== 'gs_support') {
+      continue;
+    }
+    foreach ($migration['source']['urls'] ?? [] as $i => $url) {
+      if (!str_starts_with($url, '/') && !str_contains($url, '://')) {
+        $migration['source']['urls'][$i] = $base . basename($url);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ *
+ * Solved/closed tickets get a solved date (starts the retention clock).
+ */
+function gs_support_node_presave(NodeInterface $node): void {
+  if ($node->bundle() !== 'gs_ticket') {
+    return;
+  }
+  $status = (string) $node->get('field_ticket_status')->value;
+  if (in_array($status, ['solved', 'closed'], TRUE) && $node->get('field_resolved_on')->isEmpty()) {
+    $node->set('field_resolved_on', gmdate('Y-m-d\TH:i:s'));
+  }
+  if (!in_array($status, ['solved', 'closed'], TRUE)) {
+    $node->set('field_resolved_on', NULL);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for node.
+ */
+function gs_support_node_insert(NodeInterface $node): void {
+  if ($node->bundle() === 'gs_ticket') {
+    gs_support_notify($node, 'created');
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node.
+ */
+function gs_support_node_update(NodeInterface $node): void {
+  if ($node->bundle() !== 'gs_ticket' || !isset($node->original)) {
+    return;
+  }
+  $was = (string) $node->original->get('field_ticket_status')->value;
+  $now = (string) $node->get('field_ticket_status')->value;
+  if ($was !== $now) {
+    gs_support_notify($node, "status $was -> $now");
+  }
+}
+
+/**
+ * Notifications are logged only (no email or chat is sent).
+ *
+ * Personal data stays out of the log: ticket number, status and priority.
+ */
+function gs_support_notify(NodeInterface $node, string $event): void {
+  $mail = (bool) $node->get('field_consent_contact')->value ? 'requester would be emailed' : 'no requester email (no consent)';
+  \Drupal::logger('gs_support')->notice('Ticket @id @event (priority @p): support agents would be notified; @mail. Notifications are log-only.', [
+    '@id' => $node->id(),
+    '@event' => $event,
+    '@p' => (string) $node->get('field_ticket_priority')->value,
+    '@mail' => $mail,
+  ]);
+}
+
+/**
+ * Implements hook_gs_privacy_purge().
+ *
+ * Wipes requester details one year after a ticket was solved or closed.
+ */
+function gs_support_gs_privacy_purge(int $now): array {
+  $cutoff = gmdate('Y-m-d\TH:i:s', $now - 365 * 86400);
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $ids = $storage->getQuery()->accessCheck(FALSE)
+    ->condition('type', 'gs_ticket')
+    ->condition('field_resolved_on', $cutoff, '<')
+    ->condition('field_requester_email', '', '<>')
+    ->range(0, 200)->execute();
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $node->set('field_requester_name', NULL)->set('field_requester_email', NULL)->set('field_consent_contact', FALSE);
+    $node->setNewRevision(TRUE);
+    $node->setRevisionLogMessage('Requester details wiped after the one-year retention period.');
+    $node->save();
+  }
+  // Older revisions still hold the details: drop them.
+  if ($ids) {
+    foreach ($ids as $nid) {
+      foreach ($storage->revisionIds($storage->load($nid)) as $vid) {
+        $rev = $storage->loadRevision($vid);
+        if ($rev && !$rev->isDefaultRevision()) {
+          $storage->deleteRevision($vid);
+        }
+      }
+    }
+  }
+  return ['tickets wiped' => count($ids)];
+}

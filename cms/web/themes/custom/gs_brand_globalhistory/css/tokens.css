@@ -1,0 +1,27 @@
+/**
+ * Global History (globalhistory.app) brand tokens — extended directly from https://globalhistory.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="globalhistory.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #1F2937;
+  --gs-card-bg: #151b24;
+  --gs-card-hover: #1e2734;
+  --primary: #FAF8F5;
+  --accent: #B45309;
+  --accent-line: #BA611D;
+  --text: #FAF8F5;
+  --muted: #D6D3D1;
+  --glass: rgba(31, 41, 55, 0.5);
+  --glow: rgba(180, 83, 9, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #B45309;
+  --gs-btn-text: #F8FAFC;
+  --gs-btn-live-text: #F8FAFC;
+}

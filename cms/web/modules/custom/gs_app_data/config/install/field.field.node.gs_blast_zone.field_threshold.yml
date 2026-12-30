@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_threshold
+  - node.type.gs_blast_zone
+id: node.gs_blast_zone.field_threshold
+field_name: field_threshold
+entity_type: node
+bundle: gs_blast_zone
+label: Threshold
+description: 'The value at the ring&#039;s outer edge, in the unit below. For overpressure, 5 means the ring ends where the blast falls to 5 psi. Leave empty for the fireball. <span class="gs-more">Example: <code>5</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: float

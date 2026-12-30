@@ -1,0 +1,45 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_app_data
+      - tour
+id: gs_layer_panel
+label: Layer panel settings
+module: gs_app_data
+routes:
+  - route_name: gs_app_data.layer_panel
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Counts and live feeds in the layer panel
+    body: 'Each layer keeps its own Live or static, count and schedule fields. To change many at once, tick them on the Layers list and choose "Layers: move to a group or change live/static, counts, order".'
+    weight: 1
+    position: bottom
+    selector: .gs-form-intro
+  counts:
+    id: counts
+    plugin: text
+    label: Counts stay on
+    body: Counts can stay visible when a layer is switched off, and live feeds can show how many items are online and offline.
+    weight: 2
+    position: bottom
+    selector: '#edit-counts'
+  schedule:
+    id: schedule
+    plugin: text
+    label: What visitors are told
+    body: 'The update schedule is what the app shows ("updated every 3 min"). Server jobs are on Wiring and never poll faster than every 5 minutes.'
+    weight: 3
+    position: top
+    selector: '#edit-schedule'
+  save:
+    id: save
+    plugin: text
+    label: Save to publish
+    body: Saving marks the export as changed; the app picks up the new layer-status.json on its next copy of the CMS export.
+    weight: 4
+    position: top
+    selector: '#edit-submit'

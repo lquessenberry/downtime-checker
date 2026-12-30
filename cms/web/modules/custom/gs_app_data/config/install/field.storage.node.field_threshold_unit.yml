@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_threshold_unit
+field_name: field_threshold_unit
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: none
+    label: None (fireball edge)
+  - value: psi
+    label: psi (overpressure)
+  - value: cal_cm2
+    label: cal/cm² (heat)
+  - value: rem
+    label: rem (radiation dose)
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

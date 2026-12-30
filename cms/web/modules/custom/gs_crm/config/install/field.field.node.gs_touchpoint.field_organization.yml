@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_organization
+  - node.type.gs_touchpoint
+  - node.type.gs_organization
+id: node.gs_touchpoint.field_organization
+field_name: field_organization
+entity_type: node
+bundle: gs_touchpoint
+label: Organization
+description: Their organization, if known.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_organization: gs_organization
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

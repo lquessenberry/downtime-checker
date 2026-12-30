@@ -1,0 +1,4 @@
+administer gs app data:
+  title: 'Administer Global Status app data settings'
+  description: 'Change Nuke Simulator settings and labels, and other app data settings that ship in the public export.'
+  restrict access: true

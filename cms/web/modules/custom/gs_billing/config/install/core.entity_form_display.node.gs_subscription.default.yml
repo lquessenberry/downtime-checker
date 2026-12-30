@@ -1,0 +1,130 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_subscription.field_account
+  - field.field.node.gs_subscription.field_cancel_at_period_end
+  - field.field.node.gs_subscription.field_contact
+  - field.field.node.gs_subscription.field_coupon
+  - field.field.node.gs_subscription.field_ended_on
+  - field.field.node.gs_subscription.field_gateway
+  - field.field.node.gs_subscription.field_gateway_ref
+  - field.field.node.gs_subscription.field_notes
+  - field.field.node.gs_subscription.field_period_end
+  - field.field.node.gs_subscription.field_plan
+  - field.field.node.gs_subscription.field_starts_on
+  - field.field.node.gs_subscription.field_sub_status
+  - field.field.node.gs_subscription.field_trial_ends_on
+  - node.type.gs_subscription
+  module:
+  - datetime
+  - options
+  - text
+id: node.gs_subscription.default
+targetEntityType: node
+bundle: gs_subscription
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_contact:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_account:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_plan:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_sub_status:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_starts_on:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_trial_ends_on:
+    type: datetime_default
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_period_end:
+    type: datetime_default
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_cancel_at_period_end:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_ended_on:
+    type: datetime_default
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_gateway:
+    type: options_select
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_coupon:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_gateway_ref:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 12
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

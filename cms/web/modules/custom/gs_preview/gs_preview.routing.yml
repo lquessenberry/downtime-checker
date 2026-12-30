@@ -1,0 +1,45 @@
+gs_preview.page:
+  path: '/admin/gs/preview'
+  defaults:
+    _controller: '\Drupal\gs_preview\Controller\PreviewController::page'
+    _title: 'App preview'
+  requirements:
+    _permission: 'use gs app preview'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+# Fresh token for the signed-in editor (the pane refreshes it before expiry).
+gs_preview.token:
+  path: '/admin/gs/preview/token'
+  defaults:
+    _controller: '\Drupal\gs_preview\Controller\PreviewController::token'
+  methods: [POST]
+  requirements:
+    _permission: 'use gs app preview'
+    _csrf_request_header_token: 'TRUE'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+# Read-only preview API for the app frame. Token in the POST body (text/plain,
+# so the browser sends no preflight and the token never sits in a URL or log).
+gs_preview.snapshot:
+  path: '/gs/preview/v1/snapshot'
+  defaults:
+    _controller: '\Drupal\gs_preview\Controller\PreviewController::snapshot'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+gs_preview.rev:
+  path: '/gs/preview/v1/rev'
+  defaults:
+    _controller: '\Drupal\gs_preview\Controller\PreviewController::rev'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

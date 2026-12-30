@@ -1,0 +1,26 @@
+{
+ "source": "gs_core/seed/layer_groups.json @ 9d8cf79 (what staging was seeded with)",
+ "weights": {
+  "simulators": 0,
+  "sdr": 1,
+  "community": 2,
+  "transportation": 3,
+  "livecams": 4,
+  "space": 5,
+  "weather": 6,
+  "natural-disasters": 7,
+  "floods-water": 8,
+  "power-comms": 9,
+  "emergency": 10,
+  "conflict-military": 11,
+  "health": 12,
+  "firearms": 13,
+  "militias": 14,
+  "paranormal": 15,
+  "history-archaeology": 16,
+  "environment-energy": 17,
+  "earth-oceans": 18,
+  "government-infrastructure": 19,
+  "live-world-news": 20
+ }
+}

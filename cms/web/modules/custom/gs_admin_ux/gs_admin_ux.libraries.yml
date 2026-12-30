@@ -1,0 +1,12 @@
+gestures:
+  version: VERSION
+  css:
+    component:
+      css/gestures.css: {}
+  js:
+    js/gesture-core.js: {}
+    js/gestures.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupal.announce

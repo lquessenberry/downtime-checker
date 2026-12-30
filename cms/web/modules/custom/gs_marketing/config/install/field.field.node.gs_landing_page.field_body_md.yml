@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_body_md
+  - node.type.gs_landing_page
+id: node.gs_landing_page.field_body_md
+field_name: field_body_md
+entity_type: node
+bundle: gs_landing_page
+label: Pitch
+description: 'Two to five short paragraphs or a list (Markdown). <span class="gs-more">Example: <code>Power, weather and traffic on one map.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

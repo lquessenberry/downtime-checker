@@ -1,0 +1,41 @@
+<?php
+
+/**
+ * @file
+ * Storage for feature-drop signals.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function gs_feature_drops_schema(): array {
+  return [
+    'gs_feature_drop' => [
+      'description' => 'Feature-drop signals detected from commits and PR merges.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'not null' => TRUE],
+        'signal_id' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE],
+        'sha' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+        'pr' => ['type' => 'int', 'not null' => FALSE],
+        'event' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => 'commit'],
+        'source' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => 'cli'],
+        'kind' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+        'marketable' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+        'title' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+        'apps' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+        'brand' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+        'placement' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+        'review_state' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => 'draft'],
+        'committed_at' => ['type' => 'varchar', 'length' => 40, 'not null' => TRUE, 'default' => ''],
+        'received' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+        'draft_nids' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+        'payload' => ['type' => 'text', 'size' => 'big', 'not null' => FALSE],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['signal_id' => ['signal_id']],
+      'indexes' => ['kind' => ['kind'], 'received' => ['received']],
+    ],
+  ];
+}

@@ -1,0 +1,223 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - node.type.gs_wv_xref
+  - field.field.node.gs_wv_xref.field_wvx_summary
+  - field.field.node.gs_wv_xref.field_wvx_category
+  - field.field.node.gs_wv_xref.field_wvx_sub
+  - field.field.node.gs_wv_xref.field_wvx_weight
+  - field.field.node.gs_wv_xref.field_wvx_picture
+  - field.field.node.gs_wv_xref.field_wvx_heading
+  - field.field.node.gs_wv_xref.field_wvx_tagline
+  - field.field.node.gs_wv_xref.field_wvx_search
+  - field.field.node.gs_wv_xref.field_wvx_f_all
+  - field.field.node.gs_wv_xref.field_wvx_f_otnt
+  - field.field.node.gs_wv_xref.field_wvx_f_proph
+  - field.field.node.gs_wv_xref.field_wvx_f_book
+  - field.field.node.gs_wv_xref.field_wvx_def_book
+  - field.field.node.gs_wv_xref.field_wvx_hover
+  - field.field.node.gs_wv_xref.field_wvx_hint
+  - field.field.node.gs_wv_xref.field_wvx_legend
+  - field.field.node.gs_wv_xref.field_wvx_legend_lo
+  - field.field.node.gs_wv_xref.field_wvx_legend_hi
+  - field.field.node.gs_wv_xref.field_wvx_strength
+  - field.field.node.gs_wv_xref.field_wvx_palette
+  - field.field.node.gs_wv_xref.field_wvx_hilite
+  - field.field.node.gs_wv_xref.field_wvx_bars
+  - field.field.node.gs_wv_xref.field_wvx_note
+  - field.field.node.gs_wv_xref.field_wvx_labels
+  - field.field.node.gs_wv_xref.field_wvx_stops
+  - field.field.node.gs_wv_xref.field_wvx_dataset
+  - field.field.node.gs_wv_xref.field_wvx_kjv
+  - field.field.node.gs_wv_xref.field_wvx_proph
+id: node.gs_wv_xref.default
+targetEntityType: node
+bundle: gs_wv_xref
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_wvx_summary:
+    type: string_textarea
+    weight: 0
+    region: content
+    settings:
+      rows: 3
+    third_party_settings: {}
+  field_wvx_category:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_sub:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_weight:
+    type: number
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_picture:
+    type: image_image
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_heading:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_tagline:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_search:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_f_all:
+    type: string_textfield
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_f_otnt:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_f_proph:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_f_book:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_def_book:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_hover:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_hint:
+    type: string_textfield
+    weight: 14
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_legend:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_legend_lo:
+    type: string_textfield
+    weight: 16
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_legend_hi:
+    type: string_textfield
+    weight: 17
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_strength:
+    type: string_textfield
+    weight: 18
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_palette:
+    type: string_textfield
+    weight: 19
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_hilite:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_bars:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_note:
+    type: string_textarea
+    weight: 22
+    region: content
+    settings:
+      rows: 2
+    third_party_settings: {}
+  field_wvx_labels:
+    type: string_textarea
+    weight: 23
+    region: content
+    settings:
+      rows: 12
+    third_party_settings: {}
+  field_wvx_stops:
+    type: string_textarea
+    weight: 24
+    region: content
+    settings:
+      rows: 8
+    third_party_settings: {}
+  field_wvx_dataset:
+    type: file_generic
+    weight: 25
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_kjv:
+    type: file_generic
+    weight: 26
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_wvx_proph:
+    type: string_textarea
+    weight: 27
+    region: content
+    settings:
+      rows: 10
+    third_party_settings: {}
+hidden: {}

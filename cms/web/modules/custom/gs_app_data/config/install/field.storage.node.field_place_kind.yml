@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_place_kind
+field_name: field_place_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: history
+    label: History (event or use)
+  - value: origin
+    label: Origin or discovery
+  - value: possession
+    label: Country with a programme or stockpile
+  - value: test_site
+    label: Test site
+  - value: design
+    label: Design or production site
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

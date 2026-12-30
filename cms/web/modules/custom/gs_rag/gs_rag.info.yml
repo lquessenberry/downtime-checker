@@ -1,0 +1,10 @@
+name: 'Global Status RAG index'
+type: module
+description: 'Search index for the app (retrieval only): default-deny allow-list, Drupal access checks, chunks with context headers, changed-chunk hashing, a coverage report and the public rag export next to /api/v1.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - gs_core:gs_core
+  - gs_privacy:gs_privacy

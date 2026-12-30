@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Native marketing automation inspired by Mautic. Flagged off by default.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function gs_ma_theme(): array {
+  return [];
+}

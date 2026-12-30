@@ -1,0 +1,4 @@
+administer gs funnel:
+  title: 'Administer the Global Status funnel'
+  description: 'Edit the welcome email copy and see the funnel status. Leads and addresses are private.'
+  restrict access: true

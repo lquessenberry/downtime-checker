@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_price_cents
+  - node.type.gs_plan
+id: node.gs_plan.field_price_cents
+field_name: field_price_cents
+entity_type: node
+bundle: gs_plan
+label: Price (cents)
+description: 'Price per billing period in US cents. 900 means $9.00. 0 makes a free plan. <span class="gs-more">Example: <code>900</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

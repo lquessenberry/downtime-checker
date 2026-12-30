@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_feed_format
+  - node.type.gs_feed
+  module:
+  - options
+id: node.gs_feed.field_feed_format
+field_name: field_feed_format
+entity_type: node
+bundle: gs_feed
+label: Format
+description: 'RSS or Atom for headline feeds; GDELT for the event export. <span class="gs-more">Example: <code>rss</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

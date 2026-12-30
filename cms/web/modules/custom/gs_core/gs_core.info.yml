@@ -1,0 +1,22 @@
+name: 'Global Status core'
+type: module
+description: 'Content model for Global Status: data sources, layers, layer groups, simulators, pins, providers, plan tiers and first-party analytics. Read-only JSON:API for the app and the poller.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:media
+  - drupal:image
+  - drupal:file
+  - drupal:link
+  - drupal:options
+  - drupal:datetime
+  - drupal:text
+  - drupal:jsonapi
+  - drupal:serialization
+  - drupal:views
+  - geofield:geofield
+  - jsonapi_extras:jsonapi_extras
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools

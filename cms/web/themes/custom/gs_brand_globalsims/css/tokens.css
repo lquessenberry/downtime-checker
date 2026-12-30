@@ -1,0 +1,27 @@
+/**
+ * Global Sims (globalsims.app) brand tokens — extended directly from https://globalsims.app/
+ * Card surface blends --surface (#0F766E) with canvas (#05070d) matching the live hero glass card.
+ */
+:root,
+[data-gs-brand="globalsims.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0F766E;
+  --gs-card-bg: #092c2e;
+  --gs-card-hover: #0c393b;
+  --primary: #38BDF8;
+  --accent: #F97316;
+  --accent-line: #F97316;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(15, 118, 110, 0.35);
+  --glow: rgba(56, 189, 248, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #F97316;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}

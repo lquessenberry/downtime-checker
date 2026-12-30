@@ -1,0 +1,7 @@
+view gs dam library:
+  title: 'View the Global Status media library'
+  description: 'Browse indexed assets, including staff-only screenshots. Restricted bytes are never publicly cached.'
+administer gs dam:
+  title: 'Administer the Global Status DAM'
+  description: 'Rescan, import catalogs, and change DAM settings.'
+  restrict access: true

@@ -1,0 +1,173 @@
+gs_app_data.nuke:
+  type: config_object
+  label: 'Nuke Simulator settings'
+  mapping:
+    layer_label:
+      type: label
+      label: 'Layer name'
+    theme:
+      type: string
+      label: 'Look'
+    default_weapon:
+      type: string
+      label: 'Default weapon (machine name)'
+    default_burst:
+      type: string
+      label: 'Default burst type'
+    show_mushroom_pin:
+      type: boolean
+      label: 'Show a mushroom-cloud pin at ground zero'
+    pin_icon_key:
+      type: string
+      label: 'Pin icon key'
+    show_radius_rings:
+      type: boolean
+      label: 'Pin the radius of each ring'
+    max_concurrent:
+      type: integer
+      label: 'Detonations on the map at once'
+    start_at_user_location:
+      type: boolean
+      label: 'Start at the visitor''s location'
+    pin_historic_places:
+      type: boolean
+      label: 'Pin historic places while the simulator is open'
+    casualty_display:
+      type: string
+      label: 'How casualties are shown'
+    labels:
+      type: sequence
+      label: 'Panel labels'
+      sequence:
+        type: label
+    disclaimer:
+      type: text
+      label: 'Disclaimer'
+
+gs_app_data.layer_panel:
+  type: config_object
+  label: 'Layer panel settings'
+  mapping:
+    show_counts:
+      type: boolean
+      label: 'Show layer counts'
+    count_when_off_default:
+      type: boolean
+      label: 'Show counts when a layer is off (default for layers without their own setting)'
+    default_count_label:
+      type: label
+      label: 'Default count label'
+    tally_online_label:
+      type: label
+      label: 'Online label'
+    tally_offline_label:
+      type: label
+      label: 'Offline label'
+    schedule:
+      type: sequence
+      label: 'Published update schedule'
+      sequence:
+        type: mapping
+        mapping:
+          key:
+            type: string
+            label: 'Key'
+          label:
+            type: label
+            label: 'Name'
+          seconds:
+            type: integer
+            label: 'Every (seconds)'
+          layers:
+            type: sequence
+            label: 'Layers'
+            sequence:
+              type: string
+          note:
+            type: label
+            label: 'Note'
+    pin_radius:
+      type: mapping
+      label: 'Pins near me'
+      mapping:
+        radii_mi:
+          type: sequence
+          label: 'Distances offered (miles)'
+          sequence:
+            type: integer
+        default_mi:
+          type: integer
+          label: 'Distance selected first (miles)'
+        max_results:
+          type: integer
+          label: 'Most pins listed'
+
+gs_app_data.ticker:
+  type: config_object
+  label: 'Ticker settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Show the ticker'
+    label:
+      type: label
+      label: 'Label'
+    speed:
+      type: integer
+      label: 'Speed (pixels per second)'
+    max_items:
+      type: integer
+      label: 'Most messages at once'
+    separator:
+      type: string
+      label: 'Separator'
+    auto_offline_feeds:
+      type: boolean
+      label: 'Add offline feeds'
+    auto_counts:
+      type: boolean
+      label: 'Add online/offline tallies'
+    auto_alerts:
+      type: boolean
+      label: 'Add new alerts'
+
+gs_app_data.historical_borders:
+  type: config_object
+  label: 'Historical borders year slider'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Offer the year slider'
+    layer_key:
+      type: string
+      label: 'App layer key'
+    label:
+      type: label
+      label: 'Label'
+    source_key:
+      type: string
+      label: 'Data source machine name'
+    base_path:
+      type: string
+      label: 'Where the GeoJSON snapshots are served from'
+    default_year:
+      type: integer
+      label: 'Year shown first'
+    include_present:
+      type: boolean
+      label: 'End the slider at today''s borders'
+    snapshots:
+      type: sequence
+      label: 'Snapshots'
+      sequence:
+        type: mapping
+        mapping:
+          year:
+            type: integer
+            label: 'Year'
+          label:
+            type: label
+            label: 'Label'
+          file:
+            type: string
+            label: 'File'

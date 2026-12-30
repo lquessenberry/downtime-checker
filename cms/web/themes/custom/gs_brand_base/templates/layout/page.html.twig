@@ -1,0 +1,101 @@
+{% if brand.is_preview %}
+  <div class="gsb-preview-bar" role="region" aria-label="{{ 'Brand theme preview'|t }}">
+    <div class="gsb-preview-bar__left">
+      <span class="gsb-preview-bar__tag">{{ 'Staging preview'|t }}</span>
+      <span>{{ 'Viewing @label (@domain) theme'|t({'@label': brand.label, '@domain': brand.domain}) }}</span>
+    </div>
+    <div class="gsb-preview-bar__right">
+      <label for="gsb-pv-sel" class="visually-hidden">{{ 'Switch brand theme'|t }}</label>
+      <select id="gsb-pv-sel" data-gsb-preview-select>
+        {% for item in brand.preview_domains %}
+          <option value="{{ item.domain }}"{% if item.domain == brand.domain %} selected{% endif %}>{{ item.label }} ({{ item.domain }})</option>
+        {% endfor %}
+      </select>
+      <a href="/_theme-preview">{{ 'All 9 themes'|t }}</a>
+      <a href="{{ brand.preview_exit_url }}">{{ 'Exit preview'|t }}</a>
+    </div>
+  </div>
+{% endif %}
+
+<header class="gsb-header">
+  <div class="nav">
+    <a class="brand" href="{{ brand.home_url|default('/') }}">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/>
+        <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <span>{{ brand.label }}</span>
+    </a>
+
+    <nav class="links" aria-label="{{ 'Primary'|t }}">
+      {% for link in brand.nav_links %}
+        <a href="{{ link.url }}"{% if link.active %} class="is-active" aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="nav-actions">
+      {% if brand.action_url %}
+        <a class="signin" href="{{ brand.action_url }}">{{ brand.action_label }}</a>
+      {% endif %}
+      <a class="open" href="{{ brand.map_url }}">{{ brand.map_cta }}</a>
+      <button class="gsb-menu-btn" type="button" data-gsb-menu-toggle aria-expanded="false" aria-controls="gsb-mobile-menu" aria-label="{{ 'Toggle menu'|t }}">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="gsb-mobile-menu" class="gsb-mobile-drawer" data-gsb-menu-drawer aria-label="{{ 'Mobile navigation'|t }}">
+    {% for link in brand.nav_links %}
+      <a href="{{ link.url }}"{% if link.active %} class="is-active"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+    {% if brand.action_url %}
+      <a href="{{ brand.action_url }}">{{ brand.action_label }}</a>
+    {% endif %}
+    <a href="{{ brand.map_url }}">{{ brand.map_cta }}</a>
+  </nav>
+</header>
+
+<main id="main-content" class="gsb-main{% if is_home_route %} gsb-main--home{% endif %}">
+  {% if is_flush_route %}
+    {% if page.highlighted %}
+      <div class="gsb-shell" style="padding-bottom:0">{{ page.highlighted }}</div>
+    {% endif %}
+    {{ page.content }}
+  {% else %}
+    <div class="gsb-shell">
+      {{ page.breadcrumb }}
+      {{ page.highlighted }}
+      {{ page.help }}
+      {{ page.content }}
+    </div>
+  {% endif %}
+</main>
+
+<footer class="brand-foot" role="contentinfo">
+  <div class="wrap">
+    <div>
+      <a class="foot-brand" href="{{ brand.home_url|default('/') }}">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/>
+          <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+        <span>{{ brand.label }}</span>
+      </a>
+      {% if brand.tagline %}
+        <p class="foot-line">{{ brand.tagline }}</p>
+      {% endif %}
+    </div>
+    <ul class="foot-links">
+      {% for link in brand.footer_links %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% if brand.footer_note %}
+      <p class="foot-note">{{ brand.footer_note }}</p>
+    {% endif %}
+  </div>
+</footer>

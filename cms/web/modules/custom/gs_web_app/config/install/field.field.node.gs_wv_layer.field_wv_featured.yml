@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_featured
+  - node.type.gs_wv_layer
+id: node.gs_wv_layer.field_wv_featured
+field_name: field_wv_featured
+entity_type: node
+bundle: gs_wv_layer
+label: Featured layer
+description: Featured layers come first in the list and appear as quick launches beside the map.
+required: false
+translatable: true
+default_value:
+- value: 0
+default_value_callback: ''
+settings: {}
+field_type: boolean

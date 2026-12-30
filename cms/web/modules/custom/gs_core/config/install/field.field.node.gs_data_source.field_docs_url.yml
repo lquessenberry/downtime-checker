@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_docs_url
+  - node.type.gs_data_source
+  module:
+  - link
+id: node.gs_data_source.field_docs_url
+field_name: field_docs_url
+entity_type: node
+bundle: gs_data_source
+label: Documentation
+description: 'The provider&#039;s documentation or terms page, so the next editor can check limits and licensing. <span class="gs-more">Example: <code>https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 16
+field_type: link

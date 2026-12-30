@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_kb_category
+field_name: field_kb_category
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: getting-started
+    label: Getting started
+  - value: layers-and-data
+    label: Layers and data
+  - value: simulators
+    label: Simulators
+  - value: account-and-billing
+    label: Account and billing
+  - value: privacy
+    label: Privacy
+  - value: troubleshooting
+    label: Troubleshooting
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

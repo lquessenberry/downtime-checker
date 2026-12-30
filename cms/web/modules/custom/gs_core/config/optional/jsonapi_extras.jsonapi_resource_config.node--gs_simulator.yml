@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_simulator
+  module:
+  - jsonapi_extras
+id: node--gs_simulator
+disabled: false
+path: simulator
+resourceType: simulator
+resourceFields: {}

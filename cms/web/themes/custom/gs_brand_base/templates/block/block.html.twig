@@ -1,0 +1,4 @@
+{# The page-title block is omitted when the page content renders its own H1. #}
+{% if not gsb_hide_page_title %}
+<div{{ attributes.addClass('gsb-block') }}>{{ title_prefix }}{% if label %}<h2{{ title_attributes }}>{{ label }}</h2>{% endif %}{{ title_suffix }}{% block content %}{{ content }}{% endblock %}</div>
+{% endif %}

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_amount_cents
+  - node.type.gs_opportunity
+id: node.gs_opportunity.field_amount_cents
+field_name: field_amount_cents
+entity_type: node
+bundle: gs_opportunity
+label: Amount (cents)
+description: 'Expected value in US cents per year. 19900 means $199.00. <span class="gs-more">Example: <code>19900</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

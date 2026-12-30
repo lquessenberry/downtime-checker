@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * @file
+ * Schema and install for gs_explore.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function gs_explore_schema(): array {
+  return [
+    'gs_explore_event' => [
+      'description' => 'First-party campaign events. No IP address is stored.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'event_type' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+        'path' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+        'session_hash' => ['type' => 'varchar', 'length' => 32, 'not null' => TRUE, 'default' => ''],
+        'utm_source' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+        'utm_medium' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+        'utm_campaign' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+        'detail' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+      ],
+      'primary key' => ['id'],
+      'indexes' => [
+        'type_created' => ['event_type', 'created'],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_install().
+ */
+function gs_explore_install(): void {
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    $role = \Drupal::entityTypeManager()->getStorage('user_role')->load($rid);
+    if ($role) {
+      $role->grantPermission('administer gs explore')->save();
+    }
+  }
+}

@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_personas
+  - node.type.gs_opportunity
+  - node.type.gs_persona
+id: node.gs_opportunity.field_personas
+field_name: field_personas
+entity_type: node
+bundle: gs_opportunity
+label: Personas
+description: The personas behind this deal, for win and loss reports.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_persona: gs_persona
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

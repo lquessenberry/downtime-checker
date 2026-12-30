@@ -1,0 +1,1331 @@
+{
+  "credit": "Curated Biblical Atlas Bonus Layers — Solomon's Districts, 48 Levitical Cities, Deportations, Roman Legions & Hebrew Names (KJV)",
+  "solomonDistricts": [
+    {
+      "id": "sd-1",
+      "name": "District 1: Mount Ephraim (Ben-hur)",
+      "shortName": "1. Mt. Ephraim",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#38bdf8",
+      "ref": "1 Kings 4:8",
+      "center": [
+        32.05,
+        35.2
+      ],
+      "coords": [
+        [
+          34.95,
+          32.22
+        ],
+        [
+          35.48,
+          32.22
+        ],
+        [
+          35.48,
+          31.92
+        ],
+        [
+          34.95,
+          31.92
+        ]
+      ]
+    },
+    {
+      "id": "sd-2",
+      "name": "District 2: Makaz, Shaalbim & Beth-shemesh (Ben-dekar)",
+      "shortName": "2. Beth-shemesh",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#22c55e",
+      "ref": "1 Kings 4:9",
+      "center": [
+        31.78,
+        34.92
+      ],
+      "coords": [
+        [
+          34.72,
+          31.94
+        ],
+        [
+          35.1,
+          31.94
+        ],
+        [
+          35.1,
+          31.66
+        ],
+        [
+          34.72,
+          31.66
+        ]
+      ]
+    },
+    {
+      "id": "sd-3",
+      "name": "District 3: Aruboth, Sochoh & Hepher (Ben-hesed)",
+      "shortName": "3. Sharon/Hepher",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#eab308",
+      "ref": "1 Kings 4:10",
+      "center": [
+        32.35,
+        34.96
+      ],
+      "coords": [
+        [
+          34.82,
+          32.52
+        ],
+        [
+          35.12,
+          32.52
+        ],
+        [
+          35.12,
+          32.22
+        ],
+        [
+          34.82,
+          32.22
+        ]
+      ]
+    },
+    {
+      "id": "sd-4",
+      "name": "District 4: Region of Dor (Ben-abinadab)",
+      "shortName": "4. Dor Coast",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#06b6d4",
+      "ref": "1 Kings 4:11",
+      "center": [
+        32.64,
+        34.96
+      ],
+      "coords": [
+        [
+          34.88,
+          32.82
+        ],
+        [
+          35.1,
+          32.82
+        ],
+        [
+          35.1,
+          32.52
+        ],
+        [
+          34.88,
+          32.52
+        ]
+      ]
+    },
+    {
+      "id": "sd-5",
+      "name": "District 5: Taanach, Megiddo & Beth-shean (Baana)",
+      "shortName": "5. Jezreel Valley",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#f59e0b",
+      "ref": "1 Kings 4:12",
+      "center": [
+        32.56,
+        35.34
+      ],
+      "coords": [
+        [
+          35.1,
+          32.68
+        ],
+        [
+          35.56,
+          32.68
+        ],
+        [
+          35.56,
+          32.42
+        ],
+        [
+          35.1,
+          32.42
+        ]
+      ]
+    },
+    {
+      "id": "sd-6",
+      "name": "District 6: Ramoth-gilead & Bashan (Ben-geber)",
+      "shortName": "6. Ramoth-gilead",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#a855f7",
+      "ref": "1 Kings 4:13",
+      "center": [
+        32.68,
+        35.95
+      ],
+      "coords": [
+        [
+          35.62,
+          32.95
+        ],
+        [
+          36.28,
+          32.95
+        ],
+        [
+          36.28,
+          32.48
+        ],
+        [
+          35.62,
+          32.48
+        ]
+      ]
+    },
+    {
+      "id": "sd-7",
+      "name": "District 7: Mahanaim (Ahinadab)",
+      "shortName": "7. Mahanaim",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#ec4899",
+      "ref": "1 Kings 4:14",
+      "center": [
+        32.24,
+        35.8
+      ],
+      "coords": [
+        [
+          35.56,
+          32.46
+        ],
+        [
+          36.05,
+          32.46
+        ],
+        [
+          36.05,
+          32.02
+        ],
+        [
+          35.56,
+          32.02
+        ]
+      ]
+    },
+    {
+      "id": "sd-8",
+      "name": "District 8: Naphtali (Ahimaaz)",
+      "shortName": "8. Naphtali",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#10b981",
+      "ref": "1 Kings 4:15",
+      "center": [
+        33.05,
+        35.52
+      ],
+      "coords": [
+        [
+          35.36,
+          33.3
+        ],
+        [
+          35.68,
+          33.3
+        ],
+        [
+          35.68,
+          32.82
+        ],
+        [
+          35.36,
+          32.82
+        ]
+      ]
+    },
+    {
+      "id": "sd-9",
+      "name": "District 9: Asher & Aloth (Baanah)",
+      "shortName": "9. Asher",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#3b82f6",
+      "ref": "1 Kings 4:16",
+      "center": [
+        33.02,
+        35.22
+      ],
+      "coords": [
+        [
+          35.06,
+          33.26
+        ],
+        [
+          35.36,
+          33.26
+        ],
+        [
+          35.36,
+          32.8
+        ],
+        [
+          35.06,
+          32.8
+        ]
+      ]
+    },
+    {
+      "id": "sd-10",
+      "name": "District 10: Issachar (Jehoshaphat)",
+      "shortName": "10. Issachar",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#f97316",
+      "ref": "1 Kings 4:17",
+      "center": [
+        32.72,
+        35.42
+      ],
+      "coords": [
+        [
+          35.22,
+          32.84
+        ],
+        [
+          35.58,
+          32.84
+        ],
+        [
+          35.58,
+          32.64
+        ],
+        [
+          35.22,
+          32.64
+        ]
+      ]
+    },
+    {
+      "id": "sd-11",
+      "name": "District 11: Benjamin (Shimei)",
+      "shortName": "11. Benjamin",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#ef4444",
+      "ref": "1 Kings 4:18",
+      "center": [
+        31.85,
+        35.28
+      ],
+      "coords": [
+        [
+          35.06,
+          31.94
+        ],
+        [
+          35.52,
+          31.94
+        ],
+        [
+          35.52,
+          31.76
+        ],
+        [
+          35.06,
+          31.76
+        ]
+      ]
+    },
+    {
+      "id": "sd-12",
+      "name": "District 12: Gilead / Sihon & Og (Geber)",
+      "shortName": "12. Gilead",
+      "dateLabel": "c. 970–930 BC",
+      "color": "#14b8a6",
+      "ref": "1 Kings 4:19",
+      "center": [
+        31.78,
+        35.78
+      ],
+      "coords": [
+        [
+          35.55,
+          32.02
+        ],
+        [
+          36.05,
+          32.02
+        ],
+        [
+          36.05,
+          31.52
+        ],
+        [
+          35.55,
+          31.52
+        ]
+      ]
+    }
+  ],
+  "fortifiedCities": [
+    {
+      "name": "Hazor (Fortified Chariot City)",
+      "lat": 33.0167,
+      "lon": 35.5681,
+      "dateLabel": "c. 960 BC",
+      "ref": "1 Kings 9:15",
+      "desc": "Northern gateway fortress with six-chambered Solomonic gate."
+    },
+    {
+      "name": "Megiddo (Fortified Chariot City)",
+      "lat": 32.5852,
+      "lon": 35.1844,
+      "dateLabel": "c. 960 BC",
+      "ref": "1 Kings 9:15",
+      "desc": "Guarded the Via Maris pass across Mount Carmel."
+    },
+    {
+      "name": "Gezer (Fortified Chariot City)",
+      "lat": 31.8589,
+      "lon": 34.9189,
+      "dateLabel": "c. 960 BC",
+      "ref": "1 Kings 9:15-17",
+      "desc": "Dowry gift from Pharaoh rebuilt by Solomon with six-chambered gate."
+    },
+    {
+      "name": "Lower Beth-horon",
+      "lat": 31.8944,
+      "lon": 35.0956,
+      "dateLabel": "c. 960 BC",
+      "ref": "1 Kings 9:17",
+      "desc": "Controlled the strategic western ascent toward Jerusalem."
+    },
+    {
+      "name": "Baalath",
+      "lat": 31.845,
+      "lon": 34.99,
+      "dateLabel": "c. 960 BC",
+      "ref": "1 Kings 9:18",
+      "desc": "Store-city fortifying the Shephelah corridor."
+    },
+    {
+      "name": "Tamar (Negev Wilderness)",
+      "lat": 31.028,
+      "lon": 35.245,
+      "dateLabel": "c. 960 BC",
+      "ref": "1 Kings 9:18",
+      "desc": "Southern desert outpost protecting trade to Ezion-geber."
+    }
+  ],
+  "leviticalCities": [
+    {
+      "name": "Hebron",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": true,
+      "lat": 31.5326,
+      "lon": 35.0998,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:11-13"
+    },
+    {
+      "name": "Libnah",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.63,
+      "lon": 34.865,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:13"
+    },
+    {
+      "name": "Jattir",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.36,
+      "lon": 35.015,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:14"
+    },
+    {
+      "name": "Eshtemoa",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.4,
+      "lon": 35.068,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:14"
+    },
+    {
+      "name": "Holon",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.555,
+      "lon": 35.04,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:15"
+    },
+    {
+      "name": "Debir",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.448,
+      "lon": 34.96,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:15"
+    },
+    {
+      "name": "Ain (Ashan)",
+      "clan": "Kohath (Priests)",
+      "tribe": "Simeon",
+      "refuge": false,
+      "lat": 31.35,
+      "lon": 34.84,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:16"
+    },
+    {
+      "name": "Juttah",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.447,
+      "lon": 35.09,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:16"
+    },
+    {
+      "name": "Beth-shemesh",
+      "clan": "Kohath (Priests)",
+      "tribe": "Judah",
+      "refuge": false,
+      "lat": 31.751,
+      "lon": 34.976,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:16"
+    },
+    {
+      "name": "Gibeon",
+      "clan": "Kohath (Priests)",
+      "tribe": "Benjamin",
+      "refuge": false,
+      "lat": 31.849,
+      "lon": 35.184,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:17"
+    },
+    {
+      "name": "Geba",
+      "clan": "Kohath (Priests)",
+      "tribe": "Benjamin",
+      "refuge": false,
+      "lat": 31.845,
+      "lon": 35.258,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:17"
+    },
+    {
+      "name": "Anathoth",
+      "clan": "Kohath (Priests)",
+      "tribe": "Benjamin",
+      "refuge": false,
+      "lat": 31.814,
+      "lon": 35.263,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:18"
+    },
+    {
+      "name": "Almon",
+      "clan": "Kohath (Priests)",
+      "tribe": "Benjamin",
+      "refuge": false,
+      "lat": 31.825,
+      "lon": 35.295,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:18"
+    },
+    {
+      "name": "Shechem",
+      "clan": "Kohath",
+      "tribe": "Ephraim",
+      "refuge": true,
+      "lat": 32.2139,
+      "lon": 35.2819,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:21"
+    },
+    {
+      "name": "Gezer",
+      "clan": "Kohath",
+      "tribe": "Ephraim",
+      "refuge": false,
+      "lat": 31.8589,
+      "lon": 34.9189,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:21"
+    },
+    {
+      "name": "Kibzaim",
+      "clan": "Kohath",
+      "tribe": "Ephraim",
+      "refuge": false,
+      "lat": 32.02,
+      "lon": 35.14,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:22"
+    },
+    {
+      "name": "Beth-horon",
+      "clan": "Kohath",
+      "tribe": "Ephraim",
+      "refuge": false,
+      "lat": 31.8944,
+      "lon": 35.0956,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:22"
+    },
+    {
+      "name": "Eltekeh",
+      "clan": "Kohath",
+      "tribe": "Dan",
+      "refuge": false,
+      "lat": 31.835,
+      "lon": 34.81,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:23"
+    },
+    {
+      "name": "Gibbethon",
+      "clan": "Kohath",
+      "tribe": "Dan",
+      "refuge": false,
+      "lat": 31.868,
+      "lon": 34.868,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:23"
+    },
+    {
+      "name": "Aijalon",
+      "clan": "Kohath",
+      "tribe": "Dan",
+      "refuge": false,
+      "lat": 31.842,
+      "lon": 35.022,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:24"
+    },
+    {
+      "name": "Gath-rimmon (Dan)",
+      "clan": "Kohath",
+      "tribe": "Dan",
+      "refuge": false,
+      "lat": 32.09,
+      "lon": 34.835,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:24"
+    },
+    {
+      "name": "Taanach",
+      "clan": "Kohath",
+      "tribe": "Manasseh (W)",
+      "refuge": false,
+      "lat": 32.521,
+      "lon": 35.22,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:25"
+    },
+    {
+      "name": "Gath-rimmon / Ibleam",
+      "clan": "Kohath",
+      "tribe": "Manasseh (W)",
+      "refuge": false,
+      "lat": 32.442,
+      "lon": 35.3,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:25"
+    },
+    {
+      "name": "Golan",
+      "clan": "Gershon",
+      "tribe": "Manasseh (E)",
+      "refuge": true,
+      "lat": 32.8,
+      "lon": 35.91,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:27"
+    },
+    {
+      "name": "Beeshterah (Ashtaroth)",
+      "clan": "Gershon",
+      "tribe": "Manasseh (E)",
+      "refuge": false,
+      "lat": 32.82,
+      "lon": 36.02,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:27"
+    },
+    {
+      "name": "Kishon",
+      "clan": "Gershon",
+      "tribe": "Issachar",
+      "refuge": false,
+      "lat": 32.66,
+      "lon": 35.42,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:28"
+    },
+    {
+      "name": "Dabareh (Daberath)",
+      "clan": "Gershon",
+      "tribe": "Issachar",
+      "refuge": false,
+      "lat": 32.694,
+      "lon": 35.37,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:28"
+    },
+    {
+      "name": "Jarmuth (Issachar)",
+      "clan": "Gershon",
+      "tribe": "Issachar",
+      "refuge": false,
+      "lat": 32.58,
+      "lon": 35.46,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:29"
+    },
+    {
+      "name": "En-gannim",
+      "clan": "Gershon",
+      "tribe": "Issachar",
+      "refuge": false,
+      "lat": 32.46,
+      "lon": 35.302,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:29"
+    },
+    {
+      "name": "Mishal",
+      "clan": "Gershon",
+      "tribe": "Asher",
+      "refuge": false,
+      "lat": 32.86,
+      "lon": 35.12,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:30"
+    },
+    {
+      "name": "Abdon",
+      "clan": "Gershon",
+      "tribe": "Asher",
+      "refuge": false,
+      "lat": 33.055,
+      "lon": 35.165,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:30"
+    },
+    {
+      "name": "Helkath",
+      "clan": "Gershon",
+      "tribe": "Asher",
+      "refuge": false,
+      "lat": 32.72,
+      "lon": 35.115,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:31"
+    },
+    {
+      "name": "Rehob",
+      "clan": "Gershon",
+      "tribe": "Asher",
+      "refuge": false,
+      "lat": 32.92,
+      "lon": 35.145,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:31"
+    },
+    {
+      "name": "Kedesh in Galilee",
+      "clan": "Gershon",
+      "tribe": "Naphtali",
+      "refuge": true,
+      "lat": 33.112,
+      "lon": 35.527,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:32"
+    },
+    {
+      "name": "Hammoth-dor",
+      "clan": "Gershon",
+      "tribe": "Naphtali",
+      "refuge": false,
+      "lat": 32.77,
+      "lon": 35.55,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:32"
+    },
+    {
+      "name": "Kartan",
+      "clan": "Gershon",
+      "tribe": "Naphtali",
+      "refuge": false,
+      "lat": 32.83,
+      "lon": 35.515,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:32"
+    },
+    {
+      "name": "Jokneam",
+      "clan": "Merari",
+      "tribe": "Zebulun",
+      "refuge": false,
+      "lat": 32.663,
+      "lon": 35.108,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:34"
+    },
+    {
+      "name": "Kartah",
+      "clan": "Merari",
+      "tribe": "Zebulun",
+      "refuge": false,
+      "lat": 32.735,
+      "lon": 35.18,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:34"
+    },
+    {
+      "name": "Dimnah",
+      "clan": "Merari",
+      "tribe": "Zebulun",
+      "refuge": false,
+      "lat": 32.765,
+      "lon": 35.33,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:35"
+    },
+    {
+      "name": "Nahalal",
+      "clan": "Merari",
+      "tribe": "Zebulun",
+      "refuge": false,
+      "lat": 32.69,
+      "lon": 35.195,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:35"
+    },
+    {
+      "name": "Bezer",
+      "clan": "Merari",
+      "tribe": "Reuben",
+      "refuge": true,
+      "lat": 31.64,
+      "lon": 35.89,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:36"
+    },
+    {
+      "name": "Jahazah",
+      "clan": "Merari",
+      "tribe": "Reuben",
+      "refuge": false,
+      "lat": 31.59,
+      "lon": 35.86,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:36"
+    },
+    {
+      "name": "Kedemoth",
+      "clan": "Merari",
+      "tribe": "Reuben",
+      "refuge": false,
+      "lat": 31.52,
+      "lon": 35.92,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:37"
+    },
+    {
+      "name": "Mephaath",
+      "clan": "Merari",
+      "tribe": "Reuben",
+      "refuge": false,
+      "lat": 31.76,
+      "lon": 35.87,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:37"
+    },
+    {
+      "name": "Ramoth-gilead",
+      "clan": "Merari",
+      "tribe": "Gad",
+      "refuge": true,
+      "lat": 32.555,
+      "lon": 36.008,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:38"
+    },
+    {
+      "name": "Mahanaim",
+      "clan": "Merari",
+      "tribe": "Gad",
+      "refuge": false,
+      "lat": 32.22,
+      "lon": 35.72,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:38"
+    },
+    {
+      "name": "Heshbon",
+      "clan": "Merari",
+      "tribe": "Gad",
+      "refuge": false,
+      "lat": 31.801,
+      "lon": 35.809,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:39"
+    },
+    {
+      "name": "Jazer",
+      "clan": "Merari",
+      "tribe": "Gad",
+      "refuge": false,
+      "lat": 31.96,
+      "lon": 35.785,
+      "dateLabel": "c. 1400 BC",
+      "ref": "Joshua 21:39"
+    }
+  ],
+  "deportations": [
+    {
+      "id": "dep-assyria-1",
+      "empire": "Assyria",
+      "name": "Assyrian Deportation of Northern Israel (734–722 BC → Halah & Gozan)",
+      "dateLabel": "734–722 BC",
+      "color": "#ef4444",
+      "ref": "2 Kings 15:29; 17:6; 18:11",
+      "points": [
+        [
+          35.19,
+          32.28
+        ],
+        [
+          36.28,
+          33.51
+        ],
+        [
+          38.8,
+          36.2
+        ],
+        [
+          40.07,
+          36.84
+        ],
+        [
+          43.15,
+          36.36
+        ]
+      ],
+      "destName": "Gozan (Habor River) & Halah / Nineveh",
+      "summary": "Tiglath-pileser III, Shalmaneser V, and Sargon II deport the ten northern tribes from Samaria to Upper Mesopotamia."
+    },
+    {
+      "id": "dep-assyria-2",
+      "empire": "Assyria",
+      "name": "Assyrian Deportation to the Cities of the Medes (722 BC)",
+      "dateLabel": "722 BC",
+      "color": "#f97316",
+      "ref": "2 Kings 17:6",
+      "points": [
+        [
+          43.15,
+          36.36
+        ],
+        [
+          46.3,
+          35.6
+        ],
+        [
+          48.51,
+          34.8
+        ]
+      ],
+      "destName": "Cities of the Medes (Ecbatana region)",
+      "summary": "Northern Israelite exiles resettled along the eastern Assyrian frontier in Media."
+    },
+    {
+      "id": "dep-babylon-1",
+      "empire": "Babylon",
+      "name": "Babylonian Deportations of Judah (605, 597 & 586 BC → Babylon)",
+      "dateLabel": "605 / 597 / 586 BC",
+      "color": "#eab308",
+      "ref": "Daniel 1:1-6; 2 Kings 24:14-16; 25:11",
+      "points": [
+        [
+          35.235,
+          31.777
+        ],
+        [
+          36.56,
+          34.45
+        ],
+        [
+          38.01,
+          36.83
+        ],
+        [
+          40.15,
+          35.33
+        ],
+        [
+          44.42,
+          32.54
+        ]
+      ],
+      "destName": "Babylon (Daniel & Royal Captives)",
+      "summary": "Three waves under Nebuchadnezzar II: 605 BC (Daniel), 597 BC (Jehoiachin & Ezekiel), and 586 BC (destruction of Jerusalem)."
+    },
+    {
+      "id": "dep-babylon-2",
+      "empire": "Babylon",
+      "name": "Judean Exiles at Nippur & the Chebar Canal (Tel-abib)",
+      "dateLabel": "597–538 BC",
+      "color": "#38bdf8",
+      "ref": "Ezekiel 1:1-3; 3:15; Psalm 137:1",
+      "points": [
+        [
+          44.42,
+          32.54
+        ],
+        [
+          45.23,
+          32.12
+        ]
+      ],
+      "destName": "Tel-abib / Nippur (River Chebar)",
+      "summary": "Settlement of Judean exiles by the Chebar Canal where Ezekiel received his visions."
+    }
+  ],
+  "romanLegions": [
+    {
+      "name": "Legio X Fretensis",
+      "base": "Cyrrhus → Jerusalem (AD 70)",
+      "dateLabel": "AD 6–70+",
+      "lat": 31.7767,
+      "lon": 35.2345,
+      "color": "#ef4444",
+      "ref": "Luke 21:20; Mark 5:9",
+      "desc": "Stationed in Syria, led the siege of Jerusalem (AD 70) and Masada (AD 73), then garrisoned Jerusalem."
+    },
+    {
+      "name": "Legio XII Fulminata",
+      "base": "Raphanea (Syria) → Melitene",
+      "dateLabel": "AD 14–70",
+      "lat": 34.93,
+      "lon": 36.38,
+      "color": "#f59e0b",
+      "ref": "Luke 21:20",
+      "desc": "Marched with Cestius Gallus in AD 66 and returned under Titus in AD 70."
+    },
+    {
+      "name": "Legio III Gallica",
+      "base": "Antioch / Raphanea (Syria)",
+      "dateLabel": "AD 6–70",
+      "lat": 36.2021,
+      "lon": 36.1606,
+      "color": "#dc2626",
+      "ref": "Acts 11:26; 21:31",
+      "desc": "Key Syrian frontier legion guarding the Roman East and Antioch."
+    },
+    {
+      "name": "Legio VI Ferrata",
+      "base": "Laodicea / Caparcotna (Syria-Galilee)",
+      "dateLabel": "AD 6–70+",
+      "lat": 35.5317,
+      "lon": 35.7918,
+      "color": "#f97316",
+      "ref": "Acts 15:23",
+      "desc": "The 'Ironclad' legion stationed in Syria and later northern Israel."
+    },
+    {
+      "name": "Legio XV Apollinaris",
+      "base": "Alexandria / Caesarea (AD 67–70)",
+      "dateLabel": "AD 67–70",
+      "lat": 32.5,
+      "lon": 34.892,
+      "color": "#eab308",
+      "ref": "Acts 23:23-33",
+      "desc": "Deployed under Titus from Alexandria to Caesarea Maritima for the Judean campaign."
+    },
+    {
+      "name": "Legio V Macedonica",
+      "base": "Emmaus / Judea (AD 67–70)",
+      "dateLabel": "AD 67–70",
+      "lat": 31.839,
+      "lon": 34.989,
+      "color": "#a855f7",
+      "ref": "Luke 24:13",
+      "desc": "Encamped near Emmaus and fought at Mount Gerizim and Jerusalem."
+    },
+    {
+      "name": "Legio III Cyrenaica",
+      "base": "Alexandria (Egypt) → Bostra",
+      "dateLabel": "AD 6–70+",
+      "lat": 31.2001,
+      "lon": 29.9187,
+      "color": "#38bdf8",
+      "ref": "Acts 18:24",
+      "desc": "Protected the vital Roman grain lifeline from Alexandria."
+    },
+    {
+      "name": "Legio XXII Deiotariana",
+      "base": "Nicopolis / Alexandria (Egypt)",
+      "dateLabel": "AD 6–70",
+      "lat": 31.23,
+      "lon": 29.96,
+      "color": "#22c55e",
+      "ref": "Acts 27:6",
+      "desc": "Co-garrisoned Roman Egypt alongside III Cyrenaica."
+    }
+  ],
+  "hebrewNames": [
+    {
+      "en": "Jerusalem",
+      "he": "Yerushalayim (יְרוּשָׁלַיִם)",
+      "lat": 31.7767,
+      "lon": 35.2345
+    },
+    {
+      "en": "Bethlehem",
+      "he": "Beit Lechem (בֵּית לֶחֶם)",
+      "lat": 31.7054,
+      "lon": 35.2024
+    },
+    {
+      "en": "Hebron",
+      "he": "Chevron (חֶבְרוֹן)",
+      "lat": 31.5326,
+      "lon": 35.0998
+    },
+    {
+      "en": "Jericho",
+      "he": "Yericho (יְרִיחוֹ)",
+      "lat": 31.8711,
+      "lon": 35.4444
+    },
+    {
+      "en": "Shechem",
+      "he": "Sh'chem (שְׁכֶם)",
+      "lat": 32.2139,
+      "lon": 35.2819
+    },
+    {
+      "en": "Nazareth",
+      "he": "Natzrat (נָצְרַת)",
+      "lat": 32.7019,
+      "lon": 35.3035
+    },
+    {
+      "en": "Capernaum",
+      "he": "Kfar Nachum (כְּפַר נַחוּם)",
+      "lat": 32.8806,
+      "lon": 35.575
+    },
+    {
+      "en": "Sea of Galilee",
+      "he": "Yam Kinneret (יָם כִּנֶּרֶת)",
+      "lat": 32.8231,
+      "lon": 35.5831
+    },
+    {
+      "en": "Dead Sea",
+      "he": "Yam HaMelach (יָם הַמֶּלַח)",
+      "lat": 31.559,
+      "lon": 35.4732
+    },
+    {
+      "en": "Jordan River",
+      "he": "Nehar HaYarden (נְהַר הַיַּרְדֵּן)",
+      "lat": 32.35,
+      "lon": 35.56
+    },
+    {
+      "en": "Beersheba",
+      "he": "Be'er Sheva (בְּאֵר שֶׁבַע)",
+      "lat": 31.2518,
+      "lon": 34.7913
+    },
+    {
+      "en": "Bethel",
+      "he": "Beit El (בֵּית אֵל)",
+      "lat": 31.942,
+      "lon": 35.222
+    },
+    {
+      "en": "Shiloh",
+      "he": "Shiloh (שִׁילוֹ)",
+      "lat": 32.0556,
+      "lon": 35.2894
+    },
+    {
+      "en": "Samaria",
+      "he": "Shomron (שֹׁמְרוֹן)",
+      "lat": 32.2764,
+      "lon": 35.195
+    },
+    {
+      "en": "Megiddo",
+      "he": "Megiddo (מְגִדּוֹ)",
+      "lat": 32.5852,
+      "lon": 35.1844
+    },
+    {
+      "en": "Hazor",
+      "he": "Chatzor (חָצוֹר)",
+      "lat": 33.0167,
+      "lon": 35.5681
+    },
+    {
+      "en": "Dan",
+      "he": "Tel Dan / Laish (דָּן)",
+      "lat": 33.249,
+      "lon": 35.652
+    },
+    {
+      "en": "Mount Carmel",
+      "he": "Har HaKarmel (הַר הַכַּרְמֶל)",
+      "lat": 32.73,
+      "lon": 35.04
+    },
+    {
+      "en": "Mount Hermon",
+      "he": "Har Chermon (הַר חֶרְמוֹן)",
+      "lat": 33.4162,
+      "lon": 35.857
+    },
+    {
+      "en": "Mount Sinai",
+      "he": "Har Sinai / Chorev (הַר סִינַי)",
+      "lat": 29.66,
+      "lon": 34.66
+    },
+    {
+      "en": "Egypt",
+      "he": "Mitzrayim (מִצְרַיִם)",
+      "lat": 29.8447,
+      "lon": 31.2508
+    },
+    {
+      "en": "Babylon",
+      "he": "Bavel (בָּבֶל)",
+      "lat": 32.5364,
+      "lon": 44.4208
+    },
+    {
+      "en": "Damascus",
+      "he": "Dameseq (דַּמֶּשֶׂק)",
+      "lat": 33.5138,
+      "lon": 36.2765
+    },
+    {
+      "en": "Nineveh",
+      "he": "Nineveh (נִינְוֵה)",
+      "lat": 36.3594,
+      "lon": 43.1528
+    },
+    {
+      "en": "Tyre",
+      "he": "Tzor (צֹר)",
+      "lat": 33.2705,
+      "lon": 35.2038
+    },
+    {
+      "en": "Sidon",
+      "he": "Tzidon (צִידוֹן)",
+      "lat": 33.56,
+      "lon": 35.375
+    },
+    {
+      "en": "Joppa",
+      "he": "Yafo (יָפוֹ)",
+      "lat": 32.0543,
+      "lon": 34.7516
+    },
+    {
+      "en": "Gaza",
+      "he": "Azzah (עַזָּה)",
+      "lat": 31.5017,
+      "lon": 34.4668
+    },
+    {
+      "en": "Ashkelon",
+      "he": "Ashkelon (אַשְׁקְלוֹן)",
+      "lat": 31.6688,
+      "lon": 34.5743
+    },
+    {
+      "en": "Lachish",
+      "he": "Lachish (לָכִישׁ)",
+      "lat": 31.565,
+      "lon": 34.849
+    },
+    {
+      "en": "Gibeon",
+      "he": "Giv'on (גִּבְעוֹן)",
+      "lat": 31.849,
+      "lon": 35.184
+    },
+    {
+      "en": "En-gedi",
+      "he": "Ein Gedi (עֵין גֶּדִי)",
+      "lat": 31.461,
+      "lon": 35.388
+    },
+    {
+      "en": "Kadesh-barnea",
+      "he": "Kadesh Barnea (קָדֵשׁ בַּרְנֵעַ)",
+      "lat": 30.65,
+      "lon": 34.42
+    },
+    {
+      "en": "Ezion-geber",
+      "he": "Etzyon Gever (עֶצְיוֹן גֶּבֶר)",
+      "lat": 29.55,
+      "lon": 34.95
+    },
+    {
+      "en": "Rabbah",
+      "he": "Rabbath Ammon (רַבַּת עַמּוֹן)",
+      "lat": 31.9539,
+      "lon": 35.9106
+    },
+    {
+      "en": "Haran",
+      "he": "Charan (חָרָן)",
+      "lat": 36.865,
+      "lon": 39.031
+    },
+    {
+      "en": "Ur",
+      "he": "Ur Kasdim (אוּר כַּשְׂדִּים)",
+      "lat": 30.9628,
+      "lon": 46.1031
+    },
+    {
+      "en": "Susa",
+      "he": "Shushan (שׁוּשַׁן)",
+      "lat": 32.189,
+      "lon": 48.2436
+    },
+    {
+      "en": "Tarsus",
+      "he": "Tarshish / Tarsos (Ταρσός)",
+      "lat": 36.9165,
+      "lon": 34.8952
+    },
+    {
+      "en": "Antioch",
+      "he": "Antiocheia (Ἀντιόχεια)",
+      "lat": 36.2021,
+      "lon": 36.1606
+    }
+  ]
+}

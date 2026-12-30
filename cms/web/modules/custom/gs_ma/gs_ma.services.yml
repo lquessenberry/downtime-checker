@@ -1,0 +1,12 @@
+services:
+  logger.channel.gs_ma:
+    parent: logger.channel_base
+    arguments: ['gs_ma']
+  gs_ma.sql:
+    class: Drupal\gs_ma\DrupalSql
+    arguments: ['@database']
+  gs_ma.engine:
+    class: Drupal\gs_ma\Engine\Automation
+    factory: ['Drupal\gs_ma\EngineFactory', 'create']
+    arguments: ['@gs_ma.sql', '@logger.channel.gs_ma']
+  Drupal\gs_ma\Engine\Automation: '@gs_ma.engine'

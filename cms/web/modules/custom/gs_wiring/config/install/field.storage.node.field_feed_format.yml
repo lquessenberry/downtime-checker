@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_feed_format
+field_name: field_feed_format
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: rss
+    label: RSS
+  - value: atom
+    label: Atom
+  - value: json
+    label: JSON Feed
+  - value: gdelt
+    label: GDELT export
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,5 @@
+tokens:
+  version: '1.0.0'
+  css:
+    theme:
+      css/tokens.css: { weight: -10 }

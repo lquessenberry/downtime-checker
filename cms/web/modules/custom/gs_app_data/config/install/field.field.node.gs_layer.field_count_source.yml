@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_count_source
+  - node.type.gs_layer
+  module:
+  - options
+id: node.gs_layer.field_count_source
+field_name: field_count_source
+entity_type: node
+bundle: gs_layer
+label: Count comes from
+description: 'Where the panel&#039;s number comes from: the layer&#039;s own pins, a count endpoint, a fixed number, or no count. <span class="gs-more">Example: <code>features</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

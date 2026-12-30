@@ -1,0 +1,10 @@
+gs_billing.settings:
+  type: config_object
+  label: 'Global Status billing settings'
+  mapping:
+    gateway:
+      type: string
+      label: 'Payment method for new subscriptions (test or manual)'
+    grace_days:
+      type: integer
+      label: 'Days an unpaid subscription keeps access before it expires'

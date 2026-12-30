@@ -1,0 +1,60 @@
+{
+ "items": [
+  {
+   "id": "en",
+   "label": "English"
+  },
+  {
+   "id": "es",
+   "label": "Spanish"
+  },
+  {
+   "id": "fr",
+   "label": "French"
+  },
+  {
+   "id": "de",
+   "label": "German"
+  },
+  {
+   "id": "pt",
+   "label": "Portuguese"
+  },
+  {
+   "id": "ar",
+   "label": "Arabic"
+  },
+  {
+   "id": "ru",
+   "label": "Russian"
+  },
+  {
+   "id": "zh-hans",
+   "label": "Chinese (Simplified)"
+  },
+  {
+   "id": "ja",
+   "label": "Japanese"
+  },
+  {
+   "id": "hi",
+   "label": "Hindi"
+  },
+  {
+   "id": "uk",
+   "label": "Ukrainian"
+  },
+  {
+   "id": "he",
+   "label": "Hebrew"
+  },
+  {
+   "id": "fa",
+   "label": "Persian"
+  },
+  {
+   "id": "tr",
+   "label": "Turkish"
+  }
+ ]
+}

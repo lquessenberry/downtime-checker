@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ui_context
+  - node.type.gs_ui_string
+id: node.gs_ui_string.field_ui_context
+field_name: field_ui_context
+entity_type: node
+bundle: gs_ui_string
+label: Where it appears
+description: 'The screen or file that shows this text, so editors can find it. <span class="gs-more">Example: <code>welcome.js</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

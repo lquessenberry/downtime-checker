@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_count_endpoint
+  - node.type.gs_layer
+id: node.gs_layer.field_count_endpoint
+field_name: field_count_endpoint
+entity_type: node
+bundle: gs_layer
+label: Count endpoint
+description: 'Path or URL that returns {&quot;count&quot;: n} when Count comes from is a count endpoint. Leave empty otherwise. <span class="gs-more">Example: <code>/api/v1/counts/aircraft.json</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

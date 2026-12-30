@@ -1,0 +1,308 @@
+/* gs_admin drawer navigation (admin menu), breadcrumbs, tabs, page actions. */
+.gs-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs-menu__row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--gs-radius);
+}
+
+.gs-menu__link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--gs-3);
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 var(--gs-3);
+  border-radius: var(--gs-radius);
+  color: var(--gs-text);
+  text-decoration: none;
+}
+
+.gs-menu__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-menu__link:hover,
+.gs-menu__toggle:hover {
+  background: var(--gs-hover);
+  color: var(--gs-text-strong);
+}
+
+.gs-menu__link[aria-current="page"],
+.gs-menu__link.is-current-section {
+  background: var(--gs-selected);
+  color: var(--gs-text-strong);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--gs-pulse);
+}
+
+.gs-menu--l0 > .gs-menu__item > .gs-menu__row .gs-i {
+  color: var(--gs-text-muted);
+}
+
+.gs-menu--l0 > .is-active-trail > .gs-menu__row .gs-i,
+.gs-menu__link[aria-current="page"] .gs-i,
+.gs-menu__link.is-current-section .gs-i {
+  color: var(--gs-accent);
+}
+
+.gs-menu__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--gs-radius);
+  background: transparent;
+  color: var(--gs-text-muted);
+}
+
+.gs-menu__toggle .gs-i {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--gs-dur) var(--gs-ease);
+}
+
+.gs-menu__toggle[aria-expanded="true"] .gs-i {
+  transform: rotate(90deg);
+}
+
+.gs-menu--l1,
+.gs-menu--l2 {
+  margin: 2px 0 var(--gs-2) 1.4rem;
+  padding-left: var(--gs-2);
+  border-left: 1px solid var(--gs-line);
+}
+
+.gs-menu--l1 .gs-menu__link,
+.gs-menu--l2 .gs-menu__link {
+  min-height: 2.25rem;
+  font-size: var(--gs-fs-sm);
+}
+
+.gs-menu--l2 {
+  display: none;
+}
+
+/* Phones and tablets: drawer links are full 48px touch targets. */
+.gs-menu__link,
+.gs-menu--l1 .gs-menu__link,
+.gs-menu--l2 .gs-menu__link {
+  min-height: var(--gs-touch);
+}
+
+.gs-menu__toggle {
+  width: var(--gs-touch);
+  height: var(--gs-touch);
+}
+
+/* 64rem+: denser column; rail mode (collapsed) shows icons only. */
+@media (min-width: 64rem) {
+  .gs-menu__link {
+    min-height: 2.5rem;
+  }
+
+  .gs-menu--l1 .gs-menu__link,
+  .gs-menu--l2 .gs-menu__link {
+    min-height: 2.25rem;
+  }
+
+  .gs-menu__toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .gs-nav-is-rail .gs-nav .gs-menu__label,
+  .gs-nav-is-rail .gs-nav .gs-menu__toggle,
+  .gs-nav-is-rail .gs-nav .gs-menu--l1 {
+    display: none;
+  }
+
+  .gs-nav-is-rail .gs-nav .gs-menu__link {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* Breadcrumbs (top bar) */
+.gs-crumbs__list {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--gs-fs-sm);
+  white-space: nowrap;
+}
+
+.gs-crumbs__item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gs-crumbs__item + .gs-crumbs__item::before {
+  margin: 0 var(--gs-2);
+  content: "/";
+  color: var(--gs-line-strong);
+}
+
+.gs-crumbs a {
+  color: var(--gs-text-muted);
+  text-decoration: none;
+}
+
+.gs-crumbs a:hover {
+  color: var(--gs-text-strong);
+  text-decoration: underline;
+}
+
+.gs-crumbs [aria-current] {
+  color: var(--gs-text);
+}
+
+/* Tabs (local tasks): a scrollable strip, swipeable on touch. shell.js sets
+   data-overflow="start|end|both" so fade edges show there is more, and
+   scrolls the active tab into view. */
+.gs-tabs {
+  position: relative;
+  min-width: 0;
+}
+
+.gs-tabs__list {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--gs-1);
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--gs-line);
+  list-style: none;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2.5rem;
+}
+
+.gs-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.gs-tabs[data-overflow="end"] .gs-tabs__list {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-tabs[data-overflow="start"] .gs-tabs__list {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+
+.gs-tabs[data-overflow="both"] .gs-tabs__list {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+
+/* A chevron hint on the overflowing side (decorative; the list itself scrolls). */
+.gs-tabs[data-overflow]::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1px;
+  display: grid;
+  width: 1.5rem;
+  place-items: center;
+  content: "\203A";
+  pointer-events: none;
+  color: var(--gs-text-muted);
+  font-size: 1.25rem;
+}
+
+.gs-tabs[data-overflow="start"]::after {
+  right: auto;
+  left: 0;
+  content: "\2039";
+}
+
+.gs-tabs[data-overflow="both"]::after {
+  content: none;
+}
+
+.gs-tabs__item {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.gs-tabs__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--gs-touch);
+  padding: 0 var(--gs-4);
+  border-bottom: 2px solid transparent;
+  color: var(--gs-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .gs-tabs__link {
+    min-height: var(--gs-target);
+  }
+}
+
+.gs-tabs__link:hover {
+  border-bottom-color: var(--gs-line-strong);
+  color: var(--gs-text-strong);
+}
+
+.gs-tabs__link[aria-current="page"],
+.gs-tabs__item.is-active .gs-tabs__link {
+  border-bottom-color: var(--gs-accent);
+  color: var(--gs-text-strong);
+  font-weight: 600;
+}
+
+.gs-tabs--secondary .gs-tabs__list {
+  margin-top: var(--gs-2);
+  border-bottom: 0;
+}
+
+.gs-tabs--secondary .gs-tabs__link {
+  min-height: 2rem;
+  border: 1px solid var(--gs-line);
+  border-radius: 999px;
+  font-size: var(--gs-fs-sm);
+}
+
+.gs-tabs--secondary .gs-tabs__link[aria-current="page"] {
+  border-color: var(--gs-accent);
+  background: var(--gs-accent-soft);
+}
+
+/* Page actions (local actions) */
+.gs-actions__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-2);
+  margin: 0 0 var(--gs-4);
+  padding: 0;
+  list-style: none;
+}
+
+.gs-btn-action::before {
+  content: "+";
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+}

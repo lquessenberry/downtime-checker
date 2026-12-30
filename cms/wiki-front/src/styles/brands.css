@@ -1,0 +1,251 @@
+/**
+ * Global Bible History (globalbiblehistory.app) brand tokens — extended directly from https://globalbiblehistory.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="globalbiblehistory.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #1E293B;
+  --gs-card-bg: #131b29;
+  --gs-card-hover: #1b2639;
+  --primary: #F8F6F2;
+  --accent: #C28E5C;
+  --accent-line: #C28E5C;
+  --text: #F8F6F2;
+  --muted: #E7E5E4;
+  --glass: rgba(30, 41, 59, 0.5);
+  --glow: rgba(194, 142, 92, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #C28E5C;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * Global Bigfoot Sightings (globalbigfootsightings.app) brand tokens — extended directly from https://globalbigfootsightings.app/
+ * Card surface blends --surface (#14532D) with canvas (#05070d) matching the live hero glass card.
+ */
+:root,
+[data-gs-brand="globalbigfootsightings.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #14532D;
+  --gs-card-bg: #0b2415;
+  --gs-card-hover: #10311d;
+  --primary: #FEF3C7;
+  --accent: #EA580C;
+  --accent-line: #EA580C;
+  --text: #FEF3C7;
+  --muted: #D6D3D1;
+  --glass: rgba(20, 83, 45, 0.4);
+  --glow: rgba(234, 88, 12, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #EA580C;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * Global History (globalhistory.app) brand tokens — extended directly from https://globalhistory.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="globalhistory.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #1F2937;
+  --gs-card-bg: #151b24;
+  --gs-card-hover: #1e2734;
+  --primary: #FAF8F5;
+  --accent: #B45309;
+  --accent-line: #BA611D;
+  --text: #FAF8F5;
+  --muted: #D6D3D1;
+  --glass: rgba(31, 41, 55, 0.5);
+  --glow: rgba(180, 83, 9, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #B45309;
+  --gs-btn-text: #F8FAFC;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * Global Sims (globalsims.app) brand tokens — extended directly from https://globalsims.app/
+ * Card surface blends --surface (#0F766E) with canvas (#05070d) matching the live hero glass card.
+ */
+:root,
+[data-gs-brand="globalsims.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0F766E;
+  --gs-card-bg: #092c2e;
+  --gs-card-hover: #0c393b;
+  --primary: #38BDF8;
+  --accent: #F97316;
+  --accent-line: #F97316;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(15, 118, 110, 0.35);
+  --glow: rgba(56, 189, 248, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #F97316;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * Global Status (globalstatus.app) brand tokens — extended directly from https://globalstatus.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="globalstatus.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0F172A;
+  --gs-card-bg: #0d1424;
+  --gs-card-hover: #131d33;
+  --primary: #0EA5E9;
+  --accent: #10B981;
+  --accent-line: #10B981;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(15, 23, 42, 0.45);
+  --glow: rgba(14, 165, 233, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #0EA5E9;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * Global War History (globalwarhistory.app) brand tokens — extended directly from https://globalwarhistory.app/
+ * Raw --muted (#64748B, 3.96:1 on #0B1120) lifted to #94A3B8 (7.34:1) for readable body captions.
+ */
+:root,
+[data-gs-brand="globalwarhistory.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #1E2022;
+  --gs-card-bg: #131517;
+  --gs-card-hover: #1c1f22;
+  --primary: #94A3B8;
+  --accent: #92400E;
+  --accent-line: #AC6E4A;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(30, 32, 34, 0.55);
+  --glow: rgba(146, 64, 14, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #92400E;
+  --gs-btn-text: #F8FAFC;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * No Globe (noglobe.app) brand tokens — extended directly from https://noglobe.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="noglobe.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #09090B;
+  --gs-card-bg: #0c0d11;
+  --gs-card-hover: #14161b;
+  --primary: #FEF9C3;
+  --accent: #A3E635;
+  --accent-line: #A3E635;
+  --text: #FEF9C3;
+  --muted: #A1A1AA;
+  --glass: rgba(9, 9, 11, 0.5);
+  --glow: rgba(163, 230, 53, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #A3E635;
+  --gs-btn-text: #0B1120;
+  --gs-btn-live-text: #0B1120;
+}
+
+/**
+ * QuietEarth (quietearth.app) brand tokens — extended directly from https://quietearth.app/
+ * No AdSense or advertising libraries are loaded by this theme.
+ */
+:root,
+[data-gs-brand="quietearth.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0A0A0A;
+  --gs-card-bg: #0d100e;
+  --gs-card-hover: #141916;
+  --primary: #22C55E;
+  --accent: #D97706;
+  --accent-line: #D97706;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(10, 10, 10, 0.5);
+  --glow: rgba(34, 197, 94, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #D97706;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}
+
+/**
+ * SDR Mesh (sdr-mesh.app) brand tokens — extended directly from https://sdr-mesh.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="sdr-mesh.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #111827;
+  --gs-card-bg: #111827;
+  --gs-card-hover: #182235;
+  --primary: #F8FAFC;
+  --accent: #F59E0B;
+  --accent-line: #F59E0B;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(17, 24, 39, 0.5);
+  --glow: rgba(245, 158, 11, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #F59E0B;
+  --gs-btn-text: #0B1120;
+  --gs-btn-live-text: #0B1120;
+}

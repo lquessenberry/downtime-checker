@@ -1,0 +1,81 @@
+/* Global Status · Nuke Simulator weapon cards (nuke-picker.js).
+   Reuses .hz-tab / .hz-item / .hz-facts from hazard-sim.css. Keep var(--font). */
+#effects-weapon.nuke-select-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+#nuke-picker-root {
+  position: relative;
+}
+/* Menu chrome and the two-line name/subtitle live in hazard-sim.css (.hz-drop, .hz-item). */
+#nuke-list.hz-list {
+  max-height: none;
+  margin-bottom: 0;
+  gap: 0;
+  overflow: visible;
+}
+/* Facts and history sit at the bottom of the HUD, after Launch Nuke.
+   They scroll with the outer panel instead of trapping touch in a nested scroller. */
+#effects-hud > #nuke-detail {
+  overflow: visible;
+  max-height: none;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  overscroll-behavior: auto;
+}
+#nuke-detail .hz-facts { margin-bottom: 8px; }
+#nuke-history { margin: 0 0 8px; display: grid; gap: 8px; }
+#nuke-history .nuke-hist-row {
+  padding: 6px 0 0;
+  border-top: 1px solid var(--line);
+}
+#nuke-history .nuke-hist-head {
+  margin: 0 0 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text);
+}
+#nuke-history .nuke-hist-sum {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+#nuke-sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+#nuke-sources li {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+#nuke-history .nuke-accidents { margin-top: 8px; }
+#nuke-history .nuke-accidents summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text);
+}
+#nuke-picker-error {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  color: var(--dim);
+  font-size: 11px;
+  line-height: 1.4;
+}
+@media (max-width: 800px) {
+  #effects-hud > #nuke-detail { max-height: none; overflow: visible; }
+}

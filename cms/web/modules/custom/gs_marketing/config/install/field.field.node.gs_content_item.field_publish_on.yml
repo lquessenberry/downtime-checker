@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_publish_on
+  - node.type.gs_content_item
+  module:
+  - datetime
+id: node.gs_content_item.field_publish_on
+field_name: field_publish_on
+entity_type: node
+bundle: gs_content_item
+label: Publish on
+description: The planned publish date and time (UTC). Overdue items show first.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

@@ -1,0 +1,5 @@
+gs_tools.settings:
+  title: 'Tool pages and search settings'
+  description: 'Index text, robots.txt hosts, AI crawlers and ad slots for the public tool pages.'
+  route_name: gs_tools.settings
+  parent: system.admin_config_system

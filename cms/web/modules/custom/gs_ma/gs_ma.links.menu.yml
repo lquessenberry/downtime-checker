@@ -1,0 +1,5 @@
+gs_ma.dashboard:
+  title: 'Marketing automation'
+  description: 'Contacts, campaigns, segments, funnel and revenue per domain. Off unless GS_MA_ENABLED=1.'
+  route_name: gs_ma.dashboard
+  parent: system.admin_reports
