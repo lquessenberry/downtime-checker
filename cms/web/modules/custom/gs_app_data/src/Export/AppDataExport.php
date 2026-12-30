@@ -40,7 +40,6 @@ final class AppDataExport {
     $files['alerts'] = $this->alerts();
     $files['amfm-links'] = ['$schema' => 'schema/amfm-links.schema.json', 'schema_version' => 1,
       'playlist' => '/radio/amfm.m3u', 'stations' => $this->stationLinks()];
-    $files['site-catalogs'] = $this->siteCatalogs();
   }
 
   /**
@@ -636,39 +635,6 @@ final class AppDataExport {
       return $fmt((float) $kt) . ' kt';
     }
     return $fmt($kt / 1000) . ' Mt';
-  }
-
-  /**
-   * 9-domain 2D /app/ Website View catalog registry (site-catalogs.json).
-   *
-   * Reads optional Drupal config overrides (gs_app_data.site_catalogs) merged
-   * over the canonical seed/site_catalogs.json definition.
-   *
-   * @return array<string, mixed>
-   */
-  public function siteCatalogs(): array {
-    $seedPath = dirname(__DIR__, 2) . '/seed/site_catalogs.json';
-    $seed = [];
-    if (is_file($seedPath)) {
-      $decoded = json_decode((string) file_get_contents($seedPath), TRUE);
-      if (is_array($decoded)) {
-        $seed = $decoded;
-      }
-    }
-    $sites = is_array($seed['sites'] ?? NULL) ? $seed['sites'] : [];
-    $override = $this->configFactory->get('gs_app_data.site_catalogs')->get('sites');
-    if (is_array($override)) {
-      foreach ($override as $k => $v) {
-        if (is_array($v)) {
-          $sites[$k] = array_merge($sites[$k] ?? [], $v);
-        }
-      }
-    }
-    return [
-      'schema_version' => 1,
-      'note' => 'Canonical 9-domain 2D /app/ Website View catalog registry managed by Drupal gs_app_data.',
-      'sites' => $sites,
-    ];
   }
 
 }

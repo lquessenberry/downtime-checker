@@ -1,19 +1,21 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 /* Global Status / SDR Mesh — HF Digital Spots, Ham Repeaters & Terrain RF Coverage (GS-248) */
 
 /* Standing rule: every layer icon in the layers list turns green when toggled ON */
 .layer[data-rf-layer][aria-pressed="true"] .swatch,
-.layer[data-rf-layer].on .swatch {
-  background: #12b76a !important;
+.layer[data-rf-layer].on .swatch{
   box-shadow: 0 0 8px rgba(18, 183, 106, 0.7);
 }
-.layer[data-rf-layer][aria-pressed="true"] .layer-mark,
-.layer[data-rf-layer].on .layer-mark {
-  color: #12b76a !important;
-  stroke: #12b76a !important;
+.layer[data-rf-layer][aria-pressed="true"] .swatch:not(#gs-p):not(#gs-p):not(#gs-p),.layer[data-rf-layer].on .swatch:not(#gs-p):not(#gs-p):not(#gs-p){
+  background: #12b76a;
 }
-.layer[data-rf-layer][aria-pressed="true"] .switch,
-.layer[data-rf-layer].on .switch {
-  background: #12b76a !important;
+.layer[data-rf-layer][aria-pressed="true"] .layer-mark:not(#gs-p):not(#gs-p):not(#gs-p),.layer[data-rf-layer].on .layer-mark:not(#gs-p):not(#gs-p):not(#gs-p){
+  color: #12b76a;
+  stroke: #12b76a;
+}
+.layer[data-rf-layer][aria-pressed="true"] .switch:not(#gs-p):not(#gs-p):not(#gs-p),.layer[data-rf-layer].on .switch:not(#gs-p):not(#gs-p):not(#gs-p){
+  background: #12b76a;
 }
 
 /* Floating compact filter bars (HF Spots & Ham Repeaters) */
@@ -37,7 +39,7 @@
   color: #e6edf3;
   font: 12px/1.35 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
-.rf-bar[hidden] { display: none !important; }
+.rf-bar[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 .rf-bar.rf-bar-rep { bottom: 68px; border-color: rgba(251, 191, 36, 0.4); }
 .rf-bar-title {
   font-weight: 700;
@@ -164,18 +166,20 @@
   font: 12px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   overflow: hidden;
 }
-#rf-cov-popup[hidden] { display: none !important; }
+#rf-cov-popup[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 #rf-cov-popup.is-min .rf-cov-body { display: none; }
 #rf-cov-popup.is-min { width: 290px; max-height: none; }
-#rf-cov-popup.is-fullscreen {
-  top: 8px !important;
-  left: 8px !important;
-  right: 8px !important;
-  bottom: 8px !important;
-  width: calc(100vw - 16px) !important;
-  max-width: none !important;
-  max-height: calc(100svh - 16px) !important;
+#rf-cov-popup.is-fullscreen{
   z-index: 9998;
+}
+#rf-cov-popup.is-fullscreen:not(#gs-p):not(#gs-p):not(#gs-p){
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: calc(100vw - 16px);
+  max-width: none;
+  max-height: calc(100svh - 16px);
 }
 .rf-cov-head {
   display: flex;

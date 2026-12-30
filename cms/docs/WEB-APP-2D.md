@@ -10,18 +10,18 @@ All 9 Global Status domains serve their interactive 2D Website View (`/app/`) di
 
 ## `gs_app_data` Sync & Hashed Export Resolution
 
-1. `AppDataExport::alter()` exports `site-catalogs` alongside `layer-status`, `ticker`, `sims`, `nuke`, `alerts`, and `historical-borders`, writing content-hashed filenames (`<key>.<16-hex>.json`) indexed by `/api/v1/app-config.json`.
-2. `gs_app_data.schema.yml` defines the full `gs_app_data.site_catalogs` Drupal 11 config schema. Both `AppDataExport::siteCatalogs()` and `WebAppController::loadSiteCatalog()` merge optional `gs_app_data.site_catalogs` config overrides over `gs_app_data/seed/site_catalogs.json`.
+1. `gs_app_data` keeps exporting `layer-status`, `ticker`, `sims`, `nuke`, `alerts`, and `historical-borders` unchanged, as content-hashed files (`<key>.<16-hex>.json`) indexed by `/api/v1/app-config.json`. `gs_web_app` adds nothing to that export, because every export file needs a schema in `gs_core`.
+2. Per-site settings live in `gs_web_app`: `config/schema/gs_web_app.site_catalogs.schema.yml` defines the `gs_web_app.site_catalogs` config schema. `SiteCatalogs::build()` and `WebAppController::loadSiteCatalog()` merge optional `gs_web_app.site_catalogs` overrides over `gs_web_app/seed/site_catalogs.json`, and `/app/site-catalogs.json` serves the result. If the shared export ever lists `site-catalogs`, the bridge uses that instead.
 3. `js/gs-app-data-bridge.js` fetches `/api/v1/app-config.json` **first**, resolves the exact hashed paths from `appConfig.files[key].path`, and fetches those immutable exports.
 4. **Consistent fallback behavior across all 9 domains:** If `app-config.json` or any hashed export fails (404, 500, network error, or invalid JSON), the bridge logs a non-fatal warning, records `state.errors`, sets `state.source` (`'gs_app_data'`, `'partial_fallback'`, or `'drupal_seed'`), and falls back deterministically to the Drupal-injected `drupalSettings.gsWebApp.catalog` seed without interrupting startup.
 
 ## CMS-Driven Fields Per Brand
 
-Every brand under `gs_app_data.site_catalogs.sites.<site_key>` drives the following rendered 2D `/app/` fields:
+Every brand under `gs_web_app.site_catalogs.sites.<site_key>` drives the following rendered 2D `/app/` fields:
 
 | Brand (`site_key`) | Primary CMS Fields Rendered |
 | --- | --- |
-| `globalstatus` | Drupal content and config (see below); `gs_app_data.site_catalogs` overrides such as `hidden_layers` and `layer_overrides` still apply |
+| `globalstatus` | Drupal content and config (see below); `gs_web_app.site_catalogs` overrides such as `hidden_layers` and `layer_overrides` still apply |
 | `noglobe` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides`, `globe_sidebar_collapsed_on_card_launch` |
 | `quietearth` | `label`, `focus`, `announcement`, `ticker_enabled` + live `ticker`, live `layer-status` badges, `hidden_layers`, `layer_overrides`, `presentation_mode`, `basemaps` |
 | `sdr_mesh` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides`, live `layer-status` badges |
@@ -31,11 +31,12 @@ Every brand under `gs_app_data.site_catalogs.sites.<site_key>` drives the follow
 | `globalwarhistory` | `label`, `focus`, `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides` |
 | `globalbigfootsightings` | `label`, `focus` (`#intro-text`), `announcement`, `presentation_mode`, `basemaps`, `hidden_layers`, `layer_overrides` |
 
-## Caddy Routing & Historical Photography Proxy
+## Globe Link & Historical Photography
 
 - `/app` and `/app/` route through Drupal (`php_server`).
-- `/app/globe` and `/app/globe/` route through `globe-shell.php` alongside `/globe`. Launching `/app/globe/` from any pre-selected layer card appends `?sidebar=collapsed`.
-- Heavy historical photography (`/globalhistory-web/img/*`, `/globalwarhistory-web/img/*`, `/bible-pictures/*`, ~397 MB) stays proxied to `GS_APP_UPSTREAM` in `cms/docker/Caddyfile` so the CMS Docker image and 1 GB Fly volume stay lean.
+- `/app/globe` and `/app/globe/` are a `gs_web_app` route that redirects to the front door's `/globe`, keeping the query string. Launching `/app/globe/` from any pre-selected layer card appends `?sidebar=collapsed`.
+- Heavy historical photography (`/globalhistory-web/img/*`, `/globalwarhistory-web/img/*`, `/bible-pictures/*`, ~397 MB) is passed through by `UpstreamController` from the owning brand's app host in `BrandCatalog`, then `GS_APP_UPSTREAM`. It is off when `GS_APP_UPSTREAM` is unset. `cms/docker/Caddyfile` is unchanged.
+- `FlushPageHooks` marks `/app` as a flush page after the theme's preprocess, without editing `gs_brand_base`.
 
 ## Enabling & Regression Tests
 
@@ -61,7 +62,7 @@ The globalstatus.app Website View is Drupal content. `drush updatedb` (or instal
 - **Settings and interface text**: config `gs_web_app.globalstatus` at `/admin/config/content/website-view`.
 - **Globe layers**: cards are linked to the `gs_layer` node with the same key and hide when that layer is unpublished or not active. `gs_layer` itself is unchanged.
 
-`/app/catalog.json` serves the result immediately after an edit, and the `globalstatus` entry of the `site-catalogs` export is derived from it. Module JS only draws the map and UI from that data; its built-in values are fallbacks.
+`/app/catalog.json` serves the result immediately after an edit, and the `globalstatus` entry of `/app/site-catalogs.json` is derived from it. Module JS only draws the map and UI from that data; its built-in values are fallbacks.
 
 Sites with `gs_apps_control_plane` off are only filled when `gs_app_domain` is globalstatus.app.
 
