@@ -133,6 +133,8 @@ $inner1
 		# Drupal session by dev/login/session-check.php.
 		@gsdevNeedsLogin {
 			not path /user/login /user/login/* /user/password /user/password/* /user/reset /user/reset/*
+			# The App preview frame calls the token-checked preview API without cookies.
+			not path /gs/preview/v1/snapshot /gs/preview/v1/rev
 			not path_regexp ^/sites/[^/]+/files/(css|js)/
 			not path_regexp (?i)^/(core|modules|themes|libraries)/.+[.](css|js|mjs|map|woff2?|ttf|otf|eot)$
 			not path_regexp (?i)^/core/.+[.](svg|png|gif|ico)$
@@ -140,6 +142,17 @@ $inner1
 		forward_auth @gsdevNeedsLogin 127.0.0.1:{$inner} {
 			uri /gs-dev-session-check.php
 		}
+		# Lee's App preview frame: served from this dev host so it can be framed
+		# (dev/preview/app-preview.php). Still behind the Drupal login above.
+		@gsdevAppPreview path /_dev/app-preview /_dev/app-preview/*
+		handle @gsdevAppPreview {
+			rewrite * /gs-dev-app-preview.php?gsdev_path={http.request.uri.path}&{http.request.uri.query}
+			reverse_proxy 127.0.0.1:{$inner} {
+				header_up -Authorization
+				header_down Cache-Control "public" "private"
+			}
+		}
+
 		route @gsdevIndex {
 			header Content-Type "text/html; charset=utf-8"
 			header Cache-Control "private, no-store"
