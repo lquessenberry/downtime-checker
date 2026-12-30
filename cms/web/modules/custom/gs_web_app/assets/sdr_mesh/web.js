@@ -342,6 +342,7 @@ function activeLayers(){return C.layers.filter(isOn);}
 let detailFilter="";
 function sync(force){
  const active=activeLayers();
+ GSMobileView.set(active.length>0);
  for(const l of C.layers){
    const card=document.querySelector('[data-card="'+l.id+'"]');
    if(!card)continue;
@@ -622,10 +623,8 @@ function renderDirectory(){
  $("directory-status").textContent=count+" of "+C.layers.length+" map layers"+(query?' matching “'+query+'”':"");
  if(!count&&!ts.length)$("directory-status").textContent="No layers or tools match your search.";
  $("category-filter").value=category;
- document.querySelectorAll("#nav [data-cat]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cat===category)));
  sync(true);
 }
-$("nav").innerHTML=[["all","All"],...C.groups].map(([g,n])=>'<button type="button" data-cat="'+g+'" aria-pressed="false">'+esc(g==="public"?"Broadcast & networks":g==="sdr"?"Local SDR & ham":g==="community"?"Community":g==="research"?"RF research":g==="space"?"Radio telescopes":g==="tools"?"Tools":n)+'</button>').join("");
 $("category-filter").innerHTML='<option value="all">All categories</option>'+C.groups.map(([g,n])=>'<option value="'+g+'">'+esc(n)+'</option>').join("");
 $("category-filter").onchange=e=>{category=e.target.value;renderDirectory();};
 
@@ -673,10 +672,6 @@ document.addEventListener("click",async e=>{
  if((b=t.closest("[data-item]"))){
    const l=C.byId.get(selected),st=l&&data.get(l.id),it=st&&st.items[Number(b.dataset.item)];
    if(it){map.setView([it.lat,it.lon],Math.max(map.getZoom(),l.key==="celltowers"?10:8));showItem(l,it);}return;
- }
- if((b=t.closest("#nav [data-cat]"))){
-   category=b.dataset.cat;renderDirectory();
-   $(category==="tools"?"tools":"layers").scrollIntoView({behavior:"smooth",block:"start"});return;
  }
  if((b=t.closest("[data-search]"))){
    const id=b.dataset.search;$("search-results").hidden=true;

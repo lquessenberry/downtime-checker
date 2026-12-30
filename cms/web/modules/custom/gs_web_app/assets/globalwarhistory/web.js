@@ -18,12 +18,6 @@
     ["atrocities","Atrocities & Civilian Suffering"],
     ["communism","Communism & Revolutions"]
   ];
-  const QUICK = [
-    ["United States","United States"],["Roman Empire","Rome"],["Greece","Greece"],
-    ["Persia","Persia"],["Britain","Britain"],["France","France"],["Germany","Germany"],
-    ["Russia / USSR","Russia/USSR"],["Ottoman Empire","Ottoman Empire"],["China","China"],
-    ["Japan","Japan"],["Khazar Khaganate","Khazar Khaganate"]
-  ];
   const ALIASES = {
     "United States":"USA US America American",
     "Roman Empire":"Rome Roman Republic",
@@ -76,7 +70,7 @@
   const params=new URLSearchParams(location.search);
 
   /* ---------------- Map ---------------- */
-  const map=L.map("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:2,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:2,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
   map.setView([25,15],2);
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -129,7 +123,10 @@
   map.setMinZoom(window.innerWidth<700?1:2);
   if(window.innerWidth<700)map.setZoom(1);
 
+  let mobilePinsPending=false;
   function renderPins() {
+    if(!GSMobileView.visible()){mobilePinsPending=true;$("leaflet-map").dataset.pins=String(filtered.filter(e=>active.has(e.layer==="History"?"war-web-history":"war-web-conflicts")&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)).length);return;}
+    mobilePinsPending=false;
     pinLayer.clearLayers();
     let count=0;
     for(const e of filtered) {
@@ -150,6 +147,7 @@
   }
 
   function renderExtra() {
+    if(!GSMobileView.visible()){mobilePinsPending=true;return;}
     extraLayer.clearLayers();
     const bounds=map.getBounds().pad(.2);
     for(const id of active) {
@@ -167,6 +165,7 @@
       }
     }
   }
+  GSMobileView.whenVisible(function () { if(mobilePinsPending){renderPins();renderExtra();} });
   map.on("moveend",()=>{if([...active].some(id=>(extraData.get(id)||[]).length>3000))renderExtra();});
 
   const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>';
@@ -399,6 +398,10 @@
     const e=byId.get(id);if(!e)return;
     if(!opts.keepPlaying)stopPlay();
     const request=++entryRequest;
+    if(GSMobileView.phone()&&opts.focus===false&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)) {
+      map.setView([e.lat,e.lon],Math.max(map.getZoom(),6),{animate:false});
+      GSMobileView.show();
+    }
     if(opts.focus!==false) {
       const layer=e.layer==="History"?"war-web-history":"war-web-conflicts";
       if(!active.has(layer))setLayer(layer,true);
@@ -429,6 +432,7 @@
       const a=ev.target.closest("[data-action]");if(!a)return;
       const action=a.dataset.action;
       if(action==="aerial") {
+        GSMobileView.show();
         setBase("satellite");map.setView([e.lat,e.lon],16,{animate:false});
         closeWindow("entry");
         if(!full)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});
@@ -450,6 +454,7 @@
   }
   function play2D(id) {
     const e=byId.get(id);if(!e)return;
+    GSMobileView.show();
     // If filters hide this entry, reset them so the selected location is visible.
     if(!filtered.some(x=>x.id===id))resetFilters(false);
     $("workspace").scrollIntoView({behavior:"auto",block:"start"});
@@ -461,7 +466,7 @@
     const html='<div class="detail-body"><p class="detail-meta">'+esc([p[4],p[3]].filter(Boolean).join(" · "))+'</p>'+
       (p[5]?"<p>"+esc(p[5])+"</p>":"")+'<p>'+esc(l?l.name:"")+'</p><div class="detail-actions"><button type="button" class="btn" id="legacy-aerial">View location in aerial view</button><a class="btn primary" href="/app/globe/?'+esc(q.toString())+'">Open in 3D</a>'+(LP?LP.html({id:layerId,ids:[],title:p[2],fallback:{title:clean(p[2]||""),desc:clean(p[5]||(l?l.desc:"")),date:clean(p[4]||""),location:clean(p[3]||""),categoryLabel:l?l.name:"",lat:Number(p[0]),lon:Number(p[1]),globeUrl:"/app/globe/?"+q.toString()}}):"")+'</div></div>';
     const w=openWindow("legacy",p[2],html,{side:true,width:520,height:420});
-    w.body.querySelector("#legacy-aerial").addEventListener("click",()=>{setBase("satellite");map.setView([p[0],p[1]],16);closeWindow("legacy");});
+    w.body.querySelector("#legacy-aerial").addEventListener("click",()=>{GSMobileView.show();setBase("satellite");map.setView([p[0],p[1]],16);closeWindow("legacy");});
   }
 
   /* ---------------- Cards and filters ---------------- */
@@ -522,8 +527,6 @@
     updateSpecialVisibility();
     const start=filtered.length?state.page*PAGE+1:0;
     $("result-status").textContent="Showing "+start.toLocaleString()+"–"+Math.min(filtered.length,(state.page+1)*PAGE).toLocaleString()+" of "+filtered.length.toLocaleString()+" entries, in chronological order";
-    $("era-nav").innerHTML='<button type="button" class="era-btn" data-era-filter="all" aria-pressed="'+(state.era==="all")+'"><strong>All historical ages</strong><span>'+base.length.toLocaleString()+' entries</span></button>'+
-      eras.map((era,i)=>'<button type="button" class="era-btn" data-era-filter="'+i+'" aria-pressed="'+(String(state.era)===String(i))+'" '+(counts[i]||String(state.era)===String(i)?"":"disabled")+'><strong>'+esc(era.name)+'</strong><span>'+esc(era.range)+" · "+counts[i].toLocaleString()+"</span></button>").join("");
     renderPagination(pages);
     renderPins();
     syncControls();
@@ -620,18 +623,9 @@
     $("country-clear").hidden=!state.country;
     $("category").value=state.category;
     $("era-select").value=String(state.era);
-    $("country-chips").innerHTML='<button type="button" class="chip" data-chip="" aria-pressed="'+(!state.country)+'">Whole world</button>'+
-      QUICK.filter(([c])=>countries.has(c)).map(([c,label])=>'<button type="button" class="chip" data-chip="'+esc(c)+'" aria-pressed="'+(state.country===c)+'">'+esc(label)+'<small>'+countries.get(c)+'</small></button>').join("");
   }
-  $("country-chips").addEventListener("click",e=>{
-    const b=e.target.closest("[data-chip]");if(b)chooseCountry(b.dataset.chip);
-  });
   $("category").addEventListener("change",e=>{state.category=e.target.value;apply({fit:true});});
   $("era-select").addEventListener("change",e=>{state.era=e.target.value;apply({fit:true});});
-  $("era-nav").addEventListener("click",e=>{
-    const b=e.target.closest("[data-era-filter]");if(!b||b.disabled)return;
-    state.era=b.dataset.eraFilter;apply({fit:true});
-  });
 
   let searchTimer=0;
   async function runSearch() {
@@ -728,6 +722,7 @@
       if(requested)legacy.push(requested);
       renderLayers();
       apply({fit:Boolean(state.country||state.category!=="all")});
+      if(legacy.length)GSMobileView.show();
       for(const token of legacy) {
         const id=token.replace(/^x:/,"");
         if(layers.some(l=>l.id===id))await setLayer(id,true);

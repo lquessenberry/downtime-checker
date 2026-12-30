@@ -123,7 +123,7 @@ $assert(str_contains($schemaYml, "featured_cards:"), 'gs_web_app.site_catalogs.s
 $assert(str_contains($schemaYml, "hidden_layers:"), 'gs_web_app.site_catalogs.schema.yml missing hidden_layers mapping');
 
 $libYml = (string) file_get_contents($webAppDir . '/gs_web_app.libraries.yml');
-preg_match_all('/^\s{4,8}((?:assets|js|css)\/[^:]+\.(?:js|css)):/m', $libYml, $matches);
+preg_match_all('/^\s{4,8}((?:assets|js|css|components)\/[^:]+\.(?:js|css)):/m', $libYml, $matches);
 $assert(count($matches[1]) >= 80, 'Expected >= 80 library asset entries, got ' . count($matches[1]));
 foreach ($matches[1] as $relAsset) {
   $assert(is_file($webAppDir . '/' . $relAsset), "Library asset missing on disk: {$relAsset}");

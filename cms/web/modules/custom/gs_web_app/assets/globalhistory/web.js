@@ -19,7 +19,6 @@
     ["empires-regimes","Ottoman Empire & Communist Regimes"],
     ["khazar","Disputed Viewpoints / Khazar Studies"]
   ];
-  const QUICK=["United States","Roman Empire","Greece","Egypt","Mesopotamia","Persia","China","Britain","Ottoman Empire","Khazar Khaganate","Russia / USSR","Germany"];
   const ALIASES={
     "United States":"USA US America",
     "Roman Empire":"Rome Roman Republic",
@@ -86,7 +85,7 @@
 
   // Map
   const shell=$("map-shell");
-  const map=L.map("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
   map.setView([25,10],2);
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -123,7 +122,10 @@
   });
 
   function mapEntries(){return state.era<0?filtered:filtered.filter(e=>e.era===state.era);}
+  var mobilePinsPending=false;
   function renderPins(){
+    if(!GSMobileView.visible()){mobilePinsPending=true;var n=mapEntries().length;$("map-count").textContent=n.toLocaleString()+" locations · Gold: History · Teal: Archaeology";shell.dataset.pins=String(n);return;}
+    mobilePinsPending=false;
     pins.clearLayers();
     const list=mapEntries();
     for(const e of list){
@@ -139,6 +141,7 @@
     $("map-count").textContent=list.length.toLocaleString()+" locations · Gold: History · Teal: Archaeology";
     shell.dataset.pins=String(list.length);
   }
+  GSMobileView.whenVisible(function () { if (mobilePinsPending) renderPins(); });
   function fitMap(){
     const list=mapEntries();
     if(!list.length){map.setView([25,10],2);return;}
@@ -209,7 +212,7 @@
     const shown=mapEntries();
     $("result-count").textContent=shown.length.toLocaleString()+" of "+entries.length.toLocaleString()+" entries";
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
-    renderChips();renderEraNav();renderEras();renderPins();
+    renderEraNav();renderEras();renderPins();
     renderHistoryLayerLaunchers();
     renderViewpoints();
     if(presentation)closePresentation();
@@ -228,21 +231,12 @@
     history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);
   }
 
-  function renderChips(){
-    const list=QUICK.filter(n=>nations.has(n));
-    $("country-chips").innerHTML='<button type="button" class="chip" data-country="" aria-pressed="'+(!state.country)+'">Whole world</button>'+
-      list.map(n=>'<button type="button" class="chip" data-country="'+esc(n)+'" aria-pressed="'+(state.country===n)+'">'+esc(n)+'</button>').join("");
-  }
   function chooseCountry(n){
     state.country=n;
     $("country-search").value=n;
     closeCountries();
     apply();
   }
-  $("country-chips").addEventListener("click",ev=>{
-    const b=ev.target.closest("[data-country]");
-    if(b)chooseCountry(b.dataset.country);
-  });
 
   let countryOptions=[],highlight=-1;
   function closeCountries(){
@@ -414,6 +408,7 @@
     $("pres-play").textContent="Play";$("pres-play").setAttribute("aria-pressed","false");
   }
   function closePresentation(){
+    GSMobileView.set(false);
     stopPlay();presentation=null;$("presentation").hidden=true;selectedLayer.clearLayers();
   }
   function showPresentation(){
@@ -432,6 +427,7 @@
     let index=id?list.findIndex(e=>e.id===id):0;
     if(id&&index<0){list=[byId.get(id)];index=0;}
     if(!list.length)return;
+    GSMobileView.show();
     stopPlay();presentation={list,index};
     showPresentation();
     $("map-section").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
@@ -594,8 +590,6 @@
     }
     const section=$("khazar-section");
     if(section)section.hidden=shown.length===0;
-    const nav=$("khazar-nav");
-    if(nav)nav.hidden=shown.length===0;
   }
   // Disputed viewpoints
   function debateHTML(v,prefix){

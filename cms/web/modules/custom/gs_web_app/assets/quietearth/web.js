@@ -45,7 +45,8 @@
 
   // ---------------- Leaflet map ----------------
   const wrap=$("map-wrap"),canvas=$("map"),ctx=canvas.getContext("2d");
-  const map=L.map("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  let mobileCityMap=false;
   map.createPane("qeRaster");map.getPane("qeRaster").style.zIndex=350;map.getPane("qeRaster").style.pointerEvents="none";
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -194,6 +195,7 @@
 
   let rendered=0;
   function draw(){
+    if(!GSMobileView.visible())return;
     transform();
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const sh=shifts();
@@ -780,7 +782,6 @@
     category=CATS[g]?g:"";limit=60;
     $("category-filter").value=category;
     fillSubs();renderDirectory();
-    document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.nav===category));
     if(scroll)$("layers").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function fillSubs(){
@@ -803,6 +804,8 @@
   }
   function renderPanel(){
     const has=active.size>0;
+    if(has)mobileCityMap=false;
+    GSMobileView.set(has||mobileCityMap);
     $("panel-active").hidden=!has;
     if(!has)return;
     $("active-list").innerHTML=Array.from(active.values()).map(s=>'<div class="active-chip '+(s.L.id===selected?"selected":"")+'"><button type="button" class="select-layer" data-select="'+esc(s.L.id)+'"><span style="color:#22c55e" aria-hidden="true">●</span> '+esc(s.L.name)+'</button><button type="button" class="remove-layer" data-remove="'+esc(s.L.id)+'" aria-label="Turn off '+esc(s.L.name)+'">×</button></div>').join("");
@@ -995,6 +998,7 @@
       renderDirectory();enable(id,{scroll:true});return;
     }
     if(t.dataset.cityLat){
+      mobileCityMap=true;GSMobileView.show();
       map.setView([Number(t.dataset.cityLat),Number(t.dataset.cityLon)],11);
       $("search-results").hidden=true;$("search").value="";renderDirectory();scrollToMap();return;
     }
@@ -1079,8 +1083,6 @@
       byId=new Map(layers.map(l=>[l.id,l]));
       $("catalog-count").textContent=layers.length+" layers in "+Object.keys(CATS).filter(g=>layers.some(l=>l.group===g)).length+" categories";
       $("category-filter").innerHTML='<option value="">All categories</option>'+Object.entries(CATS).map(([g,c])=>'<option value="'+g+'">'+esc(c[0])+'</option>').join("");
-      $("nav").innerHTML='<button type="button" class="nav-link active" data-nav="">All layers</button>'+Object.entries(CATS).map(([g,c])=>'<button type="button" class="nav-link" data-nav="'+g+'">'+esc(c[0])+'</button>').join("");
-      $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
       renderCards();fillSubs();renderDirectory();
       const q=new URLSearchParams(location.search);
       if(q.get("base"))setBase(q.get("base"));
