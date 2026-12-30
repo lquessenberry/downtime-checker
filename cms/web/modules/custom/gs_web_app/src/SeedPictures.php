@@ -309,6 +309,10 @@ final class SeedPictures {
     'l:gibs-smap-l1-passive-enhanced-brightness-temp-fore-v-rfi' => '76c8196870cc33615281df75d6324d864037a4bfb0afe0c07ebeddfae7e04248',
     'l:gibs-smap-l3-passive-day-soil-moisture' => '5d6ccf5dd4fdc4bf0b3b45cbdfa4c6415fc54540830cf1bd090351f906d9bdb9',
     'l:gibs-smap-l3-passive-enhanced-day-soil-moisture' => 'ef101068b7bc259768c6c63f9dacee832945c98d1a1030aaf611814012b645c7',
+    'l:gibs-airs-precipitation-day' => 'de67a81614e8a55d0961f320292f5c13eb9aee974e0b8ab01f3fdff9538c6294',
+    'l:nc-goes-water-vapor-imagery' => '33df21d4d1120348c1ab9e96f114d7e1af591a7b4f8f87794b6adb4a4e27f3ce',
+    'l:gibs-airs-l2-relativehumidity-500hpa-day' => '79d7d0f50c2d5eb13c12b9b6d3754e779030b9e6b201c12c862b5962198b405c',
+    'l:gibs-airs-l2-relativehumidity-500hpa-night' => 'fe1f979b2a5a16768f92f708fed145f32285a4a5d8697a3d8d4e158c01bb2649',
   ];
 
   /**

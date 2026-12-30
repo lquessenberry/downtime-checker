@@ -152,10 +152,10 @@
   "gibs-airs-precipitation-day": {
     "layer": "Global AIRS Aqua · Precipitation Estimate (Day)",
     "subject": "precip",
-    "file": "File:NOAAS Rainier (S 221) diver boat Ofu 2023.png",
-    "source": "https://commons.wikimedia.org/wiki/File:NOAAS_Rainier_(S_221)_diver_boat_Ofu_2023.png",
-    "license": "Public domain",
-    "artist": "NOAA Fisheries/Dama Torres-Puliza",
+    "file": "File:Purple rain on roof.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Purple_rain_on_roof.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
   },
@@ -242,20 +242,20 @@
   "nc-goes-water-vapor-imagery": {
     "layer": "GOES East & West Water Vapor Imagery",
     "subject": "humidity",
-    "file": "File:Archispirostreptus gigas1.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Archispirostreptus_gigas1.jpg",
-    "license": "CC0",
-    "artist": "Nelynnnnn",
+    "file": "File:Desna river Vinn meadow 2019 G01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Desna_river_Vinn_meadow_2019_G01.jpg",
+    "license": "Public domain",
+    "artist": "George Chernilevsky",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
   },
   "gibs-airs-l2-relativehumidity-500hpa-night": {
     "layer": "Global AIRS Aqua · Relative Humidity (500 hPa, Night)",
     "subject": "humidity_night",
-    "file": "File:Sunrise above Earth's horizon begins illuminating a cloudy Indian Ocean (iss072e838362).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_above_Earth%27s_horizon_begins_illuminating_a_cloudy_Indian_Ocean_(iss072e838362).jpg",
-    "license": "Public domain",
-    "artist": "NASA Johnson Space Center",
+    "file": "File:Fog During Night in Gajsinghpur.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fog_During_Night_in_Gajsinghpur.jpg",
+    "license": "CC0",
+    "artist": "Gillisking",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
   },
@@ -1212,10 +1212,10 @@
   "gibs-airs-l2-relativehumidity-500hpa-day": {
     "layer": "Global AIRS Aqua · Relative Humidity (500 hPa, Day)",
     "subject": "humidity",
-    "file": "File:A drop of dew on a clover.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:A_drop_of_dew_on_a_clover.jpg",
+    "file": "File:Grassy Hillside In Fog (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grassy_Hillside_In_Fog_(Unsplash).jpg",
     "license": "CC0",
-    "artist": "MilkyWay's Stars",
+    "artist": "James McGill iamjamesmcgill",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
   },
