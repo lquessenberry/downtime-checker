@@ -7629,6 +7629,8 @@ window.GsaMap = {
     if (welcome) welcome.setAttribute("aria-labelledby", "welcome-title");
     syncGridTesterButton();
   },
+  // pin= deep links (map-link.js) open the pin card through this; it was never exported, so pin cards never opened.
+  showCard: (html) => fillSelected(html),
 };
 
 // On phones, move the simulator reopen icons (nuke mushroom, blast rings,
