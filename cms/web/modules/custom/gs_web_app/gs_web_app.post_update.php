@@ -249,3 +249,15 @@ function gs_web_app_post_update_us_history_mexican_korea_vietnam(&$sandbox): str
   }
   return $message;
 }
+
+/**
+ * Applies the United States history revisions and source fields to items that
+ * still hold an earlier seeded version, including sites imported from the seed
+ * before the first Library of Congress batch. Edited items are skipped and
+ * logged.
+ */
+function gs_web_app_post_update_us_history_seed_hash_repair(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySources();
+  return $message;
+}
