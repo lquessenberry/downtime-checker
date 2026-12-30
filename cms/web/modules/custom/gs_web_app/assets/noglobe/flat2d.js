@@ -348,11 +348,9 @@
     isDestroyed: function () { return false; }
   };
 
-  var base = null;
+  var base = loadImage("/assets/flat-earth/blue-marble-2048.webp?v=" + V);
   var countries = null;
   var countryPath = null;
-  GSMobileView.whenVisible(function () {
-  base = loadImage("/assets/flat-earth/blue-marble-2048.webp?v=" + V);
   fetch("/geo/countries.geojson?v=" + V).then(function (r) { return r.json(); }).then(function (d) {
     countries = d.features || [];
     countryPath = new Path2D();
@@ -373,7 +371,6 @@
     });
     request();
   }).catch(function () { /* The aerial base map remains available. */ });
-  });
 
   var imageCache = {};
   function cached(src) {
@@ -501,7 +498,6 @@
   var extraDraw = [];
   var tiles = window.NGTiles ? window.NGTiles({ R: R, RIM: RIM, fromScreen: fromScreen, request: request }) : null;
   function render() {
-    if (!GSMobileView.visible()) return;
     var rect = canvas.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1) return;
     W = Math.round(rect.width); H = Math.round(rect.height);
