@@ -20,6 +20,7 @@ function gs_web_app_install(bool $is_syncing): void {
     \Drupal\gs_web_app\ScriptureConnections::install();
     \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
     \Drupal\gs_web_app\HistoryAtlasConfig::installConfig();
+    \Drupal\gs_web_app\BibleStudies::install();
   }
 }
 

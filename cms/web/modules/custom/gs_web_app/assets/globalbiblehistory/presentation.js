@@ -29,6 +29,7 @@ async function refreshCatalog(){
      const c=await res.json();
      if(c&&c.layers){
        if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(c);
+       if(window.GsBibleStudies)window.GsBibleStudies.addTo(c);
        S.catalog=c;
        if(R.catalog){
          Object.assign(R.catalog.layers,c.layers);
@@ -1351,6 +1352,7 @@ function openPlayer(){
 }
 function closePlayer(){
  const d=S.dialog;if(!d)return;
+ const back=S.layerReturn&&window.GsSalvation&&window.GsSalvation.owns(d.getAttribute('data-sp-layer'))?S.index:-1;
  stopAuto();
  disposeVisual($('.sp-timeline',d));
  if(native()===document.documentElement)exitNative();
@@ -1364,6 +1366,7 @@ function closePlayer(){
    if(ret.trigger&&ret.trigger.isConnected){try{ret.trigger.focus({preventScroll:true});}catch(e){}}
    if(Math.abs(window.scrollY-ret.y)>1)window.scrollTo(window.scrollX,ret.y);
  }
+ if(back>=0)window.GsSalvation.returned(back);
  if(embedded)window.parent.postMessage({type:'gbh-presentation-close'},location.origin);
 }
 function selectedFrom(el){
@@ -1471,6 +1474,7 @@ document.addEventListener('change',e=>{
 window.addEventListener('keydown',e=>{
  if(!S.dialog)return;
  const t=e.target;
+ if(window.GsSalvation&&window.GsSalvation.stageKey(e)){e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.key==='Escape'){
    e.preventDefault();e.stopImmediatePropagation();
    if(S.timelineFull)toggleTimelineFull(false);

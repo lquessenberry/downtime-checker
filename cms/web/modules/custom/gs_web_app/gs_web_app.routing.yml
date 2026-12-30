@@ -61,3 +61,10 @@ gs_web_app.words_of_christ_settings:
     _permission: 'administer gs app data'
   options:
     _admin_route: TRUE
+gs_web_app.bible_studies:
+  path: '/app/bible-studies.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\BibleStudiesController::json'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

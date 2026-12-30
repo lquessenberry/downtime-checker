@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Salvation guided study'
+status: stable
+description: 'The What Must I Do to Be Saved guided study on the globalbiblehistory.app Website View: the home page band, the header link, the nine-step full-screen study and its Presentation Mode scene. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
