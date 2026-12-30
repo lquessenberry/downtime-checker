@@ -358,7 +358,7 @@ final class HistoryAtlas {
         $before[$field] = $value;
       }
       $knownSeeds = [self::seedHash($before), self::seedHash($s)];
-      foreach ([self::batchOneSnapshot(), self::jacksonSnapshot()] as $snapshot) {
+      foreach ([self::batchOneSnapshot(), self::jacksonSnapshot(), self::moneySnapshot()] as $snapshot) {
         if (isset($snapshot[$key])) {
           $knownSeeds[] = self::seedHash($snapshot[$key]);
         }
@@ -453,6 +453,22 @@ final class HistoryAtlas {
       Cache::invalidateTags(self::tags());
     }
     return "History atlas: source fields set on {$changed} items; skipped " . count($skipped) . ' edited items.';
+  }
+
+  /**
+   * Seed rows as they were after the Money & Banking in America batch.
+   */
+  private static function moneySnapshot(): array {
+    static $rows = NULL;
+    if ($rows === NULL) {
+      $file = DRUPAL_ROOT . '/' . self::path() . 'us-seed-money.json';
+      $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+      $rows = [];
+      foreach ((array) ($doc['items'] ?? []) as $row) {
+        $rows[$row['site'] . ':' . $row['id']] = $row;
+      }
+    }
+    return $rows;
   }
 
   /**

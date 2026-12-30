@@ -865,5 +865,333 @@
    "rights": "No known restrictions on publication.",
    "catalog_id": "loc:2016806268"
   }
+ ],
+ "globalhistory:us-war-mexican-american": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2014655087/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2014655087"
+  }
+ ],
+ "globalhistory:us-battle-of-palo-alto": [
+  {
+   "source_url": "https://www.loc.gov/item/2003670127/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2003670127"
+  }
+ ],
+ "globalhistory:us-battle-of-buena-vista": [
+  {
+   "source_url": "https://www.loc.gov/item/2003656454/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2003656454"
+  }
+ ],
+ "globalhistory:us-siege-of-veracruz": [
+  {
+   "source_url": "https://www.loc.gov/item/94505112/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:94505112"
+  }
+ ],
+ "globalhistory:us-battle-of-cerro-gordo": [
+  {
+   "source_url": "https://www.loc.gov/item/2004664062/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2004664062"
+  }
+ ],
+ "globalhistory:us-battle-of-chapultepec": [
+  {
+   "source_url": "https://www.loc.gov/item/90708822/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:90708822"
+  }
+ ],
+ "globalhistory:us-treaty-of-guadalupe-hidalgo": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2017896497/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2017896497"
+  }
+ ],
+ "globalhistory:us-paris-peace-accords": [
+  {
+   "source_url": "https://www.loc.gov/item/2016651712/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016651712"
+  }
+ ],
+ "globalhistory:us-fall-of-saigon": [
+  {
+   "source_url": "https://www.loc.gov/item/2025160321/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2025160321"
+  }
+ ],
+ "globalhistory:us-indian-wars": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/94500412/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:94500412"
+  }
+ ],
+ "globalwarhistory:us-indian-wars": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2004672097/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2004672097"
+  }
+ ],
+ "globalhistory:us-gulf-war": [
+  {
+   "source_url": "https://catalog.archives.gov/id/545293184",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:545293184"
+  }
+ ],
+ "globalwarhistory:war-korean-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:battle-of-inchon": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:battle-of-chosin-reservoir": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:treaty-korean-armistice-agreement": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:war-vietnam-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalwarhistory:tet-offensive": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalhistory:us-part2-gulf-of-tonkin-resolution": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalwarhistory:war-mexican-american-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:treaty-treaty-of-guadalupe-hidalgo": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-palo-alto": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-buena-vista": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:siege-of-veracruz": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-cerro-gordo": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-chapultepec": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-monterrey": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-annexation-of-texas": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-wilmot-proviso": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-gadsden-purchase": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-dawes-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/dawes-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5641587"
+  }
+ ],
+ "globalhistory:atrocity-036": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:sand-creek-massacre": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:fetterman-fight": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:battle-of-the-washita-river": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:modoc-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:battle-of-little-bighorn": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:battle-of-bear-paw": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:wounded-knee-massacre": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalhistory:us-compromise-of-1850": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/compromise-of-1850",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:306270"
+  }
+ ],
+ "globalhistory:modern-monroe-doctrine-1823": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/monroe-doctrine",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:306420"
+  }
+ ],
+ "globalhistory:us-kansas-nebraska-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/kansas-nebraska-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1501722"
+  }
+ ],
+ "globalhistory:us-dred-scott-decision": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/dred-scott-v-sandford",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:301673"
+  }
+ ],
+ "globalhistory:us-brown-v-board-of-education": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1656510"
+  }
  ]
 }

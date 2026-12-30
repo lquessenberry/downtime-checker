@@ -218,3 +218,17 @@ function gs_web_app_post_update_us_history_money_banking(&$sandbox): string {
   }
   return $message;
 }
+
+/**
+ * Imports the Mexican-American War, Vietnam milestones, Indian Wars and Gulf
+ * War entries, and applies sourced revisions to Korea, Vietnam, Gulf War,
+ * Indian Wars, Mexican-American War and document items, unless editors have
+ * changed them.
+ */
+function gs_web_app_post_update_us_history_mexican_korea_vietnam(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}
