@@ -1,0 +1,19 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'KJV Study Reader'
+status: stable
+description: 'Full King James Version + Apocrypha Bible study reader with 5-mode search, Webster 1828 & Strongs Hebrew/Greek click-a-word study panel, dedicated dictionary, Matthew Henry commentary, and red-letter Words of Christ.'
+group: 'Global Bible History'
+props:
+  type: object
+  additionalProperties: false
+  properties:
+    api_base:
+      type: string
+      title: 'API Base URL'
+      default: '/app/kjv-study'
+libraryOverrides:
+  css:
+    component:
+      kjv-study-reader.css: {}
+  js:
+    kjv-study-reader.js: { attributes: { defer: true } }

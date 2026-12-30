@@ -1,0 +1,3 @@
+Webster's American Dictionary of the English Language (1828)
+Source CSV: https://github.com/akaitsurugi/webster1828 (CC BY-SA 4.0)
+Original work by Noah Webster (1828) is public domain.

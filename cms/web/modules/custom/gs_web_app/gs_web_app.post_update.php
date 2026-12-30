@@ -32,3 +32,10 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
 }
+
+/**
+ * Installs default KJV Study Reader config without overwriting editor edits.
+ */
+function gs_web_app_post_update_kjv_study_config(array &$sandbox): string {
+  return \Drupal\gs_web_app\KjvStudyConfig::installConfig();
+}

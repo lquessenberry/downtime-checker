@@ -1,0 +1,5 @@
+words_of_christ_color: '#f54040'
+default_book: Genesis
+default_chapter: 1
+max_search_hits: 1000
+default_proximity_window: 5

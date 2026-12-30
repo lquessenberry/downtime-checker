@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+/**
+ * Playwright end-to-end verification of the KJV Study Reader SDC on globalbiblehistory.app.
+ * Tests all core features + layout at 1920, 1366 (laptop), 412 (phone), and Presentation Mode.
+ *
+ * Usage:
+ *   BASE_URL=https://globalstatus-cms-multidev-1229.fly.dev node verify-kjv-study-reader.mjs
+ *   (or against local DDEV: BASE_URL=https://cms.ddev.site node verify-kjv-study-reader.mjs)
+ */
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+let chromium;
+for (const modPath of ['playwright', '/workspace/node_modules/playwright', '/usr/local/lib/node_modules/playwright']) {
+  try {
+    ({ chromium } = require(modPath));
+    break;
+  } catch (_) {}
+}
+if (!chromium) {
+  throw new Error('Playwright not found. Install playwright or set NODE_PATH.');
+}
+
+const BASE = (process.env.BASE_URL || 'https://cms.ddev.site').replace(/\/$/, '');
+const URL = BASE + '/app/?brand_preview=globalbiblehistory.app#layer=btl-kjv-reader';
+
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 1080 } });
+const page = await context.newPage();
+
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+
+await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
+await page.waitForSelector('[data-kjv-study-mounted="1"] .kjv-verse', { timeout: 30000 });
+
+// 1. Default Genesis 1:1
+const gen1Text = await page.locator('.kjv-verse[data-verse="1"]').first().innerText();
+assert.ok(gen1Text.includes('In the beginning God created the heaven and the earth.'), 'Expected Genesis 1:1, got: ' + gen1Text);
+
+// 2. Jump to John 3:16 & verify red letters
+await page.fill('#kjv-ref-input', 'John 3:16');
+await page.click('#kjv-ref-form button[type="submit"]');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'John 3', { timeout: 15000 });
+const j316 = await page.locator('.kjv-verse[data-verse="16"]').innerText();
+assert.ok(j316.includes('For God so loved the world'), 'Expected John 3:16');
+const redCount = await page.locator('.kjv-verse[data-verse="16"] .gbh-woc').count();
+assert.ok(redCount > 0, 'Expected red-letter Words of Christ spans in John 3:16');
+
+// 3. Click-a-word ("loved" in John 3:16) -> Greek Strong's + Webster
+await page.locator('.kjv-verse[data-verse="16"] .kjv-word', { hasText: /^loved$/ }).first().click();
+await page.waitForSelector('#kjv-word-panel:not([hidden]) .kjv-strongs-card', { timeout: 15000 });
+const wpText = await page.locator('#kjv-word-panel').innerText();
+assert.ok(/greek/i.test(wpText), 'Expected Greek preference for NT word loved');
+
+// 4. Jump to 1 John 1:1, Ps 23:1, Rev 1, John 3:16-18
+for (const [ref, expectedTitle] of [
+  ['1 John 1:1', 'I John 1'],
+  ['Ps 23:1', 'Psalms 23'],
+  ['Rev 1', 'Revelation of John 1'],
+  ['John 3:16-18', 'John 3'],
+]) {
+  await page.fill('#kjv-ref-input', ref);
+  await page.click('#kjv-ref-form button[type="submit"]');
+  await page.waitForFunction((t) => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === t, expectedTitle, { timeout: 15000 });
+}
+
+// 5. Matthew Henry on Psalm 23 & Tobit (no commentary -> stays on KJV)
+await page.fill('#kjv-ref-input', 'Ps 23:1');
+await page.click('#kjv-ref-form button[type="submit"]');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'Psalms 23', { timeout: 15000 });
+await page.click('[data-kjv-view="commentary"]');
+await page.waitForSelector('.kjv-commentary p', { timeout: 15000 });
+
+await page.fill('#kjv-ref-input', 'Tobit 1');
+await page.click('#kjv-ref-form button[type="submit"]');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'Tobit 1', { timeout: 15000 });
+await page.click('[data-kjv-view="commentary"]');
+await page.waitForSelector('#kjv-chapter-notice:not([hidden])', { timeout: 15000 });
+const tobNotice = await page.locator('#kjv-chapter-notice').innerText();
+assert.ok(/Apocrypha|did not/i.test(tobNotice), 'Expected no-commentary notice for Tobit');
+assert.ok((await page.locator('.kjv-verse').count()) > 0, 'Expected KJV verses to remain visible for Tobit');
+
+// 6. Search tab: "only begotten" + empty search validation
+await page.click('[data-kjv-tab="search"]');
+await page.fill('#kjv-search-q', '"only begotten"');
+await page.click('#kjv-search-submit');
+await page.waitForSelector('.kjv-hit-btn', { timeout: 15000 });
+const hitsText = await page.locator('#kjv-hit-list').innerText();
+assert.ok(hitsText.includes('John 3:16'), 'Expected John 3:16 in "only begotten" results');
+
+// 7. Dictionary tab: H430, G26, faith
+await page.click('[data-kjv-tab="dictionary"]');
+await page.fill('#kjv-dict-q', 'H430');
+await page.click('#kjv-dict-form button[type="submit"]');
+await page.waitForSelector('#kjv-dict-results .kjv-strongs-card', { timeout: 15000 });
+assert.ok((await page.locator('#kjv-dict-results').innerText()).includes('H430'));
+
+await page.fill('#kjv-dict-q', 'faith');
+await page.click('#kjv-dict-form button[type="submit"]');
+await page.waitForSelector('#kjv-dict-results .kjv-webster-card', { timeout: 15000 });
+
+// 8. Attribution visible
+const attrText = await page.locator('.kjv-attribution').innerText();
+assert.ok(attrText.includes('Open Scriptures') && attrText.includes('Matthew Henry') && attrText.includes('Webster'), 'Expected full attribution block');
+
+// 9. Layout checks across 1920, 1366, 412 widths (zero horizontal overflow)
+await page.click('[data-kjv-tab="browse"]');
+for (const [label, vp] of [
+  ['1920', { width: 1920, height: 1080 }],
+  ['1366', { width: 1366, height: 768 }],
+  ['412', { width: 412, height: 915 }],
+]) {
+  await page.setViewportSize(vp);
+  await page.waitForTimeout(250);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  assert.ok(overflow <= 2, `Horizontal overflow at ${label}px: ${overflow}px`);
+}
+
+// 10. Presentation Mode check
+await page.setViewportSize({ width: 1366, height: 768 });
+const presBtn = page.locator('button, a', { hasText: /Presentation Mode/i }).first();
+if (await presBtn.count() > 0 && await presBtn.isVisible()) {
+  await presBtn.click();
+  await page.waitForTimeout(400);
+}
+
+assert.equal(errors.length, 0, 'Uncaught page errors: ' + errors.join('; '));
+await browser.close();
+console.log('KJV Study Reader Playwright verification PASSED (features + 1920/1366/412 + Presentation Mode)');

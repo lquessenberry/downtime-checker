@@ -1,0 +1,732 @@
+/* KJV Study Reader SDC — styled natively in the globalbiblehistory.app theme.
+ * Uses site CSS variables (--bg, --panel, --panel2, --line, --gold, --gold2, --text, --muted)
+ * and --gbh-words-of-christ (fallback #f54040). Zero !important rules. */
+
+:root {
+  --gbh-words-of-christ: #f54040;
+}
+
+.kjv-study-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text, #e8edf6);
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Header + Tabs */
+.kjv-study-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--panel, #0d1628);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 12px;
+}
+
+.kjv-study-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kjv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #22304c);
+  background: var(--panel2, #111d33);
+  color: var(--text, #e8edf6);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kjv-tab:hover {
+  border-color: var(--gold, #e2b857);
+  background: #172540;
+}
+
+.kjv-tab.is-active {
+  color: #1c1405;
+  background: linear-gradient(180deg, #f1d388, #d3a542);
+  border-color: #f3d58a;
+}
+
+.kjv-ref-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.kjv-ref-input,
+.kjv-input,
+.kjv-select {
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #31436a;
+  background: #08101f;
+  color: var(--text, #e8edf6);
+  font-size: 14px;
+  min-width: 0;
+}
+
+.kjv-ref-input,
+.kjv-input {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.kjv-ref-input:focus,
+.kjv-input:focus,
+.kjv-select:focus {
+  border-color: var(--gold, #e2b857);
+  outline: none;
+}
+
+.kjv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid #3a4d70;
+  background: #13213a;
+  color: var(--text, #e8edf6);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.kjv-btn:hover:not(:disabled) {
+  border-color: var(--gold, #e2b857);
+  background: #1b2c49;
+}
+
+.kjv-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.kjv-btn-gold {
+  background: linear-gradient(180deg, #f1d388, #d3a542);
+  color: #1c1405;
+  border-color: #f3d58a;
+}
+
+.kjv-btn-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f6dc95, #ddb04d);
+  color: #1c1405;
+}
+
+.kjv-btn-sm {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+/* Status / validation banner */
+.kjv-notice {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #4d3d1c;
+  background: #1d170b;
+  color: #f6e3ad;
+  font-size: 13.5px;
+}
+
+.kjv-notice.is-error {
+  border-color: #7c2d2d;
+  background: #251014;
+  color: #fecaca;
+}
+
+/* Main workspace grid: main content + persistent Word Study side panel */
+.kjv-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.kjv-workspace.word-closed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Browse layout: book sidebar + reading pane */
+.kjv-browse-grid {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.kjv-book-sidebar {
+  background: var(--panel, #0d1628);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 12px;
+  padding: 10px;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.kjv-section-group {
+  margin-bottom: 10px;
+}
+
+.kjv-section-group summary {
+  cursor: pointer;
+  padding: 6px 8px;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold2, #f3d58a);
+  letter-spacing: 0.3px;
+  border-radius: 6px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kjv-section-group summary:hover {
+  background: var(--panel2, #111d33);
+}
+
+.kjv-book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.kjv-book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text, #e8edf6);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.kjv-book-item:hover {
+  background: var(--panel2, #111d33);
+}
+
+.kjv-book-item.is-active {
+  background: #1b2c49;
+  color: var(--gold2, #f3d58a);
+  font-weight: 600;
+}
+
+.kjv-book-chcount {
+  font-size: 11.5px;
+  color: var(--muted, #9aa8c0);
+  flex-shrink: 0;
+}
+
+/* Reader Card */
+.kjv-reader-card,
+.kjv-panel-card {
+  background: var(--panel, #0d1628);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 12px;
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+.kjv-chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line, #22304c);
+}
+
+.kjv-chapter-title {
+  margin: 0;
+  font-family: Cinzel, Georgia, serif;
+  font-size: clamp(19px, 2.1vw, 25px);
+  color: #f6e3ad;
+}
+
+.kjv-chapter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kjv-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line, #22304c);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #08101f;
+}
+
+.kjv-view-toggle button {
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #9aa8c0);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kjv-view-toggle button.is-active {
+  background: #1b2c49;
+  color: var(--gold2, #f3d58a);
+}
+
+/* Verses & Clickable Words */
+.kjv-verses {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.kjv-verse {
+  margin: 0 0 8px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  transition: background 0.15s ease;
+}
+
+.kjv-verse.is-target {
+  background: rgba(226, 184, 87, 0.14);
+  border-left: 3px solid var(--gold, #e2b857);
+}
+
+.kjv-vnum {
+  display: inline-block;
+  min-width: 24px;
+  margin-right: 6px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold, #e2b857);
+  vertical-align: super;
+  user-select: none;
+}
+
+.kjv-word {
+  display: inline;
+  padding: 0 1px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.kjv-word:hover {
+  background: rgba(226, 184, 87, 0.22);
+  text-decoration: underline;
+  text-decoration-color: var(--gold, #e2b857);
+}
+
+.kjv-word.is-selected {
+  background: rgba(226, 184, 87, 0.34);
+}
+
+.kjv-word.is-match {
+  background: rgba(243, 213, 138, 0.28);
+  color: #fff6d6;
+  font-weight: 700;
+}
+
+/* Words of Christ in Red */
+.gbh-woc,
+.kjv-woc {
+  color: var(--gbh-words-of-christ, #f54040);
+}
+
+/* Matthew Henry Commentary */
+.kjv-commentary {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #e4eaf5;
+}
+
+.kjv-commentary h3,
+.kjv-commentary h4,
+.kjv-commentary h5 {
+  font-family: Cinzel, Georgia, serif;
+  color: var(--gold2, #f3d58a);
+  margin: 18px 0 8px;
+}
+
+.kjv-comm-rule {
+  border: 0;
+  border-top: 1px solid var(--line, #22304c);
+  margin: 18px 0;
+}
+
+/* Search Tab */
+.kjv-search-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kjv-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.kjv-options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--panel2, #111d33);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+.kjv-opt-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kjv-opt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.kjv-prox-input {
+  width: 64px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #31436a;
+  background: #08101f;
+  color: var(--text, #e8edf6);
+}
+
+.kjv-search-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.kjv-hit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.kjv-hit-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #22304c);
+  background: var(--panel2, #111d33);
+  color: var(--text, #e8edf6);
+  cursor: pointer;
+}
+
+.kjv-hit-btn:hover {
+  border-color: var(--gold, #e2b857);
+}
+
+.kjv-hit-btn.is-active {
+  border-color: var(--gold2, #f3d58a);
+  background: #1a2a47;
+}
+
+.kjv-hit-ref {
+  font-weight: 700;
+  color: var(--gold2, #f3d58a);
+  font-size: 13.5px;
+}
+
+.kjv-hit-snip {
+  font-size: 13px;
+  color: var(--muted, #9aa8c0);
+  line-height: 1.4;
+}
+
+.kjv-detail-box {
+  background: var(--panel2, #111d33);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.kjv-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Word Study Side Panel & Dictionary Cards */
+.kjv-word-panel {
+  background: var(--panel, #0d1628);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 12px;
+  padding: 14px 16px;
+  position: sticky;
+  top: 16px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.kjv-word-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line, #22304c);
+}
+
+.kjv-word-panel-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--gold2, #f3d58a);
+}
+
+.kjv-disclaimer {
+  font-size: 12px;
+  color: var(--muted, #9aa8c0);
+  background: #091224;
+  border: 1px solid #1d2b47;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.kjv-dict-section-title {
+  margin: 14px 0 8px;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 14px;
+  color: var(--gold2, #f3d58a);
+  letter-spacing: 0.3px;
+}
+
+.kjv-webster-card,
+.kjv-strongs-card {
+  background: var(--panel2, #111d33);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+
+.kjv-webster-head {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6e3ad;
+  margin: 0 0 6px;
+  text-transform: capitalize;
+}
+
+.kjv-webster-def {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #dbe4f3;
+  white-space: pre-line;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.kjv-strongs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.kjv-strongs-id {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--gold, #e2b857);
+  background: rgba(226, 184, 87, 0.12);
+  color: var(--gold2, #f3d58a);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kjv-lang-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid #35496d;
+  color: #b7c8e6;
+}
+
+.kjv-lemma {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kjv-translit {
+  font-style: italic;
+  color: var(--gold2, #f3d58a);
+  font-size: 14px;
+}
+
+.kjv-strongs-meta {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d6e0f0;
+  overflow-wrap: anywhere;
+}
+
+.kjv-strongs-meta strong {
+  color: var(--muted, #9aa8c0);
+  font-weight: 600;
+}
+
+.kjv-strongs-xref {
+  color: var(--gold2, #f3d58a);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Attribution Footer */
+.kjv-attribution {
+  background: #091224;
+  border: 1px solid var(--line, #22304c);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted, #9aa8c0);
+}
+
+.kjv-attribution h4 {
+  margin: 0 0 8px;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 13.5px;
+  color: var(--gold2, #f3d58a);
+}
+
+.kjv-attribution p {
+  margin: 4px 0;
+}
+
+.kjv-attribution a {
+  color: var(--gold2, #f3d58a);
+}
+
+.kjv-mobile-book-row {
+  display: none;
+}
+
+/* Responsive Breakpoints: Laptop (<= 1180px), Tablet/Phone (<= 820px) */
+@media (max-width: 1180px) {
+  .kjv-workspace {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .kjv-browse-grid {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .kjv-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kjv-word-panel {
+    position: static;
+    max-height: none;
+  }
+  .kjv-browse-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kjv-book-sidebar {
+    display: none;
+  }
+  .kjv-mobile-book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .kjv-search-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .kjv-study-bar {
+    padding: 10px 12px;
+  }
+  .kjv-reader-card,
+  .kjv-panel-card {
+    padding: 12px 13px;
+  }
+  .kjv-verses {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .kjv-ref-form {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+  .kjv-chapter-controls {
+    width: 100%;
+  }
+  .kjv-chapter-controls .kjv-select {
+    flex: 1 1 120px;
+  }
+}
