@@ -1,0 +1,22 @@
+{
+  "image": "registry.fly.io/gsapp-globalstatus:wikilink-aerial-fp811-20261226@sha256:dfb118df1f17634456dc3176ec0941af232b77dd63cc0bee92060aa1db9e4a0e",
+  "mounts": [
+    {
+      "encrypted": true,
+      "path": "/usr/share/nginx/html/data",
+      "size_gb": 1,
+      "volume": "vol_vw0eyg6z2we7d3m4",
+      "name": "gs_data"
+    }
+  ],
+  "machine_file_paths": [
+    "/usr/share/nginx/html/brand-home.html",
+    "/usr/share/nginx/html/methodology/index.html",
+    "/usr/share/nginx/html/landing-media/demo-poster.webp",
+    "/usr/share/nginx/html/landing-media/gallery-1.webp",
+    "/usr/share/nginx/html/landing-media/gallery-2.webp",
+    "/usr/share/nginx/html/landing-media/gallery-3.webp",
+    "/usr/share/nginx/html/landing-media/hero-app.webp",
+    "/usr/share/nginx/html/landing-media/hero-verbose.webp"
+  ]
+}

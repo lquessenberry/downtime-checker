@@ -1,0 +1,24 @@
+# Packaging fix for gsapp-sdrmesh. Does not change mesh messaging PHP.
+# Build on the current pinned live image so /usr/share/nginx/html stays intact.
+# Live image: registry.fly.io/gsapp-sdrmesh:basemap-aerial-20261226
+FROM registry.fly.io/gsapp-sdrmesh:basemap-aerial-20261226@sha256:fcf370aa4fb8ff05decaacc6bbbd3170959bb22ab563130adfc0da898099609b
+
+# Live php83 is missing ctype and the other extensions present on gsapp-globalstatus.
+RUN apk add --no-cache \
+      php83-ctype \
+      php83-curl \
+      php83-openssl \
+      php83-pdo \
+      php83-pdo_sqlite \
+      php83-sqlite3 \
+      php83-xml \
+      php83-simplexml \
+      php83-dom \
+      php83-iconv \
+      php83-fileinfo \
+  && mkdir -p /usr/share/nginx/html/data \
+  && chmod 0777 /usr/share/nginx/html/data \
+  && touch /usr/share/nginx/html/data/mesh.lock \
+  && chmod 0666 /usr/share/nginx/html/data/mesh.lock
+
+# Keep the live image entrypoint, nginx config, site files, and php-fpm startup.

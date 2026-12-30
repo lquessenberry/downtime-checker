@@ -1,0 +1,7 @@
+{
+  "_comment": "Optional downstream fan-out. Every target is dry-run unless --fanout-live is passed AND the target sets dry_run=false. URLs come from env vars, never committed. Fan-out only posts internal notifications to Lee's own channels; it never posts to X, email lists or public channels.",
+  "targets": [
+    { "name": "slack-internal", "format": "slack", "url_env": "FEATURE_DROP_SLACK_WEBHOOK", "enabled": false, "dry_run": true },
+    { "name": "discord-internal", "format": "discord", "url_env": "FEATURE_DROP_DISCORD_WEBHOOK", "enabled": false, "dry_run": true }
+  ]
+}
