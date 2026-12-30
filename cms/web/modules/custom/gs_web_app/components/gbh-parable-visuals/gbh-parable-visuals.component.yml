@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Parable visuals and step-through'
+status: stable
+description: 'The parable visuals on the globalbiblehistory.app Website View: the Where and When Jesus Told the Parables map and ministry timeline, the Prodigal Son step-through story path and the Rich Man and Lazarus two-interpretation view, on the study page and in Presentation Mode. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
