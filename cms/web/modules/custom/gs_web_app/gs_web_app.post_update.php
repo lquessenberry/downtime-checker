@@ -32,3 +32,12 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
 }
+
+/**
+ * Replaces unreadable satellite data images with clear photographs.
+ *
+ * Only untouched seeded copies change; edited pictures are logged and kept.
+ */
+function gs_web_app_post_update_clear_satellite_card_pictures(array &$sandbox): string {
+return \Drupal\gs_web_app\SeedPictures::refresh();
+}
