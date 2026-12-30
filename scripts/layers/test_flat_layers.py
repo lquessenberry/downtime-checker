@@ -47,7 +47,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn(".meters { display: none; gap: 18px; }", css)
         self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
-        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261225zz1")
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261226wlk2")
 
     def test_app_opens_without_boot_splash(self):
         # #809 (Dec 26 2026) removed the opening splash: /app/ opens straight into the globe
