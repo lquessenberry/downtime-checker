@@ -19,6 +19,7 @@ function addTo(cat) {
   if (!cfg || !Array.isArray(cfg.studies) || !cat || !cat.layers || !Array.isArray(cat.categories)) return cat;
   var find = function (id) { return cat.categories.filter(function (c) { return c.id === id; })[0]; };
   if (window.GsSalvation) window.GsSalvation.addTo(cat, cfg.studies);
+  if (window.GsStudySteps) window.GsStudySteps.addTo(cfg.studies);
   cfg.studies.forEach(function (s) {
     if (!s || !s.id || s.category === 'guided-study' || s.category === 'study-guide' || (cat.layers[s.id] && !cat.layers[s.id].cmsStudy)) return;
     var c = find(s.category);
@@ -100,6 +101,8 @@ function model(id) {
   return Promise.all([get(id), W ? W.load() : null]).then(function (r) {
     var d = r[0];
     if (window.GsSalvation && window.GsSalvation.owns(id)) return window.GsSalvation.model(d);
+    var G = window.GsStudySteps;
+    if (G && G.isSteps(d.timeline)) return G.model(Object.assign({}, d, { id: id }));
     var m = build(d), V = window.GsBibleStudyVisuals;
     return V && V.owns(id) ? V.attach(m, Object.assign({}, d, { id: id })) : m;
   });

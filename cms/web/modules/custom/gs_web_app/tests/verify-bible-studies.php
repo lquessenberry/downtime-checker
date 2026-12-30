@@ -26,7 +26,8 @@ foreach (array_merge(array_values(BibleStudies::FIELDS), [BibleStudies::PICTURE]
 $check(is_file("$dir/config/install/node.type.gs_wv_bstudy.yml"), 'content type config');
 foreach ($seed['studies'] as $s) {
   $check(!array_diff(array_keys($s), array_keys(BibleStudies::FIELDS), ['title', 'picture']), 'unknown key in ' . $s['id']);
-  $check(is_file($dir . '/seed/bible_studies/' . $s['picture']), 'committed seed picture for ' . $s['id']);
+  // The Road to Emmaus guide has no picture of its own.
+  $check(($s['picture'] ?? '') === '' ? ($s['category'] ?? '') === 'study-guide' : is_file($dir . '/seed/bible_studies/' . $s['picture']), 'committed seed picture for ' . $s['id']);
 }
 $ids = array_column($seed['studies'], 'id');
 $check($ids[0] === 'what-must-i-do-to-be-saved' && count($ids) >= 53 && count(array_filter($ids, static fn ($id) => str_starts_with($id, 'parable-'))) === 52, 'the salvation study and 52 parables are seeded');
