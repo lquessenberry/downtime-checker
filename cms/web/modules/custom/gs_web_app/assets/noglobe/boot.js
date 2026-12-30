@@ -4,7 +4,6 @@
   var handlers = {}, state = {};
   function isOn(k) { return !!state[k]; }
   function notify(k) {
-    GSMobileView.set(Object.keys(state).some(function (key) { return state[key]; }));
     document.querySelectorAll('[data-layer-toggle="' + k + '"]').forEach(function (b) {
       b.setAttribute("aria-pressed", state[k] ? "true" : "false");
     });

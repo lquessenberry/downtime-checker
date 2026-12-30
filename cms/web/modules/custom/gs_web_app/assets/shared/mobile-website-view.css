@@ -2,12 +2,12 @@
  * Shared maps appear after a visitor opens a layer. Desktop is unchanged. */
 @media (max-width: 768px) {
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #open-presentation,
-  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #open-globe,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not(.gs-web-app-shell--noglobe) > header.top #open-globe,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top nav,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #substrip,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalbiblehistory .home-hero .actions:has(> a.globe[href^="/app/globe/"]),
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalhistory > header.top,
-  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]):not(.gs-web-app-shell--globalbigfootsightings) > main > #workspace,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]):not(.gs-web-app-shell--globalbigfootsightings):not(.gs-web-app-shell--noglobe) > main > #workspace,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]) > main > #map-section,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]).gs-web-app-shell--globalbigfootsightings > main > #workspace > :not(.filters) {
     display: none;
@@ -36,5 +36,10 @@
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalbigfootsightings > header.top .top-actions {
     display: flex;
     justify-content: flex-start;
+  }
+
+  /* No Globe keeps its flat earth map and the button that opens its 3D view. */
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--noglobe > header.top > .row1 > .search {
+    grid-row: 2;
   }
 }
