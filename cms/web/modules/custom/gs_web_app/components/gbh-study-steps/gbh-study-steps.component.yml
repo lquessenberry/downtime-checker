@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Step-through studies'
+status: stable
+description: 'The step-through studies on the globalbiblehistory.app Website View: a Bible study card whose Timeline field starts with "visual:" is shown as an interactive step-through with Prev, Play and Next, prophecy and fulfillment readings, maps and related studies, on the study page and in Presentation Mode. Used by the new prophecy studies and the Road to Emmaus guided presentation. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}

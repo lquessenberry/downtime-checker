@@ -39,7 +39,7 @@ const studies = seed.studies.map((s) => ({ ...s, picture: s.picture ? '/' + s.pi
 const props = ids.map((id) => { const s = studies.find((x) => x.id === id); assert.ok(s, id + ' seeded'); assert.equal(s.category, 'bible-prophecy'); return s; });
 assert.equal(studies.filter((s) => s.category === 'bible-parables').length, 52, 'parables kept');
 assert.ok(studies.some((s) => s.id === 'what-must-i-do-to-be-saved'), 'salvation kept');
-assert.ok(!studies.some((s) => /^visual\s*:/im.test(String(s.timeline || ''))), 'new step-through prophecies and archaeology are not in this PR');
+// Later stacked PRs add the step-through prophecies and archaeology; this PR only needs its own three.
 
 const hashes = new Set(studies.filter((s) => !ids.includes(s.id) && s.picture).map((s) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, 'seed/bible_studies', s.picture))).digest('hex')));
 for (const s of props) {

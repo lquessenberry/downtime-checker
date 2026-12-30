@@ -110,6 +110,21 @@ gbh_prophecy_visuals:
     - gs_web_app/gbh_parable_visuals
     - gs_web_app/words_of_christ
 
+# Step-through studies (the new prophecy studies and the Road to Emmaus guide).
+# Single Directory Component gs_web_app:gbh-study-steps.
+gbh_study_steps:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-study-steps/gbh-study-steps.css: {}
+  js:
+    components/gbh-study-steps/gbh-study-steps.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/leaflet
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/words_of_christ
+
 app_globalbiblehistory:
   version: '1.0.0'
   css:
@@ -136,6 +151,7 @@ app_globalbiblehistory:
     - gs_web_app/gbh_salvation_study
     - gs_web_app/gbh_parable_visuals
     - gs_web_app/gbh_prophecy_visuals
+    - gs_web_app/gbh_study_steps
 
 app_noglobe:
   version: '1.0.0'
