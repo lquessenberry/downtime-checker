@@ -1,0 +1,21 @@
+{
+  "image": "registry.fly.io/gsapp-bigfoot:basemap-aerial-20261226@sha256:5275f1f8781f53005f89b8a3df2d55fe2d6baccf2f41f8e96286878118691f0f",
+  "mounts": [
+    {
+      "encrypted": true,
+      "path": "/usr/share/bigfoot-board",
+      "size_gb": 1,
+      "volume": "vol_vgl7g8ykq0wyoezr",
+      "name": "bigfoot_board"
+    }
+  ],
+  "machine_file_paths": [
+    "/usr/share/nginx/html/brand-home.html",
+    "/usr/share/nginx/html/methodology/index.html",
+    "/usr/share/nginx/html/landing-media/demo-poster.webp",
+    "/usr/share/nginx/html/landing-media/gallery-1.webp",
+    "/usr/share/nginx/html/landing-media/gallery-2.webp",
+    "/usr/share/nginx/html/landing-media/gallery-3.webp",
+    "/usr/share/nginx/html/landing-media/hero-app.webp"
+  ]
+}

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuietEarth | After the Craters Heal — Post-Nuclear Map</title>
+  <meta name="description" content="What remains after the bombs, scars, and craters heal? Explore post-apocalyptic recovery models, quiet biomes, and civil-defense archives.">
+  <meta name="keywords" content="post-apocalyptic recovery, civil defense, biomes, quiet earth">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://quietearth.app/">
+  <meta property="og:title" content="QuietEarth | After the Craters Heal — Post-Nuclear Map">
+  <meta property="og:description" content="What remains after the bombs, scars, and craters heal? Explore post-apocalyptic recovery models, quiet biomes, and civil-defense archives.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quietearth.app/">
+  <meta property="og:image" content="https://quietearth.app/og/quietearth.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuietEarth | After the Craters Heal — Post-Nuclear Map">
+  <meta name="twitter:description" content="What remains after the bombs, scars, and craters heal? Explore post-apocalyptic recovery models, quiet biomes, and civil-defense archives.">
+  <meta name="twitter:image" content="https://quietearth.app/og/quietearth.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Global Apps",
+      "url": "https://quietearth.app"
+    },
+    {
+      "@type": "WebSite",
+      "name": "QuietEarth",
+      "url": "https://quietearth.app"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "QuietEarth",
+      "url": "https://quietearth.app",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "description": "What remains after the bombs, scars, and craters heal? Explore post-apocalyptic recovery models, quiet biomes, and civil-defense archives.",
+      "softwareVersion": "1.0",
+      "author": {
+        "@type": "Organization",
+        "name": "Global Apps"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "14-day trial. No card on this step."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do I see first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weather, water, and the oceans. The loud maps stay on the other apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What isn't here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cryptid sightings and the flat-earth map."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the 14-day trial work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter an email. That starts a 14-day trial. No card on this step."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #0A0A0A;
+      --primary: #22C55E;
+      --accent: #D97706;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --glass: rgba(10, 10, 10, 0.5);
+      --glow: rgba(34, 197, 94, 0.22);
+      --line: rgba(255, 255, 255, 0.12);
+      --radius: 16px;
+      --radius-btn: 12px;
+    
+      --accent-line: #D97706;
+    }
+
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body { margin: 0; background: #05070d; color: var(--text); font: 18px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .fold { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #05070d; }
+    .visual { position: absolute; inset: 0 0 0 32%; z-index: 0; }
+    .visual .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
+    .visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #05070d 0%, rgba(5,7,13,.88) 16%, rgba(5,7,13,.28) 38%, rgba(5,7,13,0) 62%); }
+    .nav { position: relative; z-index: 3; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; padding: 1.05rem 2.4rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; color: var(--text); text-decoration: none; font-weight: 650; letter-spacing: .04em; font-size: .92rem; white-space: nowrap; }
+    .mark { width: 26px; height: 26px; flex: none; }
+    .links { display: flex; justify-content: center; gap: 1.75rem; }
+    .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: .35rem; }
+    .signin { color: var(--text); text-decoration: none; font-size: .95rem; padding: .45rem .8rem; white-space: nowrap; }
+    .open { color: var(--text); text-decoration: none; padding: .48rem .95rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); font-size: .95rem; white-space: nowrap; }
+    .hero { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; min-height: 0; }
+    .copy { width: min(44rem, 54vw); padding: 1.2rem 1.5rem 3.2rem 4.2vw; }
+    .copy h1 { margin: 0; font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif; font-weight: 500; font-size: clamp(2.8rem, 4.45vw, 4.35rem); line-height: .98; letter-spacing: -.03em; }
+    .copy h1 span { display: block; }
+    .copy h1 .accent { color: var(--accent-line); }
+    .sub { max-width: 34rem; margin: 1.15rem 0 1.35rem; color: color-mix(in srgb, var(--text) 82%, #94A3B8); font-size: 1.05rem; }
+    .trial-card { width: min(26rem, 100%); padding: 1.25rem 1.25rem 1.15rem; background: var(--glass); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,.35), 0 0 28px var(--glow); }
+    .trial-card h2 { margin: 0 0 .35rem; font-size: 1.35rem; letter-spacing: -.02em; font-weight: 600; font-family: system-ui, sans-serif; }
+    .trial-card p { margin: 0 0 .9rem; color: var(--muted); font-size: .95rem; }
+    form { display: flex; flex-direction: column; gap: .65rem; }
+    label { font-size: .78rem; color: var(--muted); }
+    input[type=email] { width: 100%; font: inherit; padding: .78rem .9rem; border-radius: var(--radius-btn); border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--text); }
+    .row { display: flex; flex-direction: column; gap: .55rem; }
+    button, .btn { font: inherit; font-weight: 650; text-align: center; text-decoration: none; padding: .78rem .95rem; border: 0; border-radius: var(--radius-btn); cursor: pointer; }
+    button[type=submit], a.btn:not(.ghost) { display: flex; justify-content: space-between; align-items: center; width: 100%; background: #D97706; color: #F8FAFC; }
+    button.later, a.btn.ghost { display: flex; justify-content: center; width: 100%; background: transparent; color: var(--text); border: 1px solid var(--line); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+    main { position: relative; z-index: 1; background: var(--bg); }
+    main section { padding: 4.5rem 1.25rem; border-top: 1px solid var(--line); }
+    .wrap { max-width: 68rem; margin: 0 auto; }
+    .kicker { margin: 0 0 .4rem; color: var(--muted); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    main h2 { margin: 0 0 .7rem; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    .lede { max-width: 40rem; margin: 0; color: var(--muted); }
+    .grid, .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+    .grid li, .faq li { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .grid h3, .faq h3 { margin: 0 0 .35rem; font-size: 1rem; }
+    .grid p, .faq p { margin: 0; color: var(--muted); font-size: .95rem; }
+    footer { position: relative; z-index: 1; padding: 1.4rem 1.25rem 2rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; background: var(--bg); border-top: 1px solid var(--line); }
+    footer a { color: var(--text); }
+    .again { max-width: 22rem; margin: 1.8rem 0 0; }
+    button[type=submit].ghost { background: transparent; color: var(--text); border: 1px solid var(--line); justify-content: center; }
+
+    .beats { display: flex; flex-direction: column; gap: 1.15rem; margin-top: 1.8rem; }
+    .beat { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: stretch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .beat:nth-child(even) .shot { order: 2; }
+    .beat.plain { grid-template-columns: 1fr; }
+    .shot { margin: 0; background: #05070d; }
+    .shot img { display: block; width: 100%; height: 100%; min-height: 16rem; max-height: 24rem; object-fit: cover; }
+    .say { padding: 1.45rem 1.5rem 1.55rem; display: flex; flex-direction: column; justify-content: center; }
+    .step { margin: 0 0 .4rem; color: var(--muted); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    .say h3 { margin: 0 0 .45rem; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+    .say p { margin: 0; color: var(--muted); max-width: 38rem; }
+    .funnel-card { max-width: 36rem; padding: 1.6rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .funnel-card .btn { max-width: 22rem; margin-top: 1.15rem; }
+    .funnel-card .alt { margin: .85rem 0 0; color: var(--muted); }
+    .funnel-card .alt a { color: var(--text); }
+    .brand-foot { position: relative; z-index: 1; background: var(--bg); border-top: 1px solid var(--line); padding: 2.4rem 1.25rem 2rem; color: var(--muted); }
+    .brand-foot .wrap { display: grid; gap: 1.35rem; }
+    .foot-brand { display: flex; align-items: center; gap: .65rem; color: var(--text); font-weight: 650; letter-spacing: .04em; text-decoration: none; }
+    .foot-brand .mark { width: 28px; height: 28px; }
+    .foot-line { margin: .45rem 0 0; max-width: 36rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: .7rem 1.3rem; margin: 0; padding: 0; list-style: none; }
+    .foot-links a { color: var(--text); }
+    @media (max-width: 980px) {
+      .nav { grid-template-columns: auto 1fr; padding: .75rem .7rem; gap: .35rem; }
+      .links { display: none; }
+      .brand { font-size: .78rem; letter-spacing: 0; gap: .4rem; }
+      .mark { width: 20px; height: 20px; }
+      .nav-actions { justify-self: end; }
+      .signin, .open { font-size: .78rem; }
+      .signin { padding: .4rem .35rem; }
+      .open { padding: .38rem .62rem; }
+      .visual { inset: 0; }
+      .visual::after { background: linear-gradient(180deg, rgba(5,7,13,.5), rgba(5,7,13,.84) 48%, #05070d 82%); }
+      .copy { width: auto; padding: 1.3rem 1rem 2.2rem; }
+      .copy h1 { font-size: clamp(2.05rem, 8.4vw, 3rem); }
+      .trial-card { width: 100%; }
+
+      .beat, .beat:nth-child(even) { grid-template-columns: 1fr; }
+      .beat:nth-child(even) .shot { order: 0; }
+      .shot img { max-height: 16rem; min-height: 12rem; }
+      .funnel-card .btn { max-width: none; }
+    }
+
+    /* Piece 2: product sections */
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .chips li { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .86rem; color: var(--text); background: var(--surface); }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin-top: 1.6rem; }
+    .cols article { padding: 1.05rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .cols h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+    .cols p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .cols ul { margin: .3rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+    .cols li { margin: .15rem 0; }
+    .note { margin: 1.3rem 0 0; color: var(--muted); max-width: 44rem; }
+    .subhead { margin: 1.8rem 0 0; font-size: 1.05rem; }
+
+/* App Hero & Media v2 */
+/* Spacious full-bleed app hero */
+.fold {
+  min-height: clamp(32rem, 74vh, 46rem);
+  min-height: clamp(32rem, 74dvh, 46rem);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: #05070d;
+}
+.visual {
+  position: absolute;
+  inset: 0 !important;
+  z-index: 0;
+}
+.visual .plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(1.06) brightness(0.92);
+}
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,7,13,0.76) 0%, rgba(5,7,13,0.22) 26%, rgba(5,7,13,0.44) 56%, rgba(5,7,13,0.94) 96%, #05070d 100%),
+    linear-gradient(90deg, rgba(5,7,13,0.86) 0%, rgba(5,7,13,0.56) 46%, rgba(5,7,13,0.12) 80%, rgba(5,7,13,0.22) 100%);
+}
+.nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem clamp(1rem, 4vw, 3.2rem);
+  background: linear-gradient(180deg, rgba(5,7,13,0.72), rgba(5,7,13,0));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 650;
+  letter-spacing: .02em;
+  font-size: .95rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+}
+.links a {
+  color: rgba(255,255,255,0.86);
+  text-decoration: none;
+  font-size: .95rem;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+  white-space: nowrap;
+}
+.links a:hover { color: #fff; }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-shrink: 0;
+}
+.signin, .open {
+  font-size: .92rem;
+  white-space: nowrap;
+}
+.open {
+  background: rgba(5,7,13,0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255,255,255,0.26);
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(4.5rem, 12vh, 9rem) clamp(1.2rem, 5vw, 4.2rem) clamp(2.4rem, 5vh, 4rem);
+  max-width: none;
+}
+.copy {
+  width: 100%;
+  max-width: 60rem;
+  padding: 0;
+  min-width: 0;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .9rem;
+  padding: .32rem .8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(5,7,13,0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255,255,255,0.9);
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.hero-kicker .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-line);
+  flex: none;
+}
+.copy h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  font-weight: 500;
+  font-size: clamp(2.45rem, 5.1vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.72);
+  max-width: 22ch;
+}
+.copy h1 span {
+  display: inline;
+}
+.copy h1 span::after {
+  content: " ";
+}
+.copy h1 span:last-child::after {
+  content: "";
+}
+.copy h1 .accent {
+  color: var(--accent-line);
+}
+.sub {
+  max-width: 44rem;
+  margin: 1rem 0 1.45rem;
+  color: rgba(248,250,252,0.9);
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 14px rgba(0,0,0,0.8);
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+.hero .hero-ctas a.btn,
+.hero .hero-ctas a.btn.ghost {
+  display: inline-flex !important;
+  justify-content: center !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  min-width: 0;
+  padding: .82rem 1.4rem;
+  border-radius: var(--radius-btn);
+  font-weight: 650;
+  font-size: .98rem;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--accent-line);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.42);
+}
+.hero .hero-ctas a.btn.ghost {
+  background: rgba(5,7,13,0.62);
+  border-color: rgba(255,255,255,0.28);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero .hero-ctas a.btn.ghost:hover {
+  border-color: var(--accent-line);
+  background: rgba(15,23,42,0.78);
+}
+.hero-caption {
+  margin: 1rem 0 0;
+  font-size: .84rem;
+  color: rgba(226,232,240,0.78);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.85);
+}
+
+/* Spacious full-width signup / preview band right below the hero */
+.access-band {
+  background: linear-gradient(180deg, #05070d 0%, var(--bg) 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.2rem, 5vw, 4.2rem);
+}
+.access-band .trial-card {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  gap: 1.25rem 2.2rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,.32), 0 0 22px var(--glow);
+}
+.access-band .trial-card h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 650;
+  grid-column: 1;
+}
+.access-band .trial-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .96rem;
+  line-height: 1.45;
+  grid-column: 1;
+}
+.access-band .trial-card > .row {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .25rem;
+}
+.access-band .trial-card > .row a.btn,
+.access-band .trial-card > .row a.btn.ghost {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: .68rem 1.15rem;
+  font-size: .92rem;
+}
+.access-band .trial-card form {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .55rem .75rem;
+  align-items: center;
+  margin: 0;
+}
+.access-band .trial-card form label {
+  grid-column: 1 / -1;
+  font-size: .86rem;
+  color: var(--muted);
+}
+.access-band .trial-card form input[type=email] {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+  padding: .78rem .95rem;
+  font-size: .98rem;
+}
+.access-band .trial-card form .row {
+  grid-column: 2;
+  margin: 0;
+}
+.access-band .trial-card form .row button,
+.access-band .trial-card form .row button[type=submit] {
+  width: auto;
+  padding: .78rem 1.25rem;
+  white-space: nowrap;
+  font-size: .95rem;
+}
+.access-band .trial-card form #email-error {
+  grid-column: 1 / -1;
+}
+.access-band .trial-card form .hint,
+.access-band .trial-card > .hint,
+.access-band .trial-card > p.fine,
+.access-band .trial-card > p.note {
+  grid-column: 1 / -1;
+  font-size: .84rem;
+  color: var(--muted);
+  margin: .15rem 0 0;
+}
+
+/* App video & gallery showcase */
+#app-media {
+  padding: clamp(2.8rem, 6vw, 4.4rem) clamp(1.2rem, 5vw, 4.2rem);
+}
+#app-media .wrap {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+#app-media .media-video-card {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #05070d;
+  box-shadow: 0 16px 42px rgba(0,0,0,.45), 0 0 26px var(--glow);
+}
+#app-media .media-video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #05070d;
+  object-fit: cover;
+}
+#app-media .media-video-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: .9rem 1.15rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+#app-media .media-video-caption {
+  margin: 0;
+  font-size: .96rem;
+  color: var(--muted);
+  max-width: 46rem;
+}
+#app-media .media-video-caption strong { color: var(--text); }
+#app-media .media-controls { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+#app-media .media-btn {
+  appearance: none;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  padding: .5rem .92rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#app-media .media-btn:hover, #app-media .media-btn:focus-visible {
+  border-color: var(--accent-line);
+  background: rgba(255,255,255,.12);
+}
+#app-media .media-btn.primary { background: var(--accent); border-color: var(--accent-line); color: #fff; }
+
+#app-media .media-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+}
+#app-media .media-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#app-media .media-card a { display: flex; flex-direction: column; height: 100%; color: var(--text); text-decoration: none; }
+#app-media .media-card a:hover .media-card-img img, #app-media .media-card a:focus-visible .media-card-img img { transform: scale(1.025); }
+#app-media .media-card-img { overflow: hidden; background: #070b14; aspect-ratio: 16 / 9; }
+#app-media .media-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .22s ease; }
+#app-media .media-card figcaption { padding: .9rem 1rem 1rem; font-size: .93rem; line-height: 1.42; color: var(--muted); flex: 1; }
+#app-media .media-card figcaption strong { display: block; color: var(--text); font-size: .99rem; margin-bottom: .24rem; }
+
+/* Tablet & mobile */
+@media (max-width: 980px) {
+  .fold {
+    min-height: 30rem;
+  }
+  .links { display: none; }
+  .nav {
+    padding: .75rem .9rem;
+    gap: .5rem;
+  }
+  .brand {
+    font-size: .82rem;
+    gap: .4rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mark { width: 20px; height: 20px; flex: none; }
+  .signin { display: none; }
+  .open {
+    font-size: .8rem;
+    padding: .42rem .72rem;
+  }
+  .visual .plate {
+    object-position: center 28%;
+  }
+  .visual::after {
+    background:
+      linear-gradient(180deg, rgba(5,7,13,0.74) 0%, rgba(5,7,13,0.18) 22%, rgba(5,7,13,0.56) 50%, rgba(5,7,13,0.95) 84%, #05070d 100%);
+  }
+  .hero {
+    padding: 8.5rem 1.05rem 1.8rem;
+  }
+  .copy h1 {
+    font-size: clamp(2rem, 8.4vw, 2.9rem);
+    line-height: 1.06;
+    max-width: none;
+  }
+  .sub {
+    font-size: .98rem;
+    margin: .75rem 0 1.15rem;
+  }
+  .hero .hero-ctas a.btn, .hero .hero-ctas a.btn.ghost {
+    padding: .72rem 1.1rem;
+    font-size: .92rem;
+    flex: 0 0 auto !important;
+  }
+  .access-band {
+    padding: 1.15rem .95rem 1.5rem;
+  }
+  .access-band .trial-card {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+    padding: 1.1rem 1rem;
+  }
+  .access-band .trial-card form {
+    grid-column: 1;
+    grid-row: auto;
+    grid-template-columns: 1fr;
+  }
+  .access-band .trial-card form .row {
+    grid-column: 1;
+  }
+  .access-band .trial-card form .row button {
+    width: 100%;
+  }
+  #app-media .media-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+/* /App Hero & Media v2 */
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+  max-width: 76rem;
+  margin: 0 auto 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.hero-stats li {
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .72rem .9rem;
+  display: flex;
+  flex-direction: column;
+  gap: .14rem;
+}
+.hero-stats strong {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.015em;
+  line-height: 1.1;
+}
+.hero-stats span {
+  font-size: .82rem;
+  color: var(--muted);
+}
+@media (max-width: 980px) {
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.hero .hero-ctas a.btn,
+.hero .hero-ctas a.btn.ghost {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+}
+.access-band .trial-card > .row a.btn,
+.access-band .trial-card > .row a.btn.ghost {
+  display: inline-flex !important;
+  justify-content: center !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+/* Header logo transparent + Modal Demo Viewer v5 */
+.brand { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.mark { background: transparent !important; }
+.nav { background: linear-gradient(180deg, rgba(5,7,13,0.48) 0%, rgba(5,7,13,0) 100%) !important; }
+.hero .hero-ctas button.btn,
+.hero .hero-ctas button.btn.ghost {
+  display: inline-flex !important; justify-content: center !important; align-items: center !important;
+  width: auto !important; flex: 0 0 auto !important; min-width: 0 !important;
+  padding: .82rem 1.4rem; border-radius: var(--radius-btn); font: inherit; font-weight: 650; font-size: .98rem;
+  cursor: pointer; background: rgba(5,7,13,0.62); border: 1px solid rgba(255,255,255,0.28); color: #fff;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.hero .hero-ctas button.btn.ghost:hover { border-color: var(--accent-line); background: rgba(15,23,42,0.8); }
+
+#app-media .media-demo-launcher {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; background: #05070d;
+  cursor: pointer; overflow: hidden; aspect-ratio: 16 / 9;
+}
+#app-media .media-demo-launcher img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.86); transition: transform .25s ease, filter .25s ease; }
+#app-media .media-demo-launcher:hover img, #app-media .media-demo-launcher:focus-visible img { transform: scale(1.02); filter: brightness(.96); }
+#app-media .media-demo-play {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .65rem;
+  background: radial-gradient(circle at center, rgba(5,7,13,.34) 0%, rgba(5,7,13,.60) 100%); color: #fff;
+}
+#app-media .media-play-circle {
+  width: 4.5rem; height: 4.5rem; border-radius: 999px; background: var(--accent); border: 2px solid rgba(255,255,255,.88);
+  display: flex; align-items: center; justify-content: center; font-size: 1.55rem; padding-left: .2rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,.55); transition: transform .18s ease;
+}
+#app-media .media-demo-launcher:hover .media-play-circle { transform: scale(1.08); }
+#app-media .media-play-label {
+  font-size: .95rem; font-weight: 650; padding: .34rem .9rem; border-radius: 999px;
+  background: rgba(5,7,13,.74); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(8px);
+}
+#app-media .media-card-img-btn {
+  appearance: none; display: block; width: 100%; padding: 0; border: 0; background: #070b14;
+  cursor: pointer; overflow: hidden; aspect-ratio: 16 / 9;
+}
+#app-media .media-card-img-btn img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .22s ease; }
+#app-media .media-card-img-btn:hover img { transform: scale(1.03); }
+#app-media .media-card-actions { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 0 1rem .95rem; margin-top: auto; }
+#app-media .media-link-btn, .demo-link-btn {
+  appearance: none; background: transparent; border: 0; padding: 0; color: var(--accent-line);
+  font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+#app-media .media-link-btn:hover, .demo-link-btn:hover { text-decoration: underline; }
+
+.demo-modal[hidden] { display: none !important; }
+.demo-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: clamp(.6rem, 2.5vw, 1.8rem); }
+.demo-modal-backdrop { position: absolute; inset: 0; background: rgba(3,6,12,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.demo-modal-dialog {
+  position: relative; z-index: 1; width: min(68rem, 100%); max-height: 94vh; max-height: 94dvh;
+  display: flex; flex-direction: column; background: #0b1120; border: 1px solid rgba(255,255,255,.18);
+  border-radius: 18px; overflow: hidden; box-shadow: 0 28px 80px rgba(0,0,0,.72), 0 0 42px var(--glow); color: var(--text);
+}
+.demo-modal-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem 1.15rem; border-bottom: 1px solid var(--line); background: rgba(15,23,42,.9); flex-wrap: wrap; }
+.demo-modal-title-wrap { display: flex; align-items: center; gap: .85rem; min-width: 0; flex-wrap: wrap; }
+.demo-modal-title { margin: 0; font-size: 1.05rem; font-weight: 650; font-family: system-ui, -apple-system, sans-serif; }
+.demo-tabs { display: inline-flex; padding: .2rem; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.demo-tab { appearance: none; background: transparent; border: 0; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 600; padding: .36rem .88rem; border-radius: 999px; cursor: pointer; }
+.demo-tab[aria-selected="true"] { background: var(--accent); color: #fff; }
+.demo-modal-actions { display: flex; align-items: center; gap: .55rem; }
+.demo-modal-open { display: inline-flex; align-items: center; gap: .35rem; padding: .42rem .9rem; border-radius: 999px; background: var(--accent); border: 1px solid var(--accent-line); color: #fff; text-decoration: none; font-size: .86rem; font-weight: 650; white-space: nowrap; }
+.demo-modal-close { appearance: none; width: 2.2rem; height: 2.2rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.demo-modal-close:hover { border-color: var(--accent-line); background: rgba(255,255,255,.14); }
+.demo-modal-body { padding: 1rem 1.15rem 1.1rem; overflow-y: auto; flex: 1; min-height: 0; }
+.demo-panel[hidden] { display: none !important; }
+.demo-modal-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 62vh; background: #03050a; border-radius: 12px; border: 1px solid var(--line); object-fit: contain; }
+.demo-modal-cap { margin: .75rem 0 0; font-size: .92rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.demo-modal-cap strong { color: var(--text); }
+.demo-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #03050a; touch-action: pan-y; }
+.demo-stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 54vh; object-fit: contain; background: #03050a; user-select: none; }
+.demo-nav { position: absolute; top: 50%; transform: translateY(-50%); appearance: none; width: 2.6rem; height: 2.6rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(5,7,13,.72); color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.demo-nav:hover { border-color: var(--accent-line); background: rgba(15,23,42,.92); }
+.demo-nav.prev { left: .75rem; }
+.demo-nav.next { right: .75rem; }
+.demo-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin-top: .8rem; }
+.demo-thumb { appearance: none; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #03050a; cursor: pointer; opacity: .68; transition: opacity .15s ease, border-color .15s ease; }
+.demo-thumb[aria-current="true"] { border-color: var(--accent-line); opacity: 1; }
+.demo-thumb:hover { opacity: 1; }
+.demo-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.demo-slide-counter { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 720px) {
+  .demo-modal-head { padding: .7rem .8rem; align-items: flex-start; flex-wrap: nowrap; }
+  .demo-modal-actions { flex-shrink: 0; }
+  .demo-modal-body { padding: .75rem .8rem .9rem; }
+  .demo-modal-open { display: none; }
+  .demo-nav { width: 2.15rem; height: 2.15rem; font-size: 1.1rem; }
+  .demo-thumbs { gap: .38rem; }
+}
+/* /Modal Demo Viewer v5 */
+
+</style>
+</head>
+<body>
+  <section class="fold">
+    <div class="visual">
+      <img class="plate" src="landing-media/hero-app.webp" alt="QuietEarth 3D globe displaying teal maritime ship markers across European, African, and Atlantic waters" width="1152" height="648" fetchpriority="high" decoding="async">
+    </div>
+    <header class="nav">
+      <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/><path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>QuietEarth</a>
+      <nav class="links" aria-label="On this page">
+        <a href="#layers">460 layers</a>
+        <a href="#recovery">Recovery</a>
+        <a href="#dark">Darker tools</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="signin" href="/user/login">Sign in</a>
+        <a class="open" href="/app/">Enter the aftermath</a>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="copy">
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Real capture · QuietEarth globe</p>
+        <h1><span>After the craters heal,</span><span>the world</span><span class="accent">goes quiet.</span></h1>
+        <p class="sub">Model the long recovery after nuclear and systemic shocks: shifting coastlines, reclaiming biomes, and civil-defense memory.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="/app/">Open QuietEarth <span aria-hidden="true">→</span></a>
+          <button class="btn ghost" type="button" data-open-demo="video">Watch demo clip</button>
+        </div>
+        <p class="hero-caption">Maritime ship positions across the Atlantic, Europe, and Africa — captured directly in a browser on quietearth.app.</p>
+      </div>
+    </div>
+  </section>
+    <main>
+    <section class="access-band" aria-label="Highlights and access">
+      <ul class="hero-stats" aria-label="Key app highlights">
+        <li><strong>460</strong><span>layers in 17 categories</span></li>
+        <li><strong>172</strong><span>weather & satellite layers</span></li>
+        <li><strong>32</strong><span>EUMETSAT Meteosat feeds</span></li>
+        <li><strong>Live</strong><span>quakes, fires & drought</span></li>
+      </ul>
+      <aside class="trial-card" id="ask">
+        <h2>Enter the aftermath</h2>
+        <p>Illustrative recovery models.</p>
+        <div class="row">
+          <a class="btn" href="/app/">Enter the aftermath <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#access">Read the recovery notes</a>
+        </div>
+        <form method="post" action="/start" novalidate>
+          <label for="email">Or start a 14-day trial. No card on this step.</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Enter your email for the 14-day trial" aria-describedby="email-error">
+          <p id="email-error" role="alert" hidden style="margin:8px 0 0;font-size:14px"></p>
+          <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true" value="" style="position:absolute;left:-9999px;height:0;width:0">
+          <div class="row">
+            <button class="ghost" type="submit">Start the trial <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        </aside>
+    </section>
+    <section id="app-media">
+      <div class="wrap">
+        <p class="kicker">Inside the live globe</p>
+        <h2>Watch it run, then inspect.</h2>
+        <p class="lede">Real browser footage and feature captures from quietearth.app with public infrastructure and hazard feeds.</p>
+        <div class="media-video-card">
+          <button class="media-demo-launcher" type="button" data-open-demo="video" aria-label="Open demo modal to watch Real browser capture of QuietEarth switching maritime, power plant, population, and hazard layers">
+            <img src="landing-media/demo-poster.webp" alt="Real browser capture of QuietEarth switching maritime, power plant, population, and hazard layers" width="960" height="540" loading="lazy" decoding="async">
+            <span class="media-demo-play" aria-hidden="true">
+              <span class="media-play-circle">▶</span>
+              <span class="media-play-label">Watch demo video &amp; slideshow</span>
+            </span>
+          </button>
+          <div class="media-video-bar">
+            <p class="media-video-caption"><strong>Recorded in the app:</strong> Orbiting the QuietEarth globe while switching across ships, power plants, population density, earthquakes, and volcanoes.</p>
+            <div class="media-controls">
+              <button class="media-btn" type="button" data-open-demo="video">Video demo</button>
+              <button class="media-btn" type="button" data-open-demo="slideshow" data-slide-index="0">Slideshow (4)</button>
+              <a class="media-btn primary" href="/app/">Open QuietEarth →</a>
+            </div>
+          </div>
+        </div>
+        <div class="media-gallery">
+        <figure class="media-card">
+          <button class="media-card-img-btn" type="button" data-open-demo="slideshow" data-slide-index="1" aria-label="View Power plants in slideshow">
+            <img src="landing-media/gallery-1.webp" alt="QuietEarth map showing power plant sites across Europe" width="960" height="540" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Power plants</strong>Regional energy generation markers across Europe.</figcaption>
+          <div class="media-card-actions">
+            <button class="media-link-btn" type="button" data-open-demo="slideshow" data-slide-index="1">View slide →</button>
+            <a class="media-link-btn" href="/app/?splash=0&amp;welcome=0&amp;on=powerplants">Open layer →</a>
+          </div>
+        </figure>
+        <figure class="media-card">
+          <button class="media-card-img-btn" type="button" data-open-demo="slideshow" data-slide-index="2" aria-label="View Population density in slideshow">
+            <img src="landing-media/gallery-2.webp" alt="QuietEarth globe displaying a population density overlay over South Asia" width="960" height="540" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Population density</strong>Gridded population context layered onto the globe.</figcaption>
+          <div class="media-card-actions">
+            <button class="media-link-btn" type="button" data-open-demo="slideshow" data-slide-index="2">View slide →</button>
+            <a class="media-link-btn" href="/app/?splash=0&amp;welcome=0&amp;on=worldpop">Open layer →</a>
+          </div>
+        </figure>
+        <figure class="media-card">
+          <button class="media-card-img-btn" type="button" data-open-demo="slideshow" data-slide-index="3" aria-label="View Earthquakes &amp; volcanoes in slideshow">
+            <img src="landing-media/gallery-3.webp" alt="QuietEarth globe showing earthquake and volcano markers along the Pacific Rim" width="960" height="540" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Earthquakes &amp; volcanoes</strong>Seismic and volcanic activity across the western Pacific.</figcaption>
+          <div class="media-card-actions">
+            <button class="media-link-btn" type="button" data-open-demo="slideshow" data-slide-index="3">View slide →</button>
+            <a class="media-link-btn" href="/app/?splash=0&amp;welcome=0&amp;on=quakes,volcanoes">Open layer →</a>
+          </div>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers">
+      <div class="wrap">
+        <p class="kicker">460 layers</p>
+        <h2>460 layers, from satellite weather to the deep catalog.</h2>
+        <p class="lede">QuietEarth carries the deep catalog: Earth observation from NASA, NOAA, and EUMETSAT, the oceans, hazards, infrastructure, and the layers the flagship keeps apart.</p>
+<div class="cols">
+<article><h3>Weather and satellites (172)</h3><p>Precipitation, humidity, temperature, clouds, water vapor, snow, ocean winds, GOES mosaics, EUMETSAT Meteosat, lightning, storm reports, and tropical cyclones.</p></article>
+<article><h3>Water, oceans, and earth (73)</h3><p>Ocean and sea ice, soil moisture, drought and river gauges, coastal water levels, biomes and ecoregions, plate tectonics, trenches, and polar research.</p></article>
+<article><h3>Hazards and health (68)</h3><p>USGS and EMSC earthquakes, volcanoes, wildfires, tsunami alerts, atmospheric gases, aerosols, air quality forecasts, and outbreak layers.</p></article>
+<article><h3>Sky, cams, and movement (48)</h3><p>True color and night imagery, space centers, live camera lists, air and maritime traffic, shipping chokepoints, and live global news.</p></article>
+<article><h3>Power, comms, and emergency (22)</h3><p>Power and internet outages, power plants, energy sites, police, sheriff, fire, EMS, hospitals, sirens, and jails.</p></article>
+<article><h3>People and society (44)</h3><p>Population, borders, forms of government, energy and fracking sites, EPA toxic sites, and weather modification projects.</p></article>
+</div>
+      </div>
+    </section>
+    <section id="recovery">
+      <div class="wrap">
+        <p class="kicker">Recovery</p>
+        <h2>Coastlines, biomes, and civil-defense memory.</h2>
+        <p class="lede">The recovery side of QuietEarth reads the long aftermath: where the water sits, what grows back, and what civil defense left behind.</p>
+        <div class="beats">
+      <article class="beat">
+        <figure class="shot">
+          <img src="visuals/hero-quietearth.jpg" alt="The Earth at the day-night line, with a green band across cloud and coast." style="object-position: 72% center">
+        </figure>
+        <div class="say">
+          <p class="step">Coastlines and water</p>
+          <h3>Where the water sits.</h3>
+          <p>Coastal water levels, sea ice, ocean depths, and vanishing lakes and rivers show how shorelines and water change.</p>
+        </div>
+      </article>
+      <article class="beat plain">
+        <div class="say">
+          <p class="step">Biomes</p>
+          <h3>What grows back.</h3>
+          <p>Global terrestrial biomes and ecoregions, Köppen climate zones, and soil moisture lay the living cover over the map.</p>
+        </div>
+      </article>
+      <article class="beat plain">
+        <div class="say">
+          <p class="step">Civil-defense memory</p>
+          <h3>What was built to be remembered.</h3>
+          <p>Sirens, emergency stations, and the most radioactive locations sit with the recovery layers as a record of preparation and aftermath.</p>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+    <section id="dark">
+      <div class="wrap">
+        <p class="kicker">The darker catalog</p>
+        <h2>Crime, cameras, and surveillance, shown as aggregates.</h2>
+        <p class="lede">QuietEarth is where the edgier layers live. Crime and license plate reader layers are shown at county level or as density only. They never identify individuals and are never targeted by race.</p>
+<div class="cols">
+<article><h3>Crime (13)</h3><p>US crime index, violent and property crime, city crime incidents, homicide rates, motor vehicle theft, and the global organized crime index.</p></article>
+<article><h3>Surveillance and ALPR (16)</h3><p>ALPR agencies and community-mapped ALPR cameras, CCTV, camera registries, face recognition and cell-site simulator agencies, fusion centers, and real-time crime centers.</p></article>
+<article><h3>Firearms (4)</h3><p>US and global gun ownership, concealed carry reciprocity, and state permitless carry status.</p></article>
+</div>
+      </div>
+    </section>
+    <section id="access">
+      <div class="wrap">
+        <p class="kicker">Record</p>
+        <h2>A neutral record.</h2>
+        <p class="lede">Hiroshima and Nagasaki are kept as a neutral memorial record.</p>
+
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap">
+        <p class="kicker">Questions</p>
+        <h2>If you're wondering</h2>
+        <ul class="faq">
+          <li><h3>How many layers are there?</h3><p>460 layers across weather, oceans, hazards, infrastructure, crime, and surveillance.</p></li>
+          <li><h3>How detailed are crime and ALPR layers?</h3><p>County level or density only. They never identify individuals.</p></li>
+          <li><h3>How does the trial start?</h3><p>Use the email form at the top of this page. No card on this step.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="funnel" id="next">
+      <div class="wrap">
+        <div class="funnel-card">
+          <p class="kicker">Next</p>
+          <h2>Enter the aftermath</h2>
+          <p class="lede">The deep catalog, the recovery layers, and the darker tools, on one globe.</p>
+          <a class="btn" href="/app/">Enter the aftermath <span aria-hidden="true">→</span></a>
+          <p class="alt"><a href="/start">Or start a 14-day trial. No card on this step.</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="brand-foot">
+    <div class="wrap">
+      <div>
+        <a class="foot-brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/><path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>QuietEarth</a>
+        <p class="foot-line">Recovery models for coastlines, biomes, and civil-defense memory.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/app/">Enter the aftermath</a></li>
+        <li><a href="/user/login">Sign in</a></li>
+        <li><a href="#layers">460 layers</a></li>
+        <li><a href="#recovery">Recovery</a></li>
+        <li><a href="#dark">Darker tools</a></li>
+                <li><a href="/wiki">Wiki</a></li>
+        <li><a href="/news">News</a></li>
+        <li><a href="/methodology/">Methodology</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll("form[action='/start']").forEach(function (form) {
+      var input = form.querySelector("input[type=email]");
+      var err = form.querySelector("#email-error");
+      if (!input || !err) return;
+      input.addEventListener("input", function () {
+        input.setAttribute("aria-invalid", "false");
+        err.hidden = true;
+      });
+      var sending = false;
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (sending) return;
+        var value = input.value.trim();
+        var at = value.indexOf("@");
+        var ok = value.length > 3 && at > 0 && value.indexOf(".", at + 1) > at + 1;
+        if (!ok) {
+          input.setAttribute("aria-invalid", "true");
+          err.hidden = false;
+          err.textContent = "Enter an email address to start the 14-day trial.";
+          input.focus();
+          return;
+        }
+        sending = true;
+        var button = form.querySelector("button[type=submit]");
+        if (button) button.disabled = true;
+        fetch("/start/token", { credentials: "same-origin", cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("token");
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data || typeof data.token !== "string" || data.token.indexOf(".") < 1) {
+              throw new Error("token");
+            }
+            var token = form.querySelector("input[name=token]");
+            if (!token) {
+              token = document.createElement("input");
+              token.type = "hidden";
+              token.name = "token";
+              form.appendChild(token);
+            }
+            token.value = data.token;
+            var website = form.querySelector("input[name=website]");
+            if (website) website.value = "";
+            form.submit();
+          })
+          .catch(function () {
+            sending = false;
+            if (button) button.disabled = false;
+            input.setAttribute("aria-invalid", "true");
+            err.hidden = false;
+            err.textContent = "Reload the page and try again.";
+            input.focus();
+          });
+      });
+    });
+    document.querySelectorAll(".later").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = b.closest(".trial-card");
+        if (card) card.hidden = true;
+      });
+    });
+  </script>
+  <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="demo-modal-backdrop" data-demo-close></div>
+    <div class="demo-modal-dialog">
+      <div class="demo-modal-head">
+        <div class="demo-modal-title-wrap">
+          <h2 id="demo-modal-title" class="demo-modal-title">quietearth.app Demo</h2>
+          <div class="demo-tabs" role="tablist" aria-label="Demo view">
+            <button id="demo-tab-video" class="demo-tab" type="button" role="tab" aria-selected="true" aria-controls="demo-panel-video">Video</button>
+            <button id="demo-tab-slides" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="demo-panel-slides">Slideshow (4)</button>
+          </div>
+        </div>
+        <div class="demo-modal-actions">
+          <a class="demo-modal-open" href="/app/">Open live app →</a>
+          <button id="demo-modal-close" class="demo-modal-close" type="button" data-demo-close aria-label="Close demo">×</button>
+        </div>
+      </div>
+      <div class="demo-modal-body">
+        <div id="demo-panel-video" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-video">
+          <video id="demo-modal-video" class="demo-modal-video" src="https://globalstatus.app/data/landing-media/quietearth.app/demo.mp4" poster="landing-media/demo-poster.webp" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Real browser recording of quietearth.app"></video>
+          <div class="demo-modal-cap"><span><strong>Recorded in the app:</strong> Orbiting the QuietEarth globe while switching across ships, power plants, population density, earthquakes, and volcanoes.</span><a class="demo-link-btn" href="/app/">Open live app →</a></div>
+        </div>
+        <div id="demo-panel-slides" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-slides" hidden>
+          <div id="demo-stage" class="demo-stage">
+            <img id="demo-slide-img" src="landing-media/hero-app.webp" alt="QuietEarth 3D globe displaying teal maritime ship markers across European, African, and Atlantic waters" width="1152" height="648">
+            <button class="demo-nav prev" type="button" data-slide-dir="-1" aria-label="Previous slide">‹</button>
+            <button class="demo-nav next" type="button" data-slide-dir="1" aria-label="Next slide">›</button>
+          </div>
+          <div class="demo-modal-cap">
+            <span><strong id="demo-slide-title"></strong> — <span id="demo-slide-caption"></span></span>
+            <span style="display:flex;align-items:center;gap:.85rem"><span id="demo-slide-counter" class="demo-slide-counter">1 / 4</span><a id="demo-slide-link" class="demo-link-btn" href="/app/">Open view →</a></span>
+          </div>
+          <div class="demo-thumbs" aria-label="Slide thumbnails">
+            <button class="demo-thumb" type="button" data-slide-thumb="0" aria-current="true" aria-label="Slide 1: quietearth.app"><img src="landing-media/hero-app.webp" alt="" width="240" height="135" loading="lazy"></button>
+            <button class="demo-thumb" type="button" data-slide-thumb="1" aria-current="false" aria-label="Slide 2: Power plants"><img src="landing-media/gallery-1.webp" alt="" width="240" height="135" loading="lazy"></button>
+            <button class="demo-thumb" type="button" data-slide-thumb="2" aria-current="false" aria-label="Slide 3: Population density"><img src="landing-media/gallery-2.webp" alt="" width="240" height="135" loading="lazy"></button>
+            <button class="demo-thumb" type="button" data-slide-thumb="3" aria-current="false" aria-label="Slide 4: Earthquakes &amp; volcanoes"><img src="landing-media/gallery-3.webp" alt="" width="240" height="135" loading="lazy"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" id="demo-slides-data">[{"src": "landing-media/hero-app.webp", "alt": "QuietEarth 3D globe displaying teal maritime ship markers across European, African, and Atlantic waters", "title": "quietearth.app", "caption": "Maritime ship positions across the Atlantic, Europe, and Africa — captured directly in a browser on quietearth.app.", "href": "/app/"}, {"src": "landing-media/gallery-1.webp", "alt": "QuietEarth map showing power plant sites across Europe", "title": "Power plants", "caption": "Regional energy generation markers across Europe.", "href": "/app/?splash=0&welcome=0&on=powerplants"}, {"src": "landing-media/gallery-2.webp", "alt": "QuietEarth globe displaying a population density overlay over South Asia", "title": "Population density", "caption": "Gridded population context layered onto the globe.", "href": "/app/?splash=0&welcome=0&on=worldpop"}, {"src": "landing-media/gallery-3.webp", "alt": "QuietEarth globe showing earthquake and volcano markers along the Pacific Rim", "title": "Earthquakes & volcanoes", "caption": "Seismic and volcanic activity across the western Pacific.", "href": "/app/?splash=0&welcome=0&on=quakes,volcanoes"}]</script>
+  </div>
+  <!-- app-media-script -->
+  <script>
+  (function () {
+    var modal = document.getElementById('demo-modal');
+    if (!modal) return;
+    var vid = document.getElementById('demo-modal-video');
+    var tabV = document.getElementById('demo-tab-video');
+    var tabS = document.getElementById('demo-tab-slides');
+    var panV = document.getElementById('demo-panel-video');
+    var panS = document.getElementById('demo-panel-slides');
+    var img = document.getElementById('demo-slide-img');
+    var ttl = document.getElementById('demo-slide-title');
+    var cap = document.getElementById('demo-slide-caption');
+    var ctr = document.getElementById('demo-slide-counter');
+    var slink = document.getElementById('demo-slide-link');
+    var closeBtn = document.getElementById('demo-modal-close');
+    var stage = document.getElementById('demo-stage');
+    var thumbs = Array.prototype.slice.call(modal.querySelectorAll('[data-slide-thumb]'));
+    var slides = JSON.parse(document.getElementById('demo-slides-data').textContent || '[]');
+    var idx = 0, lastFocus = null, prevOverflow = '', touchX = null;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function stopVideo() { if (vid) { try { vid.pause(); } catch (e) {} } }
+    function setSlide(n) {
+      if (!slides.length) return;
+      idx = (n + slides.length) % slides.length;
+      var s = slides[idx];
+      img.src = s.src; img.alt = s.alt; ttl.textContent = s.title; cap.textContent = s.caption;
+      ctr.textContent = (idx + 1) + ' / ' + slides.length;
+      if (slink) slink.href = s.href;
+      thumbs.forEach(function (t, i) { t.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+    }
+    function setTab(mode) {
+      var isSlide = mode === 'slideshow';
+      tabV.setAttribute('aria-selected', isSlide ? 'false' : 'true');
+      tabS.setAttribute('aria-selected', isSlide ? 'true' : 'false');
+      panV.hidden = isSlide; panS.hidden = !isSlide;
+      if (isSlide) { stopVideo(); }
+      else if (vid && !rm && !modal.hidden) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    function openModal(mode, slideIndex) {
+      lastFocus = document.activeElement;
+      prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      setSlide(typeof slideIndex === 'number' && !isNaN(slideIndex) ? slideIndex : idx);
+      modal.hidden = false;
+      setTab(mode === 'slideshow' ? 'slideshow' : 'video');
+      closeBtn.focus();
+    }
+    function closeModal() {
+      stopVideo();
+      if (vid) { try { vid.currentTime = 0; } catch (e) {} }
+      modal.hidden = true;
+      document.body.style.overflow = prevOverflow;
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+    function trapFocus(e) {
+      if (e.key !== 'Tab') return;
+      var nodes = Array.prototype.slice.call(modal.querySelectorAll('a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])')).filter(function (el) { return el.offsetParent !== null; });
+      if (!nodes.length) return;
+      var first = nodes[0], last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('click', function (e) {
+      var trg = e.target.closest('[data-open-demo]');
+      if (trg) { e.preventDefault(); var si = trg.getAttribute('data-slide-index'); openModal(trg.getAttribute('data-open-demo'), si !== null ? parseInt(si, 10) : 0); return; }
+      if (e.target.closest('[data-demo-close]')) { closeModal(); return; }
+      var dir = e.target.closest('[data-slide-dir]');
+      if (dir) { setSlide(idx + parseInt(dir.getAttribute('data-slide-dir'), 10)); return; }
+      var th = e.target.closest('[data-slide-thumb]');
+      if (th) { setSlide(parseInt(th.getAttribute('data-slide-thumb'), 10)); return; }
+    });
+    tabV.addEventListener('click', function () { setTab('video'); });
+    tabS.addEventListener('click', function () { setTab('slideshow'); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      if (!panS.hidden) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); setSlide(idx + 1); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setSlide(idx - 1); return; }
+      }
+      trapFocus(e);
+    });
+    if (stage) {
+      stage.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+        if (Math.abs(dx) > 42) setSlide(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+    setSlide(0);
+  })();
+  </script>
+  <!-- /app-media-script -->
+
+  <section class="gs-landing-convert" id="gs-landing-convert" data-gs-landing-convert hidden>
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="/wiki">Wiki</a>
+        <a href="/news">News</a>
+        <a href="/explore">Explore</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/donate">Donate</a>
+      </nav>
+      <h2>Request QuietEarth dispatches</h2>
+      <p>QuietEarth uses a separate email list.</p>
+      <form method="post" action="/gs/funnel/subscribe">
+        <label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label><input type="checkbox" name="consent" value="1"> Yes, email me QuietEarth dispatches. I can unsubscribe any time.</label>
+        <input type="hidden" name="persona_slug" value="prepared-household">
+        <input type="hidden" name="source_path" value="/">
+        <input type="hidden" name="utm_source" value="landing">
+        <input type="hidden" name="utm_medium" value="inline">
+        <input type="hidden" name="utm_campaign" value="home">
+        <input type="hidden" name="list" value="quietearth">
+        <label><input type="checkbox" name="also_consent" value="1"> Also email me Global Status updates. I can unsubscribe any time.</label>
+        <input type="hidden" name="also_list" value="globalstatus">
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Request QuietEarth Dispatches</button>
+      </form>
+    </div>
+  </section>
+  <style>
+    .gs-landing-convert { background: #0b1120; color: #f8fafc; padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .gs-landing-convert a { color: #7dd3fc; margin-right: 1rem; }
+    .gs-landing-convert form { display: grid; gap: .6rem; max-width: 28rem; }
+    .gs-landing-convert input[type=email] { width: 100%; padding: .5rem; background: #05070d; color: #f8fafc; border: 1px solid rgba(255,255,255,.2); }
+    .gs-landing-convert button { background: #d97706; color: #05070d; border: 0; padding: .55rem .9rem; font-weight: 700; }
+  </style>
+  <script>
+    fetch('/gs/landing-convert', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : { enabled: false }; })
+      .then(function (j) {
+        var el = document.querySelector('[data-gs-landing-convert]');
+        if (el && j && j.enabled) { el.hidden = false; }
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
