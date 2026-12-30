@@ -36,8 +36,9 @@ final class NativeCommerceGuard implements EventSubscriberInterface {
     if (str_starts_with($path, '/admin') || str_starts_with($name, 'gs_')) {
       return FALSE;
     }
+    // commerce_payment.notify is a server-to-server gateway callback, not a
+    // storefront page; the gateway validates its own signature.
     return $name === 'entity.commerce_product.canonical'
-      || $name === 'commerce_payment.notify'
       || str_starts_with($name, 'commerce_cart.')
       || str_starts_with($name, 'commerce_checkout.')
       || str_starts_with($name, 'commerce_payment.checkout.')
