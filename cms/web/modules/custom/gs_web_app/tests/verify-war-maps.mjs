@@ -15,9 +15,12 @@ const EXPECTED_NEW_US = [
 const EXPECTED_NEW_GLOBAL = [
   "cp-wars-of-the-diadochi",
   "cp-punic-wars",
+  "cp-maccabean-revolt",
+  "cp-pompeys-eastern-campaign",
   "cp-roman-conquest-of-gaul",
   "cp-roman-civil-wars",
   "cp-jewish-roman-war",
+  "cp-bar-kokhba-revolt",
   "cp-three-kingdoms-wars",
   "cp-fall-of-western-roman-empire",
   "cp-justinians-wars",
@@ -40,7 +43,7 @@ const ALL_NEW = [...EXPECTED_NEW_US, ...EXPECTED_NEW_GLOBAL];
 
 const byId = new Map(layers.map((l, idx) => [l.id, { ...l, idx }]));
 
-// 1. All 24 new war maps exist in layers.json and have valid data files & images.
+// 1. All 27 new war maps exist in layers.json and have valid data files & images.
 const hashes = new Set();
 let totalStops = 0;
 for (const id of ALL_NEW) {
