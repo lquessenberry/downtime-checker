@@ -146,13 +146,18 @@ final class WebAppController extends ControllerBase {
     // which differs between environments, does not need to be changed.
     return [
       'app' => $build,
+      'detail_header' => [
+        '#type' => 'component',
+        '#component' => 'gs_web_app:detail-header',
+        '#props' => [],
+      ],
       'category_nav' => [
         '#type' => 'component',
         '#component' => 'gs_web_app:category-nav',
         '#props' => ['site_key' => (string) $site['key']],
       ],
       '#attached' => [
-        'library' => ['gs_web_app/category_nav'],
+        'library' => ['gs_web_app/category_nav', 'gs_web_app/detail_header'],
       ],
     ];
   }

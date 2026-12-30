@@ -251,6 +251,16 @@ app_globalstatus:
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
+detail_header:
+  version: '1.0.0'
+  css:
+    theme:
+      components/detail-header/detail-header.css: { weight: 160 }
+  js:
+    js/gs-detail-header.js: { weight: -40 }
+  dependencies:
+    - gs_web_app/bridge
+
 category_nav:
   version: '1.0.0'
   css:

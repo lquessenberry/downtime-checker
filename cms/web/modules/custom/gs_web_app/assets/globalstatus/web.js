@@ -466,6 +466,7 @@
     if(Lyr.reg&&["wmts","wms","arcgis","arcgis-image","goes-loop"].includes(Lyr.reg.kind)||id==="radar"||id==="worldpop")s.opacity=.75;
     else s.opacity=1;
     active.set(id,s);selected=id;sync();
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(Lyr.name);
     if(id.startsWith("mly-")&&map.getZoom()<13&&opts.focus!==false){
       map.setView([40.758,-73.9855],15,{animate:false});
     }
@@ -514,10 +515,11 @@
     const s=active.get(id);if(!s)return;
     s.token++;stopTimers(s);clearRaster(s);active.delete(id);
     if(selected===id){const keys=Array.from(active.keys());selected=keys.length?keys[keys.length-1]:null;}
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(selected && byId.get(selected) ? byId.get(selected).name : null);
     highlight=null;sync();requestDraw();
   }
   function toggle(id,opts){if(active.has(id))disable(id);else enable(id,opts);}
-  function select(id){selected=id;renderPanel();}
+  function select(id){selected=id;renderPanel();window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byId.get(id) ? byId.get(id).name : null);}
   async function updateForView(s){
     if(!s.data||active.get(s.L.id)!==s)return;
     if(s.data.detail){
@@ -793,6 +795,7 @@
     $("category-filter").value=category;
     fillSubs();renderDirectory();
     document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.nav===category));
+    if(category){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(CATS[category][0]);}
     if(scroll)$("layers").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function fillSubs(){

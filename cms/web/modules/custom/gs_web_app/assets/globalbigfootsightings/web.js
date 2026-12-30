@@ -642,12 +642,14 @@ async function ensure(keys){
 async function setLayer(k,on){
  if(k!=="board"&&!byKey.has(k))return;
  if(on)active.add(k);else active.delete(k);
+ if(on&&byKey.has(k)){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byKey.get(k).title);}else if(!active.size){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);}
  page=1;update();
  if(on&&k==="board")await loadBoardPins();
  else if(on){try{await ensure([k]);}catch(e){}update();}
 }
 async function play(k){
  active.clear();active.add(k);
+ window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byKey.has(k) ? byKey.get(k).title : null);
  // A collection chosen directly should remain visible even if another collection's filters excluded it.
  const f=filters();
  if(f.q||f.region||f.area||f.cat){
@@ -909,7 +911,7 @@ const total=catalog.reduce((s,l)=>s+l.count,0);
 });
 const q=new URLSearchParams(location.search);
 const requested=(q.get("on")||q.get("layer")||q.get("layers")||"").split(",").map(s=>s.trim()).filter(k=>byKey.has(k)||k==="board");
-if(requested.length){active.clear();requested.forEach(k=>active.add(k));}
+if(requested.length){active.clear();requested.forEach(k=>active.add(k));if(byKey.has(requested[0])){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byKey.get(requested[0]).title);}}
 if(q.has("lat")&&q.has("lon")&&Number.isFinite(Number(q.get("lat")))&&Number.isFinite(Number(q.get("lon")))){
  const z=Number(q.get("z"));
  const zoom=z>100?Math.max(1,Math.min(19,Math.log2(40000000/z))):z;

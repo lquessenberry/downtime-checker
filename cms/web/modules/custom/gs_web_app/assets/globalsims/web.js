@@ -60,10 +60,12 @@
     }
     var hud = $(s.hud + "-hud");
     if (hud) { hud.classList.remove("sw-min"); }
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(s.title);
     sync();
     if (scroll) $("workspace").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
   }
   function deactivate(id) {
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);
     if (id === "effects") window.GsaMap.setLayer("effects", false);
     else window.GsaHazardSim.setActive(id, false);
     sync();
