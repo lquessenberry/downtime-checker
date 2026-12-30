@@ -849,13 +849,19 @@ final class KjvStudyRepository {
     }
     if (str_ends_with($w, 'ed') && $len > 4) {
       $add(substr($w, 0, -1));
-      $add(substr($w, 0, -2));
-      $add(substr($w, 0, -3));
+      $stem = substr($w, 0, -2);
+      $add($stem);
+      if (strlen($stem) >= 3 && $stem[strlen($stem) - 1] === $stem[strlen($stem) - 2]) {
+        $add(substr($stem, 0, -1));
+      }
     }
     if (str_ends_with($w, 'ing') && $len > 5) {
-      $add(substr($w, 0, -3));
-      $add(substr($w, 0, -3) . 'e');
-      $add(substr($w, 0, -4));
+      $stem = substr($w, 0, -3);
+      $add($stem);
+      $add($stem . 'e');
+      if (strlen($stem) >= 3 && $stem[strlen($stem) - 1] === $stem[strlen($stem) - 2]) {
+        $add(substr($stem, 0, -1));
+      }
     }
     return $candidates;
   }

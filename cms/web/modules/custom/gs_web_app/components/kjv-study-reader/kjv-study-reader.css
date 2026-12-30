@@ -673,6 +673,21 @@
 }
 
 /* Responsive Breakpoints: Laptop (<= 1180px), Tablet/Phone (<= 820px) */
+@media (max-width: 1440px) {
+  .kjv-workspace:not(.word-closed) .kjv-browse-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kjv-workspace:not(.word-closed) .kjv-book-sidebar {
+    display: none;
+  }
+  .kjv-workspace:not(.word-closed) .kjv-mobile-book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+}
+
 @media (max-width: 1180px) {
   .kjv-workspace {
     grid-template-columns: minmax(0, 1fr) 310px;
@@ -698,35 +713,3 @@
   }
   .kjv-mobile-book-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: 100%;
-  }
-  .kjv-search-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 520px) {
-  .kjv-study-bar {
-    padding: 10px 12px;
-  }
-  .kjv-reader-card,
-  .kjv-panel-card {
-    padding: 12px 13px;
-  }
-  .kjv-verses {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-  .kjv-ref-form {
-    max-width: 100%;
-    flex-basis: 100%;
-  }
-  .kjv-chapter-controls {
-    width: 100%;
-  }
-  .kjv-chapter-controls .kjv-select {
-    flex: 1 1 120px;
-  }
-}
