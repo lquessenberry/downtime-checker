@@ -32,6 +32,12 @@ final class Billing {
 
   private ?StripeGateway $stripe = NULL;
 
+  /**
+   * TRUE when the last subscriptionFromStripe() call matched a local
+   * subscription but rejected it because the Stripe binding did not match.
+   */
+  private bool $stripeLookupRejected = FALSE;
+
   public function __construct(
     private readonly EntityTypeManagerInterface $etm,
     private readonly TimeInterface $time,
@@ -612,6 +618,11 @@ final class Billing {
     // checkout.session.completed prove it came from this site's checkout.
     $bind = bin2hex(random_bytes(16));
     \Drupal::keyValue('gs_billing_checkout_bind')->set($bind, ['nid' => (int) $sub->id(), 'uid' => $buyer]);
+    // Require the binding from the moment a checkout starts, before Stripe
+    // returns a session id, so an invoice with a colliding node id and no
+    // gs_bind is never accepted as legacy while the request runs or if
+    // session creation fails.
+    \Drupal::keyValue('gs_billing_checkout_bound')->set((string) $sub->id(), TRUE);
     $session = $this->stripeGateway()->createCheckoutSession(($quote ? $switch::checkoutParams($quote) : []) + [
       'amount_cents' => $amount,
       'interval' => (string) ($plan->get('field_billing_interval')->value ?: 'month'),
@@ -826,6 +837,11 @@ final class Billing {
   private function stripeInvoicePaid(array $obj, int $now): string {
     $sub = $this->subscriptionFromStripe($obj);
     if (!$sub) {
+      // A foreign invoice that failed the binding check is dropped, not kept:
+      // it would never link and would pile up in the pending collection.
+      if ($this->stripeLookupRejected) {
+        return 'ignored';
+      }
       $this->storePendingInvoice($obj, $now);
       return 'pending_link';
     }
@@ -1873,6 +1889,7 @@ final class Billing {
    * @param array<string, mixed> $obj
    */
   private function subscriptionFromStripe(array $obj): ?\Drupal\node\NodeInterface {
+    $this->stripeLookupRejected = FALSE;
     $meta = $this->stripeMetadata($obj);
     $nid = (int) ($meta['subscription_nid'] ?? 0);
     if (!$nid && is_string($obj['client_reference_id'] ?? NULL) && preg_match('/^sub-(\d+)$/', $obj['client_reference_id'], $m)) {
@@ -1881,7 +1898,11 @@ final class Billing {
     if ($nid) {
       $node = $this->nodes()->load($nid);
       if ($node && $node->bundle() === 'gs_subscription') {
-        return $this->metadataMatches($node, $obj, $meta) ? $node : NULL;
+        if ($this->metadataMatches($node, $obj, $meta)) {
+          return $node;
+        }
+        $this->stripeLookupRejected = TRUE;
+        return NULL;
       }
     }
     // Most specific id first. One Stripe customer can hold several
@@ -1922,7 +1943,14 @@ final class Billing {
         ->condition('field_gateway_ref', $ref, 'CONTAINS')
         ->range(0, 1)->execute();
       if ($found) {
-        return $this->nodes()->load(reset($found));
+        $candidate = $this->nodes()->load(reset($found));
+        // Fallback matches (subscription, session or customer id) must pass the
+        // same binding check, so a metadata-free event for another Stripe
+        // subscription that shares this customer cannot act on the local one.
+        if ($candidate && $this->metadataMatches($candidate, $obj, $meta)) {
+          return $candidate;
+        }
+        $this->stripeLookupRejected = TRUE;
       }
     }
     return NULL;
