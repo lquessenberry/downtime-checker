@@ -44,6 +44,19 @@ bridge:
   dependencies:
     - core/drupalSettings
 
+# Words of Christ in red. Attached on the globalbiblehistory.app Website View
+# only, as a dependency of app_globalbiblehistory so it loads before the
+# reader and presentation scripts that call it.
+words_of_christ:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalbiblehistory/words-of-christ.css: {}
+  js:
+    assets/globalbiblehistory/words-of-christ.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+
 app_globalbiblehistory:
   version: '1.0.0'
   css:
@@ -65,6 +78,7 @@ app_globalbiblehistory:
     - gs_web_app/map_touch
     - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
+    - gs_web_app/words_of_christ
 
 app_noglobe:
   version: '1.0.0'

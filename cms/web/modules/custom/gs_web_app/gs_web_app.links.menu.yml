@@ -3,3 +3,8 @@ gs_web_app.settings:
   description: 'Text, base maps, regions and feeds of the globalstatus.app 2D Website View, with links to its categories and layer cards.'
   route_name: gs_web_app.settings
   parent: system.admin_config_content
+gs_web_app.words_of_christ_settings:
+  title: 'Words of Christ color'
+  description: 'Color of the words Christ spoke on the globalbiblehistory.app Website View.'
+  route_name: gs_web_app.words_of_christ_settings
+  parent: system.admin_config_content

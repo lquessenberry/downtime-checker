@@ -458,7 +458,9 @@ async function tools(id){
  }
  else if(id==='btl-kjv-reader'){
    d=await get(R3+'kjv.json');
-   const books=d.books;
+   const books=d.books,W=window.GsWordsOfChrist;
+   if(W)await W.load();
+   const said=(v,i,j,k)=>W?W.verse(v,books[i][0],j+1,k+1,esc):esc(v);
    m.custom=section('King James Version','<div class="form-row"><label>Book<select id="kjv-book">'+books.map((b,i)=>'<option value="'+i+'">'+esc(b[0])+'</option>').join('')+'</select></label><label>Chapter<select id="kjv-chapter"></select></label><div class="actions align-end"><button class="btn" id="kjv-prev">← Previous</button><button class="btn" id="kjv-next">Next →</button></div></div><div id="kjv-text" class="kjv-text"></div>')+
    section('Search the Bible','<div class="form-row"><input id="kjv-search" class="wide-input" type="search" placeholder="Enter words or a phrase…" aria-label="Search the Bible"><button class="btn gold" id="kjv-search-btn">Search</button></div><div id="kjv-results"></div>');
    m.mount=()=>{
@@ -467,7 +469,7 @@ async function tools(id){
      const render=()=>{
        b.value=String(bi);
        c.innerHTML=books[bi][2].map((_,i)=>'<option value="'+i+'" '+(i===ci?'selected':'')+'>'+(i+1)+'</option>').join('');
-       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+SP(String(bi),'kjv-book')+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(v)+'</p>').join('');
+       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+SP(String(bi),'kjv-book')+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+said(v,bi,ci,i)+'</p>').join('');
      };
      b.onchange=()=>{bi=Number(b.value);ci=0;render();};
      c.onchange=()=>{ci=Number(c.value);render();};
@@ -476,7 +478,7 @@ async function tools(id){
      const search=()=>{
        const q=$('#kjv-search').value.trim().toLowerCase();if(!q)return;
        const out=[];let count=0;
-       books.forEach((book,i)=>book[2].forEach((ch,j)=>ch.forEach((v,k)=>{if(v.toLowerCase().includes(q)){count++;if(out.length<100)out.push('<button type="button" class="verse-result" data-b="'+i+'" data-c="'+j+'"><b>'+esc(book[0])+' '+(j+1)+':'+(k+1)+'</b> '+esc(v)+'</button>');}})));
+       books.forEach((book,i)=>book[2].forEach((ch,j)=>ch.forEach((v,k)=>{if(v.toLowerCase().includes(q)){count++;if(out.length<100)out.push('<button type="button" class="verse-result" data-b="'+i+'" data-c="'+j+'"><b>'+esc(book[0])+' '+(j+1)+':'+(k+1)+'</b> '+said(v,i,j,k)+'</button>');}})));
        $('#kjv-results').innerHTML='<p class="muted">'+count+' matching verses'+(count>100?' — showing the first 100':'')+'</p>'+out.join('');
        $$('.verse-result').forEach(x=>x.onclick=()=>{bi=Number(x.dataset.b);ci=Number(x.dataset.c);render();$('#kjv-text').scrollIntoView({behavior:'smooth'});});
      };
