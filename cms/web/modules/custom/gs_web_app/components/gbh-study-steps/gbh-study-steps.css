@@ -119,11 +119,3 @@
 @media(max-width:1100px){.gsp-hasmap .gsp-main{grid-template-columns:minmax(0,1fr)}.gsp-hasmap .gsp-aside{order:-1}.gsp-map{height:360px}}
 @media(max-width:800px){.sp-tl-scroll:has(>.gsp-present){height:auto;max-height:none}.sp-tl-scroll:has(>.gsp-present) .gsp-listbox{position:relative;max-height:230px;overflow:auto}.gsp-present .gsp-map{height:260px}}
 @media(max-width:700px){.gsp-live{padding:12px 10px}.gsp-sides,.gsp-readings,.gsp-figs2{grid-template-columns:minmax(0,1fr)}.gsp-figs2 img{height:auto}.gsp-now h3{font-size:21px}.gsp-side,.gsp-reading,.gsp-diagram{padding:12px}.gsp .gsp-verse blockquote{font-size:17px}.gsp-map{height:300px}.gsp-live .gsp-rail{gap:8px 10px}.gsp-live .gsp-phase{padding:0;border:0;background:none}.gsp-live .gsp-phase-name{display:none}.gsp-panel .map-toolbar h2{font-size:17px;line-height:1.35}.gsp-panel .map-toolbar h2 span{font-size:14px}.leaflet-tooltip.gsp-tip{max-width:170px;font-size:12px}.gsp-ctl .btn{padding-left:10px;padding-right:10px}}
-
-/* Words of Christ in blood red in the step-through studies. The red-letter files
-   and library come from #977; the red-letter setting (--gbh-words-of-christ) wins
-   when it is present, and #f54040 is the fallback until then. */
-html body span.gbh-woc,
-html body span.gsv-jesus {
-  color: var(--gbh-words-of-christ, #f54040);
-}

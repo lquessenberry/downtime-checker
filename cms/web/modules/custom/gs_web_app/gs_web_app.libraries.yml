@@ -100,6 +100,7 @@ gbh_study_steps:
     - core/drupalSettings
     - gs_web_app/leaflet
     - gs_web_app/gbh_bible_studies
+    - gs_web_app/words_of_christ
 
 app_globalbiblehistory:
   version: '1.0.0'

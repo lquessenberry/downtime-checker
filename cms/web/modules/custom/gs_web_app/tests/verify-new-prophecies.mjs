@@ -21,10 +21,12 @@ for (const f of ['components/gbh-study-steps/gbh-study-steps.js', 'components/gb
 for (const d of ['gs_web_app/leaflet', 'gs_web_app/gbh_bible_studies']) assert.ok(own.includes('- ' + d), 'step-through library depends on ' + d);
 const appLib = lib.slice(lib.indexOf('\napp_globalbiblehistory:'));
 assert.ok(appLib.includes('- gs_web_app/gbh_study_steps'), 'app depends on the step-through');
-for (const f of [asset + 'words-of-christ.js', asset + 'words-of-christ.css', asset + 'data/words-of-christ.json']) assert.ok(!fs.existsSync(path.join(root, f)), f + ' belongs to #977 and must not be copied here');
-assert.ok(!/^words_of_christ:/m.test(lib), 'words_of_christ library is defined by #977, not here');
+// The red-letter CSS, script and data belong to #977 and may arrive when that PR merges.
+assert.ok(!fs.existsSync(path.join(root, asset + 'words-of-christ.css')) || /span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read(asset + 'words-of-christ.css')), 'shared red-letter library keeps the #f54040 fallback');
+if (fs.existsSync(path.join(root, asset + 'words-of-christ.js'))) assert.ok(/^words_of_christ:/m.test(lib), 'red-letter files are provided by the shared words_of_christ library');
 for (const f of ['components/gbh-study-steps/gbh-study-steps.css', 'components/gbh-study-steps/gbh-study-steps.js']) assert.ok(!read(f).includes('!important'), f + ' no !important');
-assert.ok(/span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read('components/gbh-study-steps/gbh-study-steps.css')), 'step-through SDC CSS falls back to #f54040');
+assert.ok(own.includes('- gs_web_app/words_of_christ'), 'gbh_study_steps depends on the shared red-letter library');
+assert.ok(!/span\.gbh-woc[^{}]*\{/.test(read('components/gbh-study-steps/gbh-study-steps.css')), 'gbh-study-steps does not duplicate the shared red-letter colour rule');
 assert.ok(read('gs_web_app.post_update.php').includes('gs_web_app_post_update_new_prophecies'), 'post update');
 assert.ok(/G\.isSteps\(d\.timeline\)/.test(read('components/gbh-bible-studies/gbh-bible-studies.js')), 'loader routes step-through studies');
 assert.ok(read(asset + 'studies.js').includes('GsStudySteps.attachGuide'), 'Prophecies Fulfilled by Jesus shows the Emmaus guide');
