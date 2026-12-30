@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_source
+  - node.type.gs_wv_layer
+  - node.type.gs_layer
+id: node.gs_wv_layer.field_wv_source
+field_name: field_wv_source
+entity_type: node
+bundle: gs_wv_layer
+label: Linked globe layer
+description: Optional. When that globe layer is no longer active or is unpublished, this card is hidden too.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_layer: gs_layer
+    auto_create: false
+field_type: entity_reference

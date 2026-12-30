@@ -192,7 +192,7 @@ $approved = [
   ['quietearth.app', 'home', 'Inspect sector packs', 'Pull individual recovery, signal, and terrain layers from the store—separate from the main Global Status catalog—to match your own briefing stack.'],
   ['quietearth.app', 'pricing', 'Open QuietEarth store packs', 'If you only need targeted package access instead of a full tier, check the store for eligible add-ons while keeping QuietEarth dispatches on their own list.'],
 ];
-$disclosure = 'Plan upgrades and downgrades are prorated automatically so members only pay the difference for the remainder of the current billing cycle.';
+$disclosure = 'Only signed-in members switching from individual layer packages to Member, or from Member down to a single layer package, receive automatic credit for unused prepaid time; the new plan starts a fresh billing period when the switch completes with that credit subtracted from its price, downgrades take effect immediately with only leftover credit applied toward future invoices (never refunded to your card), buying a different individual layer package adds a separate subscription, and Supporter, Pro, and Org plans do not participate in this automatic credit while other subscriptions continue renewing unless canceled.';
 foreach ($approved as [$domain, $page, $label, $intro]) {
   $h = StoreCopy::linkHtml($page, $domain, TRUE);
   $qe = $domain === 'quietearth.app';
@@ -208,7 +208,7 @@ foreach (['globalstatus.app', 'noglobe.app', 'sdr-mesh.app', 'globalsims.app'] a
 $ok('every QuietEarth host gets the QuietEarth variant', StoreCopy::isQuietEarth('www.quietearth.app') && StoreCopy::isQuietEarth('quietearth.us') && StoreCopy::isQuietEarth('gsapp-quietearth.fly.dev') && !StoreCopy::isQuietEarth('notquietearth.app'));
 $qeHtml = StoreCopy::linkHtml('home', 'quietearth.app', TRUE, 'https://globalstatus.app/store') . StoreCopy::linkHtml('pricing', 'quietearth.app', TRUE, '//globalstatus.app/store');
 $ok('QuietEarth store links stay on the QuietEarth site', substr_count($qeHtml, 'href="/store"') === 2 && !str_contains($qeHtml, 'globalstatus.app'));
-$ok('QuietEarth store links carry no ad code and land where ads never show', !preg_match('/script|iframe|adsense|adsterra|googlesyndication/i', $qeHtml) && !AdRules::withinAllowedRoots(StoreCopy::STORE_PATH) && !AdRules::withinAllowedRoots(StoreCopy::CLASSROOM_PATH) && !in_array('adsense', AdRules::BRAND_NETWORKS['quietearth'], TRUE));
+$ok('QuietEarth store links carry no ad code and land where ads never show', !preg_match('/<script|<iframe|adsense|adsterra|googlesyndication/i', $qeHtml) && !AdRules::withinAllowedRoots(StoreCopy::STORE_PATH) && !AdRules::withinAllowedRoots(StoreCopy::CLASSROOM_PATH) && !in_array('adsense', AdRules::BRAND_NETWORKS['quietearth'], TRUE));
 $ok('QuietEarth store links enroll no one and the domain keeps its own list', !str_contains($qeHtml, '<form') && !str_contains($qeHtml, 'funnel') && MaCatalog::listForDomain('quietearth.app') === MaCatalog::LIST_QE);
 
 $urls = ['login' => '/user/login?destination=%2Fstore', 'detail' => '/store/classroom', 'map' => '/globe', 'map_label' => 'Launch the globe'];

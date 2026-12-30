@@ -1,0 +1,200 @@
+/* SDR / Mesh Workbench as one normal page section on the sdr-mesh Website View.
+ * Colours read the CMS brand variables first; the values here are fallbacks only. */
+
+.intro-actions .btn { white-space: normal; }
+
+/* One-page section */
+.sdr-onepage { margin: 0 0 34px; }
+.sdr-onepage-head { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; flex-wrap: wrap; }
+.sdr-onepage-head h2 { font: normal clamp(24px, 3vw, 34px)/1.2 Georgia, serif; margin: 0; color: var(--text, #F8FAFC); }
+.sdr-onepage-back { min-height: 40px; }
+.sdr-onepage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sdr-onepage-map, .sdr-onepage-wb { min-width: 0; }
+.sdr-onepage .workspace { margin-bottom: 0; }
+.sdr-onepage .workspace-body { grid-template-columns: minmax(0, 1fr); height: auto; }
+.sdr-onepage .map-wrap { height: 520px; }
+.sdr-onepage .panel { max-height: 320px; }
+.sdr-onepage .panel:not(:has(#panel-active:not([hidden]))) { display: none; }
+
+/* The workbench and tool popups sit in the page flow, not over it. */
+.sdr-onepage #sdr-workbench,
+.sdr-onepage .sdr-onepage-popup {
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  z-index: auto;
+  margin: 0;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--gs-card-bg, #131b29);
+  border: 1px solid var(--line, #22304c);
+  border-radius: 14px;
+  box-shadow: none;
+  color: var(--text, #F8FAFC);
+  overflow: visible;
+  font-size: 14px;
+}
+.sdr-onepage #sdr-workbench[hidden],
+.sdr-onepage .sdr-onepage-popup[hidden] { display: none; }
+.sdr-onepage .gsr-wb-head { background: var(--gs-surface-2, #0B1120); border-bottom: 1px solid var(--line, #22304c); border-radius: 14px 14px 0 0; padding: 12px 14px; flex-wrap: wrap; }
+.sdr-onepage .gsr-wb-head::before { content: none; }
+.sdr-onepage .gsr-wb-title strong { font: normal 18px/1.3 Georgia, serif; letter-spacing: 0.02em; color: var(--text, #F8FAFC); }
+.sdr-onepage .gsr-wb-title span { font-size: 13px; }
+.sdr-onepage .gsr-wb-min,
+.sdr-onepage .gsr-wb-head .gsa-fs-btn,
+.sdr-onepage .gsa-rz-handle,
+.sdr-onepage .gsr-wb-fs { display: none; }
+.sdr-onepage .gsr-wb-body { overflow: visible; padding: 14px; }
+.sdr-onepage .gsr-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--gs-surface-2, #0B1120); max-height: none; gap: 6px; padding: 10px; }
+.sdr-onepage .gsr-tabs button { min-height: 42px; font-size: 12px; background: var(--gs-card-bg, #131b29); border-color: var(--line, #22304c); border-radius: 8px; color: var(--muted, #94A3B8); }
+.sdr-onepage .gsr-tabs button[aria-selected="true"] { color: #bbf7d0; border-color: #22c55e; background: rgba(34, 197, 94, 0.16); }
+.sdr-onepage .gsr-btn, .sdr-onepage .gsr-chip, .sdr-onepage .gsr-seg button { min-height: 40px; }
+.sdr-onepage .gsr-freq input { font-size: 26px; }
+.sdr-onepage .gsr-scope canvas[data-gsr-spec] { height: 130px; }
+.sdr-onepage .gsr-scope canvas[data-gsr-wf] { height: 200px; }
+.sdr-onepage .gsr-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sdr-onepage .gsr-chip.on { border-color: #22c55e; background: rgba(34, 197, 94, 0.16); color: #bbf7d0; }
+
+.sdr-onepage-popups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.sdr-onepage-popups:empty { display: none; }
+.sdr-onepage .sdr-onepage-popup {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .sdr-onepage-grid { grid-template-columns: minmax(0, 1fr); }
+  .sdr-onepage .map-wrap { height: min(80vw, 460px); }
+  .sdr-onepage-wb { order: -1; }
+}
+@media (max-width: 700px) {
+  .intro-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .intro-actions .btn { flex: none; width: 100%; min-height: 46px; padding-left: 8px; padding-right: 8px; }
+  .intro-actions .btn.primary { grid-column: 1 / -1; }
+  .sdr-onepage .gsr-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sdr-onepage .gsr-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sdr-onepage .gsr-scope canvas[data-gsr-wf] { height: 160px; }
+}
+@media (min-width: 701px) {
+  .intro-actions { display: flex; flex-wrap: wrap; }
+  .intro-actions .btn { min-width: 170px; }
+}
+
+/* Phone: give the frequency readout the full row so all digits show. */
+@media (max-width: 700px) {
+  .sdr-onepage .gsr-tune { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+  .sdr-onepage .gsr-tune select { grid-column: 1 / -1; min-height: 44px; }
+  .sdr-onepage .gsr-freq input { font-size: 30px; min-width: 0; width: 100%; }
+  .sdr-onepage .gsr-wb-head { gap: 8px; }
+  .sdr-onepage .gsr-wb-title { flex: 1 1 140px; }
+  .sdr-onepage .gsr-wb-title strong { white-space: nowrap; }
+}
+.sdr-onepage .gsr-wb-title strong { white-space: nowrap; }
+.sdr-onepage { scroll-margin-top: 150px; }
+
+/* Workbench header: status on its own line, buttons on the next, nothing overlapping. */
+.sdr-onepage .gsr-wb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-title { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-title strong { flex: 0 0 auto; }
+.sdr-onepage .gsr-wb-head .gsr-wb-title span { white-space: normal; overflow: visible; }
+.sdr-onepage .gsr-wb-head .gsr-wb-decpill { margin-left: 0; white-space: nowrap; }
+.sdr-onepage .gsr-wb-head .rf-btn { order: 2; margin-right: 0; min-height: 40px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-mute { order: 3; margin-left: auto; min-height: 40px; }
+.sdr-onepage .gsr-wb-head .gsr-wb-close { order: 4; width: 40px; height: 40px; }
+
+/* Invisible native full screen stand-in: tells the popup full screen helper that this
+   page section needs no full screen button of its own. Kept in the layout (not hidden,
+   not display:none) so the helper can measure it. */
+.sdr-onepage .gsr-wb-head { position: relative; }
+.sdr-onepage .gsr-wb-head .sdr-onepage-fs-standin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 3D globe under the 2D map, beside the workbench. */
+.sdr-onepage-left { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.sdr-onepage-globe { border: 1px solid var(--line, #22304c); border-radius: 14px; background: var(--gs-card-bg, #131b29); overflow: hidden; }
+.sdr-onepage-globe-head { padding: 10px 14px; font: normal 18px/1.3 Georgia, serif; color: var(--text, #F8FAFC); background: var(--gs-surface-2, #0B1120); border-bottom: 1px solid var(--line, #22304c); }
+.sdr-onepage-globe-frame { height: 520px; background: var(--gs-bg, #05070d); }
+.sdr-onepage-globe-iframe { display: block; width: 100%; height: 100%; border: 0; }
+.sdr-onepage-mapswitch { display: none; }
+@media (min-width: 1001px) {
+  .sdr-onepage-globe { position: sticky; top: 84px; }
+}
+@media (max-width: 1000px) {
+  .sdr-onepage-mapswitch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; order: -1; }
+  .sdr-onepage-left .sdr-onepage-map { order: 0; }
+  .sdr-onepage-globe { order: 1; }
+  .sdr-onepage-mapswitch button { min-height: 44px; border-radius: 10px; border: 1px solid var(--line, #22304c); background: var(--gs-card-bg, #131b29); color: var(--muted, #94A3B8); font: 600 14px/1 system-ui, sans-serif; }
+  .sdr-onepage-mapswitch button[aria-pressed="true"] { color: #bbf7d0; border-color: #22c55e; background: rgba(34, 197, 94, 0.16); }
+  .sdr-onepage-globe { display: none; }
+  .sdr-onepage.show-globe .sdr-onepage-globe { display: block; }
+  .sdr-onepage.show-globe .sdr-onepage-map { display: none; }
+  .sdr-onepage-globe-frame { height: min(110vw, 560px); }
+}
+
+/* Desktop: let the left column run the full height of the workbench row so the globe can stick. */
+@media (min-width: 1001px) {
+  .sdr-onepage-left { align-self: stretch; }
+}
+
+/* Docked RF Coverage and Digital TV: their own ID rules would otherwise keep them
+   floating over the page. These selectors outweigh those ID rules without
+   !important; onepage.js clears the inline positions the TV engine and the drag
+   helper write with "important" while the popup is docked. */
+.sdr-onepage #rf-cov-popup.sdr-onepage-popup,
+.sdr-onepage #sdr-tv-popup.sdr-onepage-popup,
+.sdr-onepage #sdr-tv-popup.gsr-tvpop.sdr-onepage-popup {
+  position: static;
+  inset: auto;
+  left: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  transform: none;
+  z-index: auto;
+}
+
+/* Frequency Search has its own ID rule that fixes its height on phones. */
+.sdr-onepage #sdr-freq-search-popup.sdr-onepage-popup {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+}
+.sdr-onepage #sdr-fpv-popout.sdr-onepage-popup {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Desktop: let the left column run the full height of the workbench row so the globe can stick. */
+@media (min-width: 1001px) {
+  .sdr-onepage-left { align-self: stretch; }
+}
+
+.sdr-onepage #sdr-freq-search-popup.sdr-onepage-popup > .gsr-wb-body {
+  flex: 0 0 auto;
+  height: auto;
+  max-height: none;
+}

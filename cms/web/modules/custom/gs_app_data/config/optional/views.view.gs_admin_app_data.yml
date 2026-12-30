@@ -13,6 +13,7 @@ dependencies:
   - node.type.gs_sim_ring
   - node.type.gs_sim_stage
   - node.type.gs_sim_step
+  - node.type.gs_station_link
   - node.type.gs_ticker_item
   module:
   - node
@@ -529,6 +530,7 @@ display:
             gs_ticker_item: gs_ticker_item
             gs_alert_category: gs_alert_category
             gs_idea: gs_idea
+            gs_station_link: gs_station_link
           group: 1
           exposed: true
           expose:
@@ -639,6 +641,7 @@ display:
             gs_ticker_item: gs_ticker_item
             gs_alert_category: gs_alert_category
             gs_idea: gs_idea
+            gs_station_link: gs_station_link
           group: 1
           exposed: false
           expose:

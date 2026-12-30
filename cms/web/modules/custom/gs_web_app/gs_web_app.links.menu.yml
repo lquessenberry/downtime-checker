@@ -1,0 +1,5 @@
+gs_web_app.settings:
+  title: 'Website View settings'
+  description: 'Text, base maps, regions and feeds of the globalstatus.app 2D Website View, with links to its categories and layer cards.'
+  route_name: gs_web_app.settings
+  parent: system.admin_config_content

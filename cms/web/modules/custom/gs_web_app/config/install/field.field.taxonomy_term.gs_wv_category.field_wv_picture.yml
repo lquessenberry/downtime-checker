@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.taxonomy_term.field_wv_picture
+  - taxonomy.vocabulary.gs_wv_category
+  - media.type.gs_image
+id: taxonomy_term.gs_wv_category.field_wv_picture
+field_name: field_wv_picture
+entity_type: taxonomy_term
+bundle: gs_wv_category
+label: Card picture
+description: A 16:10 picture, such as 960 by 600 pixels. Empty layer pictures use the category picture.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:media
+  handler_settings:
+    target_bundles:
+      gs_image: gs_image
+    auto_create: false
+field_type: entity_reference

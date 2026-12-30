@@ -320,7 +320,11 @@ final class BrandCatalog {
   }
 
   public function domainFromHost(string $host): ?string {
-    $h = strtolower(trim($host));
+    $h = strtolower(rtrim((string) preg_replace('/:\d+$/', '', trim($host)), '.'));
+    // stage.<domain> and dev.<domain> show the same brand in their tier.
+    if (preg_match('/^(?:stage|dev)\.(.+)$/', $h, $m)) {
+      return isset(self::DOMAINS[$m[1]]) ? $m[1] : NULL;
+    }
     $h = preg_replace('/^www\./', '', $h) ?? $h;
     if (isset(self::DOMAINS[$h])) {
       return $h;

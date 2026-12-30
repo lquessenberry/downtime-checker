@@ -1,0 +1,71 @@
+bundles:
+  node:
+    gs_wv_layer:
+      label: Website View layer
+      intro: A layer card on the globalstatus.app 2D Website View (/app/) and its Presentation Mode slide. Unpublish it to hide it. Page text, base maps and other settings are under Configuration, Content authoring, Website View settings.
+      fields:
+        title:
+          help: The layer name visitors see on the card and slide.
+        status:
+          help: Unpublish to hide this card from the Website View.
+        field_wv_category:
+          help: Where the card appears.
+        field_wv_sub:
+          help: Small heading above the title. Leave empty to show the category name.
+        field_wv_summary:
+          help: Shown on the card, the detail panel and the Presentation Mode slide.
+        field_wv_picture:
+          help: A 16:10 picture, such as 960 by 600 pixels. Empty layer pictures use the category picture.
+        field_wv_featured:
+          help: Featured layers come first in the list and appear as quick launches beside the map.
+        field_wv_live:
+          help: Show the Live badge on the card.
+        field_wv_badge:
+          help: Replaces the Live badge with your own word.
+          example: New
+        field_wv_color:
+          help: Optional hex color for this layer. Leave empty to keep the default.
+          example: '#f59e0b'
+        field_wv_weight:
+          help: Lower numbers come first inside a category.
+        field_wv_key:
+          help: Id the map uses to find the data. Do not change it on an existing layer.
+          example: quakes
+        field_wv_source:
+          help: Optional. When that globe layer is no longer active or is unpublished, this card is hidden too.
+        field_wv_kind:
+          help: How the 3D globe names this layer.
+        field_wv_data:
+          help: Technical settings for catalog layers, such as tile source or data file. Leave empty for built-in layers.
+      checklist:
+      - The layer key matches a layer the map can load
+      - The picture is 16:10 and fits this layer
+      - The card belongs in the category you picked
+  taxonomy_term:
+    gs_wv_category:
+      label: Website View category
+      description: Category cards on the globalstatus.app 2D Website View (/app/). Drag to reorder; unpublish to hide a category and its layers.
+      intro: One category card, menu entry and Presentation Mode row on the globalstatus.app Website View.
+      fields:
+        name:
+          help: The category name visitors see.
+        description:
+          help: Short summary shown on the category card. Only plain text is used.
+        status:
+          help: Unpublish to hide this category and all of its layers.
+        field_wv_key:
+          help: Short id made of lowercase letters, numbers and dashes.
+          example: natural-disasters
+        field_wv_picture:
+          help: A 16:10 picture, such as 960 by 600 pixels. Empty layer pictures use the category picture.
+        field_wv_icon:
+          help: One symbol shown on the layer switches.
+          example: ✈
+        field_wv_color:
+          help: Hex color for markers that have no color of their own.
+          example: '#60a5fa'
+        field_wv_first:
+          help: The layer key that plays from this category card. Leave empty to use the first layer.
+          example: quakes
+        field_wv_optional:
+          help: Keep these layers out of the full layers list until a visitor opens the category.

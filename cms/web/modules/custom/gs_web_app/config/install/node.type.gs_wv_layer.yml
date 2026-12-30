@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+name: Website View layer
+type: gs_wv_layer
+description: A layer card on the globalstatus.app 2D Website View (/app/) and its Presentation Mode slide.
+help: ''
+new_revision: false
+preview_mode: 0
+display_submitted: false
