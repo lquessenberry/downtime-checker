@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_faq
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_faq
+field_name: field_tool_faq
+entity_type: node
+bundle: gs_tool_page
+label: 'Questions and answers'
+description: 'One per line: Question | Answer. Plain text or inline Markdown. Shown as an FAQ and as FAQPage structured data, so the answers must be on the page and true.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

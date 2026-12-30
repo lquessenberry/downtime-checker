@@ -1,0 +1,2524 @@
+{
+  "format": "gs-dam-catalog-v1",
+  "generated_at": "2026-12-27T03:23:24Z",
+  "batch": {
+    "index": 14,
+    "size": 63,
+    "total_batches": 14,
+    "total_assets": 1103
+  },
+  "assets": [
+    {
+      "id": "sha256:8caecb4084dd450d14f0e203f7cadb3264f7838a47f53a7505d9bf587618cd5c",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/jesus-calming-storm-galilee.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 173661,
+      "sha256": "8caecb4084dd450d14f0e203f7cadb3264f7838a47f53a7505d9bf587618cd5c",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "jesus-calming-storm-galilee",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "jesus calming storm galilee",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4990348a502bd5ababb4789d4d3292063f3739b0ad3a2df719de1bef74407f44",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/john-patmos-revelation.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 203047,
+      "sha256": "4990348a502bd5ababb4789d4d3292063f3739b0ad3a2df719de1bef74407f44",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "john-patmos-revelation",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "john patmos revelation",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:15b7a1eb1c8a0fb6283b9606374a54b94b69db215dce8095f75cb751eaab2705",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/mount-sinai-ten-commandments.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 185237,
+      "sha256": "15b7a1eb1c8a0fb6283b9606374a54b94b69db215dce8095f75cb751eaab2705",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "mount-sinai-ten-commandments",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "mount sinai ten commandments",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5b49f5a29d544c0125b8fc3e5f4685ca4b354b4cd9b76228abddf9e20954b905",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/nativity-bethlehem-shepherds.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 190913,
+      "sha256": "5b49f5a29d544c0125b8fc3e5f4685ca4b354b4cd9b76228abddf9e20954b905",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "nativity-bethlehem-shepherds",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "nativity bethlehem shepherds",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c1c934a88b94bb1f9b23dac34e2cae226fa74d6ec942b559b0b6eaab2006aecd",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/new-jerusalem-revelation-vision.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 395016,
+      "sha256": "c1c934a88b94bb1f9b23dac34e2cae226fa74d6ec942b559b0b6eaab2006aecd",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "new-jerusalem-revelation-vision",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "new jerusalem revelation vision",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:24f2d7c9fd67f602e4afd61b9490bd234a9195460ff316440a990c58b6d5795b",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/noahs-ark-mount-ararat-rainbow.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 310196,
+      "sha256": "24f2d7c9fd67f602e4afd61b9490bd234a9195460ff316440a990c58b6d5795b",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "noahs-ark-mount-ararat-rainbow",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "noahs ark mount ararat rainbow",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d59c505870a16c0e5a65583d7c35d9ded60a8422f8115364612f5eeae6c84fc1",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/parting-of-the-red-sea-exodus.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 352399,
+      "sha256": "d59c505870a16c0e5a65583d7c35d9ded60a8422f8115364612f5eeae6c84fc1",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "parting-of-the-red-sea-exodus",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "parting of the red sea exodus",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4e8b2e8d7e8064fcaeae0d8a4067e4ace645c57290a14862ffcff5f9f3bb7b8d",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/paul-mars-hill-athens.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 213243,
+      "sha256": "4e8b2e8d7e8064fcaeae0d8a4067e4ace645c57290a14862ffcff5f9f3bb7b8d",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "paul-mars-hill-athens",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "paul mars hill athens",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:59fa917590b34c62a5376c25e61ca9e6ca3da65ccf12be13421df8f27081e1ec",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/paul-shipwreck-malta.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 242927,
+      "sha256": "59fa917590b34c62a5376c25e61ca9e6ca3da65ccf12be13421df8f27081e1ec",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "paul-shipwreck-malta",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "paul shipwreck malta",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f7af70587b810e9acfb9b2c2cb429666fbdfbfdf53e571653252ff5b92c36b8e",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/pentecost-upper-room.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 196165,
+      "sha256": "f7af70587b810e9acfb9b2c2cb429666fbdfbfdf53e571653252ff5b92c36b8e",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "pentecost-upper-room",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "pentecost upper room",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:be4a6176375746c646de69fe0464a272dba675e534e21ac1ecd09fad94e317a2",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/plague-07-hail-and-fire.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 239677,
+      "sha256": "be4a6176375746c646de69fe0464a272dba675e534e21ac1ecd09fad94e317a2",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "plague-07-hail-and-fire",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "plague 07 hail and fire",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0dbd0505d36a61af6014d6c81bc380e2ddb1c0fd5a5850abc90718a0c540591c",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/promised-land-covenant-borders-vista.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 302732,
+      "sha256": "0dbd0505d36a61af6014d6c81bc380e2ddb1c0fd5a5850abc90718a0c540591c",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "promised-land-covenant-borders-vista",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "promised land covenant borders vista",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a46a24af4b35e2d318dde20733d61a6c9593bee302b777e2a8c1bb922d371625",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/queen-of-sheba-solomon-jerusalem.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 398052,
+      "sha256": "a46a24af4b35e2d318dde20733d61a6c9593bee302b777e2a8c1bb922d371625",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "queen-of-sheba-solomon-jerusalem",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "queen of sheba solomon jerusalem",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:243eebec1689eb46c2230df4b4ef7f8ed0d0057344c1b3e0d265ce5ca9ac01b1",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/road-to-emmaus-sunset.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 350909,
+      "sha256": "243eebec1689eb46c2230df4b4ef7f8ed0d0057344c1b3e0d265ce5ca9ac01b1",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "road-to-emmaus-sunset",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "road to emmaus sunset",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a2cc0c72054c40ad0816da23fbfb19e60ddd0681042f37c2987699e0f6774a82",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/ruth-and-naomi-bethlehem-fields.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 239753,
+      "sha256": "a2cc0c72054c40ad0816da23fbfb19e60ddd0681042f37c2987699e0f6774a82",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "ruth-and-naomi-bethlehem-fields",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "ruth and naomi bethlehem fields",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3204f52dd9af6cb0aa467eac3aa2190202d7ff34f0f2f88051559e9f1201fad5",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/sermon-on-the-mount-galilee.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 212620,
+      "sha256": "3204f52dd9af6cb0aa467eac3aa2190202d7ff34f0f2f88051559e9f1201fad5",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "sermon-on-the-mount-galilee",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "sermon on the mount galilee",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9e82fad7f365fb95df845da0a882167abf2fe8e268dfa47223889be882d5d2ac",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/solomons-temple-jerusalem.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 244252,
+      "sha256": "9e82fad7f365fb95df845da0a882167abf2fe8e268dfa47223889be882d5d2ac",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "solomons-temple-jerusalem",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "solomons temple jerusalem",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:df5e3e3b2c2c238c6e1e503e09f7f9d807c8bd87e09ee60341cbf057ef8572ab",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/tower-of-babel-shinar-plain.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 316253,
+      "sha256": "df5e3e3b2c2c238c6e1e503e09f7f9d807c8bd87e09ee60341cbf057ef8572ab",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "tower-of-babel-shinar-plain",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "tower of babel shinar plain",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:181ba9ca82ba5ddd0842f082e684a100b4467bcb05761a640e59085590fc8748",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/twelve-tribes-camp-banners-wilderness.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 375079,
+      "sha256": "181ba9ca82ba5ddd0842f082e684a100b4467bcb05761a640e59085590fc8748",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "twelve-tribes-camp-banners-wilderness",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "twelve tribes camp banners wilderness",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1e3b0a40c7c9dd5c4308a22713729fba4974e1dfde24f972b9162c0784a99d9a",
+      "path": "cms/web/modules/custom/gs_dam/assets/will/bible-pictures/walls-of-jericho-joshua-trumpets.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 327871,
+      "sha256": "1e3b0a40c7c9dd5c4308a22713729fba4974e1dfde24f972b9162c0784a99d9a",
+      "checksum_kind": "sha256",
+      "width": 1280,
+      "height": 720,
+      "domains": [
+        "globalbiblehistory.app"
+      ],
+      "section": "people",
+      "feature": "walls-of-jericho-joshua-trumpets",
+      "tags": [
+        "bible-history",
+        "bible-picture",
+        "illustration",
+        "will-casey"
+      ],
+      "alt": "walls of jericho joshua trumpets",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "source": "will-assets-2026-12",
+      "license": "Will Casey illustration for Global Bible History; confirm terms before use outside the apps",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:93f9c0692c76b2d7854b89a4f2f11d6cb5afd04df8d65d651615dfba7c3f941e",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-hiroshima-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 346091,
+      "sha256": "93f9c0692c76b2d7854b89a4f2f11d6cb5afd04df8d65d651615dfba7c3f941e",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-hiroshima-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear hiroshima loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:112c1e2764b7951cfebbd74daea4989692df4514bf530414e6dbce3b8906cf49",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-hiroshima-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 310379,
+      "sha256": "112c1e2764b7951cfebbd74daea4989692df4514bf530414e6dbce3b8906cf49",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-hiroshima-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear hiroshima loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7ff88b180316334fc7e42f7b22694b14980d9b7de2f1b8ef3e0fd8f890033c41",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-hiroshima-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 60099,
+      "sha256": "7ff88b180316334fc7e42f7b22694b14980d9b7de2f1b8ef3e0fd8f890033c41",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-hiroshima-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear hiroshima square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f858d60b0b0882364ade226f82c901834cd57cc04ddda92c061bc19409d2b21c",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-hiroshima-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 120022,
+      "sha256": "f858d60b0b0882364ade226f82c901834cd57cc04ddda92c061bc19409d2b21c",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-hiroshima-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear hiroshima square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f1fed2db6ed3b5718514c7f5048e800cfeb812de924f825549505a044872e202",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-hiroshima-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 127988,
+      "sha256": "f1fed2db6ed3b5718514c7f5048e800cfeb812de924f825549505a044872e202",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-hiroshima-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear hiroshima wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e99fd5bd68db95f849ce6927adfefd82dac6bf5c22e5135dc1e9bd87a213bf5d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-hiroshima-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 257464,
+      "sha256": "e99fd5bd68db95f849ce6927adfefd82dac6bf5c22e5135dc1e9bd87a213bf5d",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-hiroshima-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear hiroshima wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3ce8522843fbe0c569f510dfee5aed3d7d7074e64fb78e63f627177d88d2777a",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-history-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 121131,
+      "sha256": "3ce8522843fbe0c569f510dfee5aed3d7d7074e64fb78e63f627177d88d2777a",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-history-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear history loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4c3e595b67dadff6edc534a31e69f1314b69cb34fde33ae720def8f206dba156",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-history-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 110528,
+      "sha256": "4c3e595b67dadff6edc534a31e69f1314b69cb34fde33ae720def8f206dba156",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-history-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear history loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:42d5df4672bbe642315c77740f2fc5c57304b7367e4f2c9f2756c10d6470f3c5",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-history-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 47374,
+      "sha256": "42d5df4672bbe642315c77740f2fc5c57304b7367e4f2c9f2756c10d6470f3c5",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-history-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear history square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0ce19659fa954a2b511c383cd6cc2e91212b81732b5a6008ec1d2b08d4cd1356",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-history-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 85478,
+      "sha256": "0ce19659fa954a2b511c383cd6cc2e91212b81732b5a6008ec1d2b08d4cd1356",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-history-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear history square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:079c4577d14d96fb4f6e4d8c63345287ff073e1f5541cb556010603626ee3d33",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-history-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 106631,
+      "sha256": "079c4577d14d96fb4f6e4d8c63345287ff073e1f5541cb556010603626ee3d33",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-history-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear history wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:023e4cd3a31c8eb6e9659cdc884c300bc4e3935311be565896b9f83e53263de0",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-history-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 194570,
+      "sha256": "023e4cd3a31c8eb6e9659cdc884c300bc4e3935311be565896b9f83e53263de0",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-history-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear history wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:668f063d7f53f4bcf75c5ef82c39e1ce7371351e2f682c651f3d35b023ccfcb7",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-nagasaki-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 237467,
+      "sha256": "668f063d7f53f4bcf75c5ef82c39e1ce7371351e2f682c651f3d35b023ccfcb7",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-nagasaki-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear nagasaki loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f36eb4af641f02ad416bae1b014829efad6cfcacadd51cddffcfe3bc27bf5bef",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-nagasaki-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 197026,
+      "sha256": "f36eb4af641f02ad416bae1b014829efad6cfcacadd51cddffcfe3bc27bf5bef",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-nagasaki-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear nagasaki loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e5d440bf549bff268f3e259ba5b6e74154206cea752e9dede510b62f051c5e8d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-nagasaki-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 55125,
+      "sha256": "e5d440bf549bff268f3e259ba5b6e74154206cea752e9dede510b62f051c5e8d",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-nagasaki-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear nagasaki square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:cc6d5be662865cc3408a0715c704a6e36a10bc8842bbf0d6d6a3a5628b53399d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-nagasaki-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 102384,
+      "sha256": "cc6d5be662865cc3408a0715c704a6e36a10bc8842bbf0d6d6a3a5628b53399d",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-nagasaki-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear nagasaki square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:271086b502509434fbbab3f16536e37b6b83f1ae53cee27a7018cd9c2e068067",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-nagasaki-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 99597,
+      "sha256": "271086b502509434fbbab3f16536e37b6b83f1ae53cee27a7018cd9c2e068067",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-nagasaki-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear nagasaki wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b38c4cb47e218e48f07a3c231385f843c76e4cceb7958435c92409f63b69b710",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-nagasaki-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 179040,
+      "sha256": "b38c4cb47e218e48f07a3c231385f843c76e4cceb7958435c92409f63b69b710",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-nagasaki-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "hiroshima-nagasaki",
+        "landing",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nuclear nagasaki wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:81c8010aaf57109591a9d6b5ade9acf728ed7629edfbdb2d95730b89a95fc00a",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-trinity-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 89441,
+      "sha256": "81c8010aaf57109591a9d6b5ade9acf728ed7629edfbdb2d95730b89a95fc00a",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-trinity-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear trinity loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9a99e6045eb3f359ee92cf8614c9c351aa5bcfda40715e6704410e7badc70d05",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-trinity-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 73276,
+      "sha256": "9a99e6045eb3f359ee92cf8614c9c351aa5bcfda40715e6704410e7badc70d05",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-trinity-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear trinity loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5bc03316100441a40971e3e38d7724227d5e3161dd77b0c5cb0d3e1530d67783",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-trinity-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 37685,
+      "sha256": "5bc03316100441a40971e3e38d7724227d5e3161dd77b0c5cb0d3e1530d67783",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-trinity-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear trinity square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a1499491e8c3a1e7ab85f8779c59ca5f31728eb5335b65358f5919d8d5a4cbb4",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-trinity-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 55916,
+      "sha256": "a1499491e8c3a1e7ab85f8779c59ca5f31728eb5335b65358f5919d8d5a4cbb4",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-trinity-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear trinity square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1f937e2914ee6836d3ca85a9f334a19b78f6cb681acd8ef5a73ed32021ca7a86",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-trinity-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 86370,
+      "sha256": "1f937e2914ee6836d3ca85a9f334a19b78f6cb681acd8ef5a73ed32021ca7a86",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-trinity-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear trinity wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1c6bb7f29e739bb37e0bc2dc6d3f9c2660dfc7ea42aa0a079dfc6710456fdddb",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/nuclear-trinity-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 133912,
+      "sha256": "1c6bb7f29e739bb37e0bc2dc6d3f9c2660dfc7ea42aa0a079dfc6710456fdddb",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "quietearth.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "nuclear-trinity-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing",
+        "simulation"
+      ],
+      "alt": "nuclear trinity wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/nuclear",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6fff158cc534f3a2f2f7afc7cfc93764c2c90dee4fa9159076981599cb3b8ec1",
+      "path": "globalstatus/images/nuke-blast.gif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/gif",
+      "bytes": 556262,
+      "sha256": "6fff158cc534f3a2f2f7afc7cfc93764c2c90dee4fa9159076981599cb3b8ec1",
+      "checksum_kind": "sha256",
+      "width": 415,
+      "height": 600,
+      "domains": [
+        "globalsims.app",
+        "quietearth.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "simulation"
+      ],
+      "alt": "nuke blast",
+      "credit": "Will Casey / Global Status",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:cb602aac1c2a19e5a876a253af5165da13f7ed75067282474cdd9ac975b13986",
+      "path": "globalstatus/media/nuclear/fat-man.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 38425,
+      "sha256": "cb602aac1c2a19e5a876a253af5165da13f7ed75067282474cdd9ac975b13986",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 512,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "historical-photo",
+        "simulation"
+      ],
+      "alt": "fat man",
+      "credit": "Historical photograph; memorial presentation only",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus nuclear history media",
+          "role": "illustration"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5bfa59d2f2cdf18b938707a3974579577e8ad0c2472c99ad0915cb99ab807f76",
+      "path": "globalstatus/media/nuclear/groves-oppenheimer.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 67244,
+      "sha256": "5bfa59d2f2cdf18b938707a3974579577e8ad0c2472c99ad0915cb99ab807f76",
+      "checksum_kind": "sha256",
+      "width": 526,
+      "height": 689,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "historical-photo",
+        "simulation"
+      ],
+      "alt": "groves oppenheimer",
+      "credit": "Historical photograph; memorial presentation only",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus nuclear history media",
+          "role": "illustration"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7a054fb28f3d89ece7cc0b1cec278c662883ddac343baad36511491770c32d68",
+      "path": "globalstatus/media/nuclear/hiroshima-ruins.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 119629,
+      "sha256": "7a054fb28f3d89ece7cc0b1cec278c662883ddac343baad36511491770c32d68",
+      "checksum_kind": "sha256",
+      "width": 700,
+      "height": 700,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "historical-photo",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "hiroshima ruins",
+      "credit": "Historical photograph; memorial presentation only",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus nuclear history media",
+          "role": "illustration"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1f62cfb7c4f48c1416b7bb73d9980d1ec4313ca6b743bbf731bfa731849ddfa2",
+      "path": "globalstatus/media/nuclear/little-boy.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 46003,
+      "sha256": "1f62cfb7c4f48c1416b7bb73d9980d1ec4313ca6b743bbf731bfa731849ddfa2",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 529,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "historical-photo",
+        "simulation"
+      ],
+      "alt": "little boy",
+      "credit": "Historical photograph; memorial presentation only",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus nuclear history media",
+          "role": "illustration"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:fade45e75f6a8d77aa00733a61dd84a11d367978649878a5320d340e575ebf01",
+      "path": "globalstatus/media/nuclear/nagasaki-ruins.jpg",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 97170,
+      "sha256": "fade45e75f6a8d77aa00733a61dd84a11d367978649878a5320d340e575ebf01",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 656,
+      "domains": [
+        "quietearth.app",
+        "globalwarhistory.app",
+        "globalsims.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "historical-photo",
+        "memorial",
+        "simulation"
+      ],
+      "alt": "nagasaki ruins",
+      "credit": "Historical photograph; memorial presentation only",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "globalstatus nuclear history media",
+          "role": "illustration"
+        }
+      ],
+      "memorial": true,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:3b5befbf7b849a07837deab92e0831853ec89459ed4f748419e4308a36bcee43",
+      "path": "globalstatus/sounds/nuke-alarm.mp3",
+      "remote_url": "",
+      "kind": "audio",
+      "mime": "audio/mpeg",
+      "bytes": 185923,
+      "sha256": "3b5befbf7b849a07837deab92e0831853ec89459ed4f748419e4308a36bcee43",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalsims.app",
+        "globalstatus.app",
+        "quietearth.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "audio",
+        "simulation"
+      ],
+      "alt": "nuke alarm",
+      "credit": "Will Casey / Global Status simulators",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a705be257217884ab222c5926b37f2cd082d91a2176489d141916ba2e002be1e",
+      "path": "globalstatus/sounds/nuke-blast.mp3",
+      "remote_url": "",
+      "kind": "audio",
+      "mime": "audio/mpeg",
+      "bytes": 32722,
+      "sha256": "a705be257217884ab222c5926b37f2cd082d91a2176489d141916ba2e002be1e",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalsims.app",
+        "globalstatus.app",
+        "quietearth.app"
+      ],
+      "section": "simulation",
+      "feature": "",
+      "tags": [
+        "audio",
+        "simulation"
+      ],
+      "alt": "nuke blast",
+      "credit": "Will Casey / Global Status simulators",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:689e9b2865b29042dec1120553f3b90fda73b3832a702b4e54afe3559cb969a0",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 375016,
+      "sha256": "689e9b2865b29042dec1120553f3b90fda73b3832a702b4e54afe3559cb969a0",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "earthquake",
+      "tags": [
+        "beauty-shot",
+        "earthquake",
+        "full-effect",
+        "interactive",
+        "new-capture",
+        "simulation"
+      ],
+      "alt": "Global Sims earthquake simulator showing nested shaking intensity rings in red, orange, yellow and green around the epicentre on satellite terrain",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ff483d34f6d580be5acbd97e89554f9c3a8be5f9b3e8a23093f8af0c1759e74f",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 203842,
+      "sha256": "ff483d34f6d580be5acbd97e89554f9c3a8be5f9b3e8a23093f8af0c1759e74f",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "hurricane",
+      "tags": [
+        "beauty-shot",
+        "full-effect",
+        "hurricane",
+        "interactive",
+        "new-capture",
+        "simulation"
+      ],
+      "alt": "Global Sims hurricane simulator showing a Category 5 spiral storm with a clear eye over the Gulf of Mexico coast",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:637594334f1559e513f62a4a3413106803f204bdb0a7b7e373371ab034f92699",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 168580,
+      "sha256": "637594334f1559e513f62a4a3413106803f204bdb0a7b7e373371ab034f92699",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "volcano",
+      "tags": [
+        "beauty-shot",
+        "full-effect",
+        "interactive",
+        "new-capture",
+        "simulation",
+        "volcano"
+      ],
+      "alt": "Global Sims volcano simulator showing a Vesuvius eruption with concentric ash and hazard rings over the Bay of Naples, Italy",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f9a8a07a9719608bb1eb82f10fb987873f9c963d70f4b9ed0941ad6e3edf0423",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/captures/globalsims-wildfire-burn-scar-1920x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 286324,
+      "sha256": "f9a8a07a9719608bb1eb82f10fb987873f9c963d70f4b9ed0941ad6e3edf0423",
+      "checksum_kind": "sha256",
+      "width": 1920,
+      "height": 1080,
+      "domains": [
+        "globalsims.app"
+      ],
+      "section": "simulations",
+      "feature": "wildfire",
+      "tags": [
+        "beauty-shot",
+        "full-effect",
+        "interactive",
+        "new-capture",
+        "simulation",
+        "wildfire"
+      ],
+      "alt": "Global Sims wildfire simulator showing an elongated burn scar with an active orange flame front spreading across dry hills",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:493cbc93c1569aac2e84d396b76a727cb57fa7356d2c378a72f9dde597c06c89",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-simulations-earthquake-rings-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 305500,
+      "sha256": "493cbc93c1569aac2e84d396b76a727cb57fa7356d2c378a72f9dde597c06c89",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "simulations",
+      "feature": "section-simulations-earthquake-rings-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "new-capture",
+        "section-banner",
+        "simulations"
+      ],
+      "alt": "Section banner for simulations: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f2bc826c9cc21f13aa7e8c73d835e950077261ea0decb0e279c0155eca940c79",
+      "path": "cms/docs/walkthrough/shots/wiki-pyrateradio-bands.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 51478,
+      "sha256": "f2bc826c9cc21f13aa7e8c73d835e950077261ea0decb0e279c0155eca940c79",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1916,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "",
+      "tags": [
+        "admin",
+        "pyrateradio",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki pyrateradio bands",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c9219b56ae779d52b725a801541775eff37f681844fca46a7c52da266042ab1c",
+      "path": "cms/docs/walkthrough/shots/wiki-pyrateradio-gulf-caribbean.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 49462,
+      "sha256": "c9219b56ae779d52b725a801541775eff37f681844fca46a7c52da266042ab1c",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1755,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "",
+      "tags": [
+        "admin",
+        "pyrateradio",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki pyrateradio gulf caribbean",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:572c602dabe478e358659be16dbfd8201fd0b7db378f0baa2a0659748fb31e0e",
+      "path": "cms/docs/walkthrough/shots/wiki-pyrateradio-home.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 34922,
+      "sha256": "572c602dabe478e358659be16dbfd8201fd0b7db378f0baa2a0659748fb31e0e",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1321,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "",
+      "tags": [
+        "admin",
+        "pyrateradio",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki pyrateradio home",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f9a7fa89b89f6e71b44509d13503535da66ae2fa7a8fbc2db2e3ef1c64c04fff",
+      "path": "cms/docs/walkthrough/shots/wiki-pyrateradio-p2p-fta.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 46465,
+      "sha256": "f9a7fa89b89f6e71b44509d13503535da66ae2fa7a8fbc2db2e3ef1c64c04fff",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1628,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "",
+      "tags": [
+        "admin",
+        "pyrateradio",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki pyrateradio p2p fta",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e4cdddbbc6bbb5d1f0acb5384c5f1fdd961d7087886406de930b282a6c5daacf",
+      "path": "cms/docs/walkthrough/shots/wiki-pyrateradio-quietearth.png",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 36703,
+      "sha256": "e4cdddbbc6bbb5d1f0acb5384c5f1fdd961d7087886406de930b282a6c5daacf",
+      "checksum_kind": "sha256",
+      "width": 1440,
+      "height": 1325,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "",
+      "tags": [
+        "admin",
+        "pyrateradio",
+        "screenshot",
+        "walkthrough"
+      ],
+      "alt": "wiki pyrateradio quietearth",
+      "credit": "Global Status CMS walkthrough capture",
+      "source": "repo",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "cms/docs/walkthrough",
+          "role": "documentation"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:a92e0d824ee8796da758a1700f0c144a40d115c1def4f652e62f2984b09e4812",
+      "path": "cms/web/modules/custom/gs_dam/assets/beauty/composed/section-wiki-wildfire-2560x1080.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 248204,
+      "sha256": "a92e0d824ee8796da758a1700f0c144a40d115c1def4f652e62f2984b09e4812",
+      "checksum_kind": "sha256",
+      "width": 2560,
+      "height": 1080,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "wiki",
+      "feature": "section-wiki-wildfire-2560x1080",
+      "tags": [
+        "beauty-shot",
+        "composed",
+        "composed-section",
+        "gradient",
+        "new-capture",
+        "section-banner",
+        "wiki"
+      ],
+      "alt": "Section banner for wiki: bright gradient pattern blended with a Global Status app beauty shot",
+      "credit": "Map imagery and 3D globe: Cesium ion (see on-screen attribution). App UI: Global Status. Composition by Global Status.",
+      "source": "beauty-shots-2026-12",
+      "license": "Project asset; credit the named creator",
+      "visibility": "public",
+      "usage": [],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    }
+  ]
+}

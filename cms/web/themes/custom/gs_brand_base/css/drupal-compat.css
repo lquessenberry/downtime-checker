@@ -1,0 +1,183 @@
+/**
+ * Dark brand-tokenized styling for existing Drupal modules/pages:
+ * pricing/billing (.gs-portal), legal (.gs-legal), help, tools, demos, messages,
+ * local tasks, breadcrumbs, tables, forms, pager.
+ */
+.gs-portal, .gs-portal-form, .gs-legal {
+  max-width: 50rem;
+  margin: 0 auto;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.62;
+}
+.gs-portal a, .gs-legal a { color: var(--accent-line); }
+.gs-portal a:hover, .gs-legal a:hover { color: var(--text); }
+.gs-portal__notice {
+  border-left: 3px solid var(--accent-line);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  background: var(--gs-card-bg);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  padding: .75rem 1rem;
+  margin: 0 0 1.4rem;
+}
+.gs-portal__plan {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--gs-card-bg);
+  padding: 1.25rem 1.35rem;
+  margin: 1rem 0;
+  box-shadow: 0 0 22px var(--glow);
+}
+.gs-portal__plan h2 { margin: 0 0 .25rem; color: var(--text); }
+.gs-portal__price { font-size: 1.35rem; font-weight: 650; color: var(--accent-line); margin: .2rem 0 .75rem; }
+.gs-portal a.gs-portal__button,
+.gs-portal__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .62rem 1.2rem;
+  border-radius: var(--radius-btn);
+  background: var(--gs-btn-bg) !important;
+  color: var(--gs-btn-text) !important;
+  font-weight: 650;
+  text-decoration: none !important;
+}
+.gs-portal pre, .gs-legal pre {
+  background: #05070d;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  color: var(--text);
+  padding: .85rem 1rem;
+  overflow-x: auto;
+}
+.gs-portal__badge {
+  border: 1px solid var(--line-strong);
+  color: var(--accent-line);
+  background: rgba(255, 255, 255, .04);
+}
+.gs-portal__footer, .gs-portal__source, .gs-legal__updated { color: var(--muted); }
+.gs-legal__title {
+  font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  letter-spacing: -.025em;
+  margin: 0 0 .45rem;
+  color: var(--text);
+}
+.gs-legal__body h2 {
+  margin: 1.75rem 0 .5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.gs-legal__body p, .gs-legal__body li { color: color-mix(in srgb, var(--text) 84%, var(--muted)); }
+
+/* Drupal messages */
+.gsb-messages { margin: 0 0 1.15rem; }
+.gsb-msg {
+  padding: .78rem 1rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  background: var(--gs-card-bg);
+  color: var(--text);
+  margin-bottom: .5rem;
+  font-size: .94rem;
+}
+.gsb-msg--status { border-left-color: #10B981; }
+.gsb-msg--warning { border-left-color: #F59E0B; }
+.gsb-msg--error { border-left-color: #EF4444; }
+.gsb-msg a { color: var(--accent-line); }
+
+/* Breadcrumbs */
+.gsb-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: .84rem;
+  color: var(--muted);
+}
+.gsb-breadcrumb li + li::before { content: "/"; margin-right: .5rem; color: var(--muted); opacity: .6; }
+.gsb-breadcrumb a { color: var(--muted); text-decoration: none; }
+.gsb-breadcrumb a:hover { color: var(--text); }
+
+/* Local tasks / tabs */
+.gsb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0 0 1.35rem;
+  padding: 0 0 .5rem;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.gsb-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: .28rem .78rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: .86rem;
+  text-decoration: none;
+}
+.gsb-tabs a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+.gsb-tabs a.is-active {
+  color: var(--text);
+  background: var(--gs-card-bg);
+  border-color: var(--accent-line);
+}
+
+/* Generic forms & tables inside public theme */
+.gsb-main input[type="text"],
+.gsb-main input[type="email"],
+.gsb-main input[type="password"],
+.gsb-main input[type="search"],
+.gsb-main select,
+.gsb-main textarea {
+  max-width: 100%;
+  min-height: 2.65rem;
+  padding: .55rem .8rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line-strong);
+  background: rgba(5, 7, 13, .6);
+  color: var(--text);
+  font: inherit;
+}
+.gsb-main input[type="submit"],
+.gsb-main button.button {
+  min-height: 2.65rem;
+  padding: .55rem 1.15rem;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: var(--gs-btn-bg);
+  color: var(--gs-btn-text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.gsb-main table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+  background: var(--gs-card-bg);
+  font-size: .92rem;
+}
+.gsb-main th, .gsb-main td {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  color: var(--text);
+}
+.gsb-main th { background: rgba(255, 255, 255, .04); font-weight: 650; color: var(--muted); }
+.gsb-main .gsb-table-wrap { overflow-x: auto; }

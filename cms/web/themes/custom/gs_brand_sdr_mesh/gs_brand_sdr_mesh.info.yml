@@ -1,0 +1,21 @@
+name: 'SDR Mesh'
+type: theme
+description: 'SDR Mesh brand subtheme (crisp white/amber over dark slate) matching sdr-mesh.app landing tokens.'
+package: 'Global Status Brands'
+core_version_requirement: ^11
+base theme: gs_brand_base
+logo: favicon.svg
+libraries:
+  - gs_brand_sdr_mesh/tokens
+regions:
+  header: 'Header'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Messages'
+  help: 'Help'
+  content: 'Content'
+  footer: 'Footer'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+regions_hidden:
+  - page_top
+  - page_bottom

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_credit
+  - node.type.gs_basemap
+id: node.gs_basemap.field_credit
+field_name: field_credit
+entity_type: node
+bundle: gs_basemap
+label: Credit
+description: 'The attribution shown on the globe while this basemap is on. <span class="gs-more">Example: <code>© OpenStreetMap</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_content_stage
+  - node.type.gs_content_item
+  module:
+  - options
+id: node.gs_content_item.field_content_stage
+field_name: field_content_stage
+entity_type: node
+bundle: gs_content_item
+label: Stage
+description: 'How far along it is. <span class="gs-more">Example: <code>drafting</code></span>'
+required: true
+translatable: false
+default_value:
+- value: idea
+default_value_callback: ''
+settings: {}
+field_type: list_string

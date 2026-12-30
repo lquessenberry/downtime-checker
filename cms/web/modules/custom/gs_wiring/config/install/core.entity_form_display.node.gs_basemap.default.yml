@@ -1,0 +1,96 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_basemap.field_basemap_kind
+  - field.field.node.gs_basemap.field_credit
+  - field.field.node.gs_basemap.field_is_default
+  - field.field.node.gs_basemap.field_license
+  - field.field.node.gs_basemap.field_machine_name
+  - field.field.node.gs_basemap.field_max_level
+  - field.field.node.gs_basemap.field_notes
+  - field.field.node.gs_basemap.field_status
+  - field.field.node.gs_basemap.field_url_template
+  - field.field.node.gs_basemap.field_weight
+  - node.type.gs_basemap
+  module:
+  - options
+  - text
+id: node.gs_basemap.default
+targetEntityType: node
+bundle: gs_basemap
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_basemap_kind:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_url_template:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_credit:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_license:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_max_level:
+    type: number
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_is_default:
+    type: boolean_checkbox
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * gs_admin: document shell.
+ *
+ * The inline script runs before first paint so a pinned color scheme
+ * (data-gs-scheme) never flashes. It only reads localStorage; no network.
+ */
+#}
+<!DOCTYPE html>
+<html{{ html_attributes.addClass('gs-admin') }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070b10">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <script>try{document.documentElement.setAttribute('data-gs-scheme','dark');localStorage.setItem('gsAdmin.scheme','dark');if(localStorage.getItem('gsAdmin.navRail')==='1'){document.documentElement.classList.add('gs-nav-is-rail');}}catch(e){document.documentElement.setAttribute('data-gs-scheme','dark');}</script>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes.addClass('gs-body') }}>
+    <a href="#main-content" class="gs-skip">{{ 'Skip to main content'|t }}</a>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

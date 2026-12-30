@@ -1,0 +1,10 @@
+name: 'Global Status DAM'
+type: module
+description: 'Digital asset library for screenshots, hero shots, demo videos, audio, icons, fonts, and other reusable files across the nine domains.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:media
+  - drupal:file
+  - drupal:image
+  - gs_core:gs_core

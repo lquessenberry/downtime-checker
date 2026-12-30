@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_personas
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_personas
+field_name: field_tool_personas
+entity_type: node
+bundle: gs_tool_page
+label: 'Related persona landings'
+description: 'One persona machine name per line, for example prepared-household. Each links to /l/for-<name> when that page exists.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

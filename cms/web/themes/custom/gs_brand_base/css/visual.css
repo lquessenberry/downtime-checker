@@ -1,0 +1,133 @@
+/* Opt-in visual system for Drupal brand pages. Off until GS_DAM_VISUAL=1. */
+.gs-hero { display: none; }
+html[data-gs-visual="1"] .gs-hero { display: block; }
+html[data-gs-visual="1"] .gs-digest,
+html[data-gs-visual="1"] .gs-wiki-v2 {
+  max-width: none;
+  padding: 0 0 3.5rem;
+  position: relative;
+  isolation: isolate;
+}
+html[data-gs-visual="1"] .gs-hero {
+  position: relative;
+  min-height: min(72vh, 42rem);
+  overflow: hidden;
+  background: #071018;
+}
+html[data-gs-visual="1"] .gs-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+html[data-gs-visual="1"] .gs-hero[data-crop="globe-fill"] img { transform: scale(2.15); object-position: center 40%; }
+html[data-gs-visual="1"] .gs-hero[data-crop="sim"] img { transform: scale(1.18); object-position: 42% 48%; }
+html[data-gs-visual="1"] .gs-hero[data-crop="painting"] img { transform: scale(1.22); object-position: 84% center; }
+html[data-gs-visual="1"] .gs-hero[data-crop="map"] img { transform: scale(1.08); }
+html[data-gs-visual="1"] .gs-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5,7,13,.08) 0%, rgba(5,7,13,.04) 36%, rgba(5,7,13,.42) 68%, rgba(8,14,24,.88) 100%),
+    linear-gradient(90deg, rgba(5,7,13,.42), transparent 46%);
+  pointer-events: none;
+}
+html[data-gs-visual="1"] .gs-hero__copy {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(72rem, calc(100% - 2.5rem));
+  padding: 0 0 2.4rem;
+}
+html[data-gs-visual="1"] .gs-hero .gs-digest__title,
+html[data-gs-visual="1"] .gs-hero h1 {
+  color: #f8fafc;
+  text-shadow: 0 2px 22px rgba(0,0,0,.62);
+}
+html[data-gs-visual="1"] .gs-section,
+html[data-gs-visual="1"] .gs-digest__header,
+html[data-gs-visual="1"] .gs-digest__section,
+html[data-gs-visual="1"] .gs-digest__filter-form,
+html[data-gs-visual="1"] .gs-digest__tabs,
+html[data-gs-visual="1"] .gs-digest__nav {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+html[data-gs-visual="1"] .gs-wiki-v2::before,
+html[data-gs-visual="1"] .gs-digest::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-gs-visual="1"] [data-gs-section="wiki-index"]::before,
+html[data-gs-visual="1"] [data-gs-section="wiki"]::before {
+  background-image:
+    radial-gradient(50rem 22rem at 100% -6%, rgba(250,204,21,.34), transparent 58%),
+    radial-gradient(32rem 18rem at 0% 12%, rgba(14,165,233,.28), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(250,204,21,.16) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(14,165,233,.12) 22px 23px);
+}
+html[data-gs-visual="1"] [data-gs-section="place"]::before {
+  background-image:
+    repeating-radial-gradient(circle at 82% 12%, transparent 0 16px, rgba(52,211,153,.16) 16px 17px),
+    radial-gradient(circle at 14% 8%, rgba(52,211,153,.22), transparent 28%);
+}
+html[data-gs-visual="1"] [data-gs-section="person"]::before {
+  background-image:
+    repeating-linear-gradient(115deg, transparent 0 14px, rgba(245,158,11,.14) 14px 15px),
+    linear-gradient(115deg, rgba(245,158,11,.18), transparent 34%);
+}
+html[data-gs-visual="1"] [data-gs-section="layer"]::before,
+html[data-gs-visual="1"] [data-gs-section="feature"]::before {
+  background-image:
+    repeating-linear-gradient(-18deg, transparent 0 12px, rgba(56,189,248,.18) 12px 13px),
+    radial-gradient(circle at 92% 8%, rgba(14,165,233,.24), transparent 26%);
+}
+html[data-gs-visual="1"] [data-gs-section="event"]::before,
+html[data-gs-visual="1"] [data-gs-section="simulation"]::before {
+  background-image:
+    repeating-radial-gradient(circle at 16% 10%, transparent 0 18px, rgba(249,115,22,.20) 18px 19px),
+    radial-gradient(circle at 16% 10%, rgba(249,115,22,.28), transparent 24%);
+}
+html[data-gs-visual="1"] [data-gs-section="news"]::before {
+  background-image:
+    repeating-radial-gradient(circle at 78% 0%, transparent 0 20px, rgba(56,189,248,.14) 20px 21px),
+    linear-gradient(180deg, rgba(14,165,233,.16), transparent 28%);
+}
+html[data-gs-visual="1"] .gs-demo-open {
+  display: inline-flex;
+  margin-top: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+html[data-gs-visual="1"] dialog.gs-demo-modal {
+  width: min(64rem, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0;
+}
+html[data-gs-visual="1"] dialog.gs-demo-modal video {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+@media (max-width: 720px) {
+  html[data-gs-visual="1"] .gs-hero { min-height: 22rem; }
+  html[data-gs-visual="1"] .gs-hero[data-crop="quake"] img { transform: scale(2.15); }
+}

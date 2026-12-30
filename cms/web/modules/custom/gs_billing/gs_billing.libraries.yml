@@ -1,0 +1,6 @@
+pricing:
+  css:
+    theme:
+      css/pricing.css: {}
+  dependencies:
+    - gs_support/portal

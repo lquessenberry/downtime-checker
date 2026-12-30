@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_default_on
+  - node.type.gs_alert_category
+id: node.gs_alert_category.field_default_on
+field_name: field_default_on
+entity_type: node
+bundle: gs_alert_category
+label: On for new visitors
+description: Tick to switch this category on for people who have not chosen yet.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

@@ -1,0 +1,8 @@
+/* Licence acknowledgement and attributions tables: links in adjacent rows
+   need a 24 px target (WCAG 2.2 target size). */
+.gs-licence-table td a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
+  line-height: 20px;
+}

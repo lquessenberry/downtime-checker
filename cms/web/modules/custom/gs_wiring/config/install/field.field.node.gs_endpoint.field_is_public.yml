@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_is_public
+  - node.type.gs_endpoint
+id: node.gs_endpoint.field_is_public
+field_name: field_is_public
+entity_type: node
+bundle: gs_endpoint
+label: Public
+description: Ticked when visitors&#039; browsers may call it. Write and control endpoints should stay unticked.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

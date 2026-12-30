@@ -1,0 +1,36 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_lifecycle
+field_name: field_lifecycle
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: subscriber
+    label: Subscriber
+  - value: lead
+    label: Lead
+  - value: mql
+    label: Marketing-qualified lead
+  - value: sql
+    label: Sales-qualified lead
+  - value: opportunity
+    label: Opportunity
+  - value: customer
+    label: Customer
+  - value: evangelist
+    label: Evangelist
+  - value: other
+    label: Other
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

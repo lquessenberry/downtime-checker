@@ -1,0 +1,13 @@
+/* Legal footer on every public page, legal page body, and reserved ad space (zero layout shift). */
+.gs-legal-foot { border-top: 1px solid rgba(127,127,127,.25); margin: 2rem 0 0; padding: 1.25rem 1rem 2rem; font-size: .875rem; text-align: center; }
+.gs-legal-foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; justify-content: center; }
+.gs-legal-foot a { color: inherit; opacity: .85; }
+.gs-legal-foot a:hover, .gs-legal-foot a:focus { opacity: 1; }
+.gs-legal-foot__line { margin: .75rem 0 0; opacity: .7; }
+.gs-legal { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; line-height: 1.6; }
+.gs-legal h1 { margin-bottom: .25rem; }
+.gs-legal__updated { opacity: .7; font-size: .875rem; margin-top: 0; }
+.gs-ad { display: block; margin: 1.25rem auto; text-align: center; overflow: hidden; }
+.gs-ad[hidden] { display: none; }
+.gs-ad--live { contain: layout; }
+.gs-ad ins.adsbygoogle { display: block; width: 100%; }

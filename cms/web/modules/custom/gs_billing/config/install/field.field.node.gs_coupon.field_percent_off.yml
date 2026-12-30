@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_percent_off
+  - node.type.gs_coupon
+id: node.gs_coupon.field_percent_off
+field_name: field_percent_off
+entity_type: node
+bundle: gs_coupon
+label: Percent off
+description: 'Whole-number discount, 0–100. Applied before any amount off. <span class="gs-more">Example: <code>20</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

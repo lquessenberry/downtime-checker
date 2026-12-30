@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_machine_name
+  - node.type.gs_layer
+id: node.gs_layer.field_machine_name
+field_name: field_machine_name
+entity_type: node
+bundle: gs_layer
+label: App layer key
+description: 'The app&#039;s layer key. The app, saved links and analytics all use it. <span class="gs-more">Lowercase with dashes. News layers are news-&lt;language code&gt;. Prefix module layers to keep them unique (community-mesh, sdr-mesh). Example: <code>aircraft</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,14 @@
+<article{{ attributes.addClass('gs-wiki-v2') }}>
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow"><a href="/wiki">{{ 'Wiki'|t }}</a></p>
+    <h1 class="gs-digest__title">{{ label }}</h1>
+    {% if wiki_canonical_path %}
+      <div class="gs-digest__pills">
+        <a class="gs-pill-link gs-pill-link--globe" href="{{ wiki_canonical_path }}">{{ 'Open wiki entry'|t }} &rarr;</a>
+      </div>
+    {% endif %}
+  </header>
+  <div class="gs-digest__prose">
+    {{ content }}
+  </div>
+</article>

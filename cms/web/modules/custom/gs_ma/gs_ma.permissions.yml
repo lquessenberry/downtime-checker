@@ -1,0 +1,5 @@
+administer gs marketing automation:
+  title: 'Administer Global Status marketing automation'
+  restrict access: true
+view gs marketing automation:
+  title: 'View Global Status marketing automation reports'

@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_landings
+  - node.type.gs_persona
+  - node.type.gs_landing_page
+id: node.gs_persona.field_persona_landings
+field_name: field_persona_landings
+entity_type: node
+bundle: gs_persona
+label: Landings
+description: The landing pages (/l/...) written for this persona.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_landing_page: gs_landing_page
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

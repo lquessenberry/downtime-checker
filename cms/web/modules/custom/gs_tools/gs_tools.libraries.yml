@@ -1,0 +1,6 @@
+tools:
+  css:
+    theme:
+      css/tools.css: {}
+  dependencies:
+    - gs_marketing/landing

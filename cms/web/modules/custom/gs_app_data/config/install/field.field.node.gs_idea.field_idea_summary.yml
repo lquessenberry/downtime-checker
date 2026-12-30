@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_idea_summary
+  - node.type.gs_idea
+id: node.gs_idea.field_idea_summary
+field_name: field_idea_summary
+entity_type: node
+bundle: gs_idea
+label: Summary
+description: 'Two or three plain sentences: what it shows and why people would use it. <span class="gs-more">Example: <code>Spread of plague from a chosen city, with historic outbreaks as pins.</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

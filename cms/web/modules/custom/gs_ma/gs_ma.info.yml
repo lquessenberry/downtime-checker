@@ -1,0 +1,12 @@
+name: 'Global Status marketing automation'
+type: module
+description: 'Native marketing automation inspired by Mautic: contacts, tracking, segments, scoring, campaigns, forms, Resend mail, A/B tests and revenue reports. Off unless GS_MA_ENABLED=1. Dry run by default.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - gs_core:gs_core
+  - gs_crm:gs_crm
+  - gs_funnel:gs_funnel
+  - gs_marketing:gs_marketing
+  - gs_billing:gs_billing

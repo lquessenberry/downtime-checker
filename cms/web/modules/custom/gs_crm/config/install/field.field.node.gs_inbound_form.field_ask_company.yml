@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ask_company
+  - node.type.gs_inbound_form
+id: node.gs_inbound_form.field_ask_company
+field_name: field_ask_company
+entity_type: node
+bundle: gs_inbound_form
+label: Ask for organization
+description: Adds an optional organization field to the form.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

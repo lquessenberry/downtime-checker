@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_free_tier_only
+  - node.type.gs_data_source
+id: node.gs_data_source.field_free_tier_only
+field_name: field_free_tier_only
+entity_type: node
+bundle: gs_data_source
+label: Free tier only
+description: Tick when this source&#039;s licence keeps it out of paid plans. The app then offers it on the free tier only. <span class="gs-more">For example GPL-3 historical borders, or GADM. The licence acknowledgement lists the restriction.</span>
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

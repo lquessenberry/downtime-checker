@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_threshold_unit
+  - node.type.gs_blast_zone
+  module:
+  - options
+id: node.gs_blast_zone.field_threshold_unit
+field_name: field_threshold_unit
+entity_type: node
+bundle: gs_blast_zone
+label: Threshold unit
+description: 'The unit of the threshold. <span class="gs-more">Example: <code>psi</code></span>'
+required: false
+translatable: false
+default_value:
+- value: psi
+default_value_callback: ''
+settings: {}
+field_type: list_string

@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * gs_admin: drawer navigation built from the core admin menu.
+ *
+ * The "Administration" root is skipped so its children are the top level.
+ * Groups with children get a real <button aria-expanded> disclosure; the
+ * active trail starts expanded. Icons come from gs_admin_preprocess_menu__admin.
+ */
+#}
+{% import _self as menus %}
+{% set top = items|length == 1 and (items|first).below ? (items|first).below : items %}
+<ul class="gs-menu gs-menu--l0">
+  <li class="gs-menu__item gs-menu__item--home">
+    <a class="gs-menu__link" href="{{ path('system.admin') }}"{{ gs_is_dashboard ? ' aria-current="page"' }}>
+      <svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-dashboard"/></svg>
+      <span class="gs-menu__label">{{ 'Dashboard'|t }}</span>
+    </a>
+  </li>
+  {% for key, item in top %}
+    {{ menus.item(item, key, 0, gs_icons) }}
+  {% endfor %}
+</ul>
+
+{% macro item(item, key, level, gs_icons) %}
+  {% import _self as menus %}
+  {% set id = 'gs-menu-' ~ key|clean_class %}
+  <li class="gs-menu__item{{ item.in_active_trail ? ' is-active-trail' }}{{ item.below ? ' has-children' }}">
+    <div class="gs-menu__row">
+      <a class="gs-menu__link" href="{{ item.url }}"{{ item.gs_current ? ' aria-current="page"' }}>
+        {% if level == 0 %}<svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-{{ item.gs_icon|default('dot') }}"/></svg>{% endif %}
+        <span class="gs-menu__label">{{ item.title }}</span>
+      </a>
+      {% if item.below %}
+        <button type="button" class="gs-menu__toggle" aria-expanded="{{ item.in_active_trail ? 'true' : 'false' }}" aria-controls="{{ id }}">
+          <svg class="gs-i" aria-hidden="true" focusable="false"><use href="{{ gs_icons }}#i-chevron"/></svg>
+          <span class="visually-hidden">{{ 'Show @title submenu'|t({'@title': item.title}) }}</span>
+        </button>
+      {% endif %}
+    </div>
+    {% if item.below %}
+      <ul class="gs-menu gs-menu--l{{ level + 1 }}" id="{{ id }}"{{ item.in_active_trail ? '' : ' hidden' }}>
+        {% for k, child in item.below %}
+          {{ menus.item(child, key ~ '-' ~ k, level + 1, gs_icons) }}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </li>
+{% endmacro %}

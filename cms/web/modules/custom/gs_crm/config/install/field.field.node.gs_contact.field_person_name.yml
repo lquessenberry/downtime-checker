@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_person_name
+  - node.type.gs_contact
+id: node.gs_contact.field_person_name
+field_name: field_person_name
+entity_type: node
+bundle: gs_contact
+label: Name
+description: 'How the person wrote their name. <span class="gs-more">Example: <code>Sam Rivera</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

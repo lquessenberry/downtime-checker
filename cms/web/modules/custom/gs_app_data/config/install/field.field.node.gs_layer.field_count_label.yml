@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_count_label
+  - node.type.gs_layer
+id: node.gs_layer.field_count_label
+field_name: field_count_label
+entity_type: node
+bundle: gs_layer
+label: Count label
+description: 'Short word after the number, plural. Leave empty for the default (&quot;items&quot;). <span class="gs-more">Example: <code>towers</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

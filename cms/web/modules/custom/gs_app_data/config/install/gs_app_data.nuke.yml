@@ -1,0 +1,27 @@
+layer_label: Nuke Simulator
+theme: wopr
+default_weapon: nuke-little-boy
+default_burst: air
+show_mushroom_pin: true
+pin_icon_key: mushroom-cloud
+show_radius_rings: true
+max_concurrent: 3
+start_at_user_location: true
+pin_historic_places: true
+casualty_display: percent_by_distance
+labels:
+  panel_title: Nuke Simulator
+  detonate: Detonate
+  clear: Clear
+  choose_weapon: Choose a weapon
+  historic: Historic weapons
+  hypothetical: Hypothetical yields
+  yield: Yield (kilotons)
+  burst_type: Burst type
+  airburst: Airburst
+  surface: Ground burst
+  burst_height: Burst height (m)
+  deaths_by_distance: Deaths by distance
+  click_map: Click the map to choose ground zero
+  defcon: DEFCON
+disclaimer: Estimates for education only, from public declassified sources. Real effects depend on weather, terrain, buildings and warning time.

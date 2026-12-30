@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_url_template
+  - node.type.gs_basemap
+id: node.gs_basemap.field_url_template
+field_name: field_url_template
+entity_type: node
+bundle: gs_basemap
+label: Tile URL template
+description: 'The tile URL with {z}, {x} and {y} placeholders. No API keys here; keys stay in the server&#039;s secret store. <span class="gs-more">Example: <code>https://tile.openstreetmap.org/{z}/{x}/{y}.png</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

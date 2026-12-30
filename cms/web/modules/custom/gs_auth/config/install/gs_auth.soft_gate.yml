@@ -1,0 +1,25 @@
+enabled: true
+delay_seconds: 3
+cooldown_hours: 24
+heading: 'Keep exploring — support Global Status'
+body: 'The globe is free and open. Sign up for a free account to unlock more features, or support the project to keep the live feeds running.'
+donate_label: 'Donate'
+donate_url: ''
+signup_label: 'Sign up free'
+signup_url: '/user/register'
+signin_label: 'Sign in'
+signin_url: '/user/login'
+pricing_label: 'See plans'
+pricing_url: '/pricing'
+dismiss_label: 'Keep using map'
+default_gate_anonymous: true
+gate_all_globe_visits: false
+staging_proxy_all_domains: true
+exempt_roles:
+  - gs_member
+  - gs_partner
+  - administrator
+exempt_uids: []
+exempt_domains: []
+exempt_layers: []
+layer_rules: []

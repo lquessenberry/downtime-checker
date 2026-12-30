@@ -1,0 +1,41 @@
+{
+ "note": "Round-number what-if yields shown beside the historic weapons. Airburst at the optimum height unless a height is set.",
+ "items": [
+  {
+   "id": "preset-1kt",
+   "label": "1 kiloton (hypothetical)",
+   "kt": 1,
+   "w": 10
+  },
+  {
+   "id": "preset-10kt",
+   "label": "10 kilotons (hypothetical)",
+   "kt": 10,
+   "w": 20
+  },
+  {
+   "id": "preset-100kt",
+   "label": "100 kilotons (hypothetical)",
+   "kt": 100,
+   "w": 30
+  },
+  {
+   "id": "preset-1mt",
+   "label": "1 megaton (hypothetical)",
+   "kt": 1000,
+   "w": 40
+  },
+  {
+   "id": "preset-10mt",
+   "label": "10 megatons (hypothetical)",
+   "kt": 10000,
+   "w": 50
+  },
+  {
+   "id": "preset-100mt",
+   "label": "100 megatons (hypothetical)",
+   "kt": 100000,
+   "w": 60
+  }
+ ]
+}

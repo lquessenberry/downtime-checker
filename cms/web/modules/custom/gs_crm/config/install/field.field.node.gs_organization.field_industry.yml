@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_industry
+  - node.type.gs_organization
+  module:
+  - options
+id: node.gs_organization.field_industry
+field_name: field_industry
+entity_type: node
+bundle: gs_organization
+label: Industry
+description: 'The sector, for target lists and reports. <span class="gs-more">Example: <code>utilities</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvp_position
+  - node.type.gs_wv_person
+id: node.gs_wv_person.field_wvp_position
+field_name: field_wvp_position
+entity_type: node
+bundle: gs_wv_person
+label: 'Position'
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

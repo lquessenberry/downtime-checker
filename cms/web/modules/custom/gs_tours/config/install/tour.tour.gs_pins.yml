@@ -1,0 +1,45 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_pins
+label: Pins
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_pins.page_1
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Pins mark events on the globe
+    body: Pins are historical events and other point markers. Each has a place, a time, and the copy or media the globe should show when someone opens it.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Layers, sources and more
+    body: Pins are listed next to Layers and Sources. A pin can stand on its own; it does not replace a live data layer.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Find a pin
+    body: Filter by title or published state. Unpublished pins drop out of the export and disappear from the globe after the next export.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Edit a pin
+    body: Open a pin to change its location, date, label or media. The map widgets and media library on the form are the same ones used on layers and simulators.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll

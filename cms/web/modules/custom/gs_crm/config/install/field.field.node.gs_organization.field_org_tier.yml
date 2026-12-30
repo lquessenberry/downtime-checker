@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_org_tier
+  - node.type.gs_organization
+  module:
+  - options
+id: node.gs_organization.field_org_tier
+field_name: field_org_tier
+entity_type: node
+bundle: gs_organization
+label: Account tier
+description: 'Where the account stands. Target accounts get ABM scoring and lists; Excluded is never marketed to. <span class="gs-more">Example: <code>target</code></span>'
+required: false
+translatable: false
+default_value:
+- value: prospect
+default_value_callback: ''
+settings: {}
+field_type: list_string

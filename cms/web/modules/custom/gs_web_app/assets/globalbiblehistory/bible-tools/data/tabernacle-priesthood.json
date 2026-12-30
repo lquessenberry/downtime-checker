@@ -1,0 +1,154 @@
+{
+  "credit": "Tabernacle & Priesthood Study · Exodus 25–40, Leviticus 16, Hebrews 4–10 · King James Version references · Zero outbound links",
+  "intro": "At Mount Sinai (c. 1445 BC) God told Moses, \"let them make me a sanctuary; that I may dwell among them\" (Exodus 25:8). The Tabernacle was a portable tent with one gate, three zones, and seven furnishings. The book of Hebrews shows that the whole sanctuary pointed forward to Jesus Christ, our Great High Priest.",
+  "zones": [
+    {
+      "id": "court",
+      "name": "Outer Court",
+      "ref": "Exodus 27:9–19",
+      "color": "#d6c39c",
+      "summary": "A courtyard 100 × 50 cubits, fenced with white linen and entered only by the one gate on the east side. Every worshiper came in through that single gate and met the altar first.",
+      "items": [
+        {
+          "id": "gate",
+          "name": "The Gate",
+          "ref": "Exodus 27:16",
+          "desc": "The only entrance, a curtain of blue, purple, scarlet, and fine twined linen hung on the east side.",
+          "christ": "Jesus said, \"I am the door: by me if any man enter in, he shall be saved\" (John 10:9). There is one way to God.",
+          "christRef": "John 10:9; John 14:6"
+        },
+        {
+          "id": "altar",
+          "name": "Brazen Altar (Altar of Burnt Offering)",
+          "ref": "Exodus 27:1–8",
+          "desc": "A hollow acacia-wood altar overlaid with bronze, 5 × 5 × 3 cubits, with horns on its four corners. Here the morning and evening sacrifices were offered (Exodus 29:38–42).",
+          "christ": "The altar speaks of the cross. Christ \"offered one sacrifice for sins for ever\" and then sat down at the right hand of God (Hebrews 10:12).",
+          "christRef": "Hebrews 9:14; Hebrews 10:10–12; Hebrews 13:10–12"
+        },
+        {
+          "id": "laver",
+          "name": "Bronze Laver",
+          "ref": "Exodus 30:17–21",
+          "desc": "A bronze basin of water between the altar and the tent, where the priests washed their hands and feet before serving, \"that they die not.\"",
+          "christ": "Christ cleanses His people. \"Let us draw near with a true heart... our bodies washed with pure water\" (Hebrews 10:22).",
+          "christRef": "Hebrews 10:22; Titus 3:5; Ephesians 5:26"
+        }
+      ]
+    },
+    {
+      "id": "holy",
+      "name": "Holy Place",
+      "ref": "Exodus 26:33",
+      "color": "#fcd34d",
+      "summary": "The first room of the tent, 20 × 10 cubits, lit only by the golden lampstand. Only priests could enter it, to tend the lamps, keep the bread, and burn incense.",
+      "items": [
+        {
+          "id": "lampstand",
+          "name": "Golden Lampstand (Menorah)",
+          "ref": "Exodus 25:31–40",
+          "desc": "One piece of pure beaten gold with seven lamps, kept burning with pure olive oil. It stood on the south side.",
+          "christ": "Jesus said, \"I am the light of the world: he that followeth me shall not walk in darkness\" (John 8:12).",
+          "christRef": "John 8:12; John 1:4–9"
+        },
+        {
+          "id": "showbread",
+          "name": "Table of Showbread",
+          "ref": "Exodus 25:23–30",
+          "desc": "A gold-overlaid acacia table on the north side holding twelve loaves, one for each tribe, replaced every Sabbath (Leviticus 24:5–8).",
+          "christ": "Jesus said, \"I am the bread of life: he that cometh to me shall never hunger\" (John 6:35).",
+          "christRef": "John 6:35, 48–51"
+        },
+        {
+          "id": "incense",
+          "name": "Altar of Incense",
+          "ref": "Exodus 30:1–10",
+          "desc": "A small gold-overlaid altar in front of the veil. Sweet incense rose every morning and evening as the lamps were tended, a picture of prayer going up to God.",
+          "christ": "Christ \"ever liveth to make intercession\" for those who come to God by Him (Hebrews 7:25).",
+          "christRef": "Hebrews 7:25; Psalm 141:2; Luke 1:9–10"
+        }
+      ]
+    },
+    {
+      "id": "mostholy",
+      "name": "Most Holy Place",
+      "ref": "Exodus 26:33–34",
+      "color": "#c4b5fd",
+      "summary": "The inner room, a 10-cubit cube separated by the veil. It held only the Ark of the Covenant. Only the high priest entered, once a year on the Day of Atonement.",
+      "items": [
+        {
+          "id": "veil",
+          "name": "The Veil",
+          "ref": "Exodus 26:31–33",
+          "desc": "A thick curtain of blue, purple, and scarlet with cherubim woven into it, dividing the Holy Place from the Most Holy Place.",
+          "christ": "When Jesus died, \"the veil of the temple was rent in twain from the top to the bottom\" (Matthew 27:51). Hebrews calls the veil \"his flesh\" and says we now have a new and living way into God's presence.",
+          "christRef": "Hebrews 10:19–20; Matthew 27:51"
+        },
+        {
+          "id": "ark",
+          "name": "Ark of the Covenant",
+          "ref": "Exodus 25:10–16",
+          "desc": "An acacia-wood chest overlaid with pure gold inside and out, carried by poles. It held the two tables of the law, and later Aaron's rod and a pot of manna (Hebrews 9:4).",
+          "christ": "The law inside the Ark showed God's holy standard. Christ kept that law perfectly and fulfilled it for us.",
+          "christRef": "Hebrews 9:4; Matthew 5:17; Romans 10:4"
+        },
+        {
+          "id": "mercy",
+          "name": "Mercy Seat & Cherubim",
+          "ref": "Exodus 25:17–22",
+          "desc": "The solid gold lid of the Ark with two cherubim facing each other. God said, \"there I will meet with thee, and I will commune with thee from above the mercy seat\" (Exodus 25:22).",
+          "christ": "On the Day of Atonement the high priest sprinkled blood on the mercy seat. Christ entered heaven itself with His own blood and is our mercy seat, where God's justice and mercy meet.",
+          "christRef": "Hebrews 9:5, 12; Romans 3:25"
+        },
+        {
+          "id": "atonement",
+          "name": "Day of Atonement",
+          "ref": "Leviticus 16",
+          "desc": "Once a year, on the tenth day of the seventh month, the high priest laid aside his glorious garments, washed, and entered the Most Holy Place with blood for himself and for the people. Two goats were used: one offered, and one sent away into the wilderness bearing the sins of Israel.",
+          "christ": "Christ is both our High Priest and our sacrifice. He entered \"once into the holy place, having obtained eternal redemption for us\" (Hebrews 9:12), and He bore our sins away.",
+          "christRef": "Hebrews 9:7–14, 24–28; Hebrews 10:1–4"
+        }
+      ]
+    }
+  ],
+  "priest": {
+    "name": "Christ as Great High Priest (Hebrews 4–10)",
+    "points": [
+      {
+        "title": "A High Priest who understands us",
+        "text": "Jesus, the Son of God, was tempted in every way as we are, yet without sin. So we can \"come boldly unto the throne of grace\" for mercy and help.",
+        "ref": "Hebrews 4:14–16"
+      },
+      {
+        "title": "Called by God, like Aaron",
+        "text": "No one takes the priesthood for himself. Christ was appointed by the Father and \"learned he obedience by the things which he suffered.\"",
+        "ref": "Hebrews 5:1–10"
+      },
+      {
+        "title": "A priest forever, after Melchizedek",
+        "text": "The Levitical priests died and were replaced. Jesus \"continueth ever\" and has an unchangeable priesthood, so He saves completely.",
+        "ref": "Hebrews 7:23–28; Psalm 110:4"
+      },
+      {
+        "title": "Minister of the true sanctuary",
+        "text": "The earthly Tabernacle was \"the example and shadow of heavenly things.\" Christ serves in the true tabernacle \"which the Lord pitched, and not man,\" and is the mediator of a better covenant.",
+        "ref": "Hebrews 8:1–6; Exodus 25:40"
+      },
+      {
+        "title": "Entered once with His own blood",
+        "text": "The high priest went in every year with the blood of animals. Christ entered heaven itself once, by His own blood, and obtained eternal redemption.",
+        "ref": "Hebrews 9:11–14, 24–28"
+      },
+      {
+        "title": "One sacrifice, then seated",
+        "text": "Earthly priests stood daily offering the same sacrifices. Christ offered one sacrifice for sins forever and sat down at the right hand of God. The work is finished.",
+        "ref": "Hebrews 10:11–14"
+      },
+      {
+        "title": "A new and living way",
+        "text": "Through the veil, that is, His flesh, believers may draw near to God with boldness.",
+        "ref": "Hebrews 10:19–22"
+      }
+    ],
+    "lesson": "Sunday-school takeaway: Every part of the Tabernacle was a picture lesson. The gate, the altar, the water, the light, the bread, the prayers, and the mercy seat all point to Jesus, who is the way, the sacrifice, and our Great High Priest."
+  }
+}

@@ -1,0 +1,53 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_content
+label: Content listing
+module: gs_tours
+routes:
+  - route_name: system.admin_content
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: All content, every type
+    body: This is the combined content list. It is useful for a quick search across types. For day-to-day work, open the type-specific lists in the Content section of the navigation -- Layers, Data sources, Pins, Wiring, Plans, Contacts, Wiki and the rest.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Type-specific lists
+    body: These tabs jump to the focused lists (Layers, Sources, Pins, Wiring, and others). Each list is filtered to that family.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Filter the list
+    body: Narrow by title, type and published state. Status pills in the table tell you at a glance whether an item is live in the export.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: The results table
+    body: Click a title to edit it. After you save, the export is marked dirty and the hashed files under /api/v1 update within about 30 seconds (or immediately if you run the export). Do not re-import seeds with --update -- that would overwrite editorial changes.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll
+  add:
+    id: add
+    plugin: text
+    label: Add content
+    body: Create a new item. On the next screen, pick the content type (Layer, Data source, Pin, and so on). The form is grouped into sections with plain-language help on each field.
+    weight: 5
+    position: bottom
+    selector: .gs-actions

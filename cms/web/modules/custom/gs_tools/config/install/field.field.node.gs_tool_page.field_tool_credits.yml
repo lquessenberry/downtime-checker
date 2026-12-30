@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_credits
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_credits
+field_name: field_tool_credits
+entity_type: node
+bundle: gs_tool_page
+label: 'Data credits'
+description: 'One credit per line. Shown under the tool and listed in structured data. Keep every licence-required credit here.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

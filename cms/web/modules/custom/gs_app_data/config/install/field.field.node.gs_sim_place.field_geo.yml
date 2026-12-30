@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_geo
+  - node.type.gs_sim_place
+  module:
+  - geofield
+id: node.gs_sim_place.field_geo
+field_name: field_geo
+entity_type: node
+bundle: gs_sim_place
+label: Location
+description: 'Where the pin goes: latitude and longitude. <span class="gs-more">Example: <code>34.3946, 132.4548</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  backend: geofield_backend_default
+field_type: geofield

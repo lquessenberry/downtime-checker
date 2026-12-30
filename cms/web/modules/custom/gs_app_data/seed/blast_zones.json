@@ -1,0 +1,102 @@
+{
+ "note": "Nuke Simulator damage rings. Percentages are for people inside each ring (by distance), never totals. Imported once; edits in the CMS are kept.",
+ "items": [
+  {
+   "id": "zone-fireball",
+   "label": "Fireball",
+   "effect": "fireball",
+   "unit": "none",
+   "color": "#fff59d",
+   "killed": 100,
+   "injured": 0,
+   "w": 0,
+   "text": "Inside the fireball. Nothing survives.",
+   "url": "https://www.osti.gov/biblio/6852629",
+   "note": "Fireball radius: Glasstone & Dolan, The Effects of Nuclear Weapons (1977), US government work."
+  },
+  {
+   "id": "zone-12psi",
+   "label": "Heavy blast damage (12 psi and up)",
+   "effect": "overpressure",
+   "threshold": 12,
+   "unit": "psi",
+   "color": "#b71c1c",
+   "killed": 98,
+   "injured": 2,
+   "w": 10,
+   "text": "Concrete buildings are destroyed. Almost everyone here is killed.",
+   "url": "https://ota.fas.org/reports/7906.pdf",
+   "note": "OTA (1979) The Effects of Nuclear War, Detroit and Leningrad cases: 98% killed, 2% injured above 12 psi. US government work."
+  },
+  {
+   "id": "zone-5psi",
+   "label": "Moderate blast damage (5 to 12 psi)",
+   "effect": "overpressure",
+   "threshold": 5,
+   "unit": "psi",
+   "color": "#e65100",
+   "killed": 50,
+   "injured": 40,
+   "w": 20,
+   "text": "Most houses collapse. About half the people here are killed and most of the rest are hurt.",
+   "url": "https://ota.fas.org/reports/7906.pdf",
+   "note": "OTA (1979): 50% killed, 40% injured between 5 and 12 psi."
+  },
+  {
+   "id": "zone-2psi",
+   "label": "Light blast damage (2 to 5 psi)",
+   "effect": "overpressure",
+   "threshold": 2,
+   "unit": "psi",
+   "color": "#fb8c00",
+   "killed": 5,
+   "injured": 45,
+   "w": 30,
+   "text": "Houses are badly damaged. Few are killed, but nearly half are injured, mostly by flying glass and debris.",
+   "url": "https://ota.fas.org/reports/7906.pdf",
+   "note": "OTA (1979): 5% killed, 45% injured between 2 and 5 psi."
+  },
+  {
+   "id": "zone-1psi",
+   "label": "Broken windows (1 to 2 psi)",
+   "effect": "overpressure",
+   "threshold": 1,
+   "unit": "psi",
+   "color": "#fdd835",
+   "killed": 0,
+   "injured": 25,
+   "w": 40,
+   "text": "Windows shatter. About a quarter of people are injured by glass; almost no one is killed by the blast.",
+   "url": "https://ota.fas.org/reports/7906.pdf",
+   "note": "OTA (1979): 0% killed, 25% injured between 1 and 2 psi."
+  },
+  {
+   "id": "zone-thermal-3rd",
+   "label": "Third-degree burns",
+   "effect": "thermal",
+   "threshold": 8,
+   "unit": "cal_cm2",
+   "color": "#ff7043",
+   "injured": null,
+   "killed": null,
+   "w": 50,
+   "text": "Exposed skin gets third-degree burns. Shade, clothing and walls block much of the heat.",
+   "url": "https://www.osti.gov/biblio/6852629",
+   "note": "About 8 cal/cm\u00b2 for third-degree burns from a megaton-range burst (Glasstone & Dolan 1977, ch. 12). The share killed depends on medical care, so it is left empty."
+  },
+  {
+   "id": "zone-radiation-500rem",
+   "label": "Prompt radiation (500 rem)",
+   "effect": "radiation",
+   "threshold": 500,
+   "unit": "rem",
+   "color": "#66bb6a",
+   "killed": 50,
+   "injured": 50,
+   "w": 60,
+   "text": "A dose that kills about half of people without medical care, within weeks.",
+   "url": "https://www.osti.gov/biblio/6852629",
+   "note": "LD50 is about 450 rem (Glasstone & Dolan 1977, \u00a712.108). Matters mostly for small yields, where it reaches past the 5 psi ring."
+  }
+ ]
+}

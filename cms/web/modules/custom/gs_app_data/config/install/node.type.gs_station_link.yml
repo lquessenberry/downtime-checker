@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Station link
+type: gs_station_link
+description: A website or listen-live link for a station on the AM FM towers layer.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

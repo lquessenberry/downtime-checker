@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * @file
+ * DAM hooks: visual system flag, media invalidation, theme registry.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\media\MediaInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function gs_dam_theme(): array {
+  return [
+    'gs_dam_library' => [
+      'variables' => ['stats' => [], 'filters' => [], 'items' => [], 'page' => 0, 'csrf' => ''],
+      'template' => 'gs-dam-library',
+    ],
+    'gs_dam_asset' => [
+      'variables' => ['asset' => [], 'aliases' => []],
+      'template' => 'gs-dam-asset',
+    ],
+    'gs_dam_picker' => [
+      'variables' => ['stats' => [], 'filters' => [], 'items' => [], 'page' => 0, 'target' => ''],
+      'template' => 'gs-dam-picker',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function gs_dam_page_attachments(array &$attachments): void {
+  if (!gs_dam_visual_enabled()) {
+    return;
+  }
+  $attachments['#attached']['library'][] = 'gs_dam/visual';
+  $attachments['#attached']['html_attributes']['data-gs-visual'] = '1';
+}
+
+/**
+ * Visual system stays off on live domains until explicitly enabled.
+ */
+function gs_dam_visual_enabled(): bool {
+  $env = getenv('GS_DAM_VISUAL');
+  if ($env === '1') {
+    return TRUE;
+  }
+  if ($env === '0') {
+    return FALSE;
+  }
+  $request = \Drupal::request();
+  if ($request->query->get('gs_visual') === '1') {
+    $host = $request->getHost();
+    return in_array($host, ['globalstatus-cms-stage.fly.dev', 'localhost', '127.0.0.1'], TRUE);
+  }
+  return (bool) \Drupal::state()->get('gs_dam.visual_enabled', FALSE);
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_dam_entity_update(EntityInterface $entity): void {
+  if (!$entity instanceof MediaInterface) {
+    return;
+  }
+  if (!$entity->hasField('field_dam_sha256') || $entity->get('field_dam_sha256')->isEmpty()) {
+    return;
+  }
+  $sha = (string) $entity->get('field_dam_sha256')->value;
+  if (\Drupal::hasService('gs_dam.variants')) {
+    \Drupal::service('gs_dam.variants')->invalidate($sha);
+  }
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function gs_dam_preprocess_html(array &$variables): void {
+  if (gs_dam_visual_enabled()) {
+    $variables['attributes']['data-gs-visual'] = '1';
+  }
+}

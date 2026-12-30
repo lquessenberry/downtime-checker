@@ -1,0 +1,2037 @@
+{
+  "hub": {
+    "headline": "Nine Worlds, One Map",
+    "subhead": "Step through live telemetry, historical replays, and archival atlases across nine linked domains—then pick the view that fits your question.",
+    "seo_title": "Nine Worlds, One Map | Global Status Hub",
+    "meta": "Explore nine map-driven domains—live conditions, simulations, history, radio, and recovery archives—with guided tours and a five-question matcher.",
+    "cta_primary": "Start the 5-Question Quiz",
+    "cta_secondary": "Browse Domain Tours"
+  },
+  "quiz": {
+    "name": "Which World Is Yours?",
+    "intro": "Five short questions to pair your curiosity with a starting domain, guided tour, and reading path.",
+    "results_headline": "Your Starting World Is Ready",
+    "results_cta": "Open Your Map & Tour",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What are you checking first?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Live weather, flights & outages"
+          },
+          {
+            "id": "b",
+            "label": "Past disasters & scenarios"
+          },
+          {
+            "id": "c",
+            "label": "Sacred or ancient geography"
+          },
+          {
+            "id": "d",
+            "label": "Radio & mesh signals"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Which clock holds your attention?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Right now"
+          },
+          {
+            "id": "b",
+            "label": "Turning points & eras"
+          },
+          {
+            "id": "c",
+            "label": "Long-arc recovery"
+          },
+          {
+            "id": "d",
+            "label": "Unexplained reports"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "How do you prefer to explore?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Step-by-step tour"
+          },
+          {
+            "id": "b",
+            "label": "Side-by-side comparison"
+          },
+          {
+            "id": "c",
+            "label": "Source-linked articles"
+          },
+          {
+            "id": "d",
+            "label": "Command terminal"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "What belongs in your margin notes?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Infrastructure & grids"
+          },
+          {
+            "id": "b",
+            "label": "Campaigns & borders"
+          },
+          {
+            "id": "c",
+            "label": "Frequencies & nodes"
+          },
+          {
+            "id": "d",
+            "label": "Regional folklore"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Which inbox belongs on your desk?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Global Status daily brief"
+          },
+          {
+            "id": "b",
+            "label": "QuietEarth dispatches"
+          }
+        ]
+      }
+    ]
+  },
+  "your_map": {
+    "headline": "Built for Your Route: [Domain]",
+    "share": "I mapped [Domain] on Global Status—start at the guided tour and compare the sources.",
+    "email_cta": "Send me this route & daily digest"
+  },
+  "forms": {
+    "results": {
+      "headline": "Save This Map Briefing",
+      "helper": "Matched to your quiz path, tagged for attribution.",
+      "button": "Send My Briefing",
+      "consent": "One daily digest on this topic; unsubscribe anytime."
+    },
+    "tour": {
+      "headline": "Keep the Tour Notes",
+      "helper": "Get follow-up links and new stops from this domain.",
+      "button": "Email Tour Summary",
+      "consent": "Sent only with your approval; manage preferences anytime."
+    },
+    "article": {
+      "headline": "Stay on the Daily Digest",
+      "helper": "One note per day when new layers or guides land.",
+      "button": "Join the Digest",
+      "consent": "Direct updates only—no third-party sales or pop-ups."
+    },
+    "quietearth": {
+      "headline": "Request QuietEarth Dispatches",
+      "helper": "A separate QuietEarth list. Choosing it does not subscribe you.",
+      "button": "Request QuietEarth Dispatches",
+      "consent": "QuietEarth dispatches only, sent with your approval. Unsubscribe anytime."
+    }
+  },
+  "welcome_subjects": {
+    "quiz": "Your [Domain] map route + first tour stops",
+    "tour": "Notes from [Tour Name] + where to look next"
+  },
+  "personas": {
+    "globalstatus": "prepared-household",
+    "globalsims": "storm-spotter",
+    "globalbiblehistory": "civics-geography-teacher",
+    "globalhistory": "civics-geography-teacher",
+    "globalwarhistory": "newsroom-researcher",
+    "sdr-mesh": "radio-mesh-operator",
+    "globalbigfootsightings": "neighborhood-watch",
+    "noglobe": "aviation-space-watcher",
+    "quietearth": "prepared-household"
+  },
+  "results": {
+    "globalstatus": {
+      "wiki": [
+        "live-air-traffic",
+        "global-maritime-traffic",
+        "internet-outages"
+      ],
+      "tool": "/tools/live-air-traffic-launches",
+      "tool_label": "Live air traffic and launches",
+      "article": "how-to-read-live-flight-paths"
+    },
+    "globalsims": {
+      "wiki": [
+        "tornado-simulator",
+        "dam-break",
+        "volcano-simulator"
+      ],
+      "tool": "/tools/flood-dam-break-simulator",
+      "tool_label": "Flood and dam-break simulator",
+      "article": "historic-tornadoes-replayed"
+    },
+    "globalbiblehistory": {
+      "wiki": [
+        "apostle-paul",
+        "paul-s-missionary-journeys",
+        "exodus-routes"
+      ],
+      "tool": "/demo/live-map",
+      "tool_label": "Live map demo",
+      "article": "following-pauls-journeys"
+    },
+    "globalhistory": {
+      "wiki": [
+        "napoleonic-wars",
+        "eastern-front",
+        "campaigns-of-alexander-the-great"
+      ],
+      "tool": "/wiki/place-name-trails",
+      "tool_label": "Place-name trails",
+      "article": "western-front-todays-terrain"
+    },
+    "globalwarhistory": {
+      "wiki": [
+        "western-front-1914-1918",
+        "wwii-battles-the-western-front-1939-1945",
+        "animated-battles"
+      ],
+      "tool": "/wiki/global-conflict-tracker",
+      "tool_label": "Global conflict tracker",
+      "article": "western-front-todays-terrain"
+    },
+    "sdr-mesh": {
+      "wiki": [
+        "software-defined-radio-sdr",
+        "ham-repeaters-vhf-uhf",
+        "pyrateradio-home"
+      ],
+      "tool": "/demo/radio-shack",
+      "tool_label": "Radio shack demo",
+      "article": "getting-started-sdr-mesh-pyrateradio"
+    },
+    "globalbigfootsightings": {
+      "wiki": [
+        "bigfoot-sightings",
+        "famous-bigfoot-encounters",
+        "message-board"
+      ],
+      "tool": "/wiki/bigfoot-sightings",
+      "tool_label": "Sightings wiki",
+      "article": "regional-bigfoot-field-guide"
+    },
+    "noglobe": {
+      "wiki": [
+        "flat-earth-azimuthal-view",
+        "chicago-skyline-card",
+        "eclipses"
+      ],
+      "tool": "/wiki/flat-earth-azimuthal-view",
+      "tool_label": "Azimuthal view wiki",
+      "article": "reading-daylight-routes-flat-disk"
+    },
+    "quietearth": {
+      "wiki": [
+        "internet-outages",
+        "wildfires",
+        "pyrateradio-quietearth"
+      ],
+      "tool": "/terminal",
+      "tool_label": "QuietEarth terminal",
+      "article": "reading-the-grid"
+    }
+  },
+  "domains": [
+    {
+      "id": "globalstatus",
+      "label": "Global Status",
+      "tour_name": "Calm Sky, Sea & Grid",
+      "blurb": "Live flights, ships, fires, quakes and outages on one map.",
+      "shot": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "alt": "Global Status globe over the Atlantic with flight paths"
+    },
+    {
+      "id": "globalsims",
+      "label": "Global Sims",
+      "tour_name": "Replays & Stress Tests",
+      "blurb": "Historic storms, dam failures and scenario layers.",
+      "shot": "globalsims-earthquake-intensity-rings-1920x1080.webp",
+      "alt": "Earthquake simulator intensity rings"
+    },
+    {
+      "id": "globalbiblehistory",
+      "label": "Bible History",
+      "tour_name": "Roads of Scripture",
+      "blurb": "Exodus paths, Paul's journeys and empire shifts.",
+      "shot": "globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+      "alt": "Paul journeys on the Mediterranean map"
+    },
+    {
+      "id": "globalhistory",
+      "label": "Global History",
+      "tour_name": "Ruins to Expeditions",
+      "blurb": "Wrecks, trade corridors and dated context.",
+      "shot": "globalhistory-napoleonic-battles-europe-1920x1080.webp",
+      "alt": "Napoleonic battles on a Europe map"
+    },
+    {
+      "id": "globalwarhistory",
+      "label": "War History",
+      "tour_name": "Campaigns & Borders",
+      "blurb": "Battle corridors and memorial records.",
+      "shot": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+      "alt": "Western Front map of France and Belgium"
+    },
+    {
+      "id": "sdr-mesh",
+      "label": "SDR Mesh",
+      "tour_name": "Spectrum & Nodes",
+      "blurb": "Repeaters, satellites, mesh nodes and PyrateRadio guides.",
+      "shot": "sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+      "alt": "AM/FM stations over Europe"
+    },
+    {
+      "id": "globalbigfootsightings",
+      "label": "Bigfoot Sightings",
+      "tour_name": "Field Sectors",
+      "blurb": "Regional reports, habitat notes and county context.",
+      "shot": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "alt": "Pacific Northwest sighting markers"
+    },
+    {
+      "id": "noglobe",
+      "label": "NoGlobe",
+      "tour_name": "Flat Disk vs. Sphere",
+      "blurb": "Daylight lines, flight geometry and flat-disk views.",
+      "shot": "noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "alt": "Flat-disk flight paths"
+    },
+    {
+      "id": "quietearth",
+      "label": "QuietEarth",
+      "tour_name": "Grid, County & Radio",
+      "blurb": "Power, hazards, public radio notes and county-level records.",
+      "shot": "quietearth-power-plants-europe-1920x1080.webp",
+      "alt": "QuietEarth power plants over Europe"
+    }
+  ],
+  "tours": {
+    "globalstatus": {
+      "label": "Global Status",
+      "name": "Calm Sky, Sea & Grid",
+      "headline": "See what is moving before you plan",
+      "seo_title": "Global Status Tour | Calm Live Map",
+      "meta": "Follow aircraft, maritime lanes, weather, and outages across seven stops with source links.",
+      "end_cta": "Continue to the Daily Brief",
+      "hero": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "intro": "Seven click-through stops. Press Next when you are ready.",
+      "persona": "prepared-household",
+      "list": "globalstatus",
+      "campaign": "c1-live-world",
+      "stops": [
+        {
+          "title": "Flight paths over the Atlantic",
+          "caption": "Live aircraft tracks arc between continents. Open the layer and follow a corridor.",
+          "shot": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+          "wiki": "live-air-traffic",
+          "globe": "https://globalstatus.app/globe?on=aircraft&splash=0&welcome=0",
+          "alt": "Flight paths over the Atlantic"
+        },
+        {
+          "title": "Ships on the Atlantic and African coast",
+          "caption": "Maritime markers show vessel traffic beside the same globe.",
+          "shot": "globalstatus-ships-atlantic-africa-1920x1080.webp",
+          "wiki": "global-maritime-traffic",
+          "globe": "https://globalstatus.app/globe?on=ships&splash=0&welcome=0",
+          "alt": "Ships on the Atlantic and African coast"
+        },
+        {
+          "title": "Wildfires and earthquakes",
+          "caption": "Hazard markers sit on the live map with source links in the wiki.",
+          "shot": "globalstatus-wildfires-earthquakes-africa-1920x1080.webp",
+          "wiki": "wildfires",
+          "globe": "",
+          "alt": "Wildfires and earthquakes"
+        },
+        {
+          "title": "Earthquakes as their own layer",
+          "caption": "Open the earthquakes wiki, then the map view for the same layer.",
+          "shot": "globalstatus-wildfires-earthquakes-africa-1920x1080.webp",
+          "wiki": "earthquakes",
+          "globe": "",
+          "alt": "Earthquakes as their own layer"
+        },
+        {
+          "title": "Internet outages",
+          "caption": "Outage signals are listed with the public sources behind them.",
+          "shot": "globalstatus-ships-atlantic-africa-1920x1080.webp",
+          "wiki": "internet-outages",
+          "globe": "",
+          "alt": "Internet outages"
+        },
+        {
+          "title": "Storm reports",
+          "caption": "Weather reports sit next to the live layers so a plan can start from one map.",
+          "shot": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+          "wiki": "storm-reports",
+          "globe": "",
+          "alt": "Storm reports"
+        },
+        {
+          "title": "Open the live map",
+          "caption": "Main Open buttons go to the app. Deep links on each stop open the matching layer.",
+          "shot": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+          "wiki": "live-air-traffic",
+          "globe": "https://globalstatus.app/app/",
+          "alt": "Open the live map"
+        }
+      ]
+    },
+    "globalsims": {
+      "label": "Global Sims",
+      "name": "Replays & Stress Tests",
+      "headline": "Replay shockwaves over real terrain",
+      "seo_title": "Global Sims Tour | Replay Hazards & Models",
+      "meta": "Step through historic storms, dam failures, and scenario layers in seven guided stops.",
+      "end_cta": "Explore Scenario Notes",
+      "hero": "globalsims-tornado-el-reno-damage-path-1920x1080.webp",
+      "intro": "Seven stops through historic hazards and the matching simulators.",
+      "persona": "storm-spotter",
+      "list": "globalstatus",
+      "campaign": "c2-replay-disasters",
+      "stops": [
+        {
+          "title": "El Reno tornado path",
+          "caption": "A documented tornado path is drawn over terrain. Replay notes stay schematic.",
+          "shot": "globalsims-tornado-el-reno-damage-path-1920x1080.webp",
+          "wiki": "tornado-history",
+          "globe": "",
+          "alt": "El Reno tornado path"
+        },
+        {
+          "title": "Dam break in Pennsylvania",
+          "caption": "A dam-break scenario shows inundation over real ground.",
+          "shot": "globalsims-dam-break-pennsylvania-1920x1080.webp",
+          "wiki": "dam-break",
+          "globe": "",
+          "alt": "Dam break in Pennsylvania"
+        },
+        {
+          "title": "Miami flood and sea-level rise",
+          "caption": "Flood layers show water over coastal streets as a planning sketch.",
+          "shot": "globalsims-flood-sea-level-rise-miami-1920x1080.webp",
+          "wiki": "flood-sea-level-rise",
+          "globe": "",
+          "alt": "Miami flood and sea-level rise"
+        },
+        {
+          "title": "Category 5 hurricane over the Gulf",
+          "caption": "The hurricane simulator draws a spiral and eye over the Gulf.",
+          "shot": "globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp",
+          "wiki": "hurricane-simulator",
+          "globe": "",
+          "alt": "Category 5 hurricane over the Gulf"
+        },
+        {
+          "title": "Asteroid fireball over Dallas",
+          "caption": "An impact scenario is illustrative, with wiki notes beside the view.",
+          "shot": "globalsims-asteroid-fireball-dallas-1920x1080.webp",
+          "wiki": "asteroid-simulator",
+          "globe": "",
+          "alt": "Asteroid fireball over Dallas"
+        },
+        {
+          "title": "Vesuvius ash rings",
+          "caption": "Eruption rings sit on the volcano simulator. Historic eruptions stay documentary.",
+          "shot": "globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+          "wiki": "volcano-simulator",
+          "globe": "",
+          "alt": "Vesuvius ash rings"
+        },
+        {
+          "title": "Wildfire burn scar",
+          "caption": "A burn scar and flame front close the tour. Open the wildfire simulator notes next.",
+          "shot": "globalsims-wildfire-burn-scar-1920x1080.webp",
+          "wiki": "wildfire-simulator",
+          "globe": "",
+          "alt": "Wildfire burn scar"
+        }
+      ]
+    },
+    "globalbiblehistory": {
+      "label": "Bible History",
+      "name": "Roads of Scripture",
+      "headline": "Walk the routes behind the text",
+      "seo_title": "Bible History Tour | Ancient Journeys Map",
+      "meta": "Trace Exodus paths, Paul's journeys, and empire shifts with Will Casey's paintings and emblems.",
+      "end_cta": "Read the Daily Digest",
+      "hero": "globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+      "intro": "Journeys, kingdoms and territories, illustrated by Will Casey. Migration emblems that still need license review stay out of this tour.",
+      "persona": "civics-geography-teacher",
+      "list": "globalstatus",
+      "campaign": "c3-bible-lands",
+      "stops": [
+        {
+          "title": "Paul on the Mediterranean",
+          "caption": "Follow the missionary journeys as lines on the map.",
+          "shot": "",
+          "wiki": "paul-s-missionary-journeys",
+          "globe": "",
+          "alt": "Paul on the Mediterranean",
+          "will": "bible-pictures/paul-mars-hill-athens.jpg"
+        },
+        {
+          "title": "Twelve tribes territories",
+          "caption": "Tribal territories are drawn with neighbouring lands.",
+          "shot": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+          "wiki": "territories-12-tribes-of-israel-neighbors",
+          "globe": "",
+          "alt": "Twelve tribes territories"
+        },
+        {
+          "title": "Exodus routes",
+          "caption": "The Exodus routes stay on the map as a walkable path.",
+          "shot": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+          "wiki": "exodus-routes",
+          "globe": "",
+          "alt": "Exodus routes",
+          "will": "bible-pictures/parting-of-the-red-sea-exodus.jpg"
+        },
+        {
+          "title": "Nebuchadnezzar kingdoms",
+          "caption": "Kingdom panels sit beside the Babylon region.",
+          "shot": "globalbiblehistory-nebuchadnezzar-kingdoms-panel-1920x1080.webp",
+          "wiki": "nebuchadnezzar-ii",
+          "globe": "",
+          "alt": "Nebuchadnezzar kingdoms"
+        },
+        {
+          "title": "Tribe migrations",
+          "caption": "Migration routes are listed on the wiki. Heraldic country emblems stay unpublished here.",
+          "shot": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+          "wiki": "tribe-migrations",
+          "globe": "",
+          "alt": "Tribe migrations",
+          "will": "bible-pictures/twelve-tribes-camp-banners-wilderness.jpg"
+        },
+        {
+          "title": "Bible timeline",
+          "caption": "The timeline places people and empires in order.",
+          "shot": "globalbiblehistory-nebuchadnezzar-kingdoms-panel-1920x1080.webp",
+          "wiki": "bible-timeline",
+          "globe": "",
+          "alt": "Bible timeline"
+        }
+      ]
+    },
+    "globalhistory": {
+      "label": "Global History",
+      "name": "Ruins to Expeditions",
+      "headline": "Connect old stones to open ground",
+      "seo_title": "Global History Tour | Ruins & Voyages",
+      "meta": "Move from sunken wrecks to trade corridors with dated context and primary-source links.",
+      "end_cta": "Open Related Articles",
+      "hero": "globalhistory-napoleonic-battles-europe-1920x1080.webp",
+      "intro": "History cluster: ruins, voyages and dated context. War memorials live on the War History tour.",
+      "persona": "civics-geography-teacher",
+      "list": "globalstatus",
+      "campaign": "c4-history",
+      "stops": [
+        {
+          "title": "Napoleonic battles on today's map",
+          "caption": "Battle markers sit on modern European terrain.",
+          "shot": "globalhistory-napoleonic-battles-europe-1920x1080.webp",
+          "wiki": "napoleonic-wars",
+          "globe": "",
+          "alt": "Napoleonic battles on today's map"
+        },
+        {
+          "title": "Eastern Front geography",
+          "caption": "The Eastern Front layer shows how a long front sat on the land.",
+          "shot": "globalhistory-eastern-front-europe-1920x1080.webp",
+          "wiki": "eastern-front",
+          "globe": "",
+          "alt": "Eastern Front geography"
+        },
+        {
+          "title": "Alexander's campaigns",
+          "caption": "Ancient campaigns are listed with dated wiki notes.",
+          "shot": "globalhistory-napoleonic-battles-europe-1920x1080.webp",
+          "wiki": "campaigns-of-alexander-the-great",
+          "globe": "",
+          "alt": "Alexander's campaigns"
+        },
+        {
+          "title": "Civil war years, first half",
+          "caption": "American Civil War pages keep chronology on the map.",
+          "shot": "globalhistory-eastern-front-europe-1920x1080.webp",
+          "wiki": "american-civil-war-part-1-1861-1863",
+          "globe": "",
+          "alt": "Civil war years, first half"
+        },
+        {
+          "title": "Place-name trails",
+          "caption": "Place names carry older routes into the present landscape.",
+          "shot": "globalhistory-napoleonic-battles-europe-1920x1080.webp",
+          "wiki": "place-name-trails",
+          "globe": "",
+          "alt": "Place-name trails"
+        },
+        {
+          "title": "Open related reading",
+          "caption": "History articles stay in this cluster, separate from War History.",
+          "shot": "globalhistory-napoleonic-battles-europe-1920x1080.webp",
+          "wiki": "ancient-near-east-genesis-context",
+          "globe": "",
+          "alt": "Open related reading"
+        }
+      ]
+    },
+    "globalwarhistory": {
+      "label": "War History",
+      "name": "Campaigns & Borders",
+      "headline": "Study terrain where lines shifted",
+      "seo_title": "War History Tour | Campaigns & Terrain",
+      "meta": "Inspect battle corridors, orders of battle, and memorial records in measured historical stops.",
+      "end_cta": "Browse Campaign Guides",
+      "hero": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+      "intro": "War History cluster, kept separate from general history SEO.",
+      "persona": "newsroom-researcher",
+      "list": "globalstatus",
+      "campaign": "c4-war-history",
+      "stops": [
+        {
+          "title": "Western Front, 1914 to 1918",
+          "caption": "Trench sectors sit on today's map of France and Belgium.",
+          "shot": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+          "wiki": "western-front-1914-1918",
+          "globe": "",
+          "alt": "Western Front, 1914 to 1918"
+        },
+        {
+          "title": "Western Front, later war",
+          "caption": "A second Western Front page covers the 1939 to 1945 battles.",
+          "shot": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+          "wiki": "wwii-battles-the-western-front-1939-1945",
+          "globe": "",
+          "alt": "Western Front, later war"
+        },
+        {
+          "title": "Military bases in Europe",
+          "caption": "Public base locations are mapped as geography, not as targeting.",
+          "shot": "globalwarhistory-military-bases-europe-1920x1080.webp",
+          "wiki": "eastern-front",
+          "globe": "",
+          "alt": "Military bases in Europe"
+        },
+        {
+          "title": "Animated battles",
+          "caption": "Battle animations stay click-driven on the wiki.",
+          "shot": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+          "wiki": "animated-battles",
+          "globe": "",
+          "alt": "Animated battles"
+        },
+        {
+          "title": "Global conflict tracker",
+          "caption": "Current conflict notes stay documentary.",
+          "shot": "globalwarhistory-military-bases-europe-1920x1080.webp",
+          "wiki": "global-conflict-tracker",
+          "globe": "",
+          "alt": "Global conflict tracker"
+        },
+        {
+          "title": "Campaign guides",
+          "caption": "Close with the War History articles and wiki spokes.",
+          "shot": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+          "wiki": "western-front-1914-1918",
+          "globe": "",
+          "alt": "Campaign guides"
+        }
+      ]
+    },
+    "sdr-mesh": {
+      "label": "SDR Mesh",
+      "name": "Spectrum & Nodes",
+      "headline": "Tune into shared relays and guides",
+      "seo_title": "SDR Mesh Tour | Radio, Mesh & PyrateRadio",
+      "meta": "Tour repeaters, satellites, mesh nodes, and PyrateRadio guides with honest relay context.",
+      "end_cta": "Join the Net Dispatch",
+      "hero": "sdr-mesh-amfm-stations-europe-africa-1920x1080.webp",
+      "intro": "Radio stations, repeaters and mesh nodes. Mesh messaging is an internet relay over MQTT.",
+      "persona": "radio-mesh-operator",
+      "list": "globalstatus",
+      "campaign": "c5-signals-radio",
+      "stops": [
+        {
+          "title": "AM and FM across Europe and Africa",
+          "caption": "Station markers cover a wide radio map.",
+          "shot": "sdr-mesh-amfm-stations-europe-africa-1920x1080.webp",
+          "wiki": "software-defined-radio-sdr",
+          "globe": "",
+          "alt": "AM and FM across Europe and Africa"
+        },
+        {
+          "title": "Europe close-up",
+          "caption": "A closer view shows station density from Spain toward the Black Sea.",
+          "shot": "sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+          "wiki": "websdr",
+          "globe": "",
+          "alt": "Europe close-up"
+        },
+        {
+          "title": "Streaming stations in North America",
+          "caption": "Streaming radio is a separate layer from over-the-air stations.",
+          "shot": "sdr-mesh-streaming-stations-north-america-1920x1080.webp",
+          "wiki": "software-defined-radio-sdr",
+          "globe": "",
+          "alt": "Streaming stations in North America"
+        },
+        {
+          "title": "Ham repeaters",
+          "caption": "VHF and UHF repeaters are listed with public wiki notes.",
+          "shot": "sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+          "wiki": "ham-repeaters-vhf-uhf",
+          "globe": "",
+          "alt": "Ham repeaters"
+        },
+        {
+          "title": "Local mesh nodes",
+          "caption": "Mesh nodes appear on the map. The relay uses the internet over MQTT.",
+          "shot": "sdr-mesh-streaming-stations-north-america-1920x1080.webp",
+          "wiki": "local-mesh-nodes",
+          "globe": "",
+          "alt": "Local mesh nodes"
+        },
+        {
+          "title": "PyrateRadio guides",
+          "caption": "PyrateRadio pages stay linked: home, bands, Gulf and Caribbean, and P2P/FTA.",
+          "shot": "sdr-mesh-amfm-stations-europe-africa-1920x1080.webp",
+          "wiki": "pyrateradio-home",
+          "globe": "",
+          "alt": "PyrateRadio guides"
+        }
+      ]
+    },
+    "globalbigfootsightings": {
+      "label": "Bigfoot Sightings",
+      "name": "Field Sectors",
+      "headline": "Read sightings alongside the biome",
+      "seo_title": "Bigfoot Sightings Tour | Field Sectors",
+      "meta": "Compare regional reports, habitat notes, and county context across a guided field tour.",
+      "end_cta": "Read Field Dispatches",
+      "hero": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "intro": "A field-guide tour. Reports stay regional. No personal addresses.",
+      "persona": "neighborhood-watch",
+      "list": "globalstatus",
+      "campaign": "c6-cryptids",
+      "stops": [
+        {
+          "title": "Pacific Northwest sightings",
+          "caption": "Sighting markers cluster along the coast and forests.",
+          "shot": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+          "wiki": "bigfoot-sightings",
+          "globe": "",
+          "alt": "Pacific Northwest sightings"
+        },
+        {
+          "title": "Sighting card",
+          "caption": "A closer card shows how a regional report is presented.",
+          "shot": "globalbigfootsightings-sighting-card-pacific-northwest-1920x1080.webp",
+          "wiki": "famous-bigfoot-encounters",
+          "globe": "",
+          "alt": "Sighting card"
+        },
+        {
+          "title": "Famous encounters",
+          "caption": "Well-known reports are collected on one wiki page.",
+          "shot": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+          "wiki": "famous-bigfoot-encounters",
+          "globe": "",
+          "alt": "Famous encounters"
+        },
+        {
+          "title": "Message board",
+          "caption": "The board is a public place for field notes.",
+          "shot": "globalbigfootsightings-sighting-card-pacific-northwest-1920x1080.webp",
+          "wiki": "message-board",
+          "globe": "",
+          "alt": "Message board"
+        },
+        {
+          "title": "County context",
+          "caption": "Regional pages keep geography at county scale.",
+          "shot": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+          "wiki": "bigfoot-sightings",
+          "globe": "",
+          "alt": "County context"
+        },
+        {
+          "title": "Field dispatches",
+          "caption": "Close with the regional field guide article.",
+          "shot": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+          "wiki": "bigfoot-sightings",
+          "globe": "",
+          "alt": "Field dispatches"
+        }
+      ]
+    },
+    "noglobe": {
+      "label": "NoGlobe",
+      "name": "Flat Disk vs. Sphere",
+      "headline": "Compare projections without the noise",
+      "seo_title": "NoGlobe Tour | Flat Disk & Globe Checks",
+      "meta": "Test daylight lines, flight geometry, and flat-disk views side by side in six stops.",
+      "end_cta": "Compare Another View",
+      "hero": "noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "intro": "Six stops. Several stops place the flat-disk view beside the globe view.",
+      "persona": "aviation-space-watcher",
+      "list": "globalstatus",
+      "campaign": "c7-flat-disk",
+      "stops": [
+        {
+          "title": "Flight paths on the flat disk",
+          "caption": "Routes draw on the azimuthal disk.",
+          "shot": "noglobe-flight-paths-flat-disk-1920x1080.webp",
+          "wiki": "flat-earth-azimuthal-view",
+          "globe": "",
+          "alt": "Flight paths on the flat disk",
+          "compare": [
+            {
+              "shot": "noglobe-flight-paths-flat-disk-1920x1080.webp",
+              "alt": "Flat-disk flight paths",
+              "caption": "Flat-disk flight paths"
+            },
+            {
+              "shot": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+              "alt": "Globe flight paths",
+              "caption": "Globe flight paths"
+            }
+          ]
+        },
+        {
+          "title": "Gleason map overlay",
+          "caption": "A historic circular map sits on the disk view.",
+          "shot": "noglobe-gleason-map-flat-disk-1920x1080.webp",
+          "wiki": "flat-earth-azimuthal-view",
+          "globe": "",
+          "alt": "Gleason map overlay"
+        },
+        {
+          "title": "Star trails, two geometries",
+          "caption": "Star-trail notes compare the disk and globe models side by side.",
+          "shot": "noglobe-star-trails-flat-disk-1920x1080.webp",
+          "wiki": "flat-earth-azimuthal-view",
+          "globe": "",
+          "alt": "Star trails, two geometries",
+          "compare": [
+            {
+              "shot": "noglobe-star-trails-flat-disk-1920x1080.webp",
+              "alt": "Star trails on the flat disk",
+              "caption": "Disk star trails"
+            },
+            {
+              "shot": "noglobe-gleason-map-flat-disk-1920x1080.webp",
+              "alt": "Gleason map on the disk",
+              "caption": "Gleason overlay"
+            }
+          ]
+        },
+        {
+          "title": "Chicago skyline card",
+          "caption": "A skyline card is one of the observation pages.",
+          "shot": "noglobe-flight-paths-flat-disk-1920x1080.webp",
+          "wiki": "chicago-skyline-card",
+          "globe": "",
+          "alt": "Chicago skyline card"
+        },
+        {
+          "title": "Chicago place page",
+          "caption": "The Chicago wiki page holds the local notes.",
+          "shot": "noglobe-gleason-map-flat-disk-1920x1080.webp",
+          "wiki": "chicago",
+          "globe": "",
+          "alt": "Chicago place page"
+        },
+        {
+          "title": "Daylight and eclipses",
+          "caption": "Eclipse pages close the comparison tour.",
+          "shot": "noglobe-star-trails-flat-disk-1920x1080.webp",
+          "wiki": "eclipses",
+          "globe": "",
+          "alt": "Daylight and eclipses"
+        }
+      ]
+    },
+    "quietearth": {
+      "label": "QuietEarth",
+      "name": "Grid, County & Radio",
+      "headline": "Read the grid, the county, and the public record",
+      "seo_title": "QuietEarth Tour | Grid & County Notes",
+      "meta": "Walk power, hazards, radio notes, and county-level public records in seven guided stops.",
+      "end_cta": "Enter QuietEarth Dispatches",
+      "hero": "quietearth-power-plants-europe-1920x1080.webp",
+      "intro": "Seven preparedness stops for households and community groups. No targeting, no personal addresses.",
+      "persona": "prepared-household",
+      "list": "quietearth",
+      "campaign": "c8-quietearth",
+      "stops": [
+        {
+          "title": "Power plants over Europe",
+          "caption": "Infrastructure markers show where generation sits on the map.",
+          "shot": "quietearth-power-plants-europe-1920x1080.webp",
+          "wiki": "internet-outages",
+          "globe": "https://quietearth.app/globe?on=powerplants&splash=0&welcome=0",
+          "alt": "Power plants over Europe"
+        },
+        {
+          "title": "Ships and supply lanes",
+          "caption": "Maritime traffic is part of the same public map.",
+          "shot": "quietearth-ships-atlantic-africa-1920x1080.webp",
+          "wiki": "global-maritime-traffic",
+          "globe": "",
+          "alt": "Ships and supply lanes"
+        },
+        {
+          "title": "World population",
+          "caption": "Population density helps a household read scale around a region.",
+          "shot": "quietearth-world-population-1920x1080.webp",
+          "wiki": "live-air-traffic",
+          "globe": "",
+          "alt": "World population"
+        },
+        {
+          "title": "Wildfires",
+          "caption": "Hazard layers stay public and source-linked.",
+          "shot": "quietearth-world-population-1920x1080.webp",
+          "wiki": "wildfires",
+          "globe": "",
+          "alt": "Wildfires"
+        },
+        {
+          "title": "Earthquakes",
+          "caption": "Earthquake notes stay documentary.",
+          "shot": "quietearth-ships-atlantic-africa-1920x1080.webp",
+          "wiki": "earthquakes",
+          "globe": "",
+          "alt": "Earthquakes"
+        },
+        {
+          "title": "Radio notes and PyrateRadio",
+          "caption": "Public relay notes and PyrateRadio guides. Mesh is an internet relay over MQTT.",
+          "shot": "quietearth-power-plants-europe-1920x1080.webp",
+          "wiki": "pyrateradio-quietearth",
+          "globe": "",
+          "alt": "Radio notes and PyrateRadio"
+        },
+        {
+          "title": "County-level records",
+          "caption": "Crime, surveillance and plate-reader layers stay county-level. They never identify a person or an address.",
+          "shot": "quietearth-world-population-1920x1080.webp",
+          "wiki": "autauga-county",
+          "globe": "",
+          "alt": "County-level records"
+        }
+      ]
+    }
+  },
+  "articles": [
+    {
+      "slug": "how-to-read-live-flight-paths",
+      "title": "How to read live flight paths, ships and outages on one map",
+      "seo_title": "Live Flight Paths, Ships & Outages | Global Status",
+      "meta": "Read aircraft, maritime traffic and outage layers on one map, with wiki and tool links.",
+      "cluster": "Live world map",
+      "domain": "globalstatus",
+      "shot": "globalstatus-flight-paths-atlantic-1920x1080.webp",
+      "body": [
+        "Start with the flight-paths layer. Each arc is a live track, not a forecast.",
+        "Ships sit on a separate maritime layer so sea lanes stay readable.",
+        "Outage notes belong on the same map so a household can see movement and disruption together.",
+        "Open the live air traffic tool for launches and tracks, then the wiki pages for sources."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalstatus",
+          "label": "Calm Sky, Sea & Grid tour"
+        },
+        {
+          "href": "/tools/live-air-traffic-launches",
+          "label": "Live air traffic tool"
+        },
+        {
+          "href": "/wiki/live-air-traffic",
+          "label": "Live Air Traffic wiki"
+        },
+        {
+          "href": "/wiki/global-maritime-traffic",
+          "label": "Global Maritime Traffic wiki"
+        },
+        {
+          "href": "/wiki/internet-outages",
+          "label": "Internet outages wiki"
+        },
+        {
+          "href": "/wiki/pyrateradio-home",
+          "label": "PyrateRadio guides"
+        }
+      ],
+      "siblings": [
+        "whats-near-home-radius",
+        "getting-started-sdr-mesh-pyrateradio"
+      ],
+      "pillar": "/explore/tour/globalstatus",
+      "persona": "prepared-household",
+      "campaign": "c1-live-world",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "How to read live flight paths, ships and outages on one map"
+    },
+    {
+      "slug": "whats-near-home-radius",
+      "title": "What's near home: population, hospitals and outages within a radius",
+      "seo_title": "Near-Home Radius Notes | Global Status",
+      "meta": "Use radius tools to read population, hospitals and outages around a place.",
+      "cluster": "Live world map",
+      "domain": "globalstatus",
+      "shot": "globalstatus-ships-atlantic-africa-1920x1080.webp",
+      "body": [
+        "A radius view answers a household question: what sits around this place?",
+        "Population density is an estimate from public grids. Use it for scale, not for a legal count.",
+        "Hospital and outage layers stay public. Open the radius tools, then the live-map landing."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalstatus",
+          "label": "Global Status tour"
+        },
+        {
+          "href": "/tools/radius-map",
+          "label": "Radius map"
+        },
+        {
+          "href": "/tools/population-radius",
+          "label": "Population within a radius"
+        },
+        {
+          "href": "/l/live-map",
+          "label": "Live map landing"
+        }
+      ],
+      "siblings": [
+        "how-to-read-live-flight-paths",
+        "historic-tornadoes-replayed"
+      ],
+      "pillar": "/explore/tour/globalstatus",
+      "persona": "prepared-household",
+      "campaign": "c1-live-world",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "What's near home: population, hospitals and outages within a radius"
+    },
+    {
+      "slug": "historic-tornadoes-replayed",
+      "title": "Historic Tornadoes Replayed — Path & Damage Notes",
+      "seo_title": "Tornado Replay Notes | Global Status",
+      "meta": "Review documented tornado tracks, warning timelines, and map layers with linked wiki context.",
+      "cluster": "Disaster simulators and history",
+      "domain": "globalsims",
+      "shot": "globalsims-tornado-el-reno-damage-path-1920x1080.webp",
+      "body": [
+        "El Reno 2013 is one documented path on the tornado history pages.",
+        "The simulator draws a schematic path over terrain. It is a teaching view, not a warning product.",
+        "Open the tornado history wiki, then the storms, floods and fires replay demo."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalsims",
+          "label": "Global Sims tour"
+        },
+        {
+          "href": "/explore/replay?hazard=tornado",
+          "label": "Historic replay explorer"
+        },
+        {
+          "href": "/wiki/tornado-simulator",
+          "label": "Tornado simulator wiki"
+        },
+        {
+          "href": "/wiki/tornado-history",
+          "label": "Tornado history wiki"
+        },
+        {
+          "href": "/demo/history-storms-floods-fires",
+          "label": "Storms, floods and fires replay"
+        }
+      ],
+      "siblings": [
+        "dam-failures-in-history",
+        "historic-eruptions-on-a-map"
+      ],
+      "pillar": "/explore/tour/globalsims",
+      "persona": "storm-spotter",
+      "campaign": "c2-replay-disasters",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Historic Tornadoes Replayed — Path & Damage Notes"
+    },
+    {
+      "slug": "dam-failures-in-history",
+      "title": "Dam Failures in History — Basin & Flow Notes",
+      "seo_title": "Historic Dam Failures | Global Sims",
+      "meta": "Examine past structural failures, inundation zones, and scenario layers linked to the replay tour.",
+      "cluster": "Disaster simulators and history",
+      "domain": "globalsims",
+      "shot": "globalsims-dam-break-pennsylvania-1920x1080.webp",
+      "body": [
+        "Johnstown and Banqiao are documented dam failures. This article stays with public history and the map.",
+        "The dam-break simulator shows a schematic inundation. It publishes no engineering formulas.",
+        "Read the dam-break wiki, then open the flood and dam-break tool notes."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalsims",
+          "label": "Global Sims tour"
+        },
+        {
+          "href": "/wiki/dam-break",
+          "label": "Dam break wiki"
+        },
+        {
+          "href": "/tools/flood-dam-break-simulator",
+          "label": "Flood and dam-break simulator"
+        },
+        {
+          "href": "/explore/replay?hazard=dam",
+          "label": "Replay a dam event"
+        }
+      ],
+      "siblings": [
+        "historic-tornadoes-replayed",
+        "historic-eruptions-on-a-map"
+      ],
+      "pillar": "/explore/tour/globalsims",
+      "persona": "county-emergency-manager",
+      "campaign": "c2-replay-disasters",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Dam Failures in History — Basin & Flow Notes"
+    },
+    {
+      "slug": "historic-eruptions-on-a-map",
+      "title": "Vesuvius, Krakatoa and Tambora: historic eruptions on a map",
+      "seo_title": "Historic Eruptions Map | Global Sims",
+      "meta": "Place documented eruptions on the map, then open the volcano simulator notes.",
+      "cluster": "Disaster simulators and history",
+      "domain": "globalsims",
+      "shot": "globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+      "body": [
+        "Vesuvius in 79 CE is a documented eruption with a wiki page.",
+        "Krakatoa and Tambora belong to the same historic set.",
+        "The volcano simulator draws ash rings as a teaching overlay. Open the volcano replay demo after the wiki."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalsims",
+          "label": "Global Sims tour"
+        },
+        {
+          "href": "/wiki/volcano-simulator",
+          "label": "Volcano simulator wiki"
+        },
+        {
+          "href": "/wiki/vesuvius-79-ce",
+          "label": "Vesuvius 79 CE"
+        },
+        {
+          "href": "/demo/history-volcanoes",
+          "label": "Volcano history replay"
+        }
+      ],
+      "siblings": [
+        "dam-failures-in-history",
+        "historic-tornadoes-replayed"
+      ],
+      "pillar": "/explore/tour/globalsims",
+      "persona": "civics-geography-teacher",
+      "campaign": "c2-replay-disasters",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Vesuvius, Krakatoa and Tambora: historic eruptions on a map"
+    },
+    {
+      "slug": "following-pauls-journeys",
+      "title": "Following Paul's Journeys — Ports & Roads",
+      "seo_title": "Paul's Journeys Map | Bible History",
+      "meta": "Trace Mediterranean routes, inscriptions, and Will Casey's paintings with wiki and tour links.",
+      "cluster": "Bible geography",
+      "domain": "globalbiblehistory",
+      "shot": "globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+      "body": [
+        "Paul's journeys are drawn as routes across the Mediterranean.",
+        "Will Casey painted scenes for Global Bible History. The credit stays with each painting.",
+        "Open the Apostle Paul wiki, then the journeys page, then the Bible journeys explorer."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalbiblehistory",
+          "label": "Bible History tour"
+        },
+        {
+          "href": "/explore/journeys?route=paul",
+          "label": "Paul journeys explorer"
+        },
+        {
+          "href": "/wiki/apostle-paul",
+          "label": "Apostle Paul wiki"
+        },
+        {
+          "href": "/wiki/paul-s-missionary-journeys",
+          "label": "Paul's missionary journeys"
+        }
+      ],
+      "siblings": [
+        "twelve-tribes-territories",
+        "western-front-todays-terrain"
+      ],
+      "pillar": "/explore/tour/globalbiblehistory",
+      "persona": "civics-geography-teacher",
+      "campaign": "c3-bible-lands",
+      "list": "globalstatus",
+      "will": "bible-pictures/paul-mars-hill-athens.jpg",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "alt": "Following Paul's Journeys — Ports & Roads"
+    },
+    {
+      "slug": "twelve-tribes-territories",
+      "title": "The twelve tribes: territories, migrations and heraldry",
+      "seo_title": "Twelve Tribes Map | Bible History",
+      "meta": "Read tribal territories and migration notes, with paintings. Heraldic emblems that need license review stay unpublished.",
+      "cluster": "Bible geography",
+      "domain": "globalbiblehistory",
+      "shot": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+      "body": [
+        "Territory pages show the tribal allotments and neighbouring lands.",
+        "Migration pages follow later movements.",
+        "Will Casey's camp painting is used here. Country emblems with heraldic sources stay out of public campaign pages until license review is done."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalbiblehistory",
+          "label": "Bible History tour"
+        },
+        {
+          "href": "/wiki/territories-12-tribes-of-israel-neighbors",
+          "label": "Twelve tribes territories"
+        },
+        {
+          "href": "/wiki/tribe-migrations",
+          "label": "Tribe migrations"
+        },
+        {
+          "href": "/wiki/12-tribes-migrations-heraldry",
+          "label": "Tribes migrations heraldry wiki"
+        }
+      ],
+      "siblings": [
+        "following-pauls-journeys",
+        "western-front-todays-terrain"
+      ],
+      "pillar": "/explore/tour/globalbiblehistory",
+      "persona": "civics-geography-teacher",
+      "campaign": "c3-bible-lands",
+      "list": "globalstatus",
+      "will": "bible-pictures/twelve-tribes-camp-banners-wilderness.jpg",
+      "credit": "Illustration by Will Casey for Global Bible History.",
+      "alt": "The twelve tribes: territories, migrations and heraldry"
+    },
+    {
+      "slug": "western-front-todays-terrain",
+      "title": "The Western Front on Today's Terrain",
+      "seo_title": "Western Front Map | Global War History",
+      "meta": "Compare trench sectors, supply corridors, and archival notes against present-day geography.",
+      "cluster": "War history",
+      "domain": "globalwarhistory",
+      "shot": "globalwarhistory-western-front-france-belgium-1920x1080.webp",
+      "body": [
+        "The Western Front pages place 1914 to 1918 sectors on today's map of France and Belgium.",
+        "A later page covers the 1939 to 1945 Western Front battles.",
+        "This cluster stays separate from general history and archaeology pages."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalwarhistory",
+          "label": "War History tour"
+        },
+        {
+          "href": "/wiki/western-front-1914-1918",
+          "label": "Western Front 1914-1918"
+        },
+        {
+          "href": "/wiki/wwii-battles-the-western-front-1939-1945",
+          "label": "Western Front 1939-1945"
+        },
+        {
+          "href": "/explore/tour/globalhistory",
+          "label": "Global History tour"
+        }
+      ],
+      "siblings": [
+        "twelve-tribes-territories",
+        "getting-started-sdr-mesh-pyrateradio"
+      ],
+      "pillar": "/explore/tour/globalwarhistory",
+      "persona": "newsroom-researcher",
+      "campaign": "c4-war-history",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "The Western Front on Today's Terrain"
+    },
+    {
+      "slug": "getting-started-sdr-mesh-pyrateradio",
+      "title": "Getting Started with SDR, Mesh & PyrateRadio",
+      "seo_title": "SDR, Mesh & PyrateRadio Guide | SDR Mesh",
+      "meta": "Set up receiver notes, inspect public mesh relays, and follow PyrateRadio guides without off-grid myths.",
+      "cluster": "Radio, SDR and mesh",
+      "domain": "sdr-mesh",
+      "shot": "sdr-mesh-amfm-stations-europe-close-1920x1080.webp",
+      "body": [
+        "Start with the SDR wiki, then repeaters, then local mesh nodes.",
+        "Mesh messaging is an internet relay over MQTT. It is not described here as off-grid, RF-only, or encrypted.",
+        "PyrateRadio guides stay linked: home, bands, Gulf and Caribbean, and P2P/FTA."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/sdr-mesh",
+          "label": "SDR Mesh tour"
+        },
+        {
+          "href": "/wiki/software-defined-radio-sdr",
+          "label": "SDR wiki"
+        },
+        {
+          "href": "/wiki/ham-repeaters-vhf-uhf",
+          "label": "Ham repeaters"
+        },
+        {
+          "href": "/wiki/local-mesh-nodes",
+          "label": "Local mesh nodes"
+        },
+        {
+          "href": "/wiki/pyrateradio-home",
+          "label": "PyrateRadio home"
+        },
+        {
+          "href": "/wiki/pyrateradio-bands",
+          "label": "PyrateRadio bands"
+        },
+        {
+          "href": "/wiki/pyrateradio-gulf-caribbean",
+          "label": "PyrateRadio Gulf and Caribbean"
+        },
+        {
+          "href": "/wiki/pyrateradio-p2p-fta",
+          "label": "PyrateRadio P2P/FTA"
+        }
+      ],
+      "siblings": [
+        "how-to-read-live-flight-paths",
+        "regional-bigfoot-field-guide"
+      ],
+      "pillar": "/explore/tour/sdr-mesh",
+      "persona": "radio-mesh-operator",
+      "campaign": "c5-signals-radio",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Getting Started with SDR, Mesh & PyrateRadio"
+    },
+    {
+      "slug": "regional-bigfoot-field-guide",
+      "title": "Regional Bigfoot Field Guide — Biomes & Logs",
+      "seo_title": "Regional Bigfoot Field Guide | Sightings",
+      "meta": "Browse county-level sighting notes, terrain filters, and historical reports linked to the tour.",
+      "cluster": "Cryptids",
+      "domain": "globalbigfootsightings",
+      "shot": "globalbigfootsightings-pacific-northwest-sightings-1920x1080.webp",
+      "body": [
+        "Sighting maps are a field guide, not a claim that every report is verified.",
+        "Pages stay regional and county-level. They do not publish personal addresses.",
+        "Open the sightings wiki, famous encounters, and the message board."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/globalbigfootsightings",
+          "label": "Field Sectors tour"
+        },
+        {
+          "href": "/wiki/bigfoot-sightings",
+          "label": "Bigfoot sightings wiki"
+        },
+        {
+          "href": "/wiki/famous-bigfoot-encounters",
+          "label": "Famous encounters"
+        },
+        {
+          "href": "/wiki/message-board",
+          "label": "Message board"
+        }
+      ],
+      "siblings": [
+        "getting-started-sdr-mesh-pyrateradio",
+        "reading-daylight-routes-flat-disk"
+      ],
+      "pillar": "/explore/tour/globalbigfootsightings",
+      "persona": "neighborhood-watch",
+      "campaign": "c6-cryptids",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Regional Bigfoot Field Guide — Biomes & Logs"
+    },
+    {
+      "slug": "reading-daylight-routes-flat-disk",
+      "title": "Reading Daylight & Routes on a Flat Disk",
+      "seo_title": "Flat Disk Projection Notes | NoGlobe",
+      "meta": "Compare how flat-disk layouts and 3D globes handle routes, horizons, and source data.",
+      "cluster": "Flat-disk novelty",
+      "domain": "noglobe",
+      "shot": "noglobe-flight-paths-flat-disk-1920x1080.webp",
+      "body": [
+        "The flat-disk view draws the same kinds of tracks on a different geometry.",
+        "The tour places disk and globe captures side by side.",
+        "Open the azimuthal view wiki and the Chicago skyline card."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/noglobe",
+          "label": "NoGlobe tour"
+        },
+        {
+          "href": "/wiki/flat-earth-azimuthal-view",
+          "label": "Flat-earth azimuthal view"
+        },
+        {
+          "href": "/wiki/chicago-skyline-card",
+          "label": "Chicago skyline card"
+        }
+      ],
+      "siblings": [
+        "regional-bigfoot-field-guide",
+        "how-to-read-live-flight-paths"
+      ],
+      "pillar": "/explore/tour/noglobe",
+      "persona": "aviation-space-watcher",
+      "campaign": "c7-flat-disk",
+      "list": "globalstatus",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Reading Daylight & Routes on a Flat Disk"
+    },
+    {
+      "slug": "reading-the-grid",
+      "title": "Reading the grid: power plants and infrastructure on the QuietEarth map",
+      "seo_title": "QuietEarth Grid Notes | Power Plants",
+      "meta": "See power plants and infrastructure on the QuietEarth map, with public wiki links.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "quietearth-power-plants-europe-1920x1080.webp",
+      "body": [
+        "The power-plants layer shows generation sites as map markers.",
+        "Use it to read the grid around a region, then open hazard and outage notes.",
+        "This page is for preparedness reading. It does not identify people or addresses."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/quietearth",
+          "label": "QuietEarth tour"
+        },
+        {
+          "href": "/terminal",
+          "label": "QuietEarth terminal"
+        },
+        {
+          "href": "/wiki/internet-outages",
+          "label": "Internet outages wiki"
+        }
+      ],
+      "siblings": [
+        "when-the-power-goes-out",
+        "county-level-public-safety"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "prepared-household",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Reading the grid: power plants and infrastructure on the QuietEarth map"
+    },
+    {
+      "slug": "when-the-power-goes-out",
+      "title": "When the power goes out: outages, hazards and public data, county by county",
+      "seo_title": "Outage Notes by County | QuietEarth",
+      "meta": "Read outage and hazard layers with county-level public data.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "quietearth-world-population-1920x1080.webp",
+      "body": [
+        "Outage and hazard layers are public map views.",
+        "County pages keep geography coarse. They do not name residents.",
+        "Pair this article with the grid notes and the QuietEarth tour."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/quietearth",
+          "label": "QuietEarth tour"
+        },
+        {
+          "href": "/wiki/internet-outages",
+          "label": "Internet outages"
+        },
+        {
+          "href": "/wiki/wildfires",
+          "label": "Wildfires"
+        },
+        {
+          "href": "/articles/reading-the-grid",
+          "label": "Reading the grid"
+        }
+      ],
+      "siblings": [
+        "reading-the-grid",
+        "radio-when-it-matters"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "prepared-household",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "When the power goes out: outages, hazards and public data, county by county"
+    },
+    {
+      "slug": "radio-when-it-matters",
+      "title": "Radio when it matters: SDR, repeaters and the PyrateRadio guides",
+      "seo_title": "Radio Notes | QuietEarth",
+      "meta": "SDR, repeaters and PyrateRadio guides, with honest MQTT relay context.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "quietearth-ships-atlantic-africa-1920x1080.webp",
+      "body": [
+        "Public radio notes help a household hear weather and local traffic.",
+        "Mesh messaging is an internet relay over MQTT.",
+        "PyrateRadio guides stay linked, including the QuietEarth PyrateRadio page."
+      ],
+      "links": [
+        {
+          "href": "/wiki/pyrateradio-home",
+          "label": "PyrateRadio home"
+        },
+        {
+          "href": "/wiki/pyrateradio-quietearth",
+          "label": "PyrateRadio QuietEarth"
+        },
+        {
+          "href": "/wiki/software-defined-radio-sdr",
+          "label": "SDR wiki"
+        },
+        {
+          "href": "/terminal",
+          "label": "Terminal SIGNALS"
+        }
+      ],
+      "siblings": [
+        "when-the-power-goes-out",
+        "getting-started-sdr-mesh-pyrateradio"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "ham-operator",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Radio when it matters: SDR, repeaters and the PyrateRadio guides"
+    },
+    {
+      "slug": "county-level-public-safety",
+      "title": "County-level public safety data: what it shows and what it doesn't",
+      "seo_title": "County-Level Public Data | QuietEarth",
+      "meta": "Crime, surveillance and plate-reader layers stay county-level and never identify people or addresses.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "quietearth-world-population-1920x1080.webp",
+      "body": [
+        "Some public-safety layers are published only as county totals.",
+        "They do not identify a person, a home, or a street address.",
+        "These layers are not used as hooks for any persona. Read the county page, then return to preparedness maps."
+      ],
+      "links": [
+        {
+          "href": "/wiki/autauga-county",
+          "label": "A county wiki page"
+        },
+        {
+          "href": "/explore/tour/quietearth",
+          "label": "QuietEarth tour"
+        },
+        {
+          "href": "/terminal",
+          "label": "Terminal COUNTY"
+        }
+      ],
+      "siblings": [
+        "when-the-power-goes-out",
+        "historic-disasters-as-lessons"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "prepared-household",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "County-level public safety data: what it shows and what it doesn't"
+    },
+    {
+      "slug": "historic-disasters-as-lessons",
+      "title": "Historic disasters as lessons: floods, dam breaks and tornadoes",
+      "seo_title": "Historic Disaster Lessons | QuietEarth",
+      "meta": "Use documented floods, dam breaks and tornadoes as preparedness reading.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "globalsims-dam-break-pennsylvania-1920x1080.webp",
+      "body": [
+        "Historic events are lessons in terrain and public record.",
+        "Open the Global Sims replay explorer for the same events, then return to QuietEarth notes.",
+        "Simulator views stay schematic."
+      ],
+      "links": [
+        {
+          "href": "/explore/replay",
+          "label": "Historic replay explorer"
+        },
+        {
+          "href": "/wiki/tornado-history",
+          "label": "Tornado history"
+        },
+        {
+          "href": "/wiki/dam-break",
+          "label": "Dam break wiki"
+        }
+      ],
+      "siblings": [
+        "county-level-public-safety",
+        "reclaiming-forests-after-thermal-scars"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "prepared-household",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Historic disasters as lessons: floods, dam breaks and tornadoes"
+    },
+    {
+      "slug": "reclaiming-forests-after-thermal-scars",
+      "title": "Reclaiming Forests After Thermal Scars",
+      "seo_title": "Forest Recovery Notes | QuietEarth",
+      "meta": "County-level recovery notes, soil timelines, and archival map references.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "globalsims-wildfire-burn-scar-1920x1080.webp",
+      "body": [
+        "A burn scar is a land record. Recovery notes stay county-level and documentary.",
+        "Open the wildfire wiki and the wildfire simulator notes.",
+        "This page is not a nuclear campaign hook."
+      ],
+      "links": [
+        {
+          "href": "/wiki/wildfires",
+          "label": "Wildfires wiki"
+        },
+        {
+          "href": "/wiki/wildfire-simulator",
+          "label": "Wildfire simulator"
+        },
+        {
+          "href": "/explore/tour/quietearth",
+          "label": "QuietEarth tour"
+        }
+      ],
+      "siblings": [
+        "civil-defense-markers",
+        "historic-disasters-as-lessons"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "prepared-household",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Reclaiming Forests After Thermal Scars"
+    },
+    {
+      "slug": "civil-defense-markers",
+      "title": "Civil-Defense Markers That Outlived the Era",
+      "seo_title": "Civil-Defense Markers | QuietEarth",
+      "meta": "Documented shelter signage, public records, and quiet-earth context.",
+      "cluster": "QuietEarth preparedness",
+      "domain": "quietearth",
+      "shot": "quietearth-power-plants-europe-1920x1080.webp",
+      "body": [
+        "Public civil-defense markers are part of the built landscape.",
+        "This article stays with documented public records. It does not list private sites or people.",
+        "Pair it with county-level notes and the QuietEarth tour."
+      ],
+      "links": [
+        {
+          "href": "/explore/tour/quietearth",
+          "label": "QuietEarth tour"
+        },
+        {
+          "href": "/terminal",
+          "label": "Terminal FILES"
+        },
+        {
+          "href": "/articles/county-level-public-safety",
+          "label": "County-level public safety"
+        }
+      ],
+      "siblings": [
+        "reclaiming-forests-after-thermal-scars",
+        "reading-the-grid"
+      ],
+      "pillar": "/explore/tour/quietearth",
+      "persona": "prepared-household",
+      "campaign": "c8-quietearth",
+      "list": "quietearth",
+      "will": "",
+      "credit": "Global Status map capture.",
+      "alt": "Civil-Defense Markers That Outlived the Era"
+    }
+  ],
+  "replay": {
+    "headline": "Historic replay explorer",
+    "intro": "Pick a hazard, then a documented event. Photos and facts stay on this page until you open the replay.",
+    "hazards": [
+      {
+        "id": "tornado",
+        "label": "Tornadoes",
+        "events": [
+          {
+            "id": "el-reno-2013",
+            "name": "El Reno 2013",
+            "fact": "A documented tornado near El Reno, Oklahoma, with a mapped damage path.",
+            "shot": "globalsims-tornado-el-reno-damage-path-1920x1080.webp",
+            "alt": "El Reno tornado damage path",
+            "demo": "/demo/history-storms-floods-fires",
+            "tool": "/wiki/tornado-simulator"
+          }
+        ]
+      },
+      {
+        "id": "dam",
+        "label": "Dam failures",
+        "events": [
+          {
+            "id": "pennsylvania-scenario",
+            "name": "Pennsylvania dam-break scenario",
+            "fact": "A schematic dam-break view over Pennsylvania terrain, used as a teaching overlay.",
+            "shot": "globalsims-dam-break-pennsylvania-1920x1080.webp",
+            "alt": "Dam break simulation Pennsylvania",
+            "demo": "/demo/history-storms-floods-fires",
+            "tool": "/tools/flood-dam-break-simulator"
+          }
+        ]
+      },
+      {
+        "id": "flood",
+        "label": "Floods",
+        "events": [
+          {
+            "id": "miami-sea-level",
+            "name": "Miami flood and sea-level rise",
+            "fact": "A coastal flood sketch over Miami, shown as a planning view.",
+            "shot": "globalsims-flood-sea-level-rise-miami-1920x1080.webp",
+            "alt": "Miami flood simulation",
+            "demo": "/demo/history-storms-floods-fires",
+            "tool": "/wiki/flood-sea-level-rise"
+          }
+        ]
+      },
+      {
+        "id": "hurricane",
+        "label": "Hurricanes",
+        "events": [
+          {
+            "id": "cat5-gulf",
+            "name": "Category 5 hurricane over the Gulf",
+            "fact": "A Category 5 spiral with a clear eye, drawn as a simulator view.",
+            "shot": "globalsims-hurricane-cat5-spiral-gulf-1920x1080.webp",
+            "alt": "Category 5 hurricane Gulf",
+            "demo": "/demo/history-hurricanes",
+            "tool": "/wiki/hurricane-simulator"
+          }
+        ]
+      },
+      {
+        "id": "volcano",
+        "label": "Volcanoes",
+        "events": [
+          {
+            "id": "vesuvius",
+            "name": "Vesuvius ash rings",
+            "fact": "Vesuvius eruption rings on the volcano simulator, linked to the 79 CE wiki page.",
+            "shot": "globalsims-volcano-vesuvius-ash-rings-1920x1080.webp",
+            "alt": "Vesuvius ash rings",
+            "demo": "/demo/history-volcanoes",
+            "tool": "/wiki/volcano-simulator"
+          }
+        ]
+      },
+      {
+        "id": "quake",
+        "label": "Earthquakes",
+        "events": [
+          {
+            "id": "intensity-rings",
+            "name": "Earthquake intensity rings",
+            "fact": "Nested shaking-intensity rings over terrain.",
+            "shot": "globalsims-earthquake-intensity-rings-1920x1080.webp",
+            "alt": "Earthquake intensity rings",
+            "demo": "/demo/history-earthquakes",
+            "tool": "/wiki/earthquake-simulator"
+          }
+        ]
+      },
+      {
+        "id": "wildfire",
+        "label": "Wildfires",
+        "events": [
+          {
+            "id": "burn-scar",
+            "name": "Wildfire burn scar",
+            "fact": "An elongated burn scar with a flame front.",
+            "shot": "globalsims-wildfire-burn-scar-1920x1080.webp",
+            "alt": "Wildfire burn scar",
+            "demo": "/demo/history-storms-floods-fires",
+            "tool": "/wiki/wildfire-simulator"
+          }
+        ]
+      },
+      {
+        "id": "asteroid",
+        "label": "Asteroids",
+        "events": [
+          {
+            "id": "dallas-fireball",
+            "name": "Asteroid fireball over Dallas",
+            "fact": "An illustrative impact fireball over Dallas.",
+            "shot": "globalsims-asteroid-fireball-dallas-1920x1080.webp",
+            "alt": "Asteroid fireball Dallas",
+            "demo": "/demo/history-asteroids",
+            "tool": "/wiki/asteroid-simulator"
+          }
+        ]
+      }
+    ]
+  },
+  "journeys": {
+    "headline": "Bible journeys explorer",
+    "intro": "Follow Paul, the Exodus routes, or the tribal territories. Each stop waits for Next.",
+    "routes": [
+      {
+        "id": "paul",
+        "label": "Paul's journeys",
+        "hero": "globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+        "stops": [
+          {
+            "title": "Mediterranean routes",
+            "caption": "The journeys layer draws Paul's routes across the sea.",
+            "shot": "globalbiblehistory-paul-journeys-mediterranean-1920x1080.webp",
+            "wiki": "paul-s-missionary-journeys",
+            "alt": "Paul journeys map",
+            "credit": "Global Bible History map capture."
+          },
+          {
+            "title": "Mars Hill",
+            "caption": "Will Casey's painting of a speaker on a rocky hill below the Acropolis.",
+            "will": "bible-pictures/paul-mars-hill-athens.jpg",
+            "wiki": "apostle-paul",
+            "alt": "Will Casey painting of Mars Hill",
+            "credit": "Illustration by Will Casey for Global Bible History."
+          },
+          {
+            "title": "Shipwreck at Malta",
+            "caption": "A later journey stop, painted for Global Bible History.",
+            "will": "bible-pictures/paul-shipwreck-malta.jpg",
+            "wiki": "paul-s-missionary-journeys",
+            "alt": "Will Casey painting of the Malta shipwreck",
+            "credit": "Illustration by Will Casey for Global Bible History."
+          }
+        ]
+      },
+      {
+        "id": "exodus",
+        "label": "Exodus routes",
+        "hero": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+        "stops": [
+          {
+            "title": "Parting of the sea",
+            "caption": "Will Casey's Exodus painting.",
+            "will": "bible-pictures/parting-of-the-red-sea-exodus.jpg",
+            "wiki": "exodus-routes",
+            "alt": "Parting of the Red Sea painting",
+            "credit": "Illustration by Will Casey for Global Bible History."
+          },
+          {
+            "title": "Sinai",
+            "caption": "The mountain scene sits with the Exodus route notes.",
+            "will": "bible-pictures/mount-sinai-ten-commandments.jpg",
+            "wiki": "exodus-routes",
+            "alt": "Mount Sinai painting",
+            "credit": "Illustration by Will Casey for Global Bible History."
+          }
+        ]
+      },
+      {
+        "id": "tribes",
+        "label": "Tribe territories",
+        "hero": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+        "stops": [
+          {
+            "title": "Territories on the map",
+            "caption": "Tribal territories and neighbouring lands.",
+            "shot": "globalbiblehistory-twelve-tribes-territories-1920x1080.webp",
+            "wiki": "territories-12-tribes-of-israel-neighbors",
+            "alt": "Twelve tribes territories",
+            "credit": "Global Bible History map capture."
+          },
+          {
+            "title": "Camp in the wilderness",
+            "caption": "Will Casey's camp painting. Heraldic country emblems are not shown.",
+            "will": "bible-pictures/twelve-tribes-camp-banners-wilderness.jpg",
+            "wiki": "tribe-migrations",
+            "alt": "Twelve tribes camp painting",
+            "credit": "Illustration by Will Casey for Global Bible History."
+          }
+        ]
+      }
+    ]
+  },
+  "quietearth": {
+    "campaign": "BUREAU 1984 // WOPR RECOVERY ARCHIVE",
+    "terminal_welcome": "WOPR-QE TERMINAL READY. ENTER DIRECTIVE: HELP, MAP, GRID, SIGNALS, COUNTY, FILES.",
+    "commands": {
+      "HELP": "Commands—MAP, GRID, SIGNALS, COUNTY, FILES.",
+      "MAP": "Public QuietEarth map view. Open /app/ for the full map, or /go/wiki/wildfires for a hazard layer.",
+      "GRID": "Infrastructure and outage overlay. Power plants: /go/map?u=https://quietearth.app/globe?on=powerplants. Wiki: /wiki/internet-outages.",
+      "SIGNALS": "Public relay and PyrateRadio notes only. Mesh is an internet relay over MQTT. /wiki/pyrateradio-home /wiki/local-mesh-nodes",
+      "COUNTY": "Aggregated county-level records only. No people, no addresses. /wiki/autauga-county",
+      "FILES": "Archive dossiers: /puzzles/grid-cipher /articles/reading-the-grid /explore/posters /wiki/pyrateradio-quietearth"
+    },
+    "puzzle_intro": "Decode the sector coordinates from the archive margin to unlock the next recovery view.",
+    "puzzle_complete": "Sector verified. Log the coordinate pair or share the puzzle link.",
+    "signup": "Request QuietEarth Dispatches",
+    "posters": [
+      {
+        "headline": "THE SIRENS ENDED. THE SOIL REMEMBERS.",
+        "code": "REGROW-04",
+        "teaser": "A burn scar is a land record.",
+        "reveal": "Open the wildfire wiki and the forest recovery article.",
+        "href": "/wiki/wildfires",
+        "shot": "globalsims-wildfire-burn-scar-1920x1080.webp",
+        "alt": "Wildfire burn scar",
+        "tone": "mustard"
+      },
+      {
+        "headline": "QUIET IS NOT EMPTY.",
+        "code": "BASIN-19",
+        "teaser": "Water leaves a basin map.",
+        "reveal": "Open the flood and dam-break notes.",
+        "href": "/wiki/dam-break",
+        "shot": "globalsims-flood-sea-level-rise-miami-1920x1080.webp",
+        "alt": "Flood simulation",
+        "tone": "teal"
+      },
+      {
+        "headline": "EVERY WALL HAS A MARKER.",
+        "code": "SHELTER-07",
+        "teaser": "Public markers, not private sites.",
+        "reveal": "Read the civil-defense markers article.",
+        "href": "/articles/civil-defense-markers",
+        "shot": "quietearth-world-population-1920x1080.webp",
+        "alt": "World population layer",
+        "tone": "cream"
+      },
+      {
+        "headline": "RECONSTRUCT THE HORIZON.",
+        "code": "SKY-CLEAR",
+        "teaser": "The sky still carries tracks.",
+        "reveal": "Open live air traffic on the map.",
+        "href": "/wiki/live-air-traffic",
+        "shot": "quietearth-ships-atlantic-africa-1920x1080.webp",
+        "alt": "Ships on QuietEarth",
+        "tone": "red"
+      },
+      {
+        "headline": "READ THE GRID, NOT THE RUMOR.",
+        "code": "GRID-12",
+        "teaser": "Power plants are public map markers.",
+        "reveal": "Open the grid article and the power-plants view.",
+        "href": "/articles/reading-the-grid",
+        "shot": "quietearth-power-plants-europe-1920x1080.webp",
+        "alt": "Power plants Europe",
+        "tone": "mustard"
+      }
+    ],
+    "files": [
+      {
+        "label": "GRID-CIPHER puzzle",
+        "href": "/puzzles/grid-cipher"
+      },
+      {
+        "label": "Reading the grid",
+        "href": "/articles/reading-the-grid"
+      },
+      {
+        "label": "PyrateRadio QuietEarth",
+        "href": "/wiki/pyrateradio-quietearth"
+      },
+      {
+        "label": "County-level notes",
+        "href": "/articles/county-level-public-safety"
+      }
+    ],
+    "puzzles": [
+      {
+        "slug": "grid-cipher",
+        "title": "Grid cipher",
+        "cipher": "SRZHU SODQWV RQ WKH JULG",
+        "hint": "Caesar shift of 3. Spaces stay.",
+        "answer": "POWER PLANTS ON THE GRID",
+        "href": "/articles/reading-the-grid"
+      }
+    ]
+  }
+}

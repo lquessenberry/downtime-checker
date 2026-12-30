@@ -1,0 +1,239 @@
+gs_web_app.globalstatus:
+  type: config_object
+  label: Global Status Website View settings
+  mapping:
+    label:
+      type: string
+      label: Label
+    focus:
+      type: string
+      label: Focus
+    announcement:
+      type: string
+      label: Announcement
+    ticker_enabled:
+      type: boolean
+      label: Ticker enabled
+    hidden_ticker:
+      type: sequence
+      label: Hidden ticker
+      sequence:
+        type: string
+        label: Hidden ticker
+    presentation_mode:
+      type: boolean
+      label: Presentation mode
+    grid_default_on:
+      type: boolean
+      label: Grid default on
+    collapse_globe_sidebar:
+      type: boolean
+      label: Collapse globe sidebar
+    follow_globe_layers:
+      type: boolean
+      label: Follow globe layers
+    default_basemap:
+      type: string
+      label: Default basemap
+    center_lat:
+      type: float
+      label: Center lat
+    center_lon:
+      type: float
+      label: Center lon
+    page_size:
+      type: integer
+      label: Page size
+    quick_count:
+      type: integer
+      label: Quick count
+    default_picture:
+      type: string
+      label: Default picture
+    basemaps:
+      type: sequence
+      label: Basemaps
+      sequence:
+        type: mapping
+        label: Basemaps
+        mapping:
+          key:
+            type: string
+            label: Key
+          label:
+            type: string
+            label: Label
+          url:
+            type: string
+            label: Url
+          labels_url:
+            type: string
+            label: Labels url
+          max_zoom:
+            type: integer
+            label: Max zoom
+          credit:
+            type: string
+            label: Credit
+          enabled:
+            type: boolean
+            label: Enabled
+    regions:
+      type: sequence
+      label: Regions
+      sequence:
+        type: mapping
+        label: Regions
+        mapping:
+          key:
+            type: string
+            label: Key
+          label:
+            type: string
+            label: Label
+          lat:
+            type: float
+            label: Lat
+          lon:
+            type: float
+            label: Lon
+          zoom:
+            type: float
+            label: Zoom
+    feeds:
+      type: sequence
+      label: Feeds
+      sequence:
+        type: mapping
+        label: Feeds
+        mapping:
+          layer:
+            type: string
+            label: Layer
+          label:
+            type: string
+            label: Label
+    nearby_layers:
+      type: sequence
+      label: Nearby layers
+      sequence:
+        type: string
+        label: Nearby layers
+    labels:
+      type: mapping
+      label: Interface text
+      mapping:
+        search:
+          type: string
+          label: Search box hint
+        presentation:
+          type: string
+          label: Presentation button
+        globe:
+          type: string
+          label: 3D globe button
+        feeds:
+          type: string
+          label: Live feeds button
+        nearby:
+          type: string
+          label: Nearby events button
+        map_title:
+          type: string
+          label: Map heading
+        region:
+          type: string
+          label: Region picker label
+        world:
+          type: string
+          label: Whole-world option
+        basemap:
+          type: string
+          label: Base map picker label
+        grid:
+          type: string
+          label: Grid button
+        measure:
+          type: string
+          label: Measure button
+        measure_hint:
+          type: string
+          label: Measuring hint
+        copy_link:
+          type: string
+          label: Copy link button
+        pop_map:
+          type: string
+          label: Pop out button
+        fullscreen:
+          type: string
+          label: Full screen button
+        exit_fullscreen:
+          type: string
+          label: Exit full screen button
+        map_hint:
+          type: string
+          label: Map hint
+        empty_title:
+          type: string
+          label: Empty panel heading
+        empty_text:
+          type: string
+          label: Empty panel text
+        active_title:
+          type: string
+          label: Active layers heading
+        clear_all:
+          type: string
+          label: Clear all button
+        categories_title:
+          type: string
+          label: Categories heading
+        layers_title:
+          type: string
+          label: Layer list heading
+        all_layers:
+          type: string
+          label: All layers menu entry
+        all_categories:
+          type: string
+          label: All categories option
+        all_subcategories:
+          type: string
+          label: All subcategories option
+        reset:
+          type: string
+          label: Reset filters button
+        more:
+          type: string
+          label: Show more button
+        no_results:
+          type: string
+          label: No results message
+        browse:
+          type: string
+          label: Browse button
+        play:
+          type: string
+          label: Turn layer on button
+        hide:
+          type: string
+          label: Turn layer off button
+        open_3d:
+          type: string
+          label: Open in 3D button
+        live:
+          type: string
+          label: Live badge
+        refresh:
+          type: string
+          label: Refresh button
+        fit:
+          type: string
+          label: Fit to data button
+        nearby_title:
+          type: string
+          label: Nearby window heading
+        nearby_text:
+          type: string
+          label: Nearby window text

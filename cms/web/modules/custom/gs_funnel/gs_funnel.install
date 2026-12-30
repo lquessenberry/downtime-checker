@@ -1,0 +1,143 @@
+<?php
+
+/**
+ * @file
+ * Install, schema and uninstall for gs_funnel.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function gs_funnel_schema(): array {
+  $varchar = static fn (int $len, bool $notnull = TRUE, string $default = ''): array => ['type' => 'varchar', 'length' => $len, 'not null' => $notnull] + ($notnull ? ['default' => $default] : []);
+  return [
+    'gs_funnel_lead' => [
+      'description' => 'Consented email leads and their welcome-sequence state. Private: never exposed through JSON:API, the app export or a view.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'email' => $varchar(254, TRUE),
+        'persona_slug' => $varchar(100),
+        'list' => $varchar(16, TRUE, 'globalstatus'),
+        'source_path' => $varchar(255),
+        'utm_source' => $varchar(100),
+        'utm_medium' => $varchar(100),
+        'utm_campaign' => $varchar(100),
+        'consented_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'When the visitor ticked the consent box.'],
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'welcome_step' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Welcome emails sent so far, 0 to 3.'],
+        'next_send_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE, 'description' => 'When the next welcome email is due. NULL when nothing is due.'],
+        'last_sent_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+        'attempts' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'dry_run_step' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Highest step already previewed in dry-run mode.'],
+        'crm_nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE, 'description' => 'The gs_contact node. Unsubscribe lives there.'],
+        'timezone' => $varchar(64, TRUE, 'America/Chicago'),
+        'status' => $varchar(16, TRUE, 'active'),
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['email_list' => ['email', 'list']],
+      'indexes' => [
+        'due' => ['status', 'next_send_at'],
+        'persona' => ['persona_slug'],
+        'list' => ['list'],
+        'created' => ['created'],
+      ],
+    ],
+    'gs_funnel_cron_replay' => [
+      'description' => 'One-time HMAC cron signatures. Insert is the replay claim.',
+      'fields' => [
+        'id' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+        'expires' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'indexes' => ['expires' => ['expires']],
+    ],
+  ];
+}
+
+/**
+ * Add the atomic cron replay table on sites that already have gs_funnel.
+ */
+function gs_funnel_update_11002(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('gs_funnel_cron_replay')) {
+    return;
+  }
+  $schema->createTable('gs_funnel_cron_replay', [
+    'fields' => [
+      'id' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+      'expires' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['expires' => ['expires']],
+  ]);
+}
+
+/**
+ * Implements hook_install().
+ */
+/**
+ * Adds the brand list column and unique (email, list) so QuietEarth and
+ * Global Status stay on separate lists.
+ */
+function gs_funnel_update_11001(): void {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('gs_funnel_lead')) {
+    return;
+  }
+  if (!$schema->fieldExists('gs_funnel_lead', 'list')) {
+    $schema->addField('gs_funnel_lead', 'list', [
+      'type' => 'varchar',
+      'length' => 16,
+      'not null' => TRUE,
+      'default' => 'globalstatus',
+    ]);
+  }
+  if ($schema->indexExists('gs_funnel_lead', 'email')) {
+    $schema->dropUniqueKey('gs_funnel_lead', 'email');
+  }
+  if (!$schema->indexExists('gs_funnel_lead', 'email_list')) {
+    $schema->addUniqueKey('gs_funnel_lead', 'email_list', ['email', 'list']);
+  }
+}
+
+/**
+ * Day 2 and day 5 welcome emails link back to the persona page.
+ */
+function gs_funnel_update_11003(): void {
+  $config = \Drupal::configFactory()->getEditable('gs_funnel.settings');
+  $line = '[Your page: {{ persona_name }}]({{ landing_url }})';
+  foreach (['step2', 'step3'] as $step) {
+    $body = (string) $config->get('emails.' . $step . '.body');
+    if ($body !== '' && !str_contains($body, '{{ landing_url }}')) {
+      $config->set('emails.' . $step . '.body', rtrim($body) . "\n\n" . $line);
+    }
+  }
+  $config->save();
+}
+
+/**
+ * Store an optional subscriber time zone for quiet-hours deferral.
+ */
+function gs_funnel_update_11004(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('gs_funnel_lead') && !$schema->fieldExists('gs_funnel_lead', 'timezone')) {
+    $schema->addField('gs_funnel_lead', 'timezone', [
+      'type' => 'varchar',
+      'length' => 64,
+      'not null' => TRUE,
+      'default' => 'America/Chicago',
+    ]);
+  }
+}
+
+function gs_funnel_install(): void {
+  // Marketers edit the email copy.
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    $role = \Drupal::entityTypeManager()->getStorage('user_role')->load($rid);
+    if ($role) {
+      $role->grantPermission('administer gs funnel')->save();
+    }
+  }
+}

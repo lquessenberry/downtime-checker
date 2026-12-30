@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_tools
+name: 'Tool page'
+type: gs_tool_page
+description: 'A single-purpose public tool page at /tools/<machine name>: a short how-to, an embedded globe view, FAQ, links to personas and demos, and search/AI structured data (JSON-LD). Listed on /tools, in the sitemap and in llms.txt.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Local DDEV install of the Global Status CMS with every gs_* module the funnel needs.
+# Runs INSIDE the DDEV web container (ddev exec). Fresh install only; never drush cim,
+# never migrate --update.
+set -uo pipefail
+cd /var/www/html
+D="drush"
+$D site:install minimal --site-name="Global Status CMS (ddev)" --account-name=admin -y >/dev/null 2>&1 && echo "site:install ok"
+for m in gs_core gs_admin_ux search_api search_api_db gs_tours; do $D en $m -y >/dev/null 2>&1 && echo "enabled $m"; done
+$D migrate:import --group=gs_seed --execute-dependencies 2>&1 | grep -E "Processed|error|fail" | tail -5
+$D en gs_wiring -y >/dev/null 2>&1 && echo "enabled gs_wiring"
+$D migrate:import --group=gs_wiring --execute-dependencies 2>&1 | grep -E "Processed" | tail -3
+$D php:script scripts/drush/link-licenses.php >/dev/null 2>&1 && echo "licenses linked"
+$D en gs_support -y >/dev/null 2>&1 && echo "enabled gs_support"
+$D php:eval 'if (node_access_needs_rebuild()) { node_access_rebuild(); }' >/dev/null 2>&1
+$D migrate:import --group=gs_support 2>&1 | grep -E "Processed" | tail -3
+$D en gs_crm -y >/dev/null 2>&1 && echo "enabled gs_crm"
+$D en gs_billing -y >/dev/null 2>&1 && echo "enabled gs_billing"
+$D migrate:import --group=gs_billing --execute-dependencies 2>&1 | grep -E "Processed" | tail -3
+$D en gs_marketing -y >/dev/null 2>&1 && echo "enabled gs_marketing"
+$D en gs_persona -y >/dev/null 2>&1 && echo "enabled gs_persona"
+$D en gs_app_data gs_preview gs_rag gs_demo -y >/dev/null 2>&1 && echo "enabled gs_app_data gs_preview gs_rag gs_demo"
+$D role:perm:add anonymous 'access content' >/dev/null 2>&1
+$D pml --status=enabled --type=module --format=list 2>/dev/null | grep '^gs_' | tr '\n' ' '; echo

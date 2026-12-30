@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_effect
+  - node.type.gs_blast_zone
+  module:
+  - options
+id: node.gs_blast_zone.field_effect
+field_name: field_effect
+entity_type: node
+bundle: gs_blast_zone
+label: Effect
+description: 'Which physical effect sets the edge of this ring. <span class="gs-more">Example: <code>overpressure</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

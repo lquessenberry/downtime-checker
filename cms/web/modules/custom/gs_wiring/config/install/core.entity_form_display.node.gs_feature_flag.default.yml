@@ -1,0 +1,64 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_feature_flag.field_enabled
+  - field.field.node.gs_feature_flag.field_flag_scope
+  - field.field.node.gs_feature_flag.field_machine_name
+  - field.field.node.gs_feature_flag.field_min_tier
+  - field.field.node.gs_feature_flag.field_notes
+  - field.field.node.gs_feature_flag.field_rollout_percent
+  - node.type.gs_feature_flag
+  module:
+  - options
+  - text
+id: node.gs_feature_flag.default
+targetEntityType: node
+bundle: gs_feature_flag
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_enabled:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_flag_scope:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_rollout_percent:
+    type: number
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_min_tier:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

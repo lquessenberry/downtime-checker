@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_category
+  - node.type.gs_wv_layer
+  - taxonomy.vocabulary.gs_wv_category
+id: node.gs_wv_layer.field_wv_category
+field_name: field_wv_category
+entity_type: node
+bundle: gs_wv_layer
+label: Category
+description: Where the card appears.
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:taxonomy_term
+  handler_settings:
+    target_bundles:
+      gs_wv_category: gs_wv_category
+    auto_create: false
+field_type: entity_reference

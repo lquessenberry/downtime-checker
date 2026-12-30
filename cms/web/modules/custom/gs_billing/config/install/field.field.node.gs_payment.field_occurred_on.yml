@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_occurred_on
+  - node.type.gs_payment
+  module:
+  - datetime
+id: node.gs_payment.field_occurred_on
+field_name: field_occurred_on
+entity_type: node
+bundle: gs_payment
+label: When
+description: When the money arrived (UTC).
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

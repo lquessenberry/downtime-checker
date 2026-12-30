@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_max_length
+  - node.type.gs_ui_string
+id: node.gs_ui_string.field_max_length
+field_name: field_max_length
+entity_type: node
+bundle: gs_ui_string
+label: Max length
+description: 'The longest the text should be before it wraps or gets cut off on a phone. <span class="gs-more">Example: <code>120</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

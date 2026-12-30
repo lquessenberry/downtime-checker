@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Aviation VHF Data Links: ACARS &amp; VDL Mode 2">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#fda4af" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#fda4af"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Aviation VHF Data Links: ACARS &amp; VDL Mode 2</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Airline text messaging evolving from 2,400 bps AM-MSK to 31.5 kbps D8PSK digital packets</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <rect x="52" y="132" width="416" height="310" rx="10" fill="#0b1d18" stroke="#fda4af" stroke-opacity="0.45"/>
+    <text x="74" y="162" fill="#fda4af" font-size="15" font-weight="700">Classic ACARS (131.550 MHz Primary)</text>
+    <path d="M74.0,210.2 L76.1,200.6 L78.1,198.1 L80.2,203.5 L82.3,215.1 L84.3,229.4 L86.4,242.1 L88.5,249.2 L90.5,248.7 L92.6,240.7 L94.7,227.6 L96.7,213.4 L98.8,202.4 L100.9,198.0 L102.9,201.5 L105.0,211.8 L107.1,225.8 L109.1,239.3 L111.2,248.1 L113.3,249.6 L115.3,243.3 L117.4,231.2 L119.5,216.8 L121.5,204.7 L123.6,198.4 L125.7,199.9 L127.7,208.7 L129.8,222.2 L131.9,236.2 L133.9,246.5 L136.0,250.0 L138.1,245.6 L140.1,234.6 L142.2,220.4 L144.3,207.3 L146.3,199.3 L148.4,198.8 L150.5,205.9 L152.5,218.6 L154.6,232.9 L156.7,244.5 L158.7,249.9 L160.8,247.4 L162.9,237.8 L164.9,224.0 L167.0,210.2 L169.1,200.6 L171.1,198.1 L173.2,203.5 L175.3,215.1 L177.3,229.4 L179.4,242.1 L181.5,249.2 L183.5,248.7 L185.6,230.5 L187.7,206.2 L189.7,198.5 L191.8,214.4 L193.9,239.3 L195.9,249.9 L198.0,236.5 L200.1,211.5 L202.1,198.1 L204.2,208.7 L206.3,233.6 L208.3,249.5 L210.4,241.8 L212.5,217.5 L214.5,199.3 L216.6,204.0 L218.7,227.3 L220.7,247.5 L222.8,246.0 L224.9,224.0 L226.9,202.0 L229.0,200.5 L231.1,220.7 L233.1,244.0 L235.2,248.7 L237.3,230.5 L239.3,206.2 L241.4,198.5 L243.5,214.4 L245.5,239.3 L247.6,249.9 L249.7,236.5 L251.7,211.5 L253.8,198.1 L255.9,208.7 L257.9,233.6 L260.0,249.5 L262.1,241.8 L264.1,217.5 L266.2,199.3 L268.3,204.0 L270.3,227.3 L272.4,247.5 L274.5,246.0 L276.5,224.0 L278.6,202.0 L280.7,200.5 L282.7,220.7 L284.8,244.0 L286.9,248.7 L288.9,230.5 L291.0,206.2 L293.1,198.5 L295.1,214.4 L297.2,239.3 L299.3,249.9 L301.3,236.5 L303.4,211.5 L305.5,198.1 L307.5,208.7 L309.6,233.6 L311.7,249.5 L313.7,241.8 L315.8,229.1 L317.9,214.8 L319.9,203.3 L322.0,198.1 L324.1,200.8 L326.1,210.5 L328.2,224.4 L330.3,238.1 L332.3,247.5 L334.4,249.8 L336.5,244.3 L338.5,232.6 L340.6,218.2 L342.7,205.7 L344.7,198.7 L346.8,199.4 L348.9,207.6 L350.9,220.7 L353.0,234.9 L355.1,245.8 L357.1,250.0 L359.2,246.3 L361.3,235.9 L363.3,221.8 L365.4,208.4 L367.5,199.8 L369.5,198.5 L371.6,204.9 L373.7,217.2 L375.7,231.5 L377.8,243.6 L379.9,249.7 L381.9,248.0 L384.0,239.0 L386.1,225.5 L388.1,211.5 L390.2,201.3 L392.3,198.0 L394.3,202.7 L396.4,213.8 L398.5,228.0 L400.5,241.0 L402.6,248.8 L404.7,249.1 L406.7,241.8 L408.8,229.1 L410.9,214.8 L412.9,203.3 L415.0,198.1 L417.1,200.8 L419.1,210.5 L421.2,224.4 L423.3,238.1 L425.3,247.5 L427.4,249.8 L429.5,244.3 L431.5,232.6 L433.6,218.2 L435.7,205.7 L437.7,198.7 L439.8,199.4 L441.9,207.6 L443.9,220.7 L446.0,234.9" fill="none" stroke="#fda4af" stroke-width="2.4"/>
+    <text x="74" y="280" fill="#d9ece3" font-size="12.5">• AM-MSK (1200 Hz / 2400 Hz audio tones)</text>
+    <text x="74" y="306" fill="#d9ece3" font-size="12.5">• 2,400 bits/sec · 25 kHz VHF channel</text>
+    <text x="74" y="332" fill="#d9ece3" font-size="12.5">• OOOI events (Out, Off, On, In), weather &amp; maintenance</text>
+    <text x="74" y="358" fill="#d9ece3" font-size="12.5">• Short bursts (~0.3–1.2 s) visible as crisp waterfall dashes</text>
+
+    <rect x="492" y="132" width="414" height="310" rx="10" fill="#0b1d18" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="514" y="162" fill="#38bdf8" font-size="15" font-weight="700">VDL Mode 2 (136.975 MHz Global)</text>
+    <g transform="translate(699,240)">
+      <circle cx="0" cy="0" r="52" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+      <circle cx="52.0" cy="0.0" r="5.5" fill="#38bdf8"/><circle cx="36.8" cy="36.8" r="5.5" fill="#38bdf8"/><circle cx="0.0" cy="52.0" r="5.5" fill="#38bdf8"/><circle cx="-36.8" cy="36.8" r="5.5" fill="#38bdf8"/><circle cx="-52.0" cy="0.0" r="5.5" fill="#38bdf8"/><circle cx="-36.8" cy="-36.8" r="5.5" fill="#38bdf8"/><circle cx="-0.0" cy="-52.0" r="5.5" fill="#38bdf8"/><circle cx="36.8" cy="-36.8" r="5.5" fill="#38bdf8"/>
+      <text x="0" y="6" text-anchor="middle" fill="#8ee0b5" font-size="12" font-weight="700">D8PSK</text>
+    </g>
+    <text x="514" y="334" fill="#d9ece3" font-size="12.5">• 3 bits/symbol → 31,500 bps (13× faster than ACARS)</text>
+    <text x="514" y="360" fill="#d9ece3" font-size="12.5">• Carries CPDLC (Controller-Pilot Data Link) clearances</text>
+    <text x="514" y="386" fill="#d9ece3" font-size="12.5">• CSMA shared access with ground station handoffs</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#fda4af" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#fda4af" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">1978</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">ARINC ACARS</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#fda4af" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#fda4af" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">1980s</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Global VHF Net</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#fda4af" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#fda4af" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">1990s</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Satcom &amp; HFDL</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#fda4af" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#fda4af" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">2001</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VDL Mode 2</text>
+
+      <circle cx="816" cy="530" r="7" fill="#fda4af" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">2015+</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">CPDLC Clearance</text>
+  </g>
+</svg>

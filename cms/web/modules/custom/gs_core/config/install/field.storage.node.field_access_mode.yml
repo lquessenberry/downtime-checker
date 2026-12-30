@@ -1,0 +1,36 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_access_mode
+field_name: field_access_mode
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: server_poll
+    label: Server poll (poller writes a snapshot)
+  - value: client_direct
+    label: Browser fetches upstream directly
+  - value: static_build
+    label: Built offline into a static file
+  - value: manual_export
+    label: Manual export only (no scraping)
+  - value: link_only
+    label: Link only (never fetched)
+  - value: community
+    label: Community uploads (opt-in)
+  - value: candidate
+    label: Candidate (catalogued, not wired)
+  - value: catalog_in_app
+    label: Catalog entry for a wired feed
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

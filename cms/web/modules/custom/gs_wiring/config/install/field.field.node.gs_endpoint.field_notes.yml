@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_notes
+  - node.type.gs_endpoint
+  module:
+  - text
+id: node.gs_endpoint.field_notes
+field_name: field_notes
+entity_type: node
+bundle: gs_endpoint
+label: Notes
+description: 'Anything the next editor should know: quirks, contacts, why a value is set the way it is. Not shown to visitors.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

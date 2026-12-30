@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.taxonomy_term.gs_topic.field_machine_name
+  - taxonomy.vocabulary.gs_topic
+id: taxonomy_term.gs_topic.default
+targetEntityType: taxonomy_term
+bundle: gs_topic
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

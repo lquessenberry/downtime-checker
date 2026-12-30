@@ -1,0 +1,53 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_app_data
+      - tour
+id: gs_nuke_panel
+label: Nuke Simulator control panel
+module: gs_app_data
+routes:
+  - route_name: gs_app_data.nuke_panel
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: The whole simulator on one screen
+    body: 'Pick a weapon in the catalog (search, filter, sort, arrow keys), change its yield with the slider or type "1.2 Mt", switch airburst or ground burst, and reword the panel labels. The ring picture is a schematic from Damage zones; the app works out the real distances.'
+    weight: 1
+    position: bottom
+    selector: .gs-nextpanel__frame
+  default:
+    id: default
+    plugin: text
+    label: The star sets the default weapon
+    body: The weapon with the star is pre-selected when visitors open the simulator. A dot next to a name means it has an unsaved change.
+    weight: 2
+    position: bottom
+    selector: .gs-nextpanel__frame
+  preview:
+    id: preview
+    plugin: text
+    label: See it in the app
+    body: App preview (Alt+P) opens the app next to the panel with your drafts. Saved changes show there within a few seconds.
+    weight: 3
+    position: bottom
+    selector: .gs-preview-toggle
+  save:
+    id: save
+    plugin: text
+    label: Save with a note
+    body: 'Write what changed and why in the revision note, then Save changes (or Ctrl+S). Weapons get a new revision with your note; settings and labels go out in nuke.json with the next export, about 30 seconds later.'
+    weight: 4
+    position: top
+    selector: .gs-nextpanel__fallback
+  classic:
+    id: classic
+    plugin: text
+    label: Plain fields are still here
+    body: The Classic form tab has the same settings as ordinary Drupal fields, for screen readers or slow connections.
+    weight: 5
+    position: bottom
+    selector: 'a[href$="/admin/config/content/nuke-simulator/classic"]'

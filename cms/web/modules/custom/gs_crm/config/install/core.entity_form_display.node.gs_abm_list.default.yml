@@ -1,0 +1,56 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_abm_list.field_assignee
+  - field.field.node.gs_abm_list.field_body_md
+  - field.field.node.gs_abm_list.field_machine_name
+  - field.field.node.gs_abm_list.field_min_score
+  - field.field.node.gs_abm_list.field_notes
+  - node.type.gs_abm_list
+  module:
+  - text
+id: node.gs_abm_list.default
+targetEntityType: node
+bundle: gs_abm_list
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_body_md:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_min_score:
+    type: number
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_assignee:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

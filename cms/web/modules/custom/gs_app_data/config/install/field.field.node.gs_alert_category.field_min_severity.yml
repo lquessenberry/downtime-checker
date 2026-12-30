@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_min_severity
+  - node.type.gs_alert_category
+  module:
+  - options
+id: node.gs_alert_category.field_min_severity
+field_name: field_min_severity
+entity_type: node
+bundle: gs_alert_category
+label: Lowest severity
+description: 'Events below this level are not alerted. Sources without a severity count as moderate. <span class="gs-more">Example: <code>severe</code></span>'
+required: false
+translatable: false
+default_value:
+- value: moderate
+default_value_callback: ''
+settings: {}
+field_type: list_string

@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_pin
+  module:
+  - jsonapi_extras
+id: node--gs_pin
+disabled: false
+path: pin
+resourceType: pin
+resourceFields: {}

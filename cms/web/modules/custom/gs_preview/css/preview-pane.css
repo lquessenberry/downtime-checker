@@ -1,0 +1,201 @@
+/**
+ * gs_preview pane. Mobile first: on phones the pane is a full-screen sheet
+ * over the form (App preview / Close switch between them). From 64rem it is
+ * a resizable side pane and the form column makes room for it.
+ */
+.gs-preview {
+  --gs-preview-bar: var(--gs-surface, #111);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--gs-text, inherit);
+  background: var(--gs-sunken, #0b0d10);
+}
+.gs-preview[hidden] {
+  display: none;
+}
+.gs-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-2, .5rem);
+  padding: var(--gs-2, .5rem) var(--gs-3, .75rem);
+  background: var(--gs-preview-bar);
+  border-bottom: 1px solid var(--gs-line, #333);
+}
+.gs-preview__title {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--gs-fs-md, 1rem);
+  font-family: var(--gs-font-cond, inherit);
+  letter-spacing: .02em;
+}
+.gs-preview__subject {
+  margin-left: var(--gs-2, .5rem);
+  font-weight: 400;
+  color: var(--gs-text-muted, #999);
+}
+.gs-preview__devices,
+.gs-preview__opts,
+.gs-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-1, .25rem);
+}
+.gs-preview__actions {
+  margin-left: auto;
+}
+.gs-preview__btn {
+  min-height: var(--gs-target, 2.75rem);
+  padding: 0 var(--gs-3, .75rem);
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gs-line-strong, #555);
+  border-radius: var(--gs-radius, .375rem);
+  background: var(--gs-raised, #1a1d22);
+  color: var(--gs-text-strong, #fff);
+  font: inherit;
+  font-size: var(--gs-fs-sm, .875rem);
+  text-decoration: none;
+  cursor: pointer;
+}
+.gs-preview__btn:hover {
+  background: var(--gs-hover, #23272e);
+}
+.gs-preview__btn:focus-visible,
+.gs-preview__handle:focus-visible {
+  outline: 2px solid var(--gs-focus, #7cc4ff);
+  outline-offset: 2px;
+}
+.gs-preview__btn[aria-pressed="true"] {
+  background: var(--gs-accent, #ff5a1f);
+  border-color: var(--gs-accent, #ff5a1f);
+  color: var(--gs-text-on-accent, #000);
+}
+.gs-preview__check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-1, .25rem);
+  min-height: var(--gs-target, 2.75rem);
+  padding: 0 var(--gs-2, .5rem);
+  font-size: var(--gs-fs-sm, .875rem);
+}
+.gs-preview__status {
+  margin: 0;
+  padding: var(--gs-1, .25rem) var(--gs-3, .75rem);
+  font-size: var(--gs-fs-xs, .75rem);
+  color: var(--gs-text-muted, #aaa);
+  border-bottom: 1px solid var(--gs-line, #333);
+  min-height: 1.75rem;
+}
+.gs-preview__status[data-kind="ok"]::before {
+  content: "";
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  margin-right: .4rem;
+  border-radius: 50%;
+  background: #3ecf8e;
+  vertical-align: middle;
+}
+.gs-preview__status[data-kind="error"] {
+  color: var(--gs-alarm, #ff6b6b);
+}
+.gs-preview__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--gs-2, .5rem);
+}
+.gs-preview__device {
+  flex: 0 0 auto;
+  transform-origin: top center;
+  background: #000;
+  box-shadow: var(--gs-shadow-pop, 0 8px 30px rgba(0, 0, 0, .5));
+}
+.gs-preview__device[data-device="tablet"],
+.gs-preview__device[data-device="phone"] {
+  border: 10px solid #1b1e23;
+  border-radius: 28px;
+  box-sizing: content-box;
+}
+.gs-preview__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+.gs-preview.is-resizing .gs-preview__frame {
+  pointer-events: none;
+}
+
+/* Form mode on phones: full-screen sheet over the form. */
+.gs-preview--form {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+}
+.gs-preview__handle {
+  display: none;
+}
+.gs-preview-toggle[aria-expanded="true"] {
+  background: var(--gs-accent-soft, #3a2418);
+}
+
+/* Page mode: the stage fills the rest of the viewport. */
+.gs-preview--page {
+  height: calc(100vh - var(--gs-topbar-h, 3rem) - 7rem);
+  min-height: 28rem;
+  border: 1px solid var(--gs-line, #333);
+  border-radius: var(--gs-radius-lg, .5rem);
+  overflow: hidden;
+}
+
+@media (min-width: 64rem) {
+  .gs-preview__title {
+    flex: 0 1 auto;
+  }
+  .gs-preview--form {
+    inset: var(--gs-topbar-h, 3rem) 0 0 auto;
+    width: var(--gs-preview-w, 44vw);
+    z-index: 330;
+    border-left: 1px solid var(--gs-line-strong, #555);
+  }
+  html.gs-preview-open .gs-main {
+    margin-right: var(--gs-preview-w, 44vw);
+  }
+  .gs-preview__handle {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -6px;
+    width: 12px;
+    cursor: col-resize;
+    touch-action: none;
+    z-index: 2;
+  }
+  .gs-preview__handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 4px;
+    height: 3rem;
+    margin-top: -1.5rem;
+    border-radius: 2px;
+    background: var(--gs-line-strong, #555);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-preview__device {
+    transition: width var(--gs-dur, .15s) var(--gs-ease, ease), height var(--gs-dur, .15s) var(--gs-ease, ease);
+  }
+}

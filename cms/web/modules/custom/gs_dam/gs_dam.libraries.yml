@@ -1,0 +1,16 @@
+admin:
+  version: '1.0.0'
+  css:
+    theme:
+      css/dam-admin.css: {}
+  js:
+    js/dam-admin.js: {}
+  dependencies:
+    - core/drupal
+visual:
+  version: '1.0.0'
+  css:
+    theme:
+      css/visual.css: {}
+  js:
+    js/visual.js: {}

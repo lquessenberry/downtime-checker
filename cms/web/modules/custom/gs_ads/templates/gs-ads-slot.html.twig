@@ -1,0 +1,2 @@
+{# One fixed-height manual ad slot. Hidden (no space, no script) unless the gate made it live. #}
+<aside class="gs-ad{% if slot.live %} gs-ad--live{% endif %}" id="{{ slot.id }}" data-gs-ad-slot="{{ slot.name }}"{% if slot.live %} data-gs-ad-client="{{ slot.client }}" style="min-height: {{ slot.height }}px"{% else %} hidden{% endif %} aria-label="{{ 'Advertisement'|t }}">{{ slot.html }}</aside>

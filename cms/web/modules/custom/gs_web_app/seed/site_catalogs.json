@@ -1,0 +1,421 @@
+{
+  "note": "Canonical 9-domain 2D /app/ Website View catalog registry managed by Drupal gs_web_app.",
+  "schema_version": 1,
+  "sites": {
+    "globalstatus": {
+      "key": "globalstatus",
+      "domain": "globalstatus.app",
+      "label": "Global Status",
+      "brand_theme": "gs_brand_globalstatus",
+      "focus": "Fast global situational awareness — live aviation, maritime, weather, disasters, space, and power feeds synced with Drupal gs_app_data.",
+      "announcement": "",
+      "ticker_enabled": true,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "layer_count": 528,
+      "category_count": 20,
+      "categories": [
+        "Transportation",
+        "News",
+        "Live Cams",
+        "Space",
+        "Weather",
+        "Natural Disasters",
+        "Floods & Water",
+        "Power & Communications",
+        "Emergency Services",
+        "Surveillance",
+        "Live Conflict & Military",
+        "Health & Humanitarian",
+        "Crime",
+        "Firearms",
+        "Environment & Energy",
+        "Earth & Oceans",
+        "Government & Infrastructure",
+        "Militias",
+        "Population",
+        "Community Feed"
+      ],
+      "hidden_layers": [],
+      "featured_cards": [
+        {
+          "key": "aircraft",
+          "title": "Live Air Traffic",
+          "summary": "Live aircraft positions, altitude, speed and identification.",
+          "status": "Live",
+          "category": "Transportation",
+          "layer": "aircraft"
+        },
+        {
+          "key": "conflicts",
+          "title": "Global Conflict Tracker",
+          "summary": "Active conflicts and crises around the world, with their type, trend and impact.",
+          "status": "Live",
+          "category": "Live Conflict & Military",
+          "layer": "conflicts"
+        },
+        {
+          "key": "quakes",
+          "title": "Global Earthquakes",
+          "summary": "Earthquakes of magnitude 2.5 and above recorded during the past day.",
+          "status": "Live",
+          "category": "Natural Disasters",
+          "layer": "quakes"
+        },
+        {
+          "key": "radar",
+          "title": "Global Weather Radar",
+          "summary": "Animated precipitation radar from recent observations around the world.",
+          "status": "Live",
+          "category": "Weather",
+          "layer": "radar"
+        },
+        {
+          "key": "gdeltnews",
+          "title": "Live Global News",
+          "summary": "Recent news events located on the world map.",
+          "status": "Live",
+          "category": "News",
+          "layer": "gdeltnews"
+        },
+        {
+          "key": "outages",
+          "title": "Power Outages",
+          "summary": "Reported electricity outages and the number of customers affected.",
+          "status": "Live",
+          "category": "Power & Communications",
+          "layer": "outages"
+        },
+        {
+          "key": "ships",
+          "title": "Global Maritime Traffic",
+          "summary": "Maritime vessel positions, speed and course.",
+          "status": "Live",
+          "category": "Transportation",
+          "layer": "ships"
+        },
+        {
+          "key": "disasters",
+          "title": "Global Disasters",
+          "summary": "Current natural disasters reported by global monitoring systems.",
+          "status": "Live",
+          "category": "Natural Disasters",
+          "layer": "disasters"
+        },
+        {
+          "key": "nwsalerts",
+          "title": "US Weather Alerts",
+          "summary": "Active watches, warnings and advisories issued by the National Weather Service.",
+          "status": "Live",
+          "category": "Weather",
+          "layer": "nwsalerts"
+        },
+        {
+          "key": "iss",
+          "title": "ISS Position",
+          "summary": "The current position and orbital track of the International Space Station.",
+          "status": "Live",
+          "category": "Space",
+          "layer": "iss"
+        },
+        {
+          "key": "wildfires",
+          "title": "Global Wildfires",
+          "summary": "Active fires detected by satellite during the past 24 hours.",
+          "status": "Live",
+          "category": "Natural Disasters",
+          "layer": "wildfires"
+        },
+        {
+          "key": "hurricanes",
+          "title": "Hurricanes",
+          "summary": "Active hurricanes and tropical storms, with wind speed and movement.",
+          "status": "Live",
+          "category": "Weather",
+          "layer": "hurricanes"
+        }
+      ],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "globalstatus-catalog",
+          "endpoint": "/app/catalog.json"
+        },
+        {
+          "key": "layer-status",
+          "export_key": "layer-status"
+        },
+        {
+          "key": "ticker",
+          "export_key": "ticker"
+        },
+        {
+          "key": "alerts",
+          "export_key": "alerts"
+        }
+      ]
+    },
+    "noglobe": {
+      "key": "noglobe",
+      "domain": "noglobe.app",
+      "label": "No Globe",
+      "brand_theme": "gs_brand_noglobe",
+      "focus": "Interactive 2D Flat Earth disc experiments, 4-basemap Leaflet tiles, Gleason & 1943 Air Map overlays, and live Discussion Board.",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "categories": [
+        "Experiments",
+        "Flight Paths",
+        "Line of Sight",
+        "Historical Maps",
+        "Discussion Board"
+      ],
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "flat-earth-tests",
+          "bundled": "assets/noglobe/flat-earth-tests.js"
+        },
+        {
+          "key": "discussion-board",
+          "endpoint": "/api/community/feed"
+        }
+      ]
+    },
+    "quietearth": {
+      "key": "quietearth",
+      "domain": "quietearth.app",
+      "label": "QuietEarth",
+      "brand_theme": "gs_brand_quietearth",
+      "focus": "All 460 Earth monitoring and recovery layers across 17 categories in fast 2D and 3D. Zero AdSense or ad libraries.",
+      "announcement": "",
+      "ticker_enabled": true,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "layer_count": 460,
+      "category_count": 17,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "quietearth-catalog",
+          "bundled": "assets/quietearth/data.js"
+        },
+        {
+          "key": "layer-status",
+          "export_key": "layer-status"
+        }
+      ]
+    },
+    "sdr_mesh": {
+      "key": "sdr_mesh",
+      "domain": "sdr-mesh.app",
+      "label": "SDR Mesh",
+      "brand_theme": "gs_brand_sdr_mesh",
+      "focus": "All 45 radio, SDR, HackRF, and Mesh layers plus 18 tools (Public MQTT Mesh Feed, HF spots, repeaters, terrain coverage, waterfall/signal visuals, and signal history).",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "layer_count": 45,
+      "tool_count": 18,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "sdrmesh-catalog",
+          "bundled": "assets/sdr_mesh/catalog.js"
+        },
+        {
+          "key": "sdrmesh-feeds",
+          "bundled": "assets/sdr_mesh/feeds.js"
+        }
+      ]
+    },
+    "globalsims": {
+      "key": "globalsims",
+      "domain": "globalsims.app",
+      "label": "Global Sims",
+      "brand_theme": "gs_brand_globalsims",
+      "focus": "All 11 interactive disaster, weather, nuclear, disease, and infrastructure simulators in 2D and 3D.",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "simulator_count": 11,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "sims",
+          "export_key": "sims"
+        },
+        {
+          "key": "nuke",
+          "export_key": "nuke"
+        }
+      ]
+    },
+    "globalhistory": {
+      "key": "globalhistory",
+      "domain": "globalhistory.app",
+      "label": "Global History",
+      "brand_theme": "gs_brand_globalhistory",
+      "focus": "Chronological world history and archaeology by era with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "entry_count": 1191,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "globalhistory-index",
+          "bundled": "assets/globalhistory/data/index.json"
+        },
+        {
+          "key": "historical-borders",
+          "export_key": "historical-borders"
+        }
+      ]
+    },
+    "globalbiblehistory": {
+      "key": "globalbiblehistory",
+      "domain": "globalbiblehistory.app",
+      "label": "Global Bible History",
+      "brand_theme": "gs_brand_globalbiblehistory",
+      "focus": "4,000 years of Biblical geography, kingdoms, study tools, interactive Jesus/Mary/Joseph family trees, and Presentation Mode.",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "bible-catalog",
+          "bundled": "assets/globalbiblehistory/data/catalog.json"
+        },
+        {
+          "key": "bible-studies",
+          "bundled": "assets/globalbiblehistory/studies.js"
+        }
+      ]
+    },
+    "globalwarhistory": {
+      "key": "globalwarhistory",
+      "domain": "globalwarhistory.app",
+      "label": "Global War History",
+      "brand_theme": "gs_brand_globalwarhistory",
+      "focus": "Chronological military and war history across 9 eras with Country & Empire filtering, 40 civilian disarmament entries, and side-by-side disputed Khazar viewpoints.",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "entry_count": 1226,
+      "era_count": 9,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "globalwarhistory-index",
+          "bundled": "assets/globalwarhistory/data/index.json"
+        },
+        {
+          "key": "globalwarhistory-layers",
+          "bundled": "assets/globalwarhistory/data/layers.json"
+        }
+      ]
+    },
+    "globalbigfootsightings": {
+      "key": "globalbigfootsightings",
+      "domain": "globalbigfootsightings.app",
+      "label": "Global Bigfoot Sightings",
+      "brand_theme": "gs_brand_globalbigfootsightings",
+      "focus": "Reported Bigfoot sightings, collections, reports, and community Discussion Board in 2D and 3D.",
+      "announcement": "",
+      "ticker_enabled": false,
+      "presentation_mode": true,
+      "basemaps": [
+        "satellite",
+        "street",
+        "topo",
+        "dark"
+      ],
+      "grid_default_on": false,
+      "globe_sidebar_collapsed_on_card_launch": true,
+      "hidden_layers": [],
+      "layer_overrides": {},
+      "datasets": [
+        {
+          "key": "bigfoot-catalog",
+          "bundled": "assets/globalbigfootsightings/data/catalog.js"
+        },
+        {
+          "key": "bigfoot-reports",
+          "bundled": "assets/globalbigfootsightings/data/bigfoot.json"
+        }
+      ]
+    }
+  }
+}

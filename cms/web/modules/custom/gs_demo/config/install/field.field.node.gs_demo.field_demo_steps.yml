@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_demo_steps
+  - node.type.gs_demo
+id: node.gs_demo.field_demo_steps
+field_name: field_demo_steps
+entity_type: node
+bundle: gs_demo
+label: 'Steps'
+description: 'One step per line: id | label | filter | camera | caption. Filter: kind=N, group=N or status=N (several with ;), or beat=<id> for a tour. Camera: lon, lat, zoom (1 is the whole world). Caption tokens: {count} {up} {degraded} {down}. Persona demos: id is a demo machine name and the caption is the lead-in.'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

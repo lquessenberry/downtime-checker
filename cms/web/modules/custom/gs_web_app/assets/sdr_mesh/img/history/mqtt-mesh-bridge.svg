@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Public MQTT Mesh Gateway Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#a78bfa" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#a78bfa"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Public MQTT Mesh Gateway Architecture</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Bridging local off-grid LoRa RF mesh packets to global publish/subscribe telemetry</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    
+      <rect x="64" y="210" width="210" height="150" rx="12" fill="#0d221b" stroke="#12b76a" stroke-width="2"/>
+      <text x="169" y="244" text-anchor="middle" fill="#12b76a" font-size="15" font-weight="700">Local LoRa RF Mesh</text>
+      <text x="169" y="276" text-anchor="middle" fill="#e6f5ee" font-size="12.5">906.875 / 868 MHz</text>
+      <text x="169" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Battery &amp; solar nodes</text>
+      <text x="169" y="332" text-anchor="middle" fill="#9bc2b3" font-size="12">Encrypted channel packets</text>
+      <rect x="374" y="210" width="212" height="150" rx="12" fill="#0d221b" stroke="#a78bfa" stroke-width="2"/>
+      <text x="480" y="244" text-anchor="middle" fill="#a78bfa" font-size="15" font-weight="700">MQTT Gateway Node</text>
+      <text x="480" y="276" text-anchor="middle" fill="#e6f5ee" font-size="12.5">Wi-Fi / Ethernet uplink</text>
+      <text x="480" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Protobuf / JSON envelope</text>
+      <text x="480" y="332" text-anchor="middle" fill="#9bc2b3" font-size="12">Zero-hop / Multi-hop filter</text>
+      <rect x="686" y="210" width="210" height="150" rx="12" fill="#0d221b" stroke="#38bdf8" stroke-width="2"/>
+      <text x="791" y="244" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">Global MQTT Broker</text>
+      <text x="791" y="276" text-anchor="middle" fill="#e6f5ee" font-size="12.5">Topic: msh/US/2/e/...</text>
+      <text x="791" y="304" text-anchor="middle" fill="#9bc2b3" font-size="12">Live map &amp; chat feeds</text>
+      <text x="791" y="332" text-anchor="middle" fill="#9bc2b3" font-size="12">Node telemetry &amp; positions</text>
+    <path d="M276,285 L370,285 M588,285 L682,285" stroke="#8ee0b5" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="323" y="272" text-anchor="middle" fill="#8ee0b5" font-size="12" font-weight="700">RF Hop</text>
+    <text x="635" y="272" text-anchor="middle" fill="#8ee0b5" font-size="12" font-weight="700">TCP / TLS</text>
+    <text x="480" y="422" text-anchor="middle" fill="#c6ded4" font-size="13">Lightweight MQTT (1999) enables low-bandwidth telemetry relays across continents without draining node batteries.</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#a78bfa" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">1999</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">MQTT Invented</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#a78bfa" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">2013</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">OASIS Standard</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#a78bfa" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">2020</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">LoRa-MQTT Bridges</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#a78bfa" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">2022</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Meshtastic Map MQTT</text>
+
+      <circle cx="816" cy="530" r="7" fill="#a78bfa" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">2025</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Global Mesh Feeds</text>
+  </g>
+</svg>
