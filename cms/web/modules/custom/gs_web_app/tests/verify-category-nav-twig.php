@@ -87,6 +87,9 @@ if (!$failures) {
           public function __toString(): string { return ''; }
         },
       ]);
+      if (substr_count($html, 'data-gs-category-nav=') > 1) {
+        throw new \RuntimeException("Website View rendered duplicate category navigation for $site");
+      }
       if (!str_contains($html, 'Mounted Website View')) {
         throw new \RuntimeException("Website View did not render its mount for $site");
       }
