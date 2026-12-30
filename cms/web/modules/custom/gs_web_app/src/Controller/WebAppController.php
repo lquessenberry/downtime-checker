@@ -24,6 +24,9 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class WebAppController extends ControllerBase {
 
+  /**
+   * Constructs the Website View controller.
+   */
   public function __construct(
     private readonly BrandCatalog $brandCatalog,
     private readonly SiteAppRegistry $registry,
@@ -32,6 +35,9 @@ final class WebAppController extends ControllerBase {
     private readonly GenealogyPeople $people,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('gs_brand_theme.catalog'),
@@ -42,12 +48,18 @@ final class WebAppController extends ControllerBase {
     );
   }
 
+  /**
+   * Returns the Website View page title for the current domain.
+   */
   public function title(Request $request): string {
     $domain = $this->brandCatalog->resolveDomain($request);
     $info = $this->brandCatalog->info($domain);
     return (string) $info['label'] . ' — Website View';
   }
 
+  /**
+   * Builds the Website View and its category navigation.
+   */
   public function app(Request $request): array {
     $brand = $this->brandCatalog->buildThemeContext($request, $this->currentUser());
     $site = $this->registry->forDomain((string) $brand['domain']);
@@ -88,13 +100,15 @@ final class WebAppController extends ControllerBase {
         'cesiumOn2d' => FALSE,
         'gridDefaultOn' => (bool) ($catalogData['grid_default_on'] ?? FALSE),
         'globeSidebarCollapsedOnCardLaunch' => (bool) ($catalogData['globe_sidebar_collapsed_on_card_launch'] ?? TRUE),
-        'basemaps' => is_array($catalogData['basemaps'] ?? NULL) ? $catalogData['basemaps'] : ['satellite', 'street', 'topo', 'dark'],
+        'basemaps' => is_array($catalogData['basemaps'] ?? NULL)
+          ? $catalogData['basemaps']
+          : ['satellite', 'street', 'topo', 'dark'],
       ],
     ];
 
     $tags = ['config:gs_web_app.site_catalogs', 'config:gs_app_data.layer_panel'];
     if ($site['key'] === 'globalbiblehistory') {
-      // Person records for the genealogy family trees, read from Drupal content.
+      // Genealogy family-tree person records, read from Drupal content.
       $appConfig['endpoints']['genealogyPeople'] = GenealogyPeople::ENDPOINT;
       $tags[] = GenealogyPeople::CACHE_TAG;
       $tags[] = 'node_list:' . GenealogyPeople::BUNDLE;
@@ -104,7 +118,7 @@ final class WebAppController extends ControllerBase {
       $tags = array_values(array_unique(array_merge($tags, WebsiteViewCatalog::TAGS)));
     }
 
-    return [
+    $build = [
       '#theme' => 'gs_web_app',
       '#brand' => $brand,
       '#site' => $site,
@@ -125,6 +139,20 @@ final class WebAppController extends ControllerBase {
         'contexts' => ['url.site', 'theme', 'url.query_args:brand_preview', 'user.roles:authenticated'],
         'tags' => $tags,
         'max-age' => 300,
+      ],
+    ];
+
+    // Render the navigation separately so the existing Website View template,
+    // which differs between environments, does not need to be changed.
+    return [
+      'app' => $build,
+      'category_nav' => [
+        '#type' => 'component',
+        '#component' => 'gs_web_app:category-nav',
+        '#props' => ['site_key' => (string) $site['key']],
+      ],
+      '#attached' => [
+        'library' => ['gs_web_app/category_nav'],
       ],
     ];
   }
@@ -188,11 +216,13 @@ final class WebAppController extends ControllerBase {
   }
 
   /**
-   * Loads this domain's catalog metadata from the module seed merged with
-   * optional Drupal config overrides (identical merge semantics to
-   * SiteCatalogs::build()).
+   * Loads this domain's catalog metadata.
+   *
+   * The module seed is merged with optional Drupal config overrides, using the
+   * same merge semantics as SiteCatalogs::build().
    *
    * @return array<string, mixed>
+   *   The catalog metadata for the dataset.
    */
   private function loadSiteCatalog(string $datasetKey): array {
     $base = ['key' => $datasetKey];

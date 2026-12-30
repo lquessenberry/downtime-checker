@@ -10,7 +10,7 @@ Snapshot date: Monday, Dec 28, 2026 (CT). Branch tips move, so re-check `git fet
 
 | Page | What it covers |
 | --- | --- |
-| [Deployment Process](Deployment-Process) | **Read this first.** Local → dev environment → single features into stage → live merges. Gates, exact commands, and "NEVER" rules. |
+| [Deployment Process](Deployment-Process) | **Read this first.** Local → dev environment → release-candidate batch into stage → live merges. Gates, exact commands, and "NEVER" rules. |
 | [Feature Branch Naming](Feature-Branch-Naming) | Branch prefixes, one feature per branch, which base to cut from, cleanup after merge. |
 | [PRs and Reviewing](PRs-and-Reviewing) | PR structure, single-feature isolation, CI checks, bot review vs Lee's approval, merge strategy. |
 | [Nightly Builds](Nightly-Builds) | What scheduled automation exists today, and the nightly build policy: a red nightly blocks promotion, and nightlies never promote. |
@@ -22,15 +22,15 @@ Snapshot date: Monday, Dec 28, 2026 (CT). Branch tips move, so re-check `git fet
 
 1. **Work only in `lquessenberry/downtime-checker`.** Never push to, open PRs on, or otherwise change `willlccasey/downtime-checker` (upstream).
 2. **One feature = one branch = one PR.** Name branches `feat/<area>-<slug>`, `fix/<area>-<slug>`, `chore/<slug>`, or `docs/<slug>`. See [Feature Branch Naming](Feature-Branch-Naming).
-3. **Follow the promotion order:** local → dev (`feat/globalstatus-dev`) → stage (`stage/globalstatus` / `stage/cms`), **one feature at a time** → live (`feat/globalstatus-prod`). See [Deployment Process](Deployment-Process).
-4. **Never bulk-merge `dev` into `stage`,** and never bundle several unverified features into one stage or live PR.
+3. **Follow the promotion order:** local → dev (`feat/globalstatus-dev`) → release candidate → stage (`stage/globalstatus` / `stage/cms`) → live (`feat/globalstatus-prod`). Independent PRs still target `feat/globalstatus-dev`. See [Deployment Process](Deployment-Process) and [Bot Guardrails](Bot-Guardrails).
+4. **Never bulk-merge `dev` into `stage`.** Rapid changes use the release candidate: stack only dependent PRs, freeze the batch, test once, deploy staging once. Only Lee, or a process he authorized, adds PRs to the release candidate and approves the staging deploy.
 5. **Lee owns live merges.** Bots prepare clean PRs into `feat/globalstatus-prod` and stop there. A merge into `feat/globalstatus-prod` **auto-deploys production** (the nine `gsapp-*` Fly apps).
 6. **No force-push, no history rewrites, no direct commits to `main` or `feat/globalstatus-prod`, no deleting other people's branches.**
 7. **A red nightly or red CI blocks promotion.** Fix forward on the feature branch. See [Nightly Builds](Nightly-Builds).
 8. **Don't touch shelved work:** `rust/later`, `rust/native-core`, `cursor/rust-wasm-scaffold-a477`, and the Rust/WASM PR stack (#1, #97–#106). Rust/WASM is no longer a goal. The offline app is a "later" goal.
 9. **No secrets in git.** Don't change `.github/workflows/**`, Fly infrastructure, DNS, or hosting without Lee's yes.
 10. **Don't post comments, issues, or messages on Lee's or Will's behalf without approval.**
-11. **CMS: one Drupal multisite per tier, 3 max** (Option A): `globalstatus-cms-dev`, `globalstatus-cms-stage`, and the new `globalstatus-cms-prod`. Code and config go up (local → dev → stage → prod); content comes down (prod → stage → dev). See [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards).
+11. **CMS: one Drupal multisite per tier, 3 max** (Option A): `globalstatus-cms-dev`, `globalstatus-cms-stage`, and the new `globalstatus-cms-prod`. Code and config go up (local → dev → release candidate → stage → prod); content comes down (prod → stage → dev). See [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards).
 12. **Content bots write content only through JSON:API, REST, Drush content commands, or Drupal Recipes.** Never push to `config/sync` or to protected branches.
 13. **Wrap each CMS feature as a Drupal 11 SDC** with exportable config (Recipe or UUID-stripped `config/install/`) and explicit `*.libraries.yml` dependencies. Never commit a blind full `drush cex` dump.
 14. **Dev login:** dev uses CMS logins. When building and testing with a CMS account, always use `drush --uri=<domain> uli --name=<test_account>`. Never hardcode passwords or add login bypasses.

@@ -12,7 +12,7 @@
 | `docs/<slug>` | Documentation only | `docs/bot-wiki-sigmap` |
 | `ci/<slug>` | CI/workflow changes. **Lee's lane**: bots don't change `.github/workflows/**` without Lee's yes. | `ci/deploy-on-merge` |
 | `data/<slug>` | Data pack updates | `data/simulators` |
-| `promote/<slug>-stage` | A single-feature promotion branch for stage (cherry-picks of one feature) | `promote/county-boundaries-stage` |
+| `promote/<slug>-stage` | A promotion branch for a release-candidate group or stage deploy Lee authorized | `promote/county-boundaries-stage` |
 
 `<area>` is the part of the system: `globe`, `app`, `cms`, `noglobe`, `bible`, `bigfoot`, `sims`, `sdrmesh`, `visualizer`, `checker`, `stage`, and so on. `<slug>` is a short kebab-case description. Add an issue or ticket id when there is one, for example `feat/bible-pres-timeline-387` or `feat/issue-21-disease`.
 
@@ -34,7 +34,7 @@ Current mix on the fork (about 730 branches): `feat/` ~525, `fix/` ~79, no prefi
 
 - One issue or request per branch. If you find a second, unrelated problem, open a separate branch and PR for it.
 - Don't mix refactors, formatting, or data refreshes into a feature branch unless the feature needs them. Say so in the PR if it does.
-- Don't stack unrelated features on top of each other. Stacked PRs (a PR whose base is another feature branch) make single-feature promotion to stage impossible. Stack only when Lee asks for it.
+- Don't stack unrelated features on top of each other. Stack only PRs that depend on each other. Independent PRs still target `feat/globalstatus-dev`. Only Lee, or a process he authorized, adds them to the release candidate.
 - Keep commits scoped to the feature so the feature can be cherry-picked onto stage as a unit.
 
 ## Which base to cut from
@@ -43,8 +43,8 @@ Current mix on the fork (about 730 branches): `feat/` ~525, `fix/` ~79, no prefi
 | --- | --- | --- |
 | Normal feature or fix | `origin/feat/globalstatus-dev` (latest) | `feat/globalstatus-dev` |
 | CMS feature | `origin/feat/globalstatus-dev` once it contains `cms/`; until then, the base Lee names (CMS dev work currently targets `feat/multidomain-themes`) | `feat/globalstatus-dev` |
-| Stage promotion of one verified feature | `origin/stage/globalstatus` or `origin/stage/cms` | the same stage branch |
-| Live promotion of one staged feature | the feature branch (or a cherry-pick branch cut from `origin/feat/globalstatus-prod`) | `feat/globalstatus-prod` |
+| Release-candidate group | the current release-candidate branch, or the previous group branch when stacked | the release-candidate branch Lee names |
+| Live promotion of a frozen release-candidate batch | the release-candidate branch (or a cherry-pick branch cut from `origin/feat/globalstatus-prod`) | `feat/globalstatus-prod` |
 | Docs for bots (this wiki) | `origin/feat/globalstatus-prod` | `feat/globalstatus-prod` (Lee merges) |
 
 ```bash

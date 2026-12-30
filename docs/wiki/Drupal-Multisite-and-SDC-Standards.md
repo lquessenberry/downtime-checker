@@ -36,16 +36,16 @@ Each tier is **one** Drupal codebase and **one** Fly app that serves all 9 brand
 - **Persistent pages.** Landing (`brand-home.html`) and `/methodology/` updates go into the Fly machine config's embedded files, the image, or the volume, never only the ephemeral root filesystem.
 - **Access on dev.** Drupal CMS logins only. See section 6.
 
-## 2. The 4-stage Gitflow / single-feature promotion pipeline
+## 2. The 4-stage Gitflow / release-candidate promotion pipeline
 
 ```
-local feature branch -> dev (feat/globalstatus-dev, auto-deploy CMS dev) -> stage (stage/cms, one feature at a time, manual) -> live (feat/globalstatus-prod, Lee merges)
+local feature branch -> dev (feat/globalstatus-dev, auto-deploy CMS dev) -> release candidate -> stage (stage/cms, frozen batch, manual) -> live (feat/globalstatus-prod, Lee merges)
 ```
 
-1. **Local.** `php -l`, `composer validate`, SDC schema validation, `drush config:status`, JS `node --check`, Python unit tests.
-2. **Dev.** PR into `feat/globalstatus-dev`; PR CI green (**Web, PHP and Python checks**, **Rust fmt, clippy, test**, **WebAssembly build and size budget**); auto-deploy to `globalstatus-cms-dev`; the nightly integration build runs `drush cim` plus smoke tests on all 9 `dev.*` hosts. A red nightly freezes promotion and never promotes anything.
-3. **Stage.** One isolated feature per PR (single-feature PR or `promote/<slug>-stage` cherry-pick). Never bulk-merge dev into stage. Manual deploy with `DEPLOY.lock` and a recorded rollback image.
-4. **Live.** Single-feature PR into `feat/globalstatus-prod`; **only Lee merges**.
+1. **Local.** `php -l`, `composer validate`, SDC schema validation, `drush config:status`, JS `node --check`, Python unit tests, plus the pre-PR gate (Playwright, DDEV, Composer, PHPUnit). Put the results in the PR description.
+2. **Dev.** Independent PRs still target `feat/globalstatus-dev`; PR CI green (**Web, PHP and Python checks**, **Rust fmt, clippy, test**, **WebAssembly build and size budget**); auto-deploy to `globalstatus-cms-dev`; the nightly integration build runs `drush cim` plus smoke tests on all 9 `dev.*` hosts. A red nightly freezes promotion and never promotes anything.
+3. **Stage.** Each feature PR still holds one feature. Stack only dependent PRs. Only Lee, or a process he authorized, adds PRs to the release candidate. Merge each group as its own merge commit. Freeze the batch, run the full test suite once, and deploy staging once after Lee (or a process he authorized) approves it. Never bulk-merge dev into stage. Manual deploy with `DEPLOY.lock` and a recorded rollback image. Ship migrations or payments separately.
+4. **Live.** Frozen release-candidate PR into `feat/globalstatus-prod`; **only Lee merges**.
 
 Full commands and gates: [Deployment Process](Deployment-Process).
 
@@ -119,7 +119,7 @@ recipes/gs_<feature>/
 
 | Gate | Dev | Stage (release candidate) | Prod |
 | --- | --- | --- | --- |
-| Source | Feature PRs into `feat/globalstatus-dev` | Single-feature PR only | The verified stage image SHA, never built ad hoc |
+| Source | Feature PRs into `feat/globalstatus-dev` | Frozen release-candidate batch | The verified stage image SHA, never built ad hoc |
 | Allowed | Feature flags, stub/test gateways, auto-resettable DB | Release candidate only | Approved release only |
 | Required | CI green, noindex, dry-run mail/push | CI green (Web/PHP/Python, Rust, Wasm); independent code/security review; WOPR sign-off on public strings; real Stripe **test mode** end-to-end check; staff-wiki 403 check; DB backup and rollback SHA recorded; nightly green | Explicit Lee approval; live Stripe only after full stage pass; `DEPLOY.lock`; pre-deploy volume backup; post-deploy smoke test across all 9 domains; instant rollback runbook |
 | Indexing | noindex, login gate | noindex | indexable |

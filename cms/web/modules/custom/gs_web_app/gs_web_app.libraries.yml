@@ -363,3 +363,14 @@ app_globalstatus:
     - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
+
+category_nav:
+  version: '1.0.0'
+  css:
+    theme:
+      components/category-nav/category-nav.css: { weight: 150 }
+  js:
+    components/category-nav/category-nav.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - gs_web_app/bridge

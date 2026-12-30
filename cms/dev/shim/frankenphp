@@ -1,0 +1,11 @@
+#!/bin/sh
+# Only on PATH in the dev image. Other calls pass straight through.
+set -eu
+PATH="${PATH#"$GS_DEV_APP/dev/shim:"}"
+export PATH
+if [ "${1:-}" = "run" ]; then
+  shift
+  [ "${1:-}" = "--config" ] && [ "$#" -eq 2 ] || { echo "gs-dev: unexpected frankenphp arguments"; exit 1; }
+  exec "$GS_DEV_APP/dev/serve-dev.sh" "$2"
+fi
+exec "$GS_DEV_FRANKENPHP" "$@"

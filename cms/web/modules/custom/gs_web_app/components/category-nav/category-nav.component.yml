@@ -1,0 +1,21 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Category navigation'
+status: stable
+description: 'Data-driven category dropdowns for the Website View top bar of all nine sites.'
+group: 'Global Status'
+props:
+  type: object
+  required:
+    - site_key
+  additionalProperties: false
+  properties:
+    site_key:
+      type: string
+      title: 'Site key'
+      examples:
+        - 'globalbiblehistory'
+libraryOverrides:
+  css: {}
+  js: {}
+  dependencies:
+    - gs_web_app/category_nav
