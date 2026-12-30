@@ -1204,4 +1204,20 @@
   }
   window.GlobalStatusWeb={get label(){return str(cms().label);},map,view,globeUrl,layerPic,get cats(){return CATS;},enable,disable,toggle,active,get layers(){return layers;},showItem,fitLayer,setBase,openWindow,closeWindow,draw:requestDraw};
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalstatus = function () {
+   if (!layers.length || !window.GSCategoryNav) return null;
+   return window.GSCategoryNav.group(
+    Object.entries(CATS).map(function ([id,c]) {
+     return {id:id,label:c[0],open:function () { $("search").value=""; setCategory(id,true); }};
+    }),
+    layers.map(function (l) {
+     return {id:l.id,label:l.name,group:l.group,open:function () {
+      enable(l.id,{scroll:false});
+      select(l.id);
+      scrollToMap();
+     }};
+    })
+   );
+  };
 })();

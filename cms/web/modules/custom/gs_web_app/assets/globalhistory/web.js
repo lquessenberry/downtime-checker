@@ -662,4 +662,103 @@
     }
   }
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalhistory = function () {
+   if (document.body.dataset.ready !== "true" || !window.GSCategoryNav) return null;
+   var country=state.country || "";
+   var atlas=window.GSHistoryAtlas;
+   var list=entries.filter(function(e){return !country || (e.nations || []).includes(country);});
+   if(atlas && typeof atlas.merge==="function"){
+     list=atlas.merge(list,{country:country,category:"all",query:"",era:-1});
+   }
+   list=list.slice().sort(function(a,b){
+     var ay=typeof a.year==="number" && Number.isFinite(a.year)?a.year:Infinity;
+     var by=typeof b.year==="number" && Number.isFinite(b.year)?b.year:Infinity;
+     return ay-by;
+   });
+   var defs=CATS.filter(function(c){return c[0]!=="all";}).map(function(c){return [String(c[0]),c[1]];});
+   var byCat=new Map();
+   list.forEach(function(e){
+     var cs=Array.isArray(e.cats) && e.cats.length?e.cats:["uncategorized"];
+     cs.forEach(function(c0){
+       var c=String(c0);
+       if(!defs.some(function(d){return d[0]===c;})){
+         defs.push([c,c.replace(/[-_]+/g," ").replace(/^./,function(x){return x.toUpperCase();})]);
+       }
+       if(!byCat.has(c))byCat.set(c,[]);
+       byCat.get(c).push(e);
+     });
+   });
+   function isUS(d){return d[0]==="us" || /^United States\b/i.test(d[1]);}
+   defs=defs.filter(isUS).concat(defs.filter(function(d){return !isUS(d);}));
+
+   function show(c,era){
+     state.category=c;
+     state.era=era;
+     $("category").value=c;
+     $("search").value="";
+     state.query="";
+     apply();
+     var target=$("timeline");
+     if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+   }
+   var result=defs.map(function(d){
+     var c=d[0];
+     var own=byCat.get(c) || [];
+     var parts=[{prefix:country?country+" · ":"",items:own}];
+     if(!country && !isUS(d)){
+       parts=[
+         {prefix:"United States · ",items:own.filter(function(e){return (e.nations || []).includes("United States");})},
+         {prefix:"",items:own.filter(function(e){return !(e.nations || []).includes("United States");})}
+       ];
+     }
+     var sections=[];
+     parts.forEach(function(part){
+       var map=new Map();
+       part.items.forEach(function(e){
+         var k=e.era;
+         if(!map.has(k)){
+           var era=eras[k];
+           var s={label:part.prefix+(era?era.name:"Undated"),items:[]};
+           // A section covering the whole era can open that era directly.
+           if(!part.prefix || (country && part.prefix)){
+             s.open=function(){show(c,era?k:-1);};
+           }
+           map.set(k,s);
+           sections.push(s);
+         }
+         map.get(k).items.push({
+           id:e.id,
+           label:String(e.title || e.id)+(e.date?" — "+e.date:""),
+           open:function(){openEntry(e.id);}
+         });
+       });
+     });
+     return {id:c,label:d[1],sections:sections,overview:function(){show(c,-1);}};
+   }).filter(function(g){return g.sections.length;});
+   // Preserve access to the existing map layers listed on this site.
+   if(!country){
+     Array.from(document.querySelectorAll("#existing-layers a[href]")).forEach(function(a){
+       var name=a.textContent.trim();
+       var u=new URL(a.href,location.href);
+       var target="milestones";
+       if(/United States|American|Lewis and Clark|Amistad|Oregon|Santa Fe/i.test(name))target="us";
+       else if(/ruin|fossil|pyramid|ancient|megalith|lost cities|submerged|cities of the dead|human evolution|castle/i.test(name))target="archaeology";
+       else if(/trade|voyage|travels|expedition|route|trails|ships|shipwreck|ship graveyards|fairs|ascent|olympics/i.test(name))target="inventions";
+       var g=result.find(function(x){return x.id===target;});
+       if(!g){
+         g=result.find(function(x){return x.id==="history-map-"+target;});
+         if(!g){
+           var def=CATS.find(function(c){return c[0]===target;});
+           g={id:"history-map-"+target,label:def?def[1]:target,sections:[]};
+           result.push(g);
+         }
+       }
+       var s=g.sections.find(function(x){return x.label==="Map layers (3D)";});
+       if(!s){s={label:"Map layers (3D)",items:[]};g.sections.push(s);}
+       s.items.push({id:"map:"+(u.searchParams.get("layer")||name),label:name,href:a.getAttribute("href")});
+     });
+   }
+   return result;
+  };
 })();
