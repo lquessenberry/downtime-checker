@@ -212,7 +212,9 @@ for (const site of sites) {
           // Keyboard: native buttons respond to Enter and Space.
           const keyboard = width === 1366
             ? page.locator('.gsn-more > .gsn-toggle')
-            : group(page, selected.id).locator(':scope > .gsn-toggle');
+            : width === 1920
+              ? page.locator('.gsn > .gsn-dropdown:not(.gsn-more) > .gsn-toggle').first()
+              : group(page, selected.id).locator(':scope > .gsn-toggle');
           await keyboard.focus();
           await page.keyboard.press('Enter');
           await expect(keyboard).toHaveAttribute('aria-expanded', 'true');
