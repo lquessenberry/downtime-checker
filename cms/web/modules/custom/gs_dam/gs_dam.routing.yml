@@ -1,0 +1,56 @@
+gs_dam.library:
+  path: '/admin/content/gs-dam'
+  defaults:
+    _controller: '\Drupal\gs_dam\Controller\DamLibraryController::library'
+    _title: 'Media library'
+  requirements:
+    _permission: 'view gs dam library'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+gs_dam.asset:
+  path: '/admin/content/gs-dam/{id}'
+  defaults:
+    _controller: '\Drupal\gs_dam\Controller\DamLibraryController::asset'
+    _title: 'Media asset'
+  requirements:
+    _permission: 'view gs dam library'
+    id: '\d+'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+gs_dam.picker:
+  path: '/admin/content/gs-dam/picker'
+  defaults:
+    _controller: '\Drupal\gs_dam\Controller\DamLibraryController::picker'
+    _title: 'Choose media'
+  requirements:
+    _permission: 'view gs dam library'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+gs_dam.rescan:
+  path: '/admin/content/gs-dam/rescan'
+  defaults:
+    _controller: '\Drupal\gs_dam\Controller\DamLibraryController::rescan'
+    _title: 'Rescan media'
+  requirements:
+    _permission: 'administer gs dam'
+    _csrf_token: 'TRUE'
+  options:
+    _admin_route: TRUE
+gs_dam.media:
+  path: '/media/dam/{hash}/{name}'
+  defaults:
+    _controller: '\Drupal\gs_dam\Controller\DamMediaController::serve'
+  requirements:
+    _access: 'TRUE'
+    hash: '[0-9a-f]{16}'
+    name: '[a-z0-9._-]{1,64}'
+gs_dam.lookup:
+  path: '/api/gs-dam/lookup'
+  defaults:
+    _controller: '\Drupal\gs_dam\Controller\DamMediaController::lookup'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]

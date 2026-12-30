@@ -1,0 +1,18 @@
+gs_wiki_front.index:
+  path: '/gs-wiki-front/v1/index'
+  defaults:
+    _controller: '\Drupal\gs_wiki_front\Controller\FragmentController::index'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+gs_wiki_front.page:
+  path: '/gs-wiki-front/v1/page/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_wiki_front\Controller\FragmentController::page'
+  requirements:
+    _access: 'TRUE'
+    slug: '[a-z0-9][a-z0-9\-]{0,160}'
+  options:
+    no_cache: TRUE

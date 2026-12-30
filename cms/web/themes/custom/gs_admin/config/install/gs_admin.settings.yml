@@ -1,0 +1,6 @@
+favicon:
+  use_default: false
+  path: 'themes/custom/gs_admin/favicon.svg'
+  mimetype: image/svg+xml
+logo:
+  use_default: true

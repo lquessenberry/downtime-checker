@@ -1,0 +1,18 @@
+gs_demo.demo:
+  path: '/demo/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_demo\Controller\DemoController::demo'
+    _title_callback: '\Drupal\gs_demo\Controller\DemoController::title'
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+  options:
+    _gs_admin_theme: landing
+gs_demo.data:
+  path: '/demo-data/{source}'
+  defaults:
+    _controller: '\Drupal\gs_demo\Controller\DemoController::data'
+  methods: [GET, HEAD]
+  requirements:
+    _permission: 'access content'
+    source: '[a-z][a-z\-]{0,30}'

@@ -1,0 +1,29 @@
+/* Tour start button in the gs_admin top bar, and Shepherd tips on dark admin. */
+.gs-tour-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.shepherd-element.drupal-tour {
+  max-width: 26rem;
+  color: var(--gs-fg, #e8eef3);
+  background: var(--gs-bg-raised, #121821);
+  border: 1px solid var(--gs-border, #2a3542);
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font-family: inherit;
+}
+
+.shepherd-element.drupal-tour .shepherd-title,
+.shepherd-element.drupal-tour .shepherd-text,
+.shepherd-element.drupal-tour .tour-progress {
+  color: inherit;
+}
+
+.shepherd-element.drupal-tour .shepherd-text a {
+  color: var(--gs-accent, #7ec8e3);
+}
+
+.shepherd-element.drupal-tour .shepherd-footer {
+  gap: 0.5rem;
+}

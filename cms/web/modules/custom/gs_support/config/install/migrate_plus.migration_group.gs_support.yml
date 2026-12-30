@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_support
+id: gs_support
+label: Global Status wiki and help
+description: Wiki pages (PyrateRadio wiki/, app docs/) and starter help articles (cms/scripts/build_support_seed.py).
+source_type: Repo JSON
+module: null
+shared_configuration: null

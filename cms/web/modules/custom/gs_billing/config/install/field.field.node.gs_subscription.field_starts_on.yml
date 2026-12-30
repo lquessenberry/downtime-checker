@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_starts_on
+  - node.type.gs_subscription
+  module:
+  - datetime
+id: node.gs_subscription.field_starts_on
+field_name: field_starts_on
+entity_type: node
+bundle: gs_subscription
+label: Started
+description: When the subscription began.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

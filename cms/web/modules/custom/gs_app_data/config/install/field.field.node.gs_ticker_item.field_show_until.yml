@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_show_until
+  - node.type.gs_ticker_item
+  module:
+  - datetime
+id: node.gs_ticker_item.field_show_until
+field_name: field_show_until
+entity_type: node
+bundle: gs_ticker_item
+label: Show until
+description: 'Last moment the message appears. Leave empty to keep it until it is paused. <span class="gs-more">Example: <code>2026-12-08 23:59</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

@@ -1,0 +1,13 @@
+gs_auth.soft_gate_settings:
+  title: 'Wiki soft gate'
+  description: 'Configure the donate/sign-up prompt for wiki map links, exempt roles/accounts/domains/layers, and CTA links.'
+  route_name: gs_auth.soft_gate_settings
+  parent: system.admin_config_system
+  weight: 20
+
+gs_auth.layer_permissions:
+  title: 'Layer access rules'
+  description: 'Set per-role and per-account access rules for individual map layers (e.g. noglobe-only users).'
+  route_name: gs_auth.layer_permissions
+  parent: gs_auth.soft_gate_settings
+  weight: 10

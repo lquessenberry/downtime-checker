@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_provider
+  module:
+  - jsonapi_extras
+id: node--gs_provider
+disabled: false
+path: provider
+resourceType: provider
+resourceFields:
+  field_notes:
+    fieldName: field_notes
+    publicName: field_notes
+    enhancer:
+      id: ''
+    disabled: true

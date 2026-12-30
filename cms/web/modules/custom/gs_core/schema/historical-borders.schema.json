@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/historical-borders.schema.json",
+  "title": "Historical borders year slider",
+  "description": "Snapshots of world borders for the year slider (aourednik/historical-basemaps, GPL-3.0). plans [\"free\"] means free tier only: never offer it in paid plans. Shipped by gs_app_data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "enabled", "layer_key", "label", "plans", "source", "base_path", "default_year", "include_present", "snapshots"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "enabled": { "type": "boolean" },
+    "layer_key": { "type": "string" },
+    "label": { "type": "string" },
+    "plans": { "type": "array", "minItems": 1, "items": { "enum": ["free", "all"] } },
+    "source": { "type": "object", "additionalProperties": false, "required": ["key", "licence", "credit", "url"],
+      "properties": { "key": { "type": "string" }, "licence": { "type": "string" }, "credit": { "type": "string" }, "url": { "type": ["string", "null"] } } },
+    "base_path": { "type": "string" },
+    "default_year": { "type": "integer" },
+    "include_present": { "type": "boolean" },
+    "snapshots": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["year", "label", "file"],
+      "properties": { "year": { "type": "integer" }, "label": { "type": "string" }, "file": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+\\.geojson$" } } } }
+  }
+}

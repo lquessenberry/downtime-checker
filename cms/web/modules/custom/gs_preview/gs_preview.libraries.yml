@@ -1,0 +1,10 @@
+pane:
+  css:
+    theme:
+      css/preview-pane.css: {}
+  js:
+    js/preview-pane.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

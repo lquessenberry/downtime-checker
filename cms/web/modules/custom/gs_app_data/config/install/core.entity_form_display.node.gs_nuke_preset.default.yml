@@ -1,0 +1,71 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_nuke_preset.field_burst_altitude_m
+  - field.field.node.gs_nuke_preset.field_burst_type
+  - field.field.node.gs_nuke_preset.field_machine_name
+  - field.field.node.gs_nuke_preset.field_notes
+  - field.field.node.gs_nuke_preset.field_status
+  - field.field.node.gs_nuke_preset.field_weight
+  - field.field.node.gs_nuke_preset.field_yield_kt
+  - node.type.gs_nuke_preset
+  module:
+  - options
+  - text
+id: node.gs_nuke_preset.default
+targetEntityType: node
+bundle: gs_nuke_preset
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_yield_kt:
+    type: number
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_burst_type:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_burst_altitude_m:
+    type: number
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

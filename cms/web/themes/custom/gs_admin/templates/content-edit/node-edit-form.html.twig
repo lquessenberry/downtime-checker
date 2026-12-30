@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * gs_admin: entity form, mobile first. One column on phones with the
+ * publishing meta below the content; from 64rem the meta is a sticky
+ * sidebar. The sticky action bar keeps Save in thumb reach.
+ */
+#}
+<div class="gs-entity-form">
+  <div class="gs-entity-form__main">
+    {{ form|without('advanced', 'actions') }}
+  </div>
+  <aside class="gs-entity-form__meta" aria-label="{{ 'Publishing details'|t }}">
+    {{ form.advanced }}
+  </aside>
+  <div class="gs-entity-form__actions gs-sticky-actions">
+    {{ form.actions }}
+  </div>
+</div>

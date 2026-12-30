@@ -1,0 +1,42 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+id: gs_wiring_topics
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- gs_wiring
+migration_group: gs_wiring
+label: Topics
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - seed/topics.json
+  item_selector: items
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: label
+    label: label
+    selector: label
+  ids:
+    id:
+      type: string
+process:
+  vid:
+    plugin: default_value
+    default_value: gs_topic
+  name: label
+  field_machine_name: id
+destination:
+  plugin: entity:taxonomy_term
+migration_dependencies:
+  required: []
+  optional: []

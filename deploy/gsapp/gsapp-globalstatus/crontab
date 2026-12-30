@@ -1,0 +1,2 @@
+*/5 * * * * su -s /bin/sh nobody -c "/usr/bin/php83 -q /usr/share/nginx/html/poll-runner.php aircraft" >> /var/log/gs-cron-aircraft.log 2>&1
+*/10 * * * * su -s /bin/sh nobody -c "/usr/bin/php83 -q /usr/share/nginx/html/poll-runner.php grid" >> /var/log/gs-cron-grid.log 2>&1

@@ -1,0 +1,12 @@
+landing:
+  css:
+    theme:
+      css/landing.css: {}
+  js:
+    js/hero.js: {}
+    js/play.js: {}
+    js/tour.js: {}
+    js/scenes.js: {}
+    js/replay.js: {}
+  dependencies:
+    - gs_support/portal

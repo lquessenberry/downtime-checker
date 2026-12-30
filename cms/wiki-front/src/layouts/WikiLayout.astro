@@ -1,0 +1,253 @@
+---
+import '../styles/wiki.css';
+import '../styles/brands.css';
+import '../styles/visual.css';
+import { brandFor } from '../brands.mjs';
+import { DOMAINS, isStagingHost } from '../lib/domain.mjs';
+import { jsonLdSafe } from '../lib/jsonld.mjs';
+
+const { title, domain, canonical, preview = false, description = '', ogImage = '', ogImageAlt = '' } = Astro.props;
+const brand = brandFor(domain);
+const previewQ = preview ? `brand_preview=${encodeURIComponent(domain)}` : '';
+const withPreview = (path) => preview ? `${path}${path.includes('?') ? '&' : '?'}${previewQ}` : path;
+const home = withPreview('/');
+const wiki = preview ? `/wiki?${previewQ}` : '/wiki';
+const news = preview ? `/news?${previewQ}` : '/news';
+const liveHost = domain === 'globalstatus.app' ? '' : `https://${domain}/`;
+const host = Astro.request.headers.get('host') || '';
+const staging = isStagingHost(host) || preview;
+const robots = staging ? 'noindex, nofollow' : 'index, follow';
+const metaDescription = description || brand.tagline || title;
+const sharePath = ogImage || '/modules/custom/gs_dam/assets/beauty/captures/globalstatus-flight-paths-atlantic-1920x1080.webp';
+const shareImage = sharePath.startsWith('http') ? sharePath : new URL(sharePath, canonical || Astro.url).href;
+const shareAlt = ogImageAlt || `${title} on ${brand.label}`;
+const navLinks = [
+  ...brand.liveLinks.map((link) => ({ title: link.title, url: liveHost ? `${liveHost}${link.hash}` : `/${link.hash}` })),
+  { title: 'News', url: news },
+  { title: 'Wiki', url: wiki, active: true },
+];
+const footerLinks = [
+  { title: brand.mapCta, url: domain === 'globalstatus.app' ? '/globe' : brand.mapUrl },
+  { title: 'News', url: news },
+  { title: 'Wiki', url: wiki },
+  ...brand.liveLinks.map((link) => ({ title: link.title, url: liveHost ? `${liveHost}${link.hash}` : `/${link.hash}` })),
+  { title: 'Pricing', url: withPreview('/pricing') },
+  { title: 'Methodology', url: `https://${domain}/methodology/` },
+  { title: 'Privacy', url: withPreview('/privacy') },
+  { title: 'Terms', url: withPreview('/terms') },
+  { title: 'Cookies', url: withPreview('/cookies') },
+  { title: 'About', url: withPreview('/about') },
+  { title: 'Contact', url: withPreview('/contact') },
+  ...(preview ? [{ title: 'All 9 themes', url: '/_theme-preview' }] : []),
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: brand.label,
+      url: `https://${domain}/`,
+    },
+    {
+      '@type': 'Article',
+      headline: title,
+      description: metaDescription,
+      url: canonical,
+      isPartOf: { '@type': 'WebSite', name: brand.label, url: `https://${domain}/` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: brand.label, item: `https://${domain}/` },
+        { '@type': 'ListItem', position: 2, name: 'Wiki', item: `https://${domain}/wiki` },
+        { '@type': 'ListItem', position: 3, name: title, item: canonical },
+      ],
+    },
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang="en" data-gs-brand={domain}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {brand.label}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta property="og:title" content={`${title} | ${brand.label}`} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | ${brand.label}`} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+    <script type="application/ld+json" set:html={jsonLdSafe(jsonLd)} />
+  </head>
+  <body data-gs-brand={domain}>
+    <a href="#main-content" class="gsb-skip">Skip to main content</a>
+    {preview && (
+      <div class="gsb-preview-bar" role="region" aria-label="Brand theme preview">
+        <div class="gsb-preview-bar__left">
+          <span class="gsb-preview-bar__tag">Staging preview</span>
+          <span>Viewing {brand.label} ({domain}) theme</span>
+        </div>
+        <div class="gsb-preview-bar__right">
+          <label for="gsb-pv-sel" class="visually-hidden">Switch brand theme</label>
+          <select id="gsb-pv-sel" data-gsb-preview-select>
+            {DOMAINS.map((item) => (
+              <option value={item} selected={item === domain}>{item}</option>
+            ))}
+          </select>
+          <a href="/_theme-preview">All 9 themes</a>
+          <a href={Astro.url.pathname}>Exit preview</a>
+        </div>
+      </div>
+    )}
+    <header class="gsb-header">
+      <div class="nav">
+        <a class="brand" href={home}>
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+            <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"></circle>
+            <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"></path>
+          </svg>
+          <span>{brand.label}</span>
+        </a>
+        <nav class="links" aria-label="Primary">
+          {navLinks.map((link) => (
+            <a href={link.url} class={link.active ? 'is-active' : undefined} aria-current={link.active ? 'page' : undefined}>{link.title}</a>
+          ))}
+        </nav>
+        <div class="nav-actions">
+          <a class="signin" href={withPreview(brand.actionUrl.startsWith('/') ? brand.actionUrl : brand.actionUrl)}>{brand.actionLabel}</a>
+          <a class="open" href={domain === 'globalstatus.app' ? '/globe' : brand.mapUrl}>{brand.mapCta}</a>
+          <button class="gsb-menu-btn" type="button" data-gsb-menu-toggle aria-expanded="false" aria-controls="gsb-mobile-menu" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 5.5h14M3 10h14M3 14.5h14"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="gsb-mobile-menu" class="gsb-mobile-drawer" data-gsb-menu-drawer aria-label="Mobile navigation">
+        {navLinks.map((link) => (
+          <a href={link.url} class={link.active ? 'is-active' : undefined}>{link.title}</a>
+        ))}
+        <a href={brand.actionUrl}>{brand.actionLabel}</a>
+        <a href={domain === 'globalstatus.app' ? '/globe' : brand.mapUrl}>{brand.mapCta}</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <div class="gsb-shell gsb-shell--visual">
+        <slot />
+      </div>
+    </main>
+    <dialog class="gs-demo-modal" data-gs-demo-modal>
+      <form method="dialog"><button type="submit">Close</button></form>
+      <video controls playsinline preload="none"></video>
+    </dialog>
+    <footer class="brand-foot" role="contentinfo">
+      <div class="wrap">
+        <div>
+          <a class="foot-brand" href={home}>
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+              <circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"></circle>
+              <path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"></path>
+            </svg>
+            <span>{brand.label}</span>
+          </a>
+          {brand.tagline && <p class="foot-line">{brand.tagline}</p>}
+        </div>
+        <ul class="foot-links">
+          {footerLinks.map((link) => (
+            <li><a href={link.url}>{link.title}</a></li>
+          ))}
+        </ul>
+        {brand.footerNote && <p class="foot-note">{brand.footerNote}</p>}
+      </div>
+    </footer>
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('[data-gsb-menu-toggle]');
+        var drawer = document.querySelector('[data-gsb-menu-drawer]');
+        if (btn && drawer) {
+          btn.addEventListener('click', function () {
+            var open = drawer.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+        var sel = document.querySelector('[data-gsb-preview-select]');
+        if (sel) {
+          sel.addEventListener('change', function () {
+            var d = sel.value;
+            if (!d) return;
+            var u = new URL(window.location.href);
+            u.searchParams.set('brand_preview', d);
+            window.location.href = u.toString();
+          });
+        }
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-gs-demo]');
+          if (!btn) return;
+          ev.preventDefault();
+          var dialog = document.querySelector('[data-gs-demo-modal]');
+          if (!dialog) return;
+          var video = dialog.querySelector('video');
+          video.removeAttribute('autoplay');
+          video.src = btn.getAttribute('data-gs-demo') || '';
+          dialog.showModal();
+        });
+        var form = document.querySelector('[data-wiki-search]');
+        if (!form) return;
+        var input = form.querySelector('input[type="search"]');
+        var status = form.querySelector('[data-wiki-search-status]');
+        var results = form.querySelector('[data-wiki-search-results]');
+        var domain = form.getAttribute('data-search-domain') || 'globalstatus.app';
+        function show(msg) { status.hidden = false; status.textContent = msg; }
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var q = (input.value || '').trim();
+          results.hidden = true;
+          results.innerHTML = '';
+          if (!q) { show('Enter a search term.'); return; }
+          show('Searching…');
+          fetch('/api/gs-search?q=' + encodeURIComponent(q) + '&type=gs_wiki_page&domain=' + encodeURIComponent(domain) + '&limit=20', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+            .then(function (res) { if (!res.ok) throw new Error('unavailable'); return res.json(); })
+            .then(function (data) {
+              var hits = Array.isArray(data.hits) ? data.hits : [];
+              if (!hits.length) { show('No wiki pages matched that search.'); return; }
+              status.hidden = true;
+              results.hidden = false;
+              var ul = document.createElement('ul');
+              ul.className = 'wiki-list';
+              hits.forEach(function (hit) {
+                var slug = hit.machine_name || '';
+                if (!slug) return;
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = hit.wiki_url || ('/wiki/' + encodeURIComponent(slug));
+                a.textContent = hit.title || slug;
+                li.appendChild(a);
+                if (hit.go_url) {
+                  var map = document.createElement('a');
+                  map.href = hit.go_url;
+                  map.textContent = ' Open map';
+                  li.appendChild(map);
+                }
+                ul.appendChild(li);
+              });
+              results.appendChild(ul);
+            })
+            .catch(function () {
+              show('Search is unavailable right now. The wiki list below is still complete.');
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>

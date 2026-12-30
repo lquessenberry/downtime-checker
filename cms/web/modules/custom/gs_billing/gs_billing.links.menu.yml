@@ -1,0 +1,15 @@
+gs_billing.revenue:
+  title: 'Subscriptions and revenue'
+  description: 'Monthly recurring revenue, subscribers by plan, open invoices, sign-ups and churn in the last 30 days.'
+  route_name: gs_billing.revenue
+  parent: system.admin_reports
+gs_billing.settings:
+  title: 'Billing settings'
+  description: 'Payment method for new sign-ups (test or manual) and the grace period for unpaid invoices.'
+  route_name: gs_billing.settings
+  parent: system.admin_config_services
+gs_billing.stub_console:
+  title: 'Stripe stub test console'
+  description: 'Fire test checkout, renewal, failed payment, plan switch and cancel events for a user, and reset test subscriptions. Stub mode only.'
+  route_name: gs_billing.stub_console
+  parent: system.admin_config_system

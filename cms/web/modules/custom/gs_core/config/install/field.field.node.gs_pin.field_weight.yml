@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weight
+  - node.type.gs_pin
+id: node.gs_pin.field_weight
+field_name: field_weight
+entity_type: node
+bundle: gs_pin
+label: Order in its layer
+description: 'The pin&#039;s position in its layer&#039;s list. Lower numbers come first; the import keeps the app&#039;s original order. <span class="gs-more">Example: <code>0</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

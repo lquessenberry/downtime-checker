@@ -1,0 +1,16 @@
+services:
+  gs_search.meili_client:
+    class: Drupal\gs_search\MeiliClient
+    arguments: ['@state', '@logger.factory']
+  gs_search.document_builder:
+    class: Drupal\gs_search\SearchDocumentBuilder
+    arguments: ['@entity_type.manager', '@state']
+  gs_search.access_filter:
+    class: Drupal\gs_search\SearchAccessFilter
+    arguments: ['@current_user']
+  gs_search.indexer:
+    class: Drupal\gs_search\SearchIndexer
+    arguments: ['@entity_type.manager', '@database', '@gs_search.meili_client', '@gs_search.document_builder', '@state', '@logger.factory']
+  gs_search.importer:
+    class: Drupal\gs_search\ContentImporter
+    arguments: ['@entity_type.manager', '@database', '@state', '@logger.factory']

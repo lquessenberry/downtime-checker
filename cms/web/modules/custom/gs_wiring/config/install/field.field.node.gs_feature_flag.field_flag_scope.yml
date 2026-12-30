@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_flag_scope
+  - node.type.gs_feature_flag
+  module:
+  - options
+id: node.gs_feature_flag.field_flag_scope
+field_name: field_flag_scope
+entity_type: node
+bundle: gs_feature_flag
+label: Scope
+description: 'Which part of the system reads the flag. &#039;Staging app only&#039; never reaches production. <span class="gs-more">Example: <code>app</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

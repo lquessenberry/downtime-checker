@@ -1,0 +1,42 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.taxonomy_term.gs_license.field_commercial_use
+  - field.field.taxonomy_term.gs_license.field_machine_name
+  - field.field.taxonomy_term.gs_license.field_url
+  - taxonomy.vocabulary.gs_license
+  module:
+  - link
+id: taxonomy_term.gs_license.default
+targetEntityType: taxonomy_term
+bundle: gs_license
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_commercial_use:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_url:
+    type: link_default
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

@@ -1,0 +1,24 @@
+{# Public product shell: landings, pricing, subscribe. No admin drawer. #}
+<div class="gs-landing-shell">
+  <header class="gs-landing-bar" role="banner">
+    <a class="gs-brand" href="{{ path('gs_marketing.landing', {slug: 'global-status'}) }}">
+      <img class="gs-brand__mark" src="{{ gs_logo }}" alt="" width="22" height="22">
+      <span class="gs-brand__name">{{ 'Global Status'|t }}</span>
+    </a>
+    <nav class="gs-landing-bar__nav" aria-label="{{ 'Product'|t }}">
+      {% set here = path('<current>') %}
+      <a href="{{ path('gs_marketing.landing', {slug: 'global-status'}) }}"{% if here == '/l/global-status' or here == '/' %} aria-current="page"{% endif %}>{{ 'Globe'|t }}</a>
+      <a href="{{ path('gs_marketing.landing', {slug: 'nuclear'}) }}"{% if here == '/l/nuclear' %} aria-current="page"{% endif %}>{{ 'Nuclear'|t }}</a>
+      <a href="{{ path('gs_marketing.landing', {slug: 'live-map'}) }}"{% if here == '/l/live-map' %} aria-current="page"{% endif %}>{{ 'Live map'|t }}</a>
+      <a href="{{ path('gs_billing.pricing') }}"{% if here == '/pricing' %} aria-current="page"{% endif %}>{{ 'Plans'|t }}</a>
+    </nav>
+    <a class="gs-landing-bar__cta" href="{{ path('gs_billing.subscribe', {slug: 'supporter-monthly'}) }}">{{ 'Start trial'|t }}</a>
+  </header>
+  <main class="gs-landing-shell__main">
+    <a id="main-content" tabindex="-1"></a>
+    {% if page.highlighted %}
+      <div class="gs-messages-region">{{ page.highlighted }}</div>
+    {% endif %}
+    {{ page.content }}
+  </main>
+</div>

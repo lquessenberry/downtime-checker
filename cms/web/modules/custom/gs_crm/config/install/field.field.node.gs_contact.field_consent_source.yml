@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_consent_source
+  - node.type.gs_contact
+id: node.gs_contact.field_consent_source
+field_name: field_consent_source
+entity_type: node
+bundle: gs_contact
+label: Consent source
+description: 'Where they opted in: the form or page, so we can prove it. <span class="gs-more">Example: <code>form:storm-briefing</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Latin America Emblem — Iberian Overseas Route, Castile &amp; Portugal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8e1b1b"/><stop offset="100%" stop-color="#4d0d0d"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e39c"/><stop offset="50%" stop-color="#d4a438"/><stop offset="100%" stop-color="#9e731e"/></linearGradient>
+    <clipPath id="shieldClip"><path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/></clipPath>
+  </defs>
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+<rect x="24" y="20" width="192" height="60" fill="#f1bf00"/>
+<rect x="24" y="190" width="192" height="70" fill="#f1bf00"/>
+<g fill="#f3d36b" stroke="#5c4210" stroke-width="2"><rect x="78" y="104" width="84" height="66"/><rect x="72" y="90" width="18" height="20"/><rect x="111" y="84" width="18" height="26"/><rect x="150" y="90" width="18" height="20"/><path d="M108,170 L108,140 Q120,126 132,140 L132,170 Z" fill="#4d0d0d"/></g>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#f3d98a" stroke-width="1.5" opacity="0.8"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f3d98a">Iberian Route</text>
+</svg>

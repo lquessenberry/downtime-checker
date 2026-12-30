@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/amfm-links.schema.json",
+  "title": "AM FM station links",
+  "description": "Website and listen-live links for stations on the AM FM towers layer, entered by editors from each station's own site. Rows match amfm.json by country, city and name, or add a station. Shipped by gs_app_data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "playlist", "stations"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "playlist": { "type": "string" },
+    "stations": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "city", "country", "band", "frequency", "website", "stream"],
+      "properties": { "key": { "type": "string" }, "name": { "type": "string", "minLength": 1 }, "city": { "type": "string" },
+        "country": { "type": "string" }, "band": { "enum": ["fm", "am", "hd", "dab", "online"] },
+        "frequency": { "type": ["string", "null"] },
+        "website": { "type": ["string", "null"], "pattern": "^https?://" },
+        "stream": { "type": ["string", "null"], "pattern": "^https?://" } } } }
+  }
+}

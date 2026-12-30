@@ -1,0 +1,8 @@
+tour:
+  css:
+    theme:
+      css/tour.css: {}
+
+third_party:
+  js:
+    js/third-party.js: { minified: true, weight: -2, preprocess: false }

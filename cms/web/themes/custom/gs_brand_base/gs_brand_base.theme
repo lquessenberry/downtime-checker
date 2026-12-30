@@ -1,0 +1,409 @@
+<?php
+
+/**
+ * @file
+ * Shared preprocess hooks and theme suggestions for Global Status brand themes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+
+/**
+ * Resolves the active brand payload via gs_brand_theme if available.
+ *
+ * @return array<string, mixed>
+ */
+function _gs_brand_base_context(): array {
+  if (\Drupal::hasService('gs_brand_theme.catalog')) {
+    return \Drupal::service('gs_brand_theme.catalog')->buildThemeContext(\Drupal::request(), \Drupal::currentUser());
+  }
+  return [
+    'domain' => 'globalstatus.app',
+    'label' => 'Global Status',
+    'short' => 'Global Status',
+    'theme' => 'gs_brand_globalstatus',
+    'tagline' => 'Satellites, flights, ships, mesh, disasters, power, and radio. Public layers are on when you arrive.',
+    'map_url' => '/globe',
+    'map_cta' => 'Launch the globe',
+    'action_mode' => 'signin',
+    'action_label' => 'Sign in',
+    'action_url' => '/user/login',
+    'nav_links' => [
+      ['title' => 'Live layers', 'url' => '/#layers', 'active' => FALSE],
+      ['title' => 'Tools and sims', 'url' => '/#tools', 'active' => FALSE],
+      ['title' => 'Radio and mesh', 'url' => '/#radio', 'active' => FALSE],
+      ['title' => 'News', 'url' => '/news', 'active' => FALSE],
+      ['title' => 'Wiki', 'url' => '/wiki', 'active' => FALSE],
+    ],
+    'footer_links' => [
+      ['title' => 'News', 'url' => '/news'],
+      ['title' => 'Wiki', 'url' => '/wiki'],
+      ['title' => 'Methodology', 'url' => '/methodology/'],
+      ['title' => 'Privacy', 'url' => '/privacy'],
+      ['title' => 'Terms', 'url' => '/terms'],
+    ],
+    'footer_note' => '',
+    'is_preview' => FALSE,
+    'preview_allowed' => FALSE,
+    'preview_exit_url' => '/',
+    'preview_domains' => [],
+    'hero_plate' => '',
+    'hero_h1_lines' => [],
+    'hero_accent' => '',
+    'hero_sub' => '',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function gs_brand_base_preprocess_html(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $variables['brand'] = $brand;
+  $variables['attributes']['data-gs-brand'] = $brand['domain'];
+  if (function_exists('gs_dam_visual_enabled') && gs_dam_visual_enabled()) {
+    $variables['attributes']['data-gs-visual'] = '1';
+  }
+  // gs_ads appends its generic gs-legal-foot footer through page_bottom. Brand
+  // themes render one branded .brand-foot that now carries those legal links,
+  // so drop the duplicate here (theme alter hooks are not reliable for page_bottom).
+  if (isset($variables['page_bottom']['gs_ads_footer'])) {
+    unset($variables['page_bottom']['gs_ads_footer']);
+  }
+  if (!empty($brand['is_preview'])) {
+    $variables['attributes']['data-gs-brand-preview'] = '1';
+  }
+  if (isset($variables['head_title']) && is_array($variables['head_title'])) {
+    $variables['head_title']['name'] = $brand['label'];
+  }
+  // Cache separately per host, theme, and staging preview query param.
+  $variables['#cache']['contexts'][] = 'url.site';
+  $variables['#cache']['contexts'][] = 'theme';
+  $variables['#cache']['contexts'][] = 'url.query_args:brand_preview';
+
+  $variables['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => ['name' => 'theme-color', 'content' => '#0B1120'],
+    ],
+    'gs_brand_theme_color',
+  ];
+
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $path = \Drupal::request()->getPathInfo();
+  $host = \Drupal::request()->getHost();
+  $domain = \Drupal\gs_digest\DomainRegistry::domainFromHost($host) ?: (string) ($brand['domain'] ?? 'globalstatus.app');
+  $title = is_array($variables['head_title'] ?? NULL) ? implode(' | ', array_filter($variables['head_title'])) : (string) ($brand['label'] ?? 'Wiki');
+  $canonical = '';
+  $description = (string) ($brand['tagline'] ?? $title);
+  $ogType = 'website';
+  if (str_starts_with($path, '/wiki')) {
+    $canonical = 'https://' . $domain . $path;
+    $ogType = 'article';
+    if (preg_match('#^/wiki/([a-z0-9][a-z0-9\-]{0,160})$#', $path, $m) && \Drupal::hasService('gs_digest.reader')) {
+      $page = \Drupal::service('gs_digest.reader')->loadWikiPage($m[1]);
+      $allowed = is_array($page) && class_exists(\Drupal\gs_digest\WikiAccess::class) && \Drupal\gs_digest\WikiAccess::canView($page);
+      if ($allowed) {
+        $canonical = \Drupal\gs_digest\PublicSeo::wikiCanonical($page);
+        $description = \Drupal\gs_digest\PublicSeo::description((string) (($page['framing_note'] ?? '') ?: ($page['body_md'] ?? '')), (string) $page['title']);
+        $title = (string) $page['title'] . ' | ' . ($brand['label'] ?? $domain);
+      }
+      elseif (is_array($page)) {
+        // Denied wiki responses must not repeat the staff title or body.
+        $title = 'Wiki | ' . ($brand['label'] ?? $domain);
+        $description = 'Wiki';
+        $canonical = 'https://' . $domain . '/wiki';
+      }
+    }
+  }
+  elseif (str_starts_with($path, '/news')) {
+    $canonical = 'https://' . $domain . $path;
+    $ogType = 'article';
+    $description = \Drupal\gs_digest\PublicSeo::description($description, $title);
+  }
+  if ($canonical !== '') {
+    $variables['gs_seo_canonical'] = $canonical;
+    $variables['gs_seo_description'] = $description;
+    $variables['gs_seo_og_type'] = $ogType;
+    $variables['gs_seo_jsonld'] = json_encode([
+      '@context' => 'https://schema.org',
+      '@graph' => [
+        ['@type' => 'WebSite', 'name' => $brand['label'] ?? $domain, 'url' => 'https://' . $domain . '/'],
+        ['@type' => $ogType === 'article' ? 'Article' : 'WebPage', 'headline' => $title, 'description' => $description, 'url' => $canonical],
+        ['@type' => 'BreadcrumbList', 'itemListElement' => [
+          ['@type' => 'ListItem', 'position' => 1, 'name' => $brand['label'] ?? $domain, 'item' => 'https://' . $domain . '/'],
+          ['@type' => 'ListItem', 'position' => 2, 'name' => str_starts_with($path, '/news') ? 'News' : 'Wiki', 'item' => 'https://' . $domain . (str_starts_with($path, '/news') ? '/news' : '/wiki')],
+          ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => $canonical],
+        ]],
+      ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+    $variables['#cache']['contexts'][] = 'url.path';
+  }
+  unset($route);
+
+  // Use each domain's own favicon (No Globe carries its custom favicon on live).
+  $favicon = $brand['domain'] === 'noglobe.app'
+    ? 'https://gsapp-noglobe.fly.dev/favicon.png?v=ng20261225a'
+    : '/' . \Drupal::theme()->getActiveTheme()->getPath() . '/favicon.svg';
+  $variables['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'icon',
+        'href' => $favicon,
+        'type' => str_ends_with($favicon, '.svg') ? 'image/svg+xml' : 'image/png',
+      ],
+    ],
+    'gs_brand_favicon',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function gs_brand_base_preprocess_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $variables['brand'] = $brand;
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'wiki');
+  $shot = _gs_brand_base_visual_shot($brand, 'wiki');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'wiki';
+  $path = \Drupal::request()->getPathInfo();
+  $variables['current_path'] = $path;
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $variables['is_home_route'] = in_array($route, ['gs_brand_theme.home', 'gs_start.page', 'gs_apps.home'], TRUE) || $path === '/' || $path === '/start';
+  $variables['is_auth_route'] = in_array($route, ['user.login', 'user.pass', 'user.register', 'user.reset', 'user.reset.form', 'user.reset.login'], TRUE) && \Drupal::currentUser()->isAnonymous();
+  $variables['is_flush_route'] = $variables['is_home_route'] || in_array($route, [
+    'gs_digest.news_index',
+    'gs_digest.news_domain',
+    'gs_digest.news_digest',
+    'gs_digest.news_digest_slug',
+    'gs_digest.wiki_domain',
+    'gs_support.wiki',
+    'gs_support.wiki_page',
+  ], TRUE);
+  $variables['#cache']['contexts'][] = 'url.site';
+  $variables['#cache']['contexts'][] = 'theme';
+  $variables['#cache']['contexts'][] = 'url.query_args:brand_preview';
+  $variables['#cache']['contexts'][] = 'url.path';
+  $variables['#cache']['contexts'][] = 'user.roles:authenticated';
+}
+
+/**
+ * Implements hook_theme_suggestions_page_alter().
+ */
+function gs_brand_base_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $auth_routes = ['user.login', 'user.pass', 'user.register', 'user.reset', 'user.reset.form', 'user.reset.login'];
+  if (in_array($route, $auth_routes, TRUE) && \Drupal::currentUser()->isAnonymous()) {
+    $suggestions[] = 'page__gs_auth';
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function gs_brand_base_preprocess_node(array &$variables): void {
+  $variables['brand'] = _gs_brand_base_context();
+  $node = $variables['node'];
+  if ($node->bundle() === 'gs_news_digest' && \Drupal::hasService('gs_digest.reader')) {
+    $domain = (string) ($node->hasField('field_digest_domain_key') ? $node->get('field_digest_domain_key')->value : '');
+    $date = (string) ($node->hasField('field_digest_date') ? $node->get('field_digest_date')->value : '');
+    if ($domain !== '' && $date !== '') {
+      $variables['digest_canonical_path'] = '/news/' . $domain . '/' . $date;
+    }
+  }
+  elseif ($node->bundle() === 'gs_wiki_page') {
+    $slug = (string) ($node->hasField('field_slug') ? $node->get('field_slug')->value : '');
+    if ($slug !== '') {
+      $variables['wiki_canonical_path'] = '/wiki/' . $slug;
+    }
+  }
+}
+
+/**
+ * Whether the current route's main content already renders its own H1.
+ *
+ * News, wiki, legal, home, and theme-preview templates each print a styled
+ * <h1>, so the plain Drupal page-title block above them repeated the title
+ * and produced two H1s. On those routes the page-title block is dropped and
+ * the template's own H1 stays the single accessible heading.
+ */
+function _gs_brand_base_content_has_own_h1(): bool {
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $own = [
+    'gs_digest.news',
+    'gs_digest.news_domain',
+    'gs_digest.news_digest',
+    'gs_digest.news_slug',
+    'gs_digest.wiki',
+    'gs_digest.wiki_domain',
+    'gs_digest.wiki_page',
+    'gs_support.wiki',
+    'gs_support.wiki_page',
+    'gs_marketing.landing',
+    'gs_brand_theme.home',
+    'gs_brand_theme.preview',
+    'gs_quietearth.home',
+    'gs_apps.privacy',
+    'gs_apps.terms',
+    'gs_ads.page_privacy',
+    'gs_ads.page_terms',
+    'gs_ads.page_cookies',
+    'gs_ads.page_about',
+    'gs_ads.page_contact',
+  ];
+  if (in_array($route, $own, TRUE)) {
+    return TRUE;
+  }
+  if ($route === 'entity.node.canonical') {
+    $node = \Drupal::routeMatch()->getParameter('node');
+    if (is_numeric($node)) {
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($node);
+    }
+    if ($node instanceof \Drupal\node\NodeInterface) {
+      return in_array($node->bundle(), ['gs_news_digest', 'gs_wiki_page', 'gs_digest_entry'], TRUE);
+    }
+  }
+  return FALSE;
+}
+
+/**
+ * Implements hook_preprocess_block().
+ *
+ * Flags the page-title block for removal when the content supplies its own H1.
+ */
+function gs_brand_base_preprocess_block(array &$variables): void {
+  if (($variables['plugin_id'] ?? '') === 'page_title_block' && _gs_brand_base_content_has_own_h1()) {
+    $variables['gsb_hide_page_title'] = TRUE;
+  }
+  $variables['#cache']['contexts'][] = 'route';
+}
+
+/**
+ * Implements hook_page_bottom_alter().
+ *
+ * gs_ads appends a second, generic "gs-legal-foot" footer (Global Status text,
+ * links without brand_preview) after the branded .brand-foot. Its Cookies,
+ * About, and Contact links are merged into the branded footer by
+ * BrandCatalog::buildThemeContext(), so the duplicate is removed in preprocess_html() and each
+ * domain keeps a single footer in its own branding.
+ */
+function gs_brand_base_page_bottom_alter(array &$page_bottom): void {
+  unset($page_bottom['gs_ads_footer']);
+}
+
+/**
+ * Hero URL for the opt-in visual system. Empty when the flag is off.
+ *
+ * @param array<string, mixed> $brand
+ */
+function _gs_brand_base_visual_hero(array $brand, string $section = 'wiki'): string {
+  if (!function_exists('gs_dam_visual_enabled') || !gs_dam_visual_enabled()) {
+    return '';
+  }
+  return _gs_brand_base_visual_shot($brand, $section)['webp'];
+}
+
+/**
+ * Subject-matched beauty shot. New files land in shots.json.
+ *
+ * @param array<string, mixed> $brand
+ * @return array{webp:string,alt:string,crop:string}
+ */
+function _gs_brand_base_visual_shot(array $brand, string $section = 'wiki'): array {
+  $domain = (string) ($brand['domain'] ?? 'globalstatus.app');
+  $path = DRUPAL_ROOT . '/modules/custom/gs_dam/shots.json';
+  $map = is_file($path) ? json_decode((string) file_get_contents($path), TRUE) : [];
+  $sections = is_array($map['sections'] ?? NULL) ? $map['sections'] : [];
+  $domains = is_array($map['domains'] ?? NULL) ? $map['domains'] : [];
+  $row = $sections[$section] ?? $sections['wiki'] ?? [];
+  if (($section === 'wiki' || $section === 'wiki-index') && isset($domains[$domain])) {
+    $rule = $domains[$domain];
+    if (is_string($rule) && isset($sections[$rule])) {
+      $row = $sections[$rule];
+    }
+    elseif (is_array($rule)) {
+      $row = $rule;
+    }
+  }
+  if ($domain === 'quietearth.app' && isset($domains['quietearth.app']) && is_array($domains['quietearth.app'])) {
+    $row = $domains['quietearth.app'];
+  }
+  $base = (string) ($map['base'] ?? '/modules/custom/gs_dam/assets/beauty/');
+  $file = (string) ($row['file'] ?? '');
+  $stem = (string) ($row['stem'] ?? '');
+  $webp = $file !== '' ? $base . $file : ($stem !== '' ? $base . $stem . '-wide.webp' : '');
+  return [
+    'webp' => $webp,
+    'alt' => (string) ($row['alt'] ?? (($brand['label'] ?? 'Global Status') . ' live map')),
+    'crop' => (string) ($row['crop'] ?? 'map'),
+  ];
+}
+
+/**
+ * Map a wiki entry type onto a visual section.
+ */
+function _gs_brand_base_visual_section(string $entryType, string $space = ''): string {
+  $type = strtolower($entryType);
+  return match (TRUE) {
+    str_contains($type, 'person') => 'person',
+    str_contains($type, 'place') => 'place',
+    str_contains($type, 'layer') || str_contains($type, 'feature') => 'layer',
+    str_contains($type, 'event') || str_contains(strtolower($space), 'sim') => 'simulation',
+    str_contains(strtolower($space), 'news') => 'news',
+    default => 'wiki',
+  };
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for digest wiki templates.
+ */
+function gs_brand_base_preprocess_gs_digest_wiki_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $section = _gs_brand_base_visual_section((string) ($variables['entry_type_label'] ?? ''), (string) ($variables['space_label'] ?? ''));
+  $shot = _gs_brand_base_visual_shot($brand, $section);
+  $hero = '';
+  foreach ($variables['map_references'] ?? [] as $ref) {
+    if (!empty($ref['screenshot_url'])) {
+      $hero = (string) $ref['screenshot_url'];
+      $shot['alt'] = (string) ($ref['screenshot_alt'] ?? $shot['alt']);
+      $shot['crop'] = 'map';
+      break;
+    }
+  }
+  if ($section === 'simulation' && $hero !== '' && !preg_match('/quake|earthquake|seismic|hazard|globalsims|simulator/i', $hero . ' ' . $shot['alt'])) {
+    $hero = '';
+    $shot = _gs_brand_base_visual_shot($brand, 'simulation');
+  }
+  $variables['gs_visual_hero'] = (function_exists('gs_dam_visual_enabled') && gs_dam_visual_enabled()) ? ($hero !== '' ? $hero : $shot['webp']) : '';
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = $section;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for the wiki index.
+ */
+function gs_brand_base_preprocess_gs_digest_wiki_index(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $shot = _gs_brand_base_visual_shot($brand, 'wiki');
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'wiki');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'wiki-index';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for news pages.
+ */
+function gs_brand_base_preprocess_gs_digest_news_page(array &$variables): void {
+  $brand = _gs_brand_base_context();
+  $shot = _gs_brand_base_visual_shot($brand, 'news');
+  $variables['gs_visual_hero'] = _gs_brand_base_visual_hero($brand, 'news');
+  $variables['gs_visual_hero_alt'] = $shot['alt'];
+  $variables['gs_visual_crop'] = $shot['crop'];
+  $variables['gs_visual_section'] = 'news';
+}

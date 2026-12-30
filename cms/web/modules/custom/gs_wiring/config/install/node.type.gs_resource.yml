@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: Resource (library)
+type: gs_resource
+description: 'A reference site from Lee''s textweb knowledge commons: news, government, science and survival resources, with a mirroring tier.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -11,6 +11,8 @@ RUN apt-get update \
 WORKDIR /app
 COPY globalstatus/ /app/
 COPY nginx.gsa.conf /etc/nginx/conf.d/gsa.conf
+COPY scripts/gs-cms-proxy.conf /etc/nginx/gs-cms-proxy.conf
+COPY scripts/gs-cms-proxy-private.conf /etc/nginx/gs-cms-proxy-private.conf
 COPY scripts/gsa-php-fpm.conf /usr/local/etc/php-fpm.d/zz-gsa.conf
 COPY scripts/gsa-start.sh /usr/local/bin/gsa-start.sh
 RUN chmod -R a+rwX /app/data \

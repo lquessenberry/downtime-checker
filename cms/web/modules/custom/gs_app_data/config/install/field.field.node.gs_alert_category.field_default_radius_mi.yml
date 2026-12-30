@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_default_radius_mi
+  - node.type.gs_alert_category
+id: node.gs_alert_category.field_default_radius_mi
+field_name: field_default_radius_mi
+entity_type: node
+bundle: gs_alert_category
+label: Alert distance (miles)
+description: 'Alert only for events within this distance of the visitor, unless they change it. <span class="gs-more">Example: <code>50</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 1
+  max: 5000
+  prefix: ''
+  suffix: ''
+field_type: integer

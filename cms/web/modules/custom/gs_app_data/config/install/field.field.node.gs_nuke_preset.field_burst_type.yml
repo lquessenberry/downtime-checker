@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_burst_type
+  - node.type.gs_nuke_preset
+  module:
+  - options
+id: node.gs_nuke_preset.field_burst_type
+field_name: field_burst_type
+entity_type: node
+bundle: gs_nuke_preset
+label: Burst type
+description: 'The default for this weapon; visitors can switch. Airburst: above the ground, wider blast, little fallout. Ground burst: at the surface, smaller rings, heavy fallout. <span class="gs-more">The simulator sets each ring&#039;s radius from the yield, this burst type and the burst height. Example: <code>air</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

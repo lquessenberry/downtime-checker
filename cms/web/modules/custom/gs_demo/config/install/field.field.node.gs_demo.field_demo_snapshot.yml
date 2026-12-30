@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_demo_snapshot
+  - node.type.gs_demo
+id: node.gs_demo.field_demo_snapshot
+field_name: field_demo_snapshot
+entity_type: node
+bundle: gs_demo
+label: 'Recorded snapshot'
+description: 'Name of the recorded snapshot used when the live cache does not answer (snapshots/<name>.json). Empty uses the data source name.'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

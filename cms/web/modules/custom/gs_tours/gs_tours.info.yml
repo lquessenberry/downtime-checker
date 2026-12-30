@@ -1,0 +1,8 @@
+name: 'Global Status guided tours'
+type: module
+description: 'Ships Tour config for the Global Status CMS admin (dashboard, content lists, wiring, CRM, billing, marketing, mail, support, licences, people, reports) and a start button in the gs_admin top bar.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - tour:tour
+  - gs_core:gs_core

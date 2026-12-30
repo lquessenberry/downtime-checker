@@ -1,0 +1,31 @@
+.gs-ma, .gs-ma-table {
+  background: #04070d;
+  color: #d7f6ff;
+}
+.gs-ma-banner {
+  border: 1px solid #3cf0ff;
+  padding: 0.75rem 1rem;
+  background: #060e18;
+  color: #f0c14a;
+}
+.gs-ma-table th { color: #3cf0ff; }
+.gs-ma-node {
+  display: inline-block;
+  min-width: 8rem;
+  margin: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: #060e18;
+  border: 1px solid #3cf0ff;
+  color: #d7f6ff;
+  box-shadow: 0 0 12px rgba(60, 240, 255, 0.25);
+}
+.gs-ma-node.delay { border-color: #f0c14a; }
+.gs-ma-node.decision { border-color: #ff3b6b; }
+.gs-ma-node.action { border-color: #3dff9a; }
+.gs-ma-campaign {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  background: #060e18;
+  border: 1px solid rgba(60, 240, 255, 0.35);
+}

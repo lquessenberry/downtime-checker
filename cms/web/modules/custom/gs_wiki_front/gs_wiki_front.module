@@ -1,0 +1,102 @@
+<?php
+
+/**
+ * @file
+ * Invalidates the Astro wiki page cache when Drupal wiki content changes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_wiki_front_entity_insert(EntityInterface $entity): void {
+  _gs_wiki_front_invalidate_entity($entity, 'insert');
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_wiki_front_entity_update(EntityInterface $entity): void {
+  _gs_wiki_front_invalidate_entity($entity, 'update');
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_wiki_front_entity_delete(EntityInterface $entity): void {
+  _gs_wiki_front_invalidate_entity($entity, 'delete');
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Digest writes already fire entity hooks. Cron only refreshes the listing.
+ */
+function gs_wiki_front_cron(): void {
+  if (!\Drupal::hasService('gs_wiki_front.cache_invalidator')) {
+    return;
+  }
+  \Drupal::service('gs_wiki_front.cache_invalidator')->purge(_gs_wiki_front_listing_paths(), 'digest_cron');
+}
+
+/**
+ * @return list<string>
+ */
+function _gs_wiki_front_listing_paths(): array {
+  return ['/wiki', '/wiki/', '/wiki/domain/globalstatus.app'];
+}
+
+/**
+ * Purge wiki cache entries related to a changed node.
+ */
+function _gs_wiki_front_invalidate_entity(EntityInterface $entity, string $op): void {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return;
+  }
+  $bundle = $entity->bundle();
+  if (!in_array($bundle, ['gs_wiki_page', 'gs_wiki_reference', 'gs_news_digest', 'gs_digest_entry'], TRUE)) {
+    return;
+  }
+  if (!\Drupal::hasService('gs_wiki_front.cache_invalidator')) {
+    return;
+  }
+  $paths = _gs_wiki_front_listing_paths();
+  if ($entity instanceof NodeInterface) {
+    foreach (_gs_wiki_front_related_slugs($entity) as $slug) {
+      $paths[] = '/wiki/' . $slug;
+    }
+  }
+  \Drupal::service('gs_wiki_front.cache_invalidator')->purge($paths, $bundle . ':' . $op);
+}
+
+/**
+ * @return list<string>
+ */
+function _gs_wiki_front_related_slugs(NodeInterface $entity): array {
+  $slugs = [];
+  if ($entity->hasField('field_machine_name') && !$entity->get('field_machine_name')->isEmpty()) {
+    $slugs[] = (string) $entity->get('field_machine_name')->value;
+  }
+  if ($entity->hasField('field_wiki_slug') && !$entity->get('field_wiki_slug')->isEmpty()) {
+    $slugs[] = (string) $entity->get('field_wiki_slug')->value;
+  }
+  if ($entity->hasField('field_wiki_page') && !$entity->get('field_wiki_page')->isEmpty()) {
+    $page = $entity->get('field_wiki_page')->entity;
+    if ($page instanceof NodeInterface && $page->hasField('field_machine_name') && !$page->get('field_machine_name')->isEmpty()) {
+      $slugs[] = (string) $page->get('field_machine_name')->value;
+    }
+  }
+  if ($entity->hasField('field_wiki_entries') && !$entity->get('field_wiki_entries')->isEmpty()) {
+    foreach ($entity->get('field_wiki_entries') as $item) {
+      $page = $item->entity;
+      if ($page instanceof NodeInterface && $page->hasField('field_machine_name') && !$page->get('field_machine_name')->isEmpty()) {
+        $slugs[] = (string) $page->get('field_machine_name')->value;
+      }
+    }
+  }
+  return array_values(array_unique(array_filter($slugs)));
+}

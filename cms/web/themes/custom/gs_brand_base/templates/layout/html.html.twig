@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    {% if gs_seo_description %}
+      <meta name="description" content="{{ gs_seo_description }}">
+    {% endif %}
+    {% if gs_seo_canonical %}
+      <link rel="canonical" href="{{ gs_seo_canonical }}">
+      <meta property="og:title" content="{{ head_title|safe_join(' | ') }}">
+      <meta property="og:description" content="{{ gs_seo_description }}">
+      <meta property="og:url" content="{{ gs_seo_canonical }}">
+      <meta property="og:type" content="{{ gs_seo_og_type|default('website') }}">
+      <meta name="twitter:card" content="summary">
+      <meta name="twitter:title" content="{{ head_title|safe_join(' | ') }}">
+      <meta name="twitter:description" content="{{ gs_seo_description }}">
+    {% endif %}
+    {% if gs_seo_jsonld %}
+      <script type="application/ld+json">{{ gs_seo_jsonld|raw }}</script>
+    {% endif %}
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    <a href="#main-content" class="gsb-skip">{{ 'Skip to main content'|t }}</a>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

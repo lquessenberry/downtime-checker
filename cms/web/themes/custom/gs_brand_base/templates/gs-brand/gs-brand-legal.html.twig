@@ -1,0 +1,19 @@
+<article class="gs-legal gs-legal--{{ page }}">
+  <p class="kicker">{{ brand.domain }} &middot; {{ 'Legal'|t }}</p>
+  <h1 class="gs-legal__title">{{ title_text }}</h1>
+  <p class="gs-legal__updated">{{ lede }}</p>
+  <div class="gs-legal__body">
+    {% for section in sections %}
+      <section>
+        <h2>{{ section.heading }}</h2>
+        {% for p in section.paragraphs %}
+          <p>{{ p }}</p>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+  <nav class="gs-digest__nav">
+    <a href="{{ other_url }}">{{ other_label }}</a>
+    <a href="{{ home_url }}">&larr; {{ brand.label }}</a>
+  </nav>
+</article>

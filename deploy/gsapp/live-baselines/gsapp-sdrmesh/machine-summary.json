@@ -1,0 +1,17 @@
+{
+  "image": "registry.fly.io/gsapp-sdrmesh:basemap-aerial-20261226@sha256:fcf370aa4fb8ff05decaacc6bbbd3170959bb22ab563130adfc0da898099609b",
+  "mounts": null,
+  "machine_file_paths": [
+    "/etc/nginx/conf.d/default.conf",
+    "/usr/share/nginx/html/brand-home.html",
+    "/usr/share/nginx/html/visuals/hero-sdr-mesh.jpg",
+    "/etc/nginx/drupal-proxy.inc",
+    "/usr/share/nginx/html/visuals/story-sdr-connect.jpg",
+    "/usr/share/nginx/html/methodology/index.html",
+    "/usr/share/nginx/html/landing-media/demo-poster.webp",
+    "/usr/share/nginx/html/landing-media/gallery-1.webp",
+    "/usr/share/nginx/html/landing-media/gallery-2.webp",
+    "/usr/share/nginx/html/landing-media/gallery-3.webp",
+    "/usr/share/nginx/html/landing-media/hero-app.webp"
+  ]
+}

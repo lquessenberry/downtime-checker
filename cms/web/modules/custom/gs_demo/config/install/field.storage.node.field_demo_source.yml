@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - options
+  - node
+  enforced:
+    module:
+    - gs_demo
+id: node.field_demo_source
+field_name: field_demo_source
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: outages
+    label: 'Outages: service check, power, internet'
+  - value: hazards
+    label: 'Hazards: rivers, coast, fires, weather alerts'
+  - value: skies
+    label: 'Skies: aircraft, military, GPS interference, delays'
+  - value: infrastructure
+    label: 'Infrastructure: sector sites, mesh radio'
+  - value: nuclear
+    label: 'Nuclear: documented Hiroshima and Nagasaki replay'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

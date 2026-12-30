@@ -1,0 +1,45 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_sources
+label: Data sources
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_sources.page_1
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Sources feed the layers
+    body: 'A data source is the provider feed a layer reads: its URL or path, update cadence, licence, and any notes for the next editor. Layers point at one or more sources rather than embedding those details themselves.'
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Layers sit next door
+    body: When you finish a source, jump back to Layers to attach it, or to Wiring if the feed needs an endpoint or a job.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Find a source
+    body: Search by title or published state. Keep notes and the documentation URL filled in so the next editor can check limits and licensing without leaving the CMS.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Open a source to edit it
+    body: The form covers the provider, the path, cadence, and licence terms. Licence acknowledgements on the public site are built from these records plus basemaps and a short list of app libraries.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll

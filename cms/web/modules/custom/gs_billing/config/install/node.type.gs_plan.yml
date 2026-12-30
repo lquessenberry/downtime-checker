@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_billing
+name: Plan
+type: gs_plan
+description: 'Something people can subscribe to: a price, how often it bills, an optional free trial, and the app access it unlocks (a plan tier).'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

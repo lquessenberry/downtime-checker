@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_gateway_ref
+  - node.type.gs_subscription
+id: node.gs_subscription.field_gateway_ref
+field_name: field_gateway_ref
+entity_type: node
+bundle: gs_subscription
+label: Payment reference
+description: The processor&#039;s customer or subscription ID, when a card processor is connected. Empty in test mode.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

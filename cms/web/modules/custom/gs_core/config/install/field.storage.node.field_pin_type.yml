@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_pin_type
+field_name: field_pin_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: historical_event
+    label: Historical event
+  - value: curated_place
+    label: Curated place
+  - value: organization
+    label: Organization
+  - value: station
+    label: Station / sensor
+  - value: other
+    label: Other
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,100 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_station_link.field_machine_name
+  - field.field.node.gs_station_link.field_notes
+  - field.field.node.gs_station_link.field_reference_url
+  - field.field.node.gs_station_link.field_station_band
+  - field.field.node.gs_station_link.field_station_city
+  - field.field.node.gs_station_link.field_station_country
+  - field.field.node.gs_station_link.field_station_frequency
+  - field.field.node.gs_station_link.field_station_stream
+  - field.field.node.gs_station_link.field_station_website
+  - field.field.node.gs_station_link.field_status
+  - field.field.node.gs_station_link.field_weight
+  - node.type.gs_station_link
+  module:
+  - link
+  - options
+  - text
+id: node.gs_station_link.default
+targetEntityType: node
+bundle: gs_station_link
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_station_city:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_station_country:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_station_band:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_station_frequency:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_station_website:
+    type: link_default
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_station_stream:
+    type: link_default
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_reference_url:
+    type: link_default
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

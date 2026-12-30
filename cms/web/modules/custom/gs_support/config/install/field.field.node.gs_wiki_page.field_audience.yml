@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_audience
+  - node.type.gs_wiki_page
+  module:
+  - options
+id: node.gs_wiki_page.field_audience
+field_name: field_audience
+entity_type: node
+bundle: gs_wiki_page
+label: Audience
+description: 'Public pages show on the help site and wiki. Staff pages are only for signed-in staff; visitors get &#039;access denied&#039;. <span class="gs-more">Example: <code>public</code></span>'
+required: false
+translatable: false
+default_value:
+- value: public
+default_value_callback: ''
+settings: {}
+field_type: list_string

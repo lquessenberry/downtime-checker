@@ -1,0 +1,5 @@
+name: 'Global Status feature drops'
+type: module
+description: 'Receives feature-drop signals from the commit watcher (scripts/feature-drop) and GitHub webhooks, lints them against the copy guardrails, lists them for marketing, and queues draft content-calendar items for approval. Never sends anything.'
+package: 'Global Status'
+core_version_requirement: ^11

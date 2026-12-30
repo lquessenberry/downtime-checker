@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_summary
+  - node.type.gs_wv_layer
+id: node.gs_wv_layer.field_wv_summary
+field_name: field_wv_summary
+entity_type: node
+bundle: gs_wv_layer
+label: Card text
+description: Shown on the card, the detail panel and the Presentation Mode slide.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvp_id
+  - node.type.gs_wv_person
+id: node.gs_wv_person.field_wvp_id
+field_name: field_wvp_id
+entity_type: node
+bundle: gs_wv_person
+label: 'Person ID'
+description: 'Stable ID from the genealogy file, e.g. matthew-01-abraham. Used to match tree names and "See" links.'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

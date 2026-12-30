@@ -1,0 +1,129 @@
+gs_billing.donate:
+  path: '/donate'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\DonateForm'
+    _title: 'Donate'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.donate_thanks:
+  path: '/donate/thanks'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\BillingController::donateThanks'
+    _title: 'Thank you'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.pricing:
+  path: '/pricing'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\BillingController::pricing'
+    _title: 'Plans and pricing'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.subscribe:
+  path: '/subscribe/{slug}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\SubscribeForm'
+    _title_callback: '\Drupal\gs_billing\Form\SubscribeForm::title'
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.cancel:
+  path: '/billing/cancel/{nid}/{token}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\CancelForm'
+    _title: 'Cancel your subscription'
+  requirements:
+    _permission: 'access content'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+  options:
+    no_cache: TRUE
+gs_billing.revenue:
+  path: '/admin/reports/gs-revenue'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\BillingController::revenue'
+    _title: 'Subscriptions and revenue'
+  requirements:
+    _permission: 'view gs private billing'
+gs_billing.settings:
+  path: '/admin/config/services/gs-billing'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\SettingsForm'
+    _title: 'Billing settings'
+  requirements:
+    _permission: 'edit gs private billing'
+
+gs_billing.stripe_webhook:
+  path: '/billing/stripe/webhook'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\StripeController::webhook'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_billing.stripe_success:
+  path: '/billing/stripe/success'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\StripeController::success'
+    _title: 'Checkout complete'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+gs_billing.stripe_portal:
+  path: '/billing/portal/{nid}/{token}'
+  defaults:
+    _controller: '\Drupal\gs_billing\Controller\StripeController::portal'
+    _title: 'Manage billing'
+  requirements:
+    _permission: 'access content'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+  options:
+    no_cache: TRUE
+
+gs_billing.stub_checkout:
+  path: '/billing/stub/checkout/{session}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\StubCheckoutForm'
+    _title: 'TEST CHECKOUT, no real payment'
+  requirements:
+    _access: 'TRUE'
+    session: 'cs_test_stub_[a-f0-9]{24}'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.stub_portal:
+  path: '/billing/stub/portal/{nid}/{token}'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\StubPortalForm'
+    _title: 'TEST billing portal, no real payment'
+  requirements:
+    _access: 'TRUE'
+    nid: '\d+'
+    token: '[a-f0-9]{32}'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_billing.stub_console:
+  path: '/admin/config/system/gs-billing/stub'
+  defaults:
+    _form: '\Drupal\gs_billing\Form\StubConsoleForm'
+    _title: 'Stripe stub test console'
+  requirements:
+    _permission: 'edit gs private billing'
+  options:
+    no_cache: TRUE

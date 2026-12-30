@@ -1,0 +1,177 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Global Status domain news digests and wiki.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function gs_digest_theme(): array {
+  return [
+    'gs_digest_news_overview' => [
+      'variables' => [
+        'show_switcher' => FALSE,
+        'tabs' => [],
+        'domains' => [],
+        'digests' => [],
+      ],
+    ],
+    'gs_digest_news_domain' => [
+      'variables' => [
+        'domain' => '',
+        'label' => '',
+        'short_label' => '',
+        'tagline' => '',
+        'map_url' => '',
+        'map_label' => '',
+        'staging_globe_url' => '',
+        'wiki_url' => '/wiki',
+        'show_switcher' => FALSE,
+        'tabs' => [],
+        'digests' => [],
+      ],
+    ],
+    'gs_digest_news_page' => [
+      'variables' => [
+        'domain' => '',
+        'label' => '',
+        'date_label' => '',
+        'title' => '',
+        'deck' => '',
+        'state_label' => '',
+        'draft_count' => 0,
+        'editorial_notes' => '',
+        'entries' => [],
+        'wiki_entries' => [],
+        'refs' => [],
+        'domain_news_url' => '/news',
+        'prev_url' => '',
+        'prev_label' => '',
+        'next_url' => '',
+        'next_label' => '',
+      ],
+    ],
+    'gs_digest_wiki_index' => [
+      'variables' => [
+        'eyebrow' => '',
+        'title' => '',
+        'show_switcher' => FALSE,
+        'tabs' => [],
+        'form_action' => '/wiki',
+        'type_filter' => '',
+        'preview_domain' => '',
+        'search' => '',
+        'type_chips' => [],
+        'groups' => [],
+        'pyrate' => [],
+        'ops' => [],
+      ],
+    ],
+    'gs_digest_wiki_page' => [
+      'variables' => [
+        'title' => '',
+        'space_label' => '',
+        'entry_type_label' => '',
+        'domains' => [],
+        'locked' => FALSE,
+        'framing_note' => '',
+        'globe_links' => [],
+        'map_references' => [],
+        'precision_label' => '',
+        'coords' => '',
+        'body_html' => '',
+        'source_uri' => '',
+        'refs' => [],
+        'news_digests' => [],
+        'source_commits' => [],
+        'wiki_index_url' => '/wiki',
+        'news_index_url' => '/news',
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Drains retry queues, reconciles stored feature-drop signals that have not yet
+ * reached /news or /wiki, and finalizes past-day digests (America/Chicago).
+ * Never sends email or external posts and preserves editorial locks.
+ */
+function gs_digest_cron(): void {
+  if (!\Drupal::hasService('gs_digest.cron')) {
+    return;
+  }
+  try {
+    \Drupal::service('gs_digest.cron')->runAll(FALSE);
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('gs_digest')->error('Digest cron failed: @msg', ['@msg' => $e->getMessage()]);
+  }
+}
+
+/**
+ * Adds domain news and wiki URLs to /sitemap.xml.
+ *
+ * Brand multisite databases often lack the control-plane wiki nodes, so this
+ * reads the shared reader and emits URLs on the requesting public host.
+ * PyrateRadio entries stay listed. Existing sitemap URLs are left unchanged.
+ *
+ * @param list<array{loc: string, lastmod: ?string}> $urls
+ */
+function gs_digest_gs_marketing_sitemap_alter(array &$urls): void {
+  if (!\Drupal::hasService('gs_digest.reader')) {
+    return;
+  }
+  $reader = \Drupal::service('gs_digest.reader');
+  if (!$reader->available()) {
+    return;
+  }
+  $host = \Drupal::request()->getHost();
+  $domain = \Drupal\gs_digest\DomainRegistry::domainFromHost($host) ?: 'globalstatus.app';
+  $origin = 'https://' . $domain;
+  $seen = array_flip(array_column($urls, 'loc'));
+  $add = static function (string $loc) use (&$urls, &$seen): void {
+    if (!isset($seen[$loc])) {
+      $seen[$loc] = TRUE;
+      $urls[] = ['loc' => $loc, 'lastmod' => NULL];
+    }
+  };
+  $add($origin . '/news');
+  $add($origin . '/wiki');
+  $add($origin . '/');
+  $add($origin . '/methodology/');
+  try {
+    foreach ($reader->listWikiPages($domain, NULL, NULL, NULL, 1000) as $row) {
+      if (($row['audience'] ?? '') === 'staff') {
+        continue;
+      }
+      $slug = (string) ($row['slug'] ?? '');
+      if ($slug !== '') {
+        $add($origin . '/wiki/' . rawurlencode($slug));
+      }
+    }
+    foreach ($reader->listWikiPages(NULL, 'pyrateradio', NULL, NULL, 200) as $row) {
+      if (($row['audience'] ?? '') === 'staff') {
+        continue;
+      }
+      $slug = (string) ($row['slug'] ?? '');
+      if ($slug !== '') {
+        $add($origin . '/wiki/' . rawurlencode($slug));
+      }
+    }
+    foreach ($reader->listDigests($domain, 200) as $row) {
+      $date = (string) ($row['digest_date'] ?? '');
+      if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+        $add($origin . '/news/' . $domain . '/' . $date);
+      }
+    }
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('gs_digest')->warning('Sitemap wiki/news listing failed: @msg', ['@msg' => $e->getMessage()]);
+  }
+}

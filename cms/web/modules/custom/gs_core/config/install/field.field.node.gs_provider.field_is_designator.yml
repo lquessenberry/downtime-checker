@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_is_designator
+  - node.type.gs_provider
+id: node.gs_provider.field_is_designator
+field_name: field_is_designator
+entity_type: node
+bundle: gs_provider
+label: Is a designator
+description: 'Tick if this body officially designates or lists groups (sanctions, terrorist lists). Its name is then shown on every designation mark. <span class="gs-more">Example: <code>UN Security Council</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_zone_text
+  - node.type.gs_sim_ring
+id: node.gs_sim_ring.field_zone_text
+field_name: field_zone_text
+entity_type: node
+bundle: gs_sim_ring
+label: Text
+description: 'Plain sentences shown to visitors. No HTML. <span class="gs-more">Example: <code>Patients are isolated and given supportive care.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

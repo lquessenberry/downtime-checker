@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_cohorts
+  - node.type.gs_sim_step
+id: node.gs_sim_step.field_cohorts
+field_name: field_cohorts
+entity_type: node
+bundle: gs_sim_step
+label: Ring stages (JSON)
+description: 'Which stage each ring is at on this day, as JSON: ring machine name to stage machine name. <span class="gs-more">Example: <code>{&quot;care&quot;: &quot;progressive&quot;}</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

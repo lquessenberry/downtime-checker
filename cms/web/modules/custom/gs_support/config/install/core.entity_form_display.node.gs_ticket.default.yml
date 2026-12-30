@@ -1,0 +1,104 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_ticket.field_assignee
+  - field.field.node.gs_ticket.field_body_md
+  - field.field.node.gs_ticket.field_consent_contact
+  - field.field.node.gs_ticket.field_kb_article
+  - field.field.node.gs_ticket.field_notes
+  - field.field.node.gs_ticket.field_requester_email
+  - field.field.node.gs_ticket.field_requester_name
+  - field.field.node.gs_ticket.field_resolved_on
+  - field.field.node.gs_ticket.field_ticket_channel
+  - field.field.node.gs_ticket.field_ticket_priority
+  - field.field.node.gs_ticket.field_ticket_status
+  - node.type.gs_ticket
+  module:
+  - datetime
+  - options
+  - text
+id: node.gs_ticket.default
+targetEntityType: node
+bundle: gs_ticket
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_ticket_status:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_ticket_priority:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_ticket_channel:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_requester_name:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_requester_email:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_consent_contact:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_body_md:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_kb_article:
+    type: entity_reference_autocomplete
+    weight: 7
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_assignee:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_resolved_on:
+    type: datetime_default
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weight
+  - node.type.gs_layer
+id: node.gs_layer.field_weight
+field_name: field_weight
+entity_type: node
+bundle: gs_layer
+label: Picker order
+description: 'Where the layer sits in its group&#039;s list. Lower numbers come first; leave empty to sort by name. <span class="gs-more">Built-in layers keep the order they had in the app&#039;s sidebar (0, 1, 2 ...). Curated and imagery layers have no number and are listed A to Z inside their sub-group, which is what the app does today. Example: <code>3</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

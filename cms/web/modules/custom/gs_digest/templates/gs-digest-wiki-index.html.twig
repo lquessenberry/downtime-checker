@@ -1,0 +1,78 @@
+<div class="gs-wiki-v2">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow">{{ eyebrow }}</p>
+    <h1 class="gs-digest__title">{{ title }}</h1>
+    <p class="gs-digest__lede">{{ 'Reference entries for people, organizations, places, events, and map layers across every app — plus the PyrateRadio analog radio reference.'|t }}</p>
+  </header>
+
+  {% if show_switcher and tabs %}
+    <nav class="gs-digest__tabs" aria-label="{{ 'Filter by app domain'|t }}">
+      {% for tab in tabs %}
+        <a class="gs-digest__tab{% if tab.active %} gs-digest__tab--active{% endif %}" href="{{ tab.url }}">
+          {{ tab.label }} <span class="gs-digest__tab-count">{{ tab.count }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <form class="gs-digest__filter-form" method="get" action="{{ form_action }}">
+    {% if type_filter %}<input type="hidden" name="type" value="{{ type_filter }}">{% endif %}
+    {% if preview_domain %}<input type="hidden" name="brand_preview" value="{{ preview_domain }}">{% endif %}
+    <input type="search" name="q" value="{{ search }}" placeholder="{{ 'Search wiki people, places, layers, events...'|t }}">
+    <button type="submit">{{ 'Filter'|t }}</button>
+  </form>
+
+  <nav class="gs-digest__tabs" aria-label="{{ 'Filter by entry type'|t }}">
+    {% for chip in type_chips %}
+      <a class="gs-digest__tab{% if chip.active %} gs-digest__tab--active{% endif %}" href="{{ chip.url }}">{{ chip.label }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if groups %}
+    {% for group in groups %}
+      <section class="gs-digest__section">
+        <h2>{{ group.label }} ({{ group.items|length }})</h2>
+        <div class="gs-digest__grid">
+          {% for r in group.items %}
+            <a class="gs-digest__card" href="{{ r.url }}">
+              <div class="gs-digest__meta">
+                <span class="gs-badge gs-badge--type">{{ group.label }}</span>
+              </div>
+              <strong>{{ r.title }}</strong>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  {% else %}
+    <div class="gs-digest__empty">{{ 'No reference entries matched this filter.'|t }}</div>
+  {% endif %}
+
+  {% if pyrate %}
+    <section class="gs-digest__section">
+      <h2>{{ 'PyrateRadio (analog radio reference)'|t }}</h2>
+      <div class="gs-digest__grid">
+        {% for r in pyrate %}
+          <a class="gs-digest__card" href="{{ r.url }}">
+            <div class="gs-digest__meta"><span class="gs-badge">PyrateRadio</span></div>
+            <strong>{{ r.title }}</strong>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if ops %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Operations (how we run it)'|t }}</h2>
+      <div class="gs-digest__grid">
+        {% for r in ops %}
+          <a class="gs-digest__card" href="{{ r.url }}">
+            <div class="gs-digest__meta"><span class="gs-badge">{{ 'Operations'|t }}</span></div>
+            <strong>{{ r.title }}</strong>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>

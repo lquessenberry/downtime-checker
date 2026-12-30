@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_machine_name
+  - node.type.gs_simulator
+id: node.gs_simulator.field_machine_name
+field_name: field_machine_name
+entity_type: node
+bundle: gs_simulator
+label: Machine name
+description: 'Stable key for this simulator. It matches the app&#039;s item file name. <span class="gs-more">Links between items, the JSON:API filters and the app all use this key instead of the Drupal id, so renaming it breaks those links. It must be unique within its type. Example: <code>plague-bubonic</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

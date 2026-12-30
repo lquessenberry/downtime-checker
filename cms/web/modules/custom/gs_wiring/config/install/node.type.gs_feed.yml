@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_wiring
+name: News / RSS feed
+type: gs_feed
+description: One first-party, keyless RSS or Atom feed for the LIVE WORLD NEWS headlines panel.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

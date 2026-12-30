@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_content_channel
+  - node.type.gs_content_item
+  module:
+  - options
+id: node.gs_content_item.field_content_channel
+field_name: field_content_channel
+entity_type: node
+bundle: gs_content_item
+label: Channel
+description: 'Where it will be published. <span class="gs-more">Example: <code>newsletter</code></span>'
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

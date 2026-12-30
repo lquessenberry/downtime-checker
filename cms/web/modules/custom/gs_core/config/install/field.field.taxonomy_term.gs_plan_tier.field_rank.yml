@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_rank
+  - taxonomy.vocabulary.gs_plan_tier
+id: taxonomy_term.gs_plan_tier.field_rank
+field_name: field_rank
+entity_type: taxonomy_term
+bundle: gs_plan_tier
+label: Rank (0 = free)
+description: 'The plan&#039;s order, where 0 is Free. A layer opens for any plan with a rank at or above its minimum. <span class="gs-more">Example: <code>2</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

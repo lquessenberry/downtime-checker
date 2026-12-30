@@ -1,0 +1,8 @@
+admin:
+  css:
+    theme:
+      css/commerce-admin.css: {}
+store:
+  css:
+    theme:
+      css/commerce-store.css: {}

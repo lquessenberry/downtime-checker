@@ -1,0 +1,40 @@
+{
+  "format": "gs-dam-catalog-v1",
+  "generated_at": "2026-12-27T03:23:24Z",
+  "total_assets": 1103,
+  "batch_size": 80,
+  "batches": [
+    "batch-001.json",
+    "batch-002.json",
+    "batch-003.json",
+    "batch-004.json",
+    "batch-005.json",
+    "batch-006.json",
+    "batch-007.json",
+    "batch-008.json",
+    "batch-009.json",
+    "batch-010.json",
+    "batch-011.json",
+    "batch-012.json",
+    "batch-013.json",
+    "batch-014.json"
+  ],
+  "roots": [
+    "cms/docs/walkthrough/shots",
+    "cms/web/modules/custom/gs_marketing/assets/landing",
+    "cms/web/modules/custom/gs_dam/assets/beauty",
+    "cms/web/modules/custom/gs_dam/assets/will",
+    "cms/web/themes/custom",
+    "globalstatus/media",
+    "globalstatus/icons",
+    "globalstatus/images",
+    "globalstatus/sounds",
+    "globalstatus/sims",
+    "icons"
+  ],
+  "notes": [
+    "Files are referenced in place; import must not duplicate large originals.",
+    "Remote demo videos stay on the gsapp-globalstatus volume.",
+    "Staff and restricted assets must never be publicly cached or indexed."
+  ]
+}

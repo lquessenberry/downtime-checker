@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/layers.schema.json",
+  "title": "Layers (every picker toggle and data layer)",
+  "description": "Sorted by group weight, then weight, then name. key is what the app passes to setLayer().",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "legacy_key",
+          "name",
+          "group",
+          "sub",
+          "kind",
+          "module",
+          "in_picker",
+          "weight",
+          "color",
+          "swatch",
+          "legend",
+          "icon_key",
+          "marker_icon",
+          "desc",
+          "credit",
+          "credit_url",
+          "caveat",
+          "opt_in",
+          "sensitivity",
+          "min_tier",
+          "locked",
+          "preview_video",
+          "api_path",
+          "refresh",
+          "overview",
+          "nearby",
+          "language",
+          "regions",
+          "topics",
+          "related",
+          "sources",
+          "render"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "legacy_key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "sub": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "in_picker": {
+            "type": "boolean"
+          },
+          "weight": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "color": {
+            "type": "string"
+          },
+          "swatch": {
+            "type": "string"
+          },
+          "legend": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "swatch": {
+                  "type": "string"
+                },
+                "class": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "icon_key": {
+            "type": "string"
+          },
+          "marker_icon": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "desc": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "credit_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https?://"
+          },
+          "caveat": {
+            "type": "string"
+          },
+          "opt_in": {
+            "type": "boolean"
+          },
+          "sensitivity": {
+            "type": "string"
+          },
+          "min_tier": {
+            "type": "string",
+            "enum": [
+              "free",
+              "trial",
+              "member",
+              "partner"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "preview_video": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "api_path": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "overview": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "nearby": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "render": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

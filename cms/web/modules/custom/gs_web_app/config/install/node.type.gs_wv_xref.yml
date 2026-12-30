@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+name: Scripture connections chart
+type: gs_wv_xref
+description: 'The Scripture Connections study tool on the globalbiblehistory.app Website View (/app/). The published item supplies the card, the chart wording and colors, and its cross-reference dataset. Unpublish it to hide the tool.'
+help: ''
+new_revision: false
+preview_mode: 0
+display_submitted: false

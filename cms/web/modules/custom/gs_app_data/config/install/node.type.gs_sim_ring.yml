@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_app_data
+name: Simulator ring
+type: gs_sim_ring
+description: One ring drawn around the starting point of a chemical, biological or disease simulation, like Isolation & care or Contact tracing.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

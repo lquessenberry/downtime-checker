@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - taxonomy.vocabulary.gs_license
+  module:
+  - jsonapi_extras
+id: taxonomy_term--gs_license
+disabled: false
+path: terms/license
+resourceType: license
+resourceFields: {}

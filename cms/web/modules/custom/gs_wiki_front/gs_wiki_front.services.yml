@@ -1,0 +1,6 @@
+services:
+  gs_wiki_front.builder:
+    class: Drupal\gs_wiki_front\WikiFragmentBuilder
+  gs_wiki_front.cache_invalidator:
+    class: Drupal\gs_wiki_front\CacheInvalidator
+    arguments: ['@logger.factory', '@http_client']

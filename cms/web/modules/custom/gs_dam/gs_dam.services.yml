@@ -1,0 +1,24 @@
+services:
+  gs_dam.store:
+    class: Drupal\gs_dam\DamStore
+    arguments: ['@database']
+  gs_dam.local_storage:
+    class: Drupal\gs_dam\LocalStorageBackend
+  gs_dam.variants:
+    class: Drupal\gs_dam\VariantBuilder
+  gs_dam.media_factory:
+    class: Drupal\gs_dam\MediaFactory
+    arguments: ['@entity_type.manager']
+  gs_dam.search:
+    class: Drupal\gs_dam\SearchBridge
+    arguments: ['@module_handler']
+  gs_dam.importer:
+    class: Drupal\gs_dam\DamImporter
+    arguments: ['@gs_dam.store', '@gs_dam.media_factory', '@gs_dam.local_storage', '@gs_dam.search', '@gs_dam.variants']
+  gs_dam.scanner:
+    class: Drupal\gs_dam\DamScanner
+    arguments: ['@gs_dam.importer']
+  stream_wrapper.gsdam:
+    class: Drupal\gs_dam\StreamWrapper\DamStreamWrapper
+    tags:
+      - { name: stream_wrapper, scheme: gsdam }

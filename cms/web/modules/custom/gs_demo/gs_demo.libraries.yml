@@ -1,0 +1,8 @@
+demo:
+  css:
+    theme:
+      css/demo.css: {}
+  js:
+    js/demo.js: {}
+  dependencies:
+    - gs_marketing/landing

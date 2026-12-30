@@ -1,0 +1,68 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_playlist.field_country
+  - field.field.node.gs_playlist.field_geo
+  - field.field.node.gs_playlist.field_layers
+  - field.field.node.gs_playlist.field_machine_name
+  - field.field.node.gs_playlist.field_stations
+  - field.field.node.gs_playlist.field_status
+  - node.type.gs_playlist
+  module:
+  - geofield
+  - options
+id: node.gs_playlist.default
+targetEntityType: node
+bundle: gs_playlist
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_geo:
+    type: geofield_latlon
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_country:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_stations:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_layers:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

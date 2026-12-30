@@ -1,0 +1,9 @@
+.gs-rag-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 0 0 1.25rem; }
+.gs-rag-card { border: 1px solid var(--gs-border, #3a4150); border-radius: .5rem; padding: .6rem .8rem; }
+.gs-rag-card b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.gs-rag-card span { font-size: .85rem; opacity: .8; }
+.gs-rag-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; }
+.gs-rag-filter a { padding: .2rem .55rem; border: 1px solid var(--gs-border, #3a4150); border-radius: 1rem; text-decoration: none; font-size: .85rem; }
+.gs-rag-filter a.is-active { background: var(--gs-accent, #2d6cdf); color: #fff; border-color: transparent; }
+.gs-rag-reason { font-family: ui-monospace, monospace; font-size: .85rem; }
+.gs-rag-note { max-width: 60rem; opacity: .85; }
