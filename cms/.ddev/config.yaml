@@ -19,3 +19,12 @@ web_environment:
   # (log only, never send) unless someone sets this to 0 on purpose.
   - GS_FUNNEL_BASE_URL=http://globalstatus-cms.ddev.site
   - GS_RESEND_DRY_RUN=1
+
+# Refresh the changed-file list on the host before each Composer command.
+# The generator records any Git error in the list, and composer lint/check fail
+# when they read it. The list is removed after the Composer command finishes.
+hooks:
+  pre-composer:
+    - exec-host: bash scripts/phpcs-changed-list.sh
+  post-composer:
+    - exec-host: rm -f .phpcs-changed.list
