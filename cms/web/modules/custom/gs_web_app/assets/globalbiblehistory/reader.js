@@ -26,7 +26,9 @@ function versioned(p){
  if(!p||typeof p!=='string')return '';
  if(/^(https?:)?\/\//i.test(p)||p.startsWith('data:'))return '';
  if(!p.startsWith('/'))p='/'+p;
- const base=p.split('?')[0].split('#')[0];
+ let base=p.split('?')[0].split('#')[0];
+ // CMS deployments do not publish the legacy picture host; serve the corrected statue locally.
+ if(base==='/bible-pictures/img/nebuchadnezzar-statue-dream.jpg')base='/modules/custom/gs_web_app/assets/globalbiblehistory/img/nebuchadnezzar-statue-crossed-arms.jpg';
  return base+'?v='+encodeURIComponent(V);
 }
 function imagePath(p,kind){
@@ -324,7 +326,7 @@ function renderNav(){
  document.documentElement.style.setProperty('--header-h',$('#top').offsetHeight+'px');
 }
 const PROPHECY_THUMBNAILS={
- 'bp-nebuchadnezzar-kingdoms':{src:'/bible-pictures/img/nebuchadnezzar-statue-dream.jpg',alt:'Nebuchadnezzar’s dream of the great statue and the stone'},
+ 'bp-nebuchadnezzar-kingdoms':{src:'/modules/custom/gs_web_app/assets/globalbiblehistory/img/nebuchadnezzar-statue-crossed-arms.jpg',alt:'Crowned statue of Daniel 2 with its arms crossed, as a glowing stone strikes its feet',fit:'contain'},
  'bp-daniel-70-weeks':{src:'/bible-reader/daniel-70-weeks-timeline.svg',alt:"Daniel's 70 Weeks Cross Timeline: 457 BC Decree, 408 BC Jerusalem Rebuilt, AD 27 Messiah Baptized, AD 31 Cross in the midst of the 70th week, AD 34 Gospel to the Gentiles",fit:'contain'},
  'bp-daniel-11-north-south':{src:'/bible-pictures/img/empire-battle-of-issus-alexander-mosaic.jpg',alt:'Alexander the Great in the Battle of Issus mosaic'},
  'bp-1260-prophecy':{src:'/bible-pictures/img/waldensians-alpine-valley-preachers.jpg',alt:'Waldensian believers in an Alpine valley'},
