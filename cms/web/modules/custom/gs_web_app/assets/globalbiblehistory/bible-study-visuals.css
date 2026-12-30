@@ -117,7 +117,37 @@
 .gbv-pline{padding:0 6px;overflow-x:visible;flex-wrap:nowrap}
 .gbv-pstep{min-width:0;flex:1 1 0}
 .gbv-plabel{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:0 3px}
-@media(max-width:760px){.gbv-pline{overflow-x:visible}.gbv-pstep{flex:1 1 0;min-width:0}.gbv-plabel{font-size:10.5px;padding:0 1px;overflow-wrap:normal;hyphens:manual}}
+/* Phones: seven steps in one row leave each name ~36px wide, so long words spill out or split. Use two rows of four instead. */
+@media(max-width:760px){.gbv-pline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;overflow-x:visible}.gbv-pstep{min-width:0}.gbv-pstep button{padding:0 3px}.gbv-plabel{font-size:12px;padding:0 2px;overflow-wrap:normal;word-break:normal;hyphens:manual}}
+@media(max-width:340px){.gbv-pline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Parables category in Presentation Mode: the map fills the visual panel; the timeline sits beside it when the panel is wide, below it when narrow. */
+.sp-timeline-custom .sp-tl-scroll:has(> .gbv-cat-present){overflow:hidden}
+.gbv-cat-present{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0;height:100%;min-height:0;container-type:inline-size}
+.gbv-cat-present > .gbv-pgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;align-items:stretch}
+.gbv-cat-present .gbv-pgrid > .gbv-mapwrap{display:flex;flex-direction:column;margin-top:0;min-height:0}
+.gbv-cat-present .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:200px}
+.gbv-cat-present .gbv-pgrid > .gbv-tlwrap{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+.gbv-cat-present > .gbv-now,.gbv-cat-present > [data-gbv-open]{flex:none}
+.gbv-cat-present > .gbv-now{max-height:38%;overflow-y:auto;margin-top:0}
+.gbv-cat-present > [data-gbv-open]{align-self:flex-start}
+@container (max-width:620px){.gbv-cat-present > .gbv-pgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}}
+@media(max-width:800px){
+ .sp-timeline-custom .sp-tl-scroll:has(> .gbv-cat-present){height:auto;overflow:visible}
+ .gbv-cat-present{height:auto}
+ .gbv-cat-present > .gbv-pgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .gbv-cat-present .gbv-pgrid .gbv-map{flex:none;height:58svh;min-height:320px}
+ .gbv-cat-present .gbv-pgrid > .gbv-tlwrap{overflow:visible}
+ .gbv-cat-present > .gbv-now{max-height:none}
+ /* Full-Screen Visual keeps the panel at screen height on narrow screens too, so fit map and timeline inside it. */
+ .sp-expanded-timeline .sp-timeline-custom .sp-tl-scroll:has(> .gbv-cat-present){height:auto;flex:1 1 0%;min-height:0;overflow:hidden}
+ .sp-expanded-timeline .gbv-cat-present{height:100%}
+ .sp-expanded-timeline .gbv-cat-present > .gbv-pgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)}
+ .sp-expanded-timeline .gbv-cat-present .gbv-pgrid .gbv-map{flex:1 1 auto;height:auto;min-height:0}
+ .sp-expanded-timeline .sp-tl-scroll:has(> .gbv-cat-present) > .sp-visual-stops{display:none}
+ .sp-expanded-timeline .gbv-cat-present .gbv-pgrid > .gbv-tlwrap{overflow-y:auto}
+}
+
 
 .gbv-parables > .map-toolbar > .actions{flex:none;margin-left:auto;display:flex;align-items:center}
 .gbv-parables > .map-toolbar > .actions .gs-launch-presentation{white-space:nowrap}

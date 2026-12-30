@@ -748,13 +748,13 @@ function presentCategory() {
       label: 'Parables Map', eyebrow: lab('parables_title'), hint: lab('parables_present_hint'),
       mount: function (host) {
         var pick = '';
-        host.classList.add('gbv', 'gbv-present', 'gbv-parables');
+        host.classList.add('gbv', 'gbv-present', 'gbv-parables', 'gbv-cat-present');
         present.pick = function (pid) { pick = pid; draw(); };
         function draw() {
           var attr = function (pid) { return 'data-gbv-parable="' + esc(pid) + '" data-gbv-key="present"'; };
           var p = infos.filter(function (x) { return x.id === pick; })[0];
-          host.innerHTML = '<div class="gbv-mapwrap"><h3>' + esc(lab('v_map')) + ' · ' + esc(lab('parables_regions')) + '</h3>' + legendHtml() + '<div class="gbv-map" data-gbv-pmap="present"></div></div>' +
-            '<div class="gbv-tlwrap"><h3>' + esc(lab('parables_timeline')) + '</h3>' + parablesTimeline(infos, pick, attr) + '</div>' +
+          host.innerHTML = '<div class="gbv-pgrid"><div class="gbv-mapwrap"><h3>' + esc(lab('v_map')) + ' · ' + esc(lab('parables_regions')) + '</h3>' + legendHtml() + '<div class="gbv-map" data-gbv-pmap="present"></div></div>' +
+            '<div class="gbv-tlwrap"><h3>' + esc(lab('parables_timeline')) + '</h3>' + parablesTimeline(infos, pick, attr) + '</div></div>' +
             parableDetail(p, '', false) +
             (p ? '<button type="button" class="btn small gold" data-gbv-open="' + esc(pick) + '">' + esc(lab('parables_open')) + '</button>' : '');
           var el = host.querySelector('[data-gbv-pmap]');
