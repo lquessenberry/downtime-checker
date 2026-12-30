@@ -175,8 +175,9 @@ async function buildSlides(id){
  }
  if(id==='btl-kjv-reader'){
    const d=await R.get('/bible-release3/data/kjv.json');
-   const out=[];
-   for(const b of d.books)b[2].forEach((ch,i)=>out.push(simple(id,b[0]+' '+(i+1),'King James Version',ch.map((v,j)=>'<p><sup>'+(j+1)+'</sup> '+esc(v)+'</p>').join(''))));
+   const out=[],W=window.GsWordsOfChrist;
+   if(W)await W.load();
+   for(const b of d.books)b[2].forEach((ch,i)=>out.push(simple(id,b[0]+' '+(i+1),'King James Version',ch.map((v,j)=>'<p><sup>'+(j+1)+'</sup> '+(W?W.verse(v,b[0],i+1,j+1,esc):esc(v))+'</p>').join(''))));
    return out;
  }
  if(id==='btl-jesus-genealogy'&&window.BibleFamilyTrees){
