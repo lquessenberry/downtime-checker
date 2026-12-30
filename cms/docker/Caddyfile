@@ -228,6 +228,9 @@
 		path /vendor/* /core/*.txt /core/install.php /core/rebuild.php /update.php /autoload*.php
 	}
 	respond @forbidden 404
+	# Staff-only migration emblems are served by Drupal's DAM controller (/media/dam/...).
+	@gsStaffMigrationEmblems path_regexp (?i)(^|/)modules/custom/gs_dam/assets/will/bible-migrations(/|$)
+	respond @gsStaffMigrationEmblems 404
 	# sites/ only exposes public files (image styles and CSS/JS aggregates fall through to Drupal).
 	# Use path_regexp instead of /sites/*/files/*: Caddy treats non-trailing * as single-segment glob,
 	# which 404s /sites/*/files/<subdir>/* (CSS/JS aggregates, image styles, media icons).

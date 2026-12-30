@@ -14,13 +14,14 @@ use Drupal\Core\Extension\ModuleExtensionList;
  *
  * Each person is a published gs_wv_person node, editable at
  * /admin/content?type=gs_wv_person. The bundled seed file is only the
- * fallback used while no person content exists yet.
+ * fallback used before any person content has been created.
  */
 final class GenealogyPeople {
 
   public const BUNDLE = 'gs_wv_person';
   public const ENDPOINT = '/app/genealogy-people.json';
   public const CACHE_TAG = 'gs_web_app:genealogy_people';
+  public const INITIALIZED = 'gs_web_app.genealogy_initialized';
 
   public const FIELDS = [
     'otherNames' => 'field_wvp_other_names',
@@ -71,11 +72,13 @@ final class GenealogyPeople {
   }
 
   public function build(): array {
-    if ($cached = $this->cache->get(self::CACHE_TAG)) {
+    // Use a new key so cached fallback data from the previous logic is rebuilt.
+    $cid = self::CACHE_TAG . ':v2';
+    if ($cached = $this->cache->get($cid)) {
       return $cached->data;
     }
     $data = $this->fromContent() ?? $this->fromSeed();
-    $this->cache->set(self::CACHE_TAG, $data, CacheBackendInterface::CACHE_PERMANENT, [self::CACHE_TAG, 'node_list:' . self::BUNDLE]);
+    $this->cache->set($cid, $data, CacheBackendInterface::CACHE_PERMANENT, [self::CACHE_TAG, 'node_list:' . self::BUNDLE]);
     return $data;
   }
 
@@ -83,10 +86,21 @@ final class GenealogyPeople {
     if (!$this->etm->getStorage('node_type')->load(self::BUNDLE) || !$this->db->schema()->tableExists('node__field_wvp_id')) {
       return NULL;
     }
-    $ids = $this->etm->getStorage('node')->getQuery()->accessCheck(FALSE)
+    $nodes = $this->etm->getStorage('node');
+    $ids = $nodes->getQuery()->accessCheck(FALSE)
       ->condition('type', self::BUNDLE)->condition('status', 1)->execute();
-    if (!$ids) {
+    $initialized = (bool) $ids
+      || \Drupal::state()->get(self::INITIALIZED, FALSE)
+      || $this->hasImportRecords();
+    if (!$initialized) {
+      $initialized = (bool) $nodes->getQuery()->accessCheck(FALSE)
+        ->condition('type', self::BUNDLE)->range(0, 1)->execute();
+    }
+    if (!$initialized) {
       return NULL;
+    }
+    if (!\Drupal::state()->get(self::INITIALIZED, FALSE)) {
+      \Drupal::state()->set(self::INITIALIZED, TRUE);
     }
     $rows = [];
     foreach ($this->etm->getStorage('node')->loadMultiple($ids) as $node) {
@@ -111,9 +125,6 @@ final class GenealogyPeople {
       $slots = $node->hasField('field_wvp_slots') ? (string) $node->get('field_wvp_slots')->value : '';
       $weight = $node->hasField('field_wvp_weight') ? $node->get('field_wvp_weight')->value : NULL;
       $rows[] = [$weight === NULL ? PHP_INT_MAX : (int) $weight, (int) $node->id(), $p, $slots];
-    }
-    if (!$rows) {
-      return NULL;
     }
     usort($rows, static fn ($a, $b) => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
     $people = [];
@@ -154,6 +165,10 @@ final class GenealogyPeople {
       $tree['notes'] = $notes;
     }
     return ['schema' => 1, 'source' => 'cms', 'people' => $people, 'tree' => $tree];
+  }
+
+  private function hasImportRecords(): bool {
+    return !empty(\Drupal::keyValue('gs_web_app.genealogy_seeded')->getAll());
   }
 
   private function fromSeed(): array {
