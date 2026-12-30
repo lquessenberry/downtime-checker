@@ -289,3 +289,16 @@ header.gsb-header .gsn.gsn-mobile .gsn-panel {
     font-size: 16px;
   }
 }
+
+/* The inherited brand header can scroll its navigation row; allow dropdowns
+   to extend below it. Mobile drawer scrolling is unaffected. */
+header.gsb-header.gsn-active > div.nav,
+header.gsb-header.gsn-active > div.nav > nav.links,
+header.gsb-header.gsn-active > div.nav > nav.links > .gsn {
+  overflow: visible;
+}
+@media (min-width: 1021px) {
+  header.gsb-header.gsn-active {
+    overflow: visible;
+  }
+}

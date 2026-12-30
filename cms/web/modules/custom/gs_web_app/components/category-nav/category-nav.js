@@ -742,9 +742,31 @@
         e.stopPropagation();
       }
     },true);
+    var pointerInside = false;
+    document.addEventListener('pointerdown',function (e) {
+      pointerInside = e.target instanceof Node && root.contains(e.target);
+    },true);
+    function endPointer() {
+      if (!pointerInside) return;
+      // Let the click handler choose which category to open before clearing this.
+      window.setTimeout(function () { pointerInside = false; },0);
+    }
+    document.addEventListener('pointerup',endPointer,true);
+    document.addEventListener('pointercancel',endPointer,true);
     root.addEventListener('focusout',function (e) {
       var next = e.relatedTarget;
       if (!next) return;
+      // Closing on pointer focus would move the category underneath the pointer
+      // before the click completes. The click handler performs the switch.
+      if (pointerInside && root.contains(next)) return;
+      // Touch focuses the next accordion category after pointerup. Preserve
+      // the current layout until that category's click switches the content.
+      if (next.matches && next.matches('.gsn-toggle')) {
+        var nested = next.parentElement;
+        var siblings = (more && more.content === nested.parentElement && more.content === d.el.parentElement) ||
+          (root.classList.contains('gsn-mobile') && nested.parentElement === root && d.el.parentElement === root);
+        if (siblings) return;
+      }
       controls.forEach(function (d) {
         if (isOpen(d) && !d.el.contains(next)) setOpen(d,false);
       });

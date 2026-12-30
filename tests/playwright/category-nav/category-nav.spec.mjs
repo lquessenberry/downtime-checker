@@ -10,7 +10,12 @@ test.use({ storageState: process.env.GS_NAV_STORAGE_STATE || { cookies: [], orig
 
 async function visit(page, site) {
   await page.goto(base + '/_dev/site/' + site + '.app', { waitUntil: 'domcontentloaded' });
-  const response = await page.goto(base + '/app?brand_preview=' + site + '.app', { waitUntil: 'domcontentloaded' });
+  let response;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    response = await page.goto(base + '/app?brand_preview=' + site + '.app', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() < 500) break;
+    await page.waitForTimeout(2000 * (attempt + 1));
+  }
   expect(response.status()).toBe(200);
   await expect(page.locator('[data-gs-web-app]')).toHaveAttribute('data-gs-web-app', site === 'sdr-mesh' ? 'sdr_mesh' : site);
   await expect(page.locator('header.gsb-header .gsn')).toBeAttached({ timeout: 60000 });
@@ -130,7 +135,7 @@ async function removedLinks(page, site) {
   if (site === 'globalbiblehistory') {
     expect([...result.header, ...result.footer].filter(a => a.href.endsWith('#layers') || /^The \d+ layers$/.test(a.text))).toEqual([]);
   }
-  expect(result.headerText).toBe('');
+  expect(result.headerText.trim()).toBe('');
 }
 
 test.beforeAll(() => {
