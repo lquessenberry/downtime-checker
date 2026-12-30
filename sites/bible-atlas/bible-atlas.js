@@ -632,7 +632,11 @@
   }
   function addLayer(Lr,s,api){
     if(['ba-gazetteer','ba-book-explorer','ba-roads','ba-waters','ba-land-bounds'].indexOf(Lr.key)>=0){
-      return loadAtlasPictures().then(function(){return addAtlasLayer(Lr,s,api);});
+      // Pictures are optional: if pictures.json fails or is malformed, still draw the atlas layer.
+      return loadAtlasPictures().catch(function(){
+        atlasPicData=null;atlasPicIndex=Object.create(null);
+        return null;
+      }).then(function(){return addAtlasLayer(Lr,s,api);});
     }
     return addAtlasLayer(Lr,s,api);
   }

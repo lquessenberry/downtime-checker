@@ -1075,7 +1075,7 @@ function renderSearches(catalog) {
   const grid = document.createElement("div");
   grid.className = "grid-status";
   const caption = document.createElement("span");
-  caption.textContent = "WORLD GRID STATUS";
+  caption.textContent = "INTERNET GRID STATUS";
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "grid-status-toggle";
