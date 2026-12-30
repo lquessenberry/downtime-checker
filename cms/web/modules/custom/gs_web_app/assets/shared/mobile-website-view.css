@@ -1,0 +1,54 @@
+/* Phone layout: start with the title, search and layer cards.
+ * Shared maps appear after a visitor opens a layer. Desktop is unchanged. */
+@media (max-width: 768px) {
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #open-presentation,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not(.gs-web-app-shell--noglobe) > header.top #open-globe,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top nav,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top nav#nav,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #substrip,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalbiblehistory .home-hero .actions:has(> a.globe[href^="/app/globe/"]),
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalhistory > header.top,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]):not(.gs-web-app-shell--globalbigfootsightings):not(.gs-web-app-shell--noglobe) > main > #workspace,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]) > main > #map-section,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not([data-gs-layer-map="open"]).gs-web-app-shell--globalbigfootsightings > main > #workspace > :not(.filters) {
+    display: none;
+  }
+
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top > .row1 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    min-height: 0;
+    grid-template-rows: none;
+  }
+
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top > .row1 > .search,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top > .row1 > .search-wrap {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalbigfootsightings > header.top .top-row {
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalbigfootsightings > header.top .top-actions {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  /* No Globe keeps its flat earth map and the button that opens its 3D view. */
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--noglobe > header.top > .row1 > .search {
+    grid-row: 2;
+  }
+  /* Align the page titles with the search box on sites whose main region has no side padding. */
+  html body main#main-content > #block-gs-brand-globalstatus-page-title > h1.gsb-h1,
+  html body main#main-content > #block-gs-brand-globalbigfootsightings-page-title > h1.gsb-h1 {
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+    overflow-wrap: anywhere;
+  }
+}

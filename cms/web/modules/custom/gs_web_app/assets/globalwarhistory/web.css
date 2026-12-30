@@ -39,7 +39,10 @@ section[id]{scroll-margin-top:120px}
 .filter-top{display:grid;grid-template-columns:minmax(280px,2fr) minmax(200px,1fr) minmax(200px,1fr) auto;gap:14px;align-items:end}
 .country-field>label,.select-field>label{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--accent)}
 .combobox{position:relative}
-.clear-country{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:6px;background:#30291e;color:var(--text);font-size:20px;line-height:1}
+.gs-web-app-shell .combobox input#country-search[type="text"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-web-app-shell .combobox input#country-search[type="text"]::placeholder{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-web-app-shell .combobox input#country-search[type="text"]:has(+ .clear-country:not([hidden])){padding-right:44px}
+.combobox .clear-country:not([hidden]){position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--text);font-size:20px;line-height:1}
 .country-options{position:absolute;top:calc(100% + 5px);left:0;right:0;max-height:340px;overflow:auto;background:#1c1914;border:1px solid #5b4c35;border-radius:10px;padding:5px;box-shadow:0 15px 40px #000b;z-index:900}
 .country-options button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:6px;background:none;color:var(--text);font-size:14px}
 .country-options button:hover,.country-options button.highlight{background:#352c1e}

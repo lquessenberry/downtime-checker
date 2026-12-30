@@ -817,7 +817,7 @@
   tileHost.id = "sims-tiles";
   tileHost.setAttribute("aria-hidden", "true");
   canvas.parentElement.insertBefore(tileHost, canvas);
-  var leaflet = L.map(tileHost, {
+  var leaflet = GSMobileView.createMap(tileHost, {
     center:[view.lat,view.lon], zoom:2, minZoom:0, maxZoom:22, zoomSnap:0, zoomDelta:1,
     zoomControl:false, attributionControl:false, dragging:false, touchZoom:false,
     scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false, keyboard:false,
@@ -1294,6 +1294,7 @@
     zoom: zoom,
     reset: function () { animate({ lon: -30, lat: 15, mpp: Math.max(360 * D2R * R * Math.cos(15 * D2R) / W, 2 * merc(75) * R * Math.cos(15 * D2R) / H) }, 350); },
     focus: function (lon, lat, km) {
+      if (GSMobileView.visible()) resize();
       var r = (km || 100) * 1000;
       animate({ lon: lon, lat: lat, mpp: Math.max(0.5, 2 * r / Math.max(100, Math.min(W, H))) }, 350);
     },
@@ -1302,6 +1303,13 @@
     cities: function () { return cities; },
     format: format,
     request: request,
+    relayout: function () {
+      if (!GSMobileView.visible()) return;
+      resize();
+      leaflet.invalidateSize({animate:false, pan:false});
+      lastTileView = "";
+      request();
+    },
     setBasemap: setBasemap,
     stats: function () {
       var tiles = Array.prototype.slice.call(tileHost.querySelectorAll(".leaflet-tile"));
