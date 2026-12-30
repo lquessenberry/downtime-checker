@@ -15,6 +15,9 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class SecretRaptureController extends ControllerBase {
 
+  /**
+   * Returns the study data as JSON.
+   */
   public function json(Request $request): JsonResponse {
     $doc = SecretRapture::build();
     $id = trim((string) $request->query->get('id', ''));

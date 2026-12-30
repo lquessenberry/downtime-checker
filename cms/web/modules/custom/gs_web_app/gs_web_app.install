@@ -8,7 +8,10 @@
 declare(strict_types=1);
 
 use Drupal\Core\Config\FileStorage;
+use Drupal\gs_web_app\BibleStudyCardsConfig;
 use Drupal\gs_web_app\GenealogyPeopleSeeder;
+use Drupal\gs_web_app\ScriptureConnections;
+use Drupal\gs_web_app\SecretRapture;
 use Drupal\gs_web_app\WebsiteViewSeeder;
 
 /**
@@ -17,9 +20,9 @@ use Drupal\gs_web_app\WebsiteViewSeeder;
 function gs_web_app_install(bool $is_syncing): void {
   if (!$is_syncing) {
     gs_web_app_sync();
-    \Drupal\gs_web_app\ScriptureConnections::install();
-    \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
-    \Drupal\gs_web_app\SecretRapture::install();
+    ScriptureConnections::install();
+    BibleStudyCardsConfig::installConfig();
+    SecretRapture::install();
   }
 }
 
@@ -60,10 +63,19 @@ function gs_web_app_sync(): string {
   // Let gs_web_app enrich the site-catalogs file after gs_app_data adds it.
   module_set_weight('gs_web_app', max(10, (int) $cf->get('core.extension')->get('module.gs_app_data') + 1, (int) $cf->get('core.extension')->get('module.gs_web_app')));
   if (\Drupal::moduleHandler()->moduleExists('media_library')) {
-    foreach ($etm->getStorage('entity_form_display')->loadMultiple(['node.gs_wv_layer.default', 'taxonomy_term.gs_wv_category.default']) as $display) {
+    $displays = $etm->getStorage('entity_form_display')->loadMultiple([
+      'node.gs_wv_layer.default',
+      'taxonomy_term.gs_wv_category.default',
+    ]);
+    foreach ($displays as $display) {
       $c = $display->getComponent('field_wv_picture');
       if ($c && $c['type'] === 'entity_reference_autocomplete') {
-        $display->setComponent('field_wv_picture', ['type' => 'media_library_widget', 'weight' => $c['weight'], 'region' => 'content', 'settings' => ['media_types' => []]])->save();
+        $display->setComponent('field_wv_picture', [
+          'type' => 'media_library_widget',
+          'weight' => $c['weight'],
+          'region' => 'content',
+          'settings' => ['media_types' => []],
+        ])->save();
       }
     }
   }
@@ -86,9 +98,12 @@ function gs_web_app_update_11002(): string {
 }
 
 /**
- * Moves site catalog overrides from gs_app_data.site_catalogs to gs_web_app.site_catalogs.
+ * Moves site catalog overrides into gs_web_app.site_catalogs.
  *
- * Settings already saved under the new name win. The old object is left in place.
+ * The previous settings are read from gs_app_data.site_catalogs.
+ *
+ * Settings already saved under the new name win.
+ * The old object is left in place.
  */
 function gs_web_app_update_11003(): string {
   $factory = \Drupal::configFactory();

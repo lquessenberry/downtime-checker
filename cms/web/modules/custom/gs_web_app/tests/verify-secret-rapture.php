@@ -2,9 +2,9 @@
 
 /**
  * @file
- * Verifies the Secret Rapture? category seed, SDC structure, hash guard, and rules.
+ * Verifies the the Secret Rapture? category.
  *
- * Run: php cms/web/modules/custom/gs_web_app/tests/verify-secret-rapture.php
+ * Run: php cms/web/modules/custom/gs_web_app/tests/verify-secret-rapture.php.
  */
 
 declare(strict_types=1);
@@ -25,7 +25,12 @@ $seed = json_decode((string) file_get_contents($dir . '/seed/secret_rapture/stud
 $check(is_array($seed) && count($seed['studies'] ?? []) === 6, 'six secret rapture studies');
 $check(($seed['category']['id'] ?? '') === 'secret-rapture', 'category id');
 
-foreach (['gbh-secret-rapture.component.yml', 'gbh-secret-rapture.twig', 'gbh-secret-rapture.css', 'gbh-secret-rapture.js'] as $f) {
+foreach ([
+  'gbh-secret-rapture.component.yml',
+  'gbh-secret-rapture.twig',
+  'gbh-secret-rapture.css',
+  'gbh-secret-rapture.js',
+] as $f) {
   $check(is_file($dir . '/components/gbh-secret-rapture/' . $f), "SDC file $f");
 }
 
