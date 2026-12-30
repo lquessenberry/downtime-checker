@@ -2062,10 +2062,31 @@ function aircraft_photo_from($photos)
     return null;
 }
 
-function mesh_snapshot()
+// Open the mesh refresh lock. data/mesh.lock is preferred; when data/ is not
+// writable by php-fpm (on gsapp-sdrmesh it is root-owned and php-fpm runs as
+// nobody), fall back to a lock in the system temp dir so the refresh is still
+// serialized. Returns false when neither can be opened; the caller then runs
+// without a lock, as before.
+function gsa_mesh_lock_open()
 {
     global $dataDir;
-    $lock = fopen($dataDir . '/mesh.lock', 'c');
+    $candidates = array($dataDir . '/mesh.lock');
+    $tmp = sys_get_temp_dir();
+    if (is_string($tmp) && $tmp !== '') {
+        $candidates[] = rtrim($tmp, '/') . '/gsapp-mesh.lock';
+    }
+    foreach ($candidates as $path) {
+        $lock = @fopen($path, 'c');
+        if ($lock) {
+            return $lock;
+        }
+    }
+    return false;
+}
+
+function mesh_snapshot()
+{
+    $lock = gsa_mesh_lock_open();
     if ($lock) {
         flock($lock, LOCK_EX);
     }
