@@ -22,6 +22,16 @@ map_touch:
     theme:
       assets/shared/map-touch.css: { weight: 120 }
 
+popup_window_controls:
+  version: '1.0.0'
+  css:
+    component:
+      assets/shared/popup-window-controls.css: {}
+  js:
+    assets/shared/popup-window-controls.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+
 bridge:
   version: '1.0.1'
   css:
@@ -32,6 +42,7 @@ bridge:
     js/gs-app-data-bridge.js: { weight: -50 }
     assets/shared/launch-presentation.js: { attributes: { defer: true } }
   dependencies:
+    - gs_web_app/popup_window_controls
     - core/drupalSettings
 
 app_globalbiblehistory:
@@ -161,16 +172,6 @@ app_globalsims:
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
-history_atlas_fullscreen:
-  version: '1.0.0'
-  css:
-    component:
-      assets/shared/history-atlas-fullscreen.css: {}
-  js:
-    assets/shared/history-atlas-fullscreen.js: { attributes: { defer: true } }
-  dependencies:
-    - gs_web_app/leaflet
-
 app_globalhistory:
   version: '1.0.0'
   css:
@@ -184,7 +185,6 @@ app_globalhistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
-    - gs_web_app/history_atlas_fullscreen
 
 app_globalwarhistory:
   version: '1.0.0'
@@ -199,7 +199,6 @@ app_globalwarhistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
-    - gs_web_app/history_atlas_fullscreen
 
 app_globalbigfootsightings:
   version: '1.0.0'
