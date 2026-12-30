@@ -667,6 +667,46 @@ async function run() {
         });
         await waitMs(300);
       }
+      if (!c.bible) {
+        const mobileLayout = await runInPage(async function (c, selector) {
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          const visible = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+          const shell = document.querySelector('.gs-web-app-shell');
+          const errors = [];
+          const checks = ['header.top #open-presentation', 'header.top nav'];
+          if (c.domain !== 'noglobe.app') checks.push('header.top #open-globe');
+          for (const q of checks) {
+            if (Array.from(shell.querySelectorAll(q)).some(visible)) errors.push('visible on phone: ' + q);
+          }
+          const map = document.querySelector(selector);
+          if (c.domain === 'noglobe.app') {
+            if (!visible(map)) errors.push('No Globe map is hidden on phone');
+            if (!visible(shell.querySelector('header.top #open-globe'))) errors.push('No Globe 3D button is hidden on phone');
+            return errors;
+          }
+          const legacy = c.domain === 'globalhistory.app' || c.domain === 'globalwarhistory.app';
+          // The history fixture can omit the current atlas; check the initial shared map in any case.
+          if (visible(map) && !(legacy && shell.hasAttribute('data-gs-layer-map'))) errors.push('overview map is visible before opening a layer');
+          if (map && map.classList.contains('leaflet-container') && !legacy) errors.push('shared map initialized before opening a layer');
+          if (legacy) {
+            // These sites open individual layers in their own atlas; exercise the shared map as well.
+            if (!window.GSMobileView) errors.push('missing mobile view module');
+            else window.GSMobileView.show();
+          } else {
+            const opener = document.querySelector(c.open);
+            if (!opener) errors.push('missing layer opener ' + c.open);
+            else opener.click();
+          }
+          for (let i = 0; i < 30; i++) {
+            await sleep(100);
+            if (visible(document.querySelector(selector))) break;
+          }
+          if (!visible(document.querySelector(selector))) errors.push('map did not appear after opening a layer');
+          await sleep(500);
+          return errors;
+        }, c, selector);
+        for (const e of mobileLayout || ['mobile layout check returned no result']) check(false, '[' + c.domain + ' mobile layout] ' + e);
+      }
       await checkTouchMap(c.domain, 'main', selector);
 
       // A swipe that starts outside the map must still scroll the page.

@@ -4,6 +4,7 @@
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #open-presentation,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app]:not(.gs-web-app-shell--noglobe) > header.top #open-globe,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top nav,
+  html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top nav#nav,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app] > header.top #substrip,
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalbiblehistory .home-hero .actions:has(> a.globe[href^="/app/globe/"]),
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--globalhistory > header.top,
@@ -41,5 +42,13 @@
   /* No Globe keeps its flat earth map and the button that opens its 3D view. */
   html body .gs-web-app-shell.gs-web-app-shell[data-gs-web-app].gs-web-app-shell--noglobe > header.top > .row1 > .search {
     grid-row: 2;
+  }
+  /* Align the page titles with the search box on sites whose main region has no side padding. */
+  html body main#main-content > #block-gs-brand-globalstatus-page-title > h1.gsb-h1,
+  html body main#main-content > #block-gs-brand-globalbigfootsightings-page-title > h1.gsb-h1 {
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+    overflow-wrap: anywhere;
   }
 }
