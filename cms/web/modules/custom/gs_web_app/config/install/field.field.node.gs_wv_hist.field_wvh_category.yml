@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_category
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_category
+field_name: field_wvh_category
+entity_type: node
+bundle: gs_wv_hist
+label: 'Categories'
+description: 'Category IDs separated by commas. An item appears in the section that has the same category, such as wars or places-across-time.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long
