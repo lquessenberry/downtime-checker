@@ -2148,5 +2148,475 @@
     "artist": "Tanushree Khanna tkhanna",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-aft-h-rfi": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Aft, H Polarization)",
+    "subject": "soil",
+    "file": "File:Farmland near Mountain in CU.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Farmland_near_Mountain_in_CU.jpg",
+    "license": "CC0",
+    "artist": "Wikiped--25",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsru2-columnar-water-vapor-night": {
+    "layer": "Global AMSR2 GCOM-W1 · Columnar Water Vapor (Night)",
+    "subject": "humidity_night",
+    "file": "File:Lightning illuminates the cloud tops of Category 1 Hurricane Erick (iss073e0380959).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_illuminates_the_cloud_tops_of_Category_1_Hurricane_Erick_(iss073e0380959).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-h2o-46hpa-night": {
+    "layer": "Global MLS Aura · Water Vapor (H2O) at 46 hPa (Night)",
+    "subject": "humidity_night",
+    "file": "File:Lightning illuminates the cloud tops of Tropical Storm Erick (iss073e0330134).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_illuminates_the_cloud_tops_of_Tropical_Storm_Erick_(iss073e0330134).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-water-vapor-5km-night": {
+    "layer": "Global MODIS Terra · Water Vapor (Night)",
+    "subject": "humidity_night",
+    "file": "File:A moonlit night.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_moonlit_night.jpg",
+    "license": "CC0",
+    "artist": "Apurv013",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-l3-sst-midir-9km-night-daily": {
+    "layer": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Mid Infrared, 9km)",
+    "subject": "ocean_night",
+    "file": "File:ISS-40 Aurora Australis south of Australia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-40_Aurora_Australis_south_of_Australia.jpg",
+    "license": "Public domain",
+    "artist": "NASA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-l3-sst-thermal-4km-night-daily": {
+    "layer": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Thermal, 4km)",
+    "subject": "ocean_night",
+    "file": "File:ISS-59 Aaurora australis above the Indian Ocean south of Tasmania.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-59_Aaurora_australis_above_the_Indian_Ocean_south_of_Tasmania.jpg",
+    "license": "Public domain",
+    "artist": "NASA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-l3-sst-thermal-9km-night-daily": {
+    "layer": "Global MODIS Aqua · Sea Surface Temperature (L3, Night, Thermal, 9km)",
+    "subject": "ocean_night",
+    "file": "File:ISS-62 Aurora australis over the Indian Ocean.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-62_Aurora_australis_over_the_Indian_Ocean.jpg",
+    "license": "Public domain",
+    "artist": "NASA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsrue-soil-moisture-npd-night": {
+    "layer": "Global AMSR2 GCOM-W1 · Soil Moisture (Normalized Polarization Difference, Night)",
+    "subject": "soil_night",
+    "file": "File:Moonrise over snow covered mountains.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_over_snow_covered_mountains.jpg",
+    "license": "Public domain",
+    "artist": "David Menke",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-carbon-monoxide-500hpa-volume-mixing-ratio-night": {
+    "layer": "Global Carbon Monoxide (L2, 500 hPa, Night, AIRS, Aqua)",
+    "subject": "fire_night",
+    "file": "File:20130701-FS-UNK-0003 (9291980691).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20130701-FS-UNK-0003_(9291980691).jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-land-surface-temp-day": {
+    "layer": "Global MODIS Terra · Land Surface Temperature (Day)",
+    "subject": "temp",
+    "file": "File:Great Sand Dunes National Park and Preserve.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Sand_Dunes_National_Park_and_Preserve.jpg",
+    "license": "Public domain",
+    "artist": "NASA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-viirs-snpp-brightness-temp-bandi5-day": {
+    "layer": "Global VIIRS SNPP · Brightness Temperature (Band I5, day)",
+    "subject": "temp",
+    "file": "File:Saguaro np.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saguaro_np.jpg",
+    "license": "Public domain",
+    "artist": "National Park Service",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-natural": {
+    "layer": "Meteosat 0° Natural Color",
+    "subject": "land",
+    "file": "File:Lush tropical landscape afther the rainstorm.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lush_tropical_landscape_afther_the_rainstorm.jpg",
+    "license": "CC0",
+    "artist": "Ayyuha Sideeq",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-rgb-eview": {
+    "layer": "Meteosat Indian Ocean European HRV (E-View)",
+    "subject": "land",
+    "file": "File:Equatorial Rainforest, Manaus, Brazil.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Equatorial_Rainforest,_Manaus,_Brazil.jpg",
+    "license": "CC0",
+    "artist": "Thyrome",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-snow": {
+    "layer": "Meteosat 0° Snow",
+    "subject": "snow",
+    "file": "File:GMT039 13 17 Jasmin Moghbeli SN1018 Snow-covered Mountains Asia 50-500mm (53527160701 6d3e75757a o).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:GMT039_13_17_Jasmin_Moghbeli_SN1018_Snow-covered_Mountains_Asia_50-500mm_(53527160701_6d3e75757a_o).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-h60b": {
+    "layer": "Meteosat 0° Blended Precipitation Rate (EUMETSAT H SAF)",
+    "subject": "precip",
+    "file": "File:Eye of Hurricane Milton from the ISS 2024-10-07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eye_of_Hurricane_Milton_from_the_ISS_2024-10-07.jpg",
+    "license": "Public domain",
+    "artist": "NASA & International Space Station",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omps-ozone-total-column": {
+    "layer": "Global OMPS Suomi NPP · Ozone",
+    "subject": "atmosphere",
+    "file": "File:Earth's thin blue atmosphere traces the planet's horizon above the Pacific Ocean (iss074e0089803).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Earth%27s_thin_blue_atmosphere_traces_the_planet%27s_horizon_above_the_Pacific_Ocean_(iss074e0089803).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-aft-v-rfi": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Aft, V Polarization)",
+    "subject": "soil",
+    "file": "File:Soil Health (52016676727).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Soil_Health_(52016676727).jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-fore-h-rfi": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive Enhanced, Fore, H Polarization)",
+    "subject": "soil",
+    "file": "File:Polonnaruwa paddy field.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Polonnaruwa_paddy_field.jpg",
+    "license": "CC0",
+    "artist": "E & C Beauty Clinic & Education Institute",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-aft-h-rfi": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Aft, H Polarization)",
+    "subject": "soil",
+    "file": "File:(Agriculture 2) 412-DSP-2-Agriculture 305.jpg - DPLA - 58c70fc5bc0ac70fd0ad44796399d350.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:(Agriculture_2)_412-DSP-2-Agriculture_305.jpg_-_DPLA_-_58c70fc5bc0ac70fd0ad44796399d350.jpg",
+    "license": "Public domain",
+    "artist": "Environmental Protection Agency. 12/2/1970",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-aft-v-rfi": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Aft, V Polarization)",
+    "subject": "soil",
+    "file": "File:Agriculture123456789.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agriculture123456789.jpg",
+    "license": "CC0",
+    "artist": "Anton Atanasoc",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-fore-h-rfi": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature RFI (L1, Passive, Fore, H Polarization)",
+    "subject": "soil",
+    "file": "File:Soil Health (52017712916).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Soil_Health_(52017712916).jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsrue-soil-moisture-npd-day": {
+    "layer": "Global AMSR2 GCOM-W1 · Soil Moisture (Normalized Polarization Difference, Day)",
+    "subject": "soil",
+    "file": "File:Wheat field in Röe, Lysekil, Sweden.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wheat_field_in_R%C3%B6e,_Lysekil,_Sweden.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsrue-soil-moisture-sca-day": {
+    "layer": "Global AMSR2 GCOM-W1 · Soil Moisture (Single Channel Algorithm, Day)",
+    "subject": "soil",
+    "file": "File:An Agricultural Mosaic in Taiwan (1215103 - taiwan agriculture oli2 20260318 lrg).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:An_Agricultural_Mosaic_in_Taiwan_(1215103_-_taiwan_agriculture_oli2_20260318_lrg).jpg",
+    "license": "Public domain",
+    "artist": "NASA Earth Observatory/Michala Garrison",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l4-uncertainty-analyzed-root-zone-soil-moisture": {
+    "layer": "Global SMAP Model Value-Added · Root Zone Soil Moisture Uncertainty (L4 12z Instantaneous)",
+    "subject": "soil",
+    "file": "File:Convoy-Heller Road field with turbines.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Convoy-Heller_Road_field_with_turbines.jpg",
+    "license": "Public domain",
+    "artist": "Nyttend",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l4-uncertainty-analyzed-surface-soil-moisture": {
+    "layer": "Global SMAP Model Value-Added · Surface Soil Moisture Uncertainty (L4, 12z Instantaneous)",
+    "subject": "soil",
+    "file": "File:20250331-USDA-OC-PSD-0184 Agriculture in the United States (United States Department of Agriculture) USDA images.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20250331-USDA-OC-PSD-0184_Agriculture_in_the_United_States_(United_States_Department_of_Agriculture)_USDA_images.jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l4-soil-temperature-layer-1": {
+    "layer": "Global SMAP Model Value-Added · Surface Soil Temperature (L4, 12z Instantaneous)",
+    "subject": "soil",
+    "file": "File:20130610-OC-RBN-9485 Agriculture in the United States (United States Department of Agriculture) USDA images.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20130610-OC-RBN-9485_Agriculture_in_the_United_States_(United_States_Department_of_Agriculture)_USDA_images.jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-enhanced-day-soil-moisture-option1": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Day, Single Channel Algorithm, H-pol)",
+    "subject": "soil",
+    "file": "File:Village paddy field.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Village_paddy_field.jpg",
+    "license": "CC0",
+    "artist": "Kanimozhi Vennila",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-enhanced-day-soil-moisture-option2": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Day, Single Channel Algorithm, V-pol)",
+    "subject": "soil",
+    "file": "File:FARMER NEAR GRYGLA PLOUGHS UP AN UNPRODUCTIVE HAYFIELD FOR RESEEDING - NARA - 554202.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:FARMER_NEAR_GRYGLA_PLOUGHS_UP_AN_UNPRODUCTIVE_HAYFIELD_FOR_RESEEDING_-_NARA_-_554202.jpg",
+    "license": "Public domain",
+    "artist": "Jonas Dovydenas",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-day-soil-moisture-option3": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Day, Dual Channel Algorithm)",
+    "subject": "soil",
+    "file": "File:20250331-USDA-OC-PSD-0186 Agriculture in the United States (United States Department of Agriculture) USDA images.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20250331-USDA-OC-PSD-0186_Agriculture_in_the_United_States_(United_States_Department_of_Agriculture)_USDA_images.jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-day-soil-moisture-option1": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Day, Single Channel Algorithm, H-pol)",
+    "subject": "soil",
+    "file": "File:Cultivation of paddy crops.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cultivation_of_paddy_crops.jpg",
+    "license": "CC0",
+    "artist": "Pradip paswan",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-l3-sst-midir-4km-night-daily": {
+    "layer": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Mid Infrared, 4km)",
+    "subject": "ocean_night",
+    "file": "File:Waxing half moon over Brofjorden 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Waxing_half_moon_over_Brofjorden_1.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsrue-soil-moisture-sca-night": {
+    "layer": "Global AMSR2 GCOM-W1 · Soil Moisture (Single Channel Algorithm, Night)",
+    "subject": "soil_night",
+    "file": "File:Mormon Row at Night (54566902797).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mormon_Row_at_Night_(54566902797).jpg",
+    "license": "Public domain",
+    "artist": "GrandTetonNPS",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-enhanced-night-soil-moisture-option1": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Night, Single Channel Algorithm, H-pol)",
+    "subject": "soil_night",
+    "file": "File:October Hunters Moon setting over the Bear River Valley south of Cokeville, WY (22729907107).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:October_Hunters_Moon_setting_over_the_Bear_River_Valley_south_of_Cokeville,_WY_(22729907107).jpg",
+    "license": "Public domain",
+    "artist": "USFWS Mountain-Prairie",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-co-215hpa-night": {
+    "layer": "Global MLS Aura · Carbon Monoxide (CO) at 215 hPa (Night)",
+    "subject": "fire_night",
+    "file": "File:R8-nv-shr-night prescribed fire ignitions - DPLA - 66b86f405c3265b21bf8c4414a39c8ef.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:R8-nv-shr-night_prescribed_fire_ignitions_-_DPLA_-_66b86f405c3265b21bf8c4414a39c8ef.jpg",
+    "license": "Public domain",
+    "artist": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservation Training Center. 10/1997-8888",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mopitt-co-daily-surface-mixing-ratio-night": {
+    "layer": "Global MOPITT Terra · Carbon Monoxide (Daily, Night, Surface Mixing Ratio)",
+    "subject": "fire_night",
+    "file": "File:Silhouette of firefighters on the night in front of the flame.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Silhouette_of_firefighters_on_the_night_in_front_of_the_flame.jpg",
+    "license": "Public domain",
+    "artist": "U.S. Fish and Wildlife Service",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mopitt-co-daily-total-column-night": {
+    "layer": "Global MOPITT Terra · Carbon Monoxide (Daily, Night, Total Column)",
+    "subject": "fire_night",
+    "file": "File:171209-Z-FD650-1010 (39082209111).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:171209-Z-FD650-1010_(39082209111).jpg",
+    "license": "Public domain",
+    "artist": "U.S. Department of Agriculture Senior Airman Crystal Housman/California National Guard",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mopitt-co-daily-total-column-l2": {
+    "layer": "Global MOPITT Terra · Carbon Monoxide (L2, Day/Night, Total Column)",
+    "subject": "fire_night",
+    "file": "File:Pioneer Fire - Night - Flames fury burn trees.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pioneer_Fire_-_Night_-_Flames_fury_burn_trees.jpg",
+    "license": "Public domain",
+    "artist": "U.S. Department of Agriculture U.S. Forest Service/USDA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-l3-sst-midir-9km-night-daily": {
+    "layer": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Mid Infrared, 9km)",
+    "subject": "ocean_night",
+    "file": "File:The waxing gibbous Moon is pictured above a partly cloudy Indian Ocean (iss074e0777184).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_waxing_gibbous_Moon_is_pictured_above_a_partly_cloudy_Indian_Ocean_(iss074e0777184).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-l3-sst-thermal-4km-night-daily": {
+    "layer": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Thermal, 4km)",
+    "subject": "ocean_night",
+    "file": "File:Moon and clouds over Brofjorden 6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_and_clouds_over_Brofjorden_6.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-l3-sst-thermal-9km-night-daily": {
+    "layer": "Global MODIS Terra · Sea Surface Temperature (L3, Night, Thermal, 9km)",
+    "subject": "ocean_night",
+    "file": "File:Moon and clouds over Kolleröd beach 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_and_clouds_over_Koller%C3%B6d_beach_2.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-enhanced-night-soil-moisture-option2": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 9 km (L2, Passive, Night, Single Channel Algorithm, V-pol)",
+    "subject": "soil_night",
+    "file": "File:Black River at night.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_River_at_night.jpg",
+    "license": "CC0",
+    "artist": "Greenlindae",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l3-passive-enhanced-night-soil-moisture": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 9 km (L3, Passive, Night)",
+    "subject": "soil_night",
+    "file": "File:Aurora borealis over Eielson Air Force Base, Alaska.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+    "license": "Public domain",
+    "artist": "United States Air Force photo by Senior Airman Joshua Strang",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-night-soil-moisture-option3": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Night, Dual Channel Algorithm)",
+    "subject": "soil_night",
+    "file": "File:Iss071e586401 (Aug. 13, 2024) --- A wispy aurora australis rises above Earth's airglow blanketing the horizon in this long-duration photograph.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Iss071e586401_(Aug._13,_2024)_---_A_wispy_aurora_australis_rises_above_Earth%27s_airglow_blanketing_the_horizon_in_this_long-duration_photograph.jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-night-soil-moisture-option1": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Night, Single Channel Algorithm, H-pol)",
+    "subject": "soil_night",
+    "file": "File:Moonrise over the Mountains (29798645481).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_over_the_Mountains_(29798645481).jpg",
+    "license": "Public domain",
+    "artist": "GlacierNPS",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-night-soil-moisture-option2": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Night, Single Channel Algorithm, V-pol)",
+    "subject": "soil_night",
+    "file": "File:Moonrise near Sheep Mountain (6531264161).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_near_Sheep_Mountain_(6531264161).jpg",
+    "license": "Public domain",
+    "artist": "U.S. Fish and Wildlife Service Headquarters",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l3-passive-night-soil-moisture": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L3, Passive, Night)",
+    "subject": "soil_night",
+    "file": "File:Aurora australis and Milky Way seen over NOAA Atmospheric Research Observatory at South Pole Station (19771223522).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aurora_australis_and_Milky_Way_seen_over_NOAA_Atmospheric_Research_Observatory_at_South_Pole_Station_(19771223522).jpg",
+    "license": "Public domain",
+    "artist": "NOAA Photo Library",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l2-passive-day-soil-moisture-option2": {
+    "layer": "Global SMAP Radiometer · Soil Moisture 36 km (L2, Passive, Day, Single Channel Algorithm, V-pol)",
+    "subject": "soil",
+    "file": "File:Tree and wheat field in Röe 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tree_and_wheat_field_in_R%C3%B6e_1.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
   }
 }
