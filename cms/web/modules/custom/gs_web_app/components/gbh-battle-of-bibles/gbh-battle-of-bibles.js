@@ -91,6 +91,15 @@
         thumb: s.thumb || ''
       };
     }
+    var homeId = 'bible-battle-of-bibles';
+    var own = cat.categories.find(function (c) { return c.id === homeId; });
+    if (!own) {
+      own = { id: homeId, label: s.title || 'The Battle of the Bibles', layers: [], thumb: s.thumb || '' };
+      var at = cat.categories.findIndex(function (c) { return c.id === parentId; });
+      cat.categories.splice(at < 0 ? cat.categories.length : at + 1, 0, own);
+    }
+    if (own.layers.indexOf(id) === -1) own.layers.push(id);
+    cat.layers[id].category = homeId;
     var target = cat.categories.find(function (c) { return c.id === parentId; });
     if (target && Array.isArray(target.layers) && target.layers.indexOf(id) === -1) {
       target.layers.push(id);
@@ -446,6 +455,7 @@
   }
 
   window.GsBattleOfBibles = {
+    homeCategory: 'bible-battle-of-bibles',
     addTo: addTo,
     owns: owns,
     model: model,

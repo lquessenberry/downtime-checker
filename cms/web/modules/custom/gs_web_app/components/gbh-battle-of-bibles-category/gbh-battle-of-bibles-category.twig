@@ -1,0 +1,6 @@
+<a class="category-card pictured-card gbh-bob-category" href="{{ url|default('#cat=bible-battle-of-bibles') }}">
+  {% if picture %}<img class="feature-img card-thumb" src="{{ picture }}" alt="{{ title }}" loading="lazy" decoding="async">{% endif %}
+  <h3>{{ title|default('The Battle of the Bibles') }}</h3>
+  <p>{{ description }}</p>
+  <span>{{ count|default(1) }} {{ (count|default(1) == 1) ? 'layer' : 'layers' }} →</span>
+</a>
