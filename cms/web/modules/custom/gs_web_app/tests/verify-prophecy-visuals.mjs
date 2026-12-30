@@ -21,9 +21,11 @@ assert.ok(start > 0, 'gbh_prophecy_visuals library');
 const own = lib.slice(start + 1, lib.indexOf('\n\n', start + 1));
 for (const f of ['components/gbh-prophecy-visuals/gbh-prophecy-visuals.js', 'components/gbh-prophecy-visuals/gbh-prophecy-visuals.css']) assert.ok(own.includes(f), f);
 for (const d of ['gs_web_app/leaflet', 'gs_web_app/gbh_bible_studies', 'gs_web_app/gbh_parable_visuals']) assert.ok(own.includes('- ' + d), 'prophecy library depends on ' + d);
-for (const f of [asset + 'words-of-christ.js', asset + 'words-of-christ.css', asset + 'data/words-of-christ.json']) assert.ok(!fs.existsSync(path.join(root, f)), f + ' belongs to #977 and must not be copied here');
-assert.ok(!/^words_of_christ:/m.test(lib), 'words_of_christ library is defined by #977, not here');
-assert.ok(/span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read('components/gbh-prophecy-visuals/gbh-prophecy-visuals.css')), 'prophecy SDC CSS falls back to #f54040');
+// The red-letter CSS, script and data belong to #977 and may arrive when that PR merges.
+assert.ok(!fs.existsSync(path.join(root, asset + 'words-of-christ.css')) || /span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read(asset + 'words-of-christ.css')), 'shared red-letter library keeps the #f54040 fallback');
+if (fs.existsSync(path.join(root, asset + 'words-of-christ.js'))) assert.ok(/^words_of_christ:/m.test(lib), 'red-letter files are provided by the shared words_of_christ library');
+assert.ok(own.includes('- gs_web_app/words_of_christ'), 'gbh_prophecy_visuals depends on the shared red-letter library');
+assert.ok(!/span\.gbh-woc[^{}]*\{/.test(read('components/gbh-prophecy-visuals/gbh-prophecy-visuals.css')), 'gbh-prophecy-visuals does not duplicate the shared red-letter colour rule');
 assert.ok(!own.includes('- gs_web_app/gbh_prophecy_visuals'), 'no self dependency');
 const appLib = lib.slice(lib.indexOf('\napp_globalbiblehistory:'));
 assert.ok(appLib.slice(0, appLib.indexOf('\napp_', 5) > 0 ? appLib.indexOf('\napp_', 5) : undefined).includes('- gs_web_app/gbh_prophecy_visuals'), 'app depends on the prophecy visuals');
@@ -90,4 +92,5 @@ for (const s of props) {
 }
 for (const k of ['v_timeline', 'v_play', 'v_next', 'v_map', 'v_diagram', 'tyre_diagram', 'tyre_causeway', 'cyrus_gap_note', 'nineveh_span']) assert.ok(seed.labels[k], 'label ' + k);
 assert.ok(read(asset + 'reader.js').includes('prophecyGrid(prophecy.length)'), 'featured prophecy grid keeps full rows');
+assert.ok(read('components/gbh-prophecy-visuals/gbh-prophecy-visuals.js').includes('function tyreDiagram'), 'prophecy diagrams are in the prophecy component');
 console.log('Prophecy visuals OK: ' + ids.length + ' prophecy studies, ' + pc.layers.length + ' cards in Prophecy.');
