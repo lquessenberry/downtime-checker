@@ -457,6 +457,7 @@
   // Popups
   const popup=$("popup");
   function resetPopupPosition(){
+    if(window.GS_DISCARD_WINDOW_STATE)window.GS_DISCARD_WINDOW_STATE(popup);
     popup.classList.remove("full","minimized");
     popup.removeAttribute("style");
     $("popup-min").setAttribute("aria-label","Minimize window");
@@ -512,6 +513,7 @@
     const min=!popup.classList.contains("minimized");
     if(min&&popup.classList.contains("full"))popup.classList.remove("full");
     popup.classList.toggle("minimized",min);
+    if(window.GS_SYNC_WINDOW_STATE)window.GS_SYNC_WINDOW_STATE(popup);
     if(min){
       const r=popup.getBoundingClientRect();
       place(Math.max(8,Math.min(r.left,window.innerWidth-r.width-8)),Math.max(8,window.innerHeight-popup.offsetHeight-8));

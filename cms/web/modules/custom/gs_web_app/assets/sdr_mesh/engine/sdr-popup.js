@@ -2121,28 +2121,28 @@
     const vh = window.innerHeight, vw = window.innerWidth;
     let r = el.getBoundingClientRect();
     if (r.height <= 0) return;
-    const fitted = el.style.getPropertyPriority("height") === "important" && el._gsrFitH;
+    const fitted = el.style.getPropertyValue("height") !== "" && el._gsrFitH;
     // Measure the natural (stylesheet) height from the current top.
     if (fitted) { el.style.removeProperty("height"); el.style.removeProperty("max-height"); r = el.getBoundingClientRect(); }
     const top = Math.max(4, r.top);
     const avail = Math.floor(vh - 4 - top);
     if (r.top + r.height > vh - 4 && avail >= 220) {
-      el.style.setProperty("height", avail + "px", "important");
-      el.style.setProperty("max-height", avail + "px", "important");
+      el.style.setProperty("height", avail + "px");
+      el.style.setProperty("max-height", avail + "px");
       el._gsrFitH = true;
     } else {
       el._gsrFitH = false;
       if (r.top + r.height > vh - 4) {
         const newTop = Math.max(4, vh - 4 - r.height);
         const cur = parseFloat(el.style.top) || 0;
-        el.style.setProperty("top", Math.round(cur + (newTop - r.top)) + "px", "important");
+        el.style.setProperty("top", Math.round(cur + (newTop - r.top)) + "px");
       }
     }
     const r2 = el.getBoundingClientRect();
     if (r2.left < 0 || r2.right > vw) {
       const left = Math.max(4, Math.min(r2.left, vw - r2.width - 4));
       const cur = parseFloat(el.style.left) || 0;
-      el.style.setProperty("left", Math.round(cur + (left - r2.left)) + "px", "important");
+      el.style.setProperty("left", Math.round(cur + (left - r2.left)) + "px");
     }
   }
   let fitTimer = 0;
@@ -2162,7 +2162,7 @@
     return pop ? pop.querySelector('[data-gsr-pane="freqs"]') : null;
   }
   function freqPopupOpen() { return Boolean(freqPop && !freqPop.hidden); }
-  function bringFreqPopupFront() { if (freqPop) { freqZ += 1; freqPop.style.setProperty("z-index", String(freqZ), "important"); } }
+  function bringFreqPopupFront() { if (freqPop) { freqZ += 1; freqPop.style.setProperty("z-index", String(freqZ)); } }
   function buildFreqPopup() {
     if (freqPop) return freqPop;
     const host = document.querySelector(".stage") || document.body;
