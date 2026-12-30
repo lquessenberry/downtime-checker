@@ -1,0 +1,92 @@
+gs_app_data.nuke_panel:
+  path: '/admin/config/content/nuke-simulator'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\NukePanelController::page'
+    _title: 'Nuke Simulator settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.nuke_panel_data:
+  path: '/admin/gs/api/nuke-panel'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\NukePanelController::data'
+  methods: [GET]
+  requirements:
+    _permission: 'administer gs app data'
+    _format: 'json'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+gs_app_data.nuke_panel_save:
+  path: '/admin/gs/api/nuke-panel'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\NukePanelController::save'
+  methods: [POST]
+  requirements:
+    _permission: 'administer gs app data'
+    _csrf_request_header_token: 'TRUE'
+    _content_type_format: 'json'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+gs_app_data.nuke_settings:
+  path: '/admin/config/content/nuke-simulator/classic'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\NukeSettingsForm'
+    _title: 'Nuke Simulator settings (classic form)'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.layers_bulk:
+  path: '/admin/content/layers/bulk-edit'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\LayersBulkForm'
+    _title: 'Change several layers'
+  requirements:
+    _permission: 'edit any gs_layer content'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.layer_panel:
+  path: '/admin/config/content/layer-panel'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\LayerPanelSettingsForm'
+    _title: 'Layer panel settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.ticker:
+  path: '/admin/config/content/ticker'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\TickerSettingsForm'
+    _title: 'Ticker settings'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.historical_borders:
+  path: '/admin/config/content/historical-borders'
+  defaults:
+    _form: '\Drupal\gs_app_data\Form\HistoricalBordersSettingsForm'
+    _title: 'Historical borders'
+  requirements:
+    _permission: 'administer gs app data'
+  options:
+    _admin_route: TRUE
+
+gs_app_data.radio_m3u:
+  path: '/radio/amfm.m3u'
+  defaults:
+    _controller: '\Drupal\gs_app_data\Controller\RadioPlaylistController::m3u'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'

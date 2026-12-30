@@ -1,0 +1,7 @@
+name: 'Global Status wiring'
+type: module
+description: 'Everything the app runs on that editors manage: API endpoints, jobs and cadences, streams and station playlists, basemaps, feature flags, UI text, grid scanner targets, textweb resources, news feeds, licenses and topics. Seeded from the app by cms/scripts/build_wiring_seed.py.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - gs_core:gs_core

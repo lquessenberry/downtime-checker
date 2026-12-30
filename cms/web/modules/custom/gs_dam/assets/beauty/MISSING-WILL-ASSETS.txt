@@ -1,0 +1,6 @@
+Will Casey's Bible pictures and migration emblems are now stored under
+cms/web/modules/custom/gs_dam/assets/will/ and indexed by the DAM catalog.
+
+Bible pictures credit: Illustration by Will Casey for Global Bible History.
+Migration emblems credit: Artwork by Will Casey for the Bible Migrations timeline (Global Bible History).
+Migration emblems stay staff-only and tagged license-review until they are cleared for external marketing use.

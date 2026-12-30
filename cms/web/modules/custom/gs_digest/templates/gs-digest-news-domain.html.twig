@@ -1,0 +1,43 @@
+<div class="gs-digest">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow">{{ domain }} · {{ 'Daily Digest'|t }}</p>
+    <h1 class="gs-digest__title">{{ label }} <span class="accent">{{ 'News'|t }}</span></h1>
+    <p class="gs-digest__lede">{{ tagline }}</p>
+    <div class="gs-digest__pills">
+      {% if map_url %}
+        <a class="gs-pill-link gs-pill-link--globe" href="{{ map_url }}" target="_blank" rel="noopener">{{ map_label }} ↗</a>
+      {% endif %}
+      {% if staging_globe_url %}
+        <a class="gs-pill-link gs-pill-link--stage" href="{{ staging_globe_url }}">{{ 'Open staging /globe'|t }} →</a>
+      {% endif %}
+      <a class="gs-pill-link" href="{{ wiki_url }}">{{ 'Browse @short Wiki'|t({'@short': short_label}) }} →</a>
+    </div>
+  </header>
+
+  {% if show_switcher and tabs %}
+    <nav class="gs-digest__tabs" aria-label="{{ 'Filter by app domain'|t }}">
+      {% for tab in tabs %}
+        <a class="gs-digest__tab{% if tab.active %} gs-digest__tab--active{% endif %}" href="{{ tab.url }}">
+          {{ tab.label }} <span class="gs-digest__tab-count">{{ tab.count }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% if digests %}
+    <div class="gs-digest__grid">
+      {% for d in digests %}
+        <a class="gs-digest__card" href="{{ d.url }}">
+          <div class="gs-digest__meta">
+            <span>{{ d.date_label }}</span>
+            <span>{{ d.update_count }} {{ d.update_count == 1 ? 'update'|t : 'updates'|t }}</span>
+          </div>
+          <strong>{{ d.title }}</strong>
+          {% if d.deck_short %}<p class="gs-digest__card-deck">{{ d.deck_short }}</p>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="gs-digest__empty">{{ 'No daily digests recorded for @label yet.'|t({'@label': label}) }}</div>
+  {% endif %}
+</div>

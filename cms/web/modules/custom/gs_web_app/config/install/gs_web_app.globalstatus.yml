@@ -1,0 +1,143 @@
+label: Global Status
+focus: Fast global situational awareness — live aviation, maritime, weather, disasters, space, and power feeds synced with Drupal gs_app_data.
+announcement: ''
+ticker_enabled: true
+hidden_ticker:
+- ticker-nuke-sim
+presentation_mode: true
+grid_default_on: false
+collapse_globe_sidebar: true
+follow_globe_layers: true
+default_basemap: satellite
+center_lat: 15.0
+center_lon: -20.0
+page_size: 12
+quick_count: 6
+default_picture: ''
+basemaps:
+- key: satellite
+  label: Aerial / Satellite
+  url: https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
+  labels_url: ''
+  max_zoom: 19
+  credit: Esri, Maxar, Earthstar Geographics
+  enabled: true
+- key: street
+  label: Street Map
+  url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+  labels_url: ''
+  max_zoom: 19
+  credit: © OpenStreetMap contributors
+  enabled: true
+- key: topo
+  label: Topographic / Terrain
+  url: https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}
+  labels_url: ''
+  max_zoom: 19
+  credit: Esri, USGS, NOAA
+  enabled: true
+- key: dark
+  label: Dark Map
+  url: https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}
+  labels_url: https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}
+  max_zoom: 16
+  credit: Esri, HERE, Garmin
+  enabled: true
+regions:
+- key: na
+  label: North America
+  lat: 45.0
+  lon: -100.0
+  zoom: 3.0
+- key: us
+  label: United States
+  lat: 39.0
+  lon: -98.0
+  zoom: 4.0
+- key: sa
+  label: South America
+  lat: -15.0
+  lon: -60.0
+  zoom: 3.0
+- key: eu
+  label: Europe
+  lat: 52.0
+  lon: 15.0
+  zoom: 4.0
+- key: af
+  label: Africa
+  lat: 2.0
+  lon: 20.0
+  zoom: 3.0
+- key: as
+  label: Asia
+  lat: 35.0
+  lon: 90.0
+  zoom: 3.0
+- key: oc
+  label: Australia & Pacific
+  lat: -25.0
+  lon: 135.0
+  zoom: 3.5
+- key: nyc
+  label: New York City streets
+  lat: 40.758
+  lon: -73.9855
+  zoom: 15.0
+feeds:
+- layer: gdeltnews
+  label: News
+- layer: quakes
+  label: Earthquakes
+- layer: conflicts
+  label: Conflicts
+- layer: outages
+  label: Outages
+- layer: aircraft
+  label: Aircraft
+- layer: airemerg
+  label: Emergencies
+- layer: ships
+  label: Ships
+nearby_layers:
+- quakes
+- volcanoes
+labels:
+  search: Search layers or find a city…
+  presentation: Presentation Mode
+  globe: Open 3D Globe
+  feeds: Live feeds
+  nearby: Nearby events
+  map_title: Interactive 2D map
+  region: Region
+  world: Whole world
+  basemap: Base map
+  grid: Grid
+  measure: Measure
+  measure_hint: Select points on the map to measure distance
+  copy_link: Copy link
+  pop_map: Pop out map
+  fullscreen: Full screen
+  exit_fullscreen: Exit full screen
+  map_hint: Drag to pan · Double-click to zoom
+  empty_title: Choose a layer
+  empty_text: Turn on any layer below to draw it on the map. Combine several layers, change their opacity, and select a marker to read its details.
+  active_title: Active layers
+  clear_all: Clear all
+  categories_title: Explore by category
+  layers_title: All map layers
+  all_layers: All layers
+  all_categories: All categories
+  all_subcategories: All subcategories
+  reset: Show all layers
+  more: Show more layers
+  no_results: No layers match your search.
+  browse: Browse
+  play: Play in 2D
+  hide: Hide from 2D map
+  open_3d: Open in 3D
+  live: Live
+  refresh: Refresh
+  fit: Fit to data
+  nearby_title: Find nearby events
+  nearby_text: Find events and places from the layers currently on the map. If no layers are on, earthquakes and volcano alerts will be turned on.

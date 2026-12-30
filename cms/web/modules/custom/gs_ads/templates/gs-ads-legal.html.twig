@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * A legal or trust page (/privacy, /terms, /cookies, /about, /contact).
+ * Body is editor Markdown from gs_ads.pages config, rendered safely.
+ */
+#}
+<article class="gs-legal gs-legal--{{ page }}">
+  <h1 class="gs-legal__title">{{ title_text }}</h1>
+  {% if updated %}<p class="gs-legal__updated">{{ 'Last updated'|t }} {{ updated }}</p>{% endif %}
+  <div class="gs-legal__body">{{ body }}</div>
+</article>

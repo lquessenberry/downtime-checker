@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_schedule
+  - node.type.gs_job
+id: node.gs_job.field_schedule
+field_name: field_schedule
+entity_type: node
+bundle: gs_job
+label: Schedule (cron or note)
+description: 'A cron expression or a plain note for tasks that are not interval-based. <span class="gs-more">Example: <code>*/5 * * * *</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

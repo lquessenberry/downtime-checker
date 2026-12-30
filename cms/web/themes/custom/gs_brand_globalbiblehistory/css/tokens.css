@@ -1,0 +1,27 @@
+/**
+ * Global Bible History (globalbiblehistory.app) brand tokens — extended directly from https://globalbiblehistory.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="globalbiblehistory.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #1E293B;
+  --gs-card-bg: #131b29;
+  --gs-card-hover: #1b2639;
+  --primary: #F8F6F2;
+  --accent: #C28E5C;
+  --accent-line: #C28E5C;
+  --text: #F8F6F2;
+  --muted: #E7E5E4;
+  --glass: rgba(30, 41, 59, 0.5);
+  --glow: rgba(194, 142, 92, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #C28E5C;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}

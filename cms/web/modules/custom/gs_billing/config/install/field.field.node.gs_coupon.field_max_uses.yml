@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_max_uses
+  - node.type.gs_coupon
+id: node.gs_coupon.field_max_uses
+field_name: field_max_uses
+entity_type: node
+bundle: gs_coupon
+label: Use limit
+description: 'How many sign-ups can use it. Empty or 0 means no limit. <span class="gs-more">Example: <code>100</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

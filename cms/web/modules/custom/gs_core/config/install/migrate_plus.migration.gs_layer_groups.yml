@@ -1,0 +1,66 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_core
+id: gs_layer_groups
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- gs_seed
+migration_group: gs_seed
+label: Layer groups
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+  - seed/layer_groups.json
+  item_selector: items
+  fields:
+  - name: id
+    label: id
+    selector: id
+  - name: label
+    label: label
+    selector: label
+  - name: weight
+    label: weight
+    selector: weight
+  - name: description
+    label: description
+    selector: description
+  - name: picker_id
+    label: picker_id
+    selector: picker_id
+  - name: view_bbox
+    label: view_bbox
+    selector: view_bbox
+  - name: view_bbox_phone
+    label: view_bbox_phone
+    selector: view_bbox_phone
+  - name: icon_key
+    label: icon_key
+    selector: icon_key
+  ids:
+    id:
+      type: string
+process:
+  vid:
+    plugin: default_value
+    default_value: gs_layer_group
+  name: label
+  weight: weight
+  field_machine_name: id
+  field_picker_id: picker_id
+  field_view_bbox: view_bbox
+  field_view_bbox_phone: view_bbox_phone
+  field_icon_key: icon_key
+  description/value: description
+destination:
+  plugin: entity:taxonomy_term
+migration_dependencies:
+  required: []
+  optional: []

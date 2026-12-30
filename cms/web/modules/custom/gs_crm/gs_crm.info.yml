@@ -1,0 +1,14 @@
+name: 'Global Status CRM'
+type: module
+description: 'Contacts, organizations, opportunities, campaigns, touchpoints, inbound forms and ABM lists, with first/last/linear attribution and scoring. Private: never in JSON:API or the export.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:datetime
+  - drupal:link
+  - drupal:options
+  - gs_core:gs_core
+  - gs_wiring:gs_wiring
+  - gs_privacy:gs_privacy
+  - gs_support:gs_support

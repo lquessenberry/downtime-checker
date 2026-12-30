@@ -1,0 +1,31 @@
+<div class="gs-digest">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow">{{ 'Staging Only · Multidomain Theme Switcher'|t }}</p>
+    <h1 class="gs-digest__title">{{ 'All 9 Brand'|t }} <span class="accent">{{ 'Drupal Themes'|t }}</span></h1>
+    <p class="gs-digest__lede">{{ 'Each theme extends its live domain homepage (colors, typography, header, navigation, glass cards, and footer) into Drupal CMS pages, /news, /wiki, pricing, legal, and sign-in. Use any link below to preview on staging via ?brand_preview=<domain>.'|t }}</p>
+  </header>
+
+  <div class="gsb-grid">
+    {% for item in items %}
+      <section class="gsb-preview-card" style="--pv-card: {{ item.card_bg }}; --pv-glow: {{ item.glow }}; --pv-accent: {{ item.accent_line }}">
+        <div class="gsb-preview-card__swatches">
+          <span class="gsb-swatch" style="background:{{ item.btn_bg }}" title="Button"></span>
+          <span class="gsb-swatch" style="background:{{ item.accent_line }}" title="Accent"></span>
+          <span class="gsb-swatch" style="background:{{ item.card_bg }}" title="Card"></span>
+          <span class="gs-badge gs-badge--domain" style="margin-left:auto">{{ item.domain }}</span>
+        </div>
+        <h2 style="margin:0;font-family:Georgia,serif;font-weight:500;font-size:1.35rem;color:{{ item.text }}">{{ item.label }}</h2>
+        <p style="margin:0;font-size:.86rem;color:{{ item.muted }}">{{ item.tagline }}</p>
+        <div class="gsb-preview-card__links">
+          <a href="/start?brand_preview={{ item.domain }}">{{ 'Home'|t }}</a>
+          <a href="/news/{{ item.domain }}?brand_preview={{ item.domain }}">{{ 'News'|t }}</a>
+          <a href="/wiki/domain/{{ item.domain }}?brand_preview={{ item.domain }}">{{ 'Wiki'|t }}</a>
+          <a href="/pricing?brand_preview={{ item.domain }}">{{ 'Pricing'|t }}</a>
+          <a href="/privacy?brand_preview={{ item.domain }}">{{ 'Privacy'|t }}</a>
+          <a href="/terms?brand_preview={{ item.domain }}">{{ 'Terms'|t }}</a>
+          <a href="/user/login?brand_preview={{ item.domain }}">{{ 'Sign in'|t }}</a>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+</div>

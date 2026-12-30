@@ -1,0 +1,7 @@
+administer gs_ads:
+  title: 'Administer ads'
+  description: 'Change the ad switches, per-domain networks, slot ids and ads.txt lines, and import AdSense reports.'
+  restrict access: true
+view gs_ads reports:
+  title: 'View ad earnings report'
+  description: 'See /admin/reports/gs-ads (revenue, impressions and eCPM per domain, vertical and network).'

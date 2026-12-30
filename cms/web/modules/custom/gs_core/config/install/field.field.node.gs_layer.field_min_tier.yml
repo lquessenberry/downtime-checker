@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_min_tier
+  - node.type.gs_layer
+  - taxonomy.vocabulary.gs_plan_tier
+id: node.gs_layer.field_min_tier
+field_name: field_min_tier
+entity_type: node
+bundle: gs_layer
+label: Minimum plan to turn on
+description: 'The lowest plan that can turn this layer on. Everyone still sees it in the picker; lower plans see a lock and the preview video. <span class="gs-more">Free means anyone can use it (with ads). Member and Partner layers are locked for free visitors. Planned for the freemium launch (phase 4): the app reads this from the export. Free layers must only use sources whose license allows commercial use. Example: <code>Free</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:taxonomy_term
+  handler_settings:
+    target_bundles:
+      gs_plan_tier: gs_plan_tier
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

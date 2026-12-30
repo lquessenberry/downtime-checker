@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_section
+  - node.type.gs_resource
+id: node.gs_resource.field_section
+field_name: field_section
+entity_type: node
+bundle: gs_resource
+label: Section
+description: 'The textweb catalog section it belongs to. <span class="gs-more">Example: <code>News, current events, and RSS</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

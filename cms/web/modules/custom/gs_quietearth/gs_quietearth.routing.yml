@@ -1,0 +1,8 @@
+gs_quietearth.home:
+  path: '/quietearth'
+  defaults:
+    _controller: '\Drupal\gs_quietearth\Controller\QuietEarthController::home'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

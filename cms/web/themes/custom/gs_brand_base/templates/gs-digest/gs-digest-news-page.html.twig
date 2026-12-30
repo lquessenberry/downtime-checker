@@ -1,0 +1,70 @@
+<div class="gs-digest" data-gs-section="news">
+  {% if gs_visual_hero %}
+    <div class="gs-hero gs-pattern--news" data-crop="{{ gs_visual_crop|default('map') }}">
+      <img src="{{ gs_visual_hero }}" alt="{{ gs_visual_hero_alt|default('') }}" width="1600" height="900" fetchpriority="high">
+      <div class="gs-hero__shade" aria-hidden="true"></div>
+      <div class="gs-hero__copy">
+        <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ label }}</a> · {{ date_label }}</p>
+        <h1 class="gs-digest__title">{{ title }}</h1>
+        {% if deck %}<p class="gs-digest__lede">{{ deck }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="gs-digest__pills">
+      <a class="gs-pill-link gs-pill-link--globe" href="https://{{ domain }}/globe?splash=0&amp;welcome=0" target="_blank" rel="noopener">{{ 'Open @label map'|t({'@label': label}) }} ↗</a>
+    </div>
+  {% else %}
+    <header class="gs-digest__header">
+      <p class="gs-digest__eyebrow"><a href="{{ domain_news_url }}">{{ label }}</a> · {{ date_label }}</p>
+      <h1 class="gs-digest__title">{{ title }}</h1>
+      {% if deck %}<p class="gs-digest__lede">{{ deck }}</p>{% endif %}
+      <div class="gs-digest__pills">
+        <a class="gs-pill-link gs-pill-link--globe" href="https://{{ domain }}/globe?splash=0&amp;welcome=0" target="_blank" rel="noopener">{{ 'Open @label map'|t({'@label': label}) }} ↗</a>
+      </div>
+    </header>
+  {% endif %}
+
+  <section class="gs-digest__section">
+    <h2>{{ 'In This Edition'|t }}</h2>
+    <div class="gs-digest__list">
+      {% for e in entries %}
+        <article class="gs-digest__entry">
+          <div class="gs-digest__meta">
+            <span class="gs-badge gs-badge--kind-{{ e.kind }}">{{ e.kind_label }}</span>
+          </div>
+          <h3>{{ e.title }}</h3>
+          {% if e.summary %}<p>{{ e.summary|nl2br }}</p>{% endif %}
+          {% if e.wiki_entries or e.globe_links %}
+            <div class="gs-digest__pills">
+              {% for w in e.wiki_entries %}
+                <a class="gs-pill-link" href="{{ w.url }}">{{ w.title }}</a>
+              {% endfor %}
+              {% for gl in e.globe_links %}
+                <a class="gs-pill-link gs-pill-link--globe" href="{{ gl.uri }}" target="_blank" rel="noopener">{{ gl.title }} ↗</a>
+                {% if gl.stage_url %}
+                  <a class="gs-pill-link gs-pill-link--stage" href="{{ gl.stage_url }}">{{ 'Staging /globe'|t }} →</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if wiki_entries %}
+    <section class="gs-digest__section">
+      <h2>{{ 'Explore in the Wiki'|t }}</h2>
+      <div class="gs-digest__pills">
+        {% for w in wiki_entries %}
+          <a class="gs-pill-link" href="{{ w.url }}">{{ w.title }}</a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <nav class="gs-digest__nav" aria-label="{{ 'Edition navigation'|t }}">
+    {% if prev_url %}<a href="{{ prev_url }}">← {{ prev_label }}</a>{% else %}<span></span>{% endif %}
+    <a href="{{ domain_news_url }}">{{ 'All @label editions'|t({'@label': label}) }}</a>
+    {% if next_url %}<a href="{{ next_url }}">{{ next_label }} →</a>{% else %}<span></span>{% endif %}
+  </nav>
+</div>

@@ -1,0 +1,15 @@
+name: 'Global Status admin UX'
+type: module
+description: 'Companion to the gs_admin theme: Pointer Events touch gestures (edge-swipe drawer, tab swipe, swipe-to-reveal row actions, pull-to-refresh), status pills, per-type content lists, media library widgets, mobile-first sign-in pages in gs_admin and inline form errors. Installs gs_admin as the admin theme.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:inline_form_errors
+  - drupal:media_library
+  - drupal:views
+  - drupal:field_ui
+  - drupal:views_ui
+  - drupal:menu_ui
+  - drupal:help
+  - drupal:config
+  - gs_core:gs_core

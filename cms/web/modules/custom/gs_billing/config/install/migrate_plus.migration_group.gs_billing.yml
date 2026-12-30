@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_billing
+id: gs_billing
+label: Global Status billing seeds
+description: Test-mode pricing plans for /pricing (Free / Supporter / Pro / Org). Never imported with --update.
+source_type: Repo JSON
+module: null
+shared_configuration: null

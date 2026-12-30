@@ -1,0 +1,4 @@
+view gs_search status:
+  title: 'View Global Status search index status'
+  description: 'Access the search status dashboard and index statistics API.'
+  restrict access: true

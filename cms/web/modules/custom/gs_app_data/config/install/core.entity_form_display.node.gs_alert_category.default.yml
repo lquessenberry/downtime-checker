@@ -1,0 +1,96 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_alert_category.field_alert_description
+  - field.field.node.gs_alert_category.field_alert_layers
+  - field.field.node.gs_alert_category.field_default_on
+  - field.field.node.gs_alert_category.field_default_radius_mi
+  - field.field.node.gs_alert_category.field_icon_key
+  - field.field.node.gs_alert_category.field_machine_name
+  - field.field.node.gs_alert_category.field_min_severity
+  - field.field.node.gs_alert_category.field_notes
+  - field.field.node.gs_alert_category.field_status
+  - field.field.node.gs_alert_category.field_weight
+  - node.type.gs_alert_category
+  module:
+  - options
+  - text
+id: node.gs_alert_category.default
+targetEntityType: node
+bundle: gs_alert_category
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_machine_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_alert_description:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_alert_layers:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_default_on:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_default_radius_mi:
+    type: number
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_min_severity:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_icon_key:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_weight:
+    type: number
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_status:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

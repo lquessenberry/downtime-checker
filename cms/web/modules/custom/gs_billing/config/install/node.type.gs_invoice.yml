@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_billing
+name: Invoice
+type: gs_invoice
+description: A bill for one period of a subscription.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

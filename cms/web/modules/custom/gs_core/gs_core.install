@@ -1,0 +1,724 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_core.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\field\Entity\FieldConfig;
+
+/**
+ * Implements hook_install().
+ *
+ * JSON:API ships writable-off by default; we pin that, and tell JSON:API
+ * Extras to hide every resource that gs_core does not explicitly enable, so
+ * users, files and core config never leak through the public API.
+ */
+function gs_core_install(): void {
+  \Drupal::configFactory()->getEditable('jsonapi.settings')
+    ->set('read_only', TRUE)
+    ->save();
+  \Drupal::configFactory()->getEditable('jsonapi_extras.settings')
+    ->set('path_prefix', 'jsonapi')
+    ->set('include_count', TRUE)
+    ->set('default_disabled', TRUE)
+    ->save();
+  gs_core_ensure_administrator_role();
+  gs_core_apply_mail_defaults(FALSE);
+  gs_core_apply_mail_hygiene();
+  // Editor help and widgets: see gs_core_modules_installed(), which runs once
+  // optional config (the account plan field) is in place.
+}
+
+/**
+ * Form widgets gs_core owns: plan and group pickers are dropdowns (short
+ * lists, and #states can read a select).
+ */
+const GS_CORE_MANAGED_WIDGETS = ['field_layer_group', 'field_min_tier'];
+
+/**
+ * Applies editor help and form UX from the module's config to active config.
+ *
+ * Copies only field descriptions, reference handlers and auto-create, default
+ * values, changed widgets, bundle descriptions and default term descriptions.
+ * Never deletes or rewrites content. Safe to run repeatedly.
+ *
+ * @return array<string, int>
+ *   Counts of what changed.
+ */
+function gs_core_apply_editor_config(): array {
+  $counts = ['fields' => 0, 'widgets' => 0, 'bundles' => 0, 'terms' => 0];
+  \Drupal::service('plugin.manager.entity_reference_selection')->clearCachedDefinitions();
+  // gs_core first, then every other Global Status module that ships fields.
+  $storages = [];
+  foreach (array_merge([dirname(__FILE__)], array_diff(glob(dirname(__FILE__, 2) . '/gs_*') ?: [], [dirname(__FILE__)])) as $module_dir) {
+    foreach (['install', 'optional'] as $sub) {
+      if (is_dir("$module_dir/config/$sub")) {
+        $storages[] = new FileStorage("$module_dir/config/$sub");
+      }
+    }
+  }
+  foreach ($storages as $storage) {
+    foreach ($storage->listAll('field.field.') as $name) {
+      $src = $storage->read($name);
+      $field = FieldConfig::load($src['id']);
+      if (!$field) {
+        continue;
+      }
+      $before = $field->toArray();
+      $field->setDescription($src['description'] ?? '');
+      if ($src['field_type'] === 'entity_reference') {
+        $field->setSetting('handler', $src['settings']['handler']);
+        $hs = $field->getSetting('handler_settings') ?: [];
+        $hs['auto_create'] = $src['settings']['handler_settings']['auto_create'] ?? FALSE;
+        $hs['auto_create_bundle'] = $src['settings']['handler_settings']['auto_create_bundle'] ?? '';
+        $field->setSetting('handler_settings', $hs);
+      }
+      if ($src['field_type'] === 'integer' && array_key_exists('min', $src['settings'])) {
+        $field->setSetting('min', $src['settings']['min']);
+      }
+      if (!empty($src['default_value']) && !$field->getDefaultValueLiteral()) {
+        $field->setDefaultValue($src['default_value']);
+      }
+      if ($field->toArray() != $before) {
+        $field->save();
+        $counts['fields']++;
+      }
+    }
+    foreach ($storage->listAll('core.entity_form_display.') as $name) {
+      $src = $storage->read($name);
+      $display = EntityFormDisplay::load($src['id']);
+      if (!$display) {
+        continue;
+      }
+      $changed = FALSE;
+      foreach (array_intersect_key($src['content'], array_flip(GS_CORE_MANAGED_WIDGETS)) as $component => $options) {
+        $active = $display->getComponent($component);
+        // Only the widgets listed above; other modules' choices (gs_admin_ux's
+        // media library) and editor tweaks stay.
+        if ($active && ($active['type'] ?? NULL) === 'entity_reference_autocomplete' && $options['type'] !== $active['type']) {
+          $display->setComponent($component, $options);
+          $changed = TRUE;
+          $counts['widgets']++;
+        }
+      }
+      if ($changed) {
+        $display->save();
+      }
+    }
+    foreach (['node.type.' => 'node_type', 'taxonomy.vocabulary.' => 'taxonomy_vocabulary', 'media.type.' => 'media_type'] as $prefix => $entity_type) {
+      foreach ($storage->listAll($prefix) as $name) {
+        $src = $storage->read($name);
+        $bundle = \Drupal::entityTypeManager()->getStorage($entity_type)->load(substr($name, strlen($prefix)));
+        if ($bundle && $bundle->get('description') !== $src['description']) {
+          $bundle->set('description', $src['description'])->save();
+          $counts['bundles']++;
+        }
+      }
+    }
+  }
+  // Plan tier on the account form, for user admins only (see field access).
+  $user_form = \Drupal::service('entity_display.repository')->getFormDisplay('user', 'user');
+  if (FieldConfig::load('user.user.field_plan_tier') && !$user_form->getComponent('field_plan_tier')) {
+    $user_form->setComponent('field_plan_tier', ['type' => 'options_select', 'weight' => 20, 'region' => 'content', 'settings' => [], 'third_party_settings' => []])->save();
+    $counts['widgets']++;
+  }
+  // Default term descriptions (filled by the presave hook when empty).
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach (\Drupal::service('gs_core.help_catalog')->terms() as $vid => $by_machine) {
+    $ids = $terms->getQuery()->accessCheck(FALSE)->condition('vid', $vid)
+      ->condition('field_machine_name', array_keys($by_machine), 'IN')->execute();
+    foreach ($terms->loadMultiple($ids) as $term) {
+      if ($term->get('description')->isEmpty()) {
+        $term->save();
+        $counts['terms']++;
+      }
+    }
+  }
+  return $counts;
+}
+
+/**
+ * Plain-language help on every field; contextual references and widgets.
+ */
+function gs_core_update_11001(): string {
+  $c = gs_core_apply_editor_config();
+  return (string) t('Editor help applied: @f fields, @w widgets, @b bundle descriptions, @t term descriptions.', [
+    '@f' => $c['fields'],
+    '@w' => $c['widgets'],
+    '@b' => $c['bundles'],
+    '@t' => $c['terms'],
+  ]);
+}
+
+/**
+ * App display fields, settings for the static app export, export queue.
+ *
+ * Adds the fields the globe reads (picker order, swatch, legend, loader
+ * module, legacy key, fly-to view, nearby flag, credit link; pin details,
+ * category, sections and order; group subtitle views and picker id), puts
+ * them on the form displays, and adds export, CORS and simulator-mode
+ * settings. Fill the values with:
+ *   drush migrate:import --group=gs_seed --update
+ * then write the export with `drush gs:export`.
+ */
+function gs_core_update_11002(): string {
+  $dir = dirname(__FILE__) . '/config/install';
+  $storage = new FileStorage($dir);
+  $created = 0;
+  foreach ($storage->listAll('field.storage.') as $name) {
+    $src = $storage->read($name);
+    if (!\Drupal\field\Entity\FieldStorageConfig::load($src['id'])) {
+      \Drupal\field\Entity\FieldStorageConfig::create($src)->save();
+      $created++;
+    }
+  }
+  foreach ($storage->listAll('field.field.') as $name) {
+    $src = $storage->read($name);
+    if (!FieldConfig::load($src['id'])) {
+      FieldConfig::create($src)->save();
+      $created++;
+    }
+  }
+  // New widgets go on the forms where the module's display has them.
+  $widgets = 0;
+  foreach ($storage->listAll('core.entity_form_display.') as $name) {
+    $src = $storage->read($name);
+    $display = EntityFormDisplay::load($src['id']);
+    if (!$display) {
+      continue;
+    }
+    $changed = FALSE;
+    foreach ($src['content'] as $component => $options) {
+      if (!$display->getComponent($component) && !in_array($component, $src['hidden'] ?? [], TRUE)) {
+        $display->setComponent($component, $options);
+        $changed = TRUE;
+        $widgets++;
+      }
+    }
+    if ($changed) {
+      $display->save();
+    }
+  }
+  // Settings: add new keys, never overwrite what an admin set.
+  $defaults = $storage->read('gs_core.settings');
+  $config = \Drupal::configFactory()->getEditable('gs_core.settings');
+  foreach ($defaults as $key => $value) {
+    if ($config->get($key) === NULL) {
+      $config->set($key, $value);
+    }
+  }
+  $config->save();
+  // Migrations: the seed configs gained the new field mappings.
+  foreach ($storage->listAll('migrate_plus.migration.gs_') as $name) {
+    $src = $storage->read($name);
+    $existing = \Drupal::configFactory()->getEditable($name);
+    if (!$existing->isNew()) {
+      $existing->setData(['uuid' => $existing->get('uuid')] + $src)->save();
+    }
+  }
+  // Anonymous JSON:API: hide operator-only source/provider fields.
+  if (\Drupal::moduleHandler()->moduleExists('jsonapi_extras')) {
+    $optional = new FileStorage(dirname(__FILE__) . '/config/optional');
+    foreach ($optional->listAll('jsonapi_extras.jsonapi_resource_config.') as $name) {
+      $src = $optional->read($name);
+      $existing = \Drupal::configFactory()->getEditable($name);
+      if (!$existing->isNew() && !empty($src['resourceFields'])) {
+        $existing->set('resourceFields', $src['resourceFields'] + (array) $existing->get('resourceFields'))->save();
+      }
+    }
+  }
+  gs_core_apply_editor_config();
+  return (string) t('App display fields: @c field configs created, @w widgets placed, export settings added. Next: drush migrate:import --group=gs_seed (never --update), drush php:script scripts/drush/backfill-empty.php, drush gs:export', ['@c' => $created, '@w' => $widgets]);
+}
+
+/**
+ * Installs gs_wiring (endpoints, jobs, streams, basemaps, flags, UI text ...).
+ *
+ * Content comes from `drush migrate:import --group=gs_wiring` (new rows only)
+ * and `drush php:script scripts/drush/link-licenses.php`.
+ */
+function gs_core_update_11003(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_wiring')) {
+    \Drupal::service('module_installer')->install(['gs_wiring']);
+    return (string) t('gs_wiring installed. Next: drush migrate:import --group=gs_wiring && drush php:script scripts/drush/link-licenses.php');
+  }
+  return (string) t('gs_wiring already installed.');
+}
+
+/**
+ * Installs gs_privacy and gs_support (wiki, help articles, private tickets).
+ *
+ * Rebuilds node access grants (private tickets, staff-only pages). Content
+ * comes from `drush migrate:import --group=gs_support` (new rows only).
+ */
+function gs_core_update_11004(): string {
+  $installer = \Drupal::service('module_installer');
+  $done = [];
+  foreach (['gs_privacy', 'gs_support'] as $m) {
+    if (!\Drupal::moduleHandler()->moduleExists($m)) {
+      $installer->install([$m]);
+      $done[] = $m;
+    }
+  }
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  // The Wiring list showed every node when its type select was on "- Any -";
+  // refresh it from gs_wiring (adds a fixed, hidden bundle filter).
+  $file = \Drupal::service('extension.list.module')->getPath('gs_wiring') . '/config/optional/views.view.gs_admin_wiring.yml';
+  $view = \Drupal::configFactory()->getEditable('views.view.gs_admin_wiring');
+  if (!$view->isNew() && is_file($file)) {
+    $data = \Symfony\Component\Yaml\Yaml::parseFile($file);
+    $view->setData(['uuid' => $view->get('uuid')] + $data)->save();
+  }
+  return $done ? (string) t('Installed @m and rebuilt node access. Next: drush migrate:import --group=gs_support', ['@m' => implode(', ', $done)]) : (string) t('gs_support already installed.');
+}
+
+/**
+ * Installs gs_crm (contacts, organizations, opportunities, campaigns,
+ * touchpoints, inbound forms, ABM lists) and rebuilds node access.
+ *
+ * No content is imported: personal data is never seeded.
+ */
+function gs_core_update_11005(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_crm')) {
+    return (string) t('gs_crm already installed.');
+  }
+  \Drupal::service('module_installer')->install(['gs_crm']);
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  return (string) t('gs_crm installed; node access rebuilt.');
+}
+
+/**
+ * Install gs_billing (plans, subscriptions, invoices, payments, coupons; test/manual only).
+ */
+function gs_core_update_11006(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_billing')) {
+    return (string) t('gs_billing already installed.');
+  }
+  \Drupal::service('module_installer')->install(['gs_billing']);
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  return (string) t('gs_billing installed (payment method: test); node access rebuilt.');
+}
+
+/**
+ * Install gs_marketing (landing pages, content calendar, sitemap, funnel dashboard).
+ */
+function gs_core_update_11007(): string {
+  if (\Drupal::moduleHandler()->moduleExists('gs_marketing')) {
+    return (string) t('gs_marketing already installed.');
+  }
+  \Drupal::service('module_installer')->install(['gs_marketing']);
+  if (node_access_needs_rebuild()) {
+    node_access_rebuild();
+  }
+  return (string) t('gs_marketing installed; node access rebuilt.');
+}
+
+/**
+ * Decode HTML entities left in seeded layer titles ("&amp;" in one index.html
+ * label), now that the app shows Drupal layer names as plain text.
+ */
+function gs_core_update_11008(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $fixed = [];
+  $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'gs_layer')->condition('title', '&', 'CONTAINS')->execute();
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $title = (string) $node->label();
+    $plain = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    if ($plain !== $title && preg_match('/&(amp|lt|gt|quot|#0?39|apos);/', $title)) {
+      $node->setTitle($plain);
+      $node->setNewRevision(TRUE);
+      $node->setRevisionLogMessage('gs_core 11008: decoded HTML entities in the title');
+      $node->save();
+      $fixed[] = $plain;
+    }
+  }
+  return (string) t('Layer titles decoded: @n (@list).', ['@n' => count($fixed), '@list' => implode(', ', $fixed) ?: 'none']);
+}
+
+/**
+ * Install Resend mail settings (from-address only; no API key is stored).
+ */
+function gs_core_update_11009(): string {
+  if (\Drupal::config('gs_core.mail')->get('from_email')) {
+    return (string) t('gs_core.mail already present.');
+  }
+  $path = dirname(__FILE__) . '/config/install';
+  $data = (new FileStorage($path))->read('gs_core.mail');
+  if (!$data) {
+    return (string) t('gs_core.mail.yml was not found.');
+  }
+  \Drupal::configFactory()->getEditable('gs_core.mail')->setData($data)->save();
+  return (string) t('Resend mail settings installed (no API key stored).');
+}
+
+/**
+ * Implements hook_schema().
+ */
+function gs_core_schema(): array {
+  return [
+    'gs_licence_acceptance' => [
+      'description' => 'Records that a visitor or account acknowledged a version of the third-party licence set. No raw IP is stored.',
+      'fields' => [
+        'id' => [
+          'type' => 'serial',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+        'uid' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+          'default' => 0,
+          'description' => 'Account id, or 0 for anonymous.',
+        ],
+        'session_hash' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+          'default' => '',
+          'description' => 'SHA-256 of session id plus the site hash salt. Not reversible to the session.',
+        ],
+        'set_version' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+        ],
+        'accepted_at' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+        ],
+      ],
+      'primary key' => ['id'],
+      'indexes' => [
+        'uid' => ['uid'],
+        'set_version' => ['set_version'],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Create the licence acknowledgement table.
+ */
+function gs_core_update_11010(): void {
+  $schema = \Drupal::database()->schema();
+  $spec = gs_core_schema()['gs_licence_acceptance'];
+  if (!$schema->tableExists('gs_licence_acceptance')) {
+    $schema->createTable('gs_licence_acceptance', $spec);
+  }
+}
+
+/**
+ * Install gs_app_data (Nuke Simulator weapon catalog, rings, presets, labels).
+ */
+function gs_core_update_11011(): string {
+  $installer = \Drupal::service('module_installer');
+  if (!\Drupal::moduleHandler()->moduleExists('gs_app_data')) {
+    $installer->install(['gs_app_data']);
+    return (string) t('Installed gs_app_data.');
+  }
+  return (string) t('gs_app_data was already installed.');
+}
+
+
+/**
+ * Add the Administrator role (all permissions) if it is missing.
+ */
+function gs_core_update_11012(): string {
+  return gs_core_ensure_administrator_role();
+}
+
+/**
+ * Site mail noreply@globalstatus.app, all mail through Resend, no core "activated" mail.
+ */
+function gs_core_update_11013(): string {
+  return gs_core_apply_mail_defaults(TRUE);
+}
+
+/**
+ * Install gs_preview (App preview pane, preview API and its guided tour).
+ */
+function gs_core_update_11014(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_preview')) {
+    \Drupal::service('module_installer')->install(['gs_preview']);
+    return (string) t('Installed gs_preview.');
+  }
+  return (string) t('gs_preview was already installed.');
+}
+
+/**
+ * Remove example.com from update notifications and uid 1; brand core user mails.
+ */
+function gs_core_update_11015(): string {
+  return gs_core_apply_mail_hygiene();
+}
+
+/**
+ * Install gs_rag (public search index, retrieval only) and build it once.
+ */
+function gs_core_update_11016(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_rag')) {
+    \Drupal::service('module_installer')->install(['gs_rag']);
+    return (string) t('Installed gs_rag. Run drush gs:rag:build then drush gs:export.');
+  }
+  return (string) t('gs_rag was already installed.');
+}
+
+/**
+ * Install gs_persona (private buyer personas, persona tags, admin lists and the
+ * coverage report) and seed the hypothesis personas.
+ *
+ * Idempotent: the seed is add-only, so running it again changes nothing that an
+ * editor touched. Landings that ship later are linked by drush gs:persona:seed.
+ */
+function gs_core_update_11017(): string {
+  $handler = \Drupal::moduleHandler();
+  if (!$handler->moduleExists('gs_persona')) {
+    \Drupal::service('module_installer')->install(['gs_persona']);
+    return (string) t('Installed gs_persona and seeded the hypothesis personas. Run drush gs:persona:seed --relink after new landings ship.');
+  }
+  $handler->loadInclude('gs_persona', 'install');
+  $out = \Drupal::service('gs_persona.seeder')->seed();
+  gs_persona_attach_widgets();
+  gs_persona_hide_layer_tag_from_api();
+  return (string) t('gs_persona was already installed. Seed: @s', ['@s' => json_encode($out)]);
+}
+
+/**
+ * Seed the wave-2 personas (EMS, fire, police, first-responder volunteers, hams,
+ * storm spotters, neighborhood watch, MeshCore, Meshtastic, truckers, fleet drivers).
+ *
+ * Idempotent and add-only: existing personas are never changed. Run
+ * drush gs:persona:seed --relink afterwards if landings arrive later.
+ */
+function gs_core_update_11018(): string {
+  $handler = \Drupal::moduleHandler();
+  if (!$handler->moduleExists('gs_persona')) {
+    \Drupal::service('module_installer')->install(['gs_persona']);
+    return (string) t('Installed gs_persona with every persona.');
+  }
+  $handler->loadInclude('gs_persona', 'install');
+  $out = \Drupal::service('gs_persona.seeder')->seed();
+  gs_persona_attach_widgets();
+  return (string) t('Persona seed: @s', ['@s' => json_encode($out)]);
+}
+
+/**
+ * Add the "aviation-history" layer kind (NTSB aviation accidents over time).
+ *
+ * Run scripts/seed_aviation.php afterwards to create the layer, then
+ * drush gs:persona:seed --relink and drush gs:export.
+ */
+function gs_core_update_11019(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind was not found.');
+  }
+  $values = $storage->getSetting('allowed_values') ?: [];
+  if (isset($values['aviation-history'])) {
+    return (string) t('aviation-history was already a layer kind.');
+  }
+  $values['aviation-history'] = 'Aviation accidents over time';
+  $storage->setSetting('allowed_values', $values)->save();
+  return (string) t('aviation-history added as a layer kind.');
+}
+
+/**
+ * Add census-places as a layer kind (cities, towns and unincorporated communities).
+ */
+function gs_core_update_11020(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind was not found.');
+  }
+  $values = $storage->getSetting('allowed_values') ?: [];
+  if (isset($values['census-places'])) {
+    return (string) t('census-places was already a layer kind.');
+  }
+  $values['census-places'] = 'Census places (cities, towns, unincorporated communities)';
+  $storage->setSetting('allowed_values', $values)->save();
+  return (string) t('census-places added as a layer kind. Run drush php:script scripts/seed_census_places.php, then drush gs:export.');
+}
+
+/**
+ * Routes Drupal's own mail through Resend and sets the site address.
+ *
+ * - system.site mail: noreply@globalstatus.app (was admin@example.com on staging).
+ *   On install only replaced when empty or an example.com address.
+ * - system.mail interface.default: gs_resend (local sendmail does not exist on Fly).
+ * - user.settings notify.status_activated: off; gs:welcome sends our own welcome.
+ */
+function gs_core_apply_mail_defaults(bool $force): string {
+  $cf = \Drupal::configFactory();
+  $out = [];
+  $site = $cf->getEditable('system.site');
+  $mail = (string) $site->get('mail');
+  if ($force || $mail === '' || preg_match('/@example\.(com|org|net)$/i', $mail)) {
+    if ($mail !== 'noreply@globalstatus.app') {
+      $site->set('mail', 'noreply@globalstatus.app')->save();
+      $out[] = 'site mail set to noreply@globalstatus.app';
+    }
+  }
+  $sys = $cf->getEditable('system.mail');
+  if ($sys->get('interface.default') !== 'gs_resend') {
+    $sys->set('interface.default', 'gs_resend')->save();
+    $out[] = 'all mail goes through Resend';
+  }
+  $user = $cf->getEditable('user.settings');
+  if ($user->get('notify.status_activated') !== FALSE) {
+    $user->set('notify.status_activated', FALSE)->save();
+    $out[] = 'core account-activated mail off (gs:welcome sends ours)';
+  }
+  return $out ? implode('; ', $out) . '.' : 'Mail already set.';
+}
+
+/**
+ * Ensure the is_admin Administrator role exists.
+ */
+function gs_core_ensure_administrator_role(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('user_role');
+  if ($storage->load('administrator')) {
+    return (string) t('Administrator role already exists.');
+  }
+  $role = $storage->create([
+    'id' => 'administrator',
+    'label' => 'Administrator',
+    'weight' => 3,
+    'is_admin' => TRUE,
+  ]);
+  $role->save();
+  return (string) t('Created the Administrator role.');
+}
+
+/**
+ * Scrub leftover example.com addresses and apply branded core user-mail templates.
+ *
+ * Safe to run repeatedly. Does not change a real uid 1 address, only example.com.
+ */
+function gs_core_apply_mail_hygiene(): string {
+  $cf = \Drupal::configFactory();
+  $out = [];
+
+  $upd = $cf->getEditable('update.settings');
+  $emails = $upd->get('notification.emails');
+  $emails = is_array($emails) ? $emails : [];
+  $clean = [];
+  $removed = FALSE;
+  foreach ($emails as $email) {
+    if (is_string($email) && $email !== '' && preg_match('/@example\.(com|org|net)$/i', $email)) {
+      $removed = TRUE;
+      continue;
+    }
+    if (is_string($email) && $email !== '') {
+      $clean[] = $email;
+    }
+  }
+  if ($removed || $clean !== $emails) {
+    $upd->set('notification.emails', array_values($clean))->save();
+    $out[] = 'removed example.com from update notification emails';
+  }
+
+  $admin = \Drupal::entityTypeManager()->getStorage('user')->load(1);
+  if ($admin && preg_match('/@example\.(com|org|net)$/i', (string) $admin->getEmail())) {
+    $admin->setEmail('noreply@globalstatus.app');
+    $admin->save();
+    $out[] = 'uid 1 email moved off example.com';
+  }
+
+  $tpl = gs_core_apply_user_mail_templates();
+  if ($tpl !== '') {
+    $out[] = $tpl;
+  }
+  return $out ? implode('; ', $out) . '.' : 'Mail hygiene already set.';
+}
+
+/**
+ * Overwrite core user.mail templates with the Global Status branded copies.
+ */
+function gs_core_apply_user_mail_templates(): string {
+  $path = dirname(__FILE__) . '/config/mail/user.mail.yml';
+  $raw = @file_get_contents($path);
+  if ($raw === FALSE) {
+    throw new \RuntimeException('gs_core user.mail.yml is missing.');
+  }
+  $data = \Drupal\Core\Serialization\Yaml::decode($raw);
+  if (!is_array($data)) {
+    throw new \RuntimeException('gs_core user.mail.yml could not be parsed.');
+  }
+  unset($data['langcode']);
+  $cfg = \Drupal::configFactory()->getEditable('user.mail');
+  $changed = FALSE;
+  foreach ($data as $key => $value) {
+    if ($cfg->get($key) !== $value) {
+      $cfg->set($key, $value);
+      $changed = TRUE;
+    }
+  }
+  if ($changed) {
+    $cfg->save();
+    return 'branded Global Status user mail templates';
+  }
+  return '';
+}
+
+/**
+ * Allow the "alpr-cameras" and "alpr-agencies" layer kinds on Layer.Kind.
+ *
+ * Add-only and idempotent. Config import is never used: this edits the one field
+ * storage setting in place. The layer rows arrive with
+ * drush php:script scripts/seed_alpr.php (idempotent; never migrate:import, which duplicates script-seeded layers).
+ */
+function gs_core_update_11050(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind not found; nothing to do.');
+  }
+  // Stored as a map of value => label (the same shape updates 11019 and 11020 use).
+  $allowed = $storage->getSetting('allowed_values') ?: [];
+  $added = [];
+  foreach (['alpr-cameras' => 'ALPR cameras (community-mapped)', 'alpr-agencies' => 'ALPR agencies (EFF Atlas)'] as $value => $label) {
+    if (!isset($allowed[$value])) {
+      $allowed[$value] = $label;
+      $added[] = $value;
+    }
+  }
+  if (!$added) {
+    return (string) t('The ALPR layer kinds were already allowed.');
+  }
+  $storage->setSetting('allowed_values', $allowed)->save();
+  return (string) t('Added layer kinds: @k. Next: drush php:script scripts/seed_alpr.php (not migrate:import, which would duplicate script-seeded layers), drush gs:persona:seed --relink, then drush gs:export.', ['@k' => implode(', ', $added)]);
+}
+
+/**
+ * Allow the "shipwrecks" layer kind (tiled, lazy-loaded map layer) on Layer.Kind.
+ *
+ * Add-only and idempotent. Config import is never used: this edits the one field
+ * storage setting in place. The layer row itself arrives with
+ * drush migrate:import --group=gs_seed (new rows only, never --update).
+ */
+function gs_core_update_11060(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_layer_kind');
+  if (!$storage) {
+    return (string) t('field_layer_kind not found; nothing to do.');
+  }
+  // Stored as a map of value => label (the same shape updates 11019 and 11020 use).
+  $allowed = $storage->getSetting('allowed_values') ?: [];
+  if (isset($allowed['shipwrecks'])) {
+    return (string) t('shipwrecks was already an allowed layer kind.');
+  }
+  $allowed['shipwrecks'] = 'Shipwrecks (tiled map layer)';
+  $storage->setSetting('allowed_values', $allowed)->save();
+  return (string) t('Added the shipwrecks layer kind. Next: drush migrate:import --group=gs_seed (never --update), then drush gs:export.');
+}

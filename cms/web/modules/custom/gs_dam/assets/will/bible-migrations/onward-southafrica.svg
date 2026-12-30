@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="South Africa Emblem — Cape Sea Route &amp; Union 1910">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b4f8a"/><stop offset="100%" stop-color="#07305a"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e39c"/><stop offset="50%" stop-color="#d4a438"/><stop offset="100%" stop-color="#9e731e"/></linearGradient>
+    <clipPath id="shieldClip"><path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/></clipPath>
+  </defs>
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+<path d="M24,20 L120,140 L24,240 Z" fill="#0b7a3b" stroke="#f4c430" stroke-width="8"/>
+<path d="M120,20 L216,20 L216,120 L150,120 Z" fill="#e03c31"/>
+<path d="M150,150 L216,150 L216,250 L120,250 Z" fill="#f4f1ea"/>
+<path d="M40,150 Q80,120 120,150 T210,150" stroke="#bfe3ff" stroke-width="4" fill="none"/>
+<path d="M150,176 L150,214 L186,214 Q196,196 186,176 Z" fill="#8b5a2b" stroke="#3b2a08" stroke-width="2"/><path d="M150,176 L168,150 L186,176 Z" fill="#f4f1ea" stroke="#3b2a08" stroke-width="2"/>
+  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#f3d98a" stroke-width="1.5" opacity="0.8"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f3d98a">Cape · 1910</text>
+</svg>

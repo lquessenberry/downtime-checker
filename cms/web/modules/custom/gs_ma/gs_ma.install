@@ -1,0 +1,204 @@
+<?php
+
+/**
+ * @file
+ * Schema for marketing automation tables.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function gs_ma_schema(): array {
+  $varchar = static fn (int $len, bool $notnull = TRUE, string $default = ''): array => ['type' => 'varchar', 'length' => $len, 'not null' => $notnull] + ($notnull ? ['default' => $default] : []);
+  return [
+    'gs_ma_contact' => [
+      'description' => 'Automation contacts. Private.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'email' => $varchar(254),
+        'list' => $varchar(32),
+        'domain' => $varchar(80),
+        'persona' => $varchar(80),
+        'interests' => ['type' => 'text', 'not null' => TRUE],
+        'visitor_id' => $varchar(64),
+        'score' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+        'lifecycle' => $varchar(32, TRUE, 'visitor'),
+        'consent' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+        'consented_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+        'unsubscribed' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+        'bounced' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+        'crm_nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+        'utm_source' => $varchar(100),
+        'utm_medium' => $varchar(100),
+        'utm_campaign' => $varchar(100),
+        'utm_term' => $varchar(100),
+        'utm_content' => $varchar(100),
+        'last_activity' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['email_list' => ['email', 'list']],
+    ],
+    'gs_ma_freq' => [
+      'description' => 'Shared marketing frequency cap per address per UTC day.',
+      'fields' => [
+        'email' => $varchar(254),
+        'day' => $varchar(10),
+        'n' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['email', 'day'],
+    ],
+    'gs_ma_event' => [
+      'description' => 'First-party activity timeline.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'contact_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+        'visitor_id' => $varchar(64),
+        'type' => $varchar(32),
+        'domain' => $varchar(80),
+        'path' => $varchar(255),
+        'list' => $varchar(32),
+        'utm_source' => $varchar(100),
+        'utm_medium' => $varchar(100),
+        'utm_campaign' => $varchar(100),
+        'utm_term' => $varchar(100),
+        'utm_content' => $varchar(100),
+        'meta' => ['type' => 'text', 'not null' => TRUE],
+        'value_cents' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'indexes' => [
+        'contact' => ['contact_id', 'created'],
+        'visitor' => ['visitor_id', 'created'],
+        'type' => ['type', 'created'],
+      ],
+    ],
+    'gs_ma_segment' => [
+      'fields' => [
+        'id' => $varchar(80),
+        'label' => $varchar(120),
+        'list' => $varchar(32),
+        'filters' => ['type' => 'text', 'not null' => TRUE],
+      ],
+      'primary key' => ['id'],
+    ],
+    'gs_ma_segment_member' => [
+      'fields' => [
+        'segment_id' => $varchar(80),
+        'contact_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      ],
+      'primary key' => ['segment_id', 'contact_id'],
+    ],
+    'gs_ma_campaign' => [
+      'fields' => [
+        'id' => $varchar(80),
+        'label' => $varchar(160),
+        'list' => $varchar(32),
+        'domain' => $varchar(80),
+        'status' => $varchar(16, TRUE, 'active'),
+        'graph' => ['type' => 'text', 'not null' => TRUE],
+      ],
+      'primary key' => ['id'],
+    ],
+    'gs_ma_enrollment' => [
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'campaign_id' => $varchar(80),
+        'contact_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'step_id' => $varchar(40),
+        'status' => $varchar(16, TRUE, 'active'),
+        'next_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['camp_contact' => ['campaign_id', 'contact_id']],
+      'indexes' => ['due' => ['status', 'next_at']],
+    ],
+    'gs_ma_send' => [
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'idempotency' => $varchar(190),
+        'campaign_id' => $varchar(80),
+        'contact_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'step_id' => $varchar(40),
+        'variant' => $varchar(16),
+        'template' => $varchar(40),
+        'status' => $varchar(16),
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['idem' => ['idempotency']],
+    ],
+    'gs_ma_ab' => [
+      'fields' => [
+        'campaign_id' => $varchar(80),
+        'step_id' => $varchar(40),
+        'variant' => $varchar(16),
+        'sends' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+        'opens' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+        'clicks' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['campaign_id', 'step_id', 'variant'],
+    ],
+    'gs_ma_form' => [
+      'fields' => [
+        'id' => $varchar(80),
+        'domain' => $varchar(80),
+        'list' => $varchar(32),
+        'headline' => $varchar(160),
+        'cta' => $varchar(80),
+        'consent_text' => $varchar(255),
+      ],
+      'primary key' => ['id'],
+    ],
+    'gs_ma_page' => [
+      'fields' => [
+        'slug' => $varchar(80),
+        'domain' => $varchar(80),
+        'list' => $varchar(32),
+        'headline' => $varchar(160),
+        'cta' => $varchar(80),
+        'seo_title' => $varchar(70),
+        'seo_description' => $varchar(160),
+      ],
+      'primary key' => ['slug'],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_install().
+ */
+function gs_ma_install(): void {
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    $role = \Drupal::entityTypeManager()->getStorage('user_role')->load($rid);
+    if ($role) {
+      $role->grantPermission('administer gs marketing automation')->grantPermission('view gs marketing automation')->save();
+    }
+  }
+}
+
+/**
+ * Allow one address on both lists, and add the shared frequency-cap table.
+ */
+function gs_ma_update_11001(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('gs_ma_contact') && $schema->indexExists('gs_ma_contact', 'email')) {
+    $schema->dropUniqueKey('gs_ma_contact', 'email');
+  }
+  if ($schema->tableExists('gs_ma_contact') && !$schema->indexExists('gs_ma_contact', 'email_list')) {
+    $schema->addUniqueKey('gs_ma_contact', 'email_list', ['email', 'list']);
+  }
+  if (!$schema->tableExists('gs_ma_freq')) {
+    $schema->createTable('gs_ma_freq', [
+      'fields' => [
+        'email' => ['type' => 'varchar', 'length' => 254, 'not null' => TRUE, 'default' => ''],
+        'day' => ['type' => 'varchar', 'length' => 10, 'not null' => TRUE, 'default' => ''],
+        'n' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['email', 'day'],
+    ]);
+  }
+}

@@ -1,0 +1,20 @@
+gs_commerce.settings:
+  type: config_object
+  label: 'Global Status Commerce settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Commerce enabled in config (the GS_COMMERCE_ENABLED env var is the master switch)'
+    donor_bonus_packages:
+      type: sequence
+      label: 'Package keys granted to donors as patron bonuses'
+      sequence:
+        type: string
+    subscriber_bonus_addons:
+      type: boolean
+      label: 'Subscribers receive the existing private add-ons'
+    package_sale:
+      type: sequence
+      label: 'Per-package sale switches'
+      sequence:
+        type: boolean

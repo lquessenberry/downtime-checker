@@ -1,0 +1,5 @@
+gs_digest.admin:
+  title: 'News digests & wiki'
+  description: 'Per-domain daily news digests, coverage counts, and cross-linked wiki reference entries.'
+  route_name: gs_digest.admin
+  parent: system.admin_reports

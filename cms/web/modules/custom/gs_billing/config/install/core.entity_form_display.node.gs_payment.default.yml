@@ -1,0 +1,76 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.gs_payment.field_amount_cents
+  - field.field.node.gs_payment.field_gateway
+  - field.field.node.gs_payment.field_gateway_ref
+  - field.field.node.gs_payment.field_invoice
+  - field.field.node.gs_payment.field_notes
+  - field.field.node.gs_payment.field_occurred_on
+  - field.field.node.gs_payment.field_payment_status
+  - node.type.gs_payment
+  module:
+  - datetime
+  - options
+  - text
+id: node.gs_payment.default
+targetEntityType: node
+bundle: gs_payment
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_invoice:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_amount_cents:
+    type: number
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_gateway:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_payment_status:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_gateway_ref:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_occurred_on:
+    type: datetime_default
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_notes:
+    type: text_textarea
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+hidden: {}

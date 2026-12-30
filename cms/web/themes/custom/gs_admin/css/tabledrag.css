@@ -1,0 +1,118 @@
+/* gs_admin tabledrag, mobile first: 48px drag handles plus Move up/down
+   buttons (forms.js) so reordering never needs a precise drag. Never swiped. */
+.tabledrag-toggle-weight-wrapper {
+  margin-bottom: var(--gs-2);
+  text-align: right;
+}
+
+/* button.link (base.css) zeroes button heights; this one is a touch target. */
+button.tabledrag-toggle-weight,
+.tabledrag-toggle-weight {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gs-touch);
+  padding: 0 var(--gs-2);
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: var(--gs-accent);
+  font: inherit;
+  font-size: var(--gs-fs-sm);
+  text-decoration: underline;
+}
+
+/* Also beats core's .touchevents .draggable a.tabledrag-handle (40x44). */
+a.tabledrag-handle,
+.tabledrag-handle,
+.touchevents .draggable a.tabledrag-handle {
+  display: inline-grid;
+  float: none;
+  width: var(--gs-touch);
+  height: var(--gs-touch);
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  cursor: grab;
+  vertical-align: middle;
+  touch-action: none;
+}
+
+a.tabledrag-handle .handle,
+.touchevents .draggable a.tabledrag-handle .handle {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle, var(--gs-text-muted) 1.3px, transparent 1.7px) 0 0 / 0.3rem 0.3rem;
+}
+
+a.tabledrag-handle:hover .handle,
+a.tabledrag-handle:focus .handle {
+  background-image: radial-gradient(circle, var(--gs-accent) 1.3px, transparent 1.7px);
+}
+
+tr.draggable > td:first-child {
+  white-space: nowrap;
+}
+
+/* Move up / Move down (keyboard-equivalent of dragging). */
+.gs-move {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.gs-move__btn {
+  display: inline-grid;
+  width: var(--gs-touch);
+  height: var(--gs-touch);
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius);
+  background: var(--gs-raised);
+  color: var(--gs-text-strong);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.gs-move__btn:hover {
+  border-color: var(--gs-accent);
+  color: var(--gs-accent);
+}
+
+tr:first-child .gs-move__btn--up,
+tr:last-child .gs-move__btn--down {
+  opacity: 0.45;
+}
+
+tr.drag > td,
+tr.drag-previous > td {
+  background: var(--gs-selected) !important;
+}
+
+.tabledrag-changed-warning,
+.tabledrag-changed {
+  color: var(--gs-amber);
+}
+
+.indentation {
+  display: inline-block;
+  width: 1.25rem;
+}
+
+/* Desktop with a mouse: compact handles and buttons. */
+@media (min-width: 64rem) and (pointer: fine) {
+  a.tabledrag-handle,
+  .tabledrag-handle,
+  .gs-move__btn {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  button.tabledrag-toggle-weight {
+    min-height: 2rem;
+  }
+}

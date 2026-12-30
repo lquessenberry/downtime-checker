@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/sims.schema.json",
+  "title": "Chemical, biological and disease simulators",
+  "description": "Rings, stages, timeline steps (illustrative infections and deaths with and without care), case fatality and historic places per simulator. Shipped by gs_app_data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "note", "simulators"],
+  "definitions": {
+    "num": { "type": ["number", "null"] },
+    "outcome": { "type": "object", "additionalProperties": false, "required": ["infections", "deaths"],
+      "properties": { "infections": { "type": ["integer", "null"], "minimum": 0 }, "deaths": { "type": ["integer", "null"], "minimum": 0 } } }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "note": { "type": "string" },
+    "simulators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "name", "mode", "treated_cfr_pct", "untreated_cfr_pct", "rings", "stages", "steps", "places"],
+        "properties": {
+          "key": { "type": "string" }, "name": { "type": "string" },
+          "mode": { "enum": ["chembio", "disease"] },
+          "treated_cfr_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "untreated_cfr_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "rings": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+            "required": ["key", "label", "radius", "share", "color", "text"],
+            "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "radius": { "$ref": "#/definitions/num" },
+              "share": { "$ref": "#/definitions/num" }, "color": { "type": ["string", "null"] }, "text": { "type": "string" } } } },
+          "stages": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+            "required": ["key", "label", "when", "ring", "text", "untreated_remaining"],
+            "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "when": { "type": "string" },
+              "ring": { "type": "string" }, "text": { "type": "string" }, "untreated_remaining": { "type": ["string", "null"] } } } },
+          "steps": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+            "required": ["key", "label", "day", "text", "treated", "untreated", "cohorts", "ring_sizes"],
+            "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "day": { "type": "integer", "minimum": 0 },
+              "text": { "type": "string" }, "treated": { "$ref": "#/definitions/outcome" }, "untreated": { "$ref": "#/definitions/outcome" },
+              "cohorts": { "type": "object", "additionalProperties": { "type": "string" } },
+              "ring_sizes": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } } } } },
+          "places": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+            "required": ["name", "kind", "place", "lat", "lon", "years", "summary"],
+            "properties": { "name": { "type": "string" }, "kind": { "enum": ["history", "origin", "possession", "test_site", "design"] },
+              "place": { "type": "string" }, "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+              "lon": { "type": "number", "minimum": -180, "maximum": 180 }, "years": { "type": "string" }, "summary": { "type": "string" } } } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<?php
+
+/**
+ * @file
+ * Global Status admin UX: gestures and markup tweaks for the gs_admin theme.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Utility\Html;
+
+/**
+ * Status values => pill tone. Shared by node status and gs field_status.
+ */
+const GS_ADMIN_UX_PILL_TONES = [
+  'active' => 'up',
+  'published' => 'up',
+  'paused' => 'pending',
+  'candidate' => 'pending',
+  'broken' => 'down',
+  'retired' => 'muted',
+  'unpublished' => 'muted',
+];
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Gestures only run where their markup contract exists: the gs_admin theme.
+ */
+function gs_admin_ux_page_attachments(array &$attachments): void {
+  $theme = \Drupal::theme()->getActiveTheme();
+  $names = array_merge([$theme->getName()], array_keys($theme->getBaseThemeExtensions()));
+  if (in_array('gs_admin', $names, TRUE)) {
+    $attachments['#attached']['library'][] = 'gs_admin_ux/gestures';
+  }
+  $attachments['#cache']['contexts'][] = 'theme';
+}
+
+/**
+ * Maps a status label or value to a pill tone, or NULL.
+ */
+function gs_admin_ux_pill_tone(string $text): ?string {
+  $key = mb_strtolower(trim(strip_tags($text)));
+  return GS_ADMIN_UX_PILL_TONES[$key] ?? NULL;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views-view-field templates.
+ *
+ * Node status and gs field_status render as colored pills with text, so the
+ * meaning never depends on color alone.
+ */
+function gs_admin_ux_preprocess_views_view_field(array &$variables): void {
+  $field = $variables['field'];
+  $id = $field->realField ?? $field->field ?? '';
+  if (!in_array($id, ['status', 'field_status_value', 'field_status'], TRUE)) {
+    return;
+  }
+  $text = (string) $variables['output'];
+  $tone = gs_admin_ux_pill_tone($text);
+  if ($tone === NULL) {
+    return;
+  }
+  $variables['output'] = [
+    '#type' => 'html_tag',
+    '#tag' => 'span',
+    '#attributes' => ['class' => ['gs-pill', 'gs-pill--' . Html::getClass($tone)]],
+    '#value' => $variables['output'],
+  ];
+}

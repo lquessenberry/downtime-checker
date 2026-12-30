@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_reviewed_on
+  - node.type.gs_kb_article
+  module:
+  - datetime
+id: node.gs_kb_article.field_reviewed_on
+field_name: field_reviewed_on
+entity_type: node
+bundle: gs_kb_article
+label: Last reviewed
+description: When someone last checked the page is still right. Pages older than a year show up in the review list.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

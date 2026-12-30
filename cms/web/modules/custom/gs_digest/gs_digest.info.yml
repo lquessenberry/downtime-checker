@@ -1,0 +1,7 @@
+name: 'Global Status domain news digests and wiki'
+type: module
+description: 'Fielded per-domain daily news digests (/news), structured digest entries, and cross-linked app-reference wiki entries (/wiki) with verified globe deep links.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weapon_year
+  - node.type.gs_simulator
+id: node.gs_simulator.field_weapon_year
+field_name: field_weapon_year
+entity_type: node
+bundle: gs_simulator
+label: Year
+description: 'The year the weapon was first used, tested or fielded. Shown next to the name in the weapon list. <span class="gs-more">Example: <code>1945</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

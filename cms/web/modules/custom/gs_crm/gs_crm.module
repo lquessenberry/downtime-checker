@@ -1,0 +1,99 @@
+<?php
+
+/**
+ * @file
+ * CRM: private bundles, attribution on save, scoring and retention on cron.
+ */
+
+declare(strict_types=1);
+
+use Drupal\gs_crm\Crm;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_gs_private_bundles().
+ */
+function gs_crm_gs_private_bundles(): array {
+  return [
+    'gs_contact' => 'crm', 'gs_organization' => 'crm', 'gs_opportunity' => 'crm', 'gs_touchpoint' => 'crm',
+    'gs_campaign' => 'marketing', 'gs_inbound_form' => 'marketing', 'gs_abm_list' => 'marketing',
+  ];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ */
+function gs_crm_node_presave(NodeInterface $node): void {
+  switch ($node->bundle()) {
+    case 'gs_contact':
+      $node->set('field_email', Crm::normalizeEmail((string) $node->get('field_email')->value));
+      if ($node->get('field_unsubscribed')->value) {
+        $node->set('field_consent_marketing', FALSE);
+      }
+      if (trim((string) $node->getTitle()) === '') {
+        $node->setTitle((string) ($node->get('field_person_name')->value ?: $node->get('field_email')->value));
+      }
+      break;
+
+    case 'gs_organization':
+      $d = mb_strtolower(trim((string) $node->get('field_domain')->value));
+      $d = preg_replace('#^(https?://)?(www\.)?#', '', $d);
+      $node->set('field_domain', rtrim((string) preg_replace('#/.*$#', '', $d), '.'));
+      break;
+
+    case 'gs_opportunity':
+      $cid = (int) $node->get('field_contact')->target_id;
+      if ($cid) {
+        $a = \Drupal::service('gs_crm.crm')->attribution($cid, $node->isNew() ? \Drupal::time()->getRequestTime() : (int) $node->getCreatedTime());
+        $node->set('field_first_campaign', $a['first'])->set('field_last_campaign', $a['last']);
+      }
+      if (!$node->isNew() && isset($node->original) && $node->original->get('field_opp_stage')->value !== $node->get('field_opp_stage')->value) {
+        \Drupal::logger('gs_crm')->notice('Opportunity @id moved to @s: owner would be notified (log-only).', ['@id' => $node->id(), '@s' => $node->get('field_opp_stage')->value]);
+      }
+      break;
+
+    case 'gs_touchpoint':
+      if ($node->get('field_campaign')->isEmpty() && ($key = (string) $node->get('field_utm_campaign')->value) !== '') {
+        $node->set('field_campaign', \Drupal::service('gs_crm.crm')->findOne('gs_campaign', 'field_machine_name', $key));
+      }
+      $node->set('field_referrer_host', Crm::referrerHost('https://' . preg_replace('#^https?://#', '', (string) $node->get('field_referrer_host')->value)));
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node.
+ *
+ * A won deal turns its contact into a customer and its organization too.
+ */
+function gs_crm_node_update(NodeInterface $node): void {
+  if ($node->bundle() !== 'gs_opportunity' || $node->get('field_opp_stage')->value !== 'won') {
+    return;
+  }
+  if (($c = $node->get('field_contact')->entity) && in_array($c->get('field_lifecycle')->value, ['subscriber', 'lead', 'mql', 'sql', 'opportunity'], TRUE)) {
+    $c->set('field_lifecycle', 'customer')->save();
+  }
+  if (($o = $node->get('field_organization')->entity) && $o->get('field_org_tier')->value !== 'customer') {
+    $o->set('field_org_tier', 'customer')->save();
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function gs_crm_cron(): void {
+  $state = \Drupal::state();
+  $now = \Drupal::time()->getRequestTime();
+  if ($now - (int) $state->get('gs_crm.scored_at', 0) >= 6 * 3600) {
+    $state->set('gs_crm.scored_at', $now);
+    $counts = \Drupal::service('gs_crm.crm')->rescoreAll();
+    \Drupal::logger('gs_crm')->info('Scoring: @c', ['@c' => http_build_query($counts, '', ', ')]);
+  }
+}
+
+/**
+ * Implements hook_gs_privacy_purge().
+ */
+function gs_crm_gs_privacy_purge(int $now): array {
+  return \Drupal::service('gs_crm.crm')->purge($now);
+}

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ui_text
+  - node.type.gs_ui_string
+id: node.gs_ui_string.field_ui_text
+field_name: field_ui_text
+entity_type: node
+bundle: gs_ui_string
+label: Text
+description: 'The words visitors see. Plain text, no HTML. <span class="gs-more">Example: <code>Live aircraft, ships, airports, FAA TFRs and flight delays</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

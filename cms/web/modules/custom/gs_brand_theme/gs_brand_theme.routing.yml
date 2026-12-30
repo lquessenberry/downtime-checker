@@ -1,0 +1,17 @@
+gs_brand_theme.home:
+  path: '/start'
+  defaults:
+    _controller: '\Drupal\gs_brand_theme\Controller\HomePageController::home'
+    _title_callback: '\Drupal\gs_brand_theme\Controller\HomePageController::title'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+
+gs_brand_theme.preview:
+  path: '/_theme-preview'
+  defaults:
+    _controller: '\Drupal\gs_brand_theme\Controller\BrandPreviewController::gallery'
+    _title: 'Brand theme preview'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

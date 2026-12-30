@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - taxonomy.vocabulary.gs_region
+  module:
+  - jsonapi_extras
+id: taxonomy_term--gs_region
+disabled: false
+path: terms/region
+resourceType: region
+resourceFields: {}

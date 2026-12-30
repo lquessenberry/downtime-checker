@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_pains
+  - node.type.gs_persona
+  module:
+  - text
+id: node.gs_persona.field_persona_pains
+field_name: field_persona_pains
+entity_type: node
+bundle: gs_persona
+label: Pain points and how the app helps
+description: 'One problem per line, then &#039; :: &#039; and the Global Status layers or features that solve it. The persona page splits on the two colons. <span class="gs-more">Example: <code>Hazards, grid, and services sit in different systems :: Live-map and infrastructure landings; hospitals, fire, police.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

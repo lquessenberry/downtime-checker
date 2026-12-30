@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_max_level
+  - node.type.gs_basemap
+id: node.gs_basemap.field_max_level
+field_name: field_max_level
+entity_type: node
+bundle: gs_basemap
+label: Max zoom level
+description: 'The deepest zoom the provider serves; the globe stops requesting tiles beyond it. <span class="gs-more">Example: <code>19</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

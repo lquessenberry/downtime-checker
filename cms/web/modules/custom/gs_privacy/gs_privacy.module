@@ -1,0 +1,100 @@
+<?php
+
+/**
+ * @file
+ * Private records and staff-only pages.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\gs_privacy\Privacy;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_node_access().
+ */
+function gs_privacy_node_access(NodeInterface $node, string $op, AccountInterface $account): AccessResult {
+  if ($area = Privacy::area($node->bundle())) {
+    $perm = ($op === 'view' ? 'view' : 'edit') . " gs private $area";
+    return AccessResult::forbiddenIf(!$account->hasPermission($perm))->cachePerPermissions()->addCacheableDependency($node);
+  }
+  if ($op === 'view' && Privacy::isStaffOnly($node)) {
+    return AccessResult::forbiddenIf(!$account->hasPermission('view gs staff pages'))->cachePerPermissions()->addCacheableDependency($node);
+  }
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_node_create_access().
+ */
+function gs_privacy_node_create_access(AccountInterface $account, array $context, ?string $entity_bundle): AccessResult {
+  if ($entity_bundle && ($area = Privacy::area($entity_bundle))) {
+    return AccessResult::forbiddenIf(!$account->hasPermission("edit gs private $area"))->cachePerPermissions();
+  }
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_node_access_records().
+ *
+ * Grants keep private and staff nodes out of listings and entity queries
+ * that use node access (views, search), not only off their own pages.
+ */
+function gs_privacy_node_access_records(NodeInterface $node): array {
+  if ($area = Privacy::area($node->bundle())) {
+    return [['realm' => 'gs_private_' . $area, 'gid' => 1, 'grant_view' => 1, 'grant_update' => 0, 'grant_delete' => 0]];
+  }
+  if (Privacy::isStaffOnly($node)) {
+    return [['realm' => 'gs_staff', 'gid' => 1, 'grant_view' => 1, 'grant_update' => 0, 'grant_delete' => 0]];
+  }
+  return [];
+}
+
+/**
+ * Implements hook_node_grants().
+ */
+function gs_privacy_node_grants(AccountInterface $account, string $op): array {
+  $grants = [];
+  if ($op !== 'view') {
+    return $grants;
+  }
+  foreach (array_unique(array_values(Privacy::bundles())) as $area) {
+    if ($account->hasPermission("view gs private $area")) {
+      $grants['gs_private_' . $area] = [1];
+      $grants['gs_staff'] = [1];
+    }
+  }
+  if ($account->hasPermission('view gs staff pages')) {
+    $grants['gs_staff'] = [1];
+  }
+  return $grants;
+}
+
+/**
+ * Implements hook_cron().
+ */
+function gs_privacy_cron(): void {
+  $now = \Drupal::time()->getRequestTime();
+  $state = \Drupal::state();
+  if ($now - (int) $state->get('gs_privacy.purge_at', 0) < 6 * 3600) {
+    return;
+  }
+  $state->set('gs_privacy.purge_at', $now);
+  $counts = \Drupal::moduleHandler()->invokeAll('gs_privacy_purge', [$now]);
+  if (array_filter($counts)) {
+    \Drupal::logger('gs_privacy')->notice('Retention: @c', ['@c' => http_build_query($counts, '', ', ')]);
+  }
+}
+
+/**
+ * Implements hook_modules_installed().
+ *
+ * New private bundles need node grants written for existing nodes.
+ */
+function gs_privacy_modules_installed(array $modules): void {
+  if (\Drupal::moduleHandler()->hasImplementations('gs_private_bundles', $modules)) {
+    node_access_needs_rebuild(TRUE);
+  }
+}

@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * gs_admin: local tasks as labelled nav landmarks.
+ * data-gs-tabs is what the gs_admin_ux swipe-between-tabs gesture walks.
+ */
+#}
+{% if primary %}
+  <nav class="gs-tabs gs-tabs--primary" aria-label="{{ 'Primary tabs'|t }}" data-gs-tabs="primary">
+    <ul class="gs-tabs__list">{{ primary }}</ul>
+  </nav>
+{% endif %}
+{% if secondary %}
+  <nav class="gs-tabs gs-tabs--secondary" aria-label="{{ 'Secondary tabs'|t }}" data-gs-tabs="secondary">
+    <ul class="gs-tabs__list">{{ secondary }}</ul>
+  </nav>
+{% endif %}

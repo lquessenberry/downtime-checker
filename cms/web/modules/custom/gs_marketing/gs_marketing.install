@@ -1,0 +1,204 @@
+<?php
+
+/**
+ * @file
+ * Gives marketers and CRM managers the marketing bundles.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function gs_marketing_install(): void {
+  $perms = [];
+  foreach (['gs_landing_page', 'gs_content_item'] as $b) {
+    $perms[] = "create $b content";
+    $perms[] = "edit any $b content";
+  }
+  foreach (['gs_marketer', 'gs_crm_manager'] as $rid) {
+    if (Role::load($rid)) {
+      user_role_grant_permissions($rid, $perms);
+    }
+  }
+  gs_marketing_seed_landings();
+  gs_marketing_set_front();
+}
+
+/**
+ * Product landings that show the globe and send visitors to /subscribe.
+ */
+function gs_marketing_update_11001(): string {
+  return gs_marketing_seed_landings() . ' ' . gs_marketing_set_front();
+}
+
+/**
+ * Shorter landing headlines and one honest CTA ("Start 14-day trial": the
+ * button opens the Supporter checkout, not a simulator unlock). Only pages
+ * still carrying the original seed text change; edits made in the CMS stay.
+ */
+function gs_marketing_update_11002(): string {
+  $old = [
+    'global-status' => ['The live globe for a world that keeps breaking', 'Start a 14-day trial'],
+    'nuclear' => ['Run nuclear effects on a real globe', 'Unlock the simulator'],
+    'live-map' => ['Outages, people, and emergency services on one map', 'Subscribe and turn the layers on'],
+  ];
+  $data = json_decode((string) file_get_contents(dirname(__FILE__) . '/seed/landings.json'), TRUE);
+  $new = [];
+  foreach ($data['items'] ?? [] as $item) {
+    $new[(string) $item['id']] = [(string) $item['headline'], (string) $item['cta_label']];
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $changed = [];
+  foreach ($old as $id => [$headline, $cta]) {
+    if (!isset($new[$id])) {
+      continue;
+    }
+    foreach ($storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id]) as $node) {
+      $dirty = FALSE;
+      if ((string) $node->get('field_headline')->value === $headline) {
+        $node->set('field_headline', $new[$id][0]);
+        $dirty = TRUE;
+      }
+      if ((string) $node->get('field_cta_label')->value === $cta) {
+        $node->set('field_cta_label', $new[$id][1]);
+        $dirty = TRUE;
+      }
+      if ($dirty) {
+        $node->setNewRevision(TRUE);
+        $node->setRevisionLogMessage('Shorter headline and CTA (landing poster cache).');
+        $node->save();
+        $changed[] = $id;
+      }
+    }
+  }
+  return $changed ? 'Updated landing copy: ' . implode(', ', $changed) . '.' : 'Landing copy already edited; left as is.';
+}
+
+/**
+ * Upsert the product landing pages from seed/landings.json.
+ */
+function gs_marketing_seed_landings(): string {
+  $path = dirname(__FILE__) . '/seed/landings.json';
+  $raw = @file_get_contents($path);
+  if ($raw === FALSE) {
+    throw new \RuntimeException('gs_marketing seed/landings.json is missing.');
+  }
+  $data = json_decode($raw, TRUE);
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = 0;
+  $updated = 0;
+  foreach ($data['items'] ?? [] as $item) {
+    $id = (string) ($item['id'] ?? '');
+    if ($id === '') {
+      continue;
+    }
+    $existing = $storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id]);
+    if ($existing) {
+      continue;
+    }
+    $node = $storage->create(['type' => 'gs_landing_page']);
+    $node->setTitle((string) $item['label']);
+    $node->set('field_machine_name', $id);
+    $node->set('field_headline', (string) $item['headline']);
+    $node->set('field_body_md', (string) $item['body']);
+    $node->set('field_cta_label', (string) $item['cta_label']);
+    $node->set('field_url', ['uri' => (string) $item['cta_uri']]);
+    $node->set('field_seo_title', (string) $item['seo_title']);
+    $node->set('field_seo_description', (string) $item['seo_description']);
+    $node->set('field_status', (string) ($item['status'] ?? 'active'));
+    $node->set('field_noindex', FALSE);
+    $node->setPublished();
+    $node->setOwnerId(1);
+    $node->save();
+    $created++;
+  }
+  return "Landing pages: $created created, $updated updated.";
+}
+
+/**
+ * Create missing product landings only. Existing pages and editor changes stay.
+ */
+function gs_marketing_seed_missing_landings(): string {
+  return gs_marketing_seed_landings();
+}
+
+/**
+ * Point the site front page at the main product landing when it is still the default.
+ */
+function gs_marketing_set_front(): string {
+  $site = \Drupal::configFactory()->getEditable('system.site');
+  $front = (string) $site->get('page.front');
+  if (in_array($front, ['', '/user/login', '/node', '/node/1'], TRUE)) {
+    $site->set('page.front', '/l/global-status')->save();
+    return 'Front page is /l/global-status.';
+  }
+  return 'Front page left as ' . $front . '.';
+}
+
+/**
+ * Scenario landings (hazards, outages, skies, infrastructure, space) and the
+ * "Hero views" field on landing pages. Only creates what is missing: existing
+ * landing pages and editor changes are never overwritten.
+ */
+function gs_marketing_update_11003(): string {
+  $dir = dirname(__FILE__) . '/config/install';
+  $fs = new \Drupal\Core\Config\FileStorage($dir);
+  $made = [];
+  $storageName = 'field.storage.node.field_hero_beats';
+  if (!\Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_hero_beats') && ($data = $fs->read($storageName))) {
+    \Drupal\field\Entity\FieldStorageConfig::create($data)->save();
+    $made[] = 'storage';
+  }
+  $fieldName = 'field.field.node.gs_landing_page.field_hero_beats';
+  if (!\Drupal\field\Entity\FieldConfig::loadByName('node', 'gs_landing_page', 'field_hero_beats') && ($data = $fs->read($fieldName))) {
+    \Drupal\field\Entity\FieldConfig::create($data)->save();
+    $made[] = 'field';
+  }
+  $form = \Drupal::entityTypeManager()->getStorage('entity_form_display')->load('node.gs_landing_page.default');
+  if ($form && !$form->getComponent('field_hero_beats')) {
+    $form->setComponent('field_hero_beats', ['type' => 'string_textarea', 'weight' => 40, 'settings' => ['rows' => 6], 'region' => 'content'])->save();
+    $made[] = 'form';
+  }
+  $data = json_decode((string) file_get_contents(dirname(__FILE__) . '/seed/landings.json'), TRUE);
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = [];
+  foreach ($data['items'] ?? [] as $item) {
+    $id = (string) ($item['id'] ?? '');
+    if ($id === '' || $storage->loadByProperties(['type' => 'gs_landing_page', 'field_machine_name' => $id])) {
+      continue;
+    }
+    $node = $storage->create(['type' => 'gs_landing_page']);
+    $node->setTitle((string) $item['label']);
+    $node->set('field_machine_name', $id);
+    $node->set('field_headline', (string) $item['headline']);
+    $node->set('field_body_md', (string) $item['body']);
+    $node->set('field_cta_label', (string) $item['cta_label']);
+    $node->set('field_url', ['uri' => (string) $item['cta_uri']]);
+    $node->set('field_seo_title', (string) $item['seo_title']);
+    $node->set('field_seo_description', (string) $item['seo_description']);
+    $node->set('field_status', 'active');
+    $node->set('field_noindex', FALSE);
+    $node->setPublished();
+    $node->setOwnerId(1);
+    $node->save();
+    $created[] = $id;
+  }
+  return 'Hero views: ' . ($made ? implode(', ', $made) : 'already there') . '. New landings: ' . ($created ? implode(', ', $created) : 'none') . '.';
+}
+
+/**
+ * Install gs_demo: guided demos at /demo/<name> (outages scan first), paired
+ * with the landings, plus a persona landing and demo for every persona.
+ * Add-only; also picks up personas added since (drush gs:demo:seed).
+ */
+function gs_marketing_update_11004(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('gs_demo')) {
+    \Drupal::service('module_installer')->install(['gs_demo']);
+    return 'Installed gs_demo and seeded the demos and persona pages.';
+  }
+  \Drupal::moduleHandler()->loadInclude('gs_demo', 'install');
+  return 'gs_demo already installed. Seed: ' . json_encode(\Drupal::service('gs_demo.generator')->run()) . '; ' . gs_demo_persona_view();
+}

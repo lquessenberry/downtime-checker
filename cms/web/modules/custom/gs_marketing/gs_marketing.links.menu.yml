@@ -1,0 +1,5 @@
+gs_marketing.dashboard:
+  title: 'Marketing funnel and calendar'
+  description: 'Touches by step and channel for the last 30 and 90 days, conversion between steps, and what is due on the content calendar.'
+  route_name: gs_marketing.dashboard
+  parent: system.admin_reports

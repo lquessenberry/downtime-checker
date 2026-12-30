@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_weapon_status
+  - node.type.gs_simulator
+  module:
+  - options
+id: node.gs_simulator.field_weapon_status
+field_name: field_weapon_status
+entity_type: node
+bundle: gs_simulator
+label: Weapon status
+description: 'Whether it is in service, retired, a test device or an estimate. Sorts the weapon list and labels each entry. <span class="gs-more">Example: <code>retired</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

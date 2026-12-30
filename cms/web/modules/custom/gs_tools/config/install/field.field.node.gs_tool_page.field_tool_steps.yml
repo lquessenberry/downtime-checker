@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tool_steps
+  - node.type.gs_tool_page
+id: node.gs_tool_page.field_tool_steps
+field_name: field_tool_steps
+entity_type: node
+bundle: gs_tool_page
+label: 'How to use it'
+description: 'One step per line: Title | what to do. Three to six short steps. Shown as a numbered list and as HowTo structured data.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

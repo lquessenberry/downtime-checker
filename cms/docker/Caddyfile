@@ -1,0 +1,338 @@
+{
+	frankenphp
+	admin off
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(gs_app_proxy) {
+	reverse_proxy {env.GS_APP_UPSTREAM} {
+		header_up Cookie "(^|;\s*)S?SESS[0-9a-f]+=[^;]*" ""
+		header_up X-Forwarded-Host {host}
+		# The app trusts X-Forwarded-For only from private hops (this proxy over 6PN): pass the
+		# client IP Fly's edge gave the CMS, never a client-sent chain, so per-IP limits hold.
+		header_up X-Forwarded-For {http.request.header.Fly-Client-IP}
+		lb_try_duration 5s
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 30s
+		}
+	}
+}
+
+:{$PORT:8080} {
+	root * /app/web
+	encode zstd br gzip
+
+	# Liveness: /healthz.php checks the database too (Fly check). /healthz is
+	# the globe app's (proxied below), as on the app's own origin.
+
+	# ---- Single-origin front door (GS_APP_UPSTREAM set) -------------------
+	# The CMS owns /, marketing, tools, demos, wiki, personas, legal, pricing,
+	# /user/* and sign-in. The globe app (Fly app globalstatus-stage) is reached
+	# over Fly's private network: its HTML shell at /globe (globe-shell.php adds
+	# the back-to-site bar), its assets, /api/* (except the CMS export /api/v1/*),
+	# /cms/v1/*, /sw.js, the manifest and /healthz pass straight through, so
+	# ETag/304, Cache-Control and precompressed encodings stay the app's own.
+	# Drupal session cookies are never sent to the app.
+	@gsGlobeShell path /globe /globe/
+	handle @gsGlobeShell {
+		root * /app/docker/front
+		rewrite * /globe-shell.php
+		php
+	}
+	# Locked layers' data URLs: Caddy asks authz.php (gs_at token, verified locally) first.
+	handle /gs-front/authz {
+		root * /app/docker/front
+		rewrite * /authz.php
+		php
+	}
+	handle_path /gs-front/* {
+		root * /app/docker/front/assets
+		header Cache-Control "public, max-age=300"
+		file_server
+	}
+	@gsApp {
+		expression {env.GS_APP_UPSTREAM} != ""
+		path /healthz /sw.js /manifest.webmanifest /favicon.ico /favicon.png /favicon.svg /favicon-32.png /apple-touch-icon.png /icon-192.png /icon-512.png /layer-counts.json /ne-land-110m.json /start-satellite.mp4 /rag-search.html
+		path /api/* /cms/v1/* /assets/* /geo/* /icons/* /images/* /infra/* /layers-data/* /sims/* /sky/* /sounds/* /vendor/* /media/globalstatus-* /media/nuclear/*
+		not path /api/v1/*
+		# CMS feature-drop & digest endpoints are Drupal's, not the globe app's.
+		not path /api/feature-drops /api/feature-drops/* /api/digest /api/digest/* /api/gs-search /api/gs-search/* /api/funnel /api/funnel/*
+	}
+	# Brand preview: brand-only root scripts/styles (tagged gs_brand=<brand> by
+	# globe-shell.php) and brand data/image folders (gs_brand cookie) come from the
+	# brand's public site. Core scripts keep coming from globalstatus-stage.
+	@gsBrandRoot_noglobe_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=noglobe.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_noglobe_app {
+		reverse_proxy https://noglobe.app {
+			header_up Host noglobe.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_quietearth_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=quietearth.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_quietearth_app {
+		reverse_proxy https://quietearth.app {
+			header_up Host quietearth.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_sdr_mesh_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=sdr-mesh.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_sdr_mesh_app {
+		reverse_proxy https://sdr-mesh.app {
+			header_up Host sdr-mesh.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalsims_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalsims.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalsims_app {
+		reverse_proxy https://globalsims.app {
+			header_up Host globalsims.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalhistory_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalhistory.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalhistory_app {
+		reverse_proxy https://globalhistory.app {
+			header_up Host globalhistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalbiblehistory_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalbiblehistory.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalbiblehistory_app {
+		reverse_proxy https://globalbiblehistory.app {
+			header_up Host globalbiblehistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalwarhistory_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalwarhistory.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalwarhistory_app {
+		reverse_proxy https://globalwarhistory.app {
+			header_up Host globalwarhistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandRoot_globalbigfootsightings_app {
+		expression {env.GS_APP_UPSTREAM} != ""
+		query gs_brand=globalbigfootsightings.app
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	handle @gsBrandRoot_globalbigfootsightings_app {
+		reverse_proxy https://globalbigfootsightings.app {
+			header_up Host globalbigfootsightings.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	@gsBrandBibleData {
+		expression {env.GS_APP_UPSTREAM} != "" && {http.request.cookie.gs_brand} == "globalbiblehistory.app"
+		path_regexp ^/(bible-[a-z0-9-]+|biblical-footsteps)/.+|^/rev12-[A-Za-z0-9._-]+\.(jpg|png|webp)$
+	}
+	handle @gsBrandBibleData {
+		reverse_proxy https://globalbiblehistory.app {
+			header_up Host globalbiblehistory.app
+			transport http {
+				tls
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+	# Root-level app scripts and styles (cesium.js, extra-layers.css, ...).
+	# Drupal never serves files at the web root, so these are always the app's.
+	@gsAppRoot {
+		expression {env.GS_APP_UPSTREAM} != ""
+		path_regexp ^/[A-Za-z0-9._-]+\.(js|css|mjs)$
+	}
+	@gsLocked {
+		expression {env.GS_APP_UPSTREAM} != ""
+		path /layers-data/alpr/* /layers-data/emergency/emergency-sirens.json* /layers-data/emergency/jails-prisons.json*
+		path /api/streams /api/streams/* /api/amfm /api/amfm/* /api/mesh /api/mesh/* /api/jamming /api/jamming/* /api/outages-uk* /api/outages-ca* /api/outages-au* /api/community/feed*
+	}
+	handle @gsLocked {
+		forward_auth 127.0.0.1:{$PORT:8080} {
+			uri /gs-front/authz
+		}
+		import gs_app_proxy
+	}
+	handle @gsApp {
+		import gs_app_proxy
+	}
+	handle @gsAppRoot {
+		import gs_app_proxy
+	}
+	# Never serve code, config, dotfiles, installer/update scripts, or PHP from files.
+	@forbidden {
+		path /.* /*/.* *.yml *.twig *.module *.install *.inc *.theme *.profile *.engine *.po *.sql *.sh *.lock /composer.json
+		path /vendor/* /core/*.txt /core/install.php /core/rebuild.php /update.php /autoload*.php
+	}
+	respond @forbidden 404
+	# sites/ only exposes public files (image styles and CSS/JS aggregates fall through to Drupal).
+	# Use path_regexp instead of /sites/*/files/*: Caddy treats non-trailing * as single-segment glob,
+	# which 404s /sites/*/files/<subdir>/* (CSS/JS aggregates, image styles, media icons).
+	@sites {
+		path /sites/*
+		not path_regexp ^/sites/[^/]+/files/
+	}
+	respond @sites 404
+	@sitesForbidden path_regexp ^/sites/[^/]+/files/(.*\.php$|\.htaccess$)
+	respond @sitesForbidden 404
+	@sitesFiles path_regexp ^/sites/[^/]+/files/
+	header @sitesFiles Cache-Control "public, max-age=604800"
+
+	# Static app export (gs_core AppExporter, `drush gs:export`). Served by Caddy
+	# without PHP: hashed files are immutable, the entry files revalidate in 60 s.
+	@gsCors {
+		path /api/v1/*
+		header_regexp gsorigin Origin ^(https://(www\.)?globalstatus\.app|https://globalstatus-stage\.fly\.dev|http://(localhost|127\.0\.0\.1):8080)$
+	}
+	header @gsCors Access-Control-Allow-Origin {re.gsorigin.1}
+	header @gsCors Access-Control-Expose-Headers "ETag, Content-Length"
+	header /api/v1/* Vary "Origin, Accept-Encoding"
+	handle_path /api/v1/* {
+		root * /app/web/sites/default/files/gs-export/api/v1
+		@gsHashed path_regexp \.[0-9a-f]{16}\.(json|geojson)$
+		header @gsHashed Cache-Control "public, max-age=31536000, immutable"
+		@gsEntry path /app-config.json /manifest.json
+		header @gsEntry Cache-Control "public, max-age=60, stale-while-revalidate=300"
+		@gsGeo path *.geojson
+		header @gsGeo Content-Type "application/geo+json"
+		@gsDot path /.*
+		respond @gsDot 404
+		file_server {
+			precompressed gzip
+		}
+	}
+	# Next.js admin panels (static export). Hashed bundles are immutable; the
+	# HTML shells revalidate. They hold no data: the panels read it from the
+	# admin-only JSON routes with the editor's session.
+	@adminUiStatic path /admin-ui/_next/static/*
+	header @adminUiStatic Cache-Control "public, max-age=31536000, immutable"
+	@adminUiHtml {
+		path /admin-ui/*
+		not path /admin-ui/_next/static/*
+	}
+	header @adminUiHtml Cache-Control "no-cache"
+	header /admin-ui/* X-Frame-Options "SAMEORIGIN"
+	header /admin-ui/* X-Robots-Tag "noindex"
+
+	header /jsonapi/* Cache-Control "public, max-age=300, stale-while-revalidate=600"
+
+	# Login, /start, account, billing, checkout, donation, map wrappers, and
+	# search must not be stored by shared caches on any of the nine domains.
+	# Drupal also marks these private; this keeps the header if a later
+	# handler would otherwise leave the anonymous page-cache value
+	# (max-age=300, public).
+	@gsPrivateCms {
+		path /user/login /user/login/* /start /account /pricing /subscribe /subscribe/* /donate /donate/* /billing /billing/* /store /store/* /wiki /wiki/* /go/map /go/wiki /go/wiki/* /api/gs-search /api/gs-search/*
+	}
+	header @gsPrivateCms {
+		Cache-Control "private, no-store"
+		Vary Cookie
+		-ETag
+		-Last-Modified
+	}
+
+	# Internal Drupal fragments for the Astro wiki app. Public clients get 404.
+	# Fly 6PN addresses are unique-local (fc00::/7), covered by private_ranges.
+	@wikiFragments path /gs-wiki-front/*
+	handle @wikiFragments {
+		@wikiFragPrivate client_ip private_ranges
+		handle @wikiFragPrivate {
+			php_server
+		}
+		respond 404
+	}
+
+	# Staging-host wiki only. Live domains keep Drupal with no Node hop.
+	# If the Astro app is down, handle_errors falls back to Drupal.
+	@wikiAstro {
+		expression `{env.GS_WIKI_ASTRO} == "1"`
+		host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
+		not header X-GS-Wiki-Front-Bypass 1
+		path_regexp ^/wiki(/|/domain/globalstatus\.app|/[a-z0-9][a-z0-9\-]{0,160})?$
+	}
+	handle @wikiAstro {
+		reverse_proxy {env.GS_WIKI_FRONT_UPSTREAM} {
+			transport http {
+				dial_timeout 1s
+				response_header_timeout 20s
+			}
+		}
+	}
+
+	php_server
+
+	handle_errors {
+		@wikiFallback {
+			expression `{env.GS_WIKI_ASTRO} == "1"`
+			host globalstatus-cms-stage.fly.dev localhost 127.0.0.1
+			not header X-GS-Wiki-Front-Bypass 1
+			path_regexp ^/wiki(/|/domain/globalstatus\.app|/[a-z0-9][a-z0-9\-]{0,160})?$
+		}
+		handle @wikiFallback {
+			php_server
+		}
+	}
+}

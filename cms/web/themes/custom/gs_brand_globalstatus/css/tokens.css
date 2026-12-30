@@ -1,0 +1,27 @@
+/**
+ * Global Status (globalstatus.app) brand tokens — extended directly from https://globalstatus.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="globalstatus.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #0F172A;
+  --gs-card-bg: #0d1424;
+  --gs-card-hover: #131d33;
+  --primary: #0EA5E9;
+  --accent: #10B981;
+  --accent-line: #10B981;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(15, 23, 42, 0.45);
+  --glow: rgba(14, 165, 233, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #0EA5E9;
+  --gs-btn-text: #05070d;
+  --gs-btn-live-text: #F8FAFC;
+}

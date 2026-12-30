@@ -1,0 +1,10 @@
+# App the preview frame loads. Its origin is the only origin the preview API
+# answers (CORS) and the only origin the pane exchanges messages with.
+app_url: 'https://globalstatus-stage.fly.dev/'
+# Seconds a preview token lives. Editors' panes refresh it before it runs out.
+token_ttl: 900
+# How often the app frame asks whether anything was saved (milliseconds).
+poll_ms: 2000
+# Node bundles / vocabularies that get the pane besides the ones shipped by
+# gs_core, gs_wiring and gs_app_data.
+extra_bundles: []

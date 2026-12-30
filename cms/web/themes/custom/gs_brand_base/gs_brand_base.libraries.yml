@@ -1,0 +1,14 @@
+global:
+  version: '1.0.1'
+  css:
+    base:
+      css/base.css: {}
+    component:
+      css/components.css: {}
+      css/digest.css: {}
+      css/visual.css: {}
+      css/auth.css: {}
+    theme:
+      css/drupal-compat.css: {}
+  js:
+    js/brand-nav.js: {}

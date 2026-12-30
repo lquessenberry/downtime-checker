@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_demo
+name: Demo
+type: gs_demo
+description: 'A guided demo at /demo/<machine name>. A scan replays cached poller data (never a new scan), a tour walks a landing''s baked views, a persona demo chains feature demos. Each demo pairs with a landing page and its scenario.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

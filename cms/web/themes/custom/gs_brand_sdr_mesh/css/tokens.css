@@ -1,0 +1,27 @@
+/**
+ * SDR Mesh (sdr-mesh.app) brand tokens — extended directly from https://sdr-mesh.app/
+ * Exact palette carried over from the live homepage.
+ */
+:root,
+[data-gs-brand="sdr-mesh.app"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --gs-canvas: #05070d;
+  --surface: #111827;
+  --gs-card-bg: #111827;
+  --gs-card-hover: #182235;
+  --primary: #F8FAFC;
+  --accent: #F59E0B;
+  --accent-line: #F59E0B;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --glass: rgba(17, 24, 39, 0.5);
+  --glow: rgba(245, 158, 11, 0.22);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --radius: 16px;
+  --radius-btn: 12px;
+  --gs-btn-bg: #F59E0B;
+  --gs-btn-text: #0B1120;
+  --gs-btn-live-text: #0B1120;
+}

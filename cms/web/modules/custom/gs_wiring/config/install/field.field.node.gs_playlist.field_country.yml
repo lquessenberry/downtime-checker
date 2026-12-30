@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_country
+  - node.type.gs_playlist
+id: node.gs_playlist.field_country
+field_name: field_country
+entity_type: node
+bundle: gs_playlist
+label: Country
+description: 'Country name as shown in the popup. <span class="gs-more">Example: <code>Albania</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

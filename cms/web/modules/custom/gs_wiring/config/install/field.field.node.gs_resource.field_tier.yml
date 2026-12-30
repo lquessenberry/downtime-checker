@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_tier
+  - node.type.gs_resource
+id: node.gs_resource.field_tier
+field_name: field_tier
+entity_type: node
+bundle: gs_resource
+label: Mirror tier (1-4)
+description: '1 mirror fully (public domain/open), 2 metadata and excerpts, 3 links and snapshots, 4 discover only. <span class="gs-more">Example: <code>1</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_billing_interval
+  - node.type.gs_plan
+  module:
+  - options
+id: node.gs_plan.field_billing_interval
+field_name: field_billing_interval
+entity_type: node
+bundle: gs_plan
+label: Bills every
+description: 'How often the subscription renews. <span class="gs-more">Example: <code>month</code></span>'
+required: true
+translatable: false
+default_value:
+- value: month
+default_value_callback: ''
+settings: {}
+field_type: list_string

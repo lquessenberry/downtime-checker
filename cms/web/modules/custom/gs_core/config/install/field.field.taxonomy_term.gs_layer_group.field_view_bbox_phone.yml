@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_view_bbox_phone
+  - taxonomy.vocabulary.gs_layer_group
+id: taxonomy_term.gs_layer_group.field_view_bbox_phone
+field_name: field_view_bbox_phone
+entity_type: taxonomy_term
+bundle: gs_layer_group
+label: Phone overview (west,south,east,north)
+description: 'A different fly-to view for phones, where the panel covers part of the screen. Leave empty to use the one above. <span class="gs-more">Example: <code>-132,-8,-60,56</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

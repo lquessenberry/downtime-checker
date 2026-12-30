@@ -1,0 +1,228 @@
+/**
+ * Shared glass card, hero, button, pill, and preview gallery components.
+ * Mirrors live brand-home.html .trial-card, .fold, .visual, .grid, .btn.
+ */
+.gsb-btn,
+a.gsb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .68rem 1.15rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: .96rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .1s ease, filter .15s ease, border-color .15s ease;
+}
+.gsb-btn--primary,
+a.gsb-btn--primary {
+  background: var(--gs-btn-bg);
+  color: var(--gs-btn-text);
+}
+.gsb-btn--primary:hover,
+a.gsb-btn--primary:hover {
+  filter: brightness(1.07);
+  color: var(--gs-btn-text);
+}
+.gsb-btn--ghost,
+a.gsb-btn--ghost {
+  background: rgba(255, 255, 255, .03);
+  color: var(--text);
+  border-color: var(--line);
+}
+.gsb-btn--ghost:hover,
+a.gsb-btn--ghost:hover {
+  border-color: var(--accent-line);
+  color: var(--text);
+  background: rgba(255, 255, 255, .07);
+}
+
+/* Home hero matching live brand-home.html .fold + .visual + .trial-card */
+.fold {
+  min-height: calc(100vh - 4.2rem);
+  min-height: calc(100dvh - 4.2rem);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--gs-canvas);
+}
+.visual { position: absolute; inset: 0 0 0 32%; z-index: 0; }
+.visual .plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+}
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #05070d 0%, rgba(5,7,13,.88) 18%, rgba(5,7,13,.28) 42%, rgba(5,7,13,0) 68%);
+}
+.hero {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  max-width: 92rem;
+  width: 100%;
+  margin: 0 auto;
+}
+.copy { width: min(44rem, 56vw); padding: 2.2rem 1.5rem 3.2rem 2.4rem; }
+.copy h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  font-weight: 500;
+  font-size: clamp(2.45rem, 4.3vw, 4.2rem);
+  line-height: .99;
+  letter-spacing: -.03em;
+}
+.copy h1 span { display: block; }
+.copy h1 .accent { color: var(--accent-line); }
+.sub {
+  max-width: 34rem;
+  margin: 1.1rem 0 1.4rem;
+  color: color-mix(in srgb, var(--text) 82%, var(--muted));
+  font-size: 1.05rem;
+}
+.trial-card {
+  width: min(27rem, 100%);
+  padding: 1.35rem;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .35), 0 0 28px var(--glow);
+}
+.trial-card h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.28rem;
+  letter-spacing: -.02em;
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+}
+.trial-card p { margin: 0 0 .9rem; color: var(--muted); font-size: .94rem; }
+.trial-card .row { display: flex; flex-direction: column; gap: .55rem; }
+.trial-card form { display: flex; flex-direction: column; gap: .6rem; margin-top: .75rem; }
+.trial-card label { font-size: .78rem; color: var(--muted); }
+.trial-card input[type="email"] {
+  width: 100%;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: .96rem;
+  padding: .7rem .85rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .38);
+  color: var(--text);
+}
+.trial-card .hp { position: absolute; left: -9999px; height: 0; width: 0; overflow: hidden; }
+.trial-card .gsb-btn { justify-content: space-between; width: 100%; }
+.trial-card .gsb-btn--ghost { justify-content: center; }
+
+.gsb-band {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 3.2rem 1.25rem;
+}
+.gsb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  gap: .95rem;
+  margin-top: 1.25rem;
+}
+.gsb-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--gs-card-bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+a.gsb-card:hover {
+  border-color: var(--accent-line);
+  background: var(--gs-card-hover);
+  box-shadow: 0 0 22px var(--glow);
+  color: var(--text);
+}
+.gsb-card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.48; }
+.gsb-card__kicker {
+  font-size: .74rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-line);
+}
+
+/* Preview gallery */
+.gsb-preview-card {
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--pv-card, var(--gs-card-bg));
+  box-shadow: 0 0 24px var(--pv-glow, var(--glow));
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.gsb-preview-card__swatches { display: flex; gap: .4rem; align-items: center; }
+.gsb-swatch {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+.gsb-preview-card__links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.gsb-preview-card__links a {
+  display: inline-flex;
+  align-items: center;
+  padding: .28rem .65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 13, .45);
+  color: var(--text);
+  font-size: .8rem;
+  text-decoration: none;
+}
+.gsb-preview-card__links a:hover { border-color: var(--pv-accent, var(--accent-line)); }
+
+/* QuietEarth page inside brand theme */
+.gsb-qe-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+.gsb-qe-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+.gsb-qe-frame iframe { display: block; width: 100%; height: 34rem; border: 0; }
+@media (max-width: 980px) {
+  .fold { min-height: auto; }
+  .visual { inset: 0; }
+  .visual::after {
+    background: linear-gradient(180deg, rgba(5,7,13,.45), rgba(5,7,13,.88) 46%, #05070d 84%);
+  }
+  .copy { width: 100%; padding: 2rem 1rem 2.5rem; }
+  .copy h1 { font-size: clamp(2rem, 8.2vw, 2.9rem); }
+  .gsb-qe-grid { grid-template-columns: 1fr; }
+}

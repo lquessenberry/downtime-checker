@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Canada Emblem — Maple Leaf &amp; Confederation 1867">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f1ea"/><stop offset="100%" stop-color="#d9d3c5"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e39c"/><stop offset="50%" stop-color="#d4a438"/><stop offset="100%" stop-color="#9e731e"/></linearGradient>
+    <clipPath id="shieldClip"><path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z"/></clipPath>
+  </defs>
+  <path d="M20,16 L220,16 L220,139 C220,204 174,245 120,264 C66,245 20,204 20,139 Z" fill="url(#gold)" stroke="#5c4210" stroke-width="2"/>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="url(#bg)"/>
+  <g clip-path="url(#shieldClip)">
+<rect x="24" y="20" width="34" height="240" fill="#c8102e"/><rect x="182" y="20" width="34" height="240" fill="#c8102e"/>
+<polygon points="120.0,55.5 131.6,84.5 157.7,75.8 149.0,104.8 178.0,101.9 169.3,125.1 186.7,136.7 154.8,151.2 160.6,171.5 128.7,162.8 125.8,194.7 114.2,194.7 111.3,162.8 79.4,171.5 85.2,151.2 53.3,136.7 70.7,125.1 62.0,101.9 91.0,104.8 82.3,75.8 108.4,84.5" fill="#c8102e" stroke="#3b2a08" stroke-width="1.2"/>  </g>
+  <path d="M24,20 L216,20 L216,138 C216,200 172,240 120,258 C68,240 24,200 24,138 Z" fill="none" stroke="#f3d98a" stroke-width="1.5" opacity="0.8"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f3d98a">Canada 1867</text>
+</svg>

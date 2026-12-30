@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "id": "state_fto",
+   "name": "US Department of State",
+   "list": "Foreign Terrorist Organizations",
+   "kind": "government",
+   "terms": "public-domain",
+   "url": "https://www.state.gov/foreign-terrorist-organizations/",
+   "legal_status": "legal designation with consequences",
+   "access": "HTML table; Chrome User-Agent required"
+  },
+  {
+   "id": "un_sanctions",
+   "name": "UN Security Council",
+   "list": "Consolidated Sanctions List",
+   "kind": "government",
+   "terms": "un-attribution",
+   "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+   "legal_status": "binding on member states",
+   "access": "XML feed"
+  },
+  {
+   "id": "eu_sanctions",
+   "name": "European Union",
+   "list": "Financial Sanctions Files",
+   "kind": "government",
+   "terms": "commission-reuse",
+   "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+   "legal_status": "legal designation with consequences",
+   "access": "FSF XML bulk"
+  },
+  {
+   "id": "uk_proscribed",
+   "name": "UK Home Office",
+   "list": "Proscribed terrorist organisations",
+   "kind": "government",
+   "terms": "ogl-3.0",
+   "url": "https://www.gov.uk/government/publications/proscribed-terror-groups-or-organisations--2/proscribed-terrorist-groups-or-organisations-accessible-version",
+   "legal_status": "criminal offence to belong or support",
+   "access": "HTML accessible publication"
+  },
+  {
+   "id": "splc",
+   "name": "Southern Poverty Law Center",
+   "list": "Hate Map / Extremist Files",
+   "kind": "ngo",
+   "terms": "no-bulk-redistribution",
+   "url": "https://www.splcenter.org/hate-map",
+   "legal_status": "none",
+   "access": "public hatemap JSON; local jsonl only, do not commit"
+  },
+  {
+   "id": "adl",
+   "name": "Anti-Defamation League",
+   "list": "H.E.A.T. Map / profiles",
+   "kind": "ngo",
+   "terms": "check-terms",
+   "url": "https://www.adl.org/resources/hate-symbols",
+   "legal_status": "none",
+   "access": "manual CSV only"
+  },
+  {
+   "id": "influencewatch",
+   "name": "Capital Research Center (InfluenceWatch)",
+   "list": "organization profiles",
+   "kind": "ngo",
+   "terms": "check-terms",
+   "url": "https://www.influencewatch.org/",
+   "legal_status": "none",
+   "access": "manual CSV only"
+  },
+  {
+   "id": "ucdp",
+   "name": "Uppsala Conflict Data Program",
+   "list": "Georeferenced Event Dataset",
+   "kind": "research",
+   "terms": "ucdp-citation",
+   "url": "https://ucdp.uu.se/downloads/ged/ged241-csv.zip",
+   "legal_status": "none",
+   "access": "public CSV zip with lat/lon"
+  },
+  {
+   "id": "acled",
+   "name": "Armed Conflict Location & Event Data Project",
+   "list": "ACLED events",
+   "kind": "research",
+   "terms": "acled-terms",
+   "url": "https://api.acleddata.com/acled/read",
+   "legal_status": "none",
+   "access": "API key; local CSV ingest if DNS/key fail"
+  },
+  {
+   "id": "cfr_conflicts",
+   "name": "Council on Foreign Relations",
+   "list": "Global Conflict Tracker",
+   "kind": "research",
+   "terms": "cfr-attribution",
+   "url": "https://www.cfr.org/global-conflict-tracker",
+   "legal_status": "none",
+   "access": "packed conflicts.json (theater markers, not event dots)"
+  }
+ ]
+}

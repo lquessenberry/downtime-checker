@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_notes
+  - node.type.gs_data_source
+  module:
+  - text
+id: node.gs_data_source.field_notes
+field_name: field_notes
+entity_type: node
+bundle: gs_data_source
+label: Notes
+description: 'Anything the next editor should know, such as quirks, contacts or why it is paused. <span class="gs-more">Example: <code>Real-time earthquake feed; cadence near real-time (minutes)</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

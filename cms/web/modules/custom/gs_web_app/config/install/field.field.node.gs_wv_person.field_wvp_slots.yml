@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvp_slots
+  - node.type.gs_wv_person
+id: node.gs_wv_person.field_wvp_slots
+field_name: field_wvp_slots
+entity_type: node
+bundle: gs_wv_person
+label: 'Tree places'
+description: 'Which names on the family tree open this person, one per line: matthew:N (entry N of Matthew 1), luke:N (entry N of Luke 3), mary (the Mary box), or matthew:N:Label (a name in the notes under entry N, e.g. matthew:4:Tamar).'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - taxonomy.vocabulary.gs_layer_group
+  module:
+  - jsonapi_extras
+id: taxonomy_term--gs_layer_group
+disabled: false
+path: terms/layer-group
+resourceType: layer-group
+resourceFields: {}

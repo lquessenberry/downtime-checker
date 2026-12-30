@@ -1,0 +1,20 @@
+<div class="gs-dam gs-dam--picker" data-gs-dam-picker data-target="{{ target }}">
+  <header class="gs-dam__hero">
+    <p class="gs-dam__eyebrow">Reuse an existing asset</p>
+    <h1>Choose media</h1>
+    <p>Select a card to copy its hashed URL. Restricted files stay out of public pages.</p>
+  </header>
+  <ul class="gs-dam__grid">
+    {% for item in items %}
+      <li class="gs-dam__card">
+        <button type="button" data-gs-dam-pick data-url="{{ item.url }}" data-alt="{{ item.alt }}">
+          {% if item.thumb %}
+            <img src="{{ item.thumb }}" alt="{{ item.alt }}" loading="lazy">
+          {% endif %}
+          <strong>{{ item.alt }}</strong>
+          <span>{{ item.visibility }} · {{ item.kind }}</span>
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

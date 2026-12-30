@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_lifecycle
+  - node.type.gs_inbound_form
+  module:
+  - options
+id: node.gs_inbound_form.field_lifecycle
+field_name: field_lifecycle
+entity_type: node
+bundle: gs_inbound_form
+label: Lifecycle stage
+description: 'Where the person is in the funnel. Scoring moves Leads to Marketing-qualified automatically; the rest is set by people. <span class="gs-more">Example: <code>lead</code></span>'
+required: false
+translatable: false
+default_value:
+- value: subscriber
+default_value_callback: ''
+settings: {}
+field_type: list_string

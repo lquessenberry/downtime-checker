@@ -1,0 +1,65 @@
+<div class="gs-digest">
+  <header class="gs-digest__header">
+    <p class="gs-digest__eyebrow">{{ 'QuietEarth · Staging Preview'|t }}</p>
+    <h1 class="gs-digest__title">{{ 'After the craters heal,'|t }} <span class="accent">{{ 'the world goes quiet.'|t }}</span></h1>
+    <p class="gs-digest__lede">{{ 'The same live globe, seen through a darker lens: recovery models for coastlines, biomes, outages, storms, fires, and civil-defense memory. Nothing here is engineering, medical, legal, or emergency advice.'|t }}</p>
+    <div class="gs-digest__pills">
+      <a class="gs-pill-link gs-pill-link--globe" href="/globe">{{ 'Open the full globe'|t }} &rarr;</a>
+      <a class="gs-pill-link" href="{{ news_url }}">{{ 'QuietEarth News'|t }}</a>
+      <a class="gs-pill-link" href="{{ wiki_url }}">{{ 'QuietEarth Wiki'|t }}</a>
+    </div>
+  </header>
+
+  <div class="gsb-qe-grid">
+    <section class="gsb-qe-frame">
+      <iframe title="{{ 'Live globe'|t }}" src="/globe?embed=1" loading="lazy" allow="fullscreen"></iframe>
+    </section>
+    <aside>
+      <section class="gsb-card" style="margin-bottom:1rem">
+        <span class="gsb-card__kicker">{{ 'Field Notes'|t }}</span>
+        <h3>{{ 'QuietEarth Principles'|t }}</h3>
+        <ul style="margin:.4rem 0 0;padding-left:1.15rem;color:var(--muted);font-size:.92rem">
+          <li>{{ 'Same data, same layers, same sources as Global Status.'|t }}</li>
+          <li>{{ 'Hiroshima and Nagasaki pages keep their memorial tone and carry no ads.'|t }}</li>
+          <li>{{ 'Surveillance layers show county-level totals only. They never identify individuals and are never targeted by race.'|t }}</li>
+          <li>{{ 'No AdSense or advertising scripts are loaded by this theme.'|t }}</li>
+        </ul>
+      </section>
+      <section class="gsb-card" style="margin-bottom:1rem">
+        <span class="gsb-card__kicker">{{ 'QuietEarth'|t }}</span>
+        <h3>{{ 'Request QuietEarth Dispatches'|t }}</h3>
+        <form method="post" action="/gs/funnel/subscribe">
+          <label for="qe-list-email">{{ 'Email'|t }}</label>
+          <input id="qe-list-email" type="email" name="email" required autocomplete="email" maxlength="254">
+          <label>
+            <input type="checkbox" name="consent" value="1">
+            {{ 'Email me QuietEarth dispatches. I can unsubscribe any time.'|t }}
+          </label>
+          <label for="qe-list-timezone">{{ 'Time zone (optional)'|t }}</label>
+          <select id="qe-list-timezone" name="timezone">
+            <option value="America/Chicago" selected>America/Chicago</option>
+            <option value="America/New_York">America/New_York</option>
+            <option value="America/Denver">America/Denver</option>
+            <option value="America/Los_Angeles">America/Los_Angeles</option>
+            <option value="UTC">UTC</option>
+          </select>
+          <input type="hidden" name="list" value="quietearth">
+          <input type="hidden" name="source_path" value="/">
+          <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px">
+          <button type="submit">{{ 'Request QuietEarth Dispatches'|t }}</button>
+        </form>
+      </section>
+      {% if addons %}
+        <section class="gsb-card">
+          <span class="gsb-card__kicker">{{ 'Member Only'|t }}</span>
+          <h3>{{ 'Your subscriber add-ons'|t }}</h3>
+          <ul style="margin:.4rem 0 0;padding-left:1.15rem;color:var(--muted);font-size:.92rem">
+            {% for a in addons %}
+              <li><strong>{{ a.label }}</strong>: {{ a.teaser }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </aside>
+  </div>
+</div>

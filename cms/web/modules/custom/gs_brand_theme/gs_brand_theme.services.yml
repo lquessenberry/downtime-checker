@@ -1,0 +1,13 @@
+services:
+  gs_brand_theme.catalog:
+    class: Drupal\gs_brand_theme\BrandCatalog
+    arguments: ['@module_handler']
+  gs_brand_theme.negotiator:
+    class: Drupal\gs_brand_theme\Theme\DomainThemeNegotiator
+    arguments: ['@gs_brand_theme.catalog', '@extension.list.theme', '@current_user', '@request_stack', '@config.factory']
+    tags:
+      - { name: theme_negotiator, priority: 50 }
+  gs_brand_theme.route_subscriber:
+    class: Drupal\gs_brand_theme\Routing\BrandRouteSubscriber
+    tags:
+      - { name: event_subscriber }

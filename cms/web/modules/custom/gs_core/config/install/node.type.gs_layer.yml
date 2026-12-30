@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {}
+name: Layer
+type: gs_layer
+description: A layer is one toggle in the app's LAYERS picker, such as LIVE AIR TRAFFIC or Global Ancient Pyramids.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

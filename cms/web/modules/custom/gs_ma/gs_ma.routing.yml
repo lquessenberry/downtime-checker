@@ -1,0 +1,105 @@
+gs_ma.dashboard:
+  path: '/admin/reports/gs-ma'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\AdminController::dashboard'
+    _title: 'Marketing automation'
+  requirements:
+    _permission: 'view gs marketing automation'
+gs_ma.contacts:
+  path: '/admin/reports/gs-ma/contacts'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\AdminController::contacts'
+    _title: 'Automation contacts'
+  requirements:
+    _permission: 'view gs marketing automation'
+gs_ma.contact:
+  path: '/admin/reports/gs-ma/contacts/{id}'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\AdminController::contact'
+    _title: 'Contact timeline'
+  requirements:
+    _permission: 'view gs marketing automation'
+    id: '\d+'
+gs_ma.campaigns:
+  path: '/admin/reports/gs-ma/campaigns'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\AdminController::campaigns'
+    _title: 'Campaign builder'
+  requirements:
+    _permission: 'administer gs marketing automation'
+gs_ma.campaign_save:
+  path: '/admin/reports/gs-ma/campaigns/{id}'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\AdminController::saveCampaign'
+  methods: [POST]
+  requirements:
+    _permission: 'administer gs marketing automation'
+    _csrf_request_header_token: 'TRUE'
+    id: '[a-z0-9\-]{1,80}'
+  options:
+    no_cache: TRUE
+gs_ma.track:
+  path: '/gs/ma/track'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::track'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_ma.form:
+  path: '/gs/ma/form/{id}'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::form'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+    id: '[a-z0-9\-]{1,80}'
+  options:
+    no_cache: TRUE
+gs_ma.landing:
+  path: '/ma/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::landing'
+    _title_callback: '\Drupal\gs_ma\Controller\PublicController::landingTitle'
+  requirements:
+    _access: 'TRUE'
+    slug: '[a-z0-9\-]+'
+  options:
+    no_cache: TRUE
+gs_ma.open:
+  path: '/gs/ma/o/{token}'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::open'
+  requirements:
+    _access: 'TRUE'
+    token: '[0-9]+\.[a-f0-9]{16}'
+  options:
+    no_cache: TRUE
+gs_ma.click:
+  path: '/gs/ma/c/{token}'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::click'
+  requirements:
+    _access: 'TRUE'
+    token: '[0-9]+\.[a-f0-9]{16}'
+  options:
+    no_cache: TRUE
+gs_ma.unsubscribe:
+  path: '/gs/ma/unsubscribe'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::unsubscribe'
+  methods: [GET, POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_ma.bounce:
+  path: '/gs/ma/bounce'
+  defaults:
+    _controller: '\Drupal\gs_ma\Controller\PublicController::bounce'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

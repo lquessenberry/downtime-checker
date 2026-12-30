@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_color
+  - node.type.gs_wv_layer
+id: node.gs_wv_layer.field_wv_color
+field_name: field_wv_color
+entity_type: node
+bundle: gs_wv_layer
+label: Marker color
+description: 'Optional hex color for this layer. Leave empty to keep the default. <span class="gs-more">Example: <code>#f59e0b</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

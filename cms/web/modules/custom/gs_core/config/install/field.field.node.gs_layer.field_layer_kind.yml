@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_layer_kind
+  - node.type.gs_layer
+  module:
+  - options
+id: node.gs_layer.field_layer_kind
+field_name: field_layer_kind
+entity_type: node
+bundle: gs_layer
+label: Kind
+description: 'How the app draws this layer. Pick the closest match; it decides which render settings apply. <span class="gs-more">&quot;Built-in&quot; layers have their own code in the app. &quot;WMTS/WMS/ArcGIS&quot; are imagery or feature services. &quot;Curated pin pack&quot; and &quot;History pins&quot; draw pins stored in Drupal. &quot;Live news&quot; layers need a language. Example: <code>Built-in layer module</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

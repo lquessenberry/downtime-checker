@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_assignee
+  - node.type.gs_content_item
+id: node.gs_content_item.field_assignee
+field_name: field_assignee
+entity_type: node
+bundle: gs_content_item
+label: Owner
+description: The staff member responsible for this record. Notifications are logged only (nothing is emailed).
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:user
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

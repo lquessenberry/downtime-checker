@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_cta_label
+  - node.type.gs_demo
+id: node.gs_demo.field_cta_label
+field_name: field_cta_label
+entity_type: node
+bundle: gs_demo
+label: Button label
+description: 'The main call to action after the demo, for example "Start 14-day trial".'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

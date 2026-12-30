@@ -1,0 +1,32 @@
+gs_tools.settings:
+  type: config_object
+  label: 'Global Status tool pages and search settings'
+  mapping:
+    index_title:
+      type: label
+      label: 'Index heading'
+    index_intro:
+      type: text
+      label: 'Index introduction'
+    index_seo_title:
+      type: label
+      label: 'Index search title'
+    index_seo_description:
+      type: text
+      label: 'Index search description'
+    public_hosts:
+      type: sequence
+      label: 'Hosts that serve the public site'
+      sequence:
+        type: string
+    ai_crawlers:
+      type: sequence
+      label: 'AI search crawlers welcomed in robots.txt'
+      sequence:
+        type: string
+    ads_enabled:
+      type: boolean
+      label: 'Show ad slots'
+    ad_client:
+      type: string
+      label: 'Ad network publisher id'

@@ -1,0 +1,4 @@
+administer gs soft gate:
+  title: 'Administer wiki soft gate and layer permissions'
+  description: 'Configure the donate/sign-up soft-gate modal and per-role/per-account layer access rules.'
+  restrict access: true

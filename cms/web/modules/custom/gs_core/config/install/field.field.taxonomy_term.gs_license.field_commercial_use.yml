@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.taxonomy_term.field_commercial_use
+  - taxonomy.vocabulary.gs_license
+id: taxonomy_term.gs_license.field_commercial_use
+field_name: field_commercial_use
+entity_type: taxonomy_term
+bundle: gs_license
+label: Commercial use allowed
+description: Tick only if the license allows commercial use. Layers on the free (ad-supported) plan and the partner API need it. <span class="gs-more">Non-commercial licenses (for example CC BY-NC-SA, used by EOX Sentinel-2 2021) must stay behind a paid plan with no ads.</span>
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

@@ -1,0 +1,46 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_support
+label: Support and wiki
+module: gs_tours
+routes:
+  - route_name: view.gs_admin_pages.page_1
+  - route_name: view.gs_admin_tickets.page_1
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Wiki, help and tickets
+    body: Wiki pages and help articles are the staff and visitor documentation. Support tickets are private work between a visitor and a support agent. They use different lists so a ticket is never mixed into the public wiki by mistake.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  tabs:
+    id: tabs
+    plugin: text
+    label: Switch between pages and tickets
+    body: Wiki and help share this pages list (use the type filter). Tickets have their own list, also under Content. Public visitors use /wiki, /help, and /support/new -- those front-end pages are not this admin list.
+    weight: 2
+    position: bottom
+    selector: .gs-tabs
+  filters:
+    id: filters
+    plugin: text
+    label: Filter pages or tickets
+    body: On Wiki and help, the type filter separates wiki pages from help articles. On tickets, filter by title or published state. Ticket bodies are private; do not put them in the public export.
+    weight: 3
+    position: bottom
+    selector: .gs-view__filters
+  table:
+    id: table
+    plugin: text
+    label: Edit a page or a ticket
+    body: Open a wiki page or help article to update the public docs, or a ticket to reply and set its status. Help articles should stay short and practical; the wiki can hold longer runbooks.
+    weight: 4
+    position: top
+    selector: .gs-table-scroll

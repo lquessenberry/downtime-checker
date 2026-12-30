@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wv_live
+  - node.type.gs_wv_layer
+id: node.gs_wv_layer.field_wv_live
+field_name: field_wv_live
+entity_type: node
+bundle: gs_wv_layer
+label: Live badge
+description: Show the Live badge on the card.
+required: false
+translatable: true
+default_value:
+- value: 0
+default_value_callback: ''
+settings: {}
+field_type: boolean

@@ -1,0 +1,668 @@
+{
+  "credit": "KJV Scripture; Flavius Josephus, Wars of the Jews (c. AD 75); Eusebius, Church History 3.5.3 (Zero Outbound Links)",
+  "prophecyRule": {
+    "title": "Day-for-a-Year Prophecy Math",
+    "formula": "1 prophetic day = 1 literal year (Numbers 14:34; Ezekiel 4:6) · No Year Zero: 457 BC + AD 34 − 1 = 490 years",
+    "refs": [
+      "Numbers 14:34",
+      "Ezekiel 4:6",
+      "Daniel 9:24-27"
+    ],
+    "breakdown": [
+      {
+        "label": "70 Weeks",
+        "calc": "70 × 7 = 490 prophetic days = 490 years",
+        "span": "457 BC → AD 34",
+        "color": "#ef4444"
+      },
+      {
+        "label": "7 Weeks",
+        "calc": "7 × 7 = 49 prophetic days = 49 years",
+        "span": "457 BC → 408 BC (City & Temple restored)",
+        "color": "#38bdf8"
+      },
+      {
+        "label": "62 Weeks",
+        "calc": "62 × 7 = 434 prophetic days = 434 years",
+        "span": "408 BC → AD 27 (Together 69 wks = 483 yrs to Messiah)",
+        "color": "#3b82f6"
+      },
+      {
+        "label": "1 Week (70th)",
+        "calc": "1 × 7 = 7 prophetic days = 7 years",
+        "span": "AD 27 → AD 34 (Split at AD 31 Cross: 3½ yrs + 3½ yrs)",
+        "color": "#a855f7"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "id": "susa-to-jerusalem",
+      "name": "Artaxerxes's Decree Carried from Susa to Jerusalem (457 BC)",
+      "dateLabel": "457 BC",
+      "color": "#f59e0b",
+      "width": 3.4,
+      "points": [
+        [
+          48.257,
+          32.189
+        ],
+        [
+          44.42,
+          32.54
+        ],
+        [
+          40.73,
+          34.76
+        ],
+        [
+          38.28,
+          34.55
+        ],
+        [
+          36.3,
+          33.51
+        ],
+        [
+          35.235,
+          31.778
+        ]
+      ],
+      "desc": "Ezra travels ~900 miles from Susa/Babylon to Jerusalem bearing King Artaxerxes I's 7th-year decree (Ezra 7:7–26) restoring Jerusalem's civil governance, magistrates, and Temple service."
+    },
+    {
+      "id": "jerusalem-to-pella",
+      "name": "Christians' Flight to the Mountains of Pella (AD 66–67)",
+      "dateLabel": "AD 66–67",
+      "color": "#22c55e",
+      "width": 3.8,
+      "points": [
+        [
+          35.235,
+          31.778
+        ],
+        [
+          35.46,
+          31.86
+        ],
+        [
+          35.56,
+          32.15
+        ],
+        [
+          35.615,
+          32.45
+        ]
+      ],
+      "desc": "When Roman general Cestius Gallus surrounded Jerusalem in AD 66 and suddenly withdrew (Josephus, Wars 2.19.7), Christians remembered Jesus's warning in Matthew 24:15–16 and Luke 21:20–21, fled across the Jordan to Pella in the Decapolis mountains, and were saved (Eusebius, Church History 3.5.3)."
+    },
+    {
+      "id": "jordan-to-jerusalem",
+      "name": "Jesus's Ministry: Jordan Baptism to Jerusalem Cross (AD 27–31)",
+      "dateLabel": "AD 27–31",
+      "color": "#38bdf8",
+      "width": 2.6,
+      "points": [
+        [
+          35.547,
+          31.837
+        ],
+        [
+          35.39,
+          31.81
+        ],
+        [
+          35.2296,
+          31.7785
+        ]
+      ],
+      "desc": "From Jesus's anointing by the Holy Spirit at the Jordan River in AD 27 (69 weeks / 483 years) to His crucifixion at Golgotha 3½ years later in Spring AD 31 (midst of the 70th week)."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "artaxerxes-decree",
+      "step": 1,
+      "dateLabel": "457 BC",
+      "shortLabel": "Decree to Rebuild Jerusalem",
+      "name": "Artaxerxes I's Decree in Susa (Shushan), Persia",
+      "place": "Susa (Shushan), Royal Winter Capital of Persia",
+      "lat": 32.189,
+      "lon": 48.257,
+      "height": 1800000,
+      "color": "#f59e0b",
+      "mathBadge": "Start of 70 Weeks (Year 0 of 490 yrs)",
+      "mathFormula": "457 BC = 7th year of Artaxerxes I · Starting point of 70 weeks = 490 prophetic days = 490 literal years (Numbers 14:34; Ezekiel 4:6)",
+      "refs": [
+        "Daniel 9:25",
+        "Ezra 7:7-8",
+        "Ezra 7:11-26"
+      ],
+      "summary": "From Susa, King Artaxerxes I issues the royal decree in his 7th year (457 BC) granting Ezra full authority to restore Jerusalem's civil government, appoint magistrates and judges, fund Temple worship, and rebuild civic life — fulfilling Daniel 9:25's 'commandment to restore and to build Jerusalem'.",
+      "extraNote": "Artaxerxes (457 BC) vs. Cyrus (538 BC): Cyrus's earlier decree (Ezra 1:1–4) authorized exiles to return and rebuild the Temple house alone. Artaxerxes's 7th-year decree (Ezra 7:11–26, reinforced under Nehemiah) restored Jerusalem's full judicial, civil, and municipal autonomy — making 457 BC the precise historical anchor from which 69 weeks (483 years) land exactly on AD 27.",
+      "verseLabel": "Daniel 9:25a · The Starting Decree",
+      "verseRef": "Daniel 9:25a; Ezra 7:11–26",
+      "verseText": "“Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem…” (Daniel 9:25a, KJV)",
+      "verseExplain": "The 490-year prophetic clock starts with the commandment to restore and to build Jerusalem. King Artaxerxes I gave that decree in his 7th year, 457 BC (Ezra 7:11–26), authorizing Ezra to restore Jerusalem's government, judges and Temple worship. This is Step 1: the going forth of the commandment.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/artaxerxes-ezra.jpg",
+          "caption": "Artaxerxes I gives his letter to Ezra — historical engraving",
+          "kind": "art",
+          "width": 720,
+          "height": 543
+        },
+        {
+          "src": "/bible-release5/img/xerxes.webp",
+          "caption": "Darius I and Xerxes I — relief at Persepolis",
+          "kind": "art",
+          "width": 297,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "temple-wall-ready",
+      "step": 2,
+      "dateLabel": "c. 408 BC",
+      "shortLabel": "City & Temple Restored",
+      "name": "Jerusalem Rebuilt & Temple Service Fully Restored",
+      "place": "Jerusalem (Temple Mount & Rebuilt Walls)",
+      "lat": 31.778,
+      "lon": 35.235,
+      "height": 650000,
+      "color": "#38bdf8",
+      "mathBadge": "7 Weeks = 49 Prophetic Days = 49 Years",
+      "mathFormula": "457 BC − 49 yrs = 408 BC · First 7 weeks (7 × 7 = 49 yrs) of the 70 weeks completed",
+      "refs": [
+        "Daniel 9:25",
+        "Nehemiah 2:17-18",
+        "Nehemiah 6:15"
+      ],
+      "summary": "The street and the wall are rebuilt 'even in troublous times' under Ezra and Nehemiah, completing the first 7 prophetic weeks (49 years) with Jerusalem's civic order and Second Temple worship fully ready and operating.",
+      "extraNote": "From 408 BC, the next 62 prophetic weeks (62 × 7 = 434 years) stretch forward directly to the anointing of Messiah the Prince in AD 27.",
+      "verseLabel": "Daniel 9:25b · Seven Weeks (49 Years)",
+      "verseRef": "Daniel 9:25b; Nehemiah 2:17–18; 6:15",
+      "verseText": "“…seven weeks: the street shall be built again, and the wall, even in troublous times.” (Daniel 9:25b, KJV)",
+      "verseExplain": "The first 7 prophetic weeks are 49 years. From 457 BC they run to about 408 BC, when Jerusalem's street and wall had been rebuilt under Ezra and Nehemiah “in troublous times,” and the restored city and Temple worship were fully in place.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/nehemiah-wall.jpg",
+          "caption": "Building the Wall of Jerusalem under Nehemiah — historical illustration",
+          "kind": "art",
+          "width": 704,
+          "height": 800
+        },
+        {
+          "src": "/bible-pictures/img/ezra-reading-law-water-gate.jpg",
+          "caption": "Ezra reads the Law at the Water Gate",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "jesus-baptized",
+      "step": 3,
+      "dateLabel": "AD 27",
+      "shortLabel": "Jesus Starts His Ministry (Baptized by John)",
+      "name": "Jesus Starts His Ministry — Baptized by John at the Jordan River; Messiah the Prince Confirms the Covenant",
+      "place": "Jordan River (Bethabara), Judea",
+      "lat": 31.837,
+      "lon": 35.547,
+      "height": 500000,
+      "color": "#3b82f6",
+      "mathBadge": "69 Weeks = 483 Prophetic Days = 483 Years",
+      "mathFormula": "7 wks (49 yrs) + 62 wks (434 yrs) = 69 wks = 483 yrs · 457 BC → AD 27 (no year zero: 457 + 27 − 1 = 483)",
+      "refs": [
+        "Daniel 9:25",
+        "Daniel 9:27",
+        "Luke 3:1",
+        "Luke 3:21-22",
+        "Acts 10:38",
+        "Mark 1:14-15",
+        "Matthew 26:28",
+        "Hebrews 8:6-13"
+      ],
+      "summary": "Exactly 483 years after Artaxerxes's 457 BC decree, in the 15th year of Tiberius Caesar (Luke 3:1), Jesus is baptized by John the Baptist at the Jordan River (Bethabara). As He comes up out of the water, the Holy Spirit descends upon Him like a dove and the Father's voice declares Him the beloved Son (Luke 3:21–22). This is the moment Mashiach (\"the Anointed One\") is publicly anointed by the Holy Spirit (Acts 10:38) and begins His 3½-year earthly ministry, proclaiming \"The time is fulfilled.\" Here the 70th week begins, and here Daniel 9:27 is fulfilled: \"And he shall confirm the covenant with many for one week.\" The \"He\" is Jesus, Messiah the Prince, confirming the New Covenant with His people.",
+      "extraNote": "The Covenant with Many (Daniel 9:27): 'And he shall confirm the covenant with many for one week' refers to JESUS establishing and confirming the New Covenant with His people (Matthew 26:28; Hebrews 8:6–13) — NOT a future Antichrist peace treaty. Jesus confirms the covenant for the whole 'one week' (7 years, AD 27 → AD 34), and in the midst of that week, 3½ years into His ministry, He is cut off on the Cross.",
+      "covenantNote": "Daniel 9:27 — \"He shall confirm the covenant with many for one week\": the \"He\" is JESUS (Messiah the Prince), who begins confirming the New Covenant with His people when He starts His ministry in AD 27 — NOT a future Antichrist figure, as many people assume. 3½ years later — in the midst of the 70th week (Spring AD 31) — Jesus is \"cut off\" (crucified) and causes the Old Covenant sacrifice and offering to cease by His once-for-all atonement (Daniel 9:26–27; Matthew 26:28; Hebrews 9:26; 10:9–10).",
+      "hebrewStudy": {
+        "title": "Hebrew Word Study — Daniel 9:27",
+        "phrase": "וְהִגְבִּיר בְּרִית לָרַבִּים",
+        "translit": "v'higbir berit larabbim",
+        "gloss": "\"and He shall make strong / confirm a covenant for the many\"",
+        "items": [
+          {
+            "word": "v'higbir",
+            "hebrew": "וְהִגְבִּיר",
+            "text": "A Hiphil verb built on the root gabar (\"to be strong, to prevail\"). It means to confirm, strengthen, or cause something already in place to prevail — not to draw up a brand-new political peace treaty from scratch."
+          },
+          {
+            "word": "berit",
+            "hebrew": "בְּרִית",
+            "text": "The Hebrew word for a solemn covenant. The word appears here without the definite article, so it reads literally \"a covenant.\" Throughout the Old Testament it is God and His Messiah who establish and confirm spiritual covenants with His people — never a pagan ruler or an Antichrist."
+          },
+          {
+            "word": "larabbim",
+            "hebrew": "לָרַבִּים",
+            "text": "\"For the many.\" Isaiah 53:11 uses this same Hebrew word when the Suffering Servant justifies \"the many,\" and Jesus echoes it at the Last Supper: \"This is my blood of the covenant, which is shed for many\" (Matthew 26:28)."
+          },
+          {
+            "word": "Same Messiah (Mashiach) as vv. 25–26",
+            "hebrew": "מָשִׁיחַ",
+            "text": "Mashiach (\"the Anointed One\") is the main subject of Daniel 9:25–26, so the \"He\" of verse 27 is the same Messiah. He is anointed at His baptism by John (AD 27), confirms the New Covenant through the 70th week, and is \"cut off\" 3½ years later (AD 31), so that His once-for-all sacrifice causes the Old Covenant animal sacrifices to cease (Hebrews 9:26; 10:9–10)."
+          }
+        ]
+      },
+      "sacrificeCease": {
+        "title": "\"He Shall Cause the Sacrifice and the Offering to Cease\" — What It Means (Daniel 9:27)",
+        "intro": "In the midst of the 70th week (AD 31), Jesus is \"cut off\" on the Cross. At that moment the Old Covenant animal sacrifices lose their standing before God, even though the priests in Jerusalem kept offering them until the Temple fell in AD 70.",
+        "items": [
+          {
+            "label": "God stopped receiving the animal sacrifices when Jesus died",
+            "text": "The priests went on offering animals in Jerusalem until AD 70, but God ceased receiving or recognizing those sacrifices the moment Jesus died and the Temple veil was torn in two from top to bottom.",
+            "quote": "And, behold, the veil of the temple was rent in twain from the top to the bottom. (Matthew 27:51, KJV)"
+          },
+          {
+            "label": "Christ's once-for-all atonement finished and made obsolete the Old Covenant sacrificial system",
+            "text": "Jesus offered one sacrifice for sins forever. His finished work takes away the first covenant's sacrifices in order to establish the New Covenant, so no further offering for sin is needed.",
+            "quote": "He taketh away the first, that he may establish the second. (Hebrews 10:9, KJV) · Now where remission of these is, there is no more offering for sin. (Hebrews 10:18, KJV)"
+          },
+          {
+            "label": "Offering animal sacrifices for sin after Jesus's death denies His finished work",
+            "text": "To keep offering animals for sin after the Cross is to treat Christ's once-for-all sacrifice as if it were not enough. Scripture calls such offerings an abomination before God.",
+            "quote": "He that sacrificeth a lamb, as if he cut off a dog's neck; he that offereth an oblation, as if he offered swine's blood. (Isaiah 66:3, KJV) · For if we sin wilfully after that we have received the knowledge of the truth, there remaineth no more sacrifice for sins. (Hebrews 10:26, KJV)"
+          }
+        ],
+        "refs": [
+          "Daniel 9:27",
+          "Matthew 27:51",
+          "Hebrews 10:8-14",
+          "Hebrews 10:18",
+          "Hebrews 10:26-29",
+          "Isaiah 66:3"
+        ]
+      },
+      "verseLabel": "Daniel 9:25c & 9:27a · Unto Messiah the Prince · The Covenant Confirmed",
+      "verseRef": "Daniel 9:25c; 9:27a; Luke 3:21–22; Matthew 3:13–17",
+      "verseText": "“…unto the Messiah the Prince shall be seven weeks, and threescore and two weeks…” (Daniel 9:25c, KJV) · “And he shall confirm the covenant with many for one week…” (Daniel 9:27a, KJV)",
+      "verseExplain": "7 weeks + 62 weeks = 69 weeks = 483 years, which run from 457 BC to AD 27, when Jesus was baptized by John at the Jordan River and anointed as Messiah the Prince. Here the 70th week begins, and here Daniel 9:27 first applies: the “He” who confirms the covenant with many for one week is Jesus (Messiah the Prince), confirming the New Covenant with His people at the start of His ministry — not a future Antichrist.",
+      "scenePic": {
+        "src": "jesus-baptism-jordan.jpg",
+        "title": "Jesus Baptized at the Jordan River · AD 27 · Start of the 70th Week",
+        "ref": "Matthew 3:13–17; Luke 3:21–22; Daniel 9:25, 27",
+        "caption": "At His baptism the Spirit descended like a dove and the Father's voice declared Him the beloved Son. Messiah the Prince began His ministry and confirmed the covenant with many for one week."
+      },
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/baptism-piero.jpg",
+          "caption": "The Baptism of Christ",
+          "kind": "art",
+          "width": 548,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "id": "jesus-crucified",
+      "step": 4,
+      "dateLabel": "AD 31",
+      "shortLabel": "Jesus Cut Off (Midst of Week)",
+      "name": "Jesus Crucified — Sacrifice & Oblation Cease",
+      "place": "Golgotha / Calvary, Jerusalem",
+      "lat": 31.7785,
+      "lon": 35.2296,
+      "height": 450000,
+      "color": "#ef4444",
+      "mathBadge": "Midst of 70th Week = 3½ Years Into Ministry",
+      "mathFormula": "AD 27 + 3½ prophetic days (3½ years) = Spring AD 31 · Exactly half of the 7-year 70th week",
+      "refs": [
+        "Daniel 9:26-27",
+        "Matthew 27:51",
+        "Matthew 23:38",
+        "Hebrews 10:1-14",
+        "Hebrews 10:18",
+        "Hebrews 10:26-29",
+        "Isaiah 66:3"
+      ],
+      "summary": "3½ years into His ministry, 'Messiah [is] cut off, but not for himself' and 'in the midst of the week he shall cause the sacrifice and the oblation to cease.' Jesus offers Himself as the once-for-all Lamb of God.",
+      "extraNote": "The Temple Made Desolate: When Jesus died on the Cross and God tore the Temple veil in two from top to bottom (Matthew 27:51), Jesus made the old Temple sacrificial system desolate — animal sacrifices were no longer heard or required by God (Matthew 23:38; Hebrews 10:1–14).",
+      "covenantNote": "Daniel 9:26–27 — \"shall Messiah be cut off, but not for himself\" and \"in the midst of the week he shall cause the sacrifice and the oblation to cease\": the same \"He\" who confirmed the covenant in AD 27 — JESUS, not an Antichrist — is cut off 3½ years later, in the midst of the 70th week. By His once-for-all atonement He brings the Old Covenant sacrifices and offerings to their end (Matthew 26:28; Hebrews 9:26; 10:9–10).",
+      "hebrewSummary": "Hebrew note: the \"He\" of Daniel 9:27 (v'higbir berit larabbim — \"He shall make strong a covenant for the many\") is the same Mashiach of verses 25–26 who was anointed at His baptism by John in AD 27. Here, 3½ years later, that same Jesus is \"cut off\" — not an Antichrist.",
+      "sacrificeCease": {
+        "title": "\"He Shall Cause the Sacrifice and the Offering to Cease\" — What It Means (Daniel 9:27)",
+        "intro": "In the midst of the 70th week (AD 31), Jesus is \"cut off\" on the Cross. At that moment the Old Covenant animal sacrifices lose their standing before God, even though the priests in Jerusalem kept offering them until the Temple fell in AD 70.",
+        "items": [
+          {
+            "label": "God stopped receiving the animal sacrifices when Jesus died",
+            "text": "The priests went on offering animals in Jerusalem until AD 70, but God ceased receiving or recognizing those sacrifices the moment Jesus died and the Temple veil was torn in two from top to bottom.",
+            "quote": "And, behold, the veil of the temple was rent in twain from the top to the bottom. (Matthew 27:51, KJV)"
+          },
+          {
+            "label": "Christ's once-for-all atonement finished and made obsolete the Old Covenant sacrificial system",
+            "text": "Jesus offered one sacrifice for sins forever. His finished work takes away the first covenant's sacrifices in order to establish the New Covenant, so no further offering for sin is needed.",
+            "quote": "He taketh away the first, that he may establish the second. (Hebrews 10:9, KJV) · Now where remission of these is, there is no more offering for sin. (Hebrews 10:18, KJV)"
+          },
+          {
+            "label": "Offering animal sacrifices for sin after Jesus's death denies His finished work",
+            "text": "To keep offering animals for sin after the Cross is to treat Christ's once-for-all sacrifice as if it were not enough. Scripture calls such offerings an abomination before God.",
+            "quote": "He that sacrificeth a lamb, as if he cut off a dog's neck; he that offereth an oblation, as if he offered swine's blood. (Isaiah 66:3, KJV) · For if we sin wilfully after that we have received the knowledge of the truth, there remaineth no more sacrifice for sins. (Hebrews 10:26, KJV)"
+          }
+        ],
+        "refs": [
+          "Daniel 9:27",
+          "Matthew 27:51",
+          "Hebrews 10:8-14",
+          "Hebrews 10:18",
+          "Hebrews 10:26-29",
+          "Isaiah 66:3"
+        ]
+      },
+      "verseLabel": "Daniel 9:26a & 9:27b · Messiah Cut Off in the Midst of the Week",
+      "verseRef": "Daniel 9:26a; 9:27b; Matthew 27:51; Hebrews 9:26; 10:9–10",
+      "verseText": "“And after threescore and two weeks shall Messiah be cut off, but not for himself…” (Daniel 9:26a, KJV) · “…and in the midst of the week he shall cause the sacrifice and the oblation to cease…” (Daniel 9:27b, KJV)",
+      "verseExplain": "Three and a half years into His ministry, in the midst of the 70th week (Spring AD 31), Jesus was cut off on the Cross — not for Himself, but for us. At that moment the Temple veil was torn in two (Matthew 27:51), and by His once-for-all sacrifice He caused the Old Covenant sacrifices and offerings to cease before God (Hebrews 9:26; 10:9–10).",
+      "scenePic": {
+        "src": "temple-veil-torn.jpg",
+        "title": "The Temple Veil Torn at the Crucifixion · AD 31",
+        "ref": "Matthew 27:50–51; Daniel 9:26–27; Hebrews 10:19–20",
+        "caption": "In the midst of the 70th week Messiah was cut off, and the veil of the Temple was torn in two from the top to the bottom, ending the Old Covenant sacrifices before God."
+      },
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/crucifixion-dore.jpg",
+          "caption": "The Crucifixion of Jesus",
+          "kind": "art",
+          "width": 629,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "id": "stephen-stoned",
+      "step": 5,
+      "dateLabel": "AD 34",
+      "shortLabel": "Stephen Stoned (70 Weeks End)",
+      "name": "Stephen Stoned — Close of the 490 Years",
+      "place": "Outside Jerusalem's Northern / Eastern Gate",
+      "lat": 31.781,
+      "lon": 35.237,
+      "height": 450000,
+      "color": "#a855f7",
+      "mathBadge": "70 Weeks Complete = 490 Years (3½ Yrs After Cross)",
+      "mathFormula": "AD 31 + 3½ years = AD 34 · Total: 457 BC + AD 34 − 1 (no year zero) = 490 literal years",
+      "refs": [
+        "Daniel 9:24",
+        "Acts 7:54-60",
+        "Acts 8:1-4"
+      ],
+      "summary": "3½ years after the Cross, the Sanhedrin's official rejection and stoning of Stephen closes the 70 prophetic weeks (490 years) determined upon Daniel's people. Persecution scatters believers and the gospel goes out to Samaria and the Gentiles.",
+      "extraNote": "This completes the entire 490-year (70-week) span from 457 BC to AD 34 without any artificial gap.",
+      "verseLabel": "Daniel 9:24 · Seventy Weeks Determined",
+      "verseRef": "Daniel 9:24; Acts 7:54–60; 8:1–4",
+      "verseText": "“Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy.” (Daniel 9:24, KJV)",
+      "verseExplain": "The 70 weeks (490 years) were determined upon Daniel's people and the holy city. The final 3½ years after the Cross closed that covenant window in AD 34, when the Sanhedrin stoned Stephen. The believers were scattered, and the Gospel turned outward to Samaria and the Gentiles (Acts 8:1–4).",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/stephen-rembrandt.jpg",
+          "caption": "The stoning of Saint Stephen",
+          "kind": "art",
+          "width": 720,
+          "height": 789
+        }
+      ]
+    },
+    {
+      "id": "flight-to-pella",
+      "step": 6,
+      "dateLabel": "Nov AD 66",
+      "shortLabel": "Abomination of Desolation Warning Sign",
+      "name": "Abomination of Desolation Warning Sign",
+      "place": "Pella, Decapolis Mountains (East of the Jordan)",
+      "lat": 32.45,
+      "lon": 35.615,
+      "height": 600000,
+      "color": "#2dd4bf",
+      "mathBadge": "After the 70 Weeks · 32 Years After AD 34",
+      "mathFormula": "Autumn AD 66: Cestius Gallus surrounds Jerusalem and inexplicably withdraws (Josephus, Wars 2.19.7)",
+      "refs": [
+        "Matthew 24:15-16",
+        "Luke 21:20-21"
+      ],
+      "summary": "In November AD 66, Cestius Gallus surrounded Jerusalem with Roman armies carrying eagle standards and then withdrew 'without any reason in the world' (Josephus, Wars 2.19.7). Christians recognized the sign Jesus gave in Matthew 24:15 and Luke 21:20–21 and fled across the Jordan to Pella, as recorded by Eusebius (Church History 3.5.3).",
+      "extraNote": "Church historian Eusebius (Church History 3.5.3) records that the entire Jerusalem church heeded Christ's warning and departed to Pella in Perea before Titus returned — not one faithful Christian perished in the AD 70 siege.",
+      "verseLabel": "Daniel 9:26b · The People of the Prince (Epilogue)",
+      "verseRef": "Daniel 9:26b; Luke 21:20–21",
+      "verseText": "“…and the people of the prince that shall come shall destroy the city and the sanctuary…” (Daniel 9:26b, KJV)",
+      "verseExplain": "After the 70 weeks, the epilogue begins. In AD 66 the Roman armies under Cestius Gallus surrounded Jerusalem and then suddenly withdrew. Jerusalem's Christians remembered Jesus's warning — “when ye shall see Jerusalem compassed with armies… then let them which are in Judaea flee to the mountains” (Luke 21:20–21) — and fled across the Jordan to Pella.",
+      "scenePic": {
+        "src": "cestius-gallus-retreat-pella.jpg",
+        "title": "Cestius Gallus Withdraws · Jerusalem's Christians Flee to Pella",
+        "ref": "Luke 21:20–21; Eusebius, Church History 3.5.3",
+        "caption": "When the Roman army surrounding Jerusalem suddenly withdrew in AD 66, Jerusalem's Christians fled across the Jordan to Pella, as Jesus had warned."
+      },
+      "yearStart": 66,
+      "yearEnd": 66,
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/eagle.webp",
+          "caption": "Roman golden eagle standard ornament, AD 100–200",
+          "kind": "art",
+          "width": 571,
+          "height": 760
+        },
+        {
+          "src": "/bible-release5/img/nero.webp",
+          "caption": "Bust of Nero",
+          "kind": "bust",
+          "width": 558,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "titus-destroys-temple",
+      "step": 7,
+      "dateLabel": "Aug AD 70",
+      "shortLabel": "Destruction of the City & Sanctuary",
+      "name": "Destruction of the City & Sanctuary",
+      "place": "Temple Mount, Jerusalem",
+      "lat": 31.778,
+      "lon": 35.235,
+      "height": 450000,
+      "color": "#2dd4bf",
+      "mathBadge": "After the 70 Weeks · Daniel 9:26–27",
+      "mathFormula": "August, AD 70: Roman Prince Titus besieges and razes the city and Second Temple",
+      "refs": [
+        "Daniel 9:26",
+        "Matthew 24:1-2",
+        "Matthew 24:19-21"
+      ],
+      "summary": "During the civil war of AD 67–68, Zealot factions profaned the Temple. The daily sacrifice ceased in July AD 70. In August AD 70, Titus's army burned the Second Temple, and Roman soldiers brought their eagle standards into the Temple court and sacrificed to them (Josephus, Jewish War 6.6.1). This view sees these events as fulfilling Daniel 9:26: 'the people of the prince that shall come shall destroy the city and the sanctuary.'",
+      "extraNote": "Open the 'Matthew 24 vs. Josephus' tab above to read Jesus's exact KJV words side-by-side with Flavius Josephus's eyewitness account of the signs in the sky, the terrible famine, and the fall of the Temple.",
+      "verseLabel": "Daniel 9:26c–27c · The City & Sanctuary Destroyed (Epilogue)",
+      "verseRef": "Daniel 9:26c–27c; Matthew 24:2",
+      "verseText": "“…and the end thereof shall be with a flood, and unto the end of the war desolations are determined.” (Daniel 9:26c, KJV) · “…and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate.” (Daniel 9:27c, KJV)",
+      "verseExplain": "In August AD 70 the Roman prince Titus breached Jerusalem, and his soldiers burned the Temple. The city and the sanctuary were destroyed, and not one stone was left upon another, as Jesus had said (Matthew 24:2). The desolations Daniel foretold were poured out.",
+      "scenePic": {
+        "src": "temple-burning-ad70.jpg",
+        "title": "Titus Destroys Jerusalem & the Temple · August AD 70",
+        "ref": "Daniel 9:26–27; Matthew 24:2",
+        "caption": "In August AD 70 the walls were breached and the Temple was set on fire and destroyed, fulfilling Daniel 9 and Jesus's words that not one stone would be left upon another."
+      },
+      "yearStart": 70,
+      "yearEnd": 70,
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/jerusalem.webp",
+          "caption": "The destruction of the Temple of Jerusalem",
+          "kind": "art",
+          "width": 720,
+          "height": 518
+        },
+        {
+          "src": "/bible-release5/img/menorah.webp",
+          "caption": "Temple menorah carried in triumph — Arch of Titus",
+          "kind": "art",
+          "width": 455,
+          "height": 694
+        },
+        {
+          "src": "/bible-release5/img/titus.webp",
+          "caption": "Bust of Titus",
+          "kind": "bust",
+          "width": 507,
+          "height": 760
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "topic": "1. Temple Destroyed — Not One Stone Left Upon Another",
+      "badge": "AD 70 Fulfillment",
+      "refs": [
+        "Matthew 24:1-2",
+        "Daniel 9:26"
+      ],
+      "matthewQuote": "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down. (Matthew 24:2, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews 6.4.5–7 & 7.1.1 (c. AD 75)",
+      "josephusText": "Though Titus initially wished to spare the sanctuary, a Roman soldier hurled a burning brand through the golden window; fire consumed the Temple and melted its gold into the crevices between the massive stones. Afterward, Titus ordered soldiers to dig up the foundations of both the city and the Temple — leaving it so thoroughly leveled that visitors could scarcely believe it had ever been inhabited.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/antonia-retaining-wall.jpg",
+          "caption": "Temple platform retaining wall and the Antonia Fortress",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "topic": "2. Signs of God in the Sky & Temple",
+      "badge": "Heavenly Portents",
+      "refs": [
+        "Matthew 24:29-30",
+        "Luke 21:11",
+        "Luke 21:25"
+      ],
+      "matthewQuote": "And then shall appear the sign of the Son of man in heaven... (Matthew 24:30, KJV) · And fearful sights and great signs shall there be from heaven. (Luke 21:11, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews 6.5.3",
+      "josephusText": "Josephus records seven astonishing signs before the fall: (1) a star resembling a sword / comet stood over Jerusalem for a whole year; (2) at 3 AM a dazzling light shone around the altar and Temple for half an hour as bright as day; (3) the massive eastern bronze gate — requiring 20 men to shut — swung open on its own at midnight; (4) before sunset across the whole country, 'chariots and troops of soldiers in their armour were seen running about among the clouds, and surrounding of cities'; and (5) at Pentecost, priests in the inner court heard a great quake and a multitude of voices declaring, 'Let us remove hence.'",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/durer18.webp",
+          "caption": "Burning city and the angel with the key — Revelation",
+          "kind": "art",
+          "width": 562,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "topic": "3. Armies Surrounding Jerusalem — Christians See the Sign & Flee to the Mountains",
+      "badge": "Saved at Pella",
+      "refs": [
+        "Matthew 24:15-16",
+        "Matthew 24:20",
+        "Luke 21:20-21"
+      ],
+      "matthewQuote": "When ye therefore shall see the abomination of desolation, spoken of by Daniel the prophet, stand in the holy place... Then let them which be in Judaea flee into the mountains. (Matthew 24:15–16, KJV) · And when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh. (Luke 21:20, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews 2.19.7 & Eusebius, Church History 3.5.3",
+      "josephusText": "In Autumn AD 66, Roman general Cestius Gallus surrounded Jerusalem and was on the verge of taking the city when he suddenly recalled his legions 'without any reason in the world.' Christians recognized this exact sign from Jesus, remembered His command to flee into the mountains, and escaped across the Jordan to Pella in the Decapolis (Eusebius, Church History 3.5.3) — every believer who fled was saved before Titus sealed the city in AD 70.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/cestius-gallus-retreat-pella.jpg",
+          "caption": "Cestius Gallus withdraws and Christians flee to Pella",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "topic": "4. Woe to Pregnant & Nursing Mothers — Terrible Siege, Famine & Eating Children",
+      "badge": "Siege Famine",
+      "refs": [
+        "Matthew 24:19",
+        "Deuteronomy 28:53-57"
+      ],
+      "matthewQuote": "And woe unto them that are with child, and to them that give suck in those days! (Matthew 24:19, KJV) · And thou shalt eat the fruit of thine own body, the flesh of thy sons and of thy daughters... in the siege, and in the straitness. (Deuteronomy 28:53, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews 5.10.2–3 & 6.3.4",
+      "josephusText": "During Titus's encirclement, starvation grew so horrific that rebels tore food from dying mouths and people chewed shoe leather and belt straps. In Wars 6.3.4, Josephus gives his chilling eyewitness account of Mary of Bethezuba, a noblewoman whose food was plundered daily; driven mad by famine, she killed her own nursing infant, roasted him, ate half, and hid the rest — shocking even the hardened rebels when they smelled the roasted flesh.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-pictures/img/fall-of-jerusalem-ad70-temple.jpg",
+          "caption": "The fall of Jerusalem in AD 70",
+          "kind": "art",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "topic": "5. Great Tribulation Unmatched in History",
+      "badge": "AD 70 Catastrophe",
+      "refs": [
+        "Matthew 24:21"
+      ],
+      "matthewQuote": "For then shall be great tribulation, such as was not since the beginning of the world to this time, no, nor ever shall be. (Matthew 24:21, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews, Preface §4 & 6.9.3",
+      "josephusText": "Without quoting Matthew, Josephus independently writes in his Preface: 'the misfortunes of all men, from the beginning of the world, if they be compared to these of the Jews, are not so considerable as they were.' He records 1,100,000 perished during the siege (trapped during Passover) and 97,000 were carried away captive.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/jerusalem.webp",
+          "caption": "The destruction of the Temple of Jerusalem",
+          "kind": "art",
+          "width": 720,
+          "height": 518
+        }
+      ]
+    },
+    {
+      "topic": "6. False Prophets & False Christs",
+      "badge": "Deceivers",
+      "refs": [
+        "Matthew 24:5",
+        "Matthew 24:11",
+        "Matthew 24:24"
+      ],
+      "matthewQuote": "And many false prophets shall rise, and shall deceive many... For there shall arise false Christs, and false prophets, and shall shew great signs and wonders. (Matthew 24:11, 24, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews 6.5.2",
+      "josephusText": "Josephus describes a multitude of false prophets hired to keep the populace from surrendering. Even on the final day, a false prophet proclaimed that God commanded the people to go up to the Temple portico to receive 'signs of their deliverance' — luring 6,000 women and children onto the cloister where they perished in the flames.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/nero.webp",
+          "caption": "Bust of Nero",
+          "kind": "bust",
+          "width": 558,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "topic": "7. The Desolate House & End of the Sacrificial System",
+      "badge": "New Covenant",
+      "refs": [
+        "Matthew 23:38",
+        "Daniel 9:26-27",
+        "Matthew 27:51",
+        "Hebrews 10:1-14"
+      ],
+      "matthewQuote": "Behold, your house is left unto you desolate. (Matthew 23:38, KJV) · And, behold, the veil of the temple was rent in twain from the top to the bottom. (Matthew 27:51, KJV) · And in the midst of the week he shall cause the sacrifice and the oblation to cease. (Daniel 9:27, KJV)",
+      "josephusCitation": "Flavius Josephus, Wars of the Jews 6.2.1",
+      "josephusText": "At the Cross in AD 31, Jesus brought in the New Covenant and made the old Temple sacrificial system spiritually desolate because animal offerings were no longer heard by God. In Wars 6.2.1, Josephus records the physical end: on the 17th day of Panemus (Tammuz), AD 70, the daily continual sacrifice failed permanently for want of men and lambs — never to be offered in the Temple again.",
+      "historicalVisuals": [
+        {
+          "src": "/bible-release5/img/menorah.webp",
+          "caption": "Temple menorah carried in triumph — Arch of Titus",
+          "kind": "art",
+          "width": 455,
+          "height": 694
+        }
+      ]
+    }
+  ]
+}

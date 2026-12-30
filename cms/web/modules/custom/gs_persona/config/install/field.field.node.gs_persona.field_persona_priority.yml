@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_persona_priority
+  - node.type.gs_persona
+  module:
+  - options
+id: node.gs_persona.field_persona_priority
+field_name: field_persona_priority
+entity_type: node
+bundle: gs_persona
+label: Priority
+description: 'Primary personas get the first content series and feature work. <span class="gs-more">Example: <code>primary</code></span>'
+required: true
+translatable: false
+default_value:
+- value: secondary
+default_value_callback: ''
+settings: {}
+field_type: list_string

@@ -1,0 +1,238 @@
+{#
+/**
+ * @file
+ * Public product landing: full-bleed globe, feature grid, plans.
+ */
+#}
+<article class="gs-landing">
+  <section class="gs-landing__hero" data-gs-hero="poster"{% if globe %} data-gs-hero-src="{{ globe }}" data-gs-hero-origin="{{ globe_origin }}"{% endif %}>
+    {#
+      Baked hero: each beat's poster is a real render of the globe at that
+      camera (scripts/bake-landing-views.mjs). hero.js may play the beat's
+      loop (webm, ogg, or mp4). The live globe starts only for ?gs-hero=live
+      or the play card. Any failure keeps the baked view. Without JS
+      the first poster is all there is.
+    #}
+    <div class="gs-landing__stage" aria-hidden="true">
+      {% for beat in tour %}
+        {% set p = beat.poster %}
+        {% if p %}
+          <picture class="gs-landing__poster{% if loop.first %} is-on{% endif %}" data-gs-beat="{{ loop.index0 }}"{% if p.lqip %} style="background-image:url('{{ p.lqip }}')"{% endif %}>
+            {% if loop.first %}
+              {% if p.square %}
+                {% if p.square.avif %}<source media="(max-width: 40rem)" type="image/avif" srcset="{{ p.square.avif }}">{% endif %}
+                <source media="(max-width: 40rem)" type="image/webp" srcset="{{ p.square.webp }}">
+              {% endif %}
+              {% if p.wide.avif %}<source type="image/avif" srcset="{{ p.wide.avif }}">{% endif %}
+              <img src="{{ p.wide.webp }}" alt="" width="{{ p.wide.w }}" height="{{ p.wide.h }}" decoding="async" fetchpriority="high">
+            {% else %}
+              {% if p.square %}
+                {% if p.square.avif %}<source media="(max-width: 40rem)" type="image/avif" data-srcset="{{ p.square.avif }}">{% endif %}
+                <source media="(max-width: 40rem)" type="image/webp" data-srcset="{{ p.square.webp }}">
+              {% endif %}
+              {% if p.wide.avif %}<source type="image/avif" data-srcset="{{ p.wide.avif }}">{% endif %}
+              <img data-src="{{ p.wide.webp }}" alt="" width="{{ p.wide.w }}" height="{{ p.wide.h }}" decoding="async">
+            {% endif %}
+          </picture>
+        {% endif %}
+      {% endfor %}
+      <video class="gs-landing__loop" muted playsinline loop preload="none" disablepictureinpicture hidden></video>
+      <svg class="gs-landing__rings" data-gs-rings viewBox="-100 -100 200 200" hidden></svg>
+      {% if replay and replay.replays %}<svg class="gs-landing__replay-rings" data-gs-replay-rings viewBox="-100 -100 200 200" aria-hidden="true" hidden></svg>{% endif %}
+    </div>
+    <div class="gs-landing__scrim" aria-hidden="true"></div>
+    <div class="gs-landing__hero-copy">
+      <p class="gs-landing__eyebrow"><span class="gs-landing__live" aria-hidden="true"></span>{{ eyebrow }}</p>
+      <h1 class="gs-landing__headline">{{ headline }}</h1>
+      {% if lede %}
+        <div class="gs-landing__lede">{{ lede|raw }}</div>
+      {% endif %}
+      <div class="gs-landing__actions">
+        {% if funnel_hero %}{{ funnel_hero }}{% elseif cta %}{{ cta }}{% endif %}
+        {% if demo %}<a class="gs-landing__btn gs-landing__btn--ghost gs-landing__demo" href="{{ demo.url }}" data-gs-demo-link>{{ demo.label }}</a>{% endif %}
+        {% if secondary %}{{ secondary }}{% endif %}
+      </div>
+      {% if chips %}
+        <ul class="gs-landing__chips" aria-label="{{ 'Globe views'|t }}" data-gs-tour="{{ tour|json_encode|e('html_attr') }}">
+          {% for chip in chips %}
+            <li><button type="button" data-gs-tour-go="{{ loop.index0 }}">{{ chip }}</button></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if captions or credits %}
+        <div class="gs-landing__beatinfo" data-gs-beatinfo>
+          <p class="gs-landing__caption" data-gs-caption{% if not tour[0].caption|default('') %} hidden{% endif %}>{{ tour[0].caption|default('') }}</p>
+          <p class="gs-landing__credit" data-gs-credit{% if not tour[0].credit|default('') %} hidden{% endif %}>{{ tour[0].credit|default('') }}</p>
+        </div>
+      {% endif %}
+      <div class="gs-landing__controls">
+        {% if chips|length > 1 %}
+          <button type="button" class="gs-landing__control" data-gs-tour-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+            <span data-gs-tour-toggle-label>{{ 'Pause tour'|t }}</span>
+          </button>
+          <button type="button" class="gs-landing__control gs-landing__control--icon" data-gs-tour-prev aria-label="{{ 'Previous view'|t }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-8 7 8 7zM6 5h2v14H6z"/></svg>
+          </button>
+          <button type="button" class="gs-landing__control gs-landing__control--icon" data-gs-tour-next aria-label="{{ 'Skip to next view'|t }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l8 7-8 7zM16 5h2v14h-2z"/></svg>
+          </button>
+        {% endif %}
+        {% if app %}
+          <a class="gs-landing__control" href="{{ app }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2c1.3 1.6 2.1 3.8 2.3 6H9.7C9.9 8.8 10.7 6.6 12 5zm-2.6.5A12 12 0 0 0 7.7 11H5.1a7 7 0 0 1 4.3-5.5zm5.2 0A7 7 0 0 1 18.9 11h-2.6a12 12 0 0 0-1.7-5.5zM5.1 13h2.6a12 12 0 0 0 1.7 5.5A7 7 0 0 1 5.1 13zm4.6 0h4.6c-.2 2.2-1 4.4-2.3 6-1.3-1.6-2.1-3.8-2.3-6zm6.6 0h2.6a7 7 0 0 1-4.3 5.5 12 12 0 0 0 1.7-5.5z"/></svg>
+            <span>{{ 'Open the full globe'|t }}</span>
+          </a>
+        {% endif %}
+        <p class="gs-landing__status" data-gs-hero-status role="status" aria-live="polite"></p>
+      </div>
+      {% if scenes %}
+        {#
+          Scenario switcher. scenes.js shows the next scenario's poster over
+          this one (and flies the live globe there) before the page changes;
+          the cross-document view transition finishes the cross-fade. Plain
+          links without JavaScript.
+        #}
+        <nav class="gs-scenes" aria-label="{{ 'Scenarios'|t }}" data-gs-scenes>
+          <ul>
+            {% for s in scenes %}
+              <li>
+                <a href="{{ s.url }}" data-gs-scene="{{ s.slug }}"{% if s.wide %} data-gs-scene-poster="{{ s.wide }}"{% endif %} data-gs-scene-focus="{{ s.focus|json_encode|e('html_attr') }}"{% if s.current %} aria-current="page"{% endif %}>
+                  <span class="gs-scenes__thumb" aria-hidden="true"{% if s.lqip %} style="background-image:url('{{ s.lqip }}')"{% endif %}>{% if s.thumb %}<img data-src="{{ s.thumb }}" alt="" width="56" height="56" decoding="async">{% endif %}</span>
+                  <span class="gs-scenes__label">{{ s.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+    {% if replay and replay.replays %}
+      {#
+        Historic replay. replay.js plays it when the Hiroshima or Nagasaki view
+        is on: fly-in (the globe's own camera move, or a poster zoom), a
+        timestamp, then the five rings in turn. Rings are a schematic, not to
+        scale; each carries its documented distance and a cited source.
+        Everything is real text in the page, so it reads without the globe.
+      #}
+      <aside class="gs-replay" data-gs-replay data-gs-replay-data="{{ replay|json_encode|e('html_attr') }}" aria-labelledby="gs-replay-title" hidden>
+        <p class="gs-replay__when" data-gs-replay-when></p>
+        <h2 class="gs-replay__title" id="gs-replay-title" data-gs-replay-title></h2>
+        <p class="gs-replay__device" data-gs-replay-device></p>
+        <ol class="gs-replay__zones" data-gs-replay-zones aria-live="polite"></ol>
+        <p class="gs-replay__totals" data-gs-replay-totals hidden></p>
+        <p class="gs-replay__memorial" data-gs-replay-memorial hidden>{{ replay.memorial }}</p>
+        <div class="gs-replay__bar">
+          <button type="button" class="gs-replay__btn" data-gs-replay-act="replay">{{ 'Replay'|t }}</button>
+          <span class="gs-replay__note">{{ replay.note }}</span>
+        </div>
+        <ul class="gs-replay__sources" data-gs-replay-sources></ul>
+      </aside>
+    {% endif %}
+    {% if play %}
+      <aside class="gs-play" data-gs-play data-gs-play-url="{{ play_url }}" data-gs-play-next="{{ play_next }}" data-gs-play-campaign="{{ slug }}" data-gs-zones="{{ zones|json_encode|e('html_attr') }}">
+        <p class="gs-play__caption">{{ 'SHALL WE PLAY A GAME?'|t }}</p>
+        <div class="gs-play__panel" data-gs-play-panel="invite">
+          <button type="button" class="gs-play__btn" data-gs-play-act="invite">{{ 'Nuke Me'|t }}</button>
+        </div>
+        <div class="gs-play__panel" data-gs-play-panel="place" hidden>
+          <p class="gs-play__copy">{{ 'Little Boy. 15 kilotons. The bomb used on Hiroshima.'|t }}</p>
+          {% if zones %}
+            <ul class="gs-play__zones" aria-label="{{ 'Damage rings, innermost first'|t }}">
+              {% for z in zones %}<li><span class="gs-play__swatch" style="--gs-zone: {{ z.color }}" aria-hidden="true"></span>{{ z.label }}</li>{% endfor %}
+            </ul>
+            <p class="gs-play__note">{{ 'Ring preview is a schematic, not to scale.'|t }}</p>
+          {% endif %}
+          <button type="button" class="gs-play__btn" data-gs-play-act="place">{{ 'Drop it on me'|t }}</button>
+        </div>
+        <form class="gs-play__panel" data-gs-play-panel="mail" hidden>
+          <label class="gs-play__label" for="gs-play-email">{{ 'Email'|t }}</label>
+          <input id="gs-play-email" class="gs-play__input" type="email" name="email" required autocomplete="email" maxlength="254">
+          <label class="gs-play__check">
+            <input type="checkbox" name="consent" value="1">
+            <span>{{ 'Send me the readout and news.'|t }}</span>
+          </label>
+          <div class="gs-play__trap" aria-hidden="true">
+            <label for="gs-play-website">{{ 'Leave this empty'|t }}</label>
+            <input id="gs-play-website" type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="gs-play__btn" data-gs-play-act="launch" disabled>{{ 'Launch'|t }}</button>
+          <p class="gs-play__note" data-gs-play-note hidden></p>
+        </form>
+        <div class="gs-play__panel" data-gs-play-panel="done" hidden>
+          <p class="gs-play__copy">{{ "That's Little Boy on your location."|t }}</p>
+          {% if play_next %}
+            <a class="gs-play__btn" href="{{ play_next }}">{{ 'Start 14-day trial'|t }}</a>
+          {% endif %}
+        </div>
+      </aside>
+    {% endif %}
+  </section>
+
+  <div class="gs-landing__sheet">
+    {#
+      Persona landings only (gs_funnel): the email capture block with the
+      persona's primary CTA and the Member upgrade link.
+    #}
+    {% if funnel %}{{ funnel }}{% endif %}
+
+    {% if scenes %}
+      <nav class="gs-landing__switch" aria-label="{{ 'More scenarios'|t }}">
+        {% for s in scenes %}
+          <a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.title }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if sections %}
+      <div class="gs-landing__features">
+        {% for section in sections %}
+          <section class="gs-landing__feature">
+            <h2>{{ section.title }}</h2>
+            {% if section.html %}{{ section.html|raw }}{% endif %}
+          </section>
+        {% endfor %}
+      </div>
+    {% elseif prose %}
+      <div class="gs-landing__prose">{{ prose|raw }}</div>
+    {% endif %}
+
+    {% if plans %}
+      <section class="gs-landing__plans" id="gs-landing-plans" aria-labelledby="gs-landing-plans-title">
+        <header class="gs-landing__plans-head">
+          <h2 id="gs-landing-plans-title">{{ 'Choose a plan'|t }}</h2>
+          <p>{{ 'Free keeps the globe. Member unlocks every layer and simulator for 14 days, then you stay or drop back.'|t }}</p>
+        </header>
+        <div class="gs-landing__plan-grid">
+          {% for plan in plans %}
+            <article class="gs-landing__plan{% if plan.highlight %} gs-landing__plan--highlight{% endif %}">
+              {% if plan.highlight %}<p class="gs-landing__plan-flag">{{ 'Start here'|t }}</p>{% endif %}
+              <h3>{{ plan.title }}</h3>
+              <p class="gs-landing__price">
+                <span class="gs-landing__amount">{{ plan.amount }}</span>
+                {% if plan.cadence %}<span class="gs-landing__cadence">{{ plan.cadence }}</span>{% endif %}
+              </p>
+              {% if plan.trial %}<p class="gs-landing__trial">{{ plan.trial }}</p>{% endif %}
+              {% if plan.features %}
+                <ul>
+                  {% for f in plan.features %}
+                    <li>{{ f }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <a class="gs-landing__btn{% if plan.highlight %} gs-landing__cta{% else %} gs-landing__btn--ghost{% endif %}" href="{{ plan.url }}">{{ plan.cta }}</a>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <footer class="gs-landing__foot">
+      <div>
+        <p class="gs-landing__eyebrow">{{ 'Subscribe'|t }}</p>
+        <p class="gs-landing__foot-line">{{ 'The same globe. Every layer. Cancel from the receipt.'|t }}</p>
+      </div>
+      {% if funnel_member %}{{ funnel_member }}{% elseif cta %}{{ cta }}{% endif %}
+    </footer>
+  </div>
+</article>
