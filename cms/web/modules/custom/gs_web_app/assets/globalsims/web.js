@@ -97,10 +97,10 @@
 
   /* Catalog and switches. */
   var list = $("layer-list");
-  list.innerHTML = SIMS.map(function (s) {
+  if (list) list.innerHTML = SIMS.map(function (s) {
     return '<button type="button" class="layer-toggle" data-layer="' + s.id + '" aria-pressed="false"><span class="layer-icon">' + icon(s.id) + '</span><span class="layer-name">' + esc(s.title) + '</span><span class="switch" aria-hidden="true"></span></button>';
   }).join("");
-  list.addEventListener("click", function (e) {
+  if (list) list.addEventListener("click", function (e) {
     var b = e.target.closest("[data-layer]");
     if (!b) return;
     var id = b.dataset.layer;
@@ -138,19 +138,28 @@
   });
   $("search-form").addEventListener("submit", function (e) { e.preventDefault(); });
   $("search").addEventListener("input", renderCatalog);
-  $("clear-layers").addEventListener("click", function () { allOff(); sync(); });
+  if ($("clear-layers")) $("clear-layers").addEventListener("click", function () { allOff(); sync(); });
 
   var lastState = "";
+  function chips() {
+    if (!window.GSActiveChips) return;
+    var on = SIMS.filter(function (s) { return isOn(s.id); });
+    window.GSActiveChips.update({anchor: "#workspace .workspace-body",
+      items: on.map(function (s) { return {id: s.id, name: s.title}; }),
+      off: function (id) { deactivate(id); },
+      clear: function () { allOff(); sync(); }});
+  }
   function sync() {
+    chips();
     var a = active();
     GSMobileView.set(!!a);
     var state = a ? a.id : "";
-    list.querySelectorAll("[data-layer]").forEach(function (b) {
+    (list ? list.querySelectorAll("[data-layer]") : []).forEach(function (b) {
       var on = isOn(b.dataset.layer);
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
     });
     document.querySelectorAll("[data-card]").forEach(function (c) { c.classList.toggle("is-on", isOn(c.dataset.card)); });
-    $("active-count").textContent = a ? "1 active" : "0 active";
+    if ($("active-count")) $("active-count").textContent = a ? "1 active" : "0 active";
     $("map-status").textContent = a ? a.title + " is active" : "No simulator active";
     var hud = a && $(a.hud + "-hud");
     var anyHud = Array.prototype.some.call(document.querySelectorAll("#panel-slot .effects-hud"), function (h) { return !h.hidden && !h.classList.contains("is-floating"); });

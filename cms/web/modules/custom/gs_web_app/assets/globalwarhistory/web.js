@@ -169,27 +169,34 @@
   map.on("moveend",()=>{if([...active].some(id=>(extraData.get(id)||[]).length>3000))renderExtra();});
 
   const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>';
+  const LAYER_IMG="/modules/custom/gs_web_app/assets/globalwarhistory/img/layers/";
+  function layerCard(l) {
+    const on=active.has(l.id);
+    const img=LAYER_IMG+"layer-"+encodeURIComponent(l.id)+".jpg";
+    return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'">'+
+      '<button type="button" class="card-image" data-layer-add="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+esc(img)+'" alt="'+esc(l.name)+'" width="800" height="500" loading="lazy" decoding="async"></button>'+
+      '<div class="card-body"><div class="card-meta"><span class="date">'+esc(l.group)+' layer</span><span class="kind">'+(l.count?Number(l.count).toLocaleString()+' places':'')+'</span></div>'+
+      '<h4>'+esc(l.name)+'</h4>'+
+      '<p class="card-summary">'+esc(l.desc||'')+'</p>'+
+      '<div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-layer-toggle-card="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button><a class="btn primary" href="/app/globe/?layer='+encodeURIComponent(l.id)+'">Open in 3D</a>'+(LP?LP.html(presentWarLayer(l)):'')+'</div>'+
+      '</div></article>';
+  }
   function renderLayers() {
-    let html="";
-    for(const group of ["Conflict","History"]) {
-      html+='<div class="layer-group-title">'+group+'</div>';
-      for(const l of layers.filter(x=>x.group===group)) {
-        html+='<button type="button" class="layer-btn" data-layer="'+esc(l.id)+'" aria-pressed="'+active.has(l.id)+'" title="'+esc(l.desc)+'"><span class="layer-icon">'+ICON+'</span><span class="layer-label">'+esc(l.name)+'</span><span class="layer-switch" aria-hidden="true"></span></button>';
-      }
+    const box=$("layer-cards");
+    if(box){
+      const q=norm(state.q||"");
+      const list=layers.filter(l=>!q||norm(l.name+" "+(l.desc||"")+" "+l.group).includes(q));
+      box.innerHTML=list.map(layerCard).join("");
+      const sec=$("layer-cards-section"); if(sec)sec.hidden=!list.length;
     }
-    $("layer-list").innerHTML=html;
-    if(LP){
-      let box=document.getElementById("gs-war-layer-presentations");
-      if(!box){box=document.createElement("div");box.id="gs-war-layer-presentations";box.className="gs-launch-layer-list";$("layer-list").insertAdjacentElement("beforebegin",box);}
-      box.replaceChildren();
-      const on=layers.filter(l=>active.has(l.id));
-      box.hidden=!on.length;
-      on.forEach(l=>{
-        const b=LP.create(presentWarLayer(l));
-        b.querySelector("span").textContent="Launch Presentation · "+l.name;
-        box.appendChild(b);
-      });
-    }
+    chips();
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+      items:layers.filter(l=>active.has(l.id)).map(l=>({id:l.id,name:l.name})),
+      off:id=>setLayer(id,false),
+      clear:()=>{for(const id of Array.from(active))setLayer(id,false);}});
   }
   async function setLayer(id,on) {
     const l=layers.find(x=>x.id===id);
@@ -213,7 +220,7 @@
     }
     renderLayers();renderPins();renderExtra();
   }
-  $("layer-list").addEventListener("click",e=>{
+  if($("layer-list")) $("layer-list").addEventListener("click",e=>{
     const b=e.target.closest("[data-layer]");
     if(b){const id=b.dataset.layer;setLayer(id,!active.has(id));}
   });
@@ -484,6 +491,10 @@
   document.addEventListener("click",e=>{
     const o=e.target.closest("[data-open]");
     if(o){openEntry(o.dataset.open,{focus:false});return;}
+    const la=e.target.closest("[data-layer-add]");
+    if(la){setLayer(la.dataset.layerAdd,true);$("workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
+    const lt=e.target.closest("[data-layer-toggle-card]");
+    if(lt){const id=lt.dataset.layerToggleCard;const on=!active.has(id);setLayer(id,on);if(on)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
     const p=e.target.closest("[data-play]");
     if(p)openPlay(p.dataset.play);
   });
@@ -513,6 +524,7 @@
   function apply(opts) {
     notifyDetailFilter();
     opts=opts||{};
+    renderLayers();
     if(opts.resetPage!==false)state.page=0;
     const terms=norm(state.q).split(/\s+/).filter(Boolean);
     const base=entries.filter(e=>{
