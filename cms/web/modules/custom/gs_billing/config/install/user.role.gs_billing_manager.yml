@@ -1,0 +1,34 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.gs_coupon
+  - node.type.gs_invoice
+  - node.type.gs_payment
+  - node.type.gs_plan
+  - node.type.gs_subscription
+  module:
+  - gs_billing
+  - gs_privacy
+  - node
+  - system
+id: gs_billing_manager
+label: Billing manager
+weight: 8
+is_admin: false
+permissions:
+- access content overview
+- view the administration theme
+- view gs private billing
+- edit gs private billing
+- view gs private crm
+- create gs_plan content
+- create gs_subscription content
+- create gs_invoice content
+- create gs_payment content
+- create gs_coupon content
+- edit any gs_plan content
+- edit any gs_subscription content
+- edit any gs_invoice content
+- edit any gs_payment content
+- edit any gs_coupon content

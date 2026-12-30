@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {}
+name: Pin / historical event
+type: gs_pin
+description: A pin is one curated point on the globe, such as a historical event (Trinity test, 1945), a notable place or an organization.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

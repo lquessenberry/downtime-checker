@@ -1,0 +1,10 @@
+name: 'Global Status accounts and packages'
+type: module
+description: 'Sign-in for the globe at /globe: a short-lived RS256 token the globe checks locally, Member and Partner roles kept in step with billing, the persona layer packages as entitlements, and the /account page. Gating has one switch: the GS_GATING_ENFORCED env var.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:user
+  - drupal:node
+  - simple_oauth:simple_oauth
+  - gs_billing:gs_billing

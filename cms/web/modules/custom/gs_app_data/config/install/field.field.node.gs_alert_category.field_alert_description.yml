@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_alert_description
+  - node.type.gs_alert_category
+id: node.gs_alert_category.field_alert_description
+field_name: field_alert_description
+entity_type: node
+bundle: gs_alert_category
+label: Description
+description: 'One plain sentence shown under the name in the alert settings. <span class="gs-more">Example: <code>Tornado, flood and winter storm warnings from the National Weather Service.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

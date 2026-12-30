@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Radio Telescopes, Aperture Synthesis &amp; VLBI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#c3b2f0" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#c3b2f0"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">Radio Telescopes, Aperture Synthesis &amp; VLBI</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Combining phase-locked antennas across kilometers or continents into one giant virtual dish</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <line x1="280" y1="150" x2="180" y2="290" stroke="#c3b2f0" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="480" y1="150" x2="380" y2="290" stroke="#c3b2f0" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="780" y1="150" x2="680" y2="290" stroke="#c3b2f0" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="480" y="138" text-anchor="middle" fill="#c3b2f0" font-size="14" font-weight="700">Incoming Cosmic Radio Wavefront (Pulsars, Quasars, 21 cm Hydrogen)</text>
+
+    
+      <path d="M144,295 Q180,330 216,295" fill="none" stroke="#8ee0b5" stroke-width="4"/>
+      <line x1="180" y1="314" x2="180" y2="352" stroke="#8ee0b5" stroke-width="3"/>
+      <rect x="164" y="352" width="32" height="10" rx="2" fill="#8ee0b5"/>
+      <path d="M344,295 Q380,330 416,295" fill="none" stroke="#8ee0b5" stroke-width="4"/>
+      <line x1="380" y1="314" x2="380" y2="352" stroke="#8ee0b5" stroke-width="3"/>
+      <rect x="364" y="352" width="32" height="10" rx="2" fill="#8ee0b5"/>
+      <path d="M644,295 Q680,330 716,295" fill="none" stroke="#8ee0b5" stroke-width="4"/>
+      <line x1="680" y1="314" x2="680" y2="352" stroke="#8ee0b5" stroke-width="3"/>
+      <rect x="664" y="352" width="32" height="10" rx="2" fill="#8ee0b5"/>
+
+    <line x1="180" y1="362" x2="480" y2="404" stroke="#38bdf8" stroke-width="2.2"/>
+    <line x1="380" y1="362" x2="480" y2="404" stroke="#38bdf8" stroke-width="2.2"/>
+    <line x1="680" y1="362" x2="480" y2="404" stroke="#38bdf8" stroke-width="2.2"/>
+    <rect x="330" y="394" width="300" height="54" rx="10" fill="#0d221b" stroke="#c3b2f0" stroke-width="2"/>
+    <text x="480" y="418" text-anchor="middle" fill="#c3b2f0" font-size="14" font-weight="700">Atomic-Clock Phase Correlator</text>
+    <text x="480" y="438" text-anchor="middle" fill="#c6ded4" font-size="11.5">VLA · GMRT · LOFAR · VLBA · DORIS Beacons</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1932</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Jansky 20.5 MHz</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1957</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Jodrell Bank</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1980</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VLA New Mexico</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#c3b2f0" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">1993</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">VLBA Continental</text>
+
+      <circle cx="816" cy="530" r="7" fill="#c3b2f0" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#c3b2f0" font-size="13" font-weight="700">2012</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">LOFAR Software Array</text>
+  </g>
+</svg>

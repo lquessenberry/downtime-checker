@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_persona
+name: Persona
+type: gs_persona
+description: 'A buyer persona: who Global Status is for, the problems they bring, the layers and features that solve them and the content that would reach them.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

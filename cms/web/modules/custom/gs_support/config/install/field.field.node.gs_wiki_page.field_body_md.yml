@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_body_md
+  - node.type.gs_wiki_page
+id: node.gs_wiki_page.field_body_md
+field_name: field_body_md
+entity_type: node
+bundle: gs_wiki_page
+label: Body (Markdown)
+description: 'The page text in Markdown: # headings, - lists, **bold**, [links](https://...). HTML is shown as text, never run. <span class="gs-more">Example: <code>## Before you start
+
+  - Check the layer is on</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

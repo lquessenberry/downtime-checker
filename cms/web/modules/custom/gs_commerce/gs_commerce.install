@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for gs_commerce.
+ */
+
+declare(strict_types=1);
+
+use Drupal\gs_commerce\Flag;
+
+/**
+ * Implements hook_install().
+ */
+function gs_commerce_install(): void {
+  if (!Flag::enabled()) {
+    return;
+  }
+  gs_commerce_enable_stack();
+}
+
+/**
+ * Enables Commerce and seeds the existing catalog. Safe to run more than once.
+ */
+function gs_commerce_enable_stack(): void {
+  if (!Flag::enabled()) {
+    return;
+  }
+  \Drupal::service('gs_commerce.installer')->enableStack();
+  \Drupal::service('gs_commerce.installer')->migrateExisting();
+}
+
+/**
+ * Clears Stripe secrets that older code stored in the gateway config.
+ */
+function gs_commerce_update_11001(): string {
+  $cleared = \Drupal\gs_commerce\GatewaySecrets::scrub();
+  return $cleared ? 'Cleared stored Stripe gateway secrets.' : 'No stored Stripe gateway secrets found.';
+}
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Does not delete gs_billing plans, subscriptions, invoices, or payments.
+ */
+function gs_commerce_uninstall(): void {
+  \Drupal::logger('gs_commerce')->notice('gs_commerce uninstalled. Existing gs_billing records were kept.');
+}

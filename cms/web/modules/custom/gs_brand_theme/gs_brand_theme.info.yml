@@ -1,0 +1,7 @@
+name: 'Global Status Brand Themes'
+type: module
+description: 'Host-based domain theme negotiation across the 9 Global Status brand subthemes, staging preview switcher (/_theme-preview and ?brand_preview=), and Twig wrappers for CMS home, legal, and QuietEarth pages.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - drupal:system

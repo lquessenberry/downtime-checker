@@ -1,0 +1,5 @@
+gs_crm.attribution:
+  title: 'Campaign attribution and ABM focus'
+  description: 'Which campaigns bring contacts and won deals (first touch, last touch, shared), and which target accounts are warm.'
+  route_name: gs_crm.attribution
+  parent: system.admin_reports

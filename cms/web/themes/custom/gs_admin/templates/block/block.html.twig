@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * gs_admin: blocks render without wrappers unless they show a label.
+ * (Semantic-markup approach borrowed from the Fences / Mothership idea.)
+ */
+#}
+{% if label %}
+  <section{{ attributes.addClass('gs-block') }}>
+    {{ title_prefix }}
+    <h2{{ title_attributes.addClass('gs-block__title') }}>{{ label }}</h2>
+    {{ title_suffix }}
+    {% block content %}{{ content }}{% endblock %}
+  </section>
+{% else %}
+  {{ title_prefix }}{{ title_suffix }}
+  {{ block('content') }}
+{% endif %}

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvp_weight
+  - node.type.gs_wv_person
+id: node.gs_wv_person.field_wvp_weight
+field_name: field_wvp_weight
+entity_type: node
+bundle: gs_wv_person
+label: 'Order'
+description: 'Order in the admin list.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: integer

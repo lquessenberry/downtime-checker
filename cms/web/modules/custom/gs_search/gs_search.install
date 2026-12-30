@@ -1,0 +1,160 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\node\Entity\NodeType;
+
+/**
+ * Implements hook_schema().
+ */
+function gs_search_schema(): array {
+  return [
+    'gs_search_queue' => [
+      'description' => 'Pending node index/delete operations for Meilisearch.',
+      'fields' => [
+        'nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'bundle' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+        'op' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE, 'default' => 'upsert'],
+        'changed' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['nid'],
+      'indexes' => ['op' => ['op']],
+    ],
+    'gs_search_import_hash' => [
+      'description' => 'Idempotency content hashes for imported search entities.',
+      'fields' => [
+        'machine_name' => ['type' => 'varchar', 'length' => 191, 'not null' => TRUE],
+        'bundle' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+        'nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'content_hash' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+        'updated' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['machine_name'],
+      'indexes' => ['bundle_nid' => ['bundle', 'nid']],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_install().
+ */
+function gs_search_install(): void {
+  gs_search_ensure_bundles();
+}
+
+/**
+ * Creates gs_bible_scene and gs_site_page fielded content types idempotently.
+ */
+function gs_search_ensure_bundles(): void {
+  $bundles = [
+    'gs_bible_scene' => [
+      'name' => 'Bible Scene Card',
+      'description' => 'Illustrated Bible history scene cards with Scripture references, captions, and map links.',
+    ],
+    'gs_site_page' => [
+      'name' => 'Site Page (Landing / Methodology / Start)',
+      'description' => 'Searchable landing pages, methodology pages, and /start copy across all 9 domains.',
+    ],
+  ];
+
+  foreach ($bundles as $id => $info) {
+    if (!NodeType::load($id)) {
+      $type = NodeType::create([
+        'type' => $id,
+        'name' => $info['name'],
+        'description' => $info['description'],
+      ]);
+      $type->save();
+    }
+  }
+
+  $storages = [
+    'body' => ['type' => 'text_with_summary'],
+    'field_search_machine_name' => ['type' => 'string', 'settings' => ['max_length' => 255]],
+    'field_search_domain' => ['type' => 'string', 'settings' => ['max_length' => 128]],
+    'field_search_layer' => ['type' => 'string', 'settings' => ['max_length' => 128]],
+    'field_search_scripture' => ['type' => 'string', 'settings' => ['max_length' => 255]],
+    'field_search_image' => ['type' => 'string', 'settings' => ['max_length' => 512]],
+    'field_search_source' => ['type' => 'string', 'settings' => ['max_length' => 512]],
+    'field_search_map_link' => ['type' => 'string', 'settings' => ['max_length' => 1024]],
+    'field_search_url' => ['type' => 'string', 'settings' => ['max_length' => 1024]],
+    'field_search_page_kind' => ['type' => 'string', 'settings' => ['max_length' => 64]],
+    'field_search_summary' => ['type' => 'string_long'],
+    'field_search_lat' => ['type' => 'float'],
+    'field_search_lon' => ['type' => 'float'],
+    'field_search_access_tier' => ['type' => 'string', 'settings' => ['max_length' => 32]],
+    'field_search_sensitivity' => ['type' => 'string', 'settings' => ['max_length' => 32]],
+    'field_search_pin_keys' => ['type' => 'string_long'],
+  ];
+
+  foreach ($storages as $name => $spec) {
+    if (!FieldStorageConfig::loadByName('node', $name)) {
+      FieldStorageConfig::create([
+        'field_name' => $name,
+        'entity_type' => 'node',
+        'type' => $spec['type'],
+        'settings' => $spec['settings'] ?? [],
+        'cardinality' => 1,
+      ])->save();
+    }
+  }
+
+  $bundle_fields = [
+    'gs_bible_scene' => [
+      'body' => 'Caption',
+      'field_search_machine_name' => 'Machine Name',
+      'field_search_domain' => 'Domain',
+      'field_search_layer' => 'Layer',
+      'field_search_scripture' => 'Scripture / Historical Reference',
+      'field_search_image' => 'Image Path',
+      'field_search_source' => 'Source File',
+      'field_search_map_link' => 'Direct Map Link',
+      'field_search_lat' => 'Latitude',
+      'field_search_lon' => 'Longitude',
+      'field_search_access_tier' => 'Access Tier',
+      'field_search_sensitivity' => 'Sensitivity',
+      'field_search_pin_keys' => 'Linked Pin Keys',
+    ],
+    'gs_site_page' => [
+      'body' => 'Body Text',
+      'field_search_machine_name' => 'Machine Name',
+      'field_search_domain' => 'Domain',
+      'field_search_page_kind' => 'Page Kind',
+      'field_search_summary' => 'Summary',
+      'field_search_url' => 'Page URL',
+      'field_search_map_link' => 'Direct Map Link',
+      'field_search_source' => 'Source',
+      'field_search_access_tier' => 'Access Tier',
+    ],
+  ];
+
+  foreach ($bundle_fields as $bundle => $fields) {
+    foreach ($fields as $fname => $label) {
+      if (!FieldConfig::loadByName('node', $bundle, $fname)) {
+        FieldConfig::create([
+          'field_name' => $fname,
+          'entity_type' => 'node',
+          'bundle' => $bundle,
+          'label' => $label,
+          'required' => FALSE,
+        ])->save();
+      }
+    }
+  }
+}
+
+/**
+ * Ensure gs_search tables and bundles exist on existing installs.
+ */
+function gs_search_update_11001(): void {
+  $schema = \Drupal::database()->schema();
+  $def = gs_search_schema();
+  foreach ($def as $tbl => $spec) {
+    if (!$schema->tableExists($tbl)) {
+      $schema->createTable($tbl, $spec);
+    }
+  }
+  gs_search_ensure_bundles();
+}

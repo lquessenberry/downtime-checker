@@ -1,0 +1,174 @@
+<?php
+
+/**
+ * @file
+ * DAM schema, extra media types, and metadata fields.
+ */
+
+declare(strict_types=1);
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\media\Entity\MediaType;
+
+/**
+ * Implements hook_schema().
+ */
+function gs_dam_schema(): array {
+  $schema['gs_dam_asset'] = [
+    'description' => 'Indexed reusable media. Originals stay in place.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'not null' => TRUE],
+      'sha256' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE],
+      'checksum_kind' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => 'sha256'],
+      'path' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+      'remote_url' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+      'kind' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE],
+      'mime' => ['type' => 'varchar_ascii', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+      'bytes' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      'width' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+      'height' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+      'domains' => ['type' => 'text', 'not null' => TRUE],
+      'section' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => 'other'],
+      'feature' => ['type' => 'varchar', 'length' => 191, 'not null' => TRUE, 'default' => ''],
+      'tags' => ['type' => 'text', 'not null' => TRUE],
+      'alt' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'credit' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'source' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'license' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'visibility' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => 'staff'],
+      'usage_json' => ['type' => 'text', 'size' => 'big', 'not null' => TRUE],
+      'memorial' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'county_only' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'focal_x' => ['type' => 'int', 'not null' => TRUE, 'default' => 50],
+      'focal_y' => ['type' => 'int', 'not null' => TRUE, 'default' => 50],
+      'storage' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE, 'default' => 'reference'],
+      'media_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      'file_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      'created' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      'changed' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => ['sha256' => ['sha256']],
+    'indexes' => [
+      'kind' => ['kind'],
+      'section' => ['section'],
+      'visibility' => ['visibility'],
+    ],
+  ];
+  $schema['gs_dam_alias'] = [
+    'description' => 'Additional source paths that share one checksum.',
+    'fields' => [
+      'asset_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      'source_key' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE],
+      'path' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+      'remote_url' => ['type' => 'varchar', 'length' => 512, 'not null' => TRUE, 'default' => ''],
+    ],
+    'primary key' => ['asset_id', 'source_key'],
+  ];
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function gs_dam_install(): void {
+  gs_dam_ensure_media_schema();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function gs_dam_uninstall(): void {
+  \Drupal::state()->delete('gs_dam.visual_enabled');
+}
+
+/**
+ * Adds audio/font/document media types and DAM metadata fields.
+ */
+function gs_dam_ensure_media_schema(): void {
+  gs_dam_ensure_file_field('field_media_gs_audio', 'Audio file', ['mp3', 'ogg', 'wav', 'm4a']);
+  gs_dam_ensure_file_field('field_media_gs_file', 'Reusable file', ['woff', 'woff2', 'ttf', 'otf', 'pdf', 'svg']);
+  gs_dam_ensure_media_type('gs_audio', 'Audio', 'file', 'field_media_gs_audio');
+  gs_dam_ensure_media_type('gs_font', 'Font', 'file', 'field_media_gs_file');
+  gs_dam_ensure_media_type('gs_document', 'Document or other file', 'file', 'field_media_gs_file');
+
+  $meta = [
+    ['field_dam_sha256', 'string', 'SHA-256', 64],
+    ['field_dam_domains', 'string', 'Domains', 255],
+    ['field_dam_section', 'string', 'Section type', 64],
+    ['field_dam_feature', 'string', 'Feature or layer', 191],
+    ['field_dam_tags', 'string_long', 'Tags', 0],
+    ['field_dam_credit', 'string', 'Credit', 255],
+    ['field_dam_source', 'string', 'Source', 255],
+    ['field_dam_license', 'string', 'License', 255],
+    ['field_dam_visibility', 'string', 'Visibility', 16],
+    ['field_dam_focal', 'string', 'Focal point', 16],
+  ];
+  foreach (['gs_image', 'gs_video', 'gs_icon', 'gs_audio', 'gs_font', 'gs_document'] as $bundle) {
+    if (!MediaType::load($bundle)) {
+      continue;
+    }
+    foreach ($meta as [$name, $type, $label, $len]) {
+      gs_dam_ensure_media_field($bundle, $name, $type, $label, $len);
+    }
+  }
+}
+
+function gs_dam_ensure_file_field(string $name, string $label, array $extensions): void {
+  if (!FieldStorageConfig::loadByName('media', $name)) {
+    FieldStorageConfig::create([
+      'field_name' => $name,
+      'entity_type' => 'media',
+      'type' => 'file',
+      'cardinality' => 1,
+      'settings' => ['uri_scheme' => 'public'],
+    ])->save();
+  }
+}
+
+function gs_dam_ensure_media_type(string $id, string $label, string $source, string $sourceField): void {
+  if (MediaType::load($id)) {
+    return;
+  }
+  MediaType::create([
+    'id' => $id,
+    'label' => $label,
+    'source' => $source,
+    'source_configuration' => ['source_field' => $sourceField],
+  ])->save();
+  if (!FieldConfig::loadByName('media', $id, $sourceField)) {
+    FieldConfig::create([
+      'field_name' => $sourceField,
+      'entity_type' => 'media',
+      'bundle' => $id,
+      'label' => $label,
+      'required' => TRUE,
+      'settings' => [
+        'file_directory' => 'gs/dam',
+        'file_extensions' => $id === 'gs_audio' ? 'mp3 ogg wav m4a' : 'woff woff2 ttf otf pdf svg',
+      ],
+    ])->save();
+  }
+}
+
+function gs_dam_ensure_media_field(string $bundle, string $name, string $type, string $label, int $len): void {
+  if (!FieldStorageConfig::loadByName('media', $name)) {
+    $settings = $type === 'string' ? ['max_length' => $len ?: 255] : [];
+    FieldStorageConfig::create([
+      'field_name' => $name,
+      'entity_type' => 'media',
+      'type' => $type,
+      'cardinality' => 1,
+      'settings' => $settings,
+    ])->save();
+  }
+  if (!FieldConfig::loadByName('media', $bundle, $name)) {
+    FieldConfig::create([
+      'field_name' => $name,
+      'entity_type' => 'media',
+      'bundle' => $bundle,
+      'label' => $label,
+    ])->save();
+  }
+}

@@ -1,0 +1,14 @@
+name: 'Global Status tools'
+type: module
+description: 'Single-purpose public tool pages at /tools (a hub, then one page per tool) that are managed as Drupal content, with Schema.org JSON-LD, plus the public /robots.txt, /llms.txt and /llms-full.txt and the tool and demo entries in /sitemap.xml. Ad-slot containers are hidden from ad-free Members.'
+package: 'Global Status'
+core_version_requirement: ^11
+configure: gs_tools.settings
+dependencies:
+  - drupal:node
+  - drupal:text
+  - gs_core:gs_core
+  - gs_support:gs_support
+  - gs_marketing:gs_marketing
+  - gs_persona:gs_persona
+  - gs_demo:gs_demo

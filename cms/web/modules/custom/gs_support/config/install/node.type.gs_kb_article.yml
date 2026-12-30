@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_support
+name: Help article
+type: gs_kb_article
+description: 'A short answer for visitors and customers: how to do one thing or fix one problem.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

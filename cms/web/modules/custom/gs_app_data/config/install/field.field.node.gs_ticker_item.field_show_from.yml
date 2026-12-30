@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_show_from
+  - node.type.gs_ticker_item
+  module:
+  - datetime
+id: node.gs_ticker_item.field_show_from
+field_name: field_show_from
+entity_type: node
+bundle: gs_ticker_item
+label: Show from
+description: 'First moment the message appears. Leave empty to show it straight away. <span class="gs-more">Example: <code>2026-12-01 09:00</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

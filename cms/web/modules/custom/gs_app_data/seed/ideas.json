@@ -1,0 +1,20 @@
+{"items": [
+  {"key": "idea-plague-sim", "title": "Plague spread simulator", "kind": "simulator", "priority": "next", "weight": 10,
+   "summary": "Spread of plague from a chosen city with historic outbreaks as pins, in the style of the disease simulators.",
+   "sources": "WHO Disease Outbreak News | https://www.who.int/emergencies/disease-outbreak-news\nCDC plague maps and case data (US public domain) | https://www.cdc.gov/plague/"},
+  {"key": "idea-chemical-sim", "title": "Chemical release simulator", "kind": "simulator", "priority": "later", "weight": 20,
+   "summary": "Downwind plume from a chemical release with protective-action distances. Education only.",
+   "sources": "US DOT Emergency Response Guidebook (public domain) | https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg\nOPCW public reports | https://www.opcw.org/"},
+  {"key": "idea-asteroid-sim", "title": "Asteroid impact simulator", "kind": "simulator", "priority": "next", "weight": 30,
+   "summary": "Crater, blast and thermal rings for a chosen asteroid size, speed and angle, from published impact equations.",
+   "sources": "Collins, Melosh & Marcus 2005, Earth Impact Effects Program (published equations; write our own code) | https://doi.org/10.1111/j.1945-5100.2005.tb00157.x\nNASA CNEOS close approaches and fireballs (public domain) | https://cneos.jpl.nasa.gov/"},
+  {"key": "idea-us-foreign-aid", "title": "US foreign aid by country", "kind": "layer", "priority": "next", "weight": 40,
+   "summary": "One pin per country with US assistance by year and sector, so visitors can compare.",
+   "sources": "ForeignAssistance.gov API (US government, public domain) | https://foreignassistance.gov/"},
+  {"key": "idea-military-spending", "title": "Military spending by country", "kind": "layer", "priority": "next", "weight": 50,
+   "summary": "Military spending per country, in dollars and as a share of GDP, by year.",
+   "sources": "World Bank indicator MS.MIL.XPND.CD and MS.MIL.XPND.GD.ZS (CC BY 4.0, from SIPRI) | https://data.worldbank.org/indicator/MS.MIL.XPND.CD\nSIPRI Military Expenditure Database (check terms before direct use) | https://www.sipri.org/databases/milex"},
+  {"key": "idea-failed-projects", "title": "Failed and abandoned megaprojects", "kind": "layer", "priority": "later", "weight": 60,
+   "summary": "Cancelled or abandoned large public projects (stadiums, rail, dams, cities) with cost and year stopped.",
+   "sources": "Wikidata items with a cancelled or abandoned status (CC0) | https://www.wikidata.org/\nAgency audit reports where public (US GAO, public domain) | https://www.gao.gov/"}
+]}

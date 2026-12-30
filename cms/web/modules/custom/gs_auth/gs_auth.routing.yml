@@ -1,0 +1,83 @@
+gs_auth.session:
+  path: '/gs-auth/session'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\AuthController::session'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_auth.jwks:
+  path: '/gs-auth/jwks.json'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\AuthController::jwks'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_auth.soft_gate:
+  path: '/gs-auth/soft-gate'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\MapWrapperController::softGate'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_auth.go_wiki:
+  path: '/go/wiki/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\MapWrapperController::wiki'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+    slug: '[a-z0-9][a-z0-9\-]{0,160}'
+  options:
+    no_cache: TRUE
+gs_auth.go_map:
+  path: '/go/map'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\MapWrapperController::map'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+gs_auth.account:
+  path: '/account'
+  defaults:
+    _controller: '\Drupal\gs_auth\Controller\AuthController::account'
+    _title: 'Your account'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+    _gs_admin_theme: landing
+gs_auth.addon_drip:
+  path: '/admin/config/system/gs-addons/drip'
+  defaults:
+    _form: '\Drupal\gs_auth\Form\AddonDripForm'
+    _title: 'Subscriber add-on drip (dry run)'
+  requirements:
+    _permission: 'edit gs private billing'
+  options:
+    no_cache: TRUE
+gs_auth.soft_gate_settings:
+  path: '/admin/config/system/gs-soft-gate'
+  defaults:
+    _form: '\Drupal\gs_auth\Form\SoftGateSettingsForm'
+    _title: 'Wiki soft gate settings'
+  requirements:
+    _permission: 'administer gs soft gate+administer site configuration'
+  options:
+    no_cache: TRUE
+gs_auth.layer_permissions:
+  path: '/admin/config/system/gs-soft-gate/layers'
+  defaults:
+    _form: '\Drupal\gs_auth\Form\LayerPermissionsForm'
+    _title: 'Layer access rules (per-role & per-account)'
+  requirements:
+    _permission: 'administer gs soft gate+administer site configuration'
+  options:
+    no_cache: TRUE

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.taxonomy_term.field_wv_key
+  - taxonomy.vocabulary.gs_wv_category
+id: taxonomy_term.gs_wv_category.field_wv_key
+field_name: field_wv_key
+entity_type: taxonomy_term
+bundle: gs_wv_category
+label: Category key
+description: 'Short id made of lowercase letters, numbers and dashes. <span class="gs-more">Example: <code>natural-disasters</code></span>'
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

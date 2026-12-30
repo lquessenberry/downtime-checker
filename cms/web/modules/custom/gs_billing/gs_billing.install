@@ -1,0 +1,458 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for gs_billing.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+
+/**
+ * Add Stripe (test/sandbox) as a payment method on subscriptions and payments.
+ */
+function gs_billing_update_11001(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('field_storage_config')->load('node.field_gateway');
+  if (!$storage) {
+    return (string) t('field_gateway was not found.');
+  }
+  $values = $storage->getSetting('allowed_values') ?: [];
+  // Drupal 11 stores list values as value => label in the field API.
+  if (isset($values['stripe']) || in_array('stripe', array_column(array_filter($values, 'is_array'), 'value'), TRUE)) {
+    return (string) t('Stripe was already a payment method.');
+  }
+  $values['stripe'] = 'Stripe (test/sandbox)';
+  $storage->setSetting('allowed_values', $values)->save();
+  return (string) t('Stripe (test/sandbox) added as a payment method.');
+}
+
+/**
+ * Install the test pricing-plan migration (does not import rows).
+ */
+function gs_billing_update_11002(): string {
+  $path = dirname(__FILE__) . '/config/install';
+  $storage = new FileStorage($path);
+  $added = [];
+  foreach (['migrate_plus.migration_group.gs_billing', 'migrate_plus.migration.gs_billing_plans'] as $name) {
+    $data = $storage->read($name);
+    if (!$data) {
+      continue;
+    }
+    \Drupal::configFactory()->getEditable($name)->setData($data)->save();
+    $added[] = $name;
+  }
+  return (string) t('Added @list. Import with: drush migrate:import --group=gs_billing (never --update).', ['@list' => implode(', ', $added) ?: 'nothing']);
+}
+
+/**
+ * Enable accounts and packages: simple_oauth and gs_auth (keys on the volume).
+ */
+function gs_billing_update_11003(): string {
+  \Drupal::service('module_installer')->install(['simple_oauth', 'gs_auth']);
+  return (string) t('Enabled simple_oauth and gs_auth.');
+}
+
+/**
+ * Stripe stub: with no Stripe test key, new sign-ups use the stub checkout instead of the Test method.
+ */
+function gs_billing_update_11004(): string {
+  $gw = \Drupal\gs_billing\Gateway\StripeGateway::fromEnvironment();
+  $cfg = \Drupal::configFactory()->getEditable('gs_billing.settings');
+  if ($gw->isStub() && ($cfg->get('gateway') ?: 'test') === 'test') {
+    $cfg->set('gateway', 'stripe')->save();
+    return (string) t('Sign-ups now use the Stripe stub (test checkout, no real payment).');
+  }
+  return (string) t('Payment method left as it was (@m).', ['@m' => $cfg->get('gateway') ?: 'test']);
+}
+
+/**
+ * Enable the QuietEarth staging stub (dark front at /quietearth; altnet ad placeholders only).
+ */
+function gs_billing_update_11005(): string {
+  \Drupal::service('module_installer')->install(['gs_quietearth']);
+  return (string) t('Enabled gs_quietearth.');
+}
+
+/**
+ * Seed the existing test plans when a brand database has none.
+ *
+ * Brand sites need /pricing to list the same draft plans as the control plane.
+ * This does not invent prices: it copies seed/plans.json.
+ */
+function gs_billing_seed_plans_if_empty(): string {
+  if (!\Drupal::entityTypeManager()->getStorage('node_type')->load('gs_plan')) {
+    return 'gs_plan is not installed.';
+  }
+  $existing = \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'gs_plan')
+    ->range(0, 1)
+    ->execute();
+  if ($existing) {
+    return 'Plans already exist.';
+  }
+  $path = dirname(__FILE__) . '/seed/plans.json';
+  $data = json_decode((string) file_get_contents($path), TRUE);
+  $created = 0;
+  foreach (($data['items'] ?? []) as $item) {
+    if (!is_array($item) || empty($item['id'])) {
+      continue;
+    }
+    \Drupal::entityTypeManager()->getStorage('node')->create([
+      'type' => 'gs_plan',
+      'uid' => 1,
+      'status' => 1,
+      'title' => (string) ($item['label'] ?? $item['id']),
+      'field_machine_name' => (string) $item['id'],
+      'field_price_cents' => (int) ($item['price_cents'] ?? 0),
+      'field_billing_interval' => (($item['interval'] ?? 'month') === 'year') ? 'year' : 'month',
+      'field_trial_days' => (int) ($item['trial_days'] ?? 0),
+      'field_min_tier' => (string) ($item['min_tier'] ?? 'free'),
+      'field_weight' => (int) ($item['weight'] ?? 0),
+      'field_status' => (string) ($item['status'] ?? 'active'),
+      'field_features' => (string) ($item['features'] ?? ''),
+      'field_body_md' => (string) ($item['body'] ?? ''),
+      'field_notes' => (string) ($item['notes'] ?? ''),
+    ])->save();
+    $created++;
+  }
+  return 'Seeded ' . $created . ' test plans.';
+}
+
+/**
+ * Seed missing test plans. Soft-gate Donate URL is left alone on brand
+ * databases during a normal boot; the controlled brand rollout sets an empty
+ * Donate link to /donate without overwriting an admin value.
+ */
+function gs_billing_update_11006(): string {
+  gs_billing_seed_plans_if_empty();
+  $host = '';
+  try {
+    $host = strtolower((string) \Drupal::request()->getHost());
+  }
+  catch (\Throwable) {
+  }
+  $control = $host === '' || in_array($host, [
+    'globalstatus.app',
+    'www.globalstatus.app',
+    'globalstatus-cms-stage.fly.dev',
+    'localhost',
+    '127.0.0.1',
+  ], TRUE);
+  $bootstrap = in_array(strtolower(trim((string) (getenv('GS_BRAND_BOOTSTRAP') ?: ''))), ['1', 'true', 'yes', 'on'], TRUE);
+  if (($control || $bootstrap) && \Drupal::moduleHandler()->moduleExists('gs_auth')) {
+    $cfg = \Drupal::configFactory()->getEditable('gs_auth.soft_gate');
+    if (!$cfg->isNew() && trim((string) $cfg->get('donate_url')) === '') {
+      $cfg->set('donate_url', '/donate')->save();
+      return (string) t('Seeded plans if needed and set the empty Donate link to /donate.');
+    }
+  }
+  return (string) t('Seeded plans if needed. Donate link was left unchanged.');
+}
+
+/**
+ * Install missing gs_subscription storage and fields without overwriting edits.
+ */
+function gs_billing_ensure_subscription_fields(): string {
+  $made = gs_billing_repair_dependencies();
+  $dir = dirname(__FILE__) . '/config/install';
+  $fs = new FileStorage($dir);
+  $etm = \Drupal::entityTypeManager();
+  if (!$etm->getStorage('node_type')->load('gs_subscription') && ($data = $fs->read('node.type.gs_subscription'))) {
+    $etm->getStorage('node_type')->create($data)->save();
+    $made[] = 'node.type.gs_subscription';
+  }
+  foreach ($fs->listAll('field.storage.node.') as $name) {
+    $data = $fs->read($name);
+    $field = (string) ($data['field_name'] ?? '');
+    if ($field === '' || \Drupal\field\Entity\FieldStorageConfig::loadByName('node', $field)) {
+      continue;
+    }
+    // Only add storages that gs_subscription needs. Shared storages already
+    // present on the site are left untouched.
+    $needed = FALSE;
+    foreach ($fs->listAll('field.field.node.gs_subscription.') as $instance) {
+      if (str_ends_with($instance, '.' . $field)) {
+        $needed = TRUE;
+        break;
+      }
+    }
+    if ($needed || $field === 'field_account') {
+      \Drupal\field\Entity\FieldStorageConfig::create(gs_billing_field_storage_values($data))->save();
+      $made[] = $name;
+    }
+  }
+  foreach ($fs->listAll('field.field.node.gs_subscription.') as $name) {
+    $data = $fs->read($name);
+    $field = (string) ($data['field_name'] ?? '');
+    if ($field === '' || \Drupal\field\Entity\FieldConfig::loadByName('node', 'gs_subscription', $field)) {
+      continue;
+    }
+    if (!\Drupal\field\Entity\FieldStorageConfig::loadByName('node', $field)) {
+      continue;
+    }
+    unset($data['uuid'], $data['_core']);
+    \Drupal\field\Entity\FieldConfig::create($data)->save();
+    $made[] = $name;
+  }
+  $made = array_merge($made, gs_billing_ensure_plan_fields());
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  return $made ? 'Installed missing billing fields: ' . implode(', ', $made) . '.' : 'Billing subscription fields already present.';
+}
+
+/**
+ * Recreate missing CRM, billing, and persona config from each module's install files.
+ *
+ * A partial update can leave a module enabled while its field storage or
+ * content type is gone. Later steps then fail, including
+ * gs_subscription.field_starts_on when gs_crm never created that storage.
+ * The pass repeats until nothing new can be created, so a field instance
+ * waits for its storage and bundle. Existing config is left unchanged.
+ *
+ * @return string[]
+ */
+function gs_billing_repair_dependencies(): array {
+  foreach (['datetime', 'options', 'text', 'link'] as $module) {
+    if (!\Drupal::moduleHandler()->moduleExists($module)) {
+      try {
+        \Drupal::service('module_installer')->install([$module], FALSE);
+      }
+      catch (\Throwable) {
+        // The storage create below retries after this.
+      }
+    }
+  }
+  $made = [];
+  for ($pass = 0; $pass < 6; $pass++) {
+    $before = count($made);
+    foreach (['gs_support', 'gs_crm', 'gs_billing', 'gs_persona', 'gs_marketing'] as $module) {
+      // Config for a module that is not installed yet belongs to that
+      // module's installer. Creating it early makes Drupal refuse the install.
+      if (!\Drupal::moduleHandler()->moduleExists($module)) {
+        continue;
+      }
+      $made = array_merge($made, gs_billing_install_missing_config($module));
+    }
+    if (count($made) === $before) {
+      break;
+    }
+  }
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  return array_values(array_unique($made));
+}
+
+/**
+ * @return string[]
+ */
+function gs_billing_install_missing_config(string $module): array {
+  $made = [];
+  try {
+    $base = \Drupal::service('extension.list.module')->getPath($module);
+  }
+  catch (\Throwable) {
+    return $made;
+  }
+  if ($base === '' || !is_dir($base . '/config/install')) {
+    return $made;
+  }
+  $fs = new FileStorage($base . '/config/install');
+  $etm = \Drupal::entityTypeManager();
+  foreach ($fs->listAll('node.type.') as $name) {
+    $bundle = substr($name, strlen('node.type.'));
+    if ($bundle === '' || $etm->getStorage('node_type')->load($bundle)) {
+      continue;
+    }
+    $data = $fs->read($name);
+    if (!$data) {
+      continue;
+    }
+    unset($data['uuid'], $data['_core']);
+    $etm->getStorage('node_type')->create($data)->save();
+    $made[] = $name;
+  }
+  foreach ($fs->listAll('field.storage.') as $name) {
+    $data = $fs->read($name);
+    $entityType = (string) ($data['entity_type'] ?? '');
+    $field = (string) ($data['field_name'] ?? '');
+    if ($entityType === '' || $field === '' || \Drupal\field\Entity\FieldStorageConfig::loadByName($entityType, $field)) {
+      continue;
+    }
+    try {
+      \Drupal\field\Entity\FieldStorageConfig::create(gs_billing_field_storage_values($data))->save();
+      $made[] = $name;
+    }
+    catch (\Throwable) {
+      // A later pass retries after the field type module is available.
+    }
+  }
+  foreach ($fs->listAll('field.field.') as $name) {
+    $data = $fs->read($name);
+    $entityType = (string) ($data['entity_type'] ?? '');
+    $bundle = (string) ($data['bundle'] ?? '');
+    $field = (string) ($data['field_name'] ?? '');
+    if ($entityType === '' || $bundle === '' || $field === '') {
+      continue;
+    }
+    if (\Drupal\field\Entity\FieldConfig::loadByName($entityType, $bundle, $field)) {
+      continue;
+    }
+    if (!\Drupal\field\Entity\FieldStorageConfig::loadByName($entityType, $field)) {
+      continue;
+    }
+    if ($entityType === 'node' && !$etm->getStorage('node_type')->load($bundle)) {
+      continue;
+    }
+    try {
+      unset($data['uuid'], $data['_core']);
+      \Drupal\field\Entity\FieldConfig::create($data)->save();
+      $made[] = $name;
+    }
+    catch (\Throwable) {
+      // Retry on the next pass.
+    }
+  }
+  return $made;
+}
+
+/**
+ * Kept for callers that still ask for the older CRM repair.
+ *
+ * @return string[]
+ */
+function gs_billing_ensure_crm_dependencies(): array {
+  return gs_billing_repair_dependencies();
+}
+
+/**
+ * Recreate the plan type and its fields when a partial update left them out.
+ *
+ * @return string[]
+ */
+function gs_billing_ensure_plan_fields(): array {
+  $made = [];
+  $dir = dirname(__FILE__) . '/config/install';
+  $fs = new FileStorage($dir);
+  $etm = \Drupal::entityTypeManager();
+  if (!$etm->getStorage('node_type')->load('gs_plan') && ($data = $fs->read('node.type.gs_plan'))) {
+    unset($data['uuid'], $data['_core']);
+    $etm->getStorage('node_type')->create($data)->save();
+    $made[] = 'node.type.gs_plan';
+  }
+  if (!$etm->getStorage('node_type')->load('gs_plan')) {
+    return $made;
+  }
+  foreach ($fs->listAll('field.storage.node.') as $name) {
+    $data = $fs->read($name);
+    $field = (string) ($data['field_name'] ?? '');
+    if ($field === '' || \Drupal\field\Entity\FieldStorageConfig::loadByName('node', $field)) {
+      continue;
+    }
+    $needed = FALSE;
+    foreach ($fs->listAll('field.field.node.gs_plan.') as $instance) {
+      if (str_ends_with($instance, '.' . $field)) {
+        $needed = TRUE;
+        break;
+      }
+    }
+    if ($needed) {
+      \Drupal\field\Entity\FieldStorageConfig::create(gs_billing_field_storage_values($data))->save();
+      $made[] = $name;
+    }
+  }
+  foreach ($fs->listAll('field.field.node.gs_plan.') as $name) {
+    $data = $fs->read($name);
+    $field = (string) ($data['field_name'] ?? '');
+    if ($field === '' || \Drupal\field\Entity\FieldConfig::loadByName('node', 'gs_plan', $field)) {
+      continue;
+    }
+    unset($data['uuid'], $data['_core']);
+    \Drupal\field\Entity\FieldConfig::create($data)->save();
+    $made[] = $name;
+  }
+  return $made;
+}
+
+/**
+ * Convert exported list-field config into the values FieldStorageConfig saves.
+ *
+ * Config YAML stores allowed_values as a list of value/label maps. The field
+ * API stores them as value => label. Saving the YAML shape makes Drupal look
+ * up settings.allowed_values.0.label.0 and abort the update.
+ *
+ * @param array<string, mixed> $data
+ *
+ * @return array<string, mixed>
+ */
+function gs_billing_field_storage_values(array $data): array {
+  unset($data['uuid'], $data['_core']);
+  $type = (string) ($data['type'] ?? '');
+  if (!in_array($type, ['list_string', 'list_integer', 'list_float'], TRUE)) {
+    return $data;
+  }
+  $allowed = $data['settings']['allowed_values'] ?? [];
+  if (!is_array($allowed) || $allowed === []) {
+    return $data;
+  }
+  $first = reset($allowed);
+  if (!is_array($first) || !array_key_exists('value', $first)) {
+    return $data;
+  }
+  $map = [];
+  foreach ($allowed as $item) {
+    if (is_array($item) && array_key_exists('value', $item)) {
+      $map[$item['value']] = $item['label'] ?? $item['value'];
+    }
+  }
+  $data['settings']['allowed_values'] = $map;
+  return $data;
+}
+
+/**
+ * Repair brand databases that enabled gs_auth before subscription fields existed.
+ */
+function gs_billing_update_11007(): string {
+  $repaired = gs_billing_repair_dependencies();
+  $fields = gs_billing_ensure_subscription_fields();
+  return $repaired ? 'Repaired missing dependencies: ' . implode(', ', $repaired) . '. ' . $fields : $fields;
+}
+
+/**
+ * Re-run the subscription field repair on databases where 11007 aborted.
+ */
+function gs_billing_update_11008(): string {
+  return gs_billing_ensure_subscription_fields();
+}
+
+/**
+ * Repair CRM and plan dependencies on databases left partly updated.
+ */
+function gs_billing_update_11009(): string {
+  return gs_billing_ensure_subscription_fields();
+}
+
+/**
+ * Re-run the generic dependency repair on sites that already passed 11009.
+ */
+function gs_billing_update_11010(): string {
+  return gs_billing_ensure_subscription_fields();
+}
+
+/**
+ * Let a fully refunded invoice record that refund.
+ */
+function gs_billing_update_11011(): string {
+  $storage = \Drupal::configFactory()->getEditable('field.storage.node.field_invoice_status');
+  if ($storage->isNew()) {
+    return 'Invoice status storage is not installed yet.';
+  }
+  $values = $storage->get('settings.allowed_values') ?: [];
+  foreach ($values as $row) {
+    if (($row['value'] ?? '') === 'refunded') {
+      return 'Invoice status already includes refunded.';
+    }
+  }
+  $values[] = ['value' => 'refunded', 'label' => 'Refunded'];
+  $storage->set('settings.allowed_values', $values)->save();
+  return 'Invoice status can record a full refund.';
+}

@@ -1,0 +1,14 @@
+gs_explore.settings:
+  type: config_object
+  label: 'Explore campaign settings'
+  mapping:
+    enabled_override:
+      type: boolean
+      label: 'Force the campaign on even when GS_EXPLORE_ENABLED is unset'
+gs_explore.content:
+  type: config_object
+  label: 'Explore campaign copy'
+  mapping:
+    json:
+      type: string
+      label: 'Campaign JSON'

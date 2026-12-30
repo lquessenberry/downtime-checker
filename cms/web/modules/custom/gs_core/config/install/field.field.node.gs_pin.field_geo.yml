@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_geo
+  - node.type.gs_pin
+  module:
+  - geofield
+id: node.gs_pin.field_geo
+field_name: field_geo
+entity_type: node
+bundle: gs_pin
+label: Location
+description: 'The point on the globe, as latitude and longitude in decimal degrees. North and east are positive. <span class="gs-more">Six decimal places is about 10 cm; four is plenty for a site. If Regions is left empty, the country (and US state) whose center is nearest this point is filled in when you save. Check it for points near borders. Example: <code>33.6773, -106.4754</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  backend: geofield_backend_default
+field_type: geofield

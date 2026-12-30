@@ -1,0 +1,764 @@
+{
+  "credit": "Curated Dated Biblical Battles & Military Campaigns (c. 1445 BC – AD 135; KJV)",
+  "battles": [
+    {
+      "id": "b-hormah",
+      "era": "Exodus & Conquest",
+      "name": "First Battle of Hormah",
+      "dateLabel": "c. 1445 BC",
+      "year": -1445,
+      "lat": 31.18,
+      "lon": 34.88,
+      "color": "#f59e0b",
+      "ref": "Numbers 14:44-45",
+      "summary": "Presumptuous Israelite assault into the Negev hill country repulsed by Amalekites and Canaanites."
+    },
+    {
+      "id": "b-arad",
+      "era": "Exodus & Conquest",
+      "name": "Victory over the King of Arad",
+      "dateLabel": "c. 1407 BC",
+      "year": -1407,
+      "lat": 31.2806,
+      "lon": 35.1253,
+      "color": "#22c55e",
+      "ref": "Numbers 21:1-3",
+      "summary": "Israel vows and destroys the Canaanite towns of Arad in the eastern Negev."
+    },
+    {
+      "id": "b-sihon-og",
+      "era": "Exodus & Conquest",
+      "name": "Conquest of Sihon (Jahaz) & Og (Edrei)",
+      "dateLabel": "c. 1406 BC",
+      "year": -1406,
+      "lat": 32.6189,
+      "lon": 36.1021,
+      "color": "#22c55e",
+      "ref": "Numbers 21:21-35; Deuteronomy 3:1-11",
+      "summary": "Moses defeats Sihon king of the Amorites at Jahaz and Og king of Bashan at Edrei, securing Transjordan."
+    },
+    {
+      "id": "b-jericho",
+      "era": "Exodus & Conquest",
+      "name": "Siege & Fall of Jericho",
+      "dateLabel": "c. 1406 BC",
+      "year": -1406,
+      "lat": 31.8711,
+      "lon": 35.4444,
+      "color": "#ef4444",
+      "ref": "Joshua 6:1-21",
+      "summary": "Israel marches around Jericho seven days; walls collapse at the seventh-day trumpet blast."
+    },
+    {
+      "id": "b-joshua31",
+      "era": "Exodus & Conquest",
+      "name": "Joshua's 31 Kings (Beth-horon & Merom)",
+      "dateLabel": "c. 1406–1375 BC",
+      "year": -1400,
+      "lat": 33.0167,
+      "lon": 35.5667,
+      "color": "#ef4444",
+      "ref": "Joshua 10:1-14; 11:1-15; 12:7-24",
+      "summary": "Central, Southern (Gibeon/Beth-horon), and Northern (Waters of Merom & Hazor) campaigns defeating 31 Canaanite kings."
+    },
+    {
+      "id": "b-libnah-eglon",
+      "era": "Exodus & Conquest",
+      "name": "Captures of Libnah, Lachish & Eglon",
+      "dateLabel": "c. 1405 BC",
+      "year": -1405,
+      "lat": 31.565,
+      "lon": 34.849,
+      "color": "#f97316",
+      "ref": "Joshua 10:29-35",
+      "summary": "Rapid Shephelah sweep by Joshua securing the western approaches to the Judean highlands."
+    },
+    {
+      "id": "b-gideon",
+      "era": "Judges",
+      "name": "Gideon's Night Attack (Hill of Moreh)",
+      "dateLabel": "c. 1162 BC",
+      "year": -1162,
+      "lat": 32.6167,
+      "lon": 35.35,
+      "color": "#38bdf8",
+      "ref": "Judges 7:1-25",
+      "summary": "Gideon's 300 men surround the Midianite camp by night with pitchers, torches, and trumpets, routing them past Beth-shittah."
+    },
+    {
+      "id": "b-shechem",
+      "era": "Judges",
+      "name": "Abimelech's Sack of Shechem & Thebez",
+      "dateLabel": "c. 1129 BC",
+      "year": -1129,
+      "lat": 32.2139,
+      "lon": 35.2819,
+      "color": "#a855f7",
+      "ref": "Judges 9:34-54",
+      "summary": "Abimelech ambushes Shechem, sows it with salt, and is fatally struck by a millstone at the tower of Thebez."
+    },
+    {
+      "id": "b-gibeah",
+      "era": "Judges",
+      "name": "Israel vs. Benjamin at Gibeah",
+      "dateLabel": "c. 1222 BC",
+      "year": -1222,
+      "lat": 31.8233,
+      "lon": 35.2314,
+      "color": "#f43f5e",
+      "ref": "Judges 20:18-48",
+      "summary": "Tribal civil war at Gibeah resolved on the third day by a feigned retreat and ambush behind the city."
+    },
+    {
+      "id": "b-jabesh",
+      "era": "Saul & David",
+      "name": "Saul's Rescue of Jabesh-gilead",
+      "dateLabel": "c. 1050 BC",
+      "year": -1050,
+      "lat": 32.435,
+      "lon": 35.635,
+      "color": "#22c55e",
+      "ref": "1 Samuel 11:1-11",
+      "summary": "King Saul's first military victory: a night march from Bezek breaks Nahash the Ammonite's siege."
+    },
+    {
+      "id": "b-amalek",
+      "era": "Saul & David",
+      "name": "Saul's Campaign against the Amalekites",
+      "dateLabel": "c. 1013 BC",
+      "year": -1013,
+      "lat": 31.05,
+      "lon": 34.72,
+      "color": "#f59e0b",
+      "ref": "1 Samuel 15:1-9",
+      "summary": "Saul strikes Amalek from Havilah to Shur; sparing Agag and the best livestock costs him the dynasty."
+    },
+    {
+      "id": "b-gibeon-pool",
+      "era": "Saul & David",
+      "name": "Battle at the Pool of Gibeon",
+      "dateLabel": "c. 1005 BC",
+      "year": -1005,
+      "lat": 31.849,
+      "lon": 35.184,
+      "color": "#38bdf8",
+      "ref": "2 Samuel 2:12-32",
+      "summary": "Joab's men of Judah clash with Abner's forces of Ish-bosheth in the civil war after Saul's death."
+    },
+    {
+      "id": "b-ishbosheth",
+      "era": "Saul & David",
+      "name": "David vs. House of Ish-bosheth (Mahanaim)",
+      "dateLabel": "c. 1003 BC",
+      "year": -1003,
+      "lat": 32.22,
+      "lon": 35.72,
+      "color": "#38bdf8",
+      "ref": "2 Samuel 3:1; 4:5-8",
+      "summary": "Protracted struggle between Hebron and Mahanaim ending with all twelve tribes crowning David at Hebron."
+    },
+    {
+      "id": "b-ammon-aram",
+      "era": "Saul & David",
+      "name": "David's Ammonite & Aramean Wars (Rabbah & Helam)",
+      "dateLabel": "1000–998 BC",
+      "year": -999,
+      "lat": 31.9539,
+      "lon": 35.9106,
+      "color": "#eab308",
+      "ref": "2 Samuel 10:6-19; 12:26-31",
+      "summary": "Joab and Abishai defeat the two-front Ammonite-Syrian coalition; David crushes Hadadezer at Helam and takes Rabbah."
+    },
+    {
+      "id": "b-absalom",
+      "era": "Saul & David",
+      "name": "Absalom's Rebellion (Wood of Ephraim)",
+      "dateLabel": "991–984 BC",
+      "year": -985,
+      "lat": 32.28,
+      "lon": 35.78,
+      "color": "#f43f5e",
+      "ref": "2 Samuel 18:1-17",
+      "summary": "David's veterans defeat Absalom's rebel army in the rugged forest of Transjordan; Absalom is slain by Joab."
+    },
+    {
+      "id": "b-sheba",
+      "era": "Saul & David",
+      "name": "Sheba's Rebellion (Abel-beth-maachah)",
+      "dateLabel": "c. 984 BC",
+      "year": -984,
+      "lat": 33.259,
+      "lon": 35.581,
+      "color": "#a855f7",
+      "ref": "2 Samuel 20:1-22",
+      "summary": "Joab pursues Benjamite rebel Sheba to the northern frontier city of Abel-beth-maachah, where a wise woman averts destruction."
+    },
+    {
+      "id": "b-shishak",
+      "era": "Divided Kingdom",
+      "name": "Pharaoh Shishak's Invasion of Judah & Israel",
+      "dateLabel": "926 BC",
+      "year": -926,
+      "lat": 31.7767,
+      "lon": 35.2345,
+      "color": "#f59e0b",
+      "ref": "1 Kings 14:25-26; 2 Chronicles 12:2-9",
+      "summary": "Shoshenq I marches north from Egypt, plundering Solomon's Temple shields and 150+ towns listed on the Karnak relief."
+    },
+    {
+      "id": "b-abijah",
+      "era": "Divided Kingdom",
+      "name": "Abijah vs. Jeroboam (Mount Zemaraim)",
+      "dateLabel": "913 BC",
+      "year": -913,
+      "lat": 31.95,
+      "lon": 35.28,
+      "color": "#22c55e",
+      "ref": "2 Chronicles 13:3-20",
+      "summary": "Judah breaks Jeroboam's rear ambush at Mount Zemaraim and captures Bethel, Jeshanah, and Ephron."
+    },
+    {
+      "id": "b-ahab-aram",
+      "era": "Divided Kingdom",
+      "name": "Ahab's Wars with Aram (Aphek & Ramoth-gilead)",
+      "dateLabel": "857–853 BC",
+      "year": -853,
+      "lat": 32.555,
+      "lon": 36.008,
+      "color": "#ef4444",
+      "ref": "1 Kings 20:26-30; 22:29-37",
+      "summary": "Israel defeats Ben-hadad at Samaria and Aphek, but Ahab is mortally wounded by a random arrow at Ramoth-gilead."
+    },
+    {
+      "id": "b-moab-coalition",
+      "era": "Divided Kingdom",
+      "name": "Moabite-Ammonite Alliance (Valley of Berachah)",
+      "dateLabel": "c. 853 BC",
+      "year": -853,
+      "lat": 31.59,
+      "lon": 35.16,
+      "color": "#10b981",
+      "ref": "2 Chronicles 20:1-26",
+      "summary": "Jehoshaphat marches out with singers praising God; the invading coalition destroys itself in the Judean wilderness."
+    },
+    {
+      "id": "b-moab-mesha",
+      "era": "Divided Kingdom",
+      "name": "Israel, Judah & Edom vs. Mesha of Moab (Kir-hareseth)",
+      "dateLabel": "852 BC",
+      "year": -852,
+      "lat": 31.1801,
+      "lon": 35.7048,
+      "color": "#f97316",
+      "ref": "2 Kings 3:4-27",
+      "summary": "Allied kings march through the dry southern desert, receive miraculous water trenches, and besiege Kir-hareseth."
+    },
+    {
+      "id": "b-edom-libnah",
+      "era": "Divided Kingdom",
+      "name": "Edom & Libnah Revolt under Jehoram",
+      "dateLabel": "848 BC",
+      "year": -848,
+      "lat": 30.8,
+      "lon": 35.58,
+      "color": "#f59e0b",
+      "ref": "2 Kings 8:20-22; 2 Chronicles 21:8-10",
+      "summary": "Edom breaks free from Judah's yoke despite Jehoram's night breakout at Zair."
+    },
+    {
+      "id": "b-jehoram-raids",
+      "era": "Divided Kingdom",
+      "name": "Philistine & Arab Raid on Jerusalem",
+      "dateLabel": "c. 847 BC",
+      "year": -847,
+      "lat": 31.66,
+      "lon": 34.68,
+      "color": "#f43f5e",
+      "ref": "2 Chronicles 21:16-17",
+      "summary": "Philistine and Arabian raiders penetrate Judah and plunder the royal household."
+    },
+    {
+      "id": "b-jehu",
+      "era": "Divided Kingdom",
+      "name": "Jehu's Chariot Charge & Purge (Jezreel)",
+      "dateLabel": "841 BC",
+      "year": -841,
+      "lat": 32.558,
+      "lon": 35.328,
+      "color": "#dc2626",
+      "ref": "2 Kings 9:16-37",
+      "summary": "Jehu drives furiously from Ramoth-gilead to Jezreel, ending the dynasty of Ahab and Jezebel."
+    },
+    {
+      "id": "b-amaziah",
+      "era": "Divided Kingdom",
+      "name": "Amaziah at Valley of Salt & Beth-shemesh",
+      "dateLabel": "c. 795 BC",
+      "year": -795,
+      "lat": 31.751,
+      "lon": 34.976,
+      "color": "#eab308",
+      "ref": "2 Kings 14:7-14",
+      "summary": "Amaziah defeats Edom at the Valley of Salt, then overreaches and is captured by Jehoash of Israel at Beth-shemesh."
+    },
+    {
+      "id": "b-syro-eph",
+      "era": "Divided Kingdom",
+      "name": "Syro-Ephraimite War (Rezin & Pekah vs. Ahaz)",
+      "dateLabel": "734–732 BC",
+      "year": -734,
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "color": "#a855f7",
+      "ref": "2 Kings 16:5-9; Isaiah 7:1-9",
+      "summary": "Damascus and Samaria besiege Jerusalem; King Ahaz appeals to Tiglath-pileser III of Assyria, triggering Damascus's fall."
+    },
+    {
+      "id": "b-586-siege",
+      "era": "Empires & Roman Era",
+      "name": "Nebuchadnezzar's Final Siege of Jerusalem",
+      "dateLabel": "589–586 BC",
+      "year": -586,
+      "lat": 31.7767,
+      "lon": 35.2345,
+      "color": "#dc2626",
+      "ref": "2 Kings 25:1-10; Jeremiah 39:1-8",
+      "summary": "18-month Babylonian siege breaches the northern wall, burns Solomon's Temple, and launches the Babylonian Exile."
+    },
+    {
+      "id": "b-elasa",
+      "era": "Empires & Roman Era",
+      "name": "Battle of Elasa (Judas Maccabeus)",
+      "dateLabel": "160 BC",
+      "year": -160,
+      "lat": 31.883,
+      "lon": 35.145,
+      "color": "#38bdf8",
+      "ref": "Daniel 11:32-35",
+      "summary": "Judas Maccabeus fights his final battle against Seleucid general Bacchides during the Maccabean struggle."
+    },
+    {
+      "id": "b-pompey",
+      "era": "Empires & Roman Era",
+      "name": "Pompey's Capture of Jerusalem",
+      "dateLabel": "63 BC",
+      "year": -63,
+      "lat": 31.778,
+      "lon": 35.2355,
+      "color": "#ef4444",
+      "ref": "Daniel 2:40; Luke 2:1",
+      "summary": "Roman general Pompey storms the Temple Mount on a Sabbath, bringing Judea under Roman dominion."
+    },
+    {
+      "id": "b-titus-ad70",
+      "era": "Empires & Roman Era",
+      "name": "First Jewish War & Titus's Siege of Jerusalem",
+      "dateLabel": "AD 66–73",
+      "year": 70,
+      "lat": 31.7781,
+      "lon": 35.2354,
+      "color": "#ff3b5c",
+      "ref": "Luke 21:20-24; Matthew 24:1-2",
+      "summary": "Roman legions X Fretensis, XII Fulminata, V Macedonica & XV Apollinaris besiege Jerusalem, destroy Herod's Temple (AD 70), and take Masada (AD 73)."
+    },
+    {
+      "id": "b-barkokhba",
+      "era": "Empires & Roman Era",
+      "name": "Bar Kokhba Revolt (Betar)",
+      "dateLabel": "AD 132–135",
+      "year": 135,
+      "lat": 31.729,
+      "lon": 35.135,
+      "color": "#9333ea",
+      "ref": "Luke 21:24",
+      "summary": "Final Judean uprising against Emperor Hadrian crushed at the fortress of Betar southwest of Jerusalem."
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-joshua",
+      "name": "Joshua's Conquest & Jericho Siege",
+      "dateLabel": "c. 1406–1400 BC",
+      "color": "#22c55e",
+      "ref": "Joshua 3:14-17; 6:1-20; 10:1-14; 11:1-11",
+      "camera": {
+        "lat": 32.15,
+        "lon": 35.3,
+        "height": 340000
+      },
+      "steps": [
+        {
+          "label": "Step 1: Crossing the Jordan (Shittim → Gilgal)",
+          "type": "attack",
+          "color": "#22c55e",
+          "ref": "Joshua 3:14-17",
+          "from": [
+            35.65,
+            31.85
+          ],
+          "to": [
+            35.48,
+            31.87
+          ],
+          "note": "Ark of the Covenant halts the flooded Jordan; Israel camps at Gilgal."
+        },
+        {
+          "label": "Step 2: Siege & Fall of Jericho",
+          "type": "attack",
+          "color": "#ef4444",
+          "ref": "Joshua 6:1-20",
+          "from": [
+            35.48,
+            31.87
+          ],
+          "to": [
+            35.444,
+            31.871
+          ],
+          "note": "Seven-day march; walls fall inward and the fortress guarding the Jordan ascent is taken."
+        },
+        {
+          "label": "Step 3: Central Wedge (Ai & Bethel)",
+          "type": "attack",
+          "color": "#f59e0b",
+          "ref": "Joshua 8:1-29",
+          "from": [
+            35.444,
+            31.871
+          ],
+          "to": [
+            35.26,
+            31.92
+          ],
+          "note": "Ambush splits Canaan in half along the central hill country."
+        },
+        {
+          "label": "Step 4: Southern Coalition Pursuit (Gibeon → Beth-horon → Azekah)",
+          "type": "attack",
+          "color": "#38bdf8",
+          "ref": "Joshua 10:6-14",
+          "from": [
+            35.184,
+            31.849
+          ],
+          "to": [
+            34.93,
+            31.7
+          ],
+          "note": "All-night march from Gilgal; hailstorm and long day rout the five Amorite kings."
+        },
+        {
+          "label": "Step 5: Northern Campaign (Waters of Merom → Hazor)",
+          "type": "attack",
+          "color": "#a855f7",
+          "ref": "Joshua 11:1-11",
+          "from": [
+            35.48,
+            31.87
+          ],
+          "to": [
+            35.568,
+            33.017
+          ],
+          "note": "Surprise strike shatters Jabin's chariot coalition and burns Hazor."
+        }
+      ]
+    },
+    {
+      "id": "camp-gideon",
+      "name": "Gideon's Night Attack & Midianite Rout",
+      "dateLabel": "c. 1162 BC",
+      "color": "#38bdf8",
+      "ref": "Judges 7:1-25; 8:4-12",
+      "camera": {
+        "lat": 32.55,
+        "lon": 35.55,
+        "height": 260000
+      },
+      "steps": [
+        {
+          "label": "Step 1: Testing at Spring of Harod (300 Men)",
+          "type": "attack",
+          "color": "#38bdf8",
+          "ref": "Judges 7:1-8",
+          "from": [
+            35.355,
+            32.55
+          ],
+          "to": [
+            35.35,
+            32.61
+          ],
+          "note": "Gideon reduces 32,000 troops to 300 men overlooking the Midianite camp by the Hill of Moreh."
+        },
+        {
+          "label": "Step 2: Three-Company Night Encircling",
+          "type": "attack",
+          "color": "#f59e0b",
+          "ref": "Judges 7:16-21",
+          "from": [
+            35.35,
+            32.61
+          ],
+          "to": [
+            35.365,
+            32.62
+          ],
+          "note": "Smashed pitchers, blazing torches, and 300 trumpets throw Midian into panic."
+        },
+        {
+          "label": "Step 3: Midianite Retreat toward Beth-shittah & Abel-meholah",
+          "type": "retreat",
+          "color": "#f43f5e",
+          "ref": "Judges 7:22",
+          "from": [
+            35.365,
+            32.62
+          ],
+          "to": [
+            35.54,
+            32.38
+          ],
+          "note": "Midianites flee southeast down the Jezreel Valley toward the Jordan fords."
+        },
+        {
+          "label": "Step 4: Pursuit across the Jordan (Succoth → Penuel → Karkor)",
+          "type": "attack",
+          "color": "#22c55e",
+          "ref": "Judges 8:4-12",
+          "from": [
+            35.54,
+            32.38
+          ],
+          "to": [
+            36.05,
+            32.15
+          ],
+          "note": "Faint yet pursuing, Gideon captures Zebah and Zalmunna in Transjordan."
+        }
+      ]
+    },
+    {
+      "id": "camp-david",
+      "name": "David's Ammonite & Aramean Campaigns",
+      "dateLabel": "1000–998 BC",
+      "color": "#eab308",
+      "ref": "2 Samuel 10:6-19; 12:26-31",
+      "camera": {
+        "lat": 32.3,
+        "lon": 35.9,
+        "height": 420000
+      },
+      "steps": [
+        {
+          "label": "Step 1: Joab Marches from Jerusalem to Medeba / Rabbah",
+          "type": "attack",
+          "color": "#eab308",
+          "ref": "2 Samuel 10:7-8",
+          "from": [
+            35.235,
+            31.777
+          ],
+          "to": [
+            35.79,
+            31.72
+          ],
+          "note": "Israel's elite force crosses the Jordan to confront the Ammonite-Syrian alliance."
+        },
+        {
+          "label": "Step 2: Two-Front Breakout (Joab vs. Aram, Abishai vs. Ammon)",
+          "type": "attack",
+          "color": "#22c55e",
+          "ref": "2 Samuel 10:9-14",
+          "from": [
+            35.79,
+            31.72
+          ],
+          "to": [
+            35.91,
+            31.95
+          ],
+          "note": "Syrians break first; Ammonites retreat inside the walls of Rabbah."
+        },
+        {
+          "label": "Step 3: David Defeats Hadadezer at Helam",
+          "type": "attack",
+          "color": "#38bdf8",
+          "ref": "2 Samuel 10:15-19",
+          "from": [
+            35.235,
+            31.777
+          ],
+          "to": [
+            36.08,
+            32.75
+          ],
+          "note": "David personally leads all Israel across the Jordan and shatters the Aramean chariot army."
+        },
+        {
+          "label": "Step 4: Capture of Rabbah (Amman)",
+          "type": "attack",
+          "color": "#ef4444",
+          "ref": "2 Samuel 12:26-31",
+          "from": [
+            35.8,
+            31.9
+          ],
+          "to": [
+            35.911,
+            31.954
+          ],
+          "note": "Joab takes the royal water city and summons David to receive the crown."
+        }
+      ]
+    },
+    {
+      "id": "camp-babylon-586",
+      "name": "Nebuchadnezzar's Final Siege of Jerusalem",
+      "dateLabel": "589–586 BC",
+      "color": "#dc2626",
+      "ref": "2 Kings 25:1-10; Jeremiah 34:7; 39:1-8",
+      "camera": {
+        "lat": 32.8,
+        "lon": 36.2,
+        "height": 850000
+      },
+      "steps": [
+        {
+          "label": "Step 1: Babylonian Staging at Riblah (Syria)",
+          "type": "attack",
+          "color": "#f59e0b",
+          "ref": "2 Kings 25:6",
+          "from": [
+            36.56,
+            34.45
+          ],
+          "to": [
+            35.235,
+            31.777
+          ],
+          "note": "Nebuchadnezzar's field headquarters at Riblah directs the southern invasion."
+        },
+        {
+          "label": "Step 2: Shephelah Fortresses Fall (Lachish & Azekah)",
+          "type": "attack",
+          "color": "#ef4444",
+          "ref": "Jeremiah 34:7",
+          "from": [
+            34.93,
+            31.7
+          ],
+          "to": [
+            34.849,
+            31.565
+          ],
+          "note": "Lachish Ostraca record the last signal fires before Jerusalem stands alone."
+        },
+        {
+          "label": "Step 3: 18-Month Siege & Breach of Jerusalem (586 BC)",
+          "type": "attack",
+          "color": "#dc2626",
+          "ref": "2 Kings 25:1-4",
+          "from": [
+            34.849,
+            31.565
+          ],
+          "to": [
+            35.235,
+            31.777
+          ],
+          "note": "Famine grips the city; Babylonian troops breach the northern wall on Tammuz 9."
+        },
+        {
+          "label": "Step 4: Zedekiah's Flight toward Jericho & Capture",
+          "type": "retreat",
+          "color": "#9333ea",
+          "ref": "2 Kings 25:4-7",
+          "from": [
+            35.235,
+            31.777
+          ],
+          "to": [
+            35.444,
+            31.871
+          ],
+          "note": "Zedekiah flees by night toward the Arabah, is captured on the plains of Jericho, and marched to Riblah."
+        }
+      ]
+    },
+    {
+      "id": "camp-titus-70",
+      "name": "Titus's Roman Siege of Jerusalem (AD 66–73)",
+      "dateLabel": "AD 66–73",
+      "color": "#ff3b5c",
+      "ref": "Luke 21:20-24; Matthew 24:1-2",
+      "camera": {
+        "lat": 32,
+        "lon": 35.15,
+        "height": 320000
+      },
+      "steps": [
+        {
+          "label": "Step 1: Roman Advance from Caesarea & Galilee",
+          "type": "attack",
+          "color": "#f59e0b",
+          "ref": "Luke 21:20",
+          "from": [
+            34.892,
+            32.5
+          ],
+          "to": [
+            35.235,
+            31.81
+          ],
+          "note": "Vespasian and Titus subdue Galilee and converge on Jerusalem with four legions."
+        },
+        {
+          "label": "Step 2: Legio X Fretensis Encamps on Mount of Olives",
+          "type": "attack",
+          "color": "#ef4444",
+          "ref": "Luke 19:43-44",
+          "from": [
+            35.444,
+            31.871
+          ],
+          "to": [
+            35.245,
+            31.778
+          ],
+          "note": "Siege wall (circumvallation) encircles Jerusalem exactly as Christ foretold."
+        },
+        {
+          "label": "Step 3: Antonia Fortress & Temple Destroyed (Aug AD 70)",
+          "type": "attack",
+          "color": "#dc2626",
+          "ref": "Matthew 24:2",
+          "from": [
+            35.235,
+            31.81
+          ],
+          "to": [
+            35.2354,
+            31.7781
+          ],
+          "note": "Herod's Temple is burned; not one stone left upon another."
+        },
+        {
+          "label": "Step 4: Final Siege of Masada (AD 73)",
+          "type": "attack",
+          "color": "#9333ea",
+          "ref": "Luke 21:24",
+          "from": [
+            35.2354,
+            31.7781
+          ],
+          "to": [
+            35.3536,
+            31.3156
+          ],
+          "note": "Legio X Fretensis builds the giant siege ramp to take Masada overlooking the Dead Sea."
+        }
+      ]
+    }
+  ]
+}

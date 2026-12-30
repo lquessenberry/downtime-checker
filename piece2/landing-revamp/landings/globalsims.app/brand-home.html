@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Sims | Full Hazard, Impact, and Scenarios</title>
+  <meta name="description" content="Run storm, earth, impact, nuclear, outbreak, and chem/bio simulations as layered scenarios.">
+  <meta name="keywords" content="scenarios, storms, earthquake, hurricane, flood, wildfire">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://globalsims.app/">
+  <meta property="og:title" content="Global Sims | Full Hazard, Impact, and Scenarios">
+  <meta property="og:description" content="Run storm, earth, impact, nuclear, outbreak, and chem/bio simulations as layered scenarios.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://globalsims.app/">
+  <meta property="og:image" content="https://globalsims.app/og/globalsims.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Global Sims | Full Hazard, Impact, and Scenarios">
+  <meta name="twitter:description" content="Run storm, earth, impact, nuclear, outbreak, and chem/bio simulations as layered scenarios.">
+  <meta name="twitter:image" content="https://globalsims.app/og/globalsims.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Global Apps",
+      "url": "https://globalsims.app"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Global Sims",
+      "url": "https://globalsims.app"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Global Sims",
+      "url": "https://globalsims.app",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "Run storm, earth, impact, nuclear, outbreak, and chem/bio simulations as layered scenarios.",
+      "softwareVersion": "1.0",
+      "author": {
+        "@type": "Organization",
+        "name": "Global Apps"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do I do first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick a storm, a quake, or an impact, and let that layer run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What else is in the set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nuclear, disease, and chemical and biological models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No trial on this site yet. Request a preview on this page. The address stays in the browser. No mail is sent, and no account is created."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #0F766E;
+      --primary: #38BDF8;
+      --accent: #F97316;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --glass: rgba(15, 118, 110, 0.35);
+      --glow: rgba(56, 189, 248, 0.22);
+      --line: rgba(255, 255, 255, 0.12);
+      --radius: 16px;
+      --radius-btn: 12px;
+    
+      --accent-line: #F97316;
+    }
+
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body { margin: 0; background: #05070d; color: var(--text); font: 18px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .fold { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #05070d; }
+    .visual { position: absolute; inset: 0 0 0 32%; z-index: 0; }
+    .visual .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
+    .visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #05070d 0%, rgba(5,7,13,.88) 16%, rgba(5,7,13,.28) 38%, rgba(5,7,13,0) 62%); }
+    .nav { position: relative; z-index: 3; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; padding: 1.05rem 2.4rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; color: var(--text); text-decoration: none; font-weight: 650; letter-spacing: .04em; font-size: .92rem; white-space: nowrap; }
+    .mark { width: 26px; height: 26px; flex: none; }
+    .links { display: flex; justify-content: center; gap: 1.75rem; }
+    .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: .35rem; }
+    .signin { color: var(--text); text-decoration: none; font-size: .95rem; padding: .45rem .8rem; white-space: nowrap; }
+    .open { color: var(--text); text-decoration: none; padding: .48rem .95rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); font-size: .95rem; white-space: nowrap; }
+    .hero { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; min-height: 0; }
+    .copy { width: min(44rem, 54vw); padding: 1.2rem 1.5rem 3.2rem 4.2vw; }
+    .copy h1 { margin: 0; font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif; font-weight: 500; font-size: clamp(2.8rem, 4.45vw, 4.35rem); line-height: .98; letter-spacing: -.03em; }
+    .copy h1 span { display: block; }
+    .copy h1 .accent { color: var(--accent-line); }
+    .sub { max-width: 34rem; margin: 1.15rem 0 1.35rem; color: color-mix(in srgb, var(--text) 82%, #94A3B8); font-size: 1.05rem; }
+    .trial-card { width: min(26rem, 100%); padding: 1.25rem 1.25rem 1.15rem; background: var(--glass); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,.35), 0 0 28px var(--glow); }
+    .trial-card h2 { margin: 0 0 .35rem; font-size: 1.35rem; letter-spacing: -.02em; font-weight: 600; font-family: system-ui, sans-serif; }
+    .trial-card p { margin: 0 0 .9rem; color: var(--muted); font-size: .95rem; }
+    form { display: flex; flex-direction: column; gap: .65rem; }
+    label { font-size: .78rem; color: var(--muted); }
+    input[type=email] { width: 100%; font: inherit; padding: .78rem .9rem; border-radius: var(--radius-btn); border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--text); }
+    #email-error { margin: 0; color: #FDBA74; font-size: .85rem; }
+    #email-error:empty, #preview-note[hidden] { display: none; }
+    .row { display: flex; flex-direction: column; gap: .55rem; }
+    button, .btn { font: inherit; font-weight: 650; text-align: center; text-decoration: none; padding: .78rem .95rem; border: 0; border-radius: var(--radius-btn); cursor: pointer; }
+    button[type=submit], a.btn:not(.ghost) { display: flex; justify-content: space-between; align-items: center; width: 100%; background: #F97316; color: #F8FAFC; }
+    button.later, a.btn.ghost { display: flex; justify-content: center; width: 100%; background: transparent; color: var(--text); border: 1px solid var(--line); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+    main { position: relative; z-index: 1; background: var(--bg); }
+    main section { padding: 4.5rem 1.25rem; border-top: 1px solid var(--line); }
+    .wrap { max-width: 68rem; margin: 0 auto; }
+    .kicker { margin: 0 0 .4rem; color: var(--muted); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    main h2 { margin: 0 0 .7rem; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    .lede { max-width: 40rem; margin: 0; color: var(--muted); }
+    .grid, .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+    .grid li, .faq li { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .grid h3, .faq h3 { margin: 0 0 .35rem; font-size: 1rem; }
+    .grid p, .faq p { margin: 0; color: var(--muted); font-size: .95rem; }
+    footer { position: relative; z-index: 1; padding: 1.4rem 1.25rem 2rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; background: var(--bg); border-top: 1px solid var(--line); }
+    footer a { color: var(--text); }
+    .again { max-width: 22rem; margin: 1.8rem 0 0; }
+    button[type=submit].ghost { background: transparent; color: var(--text); border: 1px solid var(--line); justify-content: center; }
+
+    .beats { display: flex; flex-direction: column; gap: 1.15rem; margin-top: 1.8rem; }
+    .beat { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: stretch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .beat:nth-child(even) .shot { order: 2; }
+    .beat.plain { grid-template-columns: 1fr; }
+    .shot { margin: 0; background: #05070d; }
+    .shot img { display: block; width: 100%; height: 100%; min-height: 16rem; max-height: 24rem; object-fit: cover; }
+    .say { padding: 1.45rem 1.5rem 1.55rem; display: flex; flex-direction: column; justify-content: center; }
+    .step { margin: 0 0 .4rem; color: var(--muted); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    .say h3 { margin: 0 0 .45rem; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+    .say p { margin: 0; color: var(--muted); max-width: 38rem; }
+    .funnel-card { max-width: 36rem; padding: 1.6rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .funnel-card .btn { max-width: 22rem; margin-top: 1.15rem; }
+    .funnel-card .alt { margin: .85rem 0 0; color: var(--muted); }
+    .funnel-card .alt a { color: var(--text); }
+    .brand-foot { position: relative; z-index: 1; background: var(--bg); border-top: 1px solid var(--line); padding: 2.4rem 1.25rem 2rem; color: var(--muted); }
+    .brand-foot .wrap { display: grid; gap: 1.35rem; }
+    .foot-brand { display: flex; align-items: center; gap: .65rem; color: var(--text); font-weight: 650; letter-spacing: .04em; text-decoration: none; }
+    .foot-brand .mark { width: 28px; height: 28px; }
+    .foot-line { margin: .45rem 0 0; max-width: 36rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: .7rem 1.3rem; margin: 0; padding: 0; list-style: none; }
+    .foot-links a { color: var(--text); }
+    @media (max-width: 980px) {
+      .nav { grid-template-columns: auto 1fr; padding: .75rem .7rem; gap: .35rem; }
+      .links { display: none; }
+      .brand { font-size: .78rem; letter-spacing: 0; gap: .4rem; }
+      .mark { width: 20px; height: 20px; }
+      .nav-actions { justify-self: end; }
+      .signin, .open { font-size: .78rem; }
+      .signin { padding: .4rem .35rem; }
+      .open { padding: .38rem .62rem; }
+      .visual { inset: 0; }
+      .visual::after { background: linear-gradient(180deg, rgba(5,7,13,.5), rgba(5,7,13,.84) 48%, #05070d 82%); }
+      .copy { width: auto; padding: 1.3rem 1rem 2.2rem; }
+      .copy h1 { font-size: clamp(2.05rem, 8.4vw, 3rem); }
+      .trial-card { width: 100%; }
+
+      .beat, .beat:nth-child(even) { grid-template-columns: 1fr; }
+      .beat:nth-child(even) .shot { order: 0; }
+      .shot img { max-height: 16rem; min-height: 12rem; }
+      .funnel-card .btn { max-width: none; }
+    }
+
+    /* Piece 2: product sections */
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .chips li { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .86rem; color: var(--text); background: var(--surface); }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin-top: 1.6rem; }
+    .cols article { padding: 1.05rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .cols h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+    .cols p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .cols ul { margin: .3rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+    .cols li { margin: .15rem 0; }
+    .note { margin: 1.3rem 0 0; color: var(--muted); max-width: 44rem; }
+    .subhead { margin: 1.8rem 0 0; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <section class="fold">
+    <div class="visual" aria-hidden="true">
+      <img class="plate" src="visuals/hero-globalsims.jpg" alt="">
+    </div>
+    <header class="nav">
+      <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/><path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Global Sims</a>
+      <nav class="links" aria-label="On this page">
+        <a href="#layers">The simulators</a>
+        <a href="#runs">What they model</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="signin" href="#ask">Request preview</a>
+        <a class="open" href="/index.html">Run scenario</a>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="copy">
+        <h1><span>Every shockwave,</span><span>modeled before</span><span class="accent">it hits.</span></h1>
+        <p class="sub">Toggle natural hazards, impact trajectories, and high-consequence scenarios on one map.</p>
+        <aside class="trial-card" id="ask">
+        <h2>Request a preview</h2>
+        <p>No account on this site yet. The address stays in this browser. No mail is sent.</p>
+        <form id="preview" novalidate onsubmit="event.preventDefault()">
+          <label for="email">Email for the preview list</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="Email for the preview list" aria-describedby="email-error">
+          <p id="email-error" role="alert"></p>
+          <div class="row">
+            <button type="submit">Request preview <span aria-hidden="true">→</span></button>
+            <a class="btn ghost" href="#layers">Inspect the layers</a>
+          </div>
+        </form>
+        <p id="preview-note" hidden>Noted on this page. No mail was sent, and no account was created.</p>
+        <p>Illustrative models only.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+    <main>
+    <section id="layers">
+      <div class="wrap">
+        <p class="kicker">Eleven simulators</p>
+        <h2>Pick a scenario and let it run on the globe.</h2>
+        <p class="lede">Each simulator is its own layer. Set the inputs, run it, and watch the footprint spread across terrain, coast, and cities.</p>
+<div class="cols">
+<article><h3>Storms and weather</h3><ul><li>Hurricane simulator</li><li>Tornado simulator</li><li>Wildfire simulator</li></ul></article>
+<article><h3>Earth and water</h3><ul><li>Earthquake simulator</li><li>Volcano simulator</li><li>Flood &amp; sea-level rise</li><li>Dam break</li></ul></article>
+<article><h3>Impact</h3><ul><li>Asteroid simulator</li></ul></article>
+<article><h3>High consequence</h3><ul><li>Nuke simulator</li><li>Disease simulator</li><li>Chemical &amp; biological weapons simulator</li></ul></article>
+</div>
+      </div>
+    </section>
+    <section id="runs">
+      <div class="wrap">
+        <p class="kicker">What they model</p>
+        <h2>Storm track, impact footprint, and spread.</h2>
+        <p class="lede">The models are schematic and built for learning: where an effect reaches, how far, and what sits inside it.</p>
+        <div class="beats">
+      <article class="beat">
+        <figure class="shot">
+          <img src="visuals/story-sims-volcano.jpg" alt="A volcanic plume rising from the limb of the Earth." style="object-position: 70% center">
+        </figure>
+        <div class="say">
+          <p class="step">Storms and earth</p>
+          <h3>A volcano, a hurricane track, a flood line.</h3>
+          <p>Storm simulators trace a path and wind field. Earthquake, volcano, and dam break draw rings and reach around a point. Flood and sea-level rise shows which ground goes under.</p>
+        </div>
+      </article>
+      <article class="beat plain">
+        <div class="say">
+          <p class="step">Impact</p>
+          <h3>An asteroid, from entry to footprint.</h3>
+          <p>Set the size and place, and the asteroid simulator draws the impact footprint and its reach.</p>
+        </div>
+      </article>
+      <article class="beat plain">
+        <div class="say">
+          <p class="step">High consequence</p>
+          <h3>Nuclear, disease, and chemical and biological models.</h3>
+          <p>Named plainly. The nuclear model draws effects radii, disease models spread, and the chemical and biological model shows a plume over the ground.</p>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+    <section id="access">
+      <div class="wrap">
+        <p class="kicker">Models</p>
+        <h2>Models, not warnings.</h2>
+        <p class="lede">Everything here is an illustrative model, not an official forecast. For real emergencies, follow official warnings.</p>
+
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap">
+        <p class="kicker">Questions</p>
+        <h2>If you're wondering</h2>
+        <ul class="faq">
+          <li><h3>What do I run first?</h3><p>Pick a storm, a quake, or an impact, and let that layer run.</p></li>
+          <li><h3>How many simulators are there?</h3><p>Eleven: asteroid, chemical and biological weapons, dam break, disease, earthquake, flood and sea-level rise, hurricane, nuclear, tornado, volcano, and wildfire.</p></li>
+          <li><h3>Is there a trial?</h3><p>No trial on this site yet. Request a preview on this page. The address stays in the browser. No mail is sent, and no account is created.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="funnel" id="next">
+      <div class="wrap">
+        <div class="funnel-card">
+          <p class="kicker">Next</p>
+          <h2>Run scenario</h2>
+          <p class="lede">Eleven simulators on one globe, from storms to impacts.</p>
+          <a class="btn" href="/index.html">Run scenario <span aria-hidden="true">→</span></a>
+          <p class="alt"><a href="#ask">Request a preview</a>. No mail is sent, and no account is created.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="brand-foot">
+    <div class="wrap">
+      <div>
+        <a class="foot-brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="3.2" fill="var(--accent-line)"/><path d="M5 16h22M16 5c3.2 3.4 3.2 18.6 0 22M16 5c-3.2 3.4-3.2 18.6 0 22" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Global Sims</a>
+        <p class="foot-line">Storm, earth, impact, and high-consequence models. Illustrative only.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/index.html">Run scenario</a></li>
+        <li><a href="#ask">Request preview</a></li>
+        <li><a href="#layers">The simulators</a></li>
+        <li><a href="#runs">What they model</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="/methodology/">Methodology</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".later").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = b.closest(".trial-card");
+        if (card) card.hidden = true;
+      });
+    });
+    var preview = document.getElementById("preview");
+    if (preview) {
+      preview.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = preview.querySelector("input[type=email]");
+        var err = document.getElementById("email-error");
+        var note = document.getElementById("preview-note");
+        if (!email || !email.checkValidity()) {
+          if (err) err.textContent = "Enter an email address to request a preview.";
+          if (note) note.hidden = true;
+          return;
+        }
+        if (err) err.textContent = "";
+        if (note) note.hidden = false;
+      });
+    }
+  </script>
+</body>
+</html>

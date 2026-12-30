@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_contact
+  - node.type.gs_subscription
+  - node.type.gs_contact
+id: node.gs_subscription.field_contact
+field_name: field_contact
+entity_type: node
+bundle: gs_subscription
+label: Contact
+description: The customer in the CRM. Sign-ups link it automatically.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_contact: gs_contact
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

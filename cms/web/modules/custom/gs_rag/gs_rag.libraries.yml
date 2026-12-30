@@ -1,0 +1,4 @@
+coverage:
+  css:
+    theme:
+      css/coverage.css: {}

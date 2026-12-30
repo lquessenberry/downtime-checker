@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_details
+  - node.type.gs_pin
+id: node.gs_pin.field_details
+field_name: field_details
+entity_type: node
+bundle: gs_pin
+label: Details line
+description: 'A second, shorter line shown under the summary on the pin&#039;s card, such as a notable fact or status. Optional. <span class="gs-more">Curated packs keep two text lines per pin, a summary and a details line, and the app shows them separately. Example: <code>Treasury and over 800 tombs. UNESCO site.</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

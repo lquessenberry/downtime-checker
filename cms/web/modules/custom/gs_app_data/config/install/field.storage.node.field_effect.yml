@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_effect
+field_name: field_effect
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: fireball
+    label: Fireball
+  - value: overpressure
+    label: Blast overpressure
+  - value: thermal
+    label: Thermal (burns)
+  - value: radiation
+    label: Prompt radiation
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,4 @@
+view gs staff pages:
+  title: 'View staff-only wiki and help pages'
+permission_callbacks:
+  - \Drupal\gs_privacy\Privacy::permissions

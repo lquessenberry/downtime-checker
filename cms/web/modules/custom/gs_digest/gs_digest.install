@@ -1,0 +1,466 @@
+<?php
+
+/**
+ * @file
+ * Install and additive schema update hooks for gs_digest.
+ *
+ * Only creates fielded Drupal entities on the control plane (sites/default).
+ * Brand multisites read the canonical entities read-only from /data/db/gs.sqlite.
+ */
+
+declare(strict_types=1);
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\gs_digest\DomainRegistry;
+use Drupal\node\Entity\NodeType;
+use Drupal\taxonomy\Entity\Term;
+use Drupal\taxonomy\Entity\Vocabulary;
+
+/**
+ * Implements hook_install().
+ */
+function gs_digest_install(): void {
+  if (DomainRegistry::isControlPlane()) {
+    gs_digest_ensure_schema();
+  }
+}
+
+/**
+ * Ensure fielded digest and wiki schema exists on the control plane.
+ */
+function gs_digest_update_11001(): string {
+  if (!DomainRegistry::isControlPlane()) {
+    return 'Skipped schema creation on brand multisite (reads control plane).';
+  }
+  return gs_digest_ensure_schema();
+}
+
+/**
+ * Idempotently creates taxonomies, node types, fields, and seed terms.
+ */
+function gs_digest_ensure_schema(): string {
+  $created = [];
+
+  // 1. Vocabularies.
+  $vocabs = [
+    'gs_app_domain' => ['name' => 'App domain', 'description' => 'One term per Global Status family domain/app (9 total).'],
+    'gs_wiki_entry_type' => ['name' => 'Wiki entry type', 'description' => 'Classification for extracted wiki nouns, actions, events, and places.'],
+  ];
+  foreach ($vocabs as $vid => $meta) {
+    if (!Vocabulary::load($vid)) {
+      Vocabulary::create(['vid' => $vid, 'name' => $meta['name'], 'description' => $meta['description']])->save();
+      $created[] = "vocab:$vid";
+    }
+  }
+
+  // Ensure taxonomy fields on gs_app_domain.
+  $domainFields = [
+    ['field_domain_host', 'string', 'Domain host', 1, ['max_length' => 128]],
+    ['field_brand_label', 'string', 'Brand label', 1, ['max_length' => 128]],
+    ['field_map_mode', 'list_string', 'Map mode', 1, ['allowed_values' => ['globe' => '3D Globe (Cesium)', 'flat_map' => 'Flat Map (azimuthal)']]],
+    ['field_globe_base_url', 'string', 'App base URL', 1, ['max_length' => 255]],
+    ['field_brand_group', 'list_string', 'Brand group', 1, ['allowed_values' => ['globalstatus' => 'Global Status', 'quietearth' => 'Quiet Earth']]],
+  ];
+  foreach ($domainFields as [$name, $type, $label, $card, $settings]) {
+    gs_digest_ensure_field('taxonomy_term', 'gs_app_domain', $name, $type, $label, $card, $settings);
+  }
+
+  // Seed 9 app domain terms.
+  $termStorage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach (DomainRegistry::DOMAINS as $host => $meta) {
+    $existing = $termStorage->loadByProperties(['vid' => 'gs_app_domain', 'field_domain_host' => $host]);
+    if (!$existing) {
+      $term = Term::create([
+        'vid' => 'gs_app_domain',
+        'name' => $meta['label'],
+        'description' => ['value' => $meta['tagline'], 'format' => 'plain_text'],
+        'field_domain_host' => $host,
+        'field_brand_label' => $meta['label'],
+        'field_map_mode' => $meta['map_mode'],
+        'field_globe_base_url' => 'https://' . $host . '/',
+        'field_brand_group' => $meta['brand'],
+      ]);
+      $term->save();
+      $created[] = "domain:$host";
+    }
+  }
+
+  // Seed wiki entry type terms.
+  foreach (DomainRegistry::ENTRY_TYPES as $slug => $label) {
+    $existing = $termStorage->loadByProperties(['vid' => 'gs_wiki_entry_type', 'name' => $label]);
+    if (!$existing) {
+      $term = Term::create([
+        'vid' => 'gs_wiki_entry_type',
+        'name' => $label,
+        'description' => ['value' => $slug, 'format' => 'plain_text'],
+      ]);
+      $term->save();
+      $created[] = "entry_type:$slug";
+    }
+  }
+
+  // 2. Content types: gs_digest_entry (structured update item) and gs_news_digest (daily digest).
+  $nodeTypes = [
+    'gs_digest_entry' => [
+      'name' => 'Digest entry',
+      'description' => 'Structured update item (PR/commit, summary, framing note, wiki/layer/pin references, and globe deep links) attached to one or more daily news digests.',
+    ],
+    'gs_news_digest' => [
+      'name' => 'News digest',
+      'description' => 'Daily per-domain news digest combining one America/Chicago calendar day of updates into structured digest entries with cross-linked wiki pages.',
+    ],
+  ];
+  foreach ($nodeTypes as $type => $meta) {
+    if (!NodeType::load($type)) {
+      NodeType::create([
+        'type' => $type,
+        'name' => $meta['name'],
+        'description' => $meta['description'],
+        'new_revision' => TRUE,
+        'preview_mode' => 0,
+        'display_submitted' => FALSE,
+      ])->save();
+      $created[] = "type:$type";
+    }
+  }
+
+  // 3. Shared/specific fields on gs_digest_entry.
+  $entryFields = [
+    ['field_app_domains', 'entity_reference', 'App domains', -1, ['target_type' => 'taxonomy_term'], ['handler_settings' => ['target_bundles' => ['gs_app_domain' => 'gs_app_domain']]]],
+    ['field_digest_date', 'string', 'Digest date (CT)', 1, ['max_length' => 16]],
+    ['field_pr_number', 'integer', 'PR number', 1, []],
+    ['field_commit_sha', 'string', 'Commit SHA', 1, ['max_length' => 64]],
+    ['field_committed_at', 'string', 'Committed at (ISO)', 1, ['max_length' => 40]],
+    ['field_signal_id', 'string', 'Signal ID', 1, ['max_length' => 128]],
+    ['field_update_kind', 'list_string', 'Update kind', 1, ['allowed_values' => [
+      'new_layer' => 'New layer',
+      'new_feature' => 'New feature',
+      'content_update' => 'Content update',
+      'data_source' => 'Data source',
+      'ui_ux' => 'UI / UX',
+    ]]],
+    ['field_summary', 'text_long', 'Summary', 1, []],
+    ['field_framing_note', 'text_long', 'Framing / editorial note', 1, []],
+    ['field_wiki_entries', 'entity_reference', 'Wiki entries', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_wiki_page' => 'gs_wiki_page']]]],
+    ['field_layers', 'entity_reference', 'Layers', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_layer' => 'gs_layer']]]],
+    ['field_pins', 'entity_reference', 'Pins', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_pin' => 'gs_pin']]]],
+    ['field_globe_links', 'link', 'Globe deep links', -1, [], ['link_type' => 16, 'title' => 1]],
+    ['field_source_url', 'link', 'Source commit / PR', 1, [], ['link_type' => 16, 'title' => 1]],
+    ['field_editorial_locked', 'boolean', 'Editorial lock (preserve manual edits)', 1, []],
+    ['field_auto_generated', 'boolean', 'Auto-generated', 1, []],
+  ];
+  foreach ($entryFields as $f) {
+    [$name, $type, $label, $card, $storageSettings, $fieldSettings] = array_pad($f, 6, []);
+    gs_digest_ensure_field('node', 'gs_digest_entry', $name, $type, $label, $card, $storageSettings, $fieldSettings);
+  }
+
+  // 4. Fields on gs_news_digest.
+  $digestFields = [
+    ['field_machine_name', 'string', 'Machine name / slug', 1, ['max_length' => 160]],
+    ['field_app_domain', 'entity_reference', 'App domain', 1, ['target_type' => 'taxonomy_term'], ['handler_settings' => ['target_bundles' => ['gs_app_domain' => 'gs_app_domain']]]],
+    ['field_digest_date', 'string', 'Digest date (CT)', 1, ['max_length' => 16]],
+    ['field_headline', 'string', 'Headline', 1, ['max_length' => 255]],
+    ['field_deck', 'text_long', 'Digest lead / overview', 1, []],
+    ['field_digest_entries', 'entity_reference', 'Digest entries', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_digest_entry' => 'gs_digest_entry']]]],
+    ['field_wiki_entries', 'entity_reference', 'Wiki entries referenced', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_wiki_page' => 'gs_wiki_page']]]],
+    ['field_layers', 'entity_reference', 'Layers referenced', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_layer' => 'gs_layer']]]],
+    ['field_pins', 'entity_reference', 'Pins referenced', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_pin' => 'gs_pin']]]],
+    ['field_globe_links', 'link', 'Globe deep links', -1, [], ['link_type' => 16, 'title' => 1]],
+    ['field_editorial_notes', 'text_long', 'Editorial notes', 1, []],
+    ['field_content_item', 'entity_reference', 'Related marketing draft', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_content_item' => 'gs_content_item']]]],
+    ['field_publication_state', 'list_string', 'Publication state', 1, ['allowed_values' => [
+      'staging_backlog' => 'Staging backlog (no email sent)',
+      'draft' => 'Draft',
+      'review' => 'In review',
+      'published' => 'Published',
+      'archived' => 'Archived',
+    ]]],
+    ['field_editorial_locked', 'boolean', 'Editorial lock (preserve manual edits)', 1, []],
+    ['field_auto_generated', 'boolean', 'Auto-generated', 1, []],
+    ['field_update_count', 'integer', 'Update count', 1, []],
+    ['field_last_signal_sha', 'string', 'Last signal SHA', 1, ['max_length' => 64]],
+  ];
+  foreach ($digestFields as $f) {
+    [$name, $type, $label, $card, $storageSettings, $fieldSettings] = array_pad($f, 6, []);
+    gs_digest_ensure_field('node', 'gs_news_digest', $name, $type, $label, $card, $storageSettings, $fieldSettings);
+  }
+
+  // 5. Additive extension of existing gs_wiki_page (NEVER touches pyrateradio-* or ops-* content).
+  if (NodeType::load('gs_wiki_page')) {
+    $ws = FieldStorageConfig::loadByName('node', 'field_wiki_space');
+    if ($ws) {
+      $allowed = (array) $ws->getSetting('allowed_values');
+      if (!isset($allowed['app_reference'])) {
+        $allowed['app_reference'] = 'App reference (entities, actions & places)';
+        $ws->setSetting('allowed_values', $allowed);
+        $ws->save();
+        $created[] = 'wiki_space:app_reference';
+      }
+    }
+    $wikiFields = [
+      ['field_app_domains', 'entity_reference', 'App domains', -1, ['target_type' => 'taxonomy_term'], ['handler_settings' => ['target_bundles' => ['gs_app_domain' => 'gs_app_domain']]]],
+      ['field_wiki_entry_type', 'entity_reference', 'Entry type', 1, ['target_type' => 'taxonomy_term'], ['handler_settings' => ['target_bundles' => ['gs_wiki_entry_type' => 'gs_wiki_entry_type']]]],
+      ['field_layers', 'entity_reference', 'App layers', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_layer' => 'gs_layer']]]],
+      ['field_pins', 'entity_reference', 'App pins', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_pin' => 'gs_pin']]]],
+      ['field_globe_links', 'link', 'Globe deep links', -1, [], ['link_type' => 16, 'title' => 1]],
+      ['field_news_digests', 'entity_reference', 'News digests', -1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_news_digest' => 'gs_news_digest']]]],
+      ['field_source_commits', 'string', 'Source PRs / commits', -1, ['max_length' => 128]],
+      ['field_geo_lat', 'float', 'Latitude', 1, []],
+      ['field_geo_lon', 'float', 'Longitude', 1, []],
+      ['field_framing_note', 'text_long', 'Framing / editorial note', 1, []],
+      ['field_editorial_locked', 'boolean', 'Editorial lock (preserve manual edits)', 1, []],
+      ['field_auto_generated', 'boolean', 'Auto-generated', 1, []],
+      ['field_link_precision', 'list_string', 'Globe link precision', 1, ['allowed_values' => [
+        'camera_and_layer' => 'Camera + layer',
+        'layer_only' => 'Layer only',
+        'camera_only' => 'Camera only',
+        'app_root_fallback' => 'App root fallback',
+      ]]],
+    ];
+    foreach ($wikiFields as $f) {
+      [$name, $type, $label, $card, $storageSettings, $fieldSettings] = array_pad($f, 6, []);
+      gs_digest_ensure_field('node', 'gs_wiki_page', $name, $type, $label, $card, $storageSettings, $fieldSettings);
+    }
+  }
+
+  // 6. Optional back-link on gs_content_item if present.
+  if (NodeType::load('gs_content_item')) {
+    gs_digest_ensure_field(
+      'node',
+      'gs_content_item',
+      'field_news_digest',
+      'entity_reference',
+      'News digest',
+      1,
+      ['target_type' => 'node'],
+      ['handler_settings' => ['target_bundles' => ['gs_news_digest' => 'gs_news_digest']]]
+    );
+  }
+
+  // 7. Ensure clean default entity form displays so editors can inspect/edit fields.
+  gs_digest_ensure_form_display('gs_digest_entry', array_column($entryFields, 0));
+  gs_digest_ensure_form_display('gs_news_digest', array_column($digestFields, 0));
+
+  gs_digest_ensure_wiki_reference_schema();
+  return 'gs_digest schema ensured (' . (count($created) ? implode(', ', $created) : 'already current') . ').';
+}
+
+/**
+ * Helper to create field storage + field config idempotently.
+ */
+function gs_digest_ensure_field(
+  string $entityType,
+  string $bundle,
+  string $fieldName,
+  string $type,
+  string $label,
+  int $cardinality = 1,
+  array $storageSettings = [],
+  array $fieldSettings = [],
+): void {
+  // Skip node references whose target bundle does not exist on this site.
+  if ($type === 'entity_reference' && ($storageSettings['target_type'] ?? '') === 'node') {
+    $targets = $fieldSettings['handler_settings']['target_bundles'] ?? [];
+    foreach ($targets as $t) {
+      if (!NodeType::load($t)) {
+        return;
+      }
+    }
+  }
+  if (!FieldStorageConfig::loadByName($entityType, $fieldName)) {
+    FieldStorageConfig::create([
+      'field_name' => $fieldName,
+      'entity_type' => $entityType,
+      'type' => $type,
+      'cardinality' => $cardinality,
+      'settings' => $storageSettings,
+    ])->save();
+  }
+  if (!FieldConfig::loadByName($entityType, $bundle, $fieldName)) {
+    FieldConfig::create([
+      'field_name' => $fieldName,
+      'entity_type' => $entityType,
+      'bundle' => $bundle,
+      'label' => $label,
+      'settings' => $fieldSettings,
+    ])->save();
+  }
+}
+
+/**
+ * Helper to ensure form display exposes fields cleanly.
+ */
+function gs_digest_ensure_form_display(string $bundle, array $fieldNames): void {
+  $repo = \Drupal::service('entity_display.repository');
+  $form = $repo->getFormDisplay('node', $bundle, 'default');
+  $weight = 10;
+  foreach ($fieldNames as $name) {
+    if (!FieldConfig::loadByName('node', $bundle, $name)) {
+      continue;
+    }
+    if ($form->getComponent($name) === NULL) {
+      $form->setComponent($name, ['weight' => $weight]);
+    }
+    $weight += 5;
+  }
+  $form->save();
+}
+
+
+/**
+ * Add fielded gs_wiki_reference content type for map screenshots & app links.
+ */
+function gs_digest_update_11002(): string {
+  if (!DomainRegistry::isControlPlane()) {
+    return 'Skipped gs_wiki_reference schema creation on brand multisite (reads control plane).';
+  }
+  return gs_digest_ensure_wiki_reference_schema();
+}
+
+/**
+ * Idempotently creates the gs_wiki_reference bundle and fields.
+ */
+function gs_digest_ensure_wiki_reference_schema(): string {
+  $created = [];
+  if (!NodeType::load('gs_wiki_reference')) {
+    NodeType::create([
+      'type' => 'gs_wiki_reference',
+      'name' => 'Wiki map reference',
+      'description' => 'One app /globe link and map screenshot for a wiki entry.',
+    ])->save();
+    $created[] = 'gs_wiki_reference';
+  }
+  $refFields = [
+    ['field_wiki_page', 'entity_reference', 'Wiki page', 1, ['target_type' => 'node'], ['handler_settings' => ['target_bundles' => ['gs_wiki_page' => 'gs_wiki_page']]]],
+    ['field_wiki_slug', 'string', 'Wiki slug', 1, ['max_length' => 191]],
+    ['field_app_domain', 'entity_reference', 'App domain', 1, ['target_type' => 'taxonomy_term'], ['handler_settings' => ['target_bundles' => ['gs_app_domain' => 'gs_app_domain']]]],
+    ['field_globe_url', 'link', 'App /globe URL', 1, [], ['link_type' => 16, 'title' => 1]],
+    ['field_capture_url', 'string', 'Capture URL (embed=1)', 1, ['max_length' => 1024]],
+    ['field_capture_key', 'string', 'Capture dedupe key', 1, ['max_length' => 64]],
+    ['field_screenshot', 'image', 'Map screenshot', 1, ['uri_scheme' => 'public'], [
+      'file_directory' => 'wiki-refs',
+      'file_extensions' => 'webp png jpg jpeg',
+      'alt_field' => TRUE,
+      'alt_field_required' => FALSE,
+      'title_field' => FALSE,
+    ]],
+    ['field_screenshot_hash', 'string', 'Screenshot SHA-256', 1, ['max_length' => 64]],
+    ['field_capture_status', 'string', 'Capture status', 1, ['max_length' => 32]],
+    ['field_capture_error', 'string_long', 'Capture error / reason', 1],
+    ['field_capture_mode', 'string', 'Capture mode', 1, ['max_length' => 32]],
+    ['field_toggle_key', 'string', 'Interactive toggle key', 1, ['max_length' => 128]],
+    ['field_captured_at', 'timestamp', 'Captured at', 1],
+    ['field_link_title', 'string', 'Link title', 1, ['max_length' => 255]],
+    ['field_editorial_locked', 'boolean', 'Editorial lock', 1],
+    ['field_sort_delta', 'integer', 'Display order', 1],
+  ];
+  foreach ($refFields as $f) {
+    [$name, $type, $label, $card, $storageSettings, $fieldSettings] = array_pad($f, 6, []);
+    gs_digest_ensure_field('node', 'gs_wiki_reference', $name, $type, $label, $card, $storageSettings, $fieldSettings);
+  }
+  gs_digest_ensure_form_display('gs_wiki_reference', array_column($refFields, 0));
+  return 'gs_wiki_reference schema ensured (' . (count($created) ? implode(', ', $created) : 'already current') . ').';
+}
+
+
+/**
+ * Backfill gs_wiki_reference.field_app_domain term refs and unpublish duplicates.
+ */
+function gs_digest_update_11003(): string {
+  if (!DomainRegistry::isControlPlane()) {
+    return 'Skipped gs_wiki_reference backfill on brand multisite (reads control plane).';
+  }
+  $etm = \Drupal::entityTypeManager();
+  $domainTids = [];
+  foreach ($etm->getStorage('taxonomy_term')->loadByProperties(['vid' => 'gs_app_domain']) as $t) {
+    $host = strtolower(trim((string) $t->get('field_domain_host')->value));
+    if ($host !== '') {
+      $domainTids[$host] = (int) $t->id();
+    }
+  }
+  $nodeStorage = $etm->getStorage('node');
+  $nids = $nodeStorage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'gs_wiki_reference')
+    ->sort('nid', 'ASC')
+    ->execute();
+  if (!$nids) {
+    return 'No gs_wiki_reference nodes found.';
+  }
+
+  $backfilled = 0;
+  $groups = [];
+  foreach (array_chunk($nids, 100) as $chunk) {
+    foreach ($nodeStorage->loadMultiple($chunk) as $node) {
+      $globeUrl = trim((string) ($node->get('field_globe_url')->uri ?? ''));
+      $host = strtolower((string) parse_url($globeUrl, PHP_URL_HOST));
+      $expectedTid = $host !== '' ? ($domainTids[$host] ?? NULL) : NULL;
+      $curTid = (int) ($node->get('field_app_domain')->target_id ?? 0);
+      if ($expectedTid !== NULL && $curTid !== $expectedTid) {
+        $node->set('field_app_domain', ['target_id' => $expectedTid]);
+        $node->save();
+        $backfilled++;
+      }
+      if (!$node->isPublished()) {
+        continue;
+      }
+      $slug = trim((string) ($node->get('field_wiki_slug')->value ?? ''));
+      $captureKey = trim((string) ($node->get('field_capture_key')->value ?? ''));
+      $dedupKey = $slug . '|' . ($captureKey !== '' ? ('k:' . $captureKey) : ('u:' . $globeUrl));
+      $locked = $node->hasField('field_editorial_locked') && (bool) $node->get('field_editorial_locked')->value;
+      $fid = (int) ($node->get('field_screenshot')->target_id ?? 0);
+      $status = trim((string) ($node->get('field_capture_status')->value ?? ''));
+      $capturedAt = (int) ($node->get('field_captured_at')->value ?? 0);
+      $groups[$dedupKey][] = [
+        'nid' => (int) $node->id(),
+        'locked' => $locked,
+        'has_shot' => ($fid > 0 && $status === 'captured'),
+        'has_fid' => ($fid > 0),
+        'captured_at' => $capturedAt,
+      ];
+    }
+  }
+
+  $unpublished = 0;
+  foreach ($groups as $items) {
+    if (count($items) <= 1) {
+      continue;
+    }
+    usort($items, static function (array $a, array $b): int {
+      if ($a['locked'] !== $b['locked']) {
+        return $b['locked'] <=> $a['locked'];
+      }
+      if ($a['has_shot'] !== $b['has_shot']) {
+        return $b['has_shot'] <=> $a['has_shot'];
+      }
+      if ($a['has_fid'] !== $b['has_fid']) {
+        return $b['has_fid'] <=> $a['has_fid'];
+      }
+      if ($a['captured_at'] !== $b['captured_at']) {
+        return $b['captured_at'] <=> $a['captured_at'];
+      }
+      return $a['nid'] <=> $b['nid'];
+    });
+    // Keep the first (canonical) node published; unpublish remaining unlocked duplicates.
+    array_shift($items);
+    foreach ($items as $dup) {
+      if ($dup['locked']) {
+        continue;
+      }
+      $dupNode = $nodeStorage->load($dup['nid']);
+      if ($dupNode && $dupNode->isPublished()) {
+        $dupNode->setUnpublished();
+        $dupNode->save();
+        $unpublished++;
+      }
+    }
+  }
+
+  return sprintf(
+    'gs_wiki_reference backfill complete: scanned=%d backfilled_domain=%d unpublished_duplicates=%d.',
+    count($nids),
+    $backfilled,
+    $unpublished,
+  );
+}

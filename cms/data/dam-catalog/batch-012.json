@@ -1,0 +1,3280 @@
+{
+  "format": "gs-dam-catalog-v1",
+  "generated_at": "2026-12-27T03:23:24Z",
+  "batch": {
+    "index": 12,
+    "size": 80,
+    "total_batches": 14,
+    "total_assets": 1103
+  },
+  "assets": [
+    {
+      "id": "sha256:a6d972db2085aaddc7512b48fc7c06b892ff46301abce4769abfa4c403de0cc3",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-police-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 169924,
+      "sha256": "a6d972db2085aaddc7512b48fc7c06b892ff46301abce4769abfa4c403de0cc3",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-police-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map police loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:033aa5fe62f72e12a1219388c15422a226c7acc14cd1feece1402bf1eb9fdda2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-police-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 164150,
+      "sha256": "033aa5fe62f72e12a1219388c15422a226c7acc14cd1feece1402bf1eb9fdda2",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-police-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map police loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:89ae9e0d7ba60df332335a1b82df3d85198cb4ebe4dbe6547eea0b4fd9203a1e",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-police-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 68333,
+      "sha256": "89ae9e0d7ba60df332335a1b82df3d85198cb4ebe4dbe6547eea0b4fd9203a1e",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-police-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map police square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:88944aef66b091fc0d0bfa00e8b96944f7e4b431c8089656b792e4c5029cd6a8",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-police-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 120848,
+      "sha256": "88944aef66b091fc0d0bfa00e8b96944f7e4b431c8089656b792e4c5029cd6a8",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-police-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map police square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:299c0de9bc4f945333a6cbcd8131b618ae6f7937f9e01881340d28f0ae52304e",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-police-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 124174,
+      "sha256": "299c0de9bc4f945333a6cbcd8131b618ae6f7937f9e01881340d28f0ae52304e",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-police-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map police wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:912fd66fb197767b14344e38ea6eaf152d4f09df77b8236b45c331c2314e5674",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-police-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 219966,
+      "sha256": "912fd66fb197767b14344e38ea6eaf152d4f09df77b8236b45c331c2314e5674",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-police-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map police wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e884d1a76b5ce480b6879aa6ce0e956e9888fffcf4710f4fdfc9760e49af0e59",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-radar-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 115736,
+      "sha256": "e884d1a76b5ce480b6879aa6ce0e956e9888fffcf4710f4fdfc9760e49af0e59",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-radar-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "live map radar loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9f95daf7e347813d93329932a3c5afb771fefb24f99d9d5830e172315abd4886",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-radar-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 98482,
+      "sha256": "9f95daf7e347813d93329932a3c5afb771fefb24f99d9d5830e172315abd4886",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-radar-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "live map radar loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:54c0c295ecffda7c11d9ab2f197e016a70dc5809e814296a859dc7e9b85c26f2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-radar-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 37278,
+      "sha256": "54c0c295ecffda7c11d9ab2f197e016a70dc5809e814296a859dc7e9b85c26f2",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-radar-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "live map radar square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:093a658d391d64478a06a949b2eefec7038c1f5b0c8714ca992c1ba66f112538",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-radar-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 61846,
+      "sha256": "093a658d391d64478a06a949b2eefec7038c1f5b0c8714ca992c1ba66f112538",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-radar-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "live map radar square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:67c8c96688745889b63c4b46a5fb2fb5854cefe23f3f62f57e4ef2ec8792d0a7",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-radar-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 93281,
+      "sha256": "67c8c96688745889b63c4b46a5fb2fb5854cefe23f3f62f57e4ef2ec8792d0a7",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-radar-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "live map radar wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:84a97a86ef5d5c966944903e33bb2f19170657d4e15ad1c0599196f6c54bed88",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-radar-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 167740,
+      "sha256": "84a97a86ef5d5c966944903e33bb2f19170657d4e15ad1c0599196f6c54bed88",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-radar-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "live map radar wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:33e7fc0f7afc9ac27570dd24a9f494e0a99a38d5fcbf7b4a9a7afc181b37e28a",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-us-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 71398,
+      "sha256": "33e7fc0f7afc9ac27570dd24a9f494e0a99a38d5fcbf7b4a9a7afc181b37e28a",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-us-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map us loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:65a8f4a9fec9a84db69220bc47f9ee4ebd75dd65a506520bb72085c1eedfea20",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-us-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 56967,
+      "sha256": "65a8f4a9fec9a84db69220bc47f9ee4ebd75dd65a506520bb72085c1eedfea20",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-us-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map us loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:92fe0df6c87e6d108358b003398de1b6b141c4de8f017138ff9d5415111eea5f",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-us-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 29141,
+      "sha256": "92fe0df6c87e6d108358b003398de1b6b141c4de8f017138ff9d5415111eea5f",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-us-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map us square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:353df6d0a18a24e0d40056381bf513237bee1e883c0f9c45a1ad1aa72fa223ba",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-us-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 42262,
+      "sha256": "353df6d0a18a24e0d40056381bf513237bee1e883c0f9c45a1ad1aa72fa223ba",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-us-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map us square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6faace871fac3ab87c0a788dfdbfbf6ebacf0b12686fe084e4c50dff58a65efe",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-us-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 74197,
+      "sha256": "6faace871fac3ab87c0a788dfdbfbf6ebacf0b12686fe084e4c50dff58a65efe",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-us-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map us wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:f257cc4035de66466d86466ae7e3570369811af1d88c9a520beb284c25d839ce",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/live-map-us-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 119354,
+      "sha256": "f257cc4035de66466d86466ae7e3570369811af1d88c9a520beb284c25d839ce",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "live-map-us-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "landing"
+      ],
+      "alt": "live map us wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/live-map",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:45e93bfc92e06882c4d0c61bec407c50c9470c5ec2e963860b8f61a70ef048a7",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-internet-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 61569,
+      "sha256": "45e93bfc92e06882c4d0c61bec407c50c9470c5ec2e963860b8f61a70ef048a7",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-internet-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages internet loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:bd2b83b4076dfd963252bc3f1d03ee0bbf84290a6b894c5e118198804d01a1b3",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-internet-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 57525,
+      "sha256": "bd2b83b4076dfd963252bc3f1d03ee0bbf84290a6b894c5e118198804d01a1b3",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-internet-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages internet loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6d201ff316404963f66404e9dba45f93b7d91e9bb521b882549ebdfad75e7f76",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-internet-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 18338,
+      "sha256": "6d201ff316404963f66404e9dba45f93b7d91e9bb521b882549ebdfad75e7f76",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-internet-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages internet square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9b0f712998aedb3146e456316a97053ade45b5580434d925e6224eac3e927d55",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-internet-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 27008,
+      "sha256": "9b0f712998aedb3146e456316a97053ade45b5580434d925e6224eac3e927d55",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-internet-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages internet square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:fdd607569fc584a2ee67d110c8526de02ad75b2ef6eabdd25eafe556f1c850fa",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-internet-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 46993,
+      "sha256": "fdd607569fc584a2ee67d110c8526de02ad75b2ef6eabdd25eafe556f1c850fa",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-internet-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages internet wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7d7f9ffd2fbb2d81084e59ac3d80a831faaa811c083cf42975352d38e33dc9dd",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-internet-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 66404,
+      "sha256": "7d7f9ffd2fbb2d81084e59ac3d80a831faaa811c083cf42975352d38e33dc9dd",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-internet-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages internet wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:69949636aa211f811aab5780171f802585c783ba482c753677681c7fbed74061",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-uk-power-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 78997,
+      "sha256": "69949636aa211f811aab5780171f802585c783ba482c753677681c7fbed74061",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-uk-power-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages uk power loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:06ed032c78f130b092d514da99311dcc67c8476ce0e2aa0661c423dfe14923da",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-uk-power-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 63752,
+      "sha256": "06ed032c78f130b092d514da99311dcc67c8476ce0e2aa0661c423dfe14923da",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-uk-power-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages uk power loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9d64651591661b4e89a5a741e53dd2c9de749d258d623704253a38695856d40d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-uk-power-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 34362,
+      "sha256": "9d64651591661b4e89a5a741e53dd2c9de749d258d623704253a38695856d40d",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-uk-power-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages uk power square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c4535566dbdf97edaae2e174783fab9736ef2cafc9dab56c782ee69a1a2f7ec7",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-uk-power-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 49778,
+      "sha256": "c4535566dbdf97edaae2e174783fab9736ef2cafc9dab56c782ee69a1a2f7ec7",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-uk-power-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages uk power square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c483aed91dd2d80dd19015c5af470bd5214df3fd2d3931e54e9029aea62ccfb3",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-uk-power-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 55949,
+      "sha256": "c483aed91dd2d80dd19015c5af470bd5214df3fd2d3931e54e9029aea62ccfb3",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-uk-power-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages uk power wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:da55e647ad2036c88a2ff3736927750ced64c4ea07647497e447985d277174c1",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-uk-power-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 78684,
+      "sha256": "da55e647ad2036c88a2ff3736927750ced64c4ea07647497e447985d277174c1",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-uk-power-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages uk power wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:35d89a42daecd5fe40d05fefcd5c61af26e941b302915e9dabc6e5aa2429a888",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-internet-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 72102,
+      "sha256": "35d89a42daecd5fe40d05fefcd5c61af26e941b302915e9dabc6e5aa2429a888",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-internet-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us internet loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7f2855f97378c44aab974ef4203da85aed51477ee513f03ba4ab0974ce7c01ed",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-internet-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 53250,
+      "sha256": "7f2855f97378c44aab974ef4203da85aed51477ee513f03ba4ab0974ce7c01ed",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-internet-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us internet loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d61b495017a78cc9b3deea4c67ff662eddb2a033f6c858259903120c5fb5424f",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-internet-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 33909,
+      "sha256": "d61b495017a78cc9b3deea4c67ff662eddb2a033f6c858259903120c5fb5424f",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-internet-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us internet square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b791e07933ef8e083318983634dcf026a632e3ef9b15b91a87c4c337c3ac39e0",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-internet-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 49070,
+      "sha256": "b791e07933ef8e083318983634dcf026a632e3ef9b15b91a87c4c337c3ac39e0",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-internet-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us internet square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1cf1c0e0f06ccb2d813096b031371736e97c1d40ac0c1e64cbf6c847d39e1ea5",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-internet-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 79537,
+      "sha256": "1cf1c0e0f06ccb2d813096b031371736e97c1d40ac0c1e64cbf6c847d39e1ea5",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-internet-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us internet wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:dc31c7416882a332eaf6dd0241e7417aa3fc94a1ef1377769342a1a904092cdf",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-internet-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 125880,
+      "sha256": "dc31c7416882a332eaf6dd0241e7417aa3fc94a1ef1377769342a1a904092cdf",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-internet-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us internet wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:5eec8de1127cef9bc7d6c1cedf20dde0a801940928f4bcdd6ddf8b4335c3249d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-power-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 89718,
+      "sha256": "5eec8de1127cef9bc7d6c1cedf20dde0a801940928f4bcdd6ddf8b4335c3249d",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-power-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us power loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:046cf16735ca19fb04b10aeded17a370c890e6c4fa7ea85168579909ce3896c1",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-power-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 90116,
+      "sha256": "046cf16735ca19fb04b10aeded17a370c890e6c4fa7ea85168579909ce3896c1",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-power-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us power loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:22ce840f3f3705c12897551f73017b56dfcd8dd0bf332582224d6adfd2fe8d53",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-power-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 38307,
+      "sha256": "22ce840f3f3705c12897551f73017b56dfcd8dd0bf332582224d6adfd2fe8d53",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-power-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us power square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:97405b5cb4f8da3a0f9faa54604577b41f8280c0fa1426827af5eff76dace1a4",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-power-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 60560,
+      "sha256": "97405b5cb4f8da3a0f9faa54604577b41f8280c0fa1426827af5eff76dace1a4",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-power-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us power square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:74084efa36b80fe3be947fdbdcf7a3eadf71d7bc5f91ffcad85f104405f84fee",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-power-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 85152,
+      "sha256": "74084efa36b80fe3be947fdbdcf7a3eadf71d7bc5f91ffcad85f104405f84fee",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-power-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us power wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4819412b224622659adb21da29723f2b955a66f697aa44d1ebbd19c3552249f7",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/outages-us-power-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 139662,
+      "sha256": "4819412b224622659adb21da29723f2b955a66f697aa44d1ebbd19c3552249f7",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "outages-us-power-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "outages us power wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/outages",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:827a1c0af44882958ad5138c8abacc0143766b0f3d019d271ec52c6cac2e2af7",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-aircraft-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 114883,
+      "sha256": "827a1c0af44882958ad5138c8abacc0143766b0f3d019d271ec52c6cac2e2af7",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-aircraft-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies aircraft loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9a8a0aa41f70a385c7ac2aea06522899e44efa94ecc2f5533348b1cafdad5be3",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-aircraft-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 97958,
+      "sha256": "9a8a0aa41f70a385c7ac2aea06522899e44efa94ecc2f5533348b1cafdad5be3",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-aircraft-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies aircraft loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:de83487d624a83f07739e96e79ac3fd7c1e05adb49737d97b34a43e4d5c53f14",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-aircraft-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 33907,
+      "sha256": "de83487d624a83f07739e96e79ac3fd7c1e05adb49737d97b34a43e4d5c53f14",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-aircraft-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies aircraft square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:900a53c3be42a20f41dfb87fbb9d328cbe3a6a51ddcb2dee23fa0d058ed8c4fb",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-aircraft-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 54084,
+      "sha256": "900a53c3be42a20f41dfb87fbb9d328cbe3a6a51ddcb2dee23fa0d058ed8c4fb",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-aircraft-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies aircraft square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:41142f2cb1a5d60b841f9961730c31f4b64718d63c74f14f81420d1a9f5c6edb",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-aircraft-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 76898,
+      "sha256": "41142f2cb1a5d60b841f9961730c31f4b64718d63c74f14f81420d1a9f5c6edb",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-aircraft-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies aircraft wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:503a50cfa3d21295bdf39be29db3cd316c02795f9a5c7d169cde9d430a620687",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-aircraft-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 119862,
+      "sha256": "503a50cfa3d21295bdf39be29db3cd316c02795f9a5c7d169cde9d430a620687",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-aircraft-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies aircraft wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0c78a252b60829331980fdfe074a624e862867452ae38ac83be32bc621e8a057",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-conflicts-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 165983,
+      "sha256": "0c78a252b60829331980fdfe074a624e862867452ae38ac83be32bc621e8a057",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-conflicts-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies conflicts loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:ddbd64ca076885c97f4ada44516b30a57310c372bc7e0769cf5d508b3bbcf497",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-conflicts-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 226105,
+      "sha256": "ddbd64ca076885c97f4ada44516b30a57310c372bc7e0769cf5d508b3bbcf497",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-conflicts-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies conflicts loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d187fbf658eb94251e6811f906766d582859f9be35c7ebd5e1ceb3ef086fc747",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-conflicts-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 42049,
+      "sha256": "d187fbf658eb94251e6811f906766d582859f9be35c7ebd5e1ceb3ef086fc747",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-conflicts-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies conflicts square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:9205e69642a3322d1820f132456464f6ef0b553fbf439e0a0a6b9543a6b11c5d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-conflicts-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 73980,
+      "sha256": "9205e69642a3322d1820f132456464f6ef0b553fbf439e0a0a6b9543a6b11c5d",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-conflicts-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies conflicts square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c33565fd941f7eb945eb7eb5e3b260b49af70c8d345ef4a98c7fbd8ee4e2f15d",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-conflicts-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 88829,
+      "sha256": "c33565fd941f7eb945eb7eb5e3b260b49af70c8d345ef4a98c7fbd8ee4e2f15d",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-conflicts-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies conflicts wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c467d2407cc2be005dccfedb37613034ca4eefe404d01f9ad5630c4f2d715244",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-conflicts-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 146722,
+      "sha256": "c467d2407cc2be005dccfedb37613034ca4eefe404d01f9ad5630c4f2d715244",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-conflicts-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies conflicts wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e168a72f6fb13dd8417c36548a229a043226448d8a8afb7df789a2f4ada4e315",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-jamming-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 138605,
+      "sha256": "e168a72f6fb13dd8417c36548a229a043226448d8a8afb7df789a2f4ada4e315",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-jamming-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies jamming loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:6841689ab1c927f12795ede5179374caeefb66c0dc694ee55d46695dcfd7f514",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-jamming-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 147401,
+      "sha256": "6841689ab1c927f12795ede5179374caeefb66c0dc694ee55d46695dcfd7f514",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-jamming-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies jamming loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:49872609602a9200cc018b65ef95f64806be74d99edd31ab9c31983b98767923",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-jamming-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 39724,
+      "sha256": "49872609602a9200cc018b65ef95f64806be74d99edd31ab9c31983b98767923",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-jamming-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies jamming square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c3d558fd57e34c9562c42b7e48d4cb600f1df373ca64624d790709c78a03f079",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-jamming-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 73564,
+      "sha256": "c3d558fd57e34c9562c42b7e48d4cb600f1df373ca64624d790709c78a03f079",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-jamming-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies jamming square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:b6d43c7cae0bc9019ae2af0c0052f06e4cb39b69926823816d7e9c3b1d2755c9",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-jamming-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 83667,
+      "sha256": "b6d43c7cae0bc9019ae2af0c0052f06e4cb39b69926823816d7e9c3b1d2755c9",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-jamming-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies jamming wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:20e5c39f5ffa519590a4c8597a2c4be6d8451b8265d10b5a2833e7dc6ad1deb2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-jamming-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 144904,
+      "sha256": "20e5c39f5ffa519590a4c8597a2c4be6d8451b8265d10b5a2833e7dc6ad1deb2",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-jamming-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies jamming wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:2104b77ce1f950a992a690c65ea982976031a780c797a0cb2c92ed9992185cf2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-ships-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 47853,
+      "sha256": "2104b77ce1f950a992a690c65ea982976031a780c797a0cb2c92ed9992185cf2",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-ships-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies ships loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7f5dab52974a8ba084a71d65a0264e16a73fe95302e45dc07f4ca3a00f6bd73b",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-ships-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 45427,
+      "sha256": "7f5dab52974a8ba084a71d65a0264e16a73fe95302e45dc07f4ca3a00f6bd73b",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-ships-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies ships loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:cbeb5d58b74801f159b96cd33ed51784ede4f3257291a027f97807694f05b1ba",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-ships-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 20519,
+      "sha256": "cbeb5d58b74801f159b96cd33ed51784ede4f3257291a027f97807694f05b1ba",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-ships-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies ships square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c93e3df492c8e0292bd0294bffc29e76a3d72ea2cba8d50410118733a70a8bf2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-ships-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 29488,
+      "sha256": "c93e3df492c8e0292bd0294bffc29e76a3d72ea2cba8d50410118733a70a8bf2",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-ships-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies ships square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1b81f474132959b66806622389a012efa8824a7506ebd55b95e00ef979c5c5ce",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-ships-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 24595,
+      "sha256": "1b81f474132959b66806622389a012efa8824a7506ebd55b95e00ef979c5c5ce",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-ships-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies ships wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:d72d165d6c80e18f529e526df0c320d545f3a8f67a77eb422cfb6c3043c1dc3c",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/skies-ships-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 32088,
+      "sha256": "d72d165d6c80e18f529e526df0c320d545f3a8f67a77eb422cfb6c3043c1dc3c",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "skies-ships-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "skies ships wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/skies",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:8188d45ad626634a5ab878377c5cfc2c64e9061b137a960e3d2efb6ce5da6b67",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-aurora-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 52837,
+      "sha256": "8188d45ad626634a5ab878377c5cfc2c64e9061b137a960e3d2efb6ce5da6b67",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-aurora-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space aurora loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0543905d22143f3bb2c125e803977d1d18b02f18690b799f6856222209042ae5",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-aurora-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 45858,
+      "sha256": "0543905d22143f3bb2c125e803977d1d18b02f18690b799f6856222209042ae5",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-aurora-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space aurora loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:c14a90f4504caa6bbe445b74345cbc87224d717d9af11e58c919d9dcaeafe76f",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-aurora-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 19663,
+      "sha256": "c14a90f4504caa6bbe445b74345cbc87224d717d9af11e58c919d9dcaeafe76f",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-aurora-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space aurora square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:59a0a0bb42553da18d9f4decf04dd83d636a8c3bc3eafe11b227473a234b2c66",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-aurora-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 28874,
+      "sha256": "59a0a0bb42553da18d9f4decf04dd83d636a8c3bc3eafe11b227473a234b2c66",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-aurora-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space aurora square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:1a2623d70dbab9a5f6fe0c9aaa6d432b179556e89984b41abdb4c286944c2045",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-aurora-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 43663,
+      "sha256": "1a2623d70dbab9a5f6fe0c9aaa6d432b179556e89984b41abdb4c286944c2045",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-aurora-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space aurora wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7290f32ce282223dfdcf3c6d85090962e7a2f2e300a1662651e869fe3e4c6061",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-aurora-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 63034,
+      "sha256": "7290f32ce282223dfdcf3c6d85090962e7a2f2e300a1662651e869fe3e4c6061",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-aurora-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space aurora wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:7941863d0f2a18908f3e29962d88a71b2d73de38fc5d3bbe5456e2cd34b69dab",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-daynight-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 39820,
+      "sha256": "7941863d0f2a18908f3e29962d88a71b2d73de38fc5d3bbe5456e2cd34b69dab",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-daynight-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space daynight loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:afcc16cc223935bd3ab925f3ec6ef7992be995577d0433bc4e471483f19cc453",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-daynight-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 21405,
+      "sha256": "afcc16cc223935bd3ab925f3ec6ef7992be995577d0433bc4e471483f19cc453",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-daynight-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space daynight loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:4daf0664d862bdba3e7e89e5c3f1ed2c3a83cee926ff6dbe4f314a544021cab2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-daynight-square.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 17164,
+      "sha256": "4daf0664d862bdba3e7e89e5c3f1ed2c3a83cee926ff6dbe4f314a544021cab2",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-daynight-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space daynight square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:611d5bf839f3d69b787e4f309a75c8ac7675c3fe675a0d2a4d2a0be4e63708ac",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-daynight-square.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 15380,
+      "sha256": "611d5bf839f3d69b787e4f309a75c8ac7675c3fe675a0d2a4d2a0be4e63708ac",
+      "checksum_kind": "sha256",
+      "width": 800,
+      "height": 800,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-daynight-square",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space daynight square",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:536f349757768bc1395aef5655aeafd3a2a5c398932f4de0fa1f1dfc29bdefcc",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-daynight-wide.avif",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/avif",
+      "bytes": 28338,
+      "sha256": "536f349757768bc1395aef5655aeafd3a2a5c398932f4de0fa1f1dfc29bdefcc",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-daynight-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space daynight wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:18ace12a6c059b2ad270197631560ad728654b9289240acb41c23daa7bd020c2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-daynight-wide.webp",
+      "remote_url": "",
+      "kind": "image",
+      "mime": "image/webp",
+      "bytes": 27692,
+      "sha256": "18ace12a6c059b2ad270197631560ad728654b9289240acb41c23daa7bd020c2",
+      "checksum_kind": "sha256",
+      "width": 1600,
+      "height": 900,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-daynight-wide",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space daynight wide",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:e20d27e5b25b3e82840f215c7fa2f9779016778155828be8769b8f1673bdb7d2",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-earth-loop.mp4",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 31312,
+      "sha256": "e20d27e5b25b3e82840f215c7fa2f9779016778155828be8769b8f1673bdb7d2",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-earth-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space earth loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    },
+    {
+      "id": "sha256:0df59d9bcf16f5cd5fba9078c827ce3932691cade1481fc2c0a114377f11c4a9",
+      "path": "cms/web/modules/custom/gs_marketing/assets/landing/space-earth-loop.webm",
+      "remote_url": "",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 17235,
+      "sha256": "0df59d9bcf16f5cd5fba9078c827ce3932691cade1481fc2c0a114377f11c4a9",
+      "checksum_kind": "sha256",
+      "width": null,
+      "height": null,
+      "domains": [
+        "globalstatus.app"
+      ],
+      "section": "landing",
+      "feature": "space-earth-loop",
+      "tags": [
+        "baked-view",
+        "beauty-shot",
+        "interactive-map",
+        "landing"
+      ],
+      "alt": "space earth loop",
+      "credit": "Baked from the live Global Status apps (Will Casey layers and data)",
+      "source": "cms-landing-bake",
+      "license": "Project asset",
+      "visibility": "public",
+      "usage": [
+        {
+          "where": "/l/space",
+          "role": "hero-or-beat"
+        }
+      ],
+      "memorial": false,
+      "county_only": false,
+      "focal": {
+        "x": 50,
+        "y": 45
+      },
+      "storage": "reference"
+    }
+  ]
+}

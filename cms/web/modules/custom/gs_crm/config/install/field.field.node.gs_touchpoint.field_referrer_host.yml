@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_referrer_host
+  - node.type.gs_touchpoint
+id: node.gs_touchpoint.field_referrer_host
+field_name: field_referrer_host
+entity_type: node
+bundle: gs_touchpoint
+label: Referring site
+description: 'The host of the referring page only (no path), for privacy. <span class="gs-more">Example: <code>news.ycombinator.com</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

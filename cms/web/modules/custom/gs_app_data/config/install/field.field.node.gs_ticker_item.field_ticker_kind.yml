@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ticker_kind
+  - node.type.gs_ticker_item
+  module:
+  - options
+id: node.gs_ticker_item.field_ticker_kind
+field_name: field_ticker_kind
+entity_type: node
+bundle: gs_ticker_item
+label: Kind
+description: 'Sets the colour and the small label in front of the message. <span class="gs-more">Example: <code>feature</code></span>'
+required: false
+translatable: false
+default_value:
+- value: info
+default_value_callback: ''
+settings: {}
+field_type: list_string

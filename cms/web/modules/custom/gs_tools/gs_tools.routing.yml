@@ -1,0 +1,47 @@
+gs_tools.index:
+  path: '/tools'
+  defaults:
+    _controller: '\Drupal\gs_tools\Controller\ToolsController::index'
+    _title_callback: '\Drupal\gs_tools\Controller\ToolsController::indexTitle'
+  requirements:
+    _permission: 'access content'
+  options:
+    _gs_admin_theme: landing
+gs_tools.tool:
+  path: '/tools/{slug}'
+  defaults:
+    _controller: '\Drupal\gs_tools\Controller\ToolsController::tool'
+    _title_callback: '\Drupal\gs_tools\Controller\ToolsController::toolTitle'
+  requirements:
+    _permission: 'access content'
+    slug: '[a-z0-9][a-z0-9\-]{0,120}'
+  options:
+    _gs_admin_theme: landing
+gs_tools.robots:
+  path: '/robots.txt'
+  defaults:
+    _controller: '\Drupal\gs_tools\Controller\DiscoveryController::robots'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+gs_tools.llms:
+  path: '/llms.txt'
+  defaults:
+    _controller: '\Drupal\gs_tools\Controller\DiscoveryController::llms'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+gs_tools.llms_full:
+  path: '/llms-full.txt'
+  defaults:
+    _controller: '\Drupal\gs_tools\Controller\DiscoveryController::llmsFull'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+gs_tools.settings:
+  path: '/admin/config/system/gs-tools'
+  defaults:
+    _form: '\Drupal\gs_tools\Form\SettingsForm'
+    _title: 'Tool pages and search settings'
+  requirements:
+    _permission: 'administer site configuration'

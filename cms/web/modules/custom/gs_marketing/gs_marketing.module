@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * @file
+ * Marketing: the content calendar is private; landing pages are public.
+ */
+
+declare(strict_types=1);
+
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_gs_private_bundles().
+ */
+function gs_marketing_gs_private_bundles(): array {
+  return ['gs_content_item' => 'marketing'];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ */
+function gs_marketing_node_presave(NodeInterface $node): void {
+  if ($node->bundle() === 'gs_landing_page') {
+    $node->set('field_machine_name', mb_strtolower(trim((string) $node->get('field_machine_name')->value)));
+    $d = trim((string) $node->get('field_seo_description')->value);
+    if (mb_strlen($d) > 160) {
+      $node->set('field_seo_description', rtrim(mb_substr($d, 0, 159)) . '…');
+    }
+  }
+}
+
+/**
+ * Implements hook_migration_plugins_alter().
+ */
+function gs_marketing_migration_plugins_alter(array &$migrations): void {
+  $base = dirname(__FILE__) . '/seed/';
+  foreach ($migrations as &$migration) {
+    if (($migration['migration_group'] ?? '') !== 'gs_marketing') {
+      continue;
+    }
+    foreach ($migration['source']['urls'] ?? [] as $i => $url) {
+      if (!str_starts_with($url, '/') && !str_contains($url, '://')) {
+        $migration['source']['urls'][$i] = $base . basename($url);
+      }
+    }
+  }
+}

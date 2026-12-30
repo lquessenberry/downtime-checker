@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_color
+  - node.type.gs_sim_ring
+id: node.gs_sim_ring.field_color
+field_name: field_color
+entity_type: node
+bundle: gs_sim_ring
+label: Colour (#hex)
+description: 'The ring colour, as a hex code. <span class="gs-more">Example: <code>#ef4444</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

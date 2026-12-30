@@ -1,0 +1,6 @@
+gs_explore.admin:
+  title: 'Explore campaigns'
+  description: 'Hub, tours, quiz, articles and QuietEarth campaign copy.'
+  route_name: gs_explore.admin
+  parent: system.admin_content
+  weight: 12

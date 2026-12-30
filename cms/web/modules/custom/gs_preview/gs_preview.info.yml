@@ -1,0 +1,8 @@
+name: 'Global Status app preview'
+type: module
+description: 'Live, decoupled preview of the Global Status app inside the admin: a split pane on app edit forms and an App preview page with device sizes. The app reads draft data through short-lived signed preview tokens; unsaved form values are pushed with postMessage.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - gs_core:gs_core
+configure: gs_preview.page

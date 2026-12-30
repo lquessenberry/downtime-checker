@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {  }
+id: gs_partner
+label: 'Data partner'
+weight: 6
+is_admin: false
+permissions: {  }

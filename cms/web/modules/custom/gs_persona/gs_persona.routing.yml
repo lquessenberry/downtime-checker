@@ -1,0 +1,10 @@
+gs_persona.coverage:
+  path: '/admin/reports/gs-persona-coverage'
+  defaults:
+    _controller: '\Drupal\gs_persona\Controller\CoverageController::page'
+    _title: 'Persona coverage'
+  requirements:
+    _permission: 'view gs private marketing'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

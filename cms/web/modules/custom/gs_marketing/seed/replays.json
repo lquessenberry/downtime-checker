@@ -1,0 +1,161 @@
+{
+  "_doc": "Historic replays on /l/nuclear, keyed by tour beat id. Figures are documented historical values with a cited public source each; nothing here is computed. Rings are drawn schematically (evenly spaced, not to scale) and carry the documented distance in their label. No weapon-effects formulas live in this file or in the replay code. 1 ft = 0.3048 m; 1 mile = 1.609 km.",
+  "sources": {
+    "MED": {
+      "label": "Manhattan Engineer District, The Atomic Bombings of Hiroshima and Nagasaki (29 June 1946)",
+      "url": "https://www.atomicarchive.com/resources/documents/med/index.html"
+    },
+    "USSBS": {
+      "label": "US Strategic Bombing Survey, The Effects of Atomic Bombs on Hiroshima and Nagasaki (30 June 1946)",
+      "url": "https://www.atomicarchive.com/resources/documents/bombing-survey/index.html"
+    },
+    "DS02": {
+      "label": "RERF, DS02 Dosimetry System 2002, ch. 1 Bomb Parameters (yield and burst height)",
+      "url": "https://www.rerf.or.jp/library/scidata/scids/ds02/pdf/chapter01/cha01-p42-61.pdf"
+    },
+    "RERF": {
+      "label": "RERF, Frequently Asked Questions (acute deaths)",
+      "url": "https://www.rerf.or.jp/en/faq/"
+    }
+  },
+  "memorial": "In memory of the people of Hiroshima and Nagasaki, and of the survivors, the hibakusha, who told the world what happened.",
+  "note": "Rings are a schematic, not to scale. Distances are the documented historical figures. Inspired by NUKEMAP (Alex Wellerstein); no NUKEMAP code or data is used.",
+  "replays": {
+    "hiroshima": {
+      "city": "Hiroshima",
+      "device": "Little Boy (gun-type uranium bomb)",
+      "when": "6 August 1945 · 08:15 JST",
+      "yield": "16 ± 2 kt (RERF DS02)",
+      "burst": "about 600 m above the city (DS02; 580 m in the earlier DS86)",
+      "cite": [
+        "DS02",
+        "MED"
+      ],
+      "zones": [
+        {
+          "id": "fireball",
+          "name": "Fireball",
+          "color": "#ffd24a",
+          "dist": "several hundred feet across",
+          "detail": "Shadows burned onto walls and stone let investigators measure it.",
+          "casualties": "",
+          "source": "USSBS",
+          "short": "fireball"
+        },
+        {
+          "id": "destroyed",
+          "name": "Total destruction",
+          "color": "#ff6a3d",
+          "dist": "within 1 mile (1.6 km)",
+          "detail": "Everything destroyed except about 50 heavily reinforced concrete buildings, gutted inside. A firestorm burned out 4.4 square miles.",
+          "casualties": "Almost 100% casualties in the surviving concrete buildings near the center.",
+          "source": "MED",
+          "short": "1 mi"
+        },
+        {
+          "id": "severe",
+          "name": "Severe blast damage",
+          "color": "#ff3d71",
+          "dist": "to 6,500 ft (2.0 km)",
+          "detail": "All Japanese homes seriously damaged.",
+          "casualties": "",
+          "source": "MED",
+          "short": "6,500 ft"
+        },
+        {
+          "id": "thermal",
+          "name": "Thermal burns",
+          "color": "#c04bff",
+          "dist": "wood charred to 9,500 ft (2.9 km)",
+          "detail": "Burn patients were all within 7,500 ft (2.3 km) of the center.",
+          "casualties": "",
+          "source": "MED",
+          "short": "9,500 ft"
+        },
+        {
+          "id": "light",
+          "name": "Light damage",
+          "color": "#4ba3ff",
+          "dist": "heavy damage to 3 miles (4.8 km)",
+          "detail": "Light damage for several miles beyond. Glass broke out to 12 miles (19 km).",
+          "casualties": "",
+          "source": "MED",
+          "short": "3 mi"
+        }
+      ],
+      "totals": "66,000 killed and 69,000 injured of about 255,000 people (MED, 1946). RERF estimates 90,000 to 166,000 acute deaths within two to four months.",
+      "totals_cite": [
+        "MED",
+        "RERF"
+      ]
+    },
+    "nagasaki": {
+      "city": "Nagasaki",
+      "device": "Fat Man (implosion plutonium bomb)",
+      "when": "9 August 1945 · 11:02 JST",
+      "yield": "21 ± 2 kt (RERF DS02)",
+      "burst": "about 503 m above the city (DS02, DS86)",
+      "cite": [
+        "DS02",
+        "MED"
+      ],
+      "zones": [
+        {
+          "id": "fireball",
+          "name": "Fireball",
+          "color": "#ffd24a",
+          "dist": "several hundred feet across",
+          "detail": "Measured from heat shadows, as at Hiroshima.",
+          "casualties": "",
+          "source": "USSBS",
+          "short": "fireball"
+        },
+        {
+          "id": "destroyed",
+          "name": "Total destruction",
+          "color": "#ff6a3d",
+          "dist": "within 1 mile (1.6 km)",
+          "detail": "Steel-frame buildings were pushed away from the center. The hills kept the destroyed area to about 3 square miles.",
+          "casualties": "Estimated 49% to 93% of people died within 5,000 ft (British Mission, from MED Table C).",
+          "source": "MED",
+          "short": "1 mi"
+        },
+        {
+          "id": "severe",
+          "name": "Severe blast damage",
+          "color": "#ff3d71",
+          "dist": "to 8,000 ft (2.4 km)",
+          "detail": "All Japanese homes seriously damaged.",
+          "casualties": "Estimated 1% to 32% died between 5,000 and 8,000 ft.",
+          "source": "MED",
+          "short": "8,000 ft"
+        },
+        {
+          "id": "thermal",
+          "name": "Thermal burns",
+          "color": "#c04bff",
+          "dist": "wood charred to 11,000 ft (3.4 km)",
+          "detail": "Burn patients were seen out to 13,800 ft (4.2 km). Hillsides scorched to 8,000 ft.",
+          "casualties": "Under 1% died beyond 8,000 ft.",
+          "source": "MED",
+          "short": "11,000 ft"
+        },
+        {
+          "id": "light",
+          "name": "Light damage",
+          "color": "#4ba3ff",
+          "dist": "plaster damage to 15,000 ft (4.6 km)",
+          "detail": "Glass broke out to 12 miles (19 km).",
+          "casualties": "",
+          "source": "MED",
+          "short": "15,000 ft"
+        }
+      ],
+      "totals": "39,000 killed and 25,000 injured of about 195,000 people (MED, 1946). RERF estimates 60,000 to 80,000 acute deaths within two to four months.",
+      "totals_cite": [
+        "MED",
+        "RERF"
+      ]
+    }
+  }
+}

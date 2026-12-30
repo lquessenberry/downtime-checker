@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_stations
+  - node.type.gs_playlist
+id: node.gs_playlist.field_stations
+field_name: field_stations
+entity_type: node
+bundle: gs_playlist
+label: Stations
+description: 'One station per line as &#039;Name | band&#039; (fm, am or ? when unknown). <span class="gs-more">Example: <code>Club FM Shqiperi 100.4 | fm</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

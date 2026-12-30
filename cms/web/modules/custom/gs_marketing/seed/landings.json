@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "global-status",
+      "label": "Global Status",
+      "headline": "The world's dangers, live",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "seo_title": "Global Status — live globe, layers, and simulators",
+      "seo_description": "Outages, population, emergency services, and nuclear history on one live globe. Start a 14-day trial.",
+      "status": "active",
+      "body": "Watch live layers, historic detonations, and emergency services on the same globe the app uses. Subscribe to turn everything on.\n\n## What you get\n- A live Cesium globe with power outages, population, and weather\n- Nuclear history pins and the effects simulator\n- Emergency services, hospitals, fire, police, and sheriff layers\n- New catalog layers as they ship, without waiting on a desktop install\n\n## Why subscribe\n- Free sees the globe and the free layers\n- Member unlocks every layer and simulator, with a 14-day trial\n- Cancel from the link in your receipt. No lock-in."
+    },
+    {
+      "id": "nuclear",
+      "label": "Nuclear simulator",
+      "headline": "Nuclear effects on a real globe",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "seo_title": "Nuclear effects simulator on the Global Status globe",
+      "seo_description": "Trinity, Hiroshima, and live yield rings on the same globe. Trial Member access for 14 days.",
+      "status": "active",
+      "body": "Historical detonations sit on the map. Pick a yield, an airburst, and see the rings. The same WOPR panel operators use in the app.\n\n## On this globe\n- Trinity, Hiroshima, Nagasaki, and the rest of the nuclear history set\n- Airburst and surface bursts with published yield presets\n- Effects drawn on terrain, not a flat diagram\n\n## Subscribe to run it\nMember plans include the simulator, every history pin, and the rest of the catalog. Start a 14-day trial, then keep going or drop back to free."
+    },
+    {
+      "id": "live-map",
+      "label": "Live map",
+      "headline": "Who's in the dark, and who can help",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "seo_title": "Live outage and emergency map — Global Status",
+      "seo_description": "US power outages, population, fire, hospitals, police, and sheriff on one globe. Start a 14-day trial.",
+      "status": "active",
+      "body": "When the grid fails or a storm hits, you want one picture: who is in the dark, how many people, and which stations are nearby.\n\n## Layers on this map\n- US power outages, updated from the live feed\n- Population density for the US and the world\n- Fire departments, hospitals, police, and sheriff\n- Weather, traffic, and the rest of the live catalog as you subscribe\n\n## Start free, then unlock\nThe free plan shows the globe. Member turns the live layers on. Trial is 14 days."
+    },
+    {
+      "id": "hazards",
+      "label": "Fires, quakes, storms",
+      "headline": "Fires, quakes and storms, as they happen",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "status": "active",
+      "seo_title": "Fires, quakes and storms, as they happen — Global Status",
+      "seo_description": "Live wildfires, earthquakes, hurricanes and volcano alerts on one globe. Start a 14-day trial.",
+      "body": "Every fire the satellites saw today, every quake, every named storm. One globe, refreshed from public agencies.\n\n## On this globe\n- NASA FIRMS wildfires from the last 24 hours\n- USGS earthquakes, magnitude 2.5 and up\n- NOAA hurricanes with live weather radar\n- USGS volcano alerts\n\n## Credits\nFires: NASA FIRMS. Earthquakes: USGS. Storms: NOAA NHC. Radar: RainViewer. Volcanoes: USGS VHP."
+    },
+    {
+      "id": "outages",
+      "label": "Who's offline",
+      "headline": "Who is offline right now",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "status": "active",
+      "seo_title": "Who is offline right now — Global Status",
+      "seo_description": "US and UK power outages and internet outages on one live map. Start a 14-day trial.",
+      "body": "Power and internet fail in different places for different reasons. See both on the same globe.\n\n## On this globe\n- US power outages by county\n- Global and US internet outages\n- UK network operator faults\n\n## Credits\nDOE / ORNL ODIN, Georgia Tech IODA, RIPE Atlas, UKPN, NPG, NGED, ENWL and SSEN open data."
+    },
+    {
+      "id": "skies",
+      "label": "Air, sea, jamming",
+      "headline": "Air, sea and signal interference",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "status": "active",
+      "seo_title": "Air, sea and signal interference — Global Status",
+      "seo_description": "Live aircraft, ships, GPS jamming and conflict theaters on one globe. Start a 14-day trial.",
+      "body": "Who is moving, and where the signals break. Aircraft, ships, GPS interference and conflict theaters, with the sources named.\n\n## On this globe\n- Aircraft broadcasting ADS-B\n- Ships reporting AIS\n- GPS interference seen by aircraft\n- Conflict theaters and mapped military bases\n- Aircraft accidents and incidents since 1962, with a time slider (NTSB)\n- Charted shipwrecks in US waters and worldwide; year sunk is shown only where a source records it\n\n## Credits\nadsb.lol (ODbL), Open Waters AIS, GPSInterference.com, CFR Global Conflict Tracker, OpenStreetMap, NTSB aviation accident database (public domain), NOAA ENC Direct (public domain), NOAA AWOIS via MarineCadastre.gov (CC0), Wikidata (CC0)."
+    },
+    {
+      "id": "infrastructure",
+      "label": "Grid and help",
+      "headline": "The grid, and who can help",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "status": "active",
+      "seo_title": "The grid, and who can help — Global Status",
+      "seo_description": "Power plants, transmission lines, cell towers, hospitals and fire stations on one globe. Start a 14-day trial.",
+      "body": "The systems a city leans on, and the stations that respond when they fail.\n\n## On this globe\n- Power plants and US transmission lines\n- Registered cell tower structures\n- Hospitals, trauma centers and fire stations\n\n## Credits\nOpenStreetMap (ODbL), HIFLD (public domain), FCC (public domain)."
+    },
+    {
+      "id": "space",
+      "label": "Space tour",
+      "headline": "A tour of the space layers",
+      "cta_label": "Start 14-day trial",
+      "cta_uri": "internal:/subscribe/supporter-monthly",
+      "status": "active",
+      "seo_title": "A tour of the space layers — Global Status",
+      "seo_description": "Fly from Earth to orbit: the ISS, satellites, aurora, the day and night line, and the Sun, Moon and stars. Start a 14-day trial.",
+      "body": "Pull out from Earth and visit each space layer: the International Space Station, thousands of satellites, the aurora, the day and night line, and the Sun, Moon and stars.\n\n## On this globe\n- ISS position, updated every few seconds\n- Satellites from CelesTrak orbits\n- Aurora forecast and space weather from NOAA SWPC\n- Day and night, and the Sun, Moon, planets and stars\n\n## Credits\nISS: wheretheiss.at. Orbits: CelesTrak, positions by satellite.js. Aurora: NOAA SWPC (OVATION). Sky: Tycho Catalog Skymap (NASA/GSFC SVS), Astronomy Engine (MIT), HYG Database (CC BY-SA 4.0), Stellarium sky cultures (CC BY-SA)."
+    }
+  ]
+}

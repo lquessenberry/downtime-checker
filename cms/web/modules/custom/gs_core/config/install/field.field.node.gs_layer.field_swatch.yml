@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_swatch
+  - node.type.gs_layer
+id: node.gs_layer.field_swatch
+field_name: field_swatch
+entity_type: node
+bundle: gs_layer
+label: Swatch (CSS background)
+description: 'The little color chip next to the layer name, as a CSS background. Leave empty to use the color above. <span class="gs-more">Use it for chips that show more than one color, like a gradient for alert levels. Plain colors belong in the Color field. Example: <code>linear-gradient(90deg,</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

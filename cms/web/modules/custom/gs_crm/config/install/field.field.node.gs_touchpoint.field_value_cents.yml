@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_value_cents
+  - node.type.gs_touchpoint
+id: node.gs_touchpoint.field_value_cents
+field_name: field_value_cents
+entity_type: node
+bundle: gs_touchpoint
+label: Value (cents)
+description: 'Money attached to the touch (a purchase) in US cents; 0 otherwise. <span class="gs-more">Example: <code>0</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

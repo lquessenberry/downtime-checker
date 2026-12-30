@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_alert_layers
+  - node.type.gs_alert_category
+  - node.type.gs_layer
+id: node.gs_alert_category.field_alert_layers
+field_name: field_alert_layers
+entity_type: node
+bundle: gs_alert_category
+label: Layers that feed it
+description: 'The layers whose new items raise an alert in this category. <span class="gs-more">Example: <code>US WEATHER ALERTS</code></span>'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      gs_layer: gs_layer
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

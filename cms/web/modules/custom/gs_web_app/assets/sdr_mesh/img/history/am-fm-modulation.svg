@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="AM &amp; FM Broadcast Modulation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120f"/>
+      <stop offset="55%" stop-color="#0b1c17"/>
+      <stop offset="100%" stop-color="#09151a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8ee0b5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="28" y="24" width="904" height="64" rx="12" fill="#0d221b" fill-opacity="0.85" stroke="#fbbf24" stroke-opacity="0.3"/>
+    <circle cx="54" cy="56" r="7" fill="#fbbf24"/>
+    <text x="74" y="51" fill="#f0faf5" font-size="21" font-weight="700">AM &amp; FM Broadcast Modulation</text>
+    <text x="74" y="73" fill="#9bc2b3" font-size="13.5">Amplitude variation (530–1700 kHz) vs Frequency deviation (88–108 MHz)</text>
+
+    <rect x="28" y="104" width="904" height="366" rx="12" fill="#081612" fill-opacity="0.88" stroke="#1e3d32" stroke-width="1.5"/>
+    
+    <text x="56" y="138" fill="#fbbf24" font-size="15" font-weight="700">AM — Amplitude Modulation (10 kHz channel)</text>
+    <line x1="56" y1="205" x2="450" y2="205" stroke="#295244" stroke-width="1"/>
+    <path d="M56.0,191.0 L58.2,184.6 L60.4,192.0 L62.6,209.9 L64.8,226.9 L66.9,230.5 L69.1,216.5 L71.3,192.9 L73.5,175.4 L75.7,176.9 L77.9,198.0 L80.1,225.5 L82.3,240.9 L84.5,232.6 L86.6,205.0 L88.8,176.1 L91.0,165.6 L93.2,181.3 L95.4,213.5 L97.6,240.8 L99.8,244.6 L102.0,222.0 L104.2,187.9 L106.3,165.1 L108.5,168.7 L110.7,196.3 L112.9,229.3 L115.1,245.6 L117.3,235.0 L119.5,205.0 L121.7,176.1 L123.9,167.2 L126.0,183.2 L128.2,212.5 L130.4,235.3 L132.6,237.1 L134.8,218.2 L137.0,192.3 L139.2,176.7 L141.4,180.5 L143.6,199.4 L145.7,219.9 L147.9,228.6 L150.1,221.4 L152.3,205.0 L154.5,191.0 L156.7,187.8 L158.9,195.8 L161.1,207.9 L163.3,215.9 L165.4,215.5 L167.6,208.9 L169.8,201.7 L172.0,198.7 L174.2,200.4 L176.4,204.2 L178.6,206.7 L180.8,206.7 L183.0,205.5 L185.1,205.0 L187.3,205.8 L189.5,206.9 L191.7,206.5 L193.9,204.4 L196.1,202.0 L198.3,201.3 L200.5,203.3 L202.7,206.7 L204.8,209.0 L207.0,208.5 L209.2,205.8 L211.4,202.9 L213.6,201.9 L215.8,203.1 L218.0,205.0 L220.2,205.8 L222.4,205.2 L224.5,204.6 L226.7,205.4 L228.9,207.5 L231.1,208.9 L233.3,207.2 L235.5,202.3 L237.7,197.3 L239.9,196.8 L242.1,202.7 L244.2,212.4 L246.4,219.0 L248.6,216.7 L250.8,205.0 L253.0,191.0 L255.2,184.6 L257.4,192.0 L259.6,209.9 L261.8,226.9 L263.9,230.5 L266.1,216.5 L268.3,192.9 L270.5,175.4 L272.7,176.9 L274.9,198.0 L277.1,225.5 L279.3,240.9 L281.5,232.6 L283.6,205.0 L285.8,176.1 L288.0,165.6 L290.2,181.3 L292.4,213.5 L294.6,240.8 L296.8,244.6 L299.0,222.0 L301.2,187.9 L303.3,165.1 L305.5,168.7 L307.7,196.3 L309.9,229.3 L312.1,245.6 L314.3,235.0 L316.5,205.0 L318.7,176.1 L320.9,167.2 L323.0,183.2 L325.2,212.5 L327.4,235.3 L329.6,237.1 L331.8,218.2 L334.0,192.3 L336.2,176.7 L338.4,180.5 L340.6,199.4 L342.7,219.9 L344.9,228.6 L347.1,221.4 L349.3,205.0 L351.5,191.0 L353.7,187.8 L355.9,195.8 L358.1,207.9 L360.3,215.9 L362.4,215.5 L364.6,208.9 L366.8,201.7 L369.0,198.7 L371.2,200.4 L373.4,204.2 L375.6,206.7 L377.8,206.7 L380.0,205.5 L382.1,205.0 L384.3,205.8 L386.5,206.9 L388.7,206.5 L390.9,204.4 L393.1,202.0 L395.3,201.3 L397.5,203.3 L399.7,206.7 L401.8,209.0 L404.0,208.5 L406.2,205.8 L408.4,202.9 L410.6,201.9 L412.8,203.1 L415.0,205.0 L417.2,205.8 L419.4,205.2 L421.5,204.6 L423.7,205.4 L425.9,207.5 L428.1,208.9 L430.3,207.2 L432.5,202.3 L434.7,197.3 L436.9,196.8 L439.1,202.7 L441.2,212.4 L443.4,219.0 L445.6,216.7 L447.8,205.0 L450.0,191.0" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+    <text x="56" y="272" fill="#9bc2b3" font-size="12.5">Envelope carries audio · Skywave bounce reaches 1,000+ km at night</text>
+
+    <text x="56" y="320" fill="#38bdf8" font-size="15" font-weight="700">FM — Wideband Frequency Modulation (±75 kHz deviation)</text>
+    <line x1="56" y1="382" x2="450" y2="382" stroke="#295244" stroke-width="1"/>
+    <path d="M56.0,359.7 L58.2,345.6 L60.4,346.6 L62.6,363.4 L64.8,389.4 L66.9,412.3 L69.1,419.8 L71.3,407.0 L73.5,379.7 L75.7,353.3 L77.9,344.2 L80.1,359.0 L82.3,389.1 L84.5,414.8 L86.6,417.9 L88.8,395.6 L91.0,363.3 L93.2,344.5 L95.4,353.8 L97.6,384.5 L99.8,413.4 L102.0,418.2 L104.2,395.0 L106.3,361.8 L108.5,344.2 L110.7,355.7 L112.9,387.2 L115.1,414.7 L117.3,417.6 L119.5,394.4 L121.7,362.5 L123.9,344.5 L126.0,352.5 L128.2,380.1 L130.4,408.6 L132.6,420.0 L134.8,408.2 L137.0,381.4 L139.2,355.3 L141.4,344.0 L143.6,352.3 L145.7,374.8 L147.9,400.1 L150.1,416.9 L152.3,418.9 L154.5,406.5 L156.7,385.5 L158.9,363.9 L161.1,348.7 L163.3,344.0 L165.4,350.2 L167.6,364.5 L169.8,382.6 L172.0,400.1 L174.2,413.1 L176.4,419.5 L178.6,418.7 L180.8,411.5 L183.0,399.6 L185.1,385.3 L187.3,370.9 L189.5,358.4 L191.7,349.3 L193.9,344.6 L196.1,344.6 L198.3,349.2 L200.5,357.6 L202.7,369.0 L204.8,381.8 L207.0,394.8 L209.2,406.3 L211.4,414.9 L213.6,419.5 L215.8,419.2 L218.0,413.9 L220.2,403.8 L222.4,390.2 L224.5,374.9 L226.7,360.4 L228.9,349.3 L231.1,344.1 L233.3,346.7 L235.5,357.0 L237.7,373.7 L239.9,393.0 L242.1,409.9 L244.2,419.3 L246.4,417.4 L248.6,403.7 L250.8,382.0 L253.0,359.7 L255.2,345.6 L257.4,346.6 L259.6,363.4 L261.8,389.4 L263.9,412.3 L266.1,419.8 L268.3,407.0 L270.5,379.7 L272.7,353.3 L274.9,344.2 L277.1,359.0 L279.3,389.1 L281.5,414.8 L283.6,417.9 L285.8,395.6 L288.0,363.3 L290.2,344.5 L292.4,353.8 L294.6,384.5 L296.8,413.4 L299.0,418.2 L301.2,395.0 L303.3,361.8 L305.5,344.2 L307.7,355.7 L309.9,387.2 L312.1,414.7 L314.3,417.6 L316.5,394.4 L318.7,362.5 L320.9,344.5 L323.0,352.5 L325.2,380.1 L327.4,408.6 L329.6,420.0 L331.8,408.2 L334.0,381.4 L336.2,355.3 L338.4,344.0 L340.6,352.3 L342.7,374.8 L344.9,400.1 L347.1,416.9 L349.3,418.9 L351.5,406.5 L353.7,385.5 L355.9,363.9 L358.1,348.7 L360.3,344.0 L362.4,350.2 L364.6,364.5 L366.8,382.6 L369.0,400.1 L371.2,413.1 L373.4,419.5 L375.6,418.7 L377.8,411.5 L380.0,399.6 L382.1,385.3 L384.3,370.9 L386.5,358.4 L388.7,349.3 L390.9,344.6 L393.1,344.6 L395.3,349.2 L397.5,357.6 L399.7,369.0 L401.8,381.8 L404.0,394.8 L406.2,406.3 L408.4,414.9 L410.6,419.5 L412.8,419.2 L415.0,413.9 L417.2,403.8 L419.4,390.2 L421.5,374.9 L423.7,360.4 L425.9,349.3 L428.1,344.1 L430.3,346.7 L432.5,357.0 L434.7,373.7 L436.9,393.0 L439.1,409.9 L441.2,419.3 L443.4,417.4 L445.6,403.7 L447.8,382.0 L450.0,359.7" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <text x="56" y="446" fill="#9bc2b3" font-size="12.5">Constant amplitude rejects static · Line-of-sight VHF stereo + RDS</text>
+
+    <rect x="490" y="128" width="414" height="318" rx="10" fill="#0b1d18" stroke="#1e3d32"/>
+    <text x="514" y="156" fill="#8ee0b5" font-size="14" font-weight="700">RF Spectrum Comparison</text>
+    <line x1="514" y1="265" x2="880" y2="265" stroke="#2d5a4b" stroke-width="1.5"/>
+    <rect x="645" y="180" width="16" height="85" fill="#fbbf24" rx="2"/>
+    <rect x="615" y="220" width="24" height="45" fill="#fbbf24" fill-opacity="0.5" rx="2"/>
+    <rect x="667" y="220" width="24" height="45" fill="#fbbf24" fill-opacity="0.5" rx="2"/>
+    <text x="653" y="286" text-anchor="middle" fill="#fbbf24" font-size="12">AM: LSB + Carrier + USB</text>
+
+    <line x1="514" y1="400" x2="880" y2="400" stroke="#2d5a4b" stroke-width="1.5"/>
+    <path d="M555,400 Q610,398 635,345 Q665,315 697,315 Q730,315 760,345 Q785,398 840,400" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="697" y="424" text-anchor="middle" fill="#38bdf8" font-size="12">FM: 200 kHz Channel (Mono + 19 kHz Pilot + Stereo)</text>
+    
+
+    <rect x="28" y="484" width="904" height="92" rx="12" fill="#0d221b" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <text x="48" y="505" fill="#9bc2b3" font-size="11" font-weight="700" letter-spacing="1.2">HISTORICAL PROGRESSION</text>
+    <line x1="156" y1="530" x2="300" y2="530" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="144" cy="530" r="7" fill="#fbbf24" stroke="#07120f" stroke-width="2.5"/>
+      <text x="144" y="512" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">1906</text>
+      <text x="144" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">First AM Voice</text>
+<line x1="324" y1="530" x2="468" y2="530" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="312" cy="530" r="7" fill="#fbbf24" stroke="#07120f" stroke-width="2.5"/>
+      <text x="312" y="512" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">1920</text>
+      <text x="312" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Commercial AM</text>
+<line x1="492" y1="530" x2="636" y2="530" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="480" cy="530" r="7" fill="#fbbf24" stroke="#07120f" stroke-width="2.5"/>
+      <text x="480" y="512" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">1933</text>
+      <text x="480" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">Armstrong FM</text>
+<line x1="660" y1="530" x2="804" y2="530" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="648" cy="530" r="7" fill="#fbbf24" stroke="#07120f" stroke-width="2.5"/>
+      <text x="648" y="512" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">1961</text>
+      <text x="648" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">FM Stereo</text>
+
+      <circle cx="816" cy="530" r="7" fill="#fbbf24" stroke="#07120f" stroke-width="2.5"/>
+      <text x="816" y="512" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">2002</text>
+      <text x="816" y="556" text-anchor="middle" fill="#d9ece3" font-size="12.5" font-weight="600">HD Radio IBOC</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://globalstatus.app/api/v1/schema/pack.schema.json",
+  "title": "Custom pin pack (layers-data/pack-N.json shape)",
+  "description": "Rows are [lat, lon, name, region, era, summary, details], as custom-packs-loader.js reads them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pack",
+    "layers"
+  ],
+  "properties": {
+    "pack": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": [
+            {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

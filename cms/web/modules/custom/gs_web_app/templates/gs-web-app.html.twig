@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Drupal-owned 2D /app/ Website View shell for all 9 Global Status brand domains.
+ *
+ * Rendered inside gs_brand_base's page.html.twig (inheriting the active
+ * gs_brand_* child theme header, footer, auth context, and CSS brand tokens).
+ * Zero standalone static HTML pages and zero Cesium on 2D /app/.
+ */
+#}
+{% embed 'gs_web_app:website-view-shell' with {
+  site_key: site.key,
+  domain: site.domain,
+  theme: site.theme ~ '',
+  asset_base: site.asset_base ~ '',
+  shared_base: site.shared_base ~ '',
+  image_base: site.image_base ~ '',
+  globe_url: globe_url ~ '',
+  app_version: app_version ~ '',
+} %}
+  {% block mount %}
+  {% include mount_template %}
+  {% endblock %}
+{% endembed %}

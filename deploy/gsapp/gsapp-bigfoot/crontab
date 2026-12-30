@@ -1,0 +1,1 @@
+27 3 * * * su -s /bin/sh nobody -c "/usr/bin/php83 -q /usr/share/nginx/html/board.php backup >> /usr/share/bigfoot-board/backup-last.log 2>&1"

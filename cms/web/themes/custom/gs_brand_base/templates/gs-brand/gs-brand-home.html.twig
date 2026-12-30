@@ -1,0 +1,97 @@
+<section class="fold" aria-label="{{ brand.label }}">
+  {% if brand.hero_plate %}
+    <div class="visual" aria-hidden="true">
+      <img class="plate" src="{{ brand.hero_plate }}" alt="" loading="eager">
+    </div>
+  {% endif %}
+  <div class="hero">
+    <div class="copy">
+      <h1>
+        {% for line in brand.hero_h1_lines %}
+          <span>{{ line }}</span>
+        {% endfor %}
+        {% if brand.hero_accent %}
+          <span class="accent">{{ brand.hero_accent }}</span>
+        {% endif %}
+      </h1>
+      <p class="sub">{{ brand.hero_sub }}</p>
+
+      <div class="trial-card">
+        <h2>{{ card_title }}</h2>
+        <p>{{ card_copy }}</p>
+        <div class="row">
+          <a class="gsb-btn gsb-btn--primary" href="{{ brand.map_url }}">
+            <span>{{ brand.map_cta }}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="gsb-btn gsb-btn--ghost" href="{{ news_url }}">{{ 'Read daily news digests'|t }}</a>
+        </div>
+        {% if brand.domain == 'quietearth.app' %}
+          <form method="post" action="/gs/funnel/subscribe">
+            <label for="qe-start-email">{{ 'Email'|t }}</label>
+            <input id="qe-start-email" type="email" name="email" required autocomplete="email" maxlength="254">
+            <label>
+              <input type="checkbox" name="consent" value="1">
+              {{ 'Email me QuietEarth dispatches. I can unsubscribe any time.'|t }}
+            </label>
+            <label for="qe-start-timezone">{{ 'Time zone (optional)'|t }}</label>
+            <select id="qe-start-timezone" name="timezone">
+              <option value="America/Chicago" selected>America/Chicago</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="America/Denver">America/Denver</option>
+              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              <option value="UTC">UTC</option>
+            </select>
+            <input type="hidden" name="list" value="quietearth">
+            <input type="hidden" name="source_path" value="/start">
+            <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px">
+            <button type="submit" class="gsb-btn gsb-btn--ghost">{{ 'Request QuietEarth Dispatches'|t }}</button>
+          </form>
+        {% endif %}
+        {% if show_trial_form %}
+          <form method="post" action="/start">
+            <input type="hidden" name="token" value="{{ trial_token }}">
+            <div class="hp" aria-hidden="true">
+              <label for="gsb-hp-site">Website</label>
+              <input id="gsb-hp-site" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <label for="gsb-trial-email">{{ 'Or start a 14-day trial. No card on this step.'|t }}</label>
+            <input id="gsb-trial-email" type="email" name="email" autocomplete="email" required value="{{ email }}" placeholder="{{ 'Enter your email for the 14-day trial'|t }}">
+            <button type="submit" class="gsb-btn gsb-btn--ghost">{{ 'Start the trial →'|t }}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gsb-band">
+  <div class="wrap">
+    <p class="kicker">{{ 'Explore @label'|t({'@label': brand.label}) }}</p>
+    <h2>{{ 'Live updates, reference wiki, and documentation'|t }}</h2>
+    <div class="gsb-grid">
+      <a class="gsb-card" href="{{ news_url }}">
+        <span class="gsb-card__kicker">{{ 'Daily Digests'|t }}</span>
+        <h3>{{ brand.label }} {{ 'News'|t }}</h3>
+        <p>{{ 'Fielded daily update briefings for @domain, cross-linked to the wiki and map.'|t({'@domain': brand.domain}) }}</p>
+      </a>
+      <a class="gsb-card" href="{{ wiki_url }}">
+        <span class="gsb-card__kicker">{{ 'Reference'|t }}</span>
+        <h3>{{ brand.label }} {{ 'Wiki'|t }}</h3>
+        <p>{{ 'People, places, layers, actions, and events referenced in updates, with direct map links.'|t }}</p>
+      </a>
+      <a class="gsb-card" href="{{ brand.map_url }}">
+        <span class="gsb-card__kicker">{{ brand.map_mode_label }}</span>
+        <h3>{{ brand.map_cta }}</h3>
+        <p>{{ brand.tagline }}</p>
+      </a>
+      {% if has_pricing %}
+        <a class="gsb-card" href="{{ pricing_url }}">
+          <span class="gsb-card__kicker">{{ 'Plans'|t }}</span>
+          <h3>{{ 'Pricing &amp; Packages'|t }}</h3>
+          <p>{{ 'The base map stays open. Explore optional member packages when you are ready.'|t }}</p>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>

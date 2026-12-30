@@ -1,0 +1,36 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_endpoint_kind
+field_name: field_endpoint_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: snapshot
+    label: Snapshot written by a poller job
+  - value: static
+    label: Static file
+  - value: proxy
+    label: Proxy (fetches an allow-listed upstream)
+  - value: write
+    label: Write (accepts uploads)
+  - value: control
+    label: Control (grid scanner)
+  - value: status
+    label: Status / manifest
+  - value: cms_export
+    label: CMS static export
+  - value: cms_api
+    label: CMS JSON:API
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

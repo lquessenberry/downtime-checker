@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_terms
+  - node.type.gs_provider
+id: node.gs_provider.field_terms
+field_name: field_terms
+entity_type: node
+bundle: gs_provider
+label: Terms / license key
+description: 'A short key for its terms of use when it has no standard license. <span class="gs-more">Example: <code>ogl-3.0</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

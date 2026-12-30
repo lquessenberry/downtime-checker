@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\gs_search\SearchDocumentBuilder;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_entity_insert().
+ */
+function gs_search_entity_insert(EntityInterface $entity): void {
+  if ($entity instanceof NodeInterface) {
+    _gs_search_queue_node($entity, 'upsert');
+  }
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function gs_search_entity_update(EntityInterface $entity): void {
+  if ($entity instanceof NodeInterface) {
+    _gs_search_queue_node($entity, 'upsert');
+  }
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function gs_search_entity_delete(EntityInterface $entity): void {
+  if ($entity instanceof NodeInterface) {
+    _gs_search_queue_node($entity, 'delete');
+  }
+}
+
+/**
+ * Queues a node for Meilisearch synchronization.
+ */
+function _gs_search_queue_node(NodeInterface $node, string $op): void {
+  $bundle = $node->bundle();
+  if (!in_array($bundle, SearchDocumentBuilder::INDEXABLE_BUNDLES, TRUE)) {
+    return;
+  }
+  $nid = (int) $node->id();
+  if ($nid <= 0) {
+    return;
+  }
+  try {
+    \Drupal::database()->merge('gs_search_queue')
+      ->keys(['nid' => $nid])
+      ->fields([
+        'bundle' => $bundle,
+        'op' => $op,
+        'changed' => time(),
+      ])
+      ->execute();
+  }
+  catch (\Throwable $e) {
+    // Do not break node saves if table is not yet installed.
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function gs_search_cron(): void {
+  try {
+    /** @var \Drupal\gs_search\SearchIndexer $indexer */
+    $indexer = \Drupal::service('gs_search.indexer');
+    if ($indexer->isConfigured()) {
+      $indexer->processQueue(200);
+    }
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('gs_search')->warning('Cron sync error: @msg', ['@msg' => $e->getMessage()]);
+  }
+}

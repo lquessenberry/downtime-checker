@@ -1,0 +1,7 @@
+name: 'Global Status wiki front fragments'
+type: module
+description: 'Semantic HTML fragments and cache invalidation for the Astro wiki pilot. Drupal stays the content source.'
+package: 'Global Status'
+core_version_requirement: ^11
+dependencies:
+  - gs_digest:gs_digest

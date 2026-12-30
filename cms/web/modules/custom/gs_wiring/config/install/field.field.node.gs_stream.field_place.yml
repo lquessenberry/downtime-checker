@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_place
+  - node.type.gs_stream
+id: node.gs_stream.field_place
+field_name: field_place
+entity_type: node
+bundle: gs_stream
+label: Place label
+description: 'The place name shown with the marker. <span class="gs-more">Example: <code>Tippecanoe County, IN</code></span>'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,45 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - gs_tours
+      - tour
+id: gs_mail
+label: Mail settings
+module: gs_tours
+routes:
+  - route_name: gs_core.mail_settings
+tips:
+  intro:
+    id: intro
+    plugin: text
+    label: Mail goes out through Resend
+    body: This form configures the Resend transport used for CMS mail (receipts, support notices, and similar). On staging the transport stays disabled unless a key is present -- leave it disabled. Do not send real mail from this site.
+    weight: 1
+    position: bottom
+    selector: h1.gs-title
+  from-name:
+    id: from-name
+    plugin: text
+    label: From name
+    body: The name recipients see in their inbox. Keep it obviously Global Status (or a staging equivalent) so test mail is never mistaken for a live message.
+    weight: 2
+    position: right
+    selector: '#edit-from-name'
+  from-email:
+    id: from-email
+    plugin: text
+    label: From email
+    body: The address Resend will send as. It must be a domain you have verified with Resend. Do not point staging at a production inbox without a deliberate, documented reason.
+    weight: 3
+    position: right
+    selector: '#edit-from-email'
+  save:
+    id: save
+    plugin: text
+    label: Save, but do not send a test to a real person
+    body: Saving stores the settings. There is no need to fire a test message from staging. If you ever do, use a mailbox you control and say clearly that it is a staging test.
+    weight: 4
+    position: top
+    selector: '#edit-submit'

@@ -1,0 +1,6 @@
+<article class="gs-legal gs-legal--{{ page }}">
+  <p class="kicker">{{ brand.domain|default('globalstatus.app') }} &middot; {{ 'Legal'|t }}</p>
+  <h1 class="gs-legal__title">{{ title_text }}</h1>
+  {% if updated %}<p class="gs-legal__updated">{{ 'Last updated'|t }} {{ updated }}</p>{% endif %}
+  <div class="gs-legal__body">{{ body }}</div>
+</article>
