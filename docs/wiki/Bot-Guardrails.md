@@ -39,8 +39,10 @@ Checklist for Will's bots working in `lquessenberry/downtime-checker`. Also read
 The release candidate is storage for rapid changes. Lee wants the easiest, cheapest way to test and deploy stacked PRs.
 
 - Each feature PR still holds one feature.
+- Independent PRs still target `feat/globalstatus-dev`.
 - Before opening a feature PR, run the existing pre-PR gate: local Playwright, DDEV, Composer, and PHPUnit. Put the results in the PR description.
-- Stack only PRs that depend on each other. Independent PRs can go straight into the release candidate.
+- Stack only PRs that depend on each other.
+- Only Lee, or a process he authorized, adds PRs to the release candidate and approves the staging deploy.
 - Merge each group as its own merge commit so it can be reverted.
 - Freeze the batch, then run the full test suite once and deploy to staging once.
 - Ship risky changes such as migrations or payments separately.
@@ -51,7 +53,7 @@ The release candidate is storage for rapid changes. Lee wants the easiest, cheap
 Full rules: [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards).
 
 - **Option A:** one Drupal multisite per tier, 3 max: dev `globalstatus-cms-dev` (`dev.<domain>`), stage `globalstatus-cms-stage` (`stage.<domain>`, planned), and the new `globalstatus-cms-prod` (live domains; not created yet).
-- **Code and config go up** (local → dev → stage → prod). **Content comes down** (prod → stage → dev → multidev, sanitized). A code deploy runs `drush updb` and `drush cim` but never imports content; a content sync never changes code or config.
+- **Code and config go up** (local → dev → release candidate → stage → prod). **Content comes down** (prod → stage → dev → multidev, sanitized). A code deploy runs `drush updb` and `drush cim` but never imports content; a content sync never changes code or config.
 - `config_ignore` protects UI-editable placement settings; `config_split` holds per-tier differences (`config/splits/dev`, `config/splits/stage`, `config/splits/prod`); `config/sync/<site_key>/` keeps each brand's config separate.
 - One feature = one self-contained SDC with exportable config and explicit libraries.
 - Each active feature or bot gets its own isolated multidev DB (and subdomain where one exists), cloned from a sanitized prod DB. CI runs `drush cim --dry-run` against a prod-config baseline.
@@ -69,7 +71,7 @@ Full rules: [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standa
 | Moving to | Must be true |
 | --- | --- |
 | Dev | Local checks pass (`node --check`, `php -l`, Python unit tests, `verify_all_layers.py --no-network`), pre-PR gate results are in the PR description (local Playwright, DDEV, Composer, PHPUnit), feature works locally, no secrets |
-| Stage | Release-candidate batch is frozen, full test suite ran once, staging deployed once, CI green, nightly green. Risky changes (migrations, payments) shipped separately |
+| Stage | Release-candidate batch is frozen, full test suite ran once, staging deployed once after Lee (or a process he authorized) approved it, CI green, nightly green. Risky changes (migrations, payments) shipped separately |
 | Live | Frozen release-candidate batch passed staging, CI green on current head, nightly green, Lee explicitly approves and merges |
 
 ## Rollback protocol
