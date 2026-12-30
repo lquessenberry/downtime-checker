@@ -408,6 +408,7 @@
   }
   function activate(k, on, scroll) {
     if (!LAYERS[k]) return;
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(on ? LAYERS[k].title : null);
     if (on) {
       // Keep one main panel in view; historical maps, airline routes and the board can overlap.
       if (k === "seasons") {

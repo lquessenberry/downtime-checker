@@ -258,6 +258,7 @@ async function setLayer(l,on){
  if(typeof l==="string")l=C.resolve(l);
  if(!l)return;
  on=on===undefined?!isOn(l):!!on;
+ if(on){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(l.title);}
  if(l.type==="core"||l.type==="xl"){
    let st=data.get(l.id);
    if(!st){st={on:false,items:[],status:""};data.set(l.id,st);}

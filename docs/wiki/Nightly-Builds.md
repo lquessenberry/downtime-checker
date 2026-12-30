@@ -51,7 +51,7 @@ gh run list -R lquessenberry/downtime-checker --workflow pr-ci.yml --branch feat
 
 ### Failure handling
 
-- **A red nightly blocks promotion.** No feature moves from dev to stage, or from stage to live, while the latest nightly on dev (or stage) is red.
+- **A red nightly blocks promotion.** No release-candidate batch moves to staging, and nothing moves from stage to live, while the latest nightly on dev (or stage) is red.
 - Find the cause: which commit since the last green nightly broke it (`git log` on dev, compare runs).
 - The fix goes on a **new fix branch** (`fix/<area>-<slug>`) through the normal flow: local → dev PR. Don't patch dev, stage, or live directly.
 - If the failure is infrastructure (quota, runner, upstream data source, ruleset rejection like GH013), say so and tell Lee. Don't work around it by pushing to protected branches or disabling checks.
@@ -60,5 +60,5 @@ gh run list -R lquessenberry/downtime-checker --workflow pr-ci.yml --branch feat
 ### Nightlies never promote
 
 - A nightly **never** merges, cherry-picks, or deploys to `stage/*`, `feat/globalstatus-prod`, or production.
-- A green nightly is necessary but not sufficient. Promotion still needs the stage gates in [Deployment Process](Deployment-Process) and Lee's live merge.
+- A green nightly is necessary but not sufficient. Promotion still needs the release-candidate gates in [Deployment Process](Deployment-Process), Lee's (or an authorized process's) staging approval, and Lee's live merge.
 - Scheduled data refreshes must not push straight to `feat/globalstatus-prod`. They should open a PR, which then follows the same promotion flow.

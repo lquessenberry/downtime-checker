@@ -7,10 +7,10 @@ Every change reaches dev, stage, and live through a pull request on **`lquessenb
 | Step | PR base | Who merges |
 | --- | --- | --- |
 | Feature → dev | `feat/globalstatus-dev` | Lee, or whoever Lee authorizes for dev |
-| One feature → stage | `stage/globalstatus` (globe) or `stage/cms` (CMS) | Lee / Lee's sync routine |
-| One staged feature → live | `feat/globalstatus-prod` | **Lee only** |
+| Release-candidate group → RC | the release-candidate branch Lee names | Lee, or a process he authorized |
+| Frozen RC batch → live | `feat/globalstatus-prod` | **Lee only** |
 
-A PR's base branch tells reviewers which stage it is for. Put the stage in the title, for example `dev: globe county boundaries`, `stage: county boundaries (single feature)`, `live: county boundaries`.
+Independent PRs still target `feat/globalstatus-dev`. A PR's base branch tells reviewers which stage it is for. Put the stage in the title, for example `dev: globe county boundaries`, `rc: county boundaries`, `live: county boundaries`.
 
 ## Required PR structure
 
@@ -28,14 +28,14 @@ The repo has `.github/PULL_REQUEST_TEMPLATE.md`. Fill it in, and include all of 
 - <anything intentionally not changed>
 
 ## How it was tested
-- Local: <commands run and results: node --check, php -l, python unittests, verify_all_layers.py, manual checks>
+- Local: <commands run and results: node --check, php -l, python unittests, verify_all_layers.py, pre-PR gate (Playwright, DDEV, Composer, PHPUnit), manual checks>
 - Dev: <dev PR link, CI result, dev environment URL checked, what you saw>
 - Stage (for stage/live PRs): <stage PR link, staging URL checked, end-to-end result>
 - Nightly: <latest nightly/scheduled status>
 
 ## Single-feature check
 - [ ] This PR contains only this feature (list commits: <shas>)
-- [ ] Not a bulk merge of dev into stage, and not a bundle of features
+- [ ] Not a bulk merge of dev into stage. Feature PRs hold one feature. Release-candidate groups follow [Bot Guardrails](Bot-Guardrails).
 
 ## Rollback
 - How to undo: revert this PR with a revert PR (Lee merges live reverts)
@@ -56,8 +56,9 @@ For Will's bots, also end the PR with the checklist from `docs/will-handoff/RULE
 
 ## Single-feature isolation rule
 
-- One feature per PR. If a PR contains commits from more than one feature, split it.
-- A stage PR or live PR carries **one** feature that already passed the previous stage.
+- One feature per feature PR. If a feature PR contains commits from more than one feature, split it.
+- Independent PRs still target `feat/globalstatus-dev`. Stack only PRs that depend on each other.
+- Only Lee, or a process he authorized, adds PRs to the release candidate. Merge each group as its own merge commit. Freeze the batch, then run the full test suite once.
 - **Never** open a PR that merges all of `feat/globalstatus-dev` into a stage branch.
 - Check isolation before asking for review:
 
@@ -96,6 +97,7 @@ Rulesets on the fork: `dev` (`feat/globalstatus-dev`), `prod` (`feat/globalstatu
 
 **Human approval gates:**
 - **Lee owns live merges** into `feat/globalstatus-prod`. A bot approval is never a live approval.
+- Only Lee, or a process he authorized, adds PRs to the release candidate and approves the staging deploy.
 - Stage merges into `stage/globalstatus` and `stage/cms` belong to Lee's sync routine.
 - CMS changes (`cms/**`, Drupal config, billing, mail, ads) wait for Lee's review.
 - Will decides product questions in his lane. If a rule says "Lee decides", wait.
