@@ -116,7 +116,7 @@ final class BattleOfBibles {
    */
   public static function seed(bool $force = FALSE): array {
     $summary = ['created' => 0, 'updated' => 0, 'skipped' => 0];
-    if (class_exists(ImportScope::class) && !ImportScope::allows(ImportScope::BIBLE_HISTORY)) {
+    if (class_exists(ImportScope::class) && !ImportScope::wanted(ImportScope::BIBLE_HISTORY)) {
       return $summary;
     }
 
