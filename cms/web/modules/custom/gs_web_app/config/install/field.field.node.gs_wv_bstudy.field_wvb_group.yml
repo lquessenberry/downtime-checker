@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_group
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_group
+field_name: field_wvb_group
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Group'
+description: 'Heading this card is listed under inside its category, such as Readiness and Judgment.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

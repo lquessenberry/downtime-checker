@@ -27,8 +27,26 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .filter-grid{display:grid;grid-template-columns:1.2fr .9fr 1.2fr;gap:16px}
 .field{min-width:0}.field>label{display:block;margin-bottom:7px;font-size:13px;font-weight:700;color:var(--gold2)}
 input,select{width:100%;min-width:0;height:44px;border:1px solid #354666;border-radius:8px;background:#08101f;color:var(--text);padding:8px 12px}
-.picker{position:relative}.picker-input{display:flex}.picker-input input{border-radius:8px 0 0 8px}
-#country-toggle{width:44px;flex:none;border:1px solid #354666;border-left:0;border-radius:0 8px 8px 0;background:#111d33;color:var(--gold2)}
+.picker{position:relative}
+/* One country control: Drupal keeps styling the input exactly like the Category
+   select. The toggle sits inside its right edge, with room reserved for it. */
+.picker-input{position:relative;display:flex;min-width:0}
+.gs-web-app-shell .picker-input input#country-search[type="text"],
+.picker-input input#country-search{
+ display:block;flex:1 1 auto;width:100%;min-width:0;
+ padding-right:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.gs-web-app-shell .picker-input input#country-search::placeholder{
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#country-toggle{
+ position:absolute;top:1px;right:1px;bottom:1px;width:40px;min-width:0;min-height:0;
+ display:flex;align-items:center;justify-content:center;
+ margin:0;padding:0;border:0;
+ border-radius:0 var(--radius-btn,8px) var(--radius-btn,8px) 0;
+ background:transparent;color:var(--text,#e8edf6);box-shadow:none;font-size:14px;line-height:1;
+}
+.gs-web-app-shell .picker-input #country-toggle:focus-visible{outline-offset:-3px}
 .country-list{position:absolute;top:100%;left:0;right:0;margin-top:5px;max-height:340px;overflow:auto;background:#0d1628;border:1px solid #53617c;border-radius:9px;box-shadow:0 16px 40px #000a;padding:5px;z-index:100}
 .country-option{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:6px;background:transparent;color:var(--text);padding:10px 12px;font-size:14px}
 .country-option:hover,.country-option.highlight{background:#1b2b47}.country-option[aria-selected=true]{color:#86efac}
