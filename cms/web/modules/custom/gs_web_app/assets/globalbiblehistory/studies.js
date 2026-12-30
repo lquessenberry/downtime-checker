@@ -686,7 +686,7 @@ R.loadSpecial=async function(id){
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();
  if(['bp-daniel-70-weeks','bp-daniel-11-north-south','bp-1260-prophecy'].includes(id))return daniel(id);
- if(id==='bp-jesus-fulfilled-prophecies')return jesus();
+ if(id==='bp-jesus-fulfilled-prophecies')return window.GsStudySteps?jesus().then(m=>window.GsStudySteps.attachGuide(id,m)):jesus();
  if(id==='fj-prophecy-fall-jerusalem')return jerusalem();
  if(id.startsWith('btl-')||id==='ba-book-explorer'||id==='bp-battles-animated')return tools(id);
  return null;
