@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 const B = 'https://globalstatus-cms-stage.fly.dev';
 const OUT = process.env.OUT || new URL('./shots/app-preview', import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
-const X0 = (cmd) => execFileSync('/home/box/.fly/bin/flyctl', ['machine', 'exec', '8279e6c7919548', '-a', 'globalstatus-cms-stage', '--timeout', '120', `su app -s /bin/sh -c 'cd /app && ${cmd}'`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+const X0 = (cmd) => execFileSync(process.env.FLYCTL || (process.env.HOME ? process.env.HOME + '/.fly/bin/flyctl' : 'flyctl'), ['machine', 'exec', '8279e6c7919548', '-a', 'globalstatus-cms-stage', '--timeout', '120', `su app -s /bin/sh -c 'cd /app && ${cmd}'`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 execFileSync('curl', ['-s', '-o', '/dev/null', '--max-time', '90', `${B}/healthz`]);
 const X = (cmd) => { for (let k = 0; k < 3; k++) { try { return X0(cmd); } catch { execFileSync('sleep', ['5']); } } console.log('exec failed'); process.exit(1); };
 const nid = (X(`drush ev "echo \\\\Drupal::entityQuery(\\"node\\")->accessCheck(FALSE)->condition(\\"type\\",\\"gs_layer\\")->condition(\\"field_machine_name\\",\\"quakes\\")->execute() ? current(\\\\Drupal::entityQuery(\\"node\\")->accessCheck(FALSE)->condition(\\"type\\",\\"gs_layer\\")->condition(\\"field_machine_name\\",\\"quakes\\")->execute()) : 0;"`).match(/\d+/) || ['0'])[0];
