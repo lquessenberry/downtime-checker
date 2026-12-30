@@ -1,7 +1,7 @@
 # CMS dev environment
 
 One shared sandbox on Fly for trying CMS changes on all nine brands before review.
-Dev deploys automatically. Stage (`globalstatus-cms-stage`) and production (`gsapp-*`) are not touched by anything here.
+Dev is deployed manually from `feat/globalstatus-dev`. Stage (`globalstatus-cms-stage`) and production (`gsapp-*`) are not touched by anything here.
 
 | Piece | Value |
 | --- | --- |
@@ -45,18 +45,16 @@ Dev uses Drupal (CMS) logins only. There is no separate password system.
 - Accounts are managed in Drupal (People). To give someone a first sign-in, create a one-time link: `flyctl ssh console -a globalstatus-cms-dev -u app -C "drush user:login --no-browser --uri=https://dev.globalstatus.app <name>"`, and change the host for another site.
 - Stage and production are unchanged: these files exist only in the dev image.
 
-While this branch does not contain `gs_web_app`, the deploy workflow builds and checks it but skips the deploy, so `/app/` on dev is not replaced by a build without it. Until `gs_web_app` is on this branch, dev is deployed manually from a combined tree.
+Dev is deployed manually with `bash cms/dev/build.sh deploy`. There is no deploy workflow.
 
 ## Gitflow
 
 ```
 feature branch --PR--> feat/globalstatus-dev --PR--> stage/cms --PR--> production
-                       (auto-deploy to dev)          (manual)          (manual)
+                       (manual deploy to dev)        (manual)          (manual)
 ```
 
-`feat/globalstatus-dev` is the branch Lee's `dev` ruleset already protects. It does not contain `cms/` yet; Lee would bring the chosen CMS commit into it. Until then, PRs into `feat/multidomain-themes` deploy too.
-
-`.github/workflows/deploy-cms-dev.yml` runs on pushes to `feat/globalstatus-dev` and on same-repository, non-draft PRs into either branch. There is one sandbox, so the latest deploy replaces the one before. It never merges anything.
+`feat/globalstatus-dev` is the branch Lee's `dev` ruleset protects, and it contains the `cms/` tree. Shared dev is deployed manually from `feat/globalstatus-dev` so it matches that branch. There is one sandbox, so the latest deploy replaces the one before.
 
 ## One-time setup
 
@@ -64,9 +62,7 @@ feature branch --PR--> feat/globalstatus-dev --PR--> stage/cms --PR--> productio
 bash cms/dev/bootstrap.sh
 bash cms/dev/build.sh deploy --local-only
 bash cms/dev/bootstrap.sh certs
-flyctl tokens create deploy --app globalstatus-cms-dev | gh secret set FLY_DEV_API_TOKEN -R lquessenberry/downtime-checker
 ```
 
 - Fly secret: `DRUPAL_HASH_SALT` (generated). There is no dev password secret; people sign in with their Drupal account.
-- GitHub secret: `FLY_DEV_API_TOKEN`. Without it the deploy step is skipped. Setting the variable `GS_DEV_ALLOW_SHARED_FLY_TOKEN=true` allows the org-wide `FLY_API_TOKEN` instead, which is not recommended.
 - DNS at GoDaddy: add one CNAME named `dev` in each domain, using the target that `bootstrap.sh certs` prints. Do not edit existing records.

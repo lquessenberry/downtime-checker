@@ -1,5 +1,5 @@
 # Global Status CMS dev sandbox. Separate app and volume from cms/fly.toml (stage).
-# Deploy with dev/build.sh (generates the Dockerfile) or the "Deploy CMS dev" workflow.
+# Deploy manually with dev/build.sh (generates the Dockerfile).
 # See docs/DEV-ENV.md.
 app = 'globalstatus-cms-dev'
 primary_region = 'dfw'
