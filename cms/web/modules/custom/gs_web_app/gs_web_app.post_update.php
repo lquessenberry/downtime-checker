@@ -32,3 +32,14 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
 }
+
+/**
+ * Adds the history atlas content type (gs_wv_hist) and its fields.
+ *
+ * Exported config only, including the separate source URL, rights statement
+ * and catalog ID fields and the hidden seed hash field. Missing items are
+ * created; existing config is kept. No content is imported.
+ */
+function gs_web_app_post_update_history_atlas_config(array &$sandbox): string {
+  return \Drupal\gs_web_app\HistoryAtlasConfig::installConfig();
+}

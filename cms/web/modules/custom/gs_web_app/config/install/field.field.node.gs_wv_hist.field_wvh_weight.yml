@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_weight
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_weight
+field_name: field_wvh_weight
+entity_type: node
+bundle: gs_wv_hist
+label: 'Weight'
+description: 'Lower numbers come first among items with the same start year, and set the order of sections and categories.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
