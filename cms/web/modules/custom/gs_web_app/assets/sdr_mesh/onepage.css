@@ -148,6 +148,11 @@
   .sdr-onepage-globe-frame { height: min(110vw, 560px); }
 }
 
+/* Desktop: let the left column run the full height of the workbench row so the globe can stick. */
+@media (min-width: 1001px) {
+  .sdr-onepage-left { align-self: stretch; }
+}
+
 /* Docked RF Coverage and Digital TV: their own ID rules would otherwise keep them
    floating over the page. These selectors outweigh those ID rules without
    !important; onepage.js clears the inline positions the TV engine and the drag

@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 /* Shared Presentation Mode — matching globalbiblehistory.app */
 .sp-launch-btn{
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
@@ -8,13 +10,13 @@
 .sp-launch-btn:hover{
   background:color-mix(in srgb,var(--gold,var(--accent,#e2b857)) 26%,var(--panel,#0d1628));
 }
-body.sp-open{overflow:hidden!important}
+body.sp-open:not(#gs-p):not(#gs-p):not(#gs-p){overflow:hidden}
 .sp-overlay{
   position:fixed;inset:0;z-index:9950;display:flex;flex-direction:column;
   background:var(--bg,#070d1a);color:var(--text,#e8edf6);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
-.sp-overlay[hidden]{display:none!important}
+.sp-overlay[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 .sp-overlay *{box-sizing:border-box}
 .sp-overlay button,.sp-overlay a.sp-btn{
   font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;
@@ -171,7 +173,7 @@ body.sp-open{overflow:hidden!important}
 .sp-player-body.is-visual-full .sp-stage{
   grid-template-columns:minmax(0,1fr);padding:8px;
 }
-.sp-player-body.is-visual-full .sp-slide-pane{display:none!important}
+.sp-player-body.is-visual-full .sp-slide-pane:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 
 /* Left Interactive Visual Panel */
 .sp-visual{

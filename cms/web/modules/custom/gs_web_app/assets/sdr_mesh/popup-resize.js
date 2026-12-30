@@ -109,23 +109,23 @@
   function pinFixed(card) {
     var r = card.getBoundingClientRect();
     var cs = getComputedStyle(card);
-    if (cs.position !== "fixed") card.style.setProperty("position", "fixed", "important");
-    card.style.setProperty("left", "0px", "important");
-    card.style.setProperty("top", "0px", "important");
-    card.style.setProperty("right", "auto", "important");
-    card.style.setProperty("bottom", "auto", "important");
-    card.style.setProperty("margin", "0", "important");
-    if (cs.transform && cs.transform !== "none") card.style.setProperty("transform", "none", "important");
+    if (cs.position !== "fixed") card.style.setProperty("position", "fixed");
+    card.style.setProperty("left", "0px");
+    card.style.setProperty("top", "0px");
+    card.style.setProperty("right", "auto");
+    card.style.setProperty("bottom", "auto");
+    card.style.setProperty("margin", "0");
+    if (cs.transform && cs.transform !== "none") card.style.setProperty("transform", "none");
     var base = card.getBoundingClientRect();
-    card.style.setProperty("left", Math.round(r.left - base.left) + "px", "important");
-    card.style.setProperty("top", Math.round(r.top - base.top) + "px", "important");
+    card.style.setProperty("left", Math.round(r.left - base.left) + "px");
+    card.style.setProperty("top", Math.round(r.top - base.top) + "px");
     return card.getBoundingClientRect();
   }
   function moveTo(card, left, top) {
     var base = card.getBoundingClientRect();
     var curL = parseFloat(card.style.left) || 0, curT = parseFloat(card.style.top) || 0;
-    card.style.setProperty("left", Math.round(curL + left - base.left) + "px", "important");
-    card.style.setProperty("top", Math.round(curT + top - base.top) + "px", "important");
+    card.style.setProperty("left", Math.round(curL + left - base.left) + "px");
+    card.style.setProperty("top", Math.round(curT + top - base.top) + "px");
   }
 
   function markBody(card) {
@@ -154,13 +154,13 @@
     h = Math.max(minH, Math.min(h, vh - 2 * MARGIN));
     left = Math.max(MARGIN, Math.min(left, vw - w - MARGIN));
     top = Math.max(MARGIN, Math.min(top, vh - h - MARGIN));
-    card.style.setProperty("width", Math.round(w) + "px", "important");
-    card.style.setProperty("height", Math.round(h) + "px", "important");
-    card.style.setProperty("max-width", "none", "important");
-    card.style.setProperty("max-height", "none", "important");
-    card.style.setProperty("min-width", "0", "important");
-    card.style.setProperty("min-height", "0", "important");
-    card.style.setProperty("box-sizing", "border-box", "important");
+    card.style.setProperty("width", Math.round(w) + "px");
+    card.style.setProperty("height", Math.round(h) + "px");
+    card.style.setProperty("max-width", "none");
+    card.style.setProperty("max-height", "none");
+    card.style.setProperty("min-width", "0");
+    card.style.setProperty("min-height", "0");
+    card.style.setProperty("box-sizing", "border-box");
     moveTo(card, left, top);
     card._gsaDragWidth = true; // drag-popups.js keeps this width when the card is dragged
     card.classList.add("gsa-popup-sized");
@@ -256,7 +256,7 @@
     }
     zTop = Math.max(zTop, max) + 1;
     if (zTop > 2147482000) zTop = max + 1;
-    card.style.setProperty("z-index", String(zTop), "important");
+    card.style.setProperty("z-index", String(zTop));
   }
   document.addEventListener("pointerdown", function (ev) {
     var card = popupOf(ev.target);
@@ -374,7 +374,7 @@
     st.textContent = [
       ".gsa-rz-host{box-sizing:border-box}",
       "." + HANDLE + "{position:absolute;z-index:2147480000;touch-action:none;background:transparent;-webkit-tap-highlight-color:transparent}",
-      ".gsa-rz-off > ." + HANDLE + "{display:none!important}",
+      ".gsa-rz-off > ." + HANDLE + ":not(#gs-p):not(#gs-p):not(#gs-p){display:none}",
       "." + HANDLE + "-n{top:0;left:14px;right:14px;height:7px;cursor:ns-resize}",
       "." + HANDLE + "-s{bottom:0;left:14px;right:14px;height:7px;cursor:ns-resize}",
       "." + HANDLE + "-e{right:0;top:14px;bottom:14px;width:7px;cursor:ew-resize}",
@@ -385,9 +385,9 @@
       "." + HANDLE + "-sw{bottom:0;left:0;width:16px;height:16px;cursor:nesw-resize}",
       "." + HANDLE + "-se::after{content:'';position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:2px solid rgba(230,238,242,.75);border-bottom:2px solid rgba(230,238,242,.75);border-bottom-right-radius:3px;pointer-events:none}",
       "." + HANDLE + "-se:hover::after{border-color:#f2c14e}",
-      ".gsa-rz-active{user-select:none!important;-webkit-user-select:none!important;transition:none!important}",
-      ".gsa-popup-sized:not(.gsa-popup-fs):not(.is-min){display:flex!important;flex-direction:column!important;overflow:hidden!important}",
-      ".gsa-popup-sized:not(.gsa-popup-fs):not(.is-min) > .gsa-rz-body{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow:auto!important;-webkit-overflow-scrolling:touch}",
+      ".gsa-rz-active:not(#gs-p):not(#gs-p):not(#gs-p){user-select:none;-webkit-user-select:none;transition:none}",
+      ".gsa-popup-sized:not(.gsa-popup-fs):not(.is-min):not(#gs-p):not(#gs-p):not(#gs-p){display:flex;flex-direction:column;overflow:hidden}",
+      ".gsa-popup-sized:not(.gsa-popup-fs):not(.is-min) > .gsa-rz-body{-webkit-overflow-scrolling:touch}.gsa-popup-sized:not(.gsa-popup-fs):not(.is-min) > .gsa-rz-body:not(#gs-p):not(#gs-p):not(#gs-p){flex:1 1 auto;min-height:0;max-height:none;overflow:auto}",
       ".gsa-popup-sized img,.gsa-popup-sized video,.gsa-popup-sized canvas{max-width:100%}"
     ].join("");
     document.head.appendChild(st);

@@ -63,9 +63,8 @@ foreach ([$new, $term, $globe] as $e) {
 $c = \Drupal::configFactory()->getEditable(WebsiteViewCatalog::CONFIG);
 $saved = $c->get('label');
 $c->set('label', 'Edited title')->save();
-$export = \Drupal::service('gs_core.app_exporter')->build();
-$site = $export['files']['site-catalogs']['sites']['globalstatus'];
-$ok('export follows CMS edits', $site['label'] === 'Edited title' && $site['layer_count'] === count($doc['layers']) && ($site['managed_by'] ?? '') === WebsiteViewCatalog::CONFIG);
+$site = \Drupal\gs_web_app\SiteCatalogs::build()['sites']['globalstatus'];
+$ok('site catalogs follow CMS edits', $site['label'] === 'Edited title' && $site['layer_count'] === count($doc['layers']) && ($site['managed_by'] ?? '') === WebsiteViewCatalog::CONFIG);
 $c->set('label', $saved)->save();
 if ($fails) {
   throw new RuntimeException("$fails checks failed.");

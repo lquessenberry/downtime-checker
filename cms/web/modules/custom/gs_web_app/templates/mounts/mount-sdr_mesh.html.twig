@@ -111,6 +111,11 @@
   <button type="button" data-layer-toggle="amfm" aria-pressed="false"></button>
 </div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+{# Globe and map-switch names beside the one-page workbench come from the CMS site catalog (labels) when set; these are fallbacks only. #}
+<div id="sdr-onepage-labels" hidden
+     data-globe-title="{{ app_config.catalog.labels.sdr_globe_title|default('3D globe') }}"
+     data-map-switch="{{ app_config.catalog.labels.sdr_2d_map|default('2D Map') }}"
+     data-globe-switch="{{ app_config.catalog.labels.sdr_globe|default('Globe') }}"></div>
 <script type="application/json" id="sm-scripts">[
   "{{ site.asset_base }}engine/sdr-driver.js?v={{ app_version }}",
   "{{ site.asset_base }}engine/sdr-remote-bridge.js?v={{ app_version }}",
