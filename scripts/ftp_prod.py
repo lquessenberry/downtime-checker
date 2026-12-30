@@ -19,7 +19,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "globalstatus"
-DEFAULT_HOST = "107.180.116.144"
 DEFAULT_USER = "globalstatus@globalstatus.app"
 DEFAULT_PORT = 21
 SKIP_NAMES = {".", "..", ".ftpquota"}
@@ -68,8 +67,12 @@ def credentials() -> tuple[str, str, str, int]:
         password = password or n_pass
         if password:
             break
-    host = host or DEFAULT_HOST
     user = user or DEFAULT_USER
+    if not host:
+        die(
+            "No FTP host configured. Set GLOBALSTATUS_FTP_HOST or add a 'machine <host>' line "
+            "to ~/.config/globalstatus/netrc (or the file named by GLOBALSTATUS_NETRC)."
+        )
     try:
         port = int(port_raw) if port_raw else DEFAULT_PORT
     except ValueError:
@@ -77,7 +80,7 @@ def credentials() -> tuple[str, str, str, int]:
     if not password:
         die(
             "Set GLOBALSTATUS_FTP_PASS or put a netrc at ~/.config/globalstatus/netrc\n"
-            f"  machine {DEFAULT_HOST} login {DEFAULT_USER} password <from Will's FTP Credentials.txt>"
+            f"  machine <host> login {DEFAULT_USER} password <from Will's FTP Credentials.txt>"
         )
     return host, user, password, port
 
