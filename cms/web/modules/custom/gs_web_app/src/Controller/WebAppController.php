@@ -104,7 +104,7 @@ final class WebAppController extends ControllerBase {
       $tags = array_values(array_unique(array_merge($tags, WebsiteViewCatalog::TAGS)));
     }
 
-    return [
+    $build = [
       '#theme' => 'gs_web_app',
       '#brand' => $brand,
       '#site' => $site,
@@ -116,7 +116,6 @@ final class WebAppController extends ControllerBase {
       '#attached' => [
         'library' => [
           $site['library'],
-          'gs_web_app/category_nav',
         ],
         'drupalSettings' => [
           'gsWebApp' => $appConfig,
@@ -126,6 +125,20 @@ final class WebAppController extends ControllerBase {
         'contexts' => ['url.site', 'theme', 'url.query_args:brand_preview', 'user.roles:authenticated'],
         'tags' => $tags,
         'max-age' => 300,
+      ],
+    ];
+
+    // Render the navigation separately so the existing Website View template,
+    // which differs between environments, does not need to be changed.
+    return [
+      'app' => $build,
+      'category_nav' => [
+        '#type' => 'component',
+        '#component' => 'gs_web_app:category-nav',
+        '#props' => ['site_key' => (string) $site['key']],
+      ],
+      '#attached' => [
+        'library' => ['gs_web_app/category_nav'],
       ],
     ];
   }
