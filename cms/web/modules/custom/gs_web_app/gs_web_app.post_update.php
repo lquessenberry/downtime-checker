@@ -151,3 +151,11 @@ function gs_web_app_post_update_salvation_step_two_framing(array &$sandbox): str
   \Drupal\Core\Cache\Cache::invalidateTags(\Drupal\gs_web_app\BibleStudies::tags());
   return $changed ? 'Salvation study step 2 framing matched to step 1.' : 'Salvation study step 2 framing already up to date or edited; nothing changed.';
 }
+
+/**
+ * Imports eight messianic prophecy studies, two archaeology studies and the
+ * guided presentation for the Prophecies Fulfilled by Jesus study.
+ */
+function gs_web_app_post_update_messianic_and_archaeology(array &$sandbox): string {
+  return \Drupal\gs_web_app\BibleStudies::install();
+}

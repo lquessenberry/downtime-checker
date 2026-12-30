@@ -166,6 +166,10 @@ async function buildSlides(id){
  const l=layer(id);
  if(!l)throw new Error('Study unavailable');
  if(id==='bp-jesus-fulfilled-prophecies'){
+   // The guided step-through kept in the CMS comes first; the full list stays one click away.
+   const G=window.GsStudySteps;
+   const guided=G&&G.hasGuide(id)&&!fullList.has(id)?await G.guideModel(id,()=>switchList(id,true)):null;
+   if(guided){const out=guided.entries.map(e=>slide(id,()=>({title:clean(e.title),meta:clean(e.date),...prepare(e.html,[],true)}),{title:clean(e.title),date:clean(e.date),section:''}));attachVisualData(id,l,guided,out);out.guided=true;return out;}
    const d=await R.get('/bible-release5/data/prophecy-jesus-fulfilled.json');
    return d.prophecies.map(p=>simple(id,p.prophecy,p.dateLabel||'',
      '<div class="compare"><div><b class="scripture">Old Testament · '+esc(p.ot)+'</b><blockquote>'+esc(p.otText)+'</blockquote></div><div><b class="scripture">New Testament · '+esc(p.nt)+'</b><blockquote>'+esc(p.ntText)+'</blockquote></div></div><p>'+esc(p.fulfillment)+'</p>',[],true));
@@ -297,6 +301,13 @@ async function buildSlides(id){
    if(R.resizeMap)R.resizeMap();
  }
  return out;
+}
+const fullList=new Set();
+function switchList(id,on){
+ if(on)fullList.add(id);else fullList.delete(id);
+ cache.delete(id);
+ const ids=S.segments.map(s=>s.id);
+ play([id]);
 }
 function loadStudy(id){
  if(isPicture(id)){
@@ -1211,7 +1222,7 @@ async function loadSegments(segments,generation){
  if(generation===S.generation){S.loading=false;status('');syncControls();}
 }
 let loadingChain=Promise.resolve();
-function play(ids){
+function play(ids,start){
  ids=(ids||[]).filter(id=>layer(id));
  if(!ids.length){status('Choose a study first.');return;}
  openPlayer();
@@ -1226,6 +1237,7 @@ function play(ids){
  $('.sp-browse-panel',S.dialog).hidden=true;
  $('[data-sp="browse"]',S.dialog).setAttribute('aria-expanded','false');
  loadingChain=loadSegments(S.segments,generation);
+ if(Number.isInteger(start)&&start>0)loadingChain.then(()=>{if(S.dialog&&S.generation===generation&&start<flat().length){S.index=start;renderSlide();}});
 }
 function appendStudy(id){
  if(!layer(id))return;
@@ -1352,6 +1364,7 @@ function openPlayer(){
 }
 function closePlayer(){
  const d=S.dialog;if(!d)return;
+ fullList.forEach(id=>cache.delete(id));fullList.clear();
  const back=S.layerReturn&&window.GsSalvation&&window.GsSalvation.owns(d.getAttribute('data-sp-layer'))?S.index:-1;
  stopAuto();
  disposeVisual($('.sp-timeline',d));
@@ -1673,6 +1686,11 @@ function launchLayer(req,trigger){
  const id=req.id;
  if(!layer(id))return;
  if(S.dialog)closePlayer();
+ // A single card from the full list opens that list; the study's own button opens the guided presentation.
+ if(window.GsStudySteps&&window.GsStudySteps.hasGuide(id)){
+   const one=Boolean(req.title||Number.isInteger(req.index));
+   if(one!==fullList.has(id)){if(one)fullList.add(id);else fullList.delete(id);cache.delete(id);}
+ }
  const y=window.scrollY;
  play([id]);
  const d=S.dialog;if(!d)return;

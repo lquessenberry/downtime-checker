@@ -365,7 +365,7 @@ async function run() {
       if (spec.key === 'globalbiblehistory') {
         const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #nav a, #nav button").length > 5');
         check(ok, '[globalbiblehistory] Bible catalog did not render');
-        check(await cdp.eval('document.querySelectorAll(".gbs-prophecy-grid .feature").length === 10 && document.querySelectorAll(".gbs-home .feature").length === 6'), '[globalbiblehistory] Bible study cards missing');
+        check(await cdp.eval('document.querySelectorAll(".gbs-prophecy-grid .feature").length === 18 && document.querySelectorAll(".gbs-home .feature").length === 6'), '[globalbiblehistory] Bible study cards missing');
       }
       if (spec.key === 'sdr_mesh') {
         const sdr = await cdp.eval('(() => ({ rf: document.querySelectorAll("#group-sdr [data-rf-layer]").length, scripts: JSON.parse(document.getElementById("sm-scripts").textContent).length, hasCatalog: typeof window.SdrCatalog !== "undefined", rows: document.querySelectorAll("#layer-groups .layer-row, #tool-cards .card").length }))()');

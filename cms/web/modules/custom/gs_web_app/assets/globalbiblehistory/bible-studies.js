@@ -19,8 +19,9 @@ function addTo(cat) {
   if (!cfg || !Array.isArray(cfg.studies) || !cat || !cat.layers || !Array.isArray(cat.categories)) return cat;
   var find = function (id) { return cat.categories.filter(function (c) { return c.id === id; })[0]; };
   if (window.GsSalvation) window.GsSalvation.addTo(cat, cfg.studies);
+  if (window.GsStudySteps) window.GsStudySteps.addTo(cfg.studies);
   cfg.studies.forEach(function (s) {
-    if (!s || !s.id || s.category === 'guided-study' || (cat.layers[s.id] && !cat.layers[s.id].cmsStudy)) return;
+    if (!s || !s.id || s.category === 'guided-study' || s.category === 'study-guide' || (cat.layers[s.id] && !cat.layers[s.id].cmsStudy)) return;
     var c = find(s.category);
     if (!c && s.category === CAT) {
       c = { id: CAT, label: L('parables'), layers: [] };
@@ -100,6 +101,8 @@ function model(id) {
   return Promise.all([get(id), W ? W.load() : null]).then(function (r) {
     var d = r[0];
     if (window.GsSalvation && window.GsSalvation.owns(id)) return window.GsSalvation.model(d);
+    var G = window.GsStudySteps;
+    if (G && G.isSteps(d.timeline)) return G.model(Object.assign({}, d, { id: id }));
     var m = build(d), V = window.GsBibleStudyVisuals;
     return V && V.owns(id) ? V.attach(m, Object.assign({}, d, { id: id })) : m;
   });
@@ -189,6 +192,16 @@ function homeHtml() {
   c.layers.forEach(function (id) { if (pick.length < 6 && pick.indexOf(id) < 0) pick.push(id); });
   return '<section class="home-section gbs-home"><div class="section-head"><h2>' + R.esc(L('home_title')) + '</h2><a href="#cat=' + CAT + '">' + R.esc(L('all_parables')) + '</a></div>' + grid(pick.slice(0, 6)) + '</section>';
 }
+// Studies featured beside the category cards in the home page's People, Atlas & Archaeology section.
+function atlasCardsHtml() {
+  var R = window.BibleReader;
+  return String(L('gsp_home_atlas')).split(',').map(function (x) { return x.trim(); }).filter(function (id) { return owned[id]; }).map(function (id) {
+    var s = owned[id], pic = local(s.picture);
+    return '<a class="category-card pictured-card gsp-home-card" href="#layer=' + encodeURIComponent(id) + '">' + (pic ? R.img(pic, s.title, 'feature-img card-thumb') : '') + '<h3>' + R.esc(s.title) + '</h3><p>' + R.esc(s.sub || s.desc || '') + '</p><span>' + R.esc(L('gsp_home_cta') || 'Read study →') + '</span></a>';
+  }).join('');
+}
+// Keeps the prophecy grid in full rows when the number of studies changes.
+function prophecyGrid(n) { return 'gbs-prophecy-grid' + (n % 5 && n % 3 === 0 ? ' gbs-prophecy-grid3' : ''); }
 function categoryHtml(c) {
   if (c.id !== CAT) return '';
   var esc = window.BibleReader.esc, gs = groups(c);
@@ -201,5 +214,5 @@ if (document.addEventListener) document.addEventListener('click', function (e) {
   var t = b && document.getElementById(b.getAttribute('data-gbs-jump'));
   if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
+window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, atlasCardsHtml: atlasCardsHtml, prophecyGrid: prophecyGrid, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
 })();
