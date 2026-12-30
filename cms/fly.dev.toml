@@ -22,7 +22,7 @@ kill_timeout = '20s'
   GS_DEV_UPSTREAM = 'public'
   GS_GLOBE_PATH = '/globe'
   # Same switch as stage. '0' opens gated layers for previewing.
-  GS_GATING_ENFORCED = '1'
+  GS_GATING_ENFORCED = '0'
   GS_AUTH_KEY_DIR = '/data/keys'
   GS_RESEND_DRY_RUN = '1'
   GS_STRIPE_STUB = '1'
