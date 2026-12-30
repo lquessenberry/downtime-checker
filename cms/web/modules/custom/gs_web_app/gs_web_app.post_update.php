@@ -178,3 +178,31 @@ function gs_web_app_post_update_us_history_loc_nara(&$sandbox): string {
   }
   return $message;
 }
+
+/**
+ * Moves Library of Congress and National Archives source links out of item
+ * text into separate source_url, rights and catalog_id fields in options.
+ *
+ * Revisions are applied only while an item still matches the hash of the
+ * values it was seeded with. Edited items are skipped and logged.
+ */
+function gs_web_app_post_update_us_history_source_fields(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySources();
+  }
+  return $message;
+}
+
+/**
+ * Imports the Andrew Jackson set and applies its revisions to items that
+ * were imported earlier, unless editors have changed them.
+ */
+function gs_web_app_post_update_us_history_jackson(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}
