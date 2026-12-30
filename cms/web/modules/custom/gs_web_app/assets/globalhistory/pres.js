@@ -58,6 +58,9 @@
           items.push(Object.assign({}, baseItem, { id: "khz-" + e.id, category: "khazar", categoryLabel: "Disputed Viewpoints / Khazar Studies" }));
         }
       });
+      if (window.GSHistoryAtlas && window.GSHistoryAtlas.presentationTimeline && ha.entries) {
+        return window.GSHistoryAtlas.presentationTimeline(ha.items, items, eras);
+      }
       return { categories: ha.categories.concat(categories), items: ha.items.concat(items) };
     },
     getVisualModes: function () {

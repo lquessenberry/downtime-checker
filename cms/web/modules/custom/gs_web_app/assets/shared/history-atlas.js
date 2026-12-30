@@ -326,6 +326,48 @@
     return { name: x.title, color: color(x.o.color, d.color), on: x.o.visible ? x.o.visible === "yes" : d.on };
   }
   function setting(k, d) { return S[k] || d; }
+  /* Some stored start years mark a later event within the displayed range.
+   * Place those timeline cards at the beginning shown on the card, without
+   * changing CMS content. Approximate dates keep a more precise stored year
+   * when that year falls inside the displayed starting period. */
+  function displayedStart(date, stored) {
+    let s = String(date || "").toLowerCase().replace(/[–—]/g, "-").replace(/(\d),(?=\d{3}\b)/g, "$1").trim();
+    s = s.replace(/^(?:c\.|ca\.|circa|about|original|from|after)\s+/, "");
+    const month = MRE.source;
+    s = s.replace(new RegExp("^\\d{1,2}(?:\\s*(?:-|and|or)\\s*\\d{1,2})?\\s+" + month + "\\s*,?\\s*"), "");
+    s = s.replace(new RegExp("^" + month + "(?:\\s+(?:\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2})(?!\\d))?(?:\\s*(?:-|and|or)\\s*(?:" + month + "\\s*)?\\d{1,2}(?!\\d))?(?:\\s*-\\s*" + month + "(?:\\s+\\d{1,2}(?!\\d))?)?\\s*,?\\s*"), "");
+    s = s.replace(new RegExp("^" + month + "\\s*-\\s*"), "");
+    s = s.replace(/^(?:spring|summer|autumn|fall|winter)(?:\s+of)?\s+/, "");
+    let m = /^(?:(early|middle|mid|late)[\s-]*)?(\d+)(?:st|nd|rd|th)\s*(?:-\s*(?:(?:early|middle|mid|late)\s*)?\d+(?:st|nd|rd|th)\s*)?(centur(?:y|ies)|millennium|millennia)(\s*(?:bce|bc\b|b\.c\.|ad\b|ce\b))?/.exec(s);
+    let begin, end;
+    if (m) {
+      const n = Number(m[2]), unit = m[3].startsWith("mil") ? 1000 : 100;
+      const bc = /bc|b\.c/.test(m[4] || "");
+      begin = bc ? -n * unit : (n - 1) * unit + 1;
+      end = bc ? -(n - 1) * unit : n * unit;
+      if (m[1] === "late") begin += Math.floor(unit * 2 / 3);
+      else if (m[1] === "mid" || m[1] === "middle") begin += Math.floor(unit / 3);
+      if (m[1] === "early") end = begin + Math.floor(unit / 3);
+      else if (m[1] === "mid" || m[1] === "middle") end = begin + Math.floor(unit / 3) + 1;
+    } else {
+      if (/^\d+(?:\.\d+)?\s*(?:-|million|billion|thousand|years)/.test(s) && /\b(?:million|billion|thousand|years ago)\b/.test(s.split(/[;(]/)[0])) return stored;
+      m = /^(ad\s+|bc\s+)?(\d+)(s)?(?![\d.]|st\b|nd\b|rd\b|th\b)/.exec(s);
+      if (!m) return stored;
+      const n = Number(m[2]), rest = s.slice(m[0].length);
+      let bc = /^bc/.test(m[1] || "");
+      const first = rest.split(/[;(,]/)[0];
+      // The era marker may follow either the first year or the end of its range.
+      const range = /^\s*(?:(?:-|to|or)\s*(?:ad\s*)?\d+s?\s*)?/.exec(first);
+      const suffix = first.slice(range ? range[0].length : 0);
+      if (/^(?:bce|bc\b|b\.c\.)/.test(suffix)) bc = true;
+      if (!m[1] && n < 100 && !bc && !/^(?:ad\b|ce\b)/.test(suffix)) return stored;
+      begin = bc ? -n : n;
+      end = begin + (m[3] ? 9 : 0);
+    }
+    if (!dated(stored)) return begin;
+    return Number(stored) > end ? begin : Number(stored);
+  }
+
   /* Strict date order: earliest start first, then the month and day, then the
    * seeded weight. Cards and entries without any date go last. */
   const dated = y => y != null && y !== "" && Number.isFinite(Number(y));
@@ -366,8 +408,13 @@
       return e;
     });
   }
+  function timelineEntry(e) {
+    const st = displayedStart(e.date, e.year);
+    if (st === e.year || (dated(st) && dated(e.year) && Number(st) === Number(e.year))) return e;
+    return Object.assign({}, e, { year: st, era: st == null ? e.era : eraOf(st) });
+  }
   function merge(entries, f) {
-    const out = entries.map(e => entryView(e, f.country)).concat(inlineEntries(f));
+    const out = entries.map(e => entryView(e, f.country)).concat(inlineEntries(f)).map(timelineEntry);
     return out.sort(cmpEntry);
   }
   function center(it) {
@@ -754,10 +801,54 @@
         const e = entryView(e0, filter.country);
         return Object.assign({}, e, { _desc: e._atlas && e._atlas.summary ? e._atlas.summary : e[A.textKey], _globe: A.globe(e) });
       });
-      return { categories: cats, items: out, taken: new Set(items.map(i => i.id)), entries, eras: A.eras };
+      out.forEach(x => {
+        const stored = byId.get(x.id) ? view(byId.get(x.id), "").start : null;
+        x._timelineStart = displayedStart(x.date, stored);
+      });
+      out.sort((a, b) => {
+        const ay = dated(a._timelineStart) ? Number(a._timelineStart) : Infinity, by = dated(b._timelineStart) ? Number(b._timelineStart) : Infinity;
+        return ay === by ? 0 : ay < by ? -1 : 1;
+      });
+      const timelineEntries = entries.map(timelineEntry).sort(cmpEntry);
+      return { categories: cats, items: out, taken: new Set(items.map(i => i.id)), entries: timelineEntries, eras: A.eras };
     });
   }
 
-  const api = { load, setup, render, merge, card, open, play, playEntries, playEntry, scope, entryDetail, viewpoints, layerCfg, setting, canon, aliasFor: c => aliasText.get(c) || "", resolve: id => absorbed.get(id) || id, color: (k, d) => color(S[k], d), list: k => list(S[k]), stopPlayer, closeDetail, countries, catCount, quick, pickerData, dateKey, yearOf, label: t, has: id => byId.has(id), get: id => byId.get(id), categories: () => categories, playing: () => !!player, view: (id, c) => view(byId.get(id), c), steps: (id, c) => { const v = view(byId.get(id), c); return ensure(v.it).then(s => stepsFor(v, s)); }, all: () => items.slice(), siteKey };
+  /* Presentation picker: layer cards and entries together, divided only by era. */
+  function presentationTimeline(layers, pickerItems, eras) {
+    const cats = eras.map(er => ({ id: er.id, title: er.name + " (" + er.range + ")", color: "#e2b857" }));
+    const entryIds = new Map(Array.from(entriesById.values()).map(e => {
+      const v = timelineEntry(entryView(e, filter.country));
+      return [e.id, v];
+    }));
+    const ordered = [];
+    layers.forEach(x => {
+      const it = byId.get(x.id);
+      let y = x._timelineStart;
+      if (!dated(y) && it) y = cardStart(it, view(it, ""));
+      ordered.push(Object.assign({}, x, { year: dated(y) ? Number(y) : null }));
+    });
+    pickerItems.forEach(x => {
+      if ((x.id.startsWith("dis-") || x.id.startsWith("khz-")) && !entryIds.has(x.id)) {
+        const original = x.id.slice(x.id.indexOf("-") + 1);
+        if (entryIds.has(original)) return;
+      }
+      const e = entryIds.get(x.id);
+      ordered.push(Object.assign({}, x, { year: e ? e.year : displayedStart(x.date, null) }));
+    });
+    ordered.forEach((x, n) => { x._n = n; });
+    ordered.sort(cmpEntry);
+    ordered.forEach(x => {
+      const i = dated(x.year) ? eraOf(Number(x.year)) : Math.max(0, eras.length - 1);
+      const er = eras[i];
+      if (er) {
+        x.category = er.id;
+        x.categoryLabel = er.name;
+      }
+    });
+    return { categories: cats, items: ordered };
+  }
+
+  const api = { presentationTimeline, load, setup, render, merge, card, open, play, playEntries, playEntry, scope, entryDetail, viewpoints, layerCfg, setting, canon, aliasFor: c => aliasText.get(c) || "", resolve: id => absorbed.get(id) || id, color: (k, d) => color(S[k], d), list: k => list(S[k]), stopPlayer, closeDetail, countries, catCount, quick, pickerData, displayedStart, dateKey, yearOf, label: t, has: id => byId.has(id), get: id => byId.get(id), categories: () => categories, playing: () => !!player, view: (id, c) => view(byId.get(id), c), steps: (id, c) => { const v = view(byId.get(id), c); return ensure(v.it).then(s => stepsFor(v, s)); }, all: () => items.slice(), siteKey };
   window.GSHistoryAtlas = api;
 })();

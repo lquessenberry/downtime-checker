@@ -209,10 +209,15 @@ try {
   const YEARS = new Map(ATLAS.filter(i => i.kind === 'entry').map(i => [i.id, i.start === undefined || i.start === '' ? null : Number(i.start)]));
   for (const key of ['globalhistory', 'globalwarhistory']) for (const en of json('assets/' + key + '/data/index.json').entries) if (!YEARS.has(en.id)) YEARS.set(en.id, en.year);
   const timelinePage = (years) => page.$$eval('#eras .card', (els, years) => els.map(e => {
-    if (e.dataset.layerCard) return { id: e.dataset.layerCard, layer: true, year: e.dataset.haStart === '' ? Infinity : Number(e.dataset.haStart) };
-    // Entries sort by their stored start year, which the CMS can change.
+    const date = ((e.querySelector('.card-meta span') || {}).textContent || '').trim();
+    const effective = stored => {
+      const y = window.GSHistoryAtlas.displayedStart(date, stored);
+      return y == null ? Infinity : Number(y);
+    };
+    if (e.dataset.layerCard) return { id: e.dataset.layerCard, layer: true, year: effective(e.dataset.haStart === '' ? null : Number(e.dataset.haStart)) };
+    // Entries use the earliest beginning shown by their date or stored start year.
     const row = years[e.dataset.id];
-    return { id: e.dataset.id, layer: false, year: row == null ? Infinity : row };
+    return { id: e.dataset.id, layer: false, year: effective(row == null ? null : row) };
   }), years);
   // All cards in page order; globalwarhistory splits the timeline into pages.
   const timeline = async () => {
@@ -354,6 +359,32 @@ try {
     const world = await timeline();
     world.forEach((c, n) => { if (n && world[n - 1].year > c.year) throw new Error(key + ': world view not in date order at ' + c.id); });
     assert.ok(world.some(c => c.layer) && world.some(c => !c.layer), key + ': timeline mixes layer cards and entries');
+    const checks = await page.evaluate(async () => {
+      const HA = window.GSHistoryAtlas;
+      const picker = await HA.pickerData();
+      return {
+        moscow: HA.displayedStart('1156; present walls and cathedrals 1475–1508', 1485),
+        myanmar: HA.displayedStart('1988–2023 (Weapons Law May 11, 2023)', 2023),
+        caesar: HA.displayedStart('100–44 BC', -58),
+        april: HA.displayedStart('April 18–19, 1775', 1775),
+        century: HA.displayedStart('c. 3rd century BC – AD 628', 628),
+        preserved: HA.displayedStart('c. 4th century BC', -370),
+        undated: HA.displayedStart('All ages', -3000),
+        merged: HA.merge([], { country: '', category: 'all', query: '', era: -1 }).length,
+        pickerEntries: picker.entries.filter(e => ['wave5-moscow-kremlin', 'disarm-040', 'myanmar-junta-arms-controls'].includes(e.id)).map(e => [e.id, e.year])
+      };
+    });
+    assert.deepEqual([checks.moscow, checks.myanmar, checks.caesar, checks.april, checks.century, checks.preserved, checks.undated],
+      [1156, 1988, -100, 1775, -300, -370, -3000], key + ': displayed starting dates');
+    for (const [entryId, year] of checks.pickerEntries) {
+      assert.equal(year, entryId === 'wave5-moscow-kremlin' ? 1156 : 1988, key + ': presentation start of ' + entryId);
+    }
+    await page.evaluate(() => document.getElementById('open-presentation').click());
+    await page.waitForSelector('[data-sp-row]');
+    const pickerRows = await page.evaluate(() => [...document.querySelectorAll('[data-sp-row]')].map(r => r.getAttribute('data-sp-row')));
+    const eraIds = await page.evaluate(async () => (await GSHistoryAtlas.pickerData()).eras.map(e => e.id));
+    assert.ok(pickerRows.length > 0 && pickerRows.every(r => eraIds.includes(r)), key + ': presentation picker is grouped by era');
+    await page.locator('.sp-topbar [data-sp="close"]').first().click();
     const first = page.locator('#eras .ha-card').first();
     const id = await first.getAttribute('data-layer-card');
     await first.locator('[data-ha-play]').click();
