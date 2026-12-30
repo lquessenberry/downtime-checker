@@ -462,6 +462,11 @@ async function tools(id){
      const root=$('#kjv-study-reader-mount');
      if(root&&window.GbhKjvStudyReader){
        window.GbhKjvStudyReader.mount(root);
+       // Existing catalogs may still hold the previous 66-book description. Keep any editor's own wording.
+       const lede=root.closest('main')&&root.closest('main').querySelector('.page-head .lede');
+       if(lede&&lede.textContent.trim()==='Read all 66 books (31,102 verses) offline inside the site, search verses, click any Scripture reference on pins, and map places in any chapter.'){
+         lede.textContent='Read all 80 books (36,819 verses) inside the site: 66 Old and New Testament books plus 14 books of the Apocrypha. Search verses, click words for definitions, and read Matthew Henry’s commentary.';
+       }
      }
    };
    d=null;

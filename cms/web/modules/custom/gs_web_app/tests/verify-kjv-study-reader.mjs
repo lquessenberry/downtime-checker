@@ -158,18 +158,73 @@ for (const [label, vp] of [
   await page.waitForTimeout(250);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(overflow <= 2, `Horizontal overflow at ${label}px: ${overflow}px`);
+  const layout = await page.evaluate(() => {
+    const rect = (el) => el.getBoundingClientRect();
+    const visible = (el) => !!el && getComputedStyle(el).display !== 'none' && rect(el).width > 0;
+    const shell = document.querySelector('[data-kjv-study-mounted="1"]');
+    const grid = shell.querySelector('.kjv-browse-grid');
+    const card = grid.querySelector('.kjv-reader-card');
+    const controls = [...shell.querySelectorAll('.kjv-chapter-controls select, .kjv-chapter-controls button')].filter(visible);
+    const pills = [...shell.querySelectorAll('.kjv-site-pill')];
+    let minGap = Infinity;
+    for (const g of shell.querySelectorAll('.kjv-verse-links, .kjv-site-strip')) {
+      const ps = [...g.querySelectorAll('.kjv-site-pill')];
+      for (let i = 1; i < ps.length; i++) {
+        const a = rect(ps[i - 1]), b = rect(ps[i]);
+        if (Math.abs(a.top - b.top) < 4) minGap = Math.min(minGap, b.left - a.right);
+      }
+    }
+    return {
+      sidebar: visible(grid.querySelector('.kjv-book-sidebar')),
+      bookSelect: visible(shell.querySelector('#kjv-book-select')),
+      cardWidth: rect(card).width,
+      gridWidth: rect(grid).width,
+      controlsInside: controls.length >= 4 && controls.every((c) => rect(c).left >= rect(card).left - 1 && rect(c).right <= rect(card).right + 1),
+      pills: pills.length,
+      pillsStyled: pills.every((p) => {
+        const c = getComputedStyle(p), cat = p.querySelector('.kjv-site-pill-cat'), title = p.querySelector('.kjv-site-pill-title');
+        return c.display === 'inline-flex' && parseFloat(c.borderTopWidth) > 0 && !!cat && !!title &&
+          (rect(title).left - rect(cat).right >= 4 || rect(title).top >= rect(cat).bottom - 1);
+      }),
+      minGap: Number.isFinite(minGap) ? minGap : null,
+      headerDisplay: getComputedStyle(document.querySelector('header.top .row1')).display,
+      intro: document.querySelector('.page-head .lede')?.textContent || '',
+    };
+  });
+  assert.ok(layout.controlsInside, 'Chapter controls outside the reader at ' + label + 'px');
+  assert.ok(layout.pills > 0 && layout.pillsStyled, 'Expected separated category/title chips at ' + label + 'px');
+  assert.ok(layout.minGap === null || layout.minGap >= 6, 'On this site chips too close at ' + label + 'px: ' + layout.minGap);
+  assert.ok(['flex', 'grid'].includes(layout.headerDisplay), 'Site header lost its styles at ' + label + 'px');
+  assert.ok(!layout.intro.includes('66 books (31,102 verses)'), 'Expected introduction to include the Apocrypha');
+  if (label === '412') {
+    assert.equal(layout.sidebar, false, 'Phone should hide the book sidebar');
+    assert.equal(layout.bookSelect, true, 'Phone should show the book select');
+    assert.ok(layout.cardWidth >= layout.gridWidth - 2, 'Phone reader should use the full width');
+  } else {
+    assert.equal(layout.sidebar, true, 'Desktop book sidebar should remain at ' + label + 'px');
+  }
+  console.log('Layout check passed at ' + label + 'px');
   if (SHOT_DIR) {
     await page.screenshot({ path: `${SHOT_DIR}/kjv-${label}.png`, fullPage: false });
   }
 }
 
-// 10. Presentation Mode check
+// Phone book select changes the chapter.
+await page.selectOption('#kjv-book-select', 'Daniel');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'Daniel 1', { timeout: 15000 });
+
+// 10. Presentation Mode check: launch the actual presentation and require it to open.
 await page.setViewportSize({ width: 1366, height: 768 });
-const presBtn = page.locator('button, a', { hasText: /Presentation Mode/i }).first();
-if (await presBtn.count() > 0 && await presBtn.isVisible()) {
-  await presBtn.click();
-  await page.waitForTimeout(400);
+const presBtn = page.locator('.gs-launch-presentation[data-gs-present-id="btl-kjv-reader"]:visible').first();
+await presBtn.click();
+await page.getByText('Presentation Mode', { exact: true }).waitFor({ state: 'visible', timeout: 15000 });
+await page.waitForTimeout(500);
+const presOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+assert.ok(presOverflow <= 2, 'Horizontal overflow in Presentation Mode: ' + presOverflow + 'px');
+if (SHOT_DIR) {
+  await page.screenshot({ path: SHOT_DIR + '/kjv-presentation.png', fullPage: false });
 }
+console.log('Presentation Mode check passed');
 
 assert.equal(errors.length, 0, 'Uncaught page errors: ' + errors.join('; '));
 await browser.close();

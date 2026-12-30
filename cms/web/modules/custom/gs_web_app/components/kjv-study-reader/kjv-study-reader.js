@@ -235,8 +235,8 @@
 
   function renderSitePill(item) {
     return '<a class="kjv-site-pill" href="' + esc(item.href) + '" data-site-layer="' + esc(item.layerId) + '" title="' + esc(item.category + ' — ' + item.title + ' (' + item.ref + ')') + '">'
-      + '<span class="kjv-site-pill-cat">' + esc(shortCategory(item.category)) + '</span>'
-      + '<span>' + esc(item.title) + '</span>'
+      + '<span class="kjv-site-pill-cat">' + esc(shortCategory(item.category)) + '</span> '
+      + '<span class="kjv-site-pill-title">' + esc(item.title) + '</span>'
       + '</a>';
   }
 

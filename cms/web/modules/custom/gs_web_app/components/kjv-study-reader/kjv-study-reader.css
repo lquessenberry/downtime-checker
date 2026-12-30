@@ -721,11 +721,12 @@
   margin-right: 4px;
 }
 
-.kjv-site-pill {
+.kjv-study-shell a.kjv-site-pill {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
+  gap: 4px 8px;
+  padding: 4px 11px;
   border-radius: 14px;
   border: 1px solid #3c527a;
   background: #13213a;
@@ -736,25 +737,34 @@
   line-height: 1.35;
   text-decoration: none;
   max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
-.kjv-site-pill:hover {
+.kjv-study-shell a.kjv-site-pill:hover,
+.kjv-study-shell a.kjv-site-pill:focus-visible {
   border-color: var(--gold, #e2b857);
   background: #1b2f52;
   color: var(--gold2, #f3d58a);
   text-decoration: none;
 }
 
-.kjv-site-pill-cat {
+.kjv-study-shell .kjv-site-pill-cat {
   color: var(--gold, #e2b857);
   font-weight: 700;
+  padding-right: 8px;
+  border-right: 1px solid #3c527a;
 }
 
-.kjv-verse-links {
+.kjv-study-shell .kjv-site-pill-title {
+  font-weight: 500;
+}
+
+.kjv-study-shell .kjv-verse-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 5px;
   padding-left: 28px;
 }
@@ -785,6 +795,63 @@
 .kjv-site-more-btn:hover {
   border-color: var(--gold, #e2b857);
   background: rgba(226, 184, 87, 0.1);
+}
+
+/* Narrow screens: the book list becomes a full-width select. */
+@media (max-width: 900px) {
+  .kjv-study-shell .kjv-browse-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kjv-study-shell .kjv-book-sidebar {
+    display: none;
+  }
+  .kjv-study-shell .kjv-main-col,
+  .kjv-study-shell .kjv-reader-card,
+  .kjv-study-shell .kjv-chapter-head {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .kjv-study-shell .kjv-chapter-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kjv-study-shell .kjv-chapter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+  .kjv-study-shell .kjv-mobile-book-row {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .kjv-study-shell #kjv-book-select {
+    width: 100%;
+  }
+  .kjv-study-shell #kjv-chapter-select {
+    flex: 1 1 30%;
+    width: 0;
+  }
+  .kjv-study-shell #kjv-prev-ch,
+  .kjv-study-shell #kjv-next-ch {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .kjv-study-shell .kjv-view-toggle {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .kjv-study-shell .kjv-view-toggle button {
+    flex: 1 1 0;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+  .kjv-study-shell .kjv-verse-links {
+    padding-left: 0;
+  }
 }
 
 @media (max-width: 900px) {
