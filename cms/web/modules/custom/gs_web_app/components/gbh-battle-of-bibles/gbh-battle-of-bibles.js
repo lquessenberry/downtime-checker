@@ -436,6 +436,7 @@
         entries: buildPresentationEntries(data),
         pins: buildMapPins(data),
         lines: [],
+        shapes: [],
         mount: function () {
           var root = document.querySelector('[data-bob-root]');
           mountInteractive(root, data);
