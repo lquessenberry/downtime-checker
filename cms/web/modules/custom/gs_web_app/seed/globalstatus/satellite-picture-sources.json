@@ -1522,8 +1522,8 @@
   "eum-fes-clm": {
     "layer": "Meteosat 0° Cloud Mask",
     "subject": "cloud",
-    "file": "File:Cumulus mediocris 74 Sunbury Street Geebung L1030341a.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_mediocris_74_Sunbury_Street_Geebung_L1030341a.jpg",
+    "file": "File:Cumulonimbus incus Shaw Sportz Shaw Rd Kalinga P1140412.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_incus_Shaw_Sportz_Shaw_Rd_Kalinga_P1140412.jpg",
     "license": "CC0",
     "artist": "John Robert McPherson",
     "modifications": "Cropped and resized to 560x350 WebP.",
@@ -2562,10 +2562,10 @@
   "gibs-smap-l3-passive-enhanced-night-soil-moisture": {
     "layer": "Global SMAP Radiometer · Soil Moisture 9 km (L3, Passive, Night)",
     "subject": "soil_night",
-    "file": "File:Aurora borealis over Eielson Air Force Base, Alaska.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+    "file": "File:Moonrise over the cliffs in Zion.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_over_the_cliffs_in_Zion.jpg",
     "license": "Public domain",
-    "artist": "United States Air Force photo by Senior Airman Joshua Strang",
+    "artist": "",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
   },

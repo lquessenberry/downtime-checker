@@ -1,11 +1,13 @@
 <?php
 
-declare(strict_types=1);
-
 /**
+ * @file
  * Checks that seeded card pictures map to committed files and edits are kept.
- * Run: php cms/web/modules/custom/gs_web_app/tests/verify-seed-pictures.php
+ *
+ * Run: php cms/web/modules/custom/gs_web_app/tests/verify-seed-pictures.php.
  */
+
+declare(strict_types=1);
 
 use Drupal\gs_web_app\SeedPictures;
 

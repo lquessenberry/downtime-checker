@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\gs_web_app;
 
 use Drupal\Core\Cache\Cache;
+use Drupal\Core\File\Exception\FileException;
 use Drupal\Core\File\FileExists;
 
 /**
@@ -297,7 +298,7 @@ final class SeedPictures {
   ];
 
   /**
-   * Later shipped pictures that were bad too => SHA-256 of that picture.
+   * Hashes of later shipped pictures that are also being replaced.
    *
    * Environments may hold either the first picture or this later one.
    */
@@ -342,6 +343,12 @@ final class SeedPictures {
   /**
    * The URL to serve for a stored file.
    *
+   * @param string $uri
+   *   The stored file URI.
+   * @param string|null $seedRel
+   *   The module-relative seed file, or NULL.
+   * @param string $url
+   *   The stored file URL.
    * @param string $module
    *   The module path below the web root.
    */
@@ -395,9 +402,18 @@ final class SeedPictures {
       [$kind, $id] = explode(':', $key, 2);
       $uri = self::DIR . ($kind === 'c' ? 'category-' : 'layer-') . $id . '.webp';
       $src = $base . self::seedPath($uri);
-      $found = $kind === 'c'
-        ? $etm->getStorage('taxonomy_term')->loadByProperties(['vid' => WebsiteViewCatalog::VOCAB, 'field_wv_key' => $id])
-        : $etm->getStorage('node')->loadByProperties(['type' => WebsiteViewCatalog::BUNDLE, 'field_wv_key' => $id]);
+      if ($kind === 'c') {
+        $found = $etm->getStorage('taxonomy_term')->loadByProperties([
+          'vid' => WebsiteViewCatalog::VOCAB,
+          'field_wv_key' => $id,
+        ]);
+      }
+      else {
+        $found = $etm->getStorage('node')->loadByProperties([
+          'type' => WebsiteViewCatalog::BUNDLE,
+          'field_wv_key' => $id,
+        ]);
+      }
       $entity = reset($found);
       if (!$entity) {
         $skip($key, 'the card was removed');
@@ -430,7 +446,7 @@ final class SeedPictures {
       try {
         $fs->copy($src, $uri, FileExists::Replace);
       }
-      catch (\Drupal\Core\File\Exception\FileException $e) {
+      catch (FileException $e) {
         $skip($key, 'the stored image could not be replaced');
         continue;
       }
