@@ -19,7 +19,6 @@
     ["empires-regimes","Ottoman Empire & Communist Regimes"],
     ["khazar","Disputed Viewpoints / Khazar Studies"]
   ];
-  let QUICK=["United States","Roman Empire","Greece","Egypt","Mesopotamia","Persia","China","Britain","Ottoman Empire","Khazar Khaganate","Russia / USSR","Germany"];
   const ALIASES={
     "United States":"USA US America",
     "Roman Empire":"Rome Roman Republic",
@@ -204,7 +203,7 @@
     const shown=mapEntries();
     $("result-count").textContent=(shown.length+extra).toLocaleString()+" of "+total.toLocaleString()+" entries";
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
-    renderChips();renderEraNav();renderEras();renderPins();
+    renderEraNav();renderEras();renderPins();
     renderViewpoints();
     if(presentation)closePresentation();
     selectedLayer.clearLayers();
@@ -222,21 +221,12 @@
     history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);
   }
 
-  function renderChips(){
-    const list=QUICK.filter(n=>nations.has(n));
-    $("country-chips").innerHTML='<button type="button" class="chip" data-country="" aria-pressed="'+(!state.country)+'">Whole world</button>'+
-      list.map(n=>'<button type="button" class="chip" data-country="'+esc(n)+'" aria-pressed="'+(state.country===n)+'">'+esc(n)+'</button>').join("");
-  }
   function chooseCountry(n){
     state.country=n;
     $("country-search").value=n;
     closeCountries();
     apply();
   }
-  $("country-chips").addEventListener("click",ev=>{
-    const b=ev.target.closest("[data-country]");
-    if(b)chooseCountry(b.dataset.country);
-  });
 
   let countryOptions=[],highlight=-1;
   function closeCountries(){
@@ -594,8 +584,6 @@
     }
     const section=$("khazar-section");
     if(section)section.hidden=shown.length===0;
-    const nav=$("khazar-nav");
-    if(nav)nav.hidden=shown.length===0;
   }
   // Disputed viewpoints
   function debateHTML(v,prefix){
@@ -652,7 +640,6 @@
       });
       layerCards.forEach(l=>{const c=HA.layerCfg(l.id,{name:l.name,color:"#22c55e",on:false});l.name=c.name;l.color=c.color;if(c.on)extraOn.set(l.id,l);});
       if(HA.categories().length)CATS=[["all","All"]].concat(HA.categories());
-      if(HA.quick())QUICK=HA.quick().map(q=>q[0]);
       entries.forEach(e=>{
         byId.set(e.id,e);searchIndex.set(e.id,baseSearch(e));
         e.nations.forEach(n=>nations.set(n,(nations.get(n)||0)+1));
