@@ -147,3 +147,21 @@
 @media (min-width: 1001px) {
   .sdr-onepage-left { align-self: stretch; }
 }
+
+/* Docked RF Coverage and Digital TV: their own ID rules (and the TV engine's inline
+   position: fixed) would otherwise keep them floating over the page. */
+.sdr-onepage #rf-cov-popup.sdr-onepage-popup,
+.sdr-onepage #sdr-tv-popup.sdr-onepage-popup,
+.sdr-onepage #sdr-tv-popup.gsr-tvpop.sdr-onepage-popup {
+  position: static !important;
+  inset: auto !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+}
