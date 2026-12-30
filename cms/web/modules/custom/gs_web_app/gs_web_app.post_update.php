@@ -32,3 +32,13 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
 }
+
+/**
+ * Imports the guided salvation study, "What Must I Do to Be Saved".
+ *
+ * Each item is imported once, keyed on its study id. Items an editor changed
+ * or deleted are left alone and logged on the gs_web_app channel.
+ */
+function gs_web_app_post_update_salvation_study(array &$sandbox): string {
+  return \Drupal\gs_web_app\BibleStudies::install();
+}

@@ -51,3 +51,11 @@ gs_web_app.genealogy_people:
   methods: [GET, HEAD]
   requirements:
     _access: 'TRUE'
+
+gs_web_app.bible_studies:
+  path: '/app/bible-studies.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\BibleStudiesController::json'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
