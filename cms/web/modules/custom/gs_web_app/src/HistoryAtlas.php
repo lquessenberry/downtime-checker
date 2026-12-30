@@ -220,6 +220,7 @@ final class HistoryAtlas {
         }
         $node = $nodes->create($values);
         $node->save();
+        \Drupal::keyValue(self::HASHES)->set($key, self::seedHash($s));
         $count++;
         if ($count % 100 === 0) {
           $nodes->resetCache();
@@ -241,6 +242,265 @@ final class HistoryAtlas {
     $sandbox['total'] ??= max(1, $left + 250);
     $sandbox['#finished'] = $left ? max(0.01, 1 - $left / $sandbox['total']) : 1;
     return $message;
+  }
+
+  /**
+   * Applies seed revisions to items that were imported earlier.
+   *
+   * Each entity has a stored hash of the values it was seeded with. The
+   * revision is applied only while the stored values still match that hash,
+   * so edits made by editors are kept. Skipped entities are logged. Running
+   * it again changes nothing.
+   */
+  public static function applySeedUpdates(string $file): string {
+    $path = DRUPAL_ROOT . '/' . self::path() . $file;
+    $previous = is_file($path) ? json_decode((string) file_get_contents($path), TRUE) : [];
+    $previous = is_array($previous) ? $previous : [];
+    self::rememberSeedHashes($previous);
+    $store = \Drupal::keyValue(self::HASHES);
+    $seed = [];
+    foreach (self::seed()['items'] ?? [] as $s) {
+      $seed[$s['site'] . ':' . $s['id']] = $s;
+    }
+    $nodes = \Drupal::entityTypeManager()->getStorage('node');
+    $changed = 0;
+    $skipped = [];
+    foreach ($previous as $key => $fields) {
+      [$site, $id] = explode(':', (string) $key, 2);
+      if (!isset($seed[$key]) || !is_array($fields)) {
+        continue;
+      }
+      $target = self::seedHash($seed[$key]);
+      $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition(self::FIELDS['site'], $site)->condition(self::FIELDS['id'], $id)->execute();
+      foreach ($nodes->loadMultiple($ids) as $node) {
+        $current = self::nodeHash($node);
+        if ($current === $target) {
+          $store->set($key, $target);
+          continue;
+        }
+        $recorded = $store->get($key);
+        if ($recorded === NULL || $current !== $recorded) {
+          $skipped[] = $key;
+          continue;
+        }
+        $node->setTitle($seed[$key]['title']);
+        foreach ($fields as $field => $before) {
+          if (isset(self::FIELDS[$field]) && $field !== 'site' && $field !== 'id') {
+            $node->set(self::FIELDS[$field], $seed[$key][$field] ?? '');
+          }
+        }
+        $node->save();
+        $store->set($key, self::nodeHash($node));
+        $changed++;
+      }
+    }
+    if ($skipped) {
+      \Drupal::logger('gs_web_app')->notice('History atlas seed revision skipped for @count edited items: @keys', ['@count' => count($skipped), '@keys' => implode(', ', $skipped)]);
+    }
+    if ($changed) {
+      Cache::invalidateTags(self::tags());
+    }
+    return "History atlas: updated {$changed} revised items; skipped " . count($skipped) . ' edited items.';
+  }
+
+  private const HASHES = 'gs_web_app.history_atlas_seed_hash';
+  private const SOURCES = 'sources.json';
+
+  /**
+   * Hash of the seed values of one item, used to detect editor changes.
+   */
+  public static function seedHash(array $row): string {
+    $values = ['title' => trim((string) ($row['title'] ?? ''))];
+    foreach (array_keys(self::FIELDS) as $k) {
+      $values[$k] = trim((string) ($row[$k] ?? ''));
+    }
+    $values['picture'] = trim((string) ($row['picture'] ?? ''));
+    ksort($values);
+    return hash('sha256', json_encode($values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+  }
+
+  /**
+   * Hash of the values currently stored on a history node.
+   */
+  public static function nodeHash($node): string {
+    $row = ['title' => $node->getTitle()];
+    foreach (self::FIELDS as $k => $f) {
+      $row[$k] = $node->hasField($f) ? (string) $node->get($f)->value : '';
+    }
+    $file = $node->hasField(self::PICTURE) ? $node->get(self::PICTURE)->entity : NULL;
+    $row['picture'] = $file ? 'img/' . $file->getFilename() : '';
+    return self::seedHash($row);
+  }
+
+  /**
+   * Records the hash of the seeded values for imported items that have none.
+   *
+   * Items imported before hashes were stored are matched against the seed as
+   * it was before the first revision ($previous) and against the current seed.
+   */
+  public static function rememberSeedHashes(array $previous = []): int {
+    $store = \Drupal::keyValue(self::HASHES);
+    $known = $store->getAll();
+    $nodes = \Drupal::entityTypeManager()->getStorage('node');
+    $count = 0;
+    foreach (self::seed()['items'] ?? [] as $s) {
+      $key = $s['site'] . ':' . $s['id'];
+      if (isset($known[$key])) {
+        continue;
+      }
+      $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition(self::FIELDS['site'], $s['site'])->condition(self::FIELDS['id'], $s['id'])->execute();
+      $node = $ids ? $nodes->load(reset($ids)) : NULL;
+      if (!$node) {
+        continue;
+      }
+      $before = $s;
+      foreach ((array) ($previous[$key] ?? []) as $field => $value) {
+        $before[$field] = $value;
+      }
+      $knownSeeds = [self::seedHash($before), self::seedHash($s)];
+      foreach ([self::batchOneSnapshot(), self::jacksonSnapshot(), self::moneySnapshot()] as $snapshot) {
+        if (isset($snapshot[$key])) {
+          $knownSeeds[] = self::seedHash($snapshot[$key]);
+        }
+      }
+      $current = self::nodeHash($node);
+      if (in_array($current, $knownSeeds, TRUE)) {
+        $store->set($key, $current);
+      }
+      else {
+        // Edited before hashes existed: remember the earlier seed hash so the
+        // difference is detected and the editor's version is kept.
+        $store->set($key, self::seedHash($before));
+      }
+      $count++;
+    }
+    return $count;
+  }
+
+  /**
+   * Copies source records into options as separate keys.
+   *
+   * sources.json maps "site:id" to a list of records, each with source_url,
+   * rights and catalog_id. They are written as source_url, rights and
+   * catalog_id lines in options, numbered from 2 when an item has more than
+   * one source. Body text is not changed.
+   */
+  public static function sourceOptions(array $records): string {
+    $lines = [];
+    $n = 0;
+    foreach ($records as $r) {
+      $n++;
+      $suffix = $n > 1 ? '_' . $n : '';
+      foreach (['source_url', 'rights', 'catalog_id'] as $k) {
+        if (!empty($r[$k])) {
+          $lines[] = $k . $suffix . ' = ' . trim((string) $r[$k]);
+        }
+      }
+    }
+    return implode("\n", $lines);
+  }
+
+  public static function sources(): array {
+    $file = DRUPAL_ROOT . '/' . self::path() . self::SOURCES;
+    $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+    return is_array($doc) ? $doc : [];
+  }
+
+  /**
+   * Adds or refreshes the separate source fields on seeded items.
+   *
+   * An item is changed only while its stored hash matches the hash recorded
+   * when it was seeded, so editor changes are kept. Skipped items are logged.
+   */
+  public static function applySources(): string {
+    self::rememberSeedHashes();
+    $store = \Drupal::keyValue(self::HASHES);
+    $nodes = \Drupal::entityTypeManager()->getStorage('node');
+    $seed = [];
+    foreach (self::seed()['items'] ?? [] as $s) {
+      $seed[$s['site'] . ':' . $s['id']] = $s;
+    }
+    $changed = 0;
+    $skipped = [];
+    foreach (self::sources() as $key => $records) {
+      if (!isset($seed[$key]) || !is_array($records)) {
+        continue;
+      }
+      [$site, $id] = explode(':', (string) $key, 2);
+      $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition(self::FIELDS['site'], $site)->condition(self::FIELDS['id'], $id)->execute();
+      foreach ($nodes->loadMultiple($ids) as $node) {
+        $want = trim((string) ($seed[$key]['options'] ?? ''));
+        $storedOptions = trim((string) $node->get(self::FIELDS['options'])->value);
+        if ($storedOptions === $want) {
+          $store->set($key, self::nodeHash($node));
+          continue;
+        }
+        $recorded = $store->get($key);
+        if ($recorded === NULL || self::nodeHash($node) !== $recorded) {
+          $skipped[] = $key;
+          continue;
+        }
+        $node->set(self::FIELDS['options'], $want);
+        $node->save();
+        $store->set($key, self::nodeHash($node));
+        $changed++;
+      }
+    }
+    if ($skipped) {
+      \Drupal::logger('gs_web_app')->notice('History atlas source fields skipped for @count edited items: @keys', ['@count' => count($skipped), '@keys' => implode(', ', $skipped)]);
+    }
+    if ($changed) {
+      Cache::invalidateTags(self::tags());
+    }
+    return "History atlas: source fields set on {$changed} items; skipped " . count($skipped) . ' edited items.';
+  }
+
+  /**
+   * Seed rows as they were after the Money & Banking in America batch.
+   */
+  private static function moneySnapshot(): array {
+    static $rows = NULL;
+    if ($rows === NULL) {
+      $file = DRUPAL_ROOT . '/' . self::path() . 'us-seed-money.json';
+      $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+      $rows = [];
+      foreach ((array) ($doc['items'] ?? []) as $row) {
+        $rows[$row['site'] . ':' . $row['id']] = $row;
+      }
+    }
+    return $rows;
+  }
+
+  /**
+   * Seed rows as they were after the Andrew Jackson batch.
+   */
+  private static function jacksonSnapshot(): array {
+    static $rows = NULL;
+    if ($rows === NULL) {
+      $file = DRUPAL_ROOT . '/' . self::path() . 'us-seed-jackson.json';
+      $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+      $rows = [];
+      foreach ((array) ($doc['items'] ?? []) as $row) {
+        $rows[$row['site'] . ':' . $row['id']] = $row;
+      }
+    }
+    return $rows;
+  }
+
+  /**
+   * Seed rows as they were after the first Library of Congress batch.
+   */
+  private static function batchOneSnapshot(): array {
+    static $rows = NULL;
+    if ($rows === NULL) {
+      $file = DRUPAL_ROOT . '/' . self::path() . 'us-seed-batch1.json';
+      $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+      $rows = [];
+      foreach ((array) ($doc['items'] ?? []) as $row) {
+        $rows[$row['site'] . ':' . $row['id']] = $row;
+      }
+    }
+    return $rows;
   }
 
 }
