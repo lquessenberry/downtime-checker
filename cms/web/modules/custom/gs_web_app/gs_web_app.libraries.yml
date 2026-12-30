@@ -100,6 +100,12 @@ app_quietearth:
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
+globalsims_desktop_layout:
+  version: '1.0.0'
+  css:
+    theme:
+      components/globalsims-desktop-layout/globalsims-desktop-layout.css: { weight: 130 }
+
 app_globalsims:
   version: '1.0.0'
   css:
@@ -157,6 +163,7 @@ app_globalsims:
     assets/globalsims/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/globalsims_desktop_layout
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation

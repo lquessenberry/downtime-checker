@@ -34,7 +34,7 @@ function parseLibraries(yml) {
     } else if (cur && section === 'dependencies' && /^    - /.test(line)) {
       libs[cur].dependencies.push(line.trim().slice(2).trim());
     } else if (cur && (section === 'css' || section === 'js')) {
-      const m = line.match(/^\s{4,8}((?:assets|js|css)\/[^:]+\.(?:js|css)):/);
+      const m = line.match(/^\s{4,8}((?:assets|js|css|components)\/[^:]+\.(?:js|css)):/);
       if (m) libs[cur][section].push(m[1]);
     }
   }
