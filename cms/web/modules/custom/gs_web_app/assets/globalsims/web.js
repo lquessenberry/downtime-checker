@@ -50,6 +50,7 @@
   function activate(id, scroll) {
     var s = byId(id);
     if (!s) return;
+    GSMobileView.show();
     if (!isOn(id)) {
       allOff();
       if (id === "effects") window.GsaMap.setLayer("effects", true);
@@ -140,6 +141,7 @@
   var lastState = "";
   function sync() {
     var a = active();
+    GSMobileView.set(!!a);
     var state = a ? a.id : "";
     list.querySelectorAll("[data-layer]").forEach(function (b) {
       var on = isOn(b.dataset.layer);

@@ -342,6 +342,7 @@ function activeLayers(){return C.layers.filter(isOn);}
 let detailFilter="";
 function sync(force){
  const active=activeLayers();
+ GSMobileView.set(active.length>0);
  for(const l of C.layers){
    const card=document.querySelector('[data-card="'+l.id+'"]');
    if(!card)continue;

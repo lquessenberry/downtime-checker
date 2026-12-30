@@ -1,0 +1,53 @@
+/* Phone layout: start with the title, search and layer cards.
+ * Shared maps appear after a visitor opens a layer. Desktop is unchanged. */
+@media (max-width: 768px) {
+  .gs-web-app-shell > header.top #open-presentation,
+  .gs-web-app-shell:not(.gs-web-app-shell--noglobe) > header.top #open-globe,
+  .gs-web-app-shell > header.top nav,
+  .gs-web-app-shell > header.top #substrip,
+  .gs-web-app-shell--globalbiblehistory .home-hero .actions:has(> a.globe[href^="/app/globe/"]),
+  .gs-web-app-shell--globalhistory > header.top,
+  .gs-web-app-shell:not([data-gs-layer-map="open"]):not(.gs-web-app-shell--globalbigfootsightings):not(.gs-web-app-shell--noglobe) > main > #workspace,
+  .gs-web-app-shell:not([data-gs-layer-map="open"]) > main > #map-section,
+  .gs-web-app-shell--globalbigfootsightings:not([data-gs-layer-map="open"]) > main > #workspace > :not(.filters) {
+    display: none;
+  }
+
+  .gs-web-app-shell > header.top > .row1 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    min-height: 0;
+    grid-template-rows: none;
+  }
+
+  .gs-web-app-shell > header.top > .row1 > .search,
+  .gs-web-app-shell > header.top > .row1 > .search-wrap {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  .gs-web-app-shell--globalbigfootsightings > header.top .top-row {
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  .gs-web-app-shell--globalbigfootsightings > header.top .top-actions {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  /* No Globe keeps its flat earth map and the button that opens its 3D view. */
+  .gs-web-app-shell--noglobe > header.top > .row1 > .search {
+    grid-row: 2;
+  }
+
+  /* globalsims: give the map the full width while no simulator panel is open. */
+  .gs-web-app-shell--globalsims .workspace-body:not(:has(> #panel-slot > :not(.panel-empty, [hidden], .is-floating, script, style))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gs-web-app-shell--globalsims .workspace-body > #panel-slot:not(:has(> :not(.panel-empty, [hidden], .is-floating, script, style))) {
+    display: none;
+  }
+}

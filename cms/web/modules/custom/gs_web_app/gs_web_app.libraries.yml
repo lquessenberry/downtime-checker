@@ -22,6 +22,16 @@ map_touch:
     theme:
       assets/shared/map-touch.css: { weight: 120 }
 
+mobile_website_view:
+  version: '1.0.0'
+  css:
+    theme:
+      components/website-view-phone/website-view-phone.css: { weight: 130 }
+  js:
+    components/website-view-phone/website-view-phone.js: { attributes: { defer: true }, weight: -40 }
+  dependencies:
+    - gs_web_app/bridge
+
 bridge:
   version: '1.0.1'
   css:
@@ -53,6 +63,7 @@ app_globalbiblehistory:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
 
 app_noglobe:
@@ -82,6 +93,7 @@ app_noglobe:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -97,6 +109,7 @@ app_quietearth:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -158,6 +171,7 @@ app_globalsims:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -172,6 +186,7 @@ app_globalhistory:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -186,6 +201,7 @@ app_globalwarhistory:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -201,6 +217,7 @@ app_globalbigfootsightings:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -232,6 +249,7 @@ app_sdr_mesh:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
     - gs_web_app/sdr_phone_globe
@@ -248,5 +266,6 @@ app_globalstatus:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
