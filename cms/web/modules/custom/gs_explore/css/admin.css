@@ -1,3 +1,9 @@
-.gsx-admin-hero { background: linear-gradient(120deg, #0ea5e9, #f97316); color: #fff; padding: 1.2rem 1.4rem; border-radius: 16px; margin-bottom: 1rem; }
+/* White status text needs at least 4.5:1. #0369a1 is 5.93:1 and #c2410c is 5.18:1. */
+.gsx-admin-hero { background: linear-gradient(120deg, #0369a1, #c2410c); color: #fff; padding: 1.2rem 1.4rem; border-radius: 16px; margin-bottom: 1rem; }
+.gsx-admin-hero h2,
+.gsx-admin-hero p,
+.gsx-admin-hero code,
+.gsx-admin-hero strong { color: #fff; }
+.gsx-admin-hero code { background: rgba(0, 0, 0, 0.28); }
 .gsx-admin-hero h2 { margin: 0 0 .4rem; }
 .gsx-admin-links a { font-weight: 700; }

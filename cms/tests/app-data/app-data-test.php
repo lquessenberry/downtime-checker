@@ -310,6 +310,10 @@ $s3 = $mk(['title' => 'No Links', 'field_machine_name' => 'test-no-links', 'fiel
 $st = array_column($sl()['stations'], NULL, 'key');
 $ok('station links are exported with band, frequency and both links', ($st['test-club-fm']['stream'] ?? '') === 'https://club.example/live.mp3' && $st['test-club-fm']['website'] === 'https://club.example/' && $st['test-club-fm']['frequency'] === '100.4 FM' && $sl()['playlist'] === '/radio/amfm.m3u', json_encode($st['test-club-fm'] ?? NULL));
 $ok('links that are not http(s) are dropped; stations with no links are left out', isset($st['test-bad-links']) && $st['test-bad-links']['website'] === NULL && !isset($st['test-no-links']));
+$s4 = $mk(['title' => 'Upper Scheme', 'field_machine_name' => 'test-upper-scheme', 'field_station_city' => 'Oslo', 'field_station_country' => 'Norway',
+  'field_station_website' => ['uri' => 'HTTPS://upper.example/'], 'field_station_stream' => ['uri' => 'Http://upper.example/live.mp3']]);
+$st = array_column($sl()['stations'], NULL, 'key');
+$ok('mixed-case http(s) schemes are exported lower-cased to match the schema', ($st['test-upper-scheme']['website'] ?? '') === 'https://upper.example/' && ($st['test-upper-scheme']['stream'] ?? '') === 'http://upper.example/live.mp3', json_encode($st['test-upper-scheme'] ?? NULL));
 $m3u = \Drupal\gs_app_data\Export\AppDataExport::m3u($sl()['stations']);
 $ok('playlist lists each stream under country and city, without quotes or commas in names', str_starts_with($m3u, "#EXTM3U\n") && str_contains($m3u, "#EXTINF:-1 group-title=\"Albania - Tirana\",Club FM Shqiperi 100.4 FM\nhttps://club.example/live.mp3") && str_contains($m3u, 'group-title="Norway - Oslo",Bad Links'), $m3u);
 $ok('playlist can be limited to one country', !str_contains(\Drupal\gs_app_data\Export\AppDataExport::m3u($sl()['stations'], 'albania'), 'ok.example'));
