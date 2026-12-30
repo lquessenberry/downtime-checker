@@ -81,16 +81,16 @@
     var w0 = card.getBoundingClientRect().width;
     if (cs.position !== "fixed") {
       // Inside a clipping / transformed ancestor? Fixed keeps it free anywhere on screen.
-      card.style.setProperty("position", "fixed", "important");
+      card.style.setProperty("position", "fixed");
     }
-    card.style.setProperty("left", "0px", "important");
-    card.style.setProperty("top", "0px", "important");
-    card.style.setProperty("right", "auto", "important");
-    card.style.setProperty("bottom", "auto", "important");
-    card.style.setProperty("margin", "0", "important");
-    if (cs.transform && cs.transform !== "none") card.style.setProperty("transform", "none", "important");
+    card.style.setProperty("left", "0px");
+    card.style.setProperty("top", "0px");
+    card.style.setProperty("right", "auto");
+    card.style.setProperty("bottom", "auto");
+    card.style.setProperty("margin", "0");
+    if (cs.transform && cs.transform !== "none") card.style.setProperty("transform", "none");
     // A transformed ancestor makes position:fixed relative to it; correct for that.
-    if (!card._gsaDragWidth) card.style.setProperty("width", Math.round(w0) + "px", "important");
+    if (!card._gsaDragWidth) card.style.setProperty("width", Math.round(w0) + "px");
     card._gsaDragWidth = true;
     var base = card.getBoundingClientRect();
     var r = base;
@@ -98,8 +98,8 @@
     if (r.width <= vw - 2 * MARGIN) left = Math.max(MARGIN, Math.min(left, vw - r.width - MARGIN));
     else left = Math.max(vw - r.width - MARGIN, Math.min(left, MARGIN));
     top = Math.max(MARGIN, Math.min(top, vh - Math.min(r.height, 36) - MARGIN));
-    card.style.setProperty("left", Math.round(left - base.left) + "px", "important");
-    card.style.setProperty("top", Math.round(top - base.top) + "px", "important");
+    card.style.setProperty("left", Math.round(left - base.left) + "px");
+    card.style.setProperty("top", Math.round(top - base.top) + "px");
     card.classList.add("gsa-dragged");
   }
 
@@ -198,7 +198,7 @@
     var st = document.createElement("style");
     st.id = "gsa-drag-popups-css";
     st.textContent = ".gs-fet-head,.gs-fet .gs-fet-title,.gs-seas,.ngb-pc-head,.ngb-spotcard,.gs-amb-head,.ac-top,.view-head,[data-map-popup] h2{touch-action:none}" +
-      ".gsa-dragging{user-select:none!important;-webkit-user-select:none!important;transition:none!important}";
+      ".gsa-dragging:not(#gs-p):not(#gs-p):not(#gs-p){user-select:none;-webkit-user-select:none;transition:none}";
     document.head.appendChild(st);
     schedule();
   }

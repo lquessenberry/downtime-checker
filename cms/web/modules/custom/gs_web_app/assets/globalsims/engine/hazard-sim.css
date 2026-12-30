@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 .hz-hud[hidden] { display: none; }
 /* Global Status · Disease and Chemical & Biological Weapons simulators (hazard-sim.js).
    Dark slate HUD like the Nuke Simulator; selected rows and ON states use #12b76a. */
@@ -69,7 +71,7 @@
   background: #101820; border: 1px solid #12b76a; border-top: 0;
   border-radius: 0 0 4px 4px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
-.hz-drop-menu[hidden] { display: none !important; }
+.hz-drop-menu[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 .hz-drop-menu .hz-tabs {
   position: sticky; top: 0; z-index: 1; margin: 0; padding: 6px; background: #101820;
 }
@@ -84,10 +86,7 @@
 }
 .hz-drop-menu .hz-item:hover em,
 .hz-drop-menu .hz-item.on em { color: #c5ddd0; }
-#hz-detail[hidden],
-#hz-lede[hidden],
-#hz-list[hidden],
-#hz-tabs[hidden] { display: none !important; }
+#hz-detail[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),#hz-lede[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),#hz-list[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),#hz-tabs[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 .hz-hud.is-picked .hz-detail > .hz-stages { order: 0; }
 .hz-hud.is-picked .hz-detail > .hz-actions { order: 2; }
 .hz-hud.is-picked .hz-facts { order: 6; }
@@ -126,7 +125,8 @@
 .hz-zone.on { border-color: #12b76a; }
 .hz-swatch { display: inline-block; flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); }
 .hz-legend-note, .hz-note { margin: 4px 0 0; font-size: 10px; line-height: 1.4; color: var(--dim); }
-.hz-check { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 11px; color: var(--text); cursor: pointer; text-transform: none !important; letter-spacing: 0 !important; }
+.hz-check{display: flex;align-items: center;gap: 8px;min-height: 36px;font-size: 11px;color: var(--text);cursor: pointer}
+.hz-check:not(#gs-p):not(#gs-p):not(#gs-p){text-transform: none;letter-spacing: 0}
 .hz-hud .hz-check input { width: 18px; min-height: 18px; height: 18px; margin: 0; accent-color: #12b76a; }
 .hz-disc { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.4; color: var(--dim); }
 
@@ -144,8 +144,10 @@
 .hz-card-body h3 { margin: 12px 0 4px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #9fb8c2; }
 .hz-card-body p, .hz-card-body li { margin: 0 0 6px; font-size: 11.5px; line-height: 1.5; }
 .hz-card-body ul { margin: 0; padding-left: 18px; }
-.hz-card-kicker { color: var(--dim); font-size: 10.5px !important; letter-spacing: 0.06em; text-transform: uppercase; }
-.hz-place-line { color: #12b76a; font-size: 11px !important; }
+.hz-card-kicker{color: var(--dim);letter-spacing: 0.06em;text-transform: uppercase}
+.hz-card-kicker:not(#gs-p):not(#gs-p):not(#gs-p){font-size: 10.5px}
+.hz-place-line{color: #12b76a}
+.hz-place-line:not(#gs-p):not(#gs-p):not(#gs-p){font-size: 11px}
 .hz-sources li { color: var(--dim); font-size: 10.5px; }
 .hz-reopen { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
 .hz-reopen[hidden] { display: none; }
@@ -217,7 +219,7 @@
 .hz-step.on { background: rgba(18, 183, 106, 0.16); }
 .hz-step:disabled { opacity: 0.45; cursor: default; }
 .hz-play:disabled { opacity: 0.45; cursor: default; }
-.hz-muted { color: var(--dim) !important; }
+.hz-muted:not(#gs-p):not(#gs-p):not(#gs-p){color: var(--dim)}
 .hz-zone.is-gone { opacity: 0.5; }
 .hz-zone em { font-style: normal; color: var(--dim); }
 
@@ -252,7 +254,7 @@
 .hz-cohort { display: block; margin: 2px 0 0 18px; color: #c9d6dc; font-size: 11px; }
 .hz-cohort-note { color: #c9d6dc; font-size: 11px; }
 .hz-treat-note { color: #12b76a; font-size: 12px; font-weight: 600; }
-.hz-care[hidden], .hz-counter[hidden], .hz-stages[hidden], .hz-span[hidden] { display: none !important; }
+.hz-care[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),.hz-counter[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),.hz-stages[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),.hz-span[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 /* Map pins: origin, first developed, programs; nuclear history legend and card images */
 .hz-pins { margin-top: 8px; }
 .hz-pin-row { display: flex; align-items: center; gap: 6px; }

@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 /* Seasons timeline for the Flat Earth disc.
    Lives inside .stage, above the Cesium credit. Do not add these rules to cesium.css. */
 
@@ -31,8 +33,7 @@
 .gs-seas-open:hover,
 .gs-seas-btn:hover { border-color: #9fd4e2; }
 
-.gs-seas-open[hidden],
-.gs-seas[hidden] { display: none !important; }
+.gs-seas-open[hidden]:not(#gs-p):not(#gs-p):not(#gs-p),.gs-seas[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 
 .gs-seas-open svg { display: block; }
 
@@ -92,7 +93,7 @@
   color: #d7e6ea;
 }
 
-.gs-seas-pill[hidden] { display: none !important; }
+.gs-seas-pill[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display: none}
 
 .gs-seas-pill button {
   margin: 0;
@@ -110,10 +111,10 @@
 
 .gs-seas-pill button:hover { background: rgba(159, 212, 226, 0.12); }
 .gs-seas-pill button:focus-visible { outline: 2px solid #9fd4e2; outline-offset: 1px; }
-.gs-seas-pill-play { color: #e6b325 !important; font-size: 13px !important; }
+.gs-seas-pill-play:not(#gs-p):not(#gs-p):not(#gs-p){color: #e6b325;font-size: 13px}
 .gs-seas-pill-main { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .gs-seas-pill-up { color: #9fd4e2; }
-.gs-seas-pill-close { font-size: 18px !important; padding: 0 0 2px !important; }
+.gs-seas-pill-close:not(#gs-p):not(#gs-p):not(#gs-p){font-size: 18px;padding: 0 0 2px}
 
 .gs-seas-row {
   display: flex;

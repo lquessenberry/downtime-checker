@@ -818,13 +818,13 @@
     // Docked Digital TV stays in the one-page flow.
     if (pop.classList.contains("sdr-onepage-popup")) return;
     const vw = window.innerWidth, vh = window.innerHeight;
-    pop.style.setProperty("position", "fixed", "important");
-    pop.style.setProperty("right", "auto", "important");
-    pop.style.setProperty("bottom", "auto", "important");
+    pop.style.setProperty("position", "fixed");
+    pop.style.setProperty("right", "auto");
+    pop.style.setProperty("bottom", "auto");
     if (vw <= 800) {
-      pop.style.setProperty("left", "6px", "important");
-      pop.style.setProperty("top", "6px", "important");
-      pop.style.setProperty("width", (vw - 12) + "px", "important");
+      pop.style.setProperty("left", "6px");
+      pop.style.setProperty("top", "6px");
+      pop.style.setProperty("width", (vw - 12) + "px");
       return;
     }
     const gap = 12;
@@ -837,24 +837,24 @@
       const spaceRight = vw - wbr.right - gap * 2;
       if (spaceLeft >= 380) {
         const w = Math.min(want, spaceLeft);
-        pop.style.setProperty("width", Math.round(w) + "px", "important");
+        pop.style.setProperty("width", Math.round(w) + "px");
         left = wbr.left - gap - w;
       } else if (spaceRight >= 380) {
         const w = Math.min(want, spaceRight);
-        pop.style.setProperty("width", Math.round(w) + "px", "important");
+        pop.style.setProperty("width", Math.round(w) + "px");
         left = wbr.right + gap;
       } else {
-        pop.style.setProperty("width", Math.round(want) + "px", "important");
+        pop.style.setProperty("width", Math.round(want) + "px");
         left = gap;
       }
     } else {
-      pop.style.setProperty("width", Math.round(want) + "px", "important");
+      pop.style.setProperty("width", Math.round(want) + "px");
       left = Math.max(gap, (vw - want) / 2 - 120);
     }
     const ph = pop.getBoundingClientRect().height || 420;
     if (top + ph > vh - gap) top = Math.max(gap, vh - gap - ph);
-    pop.style.setProperty("left", Math.round(Math.max(gap, left)) + "px", "important");
-    pop.style.setProperty("top", Math.round(top) + "px", "important");
+    pop.style.setProperty("left", Math.round(Math.max(gap, left)) + "px");
+    pop.style.setProperty("top", Math.round(top) + "px");
   }
 
   function openTvPopup() {
