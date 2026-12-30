@@ -4,7 +4,7 @@
   const D2R=Math.PI/180,R2D=180/Math.PI,R=6378137;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const wrapLon=lon=>((lon+180)%360+360)%360-180;
-  const map=L.map("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,preferCanvas:true});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,preferCanvas:true});
   const container=map.getContainer(),canvas=document.getElementById("map"),g=canvas.getContext("2d");
   let W=800,H=600,dpr=1,pending=false,grid=false,measure=[],hits=[],onClick=null;
   const primitives=[],sources=[],handlers=[];
