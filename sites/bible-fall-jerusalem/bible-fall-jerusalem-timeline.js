@@ -13,7 +13,7 @@
   var KIND = "bible-fall-jerusalem-timeline";
   var KEYS = ["fj-play-fall-jerusalem"];
   var DESC = "Play the Fall of Jerusalem step by step from Nero's persecution (July AD 64) to the Arch of Titus (AD 71–81): animated Roman advances, the surrounding of Jerusalem, the Christians leaving before Rome returned, the sign of the Son of man in the sky, wars and rumors of wars, the famine and worst tribulation, and the Temple burned, each stage with What Scripture Said vs. What Happened (Historical Fulfillment).";
-  var CREDIT = "Sources: Bruce Gore lectures; Josephus; Tacitus; Eusebius; Arch of Titus. Zero outbound links.";
+  var CREDIT = "Sources: Josephus; Tacitus; Eusebius; Arch of Titus. Zero outbound links.";
 
   [
     { key: "fj-play-fall-jerusalem", name: "Play Timeline: Fall of Jerusalem (AD 64–74)", group: "bible-timeline", sub: "Fall of Jerusalem & First Jewish–Roman War" },
