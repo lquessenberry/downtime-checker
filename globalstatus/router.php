@@ -15,6 +15,7 @@ if (!is_dir($dataDir)) {
 
 require $root . '/poll-lib.php';
 require $root . '/community-feed.php';
+require $root . '/hf-voacap.php';
 require $root . '/live-cams.php';
 require $root . '/gdelt-news.php';
 require $root . '/street.php';
@@ -57,6 +58,10 @@ function gsa_http_routes()
         // Stop is local to each visitor now. Visitors can no longer write
         // data/stop.flag, so nobody can abort the scheduled pass.
         json_out(200, array('ok' => true, 'local' => true));
+    }
+    // HF forecast. voacapl where installed; available:false where the binary is absent.
+    if ($path === '/api/hf/circuit') {
+        gsa_hf_serve();
     }
     // COMMUNITY LIVE SDR FEED (community-feed.php): opt-in uploads from visitors' radios.
     if ($path === '/api/community/ingest' && $method === 'POST') {

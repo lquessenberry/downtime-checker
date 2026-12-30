@@ -64,3 +64,8 @@ globalstatus/mesh/data/*
 globalstatus/data/city-crime*
 !sites/bible-migrations/
 !sites/bible-migrations/**
+# Radio field HF forecast cache (hf-voacap.php)
+globalstatus/data/voacap-ssn.json
+globalstatus/data/voacap-ssn.json.gz
+globalstatus/data/voacap-ssn.json.zst
+globalstatus/data/voacap-cache/

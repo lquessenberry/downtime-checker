@@ -919,6 +919,9 @@ async function startGlobe() {
   if (window.GsaSdr) {
     try { window.GsaSdr.init({ viewer: () => state.viewer }); } catch (error) { console.warn("SDR init failed", error); }
   }
+  if (window.GsaRadioField) {
+    try { window.GsaRadioField.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Radio field init failed", error); }
+  }
   if (window.GsaCommunity) {
     try { window.GsaCommunity.init({ viewer: () => state.viewer }); } catch (error) { console.warn("Community Feed init failed", error); }
   }
@@ -983,6 +986,11 @@ async function startGlobe() {
   viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
   const popupClicks = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
   popupClicks.setInputAction((click) => {
+    // Radio field test owns the click while it is waiting for a map pick.
+    if (window.GsaRadioField && window.GsaRadioField.takeClick && window.GsaRadioField.takeClick(click, viewer)) {
+      if (viewer.selectedEntity) viewer.selectedEntity = undefined;
+      return;
+    }
     // Street view owns the click while it is on, including taps on pins.
     if (window.GsaStreet && window.GsaStreet.active() && window.GsaStreet.pick(click.position)) {
       if (viewer.selectedEntity) viewer.selectedEntity = undefined;
