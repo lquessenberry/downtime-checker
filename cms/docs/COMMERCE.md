@@ -215,3 +215,11 @@ php cms/tests/billing/donation-unit.php
 # GS_COMMERCE_ENABLED=1 vendor/bin/drush php:script tests/commerce/commerce-drupal-test.php
 # GS_COMMERCE_ENABLED=1 vendor/bin/drush php:script tests/commerce/store-links-test.php
 ```
+
+## Hardening (Dec 29, 2026)
+
+- **Checkout binding.** `checkout.session.completed` on `/commerce/stripe/webhook` completes an order only when the session id equals the `stripe_session` stored on that order and `drupal_uid` equals the stored buyer. Offer, email and buyer come from the order. Unknown or mismatched sessions are logged and ignored with HTTP 200, so events from other environments sharing the Stripe test account change nothing.
+- **gs_billing.** `/subscribe` checkouts are bound the same way. Each new checkout also carries a random `gs_bind` value, which an early invoice must present before the Stripe subscription id is linked. Events naming a different Stripe subscription than the stored one are ignored. Subscriptions created before this change keep the older metadata lookup until they are linked. `/donate` donations grant no access and are unchanged.
+- **Secrets.** The native gateway config stores empty secrets. `docker/env/settings.env.php` supplies test-mode values at runtime as config overrides. `gs_commerce_update_11001`, `Installer::ensureGateway()` and cron clear previously stored values. Backups taken before the update still contain them.
+- **Native storefront.** `/cart`, `/product/N`, `/checkout` and related native routes redirect visitors to `/store` (403 on POST, 404 when Commerce is off). Commerce administrators keep access.
+- Tests: `tests/commerce/commerce-hardening-test.php` and `tests/commerce/commerce-hardening-unit.php`.

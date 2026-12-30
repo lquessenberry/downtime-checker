@@ -372,7 +372,7 @@ $earlyInvoice = [
   'data' => ['object' => [
     'id' => 'in_early_1',
     'amount_paid' => 700,
-    'parent' => ['subscription_details' => ['metadata' => ['subscription_nid' => (string) $early['subscription']->id()], 'subscription' => 'sub_early_1']],
+    'parent' => ['subscription_details' => ['metadata' => ['gs_bind' => \Drupal::keyValue('gs_billing_checkout_sessions')->get($early['subscription']->id() . ':cs_test_abc')['bind'], 'subscription_nid' => (string) $early['subscription']->id()], 'subscription' => 'sub_early_1']],
   ]],
 ];
 $ok('invoice.paid before checkout.session.completed still records the payment from parent metadata', $billing->handleStripeEvent($earlyInvoice, $t0) === 'paid');
@@ -428,7 +428,7 @@ $trialInvoice = [
     'lines' => ['data' => [['amount' => 0, 'period' => ['start' => $t0, 'end' => $trialEnd]]]],
     'parent' => ['subscription_details' => [
       'subscription' => 'sub_trial_1',
-      'metadata' => ['subscription_nid' => (string) $trial['subscription']->id(), 'plan' => 'supporter-monthly'],
+      'metadata' => ['gs_bind' => \Drupal::keyValue('gs_billing_checkout_sessions')->get($trial['subscription']->id() . ':cs_test_abc')['bind'], 'subscription_nid' => (string) $trial['subscription']->id(), 'plan' => 'supporter-monthly'],
     ]],
   ]],
 ];

@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 /* No Globe (noglobe.app): MESSAGE BOARD (board.js). Dark slate, IBM Plex Mono. */
 .ngb-open {
   position: fixed; z-index: 45; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -104,7 +106,8 @@ html.ngb-board-open, html.ngb-board-open body { overflow: hidden; }
 }
 .ngb-input:focus { outline: none; border-color: #ffb347; }
 .ngb-spot { margin: 10px 0 0; color: var(--dim, #7f97a1); font-size: 12px; line-height: 1.5; }
-.ngb-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.ngb-hp{width: 1px;height: 1px;overflow: hidden}
+.ngb-hp:not(#gs-p):not(#gs-p):not(#gs-p){position: absolute;left: -9999px}
 
 .ngb-pincard {
   position: fixed; z-index: 1200; right: 14px; top: 76px; width: min(380px, calc(100vw - 28px));

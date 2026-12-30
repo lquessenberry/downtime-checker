@@ -163,14 +163,26 @@ $subsOf = static function (int $uid) use ($nodes): array {
   }
   return $out;
 };
+// Stores a draft order bound to a synthetic session, as start() does, and
+// returns the event with that order's id.
+$bound = static function (array $event): array {
+  $o = &$event['data']['object'];
+  $stores = \Drupal::entityTypeManager()->getStorage('commerce_store')->loadMultiple();
+  $uid = (int) $o['metadata']['drupal_uid'];
+  $order = \Drupal\commerce_order\Entity\Order::create(['type' => 'default', 'store_id' => reset($stores)->id(), 'uid' => $uid, 'mail' => $o['customer_email'], 'state' => 'draft']);
+  $order->set('data', ['stripe_session' => $o['id'], 'email' => $o['customer_email'], 'uid' => $uid, 'offer' => ['sku' => $o['metadata']['gs_sku'], 'kind' => $o['metadata']['gs_kind'], 'price_cents' => $o['amount_total']]]);
+  $order->save();
+  $o['metadata']['commerce_order_id'] = (string) $order->id();
+  return $event;
+};
 $packUser = $mk('commerce_pack');
 $pk = 'pack' . $suffix;
-$packed = $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+$packed = $checkout->handleStripeEvent($bound(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
   'id' => 'cs_test_' . $pk, 'object' => 'checkout.session', 'mode' => 'subscription',
   'customer' => 'cus_test_' . $pk, 'subscription' => 'sub_test_' . $pk, 'invoice' => 'in_test_' . $pk,
   'metadata' => ['gs_sku' => 'pkg-roads', 'gs_kind' => 'package', 'drupal_uid' => (string) $packUser->id()],
   'customer_email' => (string) $packUser->getEmail(), 'amount_total' => 300,
-]]]);
+]]]));
 $roads = $subsOf((int) $packUser->id())['pkg-roads'][0] ?? NULL;
 $ok('commerce checkout grant is recorded', $packed === 'granted', $packed);
 $ok('commerce subscription keeps Stripe customer, subscription and session ids', $roads && $roads->get('field_gateway_ref')->value === 'cus_test_' . $pk . '|sub_test_' . $pk . '|cs_test_' . $pk, $roads ? (string) $roads->get('field_gateway_ref')->value : 'none');
@@ -296,12 +308,12 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
     $checkout->start('pkg-home', (string) $bc->getEmail(), 'subscription', 0, (int) $bc->id());
   }
   else {
-    $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+    $checkout->handleStripeEvent($bound(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
       'id' => 'cs_test_bc' . $suffix, 'object' => 'checkout.session', 'mode' => 'subscription',
       'customer' => 'cus_test_bc' . $suffix, 'subscription' => 'sub_test_bc' . $suffix,
       'metadata' => ['gs_sku' => 'pkg-home', 'gs_kind' => 'package', 'drupal_uid' => (string) $bc->id()],
       'customer_email' => (string) $bc->getEmail(), 'amount_total' => 300,
-    ]]]);
+    ]]]));
   }
   $r = $bill($bc, 'pkg-home');
   $s = $reloadAll((int) $bc->id());
@@ -314,12 +326,12 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
     \Drupal::service('gs_commerce.entitlements')->grantPaid(['sku' => 'pkg-roads', 'email' => (string) $cb->getEmail(), 'uid' => (int) $cb->id(), 'amount_cents' => 300, 'kind' => 'package', 'gateway_ref' => 'stub-cb-' . $suffix]);
   }
   else {
-    $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+    $checkout->handleStripeEvent($bound(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
       'id' => 'cs_test_cb' . $suffix, 'object' => 'checkout.session', 'mode' => 'subscription',
       'customer' => 'cus_test_cb' . $suffix, 'subscription' => 'sub_test_cb' . $suffix,
       'metadata' => ['gs_sku' => 'pkg-roads', 'gs_kind' => 'package', 'drupal_uid' => (string) $cb->id()],
       'customer_email' => (string) $cb->getEmail(), 'amount_total' => 300,
-    ]]]);
+    ]]]));
   }
   $s = $reloadAll((int) $cb->id());
   $ok('Commerce after billing /subscribe leaves exactly one Roads subscription renewing', ($r['result'] ?? '') === 'active' && count($s['pkg-roads'] ?? []) === 2 && $renewing($s) === 1 && !$s['pkg-roads'][1]->get('field_cancel_at_period_end')->value, ($r['result'] ?? '') . ' renewing=' . $renewing($s));
@@ -360,12 +372,12 @@ if (\Drupal::moduleHandler()->moduleExists('gs_commerce') && Flag::enabled()) {
     $checkout->start('pkg-sky', (string) $dp->getEmail(), 'subscription', 0, (int) $dp->id());
   }
   else {
-    $checkout->handleStripeEvent(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
+    $checkout->handleStripeEvent($bound(['type' => 'checkout.session.completed', 'livemode' => FALSE, 'data' => ['object' => [
       'id' => 'cs_test_dp' . $suffix, 'object' => 'checkout.session', 'mode' => 'subscription',
       'customer' => 'cus_test_dp' . $suffix, 'subscription' => 'sub_test_dp' . $suffix,
       'metadata' => ['gs_sku' => 'pkg-sky', 'gs_kind' => 'package', 'drupal_uid' => (string) $dp->id()],
       'customer_email' => (string) $dp->getEmail(), 'amount_total' => 300,
-    ]]]);
+    ]]]));
   }
   $s = $reloadAll((int) $dp->id());
   $ok('two different packages, one billing and one Commerce, both keep renewing', ($r['result'] ?? '') === 'active' && isset($s['pkg-home'][0], $s['pkg-sky'][0]) && !$s['pkg-home'][0]->get('field_cancel_at_period_end')->value && !$s['pkg-sky'][0]->get('field_cancel_at_period_end')->value, ($r['result'] ?? ''));
@@ -533,7 +545,7 @@ $ok('a signed-out store purchase still attaches to the account by email', $linke
 $ok('a signed-out store purchase with a Member email does not stop Member renewing', $old && !$ending($old) && $bridge->supersede((int) $v->id(), $anon) === [] && !$ending($old));
 $t = $tag();
 $checkout->handleStripeEvent($event('checkout.session.completed', ['id' => 'cs_test_' . $t, 'mode' => 'subscription', 'customer' => 'cus_' . $t, 'subscription' => 'sub_' . $t, 'metadata' => ['gs_sku' => 'pkg-sky', 'gs_kind' => 'package', 'drupal_uid' => '0'], 'customer_email' => (string) $v->getEmail(), 'amount_total' => 300]));
-$ok('a signed-out store event without an order does not stop Member renewing', $linked($findSub('cs_test_' . $t), $v) && !$ending($old));
+$ok('a signed-out store event without an order grants nothing and does not stop Member renewing', !$findSub('cs_test_' . $t) && !$ending($old));
 $gift = $checkout->start('donation', (string) $v->getEmail(), 'donation', 500, 0);
 $ok('signed-out donations still start', empty($gift['error']) && !empty($gift['id']), json_encode($gift));
 

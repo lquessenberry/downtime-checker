@@ -52,7 +52,7 @@ if (!function_exists('gs_env_domains')) {
         }
       }
       if ($from !== '' && $from !== ($tiers[$app] ?? '')) {
-        foreach (['GS_ENV_HOSTS', 'GS_ENV_LOGIN_GATE', 'GS_WEB_APP_ENABLE', 'GS_APP_BRIDGE', 'GS_PROD_ENV_OVERRIDES'] as $k) {
+        foreach (['GS_ENV_HOSTS', 'GS_ENV_LOGIN_GATE', 'GS_WEB_APP_ENABLE', 'GS_APP_BRIDGE', 'GS_PROD_ENV_OVERRIDES', 'GS_COMMERCE_ENABLED'] as $k) {
           $out[$k] = $own[$k] ?? '0';
         }
       }

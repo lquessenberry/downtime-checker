@@ -15,7 +15,7 @@ const CMS_DIR = path.resolve(WEB_APP_DIR, '../../../..');
 const APP_DATA_DIR = path.join(CMS_DIR, 'web/modules/custom/gs_app_data');
 const MODULE_URL_PREFIX = '/modules/custom/gs_web_app';
 
-const SEED = JSON.parse(fs.readFileSync(path.join(APP_DATA_DIR, 'seed/site_catalogs.json'), 'utf8'));
+const SEED = JSON.parse(fs.readFileSync(path.join(WEB_APP_DIR, 'seed/site_catalogs.json'), 'utf8'));
 const LIB_YML = fs.readFileSync(path.join(WEB_APP_DIR, 'gs_web_app.libraries.yml'), 'utf8');
 
 function parseLibraries(yml) {
@@ -78,7 +78,6 @@ const MIME = {
 };
 
 const HASHES = {
-  'site-catalogs': 'site-catalogs.1111222233334444.json',
   'layer-status': 'layer-status.aaaa1111bbbb2222.json',
   'ticker': 'ticker.cccc3333dddd4444.json',
   'sims': 'sims.eeee5555ffff6666.json',
@@ -125,7 +124,7 @@ function renderPageHtml(spec) {
     domain: spec.domain, siteKey: spec.key, label: catalog.label, brandTheme: catalog.brand_theme,
     assetBase, sharedBase, imageBase, legacyPrefixes: spec.legacyPrefixes, legacyPrefixMap: prefixMap,
     globeUrl: '/app/globe/', version, isPreview: false,
-    endpoints: { siteConfig: '/app/config.json', apiBase: '/api/v1/', appConfig: '/api/v1/app-config.json' },
+    endpoints: { siteConfig: '/app/config.json', apiBase: '/api/v1/', appConfig: '/api/v1/app-config.json', siteCatalogs: '/app/site-catalogs.json' },
     exportKeys: { siteCatalogs: 'site-catalogs', layerStatus: 'layer-status', ticker: 'ticker', sims: 'sims', nuke: 'nuke' },
     catalog,
   };
@@ -172,7 +171,7 @@ const server = http.createServer((req, res) => {
   if (p === '/app/genealogy-people.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(fs.readFileSync(path.join(WEB_APP_DIR, 'seed/genealogy/people.json'))); return; }
   if (p === '/app/catalog.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(gsCatalog())); return; }
   if (p.startsWith(GS_PIC) && fs.existsSync(path.join(GS_SEED_DIR, 'img', p.slice(GS_PIC.length)))) { res.writeHead(200, { 'Content-Type': 'image/webp' }); fs.createReadStream(path.join(GS_SEED_DIR, 'img', p.slice(GS_PIC.length))).pipe(res); return; }
-  if (p === '/api/v1/' + HASHES['site-catalogs']) {
+  if (p === '/app/site-catalogs.json') {
     const payload = structuredClone(SEED);
     if (serverMode === 'cms_override') {
       for (const s of Object.values(payload.sites)) {
@@ -309,7 +308,7 @@ async function run() {
       check(!info.hasCesium, '[' + spec.domain + '] Cesium loaded on 2D /app/');
       check(info.bg === 'rgb(11, 17, 32)', '[' + spec.domain + '] Expected uniform #0B1120, got ' + info.bg);
       check(info.source === 'gs_app_data', '[' + spec.domain + '] Expected gs_app_data, got ' + info.source);
-      check(/\/api\/v1\/site-catalogs\.[0-9a-f]{16}\.json$/.test(info.resolvedCatalog), '[' + spec.domain + '] Bad resolvedCatalog: ' + info.resolvedCatalog);
+      check(info.resolvedCatalog === '/app/site-catalogs.json', '[' + spec.domain + '] Bad resolvedCatalog: ' + info.resolvedCatalog);
       check(info.bodyVersion === 'test-20261228', '[' + spec.domain + '] body.dataset.version missing');
       check(info.hasSearch, '[' + spec.domain + '] Missing search input');
       if (spec.key === 'globalstatus') {

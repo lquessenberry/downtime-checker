@@ -136,6 +136,7 @@ final class Installer {
     if (!\Drupal::moduleHandler()->moduleExists('commerce_payment')) {
       return;
     }
+    GatewaySecrets::scrub();
     if ($this->stripe->liveKeyPresent()) {
       $this->logger->error('Live Stripe keys are blocked. Commerce Stripe gateway was not configured.');
       return;
@@ -151,11 +152,14 @@ final class Installer {
       'configuration' => [
         'mode' => 'test',
         'publishable_key' => $publishable,
-        'secret_key' => $secret,
-        'webhook_signing_secret' => $this->stripe->webhookSecret(),
+        // Never stored. docker/env/settings.env.php overrides these at runtime.
+        'secret_key' => '',
+        'webhook_signing_secret' => '',
         'payment_method_types' => ['credit_card'],
       ],
-      'status' => $secret !== '' && $publishable !== '',
+      // Stay disabled where no runtime override supplies the secret.
+      'status' => $secret !== '' && $publishable !== ''
+        && (bool) \Drupal\Core\Site\Settings::get('gs_commerce_gateway_override', FALSE),
     ];
     if ($gateway) {
       $gateway->set('configuration', $values['configuration']);

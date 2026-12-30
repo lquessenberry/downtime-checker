@@ -15,7 +15,7 @@ The tier (`dev`, `stage`, `prod`) comes from `FLY_APP_NAME` (`globalstatus-cms-<
 | `GS_PROD_ENV_OVERRIDES` | off | Prod only. Trusts `globalstatus-cms-prod.fly.dev`, sets `gs_preview.settings:app_url` to `https://<domain>/globe/` and limits CORS to the brand's own hosts. |
 | `GS_PUSH_DRY_RUN` | on | Web push is dry-run unless set to `0`, `false`, `no` or `off`. Must be exactly `1` with `GS_ENV_HOSTS`. |
 | `GS_RESEND_DRY_RUN` | on | Resend email is logged, not sent, unless set to `0`, `false`, `no` or `off`. Must be exactly `1` with `GS_ENV_HOSTS`. |
-| `GS_COMMERCE_ENABLED` | `0` | Enables `gs_commerce` on the default site only when on. Keep it `0`. |
+| `GS_COMMERCE_ENABLED` | `0` | Enables `gs_commerce` on the default site only when on. On for staging in Stripe test mode; keep it `0` on prod. |
 | `GS_FLAGS_TIER` | unset | Names the tier a fly config's switches belong to. |
 
 ## Guards and behavior
@@ -40,10 +40,11 @@ The tier (`dev`, `stage`, `prod`) comes from `FLY_APP_NAME` (`globalstatus-cms-<
 | `GS_WEB_APP_ENABLE` | `1` | `0` |
 | `GS_PUSH_DRY_RUN` | `1` | `1` |
 | `GS_RESEND_DRY_RUN` | `1` | `1` |
-| `GS_COMMERCE_ENABLED` | `0` | `0` |
+| `GS_COMMERCE_ENABLED` | `1` | `0` |
 
 - `boot.php defaults` picks the tier file by the exact `FLY_APP_NAME` and exports any flag the environment left unset. A value set in the fly config or as a Fly secret wins. Tier files accept only `GS_NAME=0` or `GS_NAME=1`.
-- If `GS_FLAGS_TIER` names a different tier than the app it runs on, the feature switches (`GS_ENV_HOSTS`, `GS_ENV_LOGIN_GATE`, `GS_WEB_APP_ENABLE`, `GS_APP_BRIDGE`, `GS_PROD_ENV_OVERRIDES`) are replaced by that app's own defaults, or `0`. Deploying `fly.toml` to prod therefore cannot turn on the staging switches. The dry-run and Commerce flags are not replaced.
+- If `GS_FLAGS_TIER` names a different tier than the app it runs on, the feature switches (`GS_ENV_HOSTS`, `GS_ENV_LOGIN_GATE`, `GS_WEB_APP_ENABLE`, `GS_APP_BRIDGE`, `GS_PROD_ENV_OVERRIDES`, `GS_COMMERCE_ENABLED`) are replaced by that app's own defaults, or `0`. Deploying `fly.toml` to prod therefore cannot turn on the staging switches. The dry-run flags are not replaced.
+- On stage, direct requests to `globalstatus-cms-stage.fly.dev` also get `X-Robots-Tag: noindex, nofollow` when `GS_ENV_HOSTS=1`. Prod never renders this front door.
 - Other Fly apps and local runs get no defaults.
 - `GS_WEB_APP_ENABLE` stays off on prod until the production promotion is approved. `fly.prod.toml` mirrors the prod machine as recorded on Dec 28, 2026; compare it with `flyctl config show -a globalstatus-cms-prod` before using it.
 - Change both files of a tier together. `php cms/tests/ops/env-tier-config-test.php` fails when they differ.

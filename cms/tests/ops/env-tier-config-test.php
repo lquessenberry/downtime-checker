@@ -60,7 +60,7 @@ $defaults = static function (array $env) use ($cms): array {
 };
 
 // Switches hosts.php replaces when another tier's config is used.
-$switches = ['GS_ENV_HOSTS', 'GS_ENV_LOGIN_GATE', 'GS_WEB_APP_ENABLE', 'GS_APP_BRIDGE', 'GS_PROD_ENV_OVERRIDES'];
+$switches = ['GS_ENV_HOSTS', 'GS_ENV_LOGIN_GATE', 'GS_WEB_APP_ENABLE', 'GS_APP_BRIDGE', 'GS_PROD_ENV_OVERRIDES', 'GS_COMMERCE_ENABLED'];
 $tiers = [
   'stage' => ['fly.toml', 'globalstatus-cms-stage'],
   'prod' => ['fly.prod.toml', 'globalstatus-cms-prod'],
@@ -111,6 +111,8 @@ foreach ([['stage', 'prod'], ['prod', 'stage']] as [$from, $on]) {
   $ok("{$tiers[$from][0]} switches do not leak onto $app", !$leak, implode(', ', $leak));
 }
 $ok('No defaults off Fly', $defaults([]) === []);
+$ok('Commerce is on for staging only', ($fly['stage']['GS_COMMERCE_ENABLED'] ?? '') === '1' && ($fly['prod']['GS_COMMERCE_ENABLED'] ?? '') === '0' && ($own['prod']['GS_COMMERCE_ENABLED'] ?? '') === '0');
+$ok('Staging Commerce does not leak onto dev', ($defaults($fly['stage'] + ['FLY_APP_NAME' => 'globalstatus-cms-dev'])['GS_COMMERCE_ENABLED'] ?? '') === '0');
 
 echo $fails ? "FAILED $fails of $count\n" : "PASSED $count\n";
 exit($fails ? 1 : 0);
