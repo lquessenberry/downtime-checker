@@ -85,12 +85,15 @@ final class CategoryNavHooks {
             continue;
           }
         }
-        if ($isApp && $key === 'nav_links' && $domain === 'globalbiblehistory.app' && in_array($fragment, ['timeline', 'study'], TRUE)) {
+        if ($isApp && $key === 'nav_links' && $domain === 'globalbiblehistory.app'
+          && in_array($fragment, ['timeline', 'study'], TRUE)) {
           continue;
         }
         // Keep remaining section links on this Website View. Some sites strip
         // outbound preview links, which would otherwise leave bare text.
-        if ($isApp && $key === 'nav_links' && $fragment !== '' && in_array($host, [NULL, FALSE, '', $domain], TRUE) && in_array($path, ['', '/', '/app', '/app/'], TRUE)) {
+        if ($isApp && $key === 'nav_links' && $fragment !== ''
+          && in_array($host, [NULL, FALSE, '', $domain], TRUE)
+          && in_array($path, ['', '/', '/app', '/app/'], TRUE)) {
           $link['url'] = explode('#', $appUrl)[0] . '#' . $fragment;
         }
         $result[] = $link;

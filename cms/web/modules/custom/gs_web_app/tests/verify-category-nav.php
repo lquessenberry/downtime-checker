@@ -3,54 +3,108 @@
 declare(strict_types=1);
 
 /**
+ * @file
  * Checks header and footer navigation changes for CategoryNavHooks.
- * Run: php cms/web/modules/custom/gs_web_app/tests/verify-category-nav.php
+ *
+ * Run: php cms/web/modules/custom/gs_web_app/tests/verify-category-nav.php.
  */
 
 namespace Drupal\Core\Hook\Attribute {
+
+  /**
+   * Minimal stand-in for the Drupal hook attribute.
+   */
   #[\Attribute(\Attribute::TARGET_CLASS | \Attribute::TARGET_METHOD)]
+  // phpcs:ignore Drupal.Classes.ClassFileName.NoMatch
   final class Hook {
+
+    /**
+     * Stores the hook name.
+     */
     public function __construct(public string $hook = '') {}
+
   }
 }
 
 namespace {
+  /**
+   * Request stub for navigation tests.
+   */
   final class CategoryNavTestRequest {
+
+    /**
+     * Returns the path under test.
+     */
     public function getPathInfo(): string {
       return \Drupal::$path;
     }
+
   }
 
+  /**
+   * Catalog stub for preview URL handling.
+   */
   final class CategoryNavTestCatalog {
+
+    /**
+     * Returns the preview domain under test.
+     */
     public function previewDomainFromRequest(object $request): ?string {
       return \Drupal::$preview;
     }
 
+    /**
+     * Appends the preview query when a preview domain is set.
+     */
     public function appendPreview(string $url, ?string $preview): string {
       return $preview ? $url . '?brand_preview=' . rawurlencode($preview) : $url;
     }
+
   }
 
+  /**
+   * Drupal stub used by CategoryNavHooks.
+   */
   final class Drupal {
+    /**
+     * Path returned by the request stub.
+     */
     public static string $path = '/app/';
+
+    /**
+     * Preview domain returned by the catalog stub.
+     */
     public static ?string $preview = NULL;
 
+    /**
+     * Returns the request stub.
+     */
     public static function request(): CategoryNavTestRequest {
       return new CategoryNavTestRequest();
     }
 
+    /**
+     * Reports whether the catalog stub is available.
+     */
     public static function hasService(string $id): bool {
       return $id === 'gs_brand_theme.catalog';
     }
 
+    /**
+     * Returns the catalog stub.
+     */
     public static function service(string $id): CategoryNavTestCatalog {
       return new CategoryNavTestCatalog();
     }
+
   }
 
   require dirname(__DIR__) . '/src/Hook/CategoryNavHooks.php';
   use Drupal\gs_web_app\Hook\CategoryNavHooks;
 
+  /**
+   * Fails the script when a condition is false.
+   */
   function check(bool $condition, string $message): void {
     if (!$condition) {
       fwrite(STDERR, 'FAILED: ' . $message . "\n");
@@ -64,7 +118,17 @@ namespace {
   check(count($registry['html']['preprocess functions'] ?? []) === 1, 'html hook registered');
   check(!isset($registry['node']['preprocess functions']), 'unrelated templates unchanged');
 
-  $domains = ['globalstatus.app', 'globalbiblehistory.app', 'noglobe.app', 'globalsims.app', 'quietearth.app', 'globalhistory.app', 'globalwarhistory.app', 'globalbigfootsightings.app', 'sdr-mesh.app'];
+  $domains = [
+    'globalstatus.app',
+    'globalbiblehistory.app',
+    'noglobe.app',
+    'globalsims.app',
+    'quietearth.app',
+    'globalhistory.app',
+    'globalwarhistory.app',
+    'globalbigfootsightings.app',
+    'sdr-mesh.app',
+  ];
   foreach ($domains as $domain) {
     foreach (['/app/', '/app', '/', '/news', '/wiki'] as $path) {
       foreach ([FALSE, TRUE] as $preview) {

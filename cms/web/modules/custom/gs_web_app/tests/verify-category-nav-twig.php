@@ -1,17 +1,23 @@
 <?php
 
+/**
+ * @file
+ * Compiles gs_web_app Twig templates and renders the Website View navigation.
+ */
+
 declare(strict_types=1);
 
 /**
- * Compiles gs_web_app Twig templates and renders the Website View and navigation.
+ * Compiles gs_web_app Twig templates and renders the navigation.
  *
  * Run from the repository root:
- *   php cms/web/modules/custom/gs_web_app/tests/verify-category-nav-twig.php [module-directory]
- * Set GS_AUTOLOAD to Drupal's vendor/autoload.php if it is not found automatically.
+ *   php cms/web/modules/custom/gs_web_app/tests/verify-category-nav-twig.php
+ * Set GS_AUTOLOAD to Drupal's vendor/autoload.php when needed.
  */
 
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
+use Twig\Source;
 use Twig\TwigFilter;
 
 $module = isset($argv[1]) ? rtrim($argv[1], '/') : dirname(__DIR__);
@@ -63,7 +69,7 @@ foreach ($files as $file) {
     $loader->setTemplate('gs_web_app:' . $m[1], $source);
   }
   try {
-    $code = $twig->compileSource(new \Twig\Source($source, $name, $file));
+    $code = $twig->compileSource(new Source($source, $name, $file));
     // Template syntax can compile in Twig while producing invalid PHP.
     token_get_all($code, TOKEN_PARSE);
   }
@@ -75,16 +81,45 @@ foreach ($files as $file) {
 if (!$failures) {
   try {
     $loader->setTemplate('test-mount', '<div data-test-mount>Mounted Website View</div>');
-    foreach (['globalstatus', 'globalbiblehistory', 'noglobe', 'globalsims', 'quietearth', 'globalhistory', 'globalwarhistory', 'globalbigfootsightings', 'sdr_mesh'] as $site) {
+    foreach ([
+      'globalstatus',
+      'globalbiblehistory',
+      'noglobe',
+      'globalsims',
+      'quietearth',
+      'globalhistory',
+      'globalwarhistory',
+      'globalbigfootsightings',
+      'sdr_mesh',
+    ] as $site) {
       $html = $twig->render('templates/gs-web-app.html.twig', [
         'site' => ['key' => $site, 'domain' => $site . '.app', 'theme' => 'gs_brand_' . $site],
         'mount_template' => 'test-mount',
         'globe_url' => '/app/globe/',
         'app_version' => 'test',
         'attributes' => new class {
-          public function addClass(string ...$classes): self { return $this; }
-          public function setAttribute(string $name, $value): self { return $this; }
-          public function __toString(): string { return ''; }
+
+          /**
+           * Accepts classes without storing them.
+           */
+          public function addClass(string ...$classes): self {
+            return $this;
+          }
+
+          /**
+           * Accepts an attribute without storing it.
+           */
+          public function setAttribute(string $name, $value): self {
+            return $this;
+          }
+
+          /**
+           * Renders no attributes.
+           */
+          public function __toString(): string {
+            return '';
+          }
+
         },
       ]);
       if (substr_count($html, 'data-gs-category-nav=') > 1) {

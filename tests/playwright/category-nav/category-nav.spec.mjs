@@ -147,7 +147,7 @@ test.beforeAll(() => {
 });
 
 for (const site of sites) {
-  test(site + ': category dropdowns at 1920, 1366 and 412, and Presentation Mode', async ({ browser }, testInfo) => {
+  test(site + ': category dropdowns at 1920, 1440, 1020 and 412, and Presentation Mode', async ({ browser }, testInfo) => {
     const context = await browser.newContext({
       viewport: { width: 1920, height: 1080 },
       storageState: process.env.GS_NAV_STORAGE_STATE || undefined,
@@ -183,21 +183,21 @@ for (const site of sites) {
       // Choose the smallest group for interaction checks to keep rendering quick.
       const selected = initial.slice().sort((a, b) => a.count - b.count)[0];
 
-      for (const width of [1920, 1366, 412]) {
+      for (const width of [1920, 1440, 1020, 412]) {
         await test.step(width + 'px', async () => {
-          await page.setViewportSize({ width, height: width === 1920 ? 1080 : width === 1366 ? 768 : 915 });
+          await page.setViewportSize({ width, height: width === 1920 ? 1080 : width === 1440 ? 900 : 915 });
           await page.waitForTimeout(350);
           await page.evaluate(() => window.scrollTo(0, 0));
           await removedLinks(page, site);
           const touch = width === 412;
           await openDrawer(page, width, touch);
 
-          if (width === 1366) {
+          if (width === 1440) {
             await expect(page.locator('.gsn > .gsn-dropdown:visible')).toHaveCount(1);
             await expect(page.locator('.gsn-more > .gsn-toggle')).toBeVisible();
             await expect(page.locator('.gsn-more .gsn-dropdown')).toHaveCount(initial.length);
           }
-          if (width === 412) {
+          if (width <= 1020) {
             await expect(page.locator('[data-gsb-menu-drawer] .gsn')).toBeVisible();
           }
           if (width === 1920) {
@@ -210,7 +210,7 @@ for (const site of sites) {
           }
 
           // Keyboard: native buttons respond to Enter and Space.
-          const keyboard = width === 1366
+          const keyboard = width === 1440
             ? page.locator('.gsn-more > .gsn-toggle')
             : width === 1920
               ? page.locator('.gsn > .gsn-dropdown:not(.gsn-more) > .gsn-toggle').first()
