@@ -149,9 +149,63 @@ final class Packages {
     return $hit;
   }
 
+  /**
+   * Whether package gating is enforced (fails closed).
+   *
+   * Gating is on unless GS_GATING_ENFORCED is explicitly 0/false/off/no AND
+   * the code runs on the dev sandbox (globalstatus-cms-dev or one of its
+   * dev multidev previews) or a local run. A missing, empty or unknown value
+   * keeps gating on, and so does an explicit off value anywhere else, such as
+   * stage or production. The Fly app name decides the environment when it is
+   * set, so a copied DRUPAL_ENV cannot open gating on stage or production.
+   */
   public static function gatingEnforced(): bool {
-    $v = getenv('GS_GATING_ENFORCED');
-    return $v !== FALSE && in_array(strtolower(trim((string) $v)), ['1', 'true', 'on', 'yes'], TRUE);
+    return self::gatingEnforcedFor(
+      self::envValue('GS_GATING_ENFORCED'),
+      self::envValue('FLY_APP_NAME'),
+      self::envValue('DRUPAL_ENV'),
+    );
+  }
+
+  /**
+   * Pure form of gatingEnforced(), for the front authorization check and tests.
+   *
+   * @param string|null $value
+   *   The GS_GATING_ENFORCED value, or NULL when it is not set.
+   * @param string $flyApp
+   *   The FLY_APP_NAME value ('' when not running on Fly).
+   * @param string $drupalEnv
+   *   The DRUPAL_ENV value, used only when $flyApp is ''.
+   */
+  public static function gatingEnforcedFor(?string $value, string $flyApp, string $drupalEnv): bool {
+    $v = strtolower(trim((string) $value));
+    if (!in_array($v, ['0', 'false', 'off', 'no'], TRUE)) {
+      return TRUE;
+    }
+    return !self::isDevEnvironment($flyApp, $drupalEnv);
+  }
+
+  /**
+   * Whether this process runs on the dev sandbox or locally.
+   */
+  public static function isDevEnvironment(string $flyApp, string $drupalEnv): bool {
+    $app = strtolower(trim($flyApp));
+    if ($app !== '') {
+      return $app === 'globalstatus-cms-dev'
+        || (bool) preg_match('/^globalstatus-cms-multidev-[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', $app);
+    }
+    return in_array(strtolower(trim($drupalEnv)), ['', 'local', 'dev'], TRUE);
+  }
+
+  /**
+   * Reads an environment value the same way the front authorization check does.
+   */
+  private static function envValue(string $key): string {
+    $v = getenv($key);
+    if ($v === FALSE || $v === '') {
+      $v = $_SERVER[$key] ?? $_ENV[$key] ?? '';
+    }
+    return is_string($v) ? $v : '';
   }
 
 }
