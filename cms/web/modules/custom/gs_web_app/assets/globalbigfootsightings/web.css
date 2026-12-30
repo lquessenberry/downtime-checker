@@ -22,7 +22,7 @@ h1,h2,h3{line-height:1.2}
 .brand small{display:block;color:#a9bba9;font-size:12px;margin-top:3px}
 .top nav{display:flex;gap:28px;margin-left:auto}
 .top nav a{color:#d5e1d1;text-decoration:none;font-weight:600}
-.top-actions{display:flex;gap:10px}
+.top-actions{display:flex;gap:10px;margin-left:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 15px;border:1px solid #405844;border-radius:9px;background:#1a2c20;color:#edf2e9;text-decoration:none;font-size:14px;font-weight:650;line-height:1.2;text-align:center;cursor:pointer}
 .btn:hover{background:#294331;border-color:#6c8d6c}
 .btn.primary{background:#b7d99a;border-color:#b7d99a;color:#10200f}
