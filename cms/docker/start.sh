@@ -61,6 +61,92 @@ brand_domains="noglobe.app quietearth.app sdr-mesh.app globalsims.app globalhist
 brand_flag=$(printf '%s' "${GS_BRAND_BOOTSTRAP:-}" | tr '[:upper:]' '[:lower:]')
 commerce_flag=$(printf '%s' "${GS_COMMERCE_ENABLED:-0}" | tr '[:upper:]' '[:lower:]')
 
+boot_keepalive_pid=""
+
+stop_boot_keepalive() {
+  if [ -n "$boot_keepalive_pid" ]; then
+    kill "$boot_keepalive_pid" 2>/dev/null || :
+    wait "$boot_keepalive_pid" 2>/dev/null || :
+    boot_keepalive_pid=""
+    trap - 0 HUP INT TERM
+    echo "gs-cms: boot keepalive stopped"
+  fi
+  return 0
+}
+
+boot_keepalive_exit() {
+  boot_keepalive_status=$?
+  stop_boot_keepalive
+  exit "$boot_keepalive_status"
+}
+
+# Fly Proxy sees inbound requests, not backup or database work. Send a cheap
+# request through its public address only while a deploy is preparing the CMS.
+start_boot_keepalive() {
+  [ -n "${FLY_APP_NAME:-}" ] || return 0
+  if command -v curl >/dev/null 2>&1; then
+    boot_keepalive_client=curl
+  elif command -v wget >/dev/null 2>&1; then
+    boot_keepalive_client=wget
+  else
+    echo "gs-cms: boot keepalive skipped, neither curl nor wget is available" >&2
+    return 0
+  fi
+  echo "gs-cms: boot keepalive started for https://${FLY_APP_NAME}.fly.dev/livez.php (limit 30 min)"
+  (
+    ka_url="https://${FLY_APP_NAME}.fly.dev/livez.php"
+    ka_parent=$$
+    ka_child=""
+    trap '
+      if [ -n "$ka_child" ]; then
+        kill "$ka_child" 2>/dev/null || :
+        wait "$ka_child" 2>/dev/null || :
+      fi
+      exit 0
+    ' TERM INT HUP
+    ka_start=$(date +%s)
+    ka_count=0
+
+    ka_run() {
+      "$@" </dev/null >/dev/null 2>&1 &
+      ka_child=$!
+      wait "$ka_child" || :
+      ka_child=""
+    }
+
+    while [ "$ka_count" -lt 90 ]; do
+      ka_now=$(date +%s)
+      ka_elapsed=$((ka_now - ka_start))
+      [ "$ka_elapsed" -ge $((ka_count * 20)) ] || ka_elapsed=$((ka_count * 20))
+      ka_left=$((1800 - ka_elapsed))
+      [ "$ka_left" -gt 0 ] || break
+      kill -0 "$ka_parent" 2>/dev/null || break
+      ka_timeout=5
+      [ "$ka_left" -ge "$ka_timeout" ] || ka_timeout=$ka_left
+      if [ "$boot_keepalive_client" = curl ]; then
+        ka_run curl --silent --show-error --output /dev/null --connect-timeout 3 --max-time "$ka_timeout" "$ka_url"
+      else
+        ka_run wget -q -T "$ka_timeout" -O /dev/null "$ka_url"
+      fi
+      ka_count=$((ka_count + 1))
+      ka_after=$(date +%s)
+      ka_sleep=$((20 - (ka_after - ka_now)))
+      [ "$ka_sleep" -le 20 ] || ka_sleep=20
+      [ "$ka_sleep" -ge 0 ] || ka_sleep=0
+      ka_left=$((1800 - (ka_after - ka_start)))
+      [ "$ka_sleep" -le "$ka_left" ] || ka_sleep=$ka_left
+      if [ "$ka_count" -lt 90 ] && [ "$ka_sleep" -gt 0 ]; then
+        ka_run sleep "$ka_sleep"
+      fi
+    done
+  ) </dev/null &
+  boot_keepalive_pid=$!
+  trap boot_keepalive_exit 0
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+}
+
 # Run a drush command and keep the real error in the boot log. A skipped
 # enable used to hide missing dependencies on brand databases.
 drush_logged() {
@@ -82,6 +168,7 @@ drush_logged() {
 if [ -n "$image" ] && [ -f "$marker" ] && [ "$(cat "$marker")" = "$image" ] && [ "${DRUPAL_FORCE_UPDATES:-0}" != "1" ]; then
   echo "gs-cms: same image as last boot, skipping backup/updatedb (fast wake)"
 elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec app drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
+  start_boot_keepalive
   su-exec app gs-backup pre-deploy || echo "gs-cms: backup skipped"
   updates_ok=1
   # Finish any Website View module install cut short on an earlier boot before
@@ -203,5 +290,8 @@ if [ -n "$recipe_left" ]; then
   echo "gs-env: Website View install continues in the background: $recipe_left"
   su-exec app nice -n 10 php /app/docker/env/recipe-worker.php run </dev/null &
 fi
+
+# exec does not run exit traps, so stop here before serving normally.
+stop_boot_keepalive
 
 exec su-exec app frankenphp run --config "$caddyfile"

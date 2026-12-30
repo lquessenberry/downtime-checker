@@ -58,6 +58,10 @@ globalstatus.app and the poller never call this CMS for each visitor. They read 
 again in `settings.php`, and POST returns 405. Anonymous JSON:API responses carry
 `Cache-Control: public, max-age=300, stale-while-revalidate=600`.
 
+### Keepalive during deploy boot
+
+On Fly (`FLY_APP_NAME` set), when the image or tier settings changed since the last boot, `cms/docker/start.sh` starts a background keepalive before the pre-deploy backup. It requests `https://${FLY_APP_NAME}.fly.dev/livez.php` about every 20 seconds through the public Fly Proxy, using `curl` or `wget` with a short timeout, so the machine stays awake through backup, database updates and cache rebuilds. It stops before the web server starts or if boot fails, and it never runs for more than 30 minutes. Normal fast wakes and local Docker do not start it. Fly auto-stop remains enabled with `min_machines_running = 0`, so the CMS still stops when dormant.
+
 ## 2. Database decision
 
 | Option | Monthly cost | Pros | Cons |
