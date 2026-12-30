@@ -1,22 +1,28 @@
 <?php
 
-declare(strict_types=1);
-
 /**
+ * @file
  * Contract & content verification for The Battle of the Bibles module feature.
  */
 
-$modDir = dirname(__DIR__);
-$fail = 0;
+declare(strict_types=1);
 
+use Drupal\gs_web_app\BattleOfBibles;
+
+$modDir = dirname(__DIR__);
+$_gs_web_app_fail = 0;
+
+/**
+ * Records the result of a verification check.
+ */
 function check(bool $cond, string $msg): void {
-  global $fail;
+  global $_gs_web_app_fail;
   if ($cond) {
     echo "PASS: {$msg}\n";
   }
   else {
     echo "FAIL: {$msg}\n";
-    $fail++;
+    $_gs_web_app_fail++;
   }
 }
 
@@ -82,11 +88,11 @@ check($nivCount > 0 && $nivCount <= 500, "NIV quotes present and within Biblica 
 
 // 5. PHP class hash determinism (without needing Drupal bootstrap)
 require_once $modDir . '/src/BattleOfBibles.php';
-$h1 = \Drupal\gs_web_app\BattleOfBibles::cardHash(['title' => 'A', 'desc' => 'B', 'order' => 1, 'body' => '<p>C</p>']);
-$h2 = \Drupal\gs_web_app\BattleOfBibles::cardHash(['title' => 'A', 'desc' => 'B', 'order' => 1, 'body' => '<p>C</p>']);
-$h3 = \Drupal\gs_web_app\BattleOfBibles::cardHash(['title' => 'A2', 'desc' => 'B', 'order' => 1, 'body' => '<p>C</p>']);
+$h1 = BattleOfBibles::cardHash(['title' => 'A', 'desc' => 'B', 'order' => 1, 'body' => '<p>C</p>']);
+$h2 = BattleOfBibles::cardHash(['title' => 'A', 'desc' => 'B', 'order' => 1, 'body' => '<p>C</p>']);
+$h3 = BattleOfBibles::cardHash(['title' => 'A2', 'desc' => 'B', 'order' => 1, 'body' => '<p>C</p>']);
 check($h1 === $h2 && $h1 !== $h3 && strlen($h1) === 64, 'BattleOfBibles::cardHash is deterministic SHA-256');
-check(\Drupal\gs_web_app\BattleOfBibles::normalizeHexColor('#f54040') === '#f54040', 'normalizeHexColor accepts valid hex');
-check(\Drupal\gs_web_app\BattleOfBibles::normalizeHexColor('bad') === '#f54040', 'normalizeHexColor falls back to #f54040');
+check(BattleOfBibles::normalizeHexColor('#f54040') === '#f54040', 'normalizeHexColor accepts valid hex');
+check(BattleOfBibles::normalizeHexColor('bad') === '#f54040', 'normalizeHexColor falls back to #f54040');
 
-exit($fail > 0 ? 1 : 0);
+exit($_gs_web_app_fail > 0 ? 1 : 0);

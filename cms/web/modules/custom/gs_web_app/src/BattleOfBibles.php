@@ -23,6 +23,9 @@ final class BattleOfBibles {
   public const STATE_IMPORTED = 'gs_web_app.battle_of_bibles_imported';
   public const STATE_HASHES = 'gs_web_app.battle_of_bibles_seed_hashes';
 
+  /**
+   * Returns cache tags for The Battle of the Bibles.
+   */
   public static function tags(): array {
     return [
       'config:' . self::CONFIG_NAME,
@@ -30,6 +33,9 @@ final class BattleOfBibles {
     ];
   }
 
+  /**
+   * Returns the web path of the gs_web_app module.
+   */
   public static function moduleWebPath(): string {
     if (\Drupal::hasService('extension.list.module')) {
       return '/' . ltrim(\Drupal::service('extension.list.module')->getPath('gs_web_app'), '/');
@@ -37,10 +43,16 @@ final class BattleOfBibles {
     return '/modules/custom/gs_web_app';
   }
 
+  /**
+   * Returns the filesystem path to the seed data.
+   */
   public static function seedFilePath(): string {
     return dirname(__DIR__) . '/seed/battle_of_bibles/data.json';
   }
 
+  /**
+   * Loads the seed data.
+   */
   public static function loadSeed(): array {
     $path = self::seedFilePath();
     if (!is_file($path)) {
@@ -54,11 +66,17 @@ final class BattleOfBibles {
     return is_array($decoded) ? $decoded : [];
   }
 
+  /**
+   * Normalizes a hexadecimal color or returns the fallback.
+   */
   public static function normalizeHexColor(string $value, string $fallback = self::DEFAULT_WORDS_OF_CHRIST_COLOR): string {
     $trimmed = trim($value);
     return preg_match('/^#[0-9a-fA-F]{6}$/', $trimmed) === 1 ? strtolower($trimmed) : $fallback;
   }
 
+  /**
+   * Installs the configuration when it is missing.
+   */
   public static function installConfig(): void {
     if (class_exists(BibleStudyCardsConfig::class)) {
       BibleStudyCardsConfig::installConfig();
@@ -77,6 +95,9 @@ final class BattleOfBibles {
     }
   }
 
+  /**
+   * Installs the configuration and seeds the study cards.
+   */
   public static function install(): array {
     self::installConfig();
     return self::seed(FALSE);
@@ -97,6 +118,9 @@ final class BattleOfBibles {
     return hash('sha256', (string) json_encode($normalized, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
   }
 
+  /**
+   * Returns a hash of the current node values.
+   */
   private static function currentNodeHash(NodeInterface $node): string {
     return self::cardHash([
       'title' => $node->label(),

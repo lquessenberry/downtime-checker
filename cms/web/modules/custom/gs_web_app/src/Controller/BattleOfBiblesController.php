@@ -14,6 +14,9 @@ use Drupal\gs_web_app\BattleOfBibles;
  */
 final class BattleOfBiblesController extends ControllerBase {
 
+  /**
+   * Returns The Battle of the Bibles data.
+   */
   public function data(): CacheableJsonResponse {
     $response = new CacheableJsonResponse(BattleOfBibles::build());
     $meta = (new CacheableMetadata())

@@ -12,6 +12,9 @@ use Drupal\gs_web_app\BattleOfBibles;
  */
 final class BattleOfBiblesHooks {
 
+  /**
+   * Attaches the study libraries to the application page.
+  */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
     if (\Drupal::routeMatch()->getRouteName() !== 'gs_web_app.app') {
@@ -23,7 +26,13 @@ final class BattleOfBiblesHooks {
       return;
     }
     $attachments['#cache']['tags'] = array_merge($attachments['#cache']['tags'] ?? [], BattleOfBibles::tags());
-    $attachments['#cache']['contexts'] = array_merge($attachments['#cache']['contexts'] ?? [], ['url.site', 'url.query_args:brand_preview']);
+    $attachments['#cache']['contexts'] = array_merge(
+      $attachments['#cache']['contexts'] ?? [],
+      [
+        'url.site',
+        'url.query_args:brand_preview',
+      ]
+    );
     $attachments['#attached']['drupalSettings']['gsBattleOfBibles'] = BattleOfBibles::settings();
   }
 
