@@ -142,6 +142,8 @@ app_globalbiblehistory:
     assets/globalbiblehistory/presentation.js: { attributes: { defer: true } }
     assets/globalbiblehistory/studies.js: { attributes: { defer: true } }
   dependencies:
+    - gs_web_app/gbh_battle_of_bibles
+    - gs_web_app/gbh_battle_of_bibles_category
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/mobile_website_view
@@ -363,3 +365,53 @@ app_globalstatus:
     - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
+
+category_nav:
+  version: '1.0.0'
+  css:
+    theme:
+      components/category-nav/category-nav.css: { weight: 150 }
+  js:
+    components/category-nav/category-nav.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - gs_web_app/bridge
+
+gbh_battle_of_bibles:
+  version: 1.0
+  css:
+    component:
+      components/gbh-battle-of-bibles/gbh-battle-of-bibles.css: {}
+  js:
+    components/gbh-battle-of-bibles/gbh-battle-of-bibles.js: {}
+  dependencies:
+    - core/drupalSettings
+
+gbh_battle_of_bibles_category:
+  version: 1.0
+  css:
+    component:
+      components/gbh-battle-of-bibles-category/gbh-battle-of-bibles-category.css: {}
+  js:
+    components/gbh-battle-of-bibles-category/gbh-battle-of-bibles-category.js: {}
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_battle_of_bibles
+gbh_secret_rapture:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-secret-rapture/gbh-secret-rapture.css: {}
+  js:
+    components/gbh-secret-rapture/gbh-secret-rapture.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+gbh_state_of_dead:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-state-of-dead/gbh-state-of-dead.css: {}
+  js:
+    components/gbh-state-of-dead/gbh-state-of-dead.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings

@@ -30,6 +30,9 @@ async function refreshCatalog(){
      if(c&&c.layers){
        if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(c);
        if(window.GsBibleStudies)window.GsBibleStudies.addTo(c);
+       if(window.GsBattleOfBibles)window.GsBattleOfBibles.addTo(c);
+       if(window.GsSecretRapture)window.GsSecretRapture.addTo(c);
+       if(window.GsStateOfDead)window.GsStateOfDead.addTo(c);
        S.catalog=c;
        if(R.catalog){
          Object.assign(R.catalog.layers,c.layers);
@@ -1517,8 +1520,9 @@ window.addEventListener('hashchange',()=>{if(S.dialog&&!embedded)closePlayer();}
 let picturePromise=null;
 function loadPictures(){
  if(!picturePromise){
-   picturePromise=R.get('/bible-reader/data/tools.json').then(d=>{
-     pictures=Array.isArray(d.catalog)?d.catalog:[];
+   picturePromise=R.get('/bible-reader/data/tools.json').then(async d=>{
+     const base=Array.isArray(d.catalog)?d.catalog:[];
+     pictures=window.GsBattleOfBiblesCategory?base.concat(await window.GsBattleOfBiblesCategory.pictures()):base;
      return pictures;
    }).catch(()=>{picturePromise=null;return [];});
  }

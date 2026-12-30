@@ -68,3 +68,28 @@ gs_web_app.bible_studies:
   methods: [GET, HEAD]
   requirements:
     _access: 'TRUE'
+
+gs_web_app.battle_of_bibles:
+  path: '/app/battle-of-bibles.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\BattleOfBiblesController::data'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: FALSE
+
+gs_web_app.secret_rapture:
+  path: '/app/secret-rapture.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\SecretRaptureController::json'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'
+
+gs_web_app.state_of_dead:
+  path: '/app/state-of-the-dead.json'
+  defaults:
+    _controller: '\Drupal\gs_web_app\Controller\StateOfDeadController::json'
+  methods: [GET, HEAD]
+  requirements:
+    _access: 'TRUE'

@@ -426,7 +426,8 @@ async function tools(id){
  }
  else if(id==='btl-image-gallery'||id==='btl-presentation-mode'){
    d=await get('/bible-reader/data/tools.json');
-   const pics=d.catalog;
+   const bobPics=window.GsBattleOfBiblesCategory?await window.GsBattleOfBiblesCategory.pictures():[];
+   const pics=d.catalog.concat(bobPics);
    const galleryContent='<div class="list-tools"><input type="search" id="gallery-search" placeholder="Search pictures…" aria-label="Search pictures"><button type="button" class="btn gold" id="start-presentation">▶ Start Presentation</button></div><div id="gallery-results"></div>';
    m.custom=id==='btl-presentation-mode'?'<div id="study-presentation-setup"></div><div hidden>'+galleryContent+'</div>':section('Bible Image Gallery',galleryContent);
    m.mount=()=>{
@@ -435,6 +436,7 @@ async function tools(id){
        const q=$('#gallery-search').value.toLowerCase().trim();
        filtered=pics.filter(p=>!q||(p.title+' '+p.ref+' '+p.caption).toLowerCase().includes(q));
        $('#gallery-results').innerHTML='<p class="muted">'+filtered.length+' pictures</p>'+gallery(filtered,'large-gallery');
+       if(window.GsBattleOfBiblesCategory)window.GsBattleOfBiblesCategory.addGalleryLinks($('#gallery-results'),bobPics);
      };
      $('#gallery-search').addEventListener('input',render);
      if(id!=='btl-presentation-mode')render();
@@ -685,6 +687,9 @@ R.loadSpecial=async function(id){
  if(window.GsBibleStudyVisuals&&id===window.GsBibleStudyVisuals.categoryId)return window.GsBibleStudyVisuals.categoryModel();
  if(window.GsScriptureConnections&&window.GsScriptureConnections.owns(id))return window.GsScriptureConnections.model();
  if(window.GsBibleStudies&&window.GsBibleStudies.owns(id))return window.GsBibleStudies.model(id);
+ if(window.GsBattleOfBibles&&window.GsBattleOfBibles.owns(id))return window.GsBattleOfBibles.model();
+ if(window.GsSecretRapture&&window.GsSecretRapture.owns(id))return window.GsSecretRapture.model(id);
+ if(window.GsStateOfDead&&window.GsStateOfDead.owns(id))return window.GsStateOfDead.model(id);
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();
  if(['bp-daniel-70-weeks','bp-daniel-11-north-south','bp-1260-prophecy'].includes(id))return daniel(id);

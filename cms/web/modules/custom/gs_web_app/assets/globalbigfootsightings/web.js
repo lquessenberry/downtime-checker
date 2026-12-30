@@ -931,4 +931,19 @@ window.BigfootWeb={
  map,active,data,load:ensure,setLayer,play,openDetail,
  state:()=>({active:Array.from(active),visible:visible.length,drawn:canvas?Number(canvas.dataset.count||0):0,grid,base:baseName,fullscreen:full})
 };
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalbigfootsightings = function () {
+   if (!window.GSCategoryNav || !catalog.length) return null;
+   var defs=[];
+   catalog.forEach(function(l){
+     var c=l.category || "uncategorized";
+     if(!defs.some(function(d){return d.id===c;}))defs.push({id:c,label:l.category || "Uncategorized"});
+   });
+   var items=catalog.map(function(l){
+     return {id:l.k,label:l.title,group:l.category || "uncategorized",open:function(){play(l.k);}};
+   });
+   defs.push({id:"community-discussion",label:"Discussion Board"});
+   items.push({id:"board",label:"Discussion Board",group:"community-discussion",open:function(){openBoard(1);}});
+   return window.GSCategoryNav.group(defs,items);
+  };
 })();
