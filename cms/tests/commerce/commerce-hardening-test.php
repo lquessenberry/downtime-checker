@@ -229,10 +229,10 @@ $ok('billing: another user id is ignored', $bsend('checkout.session.completed', 
 $ok('billing: a mismatched client reference is ignored', $bsend('checkout.session.completed', ['client_reference_id' => 'sub-' . ($sub->id() + 1)] + $good) === 'unknown');
 $foreignMeta = ['subscription_nid' => (string) $sub->id(), 'drupal_uid' => (string) $b->id()];
 $inv = ['id' => 'in_f' . $sfx, 'object' => 'invoice', 'customer' => 'cus_f' . $sfx, 'amount_paid' => 300, 'amount_due' => 300, 'billing_reason' => 'subscription_create', 'parent' => ['subscription_details' => ['subscription' => 'sub_f' . $sfx, 'metadata' => $foreignMeta]]];
-$ok('billing: an early foreign invoice is not applied', $bsend('invoice.paid', $inv) === 'pending_link');
+$ok('billing: an early foreign invoice is not applied', $bsend('invoice.paid', $inv) === 'ignored');
 $inv['id'] = 'in_g' . $sfx;
 $inv['parent']['subscription_details']['metadata']['gs_bind'] = bin2hex(random_bytes(16));
-$ok('billing: an early invoice with an unknown binding is not applied', $bsend('invoice.paid', $inv) === 'pending_link');
+$ok('billing: an early invoice with an unknown binding is not applied', $bsend('invoice.paid', $inv) === 'ignored');
 $ok('billing: a foreign cancel before linking is ignored', $bsend('customer.subscription.deleted', ['id' => 'sub_f' . $sfx, 'metadata' => $foreignMeta]) === 'unknown');
 $ok('billing: ignored events leave the subscription unpaid', $status($sub) !== 'active' && $status($sub) !== 'canceled', $status($sub));
 $early = ['id' => $good['invoice'], 'object' => 'invoice', 'customer' => $good['customer'], 'amount_paid' => 300, 'amount_due' => 300, 'billing_reason' => 'subscription_create', 'parent' => ['subscription_details' => ['subscription' => $good['subscription'], 'metadata' => $good['metadata']]]];
