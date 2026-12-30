@@ -182,3 +182,70 @@ function gs_web_app_post_update_history_atlas_entries(array &$sandbox): string {
 function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
   return \Drupal\gs_web_app\WebsiteViewSeeder::refreshPictures();
 }
+
+/**
+ * Imports new United States history items from the Library of Congress and
+ * National Archives batch, and applies the seed revisions to items that were
+ * imported earlier unless editors have changed them.
+ */
+function gs_web_app_post_update_us_history_loc_nara(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}
+
+/**
+ * Moves Library of Congress and National Archives source links out of item
+ * text into separate source_url, rights and catalog_id fields in options.
+ *
+ * Revisions are applied only while an item still matches the hash of the
+ * values it was seeded with. Edited items are skipped and logged.
+ */
+function gs_web_app_post_update_us_history_source_fields(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySources();
+  }
+  return $message;
+}
+
+/**
+ * Imports the Andrew Jackson set and applies its revisions to items that
+ * were imported earlier, unless editors have changed them.
+ */
+function gs_web_app_post_update_us_history_jackson(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}
+
+/**
+ * Imports the Money & Banking in America collection and its entries, and
+ * links earlier money and banking items to it, unless editors changed them.
+ */
+function gs_web_app_post_update_us_history_money_banking(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}
+
+/**
+ * Imports the Mexican-American War, Vietnam milestones, Indian Wars and Gulf
+ * War entries, and applies sourced revisions to Korea, Vietnam, Gulf War,
+ * Indian Wars, Mexican-American War and document items, unless editors have
+ * changed them.
+ */
+function gs_web_app_post_update_us_history_mexican_korea_vietnam(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}

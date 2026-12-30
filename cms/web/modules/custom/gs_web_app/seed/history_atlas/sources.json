@@ -1,0 +1,1197 @@
+{
+ "globalhistory:us-war-american-revolution": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/declaration-of-independence",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1419123"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299805"
+  }
+ ],
+ "globalwarhistory:war-american-revolutionary-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/declaration-of-independence",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1419123"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299805"
+  }
+ ],
+ "globalhistory:us-war-of-1812": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-ghent",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  }
+ ],
+ "globalwarhistory:war-war-of-1812": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-ghent",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  }
+ ],
+ "globalhistory:us-war-civil-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalwarhistory:war-american-civil-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalhistory:us-war-spanish-american": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/delome-letter",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730376"
+  }
+ ],
+ "globalwarhistory:war-spanish-american-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/delome-letter",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730376"
+  }
+ ],
+ "globalhistory:us-war-world-war-i": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:302024"
+  }
+ ],
+ "globalwarhistory:war-us-in-world-war-i": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:302024"
+  }
+ ],
+ "globalhistory:us-war-world-war-ii": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-germany",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1747981"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  }
+ ],
+ "globalwarhistory:war-us-in-world-war-ii": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-germany",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1747981"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  }
+ ],
+ "globalhistory:cp-american-civil-war-part-1": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalhistory:cp-american-civil-war-part-2": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalhistory:cp-american-revolution-battle-sites": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299805"
+  }
+ ],
+ "globalhistory:koreawar": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalhistory:vietnamwar": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalwarhistory:cp-american-civil-war-part-1": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalwarhistory:cp-american-civil-war-part-2": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalwarhistory:cp-american-revolution-battle-sites": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299805"
+  }
+ ],
+ "globalwarhistory:koreawar": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:vietnamwar": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalhistory:american-independence": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/declaration-of-independence",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1419123"
+  }
+ ],
+ "globalhistory:us-articles-of-confederation": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/articles-of-confederation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:301687"
+  }
+ ],
+ "globalhistory:us-part2-treaty-of-paris-1783": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299805"
+  }
+ ],
+ "globalhistory:us-northwest-ordinance": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/northwest-ordinance",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730365"
+  }
+ ],
+ "globalhistory:united-states-constitution": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/constitution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1667751"
+  }
+ ],
+ "globalhistory:modern-us-bill-of-rights-1791": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/bill-of-rights",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1408042"
+  }
+ ],
+ "globalhistory:louisiana-purchase": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299807"
+  }
+ ],
+ "globalhistory:us-missouri-compromise": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/missouri-compromise",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:306524"
+  }
+ ],
+ "globalhistory:us-homestead-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/homestead-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299815"
+  }
+ ],
+ "globalhistory:emancipation-proclamation": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299998"
+  }
+ ],
+ "globalhistory:us-gettysburg-address": [
+  {
+   "source_url": "https://www.loc.gov/exhibits/gettysburg-address/",
+   "rights": "Library of Congress exhibit of public-domain manuscripts.",
+   "catalog_id": "loc:gettysburg-address-exhibit"
+  }
+ ],
+ "globalhistory:us-thirteenth-amendment": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/13th-amendment",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1408764"
+  }
+ ],
+ "globalhistory:us-fourteenth-amendment": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/14th-amendment",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1408913"
+  }
+ ],
+ "globalhistory:us-fifteenth-amendment": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/15th-amendment",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299797"
+  }
+ ],
+ "globalhistory:modern-nineteenth-amendment-1920": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/19th-amendment",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:596314"
+  }
+ ],
+ "globalhistory:us-social-security-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/social-security-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:596382"
+  }
+ ],
+ "globalhistory:atrocity-060": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/executive-order-9066",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730250"
+  }
+ ],
+ "globalhistory:us-gi-bill": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/servicemens-readjustment-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299854"
+  }
+ ],
+ "globalhistory:modern-civil-rights-act-1964": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/civil-rights-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299891"
+  }
+ ],
+ "globalhistory:modern-voting-rights-act-1965": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/voting-rights-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299909"
+  }
+ ],
+ "globalwarhistory:treaty-treaty-of-paris-1783": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299805"
+  }
+ ],
+ "globalwarhistory:manzanar-internment": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/executive-order-9066",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730250"
+  }
+ ],
+ "globalhistory:us-treaty-of-ghent": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-ghent",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/5730368",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2003670665/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2003670665"
+  }
+ ],
+ "globalwarhistory:us-treaty-of-ghent": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-ghent",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/5730368",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/96523718/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96523718"
+  }
+ ],
+ "globalhistory:us-uss-maine": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/delome-letter",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730376"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2016799341/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016799341"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2016794068/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016794068"
+  }
+ ],
+ "globalwarhistory:us-uss-maine": [
+  {
+   "source_url": "https://www.loc.gov/item/2016799341/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016799341"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/delome-letter",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730376"
+  }
+ ],
+ "globalhistory:us-lusitania": [
+  {
+   "source_url": "https://www.loc.gov/item/2016806378/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016806378"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2006677521/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2006677521"
+  }
+ ],
+ "globalwarhistory:us-lusitania": [
+  {
+   "source_url": "https://www.loc.gov/item/2006677521/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2006677521"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2016806378/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016806378"
+  }
+ ],
+ "globalhistory:us-zimmermann-telegram": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:302024"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2016867023/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016867023"
+  }
+ ],
+ "globalwarhistory:us-zimmermann-telegram": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:302024"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2018709637/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018709637"
+  }
+ ],
+ "globalhistory:us-armistice-1918": [
+  {
+   "source_url": "https://www.loc.gov/item/2017682944/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2017682944"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2668825"
+  }
+ ],
+ "globalwarhistory:us-armistice-1918": [
+  {
+   "source_url": "https://www.loc.gov/item/2017666572/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2017666572"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2668825"
+  }
+ ],
+ "globalhistory:us-tuskegee-airmen": [
+  {
+   "source_url": "https://www.loc.gov/item/2017767766/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2017767766"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2007675068/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2007675068"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/executive-order-9981",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:300009"
+  }
+ ],
+ "globalwarhistory:us-tuskegee-airmen": [
+  {
+   "source_url": "https://www.loc.gov/item/2007675068/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2007675068"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/executive-order-9981",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:300009"
+  }
+ ],
+ "globalhistory:us-atomic-bombings": [
+  {
+   "source_url": "https://www.loc.gov/item/2017659326/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2017659326"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/manhattan-project-notebook",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5757387"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  }
+ ],
+ "globalwarhistory:us-atomic-bombings": [
+  {
+   "source_url": "https://www.loc.gov/item/91482332/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:91482332"
+  },
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  }
+ ],
+ "globalhistory:us-surrender-of-germany": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-germany",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1747981"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/1747981",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:1747981"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/639193571",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:639193571"
+  }
+ ],
+ "globalwarhistory:us-surrender-of-germany": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-germany",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1747981"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/276537345",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:276537345"
+  }
+ ],
+ "globalhistory:us-surrender-of-japan": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/1752336",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2013648116/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2013648116"
+  }
+ ],
+ "globalwarhistory:us-surrender-of-japan": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1752336"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2008679934/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2008679934"
+  }
+ ],
+ "globalhistory:us-part2-bank-war": [
+  {
+   "source_url": "https://www.loc.gov/item/2018654849/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018654849"
+  }
+ ],
+ "globalhistory:us-part2-second-bank-united-states": [
+  {
+   "source_url": "https://www.loc.gov/item/2015650264/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2015650264"
+  }
+ ],
+ "globalhistory:us-indian-removal-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5682743"
+  }
+ ],
+ "globalhistory:us-trail-of-tears": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5682743"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/94513504/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:94513504"
+  }
+ ],
+ "globalhistory:us-part2-nullification-crisis": [
+  {
+   "source_url": "https://www.loc.gov/item/91705240/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:91705240"
+  }
+ ],
+ "globalwarhistory:battle-of-horseshoe-bend": [
+  {
+   "source_url": "https://www.loc.gov/item/2003670076/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2003670076"
+  }
+ ],
+ "globalwarhistory:battle-of-new-orleans": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-ghent",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730368"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/97503774/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:97503774"
+  }
+ ],
+ "globalhistory:us-andrew-jackson": [
+  {
+   "source_url": "https://www.loc.gov/item/99404956/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:99404956"
+  }
+ ],
+ "globalwarhistory:us-andrew-jackson": [
+  {
+   "source_url": "https://www.loc.gov/item/96521663/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96521663"
+  }
+ ],
+ "globalhistory:us-jackson-revolution": [
+  {
+   "source_url": "https://www.loc.gov/item/90712373/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:90712373"
+  }
+ ],
+ "globalwarhistory:us-jackson-revolution": [
+  {
+   "source_url": "https://www.loc.gov/item/2018647552/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018647552"
+  }
+ ],
+ "globalhistory:us-creek-war": [
+  {
+   "source_url": "https://www.loc.gov/item/2013645346/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2013645346"
+  }
+ ],
+ "globalwarhistory:us-creek-war": [
+  {
+   "source_url": "https://www.loc.gov/item/2004675104/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2004675104"
+  }
+ ],
+ "globalhistory:us-horseshoe-bend": [
+  {
+   "source_url": "https://www.loc.gov/item/2004675102/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2004675102"
+  }
+ ],
+ "globalhistory:us-first-seminole-war": [
+  {
+   "source_url": "https://www.loc.gov/item/96508305/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96508305"
+  }
+ ],
+ "globalwarhistory:us-first-seminole-war": [
+  {
+   "source_url": "https://www.loc.gov/item/93510383/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:93510383"
+  }
+ ],
+ "globalhistory:us-battle-of-new-orleans": [
+  {
+   "source_url": "https://www.loc.gov/item/2012645291/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2012645291"
+  }
+ ],
+ "globalhistory:us-jackson-bank-veto": [
+  {
+   "source_url": "https://www.loc.gov/item/2018654849/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018654849"
+  }
+ ],
+ "globalhistory:us-continental-currency": [
+  {
+   "source_url": "https://www.loc.gov/item/2016817339/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016817339"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/464820321",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:464820321"
+  }
+ ],
+ "globalhistory:us-free-banking-era": [
+  {
+   "source_url": "https://www.loc.gov/item/2016801818/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016801818"
+  }
+ ],
+ "globalhistory:us-greenbacks-national-banks": [
+  {
+   "source_url": "https://www.loc.gov/item/95507498/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:95507498"
+  }
+ ],
+ "globalhistory:us-coinage-act-1873": [
+  {
+   "source_url": "https://www.loc.gov/item/2018757413/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018757413"
+  }
+ ],
+ "globalhistory:us-gold-standard-act-1900": [
+  {
+   "source_url": "https://www.loc.gov/item/2016808322/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016808322"
+  }
+ ],
+ "globalhistory:us-panic-of-1907": [
+  {
+   "source_url": "https://www.loc.gov/item/2002724020/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2002724020"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/92517707/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:92517707"
+  }
+ ],
+ "globalhistory:us-bank-holiday-1933": [
+  {
+   "source_url": "https://www.loc.gov/item/2016894434/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016894434"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/96521489/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96521489"
+  }
+ ],
+ "globalhistory:us-gold-recall-1933": [
+  {
+   "source_url": "https://www.loc.gov/item/2016871112/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016871112"
+  }
+ ],
+ "globalhistory:us-fdic-1933": [
+  {
+   "source_url": "https://www.loc.gov/item/96521489/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96521489"
+  },
+  {
+   "source_url": "https://catalog.archives.gov/id/283112690",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:283112690"
+  }
+ ],
+ "globalhistory:us-nixon-gold-window": [
+  {
+   "source_url": "https://www.loc.gov/item/96522669/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:96522669"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2013646542/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2013646542"
+  }
+ ],
+ "globalhistory:us-money-banking-america": [
+  {
+   "source_url": "https://www.loc.gov/item/2011633532/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2011633532"
+  }
+ ],
+ "globalhistory:us-first-bank-of-the-united-states": [
+  {
+   "source_url": "https://www.loc.gov/item/2016816336/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016816336"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2011633532/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2011633532"
+  }
+ ],
+ "globalhistory:us-part3-united-states-mint-1792": [
+  {
+   "source_url": "https://www.loc.gov/item/2016808322/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016808322"
+  }
+ ],
+ "globalhistory:us-federal-reserve-act": [
+  {
+   "source_url": "https://www.loc.gov/item/2018704326/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2018704326"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2002724020/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2002724020"
+  }
+ ],
+ "globalhistory:modern-wall-street-crash-1929": [
+  {
+   "source_url": "https://www.loc.gov/item/93511787/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:93511787"
+  }
+ ],
+ "globalhistory:bretton-woods-conference": [
+  {
+   "source_url": "https://www.loc.gov/item/2013646542/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2013646542"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2016806268/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016806268"
+  }
+ ],
+ "globalhistory:us-war-mexican-american": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2014655087/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2014655087"
+  }
+ ],
+ "globalhistory:us-battle-of-palo-alto": [
+  {
+   "source_url": "https://www.loc.gov/item/2003670127/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2003670127"
+  }
+ ],
+ "globalhistory:us-battle-of-buena-vista": [
+  {
+   "source_url": "https://www.loc.gov/item/2003656454/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2003656454"
+  }
+ ],
+ "globalhistory:us-siege-of-veracruz": [
+  {
+   "source_url": "https://www.loc.gov/item/94505112/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:94505112"
+  }
+ ],
+ "globalhistory:us-battle-of-cerro-gordo": [
+  {
+   "source_url": "https://www.loc.gov/item/2004664062/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2004664062"
+  }
+ ],
+ "globalhistory:us-battle-of-chapultepec": [
+  {
+   "source_url": "https://www.loc.gov/item/90708822/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:90708822"
+  }
+ ],
+ "globalhistory:us-treaty-of-guadalupe-hidalgo": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2017896497/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2017896497"
+  }
+ ],
+ "globalhistory:us-paris-peace-accords": [
+  {
+   "source_url": "https://www.loc.gov/item/2016651712/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2016651712"
+  }
+ ],
+ "globalhistory:us-fall-of-saigon": [
+  {
+   "source_url": "https://www.loc.gov/item/2025160321/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2025160321"
+  }
+ ],
+ "globalhistory:us-indian-wars": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/94500412/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:94500412"
+  }
+ ],
+ "globalwarhistory:us-indian-wars": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  },
+  {
+   "source_url": "https://www.loc.gov/item/2004672097/",
+   "rights": "No known restrictions on publication.",
+   "catalog_id": "loc:2004672097"
+  }
+ ],
+ "globalhistory:us-gulf-war": [
+  {
+   "source_url": "https://catalog.archives.gov/id/545293184",
+   "rights": "Unrestricted. U.S. federal record, public domain.",
+   "catalog_id": "nara:545293184"
+  }
+ ],
+ "globalwarhistory:war-korean-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:battle-of-inchon": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:battle-of-chosin-reservoir": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:treaty-korean-armistice-agreement": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5730903"
+  }
+ ],
+ "globalwarhistory:war-vietnam-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalwarhistory:tet-offensive": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalhistory:us-part2-gulf-of-tonkin-resolution": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:2803448"
+  }
+ ],
+ "globalwarhistory:war-mexican-american-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:treaty-treaty-of-guadalupe-hidalgo": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-palo-alto": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-buena-vista": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:siege-of-veracruz": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-cerro-gordo": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-chapultepec": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalwarhistory:battle-of-monterrey": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-annexation-of-texas": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-wilmot-proviso": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-gadsden-purchase": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299809"
+  }
+ ],
+ "globalhistory:us-part2-dawes-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/dawes-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:5641587"
+  }
+ ],
+ "globalhistory:atrocity-036": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:sand-creek-massacre": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:fetterman-fight": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:battle-of-the-washita-river": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:modoc-war": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:battle-of-little-bighorn": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:battle-of-bear-paw": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalwarhistory:wounded-knee-massacre": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/fort-laramie-treaty",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:299803"
+  }
+ ],
+ "globalhistory:us-compromise-of-1850": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/compromise-of-1850",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:306270"
+  }
+ ],
+ "globalhistory:modern-monroe-doctrine-1823": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/monroe-doctrine",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:306420"
+  }
+ ],
+ "globalhistory:us-kansas-nebraska-act": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/kansas-nebraska-act",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1501722"
+  }
+ ],
+ "globalhistory:us-dred-scott-decision": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/dred-scott-v-sandford",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:301673"
+  }
+ ],
+ "globalhistory:us-brown-v-board-of-education": [
+  {
+   "source_url": "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
+   "rights": "U.S. federal record, public domain.",
+   "catalog_id": "nara:1656510"
+  }
+ ]
+}
