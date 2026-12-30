@@ -103,7 +103,7 @@ Lee's bar (t129u): *"every thing that can be managed by the user for the app to 
 | Payments | gs_billing `GatewayInterface` (test/manual) | — | Use a hosted checkout plus webhooks for any real processor, so the CMS never touches card data (PCI SAQ A) |
 | Crime layers | catalog | Doxxing risk | Opt-in, county level only (policy kept) |
 
-No secrets are in either branch. Keys live in Fly secrets and `/home/box/.geo-keys/` on the build box, and are never committed.
+No secrets are in either branch. Keys live in Fly secrets and `~/.geo-keys/` on the build box, and are never committed.
 
 ## 5. Performance
 
