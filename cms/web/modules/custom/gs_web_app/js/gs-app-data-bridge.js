@@ -399,6 +399,11 @@
     existing.textContent = labels.join(sep);
   }
 
+  function setTextIfChanged(el, value) {
+    var text = String(value);
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
   function applyCardAndLayerOverrides(root, catalog, layerStatusDoc) {
     var hiddenSet = {};
     if (Array.isArray(catalog.hidden_layers)) {
@@ -423,18 +428,20 @@
       if (ov && typeof ov === 'object') {
         if (typeof ov.title === 'string' && ov.title.trim()) {
           var h = el.querySelector('h3, h4, .card-title, .layer-name');
-          if (h) h.textContent = ov.title.trim();
+          setTextIfChanged(h, ov.title.trim());
         }
         if (typeof ov.summary === 'string' && ov.summary.trim()) {
           var p = el.querySelector('p, .card-desc, .layer-desc');
-          if (p) p.textContent = ov.summary.trim();
+          setTextIfChanged(p, ov.summary.trim());
         }
       }
       var st = statusMap[key];
       if (st && typeof st === 'object' && st.status) {
-        el.setAttribute('data-gs-layer-status', String(st.status));
+        if (el.getAttribute('data-gs-layer-status') !== String(st.status)) {
+          el.setAttribute('data-gs-layer-status', String(st.status));
+        }
         var badge = el.querySelector('.gs-sa-badge, .layer-status-badge');
-        if (badge) badge.textContent = String(st.status);
+        setTextIfChanged(badge, String(st.status));
       }
     }
   }
@@ -455,13 +462,13 @@
     if (typeof catalog.focus === 'string' && catalog.focus.trim()) {
       var focusTarget = root.querySelector('[data-gs-cms-field="focus"], #gs-sa-sub, #intro-text');
       if (focusTarget) {
-        focusTarget.textContent = catalog.focus.trim();
+        setTextIfChanged(focusTarget, catalog.focus.trim());
       }
     }
     if (typeof catalog.label === 'string' && catalog.label.trim()) {
       var labelTarget = root.querySelector('[data-gs-cms-field="label"]');
       if (labelTarget) {
-        labelTarget.textContent = catalog.label.trim();
+        setTextIfChanged(labelTarget, catalog.label.trim());
       }
     }
 
@@ -475,11 +482,16 @@
     if (Array.isArray(catalog.basemaps) && catalog.basemaps.length > 0) {
       var allowed = {};
       catalog.basemaps.forEach(function (b) { allowed[String(b)] = true; });
-      var baseItems = root.querySelectorAll('#base-map [data-base], #base-map [data-basemap], #full-base-map [data-basemap], #base-map option, #full-base-map option');
+      var siteKey = state.siteKey || root.getAttribute('data-gs-web-app') || cfg.siteKey;
+      var selector = '#base-map [data-base], #base-map [data-basemap], #full-base-map [data-base], #full-base-map [data-basemap], #base-map option, #full-base-map option';
+      if (siteKey === 'globalsims') selector += ', .basemap-switch [data-basemap]';
+      var baseItems = root.querySelectorAll(selector);
       for (var i = 0; i < baseItems.length; i++) {
         var bEl = baseItems[i];
         var val = bEl.getAttribute('data-base') || bEl.getAttribute('data-basemap') || bEl.value;
-        if (val && !allowed[val]) {
+        var permitted = Boolean(allowed[val]);
+        if (siteKey === 'noglobe' && val === 'aerial' && allowed.satellite) permitted = true;
+        if (val && !permitted) {
           bEl.hidden = true;
         }
       }

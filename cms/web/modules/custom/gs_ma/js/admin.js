@@ -3,16 +3,43 @@
     attach(context) {
       once('gs-ma-builder', '#gs-ma-canvas', context).forEach((root) => {
         const camps = (drupalSettings.gsMa && drupalSettings.gsMa.campaigns) || [];
-        root.innerHTML = camps.map((c) => {
+        const doc = root.ownerDocument;
+        const text = (value) => (value === null || value === undefined ? '' : String(value));
+        const fragment = doc.createDocumentFragment();
+        camps.forEach((c) => {
+          const section = doc.createElement('section');
+          section.className = 'gs-ma-campaign';
+          const heading = doc.createElement('h3');
+          heading.textContent = text(c.label);
+          const meta = doc.createElement('p');
+          meta.textContent = text(c.domain) + ' · ' + text(c.list);
+          const graph = doc.createElement('div');
           const steps = (c.graph && c.graph.steps) || {};
-          const nodes = Object.keys(steps).map((id) => {
+          Object.keys(steps).forEach((id, index) => {
             const s = steps[id];
             const kind = s.type || 'action';
             const label = s.action || s.type || id;
-            return `<span class="gs-ma-node ${kind}" data-step="${id}">${id}<br>${label}</span>`;
-          }).join('<span aria-hidden="true"> → </span>');
-          return `<section class="gs-ma-campaign"><h3>${c.label}</h3><p>${c.domain} · ${c.list}</p><div>${nodes}</div></section>`;
-        }).join('');
+            if (index > 0) {
+              const arrow = doc.createElement('span');
+              arrow.setAttribute('aria-hidden', 'true');
+              arrow.textContent = ' → ';
+              graph.appendChild(arrow);
+            }
+            const node = doc.createElement('span');
+            node.setAttribute('class', 'gs-ma-node ' + text(kind));
+            node.setAttribute('data-step', id);
+            node.appendChild(doc.createTextNode(id));
+            node.appendChild(doc.createElement('br'));
+            node.appendChild(doc.createTextNode(text(label)));
+            graph.appendChild(node);
+          });
+          section.appendChild(heading);
+          section.appendChild(meta);
+          section.appendChild(graph);
+          fragment.appendChild(section);
+        });
+        root.textContent = '';
+        root.appendChild(fragment);
       });
     },
   };
