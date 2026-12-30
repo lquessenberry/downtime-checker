@@ -148,7 +148,36 @@ final class StripeStub {
   }
 
   public function renew(NodeInterface $sub): array {
-    $inv = $this->invoiceObject($sub);
+    $nodes = \Drupal::entityTypeManager()->getStorage('node');
+    $nodes->resetCache([$sub->id()]);
+    $sub = $nodes->load($sub->id()) ?? $sub;
+    $start = Billing::ts((string) $sub->get('field_period_end')->value) ?: time();
+    $plan = $sub->get('field_plan')->entity;
+    $interval = (string) ($plan?->get('field_billing_interval')->value ?: 'month');
+    $end = Billing::addInterval($start, $interval);
+
+    // Real Stripe renewal invoices put the previous cycle at the top level.
+    // The subscription line item describes the next, newly paid period.
+    $previousStart = Billing::ts((string) $sub->get('field_starts_on')->value);
+    $ids = $nodes->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'gs_invoice')
+      ->condition('field_subscription', $sub->id())
+      ->condition('field_invoice_status', 'paid')
+      ->condition('field_period_end', Billing::iso($start))
+      ->sort('nid', 'DESC')->range(0, 1)->execute();
+    if ($ids && ($previous = $nodes->load(reset($ids)))) {
+      $previousStart = Billing::ts((string) $previous->get('field_period_start')->value);
+    }
+    $inv = $this->invoiceObject($sub, [
+      'created' => $start,
+      'period_start' => $previousStart > 0 && $previousStart < $start ? $previousStart : $start,
+      'period_end' => $start,
+      'lines' => ['data' => [[
+        'type' => 'subscription',
+        'proration' => FALSE,
+        'period' => ['start' => $start, 'end' => $end],
+      ]]],
+    ]);
     $inv['amount_paid'] = $inv['amount_due'];
     $inv['status'] = 'paid';
     return $this->dispatch('invoice.paid', $inv);
