@@ -8,5 +8,8 @@ props:
   additionalProperties: false
   properties: {}
 libraryOverrides:
+  # Assets load only through the explicit library below.
+  css: []
+  js: []
   dependencies:
     - gs_web_app/mobile_website_view
