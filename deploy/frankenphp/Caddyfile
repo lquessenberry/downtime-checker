@@ -14,6 +14,40 @@
 	}
 }
 
+(gs_cms_proxy) {
+	reverse_proxy https://globalstatus-cms-stage.fly.dev {
+		# Fly rejects the globe staging Host on the CMS app; use the CMS staging host.
+		header_up Host globalstatus-cms-stage.fly.dev
+		header_up X-Forwarded-Host globalstatus-cms-stage.fly.dev
+		header_up X-Forwarded-Proto https
+		header_down Location "^https?://globalstatus-cms-stage[.]fly[.]dev/" "/"
+		lb_try_duration 5s
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 60s
+		}
+	}
+}
+
+(gs_cms_proxy_private) {
+	reverse_proxy https://globalstatus-cms-stage.fly.dev {
+		# Fly rejects the globe staging Host on the CMS app; use the CMS staging host.
+		header_up Host globalstatus-cms-stage.fly.dev
+		header_up X-Forwarded-Host globalstatus-cms-stage.fly.dev
+		header_up X-Forwarded-Proto https
+		header_down Location "^https?://globalstatus-cms-stage[.]fly[.]dev/" "/"
+		header_down Cache-Control "private, no-store"
+		header_down Vary Cookie
+		header_down -ETag
+		header_down -Last-Modified
+		lb_try_duration 5s
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 60s
+		}
+	}
+}
+
 :{$PORT:8080} {
 	root * /app/public
 	encode zstd br gzip
@@ -91,6 +125,55 @@
 		}
 		handle /cms/* {
 			respond `{"error":"Not found"}` 404
+		}
+
+		# CMS pages and endpoints, matching nginx.gsa.conf. Must precede /api/*.
+		@gsCmsPrivate path /user/login /user/login/* /start /go/map /go/wiki/*
+		handle @gsCmsPrivate {
+			request_body {
+				max_size 8MB
+			}
+			import gs_cms_proxy_private
+		}
+		@gsCms {
+			path /api/gs-search /api/gs-search/* /robots.txt /sitemap.xml /llms.txt /llms-full.txt /gs-front/*
+		}
+		handle @gsCms {
+			request_body {
+				max_size 8MB
+			}
+			import gs_cms_proxy
+		}
+		@gsCmsPages path_regexp gsCmsPages ^/(wiki|news|user|account|pricing|privacy|terms|quietearth|go|gs-auth|admin|jsonapi|session|sites|tools|help|demo|l|about|contact|cookies)(/|$)
+		handle @gsCmsPages {
+			request_body {
+				max_size 8MB
+			}
+			import gs_cms_proxy
+		}
+
+		# /app/ is the public map entry; / and /index.html remain unchanged.
+		redir /app /app/ 302
+		handle /app/ {
+			route {
+				header Cache-Control "no-cache"
+				@appPreview query preview=1
+				@appEmbed query embed=1
+				@appNormal {
+					not query preview=1
+					not query embed=1
+				}
+				header @appPreview Content-Security-Policy "frame-ancestors 'self' {$GS_CMS_PREVIEW_ORIGIN:https://globalstatus-cms-stage.fly.dev}"
+				header @appPreview Cache-Control "no-store"
+				header @appEmbed Content-Security-Policy "frame-ancestors 'self' {$GS_CMS_PREVIEW_ORIGIN:https://globalstatus-cms-stage.fly.dev}"
+				header @appEmbed Cache-Control "no-store"
+				header @appNormal Content-Security-Policy "frame-ancestors 'self'"
+				header @appNormal X-Frame-Options "SAMEORIGIN"
+				rewrite * /index.html
+				file_server {
+					precompressed zstd br gzip
+				}
+			}
 		}
 
 		# Tiny manifest: layer -> hash, ts. Clients use this to skip unchanged layers.
