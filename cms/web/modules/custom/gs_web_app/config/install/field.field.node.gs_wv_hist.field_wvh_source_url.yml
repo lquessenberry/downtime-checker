@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_source_url
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_source_url
+field_name: field_wvh_source_url
+entity_type: node
+bundle: gs_wv_hist
+label: 'Source URL'
+description: 'Library of Congress, National Archives or other source page for this item. One URL per line when there is more than one source.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

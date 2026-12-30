@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+name: History atlas item
+type: gs_wv_hist
+description: 'Wars, map layers, sections and categories on the globalhistory.app and globalwarhistory.app Website Views (/app/). Unpublish an item to hide it.'
+help: ''
+new_revision: false
+preview_mode: 0
+display_submitted: false
