@@ -516,7 +516,7 @@ function home(){
  main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+(window.GsSalvation?window.GsSalvation.bandHtml():'')+
  '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features '+(window.GsBibleStudies&&window.GsBibleStudies.prophecyGrid?window.GsBibleStudies.prophecyGrid(prophecy.length):'')+'">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
- '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+(window.GsBibleStudies&&window.GsBibleStudies.atlasCardsHtml?window.GsBibleStudies.atlasCardsHtml():'')+'</div></section>'+(window.GsBibleStudies&&window.GsBibleStudies.homeHtml?window.GsBibleStudies.homeHtml():'')+
+ '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+(window.GsBibleStudies&&window.GsBibleStudies.atlasCardsHtml?window.GsBibleStudies.atlasCardsHtml():'')+(window.GsBattleOfBiblesCategory?window.GsBattleOfBiblesCategory.homeHtml(c):'')+'</div></section>'+(window.GsBibleStudies&&window.GsBibleStudies.homeHtml?window.GsBibleStudies.homeHtml():'')+
  '<section class="home-section"><div class="section-head"><h2>Bible Study Tools</h2><a href="#cat=bible-study-tools">All study tools →</a></div><div class="tool-grid">'+cat('bible-study-tools').layers.map(id=>'<a class="tool-link pictured-card" href="'+layerHash(id)+'">'+img(layerThumbnail(id).src,c.layers[id].name,'feature-img card-thumb')+'<span>'+esc(c.layers[id].name)+'</span></a>').join('')+'</div></section>';
 }
 function categoryPage(id){
@@ -1787,6 +1787,7 @@ async function init(){
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
    if(window.GsBibleStudies){await window.GsBibleStudies.load();window.GsBibleStudies.addTo(R.catalog);}
+    if(window.GsBattleOfBibles)window.GsBattleOfBibles.addTo(R.catalog);
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);
@@ -1800,4 +1801,9 @@ async function init(){
 }
 Object.assign(R,{clean,esc,label,num,valid,year,short,versioned,imagePath,img,pic,gallery,get,layerHash,globe,globeButton,titleOf,dateOf,coords,imagesOf,valueHtml,details,newModel,addEntry,addPin,points,line,polygon,midpoint,card,table,switcher,connect,addGeometryEntries,generic,gazetteer,addGaz,renderLayer,refreshSpecial,drawMap,mapHtml,jump,selectPin,main,feature,layerThumbnail,resizeMap:()=>resizeTiledMap()});
 document.addEventListener('DOMContentLoaded',init);
+window.GSCategoryNavProviders=window.GSCategoryNavProviders||{};
+window.GSCategoryNavProviders.globalbiblehistory=function(){
+ if(!R.catalog||!R.state||!R.state.route||!window.GSCategoryNav)return null;
+ return window.GSCategoryNav.bible(R.catalog);
+};
 })();

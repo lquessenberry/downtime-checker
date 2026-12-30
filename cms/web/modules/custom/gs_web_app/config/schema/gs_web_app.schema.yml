@@ -257,3 +257,26 @@ gs_web_app.viewer:
       sequence:
         type: string
         label: Route name
+
+gs_web_app.battle_of_bibles:
+  type: config_object
+  label: 'The Battle of the Bibles settings'
+  mapping:
+    layer_id:
+      type: string
+      label: 'Layer ID'
+    category:
+      type: string
+      label: 'Parent category ID'
+    title:
+      type: label
+      label: 'Section title'
+    subtitle:
+      type: text
+      label: 'Section subtitle'
+    words_of_christ_color:
+      type: string
+      label: 'Words of Christ color (hex)'
+    niv_notice:
+      type: text
+      label: 'NIV copyright notice'
