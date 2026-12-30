@@ -34,7 +34,8 @@ const X = window.GsBibleStudies;
 const cat = X.addTo(X.addTo(JSON.parse(read(asset + 'data/catalog.json'))));
 R.catalog = cat;
 const byId = (id) => cat.categories.find((c) => c.id === id);
-assert.equal(byId('bible-prophecy').layers.length, 10, 'ten prophecy studies');
+assert.equal(byId('bible-prophecy').layers.length, 18, 'eighteen prophecy studies');
+assert.equal(X.prophecyGrid(18), 'gbs-prophecy-grid gbs-prophecy-grid3');
 assert.equal(cat.categories.filter((c) => c.id === 'bible-parables').length, 1);
 const parables = studies.filter((s) => s.category === 'bible-parables');
 assert.ok(parables.length >= 30);
@@ -47,6 +48,7 @@ assert.equal((X.categoryHtml(byId('bible-parables')).match(/data-f=/g) || []).le
 
 const hashes = new Set();
 for (const s of seed.studies) {
+  if (s.category === 'study-guide') { assert.ok(cat.layers[s.group] && !cat.layers[s.id], s.id + ' attaches to an existing study'); continue; }
   const buf = fs.readFileSync(path.join(root, 'seed/bible_studies', s.picture));
   assert.equal(buf.toString('ascii', 8, 12), 'WEBP', s.id);
   const h = crypto.createHash('sha1').update(buf).digest('hex');

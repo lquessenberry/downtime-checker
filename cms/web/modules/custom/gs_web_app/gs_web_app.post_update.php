@@ -127,3 +127,11 @@ function gs_web_app_post_update_salvation_step_seven(array &$sandbox): string {
   }
   return $result;
 }
+
+/**
+ * Imports eight messianic prophecy studies, two archaeology studies and the
+ * guided presentation for the Prophecies Fulfilled by Jesus study.
+ */
+function gs_web_app_post_update_messianic_and_archaeology(array &$sandbox): string {
+  return \Drupal\gs_web_app\BibleStudies::install();
+}
