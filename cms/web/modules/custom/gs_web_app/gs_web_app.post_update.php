@@ -173,3 +173,12 @@ function gs_web_app_post_update_history_atlas(array &$sandbox): string {
 function gs_web_app_post_update_history_atlas_entries(array &$sandbox): string {
   return \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
 }
+
+/**
+ * Refreshes fifteen replaced globalstatus card pictures on sites seeded earlier.
+ *
+ * Only untouched copies of the first pictures change; edited ones are logged.
+ */
+function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
+  return \Drupal\gs_web_app\WebsiteViewSeeder::refreshPictures();
+}
