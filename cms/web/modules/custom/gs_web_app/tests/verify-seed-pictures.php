@@ -38,7 +38,7 @@ foreach ($seed['layers'] as $l) {
 foreach ($cards as $key => $uri) {
   $check(SeedPictures::seedPath($uri) !== NULL, 'maps ' . $key);
 }
-$check(count(SeedPictures::REPLACED) === 127, '127 replaced pictures');
+$check(count(SeedPictures::REPLACED) === 227, '227 replaced pictures');
 foreach (SeedPictures::REPLACED as $key => $old) {
   $file = $dir . '/' . SeedPictures::seedPath($cards[$key] ?? '');
   $check(isset($cards[$key]) && str_contains($cards[$key], '-' . substr($key, 2) . '.webp'), 'card ' . $key);

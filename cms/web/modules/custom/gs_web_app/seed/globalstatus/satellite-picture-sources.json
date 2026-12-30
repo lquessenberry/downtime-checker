@@ -1148,5 +1148,1005 @@
     "artist": "Lana Neiman",
     "modifications": "Cropped and resized to 560x350 WebP.",
     "ai_generated": false
+  },
+  "gibs-modis-aqua-surfacereflectance-bands721": {
+    "layer": "Global MODIS Aqua · Surface Reflectance (Bands 7-2-1)",
+    "subject": "land",
+    "file": "File:Aerial photography of forest habitat.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_photography_of_forest_habitat.jpg",
+    "license": "Public domain",
+    "artist": "Blake, Tupper Ansel, U.S. Fish and Wildlife Service",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-surfacereflectance-bands143": {
+    "layer": "Global MODIS Aqua · Surface Reflectance (True Color, Bands 1-4-3)",
+    "subject": "land",
+    "file": "File:Aerial photography wildlife viewing.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_photography_wildlife_viewing.jpg",
+    "license": "Public domain",
+    "artist": "Raften Bill, U.S. Fish and Wildlife Service",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-viirs-snpp-correctedreflectance-bandsm3-i3-m11": {
+    "layer": "Global VIIRS Suomi NPP · Corrected Reflectance (Bands M3-I3-M11)",
+    "subject": "land",
+    "file": "File:20250711-FS-OLF Bear Gulch-Aerial View of Fire-Inciweb.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20250711-FS-OLF_Bear_Gulch-Aerial_View_of_Fire-Inciweb.jpg",
+    "license": "Public domain",
+    "artist": "Forest Service Pacific Northwest Region",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "nc-global-visible-imagery-mosaic": {
+    "layer": "Global Satellite Visible Imagery Mosaic",
+    "subject": "land",
+    "file": "File:20250711-FS-OLF-Bear Gulch-Aerial View-Inciweb.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20250711-FS-OLF-Bear_Gulch-Aerial_View-Inciweb.jpg",
+    "license": "Public domain",
+    "artist": "Forest Service Pacific Northwest Region",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-eview": {
+    "layer": "Meteosat 0° European HRV (E-View)",
+    "subject": "land",
+    "file": "File:Aerial view of a forest (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_a_forest_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Ozark Drones ozarkdrones",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-viirs-snpp-daynightband-encc": {
+    "layer": "Global VIIRS Suomi NPP · Nighttime Imagery (Day/Night Band, Enhanced Near Constant Contrast)",
+    "subject": "city",
+    "file": "File:Edewaa Foster 2015-05-05 (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Edewaa_Foster_2015-05-05_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Edewaa Foster edewaaf",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-relativehumidity-500hpa-day": {
+    "layer": "Global AIRS Aqua · Relative Humidity (500 hPa, Day)",
+    "subject": "humidity",
+    "file": "File:A drop of dew on a clover.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_drop_of_dew_on_a_clover.jpg",
+    "license": "CC0",
+    "artist": "MilkyWay's Stars",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-relativehumidity-850hpa-day": {
+    "layer": "Global AIRS Aqua · Relative Humidity (850 hPa, Day)",
+    "subject": "humidity",
+    "file": "File:Dew on a flower.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dew_on_a_flower.jpg",
+    "license": "Public domain",
+    "artist": "",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-h2o-46hpa-day": {
+    "layer": "Global MLS Aura · Water Vapor (H2O) at 46 hPa (Day)",
+    "subject": "humidity",
+    "file": "File:Jetty in fog at Holländaröd 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jetty_in_fog_at_Holl%C3%A4ndar%C3%B6d_1.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-wv062": {
+    "layer": "Meteosat 0° Water Vapor 6.2 µm",
+    "subject": "humidity",
+    "file": "File:A small cabin surrounded by mist sits on a mountain ridge in Dry Bay. (7efb7ce9-9785-4350-9636-9c9a00e77f1c).JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:A_small_cabin_surrounded_by_mist_sits_on_a_mountain_ridge_in_Dry_Bay._(7efb7ce9-9785-4350-9636-9c9a00e77f1c).JPG",
+    "license": "Public domain",
+    "artist": "National Park Service",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-wv062": {
+    "layer": "Meteosat Indian Ocean Water Vapor 6.2 µm",
+    "subject": "humidity",
+    "file": "File:Aaron Burden 2017-05-23 (Unsplash iMVzDFNyAUY).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Burden_2017-05-23_(Unsplash_iMVzDFNyAUY).jpg",
+    "license": "CC0",
+    "artist": "Aaron Burden aaronburden",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-relativehumidity-700hpa-night": {
+    "layer": "Global AIRS Aqua · Relative Humidity (700 hPa, Night)",
+    "subject": "humidity_night",
+    "file": "File:Berlin Wedding Müllerstraße at foggy night 20261208.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin_Wedding_M%C3%BCllerstra%C3%9Fe_at_foggy_night_20261208.jpg",
+    "license": "CC0",
+    "artist": "NutzerAusBerlin",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-relativehumidity-850hpa-night": {
+    "layer": "Global AIRS Aqua · Relative Humidity (850 hPa, Night)",
+    "subject": "humidity_night",
+    "file": "File:ISS-36 Storm clouds over Southern California.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-36_Storm_clouds_over_Southern_California.jpg",
+    "license": "Public domain",
+    "artist": "NASA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-temperature-700hpa-day": {
+    "layer": "Global AIRS Aqua · Temperature (700 hPa, Day)",
+    "subject": "temp",
+    "file": "File:Valley of the shadow of death.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Valley_of_the_shadow_of_death.jpg",
+    "license": "Public domain",
+    "artist": "Roger Fenton",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-gmi-brightness-temp-asc": {
+    "layer": "Global GPM GMI · Brightness Temperature (Ascending)",
+    "subject": "temp",
+    "file": "File:Death Valley National Park - HCP - October 06, 2022 - 018 - Artists Palette.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Death_Valley_National_Park_-_HCP_-_October_06,_2022_-_018_-_Artists_Palette.jpg",
+    "license": "CC0",
+    "artist": "Vulturesong",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-brightness-temp-band31-day": {
+    "layer": "Global MODIS Aqua · Brightness Temperature (Band 31, day)",
+    "subject": "temp",
+    "file": "File:American Desert.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Desert.JPG",
+    "license": "CC0",
+    "artist": "Alanthebox",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-land-surface-temp-day": {
+    "layer": "Global MODIS Aqua · Land Surface Temperature (Day)",
+    "subject": "temp",
+    "file": "File:Death Valley National Park - HCP - October 06, 2022 - 008 - Zabriskie Point.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Death_Valley_National_Park_-_HCP_-_October_06,_2022_-_008_-_Zabriskie_Point.jpg",
+    "license": "CC0",
+    "artist": "Vulturesong",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-brightness-temp-band31-day": {
+    "layer": "Global MODIS Terra · Brightness Temperature (Band 31, day)",
+    "subject": "temp",
+    "file": "File:Saguaro cactus forest.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saguaro_cactus_forest.jpg",
+    "license": "Public domain",
+    "artist": "NPS Photo / Todd M. Edgar",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-temperature-700hpa-night": {
+    "layer": "Global AIRS Aqua · Temperature (700 hPa, Night)",
+    "subject": "temp_night",
+    "file": "File:Moonrise on Hobart Bay - NOAA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_on_Hobart_Bay_-_NOAA.jpg",
+    "license": "Public domain",
+    "artist": "",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-land-surface-temp-night-tes": {
+    "layer": "Global MODIS Aqua · Land Surface Temperature (Night)",
+    "subject": "temp_night",
+    "file": "File:Moonrise over Bull Mountain (50062010897).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_over_Bull_Mountain_(50062010897).jpg",
+    "license": "Public domain",
+    "artist": "YellowstoneNPS",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-brightness-temp-band31-night": {
+    "layer": "Global MODIS Terra · Brightness Temperature (Band 31, night)",
+    "subject": "temp_night",
+    "file": "File:-conservationlands15 Social Media Takeover, Oct 15th, Top 15 Bucket List Adventures (21586270024).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:-conservationlands15_Social_Media_Takeover,_Oct_15th,_Top_15_Bucket_List_Adventures_(21586270024).jpg",
+    "license": "Public domain",
+    "artist": "mypubliclands",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsru2-snow-water-equivalent-daily": {
+    "layer": "Global AMSR2 GCOM-W1 · Snow Water Equivalent",
+    "subject": "snow",
+    "file": "File:Snow crystals.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Snow_crystals.png",
+    "license": "Public domain",
+    "artist": "Unknown author Unknown author",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-ndsi-snow-cover": {
+    "layer": "Global MODIS Terra · Snow Cover (Normalized Difference Snow Index)",
+    "subject": "snow",
+    "file": "File:Autumn snow across the Midwest - November 6, 2013.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_snow_across_the_Midwest_-_November_6,_2013.jpg",
+    "license": "Public domain",
+    "artist": "Jeff Schmaltz MODIS Land Rapid Response Team, NASA GSFC",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsru2-surface-precipitation-day": {
+    "layer": "Global AMSR2 GCOM-W1 · Surface Precipitation Rate (Day)",
+    "subject": "precip",
+    "file": "File:Rainstorm in Kõrvemaa, Estonia (2024).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rainstorm_in_K%C3%B5rvemaa,_Estonia_(2024).jpg",
+    "license": "CC0",
+    "artist": "Sillerkiil",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-gmi-precipitation-rate-asc": {
+    "layer": "Global GPM GMI · Rain Rate (Ascending)",
+    "subject": "precip",
+    "file": "File:ATSF 5103 outrunning a storm, July 1981.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ATSF_5103_outrunning_a_storm,_July_1981.jpg",
+    "license": "Public domain",
+    "artist": "Roger Puta",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-gmi-precipitation-rate-dsc": {
+    "layer": "Global GPM GMI · Rain Rate (Descending)",
+    "subject": "precip",
+    "file": "File:ISS-20 Thunderstorms on the Brazilian Horizon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-20_Thunderstorms_on_the_Brazilian_Horizon.jpg",
+    "license": "Public domain",
+    "artist": "NASA Expedition 20 crew",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-imerg-precipitation-rate": {
+    "layer": "Global Precipitation Rate (IMERG)",
+    "subject": "precip",
+    "file": "File:Nssl0390 - Flickr - NOAA Photo Library.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nssl0390_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "license": "Public domain",
+    "artist": "Credit: NOAA National Severe Storms Laboratory.",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsrue-ocean-wind-speed-night": {
+    "layer": "Global AMSR2 GCOM-W1 · Wind Speed (Night)",
+    "subject": "ocean_night",
+    "file": "File:ISS-65 Mediterranean Sea and Gulf of Suez moonglint.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-65_Mediterranean_Sea_and_Gulf_of_Suez_moonglint.jpg",
+    "license": "Public domain",
+    "artist": "NASA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-cloud-effective-radius-37-pcl": {
+    "layer": "Global MODIS Aqua · Cloud Effective Radius (3.7 micron PCL)",
+    "subject": "cloud",
+    "file": "File:Cumulus congestus and Cumulus fractus at dusk 74 Sunbury Street Geebung L1030342.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_congestus_and_Cumulus_fractus_at_dusk_74_Sunbury_Street_Geebung_L1030342.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-cloud-fraction-day": {
+    "layer": "Global MODIS Aqua · Cloud Fraction (Day)",
+    "subject": "cloud",
+    "file": "File:The sky is beautiful with cumulus clouds.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_sky_is_beautiful_with_cumulus_clouds.jpg",
+    "license": "CC0",
+    "artist": "Nana Hemaa N.A",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-cloud-multi-layer-flag": {
+    "layer": "Global MODIS Aqua · Cloud Multi Layer Flag",
+    "subject": "cloud",
+    "file": "File:Cumulus clouds over Tegucigalpa, Honduras.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_over_Tegucigalpa,_Honduras.jpg",
+    "license": "CC0",
+    "artist": "Straggles",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-effective-radius-pcl": {
+    "layer": "Global MODIS Terra · Cloud Effective Radius (PCL)",
+    "subject": "cloud",
+    "file": "File:Small sun dog in cumulus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_sun_dog_in_cumulus.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-top-pressure-day": {
+    "layer": "Global MODIS Terra · Cloud Top Pressure (day)",
+    "subject": "cloud",
+    "file": "File:Cumulonimbus varois.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_varois.jpg",
+    "license": "CC0",
+    "artist": "Cette photo a été prise par Brigitte ALLIOT.",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-water-path-pcl": {
+    "layer": "Global MODIS Terra · Cloud Water Path (PCL)",
+    "subject": "cloud",
+    "file": "File:Cumulus congestus and Cumulus mediocris 74 Sunbury St Geebeng L1000938.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_congestus_and_Cumulus_mediocris_74_Sunbury_St_Geebeng_L1000938.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "nc-global-shortwave-imagery-mosaic": {
+    "layer": "Global Satellite Shortwave Infrared Mosaic",
+    "subject": "cloud",
+    "file": "File:Cumulus congestus and Cumulus columnaris Eagle Farm Bus Depot Schneider Rd Eagle Farm P1410804.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_congestus_and_Cumulus_columnaris_Eagle_Farm_Bus_Depot_Schneider_Rd_Eagle_Farm_P1410804.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "nc-goes-shortwave-imagery": {
+    "layer": "GOES East & West Shortwave Infrared",
+    "subject": "cloud",
+    "file": "File:BlueSkyWhiteClouds2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds2.jpg",
+    "license": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-airmass": {
+    "layer": "Meteosat 0° Airmass",
+    "subject": "cloud",
+    "file": "File:Cumulus congestus Cumulus mediocris and Altostratus undulatus 74 Sunbury St Geebeng L1000939.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_congestus_Cumulus_mediocris_and_Altostratus_undulatus_74_Sunbury_St_Geebeng_L1000939.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-clm": {
+    "layer": "Meteosat 0° Cloud Mask",
+    "subject": "cloud",
+    "file": "File:Cumulus mediocris 74 Sunbury Street Geebung L1030341a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_mediocris_74_Sunbury_Street_Geebung_L1030341a.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-cth": {
+    "layer": "Meteosat 0° Cloud Top Height",
+    "subject": "cloud",
+    "file": "File:Cumulus mediocris 74 Sunbury Street Geebung L1030341.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulus_mediocris_74_Sunbury_Street_Geebung_L1030341.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-microphysics": {
+    "layer": "Meteosat 0° Day Microphysics",
+    "subject": "cloud",
+    "file": "File:Clouds (Tumblr).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Clouds_(Tumblr).jpg",
+    "license": "CC0",
+    "artist": "jay mantri",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-ir039": {
+    "layer": "Meteosat 0° Infrared 3.9 µm",
+    "subject": "cloud",
+    "file": "File:Cumulonimbus congestus Geebung Bowls Club P1130973.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_congestus_Geebung_Bowls_Club_P1130973.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-rgb-airmass": {
+    "layer": "Meteosat Indian Ocean Airmass",
+    "subject": "cloud",
+    "file": "File:Cumulonimbus incus Shaw Sportz Shaw Rd Kalinga P1140402.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_incus_Shaw_Sportz_Shaw_Rd_Kalinga_P1140402.jpg",
+    "license": "CC0",
+    "artist": "John Robert McPherson",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-clm": {
+    "layer": "Meteosat Indian Ocean Cloud Mask",
+    "subject": "cloud",
+    "file": "File:Clouds backed up against Mount Tauhara.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Clouds_backed_up_against_Mount_Tauhara.jpg",
+    "license": "Public domain",
+    "artist": "Pseudopanax at en.wikipedia",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-rgb-convection": {
+    "layer": "Meteosat Indian Ocean Convection",
+    "subject": "cloud",
+    "file": "File:BlueSkyWhiteClouds7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds7.jpg",
+    "license": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-ir039": {
+    "layer": "Meteosat Indian Ocean Infrared 3.9 µm",
+    "subject": "cloud",
+    "file": "File:Cumulonimbus Guadalajara 13-07-2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_Guadalajara_13-07-2026.jpg",
+    "license": "CC0",
+    "artist": "Alejan98",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-cloud-top-height-night": {
+    "layer": "Global MODIS Aqua · Cloud Top Height (Night)",
+    "subject": "cloud_night",
+    "file": "File:Moon and clouds over Brofjorden 4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_and_clouds_over_Brofjorden_4.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-cloud-top-temp-night": {
+    "layer": "Global MODIS Aqua · Cloud Top Temperature (night)",
+    "subject": "cloud_night",
+    "file": "File:Lightning Flashes From Line of Thunderstorms at Night (CIRA 2026-03-16).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_Flashes_From_Line_of_Thunderstorms_at_Night_(CIRA_2026-03-16).png",
+    "license": "Public domain",
+    "artist": "GOES imagery: CSU/CIRA & NOAA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-fraction-night": {
+    "layer": "Global MODIS Terra · Cloud Fraction (Night)",
+    "subject": "cloud_night",
+    "file": "File:Moon in clouds over Kolleröd.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_in_clouds_over_Koller%C3%B6d.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-top-height-night": {
+    "layer": "Global MODIS Terra · Cloud Top Height (Night)",
+    "subject": "cloud_night",
+    "file": "File:Moon Clouds Treetops.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_Clouds_Treetops.jpg",
+    "license": "Public domain",
+    "artist": "CopyrightFreePhotos CopyrightFreePhotos.HQ101.com",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-top-pressure-night": {
+    "layer": "Global MODIS Terra · Cloud Top Pressure (night)",
+    "subject": "cloud_night",
+    "file": "File:Moon and clouds over Brofjorden 7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_and_clouds_over_Brofjorden_7.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-cloud-top-temp-night": {
+    "layer": "Global MODIS Terra · Cloud Top Temperature (night)",
+    "subject": "cloud_night",
+    "file": "File:Moon and clouds over Brofjorden 5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moon_and_clouds_over_Brofjorden_5.jpg",
+    "license": "CC0",
+    "artist": "W.carter",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-ice-surface-temp-day": {
+    "layer": "Global MODIS Aqua · Ice Surface Temperature (Day)",
+    "subject": "seaice",
+    "file": "File:Icebergs in Jökulsárlón, Iceland.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icebergs_in_J%C3%B6kuls%C3%A1rl%C3%B3n,_Iceland.jpg",
+    "license": "CC0",
+    "artist": "Emma Francis",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-ice-surface-temp-day": {
+    "layer": "Global MODIS Terra · Ice Surface Temperature (Day)",
+    "subject": "seaice",
+    "file": "File:Endurance trapped in pack ice.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Endurance_trapped_in_pack_ice.jpg",
+    "license": "Public domain",
+    "artist": "Frank Hurley",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsru2-sea-ice-brightness-temp-6km-89h": {
+    "layer": "Global AMSR2 GCOM-W1 · Brightness Temperature for Sea Ice 89H Ghz",
+    "subject": "seaice",
+    "file": "File:Icebergs at Jökulsárlón 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icebergs_at_J%C3%B6kuls%C3%A1rl%C3%B3n_2.jpg",
+    "license": "CC0",
+    "artist": "AsleepInTheChapel",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsru2-sea-ice-brightness-temp-6km-89v": {
+    "layer": "Global AMSR2 GCOM-W1 · Brightness Temperature for Sea Ice 89V Ghz",
+    "subject": "seaice",
+    "file": "File:Icebergs at Jökulsárlón 3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icebergs_at_J%C3%B6kuls%C3%A1rl%C3%B3n_3.jpg",
+    "license": "CC0",
+    "artist": "AsleepInTheChapel",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-amsru2-sea-ice-concentration-12km": {
+    "layer": "Global AMSR2 GCOM-W1 · Sea Ice Concentration 12 km",
+    "subject": "seaice",
+    "file": "File:A View of an Iceberg From Secretary Kerry's Plane (27143679834).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_View_of_an_Iceberg_From_Secretary_Kerry%27s_Plane_(27143679834).jpg",
+    "license": "Public domain",
+    "artist": "U.S. Department of State from United States",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-sea-ice": {
+    "layer": "Global MODIS Aqua · Sea Ice",
+    "subject": "seaice",
+    "file": "File:Icebergs at Jökulsárlón 4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icebergs_at_J%C3%B6kuls%C3%A1rl%C3%B3n_4.jpg",
+    "license": "CC0",
+    "artist": "AsleepInTheChapel",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-sea-ice": {
+    "layer": "Global MODIS Terra · Sea Ice",
+    "subject": "seaice",
+    "file": "File:Icebergs at Jökulsárlón 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icebergs_at_J%C3%B6kuls%C3%A1rl%C3%B3n_1.jpg",
+    "license": "CC0",
+    "artist": "AsleepInTheChapel",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-ice-surface-temp-night": {
+    "layer": "Global MODIS Terra · Ice Surface Temperature (Night)",
+    "subject": "seaice_night",
+    "file": "File:2016 Yukon Quest in Yukon-Charley - Slaven's Roadhouse (26806138860).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Yukon_Quest_in_Yukon-Charley_-_Slaven%27s_Roadhouse_(26806138860).jpg",
+    "license": "Public domain",
+    "artist": "National Park Service, Alaska Region",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-fore-h": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive Enhanced, Fore, H Polarization)",
+    "subject": "soil",
+    "file": "File:Center pivot irrigation Idaho.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Center_pivot_irrigation_Idaho.jpg",
+    "license": "Public domain",
+    "artist": "Bob Heims, U.S. Army Corps of Engineers",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-fore-v": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive Enhanced, Fore, V Polarization)",
+    "subject": "soil",
+    "file": "File:0346Views of Sipat irrigation canals 04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:0346Views_of_Sipat_irrigation_canals_04.jpg",
+    "license": "CC0",
+    "artist": "JFVelasquez Floro",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-aft-h": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Aft, H Polarization)",
+    "subject": "soil",
+    "file": "File:Center pivot irrigation system drop nozzles are used efficiently to deliver water to cotton crop. (25117043355).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Center_pivot_irrigation_system_drop_nozzles_are_used_efficiently_to_deliver_water_to_cotton_crop._(25117043355).jpg",
+    "license": "Public domain",
+    "artist": "USDA NRCS Texas",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-aft-v": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Aft, V Polarization)",
+    "subject": "soil",
+    "file": "File:Dry Cracked Mud (4957b8b2-f52c-43b0-acc2-ead42cf6f03b).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dry_Cracked_Mud_(4957b8b2-f52c-43b0-acc2-ead42cf6f03b).jpg",
+    "license": "Public domain",
+    "artist": "Andrew Cattoir (Lake Mead National Recreation Area)",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-fore-h": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Fore, H Polarization)",
+    "subject": "soil",
+    "file": "File:Center-pivot sprinklers are used more than other irrigation systems for cropland. (24992615942).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Center-pivot_sprinklers_are_used_more_than_other_irrigation_systems_for_cropland._(24992615942).jpg",
+    "license": "Public domain",
+    "artist": "USDA NRCS Texas",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-fore-v": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature (L1, Passive, Fore, V Polarization)",
+    "subject": "soil",
+    "file": "File:The Center for Regenerative Agriculture at the University of Missouri recently hosted U.S. Department of Agriculture (USDA) Robert Bonnie in Missouri on 26 June 2024 - 4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Center_for_Regenerative_Agriculture_at_the_University_of_Missouri_recently_hosted_U.S._Department_of_Agriculture_(USDA)_Robert_Bonnie_in_Missouri_on_26_June_2024_-_4.jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-aft-v-qa": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Aft, V Polarization)",
+    "subject": "soil",
+    "file": "File:Agricultural field being irrigated with sprinklers.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agricultural_field_being_irrigated_with_sprinklers.jpg",
+    "license": "CC0",
+    "artist": "Kwameghana(Bright Kwame Ayisi)",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-fore-h-qa": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Fore, H Polarization)",
+    "subject": "soil",
+    "file": "File:Harvest (20130920-OC-LSC-1235).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvest_(20130920-OC-LSC-1235).jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-enhanced-brightness-temp-fore-v-qa": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive Enhanced, Fore, V Polarization)",
+    "subject": "soil",
+    "file": "File:CentrePivotIrrigation.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:CentrePivotIrrigation.JPG",
+    "license": "Public domain",
+    "artist": "Mattinbgn at English Wikipedia",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-aft-v-qa": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Aft, V Polarization)",
+    "subject": "soil",
+    "file": "File:WheelLineIrrigation.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:WheelLineIrrigation.JPG",
+    "license": "Public domain",
+    "artist": "",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-fore-h-qa": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Fore, H Polarization)",
+    "subject": "soil",
+    "file": "File:Harvest (20130920-OC-LSC-1242).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvest_(20130920-OC-LSC-1242).jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-smap-l1-passive-brightness-temp-fore-v-qa": {
+    "layer": "Global SMAP Radiometer · Uncorrected Brightness Temperature QA (L1, Passive, Fore, V Polarization)",
+    "subject": "soil",
+    "file": "File:Indy farmland 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indy_farmland_2.jpg",
+    "license": "Public domain",
+    "artist": ":wmc:User:Wjmummert",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-l2-chlorophyll-a": {
+    "layer": "Global MODIS Aqua · Chlorophyll A",
+    "subject": "chlorophyll",
+    "file": "File:Phytoplankton Bloom in the South of Bothnia (Landsat 8, 2019-04-19).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Phytoplankton_Bloom_in_the_South_of_Bothnia_(Landsat_8,_2019-04-19).jpg",
+    "license": "Public domain",
+    "artist": "NASA OBPG OB.DAAC/GSFC/Landsat 8",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-l3-sst-thermal-9km-day-daily": {
+    "layer": "Global MODIS Aqua · Sea Surface Temperature (L3, Day, Thermal, 9km)",
+    "subject": "ocean",
+    "file": "File:Blue ocean surface (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_ocean_surface_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Lionello DelPiccolo liodp",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-ghrsst-l4-mur25-sea-surface-temperature": {
+    "layer": "Global Sea Surface Temperature (L4, MUR25, GHRSST)",
+    "subject": "ocean",
+    "file": "File:Ocean waves and foam seascape -- 29 of 33.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ocean_waves_and_foam_seascape_--_29_of_33.jpg",
+    "license": "CC0",
+    "artist": "Maritess Sulcer",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-airs-l2-carbon-monoxide-500hpa-volume-mixing-ratio-day": {
+    "layer": "Global Carbon Monoxide (L2, 500 hPa, Day, AIRS, Aqua)",
+    "subject": "fire",
+    "file": "File:20130618-FS-UNK-0004 (9129137466).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20130618-FS-UNK-0004_(9129137466).jpg",
+    "license": "Public domain",
+    "artist": "USDAgov",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-co-215hpa-day": {
+    "layer": "Global MLS Aura · Carbon Monoxide (CO) at 215 hPa (Day)",
+    "subject": "fire",
+    "file": "File:LBL Wildfire Feb 28, 2016.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LBL_Wildfire_Feb_28,_2016.jpg",
+    "license": "Public domain",
+    "artist": "Land Between the Lakes KY/TN",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mopitt-co-daily-total-column-day": {
+    "layer": "Global MOPITT Terra · Carbon Monoxide (Daily, Day, Total Column)",
+    "subject": "fire",
+    "file": "File:Raging Wildfires Spark Lightning Over British Columbia (NESDIS 2021-07-13 wildfire-smoke).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Raging_Wildfires_Spark_Lightning_Over_British_Columbia_(NESDIS_2021-07-13_wildfire-smoke).png",
+    "license": "Public domain",
+    "artist": "NOAA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-hno3-46hpa-day": {
+    "layer": "Global MLS Aura · Nitric Acid (HNO3) at 46 hPa (Day)",
+    "subject": "atmosphere",
+    "file": "File:A bright airglow blankets Earth's horizon as the Milky Way illuminates the night sky (iss073e0982823).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_bright_airglow_blankets_Earth%27s_horizon_as_the_Milky_Way_illuminates_the_night_sky_(iss073e0982823).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-n2o-46hpa-day": {
+    "layer": "Global MLS Aura · Nitrous Oxide (N2O) at 46 hPa (Day)",
+    "subject": "atmosphere",
+    "file": "File:Atmosphere Sky Clouds.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Atmosphere_Sky_Clouds.jpg",
+    "license": "CC0",
+    "artist": "Unknown author Unknown author",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-o3-46hpa-day": {
+    "layer": "Global MLS Aura · Ozone (O3) at 46 hPa (Day)",
+    "subject": "atmosphere",
+    "file": "File:Sky Clouds Atmosphere.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sky_Clouds_Atmosphere.jpg",
+    "license": "CC0",
+    "artist": "Unknown author Unknown author",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-hno3-46hpa-night": {
+    "layer": "Global MLS Aura · Nitric Acid (HNO3) at 46 hPa (Night)",
+    "subject": "atmosphere_night",
+    "file": "File:A faint airglow blankets Earth's horizon above the Pacific Ocean (iss073e0780028).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_faint_airglow_blankets_Earth%27s_horizon_above_the_Pacific_Ocean_(iss073e0780028).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center / Jonny Kim",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-n2o-46hpa-night": {
+    "layer": "Global MLS Aura · Nitrous Oxide (N2O) at 46 hPa (Night)",
+    "subject": "atmosphere_night",
+    "file": "File:The Milky Way spans the night sky above a bright orange-yellow airglow (iss073e0982679).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Milky_Way_spans_the_night_sky_above_a_bright_orange-yellow_airglow_(iss073e0982679).jpg",
+    "license": "Public domain",
+    "artist": "NASA Johnson Space Center",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-mls-so2-147hpa-night": {
+    "layer": "Global MLS Aura · Sulfur Dioxide (SO2) at 147 hPa (Night)",
+    "subject": "volcano_night",
+    "file": "File:Eruption of Jabal al-Tair Island at night.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eruption_of_Jabal_al-Tair_Island_at_night.jpg",
+    "license": "Public domain",
+    "artist": "U.S. Navy Photo By Mass Communication Specialist 3rd Class Vincent J. Street",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-aerosol-optical-depth-3km": {
+    "layer": "Global MODIS Aqua · Aerosol Optical Depth (3km, Land and Ocean)",
+    "subject": "aerosol",
+    "file": "File:Urban Smog Caused By Cars (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Urban_Smog_Caused_By_Cars_(1).jpg",
+    "license": "CC0",
+    "artist": "Martin Vorel",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-angstrom-exponent-ocean": {
+    "layer": "Global MODIS Aqua · Dark Target Aerosol Angstrom Exponent (Ocean)",
+    "subject": "aerosol",
+    "file": "File:Smog on central Tokyo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Smog_on_central_Tokyo.jpg",
+    "license": "CC0",
+    "artist": "Syced",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-angstrom-exponent-land": {
+    "layer": "Global MODIS Aqua · Deep Blue Aerosol Angstrom Exponent (Land)",
+    "subject": "aerosol",
+    "file": "File:Smog Blankets Upper Indus-Ganga Plain (NESDIS 2017-11-02).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Smog_Blankets_Upper_Indus-Ganga_Plain_(NESDIS_2017-11-02).png",
+    "license": "Public domain",
+    "artist": "NOAA",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-aqua-aod-deep-blue-combined": {
+    "layer": "Global MODIS Aqua · Merged Dark Target/Deep Blue (DT/DB) Aerosol Optical Depth (Land and Ocean)",
+    "subject": "aerosol",
+    "file": "File:Hazy hills silhouettes (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hazy_hills_silhouettes_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Marcelo Quinan marceloquinan",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-aerosol": {
+    "layer": "Global MODIS Terra · Aerosol Optical Depth",
+    "subject": "aerosol",
+    "file": "File:Smog over central Tokyo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Smog_over_central_Tokyo.jpg",
+    "license": "CC0",
+    "artist": "Syced",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-aerosol-optical-depth-3km": {
+    "layer": "Global MODIS Terra · Aerosol Optical Depth 3 km (3km, Land and Ocean)",
+    "subject": "aerosol",
+    "file": "File:Smog and Sand over Beijing (16207).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Smog_and_Sand_over_Beijing_(16207).jpg",
+    "license": "Public domain",
+    "artist": "NASA image created by Jesse Allen, Earth Observatory, using data obtained from the Goddard Earth Sciences DAAC.",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-modis-terra-angstrom-exponent-ocean": {
+    "layer": "Global MODIS Terra · Dark Target Aerosol Angstrom Exponent (Ocean)",
+    "subject": "aerosol",
+    "file": "File:The Smog 2023.png",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Smog_2023.png",
+    "license": "CC0",
+    "artist": "Scu ba",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omi-aerosol-index": {
+    "layer": "Global OMI Aura · Aerosol Index",
+    "subject": "aerosol",
+    "file": "File:Air pollution smoke rising from plant tower.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_pollution_smoke_rising_from_plant_tower.jpg",
+    "license": "Public domain",
+    "artist": "U.S. Fish and Wildlife Service",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omps-aerosol-index": {
+    "layer": "Global OMPS Suomi NPP · Aerosol Index",
+    "subject": "aerosol",
+    "file": "File:Heavy Smog over Green Bay, Wisconsin.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Heavy_Smog_over_Green_Bay,_Wisconsin.jpg",
+    "license": "CC0",
+    "artist": "Quincy Gordon",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omi-so2-lower-troposphere": {
+    "layer": "Global OMI Aura · Sulfur Dioxide (Lower Troposphere)",
+    "subject": "volcano",
+    "file": "File:Sarychev Volcano edit.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarychev_Volcano_edit.jpg",
+    "license": "Public domain",
+    "artist": "Sarychev_Volcano.jpg : NASA derivative work: Avenue ( talk )",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omi-so2-planetary-boundary-layer": {
+    "layer": "Global OMI Aura · Sulfur Dioxide (Planetary Boundary Layer)",
+    "subject": "volcano",
+    "file": "File:Khorgo Volcano 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Khorgo_Volcano_02.jpg",
+    "license": "CC0",
+    "artist": "Bernard Gagnon",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omi-so2-upper-troposphere-and-stratosphere": {
+    "layer": "Global OMI Aura · Sulfur Dioxide (Upper Troposphere and Stratosphere)",
+    "subject": "volcano",
+    "file": "File:Khorgo Volcano 03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Khorgo_Volcano_03.jpg",
+    "license": "CC0",
+    "artist": "Bernard Gagnon",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "gibs-omps-so2-upper-troposphere-and-stratosphere": {
+    "layer": "Global OMPS Suomi NPP · Sulfur Dioxide (Upper Troposphere and Stratosphere)",
+    "subject": "volcano",
+    "file": "File:Tall Volcano Erupt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tall_Volcano_Erupt.jpg",
+    "license": "CC0",
+    "artist": "Unkn4",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-ash": {
+    "layer": "Meteosat 0° Volcanic Ash",
+    "subject": "volcano",
+    "file": "File:Fourpeaked-fumaroles-cyrus-read1.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Fourpeaked-fumaroles-cyrus-read1.JPG",
+    "license": "Public domain",
+    "artist": "Cyrus Read, USGS",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-iodc-rgb-ash": {
+    "layer": "Meteosat Indian Ocean Volcanic Ash",
+    "subject": "volcano",
+    "file": "File:Irazú Volcano 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Iraz%C3%BA_Volcano_02.jpg",
+    "license": "CC0",
+    "artist": "Bernard Gagnon",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-dust": {
+    "layer": "Meteosat 0° Dust",
+    "subject": "dust",
+    "file": "File:Haboob2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Haboob2.jpg",
+    "license": "Public domain",
+    "artist": "Junebug172 at English Wikipedia",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
+  },
+  "eum-fes-rgb-fog": {
+    "layer": "Meteosat 0° Fog & Low Clouds",
+    "subject": "fog",
+    "file": "File:Tanushree Khanna 2015 (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tanushree_Khanna_2015_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Tanushree Khanna tkhanna",
+    "modifications": "Cropped and resized to 560x350 WebP.",
+    "ai_generated": false
   }
 }
