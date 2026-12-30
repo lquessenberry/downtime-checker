@@ -161,6 +161,16 @@ app_globalsims:
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
+history_atlas_fullscreen:
+  version: '1.0.0'
+  css:
+    component:
+      assets/shared/history-atlas-fullscreen.css: {}
+  js:
+    assets/shared/history-atlas-fullscreen.js: { attributes: { defer: true } }
+  dependencies:
+    - gs_web_app/leaflet
+
 app_globalhistory:
   version: '1.0.0'
   css:
@@ -174,6 +184,7 @@ app_globalhistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/history_atlas_fullscreen
 
 app_globalwarhistory:
   version: '1.0.0'
@@ -188,6 +199,7 @@ app_globalwarhistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/history_atlas_fullscreen
 
 app_globalbigfootsightings:
   version: '1.0.0'

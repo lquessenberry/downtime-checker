@@ -1,0 +1,23 @@
+/* Full-screen history atlas map windows. */
+.ha-head-controls{display:flex;flex:none;gap:8px;align-items:flex-start}
+.ha-full{font-size:20px}
+
+.ha-modal.ha-modal-full,.ha-modal:fullscreen,.ha-modal:-webkit-full-screen{position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;padding:0;background:var(--ha-bg,#0b1120)}
+.ha-modal.ha-modal-full .ha-dialog,.ha-modal:fullscreen .ha-dialog,.ha-modal:-webkit-full-screen .ha-dialog{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}
+.ha-modal.ha-modal-full .ha-dialog-body,.ha-modal:fullscreen .ha-dialog-body,.ha-modal:-webkit-full-screen .ha-dialog-body{display:flex;flex-direction:column}
+.ha-modal.ha-modal-full .ha-dialog-body>*,.ha-modal:fullscreen .ha-dialog-body>*,.ha-modal:-webkit-full-screen .ha-dialog-body>*{flex-shrink:0}
+.ha-modal.ha-modal-full .ha-stage,.ha-modal:fullscreen .ha-stage,.ha-modal:-webkit-full-screen .ha-stage{grid-template-columns:minmax(0,3.2fr) minmax(320px,1fr);height:calc(100vh - 176px);height:calc(100dvh - 176px);min-height:420px}
+.ha-modal.ha-modal-full .ha-side .ha-step,.ha-modal:fullscreen .ha-side .ha-step,.ha-modal:-webkit-full-screen .ha-side .ha-step{font-size:16px}
+.ha-modal.ha-modal-full .ha-step .ha-step-title,.ha-modal:fullscreen .ha-step .ha-step-title,.ha-modal:-webkit-full-screen .ha-step .ha-step-title{font-size:24px}
+.ha-modal.ha-modal-full .ha-list button,.ha-modal:fullscreen .ha-list button,.ha-modal:-webkit-full-screen .ha-list button{font-size:15px;padding:10px 16px}
+.ha-modal.ha-modal-full .ha-about,.ha-modal:fullscreen .ha-about,.ha-modal:-webkit-full-screen .ha-about{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+.ha-modal.ha-modal-full .ha-about p,.ha-modal:fullscreen .ha-about p,.ha-modal:-webkit-full-screen .ha-about p{font-size:16px}
+
+@media(max-width:900px){
+.ha-modal.ha-modal-full .ha-stage,.ha-modal:fullscreen .ha-stage,.ha-modal:-webkit-full-screen .ha-stage{grid-template-columns:minmax(0,1fr);height:auto}
+.ha-modal.ha-modal-full .ha-mapbox,.ha-modal:fullscreen .ha-mapbox,.ha-modal:-webkit-full-screen .ha-mapbox{height:58vh;height:58dvh;min-height:260px}
+}
+@media(max-width:700px){
+.ha-modal.ha-modal-full .ha-dialog-head,.ha-modal:fullscreen .ha-dialog-head,.ha-modal:-webkit-full-screen .ha-dialog-head{padding:10px 12px}
+.ha-modal.ha-modal-full .ha-mapbox,.ha-modal:fullscreen .ha-mapbox,.ha-modal:-webkit-full-screen .ha-mapbox{height:52vh;height:52dvh}
+}
