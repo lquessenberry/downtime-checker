@@ -68,6 +68,10 @@ Refund events (`charge.refunded`, `charge.refund.updated`, `refund.created`, `re
 
 `/go/map` and `/go/wiki` accept only the nine Global Status domains and the intended map paths `/globe`, `/app` and `/index.html`. Other hosts and paths stay rejected. PyrateRadio wiki links stay.
 
+## Explore admin contrast
+
+The Explore campaigns status banner uses white text. The sky-to-orange gradient is darkened to `#0369a1` and `#c2410c` so that text stays at least 4.5:1. The banner copy is unchanged.
+
 ## Visitor copy for review
 
 Existing approved lines stay. New or changed visitor-facing lines:
@@ -126,6 +130,7 @@ php tests/funnel/cron-hmac-test.php
 php tests/ma/combined-loop-test.php
 php tests/search/search-limits-test.php
 php tests/go-redirect/redirect-unit.php
+php tests/explore/explore-unit.php
 php tests/cache-headers/proxy-config-test.php
 php tests/ops/revenue-funnel-config-test.php
 sh tests/ops/keep-image-code-test.sh
