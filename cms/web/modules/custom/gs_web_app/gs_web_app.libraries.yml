@@ -397,3 +397,12 @@ gbh_battle_of_bibles_category:
   dependencies:
     - core/drupalSettings
     - gs_web_app/gbh_battle_of_bibles
+gbh_secret_rapture:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-secret-rapture/gbh-secret-rapture.css: {}
+  js:
+    components/gbh-secret-rapture/gbh-secret-rapture.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings

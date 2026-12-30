@@ -31,6 +31,7 @@ async function refreshCatalog(){
        if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(c);
        if(window.GsBibleStudies)window.GsBibleStudies.addTo(c);
        if(window.GsBattleOfBibles)window.GsBattleOfBibles.addTo(c);
+       if(window.GsSecretRapture)window.GsSecretRapture.addTo(c);
        S.catalog=c;
        if(R.catalog){
          Object.assign(R.catalog.layers,c.layers);

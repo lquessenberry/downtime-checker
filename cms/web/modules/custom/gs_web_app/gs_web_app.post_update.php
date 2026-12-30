@@ -11,6 +11,7 @@ use Drupal\gs_web_app\BattleOfBibles;
 use Drupal\gs_web_app\BibleStudyCardsConfig;
 use Drupal\gs_web_app\SeedPictures;
 use Drupal\gs_web_app\ScriptureConnections;
+use Drupal\gs_web_app\SecretRapture;
 
 /**
  * Adds the words of Christ color setting. Existing settings are kept.
@@ -124,4 +125,13 @@ function gs_web_app_post_update_new_prophecies(array &$sandbox): string {
  */
 function gs_web_app_post_update_archaeology_studies(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudies::install();
+}
+
+/**
+ * Imports the Secret Rapture? category study cards into gs_wv_bstudy.
+ *
+ * Idempotent and hash-guarded so editor changes are never overwritten.
+ */
+function gs_web_app_post_update_secret_rapture(array &$sandbox): string {
+  return SecretRapture::install();
 }

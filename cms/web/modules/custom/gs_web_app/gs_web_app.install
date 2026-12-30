@@ -12,6 +12,7 @@ use Drupal\gs_web_app\BattleOfBibles;
 use Drupal\gs_web_app\BibleStudyCardsConfig;
 use Drupal\gs_web_app\GenealogyPeopleSeeder;
 use Drupal\gs_web_app\ScriptureConnections;
+use Drupal\gs_web_app\SecretRapture;
 use Drupal\gs_web_app\WebsiteViewSeeder;
 
 /**
@@ -23,6 +24,7 @@ function gs_web_app_install(bool $is_syncing): void {
     \Drupal\gs_web_app\ScriptureConnections::install();
     BattleOfBibles::install();
     \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
+    SecretRapture::install();
     \Drupal\gs_web_app\HistoryAtlasConfig::installConfig();
     \Drupal\gs_web_app\BibleStudies::install();
   }
