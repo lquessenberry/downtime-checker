@@ -336,7 +336,10 @@ final class HistoryAtlas {
    * Records the hash of the seeded values for imported items that have none.
    *
    * Items imported before hashes were stored are matched against the seed as
-   * it was before the first revision ($previous) and against the current seed.
+   * it was before the first revision ($previous), against the current seed and
+   * against the seed as it stood after each earlier batch. A revised item whose
+   * stored values exactly equal one of those seeded versions has not been
+   * edited, so its recorded hash is corrected to match it.
    */
   public static function rememberSeedHashes(array $previous = []): int {
     $store = \Drupal::keyValue(self::HASHES);
@@ -345,7 +348,7 @@ final class HistoryAtlas {
     $count = 0;
     foreach (self::seed()['items'] ?? [] as $s) {
       $key = $s['site'] . ':' . $s['id'];
-      if (isset($known[$key])) {
+      if (isset($known[$key]) && !isset($previous[$key])) {
         continue;
       }
       $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition(self::FIELDS['site'], $s['site'])->condition(self::FIELDS['id'], $s['id'])->execute();
@@ -358,12 +361,20 @@ final class HistoryAtlas {
         $before[$field] = $value;
       }
       $knownSeeds = [self::seedHash($before), self::seedHash($s)];
-      foreach ([self::batchOneSnapshot(), self::jacksonSnapshot(), self::moneySnapshot()] as $snapshot) {
+      foreach ([self::snapshot('us-seed-base.json'), self::batchOneSnapshot(), self::jacksonSnapshot(), self::moneySnapshot()] as $snapshot) {
         if (isset($snapshot[$key])) {
           $knownSeeds[] = self::seedHash($snapshot[$key]);
         }
       }
       $current = self::nodeHash($node);
+      if (isset($known[$key])) {
+        // Already recorded: only correct it when the item is untouched seed.
+        if ($known[$key] !== $current && in_array($current, $knownSeeds, TRUE)) {
+          $store->set($key, $current);
+          $count++;
+        }
+        continue;
+      }
       if (in_array($current, $knownSeeds, TRUE)) {
         $store->set($key, $current);
       }
@@ -453,6 +464,22 @@ final class HistoryAtlas {
       Cache::invalidateTags(self::tags());
     }
     return "History atlas: source fields set on {$changed} items; skipped " . count($skipped) . ' edited items.';
+  }
+
+  /**
+   * Seed rows from a snapshot file, keyed by site and id.
+   */
+  private static function snapshot(string $file): array {
+    static $cache = [];
+    if (!isset($cache[$file])) {
+      $path = DRUPAL_ROOT . '/' . self::path() . $file;
+      $doc = is_file($path) ? json_decode((string) file_get_contents($path), TRUE) : NULL;
+      $cache[$file] = [];
+      foreach ((array) ($doc['items'] ?? []) as $row) {
+        $cache[$file][$row['site'] . ':' . $row['id']] = $row;
+      }
+    }
+    return $cache[$file];
   }
 
   /**
