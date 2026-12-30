@@ -1,0 +1,8 @@
+
+# ---- Dev overlay (appended to cms/Dockerfile by dev/build.sh; never used for stage/prod) ----
+ARG GS_DEV_COMMIT=unknown
+RUN install -m 0444 dev/settings.dev.php web/sites/default/settings.local.php \
+ && install -m 0444 dev/login/session-check.php web/gs-dev-session-check.php \
+ && chmod 0755 dev/start-dev.sh dev/serve-dev.sh dev/setup-db.sh dev/shim/frankenphp
+ENV GS_DEV_COMMIT=${GS_DEV_COMMIT}
+CMD ["/app/dev/start-dev.sh"]
