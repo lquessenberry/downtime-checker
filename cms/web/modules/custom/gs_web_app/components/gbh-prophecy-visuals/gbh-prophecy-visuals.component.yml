@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Prophecy visuals'
+status: stable
+description: 'The prophecy visuals on the globalbiblehistory.app Website View: the prophecy-to-fulfillment timeline, step list, map and step controls for the Fall of Tyre, Cyrus Named in Advance and the Fall of Nineveh, and the Tyre mainland, island and causeway diagram, on the study page and in Presentation Mode. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}

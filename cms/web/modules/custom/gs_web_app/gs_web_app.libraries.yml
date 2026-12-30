@@ -73,6 +73,20 @@ gbh_parable_visuals:
     - gs_web_app/gbh_bible_studies
     - gs_web_app/words_of_christ
 
+gbh_prophecy_visuals:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-prophecy-visuals/gbh-prophecy-visuals.css: {}
+  js:
+    components/gbh-prophecy-visuals/gbh-prophecy-visuals.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/leaflet
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/gbh_parable_visuals
+    - gs_web_app/words_of_christ
+
 app_globalbiblehistory:
   version: '1.0.0'
   css:
@@ -96,6 +110,7 @@ app_globalbiblehistory:
     - gs_web_app/gbh_bible_studies
     - gs_web_app/gbh_salvation_study
     - gs_web_app/gbh_parable_visuals
+    - gs_web_app/gbh_prophecy_visuals
 
 app_noglobe:
   version: '1.0.0'
