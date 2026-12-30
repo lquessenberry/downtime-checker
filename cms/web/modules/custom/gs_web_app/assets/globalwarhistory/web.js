@@ -397,6 +397,7 @@
   async function openEntry(id,opts) {
     opts=opts||{};
     const e=byId.get(id);if(!e)return;
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(e.title);
     if(!opts.keepPlaying)stopPlay();
     const request=++entryRequest;
     if(opts.focus!==false) {
@@ -492,7 +493,20 @@
     return searchPromise;
   }
 
+
+  let detailFilterKey='';
+  function notifyDetailFilter(){
+    const era=(typeof state.era!=='undefined'&&state.era!==-1&&state.era!=='all'&&Number.isInteger(Number(state.era)))?(eras&&eras[Number(state.era)]):null;
+    const activeCategory=state.category&&state.category!=='all';
+    const key=(activeCategory||state.country||era)?JSON.stringify([state.category,state.country,state.era]):'';
+    if(key===detailFilterKey)return;
+    detailFilterKey=key;
+    const c=CATS.find(function(x){return String(x[0])===String(state.category);});
+    const title=activeCategory&&c?c[1]:state.country?state.country:era?era.name:null;
+    if(title||activeCategory||state.country||era){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(title);}else{window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);}
+  }
   function apply(opts) {
+    notifyDetailFilter();
     opts=opts||{};
     if(opts.resetPage!==false)state.page=0;
     const terms=norm(state.q).split(/\s+/).filter(Boolean);

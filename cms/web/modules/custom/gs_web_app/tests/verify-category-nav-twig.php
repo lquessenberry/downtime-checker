@@ -128,6 +128,10 @@ if (!$failures) {
       if (!str_contains($html, 'Mounted Website View')) {
         throw new \RuntimeException("Website View did not render its mount for $site");
       }
+      $detail = $twig->render('gs_web_app:detail-header', ['attributes' => '']);
+      if (substr_count($detail, 'data-gs-detail-template') !== 1 || !str_contains($detail, 'data-gs-detail-title') || !str_contains($detail, 'data-gs-detail-home')) {
+        throw new \RuntimeException("Detail header did not render for $site");
+      }
       $nav = $twig->render('gs_web_app:category-nav', ['site_key' => $site]);
       if (!str_contains($nav, 'data-gs-category-nav="' . $site . '"') || substr_count($nav, '<template ') !== 4) {
         throw new \RuntimeException("Category navigation did not render for $site");
