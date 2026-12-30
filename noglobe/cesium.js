@@ -3320,8 +3320,8 @@ function announceOrigin() {
 // past the ring that hangs below the tip. eyeOffset + disableDepthTestDistance
 // keep it in front of terrain and other billboards without passing the camera at close range.
 // Red = approximate (MY AREA, from the internet address). Green = exact (device location).
-const ORIGIN_ICON_APPROX = "icons/my-location.png?v=20261206lp1";
-const ORIGIN_ICON_EXACT = "icons/my-location-green.png?v=20261206rs1";
+const ORIGIN_ICON_APPROX = "/icons/my-location.png?v=20261206lp1";
+const ORIGIN_ICON_EXACT = "/icons/my-location-green.png?v=20261206rs1";
 const ORIGIN_ICON = ORIGIN_ICON_APPROX;
 const ORIGIN_W = 56;
 const ORIGIN_H = 62;

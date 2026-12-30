@@ -80,7 +80,7 @@ BIBLE_RELEASE3_DIR = os.path.join(OUT, "bible-release3")
 BIBLE_RELEASE4_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE4_DIR = os.path.join(OUT, "bible-release4")
 # globalbiblehistory only (Will, Dec 25 2026, GS-265): Release 5 — Prophecy category
-# (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+# (Nebuchadnezzar's Kingdoms -> Medieval Christendom, 7 Churches by Era), Competing Exodus Routes,
 # Animated Biblical Battles & Bonus Atlas.
 BIBLE_RELEASE5_SITES = {"globalbiblehistory"}
 BIBLE_RELEASE5_DIR = os.path.join(OUT, "bible-release5")
@@ -329,8 +329,50 @@ def build_layers(site, layers):
     drop_grid_tester(dest)
     if folder == "globalsims":
         customize_sims_welcome(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sims_web_build", os.path.join(OUT, "globalsims-web", "integrate.py"))
+        sims_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sims_build)
+        sims_build.add_sims_web(site, dest)
     if folder == "globalbiblehistory":
         customize_bible_regions(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gbh_reader_build", os.path.join(OUT, "bible-reader", "integrate.py"))
+        reader_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reader_build)
+        reader_build.add_bible_reader(site, dest)
+    if folder == "quietearth":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("qe_web_build", os.path.join(OUT, "quietearth-web", "integrate.py"))
+        qe_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(qe_build)
+        qe_build.add_quietearth_web(site, dest)
+    if folder == "globalwarhistory":
+        drop_feed_panel(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("war_web_build", os.path.join(OUT, "globalwarhistory-web", "integrate.py"))
+        war_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(war_build)
+        war_build.add_war_web(site, dest)
+    if folder == "globalhistory":
+        drop_bible_grid_and_feed(dest)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gh_web_build", os.path.join(OUT, "globalhistory-web", "integrate.py"))
+        gh_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gh_build)
+        gh_build.add_globalhistory_web(site, dest)
+    if folder == "globalbigfootsightings":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bf_web_build", os.path.join(OUT, "bigfoot-web", "integrate.py"))
+        bf_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bf_build)
+        bf_build.add_bigfoot_web(site, dest)
+    if folder == "sdr-mesh":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sdrmesh_web_build", os.path.join(OUT, "sdrmesh-web", "integrate.py"))
+        sm_build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sm_build)
+        sm_build.add_sdrmesh_web(site, dest)
     # GS-314 (Will, Dec 26 2026): no opening splash screen; every site opens straight into the globe.
     n = sum(len(v) for v in groups.values())
     print("built", os.path.relpath(dest, ROOT), "for", site["domain"], "-", n, "layers in", len(groups), "categories")
@@ -673,7 +715,7 @@ def add_bible_tools(site, dest):
     """Interactive Bible Study Tools & Timelines (Release 2) — globalbiblehistory only (sites/bible-tools/).
     Loads after bible-atlas.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-tools.js", "bible-tools.css"):
+    for name in ("family-trees.js", "family-trees.css", "bible-tools.js", "bible-tools.css"):
         shutil.copyfile(os.path.join(BIBLE_TOOLS_DIR, name), os.path.join(dest, name))
     data_src = os.path.join(BIBLE_TOOLS_DIR, "data")
     data_dst = os.path.join(dest, "bible-tools", "data")
@@ -682,9 +724,9 @@ def add_bible_tools(site, dest):
     shutil.copytree(data_src, data_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         ('  <script src="/family-trees.js?v=%s"></script>\n  <script src="/bible-tools.js?v=%s"></script>\n  <script src="/extra-layers.js?' % (v, v)),
          "bible tools script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n</head>' % v, "bible tools css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-tools.css?v=%s" />\n  <link rel="stylesheet" href="/family-trees.css?v=%s" />\n</head>' % (v, v), "bible tools css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-geography", group: "group-bible-geography",',
@@ -809,26 +851,32 @@ def add_bible_release4(site, dest):
 
 
 def add_bible_release5(site, dest):
-    """Prophecy (Nebuchadnezzar's Kingdoms -> Papal Rome, 7 Churches by Era), Competing Exodus Routes,
+    """Prophecy (Nebuchadnezzar's Kingdoms -> Medieval Christendom, 7 Churches by Era), Competing Exodus Routes,
     Animated Biblical Battles & Bonus Atlas (Release 5) — globalbiblehistory only.
     Loads after bible-release4.js and before extra-layers.js. Zero outbound links."""
     v = site["v"]
-    for name in ("bible-release5.js", "bible-release5.css"):
+    for name in ("bible-release5.js", "bible-release5.css", "church-ages.js", "church-ages.css"):
         shutil.copyfile(os.path.join(BIBLE_RELEASE5_DIR, name), os.path.join(dest, name))
     data_src = os.path.join(BIBLE_RELEASE5_DIR, "data")
     data_dst = os.path.join(dest, "bible-release5", "data")
     if os.path.isdir(data_dst):
         shutil.rmtree(data_dst)
     shutil.copytree(data_src, data_dst)
+    img_src = os.path.join(BIBLE_RELEASE5_DIR, "img")
+    img_dst = os.path.join(dest, "bible-release5", "img")
+    if os.path.isdir(img_dst):
+        shutil.rmtree(img_dst)
+    if os.path.isdir(img_src):
+        shutil.copytree(img_src, img_dst)
     patch_file(os.path.join(dest, "index.html"), [
         ('  <script src="/extra-layers.js?',
-         '  <script src="/bible-release5.js?v=%s"></script>\n  <script src="/extra-layers.js?' % v,
+         '  <script src="/church-ages.js?v=%(v)s"></script><script src="/bible-release5.js?v=%(v)s"></script>\n  <script src="/extra-layers.js?' % {'v': v},
          "bible release5 script"),
-        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" />\n</head>' % v, "bible release5 css"),
+        ("</head>", '  <link rel="stylesheet" href="/bible-release5.css?v=%s" /><link rel="stylesheet" href="/church-ages.css?v=%s" />\n</head>' % (v, v), "bible release5 css"),
     ])
     patch_file(os.path.join(dest, "welcome.js"), [
         ('    { id: "bible-study-tools", group: "group-bible-study-tools",',
-         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Nebuchadnezzar\'s Kingdoms (Babylon \u2192 Papal Rome) with expanding colored territories & Scripture pins, plus Revelation 7 Churches by Era", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
+         '    { id: "bible-prophecy", group: "group-bible-prophecy", title: "Prophecy", sub: "Kingdoms of Prophecy in Daniel & Revelation with an interactive statue, timeline & two views to compare, plus the 1,260 Prophecy and Seven Churches: Historical Cities & Church Ages", view: [8.0, 26.0, 56.0, 52.0], icon: I.column },\n'
          '    { id: "bible-study-tools", group: "group-bible-study-tools",',
          "bible prophecy welcome category"),
     ])
@@ -882,7 +930,7 @@ BIBLE_EGYPT_JUDGES_DIR = os.path.join(OUT, "bible-egypt-judges")
 
 
 def add_bible_egypt_judges(site, dest):
-    """Bruce Gore Step 1 (GS-276), globalbiblehistory only: Joseph & the Hyksos Pharaohs (2100-1500 BC),
+    """Step 1 (GS-276), globalbiblehistory only: Joseph & the Hyksos Pharaohs (2100-1500 BC),
     Israel's Slavery & the 18th Dynasty Exodus and Egypt, Hittites & the Judges World (1500-1050 BC).
     Loads after bible-fall-jerusalem and before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -901,7 +949,7 @@ BIBLE_GENESIS_CONTEXT_DIR = os.path.join(OUT, "bible-genesis-context")
 
 
 def add_bible_genesis_context(site, dest):
-    """Bruce Gore Step 2 (GS-278), globalbiblehistory only: Ancient Near East & Genesis Context (c. 4000-1750 BC)
+    """Step 2 (GS-278), globalbiblehistory only: Ancient Near East & Genesis Context (c. 4000-1750 BC)
     in c. 4000-2100 BC Creation, Flood & Babel. Loads after bible-egypt-judges and before extra-layers.js.
     Zero outbound links."""
     v = site["v"]
@@ -918,7 +966,7 @@ BIBLE_EMPIRES_CONTEXT_DIR = os.path.join(OUT, "bible-empires-context")
 
 
 def add_bible_empires_context(site, dest):
-    """Bruce Gore Step 3 (GS-279), globalbiblehistory only: Assyrian Empire & Fall of Samaria and Babylonian Exile &
+    """Step 3 (GS-279), globalbiblehistory only: Assyrian Empire & Fall of Samaria and Babylonian Exile &
     Fall of Jerusalem (930-586 BC Divided Kingdom & Exile), and Persian Empire, Cyrus & Return from Exile
     (586-5 BC Return, Empires & Maccabees). Loads after bible-genesis-context and before extra-layers.js.
     Zero outbound links."""
@@ -936,7 +984,7 @@ BIBLE_GREECE_ROME_CONTEXT_DIR = os.path.join(OUT, "bible-greece-rome-context")
 
 
 def add_bible_greece_rome_context(site, dest):
-    """Bruce Gore Step 4 (GS-280), globalbiblehistory only: Alexander, Septuagint & Intertestamental Judea
+    """Step 4 (GS-280), globalbiblehistory only: Alexander, Septuagint & Intertestamental Judea
     (586-5 BC Return, Empires & Maccabees), Herod the Great & Roman Judea (5 BC - AD 33 Life of Jesus), and
     Rome, Paul & Nero's Persecution (AD 30 - AD 100 Early Church & Revelation). Loads after
     bible-empires-context and before extra-layers.js. Zero outbound links."""
@@ -954,7 +1002,7 @@ BIBLE_CHURCH_HISTORY_DIR = os.path.join(OUT, "bible-church-history")
 
 
 def add_bible_church_history(site, dest):
-    """Bruce Gore Step 5 (GS-281), globalbiblehistory only: the AD 100 - Present Church History category
+    """Step 5 (GS-281), globalbiblehistory only: the AD 100 - Present Church History category
     (bible-era-7) right after AD 30 - AD 100 Early Church & Revelation, with Early Church, Fathers & Councils;
     Medieval Church, Monasteries & Pre-Reformers; Reformation, Awakenings & Global Missions; and Modern Church,
     Bible Translation & Israel. Loads after bible-greece-rome-context and before extra-layers.js. Zero outbound links."""
@@ -985,7 +1033,7 @@ BIBLE_REVELATION_CONTEXT_DIR = os.path.join(OUT, "bible-revelation-context")
 
 
 def add_bible_revelation_context(site, dest):
-    """Bruce Gore Revelation additions (GS-284), globalbiblehistory only: Revelation & First-Century Context
+    """Revelation additions (GS-284), globalbiblehistory only: Revelation & First-Century Context
     (AD 65-96) under AD 30 - AD 100 Early Church & Revelation (bible-era-6), with the Patmos Nero vs. Domitian
     date comparison. Loads after bible-church-history and before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -1003,7 +1051,7 @@ BIBLE_AMERICAN_MISSIONS_DIR = os.path.join(OUT, "bible-american-missions")
 
 
 def add_bible_american_missions(site, dest):
-    """Bruce Gore Item 5 (GS-291), globalbiblehistory only: American & Frontier Missions (1607-1900)
+    """Item 5 (GS-291), globalbiblehistory only: American & Frontier Missions (1607-1900)
     under AD 100 - Present Church History (bible-era-7), 16 dated pins and the Oregon Trail / Whitman &
     Spalding Frontier Mission Route (1836). Loads after bible-revelation-context and before extra-layers.js.
     Zero outbound links."""
@@ -1022,8 +1070,8 @@ BIBLE_WOMEN_OF_GOD_DIR = os.path.join(OUT, "bible-women-of-god")
 
 
 def add_bible_women_of_god(site, dest):
-    """Bruce Gore list Item 4 (GS-290), globalbiblehistory only: Women of God Who Shaped History (AD 326-1940),
-    12 dated pins following Bruce Gore's 12-part series, under AD 100 - Present Church History (bible-era-7).
+    """List Item 4 (GS-290), globalbiblehistory only: Women of God Who Shaped History (AD 326-1940),
+    12 dated pins following a 12-part series, under AD 100 - Present Church History (bible-era-7).
     Loads after bible-revelation-context and before extra-layers.js. Zero outbound links."""
     v = site["v"]
     for name in ("bible-women-of-god.js", "bible-women-of-god.css"):
@@ -1074,7 +1122,7 @@ BIBLE_LAW_AMERICA_DIR = os.path.join(OUT, "bible-law-america")
 
 
 def add_bible_law_america(site, dest):
-    """Bruce Gore "Law and Legal Theory in America" (GS-299), globalbiblehistory only: Law & Legal Theory in America
+    """"Law and Legal Theory in America" (GS-299), globalbiblehistory only: Law & Legal Theory in America
     (c. 1446 BC-Present), 17 dated pins from Sinai to Washington, D.C. with lineage arcs, under AD 100 - Present
     Church History (bible-era-7). Loads before extra-layers.js. Zero outbound links."""
     v = site["v"]
@@ -1187,7 +1235,7 @@ BIBLE_LIFE_OF_DAVID_DIR = os.path.join(OUT, "bible-life-of-david")
 
 def add_bible_life_of_david(site, dest):
     """The Life of David & United Kingdom (c. 1040-930 BC) (GS-295), globalbiblehistory only:
-    18 dated pins following Bruce Gore's Life of David series plus Solomon and the Tel Dan Stele,
+    18 dated pins following the Life of David series plus Solomon and the Tel Dan Stele,
     under 1050-930 BC United Kingdom (bible-era-3). Loads before extra-layers.js. Zero outbound links."""
     v = site["v"]
     for name in ("bible-life-of-david.js", "bible-life-of-david.css"):
@@ -1415,6 +1463,20 @@ def add_board(site, dest):
 
 
 def main(argv):
+    # Accept both the original positional form and --site <name>.
+    normalized = []
+    it = iter(argv)
+    for arg in it:
+        if arg == "--site":
+            value = next(it, None)
+            if not value:
+                raise SystemExit("--site requires a site name")
+            normalized.append(value)
+        elif arg.startswith("--site="):
+            normalized.append(arg.split("=", 1)[1])
+        else:
+            normalized.append(arg)
+    argv = normalized
     with open(os.path.join(OUT, "sites.json"), encoding="utf-8") as fh:
         sites = json.load(fh)
     with open(os.path.join(OUT, "site-layers.json"), encoding="utf-8") as fh:
