@@ -174,4 +174,27 @@ final class KjvStudyRepositoryTest extends UnitTestCase {
     $this->assertNotEmpty($gen3['verses']['15'] ?? []);
   }
 
+  /**
+   * Verifies replacement dictionaries and graceful handling of missing Webster entries.
+   */
+  public function testPublicDomainDictionaries(): void {
+    $h430 = $this->repo->lookupStrongs('H430');
+    $this->assertNotNull($h430);
+    $this->assertMatchesRegularExpression('/^א.*ל.*ה.*י.*ם.*$/u', $h430['lemma']);
+    $h8483 = $this->repo->lookupStrongs('H8483');
+    $this->assertNotNull($h8483);
+    $this->assertSame('', $h8483['lemma']);
+    $this->assertNotSame('', $h8483['translit']);
+
+    $g26 = $this->repo->lookupStrongs('G26');
+    $this->assertNotNull($g26);
+    $this->assertSame('ἀγάπη', $g26['lemma']);
+
+    $this->assertSame('iron', $this->repo->lookupWebster('iron')['word'] ?? NULL);
+    $missing = $this->repo->dictionaryForEnglishWord('father', 'OT');
+    $this->assertNull($missing['webster']);
+    $this->assertNotEmpty($missing['strongs']);
+    $this->assertSame([], $this->repo->searchWebster('zzqxv'));
+  }
+
 }

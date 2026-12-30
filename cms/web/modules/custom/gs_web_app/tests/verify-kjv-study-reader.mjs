@@ -116,6 +116,20 @@ await page.fill('#kjv-dict-q', 'faith');
 await page.click('#kjv-dict-form button[type="submit"]');
 await page.waitForSelector('#kjv-dict-results .kjv-webster-card', { timeout: 15000 });
 
+// A missing OCR entry must not break the dictionary or the word panel.
+await page.fill('#kjv-dict-q', 'father');
+await page.click('#kjv-dict-form button[type="submit"]');
+await page.waitForSelector('#kjv-dict-results .kjv-webster-missing', { timeout: 15000 });
+assert.match(await page.locator('#kjv-dict-results .kjv-webster-missing').innerText(), /No 1828 entry/i);
+
+await page.click('[data-kjv-tab="browse"]');
+await page.fill('#kjv-ref-input', 'John 3:16');
+await page.click('#kjv-ref-form button[type="submit"]');
+await page.waitForFunction(() => document.querySelector('#kjv-chapter-title')?.textContent?.trim() === 'John 3', { timeout: 15000 });
+await page.locator('.kjv-verse[data-verse="16"] .kjv-word', { hasText: /^begotten$/ }).first().click();
+await page.waitForSelector('#kjv-word-panel:not([hidden]) .kjv-webster-missing', { timeout: 15000 });
+assert.match(await page.locator('#kjv-word-panel .kjv-webster-missing').innerText(), /No 1828 entry/i);
+
 // 7b. "On this site" data-driven cross-links (Daniel 2 chapter strip + Genesis 3:15 verse marker)
 await page.click('[data-kjv-tab="browse"]');
 await page.fill('#kjv-ref-input', 'Daniel 2');
@@ -141,7 +155,7 @@ await page.waitForSelector('[data-kjv-study-mounted="1"] .kjv-verse', { timeout:
 
 // 8. Attribution visible
 const attrText = await page.locator('.kjv-attribution').innerText();
-assert.ok(attrText.includes('Open Scriptures') && attrText.includes('Matthew Henry') && attrText.includes('Webster'), 'Expected full attribution block');
+assert.ok(attrText.includes('morphgnt/strongs-dictionary-xml') && attrText.includes('CrossWire SWORD StrongsHebrew') && attrText.includes('Westminster Leningrad Codex') && !attrText.includes('CC BY-SA') && attrText.includes('Matthew Henry') && attrText.includes('Webster'), 'Expected full attribution block');
 
 // 9. Layout checks across 1920, 1366, 412 widths (zero horizontal overflow)
 await page.click('[data-kjv-tab="browse"]');

@@ -259,8 +259,9 @@
     return '<footer class="kjv-attribution" aria-label="Data sources and attribution">'
       + '<h4>Sources &amp; Attribution</h4>'
       + '<p><strong>King James Version (1769) with Apocrypha.</strong> Public domain. Digital text: <a href="https://github.com/scrollmapper/bible_databases/blob/master/formats/json/KJVA.json" target="_blank" rel="noopener">scrollmapper/bible_databases KJVA.json</a> (repository license MIT; the 1769 KJV text itself is public domain).</p>'
-      + '<p><strong>Strong’s Hebrew and Greek dictionary.</strong> Open Scriptures digital edition, CC BY-SA 4.0: <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noopener">https://github.com/openscriptures/strongs</a>.</p>'
-      + '<p><strong>Webster’s 1828 dictionary.</strong> The 1828 text is public domain. Digital edition from akaitsurugi/webster1828, CC BY-SA 4.0: <a href="https://github.com/akaitsurugi/webster1828" target="_blank" rel="noopener">https://github.com/akaitsurugi/webster1828</a>.</p>'
+      + '<p><strong>Strong’s Greek dictionary (1890).</strong> Public domain. XML edition by Ulrik Sandborg-Petersen, CC0 1.0: <a href="https://github.com/morphgnt/strongs-dictionary-xml/blob/master/strongsgreek.xml" target="_blank" rel="noopener">morphgnt/strongs-dictionary-xml</a>.</p>'
+      + '<p><strong>Strong’s Hebrew dictionary (1890).</strong> Public domain: <a href="https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/StrongsHebrew.zip" target="_blank" rel="noopener">CrossWire SWORD StrongsHebrew</a>. Hebrew script, where matched, is from the public-domain Westminster Leningrad Codex: <a href="https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/WLC.zip" target="_blank" rel="noopener">CrossWire SWORD WLC</a>. Other Hebrew entries show transliteration only.</p>'
+      + '<p><strong>Webster’s 1828 dictionary.</strong> Public domain. Extracted from OCR of the University of California scans: <a href="https://archive.org/details/americandictiona01websrich" target="_blank" rel="noopener">Volume 1</a> and <a href="https://archive.org/details/americandictiona02websrich" target="_blank" rel="noopener">Volume 2</a>. This is a partial edition (36,630 headwords) and may contain OCR errors.</p>'
       + '<p><strong>Matthew Henry’s Commentary on the Whole Bible (1708–1710).</strong> Public domain. Markdown edition, CC0: <a href="https://github.com/lyteword/mhenry-complete" target="_blank" rel="noopener">https://github.com/lyteword/mhenry-complete</a>. Henry covers the 66 Old and New Testament books (no commentary on the Apocrypha).</p>'
       + '<p><em>Clicking a word looks up Webster’s 1828 and Strong’s entries for that English word. The verses are not marked with a Strong’s number on each word.</em></p>'
       + '</footer>';
@@ -627,7 +628,7 @@
         if (res.webster) {
           html += renderWebsterCard(res.webster, res.websterTruncated, true);
         } else {
-          html += '<p class="muted">No exact Webster’s 1828 headword found for “' + esc(clean) + '”.</p>';
+          html += '<p class="muted kjv-webster-missing">No 1828 entry for “' + esc(clean) + '”.</p>';
         }
 
         html += '<h4 class="kjv-dict-section-title">Strong’s Hebrew / Greek (' + (res.strongs ? res.strongs.length : 0) + ')</h4>';
@@ -798,8 +799,10 @@
           html += '<h3 class="kjv-dict-section-title">Strong’s Hebrew &amp; Greek (' + sCount + ')</h3>';
           html += data.strongs.map(renderStrongsCard).join('');
         }
-        if (!html) {
-          html = '<p class="muted">No Webster 1828 or Strong’s entries found for “' + esc(query) + '”.</p>';
+        if (!wCount && query && !/^[HG]?\d+$/i.test(query.trim())) {
+          html = '<h3 class="kjv-dict-section-title">Webster’s 1828 Dictionary (0)</h3><p class="muted kjv-webster-missing">No 1828 entry for “' + esc(query) + '”.</p>' + html;
+        } else if (wCount && query && query.trim() !== '' && !data.webster.some(function (w) { return w.word === query.trim().toLowerCase(); })) {
+          html = '<p class="muted kjv-webster-missing">No 1828 entry for “' + esc(query) + '”.</p>' + html;
         }
         resEl.innerHTML = html;
       });
