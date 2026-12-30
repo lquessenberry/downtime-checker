@@ -1303,13 +1303,6 @@
     cities: function () { return cities; },
     format: format,
     request: request,
-    relayout: function () {
-      if (!GSMobileView.visible()) return;
-      resize();
-      leaflet.invalidateSize({animate:false, pan:false});
-      lastTileView = "";
-      request();
-    },
     setBasemap: setBasemap,
     stats: function () {
       var tiles = Array.prototype.slice.call(tileHost.querySelectorAll(".leaflet-tile"));

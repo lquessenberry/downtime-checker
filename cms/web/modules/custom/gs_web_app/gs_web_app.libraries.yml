@@ -26,9 +26,9 @@ mobile_website_view:
   version: '1.0.0'
   css:
     theme:
-      assets/shared/mobile-website-view.css: { weight: 130 }
+      components/website-view-phone/website-view-phone.css: { weight: 130 }
   js:
-    assets/shared/mobile-website-view.js: { attributes: { defer: true }, weight: -40 }
+    components/website-view-phone/website-view-phone.js: { attributes: { defer: true }, weight: -40 }
   dependencies:
     - gs_web_app/bridge
 

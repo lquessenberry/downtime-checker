@@ -1,0 +1,12 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Website View phone layout'
+status: stable
+description: 'Phone-width layout for the Website View on all nine sites. Desktop and laptop layouts are unchanged.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_website_view
