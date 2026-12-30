@@ -75,7 +75,7 @@ function layerHash(id,cat){
 }
 function globe(id,p){
  const q=new URLSearchParams();
- if(id)q.set('layer',id);
+ if(id&&!(R.catalog&&R.catalog.layers[id]&&R.catalog.layers[id].cmsStudy))q.set('layer',id);
  if(p&&valid(p.lat,p.lon)){q.set('lat',String(p.lat));q.set('lon',String(p.lon));q.set('name',clean(p.title||p.name||''));}
  const s=q.toString();
  return '/app/globe/'+(s?'?'+s:'');
@@ -338,6 +338,7 @@ function renderNav(){
  }
  const gl=R.state.id?globe(R.state.id):'/app/globe/';
  $('#open-globe').setAttribute('href',gl);
+ if(window.GsSalvation)window.GsSalvation.header();
  document.documentElement.style.setProperty('--header-h',$('#top').offsetHeight+'px');
 }
 const PROPHECY_THUMBNAILS={
@@ -510,6 +511,7 @@ const CATEGORY_THUMBNAILS={
 function layerThumbnail(id){
  const l=R.catalog.layers[id];
  if(PROPHECY_THUMBNAILS[id])return PROPHECY_THUMBNAILS[id];
+ if(l&&l.thumb)return {src:l.thumb,alt:l.name,fit:'cover'};
  const src=LAYER_THUMBNAILS[id]||(R.catalog.panelImages||{})[id]?.[0]?.src||CATEGORY_THUMBNAILS[l.category];
  // Portraits and narrow artwork are shown whole on a dark background.
  const fit=src&&(src.startsWith('/bible-release5/img/')||src.endsWith('.svg'))?'contain':'cover';
@@ -529,7 +531,7 @@ function home(){
  const c=R.catalog;
  const prophecy=cat('bible-prophecy').layers;
  const eras=GROUPS[0].cats.filter(id=>id!=='bible-timeline');
- main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+
+ main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+(window.GsSalvation?window.GsSalvation.bandHtml():'')+
  '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
@@ -1656,9 +1658,9 @@ function renderLayer(preserve=false){
  const toolIllustrationHtml=toolIllustration?'<section class="panel tool-illustration">'+gallery([{src:toolIllustration.src,title:'',caption:''}]).replace('alt="Bible history illustration"','alt="'+esc(l.name)+'"')+'</section>':'';
  const panels=R.catalog.panelImages[st.id]||[];
  main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › <a href="#cat='+encodeURIComponent(st.cat)+'">'+esc(cat(st.cat).label)+'</a></div><h1>'+esc(l.name)+'</h1><p class="lede">'+esc(l.desc)+'</p></div>'+(m.controls||'')+'</div>'+
- mapHtml(m)+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
+ (m.top||'')+mapHtml(m)+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
  (panels.length&&!m.custom?'<section class="panel"><h2>Illustrations</h2>'+gallery(panels)+'</section>':'')+
- (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+
+ (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+(window.GsSalvation?window.GsSalvation.endHtml(l):'')+
  (m.credit?'<p class="source-credit">'+esc(m.credit)+'</p>':'');
  if(m.custom==null)renderEntries();
  drawMap(!preserve||!st.bounds);
@@ -1670,7 +1672,7 @@ function renderLayer(preserve=false){
  if(preserve)window.scrollTo(0,y);
 }
 function addBibleLayerPresentation(id,l){
- const LP=window.GSLaunchPresentation;if(!LP)return;
+ const LP=window.GSLaunchPresentation;if(!LP||l.kind==='guided-study')return;
  const spec={id:id,title:l.name,bible:{id:id}};
  const toolbar=main().querySelector('#cross-timeline > .map-toolbar > .actions, #map-panel > .map-toolbar > .actions');
  const globeLink=toolbar&&Array.from(toolbar.querySelectorAll('a[href*="/app/globe/"]')).pop();
@@ -1820,6 +1822,7 @@ async function init(){
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
+   if(window.GsBibleStudies){await window.GsBibleStudies.load();window.GsBibleStudies.addTo(R.catalog);}
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);

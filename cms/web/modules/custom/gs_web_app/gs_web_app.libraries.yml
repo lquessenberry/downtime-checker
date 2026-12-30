@@ -34,6 +34,31 @@ bridge:
   dependencies:
     - core/drupalSettings
 
+# Bible study cards kept in Drupal content. Single Directory Component
+# gs_web_app:gbh-bible-studies.
+gbh_bible_studies:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-bible-studies/gbh-bible-studies.css: {}
+  js:
+    components/gbh-bible-studies/gbh-bible-studies.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+
+# "What Must I Do to Be Saved" guided study. Single Directory Component
+# gs_web_app:gbh-salvation-study.
+gbh_salvation_study:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-salvation-study/gbh-salvation-study.css: {}
+  js:
+    components/gbh-salvation-study/gbh-salvation-study.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_bible_studies
+
 app_globalbiblehistory:
   version: '1.0.0'
   css:
@@ -54,6 +79,8 @@ app_globalbiblehistory:
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/gbh_salvation_study
 
 app_noglobe:
   version: '1.0.0'
