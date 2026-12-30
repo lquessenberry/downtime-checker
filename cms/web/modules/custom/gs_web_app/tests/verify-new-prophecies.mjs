@@ -39,7 +39,6 @@ const steps = ids.map((id) => { const s = seed.studies.find((x) => x.id === id);
 const guide = seed.studies.find((s) => s.id === 'guide-road-to-emmaus');
 assert.ok(guide && guide.category === 'study-guide' && guide.group === 'bp-jesus-fulfilled-prophecies', 'Emmaus guide seeded and attached to Prophecies Fulfilled by Jesus');
 assert.equal(seed.studies.filter((s) => s.category === 'bible-parables').length, 52, 'parables kept');
-assert.equal(seed.studies.filter((s) => s.category === 'bible-archaeology').length, 0, 'archaeology comes in its own PR');
 
 const hashes = new Set();
 for (const s of seed.studies.filter((s) => s.picture)) {

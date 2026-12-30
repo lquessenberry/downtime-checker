@@ -99,3 +99,11 @@ function gs_web_app_post_update_prophecy_visuals(array &$sandbox): string {
 function gs_web_app_post_update_new_prophecies(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudies::install();
 }
+
+/**
+ * Imports the Noah's Ark and Sodom and Gomorrah archaeology studies.
+ * Each item is imported once; items an editor changed or deleted are left alone and logged.
+ */
+function gs_web_app_post_update_archaeology_studies(array &$sandbox): string {
+  return \Drupal\gs_web_app\BibleStudies::install();
+}
