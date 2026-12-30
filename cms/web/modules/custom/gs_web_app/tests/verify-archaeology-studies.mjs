@@ -15,7 +15,8 @@ const ids = ['ba-noahs-ark-turkey', 'ba-sodom-gomorrah-evidence'];
 const studies = ids.map((id) => { const s = seed.studies.find((x) => x.id === id); assert.ok(s, id + ' seeded'); assert.equal(s.category, 'bible-archaeology'); assert.ok(/^\s*visual\s*:/i.test(s.timeline), id + ' is a step-through'); return s; });
 assert.ok(fs.existsSync(path.join(root, 'components/gbh-study-steps/gbh-study-steps.component.yml')), 'step-through SDC');
 assert.ok(read('gs_web_app.post_update.php').includes('gs_web_app_post_update_archaeology_studies'), 'post update');
-for (const f of [asset + 'words-of-christ.js', asset + 'words-of-christ.css', asset + 'data/words-of-christ.json']) assert.ok(!fs.existsSync(path.join(root, f)), f + ' belongs to #977 and must not be copied here');
+// The red-letter CSS, script and data belong to #977 and may arrive when that PR merges.
+assert.ok(!fs.existsSync(path.join(root, asset + 'words-of-christ.css')) || /span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read(asset + 'words-of-christ.css')), 'shared red-letter library keeps the #f54040 fallback');
 assert.ok(!/\bCasey\b|Quessenberry/.test(JSON.stringify(seed)), 'no personal name in content');
 assert.deepEqual(String(seed.labels.gsp_home_atlas || '').split(',').map((s) => s.trim()), ids, 'home cards label');
 const reader = read(asset + 'reader.js');
