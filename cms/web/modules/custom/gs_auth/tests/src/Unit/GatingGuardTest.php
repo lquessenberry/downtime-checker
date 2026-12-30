@@ -70,6 +70,76 @@ final class GatingGuardTest extends UnitTestCase {
   }
 
   /**
+   * Runs the front authorization check itself, outside Drupal.
+   *
+   * The authz.php script is not namespaced, so the guard class must be
+   * named in full.
+   * Each case runs the real file and checks the status it answers with.
+   */
+  #[DataProvider('frontCases')]
+  public function testFrontAuthCheckRuns(?string $value, string $flyApp, string $drupalEnv, int $status): void {
+    $cms = dirname(__DIR__, 7);
+    $dir = sys_get_temp_dir() . '/gs-authz-' . bin2hex(random_bytes(6));
+    mkdir($dir);
+    $src = (string) file_get_contents($cms . '/docker/front/authz.php');
+    $src = str_replace(
+      [
+        "'/app/web/modules/custom/gs_auth/src/Packages.php'",
+        "'/app/web/modules/custom/gs_auth/src/GatingSwitch.php'",
+      ],
+      [
+        var_export($cms . '/web/modules/custom/gs_auth/src/Packages.php', TRUE),
+        var_export($cms . '/web/modules/custom/gs_auth/src/GatingSwitch.php', TRUE),
+      ],
+      $src,
+    );
+    file_put_contents($dir . '/authz.php', $src);
+    $env = [
+      'FLY_APP_NAME' => $flyApp,
+      'DRUPAL_ENV' => $drupalEnv,
+      'GS_AUTH_KEY_DIR' => $dir,
+    ];
+    if ($value !== NULL) {
+      $env['GS_GATING_ENFORCED'] = $value;
+    }
+    $code = 'register_shutdown_function(static fn () => print "\\nSTATUS=" . http_response_code());'
+      . ' http_response_code(200); $_SERVER["HTTP_X_FORWARDED_URI"] = "/api/mesh"; require '
+      . var_export($dir . '/authz.php', TRUE)
+      . ';';
+    $cmd = 'env -u GS_GATING_ENFORCED -u FLY_APP_NAME -u DRUPAL_ENV';
+    foreach ($env as $k => $v) {
+      $cmd .= ' ' . $k . '=' . escapeshellarg($v);
+    }
+    $cmd .= ' ' . escapeshellarg(PHP_BINARY) . ' -d display_errors=stderr -r ' . escapeshellarg($code) . ' 2>&1';
+    exec($cmd, $out, $exit);
+    @unlink($dir . '/authz.php');
+    @rmdir($dir);
+    $text = implode("\n", $out);
+    $this->assertSame(0, $exit, $text);
+    $this->assertStringNotContainsString('Fatal error', $text);
+    $this->assertStringContainsString('STATUS=' . $status, $text, $text);
+  }
+
+  /**
+   * Cases for the front authorization check.
+   *
+   * Each case: value, Fly app name, DRUPAL_ENV, expected status for an
+   * anonymous /api/mesh. 204 lets the request through; 401 refuses an
+   * anonymous visitor.
+   */
+  public static function frontCases(): array {
+    return [
+      'off on dev opens' => ['0', 'globalstatus-cms-dev', 'dev', 204],
+      'off on multidev preview opens' => ['0', 'globalstatus-cms-multidev-934', 'dev', 204],
+      'missing on dev refuses' => [NULL, 'globalstatus-cms-dev', 'dev', 401],
+      'empty on dev refuses' => ['', 'globalstatus-cms-multidev-934', 'dev', 401],
+      'off on stage refuses' => ['0', 'globalstatus-cms-stage', 'stage', 401],
+      'off on prod refuses' => ['0', 'globalstatus-cms-prod', 'prod', 401],
+      'missing on prod refuses' => [NULL, 'globalstatus-cms-prod', 'prod', 401],
+    ];
+  }
+
+  /**
    * The dev deploy script refuses extra options.
    */
   public function testDevDeployRejectsExtraOptions(): void {

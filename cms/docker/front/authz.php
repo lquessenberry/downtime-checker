@@ -38,7 +38,7 @@ $deny = static function (int $code, array $body): void {
 // Fails closed: only an explicit off value on the dev sandbox opens gating.
 // A missing or empty value keeps gating on, here and in Drupal.
 $gating = $env('GS_GATING_ENFORCED');
-$enforced = GatingSwitch::enforcedFor($gating === '' ? NULL : $gating, $env('FLY_APP_NAME'), $env('DRUPAL_ENV'));
+$enforced = \Drupal\gs_auth\GatingSwitch::enforcedFor($gating === '' ? NULL : $gating, $env('FLY_APP_NAME'), $env('DRUPAL_ENV'));
 $uri = (string) ($_SERVER['HTTP_X_FORWARDED_URI'] ?? '');
 $path = (string) (parse_url($uri, PHP_URL_PATH) ?: '');
 $need = $path !== '' ? Packages::packagesForPath(rawurldecode($path)) : [];
