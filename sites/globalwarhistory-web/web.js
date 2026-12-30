@@ -344,7 +344,7 @@
     return "/app/globe/?"+q.toString();
   }
   function detailsFor(e) {
-    return getJSON(ROOT+"data/era-"+eras[e.era].id+".json").then(d=>d[e.id]||{});
+    return getJSON(ROOT+"data/era-"+eras[(e._era0==null?e.era:e._era0)].id+".json").then(d=>d[e.id]||{});
   }
   function viewsHTML(views,selected) {
     const chosen=selected==null?"all":String(selected);
@@ -649,7 +649,7 @@
     try {
       const [data,layerData]=await Promise.all([getJSON(ROOT+"data/index.json"),getJSON(ROOT+"data/layers.json")]);
       eras=data.eras;entries=data.entries;layers=layerData;
-      entries.sort((a,b)=>a.year-b.year);
+      entries=window.GSWarChronology.prepare(entries,eras);
       byId=new Map(entries.map(e=>[e.id,e]));
       for(const e of entries)for(const c of e.countries)countries.set(c,(countries.get(c)||0)+1);
       $("stats").innerHTML='<div><strong>'+entries.length.toLocaleString()+'</strong><span>Historical entries</span></div><div><strong>'+eras.length+'</strong><span>Historical ages</span></div><div><strong>'+countries.size.toLocaleString()+'</strong><span>Countries &amp; empires</span></div>';
