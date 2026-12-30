@@ -116,8 +116,12 @@ await page.fill('#kjv-dict-q', 'faith');
 await page.click('#kjv-dict-form button[type="submit"]');
 await page.waitForSelector('#kjv-dict-results .kjv-webster-card', { timeout: 15000 });
 
-// A missing OCR entry must not break the dictionary or the word panel.
 await page.fill('#kjv-dict-q', 'father');
+await page.click('#kjv-dict-form button[type="submit"]');
+await page.waitForFunction(() => [...document.querySelectorAll('#kjv-dict-results .kjv-webster-card')].some(e => e.textContent.includes('This word signifies the begetter')), null, { timeout: 15000 });
+
+// A missing OCR entry must not break the dictionary or the word panel.
+await page.fill('#kjv-dict-q', 'believeth');
 await page.click('#kjv-dict-form button[type="submit"]');
 await page.waitForSelector('#kjv-dict-results .kjv-webster-missing', { timeout: 15000 });
 assert.match(await page.locator('#kjv-dict-results .kjv-webster-missing').innerText(), /No 1828 entry/i);

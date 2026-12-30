@@ -21,6 +21,9 @@ final class KjvStudyController extends ControllerBase {
     private readonly KjvStudySiteIndex $siteIndex,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('gs_web_app.kjv_study'),
@@ -167,7 +170,12 @@ final class KjvStudyController extends ControllerBase {
   }
 
   /**
+   * Cached json.
+   *
    * @param array<string, mixed> $payload
+   *   The payload.
+   * @param int $maxAge
+   *   The max age.
    */
   private function cachedJson(array $payload, int $maxAge): JsonResponse {
     $response = new JsonResponse($payload);

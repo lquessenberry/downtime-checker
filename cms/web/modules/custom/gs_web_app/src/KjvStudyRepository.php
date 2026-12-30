@@ -7,7 +7,10 @@ namespace Drupal\gs_web_app;
 use Drupal\Core\Extension\ModuleExtensionList;
 
 /**
- * KJV Study Reader repository: KJV+Apocrypha, Strong's, Webster 1828, Matthew Henry.
+  * KJV Study Reader repository.
+  *
+  * KJV Study Reader repository: KJV+Apocrypha, Strong's, Webster 1828, Matthew
+  * Henry.
  *
  * Ports the exact search, reference parsing, morphological candidate expansion,
  * Strong's gloss scoring, Webster 1828 lookup, and Matthew Henry commentary
@@ -21,7 +24,10 @@ final class KjvStudyRepository {
   public const MAX_SEARCH_HITS = 1000;
 
   /**
-   * Default character limit for Webster 1828 definitions in the compact word panel.
+   * Default character limit for Webster 1828 definitions.
+   *
+   * Default character limit for Webster 1828 definitions in the compact word
+   * panel.
    */
   public const WORD_PANEL_WEBSTER_LIMIT = 2200;
 
@@ -240,24 +246,53 @@ final class KjvStudyRepository {
     '3rd' => '3',
   ];
 
+  /**
+   * The data dir.
+   *
+   * @var string
+   */
   private readonly string $dataDir;
 
-  /** @var array<int, array<string, mixed>>|null */
+  /**
+   * The books.
+   *
+   * @var array<int, array<string, mixed>>|null
+   */
   private ?array $books = NULL;
 
-  /** @var array<string, array<string, mixed>> */
+  /**
+   * The book cache.
+   *
+   * @var array<string, array<string, mixed>>
+   */
   private array $bookCache = [];
 
-  /** @var array<string, array<string, mixed>> */
+  /**
+   * The strongs cache.
+   *
+   * @var array<string, array<string, mixed>>
+   */
   private array $strongsCache = [];
 
-  /** @var array<string, array<string, array<int, array<int, string>>>> */
+  /**
+   * The english index cache.
+   *
+   * @var array<string, array<string, array<int, array<int, string>>>>
+   */
   private array $englishIndexCache = [];
 
-  /** @var array<string, array<string, string>> */
+  /**
+   * The webster cache.
+   *
+   * @var array<string, array<string, string>>
+   */
   private array $websterCache = [];
 
-  /** @var array<string, array<string, mixed>> */
+  /**
+   * The commentary cache.
+   *
+   * @var array<string, array<string, mixed>>
+   */
   private array $commentaryCache = [];
 
   public function __construct(?ModuleExtensionList $moduleList = NULL, ?string $dataDir = NULL) {
@@ -280,6 +315,7 @@ final class KjvStudyRepository {
    *   Optional filter subset of ['OT', 'APOC', 'NT'].
    *
    * @return array<int, array<string, mixed>>
+   *   The requested data.
    */
   public function listBooks(?array $sections = NULL): array {
     if ($this->books === NULL) {
@@ -301,6 +337,7 @@ final class KjvStudyRepository {
    * Finds book metadata by canonical name or slug.
    *
    * @return array<string, mixed>|null
+   *   The matching data, or NULL if no match is found.
    */
   public function findBookMeta(string $bookOrSlug): ?array {
     $books = $this->listBooks();
@@ -386,7 +423,8 @@ final class KjvStudyRepository {
       return $matches[0];
     }
 
-    // Unique prefix on last word (rejects ambiguous queries like "corinthians").
+    // Unique prefix on last word (rejects ambiguous queries like
+    // "corinthians").
     if (!str_contains($key, ' ')) {
       $tail = [];
       foreach ($bookNames as $n) {
@@ -405,9 +443,13 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Parses scripture references such as "John 3:16", "1 John 1:1", "Ps 23:1", "John 3:16-18".
+   * Parses scripture references such as "John 3.
+   *
+   * Parses scripture references such as "John 3:16", "1 John 1:1", "Ps 23:1",
+   * "John 3:16-18".
    *
    * @return array{book: string, chapter: int, verse: int}|null
+   *   The matching data, or NULL if no match is found.
    */
   public function parseScriptureReference(string $text): ?array {
     $raw = trim($text);
@@ -442,6 +484,7 @@ final class KjvStudyRepository {
    * Loads a single book's chapter/verse data.
    *
    * @return array<string, mixed>|null
+   *   The matching data, or NULL if no match is found.
    */
   private function loadBook(string $bookName): ?array {
     $meta = $this->findBookMeta($bookName);
@@ -463,6 +506,7 @@ final class KjvStudyRepository {
    * Returns all verses for a chapter.
    *
    * @return array<string, mixed>|null
+   *   The matching data, or NULL if no match is found.
    */
   public function getChapter(string $bookName, int $chapter): ?array {
     $book = $this->loadBook($bookName);
@@ -496,6 +540,7 @@ final class KjvStudyRepository {
    * Returns verses surrounding a target verse within the SAME chapter only.
    *
    * @return array<int, array{verse: int, text: string, target: bool}>
+   *   The requested data.
    */
   public function getContext(string $bookName, int $chapter, int $verse, int $before = 2, int $after = 2): array {
     $ch = $this->getChapter($bookName, $chapter);
@@ -519,7 +564,10 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Searches verses using the exact token rules from reference/search_engine.py.
+   * Searches verses using the exact token rules.
+   *
+   * Searches verses using the exact token rules from
+   * reference/search_engine.py.
    *
    * @param string $query
    *   User search query.
@@ -529,6 +577,7 @@ final class KjvStudyRepository {
    *   book (string|null), limit (int).
    *
    * @return array<string, mixed>
+   *   The requested data.
    */
   public function search(string $query, array $options = []): array {
     $raw = trim($query);
@@ -688,7 +737,22 @@ final class KjvStudyRepository {
   /**
    * Exact token matcher ported from BibleDB._match_verse.
    *
+   * @param string $text
+   *   The text.
+   * @param string $textLower
+   *   The text lower.
+   * @param string $mode
+   *   The mode.
    * @param string[] $cmpTerms
+   *   The cmp terms.
+   * @param string $phraseNeedle
+   *   The phrase needle.
+   * @param bool $wholeWord
+   *   The whole word.
+   * @param bool $caseSensitive
+   *   The case sensitive.
+   * @param int $proximity
+   *   The proximity.
    */
   private function matchVerse(
     string $text,
@@ -817,6 +881,7 @@ final class KjvStudyRepository {
    * Morphological candidates ported from english_word_candidates().
    *
    * @return string[]
+   *   The requested data.
    */
   public static function englishWordCandidates(string $word): array {
     $w = trim(strtolower($word), ".,;:!?'()[]\"");
@@ -867,9 +932,15 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Scores Strong's entry relevance for an English word (exact port of _gloss_relevance).
+   * Scores Strong's entry relevance for an English word.
    *
+   * Scores Strong's entry relevance for an English word (exact port of
+   * _gloss_relevance).
+   *
+   * @param string $word
+   *   The word.
    * @param array<string, mixed> $entry
+   *   The entry.
    */
   public static function glossRelevance(string $word, array $entry): int {
     $w = strtolower($word);
@@ -898,7 +969,10 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Preferred original language for a Bible section (OT -> hebrew, NT/APOC -> greek).
+   * Preferred original language for a Bible section.
+   *
+   * Preferred original language for a Bible section (OT -> hebrew, NT/APOC ->
+   * greek).
    */
   public static function languageForSection(?string $section): ?string {
     $sec = strtoupper(trim((string) $section));
@@ -913,6 +987,7 @@ final class KjvStudyRepository {
    * Looks up a single Strong's entry by ID (e.g. H430, G26).
    *
    * @return array<string, mixed>|null
+   *   The matching data, or NULL if no match is found.
    */
   public function lookupStrongs(string $strongsId): ?array {
     $id = strtoupper(trim($strongsId));
@@ -929,6 +1004,7 @@ final class KjvStudyRepository {
    * Looks up Webster's 1828 exact headword across morphological candidates.
    *
    * @return array{word: string, definition: string}|null
+   *   The matching data, or NULL if no match is found.
    */
   public function lookupWebster(string $word): ?array {
     $candidates = self::englishWordCandidates($word);
@@ -954,6 +1030,7 @@ final class KjvStudyRepository {
    * Searches Webster's 1828 headwords: exact match first, then prefix matches.
    *
    * @return array<int, array{word: string, definition: string}>
+   *   The requested data.
    */
   public function searchWebster(string $query, int $limit = 25): array {
     $q = strtolower(trim($query));
@@ -983,9 +1060,13 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Click-a-word study lookup: Webster 1828 (truncated ~2200 chars) + scored Strong's.
+   * Click-a-word study lookup: Webster 1828 + scored Strong's.
+   *
+   * Click-a-word study lookup: Webster 1828 (truncated ~2200 chars) + scored
+   * Strong's.
    *
    * @return array<string, mixed>
+   *   The requested data.
    */
   public function dictionaryForEnglishWord(string $word, ?string $section = NULL, int $limit = 12): array {
     $clean = trim($word, " \t\n\r\0\x0B.,;:!?'()[]\"");
@@ -1019,9 +1100,13 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Dedicated Dictionary search: Strong's ID, bare digits, or English word/phrase.
+   * Dedicated Dictionary search.
+   *
+   * Dedicated Dictionary search: Strong's ID, bare digits, or English
+   * word/phrase.
    *
    * @return array<string, mixed>
+   *   The requested data.
    */
   public function searchDictionary(string $query, ?string $language = NULL, int $websterLimit = 25, int $strongsLimit = 60): array {
     $raw = trim($query);
@@ -1077,7 +1162,8 @@ final class KjvStudyRepository {
       ];
     }
 
-    // Non-ID query: Webster exact + prefix matches first (not filtered by language).
+    // Non-ID query: Webster exact + prefix matches first (not filtered by
+    // language).
     $webster = $this->searchWebster($raw, $websterLimit);
 
     // Strong's: English index hits first, then substring search across fields.
@@ -1129,6 +1215,7 @@ final class KjvStudyRepository {
    * Returns Matthew Henry's commentary for a book and chapter.
    *
    * @return array<string, mixed>
+   *   The requested data.
    */
   public function getCommentary(string $bookName, int $chapter): array {
     $meta = $this->findBookMeta($bookName);
@@ -1187,7 +1274,10 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Renders cleaned Matthew Henry markdown to safe HTML (headings, paragraphs, bold, italic, hr).
+   * Renders cleaned Matthew Henry markdown to safe HTML.
+   *
+   * Renders cleaned Matthew Henry markdown to safe HTML (headings, paragraphs,
+   * bold, italic, hr).
    */
   public static function renderMarkdownSafe(string $markdown): string {
     $lines = preg_split('/\r?\n/', str_replace("\r\n", "\n", $markdown)) ?: [];
@@ -1228,6 +1318,9 @@ final class KjvStudyRepository {
     return implode("\n", $html);
   }
 
+  /**
+   * {@inheritdoc}
+   */
   private static function formatInlineMarkdown(string $text): string {
     $safe = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $safe = (string) preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', $safe);
@@ -1238,11 +1331,20 @@ final class KjvStudyRepository {
   }
 
   /**
-   * Queries english_index for candidate words and ranks Strong's entries by gloss relevance.
+   * Queries english_index for candidate words and ranks Strong's entries by.
+   *
+   * Queries english_index for candidate words and ranks Strong's entries by
+   * gloss relevance.
    *
    * @param string[] $candidates
+   *   The candidates.
+   * @param ?string $language
+   *   The language.
+   * @param int $limit
+   *   The limit.
    *
    * @return array<int, array<string, mixed>>
+   *   The requested data.
    */
   private function lookupStrongsForCandidates(array $candidates, ?string $language, int $limit): array {
     $scored = [];
@@ -1286,7 +1388,10 @@ final class KjvStudyRepository {
   }
 
   /**
+   * Load strongs.
+   *
    * @return array<string, array<string, mixed>>
+   *   The requested data.
    */
   private function loadStrongs(string $language): array {
     $lang = $language === 'hebrew' ? 'hebrew' : 'greek';
@@ -1298,7 +1403,10 @@ final class KjvStudyRepository {
   }
 
   /**
+   * Load english index bucket.
+   *
    * @return array<string, array<int, array<int, string>>>
+   *   The requested data.
    */
   private function loadEnglishIndexBucket(string $firstChar): array {
     $b = ($firstChar >= 'a' && $firstChar <= 'z') ? $firstChar : '_';
@@ -1310,7 +1418,10 @@ final class KjvStudyRepository {
   }
 
   /**
+   * Load webster bucket.
+   *
    * @return array<string, string>
+   *   The requested data.
    */
   private function loadWebsterBucket(string $firstChar): array {
     $b = ($firstChar >= 'a' && $firstChar <= 'z') ? $firstChar : '_';

@@ -7,10 +7,16 @@ namespace Drupal\gs_web_app;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * Idempotently installs default gs_web_app.kjv_study config without overwriting edits.
+  * Installs default gs_web_app.kjv_study config without overwriting edits.
+  *
+  * Installs default gs_web_app.kjv_study config without overwriting
+  * edits.
  */
 final class KjvStudyConfig {
 
+  /**
+   * Installs the default reader configuration.
+   */
   public static function installConfig(): string {
     $config = \Drupal::configFactory()->getEditable('gs_web_app.kjv_study');
     $defaultsPath = dirname(__DIR__) . '/config/install/gs_web_app.kjv_study.yml';

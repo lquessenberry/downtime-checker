@@ -140,7 +140,10 @@ final class KjvStudyRepositoryTest extends UnitTestCase {
   }
 
   /**
-   * Verifies Matthew Henry commentary, chapter 1 intro, Psalm 23, and Apocrypha.
+   * Verifies Matthew Henry commentary, chapter 1 intro, Psalm 23, and.
+   *
+   * Verifies Matthew Henry commentary, chapter 1 intro, Psalm 23, and
+   * Apocrypha.
    */
   public function testMatthewHenryCommentary(): void {
     $gen1 = $this->repo->getCommentary('Genesis', 1);
@@ -175,7 +178,10 @@ final class KjvStudyRepositoryTest extends UnitTestCase {
   }
 
   /**
-   * Verifies replacement dictionaries and graceful handling of missing Webster entries.
+   * Verifies replacement dictionaries and graceful handling.
+   *
+   * Verifies replacement dictionaries and graceful handling of missing Webster
+   * entries.
    */
   public function testPublicDomainDictionaries(): void {
     $h430 = $this->repo->lookupStrongs('H430');
@@ -191,7 +197,10 @@ final class KjvStudyRepositoryTest extends UnitTestCase {
     $this->assertSame('ἀγάπη', $g26['lemma']);
 
     $this->assertSame('iron', $this->repo->lookupWebster('iron')['word'] ?? NULL);
-    $missing = $this->repo->dictionaryForEnglishWord('father', 'OT');
+    $father = $this->repo->lookupWebster('father');
+    $this->assertSame('father', $father['word'] ?? NULL);
+    $this->assertStringContainsString('This word signifies the begetter', $father['definition']);
+    $missing = $this->repo->dictionaryForEnglishWord('altar', 'OT');
     $this->assertNull($missing['webster']);
     $this->assertNotEmpty($missing['strongs']);
     $this->assertSame([], $this->repo->searchWebster('zzqxv'));

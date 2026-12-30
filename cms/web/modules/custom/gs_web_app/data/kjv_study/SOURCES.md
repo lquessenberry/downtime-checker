@@ -18,7 +18,7 @@ The previous Open Scriptures Strong's and akaitsurugi Webster data, and all inde
 
 - Greek Strong's: 5,523 entries, with Greek script.
 - Hebrew Strong's: 8,674 entries. 4,746 have Hebrew script matched from the Westminster Leningrad Codex by transliteration; the other 3,928 show transliteration only. These Hebrew forms are taken from words occurring in the biblical text.
-- Webster's 1828: partial edition with 36,630 headwords across A–Z, parsed from the Internet Archive OCR text of both public-domain scans. Entries missed by OCR or discarded as unclear are absent, including some common words such as "father". The reader displays "No 1828 entry" for missing words. Retained definitions can still contain OCR errors and have not been proofread.
+- Webster's 1828: partial edition with 46,275 headwords across A–Z, parsed from the Internet Archive OCR text of both public-domain scans. Entries missed by OCR or discarded as unclear are absent, including some words such as "believeth" and "begotten". The reader displays "No 1828 entry" for missing words. Retained definitions can still contain OCR errors and have not been proofread.
 
 The "On this site" index links dynamically to existing site content; this PR does not copy that content into the reader's data files.
 

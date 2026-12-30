@@ -7,20 +7,25 @@
 
 declare(strict_types=1);
 
+use Drupal\gs_web_app\KjvStudyConfig;
+use Drupal\gs_web_app\BibleStudyCardsConfig;
+use Drupal\gs_web_app\SeedPictures;
+use Drupal\gs_web_app\ScriptureConnections;
+
 /**
  * Adds the Scripture Connections content type and imports its starting item.
  */
 function gs_web_app_post_update_scripture_connections(array &$sandbox): string {
-  return \Drupal\gs_web_app\ScriptureConnections::install();
+  return ScriptureConnections::install();
 }
 
 /**
- * Refreshes fifteen replaced globalstatus card pictures on earlier-seeded sites.
+ * Refreshes replaced card pictures on earlier-seeded sites.
  *
  * Only untouched copies of the first pictures change; edited ones are logged.
  */
 function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
-  return \Drupal\gs_web_app\SeedPictures::refresh();
+  return SeedPictures::refresh();
 }
 
 /**
@@ -30,12 +35,12 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
  * No content is imported.
  */
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
-  return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
+  return BibleStudyCardsConfig::installConfig();
 }
 
 /**
  * Installs default KJV Study Reader config without overwriting editor edits.
  */
 function gs_web_app_post_update_kjv_study_config(array &$sandbox): string {
-  return \Drupal\gs_web_app\KjvStudyConfig::installConfig();
+  return KjvStudyConfig::installConfig();
 }

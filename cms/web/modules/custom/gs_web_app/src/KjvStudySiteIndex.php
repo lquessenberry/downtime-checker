@@ -9,25 +9,36 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 
 /**
- * Data-driven verse-reference index linking KJV chapters/verses to site layers & studies.
+  * Data-driven verse-reference index linking KJV chapters/verses to site.
+  *
+  * Data-driven verse-reference index linking KJV chapters/verses to site layers
+  * & studies.
  *
  * Dynamically scans:
  * - Published Drupal gs_wv_bstudy nodes (Salvation Study, Parables, Prophecies,
- *   Battle of the Bibles, Secret Rapture?, State of the Dead?, etc.) when present.
+ *   Battle of the Bibles, Secret Rapture?, State of the Dead?, etc.) when
+ * present.
  * - All globalbiblehistory catalog layers and dataset JSON files.
- * - Any seed study JSON files under seed/ that declare layer_id/id + scripture refs.
+ * - Any seed study JSON files under seed/ that declare layer_id/id + scripture
+ * refs.
  */
 final class KjvStudySiteIndex {
 
   private const CACHE_ID = 'gs_web_app:kjv_study_site_index:v1';
 
   /**
-   * Pattern matching scripture references (book + chapter, optional :verse[-end]).
+   * Pattern matching scripture references.
+   *
+   * Pattern matching scripture references (book + chapter, optional
+   * :verse[-end]).
    */
   private const REF_PATTERN = '/\b(?P<book>(?:[123]|I{1,3})\s*(?:Sam(?:uel)?|K(?:in)?gs|Chron(?:icles)?|Cor(?:inthians)?|Thess(?:alonians)?|Tim(?:othy)?|Pet(?:er)?|John|Jn|Macc(?:abees)?|Esdras)|Song\s+of\s+(?:Solomon|Songs)|Genesis|Gen|Exodus|Exod|Ex|Leviticus|Lev|Numbers|Num|Deuteronomy|Deut|Joshua|Josh|Judges|Judg|Ruth|Ezra|Nehemiah|Neh|Esther|Esth|Job|Psalms?|Psa?|Proverbs|Prov|Ecclesiastes|Eccl|Isaiah|Isa|Jeremiah|Jer|Lamentations|Lam|Ezekiel|Ezek|Daniel|Dan|Hosea|Hos|Joel|Amos|Obadiah|Obad|Jonah|Micah|Mic|Nahum|Nah|Habakkuk|Hab|Zephaniah|Zeph|Haggai|Hag|Zechariah|Zech|Malachi|Mal|Matthew|Matt|Mt|Mark|Mk|Luke|Lk|John|Jn|Acts|Romans|Rom|Galatians|Gal|Ephesians|Eph|Philippians|Phil|Colossians|Col|Titus|Philemon|Phlm|Hebrews|Heb|James|Jas|Jude|Revelation(?:\s+of\s+John)?|Rev|Tobit|Judith|Wisdom|Sirach|Baruch)\.?\s+(?P<ch>\d{1,3})(?::(?P<v1>\d{1,3})(?:\s*[-–—]\s*(?P<v2>\d{1,3}))?)?\b/iu';
 
   /**
-   * Maps known dataset filenames under assets/globalbiblehistory/ to catalog layer IDs.
+   * Maps known dataset filenames under assets/globalbiblehistory/ to.
+   *
+   * Maps known dataset filenames under assets/globalbiblehistory/ to catalog
+   * layer IDs.
    *
    * @var array<string, string>
    */
@@ -57,9 +68,18 @@ final class KjvStudySiteIndex {
     'landmarks-3d.json' => 'be-jerusalem-3d',
   ];
 
+  /**
+   * The module dir.
+   *
+   * @var string
+   */
   private readonly string $moduleDir;
 
-  /** @var array<string, array{chapter: array<int, array<string, string>>, verses: array<string, array<int, array<string, string>>>}>|null */
+  /**
+   * The index.
+   *
+   * @var array<string, array{chapter: array<int, array<string, string>>, verses: array<string, array<int, array<string, string>>>}>|null
+   */
   private ?array $index = NULL;
 
   public function __construct(
@@ -85,6 +105,7 @@ final class KjvStudySiteIndex {
    * Returns all site content links matching a canonical book and chapter.
    *
    * @return array{chapter: array<int, array<string, string>>, verses: array<string, array<int, array<string, string>>>}
+   *   The requested data.
    */
   public function getForChapter(string $bookName, int $chapter): array {
     $resolved = $this->repository->resolveBookName($bookName) ?? $bookName;
@@ -97,6 +118,7 @@ final class KjvStudySiteIndex {
    * Returns summary counts for diagnostics/tests.
    *
    * @return array{chaptersIndexed: int, totalLinks: int}
+   *   The requested data.
    */
   public function stats(): array {
     $idx = $this->getIndex();
@@ -117,6 +139,7 @@ final class KjvStudySiteIndex {
    * Extracts normalized scripture references from an arbitrary text string.
    *
    * @return array<int, array{book: string, chapter: int, verseStart: int|null, verseEnd: int|null, ref: string}>
+   *   The matching data, or NULL if no match is found.
    */
   public function extractReferences(string $text): array {
     if ($text === '' || !preg_match_all(self::REF_PATTERN, $text, $matches, PREG_SET_ORDER)) {
@@ -156,6 +179,7 @@ final class KjvStudySiteIndex {
    * Loads or builds the full verse/chapter site index.
    *
    * @return array<string, array{chapter: array<int, array<string, string>>, verses: array<string, array<int, array<string, string>>>}>
+   *   The requested data.
    */
   private function getIndex(): array {
     if ($this->index !== NULL) {
@@ -191,7 +215,8 @@ final class KjvStudySiteIndex {
 
       $v1 = $refInfo['verseStart'];
       $v2 = $refInfo['verseEnd'];
-      // Chapter-level reference or very wide range (>15 verses) attaches to chapter.
+      // Chapter-level reference or very wide range (>15 verses) attaches to
+      // chapter.
       if ($v1 === NULL || ($v2 !== NULL && ($v2 - $v1) > 15)) {
         $sk = $chKey . '|ch|' . $dedupeId;
         if (!isset($seen[$sk])) {
@@ -238,7 +263,8 @@ final class KjvStudySiteIndex {
           $catLabel = $catLabels[$catId] ?? $catId;
           $layersMeta[$layerId] = ['name' => $name, 'category' => $catLabel, 'catId' => $catId];
 
-          // Index any scripture references directly in the layer's title/sub/desc.
+          // Index any scripture references directly in the layer's
+          // title/sub/desc.
           $metaText = implode(' ', array_filter([
             (string) ($layer['name'] ?? ''),
             (string) ($layer['sub'] ?? ''),
@@ -251,8 +277,10 @@ final class KjvStudySiteIndex {
       }
     }
 
-    // 2. Dynamically index published Drupal gs_wv_bstudy nodes (Salvation Study,
-    // Parables, Prophecies, Battle of the Bibles, Secret Rapture?, State of the Dead?, etc.).
+    // 2. Dynamically index published Drupal gs_wv_bstudy nodes (Salvation
+    // Study,
+    // Parables, Prophecies, Battle of the Bibles, Secret Rapture?, State of the
+    // Dead?, etc.).
     $this->indexDrupalBibleStudies($addLink, $catLabels);
 
     // 3. Dynamically index seed study JSONs when present on disk.
@@ -305,7 +333,11 @@ final class KjvStudySiteIndex {
         $href = '#layer=' . rawurlencode($layerId);
 
         $chunks = [$title];
-        foreach (['field_wvb_passages', 'field_wvb_sub', 'field_wvb_desc', 'field_wvb_intro', 'field_wvb_meaning', 'field_wvb_view1', 'field_wvb_view2'] as $fn) {
+        foreach ([
+          'field_wvb_passages', 'field_wvb_sub', 'field_wvb_desc',
+          'field_wvb_intro', 'field_wvb_meaning', 'field_wvb_view1',
+          'field_wvb_view2',
+        ] as $fn) {
           if ($node->hasField($fn) && !$node->get($fn)->isEmpty()) {
             foreach ($node->get($fn) as $fv) {
               $chunks[] = (string) ($fv->value ?? '');
@@ -323,7 +355,10 @@ final class KjvStudySiteIndex {
   }
 
   /**
-   * Scans seed/* JSON files that declare study cards/layers with scripture references.
+   * Scans seed/* JSON files.
+   *
+   * Scans seed/* JSON files that declare study cards/layers with scripture
+   * references.
    */
   private function indexSeedStudies(callable $addLink, array $catLabels): void {
     $seedDir = $this->moduleDir . '/seed';
@@ -339,7 +374,8 @@ final class KjvStudySiteIndex {
       if (!is_array($data)) {
         continue;
       }
-      // Single-study seed format (e.g. battle_of_bibles/data.json, secret_rapture, state_of_dead).
+      // Single-study seed format (e.g. battle_of_bibles/data.json,
+      // secret_rapture, state_of_dead).
       if (!empty($data['layer_id']) && !empty($data['title'])) {
         $lid = (string) $data['layer_id'];
         $title = (string) $data['title'];
@@ -372,9 +408,17 @@ final class KjvStudySiteIndex {
   }
 
   /**
-   * Scans assets/globalbiblehistory JSON datasets and links items to their catalog layer.
+   * Scans assets/globalbiblehistory JSON datasets.
    *
+   * Scans assets/globalbiblehistory JSON datasets and links items to their
+   * catalog layer.
+   *
+   * @param string $gbhDir
+   *   The gbh dir.
    * @param array<string, array{name: string, category: string, catId: string}> $layersMeta
+   *   The layers meta.
+   * @param callable $addLink
+   *   The add link.
    */
   private function indexGbhDatasets(string $gbhDir, array $layersMeta, callable $addLink): void {
     if (!is_dir($gbhDir)) {
@@ -434,7 +478,8 @@ final class KjvStudySiteIndex {
           continue;
         }
 
-        // Special case: bible-atlas/data/events.json maps event types to ba-ev-* layers.
+        // Special case: bible-atlas/data/events.json maps event types to
+        // ba-ev-* layers.
         if ($base === 'events.json') {
           $typeToLayer = [
             'parable' => 'ba-ev-parables',
@@ -466,7 +511,10 @@ final class KjvStudySiteIndex {
         if ($lid === NULL) {
           continue;
         }
-        $meta = $layersMeta[$lid] ?? ['name' => ucwords(str_replace('-', ' ', basename($base, '.json'))), 'category' => 'Bible Study'];
+        $meta = $layersMeta[$lid] ?? [
+          'name' => ucwords(str_replace('-', ' ', basename($base, '.json'))),
+          'category' => 'Bible Study',
+        ];
         $items = $this->findDatasetItems($data);
         foreach ($items as $item) {
           if (!is_array($item)) {
@@ -486,10 +534,15 @@ final class KjvStudySiteIndex {
    * Extracts scripture-bearing fields from a structured dataset item.
    *
    * @param array<string, mixed> $item
+   *   The item.
    */
   private function extractEntryRefText(array $item): string {
     $parts = [];
-    foreach (['ref', 'refs', 'scripture', 'scriptures', 'verse', 'verses', 'passages', 'ot', 'nt', 'otRef', 'ntRef', 'fulfillmentRef', 'bibleRef', 'reference', 'references', 'citation', 'keyVerse'] as $k) {
+    foreach ([
+      'ref', 'refs', 'scripture', 'scriptures', 'verse', 'verses', 'passages',
+      'ot', 'nt', 'otRef', 'ntRef', 'fulfillmentRef', 'bibleRef', 'reference',
+      'references', 'citation', 'keyVerse',
+    ] as $k) {
       if (!isset($item[$k])) {
         continue;
       }
@@ -518,8 +571,10 @@ final class KjvStudySiteIndex {
    * Finds list-of-item arrays inside heterogeneous dataset JSON structures.
    *
    * @param array<string, mixed> $data
+   *   The data.
    *
    * @return array<int, array<string, mixed>>
+   *   The requested data.
    */
   private function findDatasetItems(array $data): array {
     if (array_is_list($data)) {
@@ -542,6 +597,7 @@ final class KjvStudySiteIndex {
    * Recursively collects string values up to a given depth.
    *
    * @return string[]
+   *   The requested data.
    */
   private function collectStrings(mixed $val, int $depth): array {
     if ($depth < 0) {
