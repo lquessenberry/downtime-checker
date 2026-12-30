@@ -949,6 +949,31 @@ final class Billing {
    * @return array{0: int, 1: int}
    */
   private function stripePeriod(array $obj, int $now): array {
+    if (($obj['billing_reason'] ?? '') === 'subscription_cycle') {
+      // Renewal invoices may list pending items or prorations before the
+      // recurring subscription line. Only that line defines the new period.
+      $cycleStart = 0;
+      $cycleEnd = 0;
+      foreach ((array) ($obj['lines']['data'] ?? []) as $candidate) {
+        if (!is_array($candidate) || !is_array($candidate['period'] ?? NULL)) {
+          continue;
+        }
+        $parent = is_array($candidate['parent'] ?? NULL) ? $candidate['parent'] : [];
+        $isSubscription = ($candidate['type'] ?? '') === 'subscription'
+          || ($parent['type'] ?? '') === 'subscription_item_details';
+        $proration = !empty($candidate['proration'])
+          || !empty($parent['subscription_item_details']['proration']);
+        $a = (int) ($candidate['period']['start'] ?? 0);
+        $b = (int) ($candidate['period']['end'] ?? 0);
+        if ($isSubscription && !$proration && $a > 0 && $b > $a && $b > $cycleEnd) {
+          $cycleStart = $a;
+          $cycleEnd = $b;
+        }
+      }
+      if ($cycleEnd > 0) {
+        return [$cycleStart, $cycleEnd];
+      }
+    }
     $line = $obj['lines']['data'][0]['period'] ?? [];
     $lineStart = (int) ($line['start'] ?? 0);
     $lineEnd = (int) ($line['end'] ?? 0);
