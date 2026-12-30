@@ -133,6 +133,13 @@ final class WebAppController extends ControllerBase {
         ],
         'drupalSettings' => [
           'gsWebApp' => $appConfig,
+          'gsKjvStudy' => [
+            'apiBase' => '/app/kjv-study',
+            'wordsOfChristColor' => (string) ($this->config('gs_web_app.globalbiblehistory')->get('words_of_christ_color') ?: '#f54040'),
+            'wordsOfChristData' => $site['asset_base'] . 'data/words-of-christ.json',
+            'defaultBook' => (string) ($this->config('gs_web_app.kjv_study')->get('default_book') ?: 'Genesis'),
+            'defaultChapter' => (int) ($this->config('gs_web_app.kjv_study')->get('default_chapter') ?: 1),
+          ],
         ],
       ],
       '#cache' => [

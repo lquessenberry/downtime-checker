@@ -457,32 +457,17 @@ async function tools(id){
    d=null;
  }
  else if(id==='btl-kjv-reader'){
-   d=await get(R3+'kjv.json');
-   const books=d.books;
-   m.custom=section('King James Version','<div class="form-row"><label>Book<select id="kjv-book">'+books.map((b,i)=>'<option value="'+i+'">'+esc(b[0])+'</option>').join('')+'</select></label><label>Chapter<select id="kjv-chapter"></select></label><div class="actions align-end"><button class="btn" id="kjv-prev">← Previous</button><button class="btn" id="kjv-next">Next →</button></div></div><div id="kjv-text" class="kjv-text"></div>')+
-   section('Search the Bible','<div class="form-row"><input id="kjv-search" class="wide-input" type="search" placeholder="Enter words or a phrase…" aria-label="Search the Bible"><button class="btn gold" id="kjv-search-btn">Search</button></div><div id="kjv-results"></div>');
+   m.custom='<div id="kjv-study-reader-mount"></div>';
    m.mount=()=>{
-     const b=$('#kjv-book'),c=$('#kjv-chapter');
-     let bi=0,ci=0;
-     const render=()=>{
-       b.value=String(bi);
-       c.innerHTML=books[bi][2].map((_,i)=>'<option value="'+i+'" '+(i===ci?'selected':'')+'>'+(i+1)+'</option>').join('');
-       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+SP(String(bi),'kjv-book')+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(v)+'</p>').join('');
-     };
-     b.onchange=()=>{bi=Number(b.value);ci=0;render();};
-     c.onchange=()=>{ci=Number(c.value);render();};
-     $('#kjv-prev').onclick=()=>{if(ci>0)ci--;else if(bi>0){bi--;ci=books[bi][2].length-1;}render();};
-     $('#kjv-next').onclick=()=>{if(ci<books[bi][2].length-1)ci++;else if(bi<books.length-1){bi++;ci=0;}render();};
-     const search=()=>{
-       const q=$('#kjv-search').value.trim().toLowerCase();if(!q)return;
-       const out=[];let count=0;
-       books.forEach((book,i)=>book[2].forEach((ch,j)=>ch.forEach((v,k)=>{if(v.toLowerCase().includes(q)){count++;if(out.length<100)out.push('<button type="button" class="verse-result" data-b="'+i+'" data-c="'+j+'"><b>'+esc(book[0])+' '+(j+1)+':'+(k+1)+'</b> '+esc(v)+'</button>');}})));
-       $('#kjv-results').innerHTML='<p class="muted">'+count+' matching verses'+(count>100?' — showing the first 100':'')+'</p>'+out.join('');
-       $$('.verse-result').forEach(x=>x.onclick=()=>{bi=Number(x.dataset.b);ci=Number(x.dataset.c);render();$('#kjv-text').scrollIntoView({behavior:'smooth'});});
-     };
-     $('#kjv-search-btn').onclick=search;
-     $('#kjv-search').onkeydown=e=>{if(e.key==='Enter')search();};
-     render();
+     const root=$('#kjv-study-reader-mount');
+     if(root&&window.GbhKjvStudyReader){
+       window.GbhKjvStudyReader.mount(root);
+       // Existing catalogs may still hold the previous 66-book description. Keep any editor's own wording.
+       const lede=root.closest('main')&&root.closest('main').querySelector('.page-head .lede');
+       if(lede&&lede.textContent.trim()==='Read all 66 books (31,102 verses) offline inside the site, search verses, click any Scripture reference on pins, and map places in any chapter.'){
+         lede.textContent='Read all 80 books (36,819 verses) inside the site: 66 Old and New Testament books plus 14 books of the Apocrypha. Search verses, click words for definitions, and read Matthew Henry’s commentary.';
+       }
+     }
    };
    d=null;
  }

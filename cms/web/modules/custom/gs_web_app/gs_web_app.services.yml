@@ -22,3 +22,9 @@ services:
     tags:
       - { name: event_subscriber }
   Drupal\gs_web_app\ViewerAccess: '@gs_web_app.viewer_access'
+  gs_web_app.kjv_study:
+    class: Drupal\gs_web_app\KjvStudyRepository
+    arguments: ['@extension.list.module']
+  gs_web_app.kjv_study_site_index:
+    class: Drupal\gs_web_app\KjvStudySiteIndex
+    arguments: ['@gs_web_app.kjv_study', '@extension.list.module', '@cache.data', '@entity_type.manager']

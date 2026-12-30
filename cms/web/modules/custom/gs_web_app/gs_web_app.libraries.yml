@@ -34,6 +34,14 @@ bridge:
   dependencies:
     - core/drupalSettings
 
+kjv_study_reader:
+  version: '1.0.0'
+  css:
+    component:
+      components/kjv-study-reader/kjv-study-reader.css: {}
+  js:
+    components/kjv-study-reader/kjv-study-reader.js: { attributes: { defer: true } }
+
 app_globalbiblehistory:
   version: '1.0.0'
   css:
@@ -54,6 +62,7 @@ app_globalbiblehistory:
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
+    - gs_web_app/kjv_study_reader
 
 app_noglobe:
   version: '1.0.0'

@@ -1,0 +1,12 @@
+Noah Webster, An American Dictionary of the English Language (1828).
+
+Original work: public domain.
+This dataset was extracted from the Internet Archive OCR of two University of California scans:
+https://archive.org/download/americandictiona01websrich/americandictiona01websrich_djvu.txt
+https://archive.org/download/americandictiona02websrich/americandictiona02websrich_djvu.txt
+
+Internet Archive marks both scans NOT_IN_COPYRIGHT (US).
+This extracted dataset is dedicated to the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Partial edition: 46,275 headwords across A-Z. The text has not been proofread and may contain OCR errors.

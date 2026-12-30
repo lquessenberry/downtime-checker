@@ -1,0 +1,11 @@
+Matthew Henry's Commentary on the Whole Bible
+(Exposition of the Old and New Testaments, 1708–1710)
+
+The original commentary is in the public domain (Henry died 1714).
+
+Markdown edition used by this app:
+  https://github.com/lyteword/mhenry-complete
+  License: CC0 1.0 (formatting). Original text: public domain.
+
+Henry covers the 66 Protestant books (Old and New Testaments).
+There is no commentary for the Apocrypha.

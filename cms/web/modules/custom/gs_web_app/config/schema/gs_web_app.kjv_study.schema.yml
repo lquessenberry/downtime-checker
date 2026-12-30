@@ -1,0 +1,16 @@
+gs_web_app.kjv_study:
+  type: config_object
+  label: 'KJV Study Reader settings'
+  mapping:
+    default_book:
+      type: string
+      label: 'Default book opened on initial load'
+    default_chapter:
+      type: integer
+      label: 'Default chapter opened on initial load'
+    max_search_hits:
+      type: integer
+      label: 'Maximum number of verses returned by search'
+    default_proximity_window:
+      type: integer
+      label: 'Default token window for proximity search'
