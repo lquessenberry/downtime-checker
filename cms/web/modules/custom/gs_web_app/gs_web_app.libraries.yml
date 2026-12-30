@@ -51,6 +51,7 @@ app_globalbiblehistory:
     assets/globalbiblehistory/presentation.js: { attributes: { defer: true } }
     assets/globalbiblehistory/studies.js: { attributes: { defer: true } }
   dependencies:
+    - gs_web_app/gbh_battle_of_bibles
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
@@ -261,3 +262,13 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+
+gbh_battle_of_bibles:
+  version: 1.0
+  css:
+    component:
+      components/gbh-battle-of-bibles/gbh-battle-of-bibles.css: {}
+  js:
+    components/gbh-battle-of-bibles/gbh-battle-of-bibles.js: {}
+  dependencies:
+    - core/drupalSettings

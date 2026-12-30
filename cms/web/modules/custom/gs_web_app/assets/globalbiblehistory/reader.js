@@ -510,7 +510,7 @@ const CATEGORY_THUMBNAILS={
 function layerThumbnail(id){
  const l=R.catalog.layers[id];
  if(PROPHECY_THUMBNAILS[id])return PROPHECY_THUMBNAILS[id];
- const src=LAYER_THUMBNAILS[id]||(R.catalog.panelImages||{})[id]?.[0]?.src||CATEGORY_THUMBNAILS[l.category];
+ const src=l?.thumb||LAYER_THUMBNAILS[id]||(R.catalog.panelImages||{})[id]?.[0]?.src||CATEGORY_THUMBNAILS[l.category];
  // Portraits and narrow artwork are shown whole on a dark background.
  const fit=src&&(src.startsWith('/bible-release5/img/')||src.endsWith('.svg'))?'contain':'cover';
  return src?{src,alt:l.name,fit}:null;
@@ -1820,6 +1820,7 @@ async function init(){
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
+    if(window.GsBattleOfBibles)window.GsBattleOfBibles.addTo(R.catalog);
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);

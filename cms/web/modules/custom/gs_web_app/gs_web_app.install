@@ -18,6 +18,7 @@ function gs_web_app_install(bool $is_syncing): void {
   if (!$is_syncing) {
     gs_web_app_sync();
     \Drupal\gs_web_app\ScriptureConnections::install();
+  \Drupal\gs_web_app\BattleOfBibles::install();
     \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
   }
 }

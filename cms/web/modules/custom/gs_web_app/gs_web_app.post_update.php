@@ -32,3 +32,16 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
 }
+
+/**
+ * Installs config and idempotently seeds The Battle of the Bibles cards.
+ */
+function gs_web_app_post_update_battle_of_bibles(): string {
+  $summary = \Drupal\gs_web_app\BattleOfBibles::install();
+  return sprintf(
+    'Battle of the Bibles seeded: %d created, %d updated, %d skipped.',
+    $summary['created'],
+    $summary['updated'],
+    $summary['skipped']
+  );
+}

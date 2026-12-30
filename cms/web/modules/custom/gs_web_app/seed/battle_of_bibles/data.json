@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "layer_id": "bch-battle-of-bibles",
+  "category": "bible-era-7",
+  "title": "The Battle of the Bibles",
+  "subtitle": "How the Bible was copied, preserved and translated, and why different translations sometimes read differently.",
+  "words_of_christ_color": "#f54040",
+  "niv_notice": "Holy Bible, New International Version®, NIV® Copyright ©1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.",
+  "cards": [
+    {
+      "id": "bob-card-01",
+      "order": 1,
+      "title": "From the Apostles’ Letters to Copies",
+      "desc": "How the apostles’ writings were copied by hand and carried between churches.",
+      "picture": "img/apostles-copies.webp",
+      "intro": "The original writings of the New Testament do not survive. Both views rely on handwritten copies, ancient translations and quotations by early Christians.",
+      "view1": "The churches copied Scripture faithfully across the Mediterranean, preserving the apostles’ words in the vast majority of manuscripts.",
+      "view2": "Because every copy was made by hand before printing, small differences crept in over centuries, which textual scholars compare to recover the earliest wording.",
+      "placeGroup": "early",
+      "lat": 31.78,
+      "lon": 35.23,
+      "date": "AD 50–100"
+    },
+    {
+      "id": "bob-card-02",
+      "order": 2,
+      "title": "Two Views of the Manuscripts",
+      "desc": "Why some Bibles follow most later copies and others give more weight to older ones.",
+      "picture": "img/manuscript-streams.webp",
+      "intro": "Thousands of Greek manuscripts survive. Scholars group them into families—mainly Byzantine, Alexandrian and Western—and weigh them differently.",
+      "view1": "Defenders of the Received Text (Textus Receptus) point to the agreement of the vast majority of surviving Greek manuscripts behind the Reformation Bibles and the King James Version.",
+      "view2": "Most textual scholars give greater weight to earlier manuscripts and papyri from the second through fourth centuries, arguing that older copies stand closer in time to the originals.",
+      "placeGroup": "early",
+      "lat": 36.2,
+      "lon": 36.16,
+      "date": "AD 125–1500"
+    },
+    {
+      "id": "bob-card-03",
+      "order": 3,
+      "title": "Alexandria and Antioch",
+      "desc": "Two early centers of Christian teaching, copying and translation.",
+      "picture": "img/alexandria-antioch.webp",
+      "intro": "Both Alexandria in Egypt and Antioch in Syria shaped how Scripture was copied, studied and translated in the first centuries.",
+      "view1": "Critics of the Alexandrian text argue that Antioch preserved the apostolic text faithfully while Alexandria’s philosophical schools introduced changes.",
+      "view2": "Most historians note that both cities were major Christian centers, and that Egypt’s dry climate preserved early papyri that perished in damper regions.",
+      "placeGroup": "early",
+      "lat": 31.2,
+      "lon": 29.92,
+      "date": "3rd c. BC – AD 300"
+    },
+    {
+      "id": "bob-card-04",
+      "order": 4,
+      "title": "The Bible Enters Other Languages",
+      "desc": "Early translations into Latin and Syriac, and why churches differ on the Apocrypha.",
+      "picture": "img/early-translations.webp",
+      "intro": "As Christianity spread, Scripture was translated into Syriac, Coptic, Gothic and Latin. Jerome worked in Bethlehem to produce the Latin Vulgate.",
+      "view1": "Protestant traditions kept the 66 books of the Hebrew and Greek canon, noting that Jerome himself distinguished the Apocrypha from canonical Scripture.",
+      "view2": "Catholic and Orthodox traditions retained additional books from the Greek Septuagint, which the Council of Trent affirmed in 1546. The 1611 King James also printed the Apocrypha between the Testaments.",
+      "placeGroup": "early",
+      "lat": 31.7,
+      "lon": 35.2,
+      "date": "AD 382–405"
+    },
+    {
+      "id": "bob-card-05",
+      "order": 5,
+      "title": "The Sinai and Vatican Manuscripts",
+      "desc": "The two fourth-century Bibles at the center of the modern debate.",
+      "picture": "img/sinai-vatican.webp",
+      "intro": "Codex Vaticanus (cataloged in the Vatican Library by 1481) and Codex Sinaiticus (found in parts at St. Catherine’s Monastery in 1844 and 1859) are among the oldest nearly complete Greek Bibles.",
+      "view1": "Received Text defenders note that these two manuscripts differ from each other in many places, omit several familiar passages, and reflect an Alexandrian stream they distrust.",
+      "view2": "Most textual scholars regard Vaticanus and Sinaiticus as two of the most important early witnesses to the Greek text, corroborated in many places by even older Egyptian papyri.",
+      "placeGroup": "manuscripts",
+      "lat": 28.56,
+      "lon": 33.98,
+      "date": "4th c. / 1481 / 1844"
+    },
+    {
+      "id": "bob-card-06",
+      "order": 6,
+      "title": "Bringing the Bible to Ordinary People",
+      "desc": "Wycliffe, Erasmus, Luther, Tyndale and the printing press.",
+      "picture": "img/printing-press.webp",
+      "intro": "From Wycliffe’s hand-copied English Bible in the 1380s to Erasmus’s printed Greek New Testament in Basel (1516), Luther’s German Bible and Tyndale’s English New Testament (1526), printing put Scripture into ordinary hands.",
+      "view1": "The Reformation Bibles—including Luther’s and Tyndale’s—drew on the printed Greek Received Text, and translators like Tyndale paid with their lives in 1536 so ordinary people could read God’s Word.",
+      "view2": "Historians note that Erasmus worked rapidly from roughly six Greek manuscripts in Basel, and that Wycliffe had translated from the Latin Vulgate—showing how translation always used the best sources available at the time.",
+      "placeGroup": "translations",
+      "lat": 47.56,
+      "lon": 7.59,
+      "date": "1382–1582"
+    },
+    {
+      "id": "bob-card-07",
+      "order": 7,
+      "title": "The King James Bible",
+      "desc": "How King James’s teams of translators made the 1611 Bible.",
+      "picture": "img/king-james-translators.webp",
+      "intro": "Following the 1604 Hampton Court Conference, six teams of scholars at Westminster, Oxford and Cambridge produced the 1611 King James Version.",
+      "view1": "For over four centuries the King James Version has stood as the landmark English Bible, built on the Received Text and carrying forward much of Tyndale’s memorable phrasing.",
+      "view2": "The translators themselves wrote in their 1611 preface that they revised earlier English Bibles and welcomed careful comparison of translations; most editions printed today follow the 1769 spelling revision.",
+      "placeGroup": "translations",
+      "lat": 51.4,
+      "lon": -0.34,
+      "date": "1604–1611"
+    },
+    {
+      "id": "bob-card-08",
+      "order": 8,
+      "title": "Westcott and Hort and the 1881 Revision",
+      "desc": "The Greek text behind the modern revisions, and the objections to it.",
+      "picture": "img/westcott-hort-cambridge.webp",
+      "intro": "In 1881 Cambridge scholars Brooke Foss Westcott and Fenton John Anthony Hort published a critical Greek New Testament that shaped the English Revised Version and later modern translations.",
+      "view1": "Critics such as Dean John Burgon objected to setting aside the majority of Greek manuscripts in favor of Vaticanus and Sinaiticus, and pointed to passages in Westcott and Hort’s private letters.",
+      "view2": "Defenders note that modern critical texts do not rest on Westcott and Hort alone; they incorporate over a century of newly discovered early papyri, and both scholars affirmed Christ’s divinity in their published works.",
+      "placeGroup": "manuscripts",
+      "lat": 52.2,
+      "lon": 0.12,
+      "date": "1881–1885"
+    },
+    {
+      "id": "bob-card-09",
+      "order": 9,
+      "title": "Compare the Verses",
+      "desc": "See the same passage side by side in the KJV, BSB and NIV, with both views.",
+      "picture": "img/compare-verses.webp",
+      "intro": "Use the verse comparison below to search or filter 37 key passages across whole verses, omitted phrases and wording differences, with Christ’s words shown in red.",
+      "view1": "Supporters of the traditional text argue that removing or altering familiar verses weakens clear statements about Christ’s divinity, the atonement and repentance.",
+      "view2": "Textual scholars respond that no core Christian doctrine disappears in modern Bibles—Christ’s divinity, atonement and resurrection remain clearly taught across all major translations, and omitted lines often appear in parallel passages.",
+      "placeGroup": "all",
+      "lat": 51.51,
+      "lon": -0.13,
+      "date": "Interactive comparison"
+    },
+    {
+      "id": "bob-card-10",
+      "order": 10,
+      "title": "Bibles Around the World Today",
+      "desc": "Later discoveries like the Dead Sea Scrolls and modern worldwide translation.",
+      "picture": "img/bibles-worldwide.webp",
+      "intro": "Discoveries such as the Dead Sea Scrolls (from 1947) and early Egyptian papyri gave scholars manuscripts far older than any previously known, while translators brought Scripture into hundreds of languages.",
+      "view1": "The Dead Sea Scrolls confirmed the remarkable care with which Hebrew Scripture was copied over a thousand years, reinforcing confidence in the preserved text.",
+      "view2": "Scholars note that while many Dead Sea Scrolls closely match the later Masoretic text, some align with the Greek Septuagint—showing why comparing all ancient witnesses remains valuable.",
+      "placeGroup": "early",
+      "lat": 31.74,
+      "lon": 35.46,
+      "date": "1947–Present"
+    },
+    {
+      "id": "bob-card-11",
+      "order": 11,
+      "title": "Westcott, Hort and Secret-Society Claims",
+      "desc": "The claims about their Cambridge clubs and beliefs, and the response from defenders.",
+      "picture": "img/cambridge-societies.webp",
+      "intro": "Because Westcott and Hort’s Greek text influenced modern translations, their private clubs and letters at Cambridge have become a central point of controversy.",
+      "view1": "Critics point out that Westcott and Hort joined a Cambridge group that investigated reports of ghosts and that Hort belonged to the private Cambridge Apostles, suggesting links with Freemasonry or the Jesuits and arguing this makes their text untrustworthy.",
+      "view2": "Biographers confirm Hort’s membership in the Cambridge Apostles and both men’s early curiosity about ghost reports, but historians describe the Apostles as an elite university discussion society. Defenders note there is no evidence the two Anglican clergymen were Jesuits or acted under Masonic direction, and point to their published writings affirming Christ’s divinity.",
+      "sources": [
+        "King’s College, Cambridge: A Cambridge Secret Revealed — the Apostles",
+        "Westcott and Hort at Cambridge (from their sons’ biographies)",
+        "Daniel B. Wallace: Who Were Westcott & Hort?",
+        "Fenton J. A. Hort — Encyclopaedia Britannica"
+      ],
+      "placeGroup": "manuscripts",
+      "lat": 52.205,
+      "lon": 0.119,
+      "date": "Mid-1800s"
+    }
+  ],
+  "verses": [
+    {
+      "id": "0",
+      "ref": "Matthew 17:21",
+      "cat": "whole",
+      "topic": "Prayer and fasting",
+      "kjv": "{[Howbeit this kind goeth not out but by prayer and fasting.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Sinaiticus and Vaticanus lack this verse. Critics think it was copied from Mark 9:29; defenders say most later manuscripts preserved it."
+    },
+    {
+      "id": "1",
+      "ref": "Matthew 18:11",
+      "cat": "whole",
+      "topic": "The Son of man came to save the lost",
+      "kjv": "{[For the Son of man is come to save that which was lost.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts, including Sinaiticus and Vaticanus, lack this verse; most later manuscripts include it. Luke 19:10 has the same saying in both.",
+      "niv": {
+        "text": "",
+        "footnote": "Some manuscripts include here the words of Luke 19:10."
+      }
+    },
+    {
+      "id": "2",
+      "ref": "Matthew 23:14",
+      "cat": "whole",
+      "topic": "Devouring widows’ houses",
+      "kjv": "{[Woe unto you, scribes and Pharisees, hypocrites! for ye devour widows’ houses, and for a pretence make long prayer: therefore ye shall receive the greater damnation.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this warning. Copies that include it sometimes place it before or after verse 13. Mark 12:40 has similar words."
+    },
+    {
+      "id": "3",
+      "ref": "Mark 7:16",
+      "cat": "whole",
+      "topic": "Ears to hear",
+      "kjv": "{[If any man have ears to hear, let him hear.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Sinaiticus and Vaticanus lack this saying, which resembles Mark 4:23."
+    },
+    {
+      "id": "4",
+      "ref": "Mark 9:44",
+      "cat": "whole",
+      "topic": "The worm dies not",
+      "kjv": "{[Where their worm dieth not, and the fire is not quenched.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this repetition. The same words remain in Mark 9:48."
+    },
+    {
+      "id": "5",
+      "ref": "Mark 9:46",
+      "cat": "whole",
+      "topic": "The worm dies not, repeated",
+      "kjv": "{[Where their worm dieth not, and the fire is not quenched.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this repetition; most later manuscripts include it. The same words remain in Mark 9:48."
+    },
+    {
+      "id": "6",
+      "ref": "Mark 11:26",
+      "cat": "whole",
+      "topic": "Forgiving others",
+      "kjv": "{[But if ye do not forgive, neither will your Father which is in heaven forgive your trespasses.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this verse. Critics think it was copied from Matthew 6:15, which retains the teaching."
+    },
+    {
+      "id": "7",
+      "ref": "Mark 15:28",
+      "cat": "whole",
+      "topic": "Numbered with the transgressors",
+      "kjv": "[And the scripture was fulfilled, which saith, And he was numbered with the transgressors.]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this quotation of Isaiah 53:12. Critics think it was added from Luke 22:37."
+    },
+    {
+      "id": "8",
+      "ref": "Luke 17:36",
+      "cat": "whole",
+      "topic": "One taken and one left",
+      "kjv": "{[Two men shall be in the field; the one shall be taken, and the other left.]}",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "This verse is absent from early manuscripts and from many later majority manuscripts. It resembles Matthew 24:40. In Matthew 24:37–41, those taken are compared to the people swept away in the flood."
+    },
+    {
+      "id": "9",
+      "ref": "Luke 23:17",
+      "cat": "whole",
+      "topic": "Releasing a prisoner at the feast",
+      "kjv": "[(For of necessity he must release one unto them at the feast.)]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Some early manuscripts omit this explanation, and others place it after verse 19. Most later manuscripts include it."
+    },
+    {
+      "id": "10",
+      "ref": "John 5:4",
+      "cat": "whole",
+      "topic": "The angel at the pool",
+      "kjv": "[For an angel went down at a certain season into the pool, and troubled the water: whosoever then first after the troubling of the water stepped in was made whole of whatsoever disease he had.]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts and many other copies omit the angel troubling the water. Critics think it began as a note explaining the pool."
+    },
+    {
+      "id": "11",
+      "ref": "Acts 8:37",
+      "cat": "whole",
+      "topic": "The Ethiopian’s confession",
+      "kjv": "[And Philip said, If thou believest with all thine heart, thou mayest. And he answered and said, I believe that Jesus Christ is the Son of God.]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts, including Papyrus 45, Papyrus 75, Sinaiticus and Vaticanus, lack this confession, as do most later Greek manuscripts. Irenaeus knew similar words in the second century.",
+      "niv": {
+        "text": "",
+        "footnote": "Some manuscripts include here Philip said, “If you believe with all your heart, you may.” The eunuch answered, “I believe that Jesus Christ is the Son of God.”"
+      }
+    },
+    {
+      "id": "12",
+      "ref": "Acts 15:34",
+      "cat": "whole",
+      "topic": "Silas stays behind",
+      "kjv": "[Notwithstanding it pleased Silas to abide there still.]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Many early manuscripts omit this verse about Silas. Copies that include it sometimes differ in wording."
+    },
+    {
+      "id": "13",
+      "ref": "Acts 24:7",
+      "cat": "whole",
+      "topic": "Lysias takes Paul by force",
+      "kjv": "[But the chief captain Lysias came upon us, and with great violence took him away out of our hands,]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts and most later manuscripts lack this interruption. Some Western and Latin copies include it."
+    },
+    {
+      "id": "14",
+      "ref": "Acts 28:29",
+      "cat": "whole",
+      "topic": "The Jews depart in disagreement",
+      "kjv": "[And when he had said these words, the Jews departed, and had great reasoning among themselves.]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this verse, which most later manuscripts contain."
+    },
+    {
+      "id": "15",
+      "ref": "Romans 16:24",
+      "cat": "whole",
+      "topic": "A closing blessing",
+      "kjv": "[The grace of our Lord Jesus Christ be with you all. Amen.]",
+      "bsb": "",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts omit this blessing. Romans 16:20 has a similar blessing."
+    },
+    {
+      "id": "16",
+      "ref": "Matthew 5:22",
+      "cat": "phrase",
+      "topic": "Without a cause",
+      "kjv": "{But I say unto you, That whosoever is angry with his brother}{[ without a cause]}{ shall be in danger of the judgment: and whosoever shall say to his brother, Raca, shall be in danger of the council: but whosoever shall say, Thou fool, shall be in danger of hell fire.}",
+      "bsb": "{But I tell you that anyone who is angry with his brother will be subject to judgment. Again, anyone who says to his brother, ‘Raca,’ will be subject to the Sanhedrin. But anyone who says, ‘You fool!’ will be subject to the fire of hell.}",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original."
+    },
+    {
+      "id": "17",
+      "ref": "Matthew 5:44",
+      "cat": "phrase",
+      "topic": "Bless them that curse you",
+      "kjv": "{But I say unto you, Love your enemies,}{[ bless them that curse you, do good to them that hate you,]}{ and pray for them}{[ which despitefully use you, and]}{ persecute you;}",
+      "bsb": "{But I tell you, love your enemies and pray for those who persecute you,}",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original.",
+      "niv": {
+        "text": "{But I tell you, love your enemies and pray for those who persecute you,}"
+      }
+    },
+    {
+      "id": "18",
+      "ref": "Matthew 6:13",
+      "cat": "phrase",
+      "topic": "Closing of the Lord’s Prayer",
+      "kjv": "{And lead us not into temptation, but deliver us from evil:}{[ For thine is the kingdom, and the power, and the glory, for ever. Amen.]}",
+      "bsb": "{And lead us not into temptation, but deliver us from the evil one.’}",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts of Matthew lack this closing praise. Most later manuscripts include it, and an early Christian writing, the Didache, has a similar closing.",
+      "niv": {
+        "text": "{And lead us not into temptation, but deliver us from the evil one.’}"
+      }
+    },
+    {
+      "id": "19",
+      "ref": "Matthew 20:16",
+      "cat": "phrase",
+      "topic": "Many called, but few chosen",
+      "kjv": "{So the last shall be first, and the first last:}{[ for many be called, but few chosen.]}",
+      "bsb": "{So the last will be first, and the first will be last.”}",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original."
+    },
+    {
+      "id": "20",
+      "ref": "Mark 10:21",
+      "cat": "phrase",
+      "topic": "Take up the cross",
+      "kjv": "Then Jesus beholding him loved him, and said unto him, {One thing thou lackest: go thy way, sell whatsoever thou hast, and give to the poor, and thou shalt have treasure in heaven: and come,}{[ take up the cross, and]}{ follow me.}",
+      "bsb": "Jesus looked at him, loved him, and said to him, “{There is one thing you lack: Go, sell everything you own and give to the poor, and you will have treasure in heaven. Then come, follow Me.”}",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original."
+    },
+    {
+      "id": "21",
+      "ref": "Luke 4:4",
+      "cat": "phrase",
+      "topic": "Every word of God",
+      "kjv": "And Jesus answered him, saying, {It is written, That man shall not live by bread alone}{[, but by every word of God]}{.}",
+      "bsb": "But Jesus answered, “{It is written: ‘Man shall not live on bread alone.’”}",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original.",
+      "niv": {
+        "text": "Jesus answered, “{It is written: ‘Man shall not live on bread alone.’}”"
+      }
+    },
+    {
+      "id": "22",
+      "ref": "Romans 8:1",
+      "cat": "phrase",
+      "topic": "Walking after the Spirit",
+      "kjv": "There is therefore now no condemnation to them which are in Christ Jesus[, who walk not after the flesh, but after the Spirit].",
+      "bsb": "Therefore, there is now no condemnation for those who are in Christ Jesus.",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts end the sentence at “Christ Jesus.” The longer ending repeats words found in Romans 8:4.",
+      "niv": {
+        "text": "Therefore, there is now no condemnation for those who are in Christ Jesus,"
+      }
+    },
+    {
+      "id": "23",
+      "ref": "1 Corinthians 7:5",
+      "cat": "phrase",
+      "topic": "Fasting and prayer",
+      "kjv": "Defraud ye not one the other, except it be with consent for a time, that ye may give yourselves to [fasting and ]prayer; and come together again, that Satan tempt you not for your incontinency.",
+      "bsb": "Do not deprive each other, except by mutual consent and for a time, so you may devote yourselves to prayer. Then come together again, so that Satan will not tempt you through your lack of self-control.",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original."
+    },
+    {
+      "id": "24",
+      "ref": "Colossians 1:14",
+      "cat": "phrase",
+      "topic": "Through his blood",
+      "kjv": "In whom we have redemption[ through his blood], even the forgiveness of sins:",
+      "bsb": "in whom we have redemption, the forgiveness of sins.",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts and most later manuscripts lack “through his blood” here. Ephesians 1:7 retains the phrase.",
+      "niv": {
+        "text": "in whom we have redemption, the forgiveness of sins."
+      }
+    },
+    {
+      "id": "25",
+      "ref": "Ephesians 3:9",
+      "cat": "phrase",
+      "topic": "Created by Jesus Christ",
+      "kjv": "And to make all men see what is the fellowship of the mystery, which from the beginning of the world hath been hid in God, who created all things[ by Jesus Christ]:",
+      "bsb": "and to illuminate for everyone the stewardship of this mystery, which for ages past was kept hidden in God, who created all things.",
+      "kind": "Manuscript difference",
+      "note": "These words are absent from a number of early manuscripts. Many scholars think a later scribe added familiar wording; defenders of the Received Text say the longer reading is original."
+    },
+    {
+      "id": "26",
+      "ref": "1 John 5:7",
+      "cat": "phrase",
+      "topic": "The Father, the Word and the Holy Ghost",
+      "kjv": "For there are three that bear record[ in heaven, the Father, the Word, and the Holy Ghost: and these three are one].",
+      "bsb": "For there are three that testify:",
+      "kind": "Manuscript difference",
+      "note": "These words appear in Latin manuscripts but in only a few late Greek manuscripts. Erasmus left them out of his first two editions and added them in 1522.",
+      "niv": {
+        "text": "For there are three that testify:"
+      }
+    },
+    {
+      "id": "27",
+      "ref": "1 Timothy 3:16",
+      "cat": "meaning",
+      "topic": "God was manifest in the flesh",
+      "kjv": "And without controversy great is the mystery of godliness: [God was manifest] in the flesh, justified in the Spirit, seen of angels, preached unto the Gentiles, believed on in the world, received up into glory.",
+      "bsb": "By common confession, the mystery of godliness is great: [He appeared] in the flesh, was vindicated by the Spirit, was seen by angels, was proclaimed among the nations, was believed in throughout the world, was taken up in glory.",
+      "kind": "Manuscript difference",
+      "note": "In Greek manuscripts, the abbreviated forms for “God” and “who” look very similar. Early manuscripts generally support “who” or “which”; most later ones support “God.”",
+      "niv": {
+        "text": "Beyond all question, the mystery from which true godliness springs is great: [He appeared] in the flesh, was vindicated by the Spirit, was seen by angels, was preached among the nations, was believed on in the world, was taken up in glory."
+      }
+    },
+    {
+      "id": "28",
+      "ref": "Mark 1:2",
+      "cat": "meaning",
+      "topic": "The prophets, or Isaiah",
+      "kjv": "As it is written in [the prophets], Behold, I send my messenger before thy face, which shall prepare thy way before thee.",
+      "bsb": "As it is written in [Isaiah the prophet]: “Behold, I will send My messenger ahead of You, who will prepare Your way.”",
+      "kind": "Manuscript difference",
+      "note": "The manuscripts differ here. Modern translations usually give more weight to earlier copies; defenders of the Received Text favor the wording behind the older English Bibles."
+    },
+    {
+      "id": "29",
+      "ref": "Luke 4:44",
+      "cat": "meaning",
+      "topic": "Galilee, or Judea",
+      "kjv": "And he preached in the synagogues of [Galilee].",
+      "bsb": "And He continued to preach in the synagogues of [Judea].",
+      "kind": "Manuscript difference",
+      "note": "The manuscripts differ here. Modern translations usually give more weight to earlier copies; defenders of the Received Text favor the wording behind the older English Bibles."
+    },
+    {
+      "id": "30",
+      "ref": "John 7:8",
+      "cat": "meaning",
+      "topic": "Not going up yet",
+      "kjv": "{Go ye up unto this feast: }{[I go not up yet]}{ unto this feast; for my time is not yet full come.}",
+      "bsb": "{Go up to the feast on your own. }{[I am not going up]}{ to this feast, because My time has not yet come.”}",
+      "kind": "Manuscript difference",
+      "note": "Some manuscripts read “not” and others “not yet.” John 7:10 then says Jesus went to the feast privately.",
+      "niv": {
+        "text": "{You go to the festival. [I am not] going up to this festival, because my time has not yet fully come.”}"
+      }
+    },
+    {
+      "id": "31",
+      "ref": "John 3:16",
+      "cat": "meaning",
+      "topic": "Only begotten Son",
+      "kjv": "{For God so loved the world, that he gave his }{[only begotten]}{ Son, that whosoever believeth in him should not perish, but have everlasting life.}",
+      "bsb": "{For God so loved the world that He gave His }{[one and only]}{ Son, that everyone who believes in Him shall not perish but have eternal life.}",
+      "kind": "Translation choice",
+      "note": "Both use the same Greek word. “Only begotten” is the traditional English wording; many modern translators use “one and only.”",
+      "niv": {
+        "text": "{For God so loved the world that he gave his [one and only] Son, that whoever believes in him shall not perish but have eternal life.}"
+      }
+    },
+    {
+      "id": "32",
+      "ref": "Matthew 24:36",
+      "cat": "meaning",
+      "topic": "Nor the Son, added in modern versions",
+      "kjv": "{But of that day and hour knoweth no man, no, not the angels of heaven, but my Father only.}",
+      "bsb": "{No one knows about that day or hour, not even the angels in heaven, }{[nor the Son, ]}{but only the Father.}",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts include “nor the Son,” while many later manuscripts omit it. The King James has the same words in Mark 13:32.",
+      "niv": {
+        "text": "{“But about that day or hour no one knows, not even the angels in heaven, [nor the Son,] but only the Father.}"
+      }
+    },
+    {
+      "id": "33",
+      "ref": "Revelation 22:14",
+      "cat": "meaning",
+      "topic": "Commandments, or washing robes",
+      "kjv": "{Blessed are they that }{[do his commandments]}{, that they may have right to the tree of life, and may enter in through the gates into the city.}",
+      "bsb": "{Blessed are those who }{[wash their robes]}{, so that they may have the right to the tree of life and may enter the city by its gates.}",
+      "kind": "Manuscript difference",
+      "note": "Early manuscripts read “wash their robes.” The Textus Receptus reads “do his commandments.” The two phrases look somewhat alike in Greek.",
+      "niv": {
+        "text": "{“Blessed are those who [wash their robes], that they may have the right to the tree of life and may go through the gates into the city.}"
+      }
+    },
+    {
+      "id": "34",
+      "ref": "Hosea 11:12",
+      "cat": "meaning",
+      "topic": "Judah and God",
+      "kjv": "Ephraim compasseth me about with lies, and the house of Israel with deceit: but [Judah yet ruleth with God, and is faithful with the saints].",
+      "bsb": "Ephraim surrounds Me with lies, the house of Israel with deceit; but [Judah still walks with God and is faithful to the Holy One].",
+      "kind": "Translation choice",
+      "note": "The Hebrew is difficult. The Berean Standard Bible stays close to the King James here; some other modern versions say Judah is unruly."
+    },
+    {
+      "id": "35",
+      "ref": "Isaiah 14:12",
+      "cat": "meaning",
+      "topic": "Lucifer, or day star",
+      "kjv": "How art thou fallen from heaven, O [Lucifer], son of the morning! how art thou cut down to the ground, which didst weaken the nations!",
+      "bsb": "How you have fallen from heaven, O [day star], son of the dawn! You have been cut down to the ground, O destroyer of nations.",
+      "kind": "Translation choice",
+      "note": "Both use the same Hebrew word. The King James kept the Latin name Lucifer; modern versions translate the word."
+    },
+    {
+      "id": "36",
+      "ref": "2 Timothy 2:15",
+      "cat": "meaning",
+      "topic": "Study, or make every effort",
+      "kjv": "[Study] to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.",
+      "bsb": "[Make every effort] to present yourself approved to God, an unashamed workman who accurately handles the word of truth.",
+      "kind": "Translation choice",
+      "note": "Both use the same Greek. The older English word “study” meant to make a serious effort."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "3rd–2nd c. BC",
+      "title": "The Septuagint",
+      "detail": "Alexandria, Egypt. The Hebrew Scriptures are translated into Greek for Greek-speaking Jews.",
+      "card": "bob-card-03",
+      "lat": 31.2,
+      "lon": 29.92
+    },
+    {
+      "date": "AD 50–100",
+      "title": "The New Testament is written",
+      "detail": "The apostles and their companions write the Gospels and letters. Churches copy and share them by hand.",
+      "card": "bob-card-01",
+      "lat": 31.78,
+      "lon": 35.23
+    },
+    {
+      "date": "AD 125–300",
+      "title": "Early surviving papyri & Origen",
+      "detail": "Early fragments from Egypt survive in the dry climate. Origen compares Old Testament texts in Alexandria and Caesarea around AD 230–250.",
+      "card": "bob-card-03",
+      "lat": 32.5,
+      "lon": 34.89
+    },
+    {
+      "date": "AD 331–400",
+      "title": "Constantine’s copies, Vaticanus & Sinaiticus",
+      "detail": "Constantine requests 50 copies of Scripture from Eusebius for Constantinople in 331. Codex Vaticanus and Codex Sinaiticus are produced in this century.",
+      "card": "bob-card-05",
+      "lat": 41.01,
+      "lon": 28.98
+    },
+    {
+      "date": "AD 382–405",
+      "title": "The Latin Vulgate",
+      "detail": "Jerome translates most of the Bible into Latin, doing much of his work in Bethlehem.",
+      "card": "bob-card-04",
+      "lat": 31.7,
+      "lon": 35.2
+    },
+    {
+      "date": "c. 1382–1395",
+      "title": "Wycliffe’s English Bible",
+      "detail": "John Wycliffe’s followers translate the complete Bible into English from the Latin Vulgate.",
+      "card": "bob-card-06",
+      "lat": 52.46,
+      "lon": -1.2
+    },
+    {
+      "date": "1481",
+      "title": "Vaticanus in the Vatican catalog",
+      "detail": "A catalog of the Vatican Library records Codex Vaticanus; it may also have been listed in 1475.",
+      "card": "bob-card-05",
+      "lat": 41.9,
+      "lon": 12.45
+    },
+    {
+      "date": "1516",
+      "title": "Erasmus’s Greek New Testament",
+      "detail": "Erasmus publishes a printed Greek New Testament in Basel. Later editions become the basis of the Textus Receptus.",
+      "card": "bob-card-06",
+      "lat": 47.56,
+      "lon": 7.59
+    },
+    {
+      "date": "1522–1534",
+      "title": "Luther’s and Tyndale’s Bibles",
+      "detail": "Luther publishes his German New Testament (1522) and full Bible (1534). William Tyndale’s printed English New Testament appears in 1526.",
+      "card": "bob-card-06",
+      "lat": 51.87,
+      "lon": 12.65
+    },
+    {
+      "date": "1560–1610",
+      "title": "Geneva Bible and Douay-Rheims",
+      "detail": "The Geneva Bible (1560) becomes widely read among English Protestants. The Catholic Douay-Rheims New Testament is published at Reims in 1582.",
+      "card": "bob-card-06",
+      "lat": 46.2,
+      "lon": 6.14
+    },
+    {
+      "date": "1604–1611",
+      "title": "The King James Bible",
+      "detail": "After the 1604 Hampton Court Conference, teams at Westminster, Oxford and Cambridge produce the 1611 King James Version.",
+      "card": "bob-card-07",
+      "lat": 51.4,
+      "lon": -0.34
+    },
+    {
+      "date": "1633",
+      "title": "The name Textus Receptus",
+      "detail": "A Dutch printer’s preface in Leiden describes its Greek edition as the text “received by all.”",
+      "card": "bob-card-02",
+      "lat": 52.16,
+      "lon": 4.49
+    },
+    {
+      "date": "1844 & 1859",
+      "title": "Codex Sinaiticus comes to light",
+      "detail": "Constantin von Tischendorf retrieves leaves of Codex Sinaiticus at St. Catherine’s Monastery on Sinai.",
+      "card": "bob-card-05",
+      "lat": 28.56,
+      "lon": 33.98
+    },
+    {
+      "date": "Mid-1800s",
+      "title": "Westcott and Hort’s Cambridge clubs",
+      "detail": "Hort joins the Cambridge Apostles discussion society, and both men take part in a group investigating ghost reports—a focus of later controversy.",
+      "card": "bob-card-11",
+      "lat": 52.205,
+      "lon": 0.119
+    },
+    {
+      "date": "1881–1885",
+      "title": "Westcott and Hort & the Revised Version",
+      "detail": "Westcott and Hort publish their Greek New Testament (1881). The English Revised Version follows, drawing sharp criticism from Dean Burgon.",
+      "card": "bob-card-08",
+      "lat": 52.2,
+      "lon": 0.12
+    },
+    {
+      "date": "1898–1901",
+      "title": "Nestle’s Greek text & the ASV",
+      "detail": "Eberhard Nestle publishes his critical Greek New Testament (1898); the American Standard Version appears in 1901.",
+      "card": "bob-card-08",
+      "lat": 48.78,
+      "lon": 9.18
+    },
+    {
+      "date": "1947 onward",
+      "title": "The Dead Sea Scrolls",
+      "detail": "Hebrew manuscripts discovered near Qumran are roughly a thousand years older than the previously known complete Hebrew copies.",
+      "card": "bob-card-10",
+      "lat": 31.74,
+      "lon": 35.46
+    },
+    {
+      "date": "1952–2001",
+      "title": "Modern English translations",
+      "detail": "The Revised Standard Version (1952), New International Version (1978) and English Standard Version (2001) are published.",
+      "card": "bob-card-10",
+      "lat": 51.51,
+      "lon": -0.13
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem",
+      "lat": 31.78,
+      "lon": 35.23,
+      "group": "early",
+      "detail": "Starting point from which the apostles’ message and earliest writings spread."
+    },
+    {
+      "name": "Pella",
+      "lat": 32.45,
+      "lon": 35.61,
+      "group": "early",
+      "detail": "Refuge east of the Jordan where early Christians fled before the fall of Jerusalem in AD 70."
+    },
+    {
+      "name": "Antioch",
+      "lat": 36.2,
+      "lon": 36.16,
+      "group": "early",
+      "detail": "Early church center in Syria, linked with Syriac Christianity and the Antiochian tradition."
+    },
+    {
+      "name": "Alexandria",
+      "lat": 31.2,
+      "lon": 29.92,
+      "group": "early",
+      "detail": "Home of the Greek Septuagint tradition, early Christian scholarship and Origen’s early teaching."
+    },
+    {
+      "name": "Caesarea",
+      "lat": 32.5,
+      "lon": 34.89,
+      "group": "early",
+      "detail": "Where Origen later taught and where Eusebius served as bishop and historian."
+    },
+    {
+      "name": "Constantinople",
+      "lat": 41.01,
+      "lon": 28.98,
+      "group": "early",
+      "detail": "Its growing churches were to receive the 50 copies of Scripture Constantine requested in AD 331."
+    },
+    {
+      "name": "Qumran",
+      "lat": 31.74,
+      "lon": 35.46,
+      "group": "early",
+      "detail": "Caves near the Dead Sea where ancient Hebrew scrolls were discovered starting in 1947."
+    },
+    {
+      "name": "Bethlehem",
+      "lat": 31.7,
+      "lon": 35.2,
+      "group": "early",
+      "detail": "Where Jerome translated much of the Latin Vulgate."
+    },
+    {
+      "name": "St. Catherine’s Monastery, Sinai",
+      "lat": 28.56,
+      "lon": 33.98,
+      "group": "manuscripts",
+      "detail": "Greek Orthodox monastery at Mount Sinai where Codex Sinaiticus was kept and retrieved in 1844 and 1859."
+    },
+    {
+      "name": "Vatican Library, Rome",
+      "lat": 41.9,
+      "lon": 12.45,
+      "group": "manuscripts",
+      "detail": "Has housed Codex Vaticanus since at least its 1481 catalog."
+    },
+    {
+      "name": "Leipzig",
+      "lat": 51.34,
+      "lon": 12.37,
+      "group": "manuscripts",
+      "detail": "University library holding 43 leaves of Codex Sinaiticus brought by Tischendorf."
+    },
+    {
+      "name": "St. Petersburg",
+      "lat": 59.93,
+      "lon": 30.32,
+      "group": "manuscripts",
+      "detail": "Held most of Codex Sinaiticus in the imperial library before its sale to Britain in 1933."
+    },
+    {
+      "name": "London & Westminster",
+      "lat": 51.51,
+      "lon": -0.13,
+      "group": "manuscripts",
+      "detail": "The British Library holds most of Codex Sinaiticus; Westminster hosted King James translation teams."
+    },
+    {
+      "name": "Lutterworth",
+      "lat": 52.46,
+      "lon": -1.2,
+      "group": "translations",
+      "detail": "Parish where John Wycliffe served while his circle produced the first complete English Bible."
+    },
+    {
+      "name": "Basel",
+      "lat": 47.56,
+      "lon": 7.59,
+      "group": "translations",
+      "detail": "Where Erasmus published his 1516 printed Greek New Testament."
+    },
+    {
+      "name": "Wittenberg",
+      "lat": 51.87,
+      "lon": 12.65,
+      "group": "translations",
+      "detail": "Martin Luther’s city, center of his German Bible translation."
+    },
+    {
+      "name": "Antwerp",
+      "lat": 51.22,
+      "lon": 4.4,
+      "group": "translations",
+      "detail": "Key printing port from which William Tyndale’s English New Testament reached England."
+    },
+    {
+      "name": "Geneva",
+      "lat": 46.2,
+      "lon": 6.14,
+      "group": "translations",
+      "detail": "Home of the 1560 Geneva Bible, the first English Bible with numbered verses."
+    },
+    {
+      "name": "Reims",
+      "lat": 49.26,
+      "lon": 4.03,
+      "group": "translations",
+      "detail": "Where Gregory Martin’s Douay-Rheims New Testament was published in 1582."
+    },
+    {
+      "name": "Hampton Court Palace",
+      "lat": 51.4,
+      "lon": -0.34,
+      "group": "translations",
+      "detail": "Site of the 1604 conference where King James authorized a new English translation."
+    },
+    {
+      "name": "Cambridge",
+      "lat": 52.2,
+      "lon": 0.12,
+      "group": "manuscripts",
+      "detail": "Hosted King James translators in 1604–1611 and later Westcott and Hort’s work in the 1800s."
+    }
+  ]
+}
