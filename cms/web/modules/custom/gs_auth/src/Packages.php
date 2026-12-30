@@ -5,15 +5,21 @@ declare(strict_types=1);
 namespace Drupal\gs_auth;
 
 /**
- * The persona layer packages (names and prices are TEST placeholders until Lee picks them).
+ * The persona layer packages.
  *
- * "locked" lists the layer keys a package unlocks; a trailing * matches a prefix.
+ * Names and prices are TEST placeholders until Lee picks them.
+ *
+ * "locked" lists the layer keys a package unlocks; a trailing * matches a
+ * prefix.
  * Layers not listed in any package stay open to everyone with no sign-in.
  */
 final class Packages {
 
   public const ALL_PLAN = 'member-all-packages';
 
+  /**
+   * The package catalog.
+   */
   public static function all(): array {
     return [
       'home' => [
@@ -29,7 +35,16 @@ final class Packages {
         'personas' => 'Ham, SDR and mesh hobbyists, Meshtastic and MeshCore users',
         'free_with_signin' => FALSE,
         'links' => ['PyrateRadio guides' => '/wiki/pyrateradio-home'],
-        'locked' => ['stream', 'amfm', 'mesh', 'community-*', 'sdr-*', 'jamming', 'cp-superdarn-radars', 'cp-global-ionosonde-network'],
+        'locked' => [
+          'stream',
+          'amfm',
+          'mesh',
+          'community-*',
+          'sdr-*',
+          'jamming',
+          'cp-superdarn-radars',
+          'cp-global-ionosonde-network',
+        ],
       ],
       'response' => [
         'label' => 'Emergency Response & Public Safety',
@@ -37,28 +52,71 @@ final class Packages {
         'personas' => 'County emergency managers, EMS, fire, police and sheriff, volunteer responders',
         'free_with_signin' => FALSE,
         'note' => 'Surveillance and camera layers are county-level aggregates. They never identify individuals and are never targeted by race.',
-        'locked' => ['alpr-cameras', 'alpr-agencies', 'atlas-*', 'cctv-cameras', 'speed-cameras', 'jails-prisons', 'epa-tri', 'powerlines', 'wfigs-incidents', 'emergency-sirens'],
+        'locked' => [
+          'alpr-cameras',
+          'alpr-agencies',
+          'atlas-*',
+          'cctv-cameras',
+          'speed-cameras',
+          'jails-prisons',
+          'epa-tri',
+          'powerlines',
+          'wfigs-incidents',
+          'emergency-sirens',
+        ],
       ],
       'roads' => [
         'label' => 'Roads, Fleet & Logistics',
         'plan' => 'pkg-roads',
         'personas' => 'Fleet dispatchers, OTR truckers, local fleet drivers',
         'free_with_signin' => FALSE,
-        'locked' => ['speed-cameras', 'alpr-cameras', 'cctv-cameras', 'bts-ports', 'nohrsc-depth', 'nohrsc-swe', 'powerlines'],
+        'locked' => [
+          'speed-cameras',
+          'alpr-cameras',
+          'cctv-cameras',
+          'bts-ports',
+          'nohrsc-depth',
+          'nohrsc-swe',
+          'powerlines',
+        ],
       ],
       'sky' => [
         'label' => 'Sky, Space & Newsroom',
         'plan' => 'pkg-sky',
         'personas' => 'Newsroom researchers, aviation and space fans, IT, SRE and NOC staff',
         'free_with_signin' => FALSE,
-        'locked' => ['ntsb-aviation-accidents', 'faa-ats', 'faa-navaids', 'faa-uas-nofly', 'cp-global-space-centers-launch-sites', 'launches', 'ukout', 'caout', 'auout', 'inetglobal', 'cp-global-submarine-cable-landings', 'bases', 'alpr-cameras', 'alpr-agencies', 'jamming'],
+        'locked' => [
+          'ntsb-aviation-accidents',
+          'faa-ats',
+          'faa-navaids',
+          'faa-uas-nofly',
+          'cp-global-space-centers-launch-sites',
+          'launches',
+          'ukout',
+          'caout',
+          'auout',
+          'inetglobal',
+          'cp-global-submarine-cable-landings',
+          'bases',
+          'alpr-cameras',
+          'alpr-agencies',
+          'jamming',
+        ],
       ],
       'classroom' => [
         'label' => 'Classroom & Earth History',
         'plan' => '',
         'personas' => 'Teachers and students',
         'free_with_signin' => TRUE,
-        'locked' => ['usgs-plates', 'cp-global-plate-tectonics', 'worldpop', 'cp-ancient-*', 'cp-global-ancient-*', 'cp-classic-european-castles', 'cp-ghost-towns-of-the-united-states'],
+        'locked' => [
+          'usgs-plates',
+          'cp-global-plate-tectonics',
+          'worldpop',
+          'cp-ancient-*',
+          'cp-global-ancient-*',
+          'cp-classic-european-castles',
+          'cp-ghost-towns-of-the-united-states',
+        ],
       ],
     ];
   }
@@ -94,14 +152,28 @@ final class Packages {
   }
 
   /**
-   * App data URLs for locked layers (path prefixes, matched before the CMS proxies them).
+   * App data URLs for locked layers.
    *
-   * Caddy sends these paths through /gs-front/authz first. Layers whose data comes
-   * straight from a third party in the browser can only be locked in the globe's buttons.
+   * Path prefixes, matched before the CMS proxies them.
+   *
+   * Caddy sends these paths through /gs-front/authz first. Layers whose data
+   * comes straight from a third party in the browser can only be locked in the
+   * globe's buttons.
    */
   public static function dataPaths(): array {
     $atlas = [];
-    foreach (['body-worn-cameras', 'camera-registries', 'cell-site-simulators', 'drones', 'face-recognition', 'fusion-centers', 'gunshot-detection', 'investigative-platforms', 'predictive-policing', 'real-time-crime-centers'] as $f) {
+    foreach ([
+      'body-worn-cameras',
+      'camera-registries',
+      'cell-site-simulators',
+      'drones',
+      'face-recognition',
+      'fusion-centers',
+      'gunshot-detection',
+      'investigative-platforms',
+      'predictive-policing',
+      'real-time-crime-centers',
+    ] as $f) {
       $atlas['/layers-data/alpr/' . $f . '.json'] = 'atlas-' . $f;
     }
     return $atlas + [
@@ -149,9 +221,11 @@ final class Packages {
     return $hit;
   }
 
+  /**
+   * Whether package gating is enforced (fails closed; see GatingSwitch).
+   */
   public static function gatingEnforced(): bool {
-    $v = getenv('GS_GATING_ENFORCED');
-    return $v !== FALSE && in_array(strtolower(trim((string) $v)), ['1', 'true', 'on', 'yes'], TRUE);
+    return GatingSwitch::enforced();
   }
 
 }
