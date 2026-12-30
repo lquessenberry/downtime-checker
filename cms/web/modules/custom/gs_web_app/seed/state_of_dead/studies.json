@@ -1,0 +1,624 @@
+{
+  "category": {
+    "id": "state-of-the-dead",
+    "label": "State of the Dead?",
+    "intro": "What does the Bible actually teach happens when a person dies? Walk through the clear KJV Scriptures showing that humans are mortal whole beings, death is an unconscious sleep in the grave, and believers receive immortality together at the resurrection when Christ returns."
+  },
+  "labels": {
+    "category_title": "State of the Dead?",
+    "step_through": "KJV Verse Step-Through",
+    "timeline_title": "Historical Timeline",
+    "commonly_taught": "What Is Commonly Taught — Answered from Scripture",
+    "scripture_shows": "What Scripture Teaches",
+    "sources_title": "Historical & Scriptural Sources",
+    "salvation_kicker": "HOPE OF THE RESURRECTION",
+    "salvation_title": "What must I do to be saved?",
+    "salvation_body": "Eternal life is not an automatic possession of a disembodied soul — it is the free gift of God through Jesus Christ, received by faith and realized in full at the resurrection morning.",
+    "salvation_cta": "Open the Salvation Study →"
+  },
+  "studies": [
+    {
+      "id": "sd-living-soul",
+      "title": "Breath, Dust, and the Living Soul",
+      "category": "state-of-the-dead",
+      "group": "Biblical Teaching",
+      "sub": "Genesis 2:7 · Ecclesiastes 12:7 · Ezekiel 18:4 · 1 Timothy 6:15–16",
+      "order": 1,
+      "picture": "sd-breath-of-life.webp",
+      "desc": "In Scripture, a human does not \"have\" a separate immortal soul — dust plus the breath of life becomes a living soul, and at death that union reverses.",
+      "intro": "The Bible begins in a garden of life and closes Genesis with \"a coffin in Egypt\" (Gen 50:26). To understand death, Scripture starts at Creation: God formed man from the dust of the ground and breathed into his nostrils the breath of life, and man \"became a living soul\" (Gen 2:7). Just as wooden planks joined with nails make a box, when the nails and planks are separated the box ceases to exist — it does not float away somewhere else.",
+      "passages": [
+        {
+          "ref": "Genesis 2:7",
+          "text": "And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul.",
+          "note": "Notice the exact wording: God did not put a pre-existing immortal soul into man. Dust of the ground + breath of life = a living soul (Hebrew: nephesh)."
+        },
+        {
+          "ref": "Ecclesiastes 12:7",
+          "text": "Then shall the dust return to the earth as it was: and the spirit shall return unto God who gave it.",
+          "note": "At death, creation runs in reverse: the body returns to dust, and the \"spirit\" (Hebrew: ruach — breath/life-power, cf. Job 27:3) returns to God who gave it. The breath is not a conscious ghost."
+        },
+        {
+          "ref": "Ezekiel 18:4",
+          "text": "Behold, all souls are mine; as the soul of the father, so also the soul of the son is mine: the soul that sinneth, it shall die.",
+          "note": "Scripture states plainly that souls are mortal and can die — contradicting the claim that every human soul is inherently immortal."
+        },
+        {
+          "ref": "1 Timothy 6:15–16",
+          "text": "Who is the blessed and only Potentate, the King of kings, and Lord of lords; Who only hath immortality, dwelling in the light which no man can approach unto;",
+          "note": "God alone inherently possesses immortality. Human beings are mortal and receive immortality only as a gift through Christ at the resurrection (1 Cor 15:53–54; John 3:16)."
+        }
+      ],
+      "meaning": "Biblical anthropology sees a human being as an indivisible whole: body animated by God's breath of life. Never once in all 66 books of the Bible do the words \"immortal soul\" appear. Immortality belongs to God alone (1 Tim 6:16) and is granted to believers through Jesus Christ at the resurrection.",
+      "commonly_taught": "It is commonly taught that every person possesses an inherently immortal, conscious soul that separates from the body at the moment of death and goes immediately to heaven or to hell.",
+      "scripture_answer": "Scripture teaches that man became a living soul by the union of dust and the breath of life (Gen 2:7), that \"the soul that sinneth, it shall die\" (Ezek 18:4), and that God \"only hath immortality\" (1 Tim 6:16). At death, the breath returns to God and the whole person rests in the grave until Christ calls the dead forth (John 5:28–29).",
+      "timeline": [
+        {
+          "date": "Creation",
+          "title": "Dust + Breath = Living Soul",
+          "place": "Eden",
+          "lat": 31,
+          "lon": 46,
+          "summary": "God forms Adam from dust and breathes the breath of life; man becomes a living soul (Gen 2:7). The serpent introduces the first denial of death: \"Ye shall not surely die\" (Gen 3:4)."
+        },
+        {
+          "date": "c. 950 BC",
+          "title": "Solomon Describes Death in Reverse",
+          "place": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "summary": "Ecclesiastes 12:7 explains death as the dust returning to the earth and the breath/spirit returning to God who gave it."
+        },
+        {
+          "date": "c. 592 BC",
+          "title": "Ezekiel Declares Souls Are Mortal",
+          "place": "Babylon (River Chebar)",
+          "lat": 32.536,
+          "lon": 44.421,
+          "summary": "Ezekiel 18:4, 20 affirms plainly: \"The soul that sinneth, it shall die.\""
+        },
+        {
+          "date": "c. AD 64",
+          "title": "Paul Writes That God Only Hath Immortality",
+          "place": "Macedonia / Ephesus",
+          "lat": 37.941,
+          "lon": 27.341,
+          "summary": "1 Timothy 6:15–16 declares that God alone inherently possesses immortality."
+        }
+      ],
+      "places": [
+        {
+          "name": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "note": "Where Solomon wrote Ecclesiastes 9:5–6 and 12:7."
+        },
+        {
+          "name": "Babylon (River Chebar)",
+          "lat": 32.536,
+          "lon": 44.421,
+          "note": "Where Ezekiel declared \"the soul that sinneth, it shall die\" (Ezek 18:4)."
+        },
+        {
+          "name": "Ephesus",
+          "lat": 37.941,
+          "lon": 27.341,
+          "note": "Church overseen by Timothy, recipient of 1 Timothy 6:15–16."
+        }
+      ],
+      "sources": "King James Version (1611): Genesis 2:7; 3:4, 22–24; Job 27:3; Ecclesiastes 12:7; Ezekiel 18:4, 20; 1 Timothy 6:15–16; James 2:26."
+    },
+    {
+      "id": "sd-death-as-sleep",
+      "title": "Death as a Sleep Until the Resurrection",
+      "category": "state-of-the-dead",
+      "group": "Biblical Teaching",
+      "sub": "Ecclesiastes 9:5–6 · Psalm 146:4 · Job 14:12–14 · Acts 2:29, 34",
+      "order": 2,
+      "picture": "sd-sleep-grave.webp",
+      "desc": "More than fifty times, the Old and New Testaments call death a dreamless, unconscious sleep in the grave — with no thoughts, memory, or consciousness until the resurrection.",
+      "intro": "From Job and David to Solomon, Peter, and Paul, Scripture speaks with one voice about what the dead experience in the grave: nothing. Death is a peaceful, unconscious sleep. The dead do not look down on their grieving families, do not praise God from the grave, and have not yet ascended to heaven — even righteous King David is still sleeping in his tomb awaiting the resurrection.",
+      "passages": [
+        {
+          "ref": "Ecclesiastes 9:5–6, 10",
+          "text": "For the living know that they shall die: but the dead know not any thing, neither have they any more a reward; for the memory of them is forgotten. Also their love, and their hatred, and their envy, is now perished... for there is no work, nor device, nor knowledge, nor wisdom, in the grave, whither thou goest.",
+          "note": "This could not be plainer: \"the dead know not any thing\" — no work, no plans, no knowledge, no emotion in the grave."
+        },
+        {
+          "ref": "Psalm 146:4",
+          "text": "His breath goeth forth, he returneth to his earth; in that very day his thoughts perish.",
+          "note": "Thinking stops the very day a person dies. Likewise Psalm 115:17 says, \"The dead praise not the LORD, neither any that go down into silence.\""
+        },
+        {
+          "ref": "Job 14:12–14",
+          "text": "So man lieth down, and riseth not: till the heavens be no more, they shall not awake, nor be raised out of their sleep. ... If a man die, shall he live again? all the days of my appointed time will I wait, till my change come.",
+          "note": "Job expects to sleep in the grave until the end of the age — waiting for the resurrection call (v. 15: \"Thou shalt call, and I will answer thee\")."
+        },
+        {
+          "ref": "Acts 2:29, 34",
+          "text": "Men and brethren, let me freely speak unto you of the patriarch David, that he is both dead and buried, and his sepulchre is with us unto this day. ... For David is not ascended into the heavens:",
+          "note": "At Pentecost, filled with the Holy Spirit, Peter explicitly states that King David — a man after God's own heart — had NOT ascended to heaven a thousand years after his death."
+        },
+        {
+          "ref": "1 Thessalonians 4:13–16",
+          "text": "But I would not have you to be ignorant, brethren, concerning them which are asleep, that ye sorrow not, even as others which have no hope. ... For the Lord himself shall descend from heaven with a shout... and the dead in Christ shall rise first:",
+          "note": "Paul comforts grieving Christians not by saying their loved ones are already in heaven, but by pointing to the day when Christ descends and wakes those who are asleep."
+        }
+      ],
+      "meaning": "Because death is an unconscious sleep, the next waking moment for a believer who dies in Christ is the resurrection morning — whether they died yesterday or three thousand years ago. There is no painful waiting, no watching loved ones suffer on earth, and no disembodied limbo.",
+      "commonly_taught": "At funerals it is commonly said that loved ones are \"looking down from heaven right now\" or praising God around the throne immediately upon death.",
+      "scripture_answer": "Scripture answers directly: \"the dead know not any thing\" (Eccl 9:5), \"in that very day his thoughts perish\" (Ps 146:4), \"the dead praise not the LORD\" (Ps 115:17), \"his sons come to honour, and he knoweth it not\" (Job 14:21), and \"David is not ascended into the heavens\" (Acts 2:34). Our hope is the resurrection when Jesus wakes His sleeping saints.",
+      "timeline": [
+        {
+          "date": "Patriarchal Era",
+          "title": "Job Calls Death a Sleep Until the End",
+          "place": "Land of Uz",
+          "lat": 30.328,
+          "lon": 35.444,
+          "summary": "Job writes that the dead lie down and do not awake out of their sleep \"till the heavens be no more\" (Job 14:12–14)."
+        },
+        {
+          "date": "c. 1000 BC",
+          "title": "David & the Psalms on the Silence of Death",
+          "place": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "summary": "Psalm 6:5, 13:3, 115:17, and 146:4 describe death as sleep and silence where thoughts perish."
+        },
+        {
+          "date": "c. 950 BC",
+          "title": "Solomon Writes \"The Dead Know Not Any Thing\"",
+          "place": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "summary": "Ecclesiastes 9:5–6, 10 affirms there is no knowledge, work, or wisdom in the grave."
+        },
+        {
+          "date": "c. AD 31",
+          "title": "Peter Declares David Is Not in Heaven",
+          "place": "Jerusalem (Pentecost)",
+          "lat": 31.778,
+          "lon": 35.235,
+          "summary": "In Acts 2:29, 34, Peter points to David's tomb and states plainly that David has not ascended into the heavens."
+        },
+        {
+          "date": "c. AD 51",
+          "title": "Paul Comforts Believers Concerning \"Them Which Are Asleep\"",
+          "place": "Thessalonica, Greece",
+          "lat": 40.64,
+          "lon": 22.944,
+          "summary": "1 Thessalonians 4:13–17 places the reunion of believers at Christ's descent from heaven."
+        }
+      ],
+      "places": [
+        {
+          "name": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "note": "Site of David's tomb and Peter's Pentecost sermon (Acts 2:29, 34)."
+        },
+        {
+          "name": "Thessalonica, Greece",
+          "lat": 40.64,
+          "lon": 22.944,
+          "note": "Recipients of 1 Thessalonians 4:13–17 on those asleep in Christ."
+        }
+      ],
+      "sources": "King James Version (1611): Job 14:12–15, 21; Psalm 6:5; 13:3; 115:17; 146:4; Ecclesiastes 9:5–6, 10; Isaiah 38:18; Acts 2:29, 34; 1 Thessalonians 4:13–17."
+    },
+    {
+      "id": "sd-lazarus-bethany",
+      "title": "Jesus and Lazarus: \"Our Friend Lazarus Sleepeth\"",
+      "category": "state-of-the-dead",
+      "group": "Biblical Teaching",
+      "sub": "John 11:11–14, 25–26, 43–44 · John 5:28–29 · John 6:39–40",
+      "order": 3,
+      "picture": "sd-lazarus-tomb.webp",
+      "desc": "Jesus Himself called Lazarus's death \"sleep,\" called him out of the tomb (not down from heaven), and promised that all in the graves will hear His voice at the last day.",
+      "intro": "When Jesus' close friend Lazarus died in Bethany, Jesus gave the clearest New Testament demonstration of what death is. He called it \"sleep,\" explained plainly \"Lazarus is dead,\" and four days later called Lazarus out of the rock-cut tomb — not back down from paradise. And Lazarus never told a single story of visiting heaven, because he had been sleeping.",
+      "passages": [
+        {
+          "ref": "John 11:11–14",
+          "text": "{{Our friend Lazarus sleepeth; but I go, that I may awake him out of sleep.}} Then said his disciples, Lord, if he sleep, he shall do well. Howbeit Jesus spake of his death: but they thought that he had spoken of taking of rest in sleep. Then said Jesus unto them plainly, {{Lazarus is dead.}}",
+          "note": "Jesus' own chosen word for death is \"sleep\" — a state from which He awakens His friends by His voice."
+        },
+        {
+          "ref": "John 11:24–25",
+          "text": "Martha saith unto him, I know that he shall rise again in the resurrection at the last day. Jesus said unto her, {{I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:}}",
+          "note": "Notice Martha's biblical faith: she did NOT say \"I know Lazarus is in heaven now\" — she said \"I know that he shall rise again in the resurrection at the last day.\""
+        },
+        {
+          "ref": "John 11:43–44",
+          "text": "And when he thus had spoken, he cried with a loud voice, {{Lazarus, come forth.}} And he that was dead came forth, bound hand and foot with graveclothes:",
+          "note": "Jesus called Lazarus OUT of the tomb, not down from heaven. If Lazarus had been enjoying paradise for four days, pulling him back into a mortal, sinful world would have been a loss rather than a mercy."
+        },
+        {
+          "ref": "John 5:28–29",
+          "text": "{{Marvel not at this: for the hour is coming, in the which all that are in the graves shall hear his voice, And shall come forth; they that have done good, unto the resurrection of life; and they that have done evil, unto the resurrection of damnation.}}",
+          "note": "Where are the dead? Jesus says plainly: \"in the graves\" — awaiting the hour when they hear His voice and come forth to the resurrection."
+        },
+        {
+          "ref": "John 6:39–40",
+          "text": "{{And this is the Father's will which hath sent me, that of all which he hath given me I should lose nothing, but should raise it up again at the last day.}}",
+          "note": "Four times in John 6 (vv. 39, 40, 44, 54), Jesus repeats the exact timing of the believer's resurrection: \"at the last day.\""
+        }
+      ],
+      "meaning": "Jesus' teaching in the Gospel of John is completely consistent: the dead are \"in the graves\" (John 5:28), death is \"sleep\" (John 11:11), and believers are raised up \"at the last day\" (John 6:39–40, 44, 54). Scripture notes only a few rare special exceptions taken to heaven (Enoch, Elijah, Moses, and the special resurrection of Matthew 27:52–53), while the vast majority rest in the grave until the last day.",
+      "commonly_taught": "It is commonly assumed that Lazarus's soul had already gone to heaven for four days and that believers bypass the grave altogether.",
+      "scripture_answer": "Jesus never spoke of calling Lazarus's soul down from heaven; He said \"Our friend Lazarus sleepeth\" and cried \"Lazarus, come forth\" into the tomb. And in John 5:28–29, Jesus placed \"all that are in the graves\" in the tombs until His voice calls them forth at the last day.",
+      "timeline": [
+        {
+          "date": "c. AD 29",
+          "title": "Jesus Teaches \"All in the Graves\"",
+          "place": "Jerusalem",
+          "lat": 31.778,
+          "lon": 35.236,
+          "summary": "In John 5:28–29, Jesus declares that all who are in the graves will hear His voice and come forth."
+        },
+        {
+          "date": "c. AD 30",
+          "title": "Four Promises of \"the Last Day\"",
+          "place": "Capernaum, Galilee",
+          "lat": 32.881,
+          "lon": 35.575,
+          "summary": "In the synagogue at Capernaum (John 6:39, 40, 44, 54), Jesus four times promises to raise believers up \"at the last day.\""
+        },
+        {
+          "date": "c. AD 31",
+          "title": "Raising of Lazarus at Bethany",
+          "place": "Bethany, Judea",
+          "lat": 31.771,
+          "lon": 35.261,
+          "summary": "Jesus calls Lazarus's death \"sleep\" and calls him forth from his rock-cut tomb after four days (John 11:11–44)."
+        }
+      ],
+      "places": [
+        {
+          "name": "Bethany, Judea",
+          "lat": 31.771,
+          "lon": 35.261,
+          "note": "Home of Mary, Martha, and Lazarus; site of John 11."
+        },
+        {
+          "name": "Capernaum, Galilee",
+          "lat": 32.881,
+          "lon": 35.575,
+          "note": "Where Jesus promised four times to raise believers \"at the last day\" (John 6)."
+        },
+        {
+          "name": "Jerusalem",
+          "lat": 31.778,
+          "lon": 35.236,
+          "note": "Where Jesus spoke John 5:28–29."
+        }
+      ],
+      "sources": "King James Version (1611): John 5:28–29; John 6:39–40, 44, 54; John 11:11–14, 24–26, 43–44; Matthew 27:52–53."
+    },
+    {
+      "id": "sd-hard-texts",
+      "title": "Commonly Misunderstood Texts Answered from Scripture",
+      "category": "state-of-the-dead",
+      "group": "Hard Passages",
+      "sub": "Luke 23:43 · 1 Samuel 28 · 2 Cor 5:8 · Phil 1:23 · Rev 6:9 · Luke 16",
+      "order": 4,
+      "picture": "sd-endor-cave.webp",
+      "desc": "Examining the handful of texts most often used to argue for going straight to heaven or hell — including the thief on the cross, Saul at Endor, 2 Corinthians 5:8, and the Rich Man and Lazarus.",
+      "intro": "When comparing Scripture with Scripture, the handful of passages commonly cited for immediate consciousness after death harmonize completely with the rest of the Bible once their language, punctuation, and context are read carefully. Equally important, Scripture warns that fallen angels can impersonate the dead to deceive people (1 Sam 28; Isa 8:19–20; Rev 16:14).",
+      "passages": [
+        {
+          "ref": "Luke 23:43 & John 20:17 (Thief on the Cross)",
+          "text": "{{Verily I say unto thee to day, shalt thou be with me in paradise.}} — Compare John 20:17: {{Touch me not; for I am not yet ascended to my Father:}}",
+          "note": "The original Greek manuscripts had NO punctuation marks; translators added the comma centuries later. On Sunday morning — three days after Friday — Jesus told Mary He had NOT YET ascended to His Father (John 20:17). Placing the pause after \"today\" (\"I tell you today, you will be with me in paradise\") harmonizes Luke 23:43 with John 20:17 and the rest of Scripture."
+        },
+        {
+          "ref": "1 Samuel 28 & Isaiah 8:19–20 (Saul at Endor)",
+          "text": "And when they shall say unto you, Seek unto them that have familiar spirits, and unto wizards that peep, and that mutter: should not a people seek unto their God? for the living to the dead? To the law and to the testimony: if they speak not according to this word, it is because there is no light in them.",
+          "note": "God had already refused to answer Saul (1 Sam 28:6) and strictly forbade consulting mediums (Deut 18:10–12). A medium could not summon a righteous prophet against God's will; the apparition at Endor was a deceiving spirit impersonating Samuel, driving Saul to despair (cf. Rev 16:14: \"spirits of devils, working miracles\")."
+        },
+        {
+          "ref": "2 Corinthians 5:1–8 & Philippians 1:21–24",
+          "text": "For we know that if our earthly house of this tabernacle were dissolved, we have a building of God... Not for that we would be unclothed, but clothed upon, that mortality might be swallowed up of life. (2 Cor 5:1, 4)",
+          "note": "Paul explicitly says in 2 Cor 5:4 that he does NOT want to be \"unclothed\" (disembodied), but \"clothed upon\" with the resurrection body when \"mortality might be swallowed up of life\" (matching 1 Cor 15:54!). And in Phil 1:23, because sleep has no awareness of time, Paul's next conscious moment after departing is being with Christ at His return."
+        },
+        {
+          "ref": "Genesis 35:18 · Revelation 6:9–11 · 1 Peter 3:18–20",
+          "text": "And the LORD said, What hast thou done? the voice of thy brother's blood crieth unto me from the ground. (Genesis 4:10)",
+          "note": "In Gen 35:18, Rachel's \"soul\" (nephesh) departing simply means her life/breath expired (she died). In Rev 6:9–11, \"souls under the altar\" crying out is symbolic imagery just like Abel's blood crying from the ground (Gen 4:10). And in 1 Pet 3:18–20, Christ by His Spirit preached through Noah to people who were alive in Noah's day (\"when once the longsuffering of God waited in the days of Noah\"), not to ghosts in a literal prison."
+        },
+        {
+          "ref": "Luke 16:19–31 (The Rich Man and Lazarus)",
+          "text": "{{And he said unto him, If they hear not Moses and the prophets, neither will they be persuaded, though one rose from the dead.}}",
+          "note": "Spoken as the fifth in a string of parables in Luke 15–16, this story uses vivid figurative imagery (all the saved fitting in \"Abraham's bosom,\" a drop of water on a fingertip cooling a tongue in flames, shouting across a gulf) to teach that wealth does not save and that ignoring Scripture leaves no second chance after death — not to give a literal map of heaven and hell."
+        }
+      ],
+      "meaning": "Every single \"hard text\" makes clear, consistent sense when read in its own grammatical and biblical context — without overturning fifty plain verses that say \"the dead know not any thing\" and \"the dead in Christ shall rise first\" at Christ's return. Testing every experience and tradition by \"the law and the testimony\" (Isa 8:20) also guards believers against end-time spiritualist deceptions (Rev 16:14; 1 Tim 4:1).",
+      "commonly_taught": "Passages like Luke 23:43, 2 Corinthians 5:8, Philippians 1:23, Revelation 6:9, and Luke 16:19–31 are commonly quoted as standalone proof that people go straight to heaven or hell the moment they die.",
+      "scripture_answer": "Scripture does not contradict itself. Luke 23:43 had no Greek comma and must agree with John 20:17 (Jesus had not ascended by Sunday). 2 Corinthians 5:4 explicitly rejects being \"unclothed\" in favor of resurrection clothing. Revelation 6:9 uses the same symbolic language as Abel's blood in Genesis 4:10. And Luke 16:19–31 is a parable warning the living to heed Moses and the prophets before death.",
+      "timeline": [
+        {
+          "date": "c. 1700 BC",
+          "title": "Rachel's Life Departs Near Bethlehem",
+          "place": "Bethlehem / Ephrath",
+          "lat": 31.705,
+          "lon": 35.202,
+          "summary": "Genesis 35:18 uses Hebrew nephesh (life/breath) for Rachel dying in childbirth — not a disembodied ghost."
+        },
+        {
+          "date": "c. 1010 BC",
+          "title": "King Saul Consults the Medium at Endor",
+          "place": "Endor, Jezreel Valley",
+          "lat": 32.636,
+          "lon": 35.38,
+          "summary": "After God refuses to answer him, Saul visits a medium (1 Sam 28), illustrating Scripture's warning against deceiving spirits impersonating the dead."
+        },
+        {
+          "date": "c. 730 BC",
+          "title": "Isaiah Warns Against Consulting the Dead",
+          "place": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "summary": "Isaiah 8:19–20 asks, \"Should not a people seek unto their God? for the living to the dead? To the law and to the testimony!\""
+        },
+        {
+          "date": "c. AD 31",
+          "title": "Parable of the Rich Man & Promise on the Cross",
+          "place": "Perea & Golgotha, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.23,
+          "summary": "Jesus teaches the parable in Luke 16:19–31, promises the dying thief paradise (Luke 23:43), and tells Mary on Sunday morning He has not yet ascended to the Father (John 20:17)."
+        },
+        {
+          "date": "c. AD 56–62",
+          "title": "Paul Writes 2 Corinthians 5 & Philippians 1",
+          "place": "Macedonia & Rome",
+          "lat": 41.902,
+          "lon": 12.454,
+          "summary": "Paul longs to be \"clothed upon\" with immortality at the resurrection (2 Cor 5:4) and looks forward to waking in Christ's presence."
+        }
+      ],
+      "places": [
+        {
+          "name": "Endor, Jezreel Valley",
+          "lat": 32.636,
+          "lon": 35.38,
+          "note": "Site of 1 Samuel 28 where Saul consulted a medium."
+        },
+        {
+          "name": "Bethlehem / Ephrath",
+          "lat": 31.705,
+          "lon": 35.202,
+          "note": "Where Rachel died (Genesis 35:18)."
+        },
+        {
+          "name": "Jerusalem (Golgotha)",
+          "lat": 31.778,
+          "lon": 35.23,
+          "note": "Where Jesus spoke Luke 23:43 and John 20:17."
+        },
+        {
+          "name": "Rome, Italy",
+          "lat": 41.902,
+          "lon": 12.454,
+          "note": "Where Paul wrote Philippians 1:21–24."
+        }
+      ],
+      "sources": "King James Version (1611): Genesis 4:10; 35:18; Deuteronomy 18:10–12; 1 Samuel 28; Isaiah 8:19–20; Luke 16:19–31; Luke 23:43; John 20:17; 2 Corinthians 5:1–8; Philippians 1:21–24; 1 Timothy 4:1; 1 Peter 3:18–20; Revelation 6:9–11; 16:14."
+    },
+    {
+      "id": "sd-resurrection-morning",
+      "title": "The Resurrection Morning & Immortality at Christ's Return",
+      "category": "state-of-the-dead",
+      "group": "Biblical Hope",
+      "sub": "1 Corinthians 15:22–23, 51–55 · 1 Thessalonians 4:16–17 · Revelation 22:12",
+      "order": 5,
+      "picture": "sd-resurrection-morning.webp",
+      "desc": "Paul calls the resurrection — not death — the moment when \"this mortal must put on immortality\" and believers receive their reward together at Christ's return.",
+      "intro": "If believers went straight to heaven at death and already received their eternal reward, Paul's entire chapter on the resurrection (1 Corinthians 15) would lose its point. Instead, Paul states plainly: if there is no resurrection, \"then they also which are fallen asleep in Christ are perished\" (1 Cor 15:18). Immortality and reward are given together at the resurrection morning when Christ returns.",
+      "passages": [
+        {
+          "ref": "1 Corinthians 15:22–23",
+          "text": "For as in Adam all die, even so in Christ shall all be made alive. But every man in his own order: Christ the firstfruits; afterward they that are Christ's at his coming.",
+          "note": "Here is the exact biblical order and timing: believers are made alive \"at his coming\" — not one by one at the moment of death."
+        },
+        {
+          "ref": "1 Corinthians 15:51–54",
+          "text": "Behold, I shew you a mystery; We shall not all sleep, but we shall all be changed, In a moment, in the twinkling of an eye, at the last trump: for the trumpet shall sound, and the dead shall be raised incorruptible, and we shall be changed. For this corruptible must put on incorruption, and this mortal must put on immortality.",
+          "note": "When do believers put on immortality? Not at birth, and not at death — \"at the last trump\" when the dead are raised!"
+        },
+        {
+          "ref": "Revelation 22:12",
+          "text": "{{And, behold, I come quickly; and my reward is with me, to give every man according as his work shall be.}}",
+          "note": "Christ brings His reward WITH Him when He comes — confirming that rewards are not handed out at death beforehand."
+        },
+        {
+          "ref": "2 Timothy 4:8",
+          "text": "Henceforth there is laid up for me a crown of righteousness, which the Lord, the righteous judge, shall give me at that day: and not to me only, but unto all them also that love his appearing.",
+          "note": "Facing execution, Paul did not expect his crown on the day he died; he expected to receive it \"at that day\" — together with all who love Christ's appearing."
+        }
+      ],
+      "meaning": "The biblical hope is not escaping the body as a ghost, but the bodily resurrection and renewal of creation when Jesus Christ returns. Every generation of believers wakes together at the voice of the Son of God, clothed with immortality, to be forever with the Lord.",
+      "commonly_taught": "It is commonly taught that death itself is the doorway to eternal reward, making the future resurrection of the body a secondary afterthought.",
+      "scripture_answer": "Scripture makes the resurrection at Christ's coming the centerpiece of Christian hope: believers are made alive \"at his coming\" (1 Cor 15:23), put on immortality \"at the last trump\" (1 Cor 15:52–54), and receive their crown and reward \"at that day\" when Christ brings His reward with Him (2 Tim 4:8; Rev 22:12).",
+      "timeline": [
+        {
+          "date": "c. AD 31",
+          "title": "Christ Rises as the Firstfruits",
+          "place": "Jerusalem",
+          "lat": 31.781,
+          "lon": 35.23,
+          "summary": "Jesus rises bodily from the tomb on the third day, becoming \"the firstfruits of them that slept\" (1 Cor 15:20)."
+        },
+        {
+          "date": "c. AD 55",
+          "title": "Paul Writes the Resurrection Chapter",
+          "place": "Ephesus & Corinth",
+          "lat": 37.906,
+          "lon": 22.88,
+          "summary": "1 Corinthians 15 anchors Christian hope in the bodily resurrection and putting on immortality at the last trump."
+        },
+        {
+          "date": "c. AD 67",
+          "title": "Paul Awaits His Crown \"At That Day\"",
+          "place": "Rome, Italy",
+          "lat": 41.902,
+          "lon": 12.454,
+          "summary": "In 2 Timothy 4:8, Paul looks ahead to receiving his crown at Christ's appearing."
+        },
+        {
+          "date": "c. AD 95",
+          "title": "\"My Reward Is With Me\"",
+          "place": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "summary": "Revelation 22:12 closes Scripture with Christ's promise to bring His reward with Him when He comes."
+        }
+      ],
+      "places": [
+        {
+          "name": "Jerusalem",
+          "lat": 31.781,
+          "lon": 35.23,
+          "note": "Site of Christ's bodily resurrection (1 Cor 15:20)."
+        },
+        {
+          "name": "Corinth, Greece",
+          "lat": 37.906,
+          "lon": 22.88,
+          "note": "Recipients of 1 Corinthians 15."
+        },
+        {
+          "name": "Rome, Italy",
+          "lat": 41.902,
+          "lon": 12.454,
+          "note": "Where Paul wrote 2 Timothy 4:8."
+        },
+        {
+          "name": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "note": "Where Revelation 22:12 was recorded."
+        }
+      ],
+      "sources": "King James Version (1611): 1 Corinthians 15:18–23, 51–55; 1 Thessalonians 4:13–17; 2 Timothy 4:8; Revelation 1:18; 22:12."
+    },
+    {
+      "id": "sd-historical-origins",
+      "title": "Where Did the Immortal Soul Teaching Come From?",
+      "category": "state-of-the-dead",
+      "group": "History",
+      "sub": "Genesis 3:4 · Plato's Phaedo · Lateran Council (1513) · Luther & Tyndale",
+      "order": 6,
+      "picture": "sd-reformation-study.webp",
+      "desc": "Trace how Greek philosophy's immortal soul entered Christian tradition — and how Protestant Reformers like William Tyndale and Martin Luther answered it from Scripture.",
+      "intro": "If the Bible never uses the phrase \"immortal soul\" and calls death a sleep over fifty times, where did the popular belief in an inherently immortal soul come from? History gives a clear trail: from the serpent's claim in Eden (\"Ye shall not surely die,\" Gen 3:4), through ancient Egyptian and Greek philosophy (especially Plato's Phaedo, c. 399 BC), into medieval church dogma (the Fifth Lateran Council of 1513) — where Reformers like Martin Luther and William Tyndale challenged it directly from Scripture.",
+      "passages": [
+        {
+          "ref": "Genesis 3:3–4",
+          "text": "God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die. And the serpent said unto the woman, Ye shall not surely die:",
+          "note": "The very first contradiction of God's Word in history was the claim that humans do not really die."
+        },
+        {
+          "ref": "Colossians 2:8",
+          "text": "Beware lest any man spoil you through philosophy and vain deceit, after the tradition of men, after the rudiments of the world, and not after Christ.",
+          "note": "Paul explicitly warned early believers against blending pagan Greek philosophy into the gospel."
+        },
+        {
+          "ref": "Genesis 3:22",
+          "text": "And the LORD God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever:",
+          "note": "God barred fallen humanity from the Tree of Life specifically so sinners would NOT live forever in sin — proving eternal life is conditional on Christ, not inherent."
+        },
+        {
+          "ref": "Romans 6:23",
+          "text": "For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.",
+          "note": "Notice the contrast: sin's wage is DEATH (not eternal life in torment), while eternal life is a GIFT given only through Jesus Christ."
+        }
+      ],
+      "meaning": "As Greek philosophy merged with post-apostolic Christian thought in Alexandria and Rome, Plato's concept of a naturally immortal soul gradually eclipsed the Bible's focus on the resurrection. In 1513, Pope Leo X's Fifth Lateran Council formally made the immortality of the soul church dogma. Within a decade, Martin Luther (in his 1522 letters and Ecclesiastes commentary) described death as a deep, dreamless sleep, and English Bible translator William Tyndale (1530) wrote to Sir Thomas More: \"In putting them in heaven, hell, and purgatory, you destroy the arguments wherewith Christ and Paul prove the resurrection.\" Modern biblical scholars such as Oscar Cullmann (1958) likewise recognized the sharp contrast between Greek immortality of the soul and biblical resurrection of the dead.",
+      "commonly_taught": "It is commonly assumed that the inherent immortality of the soul — and going immediately to heaven or hell at death — has always been an unquestioned biblical teaching.",
+      "scripture_answer": "Both Scripture and history show otherwise. The inherent immortality of the soul came from Plato and Greek philosophy, was formalized at the Fifth Lateran Council (1513), and was directly challenged by Reformers like William Tyndale and Martin Luther on the authority of Scripture (Gen 2:7; Eccl 9:5; 1 Cor 15; Rom 6:23).",
+      "timeline": [
+        {
+          "date": "Eden",
+          "title": "\"Ye Shall Not Surely Die\"",
+          "place": "Eden",
+          "lat": 31,
+          "lon": 46,
+          "summary": "In Genesis 3:4, the serpent contradicts God's warning of death, introducing the claim that humans cannot truly die."
+        },
+        {
+          "date": "c. 399 BC",
+          "title": "Plato's Phaedo Teaches the Immortal Soul",
+          "place": "Athens, Greece",
+          "lat": 37.984,
+          "lon": 23.728,
+          "summary": "Greek philosopher Plato argues that the soul is inherently immortal and trapped in the body as in a prison — a view later absorbed by Hellenistic thinkers."
+        },
+        {
+          "date": "c. AD 62",
+          "title": "Paul Warns Against Human Philosophy",
+          "place": "Rome / Colossae",
+          "lat": 37.787,
+          "lon": 29.261,
+          "summary": "In Colossians 2:8, Paul warns believers not to be carried away by human philosophy and tradition."
+        },
+        {
+          "date": "AD 1513",
+          "title": "Fifth Lateran Council Dogma",
+          "place": "Rome, Italy",
+          "lat": 41.902,
+          "lon": 12.454,
+          "summary": "Pope Leo X issues the bull Apostolici Regiminis, officially defining the natural immortality of the human soul as Roman Catholic dogma."
+        },
+        {
+          "date": "AD 1522–1530",
+          "title": "Martin Luther & William Tyndale Answer from Scripture",
+          "place": "Wittenberg & Antwerp",
+          "lat": 51.866,
+          "lon": 12.648,
+          "summary": "Luther writes that the dead sleep without awareness until the Last Day, and William Tyndale (1530) argues that sending souls straight to heaven, hell, or purgatory undermines Christ's and Paul's proof of the resurrection."
+        },
+        {
+          "date": "AD 1958",
+          "title": "Oscar Cullmann Highlights the Biblical Contrast",
+          "place": "Basel, Switzerland",
+          "lat": 47.559,
+          "lon": 7.589,
+          "summary": "New Testament scholar Oscar Cullmann publishes Immortality of the Soul or Resurrection of the Dead?, documenting the difference between Greek philosophy and New Testament resurrection hope."
+        }
+      ],
+      "places": [
+        {
+          "name": "Athens, Greece",
+          "lat": 37.984,
+          "lon": 23.728,
+          "note": "Where Plato taught the inherent immortality of the soul (Phaedo, c. 399 BC)."
+        },
+        {
+          "name": "Rome, Italy",
+          "lat": 41.902,
+          "lon": 12.454,
+          "note": "Fifth Lateran Council defined the immortality of the soul as dogma (1513)."
+        },
+        {
+          "name": "Wittenberg, Germany",
+          "lat": 51.866,
+          "lon": 12.648,
+          "note": "Where Martin Luther described death as a peaceful sleep awaiting the Last Day."
+        },
+        {
+          "name": "Antwerp, Belgium",
+          "lat": 51.219,
+          "lon": 4.402,
+          "note": "Where William Tyndale published his 1530 Answer to Sir Thomas More defending the biblical resurrection."
+        },
+        {
+          "name": "Basel, Switzerland",
+          "lat": 47.559,
+          "lon": 7.589,
+          "note": "Where Oscar Cullmann wrote Immortality of the Soul or Resurrection of the Dead? (1958)."
+        }
+      ],
+      "sources": "King James Version (1611): Genesis 3:3–4, 22; Romans 6:23; Colossians 2:8; 1 Corinthians 15. Historical works: Plato, Phaedo; Fifth Lateran Council, Apostolici Regiminis (1513); Martin Luther, Commentary on Ecclesiastes & Letter to Nicholas von Amsdorf (1522); William Tyndale, An Answer unto Sir Thomas More's Dialogue (1530); Oscar Cullmann, Immortality of the Soul or Resurrection of the Dead? (1958)."
+    }
+  ]
+}

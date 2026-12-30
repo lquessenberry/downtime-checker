@@ -406,3 +406,12 @@ gbh_secret_rapture:
     components/gbh-secret-rapture/gbh-secret-rapture.js: { attributes: { defer: true } }
   dependencies:
     - core/drupalSettings
+gbh_state_of_dead:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-state-of-dead/gbh-state-of-dead.css: {}
+  js:
+    components/gbh-state-of-dead/gbh-state-of-dead.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
