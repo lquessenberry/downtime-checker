@@ -388,6 +388,17 @@ function gsa_cf_feed()
     ));
 }
 
+// True when $id is a non-empty string of ASCII digits. Same result as
+// ctype_digit(), without needing the ctype extension (the gsapp-sdrmesh image
+// ships php83 without it, which made /api/mesh fatal).
+function gsa_cf_is_digits($id)
+{
+    if (function_exists('ctype_digit')) {
+        return ctype_digit($id);
+    }
+    return is_string($id) && preg_match('/^[0-9]+$/', $id) === 1;
+}
+
 // Mesh node ids: SDR sends "!1a2b3c4d", meshmap.net keys by decimal node number.
 function gsa_cf_mesh_keys($id)
 {
@@ -396,7 +407,7 @@ function gsa_cf_mesh_keys($id)
     if (preg_match('/^!?([0-9a-f]{8})$/', $id, $m)) {
         $keys[] = '!' . $m[1];
         $keys[] = (string) hexdec($m[1]);
-    } elseif (ctype_digit($id)) {
+    } elseif (gsa_cf_is_digits($id)) {
         $keys[] = '!' . str_pad(dechex((int) $id), 8, '0', STR_PAD_LEFT);
     }
     return $keys;
