@@ -143,20 +143,22 @@
   .sdr-onepage-globe-frame { height: min(110vw, 560px); }
 }
 
-/* Docked RF Coverage and Digital TV: their own ID rules (and the TV engine's inline
-   position: fixed) would otherwise keep them floating over the page. */
+/* Docked RF Coverage and Digital TV: their own ID rules would otherwise keep them
+   floating over the page. These selectors outweigh those ID rules without
+   !important; onepage.js clears the inline positions the TV engine and the drag
+   helper write with "important" while the popup is docked. */
 .sdr-onepage #rf-cov-popup.sdr-onepage-popup,
 .sdr-onepage #sdr-tv-popup.sdr-onepage-popup,
 .sdr-onepage #sdr-tv-popup.gsr-tvpop.sdr-onepage-popup {
-  position: static !important;
-  inset: auto !important;
-  left: auto !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  width: auto !important;
-  max-width: none !important;
-  height: auto !important;
-  transform: none !important;
-  z-index: auto !important;
+  position: static;
+  inset: auto;
+  left: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  width: auto;
+  max-width: none;
+  height: auto;
+  transform: none;
+  z-index: auto;
 }
