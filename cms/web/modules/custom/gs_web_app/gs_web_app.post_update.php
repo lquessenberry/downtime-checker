@@ -7,20 +7,25 @@
 
 declare(strict_types=1);
 
+use Drupal\gs_web_app\BibleStudyCardsConfig;
+use Drupal\gs_web_app\ScriptureConnections;
+use Drupal\gs_web_app\SecretRapture;
+use Drupal\gs_web_app\SeedPictures;
+
 /**
  * Adds the Scripture Connections content type and imports its starting item.
  */
 function gs_web_app_post_update_scripture_connections(array &$sandbox): string {
-  return \Drupal\gs_web_app\ScriptureConnections::install();
+  return ScriptureConnections::install();
 }
 
 /**
- * Refreshes fifteen replaced globalstatus card pictures on earlier-seeded sites.
+ * Refreshes fifteen replaced globalstatus cards on earlier-seeded sites.
  *
  * Only untouched copies of the first pictures change; edited ones are logged.
  */
 function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
-  return \Drupal\gs_web_app\SeedPictures::refresh();
+  return SeedPictures::refresh();
 }
 
 /**
@@ -30,5 +35,14 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
  * No content is imported.
  */
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
-  return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
+  return BibleStudyCardsConfig::installConfig();
+}
+
+/**
+ * Imports the Secret Rapture? category study cards into gs_wv_bstudy.
+ *
+ * Idempotent and hash-guarded so editor changes are never overwritten.
+ */
+function gs_web_app_post_update_secret_rapture(array &$sandbox): string {
+  return SecretRapture::install();
 }
