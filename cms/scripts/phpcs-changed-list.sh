@@ -4,37 +4,48 @@
 # container mounts cms/ only and cannot see the repository's .git directory.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." 2>/dev/null || {
+  echo "phpcs-changed: ERROR: Cannot open the CMS directory." >&2
+  exit 0
+}
 CMS_DIR="$(pwd -P)"
 MANIFEST="$CMS_DIR/.phpcs-changed.list"
 BASE_REF="refs/remotes/origin/feat/globalstatus-dev"
-
-# Remove any previous result first so an old list can never be reused.
-rm -f -- "$MANIFEST"
-TMP_DIR="$(mktemp -d "$CMS_DIR/.phpcs-changed.tmp.XXXXXX")"
+TMP_DIR=""
 ERROR_MESSAGE="Could not determine changed files."
 PUBLISHED=0
 
+# This script runs before every DDEV Composer command. Record generation errors
+# in the manifest and exit 0 so unrelated commands can continue. phpcs-changed.sh
+# reads the manifest and fails closed for lint and check.
 cleanup() {
-  local status=$?
   if [ "$PUBLISHED" -ne 1 ]; then
-    {
+    if ! {
       printf 'phpcs-changed-v1\n'
       printf 'ERROR\t%s\n' "$ERROR_MESSAGE"
-    } > "$TMP_DIR/error" || true
-    mv -f -- "$TMP_DIR/error" "$MANIFEST" || true
-    status=1
+    } > "$MANIFEST"; then
+      rm -f -- "$MANIFEST" 2>/dev/null || true
+      echo "phpcs-changed: ERROR: Could not record the changed-file list error." >&2
+    fi
   fi
-  rm -rf -- "$TMP_DIR"
-  exit "$status"
+  if [ -n "$TMP_DIR" ]; then
+    rm -rf -- "$TMP_DIR" || true
+  fi
+  exit 0
 }
-trap cleanup EXIT
 
 fail() {
   ERROR_MESSAGE="$1"
   echo "phpcs-changed: ERROR: $1" >&2
   exit 1
 }
+
+trap cleanup EXIT
+
+# Remove any previous result first so an old list can never be reused.
+rm -f -- "$MANIFEST" 2>/dev/null || fail "Could not remove the previous changed-file list."
+TMP_DIR="$(mktemp -d "$CMS_DIR/.phpcs-changed.tmp.XXXXXX")" \
+  || fail "Could not create a temporary directory for the changed-file list."
 
 command -v git >/dev/null 2>&1 || fail "git is not available; cannot determine changed files."
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || fail "Cannot find the Git repository; cannot determine changed files."
@@ -61,7 +72,7 @@ git -C "$ROOT" diff --cached "${DIFF_OPTS[@]}" "$MERGE_BASE" -- cms/web/modules/
 git -C "$ROOT" ls-files --others --exclude-standard -z -- cms/web/modules/custom > "$TMP_DIR/untracked" \
   || fail "git ls-files failed while listing untracked files."
 
-declare -A seen=()
+seen=()
 count=0
 {
   printf 'phpcs-changed-v1\n'
@@ -89,8 +100,16 @@ for part in worktree committed staged untracked; do
       continue
     fi
     { [ -f "$p" ] && [ -r "$p" ]; } || fail "Changed file is not readable: $p"
-    if [ -z "${seen[$p]+x}" ]; then
-      seen["$p"]=1
+    # Indexed arrays work on macOS Bash 3.2.
+    duplicate=0
+    for ((j=0; j<count; j++)); do
+      if [ "${seen[$j]}" = "$p" ]; then
+        duplicate=1
+        break
+      fi
+    done
+    if [ "$duplicate" -eq 0 ]; then
+      seen[$count]="$p"
       printf 'FILE\t%s\n' "$p" >> "$TMP_DIR/list"
       count=$((count + 1))
     fi

@@ -103,11 +103,8 @@ for ((i=2; i<total; i++)); do
 done
 [ "$ended" -eq 1 ] || fail "Changed-file list is truncated."
 
-declare -A included=()
-for p in "${files[@]}"; do
-  included["$p"]=1
-done
-for p in "${EXTRA_PATHS[@]}"; do
+for ((extra=0; extra<${#EXTRA_PATHS[@]}; extra++)); do
+  p="${EXTRA_PATHS[$extra]}"
   [ "$p" = "--" ] && continue
   case "$p" in
     -*) fail "Unsupported option: $p. Only additional file paths are accepted." ;;
@@ -123,8 +120,14 @@ for p in "${EXTRA_PATHS[@]}"; do
   case "/$p/" in
     */node_modules/*|*/vendor/*|*/seed/*) continue ;;
   esac
-  if [ -z "${included[$p]+x}" ]; then
-    included["$p"]=1
+  duplicate=0
+  for ((j=0; j<${#files[@]}; j++)); do
+    if [ "${files[$j]}" = "$p" ]; then
+      duplicate=1
+      break
+    fi
+  done
+  if [ "$duplicate" -eq 0 ]; then
     files+=("$p")
   fi
 done
