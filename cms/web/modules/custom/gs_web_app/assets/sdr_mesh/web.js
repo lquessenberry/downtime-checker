@@ -341,6 +341,13 @@ function globeUrl(ids,tool){
 function activeLayers(){return C.layers.filter(isOn);}
 
 let detailFilter="";
+function chips(active){
+ if(!window.GSActiveChips)return;
+ window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+  items:active.map(l=>({id:l.id,name:l.title})),
+  off:id=>{const l=C.byId.get(id);if(l)setLayer(l,false);},
+  clear:async()=>{for(const l of C.layers)if(isOn(l))await setLayer(l,false);sync(true);}});
+}
 function sync(force){
  const active=activeLayers();
  GSMobileView.set(active.length>0);
@@ -353,6 +360,7 @@ function sync(force){
    b.setAttribute("aria-pressed",String(on));
    b.querySelector("span").textContent=on?"On":"Off";
  }
+ chips(active);
  const sig=JSON.stringify([active.map(l=>[l.id,statusOf(l)]),selected]);
  const ids=active.map(l=>l.id);
  $("open-globe").href=globeUrl(ids);

@@ -38,9 +38,11 @@ bridge:
     theme:
       css/gs-brand-bridge.css: { weight: 100 }
       assets/shared/launch-presentation.css: { weight: 110 }
+      assets/shared/active-chips.css: { weight: 115 }
   js:
     js/gs-app-data-bridge.js: { weight: -50 }
     assets/shared/launch-presentation.js: { attributes: { defer: true } }
+    assets/shared/active-chips.js: { attributes: { defer: true } }
   dependencies:
     - core/drupalSettings
 
