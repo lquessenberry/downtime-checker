@@ -1,0 +1,308 @@
+/* globalbiblehistory.app only — Fall of Jerusalem & First Jewish–Roman War (AD 64–70) cards (GS-275). Zero outbound links. */
+.fj-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; }
+.fj-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fj-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.fj-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.14); border: 1px solid rgba(243, 201, 105, 0.45); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.fj-highlight-badge { align-self: flex-start; padding: 3px 10px; border-radius: 6px; background: linear-gradient(90deg, rgba(250, 204, 21, 0.28), rgba(239, 68, 68, 0.22)); border: 1px solid rgba(250, 204, 21, 0.7); color: #fef08a; font-weight: 800; font-size: 12px; }
+.fj-place { color: #cbd5e1; font-style: italic; }
+.fj-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fj-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; }
+.fj-box-title { font-weight: 800; font-size: 12.5px; }
+.fj-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.fj-scripture .fj-box-title { color: #fde68a; }
+.fj-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.fj-history .fj-box-title { color: #6ee7b7; }
+.fj-card.is-highlight .fj-history { background: rgba(127, 29, 29, 0.32); border-color: rgba(248, 113, 113, 0.6); border-left-color: #f87171; }
+.fj-card.is-highlight .fj-history .fj-box-title { color: #fca5a5; }
+.fj-ref, .fj-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.fj-quote { color: #fef3c7; }
+.fj-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.9; }
+.fj-htext { color: #ecfdf5; }
+.fj-wit { color: #cbd5e1; font-size: 11px; }
+.fj-dating { border: 1px dashed rgba(167, 139, 250, 0.6); border-radius: 8px; padding: 6px 8px; }
+.fj-dating-title { font-weight: 700; color: #c4b5fd; margin-bottom: 4px; }
+.fj-dating-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fj-dating-box { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; }
+.fj-dating-box b { color: #ddd6fe; }
+.fj-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.fj-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.fj-nav-btn.is-hl { border-color: rgba(250, 204, 21, 0.8); color: #fef08a; }
+.fj-nav-btn.is-current { background: #f3c969; color: #111827; }
+.fj-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #cbd5e1; }
+.fj-legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.fj-credit { color: #94a3b8; font-size: 10.5px; }
+@media (max-width: 640px) {
+  .fj-compare, .fj-dating-grid { grid-template-columns: 1fr; }
+}
+#selected .fj-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.fj-pin-minimized .selected-body { display: none !important; }
+#selected.fj-pin-minimized { max-height: 48px !important; min-height: 48px; }
+/* GS-284: the minimized bar keeps a usable width so its restore, full-screen and close buttons stay reachable. */
+#selected.fj-pin-minimized { width: min(360px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); }
+#selected { position: absolute; }
+
+/* GS-284: the longer Nero vs. Domitian comparison reads as one column in normal-width pin cards. */
+.fj-dating-grid { grid-template-columns: 1fr; }
+#selected.gsa-popup-fs .fj-dating-grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .fj-dating-grid { grid-template-columns: 1fr; }
+}
+/* GS-284: beside the docked Layers panel the pin card is narrow, so stack the Scripture / History boxes in one readable column. */
+.fj-compare { grid-template-columns: 1fr; }
+#selected.gsa-popup-fs .fj-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .fj-compare { grid-template-columns: 1fr; }
+}
+
+/* GS-284: keep the card text clear of the corner buttons only in the title strip; let the body use the full card width. */
+#selected:has(.fj-card) #selected-body { padding-right: 12px; }
+#selected:has(.fj-card) #selected-body > strong { display: block; }
+
+/* GS-284: while a Patmos date-comparison card is open on desktop beside the docked Layers panel, widen the
+ * pin card so the Nero vs. Domitian comparison reads in two columns. Dragged and full-screen cards keep their own size. */
+@media (min-width: 1100px) {
+  body:has(#welcome.is-docked:not([hidden])) #selected:has(.fj-card):not(.gsa-popup-fs):not(.gsa-dragged):not(.fj-pin-minimized):has(.fj-dating, .brc-dating) {
+    width: min(760px, calc(100vw - min(420px, 42vw) - 36px));
+    max-width: min(760px, calc(100vw - min(420px, 42vw) - 36px));
+  }
+}
+@media (min-width: 1100px) {
+  #selected:has(.fj-dating) .fj-dating-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* GS-289 (globalbiblehistory.app only): Olivet Discourse Fulfillment Comparison — button, launcher and panel. Zero outbound links. */
+.fj-olivet-row, .fjt-olivet-row { display: flex; }
+.fj-olivet-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(250, 204, 21, 0.85);
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.95), rgba(120, 83, 14, 0.95));
+  color: #fef9c3; font-weight: 800; font-size: 12.5px; line-height: 1.25; text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.fj-olivet-btn:hover { filter: brightness(1.15); }
+.fj-olivet-launch {
+  position: fixed; right: 14px; bottom: 96px; z-index: 2300;
+  width: auto; max-width: min(420px, calc(100vw - 28px));
+  padding: 10px 14px; font-size: 13px; border-radius: 999px;
+}
+.fj-olivet-launch[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .fj-olivet-launch { right: 8px; bottom: 76px; font-size: 12px; padding: 8px 11px; }
+}
+
+.fjo-panel {
+  position: fixed; top: 64px; right: 12px;
+  width: min(1040px, calc(100vw - 24px));
+  height: min(760px, calc(100vh - 120px));
+  display: flex; flex-direction: column;
+  background: rgba(10, 15, 24, 0.97); color: #e2e8f0;
+  border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7); backdrop-filter: blur(12px);
+  z-index: 2700; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 13.5px; overflow: hidden;
+}
+@media (min-width: 801px) {
+  body:has(#welcome.is-docked:not([hidden])) .fjo-panel:not(.is-full):not(.is-dragged) {
+    width: min(1040px, calc(100vw - min(420px, 42vw) - 28px));
+  }
+}
+.fjo-panel.is-hidden { display: none !important; }
+.fjo-panel.is-min { height: auto !important; max-height: none; width: min(520px, calc(100vw - 24px)); }
+.fjo-panel.is-min .fjo-body { display: none !important; }
+.fjo-panel.is-full {
+  left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100vw !important; max-width: 100vw !important; height: 100vh !important; max-height: 100vh !important;
+  border-radius: 0 !important; z-index: 2800 !important;
+}
+.fjo-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; cursor: move; touch-action: none; user-select: none; flex: 0 0 auto;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), rgba(120, 83, 14, 0.3));
+  border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+}
+.fjo-title { font-weight: 800; color: #fef08a; font-size: 14px; line-height: 1.3; }
+.fjo-ctrls { display: flex; gap: 4px; flex: 0 0 auto; }
+.fjo-icon-btn { width: 32px; height: 32px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.92); color: #f1f5f9; font-size: 18px; line-height: 1; cursor: pointer; }
+.fjo-icon-btn:hover { background: rgba(51, 65, 85, 0.95); }
+.fjo-body { padding: 12px; overflow: auto; flex: 1 1 auto; }
+.fjo-content { display: flex; flex-direction: column; gap: 12px; }
+.fjo-banner { border: 1px solid rgba(243, 201, 105, 0.6); border-left: 5px solid #f3c969; border-radius: 10px; padding: 10px 12px; background: rgba(120, 83, 14, 0.22); display: flex; flex-direction: column; gap: 6px; }
+.fjo-banner p { margin: 0; line-height: 1.5; }
+.fjo-banner-title { font-weight: 900; font-size: 17px; color: #fde68a; line-height: 1.3; }
+.fjo-parallel { padding: 6px 8px; border-radius: 7px; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(248, 113, 113, 0.45); }
+.fjo-setting { padding: 6px 8px; border-radius: 7px; background: rgba(167, 139, 250, 0.14); border: 1px dashed rgba(167, 139, 250, 0.6); }
+.fjo-banner q { color: #fef3c7; font-style: italic; }
+.fjo-table-wrap { overflow-x: auto; }
+.fjo-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+.fjo-table th { text-align: left; padding: 8px 10px; background: rgba(30, 41, 59, 0.95); color: #f8fafc; font-size: 13px; border-bottom: 2px solid rgba(250, 204, 21, 0.5); position: sticky; top: -12px; }
+.fjo-table td { vertical-align: top; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.25); }
+.fjo-table tbody tr:nth-child(even) td { background: rgba(30, 41, 59, 0.35); }
+.fjo-topic { width: 20%; font-weight: 800; color: #f8fafc; }
+.fjo-num { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-right: 6px; border-radius: 999px; background: #f3c969; color: #111827; font-size: 11px; font-weight: 900; }
+.fjo-scripture { width: 36%; background: rgba(120, 83, 14, 0.14); }
+.fjo-history { width: 44%; }
+.fjo-refs { font-weight: 800; color: #fde68a; margin-bottom: 3px; }
+.fjo-quote { color: #fef3c7; font-style: italic; }
+.fjo-history > div:first-child { color: #ecfdf5; }
+.fjo-josephus { margin-top: 5px; padding: 5px 7px; border-left: 3px solid #34d399; background: rgba(6, 78, 59, 0.3); color: #d1fae5; border-radius: 4px; }
+.fjo-josephus b { color: #6ee7b7; }
+.fjo-wit { margin-top: 4px; color: #cbd5e1; font-size: 11.5px; }
+.fjo-foot { color: #94a3b8; font-size: 11.5px; }
+@media (max-width: 800px) {
+  .fjo-panel:not(.is-full) { left: 6px; right: 6px; top: 52px; width: auto; height: calc(100vh - 120px); }
+  .fjo-panel.is-min { height: auto !important; }
+  .fjo-table, .fjo-table tbody, .fjo-table tr, .fjo-table td { display: block; width: auto; }
+  .fjo-table thead { display: none; }
+  .fjo-table tr { border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; margin-bottom: 10px; overflow: hidden; }
+  .fjo-table td { border-bottom: none; }
+  .fjo-scripture::before, .fjo-history::before { content: attr(data-label); display: block; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; margin-bottom: 3px; }
+}
+.fjo-panel .gsa-fs-btn { display: none !important; }
+.fj-olivet-launch { white-space: nowrap; max-width: calc(100vw - 28px); }
+
+/* GS-292 (globalbiblehistory.app only): every #selected pin card gets a clean top control row.
+ * The three window buttons sit side by side at the top-right: [full screen] [minimize] [close].
+ * The minimize buttons used right: 84px, which left a wide gap before the close button, and the
+ * full-screen button copied that wide gap, so the buttons spread across the title and covered it.
+ * The body starts below the button row, so the title never runs under the buttons. */
+#selected .fj-pin-min, #selected .bm-pin-min, #selected .bch-pin-min, #selected .bgc-pin-min,
+#selected .bej-pin-min, #selected .bec-pin-min, #selected .bgr-pin-min, #selected .brc-pin-min,
+#selected .bam-pin-min, #selected .bwg-pin-min {
+  right: 46px !important;
+  top: 6px !important;
+}
+#selected > #selected-body {
+  padding-top: 50px !important;
+  padding-right: 12px !important;
+}
+@media (max-width: 800px) {
+  #selected .fj-pin-min, #selected .bm-pin-min, #selected .bch-pin-min, #selected .bgc-pin-min,
+  #selected .bej-pin-min, #selected .bec-pin-min, #selected .bgr-pin-min, #selected .brc-pin-min,
+  #selected .bam-pin-min, #selected .bwg-pin-min {
+    right: 54px !important;
+    top: calc(7px + env(safe-area-inset-top, 0px)) !important;
+  }
+  #selected > #selected-body {
+    padding-top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* GS-292: opaque top strip behind the three window buttons, so text scrolling up passes underneath
+ * the strip instead of running through the buttons. */
+#selected:not([hidden])::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 46px;
+  background: #0b1218;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 2px 2px 0 0;
+  z-index: 2;
+  pointer-events: none;
+}
+#selected > #selected-close, #selected > [class$="-pin-min"], #selected > .gsa-fs-btn { z-index: 4; }
+@media (max-width: 800px) {
+  #selected:not([hidden])::before { height: calc(54px + env(safe-area-inset-top, 0px)); border-radius: 0; }
+}
+
+/* GS-297: callout boxes on Fall of Jerusalem cards and in the Olivet Discourse panel. */
+.fj-x { border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.45; }
+.fj-x-title { font-weight: 900; font-size: 13px; line-height: 1.3; }
+.fj-sign { background: rgba(22, 101, 52, 0.38); border: 2px solid #4ade80; border-left: 6px solid #22c55e; color: #ecfdf5; }
+.fj-sign .fj-x-title { color: #bbf7d0; font-size: 14px; }
+.fj-people, .fj-civil { background: rgba(120, 83, 14, 0.26); border: 1px solid rgba(250, 204, 21, 0.7); border-left: 6px solid #facc15; color: #fef9c3; }
+.fj-people .fj-x-title, .fj-civil .fj-x-title { color: #fef08a; }
+.fj-emperors { background: rgba(124, 45, 18, 0.3); border: 1px solid rgba(251, 146, 60, 0.7); border-left: 6px solid #fb923c; color: #ffedd5; }
+.fj-emperors .fj-x-title { color: #fed7aa; }
+.fj-x-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.fj-x-item { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 7px; background: rgba(15, 23, 42, 0.45); }
+.fj-x-item b { color: #fff7d6; }
+.fj-x-note { font-size: 12px; }
+.fj-sky { background: rgba(30, 27, 75, 0.55); border: 2px solid #fde047; border-left: 6px solid #facc15; color: #f8fafc; }
+.fj-sky .fj-x-title { color: #fef08a; font-size: 14px; }
+.fj-sky-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.fj-sky-col { display: flex; flex-direction: column; gap: 5px; border-radius: 8px; padding: 8px 9px; }
+.fj-sky-scripture { background: rgba(120, 83, 14, 0.35); border: 1px solid rgba(243, 201, 105, 0.7); }
+.fj-sky-scripture > b { color: #fde68a; }
+.fj-sky-history { background: rgba(6, 78, 59, 0.38); border: 1px solid rgba(52, 211, 153, 0.65); }
+.fj-sky-history > b { color: #6ee7b7; }
+.fj-sky-item { display: flex; flex-direction: column; gap: 1px; }
+.fj-sky-item b { color: #d1fae5; }
+.fj-sky-tacitus { margin-top: 3px; padding: 5px 7px; border-radius: 6px; background: rgba(15, 23, 42, 0.5); border-left: 3px solid #a78bfa; }
+.fj-antonia { background: rgba(69, 26, 3, 0.42); border: 2px solid #f3c969; border-left: 6px solid #f59e0b; color: #fef3c7; }
+.fj-antonia .fj-x-title { color: #fde68a; font-size: 14px; }
+.fj-ant-quote { padding: 6px 8px; border-radius: 7px; background: rgba(15, 23, 42, 0.45); }
+.fj-ant-note { padding: 6px 8px; border-radius: 7px; background: rgba(127, 29, 29, 0.32); border: 1px solid rgba(248, 113, 113, 0.55); }
+.fjo-sign { margin-bottom: 6px; padding: 7px 9px; border-radius: 7px; background: rgba(22, 101, 52, 0.42); border: 2px solid #4ade80; color: #ecfdf5; font-weight: 700; }
+.fjo-history .fj-x { margin-top: 7px; }
+.fjo-panel .fj-sky-grid { grid-template-columns: 1fr 1fr; }
+.fjo-sky-row td { background: rgba(250, 204, 21, 0.08); }
+@media (max-width: 800px) { .fj-x-grid, .fj-sky-grid { grid-template-columns: 1fr; } }
+#selected.gsa-popup-fs .fj-x-grid, #selected.gsa-popup-fs .fj-sky-grid, .fjo-panel.is-full .fj-sky-grid { grid-template-columns: 1fr 1fr; }
+
+/* GS-301: illustrated sky signs viewer/switcher (sword-shaped star, chariots in the clouds) with click-to-enlarge. */
+.fj-skyview { margin-top: 8px; padding: 7px; border-radius: 10px; background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(250, 204, 21, 0.5); min-width: 0; }
+.fj-skyview-head { font-weight: 800; font-size: 12.5px; color: #fef08a; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.fj-skyview-head span { font-weight: 600; font-size: 11px; color: #cbd5e1; }
+.fj-skyview-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.fj-skyview-tab { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 4px 8px 4px 4px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left; }
+.fj-skyview-tab img { width: 52px; height: 30px; object-fit: cover; border-radius: 5px; flex: 0 0 auto; opacity: 0.75; }
+.fj-skyview-tab span { min-width: 0; line-height: 1.2; }
+.fj-skyview-tab:hover { border-color: #fde047; }
+.fj-skyview-tab.is-active { border-color: #fde047; background: rgba(120, 83, 14, 0.55); color: #fef9c3; box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35), 0 0 14px rgba(250, 204, 21, 0.35); }
+.fj-skyview-tab.is-active img { opacity: 1; }
+.fj-skyview-stage { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.35); background: #02030c; }
+.fj-skyview-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; }
+.fj-skyview-enlarge { position: absolute; right: 6px; bottom: 6px; z-index: 2; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, 0.65); background: rgba(2, 6, 23, 0.82); color: #fde68a; font-size: 11px; font-weight: 700; cursor: pointer; }
+.fj-skyview-cap { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; padding: 6px 8px; border-radius: 7px; background: rgba(15, 23, 42, 0.7); border-left: 3px solid #facc15; font-size: 11.5px; line-height: 1.4; color: #e2e8f0; }
+.fj-skyview-title { color: #fde68a; font-size: 12px; line-height: 1.3; }
+.fj-skyview-verse b { color: #fef08a; }
+.fj-skyview-quote { color: #e2e8f0; }
+.fjo-scripture .fj-skyview { margin-top: 10px; }
+.fj-sky-item-pick, .fj-sky-tacitus[data-fj-sky-item] { cursor: pointer; border-radius: 6px; padding: 3px 5px; margin: 0 -5px; transition: background 0.15s, box-shadow 0.15s; }
+.fj-sky-item-pick:hover, .fj-sky-tacitus[data-fj-sky-item]:hover { background: rgba(250, 204, 21, 0.12); }
+.fj-sky-item-pick.is-sky-active, .fj-sky-tacitus.is-sky-active { background: rgba(250, 204, 21, 0.2); box-shadow: inset 3px 0 0 #fde047, 0 0 10px rgba(250, 204, 21, 0.25); }
+.fj-sky-item-pick.is-sky-active > b, .fj-sky-tacitus.is-sky-active b { color: #fef08a; }
+.fj-sky-item-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, 0.55); font-size: 10px; font-weight: 700; color: #fde68a; white-space: nowrap; vertical-align: 1px; }
+#fj-sky-zoom { position: fixed; inset: 0; z-index: 100000; background: rgba(0, 0, 0, 0.9); display: flex; flex-direction: column; }
+#fj-sky-zoom .fj-sky-zoom-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; color: #fde68a; font-weight: 800; background: #0b1026; border-bottom: 1px solid rgba(250, 204, 21, 0.4); }
+#fj-sky-zoom .fj-sky-zoom-ctrls { display: flex; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }
+#fj-sky-zoom .fj-sky-zoom-close, #fj-sky-zoom .fj-sky-zoom-nav { height: 36px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.5); background: #111827; color: #fde68a; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 10px; }
+#fj-sky-zoom .fj-sky-zoom-nav.is-active { background: rgba(120, 83, 14, 0.7); border-color: #fde047; color: #fef9c3; }
+#fj-sky-zoom .fj-sky-zoom-close { width: 36px; padding: 0; font-size: 18px; }
+#fj-sky-zoom .fj-sky-zoom-body { flex: 1; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#fj-sky-zoom .fj-sky-zoom-img { display: block; max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto; margin: 0 auto; border-radius: 6px; }
+#fj-sky-zoom .fj-sky-zoom-cap { max-width: 1100px; color: #e2e8f0; font-size: 13px; line-height: 1.45; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+#fj-sky-zoom .fj-skyview-title, #fj-sky-zoom .fj-skyview-verse b { color: #fef3c7; }
+@media (max-width: 600px) {
+  .fj-skyview-tab { font-size: 11px; padding: 3px 6px 3px 3px; gap: 5px; }
+  .fj-skyview-tab img { width: 40px; height: 24px; }
+  #fj-sky-zoom .fj-sky-zoom-img { width: 100%; max-height: none; }
+  #fj-sky-zoom .fj-sky-zoom-bar { flex-wrap: wrap; }
+  #fj-sky-zoom .fj-sky-zoom-bar span { font-size: 12.5px; }
+  #fj-sky-zoom .fj-sky-zoom-nav { font-size: 11px; padding: 0 6px; }
+}
+
+/* Captioned historical visuals */
+.fj-history-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(140px,100%),1fr)); gap: 7px; margin: 6px 0; min-width: 0; }
+.fj-history-figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 7px; border: 1px solid rgba(148,163,184,.25); background: #080d16; display: flex; flex-direction: column; }
+.fj-history-figure img { display: block; width: 100%; height: 190px; object-fit: contain; object-position: center; background: #080d16; }
+.fj-history-figure.fj-history-bust img { object-fit: cover; object-position: top center; }
+.fj-history-figure.fj-history-coin img { background: #f8fafc; }
+.fj-history-figure figcaption { padding: 5px 7px; color: #e2e8f0; font-size: 11px; line-height: 1.3; overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .fj-history-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .fj-history-figure:only-child { grid-column: 1 / -1; }
+  .fj-history-figure img { height: 135px; }
+  .fj-history-figure:only-child img { height: 190px; }
+}
+
+.fj-history-figure.fj-history-bust img {
+  width: auto; max-width: 100%; align-self: center;
+  object-fit: cover; object-position: top center;
+}

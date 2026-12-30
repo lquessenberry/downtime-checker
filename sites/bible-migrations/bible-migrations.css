@@ -168,6 +168,329 @@
 /* Larger side-by-side shields when popup is in Full Screen mode */
 .pin-card.is-fullscreen .bm-heraldry-img-wrap,
 .selected-card.is-fullscreen .bm-heraldry-img-wrap,
-#selected-card.is-fullscreen .bm-heraldry-img-wrap {
+#selected.is-fullscreen .bm-heraldry-img-wrap, #selected.popup-fs .bm-heraldry-img-wrap, #selected-card.is-fullscreen .bm-heraldry-img-wrap {
   height: 220px;
 }
+
+/* Biblical Traits -> Country Match comparison table */
+.bm-traits-box {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(243, 201, 105, 0.07);
+  border: 1px solid rgba(243, 201, 105, 0.28);
+}
+.bm-traits-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(243, 201, 105, 0.22);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f3c969;
+}
+.bm-trait-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+.bm-trait-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.bm-trait-bib {
+  color: #f4e7c6;
+}
+.bm-trait-match {
+  color: #c5e8d4;
+}
+
+/* Historical Document & Artifact popup styling */
+.bm-doc-banner {
+  margin: 8px 0 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(14, 20, 34, 0.94));
+  border: 1px solid rgba(243, 201, 105, 0.42);
+  text-align: center;
+}
+.bm-doc-banner img {
+  max-width: 100%;
+  height: auto;
+  max-height: 165px;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto 6px;
+}
+.bm-doc-cap {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f5de9b;
+}
+.bm-nav-group-label {
+  display: block;
+  width: 100%;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a9b8cf;
+  margin: 4px 0 2px;
+}
+.bm-nav-btn.is-doc {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(58, 42, 16, 0.72);
+  color: #fde68a;
+}
+.bm-nav-btn.is-doc:hover {
+  background: rgba(245, 158, 11, 0.3);
+  border-color: #fbbf24;
+  color: #fff;
+}
+.bm-nav-btn.is-doc.is-current {
+  background: rgba(83, 209, 122, 0.25);
+  border-color: #53d17a;
+  color: #e8fff0;
+}
+#selected.is-fullscreen .bm-doc-banner img,
+#selected.popup-fs .bm-doc-banner img {
+  max-height: 240px;
+}
+
+/* Place-Name Trail box */
+.bm-places-box {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(34, 211, 238, 0.07);
+  border: 1px solid rgba(34, 211, 238, 0.30);
+}
+.bm-places-title {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  margin-bottom: 5px;
+}
+.bm-places-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.bm-place-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  color: #cffafe;
+}
+.bm-places-note {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #d5e6f2;
+}
+.bm-nav-btn.is-dan {
+  border-color: rgba(34, 211, 238, 0.42);
+  background: rgba(14, 48, 66, 0.72);
+  color: #a5f3fc;
+}
+.bm-nav-btn.is-dan:hover {
+  background: rgba(34, 211, 238, 0.25);
+  border-color: #22d3ee;
+  color: #fff;
+}
+.bm-nav-btn.is-dan.is-current {
+  background: rgba(83, 209, 122, 0.25);
+  border-color: #53d17a;
+  color: #e8fff0;
+}
+
+/* GS-277: Historical & Scientific Evidence nav buttons */
+.bm-nav-btn.is-evidence {
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #f3e8ff;
+}
+.bm-nav-btn.is-evidence:hover {
+  background: rgba(192, 132, 252, 0.22);
+}
+.bm-nav-btn.is-evidence.is-current {
+  background: rgba(192, 132, 252, 0.38);
+  border-color: #c084fc;
+}
+
+/* GS-278: Minimize button on the Tribe Migrations pin popup */
+#selected.bm-pin-open { position: absolute; }
+#selected .bm-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bm-pin-minimized .selected-body { display: none !important; }
+#selected.bm-pin-minimized { max-height: 48px !important; min-height: 48px; }
+
+/* GS-293: onward global destination nav buttons, legal foundations & covenant warnings */
+.bm-nav-btn.is-global {
+  border-color: rgba(96, 165, 250, 0.6);
+  color: #dbeafe;
+}
+.bm-nav-btn.is-global:hover {
+  background: rgba(96, 165, 250, 0.22);
+}
+.bm-nav-btn.is-global.is-current {
+  background: rgba(96, 165, 250, 0.38);
+  border-color: #60a5fa;
+}
+.bm-legal-box {
+  border-left: 3px solid rgba(243, 201, 105, 0.7);
+}
+.bm-legal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 7px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(243, 201, 105, 0.07);
+  border: 1px solid rgba(243, 201, 105, 0.22);
+}
+.bm-legal-name {
+  font-weight: 700;
+  color: #fae19e;
+  font-size: 12px;
+}
+.bm-legal-text {
+  line-height: 1.45;
+}
+.bm-covenant-box {
+  border-left: 3px solid rgba(148, 163, 184, 0.7);
+}
+.bm-cov-brief {
+  margin: 4px 0 6px;
+  font-style: italic;
+}
+.bm-cov-sub {
+  display: block;
+  margin: 8px 0 3px;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  letter-spacing: 0.03em;
+}
+.bm-cov-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 5px;
+  line-height: 1.45;
+}
+.bm-cov-ref {
+  font-weight: 700;
+  color: #e2e8f0;
+  font-size: 12px;
+}
+.bm-cov-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* GS-303: Declaration of Arbroath full text, gold highlights & KJV scripture notes */
+.bm-arb { display: block; margin: 8px 0; }
+.bm-arb-filter {
+  padding: 8px 9px; border-radius: 10px;
+  background: rgba(243, 201, 105, 0.07);
+  border: 1px solid rgba(243, 201, 105, 0.38);
+}
+.bm-arb-help { display: block; font-size: 11.5px; line-height: 1.45; color: #dfe7f2; margin-bottom: 6px; }
+.bm-arb-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.bm-arb-chip {
+  display: inline-flex; align-items: center; gap: 4px; text-align: left;
+  font-size: 11px; font-weight: 600; line-height: 1.3; cursor: pointer;
+  padding: 4px 8px; border-radius: 999px;
+  border: 1px solid rgba(243, 201, 105, 0.55);
+  background: rgba(58, 42, 16, 0.72); color: #fde68a;
+}
+.bm-arb-chip:hover, .bm-arb-chip.is-active { background: rgba(243, 201, 105, 0.32); border-color: #f6d77a; color: #fff7dc; }
+.bm-arb-badge { font-weight: 700; color: #ffd76a; }
+.bm-arb-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.bm-arb-all, .bm-arb-clear {
+  font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px 10px; border-radius: 8px;
+  border: 1px solid rgba(243, 201, 105, 0.6); background: rgba(15, 23, 42, 0.85); color: #fae19e;
+}
+.bm-arb-all[aria-pressed="true"] { background: rgba(83, 209, 122, 0.25); border-color: #53d17a; color: #e8fff0; }
+.bm-arb-clear { border-color: rgba(148, 163, 184, 0.5); color: #cbd5e1; }
+.bm-arb-callout { margin-top: 7px; }
+.bm-arb-callout-empty { display: block; font-size: 11px; font-style: italic; color: #a9b8cf; padding: 4px 2px; }
+.bm-arb-doc {
+  margin: 9px 0; padding: 10px 11px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(243, 201, 105, 0.28);
+}
+.bm-arb-doc-head {
+  text-align: center; font-weight: 700; font-size: 13.5px; color: #fae19e;
+  letter-spacing: 0.02em; margin-bottom: 8px;
+}
+.bm-arb-p { margin: 0 0 8px; font-size: 12px; line-height: 1.6; color: #e3eaf4; }
+.bm-arb-salute { font-style: italic; color: #cfd9e8; }
+.bm-arb-sign { color: #d6c79a; }
+mark.bm-arb-hl {
+  background: rgba(243, 201, 105, 0.30);
+  color: #fff3cf;
+  border-bottom: 2px solid #f3c969;
+  border-radius: 4px;
+  padding: 1px 3px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.bm-arb-hl:hover { background: rgba(243, 201, 105, 0.45); }
+mark.bm-arb-hl.is-spot {
+  background: rgba(255, 205, 84, 0.62);
+  color: #1b1405;
+  outline: 2px solid #ffe08a;
+  box-shadow: 0 0 0 3px rgba(255, 215, 106, 0.25);
+}
+mark.bm-arb-hl.is-spot .bm-arb-badge { color: #5a3d00; }
+.bm-arb-note {
+  display: block; margin: 6px 0 8px; padding: 7px 9px; border-radius: 8px;
+  background: rgba(20, 16, 6, 0.55);
+  border: 1px solid rgba(243, 201, 105, 0.45);
+  border-left: 4px solid #f3c969;
+  font-size: 11.5px; line-height: 1.5; color: #e6edf6;
+}
+.bm-arb-inline { display: none; }
+.bm-arb-inline.is-open, .bm-arb-showall .bm-arb-inline { display: block; }
+.bm-arb-allnotes { display: none; margin: 8px 0; }
+.bm-arb-showall .bm-arb-allnotes { display: none; }
+.bm-arb-note-title { display: block; font-weight: 700; font-size: 12px; color: #fae19e; margin-bottom: 3px; }
+.bm-arb-quote { display: block; font-style: italic; color: #ffe7a8; margin-bottom: 4px; }
+.bm-arb-sub {
+  display: block; margin-top: 5px; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; color: #f3c969;
+}
+.bm-arb-verse { display: block; margin-top: 3px; }
+.bm-arb-ref { font-weight: 700; color: #fde68a; }
+.bm-arb-vtext { color: #e6edf6; }
+.bm-arb-hist { display: block; color: #cfd9e8; }
+.bm-arb-xref {
+  margin: 8px 0; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; line-height: 1.5;
+  background: rgba(255, 255, 255, 0.04); border-left: 3px solid #d4a438; color: #dfe7f2;
+}
+.bm-arb-xref .bm-nav-btn { margin-left: 4px; }

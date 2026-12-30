@@ -461,3 +461,242 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* GS-283: Church History era bands (AD 100 – Present) on the Parallel Bible & World History Timeline. */
+.btl-pt-bands {
+  position: relative;
+  height: 22px;
+  margin: 0 0 6px;
+}
+.btl-pt-band {
+  position: absolute;
+  top: 0;
+  height: 20px;
+  line-height: 20px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0b1220;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.9;
+}
+.btl-pt-jump { border-color: rgba(56, 189, 248, 0.55); }
+.btl-pt-band-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+.btl-pt-band-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Tool 8: Tabernacle & Priesthood Study (GS-322) */
+.btl-ref-btn { padding: 3px 7px; font-size: 11px; }
+.btl-tab-diagram { padding: 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(148, 163, 184, 0.24); }
+.btl-tab-court {
+  display: flex; flex-direction: row-reverse; align-items: stretch; gap: 6px;
+  padding: 8px; border: 2px dashed rgba(214, 195, 156, 0.55); border-radius: 6px;
+}
+.btl-tab-court.is-zone { border-color: rgba(214, 195, 156, 0.95); }
+.btl-tab-yard { display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; flex: 1 1 40%; flex-wrap: wrap; justify-content: flex-start; }
+.btl-tab-tent {
+  display: flex; flex-direction: row-reverse; align-items: stretch; gap: 4px; flex: 1 1 55%;
+  padding: 6px; border: 2px solid rgba(252, 211, 77, 0.45); border-radius: 5px; background: rgba(120, 53, 15, 0.25);
+}
+.btl-tab-hp, .btl-tab-mh { display: flex; flex-direction: column; gap: 4px; justify-content: center; padding: 4px; border-radius: 4px; }
+.btl-tab-hp { flex: 2 1 0; }
+.btl-tab-mh { flex: 1 1 0; background: rgba(76, 29, 149, 0.28); }
+.btl-tab-hp.is-zone, .btl-tab-mh.is-zone, .btl-tab-tent.is-zone { outline: 2px solid rgba(34, 197, 94, 0.7); }
+.btl-tab-veil { display: flex; align-items: stretch; }
+.btl-tab-veil .btl-tab-piece { writing-mode: vertical-rl; padding: 4px 2px; }
+.btl-tab-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; text-align: center; }
+.btl-tab-piece {
+  padding: 5px 7px; border-radius: 6px; border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(146, 64, 14, 0.35); color: #fef3c7; font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.btl-tab-piece:hover { background: rgba(180, 83, 9, 0.55); }
+.btl-tab-piece.is-active { border-color: rgba(34, 197, 94, 0.9); background: rgba(34, 197, 94, 0.32); color: #dcfce7; }
+@media (max-width: 560px) {
+  .btl-tab-court, .btl-tab-tent { flex-direction: column-reverse; }
+  .btl-tab-yard { flex-direction: row; }
+  .btl-tab-veil .btl-tab-piece { writing-mode: horizontal-tb; }
+}
+
+/* Tool 9: Messianic Prophecies Fulfilled (GS-322) */
+.btl-mp-table-wrap { overflow: auto; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; }
+.btl-mp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.btl-mp-table th {
+  position: sticky; top: 0; text-align: left; padding: 7px 8px; background: rgba(15, 23, 42, 0.98);
+  color: #93c5fd; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+.btl-mp-table td { padding: 7px 8px; vertical-align: top; border-bottom: 1px solid rgba(148, 163, 184, 0.16); color: #e2e8f0; line-height: 1.4; }
+.btl-mp-table td .btl-ref { margin-top: 0; display: inline-block; }
+.btl-mp-group td { background: rgba(34, 197, 94, 0.14); color: #bbf7d0; font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+@media (max-width: 640px) {
+  .btl-mp-table thead { display: none; }
+  .btl-mp-table, .btl-mp-table tbody, .btl-mp-table tr, .btl-mp-table td { display: block; width: 100%; box-sizing: border-box; }
+  .btl-mp-table tr { border-bottom: 1px solid rgba(148, 163, 184, 0.3); padding: 4px 0; }
+  .btl-mp-table td { border-bottom: none; padding: 3px 8px; }
+  .btl-mp-table td[data-label]::before { content: attr(data-label) ": "; color: #93c5fd; font-weight: 700; font-size: 10.5px; text-transform: uppercase; }
+  .btl-mp-group td::before { content: none !important; }
+}
+/* Tool 10: Old Testament Roots of Revelation (GS-325) */
+.btl-ror-chips .btl-btn { padding: 4px 9px; font-size: 11.5px; }
+
+/* Tool 11: Seven Churches Side-by-Side Study Table (GS-325) */
+.btl-panel.btl-scc-panel.btl-wide { width: 980px; }
+.btl-scc-chips .btl-btn { padding: 4px 9px; font-size: 11.5px; }
+.btl-scc-table { font-size: 11.5px; }
+.btl-scc-table td:first-child { min-width: 92px; }
+.btl-scc-name { padding: 3px 7px; font-size: 11.5px; font-weight: 700; }
+.btl-scc-cards { display: none; }
+.btl-scc-focus-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.btl-scc-focus-name { font-size: 18px; font-weight: 800; color: #fde68a; }
+.btl-scc-focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.btl-scc-cell { border-radius: 8px; padding: 8px 9px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.24); border-left: 4px solid #eab308; color: #e2e8f0; line-height: 1.45; }
+.btl-scc-cell-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #93c5fd; margin-bottom: 3px; }
+.btl-scc-context { border-left-color: #f97316; }
+.btl-scc-title { border-left-color: #a78bfa; }
+.btl-scc-commend { border-left-color: #22c55e; }
+.btl-scc-warn { border-left-color: #ef4444; }
+.btl-scc-call { border-left-color: #38bdf8; }
+.btl-scc-promise { border-left-color: #facc15; }
+.btl-scc-large .btl-scc-table { font-size: 15px; }
+.btl-scc-large .btl-scc-focus-name { font-size: 26px; }
+.btl-scc-large .btl-scc-cell { font-size: 17px; }
+.btl-scc-large .btl-scc-cell-label { font-size: 13px; }
+@media (max-width: 640px) {
+  .btl-scc-focus-grid { grid-template-columns: 1fr; }
+}
+
+
+/* GS-328: Bible Image Gallery, Presentation Mode, Genealogy of Jesus */
+.btl-gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.btl-gal-thumb { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px; text-align: left; background: rgba(30,41,59,.75); border: 1px solid rgba(148,163,184,.3); border-radius: 9px; color: #e2e8f0; cursor: pointer; font: inherit; min-width: 0; }
+.btl-gal-thumb:hover, .btl-gal-thumb:focus-visible { border-color: #4ade80; outline: none; background: rgba(30,64,52,.75); }
+.btl-gal-thumb img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; background: #0f172a; }
+.btl-gal-thumb-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.btl-gal-tag { font-size: 11px; color: #7dd3fc; }
+.btl-gal-era { font-size: 10.5px; color: #fde68a; }
+.btl-gal-slide { z-index: 1300; }
+.btl-gal-slide .btl-body { background: #05080e; }
+.btl-gal-stage { flex: 1 1 auto; min-height: 180px; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; }
+.btl-gal-fullimg { flex: 1 1 auto; min-width: 0; width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+.btl-gal-slide:not(.is-full):not(.gsa-popup-fs) .btl-gal-stage { min-height: 240px; }
+.btl-gal-slide:not(.is-full):not(.gsa-popup-fs) .btl-gal-fullimg { max-height: 55vh; }
+.btl-gal-prev, .btl-gal-next { flex: 0 0 auto; font-size: 28px; line-height: 1; padding: 8px 13px; }
+.btl-gal-slide-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
+.btl-gal-slide-info { flex: 0 0 auto; }
+.btl-gal-slide-actions { flex: 0 0 auto; }
+.btl-gal-slide [hidden] { display: none !important; }
+
+html.btl-presenting .btl-present-hidden { display: none !important; }
+html.btl-presenting main.stage { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important; }
+html.btl-presenting .cesium-viewer-toolbar { display: none !important; }
+.btl-present-overlay { position: fixed; inset: 0; pointer-events: none !important; z-index: 2147483000; overflow: hidden; }
+.btl-present-overlay * { pointer-events: none !important; }
+.btl-spotlight { position: absolute; inset: 0; display: none; }
+.btl-laser-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ff2020; box-shadow: 0 0 6px 3px rgba(255,30,30,.95), 0 0 16px 7px rgba(255,0,0,.55); display: none; z-index: 2; }
+.btl-laser-trail { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: rgba(255,40,40,.65); animation: btl-laser-fade .45s linear forwards; }
+@keyframes btl-laser-fade { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(.3); } }
+.btl-present-bar { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 2147483100; display: flex; gap: 5px; align-items: center; padding: 5px 7px; border-radius: 999px; background: rgba(15,23,42,.62); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(6px); max-width: calc(100vw - 16px); box-sizing: border-box; }
+.btl-present-bar button { border: 1px solid rgba(255,255,255,.22); background: rgba(15,23,42,.55); color: #f8fafc; border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.btl-present-bar button.is-active { background: rgba(22,163,74,.85); border-color: #86efac; }
+.btl-present-red { width: 8px; height: 8px; border-radius: 50%; background: #ff3030; box-shadow: 0 0 5px #ff3030; }
+
+.btl-jg-panel { container-type: inline-size; }
+.btl-jg-content { display: flex; flex-direction: column; gap: 12px; }
+.btl-jg-section { display: flex; flex-direction: column; gap: 8px; }
+.btl-jg-heading { font-size: 13px; font-weight: 800; color: #fde68a; }
+.btl-jg-heading.is-matthew { color: #7dd3fc; }
+.btl-jg-heading.is-luke { color: #d8b4fe; }
+.btl-jg-root { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.btl-jg-root .btl-jg-node { max-width: 190px; }
+.btl-jg-arrow { color: #94a3b8; }
+.btl-jg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btl-jg-col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.btl-jg-node { display: flex; flex-direction: column; gap: 2px; width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 7px; border: 1px solid rgba(148,163,184,.3); background: rgba(30,41,59,.7); color: #e2e8f0; text-align: left; font: inherit; cursor: pointer; }
+.btl-jg-root .btl-jg-node { width: auto; }
+.btl-jg-node:hover, .btl-jg-node:focus-visible { border-color: #4ade80; outline: none; }
+.btl-jg-node.is-root { border-color: rgba(243,201,105,.55); background: rgba(120,83,14,.25); }
+.btl-jg-node.is-matthew { border-left: 3px solid #38bdf8; }
+.btl-jg-node.is-luke { border-left: 3px solid #c084fc; }
+.btl-jg-node.is-woman { border-left: 3px solid #f472b6; }
+.btl-jg-node.is-inferred { border-style: dashed; }
+.btl-jg-name { font-size: 12.5px; font-weight: 700; }
+.btl-jg-ref { font-size: 10.5px; color: #94a3b8; }
+.btl-jg-note { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+.btl-jg-group { margin-top: 6px; padding: 5px 7px; border-radius: 6px; background: rgba(56,189,248,.16); color: #bae6fd; font-size: 11.5px; font-weight: 700; }
+.btl-jg-final { text-align: center; padding: 10px; border-radius: 8px; background: rgba(22,163,74,.2); border: 1px solid rgba(74,222,128,.5); color: #f0fdf4; font-weight: 800; }
+.btl-jg-women { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.btl-jg-why p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #e2e8f0; }
+.btl-jg-details > summary { cursor: pointer; font-weight: 700; color: #fde68a; padding: 6px 0; }
+.btl-jg-table { width: 100%; }
+.btl-jg-panel .btl-jg-filter { flex: 0 1 auto; }
+@media (max-width: 640px) {
+  .btl-gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .btl-jg-cols { grid-template-columns: 1fr; }
+  .btl-gal-prev, .btl-gal-next { padding: 6px 8px; font-size: 22px; }
+  .btl-present-bar { flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+  .btl-present-bar button { padding: 5px 8px; font-size: 11px; }
+}
+
+/* Seven Churches comparison: city history and local photographs */
+.btl-scc-city { margin-top: 10px; padding: 10px; border: 1px solid rgba(234,179,8,.35); border-radius: 9px; background: rgba(15,23,42,.65); min-width: 0; box-sizing: border-box; color: #e2e8f0; text-align: left; }
+.btl-scc-city-title { color: #fde68a; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.btl-scc-city-pairs { display: grid; gap: 6px; }
+.btl-scc-city-pair { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 6px; }
+.btl-scc-city-verse, .btl-scc-city-fact { min-width: 0; padding: 8px; border-radius: 6px; background: rgba(30,41,59,.8); font-size: 12.5px; line-height: 1.5; overflow-wrap: break-word; white-space: normal; }
+.btl-scc-city-verse { border-left: 3px solid #a78bfa; font-style: italic; }
+.btl-scc-city-ref { color: #c4b5fd; font-weight: 800; font-style: normal; margin-bottom: 3px; }
+.btl-scc-city-fact { border-left: 3px solid #eab308; }
+.btl-scc-city-fact b { display: block; color: #fde68a; margin-bottom: 3px; }
+.btl-scc-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 8px; margin-top: 9px; }
+.btl-scc-gallery figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 7px; background: #080d16; border: 1px solid rgba(148,163,184,.25); }
+.btl-scc-gallery img { display: block; width: 100%; height: 240px; object-fit: contain; background: #080d16; }
+.btl-scc-gallery figcaption { padding: 5px 7px; color: #e2e8f0; font-size: 11px; line-height: 1.35; }
+.btl-scc-gallery.is-compact { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.btl-scc-gallery.is-compact img { width: 100%; min-width: 84px; max-width: 140px; height: 76px; object-fit: cover; }
+.btl-scc-city-details { margin: 5px 0; min-width: 0; }
+.btl-scc-city-details > summary { cursor: pointer; color: #fde68a; font-weight: 700; font-size: 12px; padding: 4px 0; }
+.btl-scc-city-credits { color: #cbd5e1; font-size: 11px; line-height: 1.4; margin-top: 6px; }
+.btl-scc-city-credits summary { cursor: pointer; }
+.btl-scc-large .btl-scc-city-verse, .btl-scc-large .btl-scc-city-fact { font-size: 17px; }
+.btl-scc-large .btl-scc-city-title { font-size: 19px; }
+@media (max-width: 640px) {
+ .btl-scc-city { padding: 7px; }
+ .btl-scc-city-pair { grid-template-columns: minmax(0,1fr); gap: 3px; }
+ .btl-scc-gallery { grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); }
+ .btl-scc-gallery img { height: 160px; }
+ .btl-scc-gallery.is-compact { flex-direction: row; flex-wrap: wrap; }
+ .btl-scc-table .btl-scc-city-row > td::before { content: none !important; display: none; }
+}
+@media (max-width: 720px) {
+ .btl-panel.btl-scc-panel.btl-wide:not(.is-full) { width: auto; max-width: calc(100vw - 20px); }
+}
+.btl-scc-city { container-type: inline-size; }
+@container (max-width: 480px) {
+ .btl-scc-city-pair { grid-template-columns: minmax(0,1fr); gap: 3px; }
+}
+
+/* Study presentations launched from the 3D globe. */
+.btl-study-frame-host { position: fixed; inset: 0; z-index: 2147483200; background: #08101f; }
+.btl-study-frame-host iframe { display: block; width: 100%; height: 100%; border: 0; background: #08101f; }
+.btl-study-frame-host.is-minimized { inset: auto 12px 12px auto; width: min(420px, calc(100vw - 24px)); height: 64px; background: transparent; }
+.btl-study-frame-host.is-minimized iframe { background: transparent; }
+.btl-present-bar .btl-study-picker { max-width: 260px; min-width: 0; padding: 6px 10px; border: 1px solid #8a6a25; border-radius: 999px; background: #101c31; color: #f8fafc; font: inherit; font-size: 12px; }
+@media (max-width: 700px) {
+  .btl-present-bar .btl-study-picker { flex: 1 1 100%; max-width: 100%; }
+}

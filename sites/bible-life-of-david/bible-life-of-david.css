@@ -1,0 +1,64 @@
+/* globalbiblehistory.app only — The Life of David & United Kingdom (GS-295) cards. Zero outbound links. */
+.bld-card { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.4; container-type: inline-size; }
+.bld-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bld-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.bld-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(243, 201, 105, 0.14); border: 1px solid rgba(243, 201, 105, 0.45); color: #fae19e; font-size: 11.5px; font-weight: 700; }
+.bld-place { color: #cbd5e1; font-style: italic; }
+/* Normal-width pin popups read as one clean column; side-by-side only when the card is wide (full screen / wide panels). */
+.bld-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.bld-box { border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; }
+.bld-box-title { font-weight: 800; font-size: 12.5px; }
+.bld-scripture { background: rgba(120, 83, 14, 0.28); border: 1px solid rgba(243, 201, 105, 0.6); border-left: 4px solid #f3c969; }
+.bld-scripture .bld-box-title { color: #fde68a; }
+.bld-history { background: rgba(6, 78, 59, 0.32); border: 1px solid rgba(52, 211, 153, 0.55); border-left: 4px solid #34d399; }
+.bld-history .bld-box-title { color: #6ee7b7; }
+.bld-ref, .bld-hdate { font-weight: 700; color: #f8fafc; font-size: 11.5px; }
+.bld-quote { color: #fef3c7; }
+.bld-note { color: #e2e8f0; font-size: 11.5px; opacity: 0.9; }
+.bld-htext { color: #ecfdf5; }
+.bld-wit { color: #cbd5e1; font-size: 11px; }
+.bld-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bld-nav-btn { min-width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; cursor: pointer; font-size: 11px; font-weight: 700; }
+.bld-nav-btn.is-current { background: #f3c969; color: #111827; }
+.bld-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #cbd5e1; }
+.bld-legend i { display: inline-block; margin-right: 4px; vertical-align: middle; }
+.bld-legend .bld-swatch { width: 12px; height: 12px; border-radius: 3px; opacity: 0.85; }
+.bld-legend .bld-line { width: 18px; height: 4px; border-radius: 2px; }
+.bld-credit { color: #94a3b8; font-size: 10.5px; }
+@container (min-width: 680px) {
+  .bld-compare { grid-template-columns: 1fr 1fr; }
+}
+#selected.gsa-popup-fs .bld-compare { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) {
+  #selected.gsa-popup-fs .bld-compare { grid-template-columns: 1fr; }
+}
+#selected.bld-pin-open { position: absolute; }
+#selected .bld-pin-min {
+  position: absolute; top: 6px; right: 84px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.92); color: #f1f5f9; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#selected.bld-pin-minimized .selected-body { display: none !important; }
+#selected.bld-pin-minimized { max-height: 48px !important; min-height: 48px; }
+/* GS-295: the minimized bar keeps a usable width so its restore, full-screen and close buttons stay reachable. */
+#selected.bld-pin-minimized { width: min(360px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); }
+
+/* GS-295: fill the pin card width beside the docked Layers panel. */
+.bld-card { width: 100%; box-sizing: border-box; }
+
+/* GS-295: keep the card text clear of the corner buttons only in the title strip; let the body use the full card width. */
+/* GS-295: keep the title clear of the full-screen, minimize and close buttons; the body below uses the full width. */
+#selected.bld-pin-open #selected-body { padding-right: 12px; }
+#selected.bld-pin-open #selected-body > b,
+#selected.bld-pin-open #selected-body > strong { display: block; padding-right: 118px; }
+#selected.bld-pin-open #selected-body > strong { display: block; }
+
+
+/* GS-295: archaeology and Psalms / Wisdom boxes. */
+.bld-arch { background: rgba(120, 53, 15, 0.32); border: 1px solid rgba(251, 146, 60, 0.55); border-left: 4px solid #fb923c; }
+.bld-arch .bld-box-title { color: #fdba74; }
+.bld-atext { color: #fff7ed; }
+.bld-wisdom { background: rgba(76, 29, 149, 0.30); border: 1px solid rgba(167, 139, 250, 0.55); border-left: 4px solid #a78bfa; }
+.bld-wisdom .bld-box-title { color: #c4b5fd; }
+.bld-wtext { color: #f5f3ff; }
+.bld-card .gbh-vlink { font: inherit; }

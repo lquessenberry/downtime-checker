@@ -5,3 +5,7 @@
 #selected .bf-date { display: block; color: #f6d27a; font-weight: 700; }
 #selected .bf-text { display: block; margin-top: 2px; color: var(--text); }
 #selected .bf-ref { display: block; margin-top: 2px; color: #b8cbd2; font-style: italic; }
+/* GS-279: Alternative Chronology Note on the Bethlehem / Nativity pin. */
+#selected .bf-alt-note { display: block; margin-top: 10px; padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(147, 197, 253, 0.5); border-left: 4px solid #93c5fd; background: rgba(30, 58, 138, 0.22); }
+#selected .bf-alt-title { display: block; color: #bfdbfe; font-weight: 800; }
+#selected .bf-alt-note .bf-text { margin-top: 5px; }

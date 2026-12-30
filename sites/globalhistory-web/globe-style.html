@@ -1,0 +1,50 @@
+<style id="gh-website-view-style">
+html.gh-layers-collapsed #welcome,html.gh-layers-collapsed aside.rail{display:none!important}
+.hud-top #gh-website-view{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;padding:7px 13px;margin:0 8px;border:1px solid #f3d58a;border-radius:20px;background:#e2b857;color:#1c1405!important;font:700 12px/1.2 system-ui,sans-serif;text-decoration:none;pointer-events:auto;position:relative;z-index:5}
+#gh-globe-layers{margin:14px 0;padding:10px;border:1px solid #8d713b;border-radius:10px;background:#0d1628}
+#gh-globe-layers p{margin:0 0 8px;color:#f3d58a;font:700 11px system-ui,sans-serif;letter-spacing:.08em}
+#gh-globe-layers button{display:flex;align-items:center;justify-content:space-between;width:100%;margin:4px 0;padding:9px 10px;border:1px solid #354666;border-radius:7px;background:#111d33;color:#e8edf6;font:600 13px system-ui,sans-serif;cursor:pointer}
+#gh-globe-layers button[aria-pressed=true]{border-color:#22c55e;background:#123b25;color:#86efac}
+#gh-globe-layers .gh-switch-dot{width:12px;height:12px;border-radius:50%;background:#64748b}
+#gh-globe-layers button[aria-pressed=true] .gh-switch-dot{background:#22c55e}
+.rail [aria-pressed=true] svg,#welcome [aria-pressed=true] svg{color:#22c55e!important}
+.rail [aria-pressed=true] .switch,#welcome [aria-pressed=true] .switch{background:#22c55e!important;border-color:#22c55e!important}
+.rail .country-pick{display:none!important}
+#gh-popup{box-sizing:border-box;position:fixed;z-index:10000;right:18px;top:76px;width:min(620px,calc(100vw - 24px));height:min(700px,calc(100dvh - 94px));display:flex;flex-direction:column;background:#0b1425;color:#e8edf6;border:1px solid #a18443;border-radius:12px;box-shadow:0 20px 60px #000b;overflow:hidden;font:14px/1.55 system-ui,sans-serif;resize:both}
+#gh-popup[hidden],#gh-popup [hidden]{display:none!important}
+#gh-popup *{box-sizing:border-box}
+#gh-popup .gh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;background:#111d33;border-bottom:1px solid #263552;cursor:move;touch-action:none;flex:none}
+#gh-popup h2{font:600 19px/1.25 Georgia,serif;color:#f3d58a;margin:0}
+#gh-popup h3{font:600 16px/1.3 Georgia,serif;color:#f3d58a;margin:16px 0 6px}
+#gh-popup h4{margin:4px 0 8px;color:#f3d58a}
+#gh-popup .gh-controls{display:flex;gap:5px;flex:none}
+#gh-popup button{border:1px solid #354666;border-radius:6px;background:#091220;color:#e8edf6;min-width:30px;min-height:30px;cursor:pointer}
+#gh-popup .gh-body{padding:16px;overflow:auto;flex:1;min-height:0}
+#gh-popup img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+#gh-popup .gh-meta{color:#f3d58a;font-weight:600}
+#gh-popup a{color:#f3d58a}
+#gh-popup.gh-min{height:auto!important;resize:none}
+#gh-popup.gh-min .gh-body,#gh-popup.gh-min .gh-resize,#gh-popup.gh-full .gh-resize{display:none}
+#gh-popup.gh-full{left:0!important;top:0!important;right:auto!important;width:100vw!important;height:100dvh!important;border-radius:0;resize:none}
+#gh-popup .gh-resize{position:absolute;right:0;bottom:0;width:24px;height:24px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#e2b857 51%,transparent 60%,transparent 70%,#e2b857 71%,transparent 80%)}
+#gh-popup .gh-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#gh-popup .gh-views.single{grid-template-columns:1fr}
+#gh-popup .gh-views>div{border:1px solid #263552;border-radius:8px;padding:10px}
+#gh-popup .gh-switch{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+#gh-popup .gh-switch button[aria-pressed=true]{background:#123b25;border-color:#22c55e;color:#86efac}
+@media(max-width:800px){
+.hud-top{flex-wrap:nowrap!important;gap:3px!important;padding-left:6px!important;padding-right:6px!important}
+.hud-top .brand{flex:1 1 0!important;min-width:0!important}
+.hud-top .brand h1{font-size:11px!important;line-height:1.15!important;white-space:normal!important}
+.hud-top #clock{display:none!important}
+.hud-top #gh-website-view{padding:6px 8px;margin:0 2px;font-size:11px}
+}
+@media(max-width:600px){
+.hud-top{display:flex!important;flex-wrap:wrap!important;height:auto!important;padding-top:6px!important;padding-bottom:6px!important}
+.hud-top .brand h1{font-size:14px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.hud-top .mobile-nav{flex:0 0 100%!important;width:100%!important;justify-content:space-between!important;margin:2px 0 0!important}
+#gh-popup{right:8px;top:100px;height:calc(100dvh - 112px)}
+#gh-popup .gh-views{grid-template-columns:1fr}
+}
+@media(max-width:600px){.hud-top{background:#080e14!important}.hud-top .mobile-nav{justify-content:flex-end!important;gap:8px!important}}
+</style>
