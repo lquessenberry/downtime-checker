@@ -165,3 +165,16 @@ function gs_web_app_post_update_history_atlas(array &$sandbox): string {
 function gs_web_app_post_update_history_atlas_entries(array &$sandbox): string {
   return \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
 }
+
+/**
+ * Imports new United States history items from the Library of Congress and
+ * National Archives batch, and applies the seed revisions to items that were
+ * imported earlier unless editors have changed them.
+ */
+function gs_web_app_post_update_us_history_loc_nara(&$sandbox): string {
+  $message = \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+  if (($sandbox['#finished'] ?? 1) >= 1) {
+    $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('us-enrichment-previous.json');
+  }
+  return $message;
+}

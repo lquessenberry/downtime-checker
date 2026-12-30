@@ -243,4 +243,61 @@ final class HistoryAtlas {
     return $message;
   }
 
+  /**
+   * Applies seed revisions to items that were imported earlier.
+   *
+   * $previous maps "site:id" to the field values the seed had before the
+   * revision. A field is updated only while the stored value still equals
+   * that earlier seed value, so edits made by editors are kept. Running it
+   * again changes nothing.
+   */
+  public static function applySeedUpdates(string $file): string {
+    $path = DRUPAL_ROOT . '/' . self::path() . $file;
+    $previous = is_file($path) ? json_decode((string) file_get_contents($path), TRUE) : NULL;
+    if (!is_array($previous)) {
+      return 'History atlas: no seed revisions to apply.';
+    }
+    $seed = [];
+    foreach (self::seed()['items'] ?? [] as $s) {
+      $seed[$s['site'] . ':' . $s['id']] = $s;
+    }
+    $nodes = \Drupal::entityTypeManager()->getStorage('node');
+    $changed = 0;
+    $kept = 0;
+    foreach ($previous as $key => $fields) {
+      [$site, $id] = explode(':', (string) $key, 2);
+      if (!isset($seed[$key]) || !is_array($fields)) {
+        continue;
+      }
+      $ids = $nodes->getQuery()->accessCheck(FALSE)->condition('type', self::BUNDLE)->condition(self::FIELDS['site'], $site)->condition(self::FIELDS['id'], $id)->execute();
+      foreach ($nodes->loadMultiple($ids) as $node) {
+        $dirty = FALSE;
+        foreach ($fields as $field => $before) {
+          if (!isset(self::FIELDS[$field]) || !isset($seed[$key][$field])) {
+            continue;
+          }
+          $stored = trim((string) $node->get(self::FIELDS[$field])->value);
+          $after = trim((string) $seed[$key][$field]);
+          if ($stored === $after) {
+            continue;
+          }
+          if ($stored !== trim((string) $before)) {
+            $kept++;
+            continue;
+          }
+          $node->set(self::FIELDS[$field], $seed[$key][$field]);
+          $dirty = TRUE;
+        }
+        if ($dirty) {
+          $node->save();
+          $changed++;
+        }
+      }
+    }
+    if ($changed) {
+      Cache::invalidateTags(self::tags());
+    }
+    return "History atlas: updated {$changed} revised items; kept {$kept} fields edited in the CMS.";
+  }
+
 }
