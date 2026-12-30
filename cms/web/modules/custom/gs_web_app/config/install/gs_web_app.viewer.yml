@@ -1,0 +1,10 @@
+langcode: en
+# View-only role rules (#960). Accounts with the role below can view the site
+# but cannot edit any user account (including their own) and cannot open the
+# routes listed in blocked_routes. Edit this config to change the role or the
+# blocked routes; set enabled to false to turn the rules off.
+enabled: true
+role: viewer
+block_account_edit: true
+blocked_routes:
+  - gs_support.request
