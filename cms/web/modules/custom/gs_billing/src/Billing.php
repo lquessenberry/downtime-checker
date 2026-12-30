@@ -291,6 +291,7 @@ final class Billing {
     }
     if (!in_array($sub->get('field_sub_status')->value, ['canceled', 'expired'], TRUE)) {
       $sub->set('field_sub_status', 'active');
+      \Drupal::keyValue('gs_billing_failed_invoices')->delete((string) $sub->id());
     }
     $sub->save();
     if (($contact = $sub->get('field_contact')->entity) && $amount > 0) {
@@ -850,9 +851,11 @@ final class Billing {
     }
     $ref = (string) ($obj['id'] ?? $obj['payment_intent'] ?? '');
     if ($ref !== '' && $this->paymentWithRef($ref)) {
-      // A replayed paid invoice must not leave a later stale failure in place.
-      if ($sub->get('field_sub_status')->value === 'past_due') {
+      // A replayed paid invoice may clear a stale failure for that same
+      // invoice, but an older paid invoice must not clear a newer failure.
+      if ($sub->get('field_sub_status')->value === 'past_due' && $this->duplicateResolvesFailure($sub, $obj, $now)) {
         $sub->set('field_sub_status', 'active')->save();
+        \Drupal::keyValue('gs_billing_failed_invoices')->delete((string) $sub->id());
       }
       return 'duplicate';
     }
@@ -1018,10 +1021,33 @@ final class Billing {
     if (($invoiceId !== '' && $this->paymentWithRef($invoiceId)) || ($intent !== '' && $this->paymentWithRef($intent))) {
       return 'already_paid';
     }
+    if (in_array($sub->get('field_sub_status')->value, ['active', 'trial', 'past_due'], TRUE)) {
+      $refs = array_values(array_filter([$invoiceId, $intent], static fn ($v) => $v !== ''));
+      \Drupal::keyValue('gs_billing_failed_invoices')->set((string) $sub->id(), ['refs' => $refs]);
+    }
     if (in_array($sub->get('field_sub_status')->value, ['active', 'trial'], TRUE)) {
       $sub->set('field_sub_status', 'past_due')->save();
     }
     return 'past_due';
+  }
+
+  /**
+   * Whether a previously recorded paid invoice resolves the current failure.
+   */
+  private function duplicateResolvesFailure(NodeInterface $sub, array $obj, int $now): bool {
+    $failure = \Drupal::keyValue('gs_billing_failed_invoices')->get((string) $sub->id());
+    if (is_array($failure) && !empty($failure['refs'])) {
+      $incoming = array_filter([
+        (string) ($obj['id'] ?? ''),
+        $this->stripeObjectId($obj['payment_intent'] ?? ''),
+      ], static fn ($v) => $v !== '');
+      return (bool) array_intersect($failure['refs'], $incoming);
+    }
+    // Failures recorded before this tracking existed: only a paid invoice
+    // covering the subscription's current period can clear the failure.
+    [, $end] = $this->stripePeriod($obj, $now);
+    $current = self::ts($sub->get('field_period_end')->value);
+    return $current > 0 && $end >= $current - 300;
   }
 
   /**
@@ -1081,6 +1107,7 @@ final class Billing {
       if ($latest !== '' && $this->paymentWithRef($latest)) {
         return 'already_paid';
       }
+      \Drupal::keyValue('gs_billing_failed_invoices')->set((string) $sub->id(), ['refs' => $latest !== '' ? [$latest] : []]);
       $sub->set('field_sub_status', 'past_due')->save();
       return 'past_due';
     }
