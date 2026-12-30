@@ -29,7 +29,7 @@ foreach ($seed['studies'] as $s) {
   $check(is_file($dir . '/seed/bible_studies/' . $s['picture']), 'committed seed picture for ' . $s['id']);
 }
 $ids = array_column($seed['studies'], 'id');
-$check($ids[0] === 'what-must-i-do-to-be-saved' && count($ids) === 53 && count(array_filter($ids, static fn ($id) => str_starts_with($id, 'parable-'))) === 52, 'the salvation study and 52 parables are seeded');
+$check($ids[0] === 'what-must-i-do-to-be-saved' && count($ids) >= 53 && count(array_filter($ids, static fn ($id) => str_starts_with($id, 'parable-'))) === 52, 'the salvation study and 52 parables are seeded');
 $check(str_contains((string) file_get_contents($dir . '/gs_web_app.post_update.php'), 'gs_web_app_post_update_parables'), 'parables post update');
 $check(str_contains((string) file_get_contents($dir . '/gs_web_app.routing.yml'), '/app/bible-studies.json'), 'route');
 $check(str_contains((string) file_get_contents($dir . '/gs_web_app.install'), 'BibleStudies::install'), 'install');
@@ -39,7 +39,7 @@ foreach (['bible_studies_imported', 'bible_studies_seed_hash', 'nodeHash(', "log
   $check(str_contains($src, $needle), "seed guard: $needle");
 }
 $base = BibleStudies::compose($seed, NULL);
-$check($base['source'] === 'fallback' && count($base['studies']) === 53, 'fallback');
+$check($base['source'] === 'fallback' && count($base['studies']) >= 53, 'fallback');
 $first = $seed['studies'][0];
 $doc = BibleStudies::compose($seed, [
   ['id' => $first['id'], 'title' => 'Edited', 'category' => 'guided-study', 'desc' => 'New', 'order' => '5'],

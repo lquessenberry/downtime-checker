@@ -83,3 +83,11 @@ function gs_web_app_post_update_salvation_study(array &$sandbox): string {
 function gs_web_app_post_update_parables(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudies::install();
 }
+
+/**
+ * Imports the three prophecy studies with prophecy visuals (Tyre, Cyrus, Nineveh).
+ * Each item is imported once; items an editor changed or deleted are left alone and logged.
+ */
+function gs_web_app_post_update_prophecy_visuals(array &$sandbox): string {
+  return \Drupal\gs_web_app\BibleStudies::install();
+}
