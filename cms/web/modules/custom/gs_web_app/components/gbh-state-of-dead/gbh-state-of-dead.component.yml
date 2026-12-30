@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'State of the Dead study category'
+status: stable
+description: 'Adds the State of the Dead? category, study cards, chronological timeline, 2D map pins, interactive KJV verse step-through with red letters, and Presentation Mode slides to the globalbiblehistory.app Website View.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
