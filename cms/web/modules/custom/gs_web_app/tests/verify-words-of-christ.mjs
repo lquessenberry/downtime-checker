@@ -33,7 +33,26 @@ const lib = read('gs_web_app.libraries.yml');
 const block = (name) => (new RegExp('^' + name + ':\\n((?:[ #].*\\n)*)', 'm').exec(lib) || [])[1] || '';
 assert.ok(block('words_of_christ').includes('words-of-christ.css') && block('words_of_christ').includes('words-of-christ.js'));
 assert.ok(block('app_globalbiblehistory').includes('- gs_web_app/words_of_christ'));
-assert.equal(lib.split('- gs_web_app/words_of_christ').length, 2, 'only the Bible view loads it');
+// Only the Bible view and its Bible study components may depend on the red-letter library.
+const dependencies = {};
+let current = '';
+for (const line of lib.split('\n')) {
+  const top = /^([^ \s#][^:]*):/.exec(line);
+  if (top) { current = top[1]; dependencies[current] = []; }
+  const dep = /^\s+- gs_web_app\/([\w-]+)\s*$/.exec(line);
+  if (dep && current) dependencies[current].push(dep[1]);
+}
+const bibleLibraries = new Set(['app_globalbiblehistory', 'gbh_bible_studies', 'gbh_salvation_study', 'gbh_parable_visuals', 'gbh_prophecy_visuals', 'gbh_study_steps']);
+const users = Object.keys(dependencies).filter((name) => dependencies[name].includes('words_of_christ'));
+assert.ok(users.includes('app_globalbiblehistory') && users.every((name) => bibleLibraries.has(name)), 'only the Bible view loads it');
+for (const [name, deps] of Object.entries(dependencies)) {
+  if (name.startsWith('app_') && name !== 'app_globalbiblehistory') {
+    const seen = new Set();
+    const visit = (n) => { if (seen.has(n)) return; seen.add(n); for (const d of dependencies[n] || []) visit(d); };
+    visit(name);
+    assert.ok(!seen.has('words_of_christ'), name + ' does not load the red-letter library');
+  }
+}
 for (const f of ['studies.js', 'presentation.js']) assert.ok(read(asset + f).includes('W.verse('), f);
 
 const doc = JSON.parse(read(asset + 'data/words-of-christ.json'));
