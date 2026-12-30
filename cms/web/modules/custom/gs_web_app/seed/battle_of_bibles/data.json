@@ -150,17 +150,18 @@
     {
       "id": "bob-card-11",
       "order": 11,
-      "title": "Westcott, Hort and Secret-Society Claims",
-      "desc": "The claims about their Cambridge clubs and beliefs, and the response from defenders.",
+      "title": "Claims About Westcott, Hort and Cambridge Societies",
+      "desc": "Claims some critics make about their Cambridge clubs and beliefs, alongside what biographers and historians report.",
       "picture": "img/cambridge-societies.webp",
-      "intro": "Because Westcott and Hort’s Greek text influenced modern translations, their private clubs and letters at Cambridge have become a central point of controversy.",
-      "view1": "Critics point out that Westcott and Hort joined a Cambridge group that investigated reports of ghosts and that Hort belonged to the private Cambridge Apostles, suggesting links with Freemasonry or the Jesuits and arguing this makes their text untrustworthy.",
-      "view2": "Biographers confirm Hort’s membership in the Cambridge Apostles and both men’s early curiosity about ghost reports, but historians describe the Apostles as an elite university discussion society. Defenders note there is no evidence the two Anglican clergymen were Jesuits or acted under Masonic direction, and point to their published writings affirming Christ’s divinity.",
+      "intro": "Because Westcott and Hort’s 1881 Greek New Testament influenced many modern English translations, some critics have raised claims about the two scholars’ private Cambridge clubs and beliefs—claims that biographers and historians contest.",
+      "view1": "Some critics claim that Westcott and Hort’s 1850s interest in a Cambridge group investigating ghost reports (often called the Ghostly Guild) and Hort’s membership in the private Cambridge Apostles point to ties with occultism, Freemasonry, or the Jesuits, and argue that these alleged affiliations make their Greek text untrustworthy.",
+      "view2": "Biographies compiled by their sons and university archive records report that Hort belonged to the Cambridge Apostles—described by King’s College, Cambridge as an elite undergraduate discussion society—and that both men briefly investigated reports of apparitions as young scholars. Historians and defenders state there is no documented evidence that either Anglican clergyman belonged to Freemasonry or the Jesuits, and cite their published works affirming Christ’s divinity.",
       "sources": [
-        "King’s College, Cambridge: A Cambridge Secret Revealed — the Apostles",
-        "Westcott and Hort at Cambridge (from their sons’ biographies)",
-        "Daniel B. Wallace: Who Were Westcott & Hort?",
-        "Fenton J. A. Hort — Encyclopaedia Britannica"
+        "Arthur Westcott, Life and Letters of Brooke Foss Westcott (Macmillan, 1903)",
+        "Arthur Fenton Hort, Life and Letters of Fenton John Anthony Hort (Macmillan, 1896)",
+        "King’s College, Cambridge Archive: A Cambridge Secret Revealed — the Apostles",
+        "Encyclopaedia Britannica: Brooke Foss Westcott; Fenton J. A. Hort",
+        "Daniel B. Wallace, Who Were Westcott & Hort? (Bible.org)"
       ],
       "placeGroup": "manuscripts",
       "lat": 52.205,
@@ -688,8 +689,8 @@
     },
     {
       "date": "Mid-1800s",
-      "title": "Westcott and Hort’s Cambridge clubs",
-      "detail": "Hort joins the Cambridge Apostles discussion society, and both men take part in a group investigating ghost reports—a focus of later controversy.",
+      "title": "Claims about Westcott and Hort’s Cambridge clubs",
+      "detail": "Biographies record Hort’s membership in the Cambridge Apostles discussion society and both men’s brief 1850s inquiry into ghost reports; later critics cite these in claims of secret-society ties, which historians and defenders dispute.",
       "card": "bob-card-11",
       "lat": 52.205,
       "lon": 0.119
