@@ -10,7 +10,29 @@
     var bf = [], cr = {};
     try { bf = await fetch("/bigfoot-web/data/bigfoot.json?v=" + encodeURIComponent(V)).then(function (r) { return r.json(); }); } catch (e) {}
     try { cr = await fetch("/bigfoot-web/data/cryptids.json?v=" + encodeURIComponent(V)).then(function (r) { return r.json(); }); } catch (e) {}
-    dataCache = { bf: Array.isArray(bf) ? bf : [], cr: cr || {} };
+    // bigfoot.json is packed: rows are [id, lat, lon, placeIndex, typeIndex, ...].
+    var bfRows = [];
+    if (bf && Array.isArray(bf.rows)) {
+      bf.rows.forEach(function (r) {
+        if (!Array.isArray(r) || typeof r[1] !== "number" || typeof r[2] !== "number") return;
+        var place = (Array.isArray(bf.places) && bf.places[r[3]]) || "Location not specified";
+        var type = (Array.isArray(bf.types) && bf.types[r[4]]) || "Bigfoot";
+        bfRows.push({ id: r[0], lat: r[1], lon: r[2], t: type + " · " + place, st: place });
+      });
+    } else if (Array.isArray(bf)) {
+      bfRows = bf;
+    }
+    // cryptids.json is a flat array; group it by each record's k field.
+    var crByKey = {};
+    if (Array.isArray(cr)) {
+      cr.forEach(function (p) {
+        if (!p || !p.k) return;
+        (crByKey[p.k] = crByKey[p.k] || []).push(p);
+      });
+    } else if (cr && typeof cr === "object") {
+      crByKey = cr;
+    }
+    dataCache = { bf: bfRows, cr: crByKey };
     return dataCache;
   }
 
