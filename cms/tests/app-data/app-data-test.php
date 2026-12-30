@@ -166,8 +166,74 @@ $ok('layer panel seeding is idempotent', $again === [], json_encode($again));
 $groupsOut = json_decode(json_encode($exporter->build()['files']['groups']), TRUE);
 $gl = array_column($groupsOut['items'] ?? $groupsOut, 'label', 'key');
 $ok('first group is SIMULATORS & GAMES', reset($gl) === 'SIMULATORS & GAMES', (string) reset($gl));
-$ok('the new Population group stays hidden until published', !isset($gl['population']) && isset($st['groups']) && !isset($st['groups']['population']));
+// The Population group started as a hidden placeholder. It is now published
+// in the seed because the US and global population layers are live.
+$populationGroups = \Drupal::entityTypeManager()->getStorage('taxonomy_term')
+  ->loadByProperties(['vid' => 'gs_layer_group', 'field_machine_name' => 'population']);
+ksort($populationGroups);
+$populationPublished = [];
+foreach ($populationGroups as $tid => $term) {
+  $populationPublished[$tid] = $term->isPublished();
+}
+$populationHidden = FALSE;
+$populationReseeded = FALSE;
+$populationReseedResult = NULL;
+$populationRepublished = FALSE;
+try {
+  if ($populationGroups) {
+    foreach ($populationGroups as $term) {
+      $term->setUnpublished()->save();
+    }
+    $hidden = json_decode(json_encode($exporter->build()['files']), TRUE);
+    $hiddenGroupsOut = $hidden['groups'];
+    $hiddenGroups = array_column($hiddenGroupsOut['items'] ?? $hiddenGroupsOut, 'label', 'key');
+    $populationHidden = !isset($hiddenGroups['population']) && isset($hidden['layer-status']['groups'])
+      && !isset($hidden['layer-status']['groups']['population']);
+
+    // Reseeding must respect an editor who unpublished the group.
+    $populationReseedResult = gs_app_data_seed_layer_status();
+    $termStorage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    $termStorage->resetCache(array_keys($populationGroups));
+    $populationReseeded = $populationReseedResult === [] && count($termStorage->loadByProperties([
+      'vid' => 'gs_layer_group', 'field_machine_name' => 'population',
+    ])) === count($populationGroups);
+    foreach ($termStorage->loadMultiple(array_keys($populationGroups)) as $term) {
+      $populationReseeded = $populationReseeded && !$term->isPublished();
+    }
+
+    foreach ($termStorage->loadMultiple(array_keys($populationGroups)) as $term) {
+      $term->setPublished()->save();
+    }
+    $published = json_decode(json_encode($exporter->build()['files']), TRUE);
+    $publishedGroupsOut = $published['groups'];
+    $publishedGroups = array_column($publishedGroupsOut['items'] ?? $publishedGroupsOut, 'label', 'key');
+    $populationRepublished = ($publishedGroups['population'] ?? '') === 'POPULATION'
+      && isset($published['layer-status']['groups']['population']);
+  }
+}
+finally {
+  foreach ($populationPublished as $tid => $wasPublished) {
+    $termStorage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    $term = $termStorage->load($tid);
+    if ($term && $term->isPublished() !== $wasPublished) {
+      $term->setPublished($wasPublished)->save();
+    }
+  }
+}
+$ok('the Population group stays hidden while unpublished', $populationHidden);
 $ok('at least 9 visible groups', count($gl) >= 9, (string) count($gl));
+$populationLayers = [$one('gs_layer', 'uspop'), $one('gs_layer', 'worldpop')];
+$populationLayersVisible = TRUE;
+foreach ($populationLayers as $index => $populationLayer) {
+  $key = ['uspop', 'worldpop'][$index];
+  $populationLayersVisible = $populationLayersVisible && $populationLayer && $populationLayer->isPublished()
+    && ($st['layers'][$key]['group'] ?? '') === 'population'
+    && in_array((int) $populationLayer->get('field_layer_group')->target_id, array_map('intval', array_keys($populationGroups)), TRUE);
+}
+$ok('published Population group contains the live US and global population layers',
+  ($gl['population'] ?? '') === 'POPULATION' && isset($st['groups']['population']) && $populationLayersVisible);
+$ok('reseeding keeps an editor-unpublished Population group hidden', $populationReseeded, json_encode($populationReseedResult));
+$ok('publishing the Population group adds it to both exports', $populationRepublished);
 $air = $one('gs_layer', 'aircraft');
 $air->set('field_count_source', 'fixed')->set('field_static_count', 4242)->save();
 $a = $ls()['layers']['aircraft']['count'];
