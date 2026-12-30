@@ -69,6 +69,7 @@ function addTo(cat) {
     c = {
       id: CAT_ID,
       label: (cfg.category && cfg.category.label) || 'State of the Dead?',
+        thumb: localUrl((cfg && cfg.category && cfg.category.thumb) || '/modules/custom/gs_web_app/seed/state_of_dead/img/sd-category-cover.webp'),
       layers: []
     };
     var at = cat.categories.findIndex(function (x) { return x.id === 'bible-prophecy'; });
@@ -360,7 +361,23 @@ function model(id) {
   return getStudy(id).then(buildModel);
 }
 
+function homeCardHtml() {
+  var R = window.BibleReader;
+  if (!R || !R.catalog || !cfg || !Array.isArray(cfg.studies) || !cfg.studies.length) return '';
+  var catObj = (R.catalog.categories || []).find(function (x) { return x.id === CAT_ID; });
+  var label = (catObj && catObj.label) || (cfg.category && cfg.category.label) || '';
+  var pic = localUrl((catObj && catObj.thumb) || (cfg.category && cfg.category.thumb) || '/modules/custom/gs_web_app/seed/state_of_dead/img/sd-category-cover.webp');
+  var preview = cfg.studies.slice(0, 3).map(function (s) { return s.title; }).join(' · ');
+  var countLabel = cfg.studies.length + ' ' + L('studies_label', 'studies') + ' →';
+  return '<a class="category-card pictured-card sd-home-card" href="#cat=' + CAT_ID + '">' +
+    (pic ? R.img(pic, label, 'feature-img card-thumb') : '') +
+    '<h3>' + esc(label) + '</h3>' +
+    '<p>' + esc(preview) + '</p>' +
+    '<span>' + esc(countLabel) + '</span></a>';
+}
+
 window.GsStateOfDead = {
+  homeCardHtml: homeCardHtml,
   load: load,
   addTo: addTo,
   owns: owns,

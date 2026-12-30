@@ -216,7 +216,8 @@ final class StateOfDead {
    * Composes the full document from seed fallback or CMS nodes.
    */
   public static function compose(array $seed, ?array $cms, string $imgBase = ''): array {
-    $category = (array) ($seed['category'] ?? ['id' => self::CATEGORY, 'label' => 'State of the Dead?', 'intro' => '']);
+    $category = (array) ($seed['category'] ?? ['id' => self::CATEGORY,
+        'thumb' => '/modules/custom/gs_web_app/seed/state_of_dead/img/sd-category-cover.webp', 'label' => 'State of the Dead?', 'intro' => '']);
     $labels = (array) ($seed['labels'] ?? []);
     $byId = array_column((array) ($seed['studies'] ?? []), NULL, 'id');
     $rows = $cms ?? array_values($byId);
