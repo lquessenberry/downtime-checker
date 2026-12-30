@@ -331,14 +331,14 @@ async function run() {
           };
           document.getElementById('show-more').click(); await sleep(50);
           out.more = document.querySelectorAll('#layer-list .layer-card').length;
-          document.querySelector('[data-nav="community"]').click(); await sleep(50);
+          { const f = document.getElementById('category-filter'); f.value = 'community'; f.dispatchEvent(new Event('change')); } await sleep(50);
           out.community = document.querySelectorAll('#layer-list .layer-card[data-layer^="cf-"]').length;
-          document.querySelector('[data-nav=""]').click();
+          { const f = document.getElementById('category-filter'); f.value = ''; f.dispatchEvent(new Event('change')); }
           const bases = ['street', 'topo', 'dark', 'satellite'].map(b => { A.setBase(b); return document.getElementById('base-attribution').textContent; });
           out.bases = new Set(bases).size;
           // Presentation Mode: a slide carries the layer picture and draws the layer's points on the map.
           A.active.set('bases', { L: A.layers.find(l => l.id === 'bases'), data: { items: [{ lat: 35, lon: -100, name: 'A' }, { lat: 45, lon: 10, name: 'B' }], note: 'Stub records drawn' } });
-          document.querySelector('[data-nav="conflict-military"]').click(); await sleep(50);
+          { const f = document.getElementById('category-filter'); f.value = 'conflict-military'; f.dispatchEvent(new Event('change')); } await sleep(50);
           const pb = document.querySelector('#layer-list [data-gs-present-id="bases"]');
           if (pb) { pb.click(); await sleep(1500); }
           A.active.delete('bases');
@@ -353,7 +353,7 @@ async function run() {
         check(pageErrors.length === 0, '[globalstatus] interaction pageErrors: ' + pageErrors.join(' | '));
       }
       if (spec.key === 'globalbiblehistory') {
-        const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #nav a, #nav button").length > 5');
+        const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #main a.feature, #main a.pictured-card").length > 5');
         check(ok, '[globalbiblehistory] Bible catalog did not render');
       }
       if (spec.key === 'sdr_mesh') {
@@ -783,7 +783,7 @@ async function run() {
       badge: (document.querySelector('#layer-list .layer-card .gs-sa-badge') || {}).textContent,
       grid: document.getElementById('grid-toggle').getAttribute('aria-pressed'),
       globe: window.GlobalStatusWeb.globeUrl(['sats']),
-      nav: document.querySelector('#nav [data-nav="space"]').textContent,
+      nav: (Array.from(document.getElementById('category-filter').options).find(o => o.value === 'space') || {}).textContent,
       edited: document.querySelectorAll('#layer-list .layer-card').length === 6 && !window.GlobalStatusWeb.layers.some(l => l.id === 'iss')
         && document.querySelector('#layer-list .card-image img').src.endsWith('/overview.webp')
         && document.querySelector('#layer-list [data-card-toggle]').textContent === 'Editor Play'

@@ -18,12 +18,6 @@
     ["atrocities","Atrocities & Civilian Suffering"],
     ["communism","Communism & Revolutions"]
   ];
-  const QUICK = [
-    ["United States","United States"],["Roman Empire","Rome"],["Greece","Greece"],
-    ["Persia","Persia"],["Britain","Britain"],["France","France"],["Germany","Germany"],
-    ["Russia / USSR","Russia/USSR"],["Ottoman Empire","Ottoman Empire"],["China","China"],
-    ["Japan","Japan"],["Khazar Khaganate","Khazar Khaganate"]
-  ];
   const ALIASES = {
     "United States":"USA US America American",
     "Roman Empire":"Rome Roman Republic",
@@ -522,8 +516,6 @@
     updateSpecialVisibility();
     const start=filtered.length?state.page*PAGE+1:0;
     $("result-status").textContent="Showing "+start.toLocaleString()+"–"+Math.min(filtered.length,(state.page+1)*PAGE).toLocaleString()+" of "+filtered.length.toLocaleString()+" entries, in chronological order";
-    $("era-nav").innerHTML='<button type="button" class="era-btn" data-era-filter="all" aria-pressed="'+(state.era==="all")+'"><strong>All historical ages</strong><span>'+base.length.toLocaleString()+' entries</span></button>'+
-      eras.map((era,i)=>'<button type="button" class="era-btn" data-era-filter="'+i+'" aria-pressed="'+(String(state.era)===String(i))+'" '+(counts[i]||String(state.era)===String(i)?"":"disabled")+'><strong>'+esc(era.name)+'</strong><span>'+esc(era.range)+" · "+counts[i].toLocaleString()+"</span></button>").join("");
     renderPagination(pages);
     renderPins();
     syncControls();
@@ -620,18 +612,9 @@
     $("country-clear").hidden=!state.country;
     $("category").value=state.category;
     $("era-select").value=String(state.era);
-    $("country-chips").innerHTML='<button type="button" class="chip" data-chip="" aria-pressed="'+(!state.country)+'">Whole world</button>'+
-      QUICK.filter(([c])=>countries.has(c)).map(([c,label])=>'<button type="button" class="chip" data-chip="'+esc(c)+'" aria-pressed="'+(state.country===c)+'">'+esc(label)+'<small>'+countries.get(c)+'</small></button>').join("");
   }
-  $("country-chips").addEventListener("click",e=>{
-    const b=e.target.closest("[data-chip]");if(b)chooseCountry(b.dataset.chip);
-  });
   $("category").addEventListener("change",e=>{state.category=e.target.value;apply({fit:true});});
   $("era-select").addEventListener("change",e=>{state.era=e.target.value;apply({fit:true});});
-  $("era-nav").addEventListener("click",e=>{
-    const b=e.target.closest("[data-era-filter]");if(!b||b.disabled)return;
-    state.era=b.dataset.eraFilter;apply({fit:true});
-  });
 
   let searchTimer=0;
   async function runSearch() {

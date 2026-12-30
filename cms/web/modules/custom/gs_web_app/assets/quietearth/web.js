@@ -780,7 +780,6 @@
     category=CATS[g]?g:"";limit=60;
     $("category-filter").value=category;
     fillSubs();renderDirectory();
-    document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.nav===category));
     if(scroll)$("layers").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function fillSubs(){
@@ -1079,8 +1078,6 @@
       byId=new Map(layers.map(l=>[l.id,l]));
       $("catalog-count").textContent=layers.length+" layers in "+Object.keys(CATS).filter(g=>layers.some(l=>l.group===g)).length+" categories";
       $("category-filter").innerHTML='<option value="">All categories</option>'+Object.entries(CATS).map(([g,c])=>'<option value="'+g+'">'+esc(c[0])+'</option>').join("");
-      $("nav").innerHTML='<button type="button" class="nav-link active" data-nav="">All layers</button>'+Object.entries(CATS).map(([g,c])=>'<button type="button" class="nav-link" data-nav="'+g+'">'+esc(c[0])+'</button>').join("");
-      $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
       renderCards();fillSubs();renderDirectory();
       const q=new URLSearchParams(location.search);
       if(q.get("base"))setBase(q.get("base"));
