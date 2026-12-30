@@ -261,3 +261,12 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+gbh_secret_rapture:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-secret-rapture/gbh-secret-rapture.css: {}
+  js:
+    components/gbh-secret-rapture/gbh-secret-rapture.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
