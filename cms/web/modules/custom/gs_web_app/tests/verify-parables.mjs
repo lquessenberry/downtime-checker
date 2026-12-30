@@ -21,15 +21,16 @@ for (const c of ['gbh-bible-studies', 'gbh-parable-visuals']) {
 }
 const lib = read('gs_web_app.libraries.yml');
 for (const f of ['components/gbh-parable-visuals/gbh-parable-visuals.js', 'components/gbh-parable-visuals/gbh-parable-visuals.css']) assert.ok(lib.includes(f), f + ' in libraries.yml');
-// The red-letter files belong to #977 only; this PR must not carry copies.
-for (const f of [asset + 'words-of-christ.js', asset + 'words-of-christ.css', asset + 'data/words-of-christ.json']) assert.ok(!fs.existsSync(path.join(root, f)), f + ' must not be copied into the parables PR');
-assert.ok(!/^words_of_christ:/m.test(lib), 'words_of_christ library is defined by #977, not here');
+// The red-letter CSS, script and data belong to #977 and may arrive when that PR merges.
+assert.ok(!fs.existsSync(path.join(root, asset + 'words-of-christ.css')) || /span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read(asset + 'words-of-christ.css')), 'shared red-letter library keeps the #f54040 fallback');
+if (fs.existsSync(path.join(root, asset + 'words-of-christ.js'))) assert.ok(/^words_of_christ:/m.test(lib), 'red-letter files are provided by the shared words_of_christ library');
 const visualsLib = lib.slice(lib.indexOf('gbh_parable_visuals:'), lib.indexOf('\napp_globalbiblehistory:'));
 assert.ok(visualsLib.includes('- gs_web_app/gbh_bible_studies'), 'explicit library dependencies');
 const appLib = lib.slice(lib.indexOf('\napp_globalbiblehistory:'));
 assert.ok(appLib.includes('- gs_web_app/gbh_parable_visuals'), 'app depends on the parable visuals');
 for (const f of ['components/gbh-bible-studies/gbh-bible-studies.css', 'components/gbh-parable-visuals/gbh-parable-visuals.css']) assert.ok(!read(f).includes('!important'), f + ' no !important');
-assert.ok(/span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read('components/gbh-parable-visuals/gbh-parable-visuals.css')), 'parable SDC CSS colours the words of Christ with the #f54040 fallback');
+assert.ok(visualsLib.includes('- gs_web_app/words_of_christ'), 'gbh_parable_visuals depends on the shared red-letter library');
+assert.ok(!/span\.gbh-woc[^{}]*\{/.test(read('components/gbh-parable-visuals/gbh-parable-visuals.css')), 'gbh-parable-visuals does not duplicate the shared red-letter colour rule');
 assert.ok(!/https?:\/\/|www\./i.test(JSON.stringify(seed)), 'outside link found');
 assert.ok(!/\bCasey\b/.test(JSON.stringify(seed)), 'no personal name in content');
 
@@ -109,4 +110,5 @@ assert.equal(steps.length, 7, 'seven prodigal steps');
 const firsts = steps.map((l) => Number(/Luke 15:(\d+)/.exec(l)[1]));
 assert.deepEqual(firsts, [...firsts].sort((a, b) => a - b), 'prodigal steps in verse order');
 assert.ok(vjs.includes('gbv-prodigal'), 'step-through markup');
+assert.ok(!/function (tyreDiagram|timelineSvg|presentProphecy)\b/.test(vjs), 'prophecy visuals belong to the prophecy visuals component');
 console.log('Parables OK: ' + parables.length + ' parables, ' + marked + ' with red-letter words, 7 prodigal steps.');

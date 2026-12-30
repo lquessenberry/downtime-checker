@@ -71,6 +71,7 @@ gbh_parable_visuals:
   dependencies:
     - core/drupalSettings
     - gs_web_app/gbh_bible_studies
+    - gs_web_app/words_of_christ
 
 app_globalbiblehistory:
   version: '1.0.0'

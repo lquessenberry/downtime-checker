@@ -189,8 +189,6 @@ function homeHtml() {
   c.layers.forEach(function (id) { if (pick.length < 6 && pick.indexOf(id) < 0) pick.push(id); });
   return '<section class="home-section gbs-home"><div class="section-head"><h2>' + R.esc(L('home_title')) + '</h2><a href="#cat=' + CAT + '">' + R.esc(L('all_parables')) + '</a></div>' + grid(pick.slice(0, 6)) + '</section>';
 }
-// Keeps the prophecy grid in full rows when the number of studies changes.
-function prophecyGrid(n) { return 'gbs-prophecy-grid' + (n % 5 && n % 3 === 0 ? ' gbs-prophecy-grid3' : ''); }
 function categoryHtml(c) {
   if (c.id !== CAT) return '';
   var esc = window.BibleReader.esc, gs = groups(c);
@@ -203,5 +201,5 @@ if (document.addEventListener) document.addEventListener('click', function (e) {
   var t = b && document.getElementById(b.getAttribute('data-gbs-jump'));
   if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, prophecyGrid: prophecyGrid, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
+window.GsBibleStudies = { load: load, addTo: addTo, owns: owns, model: model, get: get, build: build, homeHtml: homeHtml, categoryHtml: categoryHtml, label: L, parse: { passages: passages, timeline: timeline, places: places, markup: markup } };
 })();

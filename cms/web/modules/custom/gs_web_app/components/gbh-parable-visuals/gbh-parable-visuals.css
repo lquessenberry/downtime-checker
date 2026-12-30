@@ -1,40 +1,18 @@
-/* Interactive visuals for prophecy studies and parables. Theme tokens first; navy/slate fallbacks. */
+/* Interactive visuals for parables. Theme tokens first; navy/slate fallbacks. */
 .gbv{--gbv-bg:var(--app-bg,var(--gs-bg,#0B1120));--gbv-card:var(--app-surface,var(--gs-card-bg,#131b29));--gbv-line:var(--app-line,var(--gs-line,var(--line,#22304c)));--gbv-muted:var(--app-muted,var(--gs-muted,#9aa8c0));--gbv-gold:#e2b857;min-width:0}
 .gbv-body,.gbv-pbody{padding:12px 14px 16px;background:var(--gbv-bg)}
 .gbv h3{font-family:Georgia,"Times New Roman",serif}
 .gbv-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .gbv-indicator{font-size:13px;color:var(--gbv-muted)}
-.gbv-chart{display:block}
-.gbv-svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto;font-family:system-ui,Arial,sans-serif}
 .gbv-node{cursor:pointer;outline:none}
 .gbv-node:hover text,.gbv-node:focus-visible text{fill:#fde047}
 .gbv-node:focus-visible rect{stroke:#fde047;stroke-width:1.5}
-.gbv-pulse{animation:gbv-pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes gbv-pulse{0%{opacity:.9}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.gbv-pulse{animation:none}}
-.gbv-list{display:none;list-style:none;margin:0;padding:0}
-.gbv-list li{margin:0 0 6px}
-.gbv-stop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--gbv-line);background:var(--gbv-card);color:inherit;cursor:pointer}
-.gbv-stop .gbv-dot{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c,#e2b857);color:#05070d;font-weight:800;font-size:13px}
-.gbv-stop .gbv-txt{display:flex;flex-direction:column;min-width:0}
-.gbv-stop .gbv-txt span{font-size:13px;color:var(--gbv-muted)}
-.gbv-stop.is-reached{border-color:#6b5a2e}
-.gbv-stop.is-active{border-color:#fde047;box-shadow:0 0 0 1px #fde047}
-.gbv-stop.is-active .gbv-txt b{color:#fde047}
-.gbv-lower{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
-.gbv-lower.has-side{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .gbv-now{background:var(--gbv-card);border:1px solid var(--gbv-line);border-radius:10px;padding:12px 14px;min-width:0}
 .gbv-now h3{margin:4px 0 6px}
-.gbv-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gbv-side{background:var(--gbv-bg);border:1px solid var(--gbv-line);border-radius:8px;padding:10px 12px;min-width:0}
 .gbv-side h4{margin:0 0 6px}
 .gbv-side blockquote{margin:6px 0;font-family:Georgia,"Times New Roman",serif}
-.gbv-src{font-size:13px}
-.gbv-side-visual h3,.gbv-mapwrap h3,.gbv-tlwrap h3{margin:0 0 8px;font-size:17px}
-.gbv-fig{margin:0}
-.gbv-diagram{display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,Arial,sans-serif}
-.gbv-fig figcaption{font-size:12.5px;color:var(--gbv-muted);margin-top:6px}
-.gbv-note{margin:10px 0 0;padding:8px 12px;border-left:3px solid #f87171;background:var(--gbv-card);border-radius:6px}
+.gbv-mapwrap h3,.gbv-tlwrap h3{margin:0 0 8px;font-size:17px}
 .gbv-mapwrap{margin-top:14px}
 .gbv-map{height:340px;border-radius:10px;border:1px solid var(--gbv-line);background:#05070d;overflow:hidden}
 .gbv-pin span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--p,#e2b857);border:2px solid #fff;color:#05070d;font-size:11px;font-weight:800;box-shadow:0 0 0 2px rgba(5,7,13,.6)}
@@ -67,16 +45,12 @@
 .gbv-points h4{margin:0 0 6px}
 .gbv-present{font-size:14px}
 .gbv-present .gbv-map{height:220px}
-.gbv-present .gbv-svg text{font-size:15px}
-.gbv-present .gbv-svg .gbv-title{font-size:22px}
-.gbv-present .gbv-svg .gbv-span{font-size:16px}
 .gbv-present .gbv-now{margin-top:10px}
-.gbv-present .gbv-compare{grid-template-columns:minmax(0,1fr)}
 .gbv-present .gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}
 .gbv-present .gbv-phase-name{font-size:12px}
 .gbv-present .gbv-chip{font-size:12px;padding:3px 7px}
-@media(max-width:1000px){.gbv-lower.has-side,.gbv-pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.gbv-chart{display:none}.gbv-list{display:block}.gbv-compare,.gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}.gbv-map{height:280px}.gbv-body,.gbv-pbody{padding:10px}}
+@media(max-width:1000px){.gbv-pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.gbv-lviews.is-both{grid-template-columns:minmax(0,1fr)}.gbv-map{height:280px}.gbv-body,.gbv-pbody{padding:10px}}
 .gbv-prodigal-panel{margin:0 0 22px}
 .gbv-prodigal{min-width:0}
 .gbv-pline{display:flex;list-style:none;margin:12px 0 10px;padding:0;gap:0;overflow-x:auto;scrollbar-width:thin}
@@ -151,12 +125,3 @@
 
 .gbv-parables > .map-toolbar > .actions{flex:none;margin-left:auto;display:flex;align-items:center}
 .gbv-parables > .map-toolbar > .actions .gs-launch-presentation{white-space:nowrap}
-
-/* Words of Christ in blood red on the parable studies and their visuals. The
-   red-letter files and the gs_web_app/words_of_christ library come from the
-   red-letters PR (#977); until it merges, this rule colours the marked words.
-   The red-letter setting (--gbh-words-of-christ) wins when it is present; #f54040 is the fallback. */
-html body span.gbh-woc,
-html body span.gsv-jesus {
-  color: var(--gbh-words-of-christ, #f54040);
-}
