@@ -1,7 +1,0 @@
-/* Words of Christ on globalbiblehistory.app. One color for the whole view.
-   The exported config gs_web_app.globalbiblehistory:words_of_christ_color
-   sets --gbh-words-of-christ; #f54040 is only the fallback. */
-html body span.gbh-woc,
-html body span.gsv-jesus {
-  color: var(--gbh-words-of-christ, #f54040);
-}

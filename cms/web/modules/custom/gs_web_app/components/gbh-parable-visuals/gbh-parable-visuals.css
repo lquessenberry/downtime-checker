@@ -151,3 +151,12 @@
 
 .gbv-parables > .map-toolbar > .actions{flex:none;margin-left:auto;display:flex;align-items:center}
 .gbv-parables > .map-toolbar > .actions .gs-launch-presentation{white-space:nowrap}
+
+/* Words of Christ in blood red on the parable studies and their visuals. The
+   red-letter files and the gs_web_app/words_of_christ library come from the
+   red-letters PR (#977); until it merges, this rule colours the marked words.
+   The red-letter setting (--gbh-words-of-christ) wins when it is present; #f54040 is the fallback. */
+html body span.gbh-woc,
+html body span.gsv-jesus {
+  color: var(--gbh-words-of-christ, #f54040);
+}

@@ -20,13 +20,16 @@ for (const c of ['gbh-bible-studies', 'gbh-parable-visuals']) {
   assert.ok(fs.existsSync(path.join(root, 'components', c, c + '.twig')), c + ' twig');
 }
 const lib = read('gs_web_app.libraries.yml');
-for (const f of ['components/gbh-parable-visuals/gbh-parable-visuals.js', 'components/gbh-parable-visuals/gbh-parable-visuals.css', 'assets/globalbiblehistory/words-of-christ.js']) assert.ok(lib.includes(f), f + ' in libraries.yml');
+for (const f of ['components/gbh-parable-visuals/gbh-parable-visuals.js', 'components/gbh-parable-visuals/gbh-parable-visuals.css']) assert.ok(lib.includes(f), f + ' in libraries.yml');
+// The red-letter files belong to #977 only; this PR must not carry copies.
+for (const f of [asset + 'words-of-christ.js', asset + 'words-of-christ.css', asset + 'data/words-of-christ.json']) assert.ok(!fs.existsSync(path.join(root, f)), f + ' must not be copied into the parables PR');
+assert.ok(!/^words_of_christ:/m.test(lib), 'words_of_christ library is defined by #977, not here');
 const visualsLib = lib.slice(lib.indexOf('gbh_parable_visuals:'), lib.indexOf('\napp_globalbiblehistory:'));
-assert.ok(visualsLib.includes('- gs_web_app/gbh_bible_studies') && visualsLib.includes('- gs_web_app/words_of_christ'), 'explicit library dependencies');
+assert.ok(visualsLib.includes('- gs_web_app/gbh_bible_studies'), 'explicit library dependencies');
 const appLib = lib.slice(lib.indexOf('\napp_globalbiblehistory:'));
-assert.ok(appLib.includes('- gs_web_app/gbh_parable_visuals') && appLib.includes('- gs_web_app/words_of_christ'), 'app depends on the parable visuals and red letters');
-for (const f of ['components/gbh-bible-studies/gbh-bible-studies.css', 'components/gbh-parable-visuals/gbh-parable-visuals.css', asset + 'words-of-christ.css']) assert.ok(!read(f).includes('!important'), f + ' no !important');
-assert.ok(/var\(--gbh-words-of-christ,\s*#f54040\)/.test(read(asset + 'words-of-christ.css')), 'red letters fall back to #f54040');
+assert.ok(appLib.includes('- gs_web_app/gbh_parable_visuals'), 'app depends on the parable visuals');
+for (const f of ['components/gbh-bible-studies/gbh-bible-studies.css', 'components/gbh-parable-visuals/gbh-parable-visuals.css']) assert.ok(!read(f).includes('!important'), f + ' no !important');
+assert.ok(/span\.gbh-woc[^{]*\{[^}]*color:\s*var\(--gbh-words-of-christ,\s*#f54040\)/.test(read('components/gbh-parable-visuals/gbh-parable-visuals.css')), 'parable SDC CSS colours the words of Christ with the #f54040 fallback');
 assert.ok(!/https?:\/\/|www\./i.test(JSON.stringify(seed)), 'outside link found');
 assert.ok(!/\bCasey\b/.test(JSON.stringify(seed)), 'no personal name in content');
 
@@ -43,8 +46,11 @@ const R = {
 };
 const window = { drupalSettings: { gsBibleStudies: { labels: seed.labels, studies } }, BibleReader: R };
 const ctx = vm.createContext({ window, document: {}, console });
-vm.runInContext(read(asset + 'words-of-christ.js'), ctx);
-window.GsWordsOfChrist.init(JSON.parse(read(asset + 'data/words-of-christ.json')));
+const woc = fs.existsSync(path.join(root, asset + 'words-of-christ.js'));
+if (woc) {
+  vm.runInContext(read(asset + 'words-of-christ.js'), ctx);
+  window.GsWordsOfChrist.init(JSON.parse(read(asset + 'data/words-of-christ.json')));
+}
 vm.runInContext(read('components/gbh-salvation-study/gbh-salvation-study.js'), ctx);
 vm.runInContext(js, ctx);
 vm.runInContext(vjs, ctx);
@@ -78,8 +84,9 @@ for (const s of parables) {
   const all = JSON.stringify(s);
   if (/(one|the one) shall be taken/i.test(all)) assert.ok(all.includes('took them all away') && all.includes('opposite of the popular teaching'), s.id + ' gives the flood context');
 }
-function W_red(text, ref) { return /gbh-woc/.test(window.GsWordsOfChrist.html(text, ref, esc)); }
-assert.ok(marked >= 45, 'parables show the words of Christ in red (' + marked + ')');
+function W_red(text, ref) { return !!window.GsWordsOfChrist && /gbh-woc/.test(window.GsWordsOfChrist.html(text, ref, esc)); }
+if (woc) assert.ok(marked >= 45, 'parables show the words of Christ in red (' + marked + ')');
+else { marked = 0; assert.ok(/GsWordsOfChrist/.test(js) && /GsWordsOfChrist/.test(vjs), 'study scripts mark the words of Christ through GsWordsOfChrist from #977'); }
 const thief = parables.find((s) => s.id === 'parable-thief-in-the-night').meaning;
 for (const t of ['unexpectedly', 'not prepared', '1 Thessalonians 5:2', 'Matthew 24:42']) assert.ok(thief.includes(t), 'thief: ' + t);
 
