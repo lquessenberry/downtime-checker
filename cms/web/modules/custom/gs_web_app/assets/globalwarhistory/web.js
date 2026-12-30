@@ -837,7 +837,7 @@
      layers.forEach(function(l){
        var name=String(l.name || l.id);
        var target="major";
-       if(/American|United States|Korean War|Vietnam/i.test(name))target="us";
+       if(/American|United States|King Philip|French and Indian|Korean War|Vietnam/i.test(name))target="us";
        else if(/castle|siege/i.test(name))target="sieges";
        else if(/air defence|air defense|missile|SAM|drone|UAV|radar|lasers|MH17/i.test(name))target="naval";
        else if(/nuclear|atomic|Hibakusha/i.test(name))target="atrocities";
