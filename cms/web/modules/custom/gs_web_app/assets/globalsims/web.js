@@ -50,6 +50,7 @@
   function activate(id, scroll) {
     var s = byId(id);
     if (!s) return;
+    GSMobileView.show();
     if (!isOn(id)) {
       allOff();
       if (id === "effects") window.GsaMap.setLayer("effects", true);
@@ -140,6 +141,7 @@
   var lastState = "";
   function sync() {
     var a = active();
+    GSMobileView.set(!!a);
     var state = a ? a.id : "";
     list.querySelectorAll("[data-layer]").forEach(function (b) {
       var on = isOn(b.dataset.layer);
@@ -149,16 +151,14 @@
     $("active-count").textContent = a ? "1 active" : "0 active";
     $("map-status").textContent = a ? a.title + " is active" : "No simulator active";
     var hud = a && $(a.hud + "-hud");
-    var anyHud = Array.prototype.some.call(document.querySelectorAll("#panel-slot .effects-hud"), function (h) { return !h.hidden && !h.classList.contains("is-floating"); });
-    $("panel-empty").hidden = anyHud;
-    var empty = $("panel-empty"), emptyKey = a ? a.id : "";
-    if (empty.dataset.key !== emptyKey) {
-      empty.dataset.key = emptyKey;
-      empty.querySelector("h3").textContent = a ? "Map view" : "Choose a simulator";
-      empty.querySelector("p").textContent = a ? "Watch the simulation on the map. Open the controls whenever you want to change settings or view results." : "Turn on a simulator below or choose a card. Its controls, timeline and results will appear here.";
-      var eb = empty.querySelector("button");
-      if (a) { eb.removeAttribute("data-start"); eb.textContent = "Show controls"; }
-      else { eb.setAttribute("data-start", "earthquake"); eb.textContent = "Start with an earthquake"; }
+    var anyHud = Array.prototype.some.call($("panel-slot").children, function (h) {
+      return !h.hidden && !h.classList.contains("is-floating") && h.tagName !== "SCRIPT" && h.tagName !== "STYLE";
+    });
+    var collapsed = !anyHud;
+    if ($("workspace-body").hasAttribute("data-sims-panel-closed") !== collapsed) {
+      $("workspace-body").toggleAttribute("data-sims-panel-closed", collapsed);
+      M.relayout();
+      requestAnimationFrame(function () { M.relayout(); });
     }
     $("reopen-panel").hidden = !(a && hud && hud.hidden);
     var globe = "/app/globe/" + (a ? "?sim=" + encodeURIComponent(a.id) : "");
@@ -183,10 +183,6 @@
     }
     if (state !== lastState) { lastState = state; M.request(); }
   }
-  $("panel-empty").querySelector("button").addEventListener("click", function () {
-    var a = active();
-    if (a) { reopen(a); sync(); }
-  });
   $("reopen-panel").addEventListener("click", function () { reopen(active()); sync(); });
 
   /* Windows: docked simulator controls and floating detail popups. */

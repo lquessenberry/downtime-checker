@@ -298,3 +298,11 @@ html.map-full-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-full-lock body:not(
  #full-base-map{order:2;width:100%;flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #map-wrap.map-fullscreen .zoom-controls{top:auto;bottom:40px}
 }
+
+/* No simulator controls docked: give the map the full width. */
+.gs-web-app-shell .workspace-body#workspace-body[data-sims-panel-closed] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gs-web-app-shell #workspace-body[data-sims-panel-closed] > #panel-slot {
+  display: none;
+}

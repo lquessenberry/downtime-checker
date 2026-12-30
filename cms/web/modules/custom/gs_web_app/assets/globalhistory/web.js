@@ -86,7 +86,7 @@
 
   // Map
   const shell=$("map-shell");
-  const map=L.map("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
   map.setView([25,10],2);
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -123,7 +123,10 @@
   });
 
   function mapEntries(){return state.era<0?filtered:filtered.filter(e=>e.era===state.era);}
+  var mobilePinsPending=false;
   function renderPins(){
+    if(!GSMobileView.visible()){mobilePinsPending=true;var n=mapEntries().length;$("map-count").textContent=n.toLocaleString()+" locations · Gold: History · Teal: Archaeology";shell.dataset.pins=String(n);return;}
+    mobilePinsPending=false;
     pins.clearLayers();
     const list=mapEntries();
     for(const e of list){
@@ -139,6 +142,7 @@
     $("map-count").textContent=list.length.toLocaleString()+" locations · Gold: History · Teal: Archaeology";
     shell.dataset.pins=String(list.length);
   }
+  GSMobileView.whenVisible(function () { if (mobilePinsPending) renderPins(); });
   function fitMap(){
     const list=mapEntries();
     if(!list.length){map.setView([25,10],2);return;}
@@ -414,6 +418,7 @@
     $("pres-play").textContent="Play";$("pres-play").setAttribute("aria-pressed","false");
   }
   function closePresentation(){
+    GSMobileView.set(false);
     stopPlay();presentation=null;$("presentation").hidden=true;selectedLayer.clearLayers();
   }
   function showPresentation(){
@@ -432,6 +437,7 @@
     let index=id?list.findIndex(e=>e.id===id):0;
     if(id&&index<0){list=[byId.get(id)];index=0;}
     if(!list.length)return;
+    GSMobileView.show();
     stopPlay();presentation={list,index};
     showPresentation();
     $("map-section").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
