@@ -6,7 +6,7 @@
  * Reads the original path from X-Forwarded-Uri, finds the packages that unlock it
  * (gs_auth Packages::packagesForPath), and checks the gs_at cookie: an RS256 token
  * from /gs-auth/session, verified locally with the public key. 204 lets the request
- * through to the app. Gating is decided by Packages::gatingEnforcedFor(): it is on
+ * through to the app. Gating is decided by GatingSwitch::enforcedFor(): it is on
  * unless GS_GATING_ENFORCED is explicitly off AND this is the dev sandbox or a local
  * run. A missing or empty value keeps gating on.
  */
@@ -14,6 +14,7 @@
 declare(strict_types=1);
 
 require_once '/app/web/modules/custom/gs_auth/src/Packages.php';
+require_once '/app/web/modules/custom/gs_auth/src/GatingSwitch.php';
 
 use Drupal\gs_auth\Packages;
 
@@ -37,7 +38,7 @@ $deny = static function (int $code, array $body): void {
 // Fails closed: only an explicit off value on the dev sandbox opens gating.
 // A missing or empty value keeps gating on, here and in Drupal.
 $gating = $env('GS_GATING_ENFORCED');
-$enforced = Packages::gatingEnforcedFor($gating === '' ? NULL : $gating, $env('FLY_APP_NAME'), $env('DRUPAL_ENV'));
+$enforced = GatingSwitch::enforcedFor($gating === '' ? NULL : $gating, $env('FLY_APP_NAME'), $env('DRUPAL_ENV'));
 $uri = (string) ($_SERVER['HTTP_X_FORWARDED_URI'] ?? '');
 $path = (string) (parse_url($uri, PHP_URL_PATH) ?: '');
 $need = $path !== '' ? Packages::packagesForPath(rawurldecode($path)) : [];

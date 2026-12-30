@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\gs_auth\Unit;
 
-use Drupal\gs_auth\Packages;
+use Drupal\gs_auth\GatingSwitch;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -57,7 +57,7 @@ final class GatingGuardTest extends UnitTestCase {
    */
   #[DataProvider('cases')]
   public function testGuard(?string $value, string $flyApp, string $drupalEnv, bool $enforced): void {
-    $this->assertSame($enforced, Packages::gatingEnforcedFor($value, $flyApp, $drupalEnv));
+    $this->assertSame($enforced, GatingSwitch::enforcedFor($value, $flyApp, $drupalEnv));
   }
 
   /**
@@ -65,7 +65,7 @@ final class GatingGuardTest extends UnitTestCase {
    */
   public function testFrontAuthCheckUsesGuard(): void {
     $src = (string) file_get_contents(dirname(__DIR__, 7) . '/docker/front/authz.php');
-    $this->assertStringContainsString('Packages::gatingEnforcedFor(', $src);
+    $this->assertStringContainsString('GatingSwitch::enforcedFor(', $src);
     $this->assertStringNotContainsString("['1', 'true', 'on', 'yes']", $src);
   }
 

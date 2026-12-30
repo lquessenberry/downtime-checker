@@ -5,15 +5,21 @@ declare(strict_types=1);
 namespace Drupal\gs_auth;
 
 /**
- * The persona layer packages (names and prices are TEST placeholders until Lee picks them).
+ * The persona layer packages.
  *
- * "locked" lists the layer keys a package unlocks; a trailing * matches a prefix.
+ * Names and prices are TEST placeholders until Lee picks them.
+ *
+ * "locked" lists the layer keys a package unlocks; a trailing * matches a
+ * prefix.
  * Layers not listed in any package stay open to everyone with no sign-in.
  */
 final class Packages {
 
   public const ALL_PLAN = 'member-all-packages';
 
+  /**
+   * The package catalog.
+   */
   public static function all(): array {
     return [
       'home' => [
@@ -29,7 +35,16 @@ final class Packages {
         'personas' => 'Ham, SDR and mesh hobbyists, Meshtastic and MeshCore users',
         'free_with_signin' => FALSE,
         'links' => ['PyrateRadio guides' => '/wiki/pyrateradio-home'],
-        'locked' => ['stream', 'amfm', 'mesh', 'community-*', 'sdr-*', 'jamming', 'cp-superdarn-radars', 'cp-global-ionosonde-network'],
+        'locked' => [
+          'stream',
+          'amfm',
+          'mesh',
+          'community-*',
+          'sdr-*',
+          'jamming',
+          'cp-superdarn-radars',
+          'cp-global-ionosonde-network',
+        ],
       ],
       'response' => [
         'label' => 'Emergency Response & Public Safety',
@@ -37,28 +52,71 @@ final class Packages {
         'personas' => 'County emergency managers, EMS, fire, police and sheriff, volunteer responders',
         'free_with_signin' => FALSE,
         'note' => 'Surveillance and camera layers are county-level aggregates. They never identify individuals and are never targeted by race.',
-        'locked' => ['alpr-cameras', 'alpr-agencies', 'atlas-*', 'cctv-cameras', 'speed-cameras', 'jails-prisons', 'epa-tri', 'powerlines', 'wfigs-incidents', 'emergency-sirens'],
+        'locked' => [
+          'alpr-cameras',
+          'alpr-agencies',
+          'atlas-*',
+          'cctv-cameras',
+          'speed-cameras',
+          'jails-prisons',
+          'epa-tri',
+          'powerlines',
+          'wfigs-incidents',
+          'emergency-sirens',
+        ],
       ],
       'roads' => [
         'label' => 'Roads, Fleet & Logistics',
         'plan' => 'pkg-roads',
         'personas' => 'Fleet dispatchers, OTR truckers, local fleet drivers',
         'free_with_signin' => FALSE,
-        'locked' => ['speed-cameras', 'alpr-cameras', 'cctv-cameras', 'bts-ports', 'nohrsc-depth', 'nohrsc-swe', 'powerlines'],
+        'locked' => [
+          'speed-cameras',
+          'alpr-cameras',
+          'cctv-cameras',
+          'bts-ports',
+          'nohrsc-depth',
+          'nohrsc-swe',
+          'powerlines',
+        ],
       ],
       'sky' => [
         'label' => 'Sky, Space & Newsroom',
         'plan' => 'pkg-sky',
         'personas' => 'Newsroom researchers, aviation and space fans, IT, SRE and NOC staff',
         'free_with_signin' => FALSE,
-        'locked' => ['ntsb-aviation-accidents', 'faa-ats', 'faa-navaids', 'faa-uas-nofly', 'cp-global-space-centers-launch-sites', 'launches', 'ukout', 'caout', 'auout', 'inetglobal', 'cp-global-submarine-cable-landings', 'bases', 'alpr-cameras', 'alpr-agencies', 'jamming'],
+        'locked' => [
+          'ntsb-aviation-accidents',
+          'faa-ats',
+          'faa-navaids',
+          'faa-uas-nofly',
+          'cp-global-space-centers-launch-sites',
+          'launches',
+          'ukout',
+          'caout',
+          'auout',
+          'inetglobal',
+          'cp-global-submarine-cable-landings',
+          'bases',
+          'alpr-cameras',
+          'alpr-agencies',
+          'jamming',
+        ],
       ],
       'classroom' => [
         'label' => 'Classroom & Earth History',
         'plan' => '',
         'personas' => 'Teachers and students',
         'free_with_signin' => TRUE,
-        'locked' => ['usgs-plates', 'cp-global-plate-tectonics', 'worldpop', 'cp-ancient-*', 'cp-global-ancient-*', 'cp-classic-european-castles', 'cp-ghost-towns-of-the-united-states'],
+        'locked' => [
+          'usgs-plates',
+          'cp-global-plate-tectonics',
+          'worldpop',
+          'cp-ancient-*',
+          'cp-global-ancient-*',
+          'cp-classic-european-castles',
+          'cp-ghost-towns-of-the-united-states',
+        ],
       ],
     ];
   }
@@ -94,14 +152,28 @@ final class Packages {
   }
 
   /**
-   * App data URLs for locked layers (path prefixes, matched before the CMS proxies them).
+   * App data URLs for locked layers.
    *
-   * Caddy sends these paths through /gs-front/authz first. Layers whose data comes
-   * straight from a third party in the browser can only be locked in the globe's buttons.
+   * Path prefixes, matched before the CMS proxies them.
+   *
+   * Caddy sends these paths through /gs-front/authz first. Layers whose data
+   * comes straight from a third party in the browser can only be locked in the
+   * globe's buttons.
    */
   public static function dataPaths(): array {
     $atlas = [];
-    foreach (['body-worn-cameras', 'camera-registries', 'cell-site-simulators', 'drones', 'face-recognition', 'fusion-centers', 'gunshot-detection', 'investigative-platforms', 'predictive-policing', 'real-time-crime-centers'] as $f) {
+    foreach ([
+      'body-worn-cameras',
+      'camera-registries',
+      'cell-site-simulators',
+      'drones',
+      'face-recognition',
+      'fusion-centers',
+      'gunshot-detection',
+      'investigative-platforms',
+      'predictive-policing',
+      'real-time-crime-centers',
+    ] as $f) {
       $atlas['/layers-data/alpr/' . $f . '.json'] = 'atlas-' . $f;
     }
     return $atlas + [
@@ -150,62 +222,10 @@ final class Packages {
   }
 
   /**
-   * Whether package gating is enforced (fails closed).
-   *
-   * Gating is on unless GS_GATING_ENFORCED is explicitly 0/false/off/no AND
-   * the code runs on the dev sandbox (globalstatus-cms-dev or one of its
-   * dev multidev previews) or a local run. A missing, empty or unknown value
-   * keeps gating on, and so does an explicit off value anywhere else, such as
-   * stage or production. The Fly app name decides the environment when it is
-   * set, so a copied DRUPAL_ENV cannot open gating on stage or production.
+   * Whether package gating is enforced (fails closed; see GatingSwitch).
    */
   public static function gatingEnforced(): bool {
-    return self::gatingEnforcedFor(
-      self::envValue('GS_GATING_ENFORCED'),
-      self::envValue('FLY_APP_NAME'),
-      self::envValue('DRUPAL_ENV'),
-    );
-  }
-
-  /**
-   * Pure form of gatingEnforced(), for the front authorization check and tests.
-   *
-   * @param string|null $value
-   *   The GS_GATING_ENFORCED value, or NULL when it is not set.
-   * @param string $flyApp
-   *   The FLY_APP_NAME value ('' when not running on Fly).
-   * @param string $drupalEnv
-   *   The DRUPAL_ENV value, used only when $flyApp is ''.
-   */
-  public static function gatingEnforcedFor(?string $value, string $flyApp, string $drupalEnv): bool {
-    $v = strtolower(trim((string) $value));
-    if (!in_array($v, ['0', 'false', 'off', 'no'], TRUE)) {
-      return TRUE;
-    }
-    return !self::isDevEnvironment($flyApp, $drupalEnv);
-  }
-
-  /**
-   * Whether this process runs on the dev sandbox or locally.
-   */
-  public static function isDevEnvironment(string $flyApp, string $drupalEnv): bool {
-    $app = strtolower(trim($flyApp));
-    if ($app !== '') {
-      return $app === 'globalstatus-cms-dev'
-        || (bool) preg_match('/^globalstatus-cms-multidev-[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', $app);
-    }
-    return in_array(strtolower(trim($drupalEnv)), ['', 'local', 'dev'], TRUE);
-  }
-
-  /**
-   * Reads an environment value the same way the front authorization check does.
-   */
-  private static function envValue(string $key): string {
-    $v = getenv($key);
-    if ($v === FALSE || $v === '') {
-      $v = $_SERVER[$key] ?? $_ENV[$key] ?? '';
-    }
-    return is_string($v) ? $v : '';
+    return GatingSwitch::enforced();
   }
 
 }
