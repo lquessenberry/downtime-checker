@@ -1833,4 +1833,9 @@ async function init(){
 }
 Object.assign(R,{clean,esc,label,num,valid,year,short,versioned,imagePath,img,pic,gallery,get,layerHash,globe,globeButton,titleOf,dateOf,coords,imagesOf,valueHtml,details,newModel,addEntry,addPin,points,line,polygon,midpoint,card,table,switcher,connect,addGeometryEntries,generic,gazetteer,addGaz,renderLayer,refreshSpecial,drawMap,mapHtml,jump,selectPin,main,feature,layerThumbnail,resizeMap:()=>resizeTiledMap()});
 document.addEventListener('DOMContentLoaded',init);
+window.GSCategoryNavProviders=window.GSCategoryNavProviders||{};
+window.GSCategoryNavProviders.globalbiblehistory=function(){
+ if(!R.catalog||!R.state||!R.state.route||!window.GSCategoryNav)return null;
+ return window.GSCategoryNav.bible(R.catalog);
+};
 })();

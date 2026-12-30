@@ -759,4 +759,103 @@
     }
   }
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalwarhistory = function () {
+   if (document.body.dataset.ready !== "true" || !window.GSCategoryNav) return null;
+   var country=state.country || "";
+   var atlas=window.GSHistoryAtlas;
+   var list=entries.filter(function(e){return !country || (e.countries || []).includes(country);});
+   if(atlas && typeof atlas.merge==="function"){
+     list=atlas.merge(list,{country:country,category:"all",query:"",era:-1});
+   }
+   list=list.slice().sort(function(a,b){
+     var ay=typeof a.year==="number" && Number.isFinite(a.year)?a.year:Infinity;
+     var by=typeof b.year==="number" && Number.isFinite(b.year)?b.year:Infinity;
+     return ay-by;
+   });
+   var defs=CATS.filter(function(c){return c[0]!=="all";}).map(function(c){return [String(c[0]),c[1]];});
+   var byCat=new Map();
+   list.forEach(function(e){
+     var cs=Array.isArray(e.cats) && e.cats.length?e.cats:["uncategorized"];
+     cs.forEach(function(c0){
+       var c=String(c0);
+       if(!defs.some(function(d){return d[0]===c;})){
+         defs.push([c,c.replace(/[-_]+/g," ").replace(/^./,function(x){return x.toUpperCase();})]);
+       }
+       if(!byCat.has(c))byCat.set(c,[]);
+       byCat.get(c).push(e);
+     });
+   });
+   function isUS(d){return d[0]==="us" || /^United States\b/i.test(d[1]);}
+   defs=defs.filter(isUS).concat(defs.filter(function(d){return !isUS(d);}));
+
+   function show(c,era){
+     state.category=c;
+     state.era=era;
+     $("category").value=c;
+     $("search").value="";
+     state.q=""; if($("era-select"))$("era-select").value=String(era);
+     apply({fit:true});
+     var target=$("timeline");
+     if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+   }
+   var result=defs.map(function(d){
+     var c=d[0];
+     var own=byCat.get(c) || [];
+     var parts=[{prefix:country?country+" · ":"",items:own}];
+     if(!country && !isUS(d)){
+       parts=[
+         {prefix:"United States · ",items:own.filter(function(e){return (e.countries || []).includes("United States");})},
+         {prefix:"",items:own.filter(function(e){return !(e.countries || []).includes("United States");})}
+       ];
+     }
+     var sections=[];
+     parts.forEach(function(part){
+       var map=new Map();
+       part.items.forEach(function(e){
+         var k=e.era;
+         if(!map.has(k)){
+           var era=eras[k];
+           var s={label:part.prefix+(era?era.name:"Undated"),items:[]};
+           // A section covering the whole era can open that era directly.
+           if(!part.prefix || (country && part.prefix)){
+             s.open=function(){show(c,era?String(k):"all");};
+           }
+           map.set(k,s);
+           sections.push(s);
+         }
+         map.get(k).items.push({
+           id:e.id,
+           label:String(e.title || e.id)+(e.date?" — "+e.date:""),
+           open:function(){openEntry(e.id);}
+         });
+       });
+     });
+     return {id:c,label:d[1],sections:sections,overview:function(){show(c,"all");}};
+   }).filter(function(g){return g.sections.length;});
+   if(!country){
+     layers.forEach(function(l){
+       var name=String(l.name || l.id);
+       var target="major";
+       if(/American|United States|Korean War|Vietnam/i.test(name))target="us";
+       else if(/castle|siege/i.test(name))target="sieges";
+       else if(/air defence|air defense|missile|SAM|drone|UAV|radar|lasers|MH17/i.test(name))target="naval";
+       else if(/nuclear|atomic|Hibakusha/i.test(name))target="atrocities";
+       var g=result.find(function(x){return x.id===target;});
+       if(!g){
+         var key="map:"+String(l.group || "maps");
+         g=result.find(function(x){return x.id===key;});
+         if(!g){g={id:key,label:String(l.group || "Maps"),sections:[]};result.push(g);}
+       }
+       var s=g.sections.find(function(x){return x.label==="Map layers";});
+       if(!s){s={label:"Map layers",items:[]};g.sections.push(s);}
+       s.items.push({id:"map:"+l.id,label:name,open:function(){
+         setLayer(l.id,true);
+         var target=$("workspace");
+         if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+       }});
+     });
+   }
+   return result;
+  };
 })();

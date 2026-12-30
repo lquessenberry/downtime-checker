@@ -116,6 +116,7 @@ final class WebAppController extends ControllerBase {
       '#attached' => [
         'library' => [
           $site['library'],
+          'gs_web_app/category_nav',
         ],
         'drupalSettings' => [
           'gsWebApp' => $appConfig,

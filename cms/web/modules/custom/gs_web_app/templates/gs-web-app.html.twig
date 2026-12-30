@@ -22,3 +22,5 @@
   {% include mount_template %}
   {% endblock %}
 {% endembed %}
+
+{% include 'gs_web_app:category-nav' with {site_key: site.key} only %}

@@ -1150,4 +1150,19 @@
   window.NGWeb = { layers: ORDER.slice(), activate: activate, flights: flights };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.noglobe = function () {
+   if (document.body.dataset.ready !== "true" || !window.GSCategoryNav) return null;
+   var defs=GROUPS.map(function(g){return {id:g.id,label:g.title};});
+   var items=ORDER.filter(function(k){return LAYERS[k];}).map(function(k){
+     var l=LAYERS[k];
+     var g=l.group;
+     if(k==="board"){
+       g="community-discussion";
+       if(!defs.some(function(d){return d.id===g;}))defs.push({id:g,label:"Discussion Board"});
+     }
+     return {id:k,label:titleCase(l.title),group:g,open:function(){activate(k,true,true);}};
+   });
+   return window.GSCategoryNav.group(defs,items);
+  };
 })();
