@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_credit
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_credit
+field_name: field_wvb_credit
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Picture credit'
+description: 'Who made the picture and its license.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -22,3 +22,13 @@ function gs_web_app_post_update_scripture_connections(array &$sandbox): string {
 function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
   return \Drupal\gs_web_app\SeedPictures::refresh();
 }
+
+/**
+ * Adds the Bible study card content type (gs_wv_bstudy) and its fields.
+ *
+ * Exported config only. Missing items are created; existing config is kept.
+ * No content is imported.
+ */
+function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
+  return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
+}

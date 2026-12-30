@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_places
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_places
+field_name: field_wvb_places
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Map pins'
+description: 'One per line: Place | Latitude | Longitude | Note.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long
