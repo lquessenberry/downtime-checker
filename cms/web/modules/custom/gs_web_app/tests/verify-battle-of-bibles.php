@@ -70,7 +70,8 @@ foreach ($seed['cards'] ?? [] as $c) {
   $seenPics[$pic] = TRUE;
 }
 
-// 4. Content rules: NIV copyright, no Will's name, no Veith URLs, no UMich, secret-societies both sides
+// 4. Content rules: NIV copyright, no author name, no Veith URLs, no UMich,
+// and both sides of the secret-societies claims.
 $rawSeed = (string) file_get_contents($seedPath);
 check(str_contains($rawSeed, 'Biblica, Inc.'), 'NIV Biblica copyright notice is present');
 check(stripos($rawSeed, 'Will Casey') === FALSE, 'Will Casey name does not appear in seed');

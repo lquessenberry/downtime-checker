@@ -10,7 +10,7 @@ use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 
 /**
- * Config, idempotent hash-guarded seeder, and payload builder for The Battle of the Bibles.
+ * Config, seeder, and payload builder for The Battle of the Bibles.
  */
 final class BattleOfBibles {
 
@@ -104,7 +104,7 @@ final class BattleOfBibles {
   }
 
   /**
-   * Computes a deterministic SHA-256 hash of the seeded field values for one card.
+   * Computes the SHA-256 hash of a card's seeded field values.
    */
   public static function cardHash(array $values): string {
     $normalized = [
