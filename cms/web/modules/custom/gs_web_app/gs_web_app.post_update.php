@@ -129,6 +129,30 @@ function gs_web_app_post_update_salvation_step_seven(array &$sandbox): string {
 }
 
 /**
+ * Frames salvation study step 2 like step 1, so the man on the cliff is not cut off.
+ *
+ * The stored step is changed only while it still has the old focus, so CMS edits are kept.
+ */
+function gs_web_app_post_update_salvation_step_two_framing(array &$sandbox): string {
+  $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => \Drupal\gs_web_app\BibleStudies::BUNDLE, 'field_wvb_id' => 'what-must-i-do-to-be-saved']);
+  $changed = 0;
+  foreach ($nodes as $node) {
+    if (!$node->hasField('field_wvb_meaning')) {
+      continue;
+    }
+    $text = (string) $node->get('field_wvb_meaning')->value;
+    $new = str_replace('image: sentenced-chasm.jpg | focus 55% 40%', 'image: sentenced-chasm.jpg | 42% center', $text);
+    if ($new !== $text) {
+      $node->set('field_wvb_meaning', $new);
+      $node->save();
+      $changed++;
+    }
+  }
+  \Drupal\Core\Cache\Cache::invalidateTags(\Drupal\gs_web_app\BibleStudies::tags());
+  return $changed ? 'Salvation study step 2 framing matched to step 1.' : 'Salvation study step 2 framing already up to date or edited; nothing changed.';
+}
+
+/**
  * Adds the History atlas content type and imports its starting items.
  */
 function gs_web_app_post_update_history_atlas(array &$sandbox): string {
