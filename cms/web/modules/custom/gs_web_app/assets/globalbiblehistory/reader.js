@@ -322,12 +322,9 @@ function closeMenus(){
 }
 function renderNav(){
  const activeCat=R.state.cat;
- const bobCat=window.GsBattleOfBibles&&cat(window.GsBattleOfBibles.homeCategory)?window.GsBattleOfBibles.homeCategory:null;
  const known=new Set(GROUPS.flatMap(g=>g.cats));
- if(bobCat)known.add(bobCat);
  const extra=R.catalog.categories.filter(c=>!known.has(c.id)).map(c=>c.id);
- const baseGroups=extra.length?GROUPS.map(g=>g.id==='tools'?{...g,cats:[...g.cats,...extra]}:g):GROUPS;
- const groups=bobCat?baseGroups.map(g=>g.id==='time'?{...g,cats:[...g.cats,bobCat]}:g):baseGroups;
+ const groups=extra.length?GROUPS.map(g=>g.id==='tools'?{...g,cats:[...g.cats,...extra]}:g):GROUPS;
  $('#nav').innerHTML='<a class="nav-link '+(!activeCat&&R.state.route==='home'?'active':'')+'" href="#home">⌂ Home</a>'+groups.map(g=>{
    const cs=g.cats.map(cat).filter(Boolean);
    const count=cs.reduce((n,c)=>n+c.layers.length,0);
