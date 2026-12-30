@@ -1,13 +1,13 @@
-# Deployment Process: local → dev → single features into stage → live
+# Deployment Process: local → dev → release candidate → stage → live
 
-> **This is the rule for every change.** A change moves through four stages, in order, and never skips one.
+> **This is the rule for every change.** A change moves through these stages, in order, and never skips one.
 >
 > **1. LOCAL** (your feature branch, tested on your machine)
 > → **2. DEV** (`feat/globalstatus-dev`, the dev environment)
-> → **3. STAGE** (`stage/globalstatus` or `stage/cms`), **one single feature at a time**
+> → **3. STAGE** (release-candidate batch, then `stage/globalstatus` or `stage/cms`)
 > → **4. LIVE** (`feat/globalstatus-prod`), **merged only by Lee**
 >
-> If a change has not passed the stage before it, it does not move forward. No exceptions for "small", "docs-only-but-it-changes-build", "urgent", or "CI is green".
+> Independent PRs still target `feat/globalstatus-dev`. The release candidate is storage for rapid changes (Lee, Dec 30, 2026). If a change has not passed the stage before it, it does not move forward. No exceptions for "small", "docs-only-but-it-changes-build", "urgent", or "CI is green".
 
 Repo: `lquessenberry/downtime-checker` only. Never the upstream `willlccasey/downtime-checker`.
 
@@ -82,7 +82,7 @@ git commit -m "feat(<area>): <what changed>"
 git push -u origin feat/<area>-<slug>
 ```
 
-**Exit gate for Stage 1:** local checks pass, the feature works locally, the branch holds only this feature, and there are no secrets.
+**Exit gate for Stage 1:** local checks pass, the pre-PR gate results (local Playwright, DDEV, Composer, PHPUnit) are in the PR description, the feature works locally, the branch holds only this feature, and there are no secrets.
 
 > **NEVER** commit on `main`, `feat/globalstatus-prod`, `feat/globalstatus-dev`, or a `stage/*` branch directly. Always work on a feature branch.
 > **NEVER** `git push --force` or `--force-with-lease`.
@@ -120,45 +120,33 @@ gh pr create -R lquessenberry/downtime-checker \
 
 ---
 
-## Stage 3: SINGLE FEATURES INTO STAGE
+## Stage 3: RELEASE CANDIDATE INTO STAGE
 
-**Goal:** validate **one** feature, alone, in staging, so that if staging breaks you know exactly which feature caused it.
+**Goal:** collect rapid changes in the release candidate, then test and deploy that frozen batch to staging once.
 
-1. Pick **one** feature that passed Stage 2.
-2. Promote **only that feature** into stage, either:
-   - a **single-feature PR** from the feature branch into `stage/globalstatus` (globe) or `stage/cms` (CMS), or
-   - a **cherry-pick** of that feature's commits onto a new branch cut from the stage branch, then a PR into stage:
-
-```bash
-git fetch origin
-git switch -c promote/<slug>-stage origin/stage/globalstatus
-git cherry-pick -x <commit-sha-of-this-feature>...   # only this feature's commits
-git push -u origin promote/<slug>-stage
-gh pr create -R lquessenberry/downtime-checker --base stage/globalstatus --head promote/<slug>-stage \
-  --title "stage: <feature> (single feature)" --body-file pr-body.md
-```
-
-   If the cherry-pick conflicts, stop and report. Do not resolve by pulling in other features.
-3. **Lee's sync routine owns `stage/globalstatus` and `stage/cms`.** Bots prepare the single-feature PR. They do not merge it unless Lee says so for that PR.
-4. After it lands, staging is deployed by Lee's procedure (Fly `globalstatus-stage` / `globalstatus-cms-stage`, with the deploy lock, rollback image recorded first, `--local-only --ha=false`). Bots do not redeploy staging on their own.
-5. Verify **that one feature** end to end on staging: the feature itself, the pages around it, `/api` routes it touches, and the browser console.
+1. Each feature PR still holds one feature and still targets `feat/globalstatus-dev`.
+2. Stack only PRs that depend on each other. Independent PRs stay independent.
+3. **Only Lee, or a process he authorized, adds PRs to the release candidate.** Merge each group as its own merge commit so it can be reverted. Do not rewrite history.
+4. Ship risky changes such as migrations or payments separately.
+5. Freeze the batch, then run the full test suite once.
+6. **Only Lee, or a process he authorized, approves the staging deploy.** After approval, staging is deployed once by Lee's procedure (Fly `globalstatus-stage` / `globalstatus-cms-stage`, with the deploy lock, rollback image recorded first, `--local-only --ha=false`). Bots do not redeploy staging on their own.
+7. Verify the frozen batch on staging: the features in the batch, the pages around them, `/api` routes they touch, and the browser console.
    - CMS stage gate (release candidate only): CI green (Web/PHP/Python, Rust, Wasm); independent code/security review; WOPR sign-off on public strings; real Stripe **test mode** end-to-end check; staff-wiki 403 check; DB backup and rollback SHA recorded; nightly green; noindex. Note that today all 9 live domains proxy their CMS paths to `globalstatus-cms-stage`, so a stage CMS change can be visible on live until `globalstatus-cms-prod` exists.
-6. Only after that feature passes on stage do you start promoting the **next** feature.
 
-**Exit gate for Stage 3:** the single feature is verified on staging, CI is green, the nightly is green, and the result is written on the PR.
+**Exit gate for Stage 3:** the frozen batch is verified on staging, CI is green, the nightly is green, and the result is written on the PR.
 
 > **NEVER** bulk-merge `feat/globalstatus-dev` into `stage/globalstatus` or `stage/cms`.
-> **NEVER** put two or more unverified features in one stage PR.
-> **NEVER** promote a feature to stage that has not passed dev.
+> **NEVER** add a PR to the release candidate unless Lee, or a process he authorized, says so.
+> **NEVER** promote a feature to the release candidate that has not passed dev.
 > **NEVER** merge `feat/globalstatus-prod` into stage, or stage into prod, to "sync" them. Ask Lee.
 
 ---
 
 ## Stage 4: LIVE MERGES
 
-**Goal:** ship one feature that has passed local, dev, and stage.
+**Goal:** ship the frozen release-candidate batch that has passed local, dev, and stage.
 
-1. Open a PR for **that single feature** into `feat/globalstatus-prod`. Reference the dev PR and the stage PR, and include the stage verification.
+1. Open a PR for **that frozen batch** into `feat/globalstatus-prod`. Reference the feature PRs and the stage verification.
 2. CI must be green on the current head. Review comments must be resolved.
 3. **Lee merges.** Bots do not merge into `feat/globalstatus-prod`. Bots do not enable auto-merge on live PRs.
    - CMS prod gate: explicit Lee approval; the verified stage image SHA, never built ad hoc; live Stripe only after a full stage pass; `DEPLOY.lock`; pre-deploy volume backup; post-deploy smoke test across all 9 domains; instant rollback runbook. See the no-garbage list in [Drupal Multisite and SDC Standards](Drupal-Multisite-and-SDC-Standards), section 5.
@@ -168,7 +156,7 @@ gh pr create -R lquessenberry/downtime-checker --base stage/globalstatus --head 
 
 **Exit gate for Stage 4:** Lee merged, the Fly deploy succeeded, and the feature is verified live.
 
-> **NEVER** merge to live without the feature passing stage.
+> **NEVER** merge to live without the frozen batch passing stage.
 > **NEVER** self-merge to live.
 > **NEVER** force-push any branch, and never rewrite `feat/globalstatus-prod`.
 
@@ -183,9 +171,9 @@ gh pr create -R lquessenberry/downtime-checker --base stage/globalstatus --head 
 
 ## Promotion checklist (copy into each PR)
 
-- [ ] Stage 1 local: branch holds one feature, local checks pass, feature works locally, no secrets
-- [ ] Stage 2 dev: PR into `feat/globalstatus-dev`, CI green, verified in dev, nightly green
-- [ ] Stage 3 stage: **only this feature** promoted to `stage/globalstatus` or `stage/cms`, verified end to end on staging
-- [ ] Stage 4 live: single-feature PR into `feat/globalstatus-prod`, CI green, **waiting for Lee to merge**
+- [ ] Stage 1 local: branch holds one feature, local checks and pre-PR gate pass, results in the PR description, feature works locally, no secrets
+- [ ] Stage 2 dev: independent PR into `feat/globalstatus-dev`, CI green, verified in dev, nightly green
+- [ ] Stage 3 stage: Lee (or a process he authorized) added the work to the release candidate, batch frozen, full suite run once, staging deployed once after approval, verified on staging
+- [ ] Stage 4 live: frozen-batch PR into `feat/globalstatus-prod`, CI green, **waiting for Lee to merge**
 - [ ] No force-push, no direct commits to shared branches, nothing sent to upstream
 - [ ] CMS only: SDC + exportable config + declared libraries; no blind `drush cex` dump; no content written to `config/sync`; dev testing logged in with `drush uli`, no hardcoded passwords or bypasses
