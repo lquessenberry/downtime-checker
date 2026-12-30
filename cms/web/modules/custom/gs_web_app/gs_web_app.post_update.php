@@ -261,3 +261,12 @@ function gs_web_app_post_update_us_history_seed_hash_repair(&$sandbox): string {
   $message .= ' ' . \Drupal\gs_web_app\HistoryAtlas::applySources();
   return $message;
 }
+
+/**
+ * Imports the Bible history entries on globalhistory and the Bible-era wars
+ * and battles on globalwarhistory. Items already imported are left alone, and
+ * items editors have changed are never overwritten.
+ */
+function gs_web_app_post_update_bible_history_entries(&$sandbox): string {
+  return \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
+}
