@@ -43,4 +43,47 @@ final class HistoryAtlasConfig {
     return "History atlas config: created {$created} missing items.";
   }
 
+  /**
+   * The source fields that belong on the history item edit form.
+   */
+  public const SOURCE_FIELDS = ['field_wvh_source_url', 'field_wvh_rights', 'field_wvh_catalog_id'];
+
+  /**
+   * Puts the source fields on an existing history item edit form.
+   *
+   * On a site where gs_wv_hist already existed, installConfig() creates the
+   * missing source URL, rights statement and catalog ID fields, and Drupal
+   * adds each new field to the existing form display as hidden. This places
+   * those three fields in the display's content with the same widget, weight
+   * and settings as config/install, and takes them out of its hidden list.
+   * Nothing else on the display changes, and the seed hash stays hidden. A
+   * display that already shows the three fields is left as it is, and a site
+   * without the display is not changed.
+   */
+  public static function showSourceFieldsOnForm(): string {
+    $storage = \Drupal::entityTypeManager()->getStorage('entity_form_display');
+    /** @var \Drupal\Core\Entity\Display\EntityFormDisplayInterface|null $display */
+    $display = $storage->load('node.' . self::BUNDLE . '.default');
+    if (!$display) {
+      return 'History atlas form display: none on this site, nothing to change.';
+    }
+    $source = new FileStorage(DRUPAL_ROOT . '/' . \Drupal::service('extension.list.module')->getPath('gs_web_app') . '/config/install');
+    $shipped = $source->read('core.entity_form_display.node.' . self::BUNDLE . '.default')['content'] ?? [];
+    $field_storage = \Drupal::entityTypeManager()->getStorage('field_config');
+    $placed = [];
+    foreach (self::SOURCE_FIELDS as $field) {
+      if (!isset($shipped[$field]) || !$field_storage->load('node.' . self::BUNDLE . '.' . $field)) {
+        continue;
+      }
+      if ($display->getComponent($field) != $shipped[$field]) {
+        $display->setComponent($field, $shipped[$field]);
+        $placed[] = $field;
+      }
+    }
+    if ($placed) {
+      $display->save();
+    }
+    return sprintf('History atlas form display: placed %d source field(s) on the edit form.', count($placed));
+  }
+
 }
