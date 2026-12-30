@@ -551,7 +551,7 @@ async function setAllGraphics(on) {
   const token = ++graphicsToken;
   if (on) {
     if (state.terrain !== "world") terrainBeforeHigh = state.terrain || "ellipsoid";
-    basemapBeforeHigh = state.basemap || "streets";
+    basemapBeforeHigh = state.basemap || "satellite";
     graphicsHigh = true;
     syncGraphicsButton();
     tuneQuality(state.basemap || "natural");
@@ -687,7 +687,7 @@ function openGridFeed() {
 }
 
 async function startGlobe() {
-  let startupMap = "streets";
+  let startupMap = "satellite"; // Aerial photo (Esri World Imagery), same as the welcome intro and No Globe.
   let imagery;
   try {
     imagery = await imageryProvider(startupMap);
