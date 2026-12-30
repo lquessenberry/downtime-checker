@@ -1,6 +1,8 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 :root{--bg:var(--gs-bg,#0B1120);--panel:var(--gs-card-bg,#131b29);--panel2:var(--gs-surface-2,#0f172a);--line:var(--gs-line,#22304c);--accent:var(--accent-line,#38BDF8);--text:var(--gs-text,#F8FAFC);--muted:var(--gs-muted,#94A3B8);--green:#22c55e;color-scheme:dark}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
+[hidden]:not(#gs-p):not(#gs-p):not(#gs-p){display:none}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:radial-gradient(ellipse at top,#282116 0,var(--bg) 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
@@ -76,8 +78,8 @@ section[id]{scroll-margin-top:120px}
 .layer-btn[aria-pressed=true] .layer-switch:after{left:15px}
 .map-status{position:absolute;left:12px;bottom:12px;z-index:500;background:#11100ee8;padding:5px 10px;border-radius:7px;font-size:12px;pointer-events:none}
 .base-attribution{position:absolute;right:0;bottom:0;z-index:500;background:#11100ed9;color:#eee;padding:3px 8px;font-size:11px;pointer-events:none}
-#map-wrap.map-fullscreen{position:fixed!important;inset:0!important;z-index:2000!important;width:100vw!important;height:100svh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
-html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
+#map-wrap.map-fullscreen:not(#gs-p):not(#gs-p):not(#gs-p){position:fixed;inset:0;z-index:2000;width:100vw;height:100svh;max-width:none;max-height:none;margin:0;border:0;border-radius:0}
+html.map-full-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-full-lock body:not(#gs-p):not(#gs-p):not(#gs-p){overflow:hidden}
 .map-full-bar{position:absolute;top:12px;left:58px;right:12px;z-index:600;display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:fit-content;max-width:calc(100% - 70px);padding:8px;border:1px solid var(--line);border-radius:10px;background:#11100ef2;box-shadow:0 4px 18px #0006}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
 .section-head h2{font:600 28px/1.2 Georgia,serif;margin:0 0 5px;color:var(--accent)}
@@ -134,9 +136,10 @@ html.map-full-lock,html.map-full-lock body{overflow:hidden!important}
 .win-btn{width:34px;height:34px;flex:none;border:1px solid #514533;border-radius:7px;background:#1b1915;color:var(--text);font-size:17px;line-height:1;padding:0}
 .win-btn:hover{background:#403522}
 .win-body{padding:18px;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
-.win.minimized{height:auto!important;min-height:0!important}
+.win.minimized:not(#gs-p):not(#gs-p):not(#gs-p){height:auto;min-height:0}
 .win.minimized .win-body,.win.minimized .win-resize{display:none}
-.win.fullscreen{left:0!important;top:0!important;width:100vw!important;height:100svh!important;border-radius:0}
+.win.fullscreen{border-radius:0}
+.win.fullscreen:not(#gs-p):not(#gs-p):not(#gs-p){left:0;top:0;width:100vw;height:100svh}
 .win.fullscreen .win-head{cursor:default}
 .win-resize{position:absolute;right:0;bottom:0;width:25px;height:25px;cursor:nwse-resize;touch-action:none;z-index:2;background:linear-gradient(135deg,transparent 50%,#a88b59 52%,transparent 60%,transparent 70%,#a88b59 72%,transparent 80%)}
 .detail-figure{margin:0 0 16px}

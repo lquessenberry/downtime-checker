@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_station_band
+field_name: field_station_band
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: fm
+    label: FM
+  - value: am
+    label: AM
+  - value: hd
+    label: HD Radio
+  - value: dab
+    label: DAB / DAB+
+  - value: online
+    label: Online only
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

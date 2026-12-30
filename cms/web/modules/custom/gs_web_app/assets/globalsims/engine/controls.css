@@ -1,3 +1,5 @@
+/* Rules ending in :not(#gs-p):not(#gs-p):not(#gs-p) are state rules (hidden, full screen,
+   minimized, dragged) that must outrank the other rules for the same component. */
 .mode-row .chip{ flex: 1; min-height: 40px; font-size: 15px; }
 @keyframes ship-credit-marquee{
   0% { transform: translateX(0); }
@@ -316,12 +318,14 @@
   color: var(--text);
 }
 @media (max-width: 800px){.effects-ring-card{
-    left: 8px !important;
-    right: 8px !important;
-    top: auto !important;
     bottom: calc(8px + env(safe-area-inset-bottom));
     width: auto;
     max-height: 42svh;
+  }
+  .effects-ring-card:not(#gs-p):not(#gs-p):not(#gs-p){
+    left: 8px;
+    right: 8px;
+    top: auto;
   }
 .effects-ring-card #effects-ring-close{ width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 .effects-gz-label{ font-size: 12px; }}
@@ -358,14 +362,16 @@
     max-height: 50svh;
   }
 .effects-results.mobile-sheet{
-    left: 8px !important;
-    right: 8px !important;
-    top: auto !important;
     bottom: calc(8px + env(safe-area-inset-bottom));
     width: auto;
     max-height: 58svh;
-    transform: none !important;
     z-index: 9;
+  }
+  .effects-results.mobile-sheet:not(#gs-p):not(#gs-p):not(#gs-p){
+    left: 8px;
+    right: 8px;
+    top: auto;
+    transform: none;
   }
 .mode-row .chip{
     font-size: 16px;

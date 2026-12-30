@@ -18,7 +18,7 @@ $assert = static function (bool $cond, string $msg) use (&$failures): void {
   }
 };
 
-$seedPath = $appDataDir . '/seed/site_catalogs.json';
+$seedPath = $webAppDir . '/seed/site_catalogs.json';
 $seed = json_decode((string) file_get_contents($seedPath), TRUE);
 $assert(is_array($seed) && isset($seed['sites']), 'site_catalogs.json must decode with sites map');
 
@@ -117,10 +117,10 @@ foreach (['lib/satellite.min.js', 'lib/astronomy.browser.min.js', 'data/us-state
   $assert(is_file($gsDir . '/' . $f), "globalstatus missing {$f}");
 }
 
-$schemaYml = (string) file_get_contents($appDataDir . '/config/schema/gs_app_data.schema.yml');
-$assert(str_contains($schemaYml, "gs_app_data.site_catalogs:"), 'gs_app_data.schema.yml missing gs_app_data.site_catalogs');
-$assert(str_contains($schemaYml, "featured_cards:"), 'gs_app_data.schema.yml missing featured_cards mapping');
-$assert(str_contains($schemaYml, "hidden_layers:"), 'gs_app_data.schema.yml missing hidden_layers mapping');
+$schemaYml = (string) file_get_contents($webAppDir . '/config/schema/gs_web_app.site_catalogs.schema.yml');
+$assert(str_contains($schemaYml, "gs_web_app.site_catalogs:"), 'gs_web_app.site_catalogs.schema.yml missing gs_web_app.site_catalogs');
+$assert(str_contains($schemaYml, "featured_cards:"), 'gs_web_app.site_catalogs.schema.yml missing featured_cards mapping');
+$assert(str_contains($schemaYml, "hidden_layers:"), 'gs_web_app.site_catalogs.schema.yml missing hidden_layers mapping');
 
 $libYml = (string) file_get_contents($webAppDir . '/gs_web_app.libraries.yml');
 preg_match_all('/^\s{4,8}((?:assets|js|css)\/[^:]+\.(?:js|css)):/m', $libYml, $matches);
@@ -153,9 +153,24 @@ foreach ($criticalAssets as $a) {
   $assert(is_file($webAppDir . '/' . $a), "Critical packaged asset missing: {$a}");
 }
 
-$caddy = (string) file_get_contents($root . '/docker/Caddyfile');
-foreach (['/globalhistory-web/img/*', '/globalwarhistory-web/img/*', '/bible-pictures/*'] as $p) {
-  $assert(str_contains($caddy, $p), "Caddyfile missing image proxy route: {$p}");
+$routesYml = (string) file_get_contents($webAppDir . '/gs_web_app.routing.yml');
+$upstream = (string) @file_get_contents($webAppDir . '/src/Controller/UpstreamController.php') . (string) @file_get_contents($webAppDir . '/src/Routing/UpstreamRoutes.php');
+$assert(str_contains($routesYml, 'OptionalRoutes::routes') && is_file($webAppDir . '/src/Routing/SiteCatalogsRoutes.php'), 'gs_web_app.routing.yml missing route callbacks');
+foreach (['/globalhistory-web/img/', '/globalwarhistory-web/img/', '/bible-pictures/', '/app/globe'] as $p) {
+  $assert(str_contains($upstream, "'" . $p . "'"), "gs_web_app missing route: {$p}");
+}
+// No forced CSS overrides anywhere in the module, and every gzipped data file opens.
+$forced = '!' . 'important';
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($webAppDir, FilesystemIterator::SKIP_DOTS)) as $file) {
+  $rel = substr($file->getPathname(), strlen($webAppDir) + 1);
+  if (preg_match('~^(css|js|assets|templates)/.*\.(css|js|twig)$~', $rel)) {
+    $src = (string) file_get_contents($file->getPathname());
+    $assert(!preg_match('/' . $forced . '\b/i', $src) && !preg_match('/setProperty\([^;]*,\s*[\'"]important[\'"]\s*\)/', $src), "{$rel} must not use forced CSS overrides");
+  }
+  elseif (str_ends_with($rel, '.json') && file_get_contents($file->getPathname(), FALSE, NULL, 0, 2) === "\x1f\x8b") {
+    $raw = @gzdecode((string) file_get_contents($file->getPathname()));
+    $assert($raw !== FALSE && json_decode($raw) !== NULL, "{$rel} is not valid gzipped JSON");
+  }
 }
 
 $bridge = (string) file_get_contents($webAppDir . '/js/gs-app-data-bridge.js');
@@ -202,9 +217,23 @@ $assert(!str_contains($gpCss, '!important'), 'genealogy-people.css must not use 
 $assert(str_contains($gpCss, 'resize:both') || str_contains($gpCss, 'resize: both'), 'genealogy panel must be resizable');
 $assert(str_contains((string) file_get_contents($webAppDir . '/assets/globalbiblehistory/family-trees.js'), 'GsGenealogyPeople.open'), 'family tree must open person panels');
 
+// Approved Website View home copy lives in HomeLinkHooks, not the brand themes.
+$homeLinkHooks = (string) file_get_contents($webAppDir . '/src/Hook/HomeLinkHooks.php');
+$assert(str_contains($homeLinkHooks, "'Web Map View'"), 'HomeLinkHooks must set the map card small label to Web Map View');
+$assert(str_contains($homeLinkHooks, "'Open the map'"), 'HomeLinkHooks must set the globalstatus home button to Open the map');
+$assert(str_contains($homeLinkHooks, "'Briefing, then the map'"), 'HomeLinkHooks must set the globalstatus card title to Briefing, then the map');
+$assert(str_contains($homeLinkHooks, "'Live across one map.'"), 'HomeLinkHooks must set the globalstatus hero line to Live across one map.');
+$assert(str_contains($homeLinkHooks, "Launch the globe"), 'HomeLinkHooks must rewrite the previous globalstatus button label');
+$assert(!str_contains($homeLinkHooks, 'globalstatus stays "Launch the globe"'), 'HomeLinkHooks must not keep Launch the globe');
+$assert(str_contains($homeLinkHooks, "quietearth.app") && str_contains($homeLinkHooks, 'Enter the aftermath'), 'HomeLinkHooks must keep QuietEarth Open the map consistent');
+$assert(str_contains($homeLinkHooks, 'isHomePage($route, $path)'), 'HomeLinkHooks must apply the new wording only on home pages');
+$assert(is_file($webAppDir . '/tests/verify-home-copy.php'), 'home vs non-home copy test missing');
+$homeCopyTest = (string) file_get_contents($webAppDir . '/tests/verify-home-copy.php');
+$assert(str_contains($homeCopyTest, 'HomeLinkHooks::afterPreprocess'), 'home copy test must call the production afterPreprocess callback');
+
 if ($failures) {
   fwrite(STDERR, "PHP contract test FAILED (" . count($failures) . " failures):\n - " . implode("\n - ", $failures) . "\n");
   exit(1);
 }
 
-echo "PHP contract test PASSED: all 9 domains, " . count($matches[1]) . " library assets, schema, seed, critical bundles, Drupal token bridge, and Caddy proxy routes verified.\n";
+echo "PHP contract test PASSED: all 9 domains, " . count($matches[1]) . " library assets, schema, seed, critical bundles, Drupal token bridge, and globe/picture routes verified.\n";

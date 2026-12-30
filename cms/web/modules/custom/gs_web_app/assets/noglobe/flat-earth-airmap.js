@@ -170,7 +170,7 @@
       ".gs-airmap-line { padding: 4px 0 2px; }",
       ".gs-airmap-line .gs-fet-row { grid-template-columns: 1.3fr 1.4fr; }",
       ".gs-airmap-line .v { color: #f2f7f8; }",
-      ".gs-fet.is-min .gs-airmap-info, .gs-fet.is-min .gs-airmap-line { display: none !important; }"
+      ".gs-fet.is-min .gs-airmap-info:not(#gs-p):not(#gs-p):not(#gs-p), .gs-fet.is-min .gs-airmap-line:not(#gs-p):not(#gs-p):not(#gs-p) { display: none; }"
     ].join("\n");
     document.head.appendChild(s);
   }
