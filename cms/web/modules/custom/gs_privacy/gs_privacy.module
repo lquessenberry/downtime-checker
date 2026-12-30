@@ -63,9 +63,10 @@ function gs_privacy_node_grants(AccountInterface $account, string $op): array {
   foreach (array_unique(array_values(Privacy::bundles())) as $area) {
     if ($account->hasPermission("view gs private $area")) {
       $grants['gs_private_' . $area] = [1];
-      $grants['gs_staff'] = [1];
     }
   }
+  // Staff-only nodes are granted only by the staff-page permission, matching
+  // hook_node_access(). Private-area permissions (CRM, billing) do not open them.
   if ($account->hasPermission('view gs staff pages')) {
     $grants['gs_staff'] = [1];
   }
