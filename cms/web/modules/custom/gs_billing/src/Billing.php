@@ -1950,7 +1950,14 @@ final class Billing {
         if ($candidate && $this->metadataMatches($candidate, $obj, $meta)) {
           return $candidate;
         }
-        $this->stripeLookupRejected = TRUE;
+        // A customer-only match is ambiguous: one Stripe customer can hold
+        // several subscriptions, and a legitimate metadata-free invoice for a
+        // checkout that is not linked yet can land on a sibling subscription.
+        // Leave those pending for replay. Only a failed match on the specific
+        // subscription or session id counts as a rejected foreign event.
+        if (!str_starts_with($ref, 'cus_')) {
+          $this->stripeLookupRejected = TRUE;
+        }
       }
     }
     return NULL;
