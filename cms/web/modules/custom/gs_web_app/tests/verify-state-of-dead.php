@@ -2,9 +2,9 @@
 
 /**
  * @file
- * Verifies the State of the Dead? category seed, SDC structure, hash guard, and rules.
+ * Verifies the the State of the Dead? category.
  *
- * Run: php cms/web/modules/custom/gs_web_app/tests/verify-state-of-dead.php
+ * Run: php cms/web/modules/custom/gs_web_app/tests/verify-state-of-dead.php.
  */
 
 declare(strict_types=1);
@@ -25,7 +25,12 @@ $seed = json_decode((string) file_get_contents($dir . '/seed/state_of_dead/studi
 $check(is_array($seed) && count($seed['studies'] ?? []) === 6, 'six state of the dead studies');
 $check(($seed['category']['id'] ?? '') === 'state-of-the-dead', 'category id');
 
-foreach (['gbh-state-of-dead.component.yml', 'gbh-state-of-dead.twig', 'gbh-state-of-dead.css', 'gbh-state-of-dead.js'] as $f) {
+foreach ([
+  'gbh-state-of-dead.component.yml',
+  'gbh-state-of-dead.twig',
+  'gbh-state-of-dead.css',
+  'gbh-state-of-dead.js',
+] as $f) {
   $check(is_file($dir . '/components/gbh-state-of-dead/' . $f), "SDC file $f");
 }
 

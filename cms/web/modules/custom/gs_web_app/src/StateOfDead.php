@@ -10,10 +10,11 @@ use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 
 /**
- * State of the Dead? category studies for globalbiblehistory.app, kept in Drupal.
+ * State of the Dead? category studies stored in Drupal.
  *
- * Each published gs_wv_bstudy node with category "state-of-the-dead" is one card
- * and interactive study page, editable at /admin/content?type=gs_wv_bstudy.
+ * Each published gs_wv_bstudy node with category "state-of-the-dead"
+ * is one card and interactive study page,
+ * editable at /admin/content?type=gs_wv_bstudy.
  * Seed imports are idempotent and hash-guarded so editor changes are preserved.
  */
 final class StateOfDead {
@@ -45,20 +46,32 @@ final class StateOfDead {
     'sources' => 'field_wvb_sources',
   ];
 
+  /**
+   * Returns the directory containing the study seed data.
+   */
   private static function path(): string {
     return \Drupal::service('extension.list.module')->getPath('gs_web_app') . '/seed/state_of_dead/';
   }
 
+  /**
+   * Loads the study seed data.
+   */
   public static function seed(): array {
     $file = DRUPAL_ROOT . '/' . self::path() . 'studies.json';
     $doc = is_file($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
     return is_array($doc) ? $doc : ['category' => [], 'labels' => [], 'studies' => []];
   }
 
+  /**
+   * Determines whether a study identifier is valid.
+   */
   public static function validId(string $id): bool {
     return (bool) preg_match('/^[a-z0-9][a-z0-9_-]{0,80}$/', $id);
   }
 
+  /**
+   * Formats passages for storage.
+   */
   public static function formatPassages(array $passages): string {
     $lines = [];
     foreach ($passages as $p) {
@@ -72,6 +85,9 @@ final class StateOfDead {
     return implode("\n", $lines);
   }
 
+  /**
+   * Parses stored passages.
+   */
   public static function parsePassages($raw): array {
     if (is_array($raw)) {
       return array_values(array_filter($raw, static fn ($p) => is_array($p) && !empty($p['ref']) && !empty($p['text'])));
@@ -90,6 +106,9 @@ final class StateOfDead {
     return $out;
   }
 
+  /**
+   * Formats timeline entries for storage.
+   */
   public static function formatTimeline(array $items): string {
     $lines = [];
     foreach ($items as $t) {
@@ -105,6 +124,9 @@ final class StateOfDead {
     return implode("\n", $lines);
   }
 
+  /**
+   * Parses stored timeline entries.
+   */
   public static function parseTimeline($raw): array {
     if (is_array($raw)) {
       return array_values(array_filter($raw, static fn ($t) => is_array($t) && !empty($t['title'])));
@@ -130,6 +152,9 @@ final class StateOfDead {
     return $out;
   }
 
+  /**
+   * Formats map places for storage.
+   */
   public static function formatPlaces(array $items): string {
     $lines = [];
     foreach ($items as $p) {
@@ -143,6 +168,9 @@ final class StateOfDead {
     return implode("\n", $lines);
   }
 
+  /**
+   * Parses stored map places.
+   */
   public static function parsePlaces($raw): array {
     if (is_array($raw)) {
       return array_values(array_filter($raw, static fn ($p) => is_array($p) && !empty($p['name'])));
@@ -216,8 +244,12 @@ final class StateOfDead {
    * Composes the full document from seed fallback or CMS nodes.
    */
   public static function compose(array $seed, ?array $cms, string $imgBase = ''): array {
-    $category = (array) ($seed['category'] ?? ['id' => self::CATEGORY,
-        'thumb' => '/modules/custom/gs_web_app/seed/state_of_dead/img/sd-category-cover.webp', 'label' => 'State of the Dead?', 'intro' => '']);
+    $category = (array) ($seed['category'] ?? [
+      'id' => self::CATEGORY,
+      'thumb' => '/modules/custom/gs_web_app/seed/state_of_dead/img/sd-category-cover.webp',
+      'label' => 'State of the Dead?',
+      'intro' => '',
+    ]);
     $labels = (array) ($seed['labels'] ?? []);
     $byId = array_column((array) ($seed['studies'] ?? []), NULL, 'id');
     $rows = $cms ?? array_values($byId);
@@ -263,6 +295,9 @@ final class StateOfDead {
     ];
   }
 
+  /**
+   * Builds the study cards from the seed document.
+   */
   public static function cards(array $doc): array {
     $out = [];
     foreach ($doc['studies'] ?? [] as $s) {
@@ -286,10 +321,16 @@ final class StateOfDead {
     ];
   }
 
+  /**
+   * Returns cache tags for the studies.
+   */
   public static function tags(): array {
     return ['node_list:' . self::BUNDLE];
   }
 
+  /**
+   * Builds the data returned to the application.
+   */
   public static function build(): array {
     $cache = \Drupal::cache()->get(self::CID);
     if ($cache && is_array($cache->data)) {
@@ -306,6 +347,9 @@ final class StateOfDead {
     return $doc;
   }
 
+  /**
+   * Loads the studies from CMS content.
+   */
   private static function loadFromCms(): array {
     $storage = \Drupal::entityTypeManager()->getStorage('node');
     $nids = $storage->getQuery()
@@ -337,6 +381,9 @@ final class StateOfDead {
     return $rows;
   }
 
+  /**
+   * Returns a hash of the current content.
+   */
   private static function currentHash($node): string {
     $vals = ['title' => (string) $node->label()];
     foreach (self::FIELDS as $k => $field) {
@@ -345,6 +392,9 @@ final class StateOfDead {
     return self::contentHash($vals);
   }
 
+  /**
+   * Copies a study picture and returns its media identifier.
+   */
   private static function copyPicture(string $name): ?int {
     if ($name === '' || str_contains($name, '/') || str_contains($name, '..')) {
       return NULL;
@@ -410,7 +460,10 @@ final class StateOfDead {
         }
         if ($prevHash !== '' && $curHash !== $prevHash) {
           $skipped++;
-          $logger->notice('Skipped State of the Dead study @id (nid @nid): edited in CMS.', ['@id' => $id, '@nid' => $node->id()]);
+          $logger->notice('Skipped State of the Dead study @id (nid @nid): edited in CMS.', [
+            '@id' => $id,
+            '@nid' => $node->id(),
+          ]);
           continue;
         }
         $node->setTitle($vals['title']);
