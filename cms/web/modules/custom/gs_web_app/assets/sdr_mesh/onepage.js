@@ -141,7 +141,29 @@
 
   // Where each docked tool popup came from, so leaving can put it back.
   var popupHomes = {};
-  var DOCK_PROPS = ["position", "left", "top", "right", "bottom", "width", "height"];
+  var DOCK_PROPS = ["position", "inset", "left", "top", "right", "bottom", "width", "max-width", "height", "transform", "z-index"];
+
+  // The TV engine and the drag helper write inline floating positions with
+  // "important", which beats any stylesheet rule without !important. While a
+  // popup is docked, remember those inline values and clear them so the
+  // onepage.css flow rules apply; leaving puts the saved values back.
+  function clearFloatingInline(id, p, home) {
+    if (!home.inline) home.inline = {};
+    DOCK_PROPS.forEach(function (prop) {
+      if (!p.style.getPropertyValue(prop)) return;
+      if (!(prop in home.inline)) {
+        home.inline[prop] = [p.style.getPropertyValue(prop), p.style.getPropertyPriority(prop)];
+      }
+      p.style.removeProperty(prop);
+    });
+  }
+  function restoreFloatingInline(p, home) {
+    if (!home || !home.inline) return;
+    Object.keys(home.inline).forEach(function (prop) {
+      p.style.setProperty(prop, home.inline[prop][0], home.inline[prop][1]);
+    });
+    home.inline = null;
+  }
 
   function dockPopups() {
     if (!open) return;
@@ -153,7 +175,11 @@
         if (!popupHomes[id]) popupHomes[id] = { parent: p.parentNode, next: p.nextSibling };
         popSlot.appendChild(p);
       }
-      if (p) p.classList.add("sdr-onepage-popup");
+      if (p) {
+        p.classList.add("sdr-onepage-popup");
+        if (!popupHomes[id]) popupHomes[id] = { parent: null, next: null };
+        clearFloatingInline(id, p, popupHomes[id]);
+      }
     });
     if (section) {
       // Window controls (minimize, full screen) make no sense for a page section.
@@ -208,11 +234,7 @@
         else home.parent.appendChild(p);
       }
       p.classList.remove("sdr-onepage-popup");
-      if (id === "sdr-tv-popup") {
-        DOCK_PROPS.forEach(function (prop) {
-          if (p.style.getPropertyValue(prop)) p.style.removeProperty(prop);
-        });
-      }
+      restoreFloatingInline(p, home);
     });
     popupHomes = {};
   }
