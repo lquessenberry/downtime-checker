@@ -270,3 +270,16 @@ function gs_web_app_post_update_us_history_seed_hash_repair(&$sandbox): string {
 function gs_web_app_post_update_bible_history_entries(&$sandbox): string {
   return \Drupal\gs_web_app\HistoryAtlas::installBatch($sandbox);
 }
+
+/**
+ * Changes the globalwarhistory Gulf War dates to Aug 2, 1990 - Feb 28, 1991,
+ * matching globalhistory, and starts the entry and the United States dates of
+ * involvement in 1990.
+ *
+ * The change is applied only while the item still matches the hash of the
+ * values it was seeded with. Edited items are skipped and logged. Running it
+ * again changes nothing.
+ */
+function gs_web_app_post_update_gulf_war_dates(&$sandbox): string {
+  return \Drupal\gs_web_app\HistoryAtlas::applySeedUpdates('gulf-war-previous.json');
+}
