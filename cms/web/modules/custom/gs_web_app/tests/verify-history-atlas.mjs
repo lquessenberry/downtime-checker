@@ -2,7 +2,7 @@
 /**
  * Playwright checks for the history atlas on globalhistory.app and globalwarhistory.app:
  * Play in 2D on a layer card steps through that layer's own items, country filters
- * apply to layers, wars are in date order, and CMS edits win over the seed.
+ * apply to layers, layer cards and entries share one timeline in date order, and CMS edits win over the seed.
  *
  * Run: node cms/web/modules/custom/gs_web_app/tests/verify-history-atlas.mjs
  * Needs Playwright (npm install in cms/tests/admin-theme, or GS_PLAYWRIGHT_DIR).
@@ -190,20 +190,61 @@ try {
   const open = async (site, q = '') => { await page.goto(base + '?domain=' + site + q); await page.waitForSelector('body[data-ready="true"]', { state: 'attached' }); };
   const cards = sel => page.$$eval(sel + ' .ha-card', els => els.map(e => ({ id: e.dataset.layerCard, start: Number(e.dataset.haStart) })));
   const expand = () => page.evaluate(() => { let b; while ((b = [...document.querySelectorAll('[data-ha-more]')].find(x => /more/i.test(x.textContent)))) b.click(); });
+  // Show every card: era "Show more" buttons and later eras that render as the reader scrolls.
+  const showAll = async () => {
+    await expand();
+    for (let i = 0; i < 400; i++) {
+      const more = await page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        const b = document.querySelector('#eras [data-more]');
+        if (b) b.click();
+        return !!b || [...document.querySelectorAll('#eras [data-era-section]')].some(s => s.dataset.rendered !== 'true');
+      });
+      await page.waitForTimeout(60);
+      if (!more && i > 3) break;
+    }
+    for (let i = 0; i < 200; i++) { if (!(await page.evaluate(() => { const b = document.querySelector('#eras [data-more]'); if (b) b.click(); return !!b; }))) break; }
+  };
+  // Every card in the timeline, in page order, with the start it is sorted by.
+  const YEARS = new Map(ATLAS.filter(i => i.kind === 'entry').map(i => [i.id, i.start === undefined || i.start === '' ? null : Number(i.start)]));
+  for (const key of ['globalhistory', 'globalwarhistory']) for (const en of json('assets/' + key + '/data/index.json').entries) if (!YEARS.has(en.id)) YEARS.set(en.id, en.year);
+  const timelinePage = (years) => page.$$eval('#eras .card', (els, years) => els.map(e => {
+    if (e.dataset.layerCard) return { id: e.dataset.layerCard, layer: true, year: e.dataset.haStart === '' ? Infinity : Number(e.dataset.haStart) };
+    // Entries sort by their stored start year, which the CMS can change.
+    const row = years[e.dataset.id];
+    return { id: e.dataset.id, layer: false, year: row == null ? Infinity : row };
+  }), years);
+  // All cards in page order; globalwarhistory splits the timeline into pages.
+  const timeline = async () => {
+    const years = Object.fromEntries(YEARS), out = [];
+    for (let p = 0; p < 200; p++) {
+      if (p) {
+        const moved = await page.evaluate(p => { const b = document.querySelector('#pagination [data-page="' + p + '"]'); if (!b || b.disabled) return false; b.click(); return true; }, p);
+        if (!moved) break;
+        await page.waitForTimeout(80);
+      }
+      out.push(...await timelinePage(years));
+      if (!(await page.locator('#pagination').count())) break;
+    }
+    if (await page.locator('#pagination [data-page="0"]').count()) { await page.click('#pagination [data-page="0"]'); await page.waitForTimeout(80); }
+    return out;
+  };
 
   for (const { key } of SPECS) {
     const mine = new Map(ATLAS.filter(i => i.site === key).map(i => [i.id, i]));
 
     // Country filter and date order.
     await open(key, '&country=United+States');
-    await expand();
-    const us = await cards('#ha-above');
+    await showAll();
+    assert.equal(await page.locator('#ha-above .ha-card, #ha-below .ha-card').count(), 0, key + ': layer cards grouped outside the timeline');
+    const usOrder = await timeline();
+    const us = usOrder.filter(c => c.layer);
     assert.ok(us.length >= 6, key + ': US wars missing');
     for (const c of us) assert.ok(mine.get(c.id).countries.split(', ').includes('United States'), key + ': ' + c.id + ' shown under United States');
-    const wars = await cards('#section-wars');
-    wars.forEach((c, n) => { if (n) assert.ok(wars[n - 1].start <= c.start, key + ': wars out of order'); });
-    assert.ok(wars.some(c => c.start === 1917) && wars.some(c => c.start === 1941), key + ': US world war dates');
-    assert.ok(!wars.some(c => c.start === 1914 || c.start === 1939), key + ': full-war dates under United States');
+    const wars = us;
+    assert.ok(wars.some(c => c.year === 1917) && wars.some(c => c.year === 1941), key + ': US world war dates');
+    assert.ok(!wars.some(c => c.year === 1914 || c.year === 1939), key + ': full-war dates under United States');
+    usOrder.forEach((c, n) => { if (n) assert.ok(usOrder[n - 1].year <= c.year, key + ': United States not in date order at ' + c.id); });
 
     // Play in 2D on every layer card plays that layer's own items.
     await open(key);
@@ -257,13 +298,14 @@ try {
         HA.render(f);
         const list = HA.merge(entries.filter(e => !country || e[K].includes(country)), f);
         list.forEach((e, n) => { if (n && list[n - 1].year > e.year) bad.push(country + ': order at ' + e.id); });
-        let last = -Infinity;
-        document.querySelectorAll('.ha-card').forEach(c => {
-          const it = HA.get(c.dataset.layerCard);
+        // Layer cards are part of the merged timeline now.
+        list.filter(e => e._inline).forEach(e => {
+          const it = e._inline;
           if (country && !it.countries.includes(country)) bad.push(country + ': ' + it.id);
-          if (c.closest('#section-wars')) { const s = Number(c.dataset.haStart); if (s < last) bad.push(country + ': war order ' + it.id); last = s; }
-          if (c.querySelector('[data-ha-play]').dataset.haPlay !== it.id) bad.push(it.id + ': play');
+          const box = document.createElement('div'); box.innerHTML = HA.card(it);
+          if (box.querySelector('[data-ha-play]').dataset.haPlay !== it.id) bad.push(it.id + ': play');
         });
+        document.querySelectorAll('#ha-above .ha-card, #ha-below .ha-card').forEach(c => bad.push(country + ': ' + c.dataset.layerCard + ' outside the timeline'));
       }
       for (const it of HA.all()) {
         if (!it.globe && it.authored) {
@@ -293,7 +335,10 @@ try {
     await page.waitForSelector('#ha-player[data-ha-step="' + eid + '"]');
     assert.equal(await page.textContent('#ha-player .ha-step-title'), etitle);
     assert.ok((await page.textContent('#ha-player .ha-player-name')).startsWith('Britain · '), key + ': scope label');
-    assert.ok((await page.textContent('#ha-player .ha-count')).startsWith('3 / '), key + ': starts at the chosen event');
+    // Layer cards now sit in the same era, so the position depends on the dates before it.
+    const pos = Number((await page.textContent('#ha-player .ha-count')).split('/')[0].trim());
+    const before = await plain.evaluate(el => [...el.parentElement.children].indexOf(el));
+    assert.ok(pos === before + 1 && pos >= 3, key + ': starts at the chosen event (' + pos + ' vs ' + (before + 1) + ')');
     await plain.locator('[data-gs-present]').click();
     await page.waitForSelector('#sp-overlay .sp-slide-title');
     assert.equal(await page.getAttribute('#sp-overlay', 'data-sp-layer'), eid);
@@ -305,7 +350,11 @@ try {
     await open(key);
 
     // A real click, then Launch Presentation for that one item.
-    const first = page.locator('#section-wars .ha-card').first();
+    await showAll();
+    const world = await timeline();
+    world.forEach((c, n) => { if (n && world[n - 1].year > c.year) throw new Error(key + ': world view not in date order at ' + c.id); });
+    assert.ok(world.some(c => c.layer) && world.some(c => !c.layer), key + ': timeline mixes layer cards and entries');
+    const first = page.locator('#eras .ha-card').first();
     const id = await first.getAttribute('data-layer-card');
     await first.locator('[data-ha-play]').click();
     await page.waitForSelector('#ha-player[data-ha-layer="' + id + '"] .ha-step-title');

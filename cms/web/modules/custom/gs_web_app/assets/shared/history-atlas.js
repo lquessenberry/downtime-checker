@@ -326,7 +326,25 @@
     return { name: x.title, color: color(x.o.color, d.color), on: x.o.visible ? x.o.visible === "yes" : d.on };
   }
   function setting(k, d) { return S[k] || d; }
-  function cmpEntry(a, b) { return (a.year - b.year) || ((a._w || 0) - (b._w || 0)) || ((dateKey(a.date, a.year) || 0) - (dateKey(b.date, b.year) || 0)) || ((a._n || 0) - (b._n || 0)); }
+  /* Strict date order: earliest start first, then the month and day, then the
+   * seeded weight. Cards and entries without any date go last. */
+  const dated = y => y != null && y !== "" && Number.isFinite(Number(y));
+  function cmpEntry(a, b) {
+    const ay = dated(a.year) ? Number(a.year) : Infinity, by = dated(b.year) ? Number(b.year) : Infinity;
+    if (ay !== by) return ay < by ? -1 : 1;
+    const ak = dated(a.year) ? dateKey(a.date, Number(a.year)) : null, bk = dated(b.year) ? dateKey(b.date, Number(b.year)) : null;
+    return ((ak == null ? 0 : ak) - (bk == null ? 0 : bk)) || ((a._w || 0) - (b._w || 0)) || ((a._n || 0) - (b._n || 0));
+  }
+  /* The start a layer card is placed by: its own start (or the chosen country's
+   * start of involvement), else the year in its date text, else the earliest
+   * dated stop it contains. Null when nothing is dated. */
+  function cardStart(it, v) {
+    if (dated(v.start)) return Number(v.start);
+    const y = yearOf(v.date || it.date);
+    if (y != null) return y;
+    const keys = (it.steps || []).map(s => s.key != null ? s.key : yearOf(s.date)).filter(k => k != null && Number.isFinite(k));
+    return keys.length ? Math.floor(Math.min(...keys)) : null;
+  }
   function excerpt(s) { s = String(s).replace(/\s+/g, " "); return s.length > 230 ? s.slice(0, 227).replace(/\s+\S*$/, "") + "…" : s; }
 
   /* Ordinary entries under a country, with that country's own dates. */
@@ -336,10 +354,14 @@
     const v = view(it, country);
     return Object.assign({}, e, { title: v.title, date: v.date, year: v.start, era: eraStarts.length ? eraOf(v.start) : e.era });
   }
+  /* Every top-level layer card joins the timeline, whatever section it was
+   * grouped in, so wars, journeys, collections and entries appear together in
+   * date order. */
   function inlineEntries(f) {
-    return items.filter(it => { const s = sectionOf(it); return (!s || s.o.placement === "inline") && topLevel(it, f, true); }).map(it => {
-      const v = view(it, f.country), c = center(it);
-      const e = { id: it.id, title: v.title, date: v.date, year: v.start == null ? 0 : v.start, era: eraOf(v.start == null ? 0 : v.start), cats: it.cats, layer: it.o.layer || A.defaultLayer, location: it.location || it.countries.slice(0, 3).join(", "), lat: c[0], lon: c[1], image: it.image, type: it.o.badge || t("badge"), _w: it.weight, _n: 1e6, _inline: it };
+    const lastEra = Math.max(0, (A.eras || []).length - 1);
+    return items.filter(it => topLevel(it, f, true)).map(it => {
+      const v = view(it, f.country), c = center(it), st = cardStart(it, v);
+      const e = { id: it.id, title: v.title, date: v.date, year: st, era: st == null ? lastEra : eraOf(st), cats: it.cats, layer: it.o.layer || A.defaultLayer, location: it.location || it.countries.slice(0, 3).join(", "), lat: c[0], lon: c[1], image: it.image, type: it.o.badge || t("badge"), _w: it.weight, _n: 1e6, _inline: it };
       e[A.countryKey] = it.countries; e[A.textKey] = excerpt(it.summary);
       return e;
     });
@@ -451,7 +473,9 @@
     ["above", "below"].forEach(place => {
       const host = document.getElementById("ha-" + place);
       if (!host) return;
-      host.innerHTML = sections.filter(s => (s.o.placement || "above") === place).map(sec => {
+      // Sections grouped by category are no longer drawn above or below the
+      // timeline; their cards are placed in the timeline by date (inlineEntries).
+      host.innerHTML = sections.filter(s => s.o.placement === "inline" && (s.o.placement || "above") === place).map(sec => {
         const vs = items.filter(it => sectionOf(it) === sec && topLevel(it, filter)).map(it => view(it)).sort(sorter(sec));
         if (!vs.length) return "";
         shown += vs.length;
