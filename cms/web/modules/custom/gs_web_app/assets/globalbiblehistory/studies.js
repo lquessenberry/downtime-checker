@@ -404,6 +404,7 @@ async function tools(id){
    d=await get(T+'guided-stories.json');
    const ti=Math.min(Number(R.state.tour)||0,d.tours.length-1),tour=d.tours[ti];
    m.controls=switcher(d.tours.map((t,i)=>[String(i),t.title]),String(ti),'tour');
+   m.top=window.GsSalvation?window.GsSalvation.guidedHtml():'';
    m.intro='<h2>'+esc(tour.title)+'</h2>'+para(tour.subtitle);
    for(const s of tour.stops){const p=R.studyPic(id,s.name);addEntry(m,s,p?{images:[p]}:{});}
    connect(m);
@@ -458,16 +459,19 @@ async function tools(id){
  }
  else if(id==='btl-kjv-reader'){
    d=await get(R3+'kjv.json');
-   const books=d.books;
+   const books=d.books,W=window.GsWordsOfChrist;
+   if(W)await W.load();
+   const said=(v,i,j,k)=>W?W.verse(v,books[i][0],j+1,k+1,esc):esc(v);
    m.custom=section('King James Version','<div class="form-row"><label>Book<select id="kjv-book">'+books.map((b,i)=>'<option value="'+i+'">'+esc(b[0])+'</option>').join('')+'</select></label><label>Chapter<select id="kjv-chapter"></select></label><div class="actions align-end"><button class="btn" id="kjv-prev">← Previous</button><button class="btn" id="kjv-next">Next →</button></div></div><div id="kjv-text" class="kjv-text"></div>')+
    section('Search the Bible','<div class="form-row"><input id="kjv-search" class="wide-input" type="search" placeholder="Enter words or a phrase…" aria-label="Search the Bible"><button class="btn gold" id="kjv-search-btn">Search</button></div><div id="kjv-results"></div>');
    m.mount=()=>{
      const b=$('#kjv-book'),c=$('#kjv-chapter');
      let bi=0,ci=0;
+     if(R.kjvStart){const at=books.findIndex(x=>x[0]===R.kjvStart.book);if(at>=0){bi=at;ci=Math.min(Math.max(0,(R.kjvStart.chapter||1)-1),books[at][2].length-1);}R.kjvStart=null;}
      const render=()=>{
        b.value=String(bi);
        c.innerHTML=books[bi][2].map((_,i)=>'<option value="'+i+'" '+(i===ci?'selected':'')+'>'+(i+1)+'</option>').join('');
-       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+SP(String(bi),'kjv-book')+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(v)+'</p>').join('');
+       $('#kjv-text').innerHTML='<h3>'+esc(books[bi][0])+' '+(ci+1)+'</h3>'+SP(String(bi),'kjv-book')+books[bi][2][ci].map((v,i)=>'<p><sup>'+(i+1)+'</sup> '+said(v,bi,ci,i)+'</p>').join('');
      };
      b.onchange=()=>{bi=Number(b.value);ci=0;render();};
      c.onchange=()=>{ci=Number(c.value);render();};
@@ -476,7 +480,7 @@ async function tools(id){
      const search=()=>{
        const q=$('#kjv-search').value.trim().toLowerCase();if(!q)return;
        const out=[];let count=0;
-       books.forEach((book,i)=>book[2].forEach((ch,j)=>ch.forEach((v,k)=>{if(v.toLowerCase().includes(q)){count++;if(out.length<100)out.push('<button type="button" class="verse-result" data-b="'+i+'" data-c="'+j+'"><b>'+esc(book[0])+' '+(j+1)+':'+(k+1)+'</b> '+esc(v)+'</button>');}})));
+       books.forEach((book,i)=>book[2].forEach((ch,j)=>ch.forEach((v,k)=>{if(v.toLowerCase().includes(q)){count++;if(out.length<100)out.push('<button type="button" class="verse-result" data-b="'+i+'" data-c="'+j+'"><b>'+esc(book[0])+' '+(j+1)+':'+(k+1)+'</b> '+said(v,i,j,k)+'</button>');}})));
        $('#kjv-results').innerHTML='<p class="muted">'+count+' matching verses'+(count>100?' — showing the first 100':'')+'</p>'+out.join('');
        $$('.verse-result').forEach(x=>x.onclick=()=>{bi=Number(x.dataset.b);ci=Number(x.dataset.c);render();$('#kjv-text').scrollIntoView({behavior:'smooth'});});
      };
@@ -678,11 +682,13 @@ function presentation(pics){
 
 R.loadSpecial=async function(id){
  R.atlasPictureLayer=null;
+ if(window.GsBibleStudyVisuals&&id===window.GsBibleStudyVisuals.categoryId)return window.GsBibleStudyVisuals.categoryModel();
  if(window.GsScriptureConnections&&window.GsScriptureConnections.owns(id))return window.GsScriptureConnections.model();
+ if(window.GsBibleStudies&&window.GsBibleStudies.owns(id))return window.GsBibleStudies.model(id);
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();
  if(['bp-daniel-70-weeks','bp-daniel-11-north-south','bp-1260-prophecy'].includes(id))return daniel(id);
- if(id==='bp-jesus-fulfilled-prophecies')return jesus();
+ if(id==='bp-jesus-fulfilled-prophecies')return window.GsStudySteps?jesus().then(m=>window.GsStudySteps.attachGuide(id,m)):jesus();
  if(id==='fj-prophecy-fall-jerusalem')return jerusalem();
  if(id.startsWith('btl-')||id==='ba-book-explorer'||id==='bp-battles-animated')return tools(id);
  return null;
