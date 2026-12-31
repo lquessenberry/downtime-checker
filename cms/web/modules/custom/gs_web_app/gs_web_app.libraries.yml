@@ -200,6 +200,7 @@ app_globalhistory:
   css:
     component:
       assets/globalhistory/web.css: {}
+      assets/shared/mobile-history-catalogs.css: {}
   js:
     assets/globalhistory/web.js: { attributes: { defer: true } }
     assets/globalhistory/pres.js: { attributes: { defer: true } }
@@ -208,12 +209,14 @@ app_globalhistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_tokens
 
 app_globalwarhistory:
   version: '1.0.0'
   css:
     component:
       assets/globalwarhistory/web.css: {}
+      assets/shared/mobile-history-catalogs.css: {}
   js:
     assets/globalwarhistory/web.js: { attributes: { defer: true } }
     assets/globalwarhistory/pres.js: { attributes: { defer: true } }
@@ -222,12 +225,14 @@ app_globalwarhistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_tokens
 
 app_globalbigfootsightings:
   version: '1.0.0'
   css:
     component:
       assets/globalbigfootsightings/web.css: {}
+      assets/shared/mobile-history-catalogs.css: {}
   js:
     assets/globalbigfootsightings/data/catalog.js: { attributes: { defer: true } }
     assets/globalbigfootsightings/web.js: { attributes: { defer: true } }
@@ -237,6 +242,7 @@ app_globalbigfootsightings:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_tokens
 
 sdr_phone_globe:
   version: '1.0.0'
