@@ -35,7 +35,7 @@ class StartupAerialTest(unittest.TestCase):
             with self.subTest(file=f):
                 tags = re.findall(r'<script\b[^>]*\bsrc="[^"]*/cesium\.js\?v=([^"]+)"', read(f))
                 for version in tags:
-                    self.assertEqual(version, "20261230map2")
+                    self.assertEqual(version, "20261230zz1")
 
 if __name__ == "__main__":
     unittest.main()

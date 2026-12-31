@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "20261203b1"; // data version for nuke-weapons.json
+  var VERSION = "20261204b1"; // data version for nuke-weapons.json
   var DATA_URL = "/sims/nuke-weapons.json?v=" + VERSION;
   var items = [];
   var accidents = [];

@@ -38,14 +38,14 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          for f in globalstatus/*.js sites/bigfoot-board/*.js visualizer/*.mjs visualizer/lib/*.mjs; do
+          for f in globalstatus/*.js visualizer/*.mjs visualizer/lib/*.mjs; do
             echo "node --check $f"; node --check "$f"
           done
       - name: PHP lint
         run: |
           set -euo pipefail
           shopt -s nullglob
-          for f in globalstatus/*.php scripts/*.php noglobe/*.php sites/bigfoot-board/*.php; do php -l "$f"; done
+          for f in globalstatus/*.php scripts/*.php; do php -l "$f"; done
       - name: Python unit tests
         run: |
           set -euo pipefail

@@ -12,7 +12,11 @@
 
 function gsa_street_token()
 {
-    return 'MLY|29404286552563002|1c9ec56103285e359ad79f609ee33ee5';
+    // Env-var only (Fly secret). Never hardcode a token here.
+    $t = getenv('MAPILLARY_ACCESS_TOKEN');
+    if ($t === false || $t === '') $t = isset($_ENV['MAPILLARY_ACCESS_TOKEN']) ? $_ENV['MAPILLARY_ACCESS_TOKEN'] : '';
+    if ($t === '' && isset($_SERVER['MAPILLARY_ACCESS_TOKEN'])) $t = $_SERVER['MAPILLARY_ACCESS_TOKEN'];
+    return (string) $t;
 }
 
 function gsa_street_http($url)

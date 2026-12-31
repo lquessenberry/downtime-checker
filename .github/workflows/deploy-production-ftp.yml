@@ -5,8 +5,13 @@ name: Deploy production FTP
 # upload for real, but only after the same required PR CI test jobs succeed on
 # that commit. The Copilot review gate is a different workflow and does not
 # block this deploy (advisory until Dec 1).
-# Manual fallback only. Automatic deploys now go to Fly.io via deploy-fly.yml.
 on:
+  push:
+    branches:
+      - feat/globalstatus-prod
+    paths:
+      - "globalstatus/**"
+      - "scripts/ftp_prod.py"
   workflow_dispatch:
     inputs:
       dry_run:
