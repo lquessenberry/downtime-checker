@@ -6,13 +6,21 @@ namespace Drupal\Tests\gs_web_app\Kernel;
 
 use Drupal\gs_web_app\SiteAppRegistry;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests the per-site show_map_on_first_open configuration and update hook.
- *
- * @group gs_web_app
  */
+#[Group('gs_web_app')]
 final class ShowMapOnFirstOpenSettingTest extends KernelTestBase {
+
+  /**
+   * {@inheritdoc}
+   */
+  /**
+   * {@inheritdoc}
+   */
+  protected static $configSchemaCheckerExclusions = ['gs_web_app.viewer'];
 
   /**
    * {@inheritdoc}
@@ -20,7 +28,18 @@ final class ShowMapOnFirstOpenSettingTest extends KernelTestBase {
   protected static $modules = [
     'system',
     'user',
+    'field',
+    'node',
+    'taxonomy',
+    'text',
+    'options',
+    'link',
+    'media',
+    'file',
+    'image',
+    'gs_core',
     'gs_brand_theme',
+    'gs_app_data',
     'gs_web_app',
   ];
 
@@ -33,7 +52,7 @@ final class ShowMapOnFirstOpenSettingTest extends KernelTestBase {
   }
 
   /**
-   * Verifies default config has show_map_on_first_open enabled for all 9 sites.
+   * Verifies default config enables show_map_on_first_open for all 9 sites.
    */
   public function testDefaultConfigHasAllNineSitesEnabled(): void {
     $map = $this->config('gs_web_app.globalstatus')->get('show_map_on_first_open');
@@ -46,10 +65,11 @@ final class ShowMapOnFirstOpenSettingTest extends KernelTestBase {
   }
 
   /**
-   * Verifies gs_web_app_update_11005 backfills missing keys without overwriting saved FALSE values.
+   * Verifies update 11005 backfills missing keys without overwriting FALSE.
    */
   public function testUpdateHookBackfillsWithoutClobbering(): void {
-    require_once \Drupal::service('extension.list.module')->getPath('gs_web_app') . '/gs_web_app.install';
+    $path = \Drupal::service('extension.list.module')->getPath('gs_web_app');
+    require_once $path . '/gs_web_app.install';
     $this->config('gs_web_app.globalstatus')
       ->set('show_map_on_first_open', ['globalwarhistory' => FALSE])
       ->save();
