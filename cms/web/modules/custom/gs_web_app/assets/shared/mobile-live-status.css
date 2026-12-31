@@ -125,6 +125,11 @@
     min-width: var(--gs-mobile-tap, 44px);
   }
 
+  /* The x that turns off an active layer chip is 28px wide. */
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth):is(.gs-web-app-shell) .active-chip .remove-layer {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+
   :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) .card .card-title {
     display: inline-flex;
     align-items: center;
