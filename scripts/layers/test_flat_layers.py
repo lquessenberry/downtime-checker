@@ -47,7 +47,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertIn(".meters { display: none; gap: 18px; }", css)
         self.assertIn("body.grid-tester-active .meters { display: flex; }", css)
         self.assertIn('document.body.classList.toggle("grid-tester-active", panelOpen || passOnMap);', js)
-        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261222sp1")
+        self.assertRegex(read("index.html"), r"/cesium\.js\?v=20261230map2")
 
     def test_app_opens_without_boot_splash(self):
         # #809 (Dec 26 2026) removed the opening splash: /app/ opens straight into the globe
@@ -83,7 +83,7 @@ class FlatLayersTest(unittest.TestCase):
         self.assertRegex(html, re.escape("/cesium.css") + r"\?v=20261212cv1")
         self.assertRegex(html, re.escape("/extra-layers.css") + r"\?v=20261211fl1")
         # extra-layers.js was bumped again for GLOBAL AIRLINE ROUTES (20261214fp2).
-        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=20261214fp2")
+        self.assertRegex(html, re.escape("/extra-layers.js") + r"\?v=20261229pin1")
         # welcome.js was bumped again later (Earthquake Simulator entry); any newer version is fine.
         self.assertRegex(html, re.escape("/welcome.js") + r"\?v=2026\d{4}[a-z0-9]+")
 

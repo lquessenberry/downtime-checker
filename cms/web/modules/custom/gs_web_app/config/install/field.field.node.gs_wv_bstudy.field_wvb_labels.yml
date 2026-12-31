@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_labels
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_labels
+field_name: field_wvb_labels
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Shared wording'
+description: 'Used only on the item whose Study ID is bible-studies-wording. One per line as key = text.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -35,6 +35,7 @@ if (!function_exists('gs_env_domains')) {
       return $cache[$key];
     }
     $tiers = ['globalstatus-cms-prod' => 'prod', 'globalstatus-cms-stage' => 'stage', 'globalstatus-cms-dev' => 'dev'];
+    $multidev = gs_env_is_multidev($app);
     $out = [];
     if ($app !== '') {
       $own = [];
@@ -51,13 +52,33 @@ if (!function_exists('gs_env_domains')) {
           $out[$k] = $v;
         }
       }
-      if ($from !== '' && $from !== ($tiers[$app] ?? '')) {
+      if ($from !== '' && $from !== ($multidev ? 'dev' : ($tiers[$app] ?? ''))) {
         foreach (['GS_ENV_HOSTS', 'GS_ENV_LOGIN_GATE', 'GS_WEB_APP_ENABLE', 'GS_APP_BRIDGE', 'GS_PROD_ENV_OVERRIDES', 'GS_COMMERCE_ENABLED'] as $k) {
           $out[$k] = $own[$k] ?? '0';
         }
       }
+      if ($multidev) {
+        // A preview multidev always serves its gated, noindex hosts, whatever
+        // tier config it was deployed with. Commerce stays off.
+        $out['GS_ENV_HOSTS'] = '1';
+        $out['GS_COMMERCE_ENABLED'] = '0';
+        // Dry run is the default, but boot requires an explicit 1 with GS_ENV_HOSTS.
+        foreach (['GS_RESEND_DRY_RUN', 'GS_PUSH_DRY_RUN'] as $k) {
+          if ((string) getenv($k) === '') {
+            $out[$k] = '1';
+          }
+        }
+      }
     }
     return $cache[$key] = $out;
+  }
+
+  /**
+   * Preview multidev Fly apps: globalstatus-cms-multidev-<name>.
+   */
+  function gs_env_is_multidev(?string $app = NULL): bool {
+    $app = $app ?? (string) getenv('FLY_APP_NAME');
+    return (bool) preg_match('/^globalstatus-cms-multidev-[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', $app);
   }
 
   /**
@@ -83,6 +104,10 @@ if (!function_exists('gs_env_domains')) {
   function gs_env_tier(): string {
     $fly = gs_env('FLY_APP_NAME');
     if ($fly !== '') {
+      if (gs_env_is_multidev($fly)) {
+        // Multidevs behave as dev: whole-app login gate and noindex.
+        return 'dev';
+      }
       return ['globalstatus-cms-prod' => 'prod', 'globalstatus-cms-stage' => 'stage', 'globalstatus-cms-dev' => 'dev'][$fly] ?? '';
     }
     $t = strtolower(gs_env('GS_ENV', gs_env('DRUPAL_ENV')));
@@ -97,11 +122,19 @@ if (!function_exists('gs_env_domains')) {
   /**
    * Host prefix this tier serves with noindex (and, on dev, a login gate), or ''.
    *
+   * A multidev (globalstatus-cms-multidev-*) serves preview.<domain>.
+   *
    * The older single-database dev image (dev/start-dev.sh) has its own gate.
    */
   function gs_env_prefix(): string {
     $tier = gs_env_tier();
-    if (!gs_env_flag('GS_ENV_HOSTS') || gs_env('GS_DEV_FRANKENPHP') !== '') {
+    if (gs_env('GS_DEV_FRANKENPHP') !== '') {
+      return '';
+    }
+    if (gs_env_is_multidev()) {
+      return 'preview';
+    }
+    if (!gs_env_flag('GS_ENV_HOSTS')) {
       return '';
     }
     return in_array($tier, ['dev', 'stage'], TRUE) ? $tier : '';
@@ -116,7 +149,7 @@ if (!function_exists('gs_env_domains')) {
    */
   function gs_env_login_gate(): bool {
     $p = gs_env_prefix();
-    return $p === 'dev' || ($p === 'stage' && gs_env_flag('GS_ENV_LOGIN_GATE'));
+    return $p === 'dev' || $p === 'preview' || ($p === 'stage' && gs_env_flag('GS_ENV_LOGIN_GATE'));
   }
 
   /**
@@ -147,7 +180,7 @@ if (!function_exists('gs_env_domains')) {
    * Brand domain for any known host of a brand.
    */
   function gs_env_any_domain(string $host): string {
-    $h = (string) preg_replace('/^(www|dev|stage)\./', '', gs_env_clean_host($host));
+    $h = (string) preg_replace('/^(www|dev|stage|preview)\./', '', gs_env_clean_host($host));
     if (isset(gs_env_domains()[$h])) {
       return $h;
     }

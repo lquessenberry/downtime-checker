@@ -76,7 +76,12 @@ final class WebsiteViewCatalog {
     }
     $found = $this->etm->getStorage('media')->loadByProperties(['uuid' => $uuid]);
     $media = reset($found);
-    return $media ? $this->relative($this->read->mediaFiles([(int) $media->id()])[(int) $media->id()]['url'] ?? '') : '';
+    if (!$media) {
+      return '';
+    }
+    $url = $this->relative($this->read->mediaFiles([(int) $media->id()])[(int) $media->id()]['url'] ?? '');
+    $file = $media->hasField('field_media_gs_image') ? $media->get('field_media_gs_image')->entity : NULL;
+    return $file ? $this->shippedPicture((string) $file->getFileUri(), $url) : $url;
   }
 
   /**
@@ -306,9 +311,16 @@ final class WebsiteViewCatalog {
     $q->condition('i.entity_id', $mids, 'IN')->condition('i.delta', 0)->condition('i.deleted', 0)->condition('m.status', 1);
     $out = [];
     foreach ($q->execute()->fetchAllKeyed() as $mid => $uri) {
-      $out[(int) $mid] = $this->relative($this->urls->generateString($uri));
+      $out[(int) $mid] = $this->shippedPicture((string) $uri, $this->relative($this->urls->generateString($uri)));
     }
     return $out;
+  }
+
+  /**
+   * Serves untouched seed pictures from the module instead of the files volume.
+   */
+  private function shippedPicture(string $uri, string $url): string {
+    return SeedPictures::url($uri, SeedPictures::seedPath($uri), $url, $this->moduleList->getPath('gs_web_app'));
   }
 
   /**

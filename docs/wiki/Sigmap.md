@@ -266,7 +266,7 @@ Selected routes:
 
 CMS tests live in `cms/tests/` (admin-theme, ads, alpr, app-api, app-data, aviation, billing, census, crm, demo, feature-drops, funnel, licence, mail, marketing, persona, preview, quietearth, rag, support, tools, tours, wiring). Billing tests are for local/throwaway sites only.
 
-CMS gitflow from `cms/docs/DEV-ENV.md`: feature branch → PR → `feat/globalstatus-dev` (auto-deploy to dev) → PR → `stage/cms` (manual) → PR → production (manual).
+CMS gitflow from `cms/docs/DEV-ENV.md`: feature branch → PR → `feat/globalstatus-dev` (auto-deploy to dev) → release candidate (Lee or a process he authorized) → `stage/cms` (frozen batch, manual) → PR → production (manual).
 
 ## 8. Environment variables and secrets (names only)
 
@@ -335,15 +335,17 @@ flowchart LR
   subgraph Git["lquessenberry/downtime-checker"]
     FB["feat/&lt;area&gt;-&lt;slug&gt;<br/>one feature"]
     DEV["feat/globalstatus-dev<br/>DEV"]
+    RC["release candidate<br/>frozen batch"]
     STG["stage/globalstatus / stage/cms<br/>STAGE"]
     PROD["feat/globalstatus-prod<br/>LIVE source"]
   end
 
   FB -- "PR, CI green" --> DEV
   DEV -. "Deploy CMS dev" .-> CMSDEV["Fly globalstatus-cms-dev"]
-  FB -- "single-feature PR / cherry-pick" --> STG
+  DEV -- "Lee or authorized process adds to RC" --> RC["release candidate<br/>frozen batch"]
+  RC -- "full tests once, staging deploy once" --> STG
   STG -- "Lee deploy procedure" --> STAGEAPP["Fly globalstatus-stage<br/>globalstatus-cms-stage"]
-  FB -- "single-feature PR, Lee merges" --> PROD
+  RC -- "frozen batch PR, Lee merges" --> PROD
   PROD -- "Deploy Fly on push" --> LIVE["Fly gsapp-* (9 domains)"]
   NIGHT["Nightly / scheduled checks"] -. "status only, never promotes" .-> DEV
 ```

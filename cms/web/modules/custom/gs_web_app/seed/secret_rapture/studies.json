@@ -1,0 +1,678 @@
+{
+  "category": {
+    "id": "secret-rapture",
+    "label": "Secret Rapture?",
+    "intro": "What does the Bible actually say about Christ's return? Explore the clear KJV passages showing a single, visible, audible Second Coming, the true meaning of \"thief in the night\" and \"one taken,\" and the historical origins of the secret rapture teaching."
+  },
+  "labels": {
+    "category_title": "Secret Rapture?",
+    "step_through": "KJV Verse Step-Through",
+    "timeline_title": "Historical Timeline",
+    "commonly_taught": "What Is Commonly Taught — Answered from Scripture",
+    "scripture_shows": "What Scripture Teaches",
+    "sources_title": "Historical & Scriptural Sources",
+    "salvation_kicker": "BE READY FOR HIS RETURN",
+    "salvation_title": "What must I do to be saved?",
+    "salvation_body": "Christ returns for a people who know Him and trust His finished work at the cross. Walk step by step through the Bible's plain answer to the most important question in life.",
+    "salvation_cta": "Open the Salvation Study →"
+  },
+  "studies": [
+    {
+      "id": "sr-visible-coming",
+      "title": "The Visible, Audible Second Coming",
+      "category": "secret-rapture",
+      "group": "Biblical Teaching",
+      "sub": "Revelation 1:7 · Matthew 24:26–31 · Acts 1:9–11",
+      "order": 1,
+      "picture": "sr-second-coming.webp",
+      "desc": "Scripture describes one literal, universally visible, unmistakable Second Coming of Jesus Christ — never a silent or secret disappearance.",
+      "intro": "Every major New Testament passage on the return of Christ describes an unmistakable, public, worldwide event. Jesus explicitly warned His disciples not to believe reports of a hidden or secret appearing. When He returns, He comes in the clouds of heaven with power and great glory, accompanied by all the holy angels, and every eye on earth shall see Him.",
+      "passages": [
+        {
+          "ref": "Revelation 1:7",
+          "text": "Behold, he cometh with clouds; and every eye shall see him, and they also which pierced him: and all kindreds of the earth shall wail because of him. Even so, Amen.",
+          "note": "Christ's return is universally visible — not hidden from the world, not seen only by a select group, and accompanied by unmistakable global awe."
+        },
+        {
+          "ref": "Matthew 24:26–27",
+          "text": "{{Wherefore if they shall say unto you, Behold, he is in the desert; go not forth: behold, he is in the secret chambers; believe it not. For as the lightning cometh out of the east, and shineth even unto the west; so shall also the coming of the Son of man be.}}",
+          "note": "Jesus Himself rules out any secret or localized coming. Lightning flashing across the entire sky is the exact opposite of a secret event."
+        },
+        {
+          "ref": "Matthew 24:30–31",
+          "text": "{{And then shall appear the sign of the Son of man in heaven: and then shall all the tribes of the earth mourn, and they shall see the Son of man coming in the clouds of heaven with power and great glory. And he shall send his angels with a great sound of a trumpet, and they shall gather together his elect from the four winds, from one end of heaven to the other.}}",
+          "note": "Notice the timing and manner: the gathering of the elect happens openly at His glorious appearing with a great sound of a trumpet — after the tribulation (v. 29)."
+        },
+        {
+          "ref": "1 Thessalonians 4:16–17",
+          "text": "For the Lord himself shall descend from heaven with a shout, with the voice of the archangel, and with the trump of God: and the dead in Christ shall rise first: Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air: and so shall we ever be with the Lord.",
+          "note": "This is the loudest verse in the Bible: a shout, the voice of the archangel, and the trump of God. The redeemed meet Christ in the air together at one single resurrection event."
+        },
+        {
+          "ref": "2 Thessalonians 2:8",
+          "text": "And then shall that Wicked be revealed, whom the Lord shall consume with the spirit of his mouth, and shall destroy with the brightness of his coming:",
+          "note": "Christ's coming destroys the lawless power at the end of the age rather than leaving the world in a seven-year post-rapture tribulation."
+        }
+      ],
+      "meaning": "The Bible teaches one Second Coming of Jesus Christ at the end of the age. It is literal (Acts 1:11), universally visible (Rev 1:7; Matt 24:27), overwhelmingly audible (1 Thess 4:16; Matt 24:31), and glorious (Matt 25:31). At that single appearing, the righteous dead are raised, the living faithful are changed in a moment (1 Cor 15:51–52), and together they meet the Lord in the air.",
+      "commonly_taught": "It is commonly taught that Christ will return in two separate stages: first secretly and silently to snatch believers away before a seven-year tribulation (leaving behind empty clothes, pilotless airplanes, and a second chance for those left behind), and then visibly seven years later.",
+      "scripture_answer": "Scripture never divides Christ's Second Coming into a secret phase and a visible phase. The very verse most often cited for the \"rapture\" (1 Thessalonians 4:16–17) describes a shout, the voice of the archangel, and the trump of God — the exact opposite of secrecy. Paul tells the Thessalonians that the gathering unto Christ does not happen until after the falling away and the revealing of the man of sin (2 Thessalonians 2:1–3), and Jesus places the gathering of the elect after the tribulation (Matthew 24:29–31).",
+      "timeline": [
+        {
+          "date": "c. AD 31",
+          "title": "Olivet Discourse & Ascension",
+          "place": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "summary": "Jesus warns against rumors of secret appearances (Matt 24:26–27), compares His return to lightning across the sky, and ascends visibly in clouds as angels promise He will return in like manner (Acts 1:9–11)."
+        },
+        {
+          "date": "c. AD 51",
+          "title": "Paul's Letters to Thessalonica",
+          "place": "Thessalonica, Greece",
+          "lat": 40.64,
+          "lon": 22.944,
+          "summary": "Paul writes 1 Thessalonians 4:16–17 (shout, archangel's voice, trump of God) and 2 Thessalonians 2:1–8 (clarifying that the gathering unto Christ follows the revealing of the man of sin)."
+        },
+        {
+          "date": "c. AD 95",
+          "title": "John's Vision on Patmos",
+          "place": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "summary": "The Revelation opens with the declaration that Christ comes with clouds and \"every eye shall see him\" (Rev 1:7), and warns believers to watch so they are not caught unprepared (Rev 16:15)."
+        },
+        {
+          "date": "AD 1590",
+          "title": "Francisco Ribera's Futurist Commentary",
+          "place": "Salamanca, Spain",
+          "lat": 40.97,
+          "lon": -5.663,
+          "summary": "Jesuit scholar Francisco Ribera publishes a commentary placing Revelation's prophecies into a distant future 3.5-year tribulation, laying the futurist framework later adopted by dispensationalism."
+        },
+        {
+          "date": "AD 1791",
+          "title": "Manuel Lacunza's Ben-Ezra Manuscript",
+          "place": "Imola, Italy",
+          "lat": 44.353,
+          "lon": 11.714,
+          "summary": "Chilean Jesuit Manuel Lacunza writes The Coming of Messiah in Glory and Majesty, later translated into English by Edward Irving in London (1827), proposing a gap around Christ's return."
+        },
+        {
+          "date": "AD 1830",
+          "title": "Margaret MacDonald's Utterance",
+          "place": "Port Glasgow, Scotland",
+          "lat": 55.934,
+          "lon": -4.688,
+          "summary": "During revival meetings in Port Glasgow, Margaret MacDonald describes a coming visible only to the spiritual; historians note its timing alongside early two-stage rapture discussions."
+        },
+        {
+          "date": "AD 1830–1833",
+          "title": "John Nelson Darby & Powerscourt",
+          "place": "Powerscourt, Ireland",
+          "lat": 53.184,
+          "lon": -6.187,
+          "summary": "John Nelson Darby systematizes dispensationalism and a distinct pre-tribulation secret rapture separating the Church from Israel, spreading it across Britain and North America."
+        },
+        {
+          "date": "AD 1909",
+          "title": "Scofield Reference Bible Published",
+          "place": "New York & Oxford",
+          "lat": 40.713,
+          "lon": -74.006,
+          "summary": "Cyrus I. Scofield prints Darby's dispensationalist notes directly beneath the KJV text, making the pre-tribulation secret rapture the dominant view in many 20th-century churches."
+        }
+      ],
+      "places": [
+        {
+          "name": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "note": "Site of the Olivet Discourse (Matt 24) and the Ascension (Acts 1:9–12)."
+        },
+        {
+          "name": "Thessalonica, Greece",
+          "lat": 40.64,
+          "lon": 22.944,
+          "note": "Recipients of 1 & 2 Thessalonians on the loud return and gathering of the saints."
+        },
+        {
+          "name": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "note": "Where John received Revelation 1:7 (\"every eye shall see him\")."
+        },
+        {
+          "name": "Salamanca, Spain",
+          "lat": 40.97,
+          "lon": -5.663,
+          "note": "Francisco Ribera published his futurist Revelation commentary (1590)."
+        },
+        {
+          "name": "Powerscourt, Ireland",
+          "lat": 53.184,
+          "lon": -6.187,
+          "note": "Prophecy conferences where John Nelson Darby advanced the pre-tribulation rapture (1831–1833)."
+        }
+      ],
+      "sources": "King James Version (1611): Matthew 24:26–31, 37–41; Acts 1:9–11; 1 Thessalonians 4:16–17; 1 Thessalonians 5:2–6; 2 Thessalonians 2:1–8; 2 Peter 3:10; Revelation 1:7; 16:15. Historical sources: Irenaeus, Against Heresies V.30; Francisco Ribera (1590); Manuel Lacunza (1791 / trans. Edward Irving, 1827); John Nelson Darby, Collected Writings; C. I. Scofield, Scofield Reference Bible (1909)."
+    },
+    {
+      "id": "sr-thief-in-the-night",
+      "title": "Thief in the Night: Unexpected, Not Secret",
+      "category": "secret-rapture",
+      "group": "Key Passages",
+      "sub": "1 Thessalonians 5:2–6 · 2 Peter 3:10 · Revelation 16:15",
+      "order": 2,
+      "picture": "sr-thief-watchman.webp",
+      "desc": "In Scripture, \"as a thief in the night\" always means coming unexpectedly upon those who are asleep and unprepared — never a silent or invisible rapture.",
+      "intro": "One of the most misunderstood phrases in prophecy is \"the day of the Lord so cometh as a thief in the night.\" Read in context, Paul, Peter, and Jesus Himself use the thief image to describe sudden, unexpected arrival upon an unprepared world — while explicitly telling watching believers that the day will NOT overtake them as a thief.",
+      "passages": [
+        {
+          "ref": "1 Thessalonians 5:2–4",
+          "text": "For yourselves know perfectly that the day of the Lord so cometh as a thief in the night. For when they shall say, Peace and safety; then sudden destruction cometh upon them, as travail upon a woman with child; and they shall not escape. But ye, brethren, are not in darkness, that that day should overtake you as a thief.",
+          "note": "Paul immediately defines what \"as a thief\" means: sudden destruction catching the unprepared off guard. Watching believers are \"not in darkness\" and are NOT overtaken as by a thief."
+        },
+        {
+          "ref": "2 Peter 3:10",
+          "text": "But the day of the Lord will come as a thief in the night; in the which the heavens shall pass away with a great noise, and the elements shall melt with fervent heat, the earth also and the works that are therein shall be burned up.",
+          "note": "Peter uses the exact phrase \"as a thief in the night\" and immediately describes \"a great noise\" and the heavens passing away — proving \"as a thief\" means unexpectedness, not silence or secrecy."
+        },
+        {
+          "ref": "Revelation 16:15",
+          "text": "{{Behold, I come as a thief. Blessed is he that watcheth, and keepeth his garments, lest he walk naked, and they see his shame.}}",
+          "note": "Jesus speaks these words in the context of the sixth plague just before His return — calling His people to stay awake and spiritually ready."
+        },
+        {
+          "ref": "Matthew 24:42–44",
+          "text": "{{Watch therefore: for ye know not what hour your Lord doth come. But know this, that if the goodman of the house had known in what watch the thief would come, he would have watched, and would not have suffered his house to be broken up. Therefore be ye also ready: for in such an hour as ye think not the Son of man cometh.}}",
+          "note": "The lesson of the thief is readiness: people do not know the hour, so the unprepared are surprised while the watchful are ready."
+        }
+      ],
+      "meaning": "A thief does not send an announcement of the hour he arrives; he catches a sleeping household off guard. That is the sole point of the biblical comparison. Far from being quiet, 2 Peter 3:10 ties \"as a thief in the night\" directly to \"a great noise\" and global judgment, and 1 Thessalonians 5:3 ties it to \"sudden destruction\" falling on those saying \"Peace and safety.\"",
+      "commonly_taught": "The phrase \"as a thief in the night\" is commonly read as proof that Jesus will slip in quietly and steal Christians away without the world seeing or hearing Him.",
+      "scripture_answer": "Read the very next sentence in both 1 Thessalonians 5 and 2 Peter 3. In 1 Thessalonians 5:3–4, the \"thief\" catches those who face \"sudden destruction,\" whereas believers \"are not in darkness, that that day should overtake you as a thief.\" In 2 Peter 3:10, the day that comes \"as a thief\" arrives \"with a great noise\" and fiery dissolution. Unexpectedness for the unprepared — never secrecy — is the consistent biblical meaning.",
+      "timeline": [
+        {
+          "date": "c. AD 31",
+          "title": "Jesus' Parable of the Watchful Householder",
+          "place": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "summary": "Jesus teaches Matthew 24:42–44: because no one knows the hour, disciples must watch and be ready."
+        },
+        {
+          "date": "c. AD 51",
+          "title": "Paul Explains \"Thief in the Night\"",
+          "place": "Thessalonica, Greece",
+          "lat": 40.64,
+          "lon": 22.944,
+          "summary": "Paul contrasts the unprepared who suffer sudden destruction with watchful believers who are children of the light (1 Thess 5:2–6)."
+        },
+        {
+          "date": "c. AD 65",
+          "title": "Peter Links \"Thief\" to \"a Great Noise\"",
+          "place": "Rome / Asia Minor",
+          "lat": 41.902,
+          "lon": 12.454,
+          "summary": "In 2 Peter 3:10, Peter writes that the day of the Lord comes as a thief — with the heavens passing away with a great noise."
+        },
+        {
+          "date": "c. AD 95",
+          "title": "Christ's Final Warning to Watch",
+          "place": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "summary": "In Revelation 3:3 and 16:15, Christ repeats the call to watchfulness so His return does not catch anyone unready."
+        }
+      ],
+      "places": [
+        {
+          "name": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "note": "Where Jesus gave the watchful householder warning (Matt 24:42–44)."
+        },
+        {
+          "name": "Thessalonica, Greece",
+          "lat": 40.64,
+          "lon": 22.944,
+          "note": "Church addressed in 1 Thessalonians 5:2–6."
+        },
+        {
+          "name": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "note": "Where Revelation 3:3 and 16:15 were recorded."
+        }
+      ],
+      "sources": "King James Version (1611): Matthew 24:42–44; 1 Thessalonians 5:2–6; 2 Peter 3:10; Revelation 3:3; 16:15."
+    },
+    {
+      "id": "sr-one-taken-flood",
+      "title": "\"One Taken, the Other Left\": Noah's Flood Context",
+      "category": "secret-rapture",
+      "group": "Key Passages",
+      "sub": "Matthew 24:37–41 · Luke 17:26–37",
+      "order": 3,
+      "picture": "sr-flood-ark.webp",
+      "desc": "In Matthew 24:37–41, the ones \"taken\" were swept away in the flood — the exact opposite of what is commonly taught.",
+      "intro": "Few verses have been quoted out of context as often as Matthew 24:40–41: \"the one shall be taken, and the other left.\" When you read the three verses immediately before it, Jesus Himself tells us who was \"taken\" in the days of Noah — the wicked who were swept away by the floodwaters, while Noah and his family were left safely in the ark.",
+      "passages": [
+        {
+          "ref": "Matthew 24:37–39",
+          "text": "{{But as the days of Noe were, so shall also the coming of the Son of man be. For as in the days that were before the flood they were eating and drinking, marrying and giving in marriage, until the day that Noe entered into the ark, And knew not until the flood came, and took them all away; so shall also the coming of the Son of man be.}}",
+          "note": "Look at verse 39: the flood \"came, and took them all away.\" The ones \"taken\" in Noah's day were the unprepared wicked swept away in judgment!"
+        },
+        {
+          "ref": "Matthew 24:40–41",
+          "text": "{{Then shall two be in the field; the one shall be taken, and the other left. Two women shall be grinding at the mill; the one shall be taken, and the other left.}}",
+          "note": "Directly continuing the Noah comparison (\"so shall also... Then shall...\"), being \"taken\" means taken away in judgment, while the faithful are preserved — the exact opposite of the popular \"Left Behind\" picture."
+        },
+        {
+          "ref": "Luke 17:34–37",
+          "text": "{{I tell you, in that night there shall be two men in one bed; the one shall be taken, and the other shall be left. ... And they answered and said unto him, Where, Lord? And he said unto them, Wheresoever the body is, thither will the eagles be gathered together.}}",
+          "note": "In Luke's parallel account, the disciples ask \"Where, Lord?\" — where are the taken ones taken? Jesus points to carrion birds (eagles/vultures) gathering over dead bodies (cf. Revelation 19:17–21) — a stark image of judgment, not a secret trip to heaven."
+        },
+        {
+          "ref": "Matthew 13:30",
+          "text": "{{Let both grow together until the harvest: and in the time of harvest I will say to the reapers, Gather ye together first the tares, and bind them in bundles to burn them: but gather the wheat into my barn.}}",
+          "note": "In Jesus' parable of the wheat and tares, both grow together until the single harvest at the end of the world, and the tares are gathered out first for judgment."
+        }
+      ],
+      "meaning": "Reading Matthew 24:37–41 and Luke 17:26–37 in their own context reverses the popular assumption. In Noah's flood, Noah was left safe while the flood \"took them all away\" (Matt 24:39). In Lot's day (Luke 17:28–30), fire and brimstone destroyed the wicked the very day Lot went out. And when the disciples asked where the \"taken\" go, Jesus pointed to dead bodies and birds of prey (Luke 17:37).",
+      "commonly_taught": "Popular books and films portray Matthew 24:40–41 as believers being secretly \"taken\" to heaven while unbelievers are \"left behind\" on earth for a seven-year tribulation.",
+      "scripture_answer": "Jesus gave the exact definition two verses earlier: \"until the flood came, and took them all away; so shall also the coming of the Son of man be\" (Matt 24:39). In Noah's day, the wicked were the ones taken away in judgment, and Noah was the one preserved. Luke 17:37 confirms it: when asked \"Where, Lord?\" Jesus describes carrion birds over bodies — judgment on the wicked, not a secret rapture of the righteous.",
+      "timeline": [
+        {
+          "date": "Flood Era",
+          "title": "The Flood Takes the Unprepared Away",
+          "place": "Mount Ararat Region",
+          "lat": 39.702,
+          "lon": 44.299,
+          "summary": "Noah enters the ark; the floodwaters sweep away the unprepared world (Gen 7; Matt 24:38–39)."
+        },
+        {
+          "date": "c. AD 30",
+          "title": "Parable of the Wheat and Tares",
+          "place": "Sea of Galilee",
+          "lat": 32.823,
+          "lon": 35.583,
+          "summary": "Jesus teaches that wheat and tares grow together until the single harvest at the end of the world (Matt 13:24–30, 39–43)."
+        },
+        {
+          "date": "c. AD 31",
+          "title": "Jesus Explains \"One Taken, the Other Left\"",
+          "place": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "summary": "Jesus links \"one taken, the other left\" directly to Noah's flood taking the wicked away (Matt 24:37–41) and answers \"Where, Lord?\" in Luke 17:37."
+        },
+        {
+          "date": "AD 1995",
+          "title": "Popularization of the \"Left Behind\" Reading",
+          "place": "United States",
+          "lat": 39.828,
+          "lon": -98.579,
+          "summary": "Best-selling novels cement the opposite reading in popular culture, treating \"taken\" as raptured and \"left\" as condemned."
+        }
+      ],
+      "places": [
+        {
+          "name": "Mount Ararat Region",
+          "lat": 39.702,
+          "lon": 44.299,
+          "note": "Resting place of Noah's ark after the flood swept away the unprepared world."
+        },
+        {
+          "name": "Sea of Galilee",
+          "lat": 32.823,
+          "lon": 35.583,
+          "note": "Where Jesus taught the parable of the wheat and tares (Matt 13)."
+        },
+        {
+          "name": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "note": "Where Jesus delivered Matthew 24:37–41."
+        }
+      ],
+      "sources": "King James Version (1611): Genesis 7:11–23; Matthew 13:24–30, 36–43; Matthew 24:37–41; Luke 17:26–37; Revelation 19:17–21."
+    },
+    {
+      "id": "sr-olivet-ascension",
+      "title": "The Olivet Ascension & Like-Manner Return",
+      "category": "secret-rapture",
+      "group": "Key Passages",
+      "sub": "Acts 1:9–11 · John 14:1–3 · Matthew 24:23–27",
+      "order": 4,
+      "picture": "sr-olivet-ascension.webp",
+      "desc": "As Jesus ascended visibly into the clouds from the Mount of Olives, angels promised He will return in the exact same visible manner.",
+      "intro": "Forty days after His resurrection, Jesus led His disciples out to the Mount of Olives and ascended visibly before their eyes until a cloud received Him out of their sight. Two angels immediately gave the church a permanent standard by which to test every claim about Christ's return: \"this same Jesus... shall so come in like manner as ye have seen him go into heaven.\"",
+      "passages": [
+        {
+          "ref": "Acts 1:9–11",
+          "text": "And when he had spoken these things, while they beheld, he was taken up; and a cloud received him out of their sight. And while they looked stedfastly toward heaven as he went up, behold, two men stood by them in white apparel; Which also said, Ye men of Galilee, why stand ye gazing up into heaven? this same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven.",
+          "note": "He went up literally, bodily, visibly, and in the clouds — and He will return in the exact same literal, visible manner."
+        },
+        {
+          "ref": "John 14:1–3",
+          "text": "{{Let not your heart be troubled: ye believe in God, believe also in me. In my Father's house are many mansions: if it were not so, I would have told you. I go to prepare a place for you. And if I go and prepare a place for you, I will come again, and receive you unto myself; that where I am, there ye may be also.}}",
+          "note": "Jesus Himself comes again to receive His people to Himself so they can be with Him — one clear, personal promise."
+        },
+        {
+          "ref": "Matthew 24:23–26",
+          "text": "{{Then if any man shall say unto you, Lo, here is Christ, or there; believe it not. For there shall arise false Christs, and false prophets, and shall shew great signs and wonders; insomuch that, if it were possible, they shall deceive the very elect. Behold, I have told you before. Wherefore if they shall say unto you, Behold, he is in the desert; go not forth: behold, he is in the secret chambers; believe it not.}}",
+          "note": "Knowing how Christ returns protects believers from end-time deception: He does not walk the desert or appear in secret chambers; He descends openly in the clouds."
+        },
+        {
+          "ref": "Daniel 7:13–14",
+          "text": "I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him.",
+          "note": "The Old Testament prophecy of the Son of man coming with the clouds of heaven anchors Jesus' own words in Matthew 24:30 and 26:64."
+        }
+      ],
+      "meaning": "Because false Christs and deceptive wonders will arise before the end (Matt 24:24), God made the manner of Jesus' return unmistakable. He does not touch down secretly in a hidden room or walk on earth as a counterfeit messiah; His redeemed rise to meet Him in the air (1 Thess 4:17) as He comes visibly in the clouds of heaven.",
+      "commonly_taught": "Some teachings suggest an invisible \"presence\" or a secret coming before the visible return, or expect Christ to appear quietly in a specific place before revealing Himself to the world.",
+      "scripture_answer": "Acts 1:11 settles the manner of Christ's return: \"in like manner as ye have seen him go.\" He ascended visibly in a cloud, and Matthew 24:26–27 explicitly forbids believing any report of a secret or localized appearing.",
+      "timeline": [
+        {
+          "date": "c. 553 BC",
+          "title": "Daniel's Vision of the Son of Man",
+          "place": "Babylon",
+          "lat": 32.536,
+          "lon": 44.421,
+          "summary": "Daniel sees one like the Son of man coming with the clouds of heaven (Dan 7:13)."
+        },
+        {
+          "date": "c. AD 31",
+          "title": "Upper Room Promise",
+          "place": "Jerusalem",
+          "lat": 31.772,
+          "lon": 35.229,
+          "summary": "On the night before the cross, Jesus promises, \"I will come again, and receive you unto myself\" (John 14:3)."
+        },
+        {
+          "date": "c. AD 31",
+          "title": "The Ascension from Olivet",
+          "place": "Mount of Olives, Jerusalem",
+          "lat": 31.778,
+          "lon": 35.245,
+          "summary": "Jesus ascends visibly in a cloud; angels promise He will return in like manner (Acts 1:9–11)."
+        }
+      ],
+      "places": [
+        {
+          "name": "Babylon",
+          "lat": 32.536,
+          "lon": 44.421,
+          "note": "Where Daniel received the vision of the Son of man with the clouds of heaven (Dan 7:13)."
+        },
+        {
+          "name": "Jerusalem (Upper Room)",
+          "lat": 31.772,
+          "lon": 35.229,
+          "note": "Where Jesus spoke John 14:1–3."
+        },
+        {
+          "name": "Mount of Olives",
+          "lat": 31.778,
+          "lon": 35.245,
+          "note": "Site of the visible Ascension (Acts 1:9–12)."
+        }
+      ],
+      "sources": "King James Version (1611): Daniel 7:13–14; Matthew 24:23–27; John 14:1–3; Acts 1:9–12."
+    },
+    {
+      "id": "sr-resurrection-trumpet",
+      "title": "The Shout, the Voice, and the Trump of God",
+      "category": "secret-rapture",
+      "group": "Key Passages",
+      "sub": "1 Thessalonians 4:16–17 · 1 Corinthians 15:51–54 · Revelation 6:14–17",
+      "order": 5,
+      "picture": "sr-resurrection-trumpet.webp",
+      "desc": "Far from being silent, the catching up of believers happens at the last trump, with the Lord's shout, the archangel's voice, and the resurrection of the righteous dead.",
+      "intro": "The word \"rapture\" comes from the Latin Vulgate translation (rapiemur) of \"caught up\" in 1 Thessalonians 4:17. Every Bible-believing Christian believes in being \"caught up\" to meet the Lord in the air — the real question is whether that catching up is secret or public. Read the verse right before it: it is announced by a shout, the voice of the archangel, and the trump of God.",
+      "passages": [
+        {
+          "ref": "1 Thessalonians 4:16–17",
+          "text": "For the Lord himself shall descend from heaven with a shout, with the voice of the archangel, and with the trump of God: and the dead in Christ shall rise first: Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air: and so shall we ever be with the Lord.",
+          "note": "Three unmistakable sounds accompany the catching up: a shout, the voice of the archangel, and the trump of God. Nothing in this verse is secret or silent."
+        },
+        {
+          "ref": "1 Corinthians 15:51–52",
+          "text": "Behold, I shew you a mystery; We shall not all sleep, but we shall all be changed, In a moment, in the twinkling of an eye, at the last trump: for the trumpet shall sound, and the dead shall be raised incorruptible, and we shall be changed.",
+          "note": "Notice it is \"the last trump\" — not an early trumpet followed by seven more years of trumpets and plagues."
+        },
+        {
+          "ref": "Psalm 50:3",
+          "text": "Our God shall come, and shall not keep silence: a fire shall devour before him, and it shall be very tempestuous round about him.",
+          "note": "Scripture states plainly: \"Our God shall come, and shall not keep silence.\""
+        },
+        {
+          "ref": "Revelation 6:14–17",
+          "text": "And the heaven departed as a scroll when it is rolled together; and every mountain and island were moved out of their places. And the kings of the earth, and the great men... hid themselves in the dens and in the rocks of the mountains; And said to the mountains and rocks, Fall on us, and hide us from the face of him that sitteth on the throne, and from the wrath of the Lamb:",
+          "note": "When Christ appears, the wicked do not wonder where Christians went — they see His face in the sky and cry out for the rocks to hide them."
+        }
+      ],
+      "meaning": "Paul wrote 1 Thessalonians 4:13–18 to comfort grieving believers whose loved ones had died. Both the sleeping saints and the living believers are gathered together at the same moment — at the last trump, when the Lord descends with a shout and the trump of God. There is no secret catching up before the final trumpet.",
+      "commonly_taught": "The phrase \"in the twinkling of an eye\" (1 Cor 15:52) is often taken to mean that Christians vanish invisibly and secretly before anyone notices.",
+      "scripture_answer": "\"In the twinkling of an eye\" describes the speed of the transformation from mortal to immortal bodies — not invisibility. The very same sentence says it occurs \"at the last trump: for the trumpet shall sound, and the dead shall be raised incorruptible.\" Combined with 1 Thessalonians 4:16 and Psalm 50:3 (\"shall not keep silence\"), it is the most public, resounding event in earth's history.",
+      "timeline": [
+        {
+          "date": "c. 1000 BC",
+          "title": "Asaph Writes \"Shall Not Keep Silence\"",
+          "place": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "summary": "Psalm 50:3 declares that when God comes to gather His saints, He \"shall not keep silence.\""
+        },
+        {
+          "date": "c. AD 51",
+          "title": "1 Thessalonians 4:16–17 Written",
+          "place": "Corinth / Thessalonica",
+          "lat": 37.906,
+          "lon": 22.88,
+          "summary": "Paul describes the Lord's shout, the voice of the archangel, and the trump of God raising the dead in Christ."
+        },
+        {
+          "date": "c. AD 55",
+          "title": "1 Corinthians 15:51–54 Written",
+          "place": "Ephesus",
+          "lat": 37.941,
+          "lon": 27.341,
+          "summary": "Paul places the resurrection and transformation of believers at \"the last trump.\""
+        },
+        {
+          "date": "c. AD 95",
+          "title": "The Sixth Seal Vision",
+          "place": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "summary": "John sees the sky roll back as a scroll and the wicked fleeing from the visible face of the Lamb (Rev 6:14–17)."
+        }
+      ],
+      "places": [
+        {
+          "name": "Jerusalem",
+          "lat": 31.777,
+          "lon": 35.235,
+          "note": "Psalm 50:3: \"Our God shall come, and shall not keep silence.\""
+        },
+        {
+          "name": "Corinth, Greece",
+          "lat": 37.906,
+          "lon": 22.88,
+          "note": "Where Paul wrote 1 Thessalonians around AD 51."
+        },
+        {
+          "name": "Ephesus, Asia Minor",
+          "lat": 37.941,
+          "lon": 27.341,
+          "note": "Where Paul wrote 1 Corinthians 15 around AD 55."
+        },
+        {
+          "name": "Patmos, Aegean Sea",
+          "lat": 37.31,
+          "lon": 26.547,
+          "note": "Where Revelation 6:14–17 was written."
+        }
+      ],
+      "sources": "King James Version (1611): Psalm 50:3; 1 Corinthians 15:51–54; 1 Thessalonians 4:13–18; Revelation 6:14–17."
+    },
+    {
+      "id": "sr-historical-origins",
+      "title": "Where Did the Secret Rapture Teaching Come From?",
+      "category": "secret-rapture",
+      "group": "Church History",
+      "sub": "1827–1995 · Margaret MacDonald · Darby & Plymouth Brethren · Scofield (1909) · Dallas Seminary",
+      "order": 6,
+      "picture": "sr-history-books.webp",
+      "desc": "The secret pre-tribulation rapture is a new teaching from the 1800s — never taught by the early church or the Protestant Reformers. Trace its exact dated history.",
+      "intro": "If the secret rapture were clearly taught in the New Testament, we would expect to find it in the early church fathers, the great creeds, and the Protestant Reformers. Instead, for eighteen centuries Christians confessed one visible return of Christ to judge the living and the dead. The two-stage, pre-tribulation secret rapture emerged only in the 19th century and was popularized globally through the 1909 Scofield Reference Bible.",
+      "passages": [
+        {
+          "ref": "2 Thessalonians 2:1–4",
+          "text": "Now we beseech you, brethren, by the coming of our Lord Jesus Christ, and by our gathering together unto him, That ye be not soon shaken in mind... Let no man deceive you by any means: for that day shall not come, except there come a falling away first, and that man of sin be revealed, the son of perdition;",
+          "note": "Paul directly answers the timing question: our gathering together unto Christ does NOT occur before the falling away and the revealing of the man of sin."
+        },
+        {
+          "ref": "1 John 2:18–19",
+          "text": "Little children, it is the last time: and as ye have heard that antichrist shall come, even now are there many antichrists; whereby we know that it is the last time. They went out from us, but they were not of us;",
+          "note": "John teaches that the antichrist spirit rises out of the professing church itself, not exclusively after the church is secretly removed."
+        },
+        {
+          "ref": "John 17:15",
+          "text": "{{I pray not that thou shouldest take them out of the world, but that thou shouldest keep them from the evil.}}",
+          "note": "Jesus explicitly prayed that the Father would keep His people faithful through evil in the world, not whisk them away before trial."
+        },
+        {
+          "ref": "Matthew 24:29–31",
+          "text": "{{Immediately after the tribulation of those days shall the sun be darkened, and the moon shall not give her light... And then shall appear the sign of the Son of man in heaven... and they shall gather together his elect from the four winds}}",
+          "note": "Jesus' own timeline places the gathering of the elect \"immediately after the tribulation of those days.\""
+        }
+      ],
+      "meaning": "The dated historical record is clear: for 1,800 years, neither the early church fathers nor the Protestant Reformers taught a secret pre-tribulation rapture. It emerged in the 1820s–1830s in Britain and Ireland through John Nelson Darby and the Plymouth Brethren alongside the 1830 Port Glasgow revival around Margaret MacDonald (1815–1840) and Edward Irving's circle. Some historians (starting with Samuel Prideaux Tregelles and later Dave MacPherson) linked Darby's rapture to Margaret MacDonald's 1830 utterance, while others note Darby had begun writing on a pre-tribulation rapture by January 1827, viewed the 1830 Port Glasgow manifestations skeptically, and that MacDonald's 1840 text described the church facing \"the fiery trial.\" In either case, the teaching was brand new in the 1800s — then spread across North America through C. I. Scofield's 1909 Reference Bible, Dallas Theological Seminary (founded 1924 by Lewis Sperry Chafer; later led by John Walvoord), and modern bestsellers such as The Late Great Planet Earth (1970) and Left Behind (1995).",
+      "commonly_taught": "Many believers assume the pre-tribulation secret rapture has always been the historic, orthodox Christian reading of prophecy.",
+      "scripture_answer": "Neither the Apostles' Creed, the Nicene Creed, the early church fathers (such as Irenaeus and Justin Martyr), nor the Reformers (Luther, Calvin, Tyndale, Wesley) taught a secret pre-tribulation rapture. Returning to the plain words of Jesus (Matt 24:29–31; John 17:15) and Paul (2 Thess 2:1–8) restores the historic biblical hope: one visible, glorious Second Coming.",
+      "timeline": [
+        {
+          "date": "AD 180",
+          "title": "Early Church Teaches One Visible Return",
+          "place": "Lyon, Gaul",
+          "lat": 45.764,
+          "lon": 4.836,
+          "summary": "In Against Heresies (Book V), Irenaeus expects the church to remain on earth through end-time tribulation until Christ's single visible return. The Apostles' and Nicene Creeds likewise confess one visible return to judge the living and the dead."
+        },
+        {
+          "date": "AD 1517–1564",
+          "title": "Protestant Reformers Teach Historic Single Return",
+          "place": "Wittenberg & Geneva",
+          "lat": 51.866,
+          "lon": 12.648,
+          "summary": "Martin Luther, John Calvin, William Tyndale, and the Reformation confessions know nothing of a secret pre-tribulation rapture; all expect one visible, audible Second Coming."
+        },
+        {
+          "date": "AD 1590",
+          "title": "Francisco Ribera Introduces Futurism",
+          "place": "Salamanca, Spain",
+          "lat": 40.97,
+          "lon": -5.663,
+          "summary": "To counter Reformation historicism, Jesuit priest Francisco Ribera places Revelation's prophecies into a distant future 3.5-year tribulation — a futurist framework later adopted by 19th-century dispensationalists."
+        },
+        {
+          "date": "AD 1791",
+          "title": "Manuel Lacunza Writes Under \"Ben-Ezra\"",
+          "place": "Imola, Italy",
+          "lat": 44.353,
+          "lon": 11.714,
+          "summary": "Chilean Jesuit Manuel Lacunza's The Coming of Messiah in Glory and Majesty proposes an interval around Christ's return; Edward Irving translates it into English in London in 1827."
+        },
+        {
+          "date": "AD 1827–1833",
+          "title": "John Nelson Darby & the Plymouth Brethren",
+          "place": "Powerscourt, Ireland",
+          "lat": 53.184,
+          "lon": -6.187,
+          "summary": "Anglo-Irish minister John Nelson Darby (1800–1882) develops dispensationalism and a secret pre-tribulation rapture separating the Church from Israel, advancing it at the Powerscourt Prophecy Conferences (1831–1833) and later on North American tours (1862–1877)."
+        },
+        {
+          "date": "AD 1830",
+          "title": "Margaret MacDonald's Vision in Port Glasgow",
+          "place": "Port Glasgow, Scotland",
+          "lat": 55.934,
+          "lon": -4.688,
+          "summary": "During the 1830 Scottish charismatic revival, 15-year-old Margaret MacDonald (1815–1840) delivers a widely publicized prophetic utterance investigated by Edward Irving and Plymouth Brethren delegates Darby and Benjamin Wills Newton. First published in 1840 (and abridged in 1861), its connection to Darby is debated by historians, but it underscores that two-stage rapture speculation began in the 1800s."
+        },
+        {
+          "date": "AD 1909",
+          "title": "Cyrus I. Scofield's Reference Bible",
+          "place": "New York & Oxford",
+          "lat": 40.713,
+          "lon": -74.006,
+          "summary": "Oxford University Press publishes the Scofield Reference Bible, printing Darby's dispensationalist notes directly alongside the KJV text and popularizing the pre-tribulation secret rapture across millions of homes and churches."
+        },
+        {
+          "date": "AD 1924",
+          "title": "Dallas Theological Seminary Founded",
+          "place": "Dallas, Texas",
+          "lat": 32.79,
+          "lon": -96.784,
+          "summary": "Scofield's protégé Lewis Sperry Chafer founds Dallas Theological Seminary, which becomes the academic hub of pre-tribulation dispensationalism; its later president John F. Walvoord publishes The Rapture Question (1957)."
+        },
+        {
+          "date": "AD 1970–1995",
+          "title": "Modern Bestsellers Cement the Teaching",
+          "place": "United States",
+          "lat": 39.828,
+          "lon": -98.579,
+          "summary": "Hal Lindsey's The Late Great Planet Earth (1970) and Tim LaHaye and Jerry B. Jenkins's Left Behind series (1995) carry the 1800s secret rapture scenario into mass popular culture."
+        }
+      ],
+      "places": [
+        {
+          "name": "Lyon, France",
+          "lat": 45.764,
+          "lon": 4.836,
+          "note": "Irenaeus wrote Against Heresies (c. AD 180) teaching one visible Second Coming."
+        },
+        {
+          "name": "Salamanca, Spain",
+          "lat": 40.97,
+          "lon": -5.663,
+          "note": "Francisco Ribera published his futurist commentary (1590)."
+        },
+        {
+          "name": "Imola, Italy",
+          "lat": 44.353,
+          "lon": 11.714,
+          "note": "Manuel Lacunza wrote The Coming of Messiah in Glory and Majesty (1791)."
+        },
+        {
+          "name": "Port Glasgow, Scotland",
+          "lat": 55.934,
+          "lon": -4.688,
+          "note": "Site of Margaret MacDonald's 1830 utterance."
+        },
+        {
+          "name": "Powerscourt, Ireland",
+          "lat": 53.184,
+          "lon": -6.187,
+          "note": "Prophecy conferences where John Nelson Darby shaped dispensationalism (1831–1833)."
+        },
+        {
+          "name": "New York, USA",
+          "lat": 40.713,
+          "lon": -74.006,
+          "note": "Oxford University Press published the Scofield Reference Bible (1909)."
+        },
+        {
+          "name": "Dallas, Texas",
+          "lat": 32.79,
+          "lon": -96.784,
+          "note": "Dallas Theological Seminary founded in 1924 by Lewis Sperry Chafer, spreading pre-tribulation dispensationalism."
+        }
+      ],
+      "sources": "King James Version (1611): Matthew 24:29–31; John 17:15; 2 Thessalonians 2:1–8; 1 John 2:18–19. Historical works: Irenaeus, Against Heresies V.30; Francisco Ribera (1590); Manuel Lacunza (1791 / trans. Edward Irving, 1827); Robert Norton, Memoirs of James & George Macdonald (1840); Columba Graham Flegg, Gathered Under Apostles (1992); Paul Richard Wilkinson, For Zion's Sake: Christian Zionism and the Role of John Nelson Darby (2007); C. I. Scofield, Scofield Reference Bible (1909); John F. Walvoord, The Rapture Question (1957); George Eldon Ladd, The Blessed Hope (1956)."
+    }
+  ]
+}

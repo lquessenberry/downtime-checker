@@ -1,0 +1,17 @@
+/* The Battle of the Bibles front-page category box. */
+.category-grid > .gbh-bob-category {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.category-grid > .gbh-bob-category h3,
+.category-grid > .gbh-bob-category p {
+  white-space: normal;
+}
+
+.gallery figure .gbh-bob-picture-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--gold2, #e6b86a);
+  font-weight: 600;
+}

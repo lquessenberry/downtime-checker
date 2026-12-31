@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_rights
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_rights
+field_name: field_wvh_rights
+entity_type: node
+bundle: gs_wv_hist
+label: 'Rights statement'
+description: 'Rights statement for the source material, for example public domain or no known restrictions. One per line, in the same order as the source URLs.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -50,6 +50,7 @@
   function activate(id, scroll) {
     var s = byId(id);
     if (!s) return;
+    GSMobileView.show();
     if (!isOn(id)) {
       allOff();
       if (id === "effects") window.GsaMap.setLayer("effects", true);
@@ -60,10 +61,12 @@
     }
     var hud = $(s.hud + "-hud");
     if (hud) { hud.classList.remove("sw-min"); }
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(s.title);
     sync();
     if (scroll) $("workspace").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
   }
   function deactivate(id) {
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);
     if (id === "effects") window.GsaMap.setLayer("effects", false);
     else window.GsaHazardSim.setActive(id, false);
     sync();
@@ -94,10 +97,10 @@
 
   /* Catalog and switches. */
   var list = $("layer-list");
-  list.innerHTML = SIMS.map(function (s) {
+  if (list) list.innerHTML = SIMS.map(function (s) {
     return '<button type="button" class="layer-toggle" data-layer="' + s.id + '" aria-pressed="false"><span class="layer-icon">' + icon(s.id) + '</span><span class="layer-name">' + esc(s.title) + '</span><span class="switch" aria-hidden="true"></span></button>';
   }).join("");
-  list.addEventListener("click", function (e) {
+  if (list) list.addEventListener("click", function (e) {
     var b = e.target.closest("[data-layer]");
     if (!b) return;
     var id = b.dataset.layer;
@@ -114,7 +117,7 @@
       '<button type="button" class="card-image" data-start="' + s.id + '" aria-label="Run ' + esc(s.title) + ' in 2D"><img src="' + img(s) + '" alt="' + esc(s.alt) + '" width="960" height="600" loading="lazy"></button>' +
       '<div class="card-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>' +
       '<div class="card-actions"><button type="button" class="btn primary" data-start="' + s.id + '">Run in 2D</button>' +
-      '<a class="btn" href="/app/globe/?sim=' + s.id + '">Open in 3D</a>' + (window.GSLaunchPresentation ? window.GSLaunchPresentation.html(simPresentation(s)) : "") + '</div></article>';
+      '<a class="btn" href="/app/globe/?sim=' + s.id + '&sidebar=collapsed">Open in 3D</a>' + (window.GSLaunchPresentation ? window.GSLaunchPresentation.html(simPresentation(s)) : "") + '</div></article>';
   }
   function renderCatalog() {
     var q = $("search").value.trim().toLowerCase(), count = 0;
@@ -135,18 +138,28 @@
   });
   $("search-form").addEventListener("submit", function (e) { e.preventDefault(); });
   $("search").addEventListener("input", renderCatalog);
-  $("clear-layers").addEventListener("click", function () { allOff(); sync(); });
+  if ($("clear-layers")) $("clear-layers").addEventListener("click", function () { allOff(); sync(); });
 
   var lastState = "";
+  function chips() {
+    if (!window.GSActiveChips) return;
+    var on = SIMS.filter(function (s) { return isOn(s.id); });
+    window.GSActiveChips.update({anchor: "#workspace .workspace-body",
+      items: on.map(function (s) { return {id: s.id, name: s.title}; }),
+      off: function (id) { deactivate(id); },
+      clear: function () { allOff(); sync(); }});
+  }
   function sync() {
+    chips();
     var a = active();
+    GSMobileView.set(!!a);
     var state = a ? a.id : "";
-    list.querySelectorAll("[data-layer]").forEach(function (b) {
+    (list ? list.querySelectorAll("[data-layer]") : []).forEach(function (b) {
       var on = isOn(b.dataset.layer);
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
     });
     document.querySelectorAll("[data-card]").forEach(function (c) { c.classList.toggle("is-on", isOn(c.dataset.card)); });
-    $("active-count").textContent = a ? "1 active" : "0 active";
+    if ($("active-count")) $("active-count").textContent = a ? "1 active" : "0 active";
     $("map-status").textContent = a ? a.title + " is active" : "No simulator active";
     var hud = a && $(a.hud + "-hud");
     var anyHud = Array.prototype.some.call(document.querySelectorAll("#panel-slot .effects-hud"), function (h) { return !h.hidden && !h.classList.contains("is-floating"); });
@@ -634,4 +647,25 @@
 
   setInterval(sync, 400);
   window.SimsWeb = {activate:activate, deactivate:deactivate, active:function () { var a = active(); return a && a.id; }, list:SIMS.map(function (s) { return s.id; })};
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalsims = function () {
+   if (!window.GSCategoryNav || !$("catalog") || !$("catalog").children.length) return null;
+   var defs=GROUPS.map(function(g){return {id:g.id,label:g.title};});
+   // Display the combined "Water, outbreaks and weapons" group as separate topics.
+   var mixed=GROUPS.some(function(g){return g.id==="impacts" && /water/i.test(g.title);});
+   if(mixed){
+     defs=defs.filter(function(g){return g.id!=="impacts";});
+     defs.push({id:"water",label:"Water & Flooding"},{id:"health",label:"Health & Outbreaks"},{id:"impacts",label:"Weapons & Their Effects"});
+   }
+   var items=SIMS.map(function(s){
+     var g=s.group;
+     if(mixed && g!=="natural"){
+       if(/disease|outbreak|pandemic|epidemic/i.test(s.title))g="health";
+       else if(s.group==="water" || /flood|dam break/i.test(s.title))g="water";
+       else g="impacts";
+     }
+     return {id:s.id,label:s.title,group:g,open:function(){activate(s.id,true);}};
+   });
+   return window.GSCategoryNav.group(defs,items);
+  };
 })();

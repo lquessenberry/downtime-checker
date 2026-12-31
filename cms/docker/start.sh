@@ -61,6 +61,209 @@ brand_domains="noglobe.app quietearth.app sdr-mesh.app globalsims.app globalhist
 brand_flag=$(printf '%s' "${GS_BRAND_BOOTSTRAP:-}" | tr '[:upper:]' '[:lower:]')
 commerce_flag=$(printf '%s' "${GS_COMMERCE_ENABLED:-0}" | tr '[:upper:]' '[:lower:]')
 
+boot_keepalive_pid=""
+boot_keepalive_active=""
+boot_listener_pids=""
+boot_listener_port=""
+boot_listener_failed=0
+
+# Linux /proc lists listening sockets for both IPv4 and IPv6.
+boot_port_listening() {
+  boot_hex_port=$(printf '%04X' "$boot_listener_port")
+  set --
+  [ ! -r /proc/net/tcp ] || set -- "$@" /proc/net/tcp
+  [ ! -r /proc/net/tcp6 ] || set -- "$@" /proc/net/tcp6
+  [ "$#" -gt 0 ] || return 1
+  awk -v p="$boot_hex_port" '
+    $4 == "0A" {
+      n = split($2, addr, ":")
+      if (addr[n] == p) found = 1
+    }
+    END { exit(found ? 0 : 1) }
+  ' "$@"
+}
+
+# An exited child is a zombie until its parent reaps it; its sockets are closed.
+boot_pid_active() {
+  [ -r "/proc/$1/stat" ] || return 1
+  boot_statline=""
+  IFS= read -r boot_statline 2>/dev/null < "/proc/$1/stat" || return 1
+  boot_stat=${boot_statline##*) }
+  case "$boot_stat" in
+    Z*|X*) return 1 ;;
+  esac
+  return 0
+}
+
+boot_listeners_active() {
+  for boot_check_pid in $boot_listener_pids; do
+    if boot_pid_active "$boot_check_pid"; then return 0; fi
+  done
+  return 1
+}
+
+# Used by both the parent and the keepalive loop when it reaches the time cap.
+boot_release_listeners() {
+  [ -n "$boot_listener_pids" ] || return 0
+  for boot_lp in $boot_listener_pids; do
+    if boot_pid_active "$boot_lp"; then kill -TERM "$boot_lp" 2>/dev/null || :; fi
+  done
+  boot_n=0
+  while boot_listeners_active && [ "$boot_n" -lt 20 ]; do
+    sleep 0.1
+    boot_n=$((boot_n + 1))
+  done
+  for boot_lp in $boot_listener_pids; do
+    if boot_pid_active "$boot_lp"; then kill -KILL "$boot_lp" 2>/dev/null || :; fi
+  done
+  boot_n=0
+  while { boot_listeners_active || boot_port_listening; } && [ "$boot_n" -lt 20 ]; do
+    sleep 0.1
+    boot_n=$((boot_n + 1))
+  done
+  if boot_listeners_active || boot_port_listening; then
+    echo "gs-cms: temporary boot listener did not release port $boot_listener_port" >&2
+    return 1
+  fi
+  return 0
+}
+
+stop_boot_keepalive() {
+  if [ -n "$boot_keepalive_active" ]; then
+    if [ -n "$boot_keepalive_pid" ]; then
+      kill "$boot_keepalive_pid" 2>/dev/null || :
+      wait "$boot_keepalive_pid" 2>/dev/null || :
+      boot_keepalive_pid=""
+    fi
+    if [ -n "$boot_listener_pids" ]; then
+      boot_release_listeners || boot_listener_failed=1
+      for boot_lp in $boot_listener_pids; do
+        if ! boot_pid_active "$boot_lp"; then
+          wait "$boot_lp" 2>/dev/null || :
+        fi
+      done
+      boot_listener_pids=""
+    fi
+    boot_keepalive_active=""
+    trap - 0 HUP INT TERM
+    echo "gs-cms: boot keepalive stopped"
+  fi
+  return 0
+}
+
+boot_keepalive_exit() {
+  boot_keepalive_status=$?
+  stop_boot_keepalive
+  exit "$boot_keepalive_status"
+}
+
+# Fly Proxy sees inbound requests, not backup or database work. Send a cheap
+# request through its public address only while a deploy is preparing the CMS.
+start_boot_keepalive() {
+  [ -n "${FLY_APP_NAME:-}" ] || return 0
+  if command -v curl >/dev/null 2>&1; then
+    boot_keepalive_client=curl
+  elif command -v wget >/dev/null 2>&1; then
+    boot_keepalive_client=wget
+  else
+    echo "gs-cms: boot keepalive skipped, neither curl nor wget is available" >&2
+    return 0
+  fi
+  echo "gs-cms: boot keepalive started for https://${FLY_APP_NAME}.fly.dev/livez.php (limit 30 min)"
+  # Same port as Caddy and the Fly http_service internal_port (8080 by default).
+  boot_listener_port="${PORT:-8080}"
+  boot_keepalive_active=1
+  trap boot_keepalive_exit 0
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+
+  # Fly Proxy connects over private IPv6. Like Caddy's :PORT, accept both
+  # IPv6 and IPv4 connections.
+  if [ -r /proc/net/if_inet6 ] && [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null || echo 0)" != 1 ]; then
+    boot_listener_hosts='[::]'
+    if [ "$(cat /proc/sys/net/ipv6/bindv6only 2>/dev/null || echo 0)" = 1 ]; then
+      boot_listener_hosts="$boot_listener_hosts 0.0.0.0"
+    fi
+  else
+    boot_listener_hosts=0.0.0.0
+  fi
+  if boot_port_listening; then
+    echo "gs-cms: temporary boot listener skipped, port $boot_listener_port is already in use" >&2
+  else
+    set -f
+    for boot_host in $boot_listener_hosts; do
+      # A single process releases the listening socket when this PID stops.
+      env PHP_CLI_SERVER_WORKERS=1 su-exec app php -S "$boot_host:$boot_listener_port" /app/docker/boot-router.php </dev/null >/dev/null 2>&1 &
+      boot_listener_pids="$boot_listener_pids $!"
+    done
+    set +f
+    echo "gs-cms: temporary boot listener started on $boot_listener_hosts port $boot_listener_port"
+  fi
+
+  (
+    ka_url="https://${FLY_APP_NAME}.fly.dev/livez.php?gs_boot_keepalive=1"
+    ka_parent=$$
+    ka_child=""
+    trap '
+      if [ -n "$ka_child" ]; then
+        kill "$ka_child" 2>/dev/null || :
+        wait "$ka_child" 2>/dev/null || :
+      fi
+      exit 0
+    ' TERM INT HUP
+    ka_start=$(date +%s)
+    ka_count=0
+
+    if [ -n "$boot_listener_pids" ]; then
+      ka_ready=0
+      while ! boot_port_listening && [ "$ka_ready" -lt 30 ] && boot_listeners_active; do
+        sleep 0.1
+        ka_ready=$((ka_ready + 1))
+      done
+      if ! boot_port_listening; then
+        echo "gs-cms: temporary boot listener is not ready on port $boot_listener_port" >&2
+      fi
+    fi
+
+    ka_run() {
+      "$@" </dev/null >/dev/null 2>&1 &
+      ka_child=$!
+      wait "$ka_child" || :
+      ka_child=""
+    }
+
+    while [ "$ka_count" -lt 90 ]; do
+      ka_now=$(date +%s)
+      ka_elapsed=$((ka_now - ka_start))
+      [ "$ka_elapsed" -ge $((ka_count * 20)) ] || ka_elapsed=$((ka_count * 20))
+      ka_left=$((1800 - ka_elapsed))
+      [ "$ka_left" -gt 0 ] || break
+      kill -0 "$ka_parent" 2>/dev/null || break
+      ka_timeout=5
+      [ "$ka_left" -ge "$ka_timeout" ] || ka_timeout=$ka_left
+      if [ "$boot_keepalive_client" = curl ]; then
+        ka_run curl --silent --show-error --output /dev/null --connect-timeout 3 --max-time "$ka_timeout" "$ka_url"
+      else
+        ka_run wget -q -T "$ka_timeout" -O /dev/null "$ka_url"
+      fi
+      ka_count=$((ka_count + 1))
+      ka_after=$(date +%s)
+      ka_sleep=$((20 - (ka_after - ka_now)))
+      [ "$ka_sleep" -le 20 ] || ka_sleep=20
+      [ "$ka_sleep" -ge 0 ] || ka_sleep=0
+      ka_left=$((1800 - (ka_after - ka_start)))
+      [ "$ka_sleep" -le "$ka_left" ] || ka_sleep=$ka_left
+      if [ "$ka_count" -lt 90 ] && [ "$ka_sleep" -gt 0 ]; then
+        ka_run sleep "$ka_sleep"
+      fi
+    done
+    # The cap ends the whole keepalive window, including the temporary listener.
+    boot_release_listeners || :
+  ) </dev/null &
+  boot_keepalive_pid=$!
+}
+
 # Run a drush command and keep the real error in the boot log. A skipped
 # enable used to hide missing dependencies on brand databases.
 drush_logged() {
@@ -82,6 +285,7 @@ drush_logged() {
 if [ -n "$image" ] && [ -f "$marker" ] && [ "$(cat "$marker")" = "$image" ] && [ "${DRUPAL_FORCE_UPDATES:-0}" != "1" ]; then
   echo "gs-cms: same image as last boot, skipping backup/updatedb (fast wake)"
 elif [ "$installed" = "1" ] && [ "${DRUPAL_RUN_UPDATES:-1}" = "1" ] && su-exec app drush status --field=bootstrap 2>/dev/null | grep -q Successful; then
+  start_boot_keepalive
   su-exec app gs-backup pre-deploy || echo "gs-cms: backup skipped"
   updates_ok=1
   # Finish any Website View module install cut short on an earlier boot before
@@ -202,6 +406,13 @@ esac
 if [ -n "$recipe_left" ]; then
   echo "gs-env: Website View install continues in the background: $recipe_left"
   su-exec app nice -n 10 php /app/docker/env/recipe-worker.php run </dev/null &
+fi
+
+# exec does not run exit traps, so stop here before serving normally.
+stop_boot_keepalive
+if [ "$boot_listener_failed" = 1 ]; then
+  echo "gs-cms: cannot start FrankenPHP while the boot listener port is occupied" >&2
+  exit 1
 fi
 
 exec su-exec app frankenphp run --config "$caddyfile"

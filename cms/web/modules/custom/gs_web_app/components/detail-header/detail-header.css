@@ -1,0 +1,38 @@
+html body .gsb-main .gs-web-app-shell[data-gs-detail="true"] > header.top,
+html body .gsb-main [data-gs-detail-page-title="hidden"],
+html body .gsb-main .gs-web-app-shell[data-gs-detail="true"] > main > .intro {
+  display: none;
+}
+html body .gsb-main .gs-web-app-shell[data-gs-detail="true"] > .gs-cms-ticker {
+  display: none;
+}
+.gsb-main .gs-web-app-shell .gs-detail-header {
+  margin: 0 0 24px;
+  min-width: 0;
+}
+.gsb-main .gs-web-app-shell .gs-detail-header h1 {
+  margin: 8px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.6vw, 3.1rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  color: var(--app-text, #f8fafc);
+}
+.gs-detail-header__crumb {
+  font-size: .9rem;
+}
+.gs-detail-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.gs-detail-header__actions:empty {
+  display: none;
+}
+.gs-detail-header__actions > .intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

@@ -18,12 +18,6 @@
     ["atrocities","Atrocities & Civilian Suffering"],
     ["communism","Communism & Revolutions"]
   ];
-  const QUICK = [
-    ["United States","United States"],["Roman Empire","Rome"],["Greece","Greece"],
-    ["Persia","Persia"],["Britain","Britain"],["France","France"],["Germany","Germany"],
-    ["Russia / USSR","Russia/USSR"],["Ottoman Empire","Ottoman Empire"],["China","China"],
-    ["Japan","Japan"],["Khazar Khaganate","Khazar Khaganate"]
-  ];
   const ALIASES = {
     "United States":"USA US America American",
     "Roman Empire":"Rome Roman Republic",
@@ -76,7 +70,7 @@
   const params=new URLSearchParams(location.search);
 
   /* ---------------- Map ---------------- */
-  const map=L.map("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:2,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:2,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
   map.setView([25,15],2);
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -129,7 +123,10 @@
   map.setMinZoom(window.innerWidth<700?1:2);
   if(window.innerWidth<700)map.setZoom(1);
 
+  let mobilePinsPending=false;
   function renderPins() {
+    if(!GSMobileView.visible()){mobilePinsPending=true;$("leaflet-map").dataset.pins=String(filtered.filter(e=>active.has(e.layer==="History"?"war-web-history":"war-web-conflicts")&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)).length);return;}
+    mobilePinsPending=false;
     pinLayer.clearLayers();
     let count=0;
     for(const e of filtered) {
@@ -150,6 +147,7 @@
   }
 
   function renderExtra() {
+    if(!GSMobileView.visible()){mobilePinsPending=true;return;}
     extraLayer.clearLayers();
     const bounds=map.getBounds().pad(.2);
     for(const id of active) {
@@ -167,30 +165,38 @@
       }
     }
   }
+  GSMobileView.whenVisible(function () { if(mobilePinsPending){renderPins();renderExtra();} });
   map.on("moveend",()=>{if([...active].some(id=>(extraData.get(id)||[]).length>3000))renderExtra();});
 
   const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>';
+  const LAYER_IMG="/modules/custom/gs_web_app/assets/globalwarhistory/img/layers/";
+  function layerCard(l) {
+    const on=active.has(l.id);
+    const img=LAYER_IMG+"layer-"+encodeURIComponent(l.id)+".jpg";
+    return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'">'+
+      '<button type="button" class="card-image" data-layer-add="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+esc(img)+'" alt="'+esc(l.name)+'" width="800" height="500" loading="lazy" decoding="async"></button>'+
+      '<div class="card-body"><div class="card-meta"><span class="date">'+esc(l.group)+' layer</span><span class="kind">'+(l.count?Number(l.count).toLocaleString()+' places':'')+'</span></div>'+
+      '<h4>'+esc(l.name)+'</h4>'+
+      '<p class="card-summary">'+esc(l.desc||'')+'</p>'+
+      '<div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-layer-toggle-card="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button><a class="btn primary" href="/app/globe/?layer='+encodeURIComponent(l.id)+'">Open in 3D</a>'+(LP?LP.html(presentWarLayer(l)):'')+'</div>'+
+      '</div></article>';
+  }
   function renderLayers() {
-    let html="";
-    for(const group of ["Conflict","History"]) {
-      html+='<div class="layer-group-title">'+group+'</div>';
-      for(const l of layers.filter(x=>x.group===group)) {
-        html+='<button type="button" class="layer-btn" data-layer="'+esc(l.id)+'" aria-pressed="'+active.has(l.id)+'" title="'+esc(l.desc)+'"><span class="layer-icon">'+ICON+'</span><span class="layer-label">'+esc(l.name)+'</span><span class="layer-switch" aria-hidden="true"></span></button>';
-      }
+    const box=$("layer-cards");
+    if(box){
+      const q=norm(state.q||"");
+      const list=layers.filter(l=>!q||norm(l.name+" "+(l.desc||"")+" "+l.group).includes(q));
+      box.innerHTML=list.map(layerCard).join("");
+      const sec=$("layer-cards-section"); if(sec)sec.hidden=!list.length;
     }
-    $("layer-list").innerHTML=html;
-    if(LP){
-      let box=document.getElementById("gs-war-layer-presentations");
-      if(!box){box=document.createElement("div");box.id="gs-war-layer-presentations";box.className="gs-launch-layer-list";$("layer-list").insertAdjacentElement("beforebegin",box);}
-      box.replaceChildren();
-      const on=layers.filter(l=>active.has(l.id));
-      box.hidden=!on.length;
-      on.forEach(l=>{
-        const b=LP.create(presentWarLayer(l));
-        b.querySelector("span").textContent="Launch Presentation · "+l.name;
-        box.appendChild(b);
-      });
-    }
+    chips();
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+      items:layers.filter(l=>active.has(l.id)).map(l=>({id:l.id,name:l.name})),
+      off:id=>setLayer(id,false),
+      clear:()=>{for(const id of Array.from(active))setLayer(id,false);}});
   }
   async function setLayer(id,on) {
     const l=layers.find(x=>x.id===id);
@@ -214,7 +220,7 @@
     }
     renderLayers();renderPins();renderExtra();
   }
-  $("layer-list").addEventListener("click",e=>{
+  if($("layer-list")) $("layer-list").addEventListener("click",e=>{
     const b=e.target.closest("[data-layer]");
     if(b){const id=b.dataset.layer;setLayer(id,!active.has(id));}
   });
@@ -372,7 +378,7 @@
     return "/app/globe/?"+q.toString();
   }
   function detailsFor(e) {
-    return getJSON(ROOT+"data/era-"+eras[e.era].id+".json").then(d=>d[e.id]||{});
+    return getJSON(ROOT+"data/era-"+eras[(e._era0==null?e.era:e._era0)].id+".json").then(d=>d[e.id]||{});
   }
   function viewsHTML(views,selected) {
     const chosen=selected==null?"all":String(selected);
@@ -397,8 +403,13 @@
   async function openEntry(id,opts) {
     opts=opts||{};
     const e=byId.get(id);if(!e)return;
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(e.title);
     if(!opts.keepPlaying)stopPlay();
     const request=++entryRequest;
+    if(GSMobileView.phone()&&opts.focus===false&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)) {
+      map.setView([e.lat,e.lon],Math.max(map.getZoom(),6),{animate:false});
+      GSMobileView.show();
+    }
     if(opts.focus!==false) {
       const layer=e.layer==="History"?"war-web-history":"war-web-conflicts";
       if(!active.has(layer))setLayer(layer,true);
@@ -429,6 +440,7 @@
       const a=ev.target.closest("[data-action]");if(!a)return;
       const action=a.dataset.action;
       if(action==="aerial") {
+        GSMobileView.show();
         setBase("satellite");map.setView([e.lat,e.lon],16,{animate:false});
         closeWindow("entry");
         if(!full)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});
@@ -450,6 +462,7 @@
   }
   function play2D(id) {
     const e=byId.get(id);if(!e)return;
+    GSMobileView.show();
     // If filters hide this entry, reset them so the selected location is visible.
     if(!filtered.some(x=>x.id===id))resetFilters(false);
     $("workspace").scrollIntoView({behavior:"auto",block:"start"});
@@ -461,7 +474,7 @@
     const html='<div class="detail-body"><p class="detail-meta">'+esc([p[4],p[3]].filter(Boolean).join(" · "))+'</p>'+
       (p[5]?"<p>"+esc(p[5])+"</p>":"")+'<p>'+esc(l?l.name:"")+'</p><div class="detail-actions"><button type="button" class="btn" id="legacy-aerial">View location in aerial view</button><a class="btn primary" href="/app/globe/?'+esc(q.toString())+'">Open in 3D</a>'+(LP?LP.html({id:layerId,ids:[],title:p[2],fallback:{title:clean(p[2]||""),desc:clean(p[5]||(l?l.desc:"")),date:clean(p[4]||""),location:clean(p[3]||""),categoryLabel:l?l.name:"",lat:Number(p[0]),lon:Number(p[1]),globeUrl:"/app/globe/?"+q.toString()}}):"")+'</div></div>';
     const w=openWindow("legacy",p[2],html,{side:true,width:520,height:420});
-    w.body.querySelector("#legacy-aerial").addEventListener("click",()=>{setBase("satellite");map.setView([p[0],p[1]],16);closeWindow("legacy");});
+    w.body.querySelector("#legacy-aerial").addEventListener("click",()=>{GSMobileView.show();setBase("satellite");map.setView([p[0],p[1]],16);closeWindow("legacy");});
   }
 
   /* ---------------- Cards and filters ---------------- */
@@ -478,6 +491,10 @@
   document.addEventListener("click",e=>{
     const o=e.target.closest("[data-open]");
     if(o){openEntry(o.dataset.open,{focus:false});return;}
+    const la=e.target.closest("[data-layer-add]");
+    if(la){setLayer(la.dataset.layerAdd,true);$("workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
+    const lt=e.target.closest("[data-layer-toggle-card]");
+    if(lt){const id=lt.dataset.layerToggleCard;const on=!active.has(id);setLayer(id,on);if(on)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
     const p=e.target.closest("[data-play]");
     if(p)openPlay(p.dataset.play);
   });
@@ -492,8 +509,22 @@
     return searchPromise;
   }
 
+
+  let detailFilterKey='';
+  function notifyDetailFilter(){
+    const era=(typeof state.era!=='undefined'&&state.era!==-1&&state.era!=='all'&&Number.isInteger(Number(state.era)))?(eras&&eras[Number(state.era)]):null;
+    const activeCategory=state.category&&state.category!=='all';
+    const key=(activeCategory||state.country||era)?JSON.stringify([state.category,state.country,state.era]):'';
+    if(key===detailFilterKey)return;
+    detailFilterKey=key;
+    const c=CATS.find(function(x){return String(x[0])===String(state.category);});
+    const title=activeCategory&&c?c[1]:state.country?state.country:era?era.name:null;
+    if(title||activeCategory||state.country||era){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(title);}else{window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);}
+  }
   function apply(opts) {
+    notifyDetailFilter();
     opts=opts||{};
+    renderLayers();
     if(opts.resetPage!==false)state.page=0;
     const terms=norm(state.q).split(/\s+/).filter(Boolean);
     const base=entries.filter(e=>{
@@ -522,8 +553,6 @@
     updateSpecialVisibility();
     const start=filtered.length?state.page*PAGE+1:0;
     $("result-status").textContent="Showing "+start.toLocaleString()+"–"+Math.min(filtered.length,(state.page+1)*PAGE).toLocaleString()+" of "+filtered.length.toLocaleString()+" entries, in chronological order";
-    $("era-nav").innerHTML='<button type="button" class="era-btn" data-era-filter="all" aria-pressed="'+(state.era==="all")+'"><strong>All historical ages</strong><span>'+base.length.toLocaleString()+' entries</span></button>'+
-      eras.map((era,i)=>'<button type="button" class="era-btn" data-era-filter="'+i+'" aria-pressed="'+(String(state.era)===String(i))+'" '+(counts[i]||String(state.era)===String(i)?"":"disabled")+'><strong>'+esc(era.name)+'</strong><span>'+esc(era.range)+" · "+counts[i].toLocaleString()+"</span></button>").join("");
     renderPagination(pages);
     renderPins();
     syncControls();
@@ -620,18 +649,9 @@
     $("country-clear").hidden=!state.country;
     $("category").value=state.category;
     $("era-select").value=String(state.era);
-    $("country-chips").innerHTML='<button type="button" class="chip" data-chip="" aria-pressed="'+(!state.country)+'">Whole world</button>'+
-      QUICK.filter(([c])=>countries.has(c)).map(([c,label])=>'<button type="button" class="chip" data-chip="'+esc(c)+'" aria-pressed="'+(state.country===c)+'">'+esc(label)+'<small>'+countries.get(c)+'</small></button>').join("");
   }
-  $("country-chips").addEventListener("click",e=>{
-    const b=e.target.closest("[data-chip]");if(b)chooseCountry(b.dataset.chip);
-  });
   $("category").addEventListener("change",e=>{state.category=e.target.value;apply({fit:true});});
   $("era-select").addEventListener("change",e=>{state.era=e.target.value;apply({fit:true});});
-  $("era-nav").addEventListener("click",e=>{
-    const b=e.target.closest("[data-era-filter]");if(!b||b.disabled)return;
-    state.era=b.dataset.eraFilter;apply({fit:true});
-  });
 
   let searchTimer=0;
   async function runSearch() {
@@ -709,7 +729,7 @@
     try {
       const [data,layerData]=await Promise.all([getJSON(ROOT+"data/index.json"),getJSON(ROOT+"data/layers.json")]);
       eras=data.eras;entries=data.entries;layers=layerData;
-      entries.sort((a,b)=>a.year-b.year);
+      entries=window.GSWarChronology.prepare(entries,eras);
       byId=new Map(entries.map(e=>[e.id,e]));
       for(const e of entries)for(const c of e.countries)countries.set(c,(countries.get(c)||0)+1);
       $("stats").innerHTML='<div><strong>'+entries.length.toLocaleString()+'</strong><span>Historical entries</span></div><div><strong>'+eras.length+'</strong><span>Historical ages</span></div><div><strong>'+countries.size.toLocaleString()+'</strong><span>Countries &amp; empires</span></div>';
@@ -728,6 +748,7 @@
       if(requested)legacy.push(requested);
       renderLayers();
       apply({fit:Boolean(state.country||state.category!=="all")});
+      if(legacy.length)GSMobileView.show();
       for(const token of legacy) {
         const id=token.replace(/^x:/,"");
         if(layers.some(l=>l.id===id))await setLayer(id,true);
@@ -759,4 +780,99 @@
     }
   }
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalwarhistory = function () {
+   if (document.body.dataset.ready !== "true" || !window.GSCategoryNav) return null;
+   var country=state.country || "";
+   var atlas=window.GSHistoryAtlas;
+   var list=entries.filter(function(e){return !country || (e.countries || []).includes(country);});
+   if(atlas && typeof atlas.merge==="function"){
+     list=atlas.merge(list,{country:country,category:"all",query:"",era:-1});
+   }
+   list=list.slice().sort(window.GSWarChronology.compare);
+   var defs=CATS.filter(function(c){return c[0]!=="all";}).map(function(c){return [String(c[0]),c[1]];});
+   var byCat=new Map();
+   list.forEach(function(e){
+     var cs=Array.isArray(e.cats) && e.cats.length?e.cats:["uncategorized"];
+     cs.forEach(function(c0){
+       var c=String(c0);
+       if(!defs.some(function(d){return d[0]===c;})){
+         defs.push([c,c.replace(/[-_]+/g," ").replace(/^./,function(x){return x.toUpperCase();})]);
+       }
+       if(!byCat.has(c))byCat.set(c,[]);
+       byCat.get(c).push(e);
+     });
+   });
+   function isUS(d){return d[0]==="us" || /^United States\b/i.test(d[1]);}
+   defs=defs.filter(isUS).concat(defs.filter(function(d){return !isUS(d);}));
+
+   function show(c,era){
+     state.category=c;
+     state.era=era;
+     $("category").value=c;
+     $("search").value="";
+     state.q=""; if($("era-select"))$("era-select").value=String(era);
+     apply({fit:true});
+     var target=$("timeline");
+     if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+   }
+   var result=defs.map(function(d){
+     var c=d[0];
+     var own=byCat.get(c) || [];
+     var parts=[{prefix:country?country+" · ":"",items:own}];
+     if(!country && !isUS(d)){
+       parts=[
+         {prefix:"United States · ",items:own.filter(function(e){return (e.countries || []).includes("United States");})},
+         {prefix:"",items:own.filter(function(e){return !(e.countries || []).includes("United States");})}
+       ];
+     }
+     var sections=[];
+     parts.forEach(function(part){
+       var map=new Map();
+       part.items.forEach(function(e){
+         var k=e.era;
+         if(!map.has(k)){
+           var era=eras[k];
+           var s={label:part.prefix+(era?era.name:"Undated"),items:[]};
+           // A section covering the whole era can open that era directly.
+           if(!part.prefix || (country && part.prefix)){
+             s.open=function(){show(c,era?String(k):"all");};
+           }
+           map.set(k,s);
+           sections.push(s);
+         }
+         map.get(k).items.push({
+           id:e.id,
+           label:String(e.title || e.id)+(e.date?" — "+e.date:""),
+           open:function(){openEntry(e.id);}
+         });
+       });
+     });
+     return {id:c,label:d[1],sections:sections,overview:function(){show(c,"all");}};
+   }).filter(function(g){return g.sections.length;});
+   if(!country){
+     layers.forEach(function(l){
+       var name=String(l.name || l.id);
+       var target="major";
+       if(/American|United States|King Philip|French and Indian|Korean War|Vietnam/i.test(name))target="us";
+       else if(/castle|siege/i.test(name))target="sieges";
+       else if(/air defence|air defense|missile|SAM|drone|UAV|radar|lasers|MH17/i.test(name))target="naval";
+       else if(/nuclear|atomic|Hibakusha/i.test(name))target="atrocities";
+       var g=result.find(function(x){return x.id===target;});
+       if(!g){
+         var key="map:"+String(l.group || "maps");
+         g=result.find(function(x){return x.id===key;});
+         if(!g){g={id:key,label:String(l.group || "Maps"),sections:[]};result.push(g);}
+       }
+       var s=g.sections.find(function(x){return x.label==="Map layers";});
+       if(!s){s={label:"Map layers",items:[]};g.sections.push(s);}
+       s.items.push({id:"map:"+l.id,label:name,open:function(){
+         setLayer(l.id,true);
+         var target=$("workspace");
+         if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+       }});
+     });
+   }
+   return result;
+  };
 })();

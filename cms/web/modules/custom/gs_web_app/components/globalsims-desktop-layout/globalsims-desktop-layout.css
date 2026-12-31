@@ -1,0 +1,10 @@
+/* Desktop and laptop: hide the empty simulator panel. The map's existing
+ * ResizeObserver redraws the map when its width changes. */
+@media not all and (max-width: 768px) {
+  .gs-web-app-shell--globalsims .workspace-body:not(:has(> #panel-slot > :not(.panel-empty, [hidden], .is-floating, script, style))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gs-web-app-shell--globalsims .workspace-body > #panel-slot:not(:has(> :not(.panel-empty, [hidden], .is-floating, script, style))) {
+    display: none;
+  }
+}
