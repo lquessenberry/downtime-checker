@@ -374,3 +374,40 @@ html.map-fullscreen-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-fullscreen-lo
  #map-panel.map-fullscreen .map-toolbar h2 span{display:none}
  #map-panel.map-fullscreen .map-legend{padding:5px 8px;gap:4px 10px}
 }
+
+/* Home page interactive 2D/3D map and Play in 2D / Open in 3D card buttons */
+.home-map-panel {
+  margin: 0 0 28px;
+}
+
+.feature-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.feature-title-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.gbh-play-2d.is-on {
+  background: #e5b869;
+  border-color: #f3ce88;
+  color: #141923;
+}

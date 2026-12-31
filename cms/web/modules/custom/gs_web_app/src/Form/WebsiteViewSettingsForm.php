@@ -8,6 +8,7 @@ use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
+use Drupal\gs_web_app\SiteAppRegistry;
 use Drupal\gs_web_app\WebsiteViewCatalog;
 
 /**
@@ -90,6 +91,24 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
     foreach ($schema[WebsiteViewCatalog::CONFIG]['mapping']['labels']['mapping'] as $k => $def) {
       $form['labels'][$k] = $text($def['label'], $s['labels'][$k] ?? '', FALSE, '');
     }
+    $showMapSaved = $this->config(WebsiteViewCatalog::CONFIG)->get('show_map_on_first_open');
+    $showMapSaved = is_array($showMapSaved) ? $showMapSaved : [];
+    $form['show_map_on_first_open'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Show map on first open (per site)'),
+      '#description' => $this->t('Choose whether each site shows its 2D map open by default for first-time visitors. A visitor who clicks Hide map or Show map keeps their own choice in localStorage.'),
+      '#open' => TRUE,
+      '#tree' => TRUE,
+    ];
+    foreach (SiteAppRegistry::SITES as $domain => $siteInfo) {
+      $siteKey = (string) $siteInfo['key'];
+      $form['show_map_on_first_open'][$siteKey] = [
+        '#type' => 'checkbox',
+        '#title' => $this->t('@domain', ['@domain' => $domain]),
+        '#default_value' => array_key_exists($siteKey, $showMapSaved) ? (bool) $showMapSaved[$siteKey] : TRUE,
+      ];
+    }
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -157,6 +176,13 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
     $c->set('regions', $regions);
     $c->set('feeds', array_map(static fn ($r) => ['layer' => $clean($r[0]), 'label' => $clean($r[1])], self::rows($form_state->getValue('feeds'))));
     $c->set('labels', array_map($clean, (array) $form_state->getValue('labels')));
+    $showMapValues = (array) $form_state->getValue('show_map_on_first_open');
+    $showMapClean = [];
+    foreach (SiteAppRegistry::SITES as $siteInfo) {
+      $siteKey = (string) $siteInfo['key'];
+      $showMapClean[$siteKey] = array_key_exists($siteKey, $showMapValues) ? (bool) $showMapValues[$siteKey] : TRUE;
+    }
+    $c->set('show_map_on_first_open', $showMapClean);
     $c->save();
     \Drupal::service('gs_core.export_scheduler')->markDirty();
     parent::submitForm($form, $form_state);

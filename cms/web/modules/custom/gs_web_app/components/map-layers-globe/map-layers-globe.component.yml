@@ -25,6 +25,10 @@ props:
       title: 'Vendored globe assets base URL'
       examples:
         - '/modules/custom/gs_web_app/assets/vendor/globe/'
+    show_map_on_first_open:
+      type: boolean
+      title: 'Show map on first open'
+      default: true
 libraryOverrides:
   css: {}
   js: {}

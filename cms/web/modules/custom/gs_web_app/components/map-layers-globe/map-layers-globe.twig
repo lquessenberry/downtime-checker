@@ -11,7 +11,8 @@
 <div{{ attributes.addClass('gs-mlg-host')
   .setAttribute('data-gs-map-controls', site_key)
   .setAttribute('data-gs-allow-globe', allow_globe ? '1' : '0')
-  .setAttribute('data-gs-globe-assets', asset_base) }} hidden>
+  .setAttribute('data-gs-globe-assets', asset_base)
+  .setAttribute('data-gs-show-map-default', (show_map_on_first_open is defined and not show_map_on_first_open) ? '0' : '1') }} hidden>
   <template data-gs-mlg-tpl="mode-switch">
     <div class="gs-mlg-seg" role="group" aria-label="Map view dimension">
       <button type="button" class="gs-mlg-seg-btn is-active" data-gs-mode="2d" aria-pressed="true">2D</button>
@@ -24,6 +25,13 @@
       <span class="gs-mlg-ico" aria-hidden="true">&#x25C8;</span>
       <span class="gs-mlg-layers-label">Layers (<span data-gs-layers-count>0</span>)</span>
       <span class="gs-mlg-caret" aria-hidden="true">&#x25BE;</span>
+    </button>
+  </template>
+
+  <template data-gs-mlg-tpl="map-toggle">
+    <button type="button" class="gs-mlg-vis-btn" data-gs-map-visibility aria-expanded="true" aria-label="Hide map" title="Hide map">
+      <span class="gs-mlg-vis-ico" aria-hidden="true">&#x1F5FA;</span>
+      <span class="gs-mlg-vis-text">Hide map</span>
     </button>
   </template>
 

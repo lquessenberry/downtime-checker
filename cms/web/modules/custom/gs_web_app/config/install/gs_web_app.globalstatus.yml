@@ -141,3 +141,13 @@ labels:
   fit: Fit to data
   nearby_title: Find nearby events
   nearby_text: Find events and places from the layers currently on the map. If no layers are on, earthquakes and volcano alerts will be turned on.
+show_map_on_first_open:
+  globalstatus: true
+  noglobe: true
+  quietearth: true
+  sdr_mesh: true
+  globalsims: true
+  globalhistory: true
+  globalbiblehistory: true
+  globalwarhistory: true
+  globalbigfootsightings: true

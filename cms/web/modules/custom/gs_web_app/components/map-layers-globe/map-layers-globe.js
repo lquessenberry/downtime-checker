@@ -123,8 +123,7 @@
           'vec4 col=texture2D(tex,vec2(u,v));float light=0.72+0.28*z;',
           'float alpha=clamp((1.0-sqrt(rr))*sphere.z+0.5,0.0,1.0);',
           'gl_FragColor=vec4(col.rgb*light,alpha);}'
-        ].join('
-');
+        ].join('\n');
         function compile(type, src) {
           var s = gl.createShader(type);
           gl.shaderSource(s, src);
@@ -454,6 +453,17 @@
   function initController(host) {
     var siteKey = host.getAttribute('data-gs-map-controls') || '';
     var allowGlobe = host.getAttribute('data-gs-allow-globe') === '1' && siteKey !== 'noglobe';
+    var defaultShowAttr = host.getAttribute('data-gs-show-map-default');
+    var defaultShowMap = defaultShowAttr !== '0';
+    var visStorageKey = 'gs-map-hidden:' + siteKey;
+    function readInitialHidden() {
+      try {
+        var saved = window.localStorage ? window.localStorage.getItem(visStorageKey) : null;
+        if (saved === '1') return true;
+        if (saved === '0') return false;
+      } catch (e) {}
+      return !defaultShowMap;
+    }
     var assetBase = host.getAttribute('data-gs-globe-assets') || '/modules/custom/gs_web_app/assets/vendor/globe/';
 
     function cloneTpl(name) {
@@ -468,12 +478,15 @@
       minimized: false,
       fullscreen: false,
       locked: isPhone(),
+      mapHidden: readInitialHidden(),
       expanded: new Set(),
       provider: null,
       toolbar: null,
       mapWrap: null,
       modeSeg: null,
       layersBtn: null,
+      visBtn: null,
+      mapBody: null,
       lockBtn: null,
       cornerLock: null,
       panel: null,
@@ -570,6 +583,50 @@
       if (map) {
         applyLeafletLock(map, effectiveLock);
       }
+    }
+
+    function findMapBody(mapWrap) {
+      if (!mapWrap) return null;
+      return mapWrap.closest('.workspace-body, .map-body, #map-body') || mapWrap;
+    }
+
+    function applyMapVisibility(persist) {
+      var hidden = Boolean(state.mapHidden);
+      if (state.mapBody) {
+        state.mapBody.classList.toggle('gs-map-body-collapsed', hidden);
+        state.mapBody.setAttribute('data-gs-map-collapsed', hidden ? 'true' : 'false');
+      }
+      if (state.visBtn) {
+        state.visBtn.classList.toggle('is-collapsed', hidden);
+        state.visBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+        state.visBtn.setAttribute('aria-label', hidden ? 'Show map' : 'Hide map');
+        state.visBtn.title = hidden ? 'Show map' : 'Hide map';
+        var txt = state.visBtn.querySelector('.gs-mlg-vis-text');
+        if (txt) txt.textContent = hidden ? 'Show map' : 'Hide map';
+      }
+      if (hidden && state.panelOpen) {
+        setPanelOpen(false);
+      }
+      if (!hidden) {
+        var p = getProvider();
+        var map = p && typeof p.getMap === 'function' ? p.getMap() : null;
+        if (map && typeof map.invalidateSize === 'function') {
+          setTimeout(function () { try { map.invalidateSize({ animate: false }); } catch (e) {} }, 60);
+        }
+        if (state.mode === '3d' && state.globeCtrl) {
+          setTimeout(function () { state.globeCtrl.redraw(); }, 60);
+        }
+      }
+      if (persist) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(visStorageKey, hidden ? '1' : '0');
+        } catch (e) {}
+      }
+    }
+
+    function setMapHidden(val, persist) {
+      state.mapHidden = Boolean(val);
+      applyMapVisibility(persist !== false);
     }
 
     function setLocked(val) {
@@ -788,12 +845,13 @@
       }
 
       // Clean any previous elements if re-mounting (e.g. Bible SPA route change).
-      [state.modeSeg, state.layersBtn, state.lockBtn, state.cornerLock, state.panel, state.minPill, state.globeWrap].forEach(function (el) {
+      [state.modeSeg, state.layersBtn, state.visBtn, state.lockBtn, state.cornerLock, state.panel, state.minPill, state.globeWrap].forEach(function (el) {
         if (el && el.parentNode) el.parentNode.removeChild(el);
       });
 
       state.toolbar = toolbar;
       state.mapWrap = mapWrap;
+      state.mapBody = findMapBody(mapWrap);
       state.mounted = true;
 
       if (getComputedStyle(mapWrap).position === 'static') {
@@ -822,6 +880,14 @@
         toolbar.insertBefore(state.layersBtn, anchorFirst);
         state.layersBtn.addEventListener('click', function () {
           setPanelOpen(!state.panelOpen);
+        });
+      }
+
+      state.visBtn = cloneTpl('map-toggle');
+      if (state.visBtn) {
+        toolbar.insertBefore(state.visBtn, anchorFirst);
+        state.visBtn.addEventListener('click', function () {
+          setMapHidden(!state.mapHidden, true);
         });
       }
 
@@ -914,6 +980,7 @@
       state.locked = isPhone();
       updateLockUI();
       setMode(state.mode);
+      applyMapVisibility(false);
       renderList();
       return true;
     }
@@ -961,6 +1028,8 @@
       },
       setMode: setMode,
       setLocked: setLocked,
+      setMapHidden: setMapHidden,
+      isMapHidden: function () { return Boolean(state.mapHidden); },
       isLocked: function () { return isPhone() && state.locked; },
       openPanel: function () { setPanelOpen(true); },
       closePanel: function () { setPanelOpen(false); },
@@ -972,7 +1041,9 @@
           panelOpen: state.panelOpen,
           minimized: state.minimized,
           fullscreen: state.fullscreen,
-          locked: isPhone() && state.locked
+          locked: isPhone() && state.locked,
+          mapHidden: Boolean(state.mapHidden),
+          showMapOnFirstOpen: defaultShowMap
         };
       }
     };
