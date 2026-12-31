@@ -116,4 +116,10 @@
     flex: 1 1 0;
     min-height: var(--gsm-tap);
   }
+
+  /* The Next button sets the hidden attribute on the last step; the flex rule
+     above would otherwise keep it visible. */
+  .gsm-stepper__nav > .gsm-stepper__next[hidden] {
+    display: none;
+  }
 }

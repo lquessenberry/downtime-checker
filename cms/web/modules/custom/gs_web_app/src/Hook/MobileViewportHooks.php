@@ -9,7 +9,7 @@ use Drupal\Core\Hook\Attribute\Hook;
 /**
  * Adds viewport-fit=cover to the viewport meta on /app/ Website View pages.
  *
- * viewport-fit=cover lets fixed mobile pieces (such as the bottom sheet) use
+ * Viewport-fit=cover lets fixed mobile pieces (such as the bottom sheet) use
  * env(safe-area-inset-*). Browser zoom is kept: user-scalable=no and
  * maximum-scale are never added, and if an earlier layer set them they are
  * removed. The gs_brand_* html template prints the core viewport meta, and

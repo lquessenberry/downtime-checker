@@ -21,7 +21,8 @@ final class MobileUiHarnessController extends ControllerBase {
    */
   public function page(): array {
     return [
-      '#theme' => 'gs_mobile_ui_harness',
+      '#type' => 'inline_template',
+      '#template' => file_get_contents(dirname(__DIR__, 2) . '/templates/gs-mobile-ui-harness.html.twig'),
       '#attached' => [
         'library' => ['gs_web_app/mobile_harness'],
       ],
