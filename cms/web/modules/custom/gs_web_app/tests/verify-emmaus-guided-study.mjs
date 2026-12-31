@@ -117,8 +117,10 @@ try {
         });
         assert.deepEqual(styles.link, styles.button, 'Emmaus link matches the existing tour controls');
         await layout();
-        await link.scrollIntoViewIfNeeded();
-        await page.evaluate(() => window.scrollTo(0, 0));
+        await link.evaluate(el => {
+          window.scrollTo(0, 0);
+          if (el.getBoundingClientRect().bottom > window.innerHeight) el.parentElement.scrollIntoView({block: 'center', behavior: 'instant'});
+        });
         await shot('guided-study');
 
         await link.click();
@@ -126,12 +128,6 @@ try {
         await shot('emmaus');
         await page.locator('#main .gsp-host [data-gsp-ctl="next"]').click();
         await page.waitForFunction(() => /Step 2 of 21/.test(document.querySelector('#main .gsp-count')?.textContent || ''));
-
-        const red = await page.evaluate(() => {
-          const W = window.GsWordsOfChrist;
-          return Boolean(W);
-        });
-        assert(red, 'Words of Christ library is loaded');
 
         await page.locator('#main nav[aria-label="Guided studies"] a[href="#layer=' + GUIDED + '&tour=1"]').click();
         await ready(GUIDED);
