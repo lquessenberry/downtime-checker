@@ -176,7 +176,6 @@ dialog{width:96vw;min-width:0}
 }
 
 /* Keep heads and the tops of figures visible; show the entire statue and timeline. */
-.feature-img[src*="/nebuchadnezzar-statue-dream.jpg"],
 .feature-img[src*="/daniel2-statue.jpg"],
 .feature-img[src*="/daniel-70-weeks-timeline.svg"]{object-fit:contain;object-position:center top;background:#091121}
 .feature-img.prophecy-thumb.feature-contain,.feature-img.card-thumb.feature-contain{object-fit:contain;object-position:center;background:#091121}
