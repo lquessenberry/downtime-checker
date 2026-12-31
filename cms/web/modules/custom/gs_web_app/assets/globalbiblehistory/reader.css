@@ -47,6 +47,9 @@ main{width:100%;max-width:1600px;margin:0 auto;padding:28px 26px 50px;min-height
 .seg a.guided-emmaus-link,.sp-emmaus-nav .guided-emmaus-link{display:inline-block;border:0;background:none;color:#c8d3e5;padding:7px 13px;border-radius:20px;font-family:inherit;font-weight:inherit;line-height:normal;font-size:13px;white-space:nowrap;text-decoration:none;cursor:pointer}
 .seg a.guided-emmaus-link:hover,.seg a.guided-emmaus-link:focus-visible,.sp-emmaus-nav .guided-emmaus-link:hover,.sp-emmaus-nav .guided-emmaus-link:focus-visible{text-decoration:none;color:#e2d3ff;background:#2a2146}
 .seg a.guided-emmaus-link.active{background:#2a2146;color:#e2d3ff;box-shadow:0 0 0 1px #8b6fd6}
+.page-head:has(.guided-emmaus-link){flex-wrap:wrap}
+.page-head:has(.guided-emmaus-link)>div:first-child{flex:1 1 420px}
+.page-head:has(.guided-emmaus-link)>.seg{flex-wrap:wrap;flex-shrink:1}
 .sp-emmaus-nav{margin:0 0 10px}
 .sp-emmaus-nav .guided-emmaus-link{background:#08101f;border:1px solid #2c3d60;white-space:normal}
 .map-panel{border:1px solid #3a4d74;border-radius:14px;background:var(--panel);margin:0 0 22px;position:relative;scroll-margin-top:calc(var(--header-h) + 12px)}

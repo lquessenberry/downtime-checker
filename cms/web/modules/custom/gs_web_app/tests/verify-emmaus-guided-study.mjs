@@ -87,6 +87,8 @@ try {
       await host.locator('.gsp-count').waitFor({ state: 'visible' });
       assert.match(await host.locator('.gsp-count').innerText(), /Step 1 of 21/);
       await layout();
+      const heading = await page.locator('#main .page-head h1').boundingBox();
+      assert(heading && heading.width >= Math.min(300, vp.width - 80), 'Emmaus heading has enough width');
     };
     try {
       if (process.env.PICK) await page.goto(BASE + process.env.PICK, { waitUntil: 'domcontentloaded', timeout: 90000 });
