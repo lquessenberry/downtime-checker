@@ -19,6 +19,7 @@ const SHOTS = process.env.GS_SHOTS || '';
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
 // One popup per site, and how to open it.
+const ONLY = (process.env.GS_ONLY || '').split(',').filter(Boolean);
 const SITES = [
   ['globalwarhistory.app', 'atlas', "King Philip's War"],
   ['globalhistory.app', 'atlas', null],
@@ -134,7 +135,7 @@ async function clickCtrl(page, kind) {
 
 const browser = await chromium.launch({ executablePath: process.env.GS_CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 try {
-  for (const [dom, how, want] of SITES) {
+  for (const [dom, how, want] of SITES.filter(s => !ONLY.length || ONLY.includes(s[0].split('.')[0]))) {
     const site = dom.split('.')[0];
     const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
     const page = await ctx.newPage();
@@ -229,7 +230,11 @@ try {
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
         check(pres, site + ' Launch Presentation opens Presentation Mode');
       } else {
-        await page.getByRole('button', { name: /Presentation Mode/ }).first().click({ timeout: 10000 });
+        const pm = page.getByRole('button', { name: /Presentation Mode/ }).first();
+        const link = page.locator('a.tool-link, a, button').filter({ hasText: /^\s*Presentation Mode/ }).first();
+        const target = (await pm.count()) ? pm : link;
+        await target.scrollIntoViewIfNeeded();
+        await target.click({ timeout: 10000 });
         await page.waitForTimeout(2500);
         const pres = await page.evaluate(() => document.body.classList.contains('sp-open'));
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
