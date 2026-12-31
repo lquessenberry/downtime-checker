@@ -153,6 +153,15 @@
     height: 120px;
   }
 
+  /* Category cards: the description shows three lines, the rest stays on the study. */
+  .gs-web-app-shell--globalbiblehistory .features > .feature p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
   /* 44px minimum tap targets on phones. */
   .gs-web-app-shell--globalbiblehistory.gs-web-app-shell :is(button, a.btn, .btn, select, summary, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"])) {
     min-height: var(--gs-mobile-tap, 44px);
