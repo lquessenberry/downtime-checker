@@ -25,7 +25,7 @@ const SITES = [
   ['globalstatus.app', 'popmap', null],
   ['quietearth.app', 'popmap', null],
   ['noglobe.app', 'card-image', null],
-  ['sdr-mesh.app', 'button', 'SDR Workbench'],
+  ['sdr-mesh.app', 'button', 'History & How It Works'],
   ['globalsims.app', 'card-image', null],
   ['globalbigfootsightings.app', 'button', 'Open Discussion Board'],
   ['globalbiblehistory.app', 'bible-image', null],
@@ -55,15 +55,24 @@ async function openPopup(page, how, want) {
     await op.click();
     await page.waitForSelector('.ha-dialog', { timeout: 15000 });
   } else if (how === 'popmap') {
-    await page.getByRole('button', { name: 'Pop out map' }).first().click();
+    const pop = page.getByRole('button', { name: 'Pop out map' }).first();
+    if (await pop.count() && await pop.isVisible()) await pop.click();
+    else await page.getByRole('button', { name: 'Live feeds' }).first().click();
     await page.waitForSelector('.qe-window', { timeout: 15000 });
   } else if (how === 'card-image') {
     const img = page.locator('.card img, .card .card-image').first();
     await img.scrollIntoViewIfNeeded();
     await img.click();
   } else if (how === 'button') {
-    await page.getByRole('button', { name: want }).first().click();
+    await page.getByRole('button', { name: want }).first().click({ timeout: 10000 });
   } else if (how === 'bible-image') {
+    await page.goto(HOST + '/app/#layer=bt-timeline', { waitUntil: 'networkidle', timeout: 90000 });
+    await page.waitForTimeout(2500);
+    const en = page.locator('[data-enlarge]').first();
+    await en.scrollIntoViewIfNeeded();
+    await en.click();
+    await page.waitForTimeout(800);
+  } else if (how === 'bible-image-old') {
     const img = page.locator('main img').first();
     await img.scrollIntoViewIfNeeded();
     await img.click();
@@ -202,10 +211,10 @@ try {
     await page.setViewportSize({ width: 1920, height: 1080 });
     await home(page);
     try {
-      await openPopup(page, how, want);
+      if (how !== 'bible-image') await openPopup(page, how, want);
       const lp = page.locator('.gs-launch-presentation:visible').first();
       if (await lp.count()) {
-        await lp.click();
+        await lp.click({ timeout: 10000 });
         await page.waitForTimeout(2800);
         const pres = await page.evaluate(() => document.body.classList.contains('sp-open'));
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
