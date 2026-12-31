@@ -53,7 +53,7 @@ const FRAME_SELECTOR = '.gallery img, .card-image img, img.detail-image, .detail
 
 // Local DDEV has no picture upstream, so serve the repository's own copies of
 // the picture folders (sites/<folder>/...) when the local server answers 404.
-const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../../../../../..');
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../../../../..');
 const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif' };
 async function serveLocalPictures(ctx) {
   if (process.env.LOCAL_PICTURES === '0') return;
