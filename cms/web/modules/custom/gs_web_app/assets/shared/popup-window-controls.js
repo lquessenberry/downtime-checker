@@ -418,33 +418,53 @@
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
 
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (cssFull && cssFull.isConnected) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      exitFull(cssFull);
-      return;
-    }
+  /* Escape leaves full screen first; the window's own Escape handling then closes it. */
+  var FULL_CLASSES = ["gsp-win-full", "fullscreen", "full", "is-full", "is-fullscreen", "sw-full", "ng-full", "gsa-popup-fs", "expanded", "is-expanded"];
+  function fullRoot() {
     var cur = nativeEl();
-    if (cur) {
-      var roots = document.querySelectorAll(".gsp-win");
-      for (var i = 0; i < roots.length; i++) {
-        var s = state(roots[i]);
-        if (s.native && targetOf(roots[i]) === cur) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          swallowEsc = true;
-          setTimeout(function () { swallowEsc = false; }, 400);
-          exitFull(roots[i]);
-          return;
-        }
+    var roots = document.querySelectorAll(".gsp-win");
+    for (var i = 0; i < roots.length; i++) {
+      var root = roots[i];
+      if (!root.isConnected) continue;
+      if (cssFull === root) return root;
+      if (cur && (cur === root || cur === targetOf(root) || root.contains(cur) || cur.contains(root))) return root;
+      for (var k = 0; k < FULL_CLASSES.length; k++) {
+        if (root.classList.contains(FULL_CLASSES[k])) return root;
+        var t = targetOf(root);
+        if (t !== root && t.classList.contains(FULL_CLASSES[k])) return root;
       }
     }
-    if (swallowEsc) {
+    return null;
+  }
+  function leaveFull(root) {
+    var s = state(root);
+    if (s.full || cssFull === root) { exitFull(root); return; }
+    var btns = ownButtons(root);
+    for (var i = 0; i < btns.length; i++) {
+      if (isFull(btns[i]) && !btns[i].classList.contains("gsp-ctl")) { btns[i].click(); return; }
+    }
+    var f = root.querySelector(".gsp-full");
+    if (f) f.click();
+  }
+  var swallowUntil = 0;
+  document.addEventListener("fullscreenchange", function () {
+    swallowUntil = Date.now() + 600;
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (document.body.classList.contains("sp-open") && !cssFull) return;
+    var root = fullRoot();
+    if (root) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      swallowEsc = false;
+      swallowUntil = Date.now() + 600;
+      leaveFull(root);
+      return;
+    }
+    if (Date.now() < swallowUntil && document.querySelector(".gsp-win")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      swallowUntil = 0;
     }
   }, true);
 
