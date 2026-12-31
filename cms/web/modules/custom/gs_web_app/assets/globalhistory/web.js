@@ -777,7 +777,8 @@
       const l=layerCards.find(x=>x.id===id);
       const pts=l?(l.points||[]).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])).map(p=>[p[0],p[1]]):[];
       if(pts.length){try{map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:6,animate:false});}catch(err){}}
-      const ms=$('map-section');
+      const back=document.getElementById('gs-back-to-cards');
+      const ms=(back&&!back.hidden)?back:$('map-section');
       if(ms)ms.scrollIntoView({behavior:'smooth',block:'start'});
     };
     if(window.GSMobileView&&GSMobileView.whenVisible)GSMobileView.whenVisible(go); else go();

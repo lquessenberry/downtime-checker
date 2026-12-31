@@ -575,7 +575,8 @@
     const go=()=>{
       try { map.invalidateSize({pan:false}); } catch(err) {}
       fitLayer(id);
-      const ws=$("workspace");
+      const back=document.getElementById("gs-back-to-cards");
+      const ws=(back&&!back.hidden)?back:$("workspace");
       if(ws)ws.scrollIntoView({behavior:"smooth",block:"start"});
     };
     if(window.GSMobileView&&GSMobileView.whenVisible)GSMobileView.whenVisible(go);
