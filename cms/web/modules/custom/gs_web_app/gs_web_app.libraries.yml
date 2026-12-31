@@ -88,6 +88,7 @@ app_noglobe:
       assets/noglobe/flat-earth-seasons.css: {}
       assets/noglobe/board.css: {}
       assets/noglobe/web.css: {}
+      assets/noglobe/mobile-noglobe.css: {}
   js:
     assets/noglobe/boot.js: { attributes: { defer: true } }
     assets/noglobe/tiles.js: { attributes: { defer: true } }
@@ -104,11 +105,14 @@ app_noglobe:
     assets/noglobe/board.js: { attributes: { defer: true } }
     assets/noglobe/web.js: { attributes: { defer: true } }
     assets/noglobe/pres.js: { attributes: { defer: true } }
+    assets/noglobe/mobile-noglobe.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_tokens
+    - gs_web_app/mobile_kv_cards
 
 app_quietearth:
   version: '1.0.0'
