@@ -20,7 +20,9 @@ function gs_web_app_post_update_scripture_connections(array &$sandbox): string {
 }
 
 /**
- * Refreshes fifteen replaced globalstatus card pictures on earlier-seeded sites.
+ * Refreshes fifteen replaced globalstatus card pictures.
+ *
+ * The pictures are refreshed on earlier-seeded sites.
  *
  * Only untouched copies of the first pictures change; edited ones are logged.
  */

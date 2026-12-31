@@ -98,9 +98,12 @@ function gs_web_app_update_11002(): string {
 }
 
 /**
- * Moves site catalog overrides from gs_app_data.site_catalogs to gs_web_app.site_catalogs.
+ * Moves site catalog overrides into gs_web_app.site_catalogs.
  *
- * Settings already saved under the new name win. The old object is left in place.
+ * The previous settings are read from gs_app_data.site_catalogs.
+ *
+ * Settings already saved under the new name win.
+ * The old object is left in place.
  */
 function gs_web_app_update_11003(): string {
   $factory = \Drupal::configFactory();

@@ -112,7 +112,7 @@ function mountInto(host, d, start, present, jump) {
     map = null;
     if (window.L && el) {
       map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView([30, 33.5], 7);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '\u00a9 OpenStreetMap contributors' }).addTo(map);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17, attribution: 'Esri, HERE, Garmin, \u00a9 OpenStreetMap contributors' }).addTo(map);
       setTimeout(function () { if (map) { map.invalidateSize(); draw(); } }, 60);
     }
     var on = host.querySelector('.lom-rail .is-on');

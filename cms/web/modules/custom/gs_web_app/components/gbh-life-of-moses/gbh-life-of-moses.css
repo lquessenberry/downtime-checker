@@ -34,3 +34,11 @@
  .lom-text p,.lom-text li{font-size:16px}
  .lom-figure img{max-height:420px}
 }
+.lom-panel .map-toolbar h2 span{display:block;margin-top:4px;font-size:15px;font-weight:400;opacity:.8}
+@media (max-width:900px){
+ .sp-custom-stage .lom-layout,.sp-custom-stage .lom-grid{grid-template-columns:minmax(0,1fr)}
+ .sp-custom-stage .lom-step{max-height:none;overflow:visible}
+ .sp-custom-stage .lom-map{height:280px}
+ .sp-custom-stage .lom-title{font-size:20px}
+ .sp-custom-stage .lom-figure img{max-height:320px}
+}

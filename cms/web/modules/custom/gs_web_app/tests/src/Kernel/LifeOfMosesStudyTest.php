@@ -42,6 +42,7 @@ final class LifeOfMosesStudyTest extends KernelTestBase {
     parent::setUp();
     $this->installEntitySchema('user');
     $this->installEntitySchema('node');
+    $this->installSchema('node', ['node_access']);
     $this->installEntitySchema('file');
     $this->installSchema('file', ['file_usage']);
     $this->installConfig(['gs_web_app']);
