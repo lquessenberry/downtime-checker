@@ -34,6 +34,7 @@ const SITES = [
 const VIEWS = [['1920', 1920, 1080], ['412', 412, 915]];
 
 let failures = 0;
+const inPresentation = (page) => page.evaluate(() => document.body.classList.contains('sp-open') || !!document.querySelector('dialog.sp-dialog[open], #study-presentation[open]'));
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) failures++; };
 
 async function login(page, dom) {
@@ -226,7 +227,7 @@ try {
       if (await lp.count()) {
         await lp.click({ timeout: 10000 });
         await page.waitForTimeout(2800);
-        const pres = await page.evaluate(() => document.body.classList.contains('sp-open'));
+        const pres = await inPresentation(page);
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
         check(pres, site + ' Launch Presentation opens Presentation Mode');
       } else {
@@ -239,7 +240,7 @@ try {
         const launch = page.getByRole('button', { name: /Launch Presentation/ }).first();
         if (await launch.count() && await launch.isVisible()) { await launch.click({ timeout: 10000 }); }
         await page.waitForTimeout(2500);
-        const pres = await page.evaluate(() => document.body.classList.contains('sp-open'));
+        const pres = await inPresentation(page);
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
         check(pres, site + ' Presentation Mode opens');
       }
