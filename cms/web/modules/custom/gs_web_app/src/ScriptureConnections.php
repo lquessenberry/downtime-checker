@@ -163,8 +163,12 @@ final class ScriptureConnections {
         foreach (self::FILES as $k => $f) {
           $file = $node->hasField($f) ? $node->get($f)->entity : NULL;
           if ($file) {
-            $url = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+            $uri = (string) $file->getFileUri();
+            $url = \Drupal::service('file_url_generator')->generateString($uri);
             $cms[$k] = preg_match('#^https?://[^/]+(/sites/.+)$#', $url, $m) ? $m[1] : $url;
+            if ($k === 'picture' && preg_match('#^' . preg_quote(self::DIR, '#') . '/([A-Za-z0-9_-][A-Za-z0-9_.-]*)$#D', $uri, $hit)) {
+              $cms[$k] = SeedPictures::url($uri, 'seed/scripture_connections/' . $hit[1], $cms[$k], \Drupal::service('extension.list.module')->getPath('gs_web_app'));
+            }
           }
         }
         $doc = self::compose($seed, $cms, 'cms');

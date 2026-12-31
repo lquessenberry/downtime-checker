@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'The Battle of the Bibles'
+status: stable
+description: 'Interactive Bible manuscript, translation history, and KJV/BSB/NIV verse comparison study for globalbiblehistory.app.'
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: 'Title'
+      default: 'The Battle of the Bibles'
+    subtitle:
+      type: string
+      title: 'Subtitle'
+      default: 'How the Bible was copied, preserved and translated, and why different translations sometimes read differently.'
+    words_of_christ_color:
+      type: string
+      title: 'Words of Christ color'
+      default: '#f54040'
+libraryOverrides:
+  css:
+    component:
+      gbh-battle-of-bibles.css: {}
+  js:
+    gbh-battle-of-bibles.js: {}
+  dependencies:
+    - core/drupalSettings

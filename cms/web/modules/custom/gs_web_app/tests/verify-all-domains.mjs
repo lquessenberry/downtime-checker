@@ -34,7 +34,7 @@ function parseLibraries(yml) {
     } else if (cur && section === 'dependencies' && /^    - /.test(line)) {
       libs[cur].dependencies.push(line.trim().slice(2).trim());
     } else if (cur && (section === 'css' || section === 'js')) {
-      const m = line.match(/^\s{4,8}((?:assets|js|css)\/[^:]+\.(?:js|css)):/);
+      const m = line.match(/^\s{4,8}((?:assets|js|css|components)\/[^:]+\.(?:js|css)):/);
       if (m) libs[cur][section].push(m[1]);
     }
   }
@@ -331,14 +331,14 @@ async function run() {
           };
           document.getElementById('show-more').click(); await sleep(50);
           out.more = document.querySelectorAll('#layer-list .layer-card').length;
-          document.querySelector('[data-nav="community"]').click(); await sleep(50);
+          { const f = document.getElementById('category-filter'); f.value = 'community'; f.dispatchEvent(new Event('change')); } await sleep(50);
           out.community = document.querySelectorAll('#layer-list .layer-card[data-layer^="cf-"]').length;
-          document.querySelector('[data-nav=""]').click();
+          { const f = document.getElementById('category-filter'); f.value = ''; f.dispatchEvent(new Event('change')); }
           const bases = ['street', 'topo', 'dark', 'satellite'].map(b => { A.setBase(b); return document.getElementById('base-attribution').textContent; });
           out.bases = new Set(bases).size;
           // Presentation Mode: a slide carries the layer picture and draws the layer's points on the map.
           A.active.set('bases', { L: A.layers.find(l => l.id === 'bases'), data: { items: [{ lat: 35, lon: -100, name: 'A' }, { lat: 45, lon: 10, name: 'B' }], note: 'Stub records drawn' } });
-          document.querySelector('[data-nav="conflict-military"]').click(); await sleep(50);
+          { const f = document.getElementById('category-filter'); f.value = 'conflict-military'; f.dispatchEvent(new Event('change')); } await sleep(50);
           const pb = document.querySelector('#layer-list [data-gs-present-id="bases"]');
           if (pb) { pb.click(); await sleep(1500); }
           A.active.delete('bases');
@@ -353,7 +353,7 @@ async function run() {
         check(pageErrors.length === 0, '[globalstatus] interaction pageErrors: ' + pageErrors.join(' | '));
       }
       if (spec.key === 'globalbiblehistory') {
-        const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #nav a, #nav button").length > 5');
+        const ok = await cdp.eval('document.querySelectorAll("#main article, #main .card, #main button, #main a.feature, #main a.pictured-card").length > 5');
         check(ok, '[globalbiblehistory] Bible catalog did not render');
       }
       if (spec.key === 'sdr_mesh') {
@@ -667,6 +667,46 @@ async function run() {
         });
         await waitMs(300);
       }
+      if (!c.bible) {
+        const mobileLayout = await runInPage(async function (c, selector) {
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          const visible = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+          const shell = document.querySelector('.gs-web-app-shell');
+          const errors = [];
+          const checks = ['header.top #open-presentation', 'header.top nav'];
+          if (c.domain !== 'noglobe.app') checks.push('header.top #open-globe');
+          for (const q of checks) {
+            if (Array.from(shell.querySelectorAll(q)).some(visible)) errors.push('visible on phone: ' + q);
+          }
+          const map = document.querySelector(selector);
+          if (c.domain === 'noglobe.app') {
+            if (!visible(map)) errors.push('No Globe map is hidden on phone');
+            if (!visible(shell.querySelector('header.top #open-globe'))) errors.push('No Globe 3D button is hidden on phone');
+            return errors;
+          }
+          const legacy = c.domain === 'globalhistory.app' || c.domain === 'globalwarhistory.app';
+          // The history fixture can omit the current atlas; check the initial shared map in any case.
+          if (visible(map) && !(legacy && shell.hasAttribute('data-gs-layer-map'))) errors.push('overview map is visible before opening a layer');
+          if (map && map.classList.contains('leaflet-container') && !legacy) errors.push('shared map initialized before opening a layer');
+          if (legacy) {
+            // These sites open individual layers in their own atlas; exercise the shared map as well.
+            if (!window.GSMobileView) errors.push('missing mobile view module');
+            else window.GSMobileView.show();
+          } else {
+            const opener = document.querySelector(c.open);
+            if (!opener) errors.push('missing layer opener ' + c.open);
+            else opener.click();
+          }
+          for (let i = 0; i < 30; i++) {
+            await sleep(100);
+            if (visible(document.querySelector(selector))) break;
+          }
+          if (!visible(document.querySelector(selector))) errors.push('map did not appear after opening a layer');
+          await sleep(500);
+          return errors;
+        }, c, selector);
+        for (const e of mobileLayout || ['mobile layout check returned no result']) check(false, '[' + c.domain + ' mobile layout] ' + e);
+      }
       await checkTouchMap(c.domain, 'main', selector);
 
       // A swipe that starts outside the map must still scroll the page.
@@ -783,7 +823,7 @@ async function run() {
       badge: (document.querySelector('#layer-list .layer-card .gs-sa-badge') || {}).textContent,
       grid: document.getElementById('grid-toggle').getAttribute('aria-pressed'),
       globe: window.GlobalStatusWeb.globeUrl(['sats']),
-      nav: document.querySelector('#nav [data-nav="space"]').textContent,
+      nav: (Array.from(document.getElementById('category-filter').options).find(o => o.value === 'space') || {}).textContent,
       edited: document.querySelectorAll('#layer-list .layer-card').length === 6 && !window.GlobalStatusWeb.layers.some(l => l.id === 'iss')
         && document.querySelector('#layer-list .card-image img').src.endsWith('/overview.webp')
         && document.querySelector('#layer-list [data-card-toggle]').textContent === 'Editor Play'

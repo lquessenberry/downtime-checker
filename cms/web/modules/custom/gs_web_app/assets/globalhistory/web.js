@@ -19,7 +19,6 @@
     ["empires-regimes","Ottoman Empire & Communist Regimes"],
     ["khazar","Disputed Viewpoints / Khazar Studies"]
   ];
-  const QUICK=["United States","Roman Empire","Greece","Egypt","Mesopotamia","Persia","China","Britain","Ottoman Empire","Khazar Khaganate","Russia / USSR","Germany"];
   const ALIASES={
     "United States":"USA US America",
     "Roman Empire":"Rome Roman Republic",
@@ -86,7 +85,7 @@
 
   // Map
   const shell=$("map-shell");
-  const map=L.map("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:true,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,preferCanvas:true,scrollWheelZoom:false});
   map.setView([25,10],2);
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -123,7 +122,10 @@
   });
 
   function mapEntries(){return state.era<0?filtered:filtered.filter(e=>e.era===state.era);}
+  var mobilePinsPending=false;
   function renderPins(){
+    if(!GSMobileView.visible()){mobilePinsPending=true;var n=mapEntries().length;$("map-count").textContent=n.toLocaleString()+" locations · Gold: History · Teal: Archaeology";shell.dataset.pins=String(n);return;}
+    mobilePinsPending=false;
     pins.clearLayers();
     const list=mapEntries();
     for(const e of list){
@@ -139,6 +141,7 @@
     $("map-count").textContent=list.length.toLocaleString()+" locations · Gold: History · Teal: Archaeology";
     shell.dataset.pins=String(list.length);
   }
+  GSMobileView.whenVisible(function () { if (mobilePinsPending) renderPins(); });
   function fitMap(){
     const list=mapEntries();
     if(!list.length){map.setView([25,10],2);return;}
@@ -203,13 +206,27 @@
     return true;
   }
 
+
+  let detailFilterKey='';
+  function notifyDetailFilter(){
+    const era=(typeof state.era!=='undefined'&&state.era!==-1&&state.era!=='all'&&Number.isInteger(Number(state.era)))?(eras&&eras[Number(state.era)]):null;
+    const activeCategory=state.category&&state.category!=='all';
+    const key=(activeCategory||state.country||era)?JSON.stringify([state.category,state.country,state.era]):'';
+    if(key===detailFilterKey)return;
+    detailFilterKey=key;
+    const c=CATS.find(function(x){return String(x[0])===String(state.category);});
+    const title=activeCategory&&c?c[1]:state.country?state.country:era?era.name:null;
+    if(title||activeCategory||state.country||era){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(title);}else{window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);}
+  }
   function apply(options={}){
+    notifyDetailFilter();
+    renderLayerCards();
     filtered=entries.filter(e=>matches(e,true));
     limits={};
     const shown=mapEntries();
     $("result-count").textContent=shown.length.toLocaleString()+" of "+entries.length.toLocaleString()+" entries";
     $("timeline-title").textContent=state.country?state.country+" through the ages":"History through the ages";
-    renderChips();renderEraNav();renderEras();renderPins();
+    renderEraNav();renderEras();renderPins();
     renderHistoryLayerLaunchers();
     renderViewpoints();
     if(presentation)closePresentation();
@@ -228,21 +245,12 @@
     history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);
   }
 
-  function renderChips(){
-    const list=QUICK.filter(n=>nations.has(n));
-    $("country-chips").innerHTML='<button type="button" class="chip" data-country="" aria-pressed="'+(!state.country)+'">Whole world</button>'+
-      list.map(n=>'<button type="button" class="chip" data-country="'+esc(n)+'" aria-pressed="'+(state.country===n)+'">'+esc(n)+'</button>').join("");
-  }
   function chooseCountry(n){
     state.country=n;
     $("country-search").value=n;
     closeCountries();
     apply();
   }
-  $("country-chips").addEventListener("click",ev=>{
-    const b=ev.target.closest("[data-country]");
-    if(b)chooseCountry(b.dataset.country);
-  });
 
   let countryOptions=[],highlight=-1;
   function closeCountries(){
@@ -414,6 +422,7 @@
     $("pres-play").textContent="Play";$("pres-play").setAttribute("aria-pressed","false");
   }
   function closePresentation(){
+    GSMobileView.set(false);
     stopPlay();presentation=null;$("presentation").hidden=true;selectedLayer.clearLayers();
   }
   function showPresentation(){
@@ -432,6 +441,7 @@
     let index=id?list.findIndex(e=>e.id===id):0;
     if(id&&index<0){list=[byId.get(id)];index=0;}
     if(!list.length)return;
+    GSMobileView.show();
     stopPlay();presentation={list,index};
     showPresentation();
     $("map-section").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
@@ -482,6 +492,7 @@
   }
   async function openEntry(id){
     const e=byId.get(id);if(!e)return;
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(e.title);
     if(e.id==="khazar-disputed-viewpoints"){
       showPopup(e.title,'<p class="detail-meta">'+esc(e.date)+'</p><p class="detail-text">'+esc(e.summary)+'</p>'+viewpoints.map(v=>debateHTML(v,"popup")).join(""),id);
       return;
@@ -594,8 +605,6 @@
     }
     const section=$("khazar-section");
     if(section)section.hidden=shown.length===0;
-    const nav=$("khazar-nav");
-    if(nav)nav.hidden=shown.length===0;
   }
   // Disputed viewpoints
   function debateHTML(v,prefix){
@@ -645,21 +654,187 @@
       if(state.query)loadAllDetails().then(()=>apply({fit:false})).catch(()=>{});
       document.body.dataset.ready="true";
       if(q.get("entry")&&byId.has(q.get("entry")))openEntry(q.get("entry"));
-      getJSON("/globalhistory-web/data/existing-layers.json").then(list=>{
-        $("existing-layers").innerHTML=list.map(l=>{
-          const link='<a href="/app/globe/?'+new URLSearchParams({layer:l.id}).toString()+'">'+esc(l.name)+'</a>';
-          if(!LP)return link;
-          return '<div class="gs-launch-existing">'+link+LP.html({id:l.id,title:l.name,fallback:function(){
-            const match=entries.find(e=>e.id===l.id||norm(e.title)===norm(l.name));
-            return {title:l.name,desc:match?match.summary:l.name,image:match&&match.image?url(match.image):"",lat:match?match.lat:NaN,lon:match?match.lon:NaN,location:match?match.location:"",globeUrl:"/app/globe/?"+new URLSearchParams({layer:l.id}).toString()};
-          }})+'</div>';
-        }).join("");
-      }).catch(()=>{$("existing-section").hidden=true;});
+      loadLayerCards();
     }catch(err){
       $("result-count").textContent="History could not be loaded.";
       $("eras").innerHTML='<div class="empty">History could not be loaded. Please refresh the page to try again.</div>';
       console.error(err);
     }
   }
+  // History & Archaeology map layers (formerly the plain "additional globe layers" list).
+  const extraPins=L.layerGroup().addTo(map);
+  const extraOn=new Map();
+  let layerCards=[];
+  const LAYER_IMG="/modules/custom/gs_web_app/assets/globalhistory/img/layers/";
+  function layerCardHTML(l){
+    const on=extraOn.has(l.id);
+    return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'">'+
+      '<button type="button" class="card-image" data-layer-add="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg?v='+encodeURIComponent(V)+'" alt="'+esc(l.name)+'" width="800" height="500" loading="lazy" decoding="async"></button>'+
+      '<div class="card-body"><div class="card-meta"><span>'+l.points.length+' places</span><span class="tag">Map layer</span></div>'+
+      '<h4>'+esc(l.name)+'</h4><p class="card-summary">'+esc(l.desc||'')+'</p></div>'+
+      '<div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-layer-toggle-card="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button>'+
+      '<a class="btn primary" href="/app/globe/?'+new URLSearchParams({layer:l.id}).toString()+'">Open in 3D</a>'+
+      (LP?LP.html({id:l.id,title:l.name,fallback:function(){const p=l.points[0]||[];return {title:l.name,desc:l.desc||l.name,image:LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg',lat:p[0],lon:p[1],location:p[3]||'',globeUrl:'/app/globe/?'+new URLSearchParams({layer:l.id}).toString()};}}):'')+
+      '</div></article>';
+  }
+  function renderLayerCards(){
+    const box=$("layer-cards"); if(!box)return;
+    const q=norm(state.query||"").trim();
+    const list=layerCards.filter(l=>!q||norm(l.name+" "+(l.desc||"")).includes(q));
+    box.innerHTML=list.map(layerCardHTML).join("");
+    const sec=$("layer-cards-section"); if(sec)sec.hidden=!list.length;
+  }
+  function drawExtra(){
+    extraPins.clearLayers();
+    extraOn.forEach((l,id)=>{
+      l.points.forEach(p=>{
+        if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;
+        const m=L.circleMarker([p[0],p[1]],{renderer,radius:6,weight:1.5,color:"#052e16",fillColor:"#22c55e",fillOpacity:.92});
+        m.bindTooltip(esc(p[2]||l.name));
+        m.on("click",()=>openExtraPopup(l,p));
+        extraPins.addLayer(m);
+      });
+    });
+    renderLayerCards();
+    chips();
+  }
+  function openExtraPopup(l,p){
+    const body=$("popup-body");
+    if(!body)return;
+    body.innerHTML='<p class="card-meta"><span>'+esc(p[4]||'')+'</span><span class="tag">'+esc(l.name)+'</span></p><h3>'+esc(p[2]||'')+'</h3>'+(p[3]?'<p>'+esc(p[3])+'</p>':'')+(p[5]?'<p>'+esc(p[5])+'</p>':'');
+    $("popup-title").textContent=p[2]||l.name;
+    $("popup").hidden=false;
+  }
+  function setExtra(id,on){
+    const l=layerCards.find(x=>x.id===id); if(!l)return;
+    if(on)extraOn.set(id,l); else extraOn.delete(id);
+    drawExtra();
+    if(on){
+      const pts=l.points.filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])).map(p=>[p[0],p[1]]);
+      if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:6});
+    }
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#map-section .map-body",
+      items:Array.from(extraOn.values()).map(l=>({id:l.id,name:l.name})),
+      off:id=>setExtra(id,false),
+      clear:()=>{extraOn.clear();drawExtra();}});
+  }
+  function loadLayerCards(){
+    getJSON("/globalhistory-web/data/existing-layer-cards.json").then(list=>{
+      layerCards=Array.isArray(list)?list:[];
+      renderLayerCards();
+      const q=new URLSearchParams(location.search);
+      (q.get("on")||"").split(",").filter(Boolean).forEach(tok=>{const id=tok.replace(/^x:/,"");if(layerCards.some(l=>l.id===id))extraOn.set(id,layerCards.find(l=>l.id===id));});
+      if(extraOn.size)drawExtra();
+    }).catch(()=>{const sec=$("layer-cards-section"); if(sec)sec.hidden=true;});
+  }
+  document.addEventListener("click",ev=>{
+    const la=ev.target.closest("[data-layer-add]");
+    if(la){setExtra(la.dataset.layerAdd,true);$("map-section").scrollIntoView({behavior:"smooth",block:"start"});return;}
+    const lt=ev.target.closest("[data-layer-toggle-card]");
+    if(lt){const id=lt.dataset.layerToggleCard;const on=!extraOn.has(id);setExtra(id,on);if(on)$("map-section").scrollIntoView({behavior:"smooth",block:"start"});}
+  });
+
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalhistory = function () {
+   if (document.body.dataset.ready !== "true" || !window.GSCategoryNav) return null;
+   var country=state.country || "";
+   var atlas=window.GSHistoryAtlas;
+   var list=entries.filter(function(e){return !country || (e.nations || []).includes(country);});
+   if(atlas && typeof atlas.merge==="function"){
+     list=atlas.merge(list,{country:country,category:"all",query:"",era:-1});
+   }
+   list=list.slice().sort(function(a,b){
+     var ay=typeof a.year==="number" && Number.isFinite(a.year)?a.year:Infinity;
+     var by=typeof b.year==="number" && Number.isFinite(b.year)?b.year:Infinity;
+     return ay-by;
+   });
+   var defs=CATS.filter(function(c){return c[0]!=="all";}).map(function(c){return [String(c[0]),c[1]];});
+   var byCat=new Map();
+   list.forEach(function(e){
+     var cs=Array.isArray(e.cats) && e.cats.length?e.cats:["uncategorized"];
+     cs.forEach(function(c0){
+       var c=String(c0);
+       if(!defs.some(function(d){return d[0]===c;})){
+         defs.push([c,c.replace(/[-_]+/g," ").replace(/^./,function(x){return x.toUpperCase();})]);
+       }
+       if(!byCat.has(c))byCat.set(c,[]);
+       byCat.get(c).push(e);
+     });
+   });
+   function isUS(d){return d[0]==="us" || /^United States\b/i.test(d[1]);}
+   defs=defs.filter(isUS).concat(defs.filter(function(d){return !isUS(d);}));
+
+   function show(c,era){
+     state.category=c;
+     state.era=era;
+     $("category").value=c;
+     $("search").value="";
+     state.query="";
+     apply();
+     var target=$("timeline");
+     if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+   }
+   var result=defs.map(function(d){
+     var c=d[0];
+     var own=byCat.get(c) || [];
+     var parts=[{prefix:country?country+" · ":"",items:own}];
+     if(!country && !isUS(d)){
+       parts=[
+         {prefix:"United States · ",items:own.filter(function(e){return (e.nations || []).includes("United States");})},
+         {prefix:"",items:own.filter(function(e){return !(e.nations || []).includes("United States");})}
+       ];
+     }
+     var sections=[];
+     parts.forEach(function(part){
+       var map=new Map();
+       part.items.forEach(function(e){
+         var k=e.era;
+         if(!map.has(k)){
+           var era=eras[k];
+           var s={label:part.prefix+(era?era.name:"Undated"),items:[]};
+           // A section covering the whole era can open that era directly.
+           if(!part.prefix || (country && part.prefix)){
+             s.open=function(){show(c,era?k:-1);};
+           }
+           map.set(k,s);
+           sections.push(s);
+         }
+         map.get(k).items.push({
+           id:e.id,
+           label:String(e.title || e.id)+(e.date?" — "+e.date:""),
+           open:function(){openEntry(e.id);}
+         });
+       });
+     });
+     return {id:c,label:d[1],sections:sections,overview:function(){show(c,-1);}};
+   }).filter(function(g){return g.sections.length;});
+   // Preserve access to the existing map layers listed on this site.
+   if(!country){
+     Array.from(document.querySelectorAll("#existing-layers a[href]")).forEach(function(a){
+       var name=a.textContent.trim();
+       var u=new URL(a.href,location.href);
+       var target="milestones";
+       if(/United States|American|Lewis and Clark|Amistad|Oregon|Santa Fe/i.test(name))target="us";
+       else if(/ruin|fossil|pyramid|ancient|megalith|lost cities|submerged|cities of the dead|human evolution|castle/i.test(name))target="archaeology";
+       else if(/trade|voyage|travels|expedition|route|trails|ships|shipwreck|ship graveyards|fairs|ascent|olympics/i.test(name))target="inventions";
+       var g=result.find(function(x){return x.id===target;});
+       if(!g){
+         g=result.find(function(x){return x.id==="history-map-"+target;});
+         if(!g){
+           var def=CATS.find(function(c){return c[0]===target;});
+           g={id:"history-map-"+target,label:def?def[1]:target,sections:[]};
+           result.push(g);
+         }
+       }
+       var s=g.sections.find(function(x){return x.label==="Map layers (3D)";});
+       if(!s){s={label:"Map layers (3D)",items:[]};g.sections.push(s);}
+       s.items.push({id:"map:"+(u.searchParams.get("layer")||name),label:name,href:a.getAttribute("href")});
+     });
+   }
+   return result;
+  };
 })();

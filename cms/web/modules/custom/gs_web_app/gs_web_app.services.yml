@@ -8,3 +8,17 @@ services:
   gs_web_app.genealogy:
     class: Drupal\gs_web_app\GenealogyPeople
     arguments: ['@entity_type.manager', '@database', '@cache.data', '@extension.list.module']
+  gs_web_app.viewer_access:
+    class: Drupal\gs_web_app\ViewerAccess
+    arguments: ['@config.factory']
+  gs_web_app.viewer_route_access:
+    class: Drupal\gs_web_app\Access\ViewerRouteAccess
+    arguments: ['@gs_web_app.viewer_access']
+    tags:
+      - { name: access_check, applies_to: _gs_viewer_blocked }
+  gs_web_app.viewer_route_subscriber:
+    class: Drupal\gs_web_app\Routing\ViewerRouteSubscriber
+    arguments: ['@gs_web_app.viewer_access']
+    tags:
+      - { name: event_subscriber }
+  Drupal\gs_web_app\ViewerAccess: '@gs_web_app.viewer_access'

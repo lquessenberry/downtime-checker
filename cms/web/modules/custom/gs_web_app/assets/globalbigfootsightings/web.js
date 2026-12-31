@@ -133,7 +133,7 @@ function refreshPlaces(){
 
 // Map
 const wrap=$("map-wrap");
-const map=L.map("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,zoomSnap:.5});
+const map=GSMobileView.createMap("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:1,maxZoom:19,zoomSnap:.5});
 const esri=n=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+n+"/MapServer/tile/{z}/{y}/{x}";
 const BASES={
  satellite:{url:esri("World_Imagery"),max:19,attr:"Esri, Maxar, Earthstar Geographics"},
@@ -486,7 +486,7 @@ function openDetail(item,nearby){
  }
  p.body.appendChild(el("p","muted small-text",(item.k==="ufo"?"City-level location":item.q||"Location approximate")+" · Report "+item.id+". This is a reported account, not a confirmed sighting."));
  const actions=el("div","popup-actions");
- actions.appendChild(button("Center map here","btn",()=>{map.setView([item.lat,item.lon],Math.max(map.getZoom(),9),{animate:false});if(!full)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});}));
+ actions.appendChild(button("Center map here","btn",()=>{GSMobileView.show();map.setView([item.lat,item.lon],Math.max(map.getZoom(),9),{animate:false});if(!full)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});}));
  const a=el("a","btn primary","Open in 3D");
  a.href=globeUrl(item.k)+"&lat="+item.lat+"&lon="+item.lon+"&z=150000";
  actions.appendChild(a);
@@ -605,6 +605,13 @@ function update(){
    }
    box.hidden=!shown.length;
  }
+ if(window.GSActiveChips){
+   const onKeys=keys.filter(k=>byKey.has(k));
+   window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+    items:onKeys.map(k=>({id:k,name:byKey.get(k).title})),
+    off:k=>setLayer(k,false),
+    clear:()=>{active.clear();page=1;update();}});
+ }
  $("open-globe").href=keys.length?"/app/globe/?splash=0&welcome=0&layer="+encodeURIComponent(keys[0])+"&on="+encodeURIComponent(keys.join(",")):"/app/globe/";
  renderReports();requestDraw();
 }
@@ -642,12 +649,16 @@ async function ensure(keys){
 async function setLayer(k,on){
  if(k!=="board"&&!byKey.has(k))return;
  if(on)active.add(k);else active.delete(k);
+ GSMobileView.set(active.size>0);
+ if(on&&byKey.has(k)){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byKey.get(k).title);}else if(!active.size){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(null);}
  page=1;update();
  if(on&&k==="board")await loadBoardPins();
  else if(on){try{await ensure([k]);}catch(e){}update();}
 }
 async function play(k){
- active.clear();active.add(k);
+ active.add(k);
+ GSMobileView.show();
+ window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byKey.has(k) ? byKey.get(k).title : null);
  // A collection chosen directly should remain visible even if another collection's filters excluded it.
  const f=filters();
  if(f.q||f.region||f.area||f.cat){
@@ -685,8 +696,9 @@ $("report-scope").onchange=()=>filterChanged(false);
 $("report-sort").onchange=()=>{page=1;renderReports();};
 $("prev-page").onclick=()=>{page--;renderReports();$("reports").scrollIntoView({block:"start"});};
 $("next-page").onclick=()=>{page++;renderReports();$("reports").scrollIntoView({block:"start"});};
-$("clear-layers").onclick=()=>{active.clear();page=1;update();};
+$("clear-layers").onclick=()=>{active.clear();GSMobileView.set(false);page=1;update();};
 $("show-cryptids").onclick=async()=>{
+ GSMobileView.show();
  active.clear();catalog.filter(l=>l.k.startsWith("cr")).forEach(l=>active.add(l.k));
  page=1;update();try{await ensure(["crbigfoot"]);}catch(e){}update();
 };
@@ -844,7 +856,7 @@ async function openTopic(id){
   const t=j.topic;content.replaceChildren();
   content.append(el("h3","topic-title",clean(t.title)),el("p","feed-meta",clean(t.author)+" · "+ago(t.created)),el("p","post-text",clean(t.body)));
   const actions=el("div","popup-actions");
-  if(t.lat!=null&&t.lon!=null)actions.appendChild(button("Show location on map","btn small",()=>{
+  if(t.lat!=null&&t.lon!=null)actions.appendChild(button("Show location on map","btn small",()=>{GSMobileView.show();
    closePopup("board");map.setView([Number(t.lat),Number(t.lon)],8,{animate:false});
    if(!active.has("board"))setLayer("board",true);
    if(!full)$("workspace").scrollIntoView({behavior:"smooth",block:"start"});
@@ -909,7 +921,7 @@ const total=catalog.reduce((s,l)=>s+l.count,0);
 });
 const q=new URLSearchParams(location.search);
 const requested=(q.get("on")||q.get("layer")||q.get("layers")||"").split(",").map(s=>s.trim()).filter(k=>byKey.has(k)||k==="board");
-if(requested.length){active.clear();requested.forEach(k=>active.add(k));}
+if(requested.length){active.clear();requested.forEach(k=>active.add(k));GSMobileView.show();if(byKey.has(requested[0])){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byKey.get(requested[0]).title);}}
 if(q.has("lat")&&q.has("lon")&&Number.isFinite(Number(q.get("lat")))&&Number.isFinite(Number(q.get("lon")))){
  const z=Number(q.get("z"));
  const zoom=z>100?Math.max(1,Math.min(19,Math.log2(40000000/z))):z;
@@ -928,4 +940,19 @@ window.BigfootWeb={
  map,active,data,load:ensure,setLayer,play,openDetail,
  state:()=>({active:Array.from(active),visible:visible.length,drawn:canvas?Number(canvas.dataset.count||0):0,grid,base:baseName,fullscreen:full})
 };
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalbigfootsightings = function () {
+   if (!window.GSCategoryNav || !catalog.length) return null;
+   var defs=[];
+   catalog.forEach(function(l){
+     var c=l.category || "uncategorized";
+     if(!defs.some(function(d){return d.id===c;}))defs.push({id:c,label:l.category || "Uncategorized"});
+   });
+   var items=catalog.map(function(l){
+     return {id:l.k,label:l.title,group:l.category || "uncategorized",open:function(){play(l.k);}};
+   });
+   defs.push({id:"community-discussion",label:"Discussion Board"});
+   items.push({id:"board",label:"Discussion Board",group:"community-discussion",open:function(){openBoard(1);}});
+   return window.GSCategoryNav.group(defs,items);
+  };
 })();

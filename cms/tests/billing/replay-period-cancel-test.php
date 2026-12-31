@@ -85,6 +85,44 @@ $later = [
 ];
 $ok('a genuine new payment failure marks the subscription past due', $billing->handleStripeEvent($later, $now) === 'past_due' && $reload($sub['subscription'])->get('field_sub_status')->value === 'past_due');
 
+$ok('replaying an older paid invoice does not clear a newer payment failure', $billing->handleStripeEvent($paid, $now) === 'duplicate' && $reload($sub['subscription'])->get('field_sub_status')->value === 'past_due');
+
+$laterPaid = $paid;
+$laterPaid['data']['object']['id'] = 'in_3ds_later_fail';
+$laterPaid['data']['object']['payment_intent'] = 'pi_3ds_later_fail';
+$laterPaid['data']['object']['period_start'] = $now + 30 * 86400;
+$laterPaid['data']['object']['period_end'] = $now + 60 * 86400;
+$ok('paying the failed invoice recovers the subscription', $billing->handleStripeEvent($laterPaid, $now) === 'paid' && $reload($sub['subscription'])->get('field_sub_status')->value === 'active');
+
+$thirdUpdate = [
+  'type' => 'customer.subscription.updated',
+  'data' => ['object' => [
+    'id' => 'sub_3ds_replay',
+    'status' => 'past_due',
+    'latest_invoice' => 'in_3ds_third_fail',
+    'metadata' => ['subscription_nid' => (string) $nid],
+  ]],
+];
+$ok('a past-due subscription update marks the subscription past due', $billing->handleStripeEvent($thirdUpdate, $now) === 'past_due');
+$ok('replaying either earlier paid invoice keeps the subscription past due', $billing->handleStripeEvent($paid, $now) === 'duplicate'
+  && $billing->handleStripeEvent($laterPaid, $now) === 'duplicate'
+  && $reload($sub['subscription'])->get('field_sub_status')->value === 'past_due');
+
+// The same invoice's paid event can clear a stale failure for that invoice.
+\Drupal::keyValue('gs_billing_failed_invoices')->set((string) $nid, ['refs' => ['in_3ds_later_fail']]);
+$ok('replaying the paid invoice for the failed invoice clears its stale failure', $billing->handleStripeEvent($laterPaid, $now) === 'duplicate' && $reload($sub['subscription'])->get('field_sub_status')->value === 'active');
+
+// Subscriptions that became past due before failed invoices were recorded.
+$reload($sub['subscription'])->set('field_sub_status', 'past_due')->set('field_period_end', Billing::iso($now + 90 * 86400))->save();
+$ok('an older paid invoice does not clear a previously recorded failure', $billing->handleStripeEvent($paid, $now) === 'duplicate' && $reload($sub['subscription'])->get('field_sub_status')->value === 'past_due');
+
+$thirdPaid = $laterPaid;
+$thirdPaid['data']['object']['id'] = 'in_3ds_third_fail';
+$thirdPaid['data']['object']['payment_intent'] = 'pi_3ds_third_fail';
+$thirdPaid['data']['object']['period_start'] = $now + 60 * 86400;
+$thirdPaid['data']['object']['period_end'] = $now + 90 * 86400;
+$ok('a new paid invoice still recovers the subscription', $billing->handleStripeEvent($thirdPaid, $now) === 'paid' && $reload($sub['subscription'])->get('field_sub_status')->value === 'active');
+
 $switch = $billing->subscribe($monthly, 'period-switch@example-x.org');
 $switch['subscription']->set('field_sub_status', 'trial')->set('field_period_end', Billing::iso($now + 14 * 86400))->save();
 $stripeEnd = strtotime('2027-12-27T00:00:00Z');

@@ -1,0 +1,13 @@
+{
+  "name": "gs-dev-playwright",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "description": "Read-only Playwright checks of the 9 dev.<domain> Website Views, signed in as the view-only dev user.",
+  "scripts": {
+    "test": "playwright test",
+    "report": "node scripts/report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

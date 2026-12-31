@@ -144,7 +144,7 @@
   var DOCK_PROPS = ["position", "inset", "left", "top", "right", "bottom", "width", "min-width", "max-width", "height", "max-height", "transform", "z-index"];
 
   // The TV engine and the drag helper write inline floating positions with
-  // "important", which beats any stylesheet rule without !important. While a
+  // "important", which overrides any normal stylesheet rule. While a
   // popup is docked, remember those inline values and clear them so the
   // onepage.css flow rules apply; leaving puts the saved values back.
   function clearFloatingInline(id, p, home) {

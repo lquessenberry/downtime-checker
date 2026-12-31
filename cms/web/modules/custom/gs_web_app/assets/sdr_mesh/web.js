@@ -258,6 +258,7 @@ async function setLayer(l,on){
  if(typeof l==="string")l=C.resolve(l);
  if(!l)return;
  on=on===undefined?!isOn(l):!!on;
+ if(on){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(l.title);}
  if(l.type==="core"||l.type==="xl"){
    let st=data.get(l.id);
    if(!st){st={on:false,items:[],status:""};data.set(l.id,st);}
@@ -340,8 +341,16 @@ function globeUrl(ids,tool){
 function activeLayers(){return C.layers.filter(isOn);}
 
 let detailFilter="";
+function chips(active){
+ if(!window.GSActiveChips)return;
+ window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+  items:active.map(l=>({id:l.id,name:l.title})),
+  off:id=>{const l=C.byId.get(id);if(l)setLayer(l,false);},
+  clear:async()=>{for(const l of C.layers)if(isOn(l))await setLayer(l,false);sync(true);}});
+}
 function sync(force){
  const active=activeLayers();
+ GSMobileView.set(active.length>0);
  for(const l of C.layers){
    const card=document.querySelector('[data-card="'+l.id+'"]');
    if(!card)continue;
@@ -351,6 +360,7 @@ function sync(force){
    b.setAttribute("aria-pressed",String(on));
    b.querySelector("span").textContent=on?"On":"Off";
  }
+ chips(active);
  const sig=JSON.stringify([active.map(l=>[l.id,statusOf(l)]),selected]);
  const ids=active.map(l=>l.id);
  $("open-globe").href=globeUrl(ids);
@@ -622,10 +632,8 @@ function renderDirectory(){
  $("directory-status").textContent=count+" of "+C.layers.length+" map layers"+(query?' matching “'+query+'”':"");
  if(!count&&!ts.length)$("directory-status").textContent="No layers or tools match your search.";
  $("category-filter").value=category;
- document.querySelectorAll("#nav [data-cat]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cat===category)));
  sync(true);
 }
-$("nav").innerHTML=[["all","All"],...C.groups].map(([g,n])=>'<button type="button" data-cat="'+g+'" aria-pressed="false">'+esc(g==="public"?"Broadcast & networks":g==="sdr"?"Local SDR & ham":g==="community"?"Community":g==="research"?"RF research":g==="space"?"Radio telescopes":g==="tools"?"Tools":n)+'</button>').join("");
 $("category-filter").innerHTML='<option value="all">All categories</option>'+C.groups.map(([g,n])=>'<option value="'+g+'">'+esc(n)+'</option>').join("");
 $("category-filter").onchange=e=>{category=e.target.value;renderDirectory();};
 
@@ -673,10 +681,6 @@ document.addEventListener("click",async e=>{
  if((b=t.closest("[data-item]"))){
    const l=C.byId.get(selected),st=l&&data.get(l.id),it=st&&st.items[Number(b.dataset.item)];
    if(it){map.setView([it.lat,it.lon],Math.max(map.getZoom(),l.key==="celltowers"?10:8));showItem(l,it);}return;
- }
- if((b=t.closest("#nav [data-cat]"))){
-   category=b.dataset.cat;renderDirectory();
-   $(category==="tools"?"tools":"layers").scrollIntoView({behavior:"smooth",block:"start"});return;
  }
  if((b=t.closest("[data-search]"))){
    const id=b.dataset.search;$("search-results").hidden=true;
@@ -777,4 +781,15 @@ function startIdle(){engine().catch(()=>{});}
 if(document.readyState==="complete")setTimeout(startIdle,300);
 else window.addEventListener("load",()=>setTimeout(startIdle,300),{once:true});
 setInterval(()=>{if(ready)sync();},1000);
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.sdr_mesh = function () {
+   if (!ready || !window.GSCategoryNav) return null;
+   var defs=C.groups.map(function(g){return {id:g[0],label:g[1]};});
+   var items=C.layers.map(function(l){return {id:l.id,label:l.title,group:l.group,open:function(){play(l);}};});
+   if(!defs.some(function(d){return d.id==="tools";}) && C.tools.length)defs.push({id:"tools",label:"SDR, HackRF and mesh tools"});
+   C.tools.forEach(function(t){
+     items.push({id:"tool:"+t.id,label:t.title,group:"tools",open:function(){openTool(t.id);}});
+   });
+   return window.GSCategoryNav.group(defs,items);
+  };
 })();

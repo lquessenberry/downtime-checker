@@ -45,7 +45,8 @@
 
   // ---------------- Leaflet map ----------------
   const wrap=$("map-wrap"),canvas=$("map"),ctx=canvas.getContext("2d");
-  const map=L.map("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  let mobileCityMap=false;
   map.createPane("qeRaster");map.getPane("qeRaster").style.zIndex=350;map.getPane("qeRaster").style.pointerEvents="none";
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -194,6 +195,7 @@
 
   let rendered=0;
   function draw(){
+    if(!GSMobileView.visible())return;
     transform();
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const sh=shifts();
@@ -466,6 +468,7 @@
     if(Lyr.reg&&["wmts","wms","arcgis","arcgis-image","goes-loop"].includes(Lyr.reg.kind)||id==="radar"||id==="worldpop")s.opacity=.75;
     else s.opacity=1;
     active.set(id,s);selected=id;sync();
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(Lyr.name);
     if(id.startsWith("mly-")&&map.getZoom()<13&&opts.focus!==false){
       map.setView([40.758,-73.9855],15,{animate:false});
     }
@@ -514,10 +517,11 @@
     const s=active.get(id);if(!s)return;
     s.token++;stopTimers(s);clearRaster(s);active.delete(id);
     if(selected===id){const keys=Array.from(active.keys());selected=keys.length?keys[keys.length-1]:null;}
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(selected && byId.get(selected) ? byId.get(selected).name : null);
     highlight=null;sync();requestDraw();
   }
   function toggle(id,opts){if(active.has(id))disable(id);else enable(id,opts);}
-  function select(id){selected=id;renderPanel();}
+  function select(id){selected=id;renderPanel();window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byId.get(id) ? byId.get(id).name : null);}
   async function updateForView(s){
     if(!s.data||active.get(s.L.id)!==s)return;
     if(s.data.detail){
@@ -792,7 +796,7 @@
     category=CATS[g]?g:"";limit=PAGE;
     $("category-filter").value=category;
     fillSubs();renderDirectory();
-    document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.nav===category));
+    if(category){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(CATS[category][0]);}
     if(scroll)$("layers").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function fillSubs(){
@@ -813,9 +817,19 @@
     });
     document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",isOn(b.dataset.quick)?"true":"false"));
     renderPanel();updateLinks();
+    chips();
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+      items:Array.from(active.values()).map(s=>({id:s.L.id,name:s.L.name})),
+      off:id=>disable(id),
+      clear:()=>{for(const id of Array.from(active.keys()))disable(id);}});
   }
   function renderPanel(){
     const has=active.size>0;
+    if(has)mobileCityMap=false;
+    GSMobileView.set(has||mobileCityMap);
     $("panel-active").hidden=!has;
     if(!has)return;
     $("active-list").innerHTML=Array.from(active.values()).map(s=>'<div class="active-chip '+(s.L.id===selected?"selected":"")+'"><button type="button" class="select-layer" data-select="'+esc(s.L.id)+'"><span style="color:#12b76a" aria-hidden="true">●</span> '+esc(s.L.name)+'</button><button type="button" class="remove-layer" data-remove="'+esc(s.L.id)+'" aria-label="Turn off '+esc(s.L.name)+'">×</button></div>').join("");
@@ -1006,6 +1020,7 @@
       renderDirectory();enable(id,{scroll:true});return;
     }
     if(t.dataset.cityLat){
+      mobileCityMap=true;GSMobileView.show();
       map.setView([Number(t.dataset.cityLat),Number(t.dataset.cityLon)],11);
       $("search-results").hidden=true;$("search").value="";renderDirectory();scrollToMap();return;
     }
@@ -1159,7 +1174,6 @@
     const used=Object.entries(CATS).filter(([g])=>layers.some(l=>l.group===g));
     $("catalog-count").textContent=layers.length+" layers in "+used.length+" categories";
     $("category-filter").innerHTML=option("",txt("all_categories"))+used.map(([g,k])=>option(g,k[0])).join("");
-    $("nav").innerHTML='<button type="button" class="nav-link" data-nav="">'+esc(txt("all_layers"))+'</button>'+used.map(([g,k])=>'<button type="button" class="nav-link" data-nav="'+esc(g)+'">'+esc(k[0])+'</button>').join("");
     if(str(c.label))$("gs-title").textContent=str(c.label);
     if(str(c.focus))$("gs-sa-sub").textContent=str(c.focus);
     const shot=$("overview-image");
@@ -1180,7 +1194,6 @@
       const data=await r.json();
       if(!data||!Array.isArray(data.layers)||!Array.isArray(data.categories))throw new Error("Catalog response is invalid");
       rawCatalog=data;
-      $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
       applyCatalog();
       if(window.GS_APP_DATA_SYNC)window.GS_APP_DATA_SYNC.then(applyCatalog,applyCatalog);
       window.addEventListener("gs:app-data-synced",applyCatalog);
@@ -1204,4 +1217,20 @@
   }
   window.GlobalStatusWeb={get label(){return str(cms().label);},map,view,globeUrl,layerPic,get cats(){return CATS;},enable,disable,toggle,active,get layers(){return layers;},showItem,fitLayer,setBase,openWindow,closeWindow,draw:requestDraw};
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.globalstatus = function () {
+   if (!layers.length || !window.GSCategoryNav) return null;
+   return window.GSCategoryNav.group(
+    Object.entries(CATS).map(function ([id,c]) {
+     return {id:id,label:c[0],open:function () { $("search").value=""; setCategory(id,true); }};
+    }),
+    layers.map(function (l) {
+     return {id:l.id,label:l.name,group:l.group,open:function () {
+      enable(l.id,{scroll:false});
+      select(l.id);
+      scrollToMap();
+     }};
+    })
+   );
+  };
 })();

@@ -22,17 +22,110 @@ map_touch:
     theme:
       assets/shared/map-touch.css: { weight: 120 }
 
+mobile_website_view:
+  version: '1.0.0'
+  css:
+    theme:
+      components/website-view-phone/website-view-phone.css: { weight: 130 }
+  js:
+    components/website-view-phone/website-view-phone.js: { attributes: { defer: true }, weight: -40 }
+  dependencies:
+    - gs_web_app/bridge
+
 bridge:
   version: '1.0.1'
   css:
     theme:
       css/gs-brand-bridge.css: { weight: 100 }
       assets/shared/launch-presentation.css: { weight: 110 }
+      assets/shared/active-chips.css: { weight: 115 }
   js:
     js/gs-app-data-bridge.js: { weight: -50 }
     assets/shared/launch-presentation.js: { attributes: { defer: true } }
+    assets/shared/active-chips.js: { attributes: { defer: true } }
   dependencies:
     - core/drupalSettings
+
+# Words of Christ in red. Attached on the globalbiblehistory.app Website View
+# only, as a dependency of app_globalbiblehistory so it loads before the
+# reader and presentation scripts that call it.
+words_of_christ:
+  version: '1.0.0'
+  css:
+    component:
+      assets/globalbiblehistory/words-of-christ.css: {}
+  js:
+    assets/globalbiblehistory/words-of-christ.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+
+# Bible study cards kept in Drupal content. Single Directory Component
+# gs_web_app:gbh-bible-studies.
+gbh_bible_studies:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-bible-studies/gbh-bible-studies.css: {}
+  js:
+    components/gbh-bible-studies/gbh-bible-studies.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+
+# "What Must I Do to Be Saved" guided study. Single Directory Component
+# gs_web_app:gbh-salvation-study.
+gbh_salvation_study:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-salvation-study/gbh-salvation-study.css: {}
+  js:
+    components/gbh-salvation-study/gbh-salvation-study.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_bible_studies
+
+# Parable visuals and the Prodigal Son step-through. Single Directory Component
+# gs_web_app:gbh-parable-visuals.
+gbh_parable_visuals:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-parable-visuals/gbh-parable-visuals.css: {}
+  js:
+    components/gbh-parable-visuals/gbh-parable-visuals.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/words_of_christ
+
+gbh_prophecy_visuals:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-prophecy-visuals/gbh-prophecy-visuals.css: {}
+  js:
+    components/gbh-prophecy-visuals/gbh-prophecy-visuals.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/leaflet
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/gbh_parable_visuals
+    - gs_web_app/words_of_christ
+
+# Step-through studies (the new prophecy studies and the Road to Emmaus guide).
+# Single Directory Component gs_web_app:gbh-study-steps.
+gbh_study_steps:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-study-steps/gbh-study-steps.css: {}
+  js:
+    components/gbh-study-steps/gbh-study-steps.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/leaflet
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/words_of_christ
 
 app_globalbiblehistory:
   version: '1.0.0'
@@ -51,9 +144,18 @@ app_globalbiblehistory:
     assets/globalbiblehistory/presentation.js: { attributes: { defer: true } }
     assets/globalbiblehistory/studies.js: { attributes: { defer: true } }
   dependencies:
+    - gs_web_app/gbh_battle_of_bibles
+    - gs_web_app/gbh_battle_of_bibles_category
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
+    - gs_web_app/words_of_christ
+    - gs_web_app/gbh_bible_studies
+    - gs_web_app/gbh_salvation_study
+    - gs_web_app/gbh_parable_visuals
+    - gs_web_app/gbh_prophecy_visuals
+    - gs_web_app/gbh_study_steps
 
 app_noglobe:
   version: '1.0.0'
@@ -82,6 +184,7 @@ app_noglobe:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -97,8 +200,15 @@ app_quietearth:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
+
+globalsims_desktop_layout:
+  version: '1.0.0'
+  css:
+    theme:
+      components/globalsims-desktop-layout/globalsims-desktop-layout.css: { weight: 130 }
 
 app_globalsims:
   version: '1.0.0'
@@ -157,7 +267,9 @@ app_globalsims:
     assets/globalsims/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/globalsims_desktop_layout
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -172,6 +284,7 @@ app_globalhistory:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -181,11 +294,13 @@ app_globalwarhistory:
     component:
       assets/globalwarhistory/web.css: {}
   js:
+    assets/globalwarhistory/chronology.js: { attributes: { defer: true } }
     assets/globalwarhistory/web.js: { attributes: { defer: true } }
     assets/globalwarhistory/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -201,6 +316,7 @@ app_globalbigfootsightings:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
 
@@ -232,6 +348,7 @@ app_sdr_mesh:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
     - gs_web_app/sdr_phone_globe
@@ -248,5 +365,66 @@ app_globalstatus:
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
+    - gs_web_app/mobile_website_view
     - gs_web_app/leaflet
     - gs_web_app/presentation
+
+detail_header:
+  version: '1.0.0'
+  css:
+    theme:
+      components/detail-header/detail-header.css: { weight: 160 }
+  js:
+    js/gs-detail-header.js: { weight: -40 }
+  dependencies:
+    - gs_web_app/bridge
+
+category_nav:
+  version: '1.0.0'
+  css:
+    theme:
+      components/category-nav/category-nav.css: { weight: 150 }
+  js:
+    components/category-nav/category-nav.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - gs_web_app/bridge
+
+gbh_battle_of_bibles:
+  version: 1.0
+  css:
+    component:
+      components/gbh-battle-of-bibles/gbh-battle-of-bibles.css: {}
+  js:
+    components/gbh-battle-of-bibles/gbh-battle-of-bibles.js: {}
+  dependencies:
+    - core/drupalSettings
+
+gbh_battle_of_bibles_category:
+  version: 1.0
+  css:
+    component:
+      components/gbh-battle-of-bibles-category/gbh-battle-of-bibles-category.css: {}
+  js:
+    components/gbh-battle-of-bibles-category/gbh-battle-of-bibles-category.js: {}
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_battle_of_bibles
+gbh_secret_rapture:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-secret-rapture/gbh-secret-rapture.css: {}
+  js:
+    components/gbh-secret-rapture/gbh-secret-rapture.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+gbh_state_of_dead:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-state-of-dead/gbh-state-of-dead.css: {}
+  js:
+    components/gbh-state-of-dead/gbh-state-of-dead.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings

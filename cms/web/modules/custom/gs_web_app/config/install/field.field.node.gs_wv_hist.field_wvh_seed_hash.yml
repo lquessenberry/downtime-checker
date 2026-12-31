@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_seed_hash
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_seed_hash
+field_name: field_wvh_seed_hash
+entity_type: node
+bundle: gs_wv_hist
+label: 'Seed hash'
+description: 'Hash of the values last written by the seed. Used to tell whether an editor changed the item. Hidden on the edit form.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string
