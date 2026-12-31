@@ -171,4 +171,43 @@
     min-height: var(--gs-mobile-tap, 44px);
     min-width: var(--gs-mobile-tap, 44px);
   }
+
+  /* Layer chips in the category strip, the map basemap buttons, the Scripture
+     Connections reset button and the Presentation Mode select boxes reach 44px. */
+  .gs-web-app-shell--globalbiblehistory.gs-web-app-shell a.chip {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--globalbiblehistory #map-panel .basemap-options button {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--globalbiblehistory.gs-web-app-shell .gsc-tools .gsc-tbtn {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--globalbiblehistory.gs-web-app-shell .sp-check {
+    min-height: var(--gs-mobile-tap, 44px);
+    min-width: var(--gs-mobile-tap, 44px);
+    justify-content: center;
+  }
+
+  /* "All ..." links in the home section headings reach 44px. */
+  .gs-web-app-shell--globalbiblehistory.gs-web-app-shell .section-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  /* Presentation player window: its controls reach 44px on phones. */
+  .sp-dialog.sp-dialog :is(button, select, a.btn, .btn) {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .sp-dialog.sp-dialog .dialog-head button,
+  .sp-dialog.sp-dialog button[aria-label^="Minimize"],
+  .sp-dialog.sp-dialog button[aria-label^="Toggle"],
+  .sp-dialog.sp-dialog button[aria-label^="Close"] {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
 }
