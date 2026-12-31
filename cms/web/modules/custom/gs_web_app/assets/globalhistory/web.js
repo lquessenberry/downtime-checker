@@ -221,6 +221,8 @@
 
   function updateURL(){
     const q=new URLSearchParams();
+    const preview=new URLSearchParams(location.search).get("brand_preview");
+    if(preview)q.set("brand_preview",preview);
     if(state.country)q.set("country",state.country);
     if(state.category!=="all")q.set("category",state.category);
     if(state.query)q.set("q",state.query);
@@ -344,9 +346,7 @@
     return "/app/globe/?"+q.toString();
   }
   function card(e){
-    const special=e.cats.includes("disarmament")||e.cats.includes("khazar");
-    const first=special?
-      '<button type="button" class="btn" data-read="'+esc(e.id)+'">Read study</button>':
+    const first='<button type="button" class="btn" data-read="'+esc(e.id)+'">Read study</button>'+
       '<button type="button" class="btn" data-play="'+esc(e.id)+'">Play in 2D</button>';
     return '<article class="card" data-id="'+esc(e.id)+'">'+
       '<button type="button" class="card-image" data-read="'+esc(e.id)+'" aria-label="Read '+esc(e.title)+'"><img src="'+esc(url(e.image))+'" alt="'+esc(e.title)+'" loading="lazy" decoding="async" width="800" height="500"></button>'+
@@ -433,6 +433,7 @@
     let index=id?list.findIndex(e=>e.id===id):0;
     if(id&&index<0){list=[byId.get(id)];index=0;}
     if(!list.length)return;
+    if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
     stopPlay();presentation={list,index};
     showPresentation();
     $("map-section").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
@@ -767,6 +768,7 @@
     }
   }
   function showLayerOnMap(id){
+    if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
     setExtra(id,true);
     if(window.GSMobileView&&GSMobileView.show)GSMobileView.show();
     const back=backButton();
@@ -907,5 +909,55 @@
      });
    }
    return result;
+  };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalhistory = function () {
+    if (document.body.dataset.ready !== "true") return null;
+    return {
+      getMap: function () { return map; },
+      getGroups: function () {
+        var byCat = new Map();
+        CATS.forEach(function (c) {
+          if (c[0] !== "all") byCat.set(c[0], { id: c[0], name: c[1], layers: [] });
+        });
+        (layerCards || []).forEach(function (l) {
+          var name = String(l.name || l.id);
+          var target = "milestones";
+          if (/United States|American|Lewis and Clark|Amistad|Oregon|Santa Fe/i.test(name)) target = "us";
+          else if (/ruin|fossil|pyramid|ancient|megalith|lost cities|submerged|cities of the dead|human evolution|castle/i.test(name)) target = "archaeology";
+          else if (/trade|voyage|travels|expedition|route|trails|ships|shipwreck|ship graveyards|fairs|ascent|olympics/i.test(name)) target = "inventions";
+          if (!byCat.has(target)) byCat.set(target, { id: target, name: target, layers: [] });
+          byCat.get(target).layers.push({
+            id: l.id,
+            name: name,
+            color: l.color || "#22c55e",
+            count: Array.isArray(l.points) ? l.points.length : 0,
+            active: extraOn.has(l.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { setExtra(id, on); },
+      clearAll: function () { extraOn.clear(); drawExtra(); },
+      getPins: function () {
+        var out = [];
+        extraOn.forEach(function (l) {
+          (l.points || []).forEach(function (p) {
+            if (Number.isFinite(p[0]) && Number.isFinite(p[1])) {
+              out.push({
+                lat: p[0],
+                lon: p[1],
+                color: l.color || "#22c55e",
+                label: String(p[2] || l.name),
+                onClick: function () { openExtraPopup(l, p); }
+              });
+            }
+          });
+        });
+        return out;
+      }
+    };
   };
 })();

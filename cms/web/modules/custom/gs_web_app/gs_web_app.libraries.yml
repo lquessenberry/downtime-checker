@@ -263,3 +263,23 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+
+d3_globe:
+  version: '7.9.0'
+  js:
+    assets/vendor/globe/d3.min.js: { minified: true, attributes: { defer: true } }
+
+map_layers_globe:
+  version: '1.0.0'
+  css:
+    theme:
+      components/map-layers-globe/map-layers-globe.css: { weight: 160 }
+  js:
+    components/map-layers-globe/map-layers-globe.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings
+    - gs_web_app/d3_globe
+    - gs_web_app/bridge
+    - gs_web_app/category_nav

@@ -519,21 +519,396 @@ function categoryThumbnail(id){
  const src=CATEGORY_THUMBNAILS[id];
  return src?img(src,cat(id).label,'feature-img card-thumb'):'';
 }
+const homeActiveLayers=new Set(['bf-jesus']);
+const homeLayerCache=new Map();
+let homeMap=null,homeOverlayGroup=null,homeBaseLayers=[],homeRenderId=0;
+function layerHasPlaces(l){
+ if(!l||l.webOnly)return false;
+ if(l.category==='bible-study-tools'||/^btl-/.test(l.id))return false;
+ if(/^bt-timeline$|^bt-era-|^bt-jesus$/.test(l.id))return false;
+ if(l.id==='bcf-adam-to-jesus')return false;
+ return true;
+}
+
+/* Key places for studies without their own geographic data.
+   Approximate coordinates compiled for this site. */
+const BIBLE_KEY_PLACES={
+ 'Jerusalem':[31.78,35.23],'Tyre':[33.27,35.20],'Babylon':[32.54,44.42],
+ 'Nineveh':[36.36,43.15],'Bethlehem':[31.70,35.21],'Pasargadae':[30.20,53.18],
+ 'Egypt':[30.00,31.25],'Nazareth':[32.70,35.30],'Jericho':[31.87,35.44],
+ 'Capernaum':[32.88,35.58],'Hebron':[31.53,35.10],'Damascus':[33.51,36.28],
+ 'Samaria':[32.28,35.19],'Ur':[30.96,46.10],'Sinai':[28.54,33.98],
+ 'Ararat':[39.70,44.30],'Rome':[41.90,12.50],'Antioch':[36.20,36.16],
+ 'Patmos':[37.31,26.55],'Ephesus':[37.94,27.34],'Smyrna':[38.42,27.13],
+ 'Pergamum':[39.13,27.18],'Thyatira':[38.92,27.84],'Sardis':[38.49,28.04],
+ 'Philadelphia':[38.35,28.52],'Laodicea':[37.84,29.11],'Emmaus':[31.84,35.16],
+ 'Shiloh':[32.06,35.29],'Lachish':[31.57,34.85],'Megiddo':[32.59,35.18],
+ 'Edom':[30.33,35.44],'Gaza':[31.50,34.47],'Beersheba':[31.25,34.79],
+ 'Susa':[32.19,48.26],'Corinth':[37.91,22.88],'Athens':[37.98,23.73]
+};
+const BIBLE_STUDY_PLACES={
+ 'bp-fall-of-tyre':['Tyre','Babylon'],
+ 'bp-cyrus-named':['Jerusalem','Pasargadae','Babylon'],
+ 'bp-fall-of-nineveh':['Nineveh','Babylon'],
+ 'bp-isaiah-53':['Jerusalem'],
+ 'bp-born-in-bethlehem':['Bethlehem','Jerusalem'],
+ 'bp-immanuel-virgin':['Jerusalem','Bethlehem'],
+ 'bp-out-of-egypt':['Egypt','Nazareth'],
+ 'bt-timeline':['Jerusalem','Hebron','Babylon','Bethlehem'],
+ 'bt-era-0':['Ararat','Babylon','Ur'],
+ 'bt-era-1':['Ur','Hebron','Beersheba'],
+ 'bt-era-2':['Egypt','Sinai','Jericho'],
+ 'bt-era-3':['Hebron','Jerusalem'],
+ 'bt-era-4':['Samaria','Jerusalem','Babylon','Nineveh'],
+ 'bt-era-5':['Babylon','Jerusalem','Egypt'],
+ 'bt-era-6':['Jerusalem','Antioch','Rome','Patmos'],
+ 'bt-jesus':['Bethlehem','Nazareth','Capernaum','Jerusalem'],
+ 'btl-kings-prophets':['Jerusalem','Samaria'],
+ 'btl-parallel-timeline':['Jerusalem','Nineveh','Babylon','Rome'],
+ 'btl-tabernacle-priesthood':['Sinai','Shiloh','Jerusalem'],
+ 'btl-messianic-prophecies':['Bethlehem','Nazareth','Jerusalem'],
+ 'btl-revelation-ot-roots':['Patmos','Jerusalem'],
+ 'btl-seven-churches-compare':['Ephesus','Smyrna','Pergamum','Thyatira','Sardis','Philadelphia','Laodicea'],
+ 'bp-battles-animated':['Jericho','Megiddo','Jerusalem','Lachish'],
+ 'guide-road-to-emmaus':['Emmaus','Jerusalem'],
+ 'parable-good-samaritan':['Jerusalem','Jericho'],
+ 'btl-distance':['Jerusalem','Jericho'],
+ 'btl-elevation':['Jerusalem','Jericho']
+};
+function bibleMatches(text){
+ const s=String(text||'').toLowerCase(),found=[];
+ for(const name of Object.keys(BIBLE_KEY_PLACES)){
+  const needle=name.toLowerCase();
+  let at=s.indexOf(needle);
+  while(at>=0){
+   const before=at?s[at-1]:'',after=s[at+needle.length]||'';
+   if(!/[a-z]/.test(before)&&!/[a-z]/.test(after)){found.push([at,name]);break;}
+   at=s.indexOf(needle,at+needle.length);
+  }
+ }
+ return found.sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>x[1]);
+}
+function bibleFallbackPlaces(id){
+ const l=(R.catalog&&R.catalog.layers&&R.catalog.layers[id])||{};
+ let names=BIBLE_STUDY_PLACES[id];
+ if(!names)names=bibleMatches([l.name,l.sub].filter(Boolean).join(' '));
+ if(!names.length)names=bibleMatches(l.desc||'');
+ if(!names.length)names=[id.startsWith('parable-')?'Capernaum':'Jerusalem'];
+ return names.map(name=>({title:name,name,lat:BIBLE_KEY_PLACES[name][0],lon:BIBLE_KEY_PLACES[name][1]}));
+}
+function bibleCmsPlaces(d){
+ const out=[];
+ if(!d||typeof d!=='object')return out;
+ const add=(name,lat,lon)=>{
+  if(lat==null||lon==null||String(lat).trim()===''||String(lon).trim()==='')return;
+  lat=Number(lat);lon=Number(lon);
+  if(valid(lat,lon))out.push({title:name||d.title||'Study location',lat,lon});
+ };
+ for(const s of Array.isArray(d.steps)?d.steps:[])add(s.place||s.heading||s.title,s.lat,s.lon);
+ if(Array.isArray(d.places))for(const s of d.places)add(s.name,s.lat,s.lon);
+ else for(const x of String(d.places||'').split(/\r?\n/)){const c=x.split('|').map(v=>v.trim());add(c[0],c[1],c[2]);}
+ for(const x of String(d.timeline||'').split(/\r?\n/)){
+  if(!/^\s*##\s+/.test(x))continue;
+  const c=x.replace(/^\s*##\s+/,'').split('|').map(v=>v.trim());
+  add(c[2]||c[1],c[3],c[4]);
+ }
+ return out;
+}
+async function bibleCmsData(id){
+ try{
+  if(window.GsBibleStudies&&window.GsBibleStudies.owns(id))return await window.GsBibleStudies.get(id);
+  for(const name of ['GsJosephInEgypt','GsLifeOfMoses']){
+   const c=window[name];
+   if(c&&c.owns&&c.owns(id)&&c.load)return await c.load();
+  }
+ }catch(e){}
+ return null;
+}
+function hasBiblePins(m){return !!(m&&Array.isArray(m.pins)&&m.pins.some(p=>p&&p.lat!=null&&p.lon!=null&&valid(Number(p.lat),Number(p.lon))));}
+function addBibleMapPins(m,places){
+ m.pins=m.pins||[];m.entries=m.entries||[];
+ const key=p=>Number(p.lat).toFixed(4)+','+Number(p.lon).toFixed(4);
+ const seen=new Set(m.pins.filter(p=>p&&p.lat!=null&&p.lon!=null).map(key));
+ for(const p of places){
+  if(!p||p.lat==null||p.lon==null||!valid(Number(p.lat),Number(p.lon))||seen.has(key(p)))continue;
+  seen.add(key(p));
+  const entry=m.entries.findIndex(e=>e&&e.lat!=null&&e.lon!=null&&key(e)===key(p));
+  m.pins.push({entry:entry>=0?entry:0,title:p.title||p.name||p.place||'Study location',date:'',desc:p.desc||'',lat:Number(p.lat),lon:Number(p.lon),image:null,color:''});
+ }
+ return m;
+}
+async function prepareBibleMap(id,m){
+ if(!m)m=newModel();
+ m.pins=m.pins||[];m.lines=m.lines||[];m.shapes=m.shapes||[];
+ if(hasBiblePins(m))return m;
+ const d=await bibleCmsData(id);
+ let places=bibleCmsPlaces(d);
+ for(const e of m.entries||[])if(e&&e.lat!=null&&e.lon!=null&&valid(Number(e.lat),Number(e.lon)))places.push({title:e.title,lat:Number(e.lat),lon:Number(e.lon),desc:e.desc||''});
+ if(!places.length){
+  for(const shape of [...m.shapes,...m.lines].slice(0,30)){
+   const c=midpoint(shape&&shape.pts);
+   if(c&&valid(c[0],c[1]))places.push({title:shape.name||(R.catalog.layers[id]||{}).name||id,lat:c[0],lon:c[1]});
+  }
+ }
+ if(!places.length)places=bibleFallbackPlaces(id);
+ addBibleMapPins(m,places);
+ if(d&&typeof d.route==='string'&&!m.lines.length){
+  const pts=d.route.split(';').map(x=>x.split(',').map(Number)).filter(p=>p.length===2&&valid(p[0],p[1]));
+  if(pts.length>1)line(m,pts,'latlon','#e2b857',d.title||'');
+ }
+ return m;
+}
+function bibleCardGlobe(id,m){
+ const l=R.catalog&&R.catalog.layers[id];
+ if(layerHasPlaces(l))return globe(id);
+ // Studies unknown to the standalone globe open at a named map point.
+ const cfg=window.drupalSettings&&window.drupalSettings.gsBibleStudies;
+ const summary=cfg&&Array.isArray(cfg.studies)?cfg.studies.find(s=>s&&s.id===id):null;
+ if(!m)m=(R.state&&R.state.route==='layer'&&R.state.id===id)?R.state.model:homeLayerCache.get(id);
+ const p=(hasBiblePins(m)?m.pins.find(x=>x&&x.lat!=null&&x.lon!=null):null)||bibleCmsPlaces(summary)[0]||bibleFallbackPlaces(id)[0];
+ return globe(null,p);
+}
+
+/* All study step-throughs drive the single full map. */
+R.studyMap=function(spec={}){
+ const st=R.state;
+ if(!st||st.route!=='layer'||!st.model)return;
+ const m=st.model,before=m.pins.length;
+ if(Array.isArray(spec.pins)&&spec.pins.length)addBibleMapPins(m,spec.pins);
+ if(m.pins.length!==before&&tiledMap)paintTiledMap(tiledMap);
+ st.studyStep={lat:spec.lat,lon:spec.lon,title:spec.title||'',paths:spec.paths||[],move:spec.move!==false,focusOnly:!!spec.focusOnly};
+ applyBibleStudyStep();
+};
+function applyBibleStudyStep(){
+ const st=R.state,step=st&&st.studyStep,ctx=tiledMap;
+ if(!step||!ctx||ctx.state!==st||!ctx.stage.isConnected||R.mapHidden)return;
+ if(!ctx.studyLayer)ctx.studyLayer=L.layerGroup().addTo(ctx.map);
+ ctx.studyLayer.clearLayers();
+ for(const p of step.paths||[])if(p&&Array.isArray(p.pts)&&p.pts.length>1)
+  L.polyline(p.pts,{color:color(p.color,'#e2b857'),weight:4,opacity:.95,interactive:false}).addTo(ctx.studyLayer);
+ if(step.lat==null||step.lon==null||!valid(Number(step.lat),Number(step.lon))){
+  ctx.stage.removeAttribute('data-study-step');return;
+ }
+ const ll=[Number(step.lat),Number(step.lon)];
+ const marker=L.circleMarker(ll,{radius:12,color:'#ffffff',weight:3,fillColor:'#f59e0b',fillOpacity:.95,className:'gs-study-step-pin',interactive:false}).addTo(ctx.studyLayer);
+ if(step.title)marker.bindTooltip(esc(step.title),{permanent:true,direction:'top',offset:[0,-12]});
+ ctx.stage.setAttribute('data-study-step',ll.join(','));
+ if(step.move){
+  st.zoomed=true;
+  const pts=[ll];
+  for(const p of step.paths||[])if(p&&Array.isArray(p.pts))pts.push(...p.pts);
+  if(pts.length>1&&!step.focusOnly)ctx.map.fitBounds(L.latLngBounds(pts),{padding:[45,45],maxZoom:11,animate:false});
+  else{
+   const z=Math.max(6,Math.min(11,ctx.map.getZoom()));
+   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)ctx.map.setView(ll,z,{animate:false});
+   else ctx.map.flyTo(ll,z,{duration:.6});
+  }
+  step.move=false;
+ }
+}
+R.fallbackBibleMap=function(m){if(m&&!hasBiblePins(m))addBibleMapPins(m,bibleFallbackPlaces(R.state.id));};
+function arrangeBibleStudyMap(){
+ const st=R.state,root=main();
+ if(!root||!st||st.route!=='layer')return;
+ const full=root.querySelector('#map-panel');
+ if(!full||!full.querySelector('#map-tiles'))return;
+ const host=root.querySelector('.gsp-host,.jie-host,.lom-host,#gbv-panel');
+ if(!host)return;
+ const panel=host.id==='gbv-panel'?host:host.closest('section');
+ if(panel&&panel!==full){
+  panel.classList.add('gs-study-steps-panel');
+  panel.after(full);
+  if(tiledMap)resizeTiledMap(tiledMap);
+ }
+}
+R.arrangeStudyMap=arrangeBibleStudyMap;
+
+
 function feature(id,image){
  const l=R.catalog.layers[id];if(!l)return '';
  const thumb=layerThumbnail(id);
  const picture=image?img(image,'','feature-img'):thumb?img(thumb.src,thumb.alt,'feature-img prophecy-thumb'+(thumb.fit==='contain'?' feature-contain':'')):'';
- return '<a class="feature" href="'+layerHash(id)+'">'+picture+'<div><span class="eyebrow">'+esc(cat(l.category)?.label||'')+'</span><h3>'+esc(l.name)+'</h3><p>'+esc(short(l.desc,150))+'</p><span class="read-more">Read study →</span></div></a>';
+ const hasPlaces=Boolean(l);
+ const on=homeActiveLayers.has(id);
+ const actions='<div class="feature-actions">'+
+  '<a class="btn small" href="'+layerHash(id)+'">Read study →</a>'+
+  (hasPlaces?'<button type="button" class="btn small gbh-play-2d'+(on?' is-on':'')+'" data-gbh-play-2d="'+esc(id)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button>':'')+
+  (hasPlaces?'<a class="btn small globe" href="'+esc(bibleCardGlobe(id))+'">Open in 3D →</a>':'')+
+ '</div>';
+ return '<article class="feature'+(on?' is-on':'')+'" data-gbh-card="'+esc(id)+'"><a class="feature-link" href="'+layerHash(id)+'">'+picture+'</a><div class="feature-body"><a class="feature-title-link" href="'+layerHash(id)+'"><span class="eyebrow">'+esc(cat(l.category)?.label||'')+'</span><h3>'+esc(l.name)+'</h3><p>'+esc(short(l.desc,150))+'</p></a>'+actions+'</div></article>';
+}
+function syncHomeCards(){
+ document.querySelectorAll('[data-gbh-play-2d]').forEach(btn=>{
+  const id=btn.getAttribute('data-gbh-play-2d');
+  const on=homeActiveLayers.has(id);
+  btn.classList.toggle('is-on',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=on?'Hide from 2D map':'Play in 2D';
+  const card=btn.closest('[data-gbh-card]');
+  if(card)card.classList.toggle('is-on',on);
+ });
+ if(window.GSActiveChips&&$('#map-body')){
+  const items=Array.from(homeActiveLayers).map(id=>R.catalog.layers[id]).filter(Boolean).map(l=>({id:l.id,name:l.name}));
+  window.GSActiveChips.update({
+   anchor:'#map-body',
+   items:items,
+   off:id=>setHomeLayer(id,false),
+   clear:()=>{homeActiveLayers.clear();renderHomeMapLayers();syncHomeCards();}
+  });
+ }
+ if(window.GSMapControls&&typeof window.GSMapControls.refresh==='function')window.GSMapControls.refresh();
+}
+function disposeHomeMap(){
+ if(homeMap){try{homeMap.remove();}catch(e){} homeMap=null;homeOverlayGroup=null;homeBaseLayers=[];}
+}
+function applyHomeBasemap(){
+ if(!homeMap)return;
+ homeBaseLayers.forEach(l=>{try{homeMap.removeLayer(l);}catch(e){}});
+ homeBaseLayers=[];
+ const b=BASEMAPS[R.basemap]||BASEMAPS.aerial;
+ const map=homeMap;
+ let errors=0,switched=false;
+ const attach=(defs,canFallback)=>{
+  (defs||[]).forEach((spec,index)=>{
+   const tl=L.tileLayer(spec.url,{
+    maxZoom:19,maxNativeZoom:spec.max||19,
+    opacity:spec.opacity==null?1:spec.opacity,
+    className:spec.cls||'',referrerPolicy:'strict-origin-when-cross-origin'
+   });
+   if(canFallback&&index===0&&b.fallback)tl.on('tileerror',()=>{
+    errors++;
+    if(switched||errors<3||homeMap!==map||!homeBaseLayers.includes(tl))return;
+    switched=true;
+    homeBaseLayers.forEach(l=>{try{map.removeLayer(l);}catch(e){}});
+    homeBaseLayers=[];
+    attach(b.fallback,false);
+   });
+   tl.addTo(map);
+   homeBaseLayers.push(tl);
+  });
+ };
+ attach(b.layers,true);
+}
+async function loadHomeLayerModel(id){
+ if(homeLayerCache.has(id))return homeLayerCache.get(id);
+ let m=null;
+ try{
+  m=(R.loadSpecial?await R.loadSpecial(id):null)||await generic(id);
+ }catch(e){m=null;}
+ if(!m)m=newModel();
+ m=await prepareBibleMap(id,m);
+ if(m)homeLayerCache.set(id,m);
+ return m;
+}
+async function renderHomeMapLayers(){
+ if(!homeMap||!homeOverlayGroup)return;
+ const renderId=++homeRenderId;
+ const map=homeMap,group=homeOverlayGroup;
+ const ids=Array.from(homeActiveLayers);
+ const models=await Promise.all(ids.map(id=>loadHomeLayerModel(id)));
+ if(renderId!==homeRenderId||homeMap!==map||homeOverlayGroup!==group)return;
+ map.invalidateSize({pan:false});
+ group.clearLayers();
+ const bounds=[];
+ for(let index=0;index<ids.length;index++){
+  const id=ids[index];
+  const l=R.catalog.layers[id];
+  const m=models[index];
+  if(!m)continue;
+  const col=color(l&&l.color,'#e2b857');
+  (m.shapes||[]).forEach(sh=>{
+   if(sh.pts&&sh.pts.length>2){
+    const poly=L.polygon(sh.pts,{color:color(sh.color,col),weight:1.5,fillOpacity:0.16});
+    homeOverlayGroup.addLayer(poly);
+   }
+  });
+  (m.lines||[]).forEach(ln=>{
+   if(ln.pts&&ln.pts.length>1){
+    const pl=L.polyline(ln.pts,{color:color(ln.color,col),weight:2.5,dashArray:'6 4'});
+    if(ln.name)pl.bindTooltip(esc(ln.name));
+    homeOverlayGroup.addLayer(pl);
+   }
+  });
+  (m.pins||[]).forEach(p=>{
+   if(!valid(p.lat,p.lon))return;
+   const cm=L.circleMarker([Number(p.lat),Number(p.lon)],{radius:6,weight:1.5,color:'#090f1c',fillColor:color(p.color,col),fillOpacity:0.95});
+   cm.bindTooltip(esc((p.name||p.title||l.name)+' — '+l.name));
+   cm.on('click',()=>{location.hash=layerHash(id);});
+   homeOverlayGroup.addLayer(cm);
+   bounds.push([Number(p.lat),Number(p.lon)]);
+  });
+ }
+ if(bounds.length){
+  try{homeMap.fitBounds(L.latLngBounds(bounds).pad(0.18),{maxZoom:7,animate:false});}catch(e){}
+ }
+ if(window.GSMapControls&&typeof window.GSMapControls.refresh==='function')window.GSMapControls.refresh();
+}
+async function setHomeLayer(id,on,opts={}){
+ if(!R.catalog.layers[id])return;
+ if(on)homeActiveLayers.add(id);
+ else homeActiveLayers.delete(id);
+ syncHomeCards();
+ await renderHomeMapLayers();
+ if(on&&opts.scroll){
+  const panel=$('#map-panel');
+  if(panel){
+   if(window.GSMapControls&&typeof window.GSMapControls.setMapHidden==='function'&&window.GSMapControls.isMapHidden()){
+    window.GSMapControls.setMapHidden(false,true);
+   }
+   // Use the shared scroller after loading, so phones still show the map itself.
+   if(window.GSMapControls&&typeof window.GSMapControls.scrollToReopenedMap==='function'){
+    window.GSMapControls.scrollToReopenedMap();
+   }else{
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+   }
+  }
+ }
+}
+async function initHomeMap(){
+ disposeHomeMap();
+ const host=$('#map-tiles');
+ if(!host)return;
+ const ok=await loadLeaflet();
+ if(!ok||!$('#map-tiles')||$('#map-tiles')!==host)return;
+ homeMap=L.map(host,{zoomControl:true,attributionControl:false,minZoom:2,maxZoom:18,scrollWheelZoom:false,worldCopyJump:true});
+ homeMap.setView([31.78,35.23],5);
+ applyHomeBasemap();
+ homeOverlayGroup=L.layerGroup().addTo(homeMap);
+ syncHomeCards();
+ await renderHomeMapLayers();
+ const fsBtn=$('#home-map-fullscreen');
+ if(fsBtn){
+  fsBtn.addEventListener('click',()=>{
+   const panel=$('#map-panel');
+   if(!panel)return;
+   const on=panel.classList.toggle('map-fullscreen');
+   fsBtn.setAttribute('aria-pressed',on?'true':'false');
+   fsBtn.textContent=on?'Exit Full Screen':'Full Screen';
+   setTimeout(()=>{if(homeMap)homeMap.invalidateSize({animate:false});},80);
+  });
+ }
+ document.querySelectorAll('#map-panel [data-basemap]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const bid=btn.getAttribute('data-basemap');
+   if(!BASEMAPS[bid])return;
+   R.basemap=bid;
+   document.querySelectorAll('#map-panel [data-basemap]').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-basemap')===bid)));
+   applyHomeBasemap();
+  });
+ });
+ if(window.GSMapControls&&typeof window.GSMapControls.mount==='function')window.GSMapControls.mount();
 }
 function home(){
  const c=R.catalog;
  const prophecy=cat('bible-prophecy').layers;
  const eras=GROUPS[0].cats.filter(id=>id!=='bible-timeline');
  main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+
+ '<section class="map-panel home-map-panel" id="map-panel" aria-label="Interactive Bible History Map"><div class="map-toolbar"><h2>Interactive 2D Bible Map <span>— Toggle layers in the dropdown or click Play in 2D on any study card</span></h2><div class="actions">'+basemapHtml()+'<button type="button" class="btn small" id="home-map-fullscreen" aria-pressed="false">Full Screen</button><a class="btn small globe" id="home-open-globe" href="/app/globe/">🌐 Open 3D Globe →</a></div></div><div id="map-body"><div class="map-stage map-tiled" id="map-stage"><div id="map-tiles" class="map-tiles"></div></div></div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Bible Study Tools</h2><a href="#cat=bible-study-tools">All study tools →</a></div><div class="tool-grid">'+cat('bible-study-tools').layers.map(id=>'<a class="tool-link pictured-card" href="'+layerHash(id)+'">'+img(layerThumbnail(id).src,c.layers[id].name,'feature-img card-thumb')+'<span>'+esc(c.layers[id].name)+'</span></a>').join('')+'</div></section>';
+ initHomeMap();
 }
 function categoryPage(id){
  const c=cat(id);
@@ -1008,7 +1383,7 @@ function color(c,fallback='#e2b857'){return typeof c==='string'&&/^#[0-9a-f]{3,8
 function mapHtml(m){
  if(R.state.id==='bp-daniel-70-weeks')return crossTimelineHtml();
  if(!m.pins.length&&!m.shapes.length&&!m.lines.length)return '';
- return '<section class="map-panel" id="map-panel"><div class="map-toolbar"><h2>🗺️ Interactive 2D Layer Map <span>— Click any pin to inspect or jump to 3D</span></h2><div class="actions">'+basemapHtml()+'<button type="button" class="btn small" id="map-fullscreen" aria-pressed="false" aria-label="Open map full screen"><span aria-hidden="true">⛶</span> Full Screen</button><button type="button" class="btn small" id="toggle-map" aria-expanded="'+(!R.mapHidden)+'">'+(R.mapHidden?'Show 2D Map':'Hide 2D Map')+'</button><a class="btn small globe" href="'+esc(globe(R.state.id))+'">🌐 Open Layer on 3D Globe →</a></div></div><div id="map-body" '+(R.mapHidden?'hidden':'')+'><div class="map-stage map-tiled" id="map-stage"><div id="map-tiles" class="map-tiles"></div><div id="map-svg"></div><div class="map-controls"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" aria-label="Reset map">↺</button></div></div><div id="pin-popover" class="pin-popover" hidden role="dialog" aria-label="Selected location"></div><div class="map-legend"><span><i class="legend-pin"></i>'+m.pins.length+' locations</span>'+(m.lines.length?'<span><i class="legend-line"></i>Routes and connections</span>':'')+(m.shapes.length?'<span><i class="legend-area"></i>Territories</span>':'')+'<span class="muted">Use + and − to zoom; drag to pan.</span><span id="map-attribution" class="map-attribution"></span></div></div></section>';
+ return '<section class="map-panel" id="map-panel"><div class="map-toolbar"><h2>🗺️ Interactive 2D Layer Map <span>— Click any pin to inspect or jump to 3D</span></h2><div class="actions">'+basemapHtml()+'<button type="button" class="btn small" id="map-fullscreen" aria-pressed="false" aria-label="Open map full screen"><span aria-hidden="true">⛶</span> Full Screen</button><button type="button" class="btn small" id="toggle-map" aria-expanded="'+(!R.mapHidden)+'">'+(R.mapHidden?'Show 2D Map':'Hide 2D Map')+'</button><a class="btn small globe" href="'+esc(bibleCardGlobe(R.state.id,m))+'">🌐 Open Layer on 3D Globe →</a></div></div><div id="map-body" '+(R.mapHidden?'hidden':'')+'><div class="map-stage map-tiled" id="map-stage"><div id="map-tiles" class="map-tiles"></div><div id="map-svg"></div><div class="map-controls"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" aria-label="Reset map">↺</button></div></div><div id="pin-popover" class="pin-popover" hidden role="dialog" aria-label="Selected location"></div><div class="map-legend"><span><i class="legend-pin"></i>'+m.pins.length+' locations</span>'+(m.lines.length?'<span><i class="legend-line"></i>Routes and connections</span>':'')+(m.shapes.length?'<span><i class="legend-area"></i>Territories</span>':'')+'<span class="muted">Use + and − to zoom; drag to pan.</span><span id="map-attribution" class="map-attribution"></span></div></div></section>';
 }
 function initialBounds(m){
  let pts=m.pins.map(p=>[p.lat,p.lon]);
@@ -1050,9 +1425,12 @@ function loadMapAsset(tag,attrs){
 }
 function loadLeaflet(){
  if(!leafletPromise){
+   const shared=document.querySelector('.gs-web-app-shell')?.getAttribute('data-gs-shared-base')||'';
+   const moduleBase=shared.replace(/\/?shared\/?$/,'');
+   const vendor=moduleBase&&moduleBase!==shared?moduleBase+'/vendor/leaflet/':'/bible-reader/vendor/';
    leafletPromise=Promise.all([
-     loadMapAsset('link',{rel:'stylesheet',href:versioned('/bible-reader/vendor/leaflet.css')}),
-     loadMapAsset('script',{src:versioned('/bible-reader/vendor/leaflet.js')})
+     loadMapAsset('link',{rel:'stylesheet',href:versioned(vendor+'leaflet.css')}),
+     loadMapAsset('script',{src:versioned(vendor+'leaflet.js')})
    ]).then(()=>Boolean(window.L&&window.L.map)).catch(()=>false);
  }
  return leafletPromise;
@@ -1225,6 +1603,10 @@ function paintTiledMap(ctx){
    }
    s+='<g class="map-pin '+(sel?'selected':'')+'" data-pin="'+i+'" role="button" tabindex="0" aria-label="'+esc((i+1)+'. '+p.title+(p.date?', '+p.date:''))+'"><title>'+esc(p.title)+'</title>'+(sel?'<circle class="pin-ring" cx="'+x+'" cy="'+y+'" r="'+(r+8)+'"/>':'')+'<circle class="pin-dot" cx="'+x+'" cy="'+y+'" r="'+r+'"/><text class="pin-number" x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" style="font-size:'+(i>=99?8:mobile?9:11)+'px">'+(i+1)+'</text>'+lab+'</g>';
  }
+ if(R.state.studyStep&&valid(R.state.studyStep.lat,R.state.studyStep.lon)){
+   const step=R.state.studyStep,pt=project(Number(step.lat),Number(step.lon)),x=pt.x-ox,y=pt.y-oy;
+   s+='<circle class="gs-study-step-ring" cx="'+x+'" cy="'+y+'" r="'+(radius+9)+'" fill="none" stroke="#fde047" stroke-width="4" pointer-events="none"/>';
+ }
  s+='</svg>';
  const host=$('#map-svg'),active=document.activeElement;
  const focused=active&&host.contains(active)&&active.matches('[data-pin]')?active.dataset.pin:null;
@@ -1332,6 +1714,7 @@ async function drawMap(reset=true){
    }
  }
  resizeTiledMap(tiledMap);
+ applyBibleStudyStep();
 }
 
 /* ---------- Full-screen map ---------- */
@@ -1614,7 +1997,7 @@ let sequence=0;
 async function route(){
  closeMenus();$('#search-results').hidden=true;
  const p=parseHash(),token=++sequence;
- disposeTiledMap();
+ disposeTiledMap();disposeHomeMap();
  if(p.route!=='layer'||p.id!=='bp-daniel-70-weeks'){crossStop();R.crossStep=-1;}
  R.state={...p,token,view:null,chapter:'all',selected:null,limit:60,filter:''};
  if(p.route==='layer'&&R.catalog.layers[p.id]){
@@ -1627,7 +2010,8 @@ async function route(){
      const m=R.loadSpecial?await R.loadSpecial(p.id):null;
      const model=m||await generic(p.id);
      if(token!==R.state.token)return;
-     R.state.model=model;
+     R.state.model=await prepareBibleMap(p.id,model);
+     if(token!==R.state.token)return;
      renderLayer();
      if(p.entry!=null){
        if(model.customJump)model.customJump(p.entry);
@@ -1636,7 +2020,12 @@ async function route(){
    }catch(e){
      if(token!==R.state.token)return;
      console.error(e);
-     main().innerHTML='<div class="panel"><h1>'+esc(l.name)+'</h1><p>'+esc(l.desc)+'</p><p>This study could not be loaded. Please try again.</p><button class="btn" data-action="retry">Try again</button> '+(l.webOnly?'':globeButton(null,'🌐 Open Layer on 3D Globe'))+' '+biblePresentationHtml(p.id,l.name)+'</div>';
+     const fallback=newModel();
+     R.fallbackBibleMap(fallback);
+     fallback.mapAfter=true;
+     fallback.custom='<section class="panel"><p>This study could not be loaded. Please try again.</p><button class="btn" data-action="retry">Try again</button></section>';
+     R.state.model=fallback;
+     renderLayer();
    }
  }else if(p.route==='cat'&&cat(p.cat)){
    renderNav();categoryPage(p.cat);document.title=cat(p.cat).label+' — Global Bible History';
@@ -1647,6 +2036,7 @@ async function route(){
    R.state.route='home';R.state.cat=null;renderNav();home();document.title='Global Bible History — Website View';
  }
  if(p.entry==null)window.scrollTo(0,0);
+ if(R.state.route==='home'&&window.GSMapControls&&window.GSMapControls.finishPlayScroll)window.GSMapControls.finishPlayScroll();
 }
 function renderLayer(preserve=false){
  disposeTiledMap();
@@ -1662,6 +2052,7 @@ function renderLayer(preserve=false){
  (m.credit?'<p class="source-credit">'+esc(m.credit)+'</p>':'');
  if(m.custom==null)renderEntries();
  drawMap(!preserve||!st.bounds);
+ arrangeBibleStudyMap();
  if(m.mount)m.mount();
  dedupeCardImages(main());
  dedupeCardLabels(main());
@@ -1692,7 +2083,7 @@ async function refreshSpecial(){
  const st=R.state,y=window.scrollY;
  const m=await R.loadSpecial(st.id);
  if(st.token!==R.state.token)return;
- st.model=m;st.selected=null;st.bounds=null;
+ st.model=await prepareBibleMap(st.id,m);if(st.token!==R.state.token)return;st.selected=null;st.bounds=null;
  renderLayer(true);window.scrollTo(0,y);
 }
 
@@ -1837,5 +2228,93 @@ window.GSCategoryNavProviders=window.GSCategoryNavProviders||{};
 window.GSCategoryNavProviders.globalbiblehistory=function(){
  if(!R.catalog||!R.state||!R.state.route||!window.GSCategoryNav)return null;
  return window.GSCategoryNav.bible(R.catalog);
+};
+
+
+document.addEventListener('click',function(ev){
+ var btn=ev.target&&ev.target.closest?ev.target.closest('[data-gbh-play-2d]'):null;
+ if(!btn)return;
+ ev.preventDefault();
+ var id=btn.getAttribute('data-gbh-play-2d');
+ if(!id)return;
+ var controls=window.GSMapControls;
+ if(R.state&&R.state.route==='home'){
+  var on=!homeActiveLayers.has(id);
+  if(on&&controls&&controls.reopenForPlay)controls.reopenForPlay();
+  setHomeLayer(id,on,{scroll:true});
+ }else{
+  homeActiveLayers.add(id);
+  if(controls&&controls.reopenForPlay)controls.reopenForPlay({deferScroll:true});
+  location.hash='#home';
+ }
+});
+window.GSMapLayersProviders=window.GSMapLayersProviders||{};
+window.GSMapLayersProviders.globalbiblehistory=function(){
+ if(!R.catalog||!R.state)return null;
+ var isHome=R.state.route==='home';
+ return{
+  getMap:function(){return isHome?homeMap:(tiledMap?tiledMap.map:null);},
+  getToolbar:function(){return document.querySelector('#map-panel .map-toolbar .actions');},
+  getMapWrap:function(){return document.querySelector('#map-stage');},
+  getGroups:function(){
+   if(!window.GSCategoryNav||typeof window.GSCategoryNav.bible!=='function')return [];
+   var topics=window.GSCategoryNav.bible(R.catalog)||[];
+   return topics.map(function(t){
+    var items=[];
+    (t.sections||[]).forEach(function(sec){
+     (sec.items||[]).forEach(function(it){
+      if(!it||!it.id||!R.catalog.layers[it.id])return;
+      var l=R.catalog.layers[it.id];
+      var cached=homeLayerCache.get(it.id);
+      var cnt=cached&&Array.isArray(cached.pins)?cached.pins.length:Number(l.count||0);
+      items.push({
+       id:it.id,
+       name:it.label||l.name||it.id,
+       color:l.color||'#e5b869',
+       count:cnt,
+       active:isHome?homeActiveLayers.has(it.id):(R.state.id===it.id)
+      });
+     });
+    });
+    return{id:t.id,name:t.label,layers:items};
+   }).filter(function(g){return g.layers.length>0;});
+  },
+  setLayer:function(id,on){
+   if(isHome){setHomeLayer(id,on,{scroll:false});}
+   else if(on&&R.catalog.layers[id]){location.hash=layerHash(id);}
+  },
+  clearAll:function(){
+   if(isHome){homeActiveLayers.clear();renderHomeMapLayers();syncHomeCards();}
+   else if(R.state&&R.state.route==='layer'){location.hash='';}
+  },
+  getPins:function(){
+   if(isHome){
+    var out=[];
+    homeActiveLayers.forEach(function(id){
+     var l=R.catalog.layers[id];
+     var m=homeLayerCache.get(id);
+     var col=color(l&&l.color,'#e5b869');
+     if(!m||!Array.isArray(m.pins))return;
+     m.pins.forEach(function(p){
+      if(valid(p.lat,p.lon)){
+       out.push({lat:Number(p.lat),lon:Number(p.lon),color:color(p.color,col),label:String(p.name||p.title||(l&&l.name)||id),onClick:function(){location.hash=layerHash(id);}});
+      }
+     });
+    });
+    return out;
+   }
+   var m=R.state&&R.state.model;
+   if(!m||!Array.isArray(m.pins))return [];
+   return m.pins.filter(function(p){return Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon));}).map(function(p,idx){
+    return{
+     lat:Number(p.lat),
+     lon:Number(p.lon),
+     color:color(p.color,'#e5b869'),
+     label:String(p.name||p.title||'Pin '+(idx+1)),
+     onClick:function(){selectPin(idx);}
+    };
+   });
+  }
+ };
 };
 })();

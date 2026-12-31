@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace Drupal\gs_web_app\Form;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Form\ConfigFormBase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
+use Drupal\gs_web_app\SiteAppRegistry;
 use Drupal\gs_web_app\WebsiteViewCatalog;
 
 /**
@@ -15,37 +21,125 @@ use Drupal\gs_web_app\WebsiteViewCatalog;
  */
 final class WebsiteViewSettingsForm extends ConfigFormBase {
 
+  /**
+   * Constructs the Website View settings form.
+   */
+  public function __construct(
+    ConfigFactoryInterface $config_factory,
+    TypedConfigManagerInterface $typed_config_manager,
+    private readonly WebsiteViewCatalog $catalog,
+    private readonly ModuleExtensionList $moduleList,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly object $exportScheduler,
+  ) {
+    parent::__construct($config_factory, $typed_config_manager);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container): static {
+    return new static(
+      $container->get('config.factory'),
+      $container->get('config.typed'),
+      $container->get('gs_web_app.catalog'),
+      $container->get('extension.list.module'),
+      $container->get('entity_type.manager'),
+      $container->get('gs_core.export_scheduler'),
+    );
+  }
+
   private const BOOLS = [
-    'presentation_mode' => ['Show Presentation Mode', 'Turns Presentation Mode and the Launch Presentation buttons on or off.'],
-    'ticker_enabled' => ['Show the ticker', 'Shows ticker messages above the page.'],
-    'grid_default_on' => ['Start with the grid on', 'Visitors can still switch it.'],
-    'collapse_globe_sidebar' => ['Collapse the 3D layers sidebar when a card opens the globe', 'The visitor already chose a layer.'],
-    'follow_globe_layers' => ['Hide cards whose linked globe layer is off', 'Applies to cards with a Linked globe layer that is unpublished or not Active.'],
+    'presentation_mode' => [
+      'Show Presentation Mode',
+      'Turns Presentation Mode and the Launch Presentation buttons on or off.',
+    ],
+    'ticker_enabled' => [
+      'Show the ticker',
+      'Shows ticker messages above the page.',
+    ],
+    'grid_default_on' => [
+      'Start with the grid on',
+      'Visitors can still switch it.',
+    ],
+    'collapse_globe_sidebar' => [
+      'Collapse the 3D layers sidebar when a card opens the globe',
+      'The visitor already chose a layer.',
+    ],
+    'follow_globe_layers' => [
+      'Hide cards whose linked globe layer is off',
+      'Applies to cards with a Linked globe layer that is unpublished or not Active.',
+    ],
   ];
 
+  /**
+   * {@inheritdoc}
+   */
   public function getFormId(): string {
     return 'gs_web_app_settings';
   }
 
+  /**
+   * {@inheritdoc}
+   */
   protected function getEditableConfigNames(): array {
     return [WebsiteViewCatalog::CONFIG];
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $s = \Drupal::service('gs_web_app.catalog')->settings();
-    $text = static fn (string $title, $v, bool $req = FALSE, string $desc = '') => ['#type' => 'textfield', '#title' => $title, '#default_value' => $v, '#required' => $req, '#maxlength' => 512, '#description' => $desc];
-    $area = static fn (string $title, $v, string $desc = '', int $rows = 3) => ['#type' => 'textarea', '#title' => $title, '#default_value' => $v, '#rows' => $rows, '#description' => $desc];
-    $num = static fn (string $title, $v, $min, $max, $step = 1) => ['#type' => 'number', '#title' => $title, '#default_value' => $v, '#min' => $min, '#max' => $max, '#step' => $step, '#required' => TRUE];
-    $box = static fn (string $title, bool $open = FALSE) => ['#type' => 'details', '#title' => $title, '#open' => $open];
+    $s = $this->catalog->settings();
+    $text = static fn (string $title, $v, bool $req = FALSE, string $desc = ''): array => [
+      '#type' => 'textfield',
+      '#title' => $title,
+      '#default_value' => $v,
+      '#required' => $req,
+      '#maxlength' => 512,
+      '#description' => $desc,
+    ];
+    $area = static fn (string $title, $v, string $desc = '', int $rows = 3): array => [
+      '#type' => 'textarea',
+      '#title' => $title,
+      '#default_value' => $v,
+      '#rows' => $rows,
+      '#description' => $desc,
+    ];
+    $num = static fn (string $title, $v, $min, $max, $step = 1): array => [
+      '#type' => 'number',
+      '#title' => $title,
+      '#default_value' => $v,
+      '#min' => $min,
+      '#max' => $max,
+      '#step' => $step,
+      '#required' => TRUE,
+    ];
+    $box = static fn (string $title, bool $open = FALSE): array => [
+      '#type' => 'details',
+      '#title' => $title,
+      '#open' => $open,
+    ];
 
-    $form['intro'] = ['#markup' => '<p class="gs-form-intro">' . $this->t('Controls the globalstatus.app 2D Website View. Edit <a href=":cats">categories</a> and <a href=":layers">layer cards</a>, or <a href=":add">add a layer card</a>. Changes show on the next page load.', [
-      ':cats' => Url::fromUserInput('/admin/structure/taxonomy/manage/' . WebsiteViewCatalog::VOCAB . '/overview')->toString(),
-      ':layers' => Url::fromUserInput('/admin/content', ['query' => ['type' => WebsiteViewCatalog::BUNDLE]])->toString(),
-      ':add' => '/node/add/' . WebsiteViewCatalog::BUNDLE,
-    ]) . '</p>'];
-    $override = array_diff_key((array) $this->config('gs_web_app.site_catalogs')->get('sites.globalstatus'), array_flip(['categories', 'featured_cards', 'datasets', 'layer_count', 'category_count']));
+    $form['intro'] = [
+      '#markup' => '<p class="gs-form-intro">' . $this->t(
+        'Controls the globalstatus.app 2D Website View. Edit <a href=":cats">categories</a> and <a href=":layers">layer cards</a>, or <a href=":add">add a layer card</a>. Changes show on the next page load.',
+        [
+          ':cats' => Url::fromUserInput('/admin/structure/taxonomy/manage/' . WebsiteViewCatalog::VOCAB . '/overview')->toString(),
+          ':layers' => Url::fromUserInput('/admin/content', ['query' => ['type' => WebsiteViewCatalog::BUNDLE]])->toString(),
+          ':add' => '/node/add/' . WebsiteViewCatalog::BUNDLE,
+        ]
+      ) . '</p>',
+    ];
+    $override = array_diff_key(
+      (array) $this->config('gs_web_app.site_catalogs')->get('sites.globalstatus'),
+      array_flip(['categories', 'featured_cards', 'datasets', 'layer_count', 'category_count'])
+    );
     if (is_array($override) && $override) {
-      $this->messenger()->addWarning($this->t('Overrides saved in gs_web_app.site_catalogs take priority for: @keys', ['@keys' => implode(', ', array_keys($override))]));
+      $this->messenger()->addWarning($this->t(
+        'Overrides saved in gs_web_app.site_catalogs take priority for: @keys',
+        ['@keys' => implode(', ', array_keys($override))]
+      ));
     }
 
     $form['page'] = $box('Page', TRUE);
@@ -53,46 +147,116 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
     $form['page']['focus'] = $area('Introduction', $s['focus']);
     $form['page']['announcement'] = $text('Announcement banner', $s['announcement'], FALSE, 'Leave empty to hide the banner.');
     $media = $s['default_picture'] ? $this->media($s['default_picture']) : NULL;
-    $form['page']['default_picture'] = ['#type' => 'entity_autocomplete', '#target_type' => 'media', '#title' => 'Default picture', '#default_value' => $media,
-      '#selection_settings' => ['target_bundles' => ['gs_image' => 'gs_image']],
-      '#description' => 'An image from the media library, shown beside the map before a layer is chosen and on cards without a picture.'];
-    $form['page']['page_size'] = $num('Layer cards shown at a time', $s['page_size'], 3, 60);
-    $form['page']['quick_count'] = $num('Quick launch buttons beside the map', $s['quick_count'], 0, 24);
+    $form['page']['default_picture'] = [
+      '#type' => 'entity_autocomplete',
+      '#target_type' => 'media',
+      '#title' => 'Default picture',
+      '#default_value' => $media,
+      '#selection_settings' => [
+        'target_bundles' => ['gs_image' => 'gs_image'],
+      ],
+      '#description' => $this->t('An image from the media library, shown beside the map before a layer is chosen and on cards without a picture.'),
+    ];
+    $form['page']['page_size'] = $num('Layer cards per page', $s['page_size'], 4, 48);
+    $form['page']['quick_count'] = $num('Quick-pick buttons above the cards', $s['quick_count'], 0, 12);
     foreach (self::BOOLS as $k => [$title, $desc]) {
-      $form['page'][$k] = ['#type' => 'checkbox', '#title' => $title, '#description' => $desc, '#default_value' => $s[$k]];
+      $form['page'][$k] = [
+        '#type' => 'checkbox',
+        '#title' => $title,
+        '#default_value' => !empty($s[$k]),
+        '#description' => $desc,
+      ];
     }
-    $form['page']['hidden_ticker'] = $area('Ticker messages to hide', implode("\n", $s['hidden_ticker']), 'One ticker message key per line. These stay in Drupal and on the globe but are not shown on this page.');
+    $form['page']['hidden_ticker'] = $area(
+      'Hidden ticker item keys',
+      implode("\n", $s['hidden_ticker']),
+      'One key per line (for example ticker-nuke-sim).',
+      2
+    );
 
-    $form['map'] = $box('Map and base maps');
-    $form['map']['default_basemap'] = ['#type' => 'select', '#title' => 'Starting base map', '#default_value' => $s['default_basemap'], '#options' => array_column($s['basemaps'], 'label', 'key')];
-    $form['map']['center_lat'] = $num('Starting latitude', $s['center_lat'], -85, 85, 'any');
-    $form['map']['center_lon'] = $num('Starting longitude', $s['center_lon'], -180, 180, 'any');
+    $form['map'] = $box('Map and base maps', FALSE);
+    $form['map']['default_basemap'] = [
+      '#type' => 'select',
+      '#title' => 'Starting base map',
+      '#options' => array_column($s['basemaps'], 'label', 'key'),
+      '#default_value' => $s['default_basemap'],
+    ];
+    $form['map']['center_lat'] = $num('Whole-world center latitude', $s['center_lat'], -85, 85, 0.1);
+    $form['map']['center_lon'] = $num('Whole-world center longitude', $s['center_lon'], -180, 180, 0.1);
     $form['map']['basemaps'] = ['#tree' => TRUE];
     foreach ($s['basemaps'] as $i => $b) {
-      $form['map']['basemaps'][$i] = $box($b['label']) + [
-        'key' => ['#type' => 'value', '#value' => $b['key']],
-        'enabled' => ['#type' => 'checkbox', '#title' => 'Offer this base map', '#default_value' => $b['enabled']],
-        'label' => $text('Name', $b['label'], TRUE),
-        'url' => $text('Tile address', $b['url'], TRUE, 'An https address containing {z}, {x} and {y}.'),
-        'labels_url' => $text('Place names tile address', $b['labels_url'], FALSE, 'Optional overlay.'),
-        'max_zoom' => $num('Highest zoom with tiles', $b['max_zoom'], 1, 22),
-        'credit' => $text('Map credit', $b['credit']),
+      $form['map']['basemaps'][$i] = $box('Base map: ' . $b['label'], FALSE);
+      $form['map']['basemaps'][$i]['key'] = ['#type' => 'value', '#value' => $b['key']];
+      $form['map']['basemaps'][$i]['enabled'] = [
+        '#type' => 'checkbox',
+        '#title' => 'Offer this base map',
+        '#default_value' => !empty($b['enabled']),
+      ];
+      $form['map']['basemaps'][$i]['label'] = $text('Button name', $b['label'], TRUE);
+      $form['map']['basemaps'][$i]['url'] = $text('Tile URL ({z}/{x}/{y})', $b['url'], TRUE);
+      $form['map']['basemaps'][$i]['labels_url'] = $text('Optional labels overlay URL', $b['labels_url']);
+      $form['map']['basemaps'][$i]['max_zoom'] = $num('Maximum zoom', $b['max_zoom'], 4, 22);
+      $form['map']['basemaps'][$i]['credit'] = $text('Attribution', $b['credit']);
+    }
+
+    $form['lists'] = $box('Regions, live feed tabs and nearby layers', FALSE);
+    $form['lists']['regions'] = $area(
+      'Region picker options',
+      implode("\n", array_map(
+        static fn ($r) => implode(' | ', [$r['label'], $r['lat'], $r['lon'], $r['zoom']]),
+        $s['regions']
+      )),
+      'One per line: Name | latitude | longitude | zoom',
+      8
+    );
+    $form['lists']['feeds'] = $area(
+      'Live feeds tabs',
+      implode("\n", array_map(
+        static fn ($f) => $f['layer'] . ' | ' . $f['label'],
+        $s['feeds']
+      )),
+      'One per line: layer key | tab name',
+      6
+    );
+    $form['lists']['nearby_layers'] = $area(
+      'Nearby events layers',
+      implode("\n", $s['nearby_layers']),
+      'One layer key per line.',
+      4
+    );
+
+    $form['labels'] = $box('Button and heading text', FALSE) + ['#tree' => TRUE];
+    $schema = Yaml::decode(file_get_contents(
+      $this->moduleList->getPath('gs_web_app') . '/config/schema/gs_web_app.schema.yml'
+    ))['gs_web_app.globalstatus']['mapping']['labels']['mapping'];
+    foreach ($schema as $k => $info) {
+      $form['labels'][$k] = $text($info['label'], $s['labels'][$k] ?? '', TRUE);
+    }
+
+    $showMapSaved = $this->config(WebsiteViewCatalog::CONFIG)->get('show_map_on_first_open');
+    $showMapSaved = is_array($showMapSaved) ? $showMapSaved : [];
+    $form['show_map_on_first_open'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Show map on first open (per site)'),
+      '#description' => $this->t('Choose whether each site shows its 2D map open by default for first-time visitors. A visitor who clicks Hide map or Show map keeps their own choice in localStorage.'),
+      '#open' => TRUE,
+      '#tree' => TRUE,
+    ];
+    foreach (SiteAppRegistry::SITES as $domain => $siteInfo) {
+      $siteKey = (string) $siteInfo['key'];
+      $form['show_map_on_first_open'][$siteKey] = [
+        '#type' => 'checkbox',
+        '#title' => $this->t('@domain', ['@domain' => $domain]),
+        '#default_value' => array_key_exists($siteKey, $showMapSaved) ? (bool) $showMapSaved[$siteKey] : TRUE,
       ];
     }
 
-    $form['lists'] = $box('Regions, live feeds and nearby search');
-    $form['lists']['regions'] = $area('Regions', implode("\n", array_map(static fn ($r) => implode(' | ', [$r['label'], $r['lat'], $r['lon'], $r['zoom']]), $s['regions'])), 'One per line: name | latitude | longitude | zoom (1 to 18). Example: Europe | 52 | 15 | 4', 9);
-    $form['lists']['feeds'] = $area('Live feeds', implode("\n", array_map(static fn ($r) => $r['layer'] . ' | ' . $r['label'], $s['feeds'])), 'One per line: layer key | tab name. Leave empty to hide the button.', 7);
-    $form['lists']['nearby_layers'] = $area('Layers turned on for a nearby search', implode("\n", $s['nearby_layers']), 'One layer key per line, used when no layer is on.');
-
-    $form['labels'] = ['#tree' => TRUE] + $box('Buttons and headings');
-    $schema = Yaml::decode((string) file_get_contents(\Drupal::service('extension.path.resolver')->getPath('module', 'gs_web_app') . '/config/schema/gs_web_app.schema.yml'));
-    foreach ($schema[WebsiteViewCatalog::CONFIG]['mapping']['labels']['mapping'] as $k => $def) {
-      $form['labels'][$k] = $text($def['label'], $s['labels'][$k] ?? '', FALSE, '');
-    }
     return parent::buildForm($form, $form_state);
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     $on = [];
     foreach ((array) $form_state->getValue('basemaps') as $i => $b) {
@@ -124,6 +288,9 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
     }
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $c = $this->config(WebsiteViewCatalog::CONFIG);
     $clean = static fn ($v): string => trim(strip_tags((string) $v));
@@ -143,32 +310,62 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
       $c->set($k, array_values(array_unique(array_filter(array_column(self::rows($form_state->getValue($k)), 0)))));
     }
     $mid = (int) $form_state->getValue('default_picture');
-    $media = $mid ? \Drupal::entityTypeManager()->getStorage('media')->load($mid) : NULL;
+    $media = $mid ? $this->entityTypeManager->getStorage('media')->load($mid) : NULL;
     $c->set('default_picture', $media ? $media->uuid() : '');
     $bases = [];
     foreach ((array) $form_state->getValue('basemaps') as $b) {
-      $bases[] = ['key' => (string) $b['key'], 'label' => $clean($b['label']), 'url' => trim((string) $b['url']), 'labels_url' => trim((string) $b['labels_url']), 'max_zoom' => (int) $b['max_zoom'], 'credit' => $clean($b['credit']), 'enabled' => (bool) $b['enabled']];
+      $bases[] = [
+        'key' => (string) $b['key'],
+        'label' => $clean($b['label']),
+        'url' => trim((string) $b['url']),
+        'labels_url' => trim((string) $b['labels_url']),
+        'max_zoom' => (int) $b['max_zoom'],
+        'credit' => $clean($b['credit']),
+        'enabled' => (bool) $b['enabled'],
+      ];
     }
     $c->set('basemaps', $bases);
     $regions = [];
     foreach (self::rows($form_state->getValue('regions')) as $i => $r) {
-      $regions[] = ['key' => (WebsiteViewCatalog::slug($r[0]) ?: 'region') . '-' . $i, 'label' => $clean($r[0]), 'lat' => (float) $r[1], 'lon' => (float) $r[2], 'zoom' => (float) $r[3]];
+      $regions[] = [
+        'key' => (WebsiteViewCatalog::slug($r[0]) ?: 'region') . '-' . $i,
+        'label' => $clean($r[0]),
+        'lat' => (float) $r[1],
+        'lon' => (float) $r[2],
+        'zoom' => (float) $r[3],
+      ];
     }
     $c->set('regions', $regions);
-    $c->set('feeds', array_map(static fn ($r) => ['layer' => $clean($r[0]), 'label' => $clean($r[1])], self::rows($form_state->getValue('feeds'))));
+    $c->set('feeds', array_map(
+      static fn ($r) => ['layer' => $clean($r[0]), 'label' => $clean($r[1])],
+      self::rows($form_state->getValue('feeds'))
+    ));
     $c->set('labels', array_map($clean, (array) $form_state->getValue('labels')));
+    $showMapValues = (array) $form_state->getValue('show_map_on_first_open');
+    $showMapClean = [];
+    foreach (SiteAppRegistry::SITES as $siteInfo) {
+      $siteKey = (string) $siteInfo['key'];
+      $showMapClean[$siteKey] = array_key_exists($siteKey, $showMapValues) ? (bool) $showMapValues[$siteKey] : TRUE;
+    }
+    $c->set('show_map_on_first_open', $showMapClean);
     $c->save();
-    \Drupal::service('gs_core.export_scheduler')->markDirty();
+    $this->exportScheduler->markDirty();
     parent::submitForm($form, $form_state);
   }
 
+  /**
+   * Loads a media entity by UUID.
+   */
   private function media(string $uuid) {
-    $found = \Drupal::entityTypeManager()->getStorage('media')->loadByProperties(['uuid' => $uuid]);
+    $found = $this->entityTypeManager->getStorage('media')->loadByProperties(['uuid' => $uuid]);
     return reset($found) ?: NULL;
   }
 
   /**
+   * Splits pipe-delimited multiline textarea rows.
+   *
    * @return list<list<string>>
+   *   Parsed rows of trimmed cells.
    */
   private static function rows(mixed $v): array {
     $out = [];

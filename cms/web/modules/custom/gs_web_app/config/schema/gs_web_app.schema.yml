@@ -32,6 +32,37 @@ gs_web_app.globalstatus:
     follow_globe_layers:
       type: boolean
       label: Follow globe layers
+    show_map_on_first_open:
+      type: mapping
+      label: 'Show map on first open (per site)'
+      mapping:
+        globalstatus:
+          type: boolean
+          label: 'globalstatus.app'
+        noglobe:
+          type: boolean
+          label: 'noglobe.app'
+        quietearth:
+          type: boolean
+          label: 'quietearth.app'
+        sdr_mesh:
+          type: boolean
+          label: 'sdr-mesh.app'
+        globalsims:
+          type: boolean
+          label: 'globalsims.app'
+        globalhistory:
+          type: boolean
+          label: 'globalhistory.app'
+        globalbiblehistory:
+          type: boolean
+          label: 'globalbiblehistory.app'
+        globalwarhistory:
+          type: boolean
+          label: 'globalwarhistory.app'
+        globalbigfootsightings:
+          type: boolean
+          label: 'globalbigfootsightings.app'
     default_basemap:
       type: string
       label: Default basemap
@@ -250,10 +281,10 @@ gs_web_app.viewer:
       label: View-only role machine name
     block_account_edit:
       type: boolean
-      label: Block editing user accounts (including one's own)
+      label: Block account edit
     blocked_routes:
       type: sequence
-      label: Routes blocked for the view-only role
+      label: Blocked routes
       sequence:
         type: string
         label: Route name

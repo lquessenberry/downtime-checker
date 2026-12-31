@@ -50,6 +50,7 @@
   function activate(id, scroll) {
     var s = byId(id);
     if (!s) return;
+    if (scroll && window.GSMapControls && window.GSMapControls.reopenForPlay) window.GSMapControls.reopenForPlay();
     if (!isOn(id)) {
       allOff();
       if (id === "effects") window.GsaMap.setLayer("effects", true);
@@ -113,7 +114,7 @@
     return '<article class="card" data-card="' + s.id + '">' +
       '<button type="button" class="card-image" data-start="' + s.id + '" aria-label="Run ' + esc(s.title) + ' in 2D"><img src="' + img(s) + '" alt="' + esc(s.alt) + '" width="960" height="600" loading="lazy"></button>' +
       '<div class="card-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>' +
-      '<div class="card-actions"><button type="button" class="btn primary" data-start="' + s.id + '">Run in 2D</button>' +
+      '<div class="card-actions"><button type="button" class="btn primary" data-start="' + s.id + '">Play in 2D</button>' +
       '<a class="btn" href="/app/globe/?sim=' + s.id + '&sidebar=collapsed">Open in 3D</a>' + (window.GSLaunchPresentation ? window.GSLaunchPresentation.html(simPresentation(s)) : "") + '</div></article>';
   }
   function renderCatalog() {
@@ -149,6 +150,7 @@
   function sync() {
     chips();
     var a = active();
+    if (M.setSimulatorLocation) M.setSimulatorLocation(a ? { lon: a.loc[0], lat: a.loc[1], name: a.loc[2] } : null);
     var state = a ? a.id : "";
     (list ? list.querySelectorAll("[data-layer]") : []).forEach(function (b) {
       var on = isOn(b.dataset.layer);
@@ -257,6 +259,7 @@
     $("panel-slot").appendChild(w);
   }
   function enhance(w, opts) {
+    if (w && w.classList.contains("gs-card-study")) return w;
     if (!w || w.classList.contains("sw-window")) return w;
     opts = opts || {};
     w.classList.add("sw-window");
@@ -663,5 +666,37 @@
      return {id:s.id,label:s.title,group:g,open:function(){activate(s.id,true);}};
    });
    return window.GSCategoryNav.group(defs,items);
+  };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalsims = function () {
+    if (!SIMS || !SIMS.length) return null;
+    return {
+      getMap: function () { return (window.Sims2D && window.Sims2D.leaflet) ? window.Sims2D.leaflet : null; },
+      getGroups: function () {
+        var byCat = new Map();
+        GROUPS.forEach(function (g) {
+          byCat.set(g.id, { id: g.id, name: g.title, layers: [] });
+        });
+        SIMS.forEach(function (s) {
+          var gid = s.group || "natural";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          byCat.get(gid).layers.push({
+            id: s.id,
+            name: s.title,
+            color: s.color || "#f43f5e",
+            count: 0,
+            active: isOn(s.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) {
+        if (on) activate(id, false);
+        else deactivate(id);
+      },
+      clearAll: function () { allOff(); sync(); }
+    };
   };
 })();

@@ -584,7 +584,7 @@ async function tools(id){
        try{const saved=JSON.parse(localStorage.getItem('gbh-reader-custom-map')||'[]');if(Array.isArray(saved))selected=saved.filter(i=>Number.isInteger(i)&&g.places[i]);}catch(e){}
        const render=()=>{
          m.entries=[];m.pins=[];m.lines=[];
-         selected.forEach(i=>R.addGaz(m,g.places[i],g));connect(m);ensureMap();
+         selected.forEach(i=>R.addGaz(m,g.places[i],g));connect(m);if(!selected.length)R.fallbackBibleMap(m);ensureMap();
          $('#explore-results').innerHTML=placeResults(m);
        };
        $('#custom-parse').onclick=()=>{

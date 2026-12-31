@@ -379,8 +379,7 @@
       var actions = el("div", "card-actions");
       var play = button("Play in 2D", "btn primary", function () { activate(L.key, true, true); });
       play.dataset.play = L.key;
-      var gl = el("a", "btn", "Open in 3D"); gl.href = globeUrl(L.key);
-      actions.appendChild(play); actions.appendChild(gl);
+      actions.appendChild(play);
       if (window.GSLaunchPresentation) actions.appendChild(window.GSLaunchPresentation.create(noglobePresentation(L.key)));
       card.appendChild(actions);
       grid.appendChild(card);
@@ -416,6 +415,7 @@
   function activate(k, on, scroll) {
     if (!LAYERS[k]) return;
     if (on) {
+      if (scroll && window.GSMapControls && window.GSMapControls.reopenForPlay) window.GSMapControls.reopenForPlay();
       // Keep one main panel in view; historical maps, airline routes and the board can overlap.
       if (k === "seasons") {
         var active = window.GsaFlatEarthTests.active();
@@ -580,6 +580,7 @@
   }
 
   function enhance(p, opts) {
+    if (p && p.classList.contains("gs-card-study")) return;
     if (!p || p._ngEnhanced) return;
     p._ngEnhanced = true;
     p.classList.add("ng-window");
@@ -1173,5 +1174,38 @@
      return {id:k,label:titleCase(l.title),group:g,open:function(){activate(k,true,true);}};
    });
    return window.GSCategoryNav.group(defs,items);
+  };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.noglobe = function () {
+    if (document.body.dataset.ready !== "true") return null;
+    return {
+      getGroups: function () {
+        var byCat = new Map();
+        GROUPS.forEach(function (g) {
+          byCat.set(g.id, { id: g.id, name: g.title, layers: [] });
+        });
+        ORDER.filter(function (k) { return LAYERS[k]; }).forEach(function (k) {
+          var l = LAYERS[k];
+          var gid = l.group || "tests";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          byCat.get(gid).layers.push({
+            id: k,
+            name: titleCase(l.title),
+            color: l.color || "#38bdf8",
+            count: 0,
+            active: isOn(k)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { activate(id, on, false); },
+      clearAll: function () {
+        ORDER.filter(function (k) { return LAYERS[k] && isOn(k); }).forEach(function (k) {
+          activate(k, false, false);
+        });
+      }
+    };
   };
 })();

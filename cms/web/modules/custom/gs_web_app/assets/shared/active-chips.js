@@ -54,5 +54,11 @@
       box.appendChild(clear);
     }
   }
-  window.GSActiveChips = { update: update };
+  function updateAndSync(opts) {
+    update(opts);
+    if (window.GSMapControls && typeof window.GSMapControls.refresh === "function") {
+      window.GSMapControls.refresh();
+    }
+  }
+  window.GSActiveChips = { update: updateAndSync };
 })();

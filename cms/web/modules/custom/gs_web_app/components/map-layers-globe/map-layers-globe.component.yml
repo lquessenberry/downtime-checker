@@ -1,0 +1,36 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Map layers dropdown, 2D/3D globe, and mobile map lock'
+status: stable
+description: 'Shared map control bar (2D/3D lightweight orthographic globe switch, multi-layer dropdown panel with popup controls, and phone map lock/unlock with auto-relock) for all 9 Global Status /app/ Website Views.'
+group: 'Global Status'
+props:
+  type: object
+  required:
+    - site_key
+    - allow_globe
+    - asset_base
+  additionalProperties: false
+  properties:
+    site_key:
+      type: string
+      title: 'Site key'
+      examples:
+        - 'globalwarhistory'
+    allow_globe:
+      type: boolean
+      title: 'Allow 2D/3D globe toggle'
+      default: true
+    asset_base:
+      type: string
+      title: 'Vendored globe assets base URL'
+      examples:
+        - '/modules/custom/gs_web_app/assets/vendor/globe/'
+    show_map_on_first_open:
+      type: boolean
+      title: 'Show map on first open'
+      default: true
+libraryOverrides:
+  css: {}
+  js: {}
+  dependencies:
+    - gs_web_app/map_layers_globe

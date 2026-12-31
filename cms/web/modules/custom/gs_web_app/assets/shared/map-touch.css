@@ -1,14 +1,16 @@
-/* Keep map gestures on the map. Pages outside these containers scroll normally. */
+/* Keep map gestures on the map when unlocked. Locked mobile maps allow page scroll. */
 body:has(.gs-web-app-shell) :is(
-  .leaflet-container,
-  .leaflet-container .leaflet-map-pane,
-  .map-wrap,
-  .map-body,
-  #disc,
-  #sims-map-host,
-  #sims-map,
-  #sims-tiles,
-  .map-stage,
+  .map-wrap:not(.gs-map-locked) .leaflet-container,
+  .map-wrap:not(.gs-map-locked) .leaflet-container .leaflet-map-pane,
+  .map-body:not(.gs-map-locked) .leaflet-container,
+  .map-body:not(.gs-map-locked) .leaflet-container .leaflet-map-pane,
+  .map-wrap:not(.gs-map-locked),
+  .map-body:not(.gs-map-locked),
+  .map-wrap:not(.gs-map-locked) #disc,
+  .map-wrap:not(.gs-map-locked) #sims-map-host,
+  .map-wrap:not(.gs-map-locked) #sims-map,
+  .map-wrap:not(.gs-map-locked) #sims-tiles,
+  .map-stage:not(.gs-map-locked),
   .sp-map-stage,
   .sp-map-canvas,
   #sp-leaflet-map

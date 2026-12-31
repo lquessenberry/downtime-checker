@@ -65,6 +65,10 @@ final class WebAppController extends ControllerBase {
     $site = $this->registry->forDomain((string) $brand['domain']);
     $catalogData = $this->loadSiteCatalog((string) $site['dataset_key']);
     $preview = $this->brandCatalog->previewDomainFromRequest($request);
+    $showMapConfig = $this->config('gs_web_app.globalstatus')->get('show_map_on_first_open');
+    $showMapOnFirstOpen = is_array($showMapConfig) && array_key_exists($site['key'], $showMapConfig)
+      ? (bool) $showMapConfig[$site['key']]
+      : TRUE;
 
     $appConfig = [
       'domain' => $site['domain'],
@@ -98,6 +102,7 @@ final class WebAppController extends ControllerBase {
       'catalog' => $catalogData,
       'uiRules' => [
         'cesiumOn2d' => FALSE,
+        'showMapOnFirstOpen' => $showMapOnFirstOpen,
         'gridDefaultOn' => (bool) ($catalogData['grid_default_on'] ?? FALSE),
         'globeSidebarCollapsedOnCardLaunch' => (bool) ($catalogData['globe_sidebar_collapsed_on_card_launch'] ?? TRUE),
         'basemaps' => is_array($catalogData['basemaps'] ?? NULL)
@@ -106,7 +111,7 @@ final class WebAppController extends ControllerBase {
       ],
     ];
 
-    $tags = ['config:gs_web_app.site_catalogs', 'config:gs_app_data.layer_panel'];
+    $tags = ['config:gs_web_app.site_catalogs', 'config:gs_web_app.globalstatus', 'config:gs_app_data.layer_panel'];
     if ($site['key'] === 'globalbiblehistory') {
       // Genealogy family-tree person records, read from Drupal content.
       $appConfig['endpoints']['genealogyPeople'] = GenealogyPeople::ENDPOINT;
@@ -144,6 +149,7 @@ final class WebAppController extends ControllerBase {
 
     // Render the navigation separately so the existing Website View template,
     // which differs between environments, does not need to be changed.
+    $globeAssetBase = '/' . $this->moduleList->getPath('gs_web_app') . '/assets/vendor/globe/';
     return [
       'app' => $build,
       'category_nav' => [
@@ -151,8 +157,18 @@ final class WebAppController extends ControllerBase {
         '#component' => 'gs_web_app:category-nav',
         '#props' => ['site_key' => (string) $site['key']],
       ],
+      'map_layers_globe' => [
+        '#type' => 'component',
+        '#component' => 'gs_web_app:map-layers-globe',
+        '#props' => [
+          'site_key' => (string) $site['key'],
+          'allow_globe' => $site['key'] !== 'noglobe',
+          'asset_base' => $globeAssetBase,
+          'show_map_on_first_open' => $showMapOnFirstOpen,
+        ],
+      ],
       '#attached' => [
-        'library' => ['gs_web_app/category_nav'],
+        'library' => ['gs_web_app/category_nav', 'gs_web_app/map_layers_globe'],
       ],
     ];
   }

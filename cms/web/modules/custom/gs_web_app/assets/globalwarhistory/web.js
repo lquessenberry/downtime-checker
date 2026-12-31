@@ -199,6 +199,12 @@
       off:id=>setLayer(id,false),
       clear:()=>{for(const id of Array.from(active))setLayer(id,false);}});
   }
+  function conflictFallback(l){
+    if(!l||l.id!=="conflicts")return [];
+    return entries.filter(e=>e.layer!=="History"&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)).slice(0,20)
+      .map(e=>[e.lat,e.lon,"Historical reference: "+clean(e.title),clean(e.location),clean(e.date),
+        "The current conflict feed is unavailable or empty. This is a historical location. "+clean(e.excerpt||"")]);
+  }
   async function setLayer(id,on) {
     const l=layers.find(x=>x.id===id);
     if(!l)return;
@@ -214,9 +220,16 @@
           const b=await r.json();
           data=(b.conflicts||[]).filter(c=>c.lat!=null&&c.lon!=null).map(c=>[Number(c.lat),Number(c.lon),clean(c.name),clean(c.region),clean(c.status),clean(c.description)]);
         }
+        if(id==="conflicts"&&(!data||!data.length)){
+          data=conflictFallback(l);
+          if(data.length)toast("Current conflict data is unavailable. Showing historical reference locations.");
+        }
         extraData.set(id,data||[]);
       } catch(err) {
-        active.delete(id);toast("This layer could not be loaded. Please try again.");
+        const data=conflictFallback(l);
+        if(data.length&&active.has(id)){
+          extraData.set(id,data);toast("Current conflict data is unavailable. Showing historical reference locations.");
+        }else{active.delete(id);toast("This layer could not be loaded. Please try again.");}
       }
     }
     renderLayers();renderPins();renderExtra();
@@ -457,9 +470,10 @@
   }
   function play2D(id) {
     const e=byId.get(id);if(!e)return;
+    const reopened=window.GSMapControls&&window.GSMapControls.reopenForPlay&&window.GSMapControls.reopenForPlay();
     // If filters hide this entry, reset them so the selected location is visible.
     if(!filtered.some(x=>x.id===id))resetFilters(false);
-    $("workspace").scrollIntoView({behavior:"auto",block:"start"});
+    if(!reopened)$("workspace").scrollIntoView({behavior:"auto",block:"start"});
     openEntry(id,{play:true});
   }
   function openLegacy(layerId,p) {
@@ -567,6 +581,7 @@
     }
   }
   async function showLayerOnMap(id) {
+    if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
     await setLayer(id,true);
     if(window.GSMobileView&&GSMobileView.show)GSMobileView.show();
     const back=backButton();
@@ -999,5 +1014,57 @@
      });
    }
    return result;
+  };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalwarhistory = function () {
+    if (document.body.dataset.ready !== "true") return null;
+    return {
+      getMap: function () { return map; },
+      getGroups: function () {
+        var byCat = new Map();
+        CATS.forEach(function (c) {
+          if (c[0] !== "all") byCat.set(c[0], { id: c[0], name: c[1], layers: [] });
+        });
+        layers.forEach(function (l) {
+          var name = String(l.name || l.id);
+          var target = "major";
+          if (/American|United States|Korean War|Vietnam|King Philip|French and Indian|War of 1812|Civil War|Spanish-American/i.test(name)) target = "us";
+          else if (/castle|siege/i.test(name)) target = "sieges";
+          else if (/air defence|air defense|missile|SAM|drone|UAV|radar|lasers|MH17|naval/i.test(name)) target = "naval";
+          else if (/nuclear|atomic|Hibakusha/i.test(name)) target = "atrocities";
+          if (!byCat.has(target)) byCat.set(target, { id: target, name: String(l.group || target), layers: [] });
+          var cached = extraData.get(l.id);
+          var cnt = Array.isArray(cached) ? cached.length : (typeof l.count === "number" ? l.count : 0);
+          byCat.get(target).layers.push({
+            id: l.id,
+            name: name,
+            color: l.color || "#e5b869",
+            count: cnt,
+            active: active.has(l.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { setLayer(id, on); },
+      clearAll: function () {
+        Array.from(active).forEach(function (id) { setLayer(id, false); });
+      },
+      getPins: function () {
+        var out = [];
+        active.forEach(function (id) {
+          var l = layers.find(function (x) { return x.id === id; });
+          var pts = extraData.get(id) || [];
+          var col = (l && l.color) || "#e5b869";
+          pts.forEach(function (p) {
+            if (Array.isArray(p) && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1]))) {
+              out.push({ lat: Number(p[0]), lon: Number(p[1]), color: col, label: String(p[2] || (l && l.name) || id) });
+            }
+          });
+        });
+        return out;
+      }
+    };
   };
 })();

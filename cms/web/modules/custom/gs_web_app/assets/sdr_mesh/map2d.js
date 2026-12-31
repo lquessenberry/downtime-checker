@@ -306,6 +306,34 @@
       }
     }
     for(const p of later)if(p.kind==="label")for(const b of p.items)if(b.show!==false)label(b);
+    if(!hits.length&&typeof referenceProvider==='function'){
+      const ref=referenceProvider();
+      if(ref){
+        let p=screen(ref.lat,ref.lon),refName=ref.name;
+        if(p.x<0||p.y<0||p.x>W||p.y>H){
+          const center=map.getCenter();
+          const choices=[[39,-98,"Kansas"],[51.51,-0.13,"London"],[35.68,139.69,"Tokyo"],
+            [-1.29,36.82,"Nairobi"],[-33.87,151.21,"Sydney"],[-23.55,-46.63,"São Paulo"],
+            [19.43,-99.13,"Mexico City"],[28.61,77.21,"New Delhi"],[0,0,"Gulf of Guinea"]];
+          choices.sort((a,b)=>map.distance(center,[a[0],a[1]])-map.distance(center,[b[0],b[1]]));
+          const choice=choices.find(a=>{const q=screen(a[0],a[1]);return q.x>=10&&q.y>=10&&q.x<=W-10&&q.y<=H-10;});
+          if(choice){p=screen(choice[0],choice[1]);refName="Reference location: "+choice[2];}
+          else if(W>20&&H>20){
+            // Keep a labeled reference point in the current view.
+            const ll=map.containerPointToLatLng([W/2,H/2]).wrap();
+            p=screen(ll.lat,ll.lng);
+            refName="Reference location: "+ll.lat.toFixed(2)+", "+ll.lng.toFixed(2);
+          }
+        }
+        if(p.x>=0&&p.y>=0&&p.x<=W&&p.y<=H){
+          g.save();g.beginPath();g.arc(p.x,p.y,7,0,Math.PI*2);
+          g.fillStyle='#fbbf24';g.fill();g.strokeStyle='#07120f';g.lineWidth=2;g.stroke();
+          g.font='600 12px system-ui,sans-serif';g.textAlign='left';g.textBaseline='middle';
+          g.lineWidth=3;g.strokeText(refName,p.x+11,p.y);g.fillStyle='#fff';g.fillText(refName,p.x+11,p.y);
+          g.restore();
+        }
+      }
+    }
     if(measure.length){
       g.strokeStyle="#fde047";g.fillStyle="#fde047";g.lineWidth=3;g.beginPath();
       measure.forEach((m,i)=>{const p=screen(m.lat,m.lng);if(i)g.lineTo(p.x,p.y);else g.moveTo(p.x,p.y);});
@@ -378,7 +406,9 @@
   if(window.ResizeObserver)new ResizeObserver(resize).observe(document.getElementById("map-wrap"));
   setInterval(()=>{if(primitives.length||sources.some(s=>s.show&&s.entities.values.length))request();},1000);
 
+  let referenceProvider=null;
   root.SdrMap2D={
+    setReferenceProvider(f){referenceProvider=f;request();},
     map,viewer,request,resize,screen,dataLayers,
     onClick(f){onClick=f;},
     setGrid(on){grid=!!on;request();},

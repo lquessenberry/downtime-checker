@@ -654,6 +654,7 @@ async function setLayer(k,on){
  else if(on){try{await ensure([k]);}catch(e){}update();}
 }
 async function play(k){
+ if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
  active.add(k);
  // A collection chosen directly should remain visible even if another collection's filters excluded it.
  const f=filters();
@@ -665,6 +666,17 @@ async function play(k){
  $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
  try{await ensure([k]);}catch(e){}
  update();
+ // Bring the chosen collection into view when all of its points are off screen.
+ const pts=(filteredByLayer.get(k)||[]).filter(p=>p&&p.lat!=null&&p.lon!=null&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon)));
+ if(pts.length&&active.has(k)){
+  map.invalidateSize({pan:false});
+  const size=map.getSize();
+  const shown=pts.some(p=>{const q=map.latLngToContainerPoint([Number(p.lat),Number(p.lon)]);return q.x>=0&&q.y>=0&&q.x<=size.x&&q.y<=size.y;});
+  if(!shown){
+   const bounds=L.latLngBounds(pts.map(p=>[Number(p.lat),Number(p.lon)]));
+   map.fitBounds(bounds.pad(.2),{maxZoom:6,animate:false});
+  }
+ }
 }
 function resetFilterValues(){
  $("search").value="";regionSel.value="";$("place-filter").value="";$("category").value="";
@@ -949,5 +961,53 @@ window.BigfootWeb={
    defs.push({id:"community-discussion",label:"Discussion Board"});
    items.push({id:"board",label:"Discussion Board",group:"community-discussion",open:function(){openBoard(1);}});
    return window.GSCategoryNav.group(defs,items);
+  };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalbigfootsightings = function () {
+    if (!catalog.length) return null;
+    return {
+      getMap: function () { return map; },
+      getGroups: function () {
+        var byCat = new Map();
+        catalog.forEach(function (l) {
+          var cid = l.category || "uncategorized";
+          if (!byCat.has(cid)) byCat.set(cid, { id: cid, name: l.category || "Uncategorized", layers: [] });
+          var pts = filteredByLayer.get(l.k);
+          byCat.get(cid).layers.push({
+            id: l.k,
+            name: l.title,
+            color: l.color || "#f97316",
+            count: Array.isArray(pts) ? pts.length : (typeof l.count === "number" ? l.count : 0),
+            active: active.has(l.k)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { setLayer(id, on); },
+      clearAll: function () { active.clear(); page = 1; update(); },
+      getPins: function () {
+        var out = [];
+        active.forEach(function (k) {
+          var l = byKey.get(k);
+          var col = (l && l.color) || "#f97316";
+          var pts = filteredByLayer.get(k) || [];
+          for (var i = 0; i < pts.length && out.length < 3000; i++) {
+            var p = pts[i];
+            if (p && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon))) {
+              out.push({
+                lat: Number(p.lat),
+                lon: Number(p.lon),
+                color: col,
+                label: String(p.place || p.title || (l && l.title) || k),
+                onClick: function () { openDetail(p); }
+              });
+            }
+          }
+        });
+        return out;
+      }
+    };
   };
 })();

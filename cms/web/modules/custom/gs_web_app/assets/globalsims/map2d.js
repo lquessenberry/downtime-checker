@@ -1069,6 +1069,20 @@
       } catch (err) { report(err); }
     });
     ents.forEach(function (e) { if (e.label) { try { drawLabel(e); } catch (err) { report(err); } } });
+    if (simulatorLocation) {
+      var sp = project(simulatorLocation.lon, simulatorLocation.lat);
+      if (sp && isFinite(sp.x) && isFinite(sp.y)) {
+        g.save();
+        g.beginPath(); g.arc(sp.x, sp.y, 8, 0, Math.PI * 2);
+        g.fillStyle = '#fbbf24'; g.fill();
+        g.lineWidth = 3; g.strokeStyle = '#101827'; g.stroke();
+        g.font = 'bold 13px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+        var sl = 'Simulation: ' + simulatorLocation.name;
+        g.lineWidth = 4; g.strokeText(sl, sp.x + 13, sp.y);
+        g.fillStyle = '#ffffff'; g.fillText(sl, sp.x + 13, sp.y);
+        g.restore();
+      }
+    }
     rendered = { entities: ents.length, billboards: bb, imagery: imagery.length };
     drawScale();
     viewer.scene.postRender.raise(viewer.scene, t);
@@ -1287,9 +1301,11 @@
   requestAnimationFrame(frame);
 
   setBasemap(savedBase);
+  var simulatorLocation = null;
   window.Cesium = C;
   window.Sims2D = {
     viewer: viewer,
+    leaflet: leaflet,
     onClick: function (f) { clickHandler = f; },
     zoom: zoom,
     reset: function () { animate({ lon: -30, lat: 15, mpp: Math.max(360 * D2R * R * Math.cos(15 * D2R) / W, 2 * merc(75) * R * Math.cos(15 * D2R) / H) }, 350); },
@@ -1301,6 +1317,7 @@
     setGrid: function (on) { grid = !!on; request(); },
     cities: function () { return cities; },
     format: format,
+    setSimulatorLocation: function (location) { simulatorLocation = location || null; request(); },
     request: request,
     setBasemap: setBasemap,
     stats: function () {

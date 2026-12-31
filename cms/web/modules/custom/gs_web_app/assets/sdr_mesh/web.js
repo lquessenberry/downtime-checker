@@ -347,7 +347,20 @@ function chips(active){
   off:id=>{const l=C.byId.get(id);if(l)setLayer(l,false);},
   clear:async()=>{for(const l of C.layers)if(isOn(l))await setLayer(l,false);sync(true);}});
 }
+let sdrReferenceTool=null;
+function sdrReference(){
+ if(sdrReferenceTool)return {lat:51.51,lon:-0.13,name:"Reference location: London — "+sdrReferenceTool};
+ const on=activeLayers();
+ if(!on.length)return null;
+ const l=on.find(x=>x.id===selected)||on[on.length-1];
+ const st=data.get(l.id);
+ const item=st&&st.items&&st.items.find(x=>x&&x.lat!=null&&x.lon!=null&&Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lon)));
+ if(item)return {lat:Number(item.lat),lon:Number(item.lon),name:String(item.name||item.title||l.title)};
+ return {lat:35.84,lon:-90.02,name:"Reference location: Memphis — "+l.title};
+}
+M.setReferenceProvider(sdrReference);
 function sync(force){
+ M.request();
  const active=activeLayers();
  for(const l of C.layers){
    const card=document.querySelector('[data-card="'+l.id+'"]');
@@ -578,6 +591,7 @@ window.gsShowLive=t=>{if(t)showNative(t);};
 /* ---------- Tools ---------- */
 async function openTool(id){
  const t=C.tools.find(x=>x.id===id);
+ sdrReferenceTool=t?(t.title||t.name||id):id;M.request();
  await engine();
  const tab=t?t.tab:id;
  window.GsaSdr.openWorkbench(tab);
@@ -640,6 +654,8 @@ $("category-filter").onchange=e=>{category=e.target.value;renderDirectory();};
 function scrollToMap(){$("workspace").scrollIntoView({behavior:"smooth",block:"start"});}
 async function play(l){
  if(!l)return;
+ sdrReferenceTool=null;
+ if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
  await setLayer(l,true);
  selected=l.id;sync(true);scrollToMap();
 }
@@ -674,7 +690,7 @@ document.addEventListener("click",async e=>{
  let b;
  if((b=t.closest("[data-play]"))){await play(C.resolve(b.dataset.play));return;}
  if((b=t.closest("[data-toggle]"))){await setLayer(C.byId.get(b.dataset.toggle));return;}
- if((b=t.closest("[data-tool]"))){await openTool(b.dataset.tool);return;}
+ if((b=t.closest("[data-tool]"))){if(b.closest(".card-actions")){if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();}await openTool(b.dataset.tool);return;}
  if((b=t.closest("[data-off]"))){await setLayer(C.byId.get(b.dataset.off),false);return;}
  if((b=t.closest("[data-select]"))){selected=b.dataset.select;sync(true);return;}
  if((b=t.closest("[data-retry]"))){const l=C.byId.get(b.dataset.retry);await setLayer(l,false);await setLayer(l,true);return;}
@@ -795,5 +811,43 @@ setInterval(()=>{if(ready)sync();},1000);
      items.push({id:"tool:"+t.id,label:t.title,group:"tools",open:function(){openTool(t.id);}});
    });
    return window.GSCategoryNav.group(defs,items);
+  };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.sdr_mesh = function () {
+    if (!ready) return null;
+    return {
+      getMap: function () { return (typeof M !== "undefined" && M && M.map) ? M.map : null; },
+      getGroups: function () {
+        var byCat = new Map();
+        (C.groups || []).forEach(function (g) {
+          byCat.set(g[0], { id: g[0], name: g[1], layers: [] });
+        });
+        (C.layers || []).forEach(function (l) {
+          var gid = l.group || "other";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          byCat.get(gid).layers.push({
+            id: l.id,
+            name: l.title || l.id,
+            color: l.color || "#38bdf8",
+            count: typeof l.count === "number" ? l.count : 0,
+            active: isOn(l)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) {
+        var l = C.byId.get(id);
+        if (l) setLayer(l, on);
+      },
+      clearAll: function () {
+        sdrReferenceTool = null;
+        (C.layers || []).forEach(function (l) {
+          if (isOn(l)) setLayer(l, false);
+        });
+        sync(true);
+      }
+    };
   };
 })();
