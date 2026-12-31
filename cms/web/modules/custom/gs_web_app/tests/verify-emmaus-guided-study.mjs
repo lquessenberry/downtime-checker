@@ -68,7 +68,7 @@ try {
       // A fresh page load also verifies direct links.
       await page.goto('about:blank');
       await page.goto(BASE + '/app/#layer=' + id, { waitUntil: 'domcontentloaded', timeout: 90000 });
-      await ready(id);
+      await ready(id.split('&')[0]);
     };
     const layout = async () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
