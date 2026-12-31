@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Drupal\gs_web_app\BibleStudyCardsConfig;
+use Drupal\gs_web_app\RetiredStatuePictures;
 use Drupal\gs_web_app\SeedPictures;
 use Drupal\gs_web_app\ScriptureConnections;
 
@@ -43,5 +44,5 @@ function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): strin
  * Only untouched seeded items change; edited items are logged and kept.
  */
 function gs_web_app_post_update_retired_statue_pictures(array &$sandbox): string {
-  return Drupalgs_web_appRetiredStatuePictures::refresh();
+  return RetiredStatuePictures::refresh();
 }

@@ -33,7 +33,7 @@ final class RetiredStatuePicturesTest extends UnitTestCase {
    * Ensures the repository no longer contains the retired pictures.
    */
   public function testRetiredPicturesAreAbsent(): void {
-    $script = dirname(__DIR__, 3) . '/verify-retired-statue.php';
+    $script = dirname(__DIR__, 2) . '/verify-retired-statue.php';
     exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script) . ' 2>&1', $output, $code);
     $this->assertSame(0, $code, implode("\n", $output));
   }
