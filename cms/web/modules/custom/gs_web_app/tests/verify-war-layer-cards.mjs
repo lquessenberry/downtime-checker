@@ -38,27 +38,37 @@ for (const size of sizes) {
       resize: !!w.querySelector('.win-resize'),
       text: (w.querySelector('.win-body') || w).textContent.replace(/\s+/g, ' ').trim(),
       places: w.querySelectorAll('.layer-places li').length,
+      imgH: (() => { const img = w.querySelector('.detail-figure img, .detail-image'); return img ? Math.round(img.getBoundingClientRect().height) : 0; })(),
+      vh: innerHeight,
     };
   });
   const closeWin = async () => { const c = page.locator('.win [data-win="close"]').first(); if (await c.count()) { if (size.touch) await c.tap(); else await c.click(); await page.waitForTimeout(500); } };
 
-  const card = page.locator('article.layer-card[data-layer-card="cp-king-philips-war"]').first();
-  ok(await card.count() === 1, size.name + ': King Philip\'s War layer card is on the page');
+  const king = page.locator('article.layer-card[data-layer-card="cp-king-philips-war"]').first();
+  const civil = page.locator('article.layer-card[data-layer-card="cp-american-civil-war-part-1"]').first();
+  const useKing = await king.count() === 1;
+  const card = useKing ? king : civil;
+  const layerName = useKing ? /King Philip/ : /Civil War Part 1/;
+  const layerDesc = useKing ? /Deadliest war per capita/ : /Fort Sumter through Gettysburg/;
+  const placeName = useKing ? /Raid on Swansea/ : /Battle of Fort Sumter/;
+  ok(await card.count() === 1, size.name + ': a war layer card is on the page (' + (useKing ? "King Philip's War" : 'American Civil War Part 1') + ')');
 
   await press(card.locator('button.card-image'));
   let w = await openWin();
-  ok(!!w && /King Philip/.test(w.label || ''), size.name + ': tapping the layer card picture opens the read window');
+  ok(!!w && layerName.test(w.label || ''), size.name + ': tapping the layer card picture opens the read window');
   if (w) {
     ok(w.controls.some(c => c.includes('minimize')) && w.controls.some(c => c.includes('full')) && w.controls.some(c => c.includes('close')), size.name + ': read window has minimize, full screen and close');
     ok(w.resize, size.name + ': read window is resizable');
-    ok(/Deadliest war per capita/.test(w.text), size.name + ': read window shows the layer description');
-    ok(w.places >= 10 && /Raid on Swansea/.test(w.text), size.name + ': read window lists the layer places with their text (' + w.places + ')');
+    ok(layerDesc.test(w.text), size.name + ': read window shows the layer description');
+    ok(w.places >= 10 && placeName.test(w.text), size.name + ': read window lists the layer places with their text (' + w.places + ')');
+    if (size.touch) ok(w.imgH > 0 && w.imgH <= w.vh * 0.32, size.name + ': popup picture is small (' + w.imgH + 'px of ' + w.vh + 'px)');
+    await page.screenshot({ path: (process.env.SHOT_DIR || '/tmp') + '/war-' + size.name + '-layer-popup.png' });
   }
   await closeWin();
 
   await press(card.locator('h4'));
   w = await openWin();
-  ok(!!w && /King Philip/.test(w.label || ''), size.name + ': tapping the layer card title opens the read window');
+  ok(!!w && layerName.test(w.label || ''), size.name + ': tapping the layer card title opens the read window');
   await closeWin();
 
   const toggle = card.locator('[data-layer-toggle-card]');

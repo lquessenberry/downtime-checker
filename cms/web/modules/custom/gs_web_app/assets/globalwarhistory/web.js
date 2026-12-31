@@ -551,16 +551,26 @@
     ws.parentNode.insertBefore(b,ws);
     return b;
   }
+  function isPhone() {
+    if(window.GSMobileView&&GSMobileView.phone)return GSMobileView.phone();
+    return window.matchMedia("(max-width: 768px)").matches;
+  }
   function syncBackToCards() {
     const b=backButton();
     if(!b)return;
-    const phone=window.GSMobileView&&GSMobileView.phone();
-    const open=document.querySelector('.gs-web-app-shell[data-gs-layer-map="open"]');
-    b.hidden=!(phone&&open);
+    const phone=isPhone();
+    if(window.GSMobileView){
+      const open=document.querySelector('.gs-web-app-shell[data-gs-layer-map="open"]');
+      b.hidden=!(phone&&open);
+    } else {
+      b.hidden=!(phone&&b.dataset.shown==="1");
+    }
   }
   async function showLayerOnMap(id) {
     await setLayer(id,true);
-    if(window.GSMobileView)GSMobileView.show();
+    if(window.GSMobileView&&GSMobileView.show)GSMobileView.show();
+    const back=backButton();
+    if(back)back.dataset.shown="1";
     syncBackToCards();
     const go=()=>{
       try { map.invalidateSize({pan:false}); } catch(err) {}
@@ -573,7 +583,9 @@
     setTimeout(go,300);
   }
   function backToCards() {
-    if(window.GSMobileView&&GSMobileView.phone())GSMobileView.set(false);
+    if(window.GSMobileView&&GSMobileView.phone()&&GSMobileView.set)GSMobileView.set(false);
+    const back=document.getElementById("gs-back-to-cards");
+    if(back)back.dataset.shown="0";
     syncBackToCards();
     const sec=$("layer-cards-section")||$("layer-cards");
     if(sec){
