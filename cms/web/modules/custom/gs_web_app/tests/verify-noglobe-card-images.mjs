@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Checks that noglobe.app Website View card pictures load from the Drupal
+ * Checks that noglobe.app Website View card pictures and flat-map disc images load from the Drupal
  * module's asset path, independently of the legacy /web-view/ and /images/
  * routes, at desktop and phone widths and in Presentation Mode.
  *
@@ -135,7 +135,7 @@ try {
       const blocked = [];
       // Reproduce production: the legacy card-picture routes are unavailable.
       await context.route(url => url.origin === origin && (
-        url.pathname.startsWith('/web-view/img/') ||
+        url.pathname.startsWith('/web-view/') ||
         [...allKeys].some(k => url.pathname === '/images/' + k + '.webp')
       ), async route => {
         blocked.push(new URL(route.request().url()).pathname);
@@ -149,7 +149,30 @@ try {
         return Boolean(m && m[1] !== 'fe-sightline');
       }, route => route.abort());
 
+      await context.addInitScript(() => {
+        const loaded = [];
+        Object.defineProperty(window, '__gsTestImages', { value: loaded });
+        document.addEventListener('load', event => {
+          if (event.target instanceof HTMLImageElement) loaded.push(event.target);
+        }, true);
+        const NativeImage = window.Image;
+        // Capture the detached images that the flat-map renderer creates.
+        window.Image = function (...args) {
+          const img = new NativeImage(...args);
+          img.addEventListener('load', () => loaded.push(img));
+          img.addEventListener('error', () => loaded.push(img));
+          return img;
+        };
+        window.Image.prototype = NativeImage.prototype;
+      });
       const page = await context.newPage();
+      const mapResponses = [];
+      page.on('response', r => {
+        const pathname = new URL(r.url()).pathname;
+        if (pathname.endsWith('/flat-earth/blue-marble-2048.webp') || pathname.endsWith('/geo/countries.geojson')) {
+          mapResponses.push(r);
+        }
+      });
       if (process.env.DOMAIN_SWITCH === '1') {
         await page.goto(BASE + '/_dev/site/noglobe.app', { waitUntil: 'domcontentloaded' });
         if (new URL(page.url()).pathname.startsWith('/_dev/site/')) {
@@ -212,6 +235,50 @@ try {
       for (const g of generated) {
         assert.equal(g.src, cfg.assetBase + 'img/' + g.key + '.webp?v=' + cfg.version);
       }
+
+      const sharedBase = await page.evaluate(() => window.drupalSettings.gsWebApp.sharedBase);
+      for (const expected of [
+        { url: cfg.assetBase + 'flat-earth/blue-marble-2048.webp', image: true },
+        { url: sharedBase + 'geo/countries.geojson', image: false },
+      ]) {
+        let found = mapResponses.find(r => new URL(r.url()).pathname === expected.url);
+        if (!found) {
+          found = await page.waitForResponse(r => new URL(r.url()).pathname === expected.url, { timeout: 30000 });
+        }
+        assert.equal(found.status(), 200, vp.name + ' ' + expected.url);
+        assert.equal(new URL(found.url()).searchParams.get('v'), cfg.version);
+        if (expected.image) {
+          await page.waitForFunction(u => window.__gsTestImages.some(img => new URL(img.src).pathname === u && img.complete && img.naturalWidth > 0), expected.url, { timeout: 30000 });
+        }
+        console.log('[PASS] ' + vp.name + ': ' + expected.url + ' returned 200.');
+      }
+
+      for (const [key, name] of [['fe-gleason', 'gleason'], ['fe-airmap', 'airmap']]) {
+        const expected = cfg.assetBase + name + '-disc.webp';
+        assert.ok(fs.existsSync(path.join(assets, name + '-disc.webp')), name + ' disc exists');
+        const discResponse = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/' + name + '-disc.webp'), { timeout: 60000 });
+        discResponse.catch(() => {});
+        await page.evaluate(k => window.NGWeb.activate(k, true, true), key);
+        const disc = await discResponse;
+        assert.equal(disc.status(), 200, vp.name + ' ' + name + ' disc response');
+        assert.match(disc.headers()['content-type'] || '', /^image\/webp/);
+        const discUrl = new URL(disc.url());
+        assert.equal(discUrl.pathname, expected);
+        assert.equal(discUrl.searchParams.get('v'), cfg.version);
+        await page.waitForFunction(({ expected, name }) =>
+          window.__gsTestImages.some(img => new URL(img.src).pathname === expected && img.complete && img.naturalWidth > 0) &&
+          window.NG2D.stats().imagery.includes(name),
+        { expected, name }, { timeout: 60000 });
+        const discWidth = await page.evaluate(u => window.__gsTestImages.find(img => new URL(img.src).pathname === u).naturalWidth, expected);
+        console.log('[PASS] ' + vp.name + ': ' + expected + ' returned 200, naturalWidth=' + discWidth + ', added to flat map.');
+        if (process.env.SHOTS) {
+          await page.locator('#disc').scrollIntoViewIfNeeded();
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          await page.locator('#disc').screenshot({ path: path.join(process.env.SHOTS, 'noglobe-' + vp.name + '-' + name + '-disc.png') });
+        }
+        await page.evaluate(k => window.NGWeb.activate(k, false, false), key);
+      }
+      assert.deepEqual(blocked, [], vp.name + ' requested legacy asset routes');
 
       const presentation = await page.evaluate(() => {
         window.SitePresentation.openLayer({ ids: ['fe-sightline'], title: 'Presentation' });

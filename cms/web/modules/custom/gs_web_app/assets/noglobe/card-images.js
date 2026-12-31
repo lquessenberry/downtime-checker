@@ -1,4 +1,4 @@
-/* noglobe.app Website View: card pictures, shared with Presentation Mode. */
+/* noglobe.app Website View: card, flat-map and shared assets, including Presentation Mode. */
 (function () {
   "use strict";
   var current = document.currentScript;
@@ -40,5 +40,29 @@
 
   window.NGCardImage = function (key, version) {
     return imageBase + encodeURIComponent(key) + ".webp?v=" + version;
+  };
+  window.NGCardImage.asset = function (relativePath, version) {
+    return base + relativePath + "?v=" + version;
+  };
+
+  function sharedFromConfig(cfg) {
+    return cfg && typeof cfg.sharedBase === "string" && (!cfg.siteKey || cfg.siteKey === "noglobe") ? cfg.sharedBase : "";
+  }
+  var shared = sharedFromConfig(window.drupalSettings && window.drupalSettings.gsWebApp) || sharedFromConfig(window.GS_WEB_APP);
+  if (!shared) {
+    var sharedSettings = document.querySelector('script[data-drupal-selector="drupal-settings-json"]');
+    if (sharedSettings) {
+      try { shared = sharedFromConfig(JSON.parse(sharedSettings.textContent || "{}").gsWebApp); }
+      catch (e) { /* Try the shell attribute next. */ }
+    }
+  }
+  if (!shared) {
+    var sharedShell = document.querySelector('[data-gs-web-app="noglobe"]');
+    if (sharedShell) shared = sharedShell.getAttribute("data-gs-shared-base") || "";
+  }
+  if (!shared && /assets\/noglobe\/$/.test(base)) shared = base.replace(/noglobe\/$/, "shared/");
+  if (shared && shared.charAt(shared.length - 1) !== "/") shared += "/";
+  window.NGCardImage.shared = function (relativePath, version) {
+    return (shared || "/") + relativePath + "?v=" + version;
   };
 })();
