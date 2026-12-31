@@ -237,8 +237,13 @@ try {
         await target.scrollIntoViewIfNeeded();
         await target.click({ timeout: 10000 });
         await page.waitForTimeout(2000);
-        const launch = page.getByRole('button', { name: /Launch Presentation/ }).first();
-        if (await launch.count() && await launch.isVisible()) { await launch.click({ timeout: 10000 }); }
+        await page.waitForTimeout(2000);
+        const launch = page.locator('.gs-launch-presentation').first();
+        if (await launch.count()) {
+          if (await launch.isVisible()) await launch.click({ timeout: 10000 });
+          else await launch.evaluate(e => e.click());
+        }
+        await page.waitForTimeout(1500);
         await page.waitForTimeout(2500);
         const pres = await inPresentation(page);
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
