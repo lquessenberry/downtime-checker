@@ -433,6 +433,7 @@
     let index=id?list.findIndex(e=>e.id===id):0;
     if(id&&index<0){list=[byId.get(id)];index=0;}
     if(!list.length)return;
+    if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
     stopPlay();presentation={list,index};
     showPresentation();
     $("map-section").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
@@ -767,6 +768,7 @@
     }
   }
   function showLayerOnMap(id){
+    if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
     setExtra(id,true);
     if(window.GSMobileView&&GSMobileView.show)GSMobileView.show();
     const back=backButton();

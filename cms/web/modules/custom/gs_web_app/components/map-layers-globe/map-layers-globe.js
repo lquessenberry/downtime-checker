@@ -629,6 +629,53 @@
       applyMapVisibility(persist !== false);
     }
 
+    var playScrollTimer = null;
+    var pendingPlayScroll = false;
+
+    function scrollToReopenedMap() {
+      if (state.mapHidden) {
+        pendingPlayScroll = false;
+        return;
+      }
+      if (!state.mapBody || !state.mapBody.isConnected) mount();
+      var body = state.mapBody;
+      if (!body || !body.isConnected) return;
+      var target = body.closest('#workspace, #map-section, #map-panel') || body;
+      pendingPlayScroll = false;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Play in 2D always reveals a hidden map. The Drupal default applies only
+    // to the first load; this explicit visitor action becomes the saved choice.
+    function reopenForPlay(options) {
+      if (!state.mapHidden) return false;
+      var current = findMapWrap(getProvider());
+      if (current) mount();
+      setMapHidden(false, true);
+      if (isPhone()) {
+        if (window.GSMobileView && typeof window.GSMobileView.show === 'function') {
+          try { window.GSMobileView.show(); } catch (e) {}
+        }
+        setLocked(true);
+      } else if (window.GSMobileView && window.GSMobileView.phone && window.GSMobileView.phone()) {
+        window.GSMobileView.show();
+      }
+      if (state.mode !== '2d') setMode('2d');
+      pendingPlayScroll = true;
+      clearTimeout(playScrollTimer);
+      if (!(options && options.deferScroll)) {
+        // Let the card handler close any detail popup and finish rendering.
+        playScrollTimer = setTimeout(scrollToReopenedMap, 80);
+      }
+      return true;
+    }
+
+    function finishPlayScroll() {
+      if (!pendingPlayScroll) return;
+      clearTimeout(playScrollTimer);
+      playScrollTimer = setTimeout(scrollToReopenedMap, 80);
+    }
+
     function setLocked(val) {
       state.locked = Boolean(val);
       updateLockUI();
@@ -1040,6 +1087,8 @@
       setMode: setMode,
       setLocked: setLocked,
       setMapHidden: setMapHidden,
+      reopenForPlay: reopenForPlay,
+      finishPlayScroll: finishPlayScroll,
       isMapHidden: function () { return Boolean(state.mapHidden); },
       isLocked: function () { return isPhone() && state.locked; },
       openPanel: function () { setPanelOpen(true); },

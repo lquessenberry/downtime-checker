@@ -654,6 +654,7 @@ async function setLayer(k,on){
  else if(on){try{await ensure([k]);}catch(e){}update();}
 }
 async function play(k){
+ if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
  active.add(k);
  // A collection chosen directly should remain visible even if another collection's filters excluded it.
  const f=filters();

@@ -416,6 +416,7 @@
   function activate(k, on, scroll) {
     if (!LAYERS[k]) return;
     if (on) {
+      if (scroll && window.GSMapControls && window.GSMapControls.reopenForPlay) window.GSMapControls.reopenForPlay();
       // Keep one main panel in view; historical maps, airline routes and the board can overlap.
       if (k === "seasons") {
         var active = window.GsaFlatEarthTests.active();

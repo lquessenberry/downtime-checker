@@ -598,6 +598,74 @@
     border-radius: 0;
   }
 
+  .gs-mlg-sheet-handle {
+    display: flex;
+  }
+
+  .gs-mlg-win-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gs-mlg-row {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  .gs-mlg-resize {
+    display: none;
+  }
+
+  .gs-mlg-min-pill {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2147482950;
+  }
+}
+
+/* Presentation Mode compatibility */
+body.sp-open .gs-mlg-panel,
+.sp-overlay .gs-mlg-panel {
+  z-index: 2147483100;
+}
+
 .workspace, #map-section, #map-panel, .home-map-panel {
   scroll-margin-top: 110px;
+}
+
+/* Hide map / Show map toggle button and collapsed map state */
+.gs-mlg-vis-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--gsb-border, rgba(148, 163, 184, 0.35));
+  border-radius: 9px;
+  background: var(--gsb-surface-2, #131f33);
+  color: var(--gsb-ink, #f1f5f9);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: 34px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gs-mlg-vis-btn.is-collapsed {
+  background: var(--gsb-accent, #c25918);
+  border-color: var(--gsb-accent, #c25918);
+  color: #ffffff;
+}
+
+.gs-mlg-vis-btn:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+#stage.gs-map-body-collapsed,
+[data-gs-map-collapsed="true"].gs-map-body-collapsed {
+  display: none !important;
 }

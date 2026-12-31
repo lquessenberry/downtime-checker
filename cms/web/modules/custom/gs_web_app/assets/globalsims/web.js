@@ -50,6 +50,7 @@
   function activate(id, scroll) {
     var s = byId(id);
     if (!s) return;
+    if (scroll && window.GSMapControls && window.GSMapControls.reopenForPlay) window.GSMapControls.reopenForPlay();
     if (!isOn(id)) {
       allOff();
       if (id === "effects") window.GsaMap.setLayer("effects", true);

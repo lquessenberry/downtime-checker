@@ -991,7 +991,7 @@
     const t=e.target.closest("button,a");if(!t)return;
     if(t.dataset.layer){toggle(t.dataset.layer);return;}
     if(t.dataset.category){ $("search").value="";setCategory(t.dataset.category,true);return;}
-    if(t.dataset.cardToggle){toggle(t.dataset.cardToggle,{scroll:!isOn(t.dataset.cardToggle)});return;}
+    if(t.dataset.cardToggle){if(!isOn(t.dataset.cardToggle)){if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();}toggle(t.dataset.cardToggle,{scroll:!isOn(t.dataset.cardToggle)});return;}
     if(t.dataset.quick){enable(t.dataset.quick);return;}
     if(t.dataset.select){select(t.dataset.select);return;}
     if(t.dataset.remove){disable(t.dataset.remove);return;}

@@ -1796,6 +1796,7 @@ async function route(){
    R.state.route='home';R.state.cat=null;renderNav();home();document.title='Global Bible History — Website View';
  }
  if(p.entry==null)window.scrollTo(0,0);
+ if(R.state.route==='home'&&window.GSMapControls&&window.GSMapControls.finishPlayScroll)window.GSMapControls.finishPlayScroll();
 }
 function renderLayer(preserve=false){
  disposeTiledMap();
@@ -1995,10 +1996,14 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  var id=btn.getAttribute('data-gbh-play-2d');
  if(!id)return;
+ var controls=window.GSMapControls;
  if(R.state&&R.state.route==='home'){
-  setHomeLayer(id,!homeActiveLayers.has(id),{scroll:true});
+  var on=!homeActiveLayers.has(id);
+  if(on&&controls&&controls.reopenForPlay)controls.reopenForPlay();
+  setHomeLayer(id,on,{scroll:true});
  }else{
   homeActiveLayers.add(id);
+  if(controls&&controls.reopenForPlay)controls.reopenForPlay({deferScroll:true});
   location.hash='#home';
  }
 });

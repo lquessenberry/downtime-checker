@@ -266,6 +266,183 @@ try {
     await ctx.close();
   }
 
+
+  // 3b. Play in 2D reopens a hidden main map, scrolls to it and saves the choice.
+  for (const mode of [
+    { name: '1920', width: 1920, height: 1080, phone: false },
+    { name: '412', width: 412, height: 915, phone: true },
+    { name: 'Presentation Mode', width: 1920, height: 1080, phone: false, presentation: true },
+  ]) {
+    const cases = mode.presentation
+      ? [
+          { key: 'globalwarhistory', kind: 'layer' },
+          { key: 'globalhistory', kind: 'layer' },
+          { key: 'globalbiblehistory', kind: 'home' },
+        ]
+      : [
+          ...DOMAINS.map(d => ({ key: d.key, kind: d.key === 'globalwarhistory' || d.key === 'globalhistory' ? 'layer' : d.key === 'globalbiblehistory' ? 'home' : 'card' })),
+          { key: 'globalwarhistory', kind: 'event' },
+          { key: 'globalhistory', kind: 'event' },
+          { key: 'globalwarhistory', kind: 'detail' },
+          { key: 'globalhistory', kind: 'detail' },
+          { key: 'globalbiblehistory', kind: 'category' },
+        ];
+
+    async function runReopenCase(c) {
+      const d = DOMAINS.find(x => x.key === c.key);
+      const label = mode.name + ' ' + d.domain + ' Play in 2D reopens hidden map (' + c.kind + ')';
+      const ctx = await browser.newContext({
+        viewport: { width: mode.width, height: mode.height },
+        colorScheme: 'dark', hasTouch: mode.phone, isMobile: mode.phone,
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(10000);
+      const errs = [];
+      page.on('pageerror', e => errs.push(e.message));
+      try {
+        const url = BASE + '/app/?brand_preview=' + d.domain;
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.evaluate(() => localStorage.clear());
+        await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.waitForSelector('[data-gs-map-visibility]');
+        await page.waitForTimeout(800);
+        await page.locator('[data-gs-map-visibility]').click();
+
+        const mapState = () => page.evaluate((key) => {
+          const body = document.querySelector('[data-gs-map-collapsed]');
+          const r = body ? body.getBoundingClientRect() : null;
+          const cs = body ? getComputedStyle(body) : null;
+          return {
+            sectionTop: (() => { const s = body && body.closest('#workspace, #map-section, #map-panel'); return s ? Math.round(s.getBoundingClientRect().top) : null; })(),
+            hidden: !window.GSMapControls || window.GSMapControls.isMapHidden(),
+            stored: localStorage.getItem('gs-map-hidden:' + key),
+            visible: !!r && r.width > 100 && r.height > 100 && cs.display !== 'none' && cs.visibility !== 'hidden',
+            inView: !!r && Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) > Math.min(100, r.height / 2),
+            top: r ? Math.round(r.top) : null,
+            locked: !!window.GSMapControls && window.GSMapControls.isLocked(),
+            button: document.querySelector('[data-gs-map-visibility]')?.getAttribute('aria-label'),
+            smooth: (window.__gsReopenScrolls || []).filter(x => x === 'smooth').length,
+          };
+        }, d.key);
+        const initial = await mapState();
+
+        let presentationOk = true;
+        if (mode.presentation) {
+          if (c.key === 'globalbiblehistory') {
+            await page.evaluate(() => { location.hash = '#layer=bp-nebuchadnezzar-kingdoms'; });
+            await page.waitForSelector('[data-gs-present]', { state: 'attached' });
+            await page.waitForTimeout(500);
+          }
+          const launcher = page.locator('[data-gs-present]:visible').first();
+          await launcher.click();
+          const overlay = page.locator('#sp-overlay:visible, #study-presentation:visible').first();
+          await overlay.waitFor({ state: 'visible' });
+          await page.waitForTimeout(600);
+          if (c.key === 'globalbiblehistory') {
+            await overlay.locator('[data-sp="visual-switch"]').filter({ hasText: /^\s*Map\s*$/ }).click();
+            await page.waitForTimeout(600);
+          }
+          const presentationMaps = overlay.locator('.sp-map-canvas, .leaflet-container, canvas, svg.map, [class*="sp-map"]').filter({ visible: true });
+          let ownMap = false;
+          for (let i = 0; i < 16 && !ownMap; i++) {
+            ownMap = await presentationMaps.count() > 0;
+            if (!ownMap) await page.waitForTimeout(250);
+          }
+          const during = await mapState();
+          await overlay.locator('[data-sp="close"]:visible').first().click();
+          await overlay.waitFor({ state: 'hidden' });
+          const afterClose = await mapState();
+          presentationOk = ownMap && during.hidden && afterClose.hidden && afterClose.stored === '1';
+          if (c.key === 'globalbiblehistory') {
+            await page.evaluate(() => { location.hash = '#home'; });
+            await page.waitForSelector('[data-gbh-play-2d]');
+            await page.waitForTimeout(800);
+          }
+        }
+
+        let selector = 'button';
+        if (c.kind === 'layer') selector = '[data-layer-toggle-card]';
+        if (c.kind === 'event') selector = '[data-play]';
+        if (c.kind === 'home' || c.kind === 'category') selector = '[data-gbh-play-2d]';
+        if (c.kind === 'category') {
+          await page.evaluate(() => { location.hash = '#cat=bible-prophecy'; });
+          await page.waitForFunction(() => window.BibleReader && window.BibleReader.state.route === 'cat');
+          await page.waitForTimeout(500);
+        }
+        let play;
+        if (c.kind === 'detail') {
+          const historySection = page.locator('#layer-cards-section, #layer-cards').first();
+          if (c.key === 'globalhistory' && await historySection.count()) {
+            await historySection.evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'instant' }));
+          }
+          const reader = page.locator('[data-layer-read]:visible').first();
+          if (await reader.count()) {
+            await reader.click();
+          } else {
+            throw new Error('Layer detail reader not found');
+          }
+          play = page.locator('[data-layer-map]:visible').first();
+          await play.waitFor({ state: 'visible' });
+        } else {
+          play = page.locator(selector).filter({ hasText: /^\s*(Play in 2D|Run in 2D)\s*$/ }).filter({ visible: true }).first();
+        }
+        await play.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.waitForTimeout(300);
+        await page.evaluate(() => {
+          window.__gsReopenScrolls = [];
+          const original = Element.prototype.scrollIntoView;
+          Element.prototype.scrollIntoView = function (opts) {
+            const isMap = this.matches && (this.matches('#workspace, #map-section, #map-panel, #gs-back-to-cards, [data-gs-map-collapsed]'));
+            if (isMap) window.__gsReopenScrolls.push(opts && opts.behavior);
+            return original.apply(this, arguments);
+          };
+        });
+        await play.click();
+
+        let result;
+        const deadline = Date.now() + 8000;
+        do {
+          await page.waitForTimeout(250);
+          result = await mapState();
+        } while (Date.now() < deadline && (result.hidden || !result.visible || !result.inView || !result.smooth));
+        // Wait until the smooth scroll has settled.
+        let lastY = null;
+        let stable = 0;
+        for (let i = 0; i < 20 && stable < 3; i++) {
+          await page.waitForTimeout(300);
+          const y = await page.evaluate(() => Math.round(window.scrollY));
+          stable = y === lastY ? stable + 1 : 0;
+          lastY = y;
+        }
+        result = await mapState();
+
+        // Reload and confirm the visitor's new choice persists.
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.waitForSelector('[data-gs-map-visibility]');
+        await page.waitForTimeout(500);
+        const persisted = await mapState();
+
+        check(label,
+          initial.hidden && !initial.visible && initial.stored === '1' &&
+          !result.hidden && result.visible && result.inView && result.sectionTop !== null && result.sectionTop >= -20 && result.sectionTop <= 220 && result.stored === '0' &&
+          result.button === 'Hide map' && result.smooth > 0 &&
+          (!mode.phone || result.locked) &&
+          !persisted.hidden && persisted.visible && persisted.stored === '0' &&
+          presentationOk && errs.length === 0,
+          JSON.stringify({ initial, result, persisted: { hidden: persisted.hidden, visible: persisted.visible, stored: persisted.stored }, presentationOk, errs }));
+      } catch (e) {
+        check(label, false, String(e.message || e).split('\n')[0]);
+      } finally {
+        await ctx.close();
+      }
+    }
+
+    for (let i = 0; i < cases.length; i += 4) {
+      await Promise.all(cases.slice(i, i + 4).map(runReopenCase));
+    }
+  }
+
   // 4. Drupal admin config test: show_map_on_first_open=false hides map on first open, localStorage overrides
   if (!process.env.GS_SKIP_DRUSH_CONFIG_TEST) {
     try {
@@ -284,6 +461,26 @@ try {
       await page.waitForTimeout(1200);
       const visitorOverride = await page.locator('[data-gs-map-collapsed="false"]').count();
       check('Drupal config show_map_on_first_open=false & visitor localStorage override', startsHidden === 1 && visitorOverride === 1);
+
+      // A fresh visitor starts hidden by the Drupal default; Play in 2D overrides it.
+      await page.evaluate(() => localStorage.clear());
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForSelector('[data-gs-map-visibility]');
+      await page.waitForTimeout(1000);
+      const defaultHidden = await page.evaluate(() => window.GSMapControls.isMapHidden());
+      await page.locator('[data-layer-toggle-card][aria-pressed="false"]:visible').first().click();
+      await page.waitForTimeout(1800);
+      const defaultReopened = await page.evaluate(() => {
+        const body = document.querySelector('[data-gs-map-collapsed]');
+        const r = body.getBoundingClientRect();
+        return !window.GSMapControls.isMapHidden() && localStorage.getItem('gs-map-hidden:globalwarhistory') === '0' &&
+          r.height > 100 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > 100;
+      });
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForSelector('[data-gs-map-visibility]');
+      await page.waitForTimeout(800);
+      const remainsShown = await page.evaluate(() => !window.GSMapControls.isMapHidden());
+      check('Drupal default hidden map reopens with Play in 2D and stays shown after reload', defaultHidden && defaultReopened && remainsShown);
       await ctx.close();
     } finally {
       execSync('ddev drush config:set --input-format=yaml -y gs_web_app.globalstatus show_map_on_first_open.globalwarhistory true && ddev drush cr', { cwd: CMS_DIR, stdio: 'pipe' });

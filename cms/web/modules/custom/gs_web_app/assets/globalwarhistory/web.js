@@ -457,9 +457,10 @@
   }
   function play2D(id) {
     const e=byId.get(id);if(!e)return;
+    const reopened=window.GSMapControls&&window.GSMapControls.reopenForPlay&&window.GSMapControls.reopenForPlay();
     // If filters hide this entry, reset them so the selected location is visible.
     if(!filtered.some(x=>x.id===id))resetFilters(false);
-    $("workspace").scrollIntoView({behavior:"auto",block:"start"});
+    if(!reopened)$("workspace").scrollIntoView({behavior:"auto",block:"start"});
     openEntry(id,{play:true});
   }
   function openLegacy(layerId,p) {
@@ -567,6 +568,7 @@
     }
   }
   async function showLayerOnMap(id) {
+    if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
     await setLayer(id,true);
     if(window.GSMobileView&&GSMobileView.show)GSMobileView.show();
     const back=backButton();

@@ -640,6 +640,7 @@ $("category-filter").onchange=e=>{category=e.target.value;renderDirectory();};
 function scrollToMap(){$("workspace").scrollIntoView({behavior:"smooth",block:"start"});}
 async function play(l){
  if(!l)return;
+ if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
  await setLayer(l,true);
  selected=l.id;sync(true);scrollToMap();
 }
@@ -674,7 +675,7 @@ document.addEventListener("click",async e=>{
  let b;
  if((b=t.closest("[data-play]"))){await play(C.resolve(b.dataset.play));return;}
  if((b=t.closest("[data-toggle]"))){await setLayer(C.byId.get(b.dataset.toggle));return;}
- if((b=t.closest("[data-tool]"))){await openTool(b.dataset.tool);return;}
+ if((b=t.closest("[data-tool]"))){if(b.closest(".card-actions")){if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();}await openTool(b.dataset.tool);return;}
  if((b=t.closest("[data-off]"))){await setLayer(C.byId.get(b.dataset.off),false);return;}
  if((b=t.closest("[data-select]"))){selected=b.dataset.select;sync(true);return;}
  if((b=t.closest("[data-retry]"))){const l=C.byId.get(b.dataset.retry);await setLayer(l,false);await setLayer(l,true);return;}
