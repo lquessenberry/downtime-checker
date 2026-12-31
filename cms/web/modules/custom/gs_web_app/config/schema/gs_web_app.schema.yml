@@ -279,3 +279,12 @@ gs_web_app.viewer:
     role:
       type: string
       label: View-only role machine name
+    block_account_edit:
+      type: boolean
+      label: Block account edit
+    blocked_routes:
+      type: sequence
+      label: Blocked routes
+      sequence:
+        type: string
+        label: Route name
