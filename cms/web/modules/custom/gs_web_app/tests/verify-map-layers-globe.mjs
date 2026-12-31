@@ -709,6 +709,59 @@ try {
     }
   }
 
+  // Delayed Bible data must not send a phone back to the top of the map controls.
+  for (const width of [1920, 412]) {
+    const phone = width === 412;
+    const ctx = await browser.newContext({ viewport: { width, height: phone ? 915 : 1080 }, isMobile: phone, hasTouch: phone });
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    const label = width + ' globalbiblehistory.app delayed Play in 2D brings the map itself into view';
+    try {
+      page.setDefaultTimeout(30000);
+      await page.goto(BASE + '/app/?brand_preview=globalbiblehistory.app', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('[data-gbh-play-2d]', { state: 'attached' });
+      await page.waitForFunction(() => !!window.GSMapControls && !!window.GSMapLayersProviders?.globalbiblehistory?.());
+      await page.waitForTimeout(1000);
+      await page.evaluate(() => {
+        window.GSMapControls.setMapHidden(true, true);
+        window.BibleReader.cache.clear();
+        window.__delayedBibleRequests = 0;
+        const original = window.fetch;
+        window.fetch = async function (...args) {
+          window.__delayedBibleRequests++;
+          await new Promise(resolve => setTimeout(resolve, 1600));
+          return original.apply(this, args);
+        };
+        const choices = [...document.querySelectorAll('[data-gbh-play-2d]')].filter(e => /Play in 2D/i.test(e.textContent));
+        const b = choices.find(e => e.getAttribute('data-gbh-play-2d') === 'bp-cyrus-named') ||
+          [...choices].reverse().find(e => e.getAttribute('data-gbh-play-2d') !== 'bf-jesus');
+        b.scrollIntoView({ block: 'center', behavior: 'instant' });
+        b.click();
+      });
+      await page.waitForTimeout(5000);
+      const result = await page.evaluate(() => {
+        const map = window.GSMapLayersProviders.globalbiblehistory().getMap();
+        const r = map.getContainer().getBoundingClientRect();
+        return {
+          hidden: window.GSMapControls.isMapHidden(),
+          stored: localStorage.getItem('gs-map-hidden:globalbiblehistory'),
+          locked: window.GSMapControls.isLocked(),
+          visible: Math.round(Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0))),
+          top: Math.round(r.top),
+          delayed: window.__delayedBibleRequests,
+        };
+      });
+      check(label, result.delayed > 0 && !result.hidden && result.stored === '0' &&
+        result.visible >= 250 && (!phone || result.locked) && errs.length === 0,
+        JSON.stringify({ ...result, errs }));
+    } catch (e) {
+      check(label, false, String(e.message || e).split('\n')[0]);
+    } finally {
+      await ctx.close();
+    }
+  }
+
   // 3c. Card actions, Play in 2D markers and a single map per study/layer page.
   await verifyCardActionsAndMaps({ browser, BASE, DOMAINS, check });
 

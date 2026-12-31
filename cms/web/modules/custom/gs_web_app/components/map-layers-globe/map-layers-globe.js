@@ -1305,6 +1305,7 @@
       setMapHidden: setMapHidden,
       reopenForPlay: reopenForPlay,
       finishPlayScroll: finishPlayScroll,
+      scrollToReopenedMap: scrollToReopenedMap,
       isMapHidden: function () { return Boolean(state.mapHidden); },
       isLocked: function () { return isPhone() && state.locked; },
       openPanel: function () { setPanelOpen(true); },

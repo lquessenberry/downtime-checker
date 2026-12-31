@@ -855,7 +855,12 @@ async function setHomeLayer(id,on,opts={}){
    if(window.GSMapControls&&typeof window.GSMapControls.setMapHidden==='function'&&window.GSMapControls.isMapHidden()){
     window.GSMapControls.setMapHidden(false,true);
    }
-   panel.scrollIntoView({behavior:'smooth',block:'start'});
+   // Use the shared scroller after loading, so phones still show the map itself.
+   if(window.GSMapControls&&typeof window.GSMapControls.scrollToReopenedMap==='function'){
+    window.GSMapControls.scrollToReopenedMap();
+   }else{
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+   }
   }
  }
 }
