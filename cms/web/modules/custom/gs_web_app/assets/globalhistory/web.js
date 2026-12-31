@@ -661,9 +661,9 @@
   function layerCardHTML(l){
     const on=extraOn.has(l.id);
     return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'">'+
-      '<button type="button" class="card-image" data-layer-add="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg?v='+encodeURIComponent(V)+'" alt="'+esc(l.name)+'" width="800" height="500" loading="lazy" decoding="async"></button>'+
+      '<button type="button" class="card-image" data-layer-read="'+esc(l.id)+'" aria-label="Read about '+esc(l.name)+'"><img src="'+LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg?v='+encodeURIComponent(V)+'" alt="'+esc(l.name)+'" width="800" height="500" loading="lazy" decoding="async"></button>'+
       '<div class="card-body"><div class="card-meta"><span>'+l.points.length+' places</span><span class="tag">Map layer</span></div>'+
-      '<h4>'+esc(l.name)+'</h4><p class="card-summary">'+esc(l.desc||'')+'</p></div>'+
+      '<h4 data-layer-read="'+esc(l.id)+'"><button type="button" class="card-title" data-layer-read="'+esc(l.id)+'">'+esc(l.name)+'</button></h4><p class="card-summary">'+esc(l.desc||'')+'</p></div>'+
       '<div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-layer-toggle-card="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button>'+
       '<a class="btn primary" href="/app/globe/?'+new URLSearchParams({layer:l.id}).toString()+'">Open in 3D</a>'+
       (LP?LP.html({id:l.id,title:l.name,fallback:function(){const p=l.points[0]||[];return {title:l.name,desc:l.desc||l.name,image:LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg',lat:p[0],lon:p[1],location:p[3]||'',globeUrl:'/app/globe/?'+new URLSearchParams({layer:l.id}).toString()};}}):'')+
@@ -722,11 +722,72 @@
       if(extraOn.size)drawExtra();
     }).catch(()=>{const sec=$("layer-cards-section"); if(sec)sec.hidden=true;});
   }
+  /* Layer cards: tap the picture or title to read the layer in the same popup
+   * the history cards use. "Play in 2D" shows the 2D map. */
+  function openLayerRead(id){
+    const l=layerCards.find(x=>x.id===id); if(!l)return;
+    const img=LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg?v='+encodeURIComponent(V);
+    const rows=(l.points||[]).filter(p=>p&&String(p[2]||'').trim());
+    const limit=150;
+    const places=rows.length?'<h3 class="layer-places-title">Places in this layer ('+rows.length.toLocaleString()+')</h3><ol class="layer-places">'+rows.slice(0,limit).map(p=>{
+      const meta=[p[4]||'',p[3]||''].filter(Boolean).join(' · ');
+      return '<li><strong>'+esc(p[2])+'</strong>'+(meta?'<span class="layer-place-meta">'+esc(meta)+'</span>':'')+(p[5]?'<p>'+esc(p[5])+'</p>':'')+'</li>';
+    }).join('')+'</ol>'+(rows.length>limit?'<p class="layer-places-more">Showing the first '+limit+' places. Use Play in 2D to see every place on the map.</p>':''):'';
+    const present=LP?LP.html({id:l.id,title:l.name,fallback:function(){const p=l.points[0]||[];return {title:l.name,desc:l.desc||l.name,image:LAYER_IMG+'layer-'+encodeURIComponent(l.id)+'.jpg',lat:p[0],lon:p[1],location:p[3]||'',globeUrl:'/app/globe/?'+new URLSearchParams({layer:l.id}).toString()};}}):'';
+    showPopup(l.name,'<img class="detail-image" src="'+esc(img)+'" alt="'+esc(l.name)+'">'+
+      '<p class="detail-meta">Map layer · '+l.points.length.toLocaleString()+' places</p>'+
+      (l.desc?'<p class="detail-text">'+esc(l.desc)+'</p>':'')+places+
+      '<div class="detail-actions"><button type="button" class="btn" data-layer-map="'+esc(l.id)+'">Play in 2D</button><a class="btn primary" href="/app/globe/?'+new URLSearchParams({layer:l.id,sidebar:'collapsed'}).toString()+'">Open in 3D</a>'+present+'</div>','layer:'+l.id);
+  }
+  function backButton(){
+    let b=document.getElementById('gs-back-to-cards');
+    if(b)return b;
+    const ms=$('map-section');
+    if(!ms||!ms.parentNode)return null;
+    b=document.createElement('button');
+    b.type='button';b.id='gs-back-to-cards';b.className='btn gs-back-to-cards';
+    b.setAttribute('data-back-to-cards','');
+    b.textContent='\u2190 Back to cards';
+    b.hidden=true;
+    ms.parentNode.insertBefore(b,ms);
+    return b;
+  }
+  function syncBackToCards(){
+    const b=backButton(); if(!b)return;
+    const phone=window.GSMobileView&&GSMobileView.phone();
+    const open=document.querySelector('.gs-web-app-shell[data-gs-layer-map="open"]');
+    b.hidden=!(phone&&open);
+  }
+  function showLayerOnMap(id){
+    setExtra(id,true);
+    if(window.GSMobileView&&GSMobileView.show)GSMobileView.show();
+    syncBackToCards();
+    const go=()=>{
+      try{map.invalidateSize({pan:false});}catch(err){}
+      const l=layerCards.find(x=>x.id===id);
+      const pts=l?(l.points||[]).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])).map(p=>[p[0],p[1]]):[];
+      if(pts.length){try{map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:6,animate:false});}catch(err){}}
+      const ms=$('map-section');
+      if(ms)ms.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    if(window.GSMobileView&&GSMobileView.whenVisible)GSMobileView.whenVisible(go); else go();
+    setTimeout(go,300);
+  }
+  function backToCards(){
+    if(window.GSMobileView&&GSMobileView.phone()&&GSMobileView.set)GSMobileView.set(false);
+    syncBackToCards();
+    const sec=$('layer-cards-section')||$('layer-cards');
+    if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   document.addEventListener("click",ev=>{
-    const la=ev.target.closest("[data-layer-add]");
-    if(la){setExtra(la.dataset.layerAdd,true);$("map-section").scrollIntoView({behavior:"smooth",block:"start"});return;}
+    const lr=ev.target.closest("[data-layer-read]");
+    if(lr){openLayerRead(lr.dataset.layerRead);return;}
     const lt=ev.target.closest("[data-layer-toggle-card]");
-    if(lt){const id=lt.dataset.layerToggleCard;const on=!extraOn.has(id);setExtra(id,on);if(on)$("map-section").scrollIntoView({behavior:"smooth",block:"start"});}
+    if(lt){const id=lt.dataset.layerToggleCard;const on=!extraOn.has(id);if(on)showLayerOnMap(id);else{setExtra(id,false);syncBackToCards();}return;}
+    const lm=ev.target.closest("[data-layer-map]");
+    if(lm){closePopup();showLayerOnMap(lm.dataset.layerMap);return;}
+    const bc=ev.target.closest("[data-back-to-cards]");
+    if(bc){backToCards();return;}
   });
 
   init();

@@ -229,3 +229,14 @@ footer nav{display:flex;gap:18px}
 .layer-place-name{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;text-decoration:underline}
 .gs-back-to-cards{display:block;margin:12px 16px;min-height:44px}
 .gs-back-to-cards[hidden]{display:none}
+/* Phones: keep the read popup picture small so the text shows without scrolling past it. */
+@media (max-width: 768px) {
+  .popup .detail-image,
+  .win .detail-figure img {
+    aspect-ratio: auto;
+    height: auto;
+    max-height: 30svh;
+    object-fit: contain;
+    object-position: center;
+  }
+}
