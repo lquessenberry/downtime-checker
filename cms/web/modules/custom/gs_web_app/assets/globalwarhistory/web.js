@@ -381,6 +381,71 @@
       '<article class="viewpoint'+(/legend/i.test(v.label)?" legend":"")+'"><div class="view-label">'+esc(v.label)+'</div><h4>'+esc(v.title)+'</h4>'+
       v.text.map(t=>"<p>"+esc(t)+"</p>").join("")+"</article>").join("")+"</div>";
   }
+  // Optional illustrated sections for one entry (for example the Battle of New Orleans).
+  function sectionsHTML(sections) {
+    return '<div class="detail-sections" data-detail-sections>'+sections.map(s=>
+      '<section class="detail-section">'+
+      (s.title?'<h3>'+esc(s.title)+'</h3>':"")+
+      (s.image?'<figure class="detail-section-figure"><img src="'+esc(s.image)+'" alt="'+esc(s.alt||s.caption||s.title||"")+'"'+(s.width&&s.height?' width="'+Number(s.width)+'" height="'+Number(s.height)+'"':"")+' loading="lazy" decoding="async">'+(s.caption?'<figcaption>'+esc(s.caption)+'</figcaption>':"")+"</figure>":"")+
+      (Array.isArray(s.text)?s.text:[]).map(t=>"<p>"+esc(t)+"</p>").join("")+
+      "</section>").join("")+"</div>";
+  }
+  // Optional campaign timeline, collapsible topics and people for one entry
+  // (Battle of New Orleans). Timeline buttons are handled by one delegated listener.
+  function figureHTML(o,cls) {
+    if(!o||!o.image)return "";
+    return '<figure class="'+cls+'"><img src="'+esc(o.image)+'" alt="'+esc(o.alt||o.caption||o.name||o.title||"")+'"'+(o.width&&o.height?' width="'+Number(o.width)+'" height="'+Number(o.height)+'"':"")+' loading="lazy" decoding="async">'+(o.caption?'<figcaption>'+esc(o.caption)+'</figcaption>':"")+"</figure>";
+  }
+  function parasHTML(list){return (Array.isArray(list)?list:[]).map(t=>"<p>"+esc(t)+"</p>").join("");}
+  function timelineHTML(tl) {
+    const steps=tl&&Array.isArray(tl.steps)?tl.steps:[];
+    if(!steps.length)return "";
+    return '<section class="detail-timeline" data-timeline>'+
+      '<h3>'+esc(tl.title||"Timeline")+"</h3>"+
+      '<div class="detail-timeline-steps">'+steps.map((s,i)=>
+        '<div class="detail-timeline-step" data-timeline-step'+(i?" hidden":"")+'>'+
+        (s.date?'<p class="detail-timeline-date">'+esc(s.date)+"</p>":"")+
+        (s.title?'<h4>'+esc(s.title)+"</h4>":"")+
+        parasHTML(s.text)+"</div>").join("")+"</div>"+
+      '<div class="detail-timeline-nav">'+
+      '<button type="button" class="btn small" data-timeline-prev disabled>← Earlier</button>'+
+      '<span class="detail-timeline-pos" data-timeline-pos aria-live="polite">1 / '+steps.length+"</span>"+
+      '<button type="button" class="btn small" data-timeline-next'+(steps.length<2?" disabled":"")+'>Later →</button>'+
+      "</div></section>";
+  }
+  function topicsHTML(topics) {
+    if(!Array.isArray(topics)||!topics.length)return "";
+    return '<div class="detail-topics" data-detail-topics><h3 class="detail-topics-heading">More about the campaign</h3>'+topics.map(t=>
+      '<details class="detail-topic"><summary>'+esc(t.title||"")+"</summary>"+
+      '<div class="detail-topic-body">'+figureHTML(t,"detail-section-figure")+parasHTML(t.text)+"</div></details>").join("")+"</div>";
+  }
+  function peopleHTML(people) {
+    const items=people&&Array.isArray(people.items)?people.items:[];
+    if(!items.length)return "";
+    return '<section class="detail-people" data-detail-people><h3>'+esc(people.title||"People")+"</h3>"+
+      '<div class="detail-people-grid">'+items.map(p=>
+        '<article class="detail-person">'+figureHTML(p,"detail-person-figure")+
+        '<h4>'+esc(p.name||"")+"</h4>"+
+        (p.role?'<p class="detail-person-role">'+esc(p.role)+"</p>":"")+
+        "<p>"+esc(p.bio||"")+"</p></article>").join("")+"</div></section>";
+  }
+  function timelineStep(btn,dir) {
+    const box=btn.closest("[data-timeline]");if(!box)return;
+    const steps=[...box.querySelectorAll("[data-timeline-step]")];
+    let i=steps.findIndex(s=>!s.hidden);if(i<0)i=0;
+    const n=Math.max(0,Math.min(steps.length-1,i+dir));
+    steps.forEach((s,k)=>{s.hidden=k!==n;});
+    const prev=box.querySelector("[data-timeline-prev]"),next=box.querySelector("[data-timeline-next]"),pos=box.querySelector("[data-timeline-pos]");
+    if(prev)prev.disabled=n===0;
+    if(next)next.disabled=n===steps.length-1;
+    if(pos)pos.textContent=(n+1)+" / "+steps.length;
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest("[data-timeline-prev],[data-timeline-next]");
+    if(!b)return;
+    e.preventDefault();
+    timelineStep(b,b.hasAttribute("data-timeline-next")?1:-1);
+  });
   function datesHTML(dates) {
     if(!dates||!dates.length)return "";
     return '<h4 style="margin:16px 0 0">Dates proposed for the conversion</h4><div class="date-views">'+dates.map(d=>"<div><strong>"+esc(d[0])+"</strong><p>"+esc(d[1])+"</p></div>").join("")+"</div>";
@@ -417,6 +482,10 @@
       '<div class="detail-actions"><button type="button" class="btn" data-action="aerial">View location in aerial view</button><a class="btn primary" href="'+esc(globeUrl(e))+'">Open in 3D</a>'+presentEntry(e)+'</div>'+
       String(d.summary||"").split(/\n\s*\n/).filter(Boolean).map(p=>"<p>"+esc(p)+"</p>").join("");
     if(d.details&&d.details.length)html+='<dl class="detail-list">'+d.details.map(([k,v])=>"<div><dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd></div>").join("")+"</dl>";
+    if(Array.isArray(d.sections)&&d.sections.length)html+=sectionsHTML(d.sections);
+    if(d.timeline)html+=timelineHTML(d.timeline);
+    if(d.people&&Array.isArray(d.people.items)&&d.people.items.length)html+=peopleHTML(d.people);
+    if(Array.isArray(d.topics)&&d.topics.length)html+=topicsHTML(d.topics);
     if(d.views)html+=viewsHTML(d.views,"all")+datesHTML(d.dates);
     if(e.countries.length)html+='<div class="country-tags">'+e.countries.map(c=>'<button type="button" class="chip" data-country="'+esc(c)+'">'+esc(c)+"</button>").join("")+"</div>";
     html+='<div class="playbar"><button type="button" class="btn small" data-action="prev" '+(pos<=0?"disabled":"")+'>← Previous</button>'+

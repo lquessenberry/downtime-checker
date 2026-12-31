@@ -213,3 +213,57 @@ footer nav{display:flex;gap:18px}
  .win-head{padding:8px}.win-head h2{font-size:16px}.win-body{padding:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-image img{transition:none}}
+
+/* Illustrated sections inside an entry popup (Battle of New Orleans). */
+.detail-sections{margin:18px 0 4px}
+.detail-section{margin:0 0 22px;padding:14px 14px 4px;border:1px solid var(--line);border-radius:10px;background:#14120f}
+.detail-section h3{font:600 18px/1.3 Georgia,serif;margin:0 0 10px;color:#f1e6d2}
+.detail-section p{font-size:14px;line-height:1.6;margin:0 0 10px;color:#ddd4c5}
+.detail-section-figure{margin:0 0 12px;text-align:center}
+.detail-section-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:70vh;margin:0 auto;border-radius:8px}
+.detail-section-figure figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:left}
+.gwh-pres-sections{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.gwh-pres-section{padding:12px 14px 2px;border:1px solid rgba(231,214,180,.22);border-radius:10px}
+.gwh-pres-section-title{font:600 18px/1.3 Georgia,serif;margin:0 0 10px;color:#f1e6d2}
+.gwh-pres-section p{font-size:14px;line-height:1.6;margin:0 0 10px}
+.gwh-pres-section-figure{margin:0 0 12px;text-align:center}
+.gwh-pres-section-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:70vh;margin:0 auto;border-radius:8px}
+.gwh-pres-section-figure figcaption{font-size:12px;margin-top:6px;text-align:left;opacity:.85}
+
+/* Campaign timeline, collapsible topics and people (Battle of New Orleans). */
+.detail-timeline,.detail-topics,.detail-people{margin:18px 0 4px}
+.detail-timeline h3,.detail-topics-heading,.detail-people h3{font:600 18px/1.3 Georgia,serif;margin:0 0 10px;color:#f1e6d2}
+.detail-timeline{padding:14px;border:1px solid var(--line);border-radius:10px;background:#14120f}
+.detail-timeline-date{font-weight:700;color:#e2bd7d;margin:0 0 4px}
+.detail-timeline-step h4{font:600 16px/1.3 Georgia,serif;margin:0 0 8px;color:#f1e6d2}
+.detail-timeline-step p,.detail-topic-body p,.detail-person p{font-size:14px;line-height:1.6;margin:0 0 10px;color:#ddd4c5}
+.detail-timeline-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.detail-timeline-pos{font-size:13px;color:var(--muted)}
+.detail-topic{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#14120f}
+.detail-topic summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#f1e6d2}
+.detail-topic-body{padding:4px 12px 6px}
+.detail-people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.detail-person{padding:12px;border:1px solid var(--line);border-radius:10px;background:#14120f}
+.detail-person h4{font:600 16px/1.3 Georgia,serif;margin:0 0 2px;color:#f1e6d2}
+.detail-person-role{font-size:12px;color:#e2bd7d;margin:0 0 8px}
+.detail-person-figure{margin:0 0 10px;text-align:center}
+.detail-person-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:320px;margin:0 auto;border-radius:8px}
+.detail-person-figure figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:left}
+.gwh-pres-timeline,.gwh-pres-topics,.gwh-pres-people{margin-top:16px}
+.gwh-pres-timeline{padding:12px 14px;border:1px solid rgba(231,214,180,.22);border-radius:10px}
+.gwh-pres-timeline-date{font-weight:700;color:#e2bd7d;margin:0 0 4px}
+.gwh-pres-timeline-step h4,.gwh-pres-person h4{font:600 16px/1.3 Georgia,serif;margin:0 0 6px;color:#f1e6d2}
+.gwh-pres-timeline-step p,.gwh-pres-topic p,.gwh-pres-person p{font-size:14px;line-height:1.6;margin:0 0 10px}
+.gwh-pres-timeline-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gwh-pres-timeline-nav button{padding:6px 12px;border-radius:6px;border:1px solid rgba(231,214,180,.4);background:transparent;color:inherit;cursor:pointer}
+.gwh-pres-timeline-nav button:disabled{opacity:.45;cursor:default}
+.gwh-pres-topic{border:1px solid rgba(231,214,180,.22);border-radius:8px;margin:0 0 8px}
+.gwh-pres-topic summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#f1e6d2}
+.gwh-pres-topic>div{padding:4px 12px 6px}
+.gwh-pres-people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gwh-pres-person{padding:12px;border:1px solid rgba(231,214,180,.22);border-radius:10px}
+.gwh-pres-person-role{font-size:12px;color:#e2bd7d}
+.gwh-pres-person-figure{margin:0 0 10px;text-align:center}
+.gwh-pres-person-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:320px;margin:0 auto;border-radius:8px}
+.gwh-pres-person-figure figcaption{font-size:12px;margin-top:6px;text-align:left;opacity:.85}
+@media(max-width:480px){.detail-people-grid,.gwh-pres-people-grid{grid-template-columns:minmax(0,1fr)}}
