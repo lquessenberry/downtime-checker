@@ -75,3 +75,45 @@
     white-space: nowrap;
   }
 }
+
+@media (max-width: 800px) {
+  body .effects-hud button.gs-launch-presentation,
+  body .effects-hud .chip,
+  body .effects-hud .eq-toggle,
+  body .effects-hud input#vo-find {
+    min-height: 44px;
+  }
+
+  body .effects-hud .chip {
+    min-width: 44px;
+  }
+
+  body .effects-hud .sim-tl-prev,
+  body .effects-hud .sim-tl-next,
+  body .effects-hud .hz-arrow {
+    min-width: 44px;
+  }
+
+  /* Checkbox rows: the label is the tap target. */
+  body .effects-hud label:has(> input[type="checkbox"]),
+  body .effects-hud label.hz-check {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  body .effects-hud input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  body #eq-hud .eq-toggle {
+    min-height: 44px;
+  }
+
+  body #effects-presets .chip {
+    min-height: 44px;
+  }
+}

@@ -38,7 +38,7 @@
     if (/-(prepick|histpick|chistpick|drop|drop-host|drop-title|bio-host|bio-title|preset-note)$/.test(id)) return true;
     if (id === "nuke-picker-root" || c.contains("nh-wrap")) return true;
     if (c.contains("effects-lede")) return true;
-    if (node.tagName === "P" && /-label$/.test(c[0] || "") === false && Array.prototype.some.call(c, function (k) { return /-label$/.test(k); })) {
+    if (node.tagName === "P" && Array.prototype.some.call(c, function (k) { return /-label$/.test(k); })) {
       var next = node.nextElementSibling;
       return !!next && isLocation(next);
     }
