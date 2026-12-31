@@ -55,8 +55,16 @@ app_globalbiblehistory:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
 
-app_noglobe:
+noglobe_card_images:
   version: '1.0.0'
+  js:
+    assets/noglobe/card-images.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/bridge
+
+app_noglobe:
+  version: '1.0.1'
   css:
     component:
       assets/noglobe/flat-earth-tests.css: {}
@@ -81,6 +89,7 @@ app_noglobe:
     assets/noglobe/pres.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
+    - gs_web_app/noglobe_card_images
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation

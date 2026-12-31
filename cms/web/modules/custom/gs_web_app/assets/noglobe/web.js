@@ -51,7 +51,7 @@
   var LAYERS = {}, ORDER = [];
   GROUPS.forEach(function (g) {
     g.items.forEach(function (it) {
-      LAYERS[it[0]] = { key: it[0], title: it[1], desc: it[2], alt: it[3], group: g.id, img: "/web-view/img/" + it[0] + ".webp?v=" + V };
+      LAYERS[it[0]] = { key: it[0], title: it[1], desc: it[2], alt: it[3], group: g.id, img: window.NGCardImage(it[0], V) };
       ORDER.push(it[0]);
     });
   });
