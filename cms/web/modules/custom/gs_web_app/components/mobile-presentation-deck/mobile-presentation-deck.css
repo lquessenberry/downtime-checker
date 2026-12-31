@@ -2,57 +2,57 @@
  * Mobile presentation deck (Mobile UI 1/8). Above 800px the picker select,
  * controls and progress bar are hidden and the cards show in order.
  */
-.gsm-deck {
+.gs-mobile-deck {
   min-width: 0;
   max-width: 100%;
 }
 
-.gsm-deck__picker,
-.gsm-deck__controls {
+.gs-mobile-deck__picker,
+.gs-mobile-deck__controls {
   display: none;
 }
 
 @media (max-width: 800px) {
-  .gsm-deck {
+  .gs-mobile-deck {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    color: var(--gsm-text);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-deck__picker {
+  .gs-mobile-deck__picker {
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
   }
 
-  .gsm-deck__picker-label {
+  .gs-mobile-deck__picker-label {
     flex: none;
-    color: var(--gsm-muted);
+    color: var(--gs-mobile-muted);
     font-weight: 600;
   }
 
-  .gsm-deck__select {
+  .gs-mobile-deck__select {
     flex: 1 1 auto;
     min-width: 0;
     max-width: 100%;
-    min-height: var(--gsm-tap);
+    min-height: var(--gs-mobile-tap);
     padding: 6px 10px;
-    border: 1px solid var(--gsm-line-strong);
-    border-radius: var(--gsm-radius-btn);
-    background: var(--gsm-surface);
-    color: var(--gsm-text);
+    border: 1px solid var(--gs-mobile-line-strong);
+    border-radius: var(--gs-mobile-radius-btn);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
     font: inherit;
     font-size: 16px;
   }
 
-  .gsm-deck__select option {
-    background: var(--gsm-surface);
-    color: var(--gsm-text);
+  .gs-mobile-deck__select option {
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-deck__track {
+  .gs-mobile-deck__track {
     display: flex;
     min-width: 0;
     max-width: 100%;
@@ -60,58 +60,58 @@
     touch-action: pan-y;
   }
 
-  .gsm-deck__track > * {
+  .gs-mobile-deck__track > * {
     flex: 0 0 100%;
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
   }
 
-  .gsm-deck[data-gsm-ready="true"] .gsm-deck__track > :not(.is-gsm-active) {
+  .gs-mobile-deck[data-gs-mobile-ready="true"] .gs-mobile-deck__track > :not(.is-gs-mobile-active) {
     display: none;
   }
 
-  .gsm-deck__track > .is-gsm-filtered {
+  .gs-mobile-deck__track > .is-gs-mobile-filtered {
     display: none;
   }
 
-  .gsm-deck__controls {
+  .gs-mobile-deck__controls {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .gsm-deck__prev,
-  .gsm-deck__next {
+  .gs-mobile-deck__prev,
+  .gs-mobile-deck__next {
     flex: none;
-    width: var(--gsm-tap);
+    width: var(--gs-mobile-tap);
     padding: 0;
     font-size: 26px;
   }
 
-  .gsm-deck__progress {
+  .gs-mobile-deck__progress {
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
     height: 8px;
     overflow: hidden;
     border-radius: 4px;
-    background: var(--gsm-surface-2);
-    border: 1px solid var(--gsm-line);
+    background: var(--gs-mobile-surface-2);
+    border: 1px solid var(--gs-mobile-line);
   }
 
-  .gsm-deck__progress-fill {
+  .gs-mobile-deck__progress-fill {
     display: block;
     width: 0;
     height: 100%;
-    background: var(--gsm-accent);
-    transition: width var(--gsm-motion) ease;
+    background: var(--gs-mobile-accent);
+    transition: width var(--gs-mobile-motion) ease;
   }
 
-  .gsm-deck__count {
+  .gs-mobile-deck__count {
     flex: none;
     min-width: 3.5em;
-    color: var(--gsm-muted);
+    color: var(--gs-mobile-muted);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }

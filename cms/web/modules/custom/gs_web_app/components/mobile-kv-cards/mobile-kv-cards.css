@@ -1,15 +1,15 @@
 /*
  * Mobile key-value cards (Mobile UI 1/8). Above 800px nothing changes.
  * On phones each body row becomes a dark card; each cell shows its column
- * heading (copied to data-gsm-label by mobile-kv-cards.js) before its value.
+ * heading (copied to data-gs-mobile-label by mobile-kv-cards.js) before its value.
  */
-.gsm-kv {
+.gs-mobile-kv {
   min-width: 0;
   max-width: 100%;
 }
 
 @media (max-width: 800px) {
-  .gsm-kv[data-gsm-ready="true"] table {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] table {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -17,14 +17,14 @@
     background: transparent;
   }
 
-  .gsm-kv[data-gsm-ready="true"] caption {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] caption {
     display: block;
     text-align: left;
-    color: var(--gsm-text);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-kv[data-gsm-ready="true"] thead,
-  .gsm-kv[data-gsm-ready="true"] tr.gsm-kv__headrow {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] thead,
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tr.gs-mobile-kv__headrow {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -36,26 +36,26 @@
     border: 0;
   }
 
-  .gsm-kv[data-gsm-ready="true"] tbody,
-  .gsm-kv[data-gsm-ready="true"] tfoot {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tbody,
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tfoot {
     display: block;
   }
 
-  .gsm-kv[data-gsm-ready="true"] tbody tr,
-  .gsm-kv[data-gsm-ready="true"] tfoot tr {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tbody tr,
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tfoot tr {
     display: block;
     margin: 0 0 10px;
     padding: 6px 12px;
-    border: 1px solid var(--gsm-line);
-    border-radius: var(--gsm-radius);
-    background: var(--gsm-surface);
-    color: var(--gsm-text);
+    border: 1px solid var(--gs-mobile-line);
+    border-radius: var(--gs-mobile-radius);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-kv[data-gsm-ready="true"] tbody td,
-  .gsm-kv[data-gsm-ready="true"] tbody th,
-  .gsm-kv[data-gsm-ready="true"] tfoot td,
-  .gsm-kv[data-gsm-ready="true"] tfoot th {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tbody td,
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tbody th,
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tfoot td,
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tfoot th {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -64,29 +64,29 @@
     min-height: 32px;
     padding: 6px 0;
     border: 0;
-    border-bottom: 1px solid var(--gsm-line);
+    border-bottom: 1px solid var(--gs-mobile-line);
     background: transparent;
-    color: var(--gsm-text);
+    color: var(--gs-mobile-text);
     text-align: right;
     overflow-wrap: anywhere;
   }
 
-  .gsm-kv[data-gsm-ready="true"] tr > :last-child {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tr > :last-child {
     border-bottom: 0;
   }
 
-  .gsm-kv[data-gsm-ready="true"] [data-gsm-label]::before {
-    content: attr(data-gsm-label);
+  .gs-mobile-kv[data-gs-mobile-ready="true"] [data-gs-mobile-label]::before {
+    content: attr(data-gs-mobile-label);
     flex: none;
     max-width: 45%;
-    color: var(--gsm-muted);
+    color: var(--gs-mobile-muted);
     font-weight: 600;
     text-align: left;
   }
 
-  .gsm-kv[data-gsm-ready="true"] tbody th[scope="row"] {
+  .gs-mobile-kv[data-gs-mobile-ready="true"] tbody th[scope="row"] {
     justify-content: flex-start;
     font-size: 16px;
-    color: var(--gsm-accent);
+    color: var(--gs-mobile-accent);
   }
 }

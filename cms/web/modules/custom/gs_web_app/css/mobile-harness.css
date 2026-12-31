@@ -2,62 +2,62 @@
  * Test-only harness for the mobile SDC foundation. Dark background from the
  * brand tokens; layout only for the harness page.
  */
-.gsm-harness {
+.gs-mobile-harness {
   max-width: 1200px;
   margin: 0 auto;
   padding: 16px;
-  color: var(--gsm-text, var(--text, #f8fafc));
-  background: var(--gsm-bg, var(--bg, #0b1120));
+  color: var(--gs-mobile-text, var(--text, #f8fafc));
+  background: var(--gs-mobile-bg, var(--bg, #0b1120));
 }
 
-.gsm-harness__section {
+.gs-mobile-harness__section {
   margin: 0 0 24px;
   padding: 12px;
-  border: 1px solid var(--gsm-line, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--gs-mobile-line, rgba(255, 255, 255, 0.12));
   border-radius: 12px;
-  background: var(--gsm-surface, #0d1424);
+  background: var(--gs-mobile-surface, #0d1424);
 }
 
-.gsm-harness__section h2 {
+.gs-mobile-harness__section h2 {
   margin: 0 0 10px;
   font-size: 18px;
 }
 
-.gsm-harness label {
+.gs-mobile-harness label {
   display: block;
   margin: 8px 0 4px;
 }
 
-.gsm-harness input,
-.gsm-harness select {
+.gs-mobile-harness input,
+.gs-mobile-harness select {
   width: 100%;
   max-width: 100%;
   min-height: 44px;
   box-sizing: border-box;
 }
 
-.gsm-harness__card {
+.gs-mobile-harness__card {
   padding: 16px;
-  border: 1px solid var(--gsm-line, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--gs-mobile-line, rgba(255, 255, 255, 0.12));
   border-radius: 12px;
-  background: var(--gsm-surface-2, #131d33);
+  background: var(--gs-mobile-surface-2, #131d33);
 }
 
-.gsm-harness table {
+.gs-mobile-harness table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.gsm-harness th,
-.gsm-harness td {
+.gs-mobile-harness th,
+.gs-mobile-harness td {
   padding: 6px 8px;
-  border: 1px solid var(--gsm-line, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--gs-mobile-line, rgba(255, 255, 255, 0.12));
   text-align: left;
 }
 
 @media (max-width: 800px) {
   /* Leave room for the fixed bottom sheet toggle. */
-  .gsm-harness {
+  .gs-mobile-harness {
     padding-bottom: 96px;
   }
 }

@@ -6,21 +6,21 @@
  * (automatic activation); only the selected tab is in the tab order. Above
  * 800px the tab list is hidden and all panels show.
  *
- * API: element.gsMobileSegmentedTabs.select(n) (1 to 3), .selected().
- * Events: "gsm-tab-change" (bubbles) with detail { tab }.
+ * API: element.gsMobileUiSegmentedTabs.select(n) (1 to 3), .selected().
+ * Events: "gs-mobile-tab-change" (bubbles) with detail { tab }.
  */
 (function (Drupal, once) {
   'use strict';
 
   function setup(root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-gsm-tab]'));
-    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-gsm-tabpanel]'));
-    var current = parseInt(root.getAttribute('data-gsm-selected'), 10) || 1;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-gs-mobile-tab]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-gs-mobile-tabpanel]'));
+    var current = parseInt(root.getAttribute('data-gs-mobile-selected'), 10) || 1;
 
     function select(n, focus) {
       n = Math.max(1, Math.min(tabs.length, n));
       current = n;
-      root.setAttribute('data-gsm-selected', String(n));
+      root.setAttribute('data-gs-mobile-selected', String(n));
       tabs.forEach(function (t, i) {
         var on = i + 1 === n;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -30,9 +30,9 @@
         }
       });
       panels.forEach(function (p, i) {
-        p.classList.toggle('is-gsm-active', i + 1 === n);
+        p.classList.toggle('is-gs-mobile-active', i + 1 === n);
       });
-      root.dispatchEvent(new CustomEvent('gsm-tab-change', { bubbles: true, detail: { tab: n } }));
+      root.dispatchEvent(new CustomEvent('gs-mobile-tab-change', { bubbles: true, detail: { tab: n } }));
     }
 
     tabs.forEach(function (t, i) {
@@ -52,17 +52,17 @@
       });
     });
 
-    root.gsMobileSegmentedTabs = {
+    root.gsMobileUiSegmentedTabs = {
       select: function (n) { select(n, false); },
       selected: function () { return current; }
     };
-    root.setAttribute('data-gsm-ready', 'true');
+    root.setAttribute('data-gs-mobile-ready', 'true');
     select(current, false);
   }
 
-  Drupal.behaviors.gsMobileSegmentedTabs = {
+  Drupal.behaviors.gsMobileUiSegmentedTabs = {
     attach: function (context) {
-      once('gsm-tabs', '[data-gsm-tabs]', context).forEach(setup);
+      once('gs-mobile-tabs', '[data-gs-mobile-tabs]', context).forEach(setup);
     }
   };
 })(Drupal, once);

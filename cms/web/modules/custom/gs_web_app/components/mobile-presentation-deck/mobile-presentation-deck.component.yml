@@ -29,10 +29,10 @@ props:
 slots:
   categories:
     title: 'Categories'
-    description: 'Optional category buttons or links. Each item carries data-gsm-category="<key>". When empty, the picker is built from the data-gsm-category values of the cards.'
+    description: 'Optional category buttons or links. Each item carries data-gs-mobile-category="<key>". When empty, the picker is built from the data-gs-mobile-category values of the cards.'
   cards:
     title: 'Cards'
-    description: 'The cards, in order. A card may carry data-gsm-category="<key>" to belong to a category.'
+    description: 'The cards, in order. A card may carry data-gs-mobile-category="<key>" to belong to a category.'
 libraryOverrides:
   dependencies:
     - gs_web_app/mobile_presentation_deck

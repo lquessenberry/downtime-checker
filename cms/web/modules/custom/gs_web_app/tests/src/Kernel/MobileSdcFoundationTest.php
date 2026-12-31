@@ -115,9 +115,12 @@ final class MobileSdcFoundationTest extends KernelTestBase {
    */
   public function testHarnessRendersComponents(): void {
     $this->installConfig(['system']);
-    $build = ['#theme' => 'gs_mobile_ui_harness'];
+    $build = [
+      '#type' => 'inline_template',
+      '#template' => (string) file_get_contents(DRUPAL_ROOT . '/modules/custom/gs_web_app/templates/gs-mobile-ui-harness.html.twig'),
+    ];
     $html = (string) $this->container->get('renderer')->renderRoot($build);
-    foreach (['gsm-sheet', 'gsm-stepper', 'gsm-tabs', 'gsm-deck', 'gsm-kv', 'gsm-fit'] as $class) {
+    foreach (['gs-mobile-sheet', 'gs-mobile-stepper', 'gs-mobile-tabs', 'gs-mobile-deck', 'gs-mobile-kv', 'gs-mobile-fit'] as $class) {
       $this->assertStringContainsString('class="' . $class . '"', $html, $class . ' renders in the harness');
     }
     $this->assertStringNotContainsString('role="dialog"', $html);

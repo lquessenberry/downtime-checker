@@ -2,15 +2,15 @@
  * @file
  * Category picker plus one-card-at-a-time swipeable deck for phones.
  *
- * Cards are the children of [data-gsm-deck-track]. Swipe left/right, the
+ * Cards are the children of [data-gs-mobile-deck-track]. Swipe left/right, the
  * Previous/Next buttons, or Left/Right arrow keys on the deck move one card.
- * The category select filters cards by data-gsm-category. If the categories
- * slot holds elements with data-gsm-category, clicking one selects it.
+ * The category select filters cards by data-gs-mobile-category. If the categories
+ * slot holds elements with data-gs-mobile-category, clicking one selects it.
  * The progress bar is a role=progressbar. Above 800px all cards show.
  *
- * API: element.gsMobilePresentationDeck.next(), .prev(), .go(i),
+ * API: element.gsMobileUiPresentationDeck.next(), .prev(), .go(i),
  *      .category(key), .index(), .count().
- * Events: "gsm-deck-change" (bubbles) with detail { index, count, category }.
+ * Events: "gs-mobile-deck-change" (bubbles) with detail { index, count, category }.
  */
 (function (Drupal, once) {
   'use strict';
@@ -18,14 +18,14 @@
   var SWIPE = 40;
 
   function setup(root) {
-    var track = root.querySelector('[data-gsm-deck-track]');
-    var select = root.querySelector('[data-gsm-deck-select]');
-    var cats = root.querySelector('[data-gsm-deck-categories]');
-    var prev = root.querySelector('[data-gsm-deck-prev]');
-    var next = root.querySelector('[data-gsm-deck-next]');
-    var bar = root.querySelector('[data-gsm-deck-progress]');
-    var fill = root.querySelector('[data-gsm-deck-progress-fill]');
-    var countEl = root.querySelector('[data-gsm-deck-count]');
+    var track = root.querySelector('[data-gs-mobile-deck-track]');
+    var select = root.querySelector('[data-gs-mobile-deck-select]');
+    var cats = root.querySelector('[data-gs-mobile-deck-categories]');
+    var prev = root.querySelector('[data-gs-mobile-deck-prev]');
+    var next = root.querySelector('[data-gs-mobile-deck-next]');
+    var bar = root.querySelector('[data-gs-mobile-deck-progress]');
+    var fill = root.querySelector('[data-gs-mobile-deck-progress-fill]');
+    var countEl = root.querySelector('[data-gs-mobile-deck-count]');
     if (!track) {
       return;
     }
@@ -37,7 +37,7 @@
 
     function visible() {
       return cards.filter(function (c) {
-        return !category || (c.getAttribute('data-gsm-category') || '') === category;
+        return !category || (c.getAttribute('data-gs-mobile-category') || '') === category;
       });
     }
 
@@ -48,8 +48,8 @@
       var seen = {};
       var items = [];
       if (cats) {
-        Array.prototype.forEach.call(cats.querySelectorAll('[data-gsm-category]'), function (el) {
-          var key = el.getAttribute('data-gsm-category');
+        Array.prototype.forEach.call(cats.querySelectorAll('[data-gs-mobile-category]'), function (el) {
+          var key = el.getAttribute('data-gs-mobile-category');
           if (key && !seen[key]) {
             seen[key] = true;
             items.push({ key: key, label: (el.textContent || key).trim() });
@@ -57,10 +57,10 @@
         });
       }
       cards.forEach(function (c) {
-        var key = c.getAttribute('data-gsm-category');
+        var key = c.getAttribute('data-gs-mobile-category');
         if (key && !seen[key]) {
           seen[key] = true;
-          items.push({ key: key, label: c.getAttribute('data-gsm-category-label') || key });
+          items.push({ key: key, label: c.getAttribute('data-gs-mobile-category-label') || key });
         }
       });
       items.forEach(function (item) {
@@ -70,7 +70,7 @@
         select.appendChild(o);
       });
       if (!items.length) {
-        root.querySelector('[data-gsm-deck-picker]').hidden = true;
+        root.querySelector('[data-gs-mobile-deck-picker]').hidden = true;
       }
     }
 
@@ -81,8 +81,8 @@
       }
       cards.forEach(function (c) {
         var inList = list.indexOf(c) !== -1;
-        c.classList.toggle('is-gsm-filtered', !inList);
-        c.classList.toggle('is-gsm-active', inList && list[index] === c);
+        c.classList.toggle('is-gs-mobile-filtered', !inList);
+        c.classList.toggle('is-gs-mobile-active', inList && list[index] === c);
         if (inList && list[index] === c) {
           c.setAttribute('aria-roledescription', Drupal.t('slide'));
           c.setAttribute('aria-label', Drupal.t('@n of @total', { '@n': index + 1, '@total': list.length }));
@@ -106,7 +106,7 @@
       if (next) {
         next.setAttribute('aria-disabled', index >= total - 1 ? 'true' : 'false');
       }
-      root.dispatchEvent(new CustomEvent('gsm-deck-change', {
+      root.dispatchEvent(new CustomEvent('gs-mobile-deck-change', {
         bubbles: true,
         detail: { index: index, count: total, category: category }
       }));
@@ -125,8 +125,8 @@
         select.value = category;
       }
       if (cats) {
-        Array.prototype.forEach.call(cats.querySelectorAll('[data-gsm-category]'), function (el) {
-          el.setAttribute('aria-pressed', (el.getAttribute('data-gsm-category') || '') === category ? 'true' : 'false');
+        Array.prototype.forEach.call(cats.querySelectorAll('[data-gs-mobile-category]'), function (el) {
+          el.setAttribute('aria-pressed', (el.getAttribute('data-gs-mobile-category') || '') === category ? 'true' : 'false');
         });
       }
       render();
@@ -141,10 +141,10 @@
     }
     if (cats) {
       cats.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-gsm-category]');
+        var el = e.target.closest('[data-gs-mobile-category]');
         if (el && cats.contains(el)) {
           e.preventDefault();
-          setCategory(el.getAttribute('data-gsm-category'));
+          setCategory(el.getAttribute('data-gs-mobile-category'));
         }
       });
     }
@@ -192,7 +192,7 @@
       startX = null;
     });
 
-    root.gsMobilePresentationDeck = {
+    root.gsMobileUiPresentationDeck = {
       next: function () { go(index + 1); },
       prev: function () { go(index - 1); },
       go: go,
@@ -200,13 +200,13 @@
       index: function () { return index; },
       count: function () { return visible().length; }
     };
-    root.setAttribute('data-gsm-ready', 'true');
+    root.setAttribute('data-gs-mobile-ready', 'true');
     render();
   }
 
-  Drupal.behaviors.gsMobilePresentationDeck = {
+  Drupal.behaviors.gsMobileUiPresentationDeck = {
     attach: function (context) {
-      once('gsm-deck', '[data-gsm-deck]', context).forEach(setup);
+      once('gs-mobile-deck', '[data-gs-mobile-deck]', context).forEach(setup);
     }
   };
 })(Drupal, once);

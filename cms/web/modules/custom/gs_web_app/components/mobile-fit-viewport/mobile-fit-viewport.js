@@ -7,7 +7,7 @@
  * sizer element keeps the scroll area the size of the scaled content, so the
  * page itself never scrolls sideways. Above 800px nothing is scaled.
  *
- * API: element.gsMobileFitViewport.zoomIn(), .zoomOut(), .fit(), .scale().
+ * API: element.gsMobileUiFitViewport.zoomIn(), .zoomOut(), .fit(), .scale().
  */
 (function (Drupal, once) {
   'use strict';
@@ -16,15 +16,15 @@
   var STEP = 1.5;
 
   function setup(root) {
-    var frame = root.querySelector('[data-gsm-fit-frame]');
-    var stage = root.querySelector('[data-gsm-fit-stage]');
-    var level = root.querySelector('[data-gsm-fit-level]');
-    var maxZoom = parseFloat(root.getAttribute('data-gsm-fit-max')) || 4;
+    var frame = root.querySelector('[data-gs-mobile-fit-frame]');
+    var stage = root.querySelector('[data-gs-mobile-fit-stage]');
+    var level = root.querySelector('[data-gs-mobile-fit-level]');
+    var maxZoom = parseFloat(root.getAttribute('data-gs-mobile-fit-max')) || 4;
     if (!frame || !stage) {
       return;
     }
     var sizer = document.createElement('div');
-    sizer.className = 'gsm-fit__sizer';
+    sizer.className = 'gs-mobile-fit__sizer';
     stage.parentNode.insertBefore(sizer, stage);
     sizer.appendChild(stage);
 
@@ -57,13 +57,13 @@
 
     function apply(announce) {
       if (!window.matchMedia(MOBILE).matches) {
-        root.removeAttribute('data-gsm-ready');
+        root.removeAttribute('data-gs-mobile-ready');
         stage.style.width = '';
         sizer.style.width = '';
         sizer.style.height = '';
         return;
       }
-      root.setAttribute('data-gsm-ready', 'true');
+      root.setAttribute('data-gs-mobile-ready', 'true');
       measure();
       var fw = frame.clientWidth;
       if (!natural || !fw) {
@@ -79,12 +79,12 @@
       if (naturalH) {
         stage.style.height = naturalH + 'px';
       }
-      root.style.setProperty('--gsm-fit-scale', String(scale));
-      root.style.setProperty('--gsm-fit-natural', natural + 'px');
+      root.style.setProperty('--gs-mobile-fit-scale', String(scale));
+      root.style.setProperty('--gs-mobile-fit-natural', natural + 'px');
       sizer.style.width = Math.ceil(natural * scale) + 'px';
       sizer.style.height = Math.ceil((naturalH || stage.scrollHeight) * scale) + 'px';
-      var out = root.querySelector('[data-gsm-zoom="out"]');
-      var inn = root.querySelector('[data-gsm-zoom="in"]');
+      var out = root.querySelector('[data-gs-mobile-zoom="out"]');
+      var inn = root.querySelector('[data-gs-mobile-zoom="in"]');
       if (out) {
         out.setAttribute('aria-disabled', zoom <= 1 ? 'true' : 'false');
       }
@@ -112,11 +112,11 @@
     }
 
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-gsm-zoom]');
+      var b = e.target.closest('[data-gs-mobile-zoom]');
       if (!b || !root.contains(b)) {
         return;
       }
-      var kind = b.getAttribute('data-gsm-zoom');
+      var kind = b.getAttribute('data-gs-mobile-zoom');
       if (kind === 'in') { zoomIn(); }
       else if (kind === 'out') { zoomOut(); }
       else { fit(); }
@@ -142,18 +142,18 @@
     });
     stage.addEventListener('load', function () { apply(false); }, true);
 
-    root.gsMobileFitViewport = {
+    root.gsMobileUiFitViewport = {
       zoomIn: zoomIn,
       zoomOut: zoomOut,
       fit: fit,
-      scale: function () { return parseFloat(root.style.getPropertyValue('--gsm-fit-scale')) || 1; }
+      scale: function () { return parseFloat(root.style.getPropertyValue('--gs-mobile-fit-scale')) || 1; }
     };
     apply(false);
   }
 
-  Drupal.behaviors.gsMobileFitViewport = {
+  Drupal.behaviors.gsMobileUiFitViewport = {
     attach: function (context) {
-      once('gsm-fit', '[data-gsm-fit]', context).forEach(setup);
+      once('gs-mobile-fit', '[data-gs-mobile-fit]', context).forEach(setup);
     }
   };
 })(Drupal, once);

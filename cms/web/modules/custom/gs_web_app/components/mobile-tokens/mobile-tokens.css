@@ -10,71 +10,71 @@
  * colour.
  */
 :root {
-  --gsm-bg: var(--bg, #0b1120);
-  --gsm-surface: var(--gs-card-bg, var(--surface, #0f172a));
-  --gsm-surface-2: var(--gs-card-hover, #131d33);
-  --gsm-text: var(--text, #f8fafc);
-  --gsm-muted: var(--muted, #94a3b8);
-  --gsm-line: var(--line, rgba(255, 255, 255, 0.12));
-  --gsm-line-strong: var(--line-strong, rgba(255, 255, 255, 0.26));
-  --gsm-accent: var(--accent-line, var(--accent, #10b981));
-  --gsm-btn-bg: var(--gs-btn-bg, #0ea5e9);
-  --gsm-btn-text: var(--gs-btn-text, #05070d);
-  --gsm-radius: var(--radius, 16px);
-  --gsm-radius-btn: var(--radius-btn, 12px);
-  --gsm-tap: 44px;
-  --gsm-safe-bottom: env(safe-area-inset-bottom, 0px);
-  --gsm-motion: 180ms;
+  --gs-mobile-bg: var(--bg, #0b1120);
+  --gs-mobile-surface: var(--gs-card-bg, var(--surface, #0f172a));
+  --gs-mobile-surface-2: var(--gs-card-hover, #131d33);
+  --gs-mobile-text: var(--text, #f8fafc);
+  --gs-mobile-muted: var(--muted, #94a3b8);
+  --gs-mobile-line: var(--line, rgba(255, 255, 255, 0.12));
+  --gs-mobile-line-strong: var(--line-strong, rgba(255, 255, 255, 0.26));
+  --gs-mobile-accent: var(--accent-line, var(--accent, #10b981));
+  --gs-mobile-btn-bg: var(--gs-btn-bg, #0ea5e9);
+  --gs-mobile-btn-text: var(--gs-btn-text, #05070d);
+  --gs-mobile-radius: var(--radius, 16px);
+  --gs-mobile-radius-btn: var(--radius-btn, 12px);
+  --gs-mobile-tap: 44px;
+  --gs-mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gs-mobile-motion: 180ms;
 }
 
 /* Shared button look and focus ring, used only inside mobile components. */
-.gsm-btn {
+.gs-mobile-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--gsm-tap);
-  min-height: var(--gsm-tap);
+  min-width: var(--gs-mobile-tap);
+  min-height: var(--gs-mobile-tap);
   padding: 8px 14px;
-  border: 1px solid var(--gsm-line-strong);
-  border-radius: var(--gsm-radius-btn);
-  background: var(--gsm-surface-2);
-  color: var(--gsm-text);
+  border: 1px solid var(--gs-mobile-line-strong);
+  border-radius: var(--gs-mobile-radius-btn);
+  background: var(--gs-mobile-surface-2);
+  color: var(--gs-mobile-text);
   font: inherit;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
 }
 
-.gsm-btn--primary {
-  border-color: var(--gsm-btn-bg);
-  background: var(--gsm-btn-bg);
-  color: var(--gsm-btn-text);
+.gs-mobile-btn--primary {
+  border-color: var(--gs-mobile-btn-bg);
+  background: var(--gs-mobile-btn-bg);
+  color: var(--gs-mobile-btn-text);
 }
 
-.gsm-btn[aria-disabled="true"] {
+.gs-mobile-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: default;
 }
 
-:is(.gsm-sheet, .gsm-stepper, .gsm-tabs, .gsm-deck, .gsm-kv, .gsm-fit) :is(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--gsm-accent);
+:is(.gs-mobile-sheet, .gs-mobile-stepper, .gs-mobile-tabs, .gs-mobile-deck, .gs-mobile-kv, .gs-mobile-fit) :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gs-mobile-accent);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --gsm-motion: 0ms;
+    --gs-mobile-motion: 0ms;
   }
 
-  :is(.gsm-sheet, .gsm-stepper, .gsm-tabs, .gsm-deck, .gsm-kv, .gsm-fit),
-  :is(.gsm-sheet, .gsm-stepper, .gsm-tabs, .gsm-deck, .gsm-kv, .gsm-fit) * {
+  :is(.gs-mobile-sheet, .gs-mobile-stepper, .gs-mobile-tabs, .gs-mobile-deck, .gs-mobile-kv, .gs-mobile-fit),
+  :is(.gs-mobile-sheet, .gs-mobile-stepper, .gs-mobile-tabs, .gs-mobile-deck, .gs-mobile-kv, .gs-mobile-fit) * {
     transition-duration: 0s;
     animation-duration: 0s;
     scroll-behavior: auto;
   }
 }
 /* Screen-reader-only text (brand themes do not ship .visually-hidden). */
-.gsm-vh {
+.gs-mobile-vh {
   position: absolute;
   width: 1px;
   height: 1px;

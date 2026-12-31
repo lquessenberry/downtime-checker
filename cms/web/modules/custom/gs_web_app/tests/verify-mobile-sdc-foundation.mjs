@@ -40,7 +40,7 @@ async function smallTargets(page) {
     const mobile = window.matchMedia('(max-width: 800px)').matches;
     if (!mobile) return [];
     const bad = [];
-    const sel = '.gsm-sheet button, .gsm-stepper button, .gsm-tabs__tab, .gsm-deck button, .gsm-deck select, .gsm-fit button';
+    const sel = '.gs-mobile-sheet button, .gs-mobile-stepper button, .gs-mobile-tabs__tab, .gs-mobile-deck button, .gs-mobile-deck select, .gs-mobile-fit button';
     document.querySelectorAll(sel).forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
@@ -55,7 +55,7 @@ async function smallTargets(page) {
 async function lightBackgrounds(page) {
   return page.evaluate(() => {
     const bad = [];
-    document.querySelectorAll('[class*="gsm-"]').forEach((el) => {
+    document.querySelectorAll('[class*="gs-mobile-"]').forEach((el) => {
       const bg = getComputedStyle(el).backgroundColor;
       const m = bg.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/);
       if (!m) return;
@@ -101,38 +101,38 @@ for (const [w, h] of SIZES) {
   check((await overflow(page)) <= 0, tag + 'no horizontal overflow on load');
 
   // Segmented tabs.
-  const tabListVisible = await page.locator('.gsm-tabs__list').isVisible();
-  const visiblePanels = await page.locator('.gsm-tabs__panel:visible').count();
+  const tabListVisible = await page.locator('.gs-mobile-tabs__list').isVisible();
+  const visiblePanels = await page.locator('.gs-mobile-tabs__panel:visible').count();
   if (mobile) {
     check(tabListVisible && visiblePanels === 1, tag + 'tabs: tab list shown, one panel visible (' + visiblePanels + ')');
-    await page.locator('[data-gsm-tab="2"]').click();
+    await page.locator('[data-gs-mobile-tab="2"]').click();
     check(await page.locator('[data-harness-panel="explore"]').isVisible() && !(await page.locator('[data-harness-panel="map"]').isVisible()), tag + 'tabs: click selects Explore');
-    await page.locator('[data-gsm-tab="2"]').focus();
+    await page.locator('[data-gs-mobile-tab="2"]').focus();
     await page.keyboard.press('ArrowRight');
-    const sel = await page.locator('[data-gsm-tab="3"]').getAttribute('aria-selected');
-    const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-gsm-tab'));
+    const sel = await page.locator('[data-gs-mobile-tab="3"]').getAttribute('aria-selected');
+    const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-gs-mobile-tab'));
     check(sel === 'true' && focused === '3', tag + 'tabs: ArrowRight selects and focuses Details');
     await page.keyboard.press('Home');
-    check((await page.locator('[data-gsm-tab="1"]').getAttribute('aria-selected')) === 'true', tag + 'tabs: Home selects Map');
+    check((await page.locator('[data-gs-mobile-tab="1"]').getAttribute('aria-selected')) === 'true', tag + 'tabs: Home selects Map');
   }
   else {
     check(!tabListVisible && visiblePanels === 3, tag + 'tabs: desktop shows all three panels, no tab list');
   }
 
   // Stepper.
-  const stepNav = await page.locator('[data-gsm-stepper-nav]').isVisible();
-  const stepPanels = await page.locator('[data-gsm-stepper-panel]:visible').count();
+  const stepNav = await page.locator('[data-gs-mobile-stepper-nav]').isVisible();
+  const stepPanels = await page.locator('[data-gs-mobile-stepper-panel]:visible').count();
   if (mobile) {
     check(stepNav && stepPanels === 1, tag + 'stepper: one step visible (' + stepPanels + ')');
-    await page.locator('[data-gsm-stepper-next]').click();
-    check((await page.locator('[data-gsm-stepper]').getAttribute('data-gsm-step')) === '2', tag + 'stepper: Next goes to step 2');
-    const focusPanel = await page.evaluate(() => document.activeElement?.getAttribute('data-gsm-stepper-panel'));
+    await page.locator('[data-gs-mobile-stepper-next]').click();
+    check((await page.locator('[data-gs-mobile-stepper]').getAttribute('data-gs-mobile-step')) === '2', tag + 'stepper: Next goes to step 2');
+    const focusPanel = await page.evaluate(() => document.activeElement?.getAttribute('data-gs-mobile-stepper-panel'));
     check(focusPanel === '2', tag + 'stepper: focus moves to the shown step');
-    await page.locator('[data-gsm-stepper-goto="3"]').click();
-    check(await page.locator('[data-harness-results]').isVisible() && await page.locator('[data-gsm-stepper-next]').isHidden(), tag + 'stepper: step button opens Results, Next hidden');
-    await page.locator('[data-gsm-stepper-back]').click();
-    check((await page.locator('[data-gsm-stepper]').getAttribute('data-gsm-step')) === '2', tag + 'stepper: Back returns to step 2');
-    const clipped = await page.evaluate(() => [...document.querySelectorAll('.gsm-stepper__name')].filter((n) => n.scrollWidth > n.clientWidth + 1).length);
+    await page.locator('[data-gs-mobile-stepper-goto="3"]').click();
+    check(await page.locator('[data-harness-results]').isVisible() && await page.locator('[data-gs-mobile-stepper-next]').isHidden(), tag + 'stepper: step button opens Results, Next hidden');
+    await page.locator('[data-gs-mobile-stepper-back]').click();
+    check((await page.locator('[data-gs-mobile-stepper]').getAttribute('data-gs-mobile-step')) === '2', tag + 'stepper: Back returns to step 2');
+    const clipped = await page.evaluate(() => [...document.querySelectorAll('.gs-mobile-stepper__name')].filter((n) => n.scrollWidth > n.clientWidth + 1).length);
     check(clipped === 0, tag + 'stepper: step labels not cut off');
   }
   else {
@@ -140,37 +140,37 @@ for (const [w, h] of SIZES) {
   }
 
   // Presentation deck.
-  const deckControls = await page.locator('[data-gsm-deck-controls]').isVisible();
-  const cardsVisible = await page.locator('[data-gsm-deck-track] > article:visible').count();
+  const deckControls = await page.locator('[data-gs-mobile-deck-controls]').isVisible();
+  const cardsVisible = await page.locator('[data-gs-mobile-deck-track] > article:visible').count();
   if (mobile) {
     check(deckControls && cardsVisible === 1, tag + 'deck: one card at a time (' + cardsVisible + ')');
-    await page.locator('[data-gsm-deck-next]').click();
-    check((await page.locator('[data-gsm-deck-progress]').getAttribute('aria-valuenow')) === '2', tag + 'deck: Next advances progress to 2');
-    const opts = await page.locator('[data-gsm-deck-select] option').count();
+    await page.locator('[data-gs-mobile-deck-next]').click();
+    check((await page.locator('[data-gs-mobile-deck-progress]').getAttribute('aria-valuenow')) === '2', tag + 'deck: Next advances progress to 2');
+    const opts = await page.locator('[data-gs-mobile-deck-select] option').count();
     check(opts === 3, tag + 'deck: category picker lists All + 2 categories (' + opts + ')');
-    await page.selectOption('[data-gsm-deck-select]', 'beta');
-    const beta = await page.locator('[data-gsm-deck-track] > article:visible').allTextContents();
-    check(beta.length === 1 && /Beta card 1/.test(beta[0]) && (await page.locator('[data-gsm-deck-progress]').getAttribute('aria-valuemax')) === '2', tag + 'deck: category filter shows Beta card 1 of 2');
-    await page.selectOption('[data-gsm-deck-select]', '');
+    await page.selectOption('[data-gs-mobile-deck-select]', 'beta');
+    const beta = await page.locator('[data-gs-mobile-deck-track] > article:visible').allTextContents();
+    check(beta.length === 1 && /Beta card 1/.test(beta[0]) && (await page.locator('[data-gs-mobile-deck-progress]').getAttribute('aria-valuemax')) === '2', tag + 'deck: category filter shows Beta card 1 of 2');
+    await page.selectOption('[data-gs-mobile-deck-select]', '');
     // Swipe left on the card.
-    const box = await page.locator('[data-gsm-deck-track]').boundingBox();
+    const box = await page.locator('[data-gs-mobile-deck-track]').boundingBox();
     const cx = box.x + box.width / 2;
     const cy = box.y + box.height / 2;
     await page.evaluate(([x, y]) => {
-      const t = document.querySelector('[data-gsm-deck-track]');
+      const t = document.querySelector('[data-gs-mobile-deck-track]');
       const mk = (type, cx2) => new PointerEvent(type, { bubbles: true, pointerType: 'touch', clientX: cx2, clientY: y, button: 0 });
       t.dispatchEvent(mk('pointerdown', x + 80));
       t.dispatchEvent(mk('pointerup', x - 80));
     }, [cx, cy]);
-    check((await page.locator('[data-gsm-deck-progress]').getAttribute('aria-valuenow')) === '2', tag + 'deck: swipe left moves to the next card');
+    check((await page.locator('[data-gs-mobile-deck-progress]').getAttribute('aria-valuenow')) === '2', tag + 'deck: swipe left moves to the next card');
   }
   else {
     check(!deckControls && cardsVisible === 5, tag + 'deck: desktop shows all 5 cards');
   }
 
   // Key-value cards.
-  const rowDisplay = await page.evaluate(() => getComputedStyle(document.querySelector('.gsm-kv tbody tr')).display);
-  const label = await page.evaluate(() => getComputedStyle(document.querySelector('.gsm-kv tbody td'), '::before').content);
+  const rowDisplay = await page.evaluate(() => getComputedStyle(document.querySelector('.gs-mobile-kv tbody tr')).display);
+  const label = await page.evaluate(() => getComputedStyle(document.querySelector('.gs-mobile-kv tbody td'), '::before').content);
   if (mobile) {
     check(rowDisplay === 'block' && /Year/.test(label), tag + 'kv: rows become cards with column labels (' + rowDisplay + ', ' + label + ')');
   }
@@ -179,22 +179,22 @@ for (const [w, h] of SIZES) {
   }
 
   // Fit viewport.
-  const tools = await page.locator('[data-gsm-fit-tools]').isVisible();
+  const tools = await page.locator('[data-gs-mobile-fit-tools]').isVisible();
   if (mobile) {
     const svg = await page.locator('[data-harness-svg]').boundingBox();
-    const frame = await page.locator('[data-gsm-fit-frame]').boundingBox();
+    const frame = await page.locator('[data-gs-mobile-fit-frame]').boundingBox();
     check(tools && svg.width <= frame.width + 1, tag + 'fit: SVG fitted to frame width (' + Math.round(svg.width) + ' <= ' + Math.round(frame.width) + ')');
-    const before = await page.evaluate(() => document.querySelector('[data-gsm-fit]').gsMobileFitViewport.scale());
-    await page.locator('[data-gsm-zoom="in"]').click();
-    const after = await page.evaluate(() => document.querySelector('[data-gsm-fit]').gsMobileFitViewport.scale());
+    const before = await page.evaluate(() => document.querySelector('[data-gs-mobile-fit]').gsMobileUiFitViewport.scale());
+    await page.locator('[data-gs-mobile-zoom="in"]').click();
+    const after = await page.evaluate(() => document.querySelector('[data-gs-mobile-fit]').gsMobileUiFitViewport.scale());
     check(after > before, tag + 'fit: Zoom in increases scale (' + before.toFixed(3) + ' -> ' + after.toFixed(3) + ')');
     check((await overflow(page)) <= 0, tag + 'fit: zoomed frame does not widen the page');
-    await page.locator('[data-gsm-zoom="fit"]').click();
-    const fit = await page.evaluate(() => document.querySelector('[data-gsm-fit]').gsMobileFitViewport.scale());
+    await page.locator('[data-gs-mobile-zoom="fit"]').click();
+    const fit = await page.evaluate(() => document.querySelector('[data-gs-mobile-fit]').gsMobileUiFitViewport.scale());
     check(Math.abs(fit - before) < 0.001, tag + 'fit: Fit returns to fit-to-width');
-    await page.locator('[data-gsm-zoom="in"]').focus();
+    await page.locator('[data-gs-mobile-zoom="in"]').focus();
     await page.keyboard.press('+');
-    const kb = await page.evaluate(() => document.querySelector('[data-gsm-fit]').gsMobileFitViewport.scale());
+    const kb = await page.evaluate(() => document.querySelector('[data-gs-mobile-fit]').gsMobileUiFitViewport.scale());
     check(kb > fit, tag + 'fit: + key zooms in');
     await page.keyboard.press('0');
   }
@@ -204,13 +204,13 @@ for (const [w, h] of SIZES) {
   }
 
   // Form sheet.
-  const toggle = await page.locator('[data-gsm-sheet-toggle]').isVisible();
+  const toggle = await page.locator('[data-gs-mobile-sheet-toggle]').isVisible();
   if (mobile) {
-    const pos = await page.evaluate(() => getComputedStyle(document.querySelector('[data-gsm-sheet]')).position);
-    check(toggle && pos === 'fixed' && !(await page.locator('[data-gsm-sheet-panel]').isVisible()), tag + 'sheet: fixed bottom toggle, collapsed on load');
-    await page.locator('[data-gsm-sheet-toggle]').click();
-    check((await page.locator('[data-gsm-sheet-toggle]').getAttribute('aria-expanded')) === 'true' && await page.locator('[data-gsm-sheet-action]').isVisible(), tag + 'sheet: opens with sticky primary action');
-    const actionBox = await page.locator('[data-gsm-sheet-action]').boundingBox();
+    const pos = await page.evaluate(() => getComputedStyle(document.querySelector('[data-gs-mobile-sheet]')).position);
+    check(toggle && pos === 'fixed' && !(await page.locator('[data-gs-mobile-sheet-panel]').isVisible()), tag + 'sheet: fixed bottom toggle, collapsed on load');
+    await page.locator('[data-gs-mobile-sheet-toggle]').click();
+    check((await page.locator('[data-gs-mobile-sheet-toggle]').getAttribute('aria-expanded')) === 'true' && await page.locator('[data-gs-mobile-sheet-action]').isVisible(), tag + 'sheet: opens with sticky primary action');
+    const actionBox = await page.locator('[data-gs-mobile-sheet-action]').boundingBox();
     check(actionBox && actionBox.y + actionBox.height <= h + 1, tag + 'sheet: primary action is on screen');
     if (SHOTS) {
       fs.mkdirSync(SHOTS, { recursive: true });
@@ -218,13 +218,13 @@ for (const [w, h] of SIZES) {
     }
     await page.locator('#harness-field-1').focus();
     await page.keyboard.press('Escape');
-    const back = await page.evaluate(() => document.activeElement?.hasAttribute('data-gsm-sheet-toggle'));
-    check((await page.locator('[data-gsm-sheet]').getAttribute('data-gsm-open')) === 'false' && back, tag + 'sheet: Escape collapses and returns focus to the toggle');
-    const dialogs = await page.locator('[data-gsm-sheet][role="dialog"], dialog.gsm-sheet').count();
+    const back = await page.evaluate(() => document.activeElement?.hasAttribute('data-gs-mobile-sheet-toggle'));
+    check((await page.locator('[data-gs-mobile-sheet]').getAttribute('data-gs-mobile-open')) === 'false' && back, tag + 'sheet: Escape collapses and returns focus to the toggle');
+    const dialogs = await page.locator('[data-gs-mobile-sheet][role="dialog"], dialog.gs-mobile-sheet').count();
     check(dialogs === 0, tag + 'sheet: not a dialog, so popup window controls (#1036) do not add window buttons');
   }
   else {
-    check(!toggle && await page.locator('#harness-field-6').isVisible() && await page.locator('[data-gsm-sheet-action]').isVisible(), tag + 'sheet: desktop shows fields and action inline, no toggle');
+    check(!toggle && await page.locator('#harness-field-6').isVisible() && await page.locator('[data-gs-mobile-sheet-action]').isVisible(), tag + 'sheet: desktop shows fields and action inline, no toggle');
   }
 
   const small = await smallTargets(page);
@@ -248,7 +248,7 @@ for (const [w, h] of SIZES) {
   const login = loginUrl();
   if (login) await page.goto(login, { waitUntil: 'networkidle' });
   await page.goto(BASE + '/admin/gs-mobile-ui-harness', { waitUntil: 'networkidle' });
-  const d = await page.evaluate(() => getComputedStyle(document.querySelector('.gsm-sheet__chevron')).transitionDuration);
+  const d = await page.evaluate(() => getComputedStyle(document.querySelector('.gs-mobile-sheet__chevron')).transitionDuration);
   check(parseFloat(d) === 0, 'prefers-reduced-motion: chevron transition is ' + d);
   await ctx.close();
 }

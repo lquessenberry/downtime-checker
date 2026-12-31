@@ -2,41 +2,41 @@
  * Mobile segmented tabs (Mobile UI 1/8). Above 800px the tab list is hidden
  * and every panel shows in order.
  */
-.gsm-tabs {
+.gs-mobile-tabs {
   min-width: 0;
   max-width: 100%;
 }
 
-.gsm-tabs__list {
+.gs-mobile-tabs__list {
   display: none;
 }
 
 @media (max-width: 800px) {
-  .gsm-tabs {
+  .gs-mobile-tabs {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    color: var(--gsm-text);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-tabs__list {
+  .gs-mobile-tabs__list {
     display: flex;
     gap: 4px;
     padding: 4px;
-    border: 1px solid var(--gsm-line);
-    border-radius: var(--gsm-radius-btn);
-    background: var(--gsm-surface);
+    border: 1px solid var(--gs-mobile-line);
+    border-radius: var(--gs-mobile-radius-btn);
+    background: var(--gs-mobile-surface);
   }
 
-  .gsm-tabs__tab {
+  .gs-mobile-tabs__tab {
     flex: 1 1 0;
     min-width: 0;
-    min-height: var(--gsm-tap);
+    min-height: var(--gs-mobile-tap);
     padding: 6px 8px;
     border: 1px solid transparent;
-    border-radius: calc(var(--gsm-radius-btn) - 4px);
+    border-radius: calc(var(--gs-mobile-radius-btn) - 4px);
     background: transparent;
-    color: var(--gsm-muted);
+    color: var(--gs-mobile-muted);
     font: inherit;
     font-weight: 600;
     overflow: hidden;
@@ -45,19 +45,19 @@
     cursor: pointer;
   }
 
-  .gsm-tabs__tab[aria-selected="true"] {
-    border-color: var(--gsm-accent);
-    background: var(--gsm-surface-2);
-    color: var(--gsm-text);
+  .gs-mobile-tabs__tab[aria-selected="true"] {
+    border-color: var(--gs-mobile-accent);
+    background: var(--gs-mobile-surface-2);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-tabs__panel {
+  .gs-mobile-tabs__panel {
     min-width: 0;
     max-width: 100%;
-    color: var(--gsm-text);
+    color: var(--gs-mobile-text);
   }
 
-  .gsm-tabs[data-gsm-ready="true"] .gsm-tabs__panel:not(.is-gsm-active) {
+  .gs-mobile-tabs[data-gs-mobile-ready="true"] .gs-mobile-tabs__panel:not(.is-gs-mobile-active) {
     display: none;
   }
 }

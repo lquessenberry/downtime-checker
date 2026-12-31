@@ -5,19 +5,19 @@
  * Requires "administer gs app data"; not public content.
  */
 #}
-<div class="gsm-harness" data-gsm-harness>
+<div class="gs-mobile-harness" data-gs-mobile-harness>
   <h1>{{ 'Mobile UI harness'|t }}</h1>
 
-  <section class="gsm-harness__section" data-gsm-harness-section="tabs">
+  <section class="gs-mobile-harness__section" data-gs-mobile-harness-section="tabs">
     <h2>mobile-segmented-tabs</h2>
     {% embed 'gs_web_app:mobile-segmented-tabs' with { tabs_id: 'harness-tabs' } %}
-      {% block map %}<div class="gsm-harness__card" data-harness-panel="map">{{ 'Map panel'|t }}</div>{% endblock %}
-      {% block explore %}<div class="gsm-harness__card" data-harness-panel="explore">{{ 'Explore panel'|t }}</div>{% endblock %}
-      {% block details %}<div class="gsm-harness__card" data-harness-panel="details">{{ 'Details panel'|t }}</div>{% endblock %}
+      {% block map %}<div class="gs-mobile-harness__card" data-harness-panel="map">{{ 'Map panel'|t }}</div>{% endblock %}
+      {% block explore %}<div class="gs-mobile-harness__card" data-harness-panel="explore">{{ 'Explore panel'|t }}</div>{% endblock %}
+      {% block details %}<div class="gs-mobile-harness__card" data-harness-panel="details">{{ 'Details panel'|t }}</div>{% endblock %}
     {% endembed %}
   </section>
 
-  <section class="gsm-harness__section" data-gsm-harness-section="stepper">
+  <section class="gs-mobile-harness__section" data-gs-mobile-harness-section="stepper">
     <h2>mobile-sim-stepper</h2>
     {% embed 'gs_web_app:mobile-sim-stepper' with { stepper_id: 'harness-stepper' } %}
       {% block location %}
@@ -32,21 +32,21 @@
     {% endembed %}
   </section>
 
-  <section class="gsm-harness__section" data-gsm-harness-section="deck">
+  <section class="gs-mobile-harness__section" data-gs-mobile-harness-section="deck">
     <h2>mobile-presentation-deck</h2>
     {% embed 'gs_web_app:mobile-presentation-deck' with { deck_id: 'harness-deck' } %}
       {% block cards %}
         {% for i in 1..3 %}
-          <article class="gsm-harness__card" data-gsm-category="alpha" data-gsm-category-label="{{ 'Alpha'|t }}"><h3>{{ 'Alpha card @n'|t({'@n': i}) }}</h3><p>{{ 'Sample card text.'|t }}</p></article>
+          <article class="gs-mobile-harness__card" data-gs-mobile-category="alpha" data-gs-mobile-category-label="{{ 'Alpha'|t }}"><h3>{{ 'Alpha card @n'|t({'@n': i}) }}</h3><p>{{ 'Sample card text.'|t }}</p></article>
         {% endfor %}
         {% for i in 1..2 %}
-          <article class="gsm-harness__card" data-gsm-category="beta" data-gsm-category-label="{{ 'Beta'|t }}"><h3>{{ 'Beta card @n'|t({'@n': i}) }}</h3><p>{{ 'Sample card text.'|t }}</p></article>
+          <article class="gs-mobile-harness__card" data-gs-mobile-category="beta" data-gs-mobile-category-label="{{ 'Beta'|t }}"><h3>{{ 'Beta card @n'|t({'@n': i}) }}</h3><p>{{ 'Sample card text.'|t }}</p></article>
         {% endfor %}
       {% endblock %}
     {% endembed %}
   </section>
 
-  <section class="gsm-harness__section" data-gsm-harness-section="kv">
+  <section class="gs-mobile-harness__section" data-gs-mobile-harness-section="kv">
     <h2>mobile-kv-cards</h2>
     {% embed 'gs_web_app:mobile-kv-cards' with { label: 'Sample table'|t } %}
       {% block table %}
@@ -62,7 +62,7 @@
     {% endembed %}
   </section>
 
-  <section class="gsm-harness__section" data-gsm-harness-section="fit">
+  <section class="gs-mobile-harness__section" data-gs-mobile-harness-section="fit">
     <h2>mobile-fit-viewport</h2>
     {% embed 'gs_web_app:mobile-fit-viewport' with { label: 'Sample map'|t } %}
       {% block content %}
@@ -76,7 +76,7 @@
     {% endembed %}
   </section>
 
-  <section class="gsm-harness__section" data-gsm-harness-section="sheet">
+  <section class="gs-mobile-harness__section" data-gs-mobile-harness-section="sheet">
     <h2>mobile-form-sheet</h2>
     {% embed 'gs_web_app:mobile-form-sheet' with { sheet_id: 'harness-sheet', title: 'Simulator settings'|t, action_label: 'Run simulation'|t } %}
       {% block fields %}

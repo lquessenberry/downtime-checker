@@ -6,8 +6,8 @@
  * collapses an open sheet and returns focus to the toggle. On desktop the
  * sheet markup stays in normal flow and nothing is changed.
  *
- * API: element.gsMobileFormSheet.open(), .close().
- * Events: "gsm-sheet-toggle" (bubbles) with detail { open }.
+ * API: element.gsMobileUiFormSheet.open(), .close().
+ * Events: "gs-mobile-sheet-toggle" (bubbles) with detail { open }.
  */
 (function (Drupal, once) {
   'use strict';
@@ -19,21 +19,21 @@
   }
 
   function setOpen(sheet, open, focusToggle) {
-    var toggle = sheet.querySelector('[data-gsm-sheet-toggle]');
-    sheet.setAttribute('data-gsm-open', open ? 'true' : 'false');
+    var toggle = sheet.querySelector('[data-gs-mobile-sheet-toggle]');
+    sheet.setAttribute('data-gs-mobile-open', open ? 'true' : 'false');
     if (toggle) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (focusToggle) {
         toggle.focus();
       }
     }
-    sheet.dispatchEvent(new CustomEvent('gsm-sheet-toggle', { bubbles: true, detail: { open: open } }));
+    sheet.dispatchEvent(new CustomEvent('gs-mobile-sheet-toggle', { bubbles: true, detail: { open: open } }));
   }
 
-  Drupal.behaviors.gsMobileFormSheet = {
+  Drupal.behaviors.gsMobileUiFormSheet = {
     attach: function (context) {
-      once('gsm-sheet', '[data-gsm-sheet]', context).forEach(function (sheet) {
-        var toggle = sheet.querySelector('[data-gsm-sheet-toggle]');
+      once('gs-mobile-sheet', '[data-gs-mobile-sheet]', context).forEach(function (sheet) {
+        var toggle = sheet.querySelector('[data-gs-mobile-sheet-toggle]');
         if (!toggle) {
           return;
         }
@@ -41,15 +41,15 @@
           if (!isMobile()) {
             return;
           }
-          setOpen(sheet, sheet.getAttribute('data-gsm-open') !== 'true', false);
+          setOpen(sheet, sheet.getAttribute('data-gs-mobile-open') !== 'true', false);
         });
         sheet.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && isMobile() && sheet.getAttribute('data-gsm-open') === 'true') {
+          if (e.key === 'Escape' && isMobile() && sheet.getAttribute('data-gs-mobile-open') === 'true') {
             e.stopPropagation();
             setOpen(sheet, false, true);
           }
         });
-        sheet.gsMobileFormSheet = {
+        sheet.gsMobileUiFormSheet = {
           open: function () { setOpen(sheet, true, false); },
           close: function () { setOpen(sheet, false, false); }
         };

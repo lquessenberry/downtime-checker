@@ -2,18 +2,18 @@
  * Mobile form sheet (Mobile UI 1/8). Desktop (above 800px) is untouched: the
  * toggle is hidden and the panel and action stay in normal flow.
  */
-.gsm-sheet {
+.gs-mobile-sheet {
   min-width: 0;
   max-width: 100%;
-  color: var(--gsm-text);
+  color: var(--gs-mobile-text);
 }
 
-.gsm-sheet__toggle {
+.gs-mobile-sheet__toggle {
   display: none;
 }
 
 @media (max-width: 800px) {
-  .gsm-sheet {
+  .gs-mobile-sheet {
     position: fixed;
     left: 0;
     right: 0;
@@ -22,34 +22,34 @@
     display: flex;
     flex-direction: column;
     max-height: calc(100dvh - 56px);
-    background: var(--gsm-surface);
-    color: var(--gsm-text);
-    border-top: 1px solid var(--gsm-line-strong);
-    border-radius: var(--gsm-radius) var(--gsm-radius) 0 0;
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
+    border-top: 1px solid var(--gs-mobile-line-strong);
+    border-radius: var(--gs-mobile-radius) var(--gs-mobile-radius) 0 0;
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
-    padding-bottom: var(--gsm-safe-bottom);
+    padding-bottom: var(--gs-mobile-safe-bottom);
     overflow: hidden;
   }
 
-  .gsm-sheet__toggle {
+  .gs-mobile-sheet__toggle {
     position: relative;
     display: flex;
     flex: none;
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: var(--gsm-tap);
+    min-height: var(--gs-mobile-tap);
     padding: 10px 16px 8px;
     border: 0;
-    background: var(--gsm-surface);
-    color: var(--gsm-text);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
     font: inherit;
     font-weight: 600;
     text-align: left;
     cursor: pointer;
   }
 
-  .gsm-sheet__grip {
+  .gs-mobile-sheet__grip {
     position: absolute;
     top: 4px;
     left: 50%;
@@ -57,16 +57,16 @@
     height: 4px;
     margin-left: -20px;
     border-radius: 2px;
-    background: var(--gsm-line-strong);
+    background: var(--gs-mobile-line-strong);
   }
 
-  .gsm-sheet__title {
+  .gs-mobile-sheet__title {
     flex: 1 1 auto;
     min-width: 0;
     overflow-wrap: anywhere;
   }
 
-  .gsm-sheet__chevron {
+  .gs-mobile-sheet__chevron {
     flex: none;
     width: 10px;
     height: 10px;
@@ -74,26 +74,26 @@
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     transform: rotate(-135deg);
-    transition: transform var(--gsm-motion) ease;
+    transition: transform var(--gs-mobile-motion) ease;
   }
 
-  .gsm-sheet[data-gsm-open="true"] .gsm-sheet__chevron {
+  .gs-mobile-sheet[data-gs-mobile-open="true"] .gs-mobile-sheet__chevron {
     margin-top: -4px;
     transform: rotate(45deg);
   }
 
-  .gsm-sheet__panel {
+  .gs-mobile-sheet__panel {
     display: flex;
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
   }
 
-  .gsm-sheet[data-gsm-open="false"] .gsm-sheet__panel {
+  .gs-mobile-sheet[data-gs-mobile-open="false"] .gs-mobile-sheet__panel {
     display: none;
   }
 
-  .gsm-sheet__body {
+  .gs-mobile-sheet__body {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
@@ -102,31 +102,31 @@
     padding: 8px 16px 12px;
   }
 
-  .gsm-sheet__body input,
-  .gsm-sheet__body select,
-  .gsm-sheet__body textarea {
+  .gs-mobile-sheet__body input,
+  .gs-mobile-sheet__body select,
+  .gs-mobile-sheet__body textarea {
     max-width: 100%;
     box-sizing: border-box;
     font-size: 16px;
   }
 
-  .gsm-sheet__actions {
+  .gs-mobile-sheet__actions {
     position: sticky;
     bottom: 0;
     flex: none;
     display: flex;
     gap: 8px;
     padding: 10px 16px;
-    background: var(--gsm-surface);
-    border-top: 1px solid var(--gsm-line);
+    background: var(--gs-mobile-surface);
+    border-top: 1px solid var(--gs-mobile-line);
   }
 
-  .gsm-sheet__actions:empty {
+  .gs-mobile-sheet__actions:empty {
     display: none;
   }
 
-  .gsm-sheet__actions > * {
+  .gs-mobile-sheet__actions > * {
     flex: 1 1 auto;
-    min-height: var(--gsm-tap);
+    min-height: var(--gs-mobile-tap);
   }
 }

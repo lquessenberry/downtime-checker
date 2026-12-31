@@ -7,8 +7,8 @@
  * live region announces the step. Above 800px every panel is shown and the
  * controls are hidden by CSS.
  *
- * API: element.gsMobileSimStepper.go(n), .next(), .back(), .current().
- * Events: "gsm-step-change" (bubbles) with detail { step }.
+ * API: element.gsMobileUiSimStepper.go(n), .next(), .back(), .current().
+ * Events: "gs-mobile-step-change" (bubbles) with detail { step }.
  */
 (function (Drupal, once) {
   'use strict';
@@ -16,22 +16,22 @@
   var MOBILE = '(max-width: 800px)';
 
   function setup(root) {
-    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-gsm-stepper-panel]'));
-    var steps = Array.prototype.slice.call(root.querySelectorAll('[data-gsm-stepper-goto]'));
-    var back = root.querySelector('[data-gsm-stepper-back]');
-    var next = root.querySelector('[data-gsm-stepper-next]');
-    var status = root.querySelector('[data-gsm-stepper-status]');
-    var current = parseInt(root.getAttribute('data-gsm-step'), 10) || 1;
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-gs-mobile-stepper-panel]'));
+    var steps = Array.prototype.slice.call(root.querySelectorAll('[data-gs-mobile-stepper-goto]'));
+    var back = root.querySelector('[data-gs-mobile-stepper-back]');
+    var next = root.querySelector('[data-gs-mobile-stepper-next]');
+    var status = root.querySelector('[data-gs-mobile-stepper-status]');
+    var current = parseInt(root.getAttribute('data-gs-mobile-step'), 10) || 1;
 
     function show(n, focus) {
       n = Math.max(1, Math.min(panels.length, n));
       current = n;
-      root.setAttribute('data-gsm-step', String(n));
+      root.setAttribute('data-gs-mobile-step', String(n));
       panels.forEach(function (p) {
-        p.classList.toggle('is-gsm-active', parseInt(p.getAttribute('data-gsm-stepper-panel'), 10) === n);
+        p.classList.toggle('is-gs-mobile-active', parseInt(p.getAttribute('data-gs-mobile-stepper-panel'), 10) === n);
       });
       steps.forEach(function (b) {
-        if (parseInt(b.getAttribute('data-gsm-stepper-goto'), 10) === n) {
+        if (parseInt(b.getAttribute('data-gs-mobile-stepper-goto'), 10) === n) {
           b.setAttribute('aria-current', 'step');
         }
         else {
@@ -46,7 +46,7 @@
       }
       if (focus) {
         if (status) {
-          var labelEl = steps[n - 1] ? steps[n - 1].querySelector('.gsm-stepper__name') : null;
+          var labelEl = steps[n - 1] ? steps[n - 1].querySelector('.gs-mobile-stepper__name') : null;
           status.textContent = Drupal.t('Step @n of @total: @name', {
             '@n': n,
             '@total': panels.length,
@@ -57,12 +57,12 @@
           panels[n - 1].focus();
         }
       }
-      root.dispatchEvent(new CustomEvent('gsm-step-change', { bubbles: true, detail: { step: n } }));
+      root.dispatchEvent(new CustomEvent('gs-mobile-step-change', { bubbles: true, detail: { step: n } }));
     }
 
     steps.forEach(function (b) {
       b.addEventListener('click', function () {
-        show(parseInt(b.getAttribute('data-gsm-stepper-goto'), 10), true);
+        show(parseInt(b.getAttribute('data-gs-mobile-stepper-goto'), 10), true);
       });
     });
     if (back) {
@@ -77,19 +77,19 @@
         show(current + 1, true);
       });
     }
-    root.gsMobileSimStepper = {
+    root.gsMobileUiSimStepper = {
       go: function (n) { show(n, false); },
       next: function () { show(current + 1, false); },
       back: function () { show(current - 1, false); },
       current: function () { return current; }
     };
-    root.setAttribute('data-gsm-ready', 'true');
+    root.setAttribute('data-gs-mobile-ready', 'true');
     show(current, false);
   }
 
-  Drupal.behaviors.gsMobileSimStepper = {
+  Drupal.behaviors.gsMobileUiSimStepper = {
     attach: function (context) {
-      once('gsm-stepper', '[data-gsm-stepper]', context).forEach(setup);
+      once('gs-mobile-stepper', '[data-gs-mobile-stepper]', context).forEach(setup);
     }
   };
 })(Drupal, once);
