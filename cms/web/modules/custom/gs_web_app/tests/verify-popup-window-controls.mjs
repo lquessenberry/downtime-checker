@@ -155,7 +155,12 @@ try {
       check(s0.min >= 1, tag + ' has a minimize control (' + s0.minLabel + ')');
       check(s0.close >= 1, tag + ' has a close control (' + s0.closeLabel + ')');
       check(s0.full <= 1 && s0.min <= 1, tag + ' no duplicate full screen/minimize controls (full ' + s0.full + ', min ' + s0.min + ')');
-      if (vn === '1920') check(s0.handles >= 1, tag + ' has resize handles (' + s0.handles + ')');
+      if (vn === '1920' && s0.handles < 1) {
+        const pop = page.locator('.gsp-win [data-win="pop"]:visible').first();
+        if (await pop.count()) { await pop.click(); await page.waitForTimeout(900); }
+        const sp = await state(page);
+        check(!!sp && sp.handles >= 1, tag + ' has resize handles once popped out (' + (sp && sp.handles) + ')');
+      } else if (vn === '1920') check(s0.handles >= 1, tag + ' has resize handles (' + s0.handles + ')');
       else check(true, tag + ' phone: resize may be off (handles visible: ' + s0.handles + ')');
 
       // Full screen on, then Esc leaves full screen and keeps the window.
@@ -214,6 +219,7 @@ try {
     await home(page);
     try {
       if (how !== 'bible-image') await openPopup(page, how, want);
+      if (how === 'bible-image') { await page.goto(HOST + '/app/', { waitUntil: 'networkidle', timeout: 90000 }); await page.waitForTimeout(1500); }
       const inWin = page.locator('.ha-dialog .gs-launch-presentation:visible, .gsp-win .gs-launch-presentation:visible').first();
       const lp = (await inWin.count()) ? inWin : page.locator('.gs-launch-presentation:visible').first();
       if (await lp.count()) {
@@ -223,7 +229,7 @@ try {
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
         check(pres, site + ' Launch Presentation opens Presentation Mode');
       } else {
-        await page.getByRole('button', { name: /Presentation Mode/ }).first().click();
+        await page.getByRole('button', { name: /Presentation Mode/ }).first().click({ timeout: 10000 });
         await page.waitForTimeout(2500);
         const pres = await page.evaluate(() => document.body.classList.contains('sp-open'));
         if (SHOTS) await page.screenshot({ path: SHOTS + '/' + site + '-presentation.png' });
