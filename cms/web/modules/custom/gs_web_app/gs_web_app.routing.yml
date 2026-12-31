@@ -51,16 +51,3 @@ gs_web_app.genealogy_people:
   methods: [GET, HEAD]
   requirements:
     _access: 'TRUE'
-
-# Test-only harness for the mobile SDC foundation (Mobile UI 1/8).
-gs_web_app.mobile_ui_harness:
-  path: '/admin/gs-mobile-ui-harness'
-  defaults:
-    _controller: '\Drupal\gs_web_app\Controller\MobileUiHarnessController::page'
-    _title: 'Mobile UI harness'
-  methods: [GET, HEAD]
-  requirements:
-    _permission: 'administer gs app data'
-  options:
-    _admin_route: FALSE
-    no_cache: TRUE

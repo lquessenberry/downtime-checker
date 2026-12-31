@@ -29,7 +29,7 @@ final class MobileViewportHooks {
   public function pageAttachmentsAlter(array &$attachments): void {
     $route = (string) \Drupal::routeMatch()->getRouteName();
     $path = \Drupal::request()->getPathInfo();
-    $is_app = $route === 'gs_web_app.app' || $route === 'gs_web_app.mobile_ui_harness' || $path === '/app' || str_starts_with($path, '/app/');
+    $is_app = $route === 'gs_web_app.app' || $path === '/app' || str_starts_with($path, '/app/');
     if (!$is_app) {
       return;
     }

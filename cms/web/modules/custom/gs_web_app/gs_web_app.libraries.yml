@@ -391,19 +391,6 @@ mobile_fit_viewport:
     - core/once
     - gs_web_app/mobile_tokens
 
-mobile_harness:
-  version: '1.0.0'
-  css:
-    component:
-      css/mobile-harness.css: {}
-  dependencies:
-    - gs_web_app/mobile_form_sheet
-    - gs_web_app/mobile_sim_stepper
-    - gs_web_app/mobile_segmented_tabs
-    - gs_web_app/mobile_presentation_deck
-    - gs_web_app/mobile_kv_cards
-    - gs_web_app/mobile_fit_viewport
-
 mobile_bible_study:
   version: '1.0.0'
   css:
