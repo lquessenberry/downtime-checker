@@ -9,7 +9,7 @@ use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Verifies the Joseph in Egypt study route, seed content and idempotent seeding.
+ * Verifies the Joseph in Egypt study route, seed and idempotent seeding.
  */
 #[Group('gs_web_app')]
 final class JosephInEgyptStudyTest extends KernelTestBase {
@@ -72,7 +72,11 @@ final class JosephInEgyptStudyTest extends KernelTestBase {
     $questions = array_filter($seed['steps'][8]['blocks'], static fn (array $b) => $b['t'] === 'item');
     $this->assertCount(5, $questions);
     $names = implode(' | ', array_column($seed['places'], 'name'));
-    foreach (['Hebron', 'Shechem', 'Dothan', 'Route to Egypt', 'Potiphar', 'prison', 'On (Heliopolis)', 'Goshen', 'bones buried'] as $place) {
+    $expected = [
+      'Hebron', 'Shechem', 'Dothan', 'Route to Egypt', 'Potiphar',
+      'prison', 'On (Heliopolis)', 'Goshen', 'bones buried',
+    ];
+    foreach ($expected as $place) {
       $this->assertStringContainsString($place, $names);
     }
     // Map stops are stored in earliest-date order.
