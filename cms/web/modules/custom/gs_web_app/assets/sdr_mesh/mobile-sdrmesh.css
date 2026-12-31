@@ -56,6 +56,15 @@
 
   .gs-web-app-shell--sdr-mesh .card .card-heading {
     padding-top: 12px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  /* Title on its own line so long names are not squeezed beside the switch. */
+  .gs-web-app-shell--sdr-mesh .card .card-heading h3 {
+    flex: 1 0 100%;
+    min-height: 0;
+    overflow-wrap: break-word;
   }
 
   .gs-web-app-shell--sdr-mesh .card .card-actions {
@@ -68,6 +77,7 @@
 
   .gs-web-app-shell--sdr-mesh .card .card-actions > * {
     min-width: 0;
+    overflow-wrap: normal;
     white-space: normal;
     padding-left: 6px;
     padding-right: 6px;
