@@ -45,6 +45,44 @@
     }).join("") + "</div>";
   }
 
+
+  function presFigure(o, cls) {
+    if (!o || !o.image) return "";
+    return '<figure class="' + cls + '"><img src="' + escHtml(o.image) + '" alt="' + escHtml(o.alt || o.caption || o.name || o.title || "") + '"' +
+      (o.width && o.height ? ' width="' + Number(o.width) + '" height="' + Number(o.height) + '"' : "") +
+      ' loading="lazy" decoding="async">' + (o.caption ? "<figcaption>" + escHtml(o.caption) + "</figcaption>" : "") + "</figure>";
+  }
+  function presParas(list) {
+    return (Array.isArray(list) ? list : []).map(function (t) { return "<p>" + escHtml(t) + "</p>"; }).join("");
+  }
+  function timelineHtml(tl) {
+    var steps = tl && Array.isArray(tl.steps) ? tl.steps : [];
+    if (!steps.length) return "";
+    return '<section class="gwh-pres-timeline" data-timeline><h3 class="gwh-pres-section-title">' + escHtml(tl.title || "Timeline") + "</h3>" +
+      '<div class="gwh-pres-timeline-steps">' + steps.map(function (s, i) {
+        return '<div class="gwh-pres-timeline-step" data-timeline-step' + (i ? " hidden" : "") + ">" +
+          (s.date ? '<p class="gwh-pres-timeline-date">' + escHtml(s.date) + "</p>" : "") +
+          (s.title ? "<h4>" + escHtml(s.title) + "</h4>" : "") + presParas(s.text) + "</div>";
+      }).join("") + "</div>" +
+      '<div class="gwh-pres-timeline-nav"><button type="button" data-timeline-prev disabled>\u2190 Earlier</button>' +
+      '<span data-timeline-pos aria-live="polite">1 / ' + steps.length + "</span>" +
+      '<button type="button" data-timeline-next' + (steps.length < 2 ? " disabled" : "") + ">Later \u2192</button></div></section>";
+  }
+  function topicsHtml(topics) {
+    if (!Array.isArray(topics) || !topics.length) return "";
+    return '<div class="gwh-pres-topics" data-detail-topics><h3 class="gwh-pres-section-title">More about the campaign</h3>' + topics.map(function (t) {
+      return '<details class="gwh-pres-topic"><summary>' + escHtml(t.title || "") + "</summary><div>" + presFigure(t, "gwh-pres-section-figure") + presParas(t.text) + "</div></details>";
+    }).join("") + "</div>";
+  }
+  function peopleHtml(people) {
+    var items = people && Array.isArray(people.items) ? people.items : [];
+    if (!items.length) return "";
+    return '<section class="gwh-pres-people" data-detail-people><h3 class="gwh-pres-section-title">' + escHtml(people.title || "People") + "</h3>" +
+      '<div class="gwh-pres-people-grid">' + items.map(function (p) {
+        return '<article class="gwh-pres-person">' + presFigure(p, "gwh-pres-person-figure") + "<h4>" + escHtml(p.name || "") + "</h4>" +
+          (p.role ? '<p class="gwh-pres-person-role">' + escHtml(p.role) + "</p>" : "") + "<p>" + escHtml(p.bio || "") + "</p></article>";
+      }).join("") + "</div></section>";
+  }
   window.SitePresentation.init({
     siteTitle: "Global War History",
     getData: async function () {
@@ -93,9 +131,13 @@
         if (!si.era || !si.era.id) return;
         var eraData = await loadEra(si.era.id);
         var rec = eraData && eraData[si.entry.id];
-        if (rec && Array.isArray(rec.sections) && rec.sections.length) {
-          si.item.extraHtml = sectionsHtml(rec.sections);
-        }
+        if (!rec) return;
+        var html = "";
+        if (Array.isArray(rec.sections) && rec.sections.length) html += sectionsHtml(rec.sections);
+        if (rec.timeline) html += timelineHtml(rec.timeline);
+        if (rec.people) html += peopleHtml(rec.people);
+        if (Array.isArray(rec.topics) && rec.topics.length) html += topicsHtml(rec.topics);
+        if (html) si.item.extraHtml = html;
       }));
       return { categories: categories, items: items };
     },
