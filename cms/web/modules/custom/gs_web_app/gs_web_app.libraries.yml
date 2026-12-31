@@ -261,3 +261,14 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+
+gbh_life_of_moses:
+  version: '1.0.0'
+  css:
+    component:
+      components/gbh-life-of-moses/gbh-life-of-moses.css: {}
+  js:
+    components/gbh-life-of-moses/gbh-life-of-moses.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/leaflet
