@@ -661,7 +661,15 @@
       if (state.layersBtn) {
         state.layersBtn.setAttribute('aria-expanded', state.panelOpen ? 'true' : 'false');
       }
-      if (state.panelOpen) renderList();
+      if (state.panelOpen) {
+        renderList();
+        if (!isPhone() && state.panel) {
+          var rect = state.panel.getBoundingClientRect();
+          if (rect.top < 88) {
+            window.scrollBy({ top: rect.top - 104, behavior: 'auto' });
+          }
+        }
+      }
     }
 
     function minimizePanel() {
@@ -687,19 +695,22 @@
 
     function renderList() {
       var groups = getGroupsData();
-      var totalLayers = 0;
-      var activeLayers = 0;
+      var seenTotal = new Set();
+      var seenActive = new Set();
       var activePlaces = 0;
 
       groups.forEach(function (g) {
         (g.layers || []).forEach(function (l) {
-          totalLayers++;
-          if (l.active) {
-            activeLayers++;
+          var lid = String(l.id);
+          seenTotal.add(lid);
+          if (l.active && !seenActive.has(lid)) {
+            seenActive.add(lid);
             if (typeof l.count === 'number' && l.count > 0) activePlaces += l.count;
           }
         });
       });
+      var totalLayers = seenTotal.size;
+      var activeLayers = seenActive.size;
 
       if (state.layersBtn) {
         var cEl = state.layersBtn.querySelector('[data-gs-layers-count]');
@@ -909,7 +920,7 @@
 
       state.panel = cloneTpl('panel');
       if (state.panel) {
-        mapWrap.appendChild(state.panel);
+        document.body.appendChild(state.panel);
         bindResizeHandle(state.panel);
 
         state.panel.addEventListener('click', function (ev) {
@@ -956,7 +967,7 @@
 
       state.minPill = cloneTpl('min-pill');
       if (state.minPill) {
-        mapWrap.appendChild(state.minPill);
+        document.body.appendChild(state.minPill);
         state.minPill.addEventListener('click', function () {
           setPanelOpen(true);
         });

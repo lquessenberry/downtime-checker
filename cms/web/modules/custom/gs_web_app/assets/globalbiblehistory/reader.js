@@ -543,7 +543,7 @@ function feature(id,image){
  return '<article class="feature'+(on?' is-on':'')+'" data-gbh-card="'+esc(id)+'"><a class="feature-link" href="'+layerHash(id)+'">'+picture+'</a><div class="feature-body"><a class="feature-title-link" href="'+layerHash(id)+'"><span class="eyebrow">'+esc(cat(l.category)?.label||'')+'</span><h3>'+esc(l.name)+'</h3><p>'+esc(short(l.desc,150))+'</p></a>'+actions+'</div></article>';
 }
 function syncHomeCards(){
- $('[data-gbh-play-2d]').forEach(btn=>{
+ document.querySelectorAll('[data-gbh-play-2d]').forEach(btn=>{
   const id=btn.getAttribute('data-gbh-play-2d');
   const on=homeActiveLayers.has(id);
   btn.classList.toggle('is-on',on);
@@ -661,12 +661,12 @@ async function initHomeMap(){
    setTimeout(()=>{if(homeMap)homeMap.invalidateSize({animate:false});},80);
   });
  }
- $('#map-panel [data-basemap]').forEach(btn=>{
+ document.querySelectorAll('#map-panel [data-basemap]').forEach(btn=>{
   btn.addEventListener('click',()=>{
    const bid=btn.getAttribute('data-basemap');
    if(!BASEMAPS[bid])return;
    R.basemap=bid;
-   $('#map-panel [data-basemap]').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-basemap')===bid)));
+   document.querySelectorAll('#map-panel [data-basemap]').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-basemap')===bid)));
    applyHomeBasemap();
   });
  });

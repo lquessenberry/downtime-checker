@@ -411,3 +411,7 @@ html.map-fullscreen-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-fullscreen-lo
   border-color: #f3ce88;
   color: #141923;
 }
+#map-stage.map-tiled.gs-map-locked,
+#map-stage.map-tiled.gs-map-locked .leaflet-container {
+  touch-action: pan-y;
+}

@@ -121,15 +121,15 @@
 
 /* Floating Layers panel (desktop) */
 .gs-mlg-panel {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+  position: fixed;
+  top: 88px;
+  right: 18px;
   width: 390px;
-  max-width: calc(100% - 20px);
-  height: min(560px, calc(100% - 20px));
+  max-width: calc(100vw - 24px);
+  height: min(580px, calc(100vh - 108px));
   min-width: 280px;
   min-height: 260px;
-  z-index: 1250;
+  z-index: 2147482800;
   display: flex;
   flex-direction: column;
   background: rgba(13, 20, 34, 0.97);
@@ -192,6 +192,7 @@
 }
 
 .gs-mlg-win-btn {
+  scroll-margin-top: 96px;
   appearance: none;
   width: 30px;
   height: 30px;
@@ -433,10 +434,10 @@
 
 .gs-mlg-min-pill {
   appearance: none;
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 1260;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147482850;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -597,39 +598,6 @@
     border-radius: 0;
   }
 
-  .gs-mlg-sheet-handle {
-
-/* Hide map / Show map toggle button and collapsed map state */
-.gs-mlg-vis-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--gsb-border, rgba(148, 163, 184, 0.35));
-  border-radius: 9px;
-  background: var(--gsb-surface-2, #131f33);
-  color: var(--gsb-ink, #f1f5f9);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 11px;
-  min-height: 34px;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.gs-mlg-vis-btn.is-collapsed {
-  background: var(--gsb-accent, #c25918);
-  border-color: var(--gsb-accent, #c25918);
-  color: #ffffff;
-}
-
-.gs-mlg-vis-btn:focus-visible {
-  outline: 2px solid #f59e0b;
-  outline-offset: 2px;
-}
-
-.gs-map-body-collapsed {
-  display: none;
+.workspace, #map-section, #map-panel, .home-map-panel {
+  scroll-margin-top: 110px;
 }
