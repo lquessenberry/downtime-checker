@@ -580,7 +580,7 @@
       const jump=()=>sec.scrollIntoView({behavior:"auto",block:"start"});
       jump();
       /* Lazy pictures and the map resize can move the cards after the first jump. */
-      setTimeout(jump,350);
+      [350,900,1600].forEach(ms=>setTimeout(jump,ms));
     }
   }
 
