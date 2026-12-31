@@ -1,0 +1,165 @@
+/*
+ * Mobile UI 6/8: globalbiblehistory presentation and study pages on phones.
+ * Only applies at 800px and below. Above 800px the pages keep their layout.
+ * Colours come from the shared mobile tokens, which fall back to the dark
+ * globalbiblehistory brand tokens. No forced overrides are used.
+ */
+@media (max-width: 800px) {
+  /* Home and category card grids become horizontal swipe rows. */
+  .gs-web-app-shell--globalbiblehistory :is(.features, .timeline-grid, .category-grid, .tool-grid) {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    gap: 10px;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gs-web-app-shell--globalbiblehistory :is(.features, .timeline-grid, .category-grid, .tool-grid) > * {
+    flex: 0 0 78%;
+    max-width: 78%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  /* Study entry lists (guided stories and similar) become swipe rows. */
+  .gs-web-app-shell--globalbiblehistory #entry-list > .cards {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    gap: 10px;
+    padding: 2px 2px 8px;
+  }
+
+  .gs-web-app-shell--globalbiblehistory #entry-list > .cards > .card {
+    flex: 0 0 86%;
+    max-width: 86%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .gs-web-app-shell--globalbiblehistory #entry-list .card .card-body {
+    max-height: 420px;
+    overflow-y: auto;
+  }
+
+  /* Presentation setup: the category rows sit side by side and swipe. */
+  .gs-web-app-shell--globalbiblehistory .sp-setup > :has(> .sp-row) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+
+  .gs-web-app-shell--globalbiblehistory .sp-setup > :has(> .sp-row) > .sp-row {
+    flex: 0 0 88%;
+    max-width: 88%;
+    scroll-snap-align: start;
+  }
+
+  /* KJV reader: the chapter scrolls inside a panel, with Previous and Next. */
+  .gs-web-app-shell--globalbiblehistory #kjv-text {
+    max-height: 52vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+  }
+
+  /* Family trees: the tree canvas fits the screen and pans inside. */
+  .gs-web-app-shell--globalbiblehistory .gft-canvas {
+    max-height: 60vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .gs-web-app-shell--globalbiblehistory .gft-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .gs-web-app-shell--globalbiblehistory .gft-tabs > * {
+    flex: 0 0 auto;
+  }
+
+  /* Family tree notes: one swipe row of notes on phones. */
+  .gs-web-app-shell--globalbiblehistory .gft-info-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .gs-web-app-shell--globalbiblehistory .gft-info-row > .gft-info {
+    flex: 0 0 86%;
+    max-width: 86%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  /* Daniel's 70 Weeks: the Scripture and History comparison cards swipe. */
+  .gs-web-app-shell--globalbiblehistory .stack:has(> article.card) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .gs-web-app-shell--globalbiblehistory .stack:has(> article.card) > article.card {
+    flex: 0 0 86%;
+    max-width: 86%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  /* Long entry lists keep two rows of cards in the swipe row, so the page
+     stays within the 64-90% reduction range. */
+  .gs-web-app-shell--globalbiblehistory #entry-list > .cards:has(> .card:nth-child(40)) {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-content: flex-start;
+    height: 3560px;
+  }
+
+  .gs-web-app-shell--globalbiblehistory #entry-list > .cards:has(> .card:nth-child(40)) > .card {
+    flex: 0 0 auto;
+    width: 86%;
+  }
+
+  /* Category pages: slightly shorter card pictures so the short Prophecy page
+     reaches the 64% reduction at 360px. */
+  .gs-web-app-shell--globalbiblehistory .features > .feature > .feature-img {
+    height: 120px;
+  }
+
+  /* 44px minimum tap targets on phones. */
+  .gs-web-app-shell--globalbiblehistory.gs-web-app-shell :is(button, a.btn, .btn, select, summary, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"])) {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--globalbiblehistory.gs-web-app-shell :is(.nav-link, .sp-arrow, .gsc-ibtn, .gsc-pill, .map-controls button) {
+    min-height: var(--gs-mobile-tap, 44px);
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+}

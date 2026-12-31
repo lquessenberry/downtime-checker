@@ -79,6 +79,8 @@ app_globalbiblehistory:
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
+    - gs_web_app/mobile_tokens
+    - gs_web_app/mobile_bible_study
 
 app_noglobe:
   version: '1.0.0'
@@ -321,8 +323,6 @@ mobile_form_sheet:
   js:
     components/mobile-form-sheet/mobile-form-sheet.js: { attributes: { defer: true } }
   dependencies:
-    - core/drupal
-    - core/once
     - gs_web_app/mobile_tokens
 
 mobile_sim_stepper:
@@ -333,8 +333,6 @@ mobile_sim_stepper:
   js:
     components/mobile-sim-stepper/mobile-sim-stepper.js: { attributes: { defer: true } }
   dependencies:
-    - core/drupal
-    - core/once
     - gs_web_app/mobile_tokens
 
 mobile_segmented_tabs:
@@ -345,8 +343,6 @@ mobile_segmented_tabs:
   js:
     components/mobile-segmented-tabs/mobile-segmented-tabs.js: { attributes: { defer: true } }
   dependencies:
-    - core/drupal
-    - core/once
     - gs_web_app/mobile_tokens
 
 mobile_presentation_deck:
@@ -357,8 +353,6 @@ mobile_presentation_deck:
   js:
     components/mobile-presentation-deck/mobile-presentation-deck.js: { attributes: { defer: true } }
   dependencies:
-    - core/drupal
-    - core/once
     - gs_web_app/mobile_tokens
 
 mobile_kv_cards:
@@ -369,8 +363,6 @@ mobile_kv_cards:
   js:
     components/mobile-kv-cards/mobile-kv-cards.js: { attributes: { defer: true } }
   dependencies:
-    - core/drupal
-    - core/once
     - gs_web_app/mobile_tokens
 
 mobile_fit_viewport:
@@ -381,8 +373,6 @@ mobile_fit_viewport:
   js:
     components/mobile-fit-viewport/mobile-fit-viewport.js: { attributes: { defer: true } }
   dependencies:
-    - core/drupal
-    - core/once
     - gs_web_app/mobile_tokens
 
 mobile_harness:
@@ -397,3 +387,14 @@ mobile_harness:
     - gs_web_app/mobile_presentation_deck
     - gs_web_app/mobile_kv_cards
     - gs_web_app/mobile_fit_viewport
+
+mobile_bible_study:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-bible-study/mobile-bible-study.css: {}
+  js:
+    components/mobile-bible-study/mobile-bible-study.js: {}
+  dependencies:
+    - core/drupal
+    - gs_web_app/mobile_tokens
