@@ -1,0 +1,77 @@
+/*
+ * Mobile UI 3/8: globalsims simulator forms on phones.
+ * Only applies at 800px and below. Above 800px the panels keep their layout.
+ */
+@media (max-width: 800px) {
+  .effects-hud.gs-mobile-sim-on .gs-mobile-sim-steps {
+    min-width: 0;
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .effects-hud.gs-mobile-sim-on .gs-mobile-sim-steps__slot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .effects-hud.gs-mobile-sim-on .gs-mobile-sim-steps__slot > * {
+    max-width: 100%;
+  }
+
+  .effects-hud.gs-mobile-sim-on .gs-mobile-stepper__heading {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* 44px minimum tap targets inside simulator panels on phones. */
+  .effects-hud button,
+  .effects-hud select,
+  .effects-hud .hz-drop-btn,
+  .effects-hud .hz-seg,
+  .effects-hud .hz-tab,
+  .effects-hud .chip,
+  .effects-hud .hz-chip,
+  .effects-hud .hz-play,
+  .effects-hud .hz-linkbtn,
+  .effects-hud .effects-sound,
+  .effects-hud .effects-go,
+  .effects-hud label.hz-check,
+  .effects-hud .eq-toggle {
+    min-height: 44px;
+  }
+
+  .effects-hud .sw-ctl,
+  .effects-hud .pin-card-close,
+  .effects-hud .hz-seg,
+  .effects-hud .hz-tab,
+  .effects-hud .chip,
+  .effects-hud .hz-chip {
+    min-width: 44px;
+  }
+
+  .effects-hud input[type="range"] {
+    min-height: 44px;
+  }
+
+  .effects-hud input[type="number"],
+  .effects-hud input[type="text"],
+  .effects-hud input[type="search"] {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 800px) {
+  .gs-mobile-sim-sheet {
+    z-index: 9400;
+  }
+
+  .gs-mobile-sim-sheet.gs-mobile-sim-sheet--idle {
+    display: none;
+  }
+
+  .gs-mobile-sim-sheet .gs-mobile-stepper__name {
+    white-space: nowrap;
+  }
+}

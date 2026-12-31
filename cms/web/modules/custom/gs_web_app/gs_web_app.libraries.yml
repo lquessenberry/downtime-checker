@@ -142,6 +142,7 @@ app_globalsims:
       assets/globalsims/engine/dambreak-sim.css: {}
       assets/globalsims/engine/nuke-picker.css: {}
       assets/globalsims/web.css: {}
+      assets/globalsims/mobile-sim-forms.css: {}
   js:
     assets/globalsims/boot.js: { attributes: { defer: true } }
     assets/globalsims/map2d.js: { attributes: { defer: true } }
@@ -180,11 +181,15 @@ app_globalsims:
     assets/globalsims/engine/world-population.js: { attributes: { defer: true } }
     assets/globalsims/web.js: { attributes: { defer: true } }
     assets/globalsims/pres.js: { attributes: { defer: true } }
+    assets/globalsims/mobile-sim-forms.js: { attributes: { defer: true } }
   dependencies:
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_sim_stepper
+    - gs_web_app/mobile_form_sheet
+
 
 app_globalhistory:
   version: '1.0.0'
