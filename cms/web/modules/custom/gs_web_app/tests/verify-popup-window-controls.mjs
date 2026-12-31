@@ -90,22 +90,22 @@ async function openPopup(page, how, want) {
 
 const state = (page) => page.evaluate(() => {
   const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 40 && r.height > 16 && cs.display !== 'none' && cs.visibility !== 'hidden' && !e.hidden && (e.tagName !== 'DIALOG' || e.open); };
-  const wins = [...document.querySelectorAll('.gsp-win')].filter(vis).filter(w => !w.parentElement.closest('.gsp-win') || w.classList.contains('ha-dialog'));
+  const wins = [...document.querySelectorAll('.gspw-win')].filter(vis).filter(w => !w.parentElement.closest('.gspw-win') || w.classList.contains('ha-dialog'));
   const w = wins.sort((a, b) => b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height)[0];
   if (!w) return null;
   const r = w.getBoundingClientRect();
   const label = b => (b.getAttribute('aria-label') || b.title || b.textContent.trim());
-  const btns = [...w.querySelectorAll('button')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('.gsp-controls[hidden]'));
-  const top = btns.filter(b => b.getBoundingClientRect().top - r.top < 120 || w.classList.contains('gsp-win-min'));
+  const btns = [...w.querySelectorAll('button')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('.gspw-controls[hidden]'));
+  const top = btns.filter(b => b.getBoundingClientRect().top - r.top < 120 || w.classList.contains('gspw-win-min'));
   const full = top.filter(b => /full[\s-]*screen/i.test(label(b)) && !/map/i.test(label(b)));
   const min = top.filter(b => /minimi[sz]e|restore/i.test(label(b)));
   const close = top.filter(b => /close/i.test(label(b)) || /^[\u00d7\u2715]$/.test(b.textContent.trim()));
   const maps = [...w.querySelectorAll('.leaflet-container')].map(m => { const q = m.getBoundingClientRect(); return Math.round(q.width) + 'x' + Math.round(q.height); });
-  const isFull = w.classList.contains('gsp-win-full') || !!w.closest('.gsp-win-full') || !!(document.fullscreenElement && (document.fullscreenElement === w || document.fullscreenElement.contains(w))) ||
+  const isFull = w.classList.contains('gspw-win-full') || !!w.closest('.gspw-win-full') || !!(document.fullscreenElement && (document.fullscreenElement === w || document.fullscreenElement.contains(w))) ||
     ['gsa-popup-fs', 'ng-full', 'is-full', 'fullscreen', 'full', 'is-fullscreen', 'sw-full', 'expanded'].some(c => w.classList.contains(c)) ||
     full.some(b => /exit/i.test(label(b)) || b.getAttribute('aria-pressed') === 'true');
-  const isMin = w.classList.contains('gsp-win-min') || ['minimized', 'is-minimized', 'ng-min', 'sw-min', 'is-min'].some(c => w.classList.contains(c));
-  const handles = [...w.querySelectorAll("[class*='resize'], .gsp-rz, .gsa-rz, [data-resize]")].filter(h => getComputedStyle(h).display !== 'none').length;
+  const isMin = w.classList.contains('gspw-win-min') || ['minimized', 'is-minimized', 'ng-min', 'sw-min', 'is-min'].some(c => w.classList.contains(c));
+  const handles = [...w.querySelectorAll("[class*='resize'], .gspw-rz, .gsa-rz, [data-resize]")].filter(h => getComputedStyle(h).display !== 'none').length;
   return {
     cls: (w.id ? '#' + w.id : '') + '.' + String(w.className).split(/\s+/).slice(0, 3).join('.'),
     w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight,
@@ -119,7 +119,7 @@ const state = (page) => page.evaluate(() => {
 async function clickCtrl(page, kind) {
   return page.evaluate((kind) => {
     const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 40 && r.height > 16 && cs.display !== 'none' && cs.visibility !== 'hidden' && !e.hidden && (e.tagName !== 'DIALOG' || e.open); };
-    const wins = [...document.querySelectorAll('.gsp-win')].filter(vis);
+    const wins = [...document.querySelectorAll('.gspw-win')].filter(vis);
     const w = wins.sort((a, b) => b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height)[0];
     if (!w) return false;
     const label = b => (b.getAttribute('aria-label') || b.title || b.textContent.trim());
@@ -158,7 +158,7 @@ try {
       check(s0.close >= 1, tag + ' has a close control (' + s0.closeLabel + ')');
       check(s0.full <= 1 && s0.min <= 1, tag + ' no duplicate full screen/minimize controls (full ' + s0.full + ', min ' + s0.min + ')');
       if (vn === '1920' && s0.handles < 1) {
-        const pop = page.locator('.gsp-win [data-win="pop"]:visible').first();
+        const pop = page.locator('.gspw-win [data-win="pop"]:visible').first();
         if (await pop.count()) { await pop.click(); await page.waitForTimeout(900); }
         const sp = await state(page);
         check(!!sp && sp.handles >= 1, tag + ' has resize handles once popped out (' + (sp && sp.handles) + ')');
@@ -197,7 +197,7 @@ try {
       // Resize by dragging the south-east handle (desktop only).
       if (vn === '1920' && s0.cls.includes('ha-dialog')) {
         const before = await state(page);
-        const hb = await page.locator('.ha-dialog > .gsp-rz-w').boundingBox();
+        const hb = await page.locator('.ha-dialog > .gspw-rz-w').boundingBox();
         if (hb) {
           await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
           await page.mouse.down();
@@ -222,7 +222,7 @@ try {
     try {
       if (how !== 'bible-image') await openPopup(page, how, want);
       if (how === 'bible-image') { await page.goto(HOST + '/app/', { waitUntil: 'networkidle', timeout: 90000 }); await page.waitForTimeout(1500); }
-      const inWin = page.locator('.ha-dialog .gs-launch-presentation:visible, .gsp-win .gs-launch-presentation:visible').first();
+      const inWin = page.locator('.ha-dialog .gs-launch-presentation:visible, .gspw-win .gs-launch-presentation:visible').first();
       const lp = (await inWin.count()) ? inWin : page.locator('.gs-launch-presentation:visible').first();
       if (await lp.count()) {
         await lp.click({ timeout: 10000 });

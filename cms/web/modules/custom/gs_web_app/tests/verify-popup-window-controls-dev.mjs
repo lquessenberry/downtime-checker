@@ -45,7 +45,7 @@ async function info(page) {
     const w = [...document.querySelectorAll('.qe-window')].filter(e => e.getBoundingClientRect().width > 0).pop();
     if (!w) return null;
     const r = w.getBoundingClientRect();
-    return { w: Math.round(r.width), h: Math.round(r.height), full: w.classList.contains('fullscreen'), min: w.classList.contains('minimized'), shared: w.classList.contains('gsp-win') };
+    return { w: Math.round(r.width), h: Math.round(r.height), full: w.classList.contains('fullscreen'), min: w.classList.contains('minimized'), shared: w.classList.contains('gspw-win') };
   });
 }
 
@@ -65,7 +65,7 @@ try {
           let rules;
           try { rules = sheet.cssRules; } catch { continue; }
           for (const rule of rules) {
-            if (rule.selectorText === '.gsp-controls') cssRule = true;
+            if (rule.selectorText === '.gspw-controls') cssRule = true;
           }
         }
         return {
@@ -81,7 +81,7 @@ try {
       check(!!s0 && s0.shared, tag + ' .qe-window is enhanced by the shared controls');
       check(await win.locator('[data-win="full"]').isVisible() && await win.locator('[data-win="min"]').isVisible() && await win.locator('[data-win="close"]').isVisible(),
         tag + ' full screen, minimize and close controls are visible');
-      check(await win.locator('.gsp-ctl').count() === 0, tag + ' existing controls are not duplicated');
+      check(await win.locator('.gspw-ctl').count() === 0, tag + ' existing controls are not duplicated');
       if (SHOTS) await page.screenshot({ path: SHOTS + '/dev-globalstatus-' + name + '.png' });
 
       await win.locator('[data-win="full"]').click();
@@ -120,19 +120,19 @@ try {
         document.body.appendChild(d);
       });
       const d = page.locator('#gsp-dev-test-dialog');
-      await d.locator('.gsp-ctl').first().waitFor({ state: 'attached', timeout: 5000 });
+      await d.locator('.gspw-ctl').first().waitFor({ state: 'attached', timeout: 5000 });
       check(await d.getByRole('button', { name: 'Full screen' }).isVisible() && await d.getByRole('button', { name: 'Minimize window' }).isVisible(),
         tag + ' a dialog without window controls gets full screen and minimize');
       await d.getByRole('button', { name: 'Full screen' }).click();
       await page.waitForTimeout(900);
-      check(await d.evaluate(e => e.classList.contains('gsp-win-full')), tag + ' shared full screen turns on');
+      check(await d.evaluate(e => e.classList.contains('gspw-win-full')), tag + ' shared full screen turns on');
       await page.keyboard.press('Escape');
       await page.waitForTimeout(900);
-      check(await d.count() === 1 && await d.evaluate(e => !e.classList.contains('gsp-win-full')), tag + ' Escape leaves shared full screen');
+      check(await d.count() === 1 && await d.evaluate(e => !e.classList.contains('gspw-win-full')), tag + ' Escape leaves shared full screen');
       await d.getByRole('button', { name: 'Minimize window' }).click();
-      check(await d.evaluate(e => e.classList.contains('gsp-win-min')), tag + ' shared minimize collapses the dialog');
+      check(await d.evaluate(e => e.classList.contains('gspw-win-min')), tag + ' shared minimize collapses the dialog');
       await d.getByRole('button', { name: /Minimize window|Restore/ }).click();
-      check(await d.evaluate(e => !e.classList.contains('gsp-win-min')), tag + ' shared minimize restores the dialog');
+      check(await d.evaluate(e => !e.classList.contains('gspw-win-min')), tag + ' shared minimize restores the dialog');
       await d.getByRole('button', { name: 'Close test dialog' }).click();
       check(await d.count() === 0, tag + ' shared dialog closes');
 
