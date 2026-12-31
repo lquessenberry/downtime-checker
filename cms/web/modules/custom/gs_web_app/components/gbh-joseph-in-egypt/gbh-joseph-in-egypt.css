@@ -23,7 +23,7 @@
 .jie-scripture{font-family:Georgia,"Times New Roman",serif;font-style:italic}
 .jie-mapnote{font-size:14px;line-height:1.5;padding:8px 10px;border-left:3px solid #e2b857;background:rgba(226,184,87,.08);border-radius:6px}
 .jie-lead{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;align-items:start}
-.jie-tip{font-size:12px}
+.jie-tip{font-size:12px;white-space:normal;width:max-content;max-width:190px}
 .sp-custom-stage .jie-layout{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}
 .sp-custom-stage .jie-map{height:min(62vh,520px)}
 .sp-custom-stage .jie-step{overflow:auto;max-height:min(70vh,640px)}
@@ -43,5 +43,7 @@
  .sp-custom-stage .jie-figure img{max-height:320px}
 }
 .jie-quote{margin:8px 0 8px 4px;padding:6px 12px;border-left:3px solid #e2b857;background:rgba(226,184,87,.08);border-radius:6px}
-.jie-quote q{quotes:none}
+.jie-quote q,q.jie-scripture{quotes:none}
+
 .jie-text strong{color:#f3d58a}
+.jie-quote q::before,.jie-quote q::after,q.jie-scripture::before,q.jie-scripture::after{content:none}

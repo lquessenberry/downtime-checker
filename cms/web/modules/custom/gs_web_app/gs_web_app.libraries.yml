@@ -263,7 +263,7 @@ category_nav:
     - gs_web_app/bridge
 
 gbh_joseph_in_egypt:
-  version: '1.0.0'
+  version: '1.0.1'
   css:
     component:
       components/gbh-joseph-in-egypt/gbh-joseph-in-egypt.css: {}
