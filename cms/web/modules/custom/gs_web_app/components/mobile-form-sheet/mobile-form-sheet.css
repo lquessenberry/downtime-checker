@@ -1,0 +1,132 @@
+/*
+ * Mobile form sheet (Mobile UI 1/8). Desktop (above 800px) is untouched: the
+ * toggle is hidden and the panel and action stay in normal flow.
+ */
+.gs-mobile-sheet {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--gs-mobile-text);
+}
+
+.gs-mobile-sheet__toggle {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gs-mobile-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 56px);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
+    border-top: 1px solid var(--gs-mobile-line-strong);
+    border-radius: var(--gs-mobile-radius) var(--gs-mobile-radius) 0 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    padding-bottom: var(--gs-mobile-safe-bottom);
+    overflow: hidden;
+  }
+
+  .gs-mobile-sheet__toggle {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: var(--gs-mobile-tap);
+    padding: 10px 16px 8px;
+    border: 0;
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .gs-mobile-sheet__grip {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--gs-mobile-line-strong);
+  }
+
+  .gs-mobile-sheet__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .gs-mobile-sheet__chevron {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-135deg);
+    transition: transform var(--gs-mobile-motion) ease;
+  }
+
+  .gs-mobile-sheet[data-gs-mobile-open="true"] .gs-mobile-sheet__chevron {
+    margin-top: -4px;
+    transform: rotate(45deg);
+  }
+
+  .gs-mobile-sheet__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .gs-mobile-sheet[data-gs-mobile-open="false"] .gs-mobile-sheet__panel {
+    display: none;
+  }
+
+  .gs-mobile-sheet__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 8px 16px 12px;
+  }
+
+  .gs-mobile-sheet__body input,
+  .gs-mobile-sheet__body select,
+  .gs-mobile-sheet__body textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .gs-mobile-sheet__actions {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--gs-mobile-surface);
+    border-top: 1px solid var(--gs-mobile-line);
+  }
+
+  .gs-mobile-sheet__actions:empty {
+    display: none;
+  }
+
+  .gs-mobile-sheet__actions > * {
+    flex: 1 1 auto;
+    min-height: var(--gs-mobile-tap);
+  }
+}

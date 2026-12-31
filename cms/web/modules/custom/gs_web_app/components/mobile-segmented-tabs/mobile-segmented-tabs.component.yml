@@ -1,0 +1,43 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile segmented tabs'
+status: stable
+description: 'Map / Explore / Details segmented tabs on phones (800px and below), so whole catalogs are not stacked. Above 800px all three panels render in order, unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  required:
+    - tabs_id
+  additionalProperties: false
+  properties:
+    tabs_id:
+      type: string
+      title: 'Tabs ID'
+      examples:
+        - 'catalog-view'
+    label:
+      type: string
+      title: 'Label'
+      description: 'Accessible name of the tab list.'
+      examples:
+        - 'View'
+    tab_labels:
+      type: array
+      title: 'Tab labels'
+      description: 'Three labels, in order. Defaults to Map, Explore, Details.'
+      items:
+        type: string
+    selected:
+      type: integer
+      title: 'Selected tab'
+      description: 'Tab shown first on phones, 1 to 3.'
+      default: 1
+slots:
+  map:
+    title: 'Map panel'
+  explore:
+    title: 'Explore panel'
+  details:
+    title: 'Details panel'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_segmented_tabs

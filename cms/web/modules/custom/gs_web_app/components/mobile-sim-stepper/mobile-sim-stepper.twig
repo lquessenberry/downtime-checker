@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Mobile simulator stepper. Behaviour from gs_web_app/mobile_sim_stepper.
+ */
+#}
+{% set wid = stepper_id|clean_id %}
+{% set labels = step_labels|default([]) %}
+{% set names = [labels[0]|default('Location'|t), labels[1]|default('Parameters'|t), labels[2]|default('Results'|t)] %}
+{% set cur = current|default(1) %}
+<div class="gs-mobile-stepper" data-gs-mobile-stepper data-gs-mobile-step="{{ cur }}" role="group" aria-label="{{ label|default('Simulation steps'|t) }}">
+  <ol class="gs-mobile-stepper__list" data-gs-mobile-stepper-list>
+    {% for name in names %}
+      <li class="gs-mobile-stepper__item">
+        <button type="button" class="gs-mobile-stepper__step" data-gs-mobile-stepper-goto="{{ loop.index }}"{% if loop.index == cur %} aria-current="step"{% endif %}>
+          <span class="gs-mobile-stepper__num" aria-hidden="true">{{ loop.index }}</span>
+          <span class="gs-mobile-stepper__name">{{ name }}</span>
+        </button>
+      </li>
+    {% endfor %}
+  </ol>
+  <p class="gs-mobile-stepper__status gs-mobile-vh" aria-live="polite" data-gs-mobile-stepper-status></p>
+  {% for name in names %}
+    {% set key = ['location', 'parameters', 'results'][loop.index0] %}
+    <section class="gs-mobile-stepper__panel" data-gs-mobile-stepper-panel="{{ loop.index }}" id="{{ wid }}-step-{{ loop.index }}" aria-labelledby="{{ wid }}-step-{{ loop.index }}-heading" tabindex="-1">
+      <h3 class="gs-mobile-stepper__heading" id="{{ wid }}-step-{{ loop.index }}-heading">{{ name }}</h3>
+      {% if key == 'location' %}{% block location %}{% endblock %}{% endif %}
+      {% if key == 'parameters' %}{% block parameters %}{% endblock %}{% endif %}
+      {% if key == 'results' %}{% block results %}{% endblock %}{% endif %}
+    </section>
+  {% endfor %}
+  <div class="gs-mobile-stepper__nav" data-gs-mobile-stepper-nav>
+    <button type="button" class="gs-mobile-btn gs-mobile-stepper__back" data-gs-mobile-stepper-back>{{ 'Back'|t }}</button>
+    <button type="button" class="gs-mobile-btn gs-mobile-btn--primary gs-mobile-stepper__next" data-gs-mobile-stepper-next>{{ 'Next'|t }}</button>
+  </div>
+</div>

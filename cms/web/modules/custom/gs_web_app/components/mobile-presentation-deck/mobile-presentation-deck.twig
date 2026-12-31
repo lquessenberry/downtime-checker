@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Mobile presentation deck. Behaviour from gs_web_app/mobile_presentation_deck.
+ */
+#}
+{% set did = deck_id|clean_id %}
+<div class="gs-mobile-deck" data-gs-mobile-deck role="region" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label|default('Presentation cards'|t) }}">
+  <div class="gs-mobile-deck__picker" data-gs-mobile-deck-picker>
+    <label class="gs-mobile-deck__picker-label" for="{{ did }}-category">{{ picker_label|default('Category'|t) }}</label>
+    <select class="gs-mobile-deck__select" id="{{ did }}-category" data-gs-mobile-deck-select>
+      <option value="">{{ 'All categories'|t }}</option>
+    </select>
+    <div class="gs-mobile-deck__categories" data-gs-mobile-deck-categories hidden>
+      {% block categories %}{% endblock %}
+    </div>
+  </div>
+  <div class="gs-mobile-deck__track" data-gs-mobile-deck-track tabindex="0" aria-live="polite" aria-atomic="false">
+    {% block cards %}{% endblock %}
+  </div>
+  <div class="gs-mobile-deck__controls" data-gs-mobile-deck-controls>
+    <button type="button" class="gs-mobile-btn gs-mobile-deck__prev" data-gs-mobile-deck-prev aria-label="{{ 'Previous card'|t }}"><span aria-hidden="true">&#8249;</span></button>
+    <div class="gs-mobile-deck__progress" role="progressbar" aria-label="{{ 'Deck progress'|t }}" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" data-gs-mobile-deck-progress>
+      <span class="gs-mobile-deck__progress-fill" data-gs-mobile-deck-progress-fill></span>
+    </div>
+    <span class="gs-mobile-deck__count" data-gs-mobile-deck-count aria-hidden="true"></span>
+    <button type="button" class="gs-mobile-btn gs-mobile-deck__next" data-gs-mobile-deck-next aria-label="{{ 'Next card'|t }}"><span aria-hidden="true">&#8250;</span></button>
+  </div>
+</div>

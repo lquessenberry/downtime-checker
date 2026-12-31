@@ -1,0 +1,125 @@
+/*
+ * Mobile simulator stepper (Mobile UI 1/8). Above 800px the step list, the
+ * step headings and the Back/Next row are hidden and all panels show in order.
+ */
+.gs-mobile-stepper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gs-mobile-stepper__list,
+.gs-mobile-stepper__nav,
+.gs-mobile-stepper__heading {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gs-mobile-stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--gs-mobile-text);
+  }
+
+  .gs-mobile-stepper__list {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gs-mobile-stepper__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gs-mobile-stepper__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    min-height: var(--gs-mobile-tap);
+    padding: 6px 8px;
+    border: 1px solid var(--gs-mobile-line);
+    border-radius: var(--gs-mobile-radius-btn);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .gs-mobile-stepper__step[aria-current="step"] {
+    border-color: var(--gs-mobile-accent);
+    color: var(--gs-mobile-text);
+    box-shadow: inset 0 -3px 0 var(--gs-mobile-accent);
+  }
+
+  .gs-mobile-stepper__num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 12px;
+  }
+
+  .gs-mobile-stepper__name {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .gs-mobile-stepper__panel {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--gs-mobile-line);
+    border-radius: var(--gs-mobile-radius);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
+    overflow-wrap: anywhere;
+  }
+
+  .gs-mobile-stepper__panel:focus {
+    outline: none;
+  }
+
+  .gs-mobile-stepper__panel:focus-visible {
+    outline: 2px solid var(--gs-mobile-accent);
+    outline-offset: 2px;
+  }
+
+  .gs-mobile-stepper[data-gs-mobile-ready="true"] .gs-mobile-stepper__panel:not(.is-gs-mobile-active) {
+    display: none;
+  }
+
+  .gs-mobile-stepper__heading {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--gs-mobile-text);
+  }
+
+  .gs-mobile-stepper__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .gs-mobile-stepper__nav > button {
+    flex: 1 1 0;
+    min-height: var(--gs-mobile-tap);
+  }
+
+  /* The Next button sets the hidden attribute on the last step; the flex rule
+     above would otherwise keep it visible. */
+  .gs-mobile-stepper__nav > .gs-mobile-stepper__next[hidden] {
+    display: none;
+  }
+}

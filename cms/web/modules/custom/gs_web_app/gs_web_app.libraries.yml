@@ -1,3 +1,13 @@
+image_fit:
+  version: '1.0.0'
+  css:
+    component:
+      components/image-fit/image-fit.css: { weight: 200 }
+  js:
+    components/image-fit/image-fit.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+
 leaflet:
   version: '1.9.4'
   css:
@@ -22,6 +32,16 @@ map_touch:
     theme:
       assets/shared/map-touch.css: { weight: 120 }
 
+popup_window_controls:
+  version: '1.0.0'
+  css:
+    component:
+      assets/shared/popup-window-controls.css: {}
+  js:
+    assets/shared/popup-window-controls.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+
 bridge:
   version: '1.0.1'
   css:
@@ -32,7 +52,9 @@ bridge:
     js/gs-app-data-bridge.js: { weight: -50 }
     assets/shared/launch-presentation.js: { attributes: { defer: true } }
   dependencies:
+    - gs_web_app/popup_window_controls
     - core/drupalSettings
+    - gs_web_app/image_fit
 
 app_globalbiblehistory:
   version: '1.0.0'
@@ -261,3 +283,96 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+
+# Mobile UI 1/8: shared mobile SDC foundation. Each mobile component loads its
+# own library; the components only change layout at 800px and below.
+mobile_tokens:
+  version: '1.0.0'
+  css:
+    theme:
+      components/mobile-tokens/mobile-tokens.css: { weight: 140 }
+
+mobile_form_sheet:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-form-sheet/mobile-form-sheet.css: {}
+  js:
+    components/mobile-form-sheet/mobile-form-sheet.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_sim_stepper:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-sim-stepper/mobile-sim-stepper.css: {}
+  js:
+    components/mobile-sim-stepper/mobile-sim-stepper.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_segmented_tabs:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-segmented-tabs/mobile-segmented-tabs.css: {}
+  js:
+    components/mobile-segmented-tabs/mobile-segmented-tabs.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_presentation_deck:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-presentation-deck/mobile-presentation-deck.css: {}
+  js:
+    components/mobile-presentation-deck/mobile-presentation-deck.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_kv_cards:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-kv-cards/mobile-kv-cards.css: {}
+  js:
+    components/mobile-kv-cards/mobile-kv-cards.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_fit_viewport:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-fit-viewport/mobile-fit-viewport.css: {}
+  js:
+    components/mobile-fit-viewport/mobile-fit-viewport.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_harness:
+  version: '1.0.0'
+  css:
+    component:
+      css/mobile-harness.css: {}
+  dependencies:
+    - gs_web_app/mobile_form_sheet
+    - gs_web_app/mobile_sim_stepper
+    - gs_web_app/mobile_segmented_tabs
+    - gs_web_app/mobile_presentation_deck
+    - gs_web_app/mobile_kv_cards
+    - gs_web_app/mobile_fit_viewport

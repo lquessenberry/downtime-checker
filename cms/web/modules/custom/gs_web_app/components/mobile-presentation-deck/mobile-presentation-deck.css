@@ -1,0 +1,118 @@
+/*
+ * Mobile presentation deck (Mobile UI 1/8). Above 800px the picker select,
+ * controls and progress bar are hidden and the cards show in order.
+ */
+.gs-mobile-deck {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gs-mobile-deck__picker,
+.gs-mobile-deck__controls {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gs-mobile-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--gs-mobile-text);
+  }
+
+  .gs-mobile-deck__picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .gs-mobile-deck__picker-label {
+    flex: none;
+    color: var(--gs-mobile-muted);
+    font-weight: 600;
+  }
+
+  .gs-mobile-deck__select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--gs-mobile-tap);
+    padding: 6px 10px;
+    border: 1px solid var(--gs-mobile-line-strong);
+    border-radius: var(--gs-mobile-radius-btn);
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .gs-mobile-deck__select option {
+    background: var(--gs-mobile-surface);
+    color: var(--gs-mobile-text);
+  }
+
+  .gs-mobile-deck__track {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .gs-mobile-deck__track > * {
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gs-mobile-deck[data-gs-mobile-ready="true"] .gs-mobile-deck__track > :not(.is-gs-mobile-active) {
+    display: none;
+  }
+
+  .gs-mobile-deck__track > .is-gs-mobile-filtered {
+    display: none;
+  }
+
+  .gs-mobile-deck__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gs-mobile-deck__prev,
+  .gs-mobile-deck__next {
+    flex: none;
+    width: var(--gs-mobile-tap);
+    padding: 0;
+    font-size: 26px;
+  }
+
+  .gs-mobile-deck__progress {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--gs-mobile-surface-2);
+    border: 1px solid var(--gs-mobile-line);
+  }
+
+  .gs-mobile-deck__progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--gs-mobile-accent);
+    transition: width var(--gs-mobile-motion) ease;
+  }
+
+  .gs-mobile-deck__count {
+    flex: none;
+    min-width: 3.5em;
+    color: var(--gs-mobile-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}

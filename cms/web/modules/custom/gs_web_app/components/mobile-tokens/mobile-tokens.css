@@ -1,0 +1,87 @@
+/*
+ * Mobile SDC foundation: shared tokens (Mobile UI 1/8).
+ *
+ * Only custom properties are declared here, so loading this file changes no
+ * layout at any width. Each value falls back through the gs_brand_* theme
+ * tokens (--bg, --surface, --gs-card-bg, --text, --muted, --line, --accent,
+ * --gs-btn-bg, --gs-btn-text) to the dark base palette, so every domain keeps
+ * its own dark colours and no component paints a white or light background.
+ * --primary is not used: several brand themes set it to a near-white text
+ * colour.
+ */
+:root {
+  --gs-mobile-bg: var(--bg, #0b1120);
+  --gs-mobile-surface: var(--gs-card-bg, var(--surface, #0f172a));
+  --gs-mobile-surface-2: var(--gs-card-hover, #131d33);
+  --gs-mobile-text: var(--text, #f8fafc);
+  --gs-mobile-muted: var(--muted, #94a3b8);
+  --gs-mobile-line: var(--line, rgba(255, 255, 255, 0.12));
+  --gs-mobile-line-strong: var(--line-strong, rgba(255, 255, 255, 0.26));
+  --gs-mobile-accent: var(--accent-line, var(--accent, #10b981));
+  --gs-mobile-btn-bg: var(--gs-btn-bg, #0ea5e9);
+  --gs-mobile-btn-text: var(--gs-btn-text, #05070d);
+  --gs-mobile-radius: var(--radius, 16px);
+  --gs-mobile-radius-btn: var(--radius-btn, 12px);
+  --gs-mobile-tap: 44px;
+  --gs-mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gs-mobile-motion: 180ms;
+}
+
+/* Shared button look and focus ring, used only inside mobile components. */
+.gs-mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--gs-mobile-tap);
+  min-height: var(--gs-mobile-tap);
+  padding: 8px 14px;
+  border: 1px solid var(--gs-mobile-line-strong);
+  border-radius: var(--gs-mobile-radius-btn);
+  background: var(--gs-mobile-surface-2);
+  color: var(--gs-mobile-text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.gs-mobile-btn--primary {
+  border-color: var(--gs-mobile-btn-bg);
+  background: var(--gs-mobile-btn-bg);
+  color: var(--gs-mobile-btn-text);
+}
+
+.gs-mobile-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:is(.gs-mobile-sheet, .gs-mobile-stepper, .gs-mobile-tabs, .gs-mobile-deck, .gs-mobile-kv, .gs-mobile-fit) :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gs-mobile-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gs-mobile-motion: 0ms;
+  }
+
+  :is(.gs-mobile-sheet, .gs-mobile-stepper, .gs-mobile-tabs, .gs-mobile-deck, .gs-mobile-kv, .gs-mobile-fit),
+  :is(.gs-mobile-sheet, .gs-mobile-stepper, .gs-mobile-tabs, .gs-mobile-deck, .gs-mobile-kv, .gs-mobile-fit) * {
+    transition-duration: 0s;
+    animation-duration: 0s;
+    scroll-behavior: auto;
+  }
+}
+/* Screen-reader-only text (brand themes do not ship .visually-hidden). */
+.gs-mobile-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

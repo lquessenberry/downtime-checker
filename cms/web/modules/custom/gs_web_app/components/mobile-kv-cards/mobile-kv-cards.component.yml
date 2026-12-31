@@ -1,0 +1,19 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile key-value cards'
+status: stable
+description: 'Turns a table or matrix into stacked key-value cards on phones (800px and below). The table stays a real table for assistive technology. Above 800px the table is unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Optional accessible name of the wrapper.'
+slots:
+  table:
+    title: 'Table'
+    description: 'A <table> with a header row (thead th, or th in the first row).'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_kv_cards

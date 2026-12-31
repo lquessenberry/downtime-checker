@@ -1,0 +1,43 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile simulator stepper'
+status: stable
+description: 'Three-step wizard (location or preset, parameters, results) for long simulator forms on phones (800px and below), with Back and Next buttons. Above 800px all three steps render in order, unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  required:
+    - stepper_id
+  additionalProperties: false
+  properties:
+    stepper_id:
+      type: string
+      title: 'Stepper ID'
+      examples:
+        - 'nuke-sim'
+    label:
+      type: string
+      title: 'Label'
+      description: 'Accessible name of the stepper.'
+      examples:
+        - 'Simulation steps'
+    step_labels:
+      type: array
+      title: 'Step labels'
+      description: 'Three labels, in order. Defaults to Location, Parameters, Results.'
+      items:
+        type: string
+    current:
+      type: integer
+      title: 'Current step'
+      description: 'Step shown first on phones, 1 to 3.'
+      default: 1
+slots:
+  location:
+    title: 'Step 1: location or preset'
+  parameters:
+    title: 'Step 2: parameters'
+  results:
+    title: 'Step 3: results'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_sim_stepper
