@@ -1,0 +1,49 @@
+.jie{color:inherit}
+.jie-panel{margin-bottom:18px}
+.jie-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.jie-count{margin-left:auto;font-size:14px;opacity:.85}
+.jie-rail{display:flex;gap:6px;overflow-x:auto;list-style:none;margin:0 0 12px;padding:4px 2px 8px}
+.jie-rail li{flex:0 0 auto}
+.jie-rail button{display:flex;align-items:center;gap:6px;max-width:230px;border:1px solid rgba(226,184,87,.45);background:rgba(15,23,42,.55);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jie-rail button span{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#e2b857;color:#111827;font-weight:700;font-size:12px}
+.jie-rail button.is-on{background:#e2b857;color:#111827;font-weight:700}
+.jie-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:16px;align-items:start}
+.jie-map{height:420px;border-radius:12px;overflow:hidden;border:1px solid rgba(226,184,87,.35);background:#0b1220}
+.jie-eyebrow{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#e2b857;font-weight:700}
+.jie-title{margin:4px 0 6px;font-size:24px;line-height:1.25}
+.jie-place{font-size:14px;opacity:.85;margin-bottom:10px}
+.jie-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+.jie-figure{margin:0}
+.jie-figure img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:10px;background:#0b1220}
+.jie-figure figcaption{font-size:13px;margin-top:6px;line-height:1.4}
+.jie-credit{opacity:.75}
+.jie-text p,.jie-text li{font-size:17px;line-height:1.65}
+.jie-list{padding-left:22px;margin:8px 0}
+.jie-list li{margin:0 0 8px}
+.jie-scripture{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.jie-mapnote{font-size:14px;line-height:1.5;padding:8px 10px;border-left:3px solid #e2b857;background:rgba(226,184,87,.08);border-radius:6px}
+.jie-lead{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;align-items:start}
+.jie-tip{font-size:12px;white-space:normal;width:max-content;max-width:190px}
+.sp-custom-stage .jie-layout{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}
+.sp-custom-stage .jie-map{height:min(62vh,520px)}
+.sp-custom-stage .jie-step{overflow:auto;max-height:min(70vh,640px)}
+@media (max-width:900px){
+ .jie-layout,.jie-grid,.jie-lead{grid-template-columns:minmax(0,1fr)}
+ .jie-map{height:300px}
+ .jie-title{font-size:21px}
+ .jie-text p,.jie-text li{font-size:16px}
+ .jie-figure img{max-height:420px}
+}
+.jie-panel .map-toolbar h2 span{display:block;margin-top:4px;font-size:15px;font-weight:400;opacity:.8}
+@media (max-width:900px){
+ .sp-custom-stage .jie-layout,.sp-custom-stage .jie-grid{grid-template-columns:minmax(0,1fr)}
+ .sp-custom-stage .jie-step{max-height:none;overflow:visible}
+ .sp-custom-stage .jie-map{height:280px}
+ .sp-custom-stage .jie-title{font-size:20px}
+ .sp-custom-stage .jie-figure img{max-height:320px}
+}
+.jie-quote{margin:8px 0 8px 4px;padding:6px 12px;border-left:3px solid #e2b857;background:rgba(226,184,87,.08);border-radius:6px}
+.jie-quote q,q.jie-scripture{quotes:none}
+
+.jie-text strong{color:#f3d58a}
+.jie-quote q::before,.jie-quote q::after,q.jie-scripture::before,q.jie-scripture::after{content:none}

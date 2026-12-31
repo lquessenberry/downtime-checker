@@ -1,0 +1,449 @@
+{
+ "study": {
+  "id": "joseph-in-egypt-pit-to-palace",
+  "title": "Joseph in Egypt: From the Pit to the Palace",
+  "sub": "Genesis 37–50 · King James Version",
+  "desc": "A step-through Bible study of Joseph, sold by his brothers into Egypt, faithful in Potiphar’s house and in prison, raised to rule Egypt, and reconciled with his brothers: “God meant it unto good.”",
+  "picture": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-intro.webp",
+  "credit": "Rembrandt, Joseph Telling His Dreams, 1638, etching (public domain, Wikimedia Commons)",
+  "intro": "The account of Joseph occupies a large portion of Genesis (chapters 37–50) and stands as one of the clearest demonstrations in Scripture of God’s sovereign providence.",
+  "sourceNote": "All Scripture quotations from the King James Version.",
+  "steps": [
+   {
+    "key": "intro",
+    "heading": "Introduction",
+    "short": "Introduction",
+    "phase": "Genesis 37–50",
+    "date": "",
+    "place": "Hebron (Mamre), Jacob’s home",
+    "lat": 31.5242,
+    "lon": 35.1107,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-intro.webp",
+    "imageTitle": "Rembrandt, Joseph Telling His Dreams",
+    "imageCredit": "Rembrandt, 1638, etching. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "The account of Joseph occupies a large portion of Genesis (chapters 37–50) and stands as one of the clearest demonstrations in Scripture of God’s sovereign providence. Sold by his brothers at seventeen, Joseph spent roughly thirteen years as a slave and prisoner in Egypt before being exalted at age thirty to the position of second ruler over the land. Through every trial, the repeated testimony is simple and powerful: “the LORD was with Joseph” (Genesis 39:2, 21). What his brothers meant for evil, God meant for good—to preserve life and fulfill His covenant promises to Abraham, Isaac, and Jacob (Genesis 50:20)."
+     },
+     {
+      "t": "para",
+      "text": "This study focuses especially on Joseph’s years in Egypt (Genesis 39–50), with the necessary background from chapter 37."
+     }
+    ]
+   },
+   {
+    "key": "sold",
+    "heading": "1. Sold into Egypt (Genesis 37)",
+    "short": "1 · Sold into Egypt",
+    "phase": "Genesis 37",
+    "date": "c. 1898 BC",
+    "place": "Shechem and Dothan",
+    "lat": 32.4122,
+    "lon": 35.2408,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-sold.webp",
+    "imageTitle": "James Tissot, Joseph Sold into Egypt",
+    "imageCredit": "James Tissot, c. 1896–1902. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "Joseph, the firstborn son of Jacob’s beloved wife Rachel, was favored by his father. Israel “made him a coat of many colours” (37:3). This, along with Joseph’s dreams in which his family bowed to him (37:5–11), fueled his brothers’ hatred."
+     },
+     {
+      "t": "para",
+      "text": "When Jacob sent the seventeen-year-old Joseph to check on his brothers near Dothan, they conspired against him. Reuben tried to spare his life, but the others sold him to Midianite/Ishmaelite traders for twenty pieces of silver. They dipped the coat of many colours in goat’s blood and presented it to their father, who mourned, believing his son was dead (37:18–36)."
+     },
+     {
+      "t": "para",
+      "text": "**Key observation:** Human hatred and deception set the stage, yet God was already at work. The sale into Egypt was the means by which Joseph would later save the very family that rejected him."
+     }
+    ]
+   },
+   {
+    "key": "potiphar",
+    "heading": "2. Integrity in Potiphar’s House (Genesis 39:1–20)",
+    "short": "2 · Potiphar’s House",
+    "phase": "Genesis 39:1–20",
+    "date": "",
+    "place": "Potiphar’s house, Egypt (traditional / approximate location, Nile Delta)",
+    "lat": 30.79,
+    "lon": 31.82,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-potiphar.webp",
+    "imageTitle": "Julius Schnorr von Carolsfeld, Joseph and Potiphar’s Wife",
+    "imageCredit": "Julius Schnorr von Carolsfeld, Die Bibel in Bildern, 1860. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "“Joseph was brought down to Egypt; and Potiphar, an officer of Pharaoh, captain of the guard, an Egyptian, bought him” (39:1). Immediately the text declares:"
+     },
+     {
+      "t": "quote",
+      "text": "“And the LORD was with Joseph, and he was a prosperous man… and the LORD made all that he did to prosper in his hand.” (39:2–3)"
+     },
+     {
+      "t": "para",
+      "text": "Potiphar placed everything under Joseph’s care. Then came the severe test: Potiphar’s wife repeatedly tempted him. Joseph’s answer is a model of godly integrity:"
+     },
+     {
+      "t": "quote",
+      "text": "“How then can I do this great wickedness, and sin against God?” (39:9)"
+     },
+     {
+      "t": "para",
+      "text": "When she caught his garment, he fled. She falsely accused him, and Potiphar cast him into the prison where the king’s prisoners were kept (39:11–20)."
+     },
+     {
+      "t": "para",
+      "text": "**Lesson:** Joseph refused to sin against God even when no one was watching and when obedience cost him his position and freedom. The Lord remained with him."
+     }
+    ]
+   },
+   {
+    "key": "prison",
+    "heading": "3. Faithfulness in Prison (Genesis 39:21–40:23)",
+    "short": "3 · Prison",
+    "phase": "Genesis 39:21–40:23",
+    "date": "",
+    "place": "The prison where the king’s prisoners were kept (approximate location, Nile Delta)",
+    "lat": 30.7,
+    "lon": 31.62,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-prison.webp",
+    "imageTitle": "James Tissot, Joseph Interprets the Dreams While in Prison",
+    "imageCredit": "James Tissot, c. 1896–1902. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "Even in prison, “the LORD was with Joseph, and shewed him mercy, and gave him favour in the sight of the keeper of the prison” (39:21). Joseph was put in charge of all the prisoners."
+     },
+     {
+      "t": "para",
+      "text": "Pharaoh’s chief butler and chief baker were imprisoned. Each had a dream. Joseph interpreted them correctly: the butler would be restored in three days; the baker would be hanged (40:1–22). Joseph asked the butler to remember him before Pharaoh, but the butler forgot him for two full years (40:23; 41:1)."
+     },
+     {
+      "t": "para",
+      "text": "**Lesson:** Joseph continued to serve faithfully and give glory to God (“Do not interpretations belong to God?” – 40:8) even when forgotten and unjustly confined."
+     }
+    ]
+   },
+   {
+    "key": "palace",
+    "heading": "4. From Prison to Palace (Genesis 41)",
+    "short": "4 · Prison to Palace",
+    "phase": "Genesis 41",
+    "date": "",
+    "place": "Pharaoh’s court (approximate location, Nile Delta) and On (Heliopolis)",
+    "lat": 30.1294,
+    "lon": 31.3075,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-palace.webp",
+    "imageTitle": "James Tissot, Joseph Interprets Pharaoh’s Dream",
+    "imageCredit": "James Tissot, c. 1896–1902. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "After two years, Pharaoh dreamed of seven fat cows eaten by seven lean cows, and seven full ears of grain swallowed by seven thin, blasted ears. None of Egypt’s magicians or wise men could interpret the dreams. The butler finally remembered Joseph."
+     },
+     {
+      "t": "para",
+      "text": "Brought from the dungeon, Joseph declared:"
+     },
+     {
+      "t": "quote",
+      "text": "“It is not in me: God shall give Pharaoh an answer of peace.” (41:16)"
+     },
+     {
+      "t": "para",
+      "text": "He explained that the dreams were one: seven years of great plenty followed by seven years of severe famine. He advised Pharaoh to appoint a wise man to store one-fifth of the harvest during the good years."
+     },
+     {
+      "t": "para",
+      "text": "Pharaoh responded:"
+     },
+     {
+      "t": "quote",
+      "text": "“Can we find such a one as this is, a man in whom the Spirit of God is?” (41:38)"
+     },
+     {
+      "t": "para",
+      "text": "He set Joseph over all Egypt, gave him his signet ring, fine linen, a gold chain, and the second chariot. He renamed him Zaphnath-paaneah and gave him Asenath, daughter of the priest of On, as wife. Joseph was thirty years old (41:39–46)."
+     },
+     {
+      "t": "para",
+      "text": "During the seven plentiful years Joseph stored grain “as the sand of the sea.” Two sons were born: Manasseh (“God… hath made me forget all my toil”) and Ephraim (“God hath caused me to be fruitful in the land of my affliction”) (41:50–52)."
+     }
+    ]
+   },
+   {
+    "key": "reconcile",
+    "heading": "5. The Famine, the Brothers, and Reconciliation (Genesis 42–45)",
+    "short": "5 · Famine and Reconciliation",
+    "phase": "Genesis 42–45",
+    "date": "",
+    "place": "Egypt; Jacob’s family brought to Goshen",
+    "lat": 30.8,
+    "lon": 31.83,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-reconcile.webp",
+    "imageTitle": "James Tissot, Joseph Makes Himself Known to His Brethren",
+    "imageCredit": "James Tissot, c. 1896–1902. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "The famine came exactly as God had revealed. Joseph’s brothers came to Egypt to buy grain but did not recognize him. Joseph tested them carefully over two visits, requiring them to bring Benjamin (Rachel’s other son) and eventually planting his silver cup in Benjamin’s sack."
+     },
+     {
+      "t": "para",
+      "text": "When Judah offered himself in Benjamin’s place (showing true repentance and care for their father), Joseph could no longer restrain himself. He revealed his identity:"
+     },
+     {
+      "t": "quote",
+      "text": "“I am Joseph your brother, whom ye sold into Egypt. Now therefore be not grieved, nor angry with yourselves, that ye sold me hither: for God did send me before you to preserve life… So now it was not you that sent me hither, but God.” (45:4–5, 8)"
+     },
+     {
+      "t": "para",
+      "text": "He sent wagons and provisions to bring Jacob and the entire family to Goshen."
+     }
+    ]
+   },
+   {
+    "key": "purpose",
+    "heading": "6. God’s Purpose Affirmed (Genesis 50:15–21)",
+    "short": "6 · God’s Purpose Affirmed",
+    "phase": "Genesis 50:15–26",
+    "date": "",
+    "place": "Goshen, Egypt",
+    "lat": 30.8,
+    "lon": 31.83,
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-purpose.webp",
+    "imageTitle": "Bacchiacca, Joseph Forgives His Brothers",
+    "imageCredit": "Francesco Bacchiacca, c. 1515. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "After Jacob’s death, the brothers feared Joseph would take revenge. Joseph’s reply is one of the greatest statements of divine providence in Scripture:"
+     },
+     {
+      "t": "quote",
+      "text": "“But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive. Now therefore fear ye not: I will nourish you, and your little ones.” (50:20–21)"
+     },
+     {
+      "t": "para",
+      "text": "Joseph lived to 110, saw his great-grandchildren, and made the children of Israel swear to carry his bones back to Canaan when God visited them (50:22–26; fulfilled in Exodus 13:19 and Joshua 24:32)."
+     }
+    ]
+   },
+   {
+    "key": "themes",
+    "heading": "Key Themes and Lessons",
+    "short": "Key Themes",
+    "phase": "Genesis 37–50",
+    "date": "",
+    "place": "",
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-themes.webp",
+    "imageTitle": "Franz Anton Maulbertsch, Joseph and His Brothers",
+    "imageCredit": "Franz Anton Maulbertsch, c. 1750. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "bullet",
+      "text": "**The Lord is with His people in every circumstance** (repeated in Genesis 39). Prosperity, prison, or palace—God’s presence does not change."
+     },
+     {
+      "t": "bullet",
+      "text": "**Integrity matters.** Joseph’s refusal to sin against God (39:9) prepared him for greater usefulness."
+     },
+     {
+      "t": "bullet",
+      "text": "**God’s timing is perfect.** Thirteen years of seeming delay were necessary preparation."
+     },
+     {
+      "t": "bullet",
+      "text": "**Human evil cannot thwart God’s plan.** What the brothers intended for harm, God sovereignly used to preserve the covenant family and many others (50:20)."
+     },
+     {
+      "t": "bullet",
+      "text": "**Forgiveness and reconciliation.** Joseph wept, comforted, and provided for those who had wronged him."
+     },
+     {
+      "t": "bullet",
+      "text": "**Pointing forward to Christ.** Joseph is a clear type of the Lord Jesus: beloved of the Father, rejected and sold by his own, falsely accused, numbered with transgressors, exalted to the right hand of power, and the means of salvation for those who once rejected him. Through Joseph, God preserved a people; through Christ, God saves a people for Himself."
+     }
+    ]
+   },
+   {
+    "key": "questions",
+    "heading": "Discussion Questions",
+    "short": "Discussion Questions",
+    "phase": "Genesis 37–50",
+    "date": "",
+    "place": "",
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-questions.webp",
+    "imageTitle": "Guercino, Reuben Showing Jacob Joseph’s Bloodied Tunic",
+    "imageCredit": "Guercino, c. 1655. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "item",
+      "n": "1",
+      "text": "Where in Joseph’s story do you see the clearest evidence that “the LORD was with” him?"
+     },
+     {
+      "t": "item",
+      "n": "2",
+      "text": "How does Joseph’s response to temptation (Genesis 39:9) challenge us today?"
+     },
+     {
+      "t": "item",
+      "n": "3",
+      "text": "What does Genesis 50:20 teach about how God works through even the sinful actions of others?"
+     },
+     {
+      "t": "item",
+      "n": "4",
+      "text": "In what ways does Joseph’s life point us to the greater work of the Lord Jesus Christ?"
+     },
+     {
+      "t": "item",
+      "n": "5",
+      "text": "How should Joseph’s example of faithfulness in obscurity encourage us when we feel forgotten or mistreated?"
+     }
+    ]
+   },
+   {
+    "key": "conclusion",
+    "heading": "Conclusion",
+    "short": "Conclusion",
+    "phase": "Genesis 37–50",
+    "date": "",
+    "place": "",
+    "image": "/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-conclusion.webp",
+    "imageTitle": "James Tissot, The Glory of Joseph",
+    "imageCredit": "James Tissot, c. 1896–1902. Public domain, Wikimedia Commons",
+    "blocks": [
+     {
+      "t": "para",
+      "text": "Joseph’s life in Egypt is not primarily a success story of human ability. It is a testimony to the faithful God who keeps His promises, turns evil into good, and preserves His people. The same God who was with Joseph is with every believer in Christ. He is still able to take what others mean for harm and use it for His glory and our eternal good."
+     },
+     {
+      "t": "para",
+      "text": "*All Scripture quotations from the King James Version.*"
+     }
+    ]
+   }
+  ],
+  "places": [
+   {
+    "name": "Hebron (Mamre) — Jacob’s home",
+    "lat": 31.5242,
+    "lon": 35.1107,
+    "note": "Jacob dwelt in the vale of Hebron and sent Joseph from there to his brothers (Genesis 37:14).",
+    "step": 0,
+    "date": "c. 1898 BC",
+    "year": -1898
+   },
+   {
+    "name": "Shechem — Joseph seeks his brothers",
+    "lat": 32.2136,
+    "lon": 35.2819,
+    "note": "Joseph went to Shechem looking for his brothers (Genesis 37:14–17).",
+    "step": 1,
+    "date": "c. 1898 BC",
+    "year": -1898
+   },
+   {
+    "name": "Dothan — Joseph sold by his brothers",
+    "lat": 32.4122,
+    "lon": 35.2408,
+    "note": "Joseph found his brothers in Dothan; they cast him into a pit and sold him to traders for twenty pieces of silver (Genesis 37:17–28).",
+    "step": 1,
+    "date": "c. 1898 BC",
+    "year": -1898
+   },
+   {
+    "name": "Route to Egypt",
+    "lat": 30.95,
+    "lon": 33.8,
+    "note": "The traders brought Joseph into Egypt (Genesis 37:28, 36). The pin marks the desert road between Canaan and Egypt; the exact route is not recorded.",
+    "step": 1,
+    "date": "c. 1898 BC",
+    "year": -1898
+   },
+   {
+    "name": "Potiphar’s house and the royal court (traditional / approximate location)",
+    "lat": 30.79,
+    "lon": 31.82,
+    "note": "Potiphar, an officer of Pharaoh, bought Joseph (Genesis 39:1). Later Pharaoh set Joseph over all the land of Egypt (Genesis 41:41). Traditional / approximate location in the Nile Delta, near Avaris.",
+    "step": 2,
+    "date": "c. 1898–1885 BC",
+    "year": -1898
+   },
+   {
+    "name": "The prison (approximate location)",
+    "lat": 30.7,
+    "lon": 31.62,
+    "note": "Potiphar put Joseph into the prison where the king’s prisoners were bound (Genesis 39:20). Approximate location in the Nile Delta.",
+    "step": 3,
+    "date": "c. 1888 BC",
+    "year": -1888
+   },
+   {
+    "name": "On (Heliopolis) — Asenath",
+    "lat": 30.1294,
+    "lon": 31.3075,
+    "note": "Pharaoh gave Joseph to wife Asenath the daughter of Poti-pherah priest of On (Genesis 41:45).",
+    "step": 4,
+    "date": "c. 1885 BC",
+    "year": -1885
+   },
+   {
+    "name": "Goshen — Jacob’s family settles in Egypt",
+    "lat": 30.8,
+    "lon": 31.83,
+    "note": "Joseph sent wagons and provisions to bring Jacob and the entire family to Goshen (Genesis 45:17–46:7).",
+    "step": 5,
+    "date": "c. 1876 BC",
+    "year": -1876
+   },
+   {
+    "name": "Shechem — Joseph’s bones buried",
+    "lat": 32.2136,
+    "lon": 35.2848,
+    "note": "The bones of Joseph, which the children of Israel brought up out of Egypt, were buried in Shechem (Joshua 24:32; Genesis 50:25; Exodus 13:19).",
+    "step": 6,
+    "date": "c. 1390 BC",
+    "year": -1390
+   }
+  ],
+  "route": [
+   [
+    31.5242,
+    35.1107
+   ],
+   [
+    32.2136,
+    35.2819
+   ],
+   [
+    32.4122,
+    35.2408
+   ],
+   [
+    30.95,
+    33.8
+   ],
+   [
+    30.79,
+    31.82
+   ],
+   [
+    30.7,
+    31.62
+   ],
+   [
+    30.1294,
+    31.3075
+   ],
+   [
+    30.8,
+    31.83
+   ]
+  ],
+  "sources": "Scripture: King James Version (public domain). Pictures: Rembrandt (1638), James Tissot (c. 1896–1902), Julius Schnorr von Carolsfeld (1860), Francesco Bacchiacca (c. 1515), Franz Anton Maulbertsch (c. 1750) and Guercino (c. 1655); all public domain, via Wikimedia Commons."
+ }
+}

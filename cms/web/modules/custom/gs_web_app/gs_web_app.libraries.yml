@@ -261,3 +261,14 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+
+gbh_joseph_in_egypt:
+  version: '1.0.1'
+  css:
+    component:
+      components/gbh-joseph-in-egypt/gbh-joseph-in-egypt.css: {}
+  js:
+    components/gbh-joseph-in-egypt/gbh-joseph-in-egypt.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/leaflet

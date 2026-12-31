@@ -29,6 +29,7 @@ async function refreshCatalog(){
      const c=await res.json();
      if(c&&c.layers){
        if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(c);
+       if(window.GsJosephInEgypt)window.GsJosephInEgypt.addTo(c);
        S.catalog=c;
        if(R.catalog){
          Object.assign(R.catalog.layers,c.layers);
@@ -579,7 +580,7 @@ function isGeographicStudy(id){
  const category=l.category||'';
  if(category==='bible-geography'||category==='bible-migrations'||category==='biblical-footsteps')return true;
  if(id.startsWith('ba-jrn-')||id.startsWith('bt-terr-')||id.startsWith('bt-wk-')||
-    ['ba-archaeology','ba-table-of-nations','ba-languages','be-patriarchs','be-sodom','be-shur-havilah',
+    ['ba-archaeology','ba-table-of-nations','ba-languages','be-patriarchs','be-joseph-in-egypt','be-sodom','be-shur-havilah',
      'be-joshua','be-tribes','be-highways-geo','be-exile','be-return-exile','be-churches','be-paul',
      'be-apostles','be-pentecost','bp-rev-seven-eras','bp-battles-animated','bp-solomon-districts',
      'bp-levitical-cities','bp-deportations','bp-roman-legions','btl-distance','btl-elevation',
