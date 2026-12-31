@@ -1,0 +1,153 @@
+/*
+ * Mobile UI 5/8: sdr-mesh.app layers, tools and SDR Workbench on phones.
+ * Only applies at 800px and below. Above 800px the page keeps its layout.
+ * Colours come from the shared mobile tokens, which fall back to the dark
+ * sdr-mesh brand tokens. No forced overrides are used.
+ * The mesh chat files (engine/mesh-chat.js, engine/mesh-chat.css) are not changed.
+ */
+@media (max-width: 800px) {
+  /* Layer groups and tools: each group becomes one horizontal swipe row of
+     compact cards, so every layer and tool stays on the page. */
+  .gs-web-app-shell--sdr-mesh .cards {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gs-web-app-shell--sdr-mesh .cards > .card {
+    flex: 0 0 84%;
+    max-width: 84%;
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 10px;
+    align-content: start;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card > .card-body {
+    display: contents;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card > .card-image {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    height: auto;
+    min-height: 90px;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card > .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card .card-body > :not(.card-actions) {
+    grid-column: 2;
+    padding-right: 12px;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card .card-heading {
+    padding-top: 12px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  /* Title on its own line so long names are not squeezed beside the switch. */
+  .gs-web-app-shell--sdr-mesh .card .card-heading h3 {
+    flex: 1 0 100%;
+    min-height: 0;
+    overflow-wrap: break-word;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card .card-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px 12px 12px;
+  }
+
+  .gs-web-app-shell--sdr-mesh .card .card-actions > * {
+    min-width: 0;
+    overflow-wrap: normal;
+    white-space: normal;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  /* Category nav: one swipeable row instead of wrapped rows. */
+  .gs-web-app-shell--sdr-mesh #nav.nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  .gs-web-app-shell--sdr-mesh #nav.nav > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* 44px minimum tap targets on phones. */
+  .gs-web-app-shell--sdr-mesh :is(button, a.btn, .btn, select, summary),
+  .gs-web-app-shell--sdr-mesh input:is([type="search"], [type="text"], [type="number"], [type="date"], [type="range"]),
+  .sh-win :is(button, select, summary),
+  .sh-win input:is([type="search"], [type="text"], [type="number"], [type="range"]) {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--sdr-mesh button.btn.small,
+  .gs-web-app-shell--sdr-mesh .gsr-wb button,
+  .gs-web-app-shell--sdr-mesh .gsr-wb select,
+  .gs-web-app-shell--sdr-mesh .gsr-wb .gsr-tabs button,
+  .gs-web-app-shell--sdr-mesh .gsr-wb .gsr-wb-close,
+  .gs-web-app-shell--sdr-mesh .gsr-wb .gsr-wb-min,
+  .gs-web-app-shell--sdr-mesh .zoom-controls button,
+  .gs-web-app-shell--sdr-mesh .win-btn,
+  .gs-web-app-shell--sdr-mesh .sm-window-actions button,
+  .sh-win button,
+  .rf-cov-popup :is(button, select, input),
+  .rf-hf-bar :is(button, select),
+  .rf-rep-bar :is(button, select) {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--sdr-mesh .gsr-wb .gsr-wb-close,
+  .gs-web-app-shell--sdr-mesh .gsr-wb .gsr-wb-min,
+  .gs-web-app-shell--sdr-mesh .zoom-controls button,
+  .gs-web-app-shell--sdr-mesh .win-btn,
+  .gs-web-app-shell--sdr-mesh .sm-window-actions button,
+  .sh-win .win-btn,
+  .rf-cov-popup .rf-winbtn {
+    min-width: var(--gs-mobile-tap, 44px);
+    height: auto;
+  }
+
+  .gs-web-app-shell--sdr-mesh .layer-switch {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+
+  /* These controls set their own smaller minimums, some in later stylesheets;
+     the repeated shell class raises specificity without forced overrides. */
+  .gs-web-app-shell--sdr-mesh.gs-web-app-shell--sdr-mesh :is(button, select, summary, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"])),
+  .sh-win.sh-win :is(button, select, summary, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])),
+  .rf-cov-popup.rf-cov-popup :is(button, select, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])),
+  .rf-hf-bar.rf-hf-bar :is(button, select),
+  .rf-rep-bar.rf-rep-bar :is(button, select) {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  .gs-web-app-shell--sdr-mesh.gs-web-app-shell--sdr-mesh :is(.gsr-wb-close, .gsr-wb-min, .win-btn, .rf-winbtn, .gsa-fs-btn, .rf-close-x, .zoom-controls button, .sm-window-actions button, .ng-ctl, .gspw-ctl),
+  .sh-win.sh-win :is(button, .ng-ctl, .gspw-ctl) {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+}
