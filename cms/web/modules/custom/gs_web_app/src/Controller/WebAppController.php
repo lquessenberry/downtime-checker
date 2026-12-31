@@ -144,6 +144,7 @@ final class WebAppController extends ControllerBase {
 
     // Render the navigation separately so the existing Website View template,
     // which differs between environments, does not need to be changed.
+    $globeAssetBase = '/' . $this->moduleList->getPath('gs_web_app') . '/assets/vendor/globe/';
     return [
       'app' => $build,
       'category_nav' => [
@@ -151,8 +152,17 @@ final class WebAppController extends ControllerBase {
         '#component' => 'gs_web_app:category-nav',
         '#props' => ['site_key' => (string) $site['key']],
       ],
+      'map_layers_globe' => [
+        '#type' => 'component',
+        '#component' => 'gs_web_app:map-layers-globe',
+        '#props' => [
+          'site_key' => (string) $site['key'],
+          'allow_globe' => $site['key'] !== 'noglobe',
+          'asset_base' => $globeAssetBase,
+        ],
+      ],
       '#attached' => [
-        'library' => ['gs_web_app/category_nav'],
+        'library' => ['gs_web_app/category_nav', 'gs_web_app/map_layers_globe'],
       ],
     ];
   }

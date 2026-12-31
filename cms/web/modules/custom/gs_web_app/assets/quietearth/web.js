@@ -1127,4 +1127,60 @@
     })
    );
   };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.quietearth = function () {
+    if (!layers.length) return null;
+    return {
+      getMap: function () { return map; },
+      getGroups: function () {
+        var byCat = new Map();
+        Object.entries(CATS).forEach(function (pair) {
+          byCat.set(pair[0], { id: pair[0], name: pair[1][0], layers: [] });
+        });
+        layers.forEach(function (l) {
+          var gid = l.group || "other";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          var st = active.get(l.id);
+          var cnt = st && st.data && Array.isArray(st.data.items) ? st.data.items.length : (typeof l.count === "number" ? l.count : 0);
+          byCat.get(gid).layers.push({
+            id: l.id,
+            name: l.name,
+            color: l.color || (CATS[gid] && CATS[gid][1]) || "#22c55e",
+            count: cnt,
+            active: active.has(l.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) {
+        if (on) enable(id, { scroll: false });
+        else disable(id);
+      },
+      clearAll: function () {
+        Array.from(active.keys()).forEach(function (id) { disable(id); });
+      },
+      getPins: function () {
+        var out = [];
+        active.forEach(function (st, id) {
+          var l = layers.find(function (x) { return x.id === id; });
+          var col = (l && l.color) || "#22c55e";
+          var items = (st && st.data && Array.isArray(st.data.items)) ? st.data.items : [];
+          for (var i = 0; i < items.length && out.length < 3000; i++) {
+            var it = items[i];
+            if (it && Number.isFinite(Number(it.lat)) && Number.isFinite(Number(it.lon))) {
+              out.push({
+                lat: Number(it.lat),
+                lon: Number(it.lon),
+                color: it.color || col,
+                label: String(it.name || it.title || (l && l.name) || id)
+              });
+            }
+          }
+        });
+        return out;
+      }
+    };
+  };
 })();

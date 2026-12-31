@@ -664,4 +664,36 @@
    });
    return window.GSCategoryNav.group(defs,items);
   };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalsims = function () {
+    if (!SIMS || !SIMS.length) return null;
+    return {
+      getMap: function () { return (window.Sims2D && window.Sims2D.leaflet) ? window.Sims2D.leaflet : null; },
+      getGroups: function () {
+        var byCat = new Map();
+        GROUPS.forEach(function (g) {
+          byCat.set(g.id, { id: g.id, name: g.title, layers: [] });
+        });
+        SIMS.forEach(function (s) {
+          var gid = s.group || "natural";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          byCat.get(gid).layers.push({
+            id: s.id,
+            name: s.title,
+            color: s.color || "#f43f5e",
+            count: 0,
+            active: isOn(s.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) {
+        if (on) activate(id, false);
+        else deactivate(id);
+      },
+      clearAll: function () { allOff(); sync(); }
+    };
+  };
 })();

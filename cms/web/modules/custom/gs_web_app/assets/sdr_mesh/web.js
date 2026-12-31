@@ -796,4 +796,41 @@ setInterval(()=>{if(ready)sync();},1000);
    });
    return window.GSCategoryNav.group(defs,items);
   };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.sdr_mesh = function () {
+    if (!ready) return null;
+    return {
+      getMap: function () { return (typeof M !== "undefined" && M && M.map) ? M.map : null; },
+      getGroups: function () {
+        var byCat = new Map();
+        (C.groups || []).forEach(function (g) {
+          byCat.set(g[0], { id: g[0], name: g[1], layers: [] });
+        });
+        (C.layers || []).forEach(function (l) {
+          var gid = l.group || "other";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          byCat.get(gid).layers.push({
+            id: l.id,
+            name: l.title || l.id,
+            color: l.color || "#38bdf8",
+            count: typeof l.count === "number" ? l.count : 0,
+            active: isOn(l)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) {
+        var l = C.byId.get(id);
+        if (l) setLayer(l, on);
+      },
+      clearAll: function () {
+        (C.layers || []).forEach(function (l) {
+          if (isOn(l)) setLayer(l, false);
+        });
+        sync(true);
+      }
+    };
+  };
 })();

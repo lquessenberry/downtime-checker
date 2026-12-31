@@ -1174,4 +1174,37 @@
    });
    return window.GSCategoryNav.group(defs,items);
   };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.noglobe = function () {
+    if (document.body.dataset.ready !== "true") return null;
+    return {
+      getGroups: function () {
+        var byCat = new Map();
+        GROUPS.forEach(function (g) {
+          byCat.set(g.id, { id: g.id, name: g.title, layers: [] });
+        });
+        ORDER.filter(function (k) { return LAYERS[k]; }).forEach(function (k) {
+          var l = LAYERS[k];
+          var gid = l.group || "tests";
+          if (!byCat.has(gid)) byCat.set(gid, { id: gid, name: gid, layers: [] });
+          byCat.get(gid).layers.push({
+            id: k,
+            name: titleCase(l.title),
+            color: l.color || "#38bdf8",
+            count: 0,
+            active: isOn(k)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { activate(id, on, false); },
+      clearAll: function () {
+        ORDER.filter(function (k) { return LAYERS[k] && isOn(k); }).forEach(function (k) {
+          activate(k, false, false);
+        });
+      }
+    };
+  };
 })();

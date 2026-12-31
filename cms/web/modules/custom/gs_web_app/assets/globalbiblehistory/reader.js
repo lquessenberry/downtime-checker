@@ -1838,4 +1838,54 @@ window.GSCategoryNavProviders.globalbiblehistory=function(){
  if(!R.catalog||!R.state||!R.state.route||!window.GSCategoryNav)return null;
  return window.GSCategoryNav.bible(R.catalog);
 };
+
+
+window.GSMapLayersProviders=window.GSMapLayersProviders||{};
+window.GSMapLayersProviders.globalbiblehistory=function(){
+ if(!R.catalog||!R.state)return null;
+ return{
+  getMap:function(){return tiledMap?tiledMap.map:null;},
+  getToolbar:function(){return document.querySelector('#map-panel .map-toolbar .actions');},
+  getMapWrap:function(){return document.querySelector('#map-stage');},
+  getGroups:function(){
+   if(!window.GSCategoryNav||typeof window.GSCategoryNav.bible!=='function')return [];
+   var topics=window.GSCategoryNav.bible(R.catalog)||[];
+   return topics.map(function(t){
+    var items=[];
+    (t.sections||[]).forEach(function(sec){
+     (sec.items||[]).forEach(function(it){
+      if(!it||!it.id||!R.catalog.layers[it.id])return;
+      items.push({
+       id:it.id,
+       name:it.label||R.catalog.layers[it.id].name||it.id,
+       color:R.catalog.layers[it.id].color||'#e5b869',
+       count:Number(R.catalog.layers[it.id].count||0),
+       active:R.state.id===it.id
+      });
+     });
+    });
+    return{id:t.id,name:t.label,layers:items};
+   }).filter(function(g){return g.layers.length>0;});
+  },
+  setLayer:function(id,on){
+   if(on&&R.catalog.layers[id]){location.hash=layerHash(id);}
+  },
+  clearAll:function(){
+   if(R.state&&R.state.route==='layer'){location.hash='';}
+  },
+  getPins:function(){
+   var m=R.state&&R.state.model;
+   if(!m||!Array.isArray(m.pins))return [];
+   return m.pins.filter(function(p){return Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon));}).map(function(p,idx){
+    return{
+     lat:Number(p.lat),
+     lon:Number(p.lon),
+     color:color(p.color,'#e5b869'),
+     label:String(p.name||p.title||'Pin '+(idx+1)),
+     onClick:function(){selectPin(idx);}
+    };
+   });
+  }
+ };
+};
 })();

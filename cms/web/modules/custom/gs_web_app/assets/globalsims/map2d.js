@@ -1290,6 +1290,7 @@
   window.Cesium = C;
   window.Sims2D = {
     viewer: viewer,
+    leaflet: leaflet,
     onClick: function (f) { clickHandler = f; },
     zoom: zoom,
     reset: function () { animate({ lon: -30, lat: 15, mpp: Math.max(360 * D2R * R * Math.cos(15 * D2R) / W, 2 * merc(75) * R * Math.cos(15 * D2R) / H) }, 350); },

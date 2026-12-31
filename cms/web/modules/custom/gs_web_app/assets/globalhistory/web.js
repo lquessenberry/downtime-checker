@@ -908,4 +908,54 @@
    }
    return result;
   };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalhistory = function () {
+    if (document.body.dataset.ready !== "true") return null;
+    return {
+      getMap: function () { return map; },
+      getGroups: function () {
+        var byCat = new Map();
+        CATS.forEach(function (c) {
+          if (c[0] !== "all") byCat.set(c[0], { id: c[0], name: c[1], layers: [] });
+        });
+        (layerCards || []).forEach(function (l) {
+          var name = String(l.name || l.id);
+          var target = "milestones";
+          if (/United States|American|Lewis and Clark|Amistad|Oregon|Santa Fe/i.test(name)) target = "us";
+          else if (/ruin|fossil|pyramid|ancient|megalith|lost cities|submerged|cities of the dead|human evolution|castle/i.test(name)) target = "archaeology";
+          else if (/trade|voyage|travels|expedition|route|trails|ships|shipwreck|ship graveyards|fairs|ascent|olympics/i.test(name)) target = "inventions";
+          if (!byCat.has(target)) byCat.set(target, { id: target, name: target, layers: [] });
+          byCat.get(target).layers.push({
+            id: l.id,
+            name: name,
+            color: l.color || "#22c55e",
+            count: Array.isArray(l.points) ? l.points.length : 0,
+            active: extraOn.has(l.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { setExtra(id, on); },
+      clearAll: function () { extraOn.clear(); drawExtra(); },
+      getPins: function () {
+        var out = [];
+        extraOn.forEach(function (l) {
+          (l.points || []).forEach(function (p) {
+            if (Number.isFinite(p[0]) && Number.isFinite(p[1])) {
+              out.push({
+                lat: p[0],
+                lon: p[1],
+                color: l.color || "#22c55e",
+                label: String(p[2] || l.name),
+                onClick: function () { openExtraPopup(l, p); }
+              });
+            }
+          });
+        });
+        return out;
+      }
+    };
+  };
 })();

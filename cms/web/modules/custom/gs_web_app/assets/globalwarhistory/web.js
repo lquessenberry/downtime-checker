@@ -1000,4 +1000,56 @@
    }
    return result;
   };
+
+
+  window.GSMapLayersProviders = window.GSMapLayersProviders || {};
+  window.GSMapLayersProviders.globalwarhistory = function () {
+    if (document.body.dataset.ready !== "true") return null;
+    return {
+      getMap: function () { return map; },
+      getGroups: function () {
+        var byCat = new Map();
+        CATS.forEach(function (c) {
+          if (c[0] !== "all") byCat.set(c[0], { id: c[0], name: c[1], layers: [] });
+        });
+        layers.forEach(function (l) {
+          var name = String(l.name || l.id);
+          var target = "major";
+          if (/American|United States|Korean War|Vietnam|King Philip|French and Indian|War of 1812|Civil War|Spanish-American/i.test(name)) target = "us";
+          else if (/castle|siege/i.test(name)) target = "sieges";
+          else if (/air defence|air defense|missile|SAM|drone|UAV|radar|lasers|MH17|naval/i.test(name)) target = "naval";
+          else if (/nuclear|atomic|Hibakusha/i.test(name)) target = "atrocities";
+          if (!byCat.has(target)) byCat.set(target, { id: target, name: String(l.group || target), layers: [] });
+          var cached = extraData.get(l.id);
+          var cnt = Array.isArray(cached) ? cached.length : (typeof l.count === "number" ? l.count : 0);
+          byCat.get(target).layers.push({
+            id: l.id,
+            name: name,
+            color: l.color || "#e5b869",
+            count: cnt,
+            active: active.has(l.id)
+          });
+        });
+        return Array.from(byCat.values()).filter(function (g) { return g.layers.length > 0; });
+      },
+      setLayer: function (id, on) { setLayer(id, on); },
+      clearAll: function () {
+        Array.from(active).forEach(function (id) { setLayer(id, false); });
+      },
+      getPins: function () {
+        var out = [];
+        active.forEach(function (id) {
+          var l = layers.find(function (x) { return x.id === id; });
+          var pts = extraData.get(id) || [];
+          var col = (l && l.color) || "#e5b869";
+          pts.forEach(function (p) {
+            if (Array.isArray(p) && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1]))) {
+              out.push({ lat: Number(p[0]), lon: Number(p[1]), color: col, label: String(p[2] || (l && l.name) || id) });
+            }
+          });
+        });
+        return out;
+      }
+    };
+  };
 })();

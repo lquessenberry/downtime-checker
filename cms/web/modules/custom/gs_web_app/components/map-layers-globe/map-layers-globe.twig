@@ -1,0 +1,96 @@
+{#
+/**
+ * @file
+ * Shared Map Layers dropdown, 2D/3D globe, and mobile map lock SDC.
+ *
+ * Renders non-visual configuration and <template> fragments mounted into the
+ * active site's map toolbar and map container by map-layers-globe.js.
+ * Zero inline scripts or styles.
+ */
+#}
+<div{{ attributes.addClass('gs-mlg-host')
+  .setAttribute('data-gs-map-controls', site_key)
+  .setAttribute('data-gs-allow-globe', allow_globe ? '1' : '0')
+  .setAttribute('data-gs-globe-assets', asset_base) }} hidden>
+  <template data-gs-mlg-tpl="mode-switch">
+    <div class="gs-mlg-seg" role="group" aria-label="Map view dimension">
+      <button type="button" class="gs-mlg-seg-btn is-active" data-gs-mode="2d" aria-pressed="true">2D</button>
+      <button type="button" class="gs-mlg-seg-btn" data-gs-mode="3d" aria-pressed="false">3D</button>
+    </div>
+  </template>
+
+  <template data-gs-mlg-tpl="layers-btn">
+    <button type="button" class="gs-mlg-layers-btn" data-gs-layers-toggle aria-expanded="false" aria-haspopup="dialog">
+      <span class="gs-mlg-ico" aria-hidden="true">&#x25C8;</span>
+      <span class="gs-mlg-layers-label">Layers (<span data-gs-layers-count>0</span>)</span>
+      <span class="gs-mlg-caret" aria-hidden="true">&#x25BE;</span>
+    </button>
+  </template>
+
+  <template data-gs-mlg-tpl="lock-btn">
+    <button type="button" class="gs-mlg-lock-btn is-locked" data-gs-lock-toggle aria-pressed="true" aria-label="Unlock map to pan and zoom">
+      <span class="gs-mlg-lock-ico" aria-hidden="true">&#x1F512;</span>
+      <span class="gs-mlg-lock-text">Locked</span>
+    </button>
+  </template>
+
+  <template data-gs-mlg-tpl="corner-lock">
+    <button type="button" class="gs-mlg-corner-lock is-locked" data-gs-lock-toggle aria-pressed="true" aria-label="Unlock map to pan and zoom">
+      <span class="gs-mlg-lock-ico" aria-hidden="true">&#x1F512;</span>
+      <span class="gs-mlg-lock-text">Locked</span>
+    </button>
+  </template>
+
+  <template data-gs-mlg-tpl="panel">
+    <div class="gs-mlg-panel" role="dialog" aria-label="Map layers" aria-modal="false" hidden>
+      <div class="gs-mlg-sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="gs-mlg-panel-head">
+        <strong class="gs-mlg-panel-title">Map layers</strong>
+        <div class="gs-mlg-panel-win">
+          <button type="button" class="gs-mlg-win-btn" data-gs-panel-action="fullscreen" aria-pressed="false" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+          <button type="button" class="gs-mlg-win-btn" data-gs-panel-action="minimize" aria-label="Minimize" title="Minimize">&minus;</button>
+          <button type="button" class="gs-mlg-win-btn" data-gs-panel-action="close" aria-label="Close" title="Close">&times;</button>
+        </div>
+      </div>
+      <div class="gs-mlg-panel-bar">
+        <input type="search" class="gs-mlg-search" data-gs-layer-search placeholder="Search layers or categories..." aria-label="Search layers or categories">
+        <div class="gs-mlg-bar-actions">
+          <button type="button" class="gs-mlg-action-btn" data-gs-layers-clear>All off</button>
+          <span class="gs-mlg-hint">Select as many as you like</span>
+        </div>
+      </div>
+      <div class="gs-mlg-cols" aria-hidden="true">
+        <span>TURN LAYERS ON OR OFF</span>
+        <span>PLACES</span>
+      </div>
+      <div class="gs-mlg-list" data-gs-layer-list></div>
+      <div class="gs-mlg-panel-foot">
+        <span class="gs-mlg-summary" data-gs-layer-summary>0 layers on</span>
+        <button type="button" class="gs-mlg-done-btn" data-gs-panel-action="close">Show map</button>
+      </div>
+      <button type="button" class="gs-mlg-resize" data-gs-panel-resize aria-label="Resize layers panel" title="Drag to resize"></button>
+    </div>
+  </template>
+
+  <template data-gs-mlg-tpl="min-pill">
+    <button type="button" class="gs-mlg-min-pill" data-gs-panel-restore hidden>
+      <span aria-hidden="true">&#x25C8;</span>
+      <span>Layers (<span data-gs-min-count>0</span>)</span>
+    </button>
+  </template>
+
+  <template data-gs-mlg-tpl="globe">
+    <div class="gs-mlg-globe" data-gs-globe-wrap hidden>
+      <canvas class="gs-mlg-globe-canvas" data-gs-globe-canvas aria-label="Interactive 3D globe"></canvas>
+      <div class="gs-mlg-globe-zoom">
+        <button type="button" class="gs-mlg-gz-btn" data-gs-globe-zoom="in" aria-label="Zoom globe in">+</button>
+        <button type="button" class="gs-mlg-gz-btn" data-gs-globe-zoom="out" aria-label="Zoom globe out">&minus;</button>
+        <button type="button" class="gs-mlg-gz-btn" data-gs-globe-zoom="reset" aria-label="Reset globe view">&#x21BA;</button>
+      </div>
+      <div class="gs-mlg-globe-tip" data-gs-globe-tip hidden></div>
+      <div class="gs-mlg-globe-status" data-gs-globe-status>0 locations</div>
+      <div class="gs-mlg-globe-hint" data-gs-globe-hint>Drag to rotate the globe &middot; Scroll to zoom &middot; Select a pin for details</div>
+      <div class="gs-mlg-globe-credit">NASA Blue Marble &middot; Public domain</div>
+    </div>
+  </template>
+</div>
