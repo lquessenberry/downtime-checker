@@ -5,7 +5,12 @@ declare(strict_types=1);
 namespace Drupal\gs_web_app\Form;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Form\ConfigFormBase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\gs_web_app\SiteAppRegistry;
@@ -15,6 +20,34 @@ use Drupal\gs_web_app\WebsiteViewCatalog;
  * Settings and text of the globalstatus.app 2D Website View.
  */
 final class WebsiteViewSettingsForm extends ConfigFormBase {
+
+  /**
+   * Constructs the Website View settings form.
+   */
+  public function __construct(
+    ConfigFactoryInterface $config_factory,
+    TypedConfigManagerInterface $typed_config_manager,
+    private readonly WebsiteViewCatalog $catalog,
+    private readonly ModuleExtensionList $moduleList,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly object $exportScheduler,
+  ) {
+    parent::__construct($config_factory, $typed_config_manager);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container): static {
+    return new static(
+      $container->get('config.factory'),
+      $container->get('config.typed'),
+      $container->get('gs_web_app.catalog'),
+      $container->get('extension.list.module'),
+      $container->get('entity_type.manager'),
+      $container->get('gs_core.export_scheduler'),
+    );
+  }
 
   private const BOOLS = [
     'presentation_mode' => [
@@ -57,7 +90,7 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $s = \Drupal::service('gs_web_app.catalog')->settings();
+    $s = $this->catalog->settings();
     $text = static fn (string $title, $v, bool $req = FALSE, string $desc = ''): array => [
       '#type' => 'textfield',
       '#title' => $title,
@@ -194,7 +227,7 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
 
     $form['labels'] = $box('Button and heading text', FALSE) + ['#tree' => TRUE];
     $schema = Yaml::decode(file_get_contents(
-      \Drupal::service('extension.list.module')->getPath('gs_web_app') . '/config/schema/gs_web_app.schema.yml'
+      $this->moduleList->getPath('gs_web_app') . '/config/schema/gs_web_app.schema.yml'
     ))['gs_web_app.globalstatus']['mapping']['labels']['mapping'];
     foreach ($schema as $k => $info) {
       $form['labels'][$k] = $text($info['label'], $s['labels'][$k] ?? '', TRUE);
@@ -277,7 +310,7 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
       $c->set($k, array_values(array_unique(array_filter(array_column(self::rows($form_state->getValue($k)), 0)))));
     }
     $mid = (int) $form_state->getValue('default_picture');
-    $media = $mid ? \Drupal::entityTypeManager()->getStorage('media')->load($mid) : NULL;
+    $media = $mid ? $this->entityTypeManager->getStorage('media')->load($mid) : NULL;
     $c->set('default_picture', $media ? $media->uuid() : '');
     $bases = [];
     foreach ((array) $form_state->getValue('basemaps') as $b) {
@@ -316,7 +349,7 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
     }
     $c->set('show_map_on_first_open', $showMapClean);
     $c->save();
-    \Drupal::service('gs_core.export_scheduler')->markDirty();
+    $this->exportScheduler->markDirty();
     parent::submitForm($form, $form_state);
   }
 
@@ -324,7 +357,7 @@ final class WebsiteViewSettingsForm extends ConfigFormBase {
    * Loads a media entity by UUID.
    */
   private function media(string $uuid) {
-    $found = \Drupal::entityTypeManager()->getStorage('media')->loadByProperties(['uuid' => $uuid]);
+    $found = $this->entityTypeManager->getStorage('media')->loadByProperties(['uuid' => $uuid]);
     return reset($found) ?: NULL;
   }
 
