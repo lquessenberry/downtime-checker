@@ -305,7 +305,8 @@ function table(headers,rows){
  return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 function switcher(options,current,action='view'){
- return '<div class="seg" role="group" aria-label="Study view">'+options.map(([v,t])=>'<button type="button" data-action="'+action+'" data-value="'+esc(v)+'" class="'+(v===current?'active':'')+'" aria-pressed="'+(v===current)+'">'+esc(t)+'</button>').join('')+'</div>';
+ const emmaus=action==='tour'&&R.emmausGuide&&R.emmausGuide()?'<a class="guided-emmaus-link" href="#layer=guide-road-to-emmaus">The Road to Emmaus</a>':'';
+ return '<div class="seg" role="group" aria-label="Study view">'+options.map(([v,t])=>'<button type="button" data-action="'+action+'" data-value="'+esc(v)+'" class="'+(v===current?'active':'')+'" aria-pressed="'+(v===current)+'">'+esc(t)+'</button>').join('')+emmaus+'</div>';
 }
 
 const GROUPS=[
@@ -1842,7 +1843,6 @@ async function init(){
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
-   await R.registerEmmausGuide(R.catalog);
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);
@@ -1851,6 +1851,7 @@ async function init(){
      const id=ids.find(x=>R.catalog.layers[x]);
      if(id)history.replaceState(null,'',location.pathname+layerHash(id));
    }
+   await R.registerEmmausGuide(R.catalog);
    bind();await route();
  }catch(e){console.error(e);main().innerHTML='<div class="panel"><h1>Global Bible History</h1><p>The website could not load. Please refresh to try again.</p></div>';}
 }
