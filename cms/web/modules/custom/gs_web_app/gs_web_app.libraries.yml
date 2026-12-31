@@ -1,3 +1,13 @@
+image_fit:
+  version: '1.0.0'
+  css:
+    component:
+      components/image-fit/image-fit.css: { weight: 200 }
+  js:
+    components/image-fit/image-fit.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+
 leaflet:
   version: '1.9.4'
   css:
@@ -24,6 +34,8 @@ map_touch:
 
 bridge:
   version: '1.0.1'
+  dependencies:
+    - gs_web_app/image_fit
   css:
     theme:
       css/gs-brand-bridge.css: { weight: 100 }
