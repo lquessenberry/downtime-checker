@@ -32,3 +32,12 @@ function gs_web_app_post_update_card_picture_swaps(array &$sandbox): string {
 function gs_web_app_post_update_bible_study_cards_config(array &$sandbox): string {
   return \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
 }
+
+/**
+ * Imports the Joseph in Egypt study into a gs_wv_bstudy node.
+ *
+ * Idempotent and hash-guarded so editor changes are never overwritten.
+ */
+function gs_web_app_post_update_joseph_in_egypt(array &$sandbox): string {
+  return \Drupal\gs_web_app\JosephInEgypt::install();
+}

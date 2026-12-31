@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Joseph in Egypt study'
+status: stable
+description: 'Adds the step-through Bible study "Joseph in Egypt: From the Pit to the Palace" to the globalbiblehistory.app Website View, with a 2D map of the journey, public-domain paintings, KJV quotations styled as Scripture, and Presentation Mode slides.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}

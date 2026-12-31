@@ -371,6 +371,7 @@ const LAYER_THUMBNAILS={
  "bgc-genesis-context":"/bible-pictures/img/abraham-leaving-ur-caravan.jpg",
  "bcf-creation-flood":"/bible-pictures/img/covenant-rainbow-altar-stones.jpg",
  "be-patriarchs":"/bible-pictures/img/abraham-covenant-stars.jpg",
+ "be-joseph-in-egypt":"/modules/custom/gs_web_app/seed/joseph_in_egypt/img/jie-intro.webp",
  "be-sodom":"/bible-pictures/img/sodom-gomorrah-judgment.jpg",
  "be-shur-havilah":"/modules/custom/gs_web_app/assets/globalbiblehistory/img/shur-havilah-desert-acacia.jpg",
  "bt-terr-patriarchs":"/bible-pictures/img/melchizedek-blessing-abraham.jpg",
@@ -1820,6 +1821,7 @@ async function init(){
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
+   if(window.GsJosephInEgypt){await window.GsJosephInEgypt.load();window.GsJosephInEgypt.addTo(R.catalog);}
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);
