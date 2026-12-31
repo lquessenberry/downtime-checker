@@ -1,0 +1,73 @@
+/*
+ * Mobile UI 2/8: shared Presentation Mode mobile deck.
+ * Only applies at 800px and below. Above 800px the picker keeps its category
+ * rows and nothing here changes the layout.
+ */
+@media (max-width: 800px) {
+  .sp-overlay .gs-mobile-pres-deck__folded-row {
+    display: none;
+  }
+
+  .sp-overlay .gs-mobile-pres-deck {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sp-overlay .gs-mobile-pres-deck__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .sp-overlay .gs-mobile-pres-deck__actions[hidden],
+  .sp-overlay .gs-mobile-pres-deck__actions > [hidden] {
+    display: none;
+  }
+
+  .sp-overlay .gs-mobile-pres-deck__select-cat {
+    min-height: var(--gs-mobile-tap, 44px);
+    padding: 8px 14px;
+  }
+
+  /* One card fills the deck width instead of the 220px row card. */
+  .sp-overlay .gs-mobile-pres-deck .gs-mobile-deck__track > .sp-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .sp-overlay .gs-mobile-pres-deck .sp-card-media {
+    max-height: 38svh;
+  }
+
+  .sp-overlay .gs-mobile-pres-deck .sp-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 44px minimum tap targets inside Presentation Mode on phones. */
+  .sp-overlay .sp-btn,
+  .sp-overlay .sp-arrow,
+  .sp-overlay .sp-search,
+  .sp-overlay .sp-chip,
+  .sp-overlay button {
+    min-height: 44px;
+  }
+
+  .sp-overlay .sp-arrow,
+  .sp-overlay .sp-btn.sp-sm {
+    min-width: 44px;
+  }
+
+  .sp-overlay .sp-card .sp-btn {
+    min-height: 44px;
+  }
+
+  .sp-overlay .sp-map-controls button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+}
