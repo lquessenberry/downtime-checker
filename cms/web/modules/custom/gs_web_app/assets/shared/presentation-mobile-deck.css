@@ -1,7 +1,7 @@
 /*
  * Mobile UI 2/8: shared Presentation Mode mobile deck.
  * Only applies at 800px and below. Above 800px the picker keeps its category
- * rows and nothing here changes the layout. No !important.
+ * rows and nothing here changes the layout.
  */
 @media (max-width: 800px) {
   .sp-overlay .gs-mobile-pres-deck__folded-row {
