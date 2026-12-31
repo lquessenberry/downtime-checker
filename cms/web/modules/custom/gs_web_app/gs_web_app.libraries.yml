@@ -254,6 +254,7 @@ app_sdr_mesh:
       assets/sdr_mesh/engine/sdr-rf-layers.css: {}
       assets/sdr_mesh/engine/community-layers.css: {}
       assets/sdr_mesh/onepage.css: {}
+      assets/sdr_mesh/mobile-sdrmesh.css: {}
   js:
     assets/sdr_mesh/map2d.js: { attributes: { defer: true } }
     assets/sdr_mesh/feeds.js: { attributes: { defer: true } }
@@ -269,6 +270,8 @@ app_sdr_mesh:
     - gs_web_app/leaflet
     - gs_web_app/presentation
     - gs_web_app/sdr_phone_globe
+    - gs_web_app/mobile_tokens
+
 
 app_globalstatus:
   version: '1.2.0'
