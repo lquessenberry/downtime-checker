@@ -10,7 +10,7 @@ use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 
 /**
- * "The Life of Moses: From the Plagues to Mount Nebo" study, kept in Drupal.
+ * Study loader for "The Life of Moses: From the Plagues to Mount Nebo".
  *
  * One published gs_wv_bstudy node (category "life-of-moses") holds the study.
  * Its steps, with the study text, are stored as JSON in the Timeline field,
@@ -70,7 +70,12 @@ final class LifeOfMoses {
       'desc' => trim((string) ($s['desc'] ?? '')),
       'credit' => trim((string) ($s['credit'] ?? '')),
       'intro' => trim((string) ($s['intro'] ?? '')),
-      'timeline' => $json(['steps' => $s['steps'] ?? [], 'route' => $s['route'] ?? [], 'introNote' => $s['introNote'] ?? '', 'sourceNote' => $s['sourceNote'] ?? '']),
+      'timeline' => $json([
+        'steps' => $s['steps'] ?? [],
+        'route' => $s['route'] ?? [],
+        'introNote' => $s['introNote'] ?? '',
+        'sourceNote' => $s['sourceNote'] ?? '',
+      ]),
       'places' => $json($s['places'] ?? []),
       'sources' => trim((string) ($s['sources'] ?? '')),
     ];

@@ -64,7 +64,10 @@ final class LifeOfMosesStudyTest extends KernelTestBase {
     $this->assertSame('The Life of Moses: From the Plagues to Mount Nebo', $seed['title']);
     $this->assertCount(11, $seed['steps']);
     $keys = array_column($seed['steps'], 'key');
-    $this->assertSame(['plagues', 'passover', 'red-sea', 'song', 'covenant', 'calf', 'tabernacle', 'moab', 'farewell', 'death', 'closing'], $keys);
+    $this->assertSame([
+      'plagues', 'passover', 'red-sea', 'song', 'covenant', 'calf',
+      'tabernacle', 'moab', 'farewell', 'death', 'closing',
+    ], $keys);
     $plagues = array_filter($seed['steps'][0]['blocks'], static fn (array $b) => $b['t'] === 'item');
     $this->assertCount(10, $plagues);
     $names = array_column($seed['places'], 'name');
