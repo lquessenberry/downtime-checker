@@ -38,6 +38,10 @@ async function refreshCatalog(){
    }
  }catch(e){}
  if(!S.catalog)S.catalog=R.catalog;
+ if(R.registerEmmausGuide){
+   await R.registerEmmausGuide(R.catalog);
+   if(S.catalog!==R.catalog)await R.registerEmmausGuide(S.catalog);
+ }
  updatePickers();
 }
 function optionsHtml(current){
@@ -194,6 +198,12 @@ async function buildSlides(id){
    if(out.length)return out;
  }
 
+ if(id==='guide-road-to-emmaus'&&l.emmausGuide&&window.GsStudySteps){
+   const guided=await window.GsStudySteps.guideModel(l.group);
+   if(!guided)throw new Error('Study unavailable');
+   const out=guided.entries.map(e=>slide(id,()=>({title:clean(e.title),meta:clean(e.date),...prepare(e.html,[],true)}),{title:clean(e.title),date:clean(e.date),section:''}));
+   attachVisualData(id,l,guided,out);out.guided=true;return out;
+ }
  const original=R.state,originalProphecies=R.renderProphecies;
  const temp={route:'layer',id,token:original.token,view:null,chapter:'all',selected:null,limit:60,filter:''};
  let m,out=[];
@@ -319,6 +329,28 @@ function flat(){
  return out;
 }
 function current(){return flat()[S.index]||null;}
+function handleEmmausClick(e){
+ const emmaus=e.target.closest('[data-sp-emmaus]');
+ if(emmaus&&S.dialog&&S.dialog.contains(emmaus)){
+   e.preventDefault();
+   if(emmaus.dataset.spEmmaus==='open'&&R.emmausGuide&&R.emmausGuide()){
+     const previous={segments:S.segments,index:S.index,playlistMode:S.playlistMode};
+     play(['guide-road-to-emmaus']);
+     S.playlistMode=false;
+     S.emmausReturn={...previous,destination:S.segments};
+   }else if(emmaus.dataset.spEmmaus==='back'&&S.emmausReturn){
+     const saved=S.emmausReturn;S.emmausReturn=null;
+     stopAuto();++S.generation;S.loading=false;
+     disposeVisual($('.sp-timeline',S.dialog));
+     $('.sp-stage',S.dialog).innerHTML='';
+     S.segments=saved.segments;S.index=saved.index;S.playlistMode=saved.playlistMode;
+     if(S.segments.some(seg=>!seg.slides))loadingChain=loadSegments(S.segments,S.generation);
+     renderSlide();focusPlayer();
+   }
+   return true;
+ }
+ return false;
+}
 function stopAuto(){
  if(S.timer)clearInterval(S.timer);
  S.timer=null;syncControls();
@@ -1184,6 +1216,14 @@ function renderSlide(){
  $$('.sp-text',area).forEach(el=>el.scrollTop=0);
  const im=$('.sp-picture img',area);
  if(im)im.addEventListener('error',()=>{im.closest('.sp-picture')?.remove();$('.sp-slide',area)?.classList.replace('sp-with-picture','sp-text-only');},{once:true});
+ if(R.emmausGuide&&R.emmausGuide()){
+   const text=$('.sp-text',area);
+   if(text&&s.id==='btl-guided-stories'){
+     text.insertAdjacentHTML('afterbegin','<p class="sp-emmaus-nav"><button type="button" class="guided-emmaus-link" data-sp-emmaus="open">The Road to Emmaus →</button></p>');
+   }else if(text&&s.id==='guide-road-to-emmaus'&&S.emmausReturn&&S.emmausReturn.destination===S.segments){
+     text.insertAdjacentHTML('afterbegin','<p class="sp-emmaus-nav"><button type="button" class="guided-emmaus-link" data-sp-emmaus="back">← Back to Guided Study</button></p>');
+   }
+ }
  syncControls();
 }
 function status(text){
@@ -1341,7 +1381,7 @@ function openPlayer(){
  });
  d.addEventListener('click',e=>{
    // Keep presentation controls separate from the underlying study page.
-   handleClick(e);
+   if(!handleEmmausClick(e))handleClick(e);
    e.stopPropagation();
  });
  d.showModal();

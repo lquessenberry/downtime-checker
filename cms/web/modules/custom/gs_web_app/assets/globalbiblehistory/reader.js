@@ -305,7 +305,8 @@ function table(headers,rows){
  return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 function switcher(options,current,action='view'){
- return '<div class="seg" role="group" aria-label="Study view">'+options.map(([v,t])=>'<button type="button" data-action="'+action+'" data-value="'+esc(v)+'" class="'+(v===current?'active':'')+'" aria-pressed="'+(v===current)+'">'+esc(t)+'</button>').join('')+'</div>';
+ const emmaus=action==='tour'&&R.emmausGuide&&R.emmausGuide()?'<a class="guided-emmaus-link" href="#layer=guide-road-to-emmaus">The Road to Emmaus</a>':'';
+ return '<div class="seg" role="group" aria-label="Study view">'+options.map(([v,t])=>'<button type="button" data-action="'+action+'" data-value="'+esc(v)+'" class="'+(v===current?'active':'')+'" aria-pressed="'+(v===current)+'">'+esc(t)+'</button>').join('')+emmaus+'</div>';
 }
 
 const GROUPS=[
@@ -1601,11 +1602,33 @@ async function searchPage(q,token){
 }
 
 /* ---------- Routing and rendering ---------- */
+// The Road to Emmaus guide is CMS content. Register its own page only when that
+// published content and the step-through reader are available.
+R.registerEmmausGuide=async function(c){
+ const B=window.GsBibleStudies,G=window.GsStudySteps,id='guide-road-to-emmaus';
+ if(!c||!c.layers||!Array.isArray(c.categories)||!B||!G)return;
+ const data=await B.load();
+ const guide=data&&Array.isArray(data.studies)?data.studies.find(s=>s&&s.id===id&&s.category==='study-guide'&&s.group==='bp-jesus-fulfilled-prophecies'):null;
+ const existing=c.layers[id];
+ if(existing&&!existing.emmausGuide)return;
+ const home=c.categories.find(x=>x.id==='bible-study-tools')||c.categories.find(x=>x.id===c.layers['bp-jesus-fulfilled-prophecies']?.category);
+ if(!guide||!home||!G.hasGuide(guide.group)){if(existing)delete c.layers[id];return;}
+ c.layers[id]={id,name:guide.title,category:home.id,sub:guide.sub||'',desc:'A guided walk through selected prophecies, beginning on the road to Emmaus.',group:guide.group,color:'#e2b857',credit:'',kind:'emmaus-guide',webOnly:true,cmsStudy:true,emmausGuide:true,thumb:typeof guide.picture==='string'&&guide.picture.startsWith('/')&&!guide.picture.startsWith('//')?guide.picture:''};
+};
+R.emmausGuide=function(){
+ const l=R.catalog?.layers?.['guide-road-to-emmaus'];
+ return l&&l.emmausGuide?l:null;
+};
 function parseHash(){
  const h=location.hash.slice(1);
  if(!h||h==='home')return {route:'home'};
  const q=new URLSearchParams(h);
- if(q.has('layer'))return {route:'layer',id:q.get('layer'),cat:q.get('cat'),entry:q.get('entry')};
+ if(q.has('layer')){
+   const p={route:'layer',id:q.get('layer'),cat:q.get('cat'),entry:q.get('entry')};
+   const tour=q.get('tour');
+   if(p.id==='btl-guided-stories'&&tour!==null&&tour!==''&&Number.isInteger(Number(tour))&&Number(tour)>=0)p.tour=Number(tour);
+   return p;
+ }
  if(q.has('cat'))return {route:'cat',cat:q.get('cat')};
  if(q.has('search'))return {route:'search',q:q.get('search')};
  return {route:'home'};
@@ -1828,6 +1851,7 @@ async function init(){
      const id=ids.find(x=>R.catalog.layers[x]);
      if(id)history.replaceState(null,'',location.pathname+layerHash(id));
    }
+   await R.registerEmmausGuide(R.catalog);
    bind();await route();
  }catch(e){console.error(e);main().innerHTML='<div class="panel"><h1>Global Bible History</h1><p>The website could not load. Please refresh to try again.</p></div>';}
 }

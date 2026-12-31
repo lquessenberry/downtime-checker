@@ -676,6 +676,14 @@ function presentation(pics){
  show();dlg.classList.remove('minimized');dlg.showModal();
 }
 
+async function emmausGuideModel(){
+ const G=window.GsStudySteps,B=window.GsBibleStudies,W=window.GsWordsOfChrist;
+ const r=await Promise.all([B.get('guide-road-to-emmaus'),W?W.load():null,get(T+'guided-stories.json')]);
+ const tours=r[2].tours.map((t,i)=>'<a class="guided-emmaus-link" href="#layer=btl-guided-stories&tour='+i+'">'+esc(t.title)+'</a>').join('');
+ const m=G.model(Object.assign({},r[0],{id:'guide-road-to-emmaus'}));
+ m.controls='<nav class="seg" aria-label="Guided studies">'+tours+'<a class="guided-emmaus-link active" aria-current="page" href="#layer=guide-road-to-emmaus">The Road to Emmaus</a></nav>';
+ return m;
+}
 R.loadSpecial=async function(id){
  R.atlasPictureLayer=null;
  if(window.GsScriptureConnections&&window.GsScriptureConnections.owns(id))return window.GsScriptureConnections.model();
@@ -685,6 +693,7 @@ R.loadSpecial=async function(id){
  if(id==='bp-jesus-fulfilled-prophecies')return jesus();
  if(id==='fj-prophecy-fall-jerusalem')return jerusalem();
  if(id.startsWith('btl-')||id==='ba-book-explorer'||id==='bp-battles-animated')return tools(id);
+ if(id==='guide-road-to-emmaus'&&R.emmausGuide&&R.emmausGuide())return emmausGuideModel();
  return null;
 };
 R.action=function(a,v){
