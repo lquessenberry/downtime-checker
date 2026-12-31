@@ -404,6 +404,7 @@ async function tools(id){
    d=await get(T+'guided-stories.json');
    const ti=Math.min(Number(R.state.tour)||0,d.tours.length-1),tour=d.tours[ti];
    m.controls=switcher(d.tours.map((t,i)=>[String(i),t.title]),String(ti),'tour');
+   if(R.emmausGuide&&R.emmausGuide())m.controls=m.controls.slice(0,-6)+'<a class="guided-emmaus-link" href="#layer=guide-road-to-emmaus">The Road to Emmaus</a></div>';
    m.intro='<h2>'+esc(tour.title)+'</h2>'+para(tour.subtitle);
    for(const s of tour.stops){const p=R.studyPic(id,s.name);addEntry(m,s,p?{images:[p]}:{});}
    connect(m);
@@ -676,9 +677,18 @@ function presentation(pics){
  show();dlg.classList.remove('minimized');dlg.showModal();
 }
 
+async function emmausGuideModel(){
+ const G=window.GsStudySteps,B=window.GsBibleStudies,W=window.GsWordsOfChrist;
+ const r=await Promise.all([B.get('guide-road-to-emmaus'),W?W.load():null,get(T+'guided-stories.json')]);
+ const tours=r[2].tours.map((t,i)=>'<a class="guided-emmaus-link" href="#layer=btl-guided-stories&tour='+i+'">'+esc(t.title)+'</a>').join('');
+ const m=G.model(Object.assign({},r[0],{id:'guide-road-to-emmaus'}));
+ m.controls='<nav class="seg" aria-label="Guided studies">'+tours+'<a class="guided-emmaus-link active" aria-current="page" href="#layer=guide-road-to-emmaus">The Road to Emmaus</a></nav>';
+ return m;
+}
 R.loadSpecial=async function(id){
  R.atlasPictureLayer=null;
  if(window.GsScriptureConnections&&window.GsScriptureConnections.owns(id))return window.GsScriptureConnections.model();
+ if(id==='guide-road-to-emmaus'&&R.emmausGuide&&R.emmausGuide())return emmausGuideModel();
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();
  if(['bp-daniel-70-weeks','bp-daniel-11-north-south','bp-1260-prophecy'].includes(id))return daniel(id);
