@@ -19,6 +19,7 @@ function gs_web_app_install(bool $is_syncing): void {
     gs_web_app_sync();
     \Drupal\gs_web_app\ScriptureConnections::install();
     \Drupal\gs_web_app\BibleStudyCardsConfig::installConfig();
+    \Drupal\gs_web_app\LifeOfMoses::install();
   }
 }
 

@@ -1820,6 +1820,7 @@ async function init(){
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
+   if(window.GsLifeOfMoses){await window.GsLifeOfMoses.load();window.GsLifeOfMoses.addTo(R.catalog);}
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);
