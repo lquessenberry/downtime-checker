@@ -302,7 +302,7 @@ function renderNav(){
  document.documentElement.style.setProperty('--header-h',$('#top').offsetHeight+'px');
 }
 const PROPHECY_THUMBNAILS={
- 'bp-nebuchadnezzar-kingdoms':{src:'/bible-pictures/img/nebuchadnezzar-statue-dream.jpg',alt:'Nebuchadnezzar’s dream of the great statue and the stone'},
+ 'bp-nebuchadnezzar-kingdoms':{src:'/modules/custom/gs_web_app/assets/globalbiblehistory/img/babylon-aoki-daniel-before-nebuchadnezzar.jpg',alt:'Nebuchadnezzar’s dream and Daniel explaining it to the king'},
  'bp-daniel-70-weeks':{src:'/bible-reader/daniel-70-weeks-timeline.svg',alt:"Daniel's 70 Weeks Cross Timeline: 457 BC Decree, 408 BC Jerusalem Rebuilt, AD 27 Messiah Baptized, AD 31 Cross in the midst of the 70th week, AD 34 Gospel to the Gentiles",fit:'contain'},
  'bp-daniel-11-north-south':{src:'/bible-pictures/img/empire-battle-of-issus-alexander-mosaic.jpg',alt:'Alexander the Great in the Battle of Issus mosaic'},
  'bp-1260-prophecy':{src:'/bible-pictures/img/waldensians-alpine-valley-preachers.jpg',alt:'Waldensian believers in an Alpine valley'},
