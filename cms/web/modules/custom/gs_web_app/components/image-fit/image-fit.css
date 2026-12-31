@@ -1,0 +1,13 @@
+/*
+ * Mobile image crop fix (all /app/ Website View sites).
+ * Card, gallery, detail and presentation frames use object-fit: cover in a
+ * 16/10 frame, which cuts the top and bottom off portraits, heraldry, coats of
+ * arms and emblems. image-fit.js marks those pictures with gs-fit-contain once
+ * it has compared the picture's natural shape with its frame.
+ * The repeated class lifts this rule above the per-site cover rules without
+ * !important. The frame keeps its size, so the layout does not move.
+ */
+img.gs-fit-contain.gs-fit-contain.gs-fit-contain.gs-fit-contain {
+  object-fit: contain;
+  object-position: center center;
+}
