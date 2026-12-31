@@ -12,7 +12,7 @@ use Symfony\Component\Yaml\Yaml;
 /**
  * Verifies the mobile SDC foundation.
  *
- * Covers the components, their libraries, the harness route and the
+ * Covers the components, their libraries and the
  * viewport-fit=cover attachment.
  */
 #[Group('gs_web_app')]
@@ -92,13 +92,16 @@ final class MobileSdcFoundationTest extends KernelTestBase {
   }
 
   /**
-   * The harness route exists and is permission restricted.
+   * The test-only harness page has been removed.
    */
-  public function testHarnessRouteIsRestricted(): void {
-    $route = $this->container->get('router.route_provider')->getRouteByName('gs_web_app.mobile_ui_harness');
-    $this->assertSame('/admin/gs-mobile-ui-harness', $route->getPath());
-    $this->assertSame('administer gs app data', $route->getRequirement('_permission'));
-    $this->assertNull($route->getRequirement('_access'));
+  public function testHarnessIsRemoved(): void {
+    $routes = Yaml::parseFile($this->moduleDir() . '/gs_web_app.routing.yml');
+    $this->assertArrayNotHasKey('gs_web_app.mobile_ui_harness', $routes);
+    $libraries = Yaml::parseFile($this->moduleDir() . '/gs_web_app.libraries.yml');
+    $this->assertArrayNotHasKey('mobile_harness', $libraries);
+    $this->assertFileDoesNotExist($this->moduleDir() . '/templates/gs-mobile-ui-harness.html.twig');
+    $hook = (string) file_get_contents($this->moduleDir() . '/src/Hook/MobileViewportHooks.php');
+    $this->assertStringNotContainsString('mobile_ui_harness', $hook);
   }
 
   /**
@@ -108,32 +111,6 @@ final class MobileSdcFoundationTest extends KernelTestBase {
     $this->assertStringContainsString('viewport-fit=cover', MobileViewportHooks::VIEWPORT);
     $this->assertStringNotContainsString('user-scalable', MobileViewportHooks::VIEWPORT);
     $this->assertStringNotContainsString('maximum-scale', MobileViewportHooks::VIEWPORT);
-  }
-
-  /**
-   * The harness renders all six components.
-   */
-  public function testHarnessRendersComponents(): void {
-    $this->installConfig(['system']);
-    $build = [
-      '#type' => 'inline_template',
-      '#template' => (string) file_get_contents(
-        DRUPAL_ROOT . '/modules/custom/gs_web_app/templates/gs-mobile-ui-harness.html.twig'
-      ),
-    ];
-    $html = (string) $this->container->get('renderer')->renderRoot($build);
-    $classes = [
-      'gs-mobile-sheet',
-      'gs-mobile-stepper',
-      'gs-mobile-tabs',
-      'gs-mobile-deck',
-      'gs-mobile-kv',
-      'gs-mobile-fit',
-    ];
-    foreach ($classes as $class) {
-      $this->assertStringContainsString('class="' . $class . '"', $html, $class . ' renders in the harness');
-    }
-    $this->assertStringNotContainsString('role="dialog"', $html);
   }
 
 }

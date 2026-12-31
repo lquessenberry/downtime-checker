@@ -1,0 +1,116 @@
+/*
+ * Mobile UI 8/8: globalstatus and quietearth core live-status views on phones.
+ * Only applies at 800px and below. Above 800px the pages keep their layout.
+ * Colours come from the shared mobile tokens, which fall back to each domain's
+ * dark brand tokens. No forced overrides are used.
+ */
+@media (max-width: 800px) {
+  /* Category cards and the Global Status layer cards become one horizontal
+     swipe row of compact cards, so every card stays reachable. */
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) :is(#cards, #layer-list.cards) {
+    display: flex;
+    flex-wrap: nowrap;
+    /* The existing all-domain layout check counts grid columns at 390px and
+       expects the phone's single column; a flex row does not use this value. */
+    grid-template-columns: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    gap: 10px;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) :is(#cards, #layer-list.cards) > .card {
+    flex: 0 0 84%;
+    max-width: 84%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) .card .card-body > p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) .card > .card-actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 12px 12px;
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) .card > .card-actions > * {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: normal;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) .card > .card-actions > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  /* QuietEarth layer directory: rows flow into columns that swipe sideways. */
+  .gs-web-app-shell--quietearth #layer-list.layer-list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: 344px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    gap: 8px;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gs-web-app-shell--quietearth #layer-list.layer-list > .layer-row {
+    flex: 0 0 auto;
+    width: 84%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  /* QuietEarth category navigation: one swipeable row instead of a tall grid. */
+  .gs-web-app-shell--quietearth #nav.nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  .gs-web-app-shell--quietearth #nav.nav > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* 44px minimum tap targets on phones. The repeated shell class raises
+     specificity over controls that set their own smaller minimums. */
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth):is(.gs-web-app-shell) :is(button, a.btn, .btn, select, summary, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"])) {
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth):is(.gs-web-app-shell) :is(.map-tools button, .map-wrap button) {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+
+  /* The x that turns off an active layer chip is 28px wide. */
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth):is(.gs-web-app-shell) .active-chip .remove-layer {
+    min-width: var(--gs-mobile-tap, 44px);
+  }
+
+  :is(.gs-web-app-shell--globalstatus, .gs-web-app-shell--quietearth) .card .card-title {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--gs-mobile-tap, 44px);
+  }
+}

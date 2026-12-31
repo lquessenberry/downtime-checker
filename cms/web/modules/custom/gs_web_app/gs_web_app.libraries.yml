@@ -121,6 +121,7 @@ app_quietearth:
   css:
     component:
       assets/quietearth/web.css: {}
+      assets/shared/mobile-live-status.css: {}
   js:
     assets/quietearth/data.js: { attributes: { defer: true } }
     assets/quietearth/web.js: { attributes: { defer: true } }
@@ -130,6 +131,7 @@ app_quietearth:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_tokens
 
 app_globalsims:
   version: '1.0.0'
@@ -286,6 +288,7 @@ app_globalstatus:
   css:
     component:
       assets/globalstatus/web.css: {}
+      assets/shared/mobile-live-status.css: {}
   js:
     assets/globalstatus/data.js: { attributes: { defer: true } }
     assets/globalstatus/web.js: { attributes: { defer: true } }
@@ -295,6 +298,7 @@ app_globalstatus:
     - gs_web_app/map_touch
     - gs_web_app/leaflet
     - gs_web_app/presentation
+    - gs_web_app/mobile_tokens
 
 category_nav:
   version: '1.0.0'
@@ -386,19 +390,6 @@ mobile_fit_viewport:
     - core/drupal
     - core/once
     - gs_web_app/mobile_tokens
-
-mobile_harness:
-  version: '1.0.0'
-  css:
-    component:
-      css/mobile-harness.css: {}
-  dependencies:
-    - gs_web_app/mobile_form_sheet
-    - gs_web_app/mobile_sim_stepper
-    - gs_web_app/mobile_segmented_tabs
-    - gs_web_app/mobile_presentation_deck
-    - gs_web_app/mobile_kv_cards
-    - gs_web_app/mobile_fit_viewport
 
 mobile_bible_study:
   version: '1.0.0'
