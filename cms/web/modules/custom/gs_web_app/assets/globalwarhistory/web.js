@@ -381,6 +381,15 @@
       '<article class="viewpoint'+(/legend/i.test(v.label)?" legend":"")+'"><div class="view-label">'+esc(v.label)+'</div><h4>'+esc(v.title)+'</h4>'+
       v.text.map(t=>"<p>"+esc(t)+"</p>").join("")+"</article>").join("")+"</div>";
   }
+  // Optional illustrated sections for one entry (for example the Battle of New Orleans).
+  function sectionsHTML(sections) {
+    return '<div class="detail-sections" data-detail-sections>'+sections.map(s=>
+      '<section class="detail-section">'+
+      (s.title?'<h3>'+esc(s.title)+'</h3>':"")+
+      (s.image?'<figure class="detail-section-figure"><img src="'+esc(s.image)+'" alt="'+esc(s.alt||s.caption||s.title||"")+'"'+(s.width&&s.height?' width="'+Number(s.width)+'" height="'+Number(s.height)+'"':"")+' loading="lazy" decoding="async">'+(s.caption?'<figcaption>'+esc(s.caption)+'</figcaption>':"")+"</figure>":"")+
+      (Array.isArray(s.text)?s.text:[]).map(t=>"<p>"+esc(t)+"</p>").join("")+
+      "</section>").join("")+"</div>";
+  }
   function datesHTML(dates) {
     if(!dates||!dates.length)return "";
     return '<h4 style="margin:16px 0 0">Dates proposed for the conversion</h4><div class="date-views">'+dates.map(d=>"<div><strong>"+esc(d[0])+"</strong><p>"+esc(d[1])+"</p></div>").join("")+"</div>";
@@ -417,6 +426,7 @@
       '<div class="detail-actions"><button type="button" class="btn" data-action="aerial">View location in aerial view</button><a class="btn primary" href="'+esc(globeUrl(e))+'">Open in 3D</a>'+presentEntry(e)+'</div>'+
       String(d.summary||"").split(/\n\s*\n/).filter(Boolean).map(p=>"<p>"+esc(p)+"</p>").join("");
     if(d.details&&d.details.length)html+='<dl class="detail-list">'+d.details.map(([k,v])=>"<div><dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd></div>").join("")+"</dl>";
+    if(Array.isArray(d.sections)&&d.sections.length)html+=sectionsHTML(d.sections);
     if(d.views)html+=viewsHTML(d.views,"all")+datesHTML(d.dates);
     if(e.countries.length)html+='<div class="country-tags">'+e.countries.map(c=>'<button type="button" class="chip" data-country="'+esc(c)+'">'+esc(c)+"</button>").join("")+"</div>";
     html+='<div class="playbar"><button type="button" class="btn small" data-action="prev" '+(pos<=0?"disabled":"")+'>← Previous</button>'+

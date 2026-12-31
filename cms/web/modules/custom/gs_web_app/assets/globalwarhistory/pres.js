@@ -14,6 +14,37 @@
     return dataPromise;
   }
 
+  // Optional illustrated sections stored on an era record (for example the
+  // Battle of New Orleans). Loaded once per era, only for eras that use them.
+  var eraPromises = {};
+  function loadEra(id) {
+    if (!eraPromises[id]) {
+      eraPromises[id] = fetch("/globalwarhistory-web/data/era-" + encodeURIComponent(id) + ".json?v=" + encodeURIComponent(V))
+        .then(function (r) { return r.json(); })
+        .catch(function () { return {}; });
+    }
+    return eraPromises[id];
+  }
+
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function sectionsHtml(sections) {
+    return '<div class="gwh-pres-sections">' + sections.map(function (s) {
+      var text = Array.isArray(s.text) ? s.text : [];
+      return '<section class="gwh-pres-section">' +
+        (s.title ? '<h3 class="gwh-pres-section-title">' + escHtml(s.title) + "</h3>" : "") +
+        (s.image ? '<figure class="gwh-pres-section-figure"><img src="' + escHtml(s.image) + '" alt="' + escHtml(s.alt || s.caption || s.title || "") + '"' +
+          (s.width && s.height ? ' width="' + Number(s.width) + '" height="' + Number(s.height) + '"' : "") +
+          ' loading="lazy" decoding="async">' + (s.caption ? "<figcaption>" + escHtml(s.caption) + "</figcaption>" : "") + "</figure>" : "") +
+        text.map(function (t) { return "<p>" + escHtml(t) + "</p>"; }).join("") +
+        "</section>";
+    }).join("") + "</div>";
+  }
+
   window.SitePresentation.init({
     siteTitle: "Global War History",
     getData: async function () {
@@ -27,6 +58,7 @@
       categories.push({ id: "khazar", title: "Disputed Viewpoints / Khazar Studies", color: "#c084fc" });
 
       var items = [];
+      var sectionItems = [];
       entries.forEach(function (e) {
         var er = eras[e.era] || { id: "contemporary", name: "War History" };
         var countries = Array.isArray(e.countries) ? e.countries.join(", ") : "";
@@ -49,6 +81,7 @@
           globeUrl: "/app/globe/?layer=" + encodeURIComponent((e.layer || "conflict").toLowerCase()) + "&entry=" + encodeURIComponent(e.id)
         };
         items.push(baseItem);
+        sectionItems.push({ item: baseItem, entry: e, era: er });
         if (Array.isArray(e.cats) && e.cats.includes("disarmament")) {
           items.push(Object.assign({}, baseItem, { id: "dis-" + e.id, category: "disarmament", categoryLabel: "Civilian Disarmament" }));
         }
@@ -56,6 +89,14 @@
           items.push(Object.assign({}, baseItem, { id: "khz-" + e.id, category: "khazar", categoryLabel: "Disputed Viewpoints / Khazar Studies" }));
         }
       });
+      await Promise.all(sectionItems.map(async function (si) {
+        if (!si.era || !si.era.id) return;
+        var eraData = await loadEra(si.era.id);
+        var rec = eraData && eraData[si.entry.id];
+        if (rec && Array.isArray(rec.sections) && rec.sections.length) {
+          si.item.extraHtml = sectionsHtml(rec.sections);
+        }
+      }));
       return { categories: categories, items: items };
     },
     getVisualModes: function () {
