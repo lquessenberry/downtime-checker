@@ -64,7 +64,9 @@ async function openPopup(page, how, want) {
     await img.scrollIntoViewIfNeeded();
     await img.click();
   } else if (how === 'button') {
-    await page.getByRole('button', { name: want }).first().click({ timeout: 10000 });
+    const b = page.getByRole('button', { name: want }).first();
+    if (await b.count() && await b.isVisible()) await b.click({ timeout: 10000 });
+    else await page.evaluate(() => { const f = document.querySelector('#feed-open'); if (f) f.click(); });
   } else if (how === 'bible-image') {
     await page.goto(HOST + '/app/#layer=bt-timeline', { waitUntil: 'networkidle', timeout: 90000 });
     await page.waitForTimeout(2500);
@@ -212,7 +214,8 @@ try {
     await home(page);
     try {
       if (how !== 'bible-image') await openPopup(page, how, want);
-      const lp = page.locator('.gs-launch-presentation:visible').first();
+      const inWin = page.locator('.ha-dialog .gs-launch-presentation:visible, .gsp-win .gs-launch-presentation:visible').first();
+      const lp = (await inWin.count()) ? inWin : page.locator('.gs-launch-presentation:visible').first();
       if (await lp.count()) {
         await lp.click({ timeout: 10000 });
         await page.waitForTimeout(2800);

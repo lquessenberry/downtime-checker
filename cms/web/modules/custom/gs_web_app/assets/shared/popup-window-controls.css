@@ -43,7 +43,7 @@
 /* Global Sims window rules are scoped to body.sims-web, which the Drupal /app/ page does not set,
  * so floating Sims windows could not go full screen, minimize or show their resize handles. */
 .sw-window.is-floating{position:fixed;left:var(--sw-x);top:var(--sw-y);right:auto;bottom:auto;width:var(--sw-w);height:var(--sw-h)}
-.sw-window.is-floating.sw-full{left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;border-radius:0;z-index:2147483000}
+.sw-window.is-floating.sw-full{left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-height:none;border-radius:0;z-index:2147483000}
 .sw-window.sw-min{height:auto;min-height:0;overflow:hidden}
 .sw-window.sw-min > :not(.sw-drag):not(.sw-head){display:none}
 .sw-window.is-floating:not(.sw-full):not(.sw-min) > .sw-resize{display:block}
