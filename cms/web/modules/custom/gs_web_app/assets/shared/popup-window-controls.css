@@ -1,0 +1,50 @@
+/* Shared popup window controls: full screen, minimize, close, resize. */
+.gspw-controls{display:inline-flex;flex:none;align-items:center;gap:6px;margin-left:auto}
+.gspw-ctl{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;padding:0;border:1px solid var(--gs-line,#334155);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer}
+.gspw-ctl:hover{background:rgba(148,163,184,.16)}
+.gspw-ctl:focus-visible{outline:2px solid var(--accent-line,var(--gold,#e2b857));outline-offset:2px}
+.ha-dialog-head .gspw-controls{align-self:flex-start}
+.ha-player-head .gspw-controls{margin-left:0}
+
+.gspw-win.gspw-win-full,.gspw-win-full > .ha-dialog,.ha-dialog.gspw-win-full{position:fixed;inset:0;left:0;top:0;right:0;bottom:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;transform:none}
+.ha-modal.gspw-win-full,.ha-modal:fullscreen,.ha-modal:-webkit-full-screen{padding:0}
+.ha-modal.gspw-win-full > .ha-dialog,.ha-modal:fullscreen > .ha-dialog,.ha-modal:-webkit-full-screen > .ha-dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0}
+.ha-modal.gspw-win-full .ha-dialog-body,.ha-modal:fullscreen .ha-dialog-body,.ha-modal:-webkit-full-screen .ha-dialog-body{display:flex;flex-direction:column}
+.ha-modal.gspw-win-full .ha-stage,.ha-modal:fullscreen .ha-stage,.ha-modal:-webkit-full-screen .ha-stage{grid-template-columns:minmax(0,3.2fr) minmax(320px,1fr);height:calc(100vh - 176px);height:calc(100dvh - 176px);min-height:420px}
+.gspw-win:fullscreen,.gspw-win:-webkit-full-screen{width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0}
+
+.gspw-win.gspw-win-min{height:auto;min-height:0;max-height:none;overflow:hidden}
+.gspw-win.gspw-win-min > :not(header):not([class*='head']):not([class*='top']):not(.gspw-rz){display:none}
+.gspw-win.gspw-win-min > .gspw-rz{display:none}
+
+.gspw-win.gspw-resizable{position:relative}
+.ha-dialog.gspw-resizable{position:relative}
+.gspw-rz{position:absolute;z-index:6;touch-action:none}
+.gspw-rz-n,.gspw-rz-s{left:12px;right:12px;height:8px;cursor:ns-resize}
+.gspw-rz-e,.gspw-rz-w{top:12px;bottom:12px;width:8px;cursor:ew-resize}
+.gspw-rz-n{top:0}.gspw-rz-s{bottom:0}.gspw-rz-e{right:0}.gspw-rz-w{left:0}
+.gspw-rz-ne,.gspw-rz-nw,.gspw-rz-se,.gspw-rz-sw{width:16px;height:16px}
+.gspw-rz-ne{top:0;right:0;cursor:nesw-resize}.gspw-rz-nw{top:0;left:0;cursor:nwse-resize}
+.gspw-rz-se{bottom:0;right:0;cursor:nwse-resize}.gspw-rz-sw{bottom:0;left:0;cursor:nesw-resize}
+.gspw-rz-se{background:linear-gradient(135deg,transparent 50%,rgba(226,184,87,.9) 51%,transparent 58%,transparent 68%,rgba(226,184,87,.9) 69%,transparent 76%)}
+.gspw-win.gspw-win-full .gspw-rz,.gspw-win-full .gspw-rz{display:none}
+.gspw-resizing{user-select:none}
+
+@media(max-width:900px){
+.ha-modal.gspw-win-full .ha-stage,.ha-modal:fullscreen .ha-stage,.ha-modal:-webkit-full-screen .ha-stage{grid-template-columns:minmax(0,1fr);height:auto}
+.ha-modal.gspw-win-full .ha-mapbox,.ha-modal:fullscreen .ha-mapbox,.ha-modal:-webkit-full-screen .ha-mapbox{height:58vh;height:58dvh;min-height:260px}
+}
+@media(max-width:700px){
+.gspw-rz{display:none}
+.gspw-ctl{width:40px;height:40px}
+.ha-modal.gspw-win-full .ha-mapbox,.ha-modal:fullscreen .ha-mapbox,.ha-modal:-webkit-full-screen .ha-mapbox{height:52vh;height:52dvh}
+}
+
+/* Global Sims window rules are scoped to body.sims-web, which the Drupal /app/ page does not set,
+ * so floating Sims windows could not go full screen, minimize or show their resize handles. */
+.sw-window.is-floating{position:fixed;left:var(--sw-x);top:var(--sw-y);right:auto;bottom:auto;width:var(--sw-w);height:var(--sw-h)}
+.sw-window.is-floating.sw-full{left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-height:none;border-radius:0;z-index:2147483000}
+.sw-window.sw-min{height:auto;min-height:0;overflow:hidden}
+.sw-window.sw-min > :not(.sw-drag):not(.sw-head){display:none}
+.sw-window.is-floating:not(.sw-full):not(.sw-min) > .sw-resize{display:block}
+.sw-window.sw-primary:not(.is-floating):not(.sw-min) > .sw-resize-se{display:block}

@@ -22,6 +22,16 @@ map_touch:
     theme:
       assets/shared/map-touch.css: { weight: 120 }
 
+popup_window_controls:
+  version: '1.0.0'
+  css:
+    component:
+      assets/shared/popup-window-controls.css: {}
+  js:
+    assets/shared/popup-window-controls.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+
 bridge:
   version: '1.0.1'
   css:
@@ -32,6 +42,7 @@ bridge:
     js/gs-app-data-bridge.js: { weight: -50 }
     assets/shared/launch-presentation.js: { attributes: { defer: true } }
   dependencies:
+    - gs_web_app/popup_window_controls
     - core/drupalSettings
 
 app_globalbiblehistory:
