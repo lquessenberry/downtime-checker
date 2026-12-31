@@ -1,0 +1,87 @@
+/*
+ * Mobile SDC foundation: shared tokens (Mobile UI 1/8).
+ *
+ * Only custom properties are declared here, so loading this file changes no
+ * layout at any width. Each value falls back through the gs_brand_* theme
+ * tokens (--bg, --surface, --gs-card-bg, --text, --muted, --line, --accent,
+ * --gs-btn-bg, --gs-btn-text) to the dark base palette, so every domain keeps
+ * its own dark colours and no component paints a white or light background.
+ * --primary is not used: several brand themes set it to a near-white text
+ * colour.
+ */
+:root {
+  --gsm-bg: var(--bg, #0b1120);
+  --gsm-surface: var(--gs-card-bg, var(--surface, #0f172a));
+  --gsm-surface-2: var(--gs-card-hover, #131d33);
+  --gsm-text: var(--text, #f8fafc);
+  --gsm-muted: var(--muted, #94a3b8);
+  --gsm-line: var(--line, rgba(255, 255, 255, 0.12));
+  --gsm-line-strong: var(--line-strong, rgba(255, 255, 255, 0.26));
+  --gsm-accent: var(--accent-line, var(--accent, #10b981));
+  --gsm-btn-bg: var(--gs-btn-bg, #0ea5e9);
+  --gsm-btn-text: var(--gs-btn-text, #05070d);
+  --gsm-radius: var(--radius, 16px);
+  --gsm-radius-btn: var(--radius-btn, 12px);
+  --gsm-tap: 44px;
+  --gsm-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gsm-motion: 180ms;
+}
+
+/* Shared button look and focus ring, used only inside mobile components. */
+.gsm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--gsm-tap);
+  min-height: var(--gsm-tap);
+  padding: 8px 14px;
+  border: 1px solid var(--gsm-line-strong);
+  border-radius: var(--gsm-radius-btn);
+  background: var(--gsm-surface-2);
+  color: var(--gsm-text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.gsm-btn--primary {
+  border-color: var(--gsm-btn-bg);
+  background: var(--gsm-btn-bg);
+  color: var(--gsm-btn-text);
+}
+
+.gsm-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:is(.gsm-sheet, .gsm-stepper, .gsm-tabs, .gsm-deck, .gsm-kv, .gsm-fit) :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gsm-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gsm-motion: 0ms;
+  }
+
+  :is(.gsm-sheet, .gsm-stepper, .gsm-tabs, .gsm-deck, .gsm-kv, .gsm-fit),
+  :is(.gsm-sheet, .gsm-stepper, .gsm-tabs, .gsm-deck, .gsm-kv, .gsm-fit) * {
+    transition-duration: 0s;
+    animation-duration: 0s;
+    scroll-behavior: auto;
+  }
+}
+/* Screen-reader-only text (brand themes do not ship .visually-hidden). */
+.gsm-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

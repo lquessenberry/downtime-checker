@@ -1,0 +1,71 @@
+/*
+ * Mobile fit-to-width frame (Mobile UI 1/8). Above 800px the zoom toolbar is
+ * hidden and the content renders unchanged. On phones the content is scaled
+ * to the frame width; zoom buttons change --gsm-fit-scale. Panning inside a
+ * zoomed frame uses normal scrolling, and browser zoom is never disabled.
+ */
+.gsm-fit {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gsm-fit__tools {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gsm-fit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--gsm-text);
+  }
+
+  .gsm-fit__tools {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .gsm-fit__btn {
+    min-width: var(--gsm-tap);
+    min-height: var(--gsm-tap);
+    font-size: 22px;
+  }
+
+  .gsm-fit__btn--fit {
+    font-size: 15px;
+  }
+
+  .gsm-fit__frame {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--gsm-line);
+    border-radius: var(--gsm-radius);
+    background: var(--gsm-bg);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gsm-fit__stage {
+    transform-origin: 0 0;
+    width: var(--gsm-fit-natural, 100%);
+  }
+
+  .gsm-fit[data-gsm-ready="true"] .gsm-fit__stage {
+    transform: scale(var(--gsm-fit-scale, 1));
+  }
+
+  .gsm-fit__sizer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gsm-fit__stage svg,
+  .gsm-fit__stage canvas,
+  .gsm-fit__stage img {
+    max-width: none;
+  }
+}

@@ -1,0 +1,119 @@
+/*
+ * Mobile simulator stepper (Mobile UI 1/8). Above 800px the step list, the
+ * step headings and the Back/Next row are hidden and all panels show in order.
+ */
+.gsm-stepper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gsm-stepper__list,
+.gsm-stepper__nav,
+.gsm-stepper__heading {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gsm-stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--gsm-text);
+  }
+
+  .gsm-stepper__list {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gsm-stepper__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gsm-stepper__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    min-height: var(--gsm-tap);
+    padding: 6px 8px;
+    border: 1px solid var(--gsm-line);
+    border-radius: var(--gsm-radius-btn);
+    background: var(--gsm-surface);
+    color: var(--gsm-muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .gsm-stepper__step[aria-current="step"] {
+    border-color: var(--gsm-accent);
+    color: var(--gsm-text);
+    box-shadow: inset 0 -3px 0 var(--gsm-accent);
+  }
+
+  .gsm-stepper__num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 12px;
+  }
+
+  .gsm-stepper__name {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .gsm-stepper__panel {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--gsm-line);
+    border-radius: var(--gsm-radius);
+    background: var(--gsm-surface);
+    color: var(--gsm-text);
+    overflow-wrap: anywhere;
+  }
+
+  .gsm-stepper__panel:focus {
+    outline: none;
+  }
+
+  .gsm-stepper__panel:focus-visible {
+    outline: 2px solid var(--gsm-accent);
+    outline-offset: 2px;
+  }
+
+  .gsm-stepper[data-gsm-ready="true"] .gsm-stepper__panel:not(.is-gsm-active) {
+    display: none;
+  }
+
+  .gsm-stepper__heading {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--gsm-text);
+  }
+
+  .gsm-stepper__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .gsm-stepper__nav > button {
+    flex: 1 1 0;
+    min-height: var(--gsm-tap);
+  }
+}

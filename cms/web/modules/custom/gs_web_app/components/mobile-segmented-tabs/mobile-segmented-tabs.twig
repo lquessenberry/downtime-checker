@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Mobile segmented tabs. Behaviour from gs_web_app/mobile_segmented_tabs.
+ */
+#}
+{% set tid = tabs_id|clean_id %}
+{% set labels = tab_labels|default([]) %}
+{% set names = [labels[0]|default('Map'|t), labels[1]|default('Explore'|t), labels[2]|default('Details'|t)] %}
+{% set keys = ['map', 'explore', 'details'] %}
+{% set sel = selected|default(1) %}
+<div class="gsm-tabs" data-gsm-tabs data-gsm-selected="{{ sel }}">
+  <div class="gsm-tabs__list" role="tablist" aria-label="{{ label|default('View'|t) }}" data-gsm-tabs-list>
+    {% for name in names %}
+      <button type="button" class="gsm-tabs__tab" role="tab" id="{{ tid }}-tab-{{ keys[loop.index0] }}" aria-controls="{{ tid }}-panel-{{ keys[loop.index0] }}" aria-selected="{{ loop.index == sel ? 'true' : 'false' }}" tabindex="{{ loop.index == sel ? '0' : '-1' }}" data-gsm-tab="{{ loop.index }}">{{ name }}</button>
+    {% endfor %}
+  </div>
+  {% for name in names %}
+    {% set key = keys[loop.index0] %}
+    <div class="gsm-tabs__panel" role="tabpanel" id="{{ tid }}-panel-{{ key }}" aria-labelledby="{{ tid }}-tab-{{ key }}" tabindex="0" data-gsm-tabpanel="{{ loop.index }}">
+      {% if key == 'map' %}{% block map %}{% endblock %}{% endif %}
+      {% if key == 'explore' %}{% block explore %}{% endblock %}{% endif %}
+      {% if key == 'details' %}{% block details %}{% endblock %}{% endif %}
+    </div>
+  {% endfor %}
+</div>

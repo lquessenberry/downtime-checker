@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Mobile simulator stepper. Behaviour from gs_web_app/mobile_sim_stepper.
+ */
+#}
+{% set wid = stepper_id|clean_id %}
+{% set labels = step_labels|default([]) %}
+{% set names = [labels[0]|default('Location'|t), labels[1]|default('Parameters'|t), labels[2]|default('Results'|t)] %}
+{% set cur = current|default(1) %}
+<div class="gsm-stepper" data-gsm-stepper data-gsm-step="{{ cur }}" role="group" aria-label="{{ label|default('Simulation steps'|t) }}">
+  <ol class="gsm-stepper__list" data-gsm-stepper-list>
+    {% for name in names %}
+      <li class="gsm-stepper__item">
+        <button type="button" class="gsm-stepper__step" data-gsm-stepper-goto="{{ loop.index }}"{% if loop.index == cur %} aria-current="step"{% endif %}>
+          <span class="gsm-stepper__num" aria-hidden="true">{{ loop.index }}</span>
+          <span class="gsm-stepper__name">{{ name }}</span>
+        </button>
+      </li>
+    {% endfor %}
+  </ol>
+  <p class="gsm-stepper__status gsm-vh" aria-live="polite" data-gsm-stepper-status></p>
+  {% for name in names %}
+    {% set key = ['location', 'parameters', 'results'][loop.index0] %}
+    <section class="gsm-stepper__panel" data-gsm-stepper-panel="{{ loop.index }}" id="{{ wid }}-step-{{ loop.index }}" aria-labelledby="{{ wid }}-step-{{ loop.index }}-heading" tabindex="-1">
+      <h3 class="gsm-stepper__heading" id="{{ wid }}-step-{{ loop.index }}-heading">{{ name }}</h3>
+      {% if key == 'location' %}{% block location %}{% endblock %}{% endif %}
+      {% if key == 'parameters' %}{% block parameters %}{% endblock %}{% endif %}
+      {% if key == 'results' %}{% block results %}{% endblock %}{% endif %}
+    </section>
+  {% endfor %}
+  <div class="gsm-stepper__nav" data-gsm-stepper-nav>
+    <button type="button" class="gsm-btn gsm-stepper__back" data-gsm-stepper-back>{{ 'Back'|t }}</button>
+    <button type="button" class="gsm-btn gsm-btn--primary gsm-stepper__next" data-gsm-stepper-next>{{ 'Next'|t }}</button>
+  </div>
+</div>

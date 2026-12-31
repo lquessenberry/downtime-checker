@@ -283,3 +283,96 @@ category_nav:
   dependencies:
     - core/drupal
     - gs_web_app/bridge
+
+# Mobile UI 1/8: shared mobile SDC foundation. Each mobile component loads its
+# own library; the components only change layout at 800px and below.
+mobile_tokens:
+  version: '1.0.0'
+  css:
+    theme:
+      components/mobile-tokens/mobile-tokens.css: { weight: 140 }
+
+mobile_form_sheet:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-form-sheet/mobile-form-sheet.css: {}
+  js:
+    components/mobile-form-sheet/mobile-form-sheet.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_sim_stepper:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-sim-stepper/mobile-sim-stepper.css: {}
+  js:
+    components/mobile-sim-stepper/mobile-sim-stepper.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_segmented_tabs:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-segmented-tabs/mobile-segmented-tabs.css: {}
+  js:
+    components/mobile-segmented-tabs/mobile-segmented-tabs.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_presentation_deck:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-presentation-deck/mobile-presentation-deck.css: {}
+  js:
+    components/mobile-presentation-deck/mobile-presentation-deck.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_kv_cards:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-kv-cards/mobile-kv-cards.css: {}
+  js:
+    components/mobile-kv-cards/mobile-kv-cards.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_fit_viewport:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-fit-viewport/mobile-fit-viewport.css: {}
+  js:
+    components/mobile-fit-viewport/mobile-fit-viewport.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - gs_web_app/mobile_tokens
+
+mobile_harness:
+  version: '1.0.0'
+  css:
+    component:
+      css/mobile-harness.css: {}
+  dependencies:
+    - gs_web_app/mobile_form_sheet
+    - gs_web_app/mobile_sim_stepper
+    - gs_web_app/mobile_segmented_tabs
+    - gs_web_app/mobile_presentation_deck
+    - gs_web_app/mobile_kv_cards
+    - gs_web_app/mobile_fit_viewport

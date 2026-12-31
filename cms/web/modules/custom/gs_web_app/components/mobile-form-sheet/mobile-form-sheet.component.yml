@@ -1,0 +1,45 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile form sheet'
+status: stable
+description: 'Collapsible bottom-sheet drawer for simulator and filter inputs on phones (800px and below), with a sticky primary action. Above 800px the inputs and action render inline, unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  required:
+    - sheet_id
+    - title
+  additionalProperties: false
+  properties:
+    sheet_id:
+      type: string
+      title: 'Sheet ID'
+      description: 'Unique HTML id used to link the toggle to the sheet.'
+      examples:
+        - 'sim-filters'
+    title:
+      type: string
+      title: 'Title'
+      description: 'Label of the sheet toggle and heading.'
+      examples:
+        - 'Simulator settings'
+    action_label:
+      type: string
+      title: 'Primary action label'
+      description: 'Text of the sticky primary button. Leave empty to use the action slot or no button.'
+      examples:
+        - 'Run simulation'
+    open:
+      type: boolean
+      title: 'Open on load'
+      description: 'Whether the sheet starts expanded on phones.'
+      default: false
+slots:
+  fields:
+    title: 'Fields'
+    description: 'The simulator or filter inputs.'
+  action:
+    title: 'Action'
+    description: 'Optional custom primary action markup, used instead of action_label.'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_form_sheet

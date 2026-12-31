@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Mobile form sheet. Behaviour and layout come from gs_web_app/mobile_form_sheet.
+ *
+ * Not a dialog: it is a non-modal region, so the shared popup window controls
+ * (#1036, which enhance [role=dialog] and dialog) leave it alone.
+ */
+#}
+{% set sid = sheet_id|clean_id %}
+<div class="gsm-sheet" data-gsm-sheet data-gsm-open="{{ open ? 'true' : 'false' }}" data-gsm-sheet-id="{{ sid }}">
+  <button type="button" class="gsm-sheet__toggle" data-gsm-sheet-toggle aria-expanded="{{ open ? 'true' : 'false' }}" aria-controls="{{ sid }}-panel">
+    <span class="gsm-sheet__grip" aria-hidden="true"></span>
+    <span class="gsm-sheet__title" id="{{ sid }}-label">{{ title }}</span>
+    <span class="gsm-sheet__chevron" aria-hidden="true"></span>
+  </button>
+  <div class="gsm-sheet__panel" id="{{ sid }}-panel" role="region" aria-labelledby="{{ sid }}-label" data-gsm-sheet-panel>
+    <div class="gsm-sheet__body" data-gsm-sheet-body>
+      {% block fields %}{% endblock %}
+    </div>
+    <div class="gsm-sheet__actions" data-gsm-sheet-actions>
+      {% block action %}
+        {% if action_label %}
+          <button type="button" class="gsm-btn gsm-btn--primary gsm-sheet__action" data-gsm-sheet-action>{{ action_label }}</button>
+        {% endif %}
+      {% endblock %}
+    </div>
+  </div>
+</div>

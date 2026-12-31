@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Mobile fit-to-width frame. Behaviour from gs_web_app/mobile_fit_viewport.
+ */
+#}
+<div class="gsm-fit" data-gsm-fit data-gsm-fit-max="{{ max_zoom|default(4) }}" role="group" aria-label="{{ label|default('Map'|t) }}">
+  <div class="gsm-fit__tools" role="toolbar" aria-label="{{ 'Zoom'|t }}" data-gsm-fit-tools>
+    <button type="button" class="gsm-btn gsm-fit__btn" data-gsm-zoom="out" aria-label="{{ 'Zoom out'|t }}"><span aria-hidden="true">&minus;</span></button>
+    <button type="button" class="gsm-btn gsm-fit__btn gsm-fit__btn--fit" data-gsm-zoom="fit">{{ 'Fit'|t }}</button>
+    <button type="button" class="gsm-btn gsm-fit__btn" data-gsm-zoom="in" aria-label="{{ 'Zoom in'|t }}"><span aria-hidden="true">+</span></button>
+    <output class="gsm-fit__level gsm-vh" aria-live="polite" data-gsm-fit-level></output>
+  </div>
+  <div class="gsm-fit__frame" data-gsm-fit-frame>
+    <div class="gsm-fit__stage" data-gsm-fit-stage>
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>

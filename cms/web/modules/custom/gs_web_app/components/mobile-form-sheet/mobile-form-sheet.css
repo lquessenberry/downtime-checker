@@ -1,0 +1,132 @@
+/*
+ * Mobile form sheet (Mobile UI 1/8). Desktop (above 800px) is untouched: the
+ * toggle is hidden and the panel and action stay in normal flow.
+ */
+.gsm-sheet {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--gsm-text);
+}
+
+.gsm-sheet__toggle {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gsm-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 56px);
+    background: var(--gsm-surface);
+    color: var(--gsm-text);
+    border-top: 1px solid var(--gsm-line-strong);
+    border-radius: var(--gsm-radius) var(--gsm-radius) 0 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    padding-bottom: var(--gsm-safe-bottom);
+    overflow: hidden;
+  }
+
+  .gsm-sheet__toggle {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: var(--gsm-tap);
+    padding: 10px 16px 8px;
+    border: 0;
+    background: var(--gsm-surface);
+    color: var(--gsm-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .gsm-sheet__grip {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--gsm-line-strong);
+  }
+
+  .gsm-sheet__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .gsm-sheet__chevron {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-135deg);
+    transition: transform var(--gsm-motion) ease;
+  }
+
+  .gsm-sheet[data-gsm-open="true"] .gsm-sheet__chevron {
+    margin-top: -4px;
+    transform: rotate(45deg);
+  }
+
+  .gsm-sheet__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .gsm-sheet[data-gsm-open="false"] .gsm-sheet__panel {
+    display: none;
+  }
+
+  .gsm-sheet__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 8px 16px 12px;
+  }
+
+  .gsm-sheet__body input,
+  .gsm-sheet__body select,
+  .gsm-sheet__body textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .gsm-sheet__actions {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--gsm-surface);
+    border-top: 1px solid var(--gsm-line);
+  }
+
+  .gsm-sheet__actions:empty {
+    display: none;
+  }
+
+  .gsm-sheet__actions > * {
+    flex: 1 1 auto;
+    min-height: var(--gsm-tap);
+  }
+}

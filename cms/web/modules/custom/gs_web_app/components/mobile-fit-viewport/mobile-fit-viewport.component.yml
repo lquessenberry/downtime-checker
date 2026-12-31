@@ -1,0 +1,26 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile fit-to-width frame'
+status: stable
+description: 'Fits a map, canvas or SVG to the phone width (800px and below) and adds explicit 44px zoom in, zoom out and fit buttons, so pinch-zoom is not needed. Browser zoom stays enabled. Above 800px the content renders unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Accessible name of the frame.'
+      examples:
+        - 'Map'
+    max_zoom:
+      type: number
+      title: 'Maximum zoom'
+      description: 'Largest zoom factor relative to fit-to-width.'
+      default: 4
+slots:
+  content:
+    title: 'Content'
+    description: 'The map, canvas or SVG to fit.'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_fit_viewport

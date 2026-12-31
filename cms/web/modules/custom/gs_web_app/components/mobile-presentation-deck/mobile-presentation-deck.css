@@ -1,0 +1,118 @@
+/*
+ * Mobile presentation deck (Mobile UI 1/8). Above 800px the picker select,
+ * controls and progress bar are hidden and the cards show in order.
+ */
+.gsm-deck {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gsm-deck__picker,
+.gsm-deck__controls {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gsm-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--gsm-text);
+  }
+
+  .gsm-deck__picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .gsm-deck__picker-label {
+    flex: none;
+    color: var(--gsm-muted);
+    font-weight: 600;
+  }
+
+  .gsm-deck__select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--gsm-tap);
+    padding: 6px 10px;
+    border: 1px solid var(--gsm-line-strong);
+    border-radius: var(--gsm-radius-btn);
+    background: var(--gsm-surface);
+    color: var(--gsm-text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .gsm-deck__select option {
+    background: var(--gsm-surface);
+    color: var(--gsm-text);
+  }
+
+  .gsm-deck__track {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .gsm-deck__track > * {
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gsm-deck[data-gsm-ready="true"] .gsm-deck__track > :not(.is-gsm-active) {
+    display: none;
+  }
+
+  .gsm-deck__track > .is-gsm-filtered {
+    display: none;
+  }
+
+  .gsm-deck__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gsm-deck__prev,
+  .gsm-deck__next {
+    flex: none;
+    width: var(--gsm-tap);
+    padding: 0;
+    font-size: 26px;
+  }
+
+  .gsm-deck__progress {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--gsm-surface-2);
+    border: 1px solid var(--gsm-line);
+  }
+
+  .gsm-deck__progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--gsm-accent);
+    transition: width var(--gsm-motion) ease;
+  }
+
+  .gsm-deck__count {
+    flex: none;
+    min-width: 3.5em;
+    color: var(--gsm-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}

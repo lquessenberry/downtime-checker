@@ -30,6 +30,11 @@ function gs_web_app_theme(array $existing, string $type, string $theme, string $
         'is_preview' => FALSE,
       ],
     ],
+    'gs_mobile_ui_harness' => [
+      'template' => 'gs-mobile-ui-harness',
+      'path' => $path . '/templates',
+      'variables' => [],
+    ],
   ];
 }
 

@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile tokens'
+status: stable
+description: 'Shared dark brand tokens, 44px tap target size and focus ring for the mobile SDC foundation. Defines custom properties only and draws nothing by itself.'
+group: 'Global Status mobile'
+props:
+  type: object
+  properties: {}
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_tokens

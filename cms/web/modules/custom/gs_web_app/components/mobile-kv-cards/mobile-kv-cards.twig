@@ -1,0 +1,9 @@
+{#
+/**
+ * @file
+ * Mobile key-value cards. Behaviour from gs_web_app/mobile_kv_cards.
+ */
+#}
+<div class="gsm-kv" data-gsm-kv{% if label %} role="group" aria-label="{{ label }}"{% endif %}>
+  {% block table %}{% endblock %}
+</div>

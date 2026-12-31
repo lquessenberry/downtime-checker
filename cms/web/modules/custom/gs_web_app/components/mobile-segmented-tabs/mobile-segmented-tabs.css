@@ -1,0 +1,63 @@
+/*
+ * Mobile segmented tabs (Mobile UI 1/8). Above 800px the tab list is hidden
+ * and every panel shows in order.
+ */
+.gsm-tabs {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gsm-tabs__list {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .gsm-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--gsm-text);
+  }
+
+  .gsm-tabs__list {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--gsm-line);
+    border-radius: var(--gsm-radius-btn);
+    background: var(--gsm-surface);
+  }
+
+  .gsm-tabs__tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: var(--gsm-tap);
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--gsm-radius-btn) - 4px);
+    background: transparent;
+    color: var(--gsm-muted);
+    font: inherit;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .gsm-tabs__tab[aria-selected="true"] {
+    border-color: var(--gsm-accent);
+    background: var(--gsm-surface-2);
+    color: var(--gsm-text);
+  }
+
+  .gsm-tabs__panel {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--gsm-text);
+  }
+
+  .gsm-tabs[data-gsm-ready="true"] .gsm-tabs__panel:not(.is-gsm-active) {
+    display: none;
+  }
+}

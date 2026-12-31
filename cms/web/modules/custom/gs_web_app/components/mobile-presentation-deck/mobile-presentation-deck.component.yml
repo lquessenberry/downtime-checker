@@ -1,0 +1,38 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile presentation deck'
+status: stable
+description: 'Category picker plus a one-card-at-a-time swipeable deck with a progress bar, for Presentation Mode and card catalogs on phones (800px and below). Above 800px the picker and cards render in order, unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  required:
+    - deck_id
+  additionalProperties: false
+  properties:
+    deck_id:
+      type: string
+      title: 'Deck ID'
+      examples:
+        - 'presentation'
+    label:
+      type: string
+      title: 'Label'
+      description: 'Accessible name of the deck.'
+      examples:
+        - 'Presentation cards'
+    picker_label:
+      type: string
+      title: 'Category picker label'
+      description: 'Visible label of the category select.'
+      examples:
+        - 'Category'
+slots:
+  categories:
+    title: 'Categories'
+    description: 'Optional category buttons or links. Each item carries data-gsm-category="<key>". When empty, the picker is built from the data-gsm-category values of the cards.'
+  cards:
+    title: 'Cards'
+    description: 'The cards, in order. A card may carry data-gsm-category="<key>" to belong to a category.'
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_presentation_deck
