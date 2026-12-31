@@ -20,6 +20,9 @@
     ".pin-card", ".btl-panel", ".sh-win", ".gsr-wb", "#sdr-fpv-popout", "#rf-cov-popup", ".gs-amb",
     "#ngb-board", "#ngb-pincard", ".ngb-spotcard", "[role=dialog]", "dialog"
   ].join(",");
+  // Inline Bible study step players and guides (.gsp-*) are page content, not windows.
+  var INLINE_STUDY = ".gsp-host, .gsp-live, .gsp-panel, .gsp";
+  var WINDOW_KINDS = "dialog, [role=dialog], .ha-dialog, .ha-player, .win, .qe-window, .sm-window, .sw-window, .ng-window, .sh-win, #popup.popup, section.popup, #image-dialog";
   var SKIP = ".sp-overlay, .leaflet-popup, .leaflet-control, .welcome, .welcome-card, .sim-lb, .cesium-credit-lightbox, .sh-lightbox, .ngb-board .ngb-spotcard .ngb-spotcard";
   var HEAD = ":scope > header, :scope > [class*='head'], :scope > [class*='top'], :scope > [class*='bar']";
   var maps = new WeakMap();
@@ -55,7 +58,7 @@
   function text(b) { return (b.textContent || "").trim(); }
 
   function isClose(b) {
-    if (b.classList.contains("gsp-ctl")) return false;
+    if (b.classList.contains("gspw-ctl")) return false;
     var lab = label(b), t = text(b), c = cls(b);
     if (/full[\s-]*screen/i.test(lab)) return false;
     if (/^(close|dismiss)\b/i.test(lab) || /\bclose\b/i.test(lab)) return true;
@@ -116,7 +119,7 @@
       });
       window.dispatchEvent(new Event("resize"));
       var fit = root.querySelector(".ha-fit");
-      if (fit && root.classList.contains("gsp-win-full")) fit.click();
+      if (fit && root.classList.contains("gspw-win-full")) fit.click();
     };
     requestAnimationFrame(function () { requestAnimationFrame(run); });
     setTimeout(run, 260);
@@ -146,9 +149,9 @@
 
   function setFullClass(root, on) {
     var t = targetOf(root);
-    root.classList.toggle("gsp-win-full", on);
-    if (t !== root) t.classList.toggle("gsp-win-full", on);
-    var b = root.querySelector(".gsp-full");
+    root.classList.toggle("gspw-win-full", on);
+    if (t !== root) t.classList.toggle("gspw-win-full", on);
+    var b = root.querySelector(".gspw-full");
     if (b) {
       b.setAttribute("aria-pressed", String(on));
       b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
@@ -189,8 +192,8 @@
     var s = state(root);
     if (!s.min && s.full) exitFull(root);
     s.min = !s.min;
-    root.classList.toggle("gsp-win-min", s.min);
-    var b = root.querySelector(".gsp-min");
+    root.classList.toggle("gspw-win-min", s.min);
+    var b = root.querySelector(".gspw-min");
     if (b) {
       b.setAttribute("aria-label", s.min ? "Restore window" : "Minimize window");
       b.title = b.getAttribute("aria-label");
@@ -210,7 +213,7 @@
   function button(kind, glyph, aria) {
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "gsp-ctl gsp-" + kind;
+    b.className = "gspw-ctl gspw-" + kind;
     b.setAttribute("aria-label", aria);
     b.title = aria;
     b.textContent = glyph;
@@ -222,12 +225,12 @@
   var DIRS = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
   function addHandles(root) {
     if (root.dataset.gspResize === "1") return;
-    if (root.querySelector("[class*='resize']:not(.gsp-rz), .gsa-rz, [data-resize]")) { root.dataset.gspResize = "native"; return; }
+    if (root.querySelector("[class*='resize']:not(.gspw-rz), .gsa-rz, [data-resize]")) { root.dataset.gspResize = "native"; return; }
     root.dataset.gspResize = "1";
-    root.classList.add("gsp-resizable");
+    root.classList.add("gspw-resizable");
     DIRS.forEach(function (d) {
       var h = document.createElement("div");
-      h.className = "gsp-rz gsp-rz-" + d;
+      h.className = "gspw-rz gspw-rz-" + d;
       h.dataset.gspDir = d;
       h.setAttribute("aria-hidden", "true");
       root.appendChild(h);
@@ -236,7 +239,7 @@
   }
 
   function startResize(e, root, dir) {
-    if (e.button !== 0 || phone() || isFullNow(root) || root.classList.contains("gsp-win-min")) return;
+    if (e.button !== 0 || phone() || isFullNow(root) || root.classList.contains("gspw-win-min")) return;
     e.preventDefault();
     e.stopPropagation();
     var cs = getComputedStyle(root);
@@ -273,7 +276,7 @@
     }
     var handle = e.currentTarget;
     try { handle.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
-    root.classList.add("gsp-resizing");
+    root.classList.add("gspw-resizing");
     var minW = Math.min(260, window.innerWidth), minH = Math.min(140, window.innerHeight);
     function move(ev) {
       var dx = ev.clientX - sx, dy = ev.clientY - sy;
@@ -299,7 +302,7 @@
       handle.removeEventListener("pointermove", move);
       handle.removeEventListener("pointerup", up);
       handle.removeEventListener("pointercancel", up);
-      root.classList.remove("gsp-resizing");
+      root.classList.remove("gspw-resizing");
       refreshMaps(root);
     }
     handle.addEventListener("pointermove", move);
@@ -312,6 +315,7 @@
     if (!root || root.nodeType !== 1 || root.dataset.gspReady === "1") return;
     try { if (root.matches(SKIP)) return; } catch (e) { return; }
     if (root.closest(".sp-overlay")) return;
+    if (root.closest(INLINE_STUDY) && !root.matches(WINDOW_KINDS)) return;
     if (root.parentElement && root.parentElement.closest(ROOTS) && root.parentElement.closest(ROOTS) !== root) {
       var outer = root.parentElement.closest(ROOTS);
       if (outer && outer !== root && !outer.classList.contains("ha-modal")) return;
@@ -324,12 +328,12 @@
     var fullBtn = btns.filter(isFull)[0] || null;
     if (!closeBtn && !minBtn && !fullBtn) return;
     root.dataset.gspReady = "1";
-    root.classList.add("gsp-win");
+    root.classList.add("gspw-win");
 
     var anchor = closeBtn || minBtn || fullBtn;
     var host = anchor.parentElement;
     var group = document.createElement("span");
-    group.className = "gsp-controls";
+    group.className = "gspw-controls";
     var added = [];
     if (!fullBtn) {
       var f = button("full", "\u26f6", "Full screen");
@@ -359,7 +363,7 @@
       if (fullBtn && group.nextSibling !== fullBtn && !minBtn) { /* keep */ }
     }
     head.addEventListener("click", function (e) {
-      if (!root.classList.contains("gsp-win-min")) return;
+      if (!root.classList.contains("gspw-win-min")) return;
       if (e.target.closest("button, a, input, select")) return;
       toggleMin(root);
     });
@@ -370,26 +374,26 @@
   /* Site scripts (noglobe, globalsims, SDR) add their own window controls after
    * ours may already be in place. Drop any added control the window now has itself. */
   function dedupe(root) {
-    var group = root.querySelector(":scope .gsp-controls");
-    var btns = ownButtons(root).filter(function (b) { return !b.classList.contains("gsp-ctl"); });
+    var group = root.querySelector(":scope .gspw-controls");
+    var btns = ownButtons(root).filter(function (b) { return !b.classList.contains("gspw-ctl"); });
     if (group) {
-      [["gsp-full", isFull], ["gsp-min", isMin], ["gsp-close", isClose]].forEach(function (pair) {
+      [["gspw-full", isFull], ["gspw-min", isMin], ["gspw-close", isClose]].forEach(function (pair) {
         var mine = group.querySelector("." + pair[0]);
         if (mine && btns.some(pair[1])) mine.remove();
       });
       if (!group.children.length) group.remove();
     }
-    if (root.dataset.gspResize === "1" && root.querySelector("[class*='resize']:not(.gsp-rz), .gsa-rz, [data-resize]")) {
-      root.querySelectorAll(":scope > .gsp-rz").forEach(function (h) { h.remove(); });
-      root.classList.remove("gsp-resizable");
+    if (root.dataset.gspResize === "1" && root.querySelector("[class*='resize']:not(.gspw-rz), .gsa-rz, [data-resize]")) {
+      root.querySelectorAll(":scope > .gspw-rz").forEach(function (h) { h.remove(); });
+      root.classList.remove("gspw-resizable");
       root.dataset.gspResize = "native";
-    } else if (root.dataset.gspResize === "native" && !root.querySelector("[class*='resize']:not(.gsp-rz), .gsa-rz, [data-resize]") && !phone()) {
+    } else if (root.dataset.gspResize === "native" && !root.querySelector("[class*='resize']:not(.gspw-rz), .gsa-rz, [data-resize]") && !phone()) {
       root.dataset.gspResize = "";
       addHandles(root);
     }
   }
   function dedupeAll() {
-    document.querySelectorAll(".gsp-win").forEach(dedupe);
+    document.querySelectorAll(".gspw-win").forEach(dedupe);
   }
 
   function scan(node) {
@@ -402,7 +406,7 @@
 
   function onFsChange() {
     var cur = nativeEl();
-    document.querySelectorAll(".gsp-win").forEach(function (root) {
+    document.querySelectorAll(".gspw-win").forEach(function (root) {
       var s = state(root);
       if (s.native && cur !== targetOf(root)) {
         s.native = false; s.full = false;
@@ -419,10 +423,10 @@
   document.addEventListener("webkitfullscreenchange", onFsChange);
 
   /* Escape leaves full screen first; the window's own Escape handling then closes it. */
-  var FULL_CLASSES = ["gsp-win-full", "fullscreen", "full", "is-full", "is-fullscreen", "sw-full", "ng-full", "gsa-popup-fs", "expanded", "is-expanded"];
+  var FULL_CLASSES = ["gspw-win-full", "fullscreen", "full", "is-full", "is-fullscreen", "sw-full", "ng-full", "gsa-popup-fs", "expanded", "is-expanded"];
   function fullRoot() {
     var cur = nativeEl();
-    var roots = document.querySelectorAll(".gsp-win");
+    var roots = document.querySelectorAll(".gspw-win");
     for (var i = 0; i < roots.length; i++) {
       var root = roots[i];
       if (!root.isConnected) continue;
@@ -441,9 +445,9 @@
     if (s.full || cssFull === root) { exitFull(root); return; }
     var btns = ownButtons(root);
     for (var i = 0; i < btns.length; i++) {
-      if (isFull(btns[i]) && !btns[i].classList.contains("gsp-ctl")) { btns[i].click(); return; }
+      if (isFull(btns[i]) && !btns[i].classList.contains("gspw-ctl")) { btns[i].click(); return; }
     }
-    var f = root.querySelector(".gsp-full");
+    var f = root.querySelector(".gspw-full");
     if (f) f.click();
   }
   var swallowUntil = 0;
@@ -461,7 +465,7 @@
       leaveFull(root);
       return;
     }
-    if (Date.now() < swallowUntil && document.querySelector(".gsp-win")) {
+    if (Date.now() < swallowUntil && document.querySelector(".gspw-win")) {
       e.preventDefault();
       e.stopImmediatePropagation();
       swallowUntil = 0;
