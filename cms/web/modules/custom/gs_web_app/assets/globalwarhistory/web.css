@@ -227,7 +227,7 @@ footer nav{display:flex;gap:18px}
 .layer-places p{margin:2px 0 0}
 .layer-place-meta{display:block;opacity:.8;font-size:.92em}
 .layer-place-name{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;text-decoration:underline}
-.gs-back-to-cards{display:block;margin:12px 16px;min-height:44px}
+.gs-back-to-cards{display:block;margin:12px 16px;min-height:44px;scroll-margin-top:76px}
 .gs-back-to-cards[hidden]{display:none}
 /* Phones: keep the read popup picture small so the text shows without scrolling past it. */
 @media (max-width: 768px) {

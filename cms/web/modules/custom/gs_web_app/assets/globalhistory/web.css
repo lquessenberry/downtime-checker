@@ -186,7 +186,7 @@ html.map-lock{overflow:hidden}
 .layer-places li{margin:0 0 10px}
 .layer-places p{margin:2px 0 0}
 .layer-place-meta{display:block;opacity:.8;font-size:.92em}
-.gs-back-to-cards{display:block;margin:12px 16px;min-height:44px}
+.gs-back-to-cards{display:block;margin:12px 16px;min-height:44px;scroll-margin-top:76px}
 .gs-back-to-cards[hidden]{display:none}
 /* Phones: keep the read popup picture small so the text shows without scrolling past it. */
 @media (max-width: 768px) {
