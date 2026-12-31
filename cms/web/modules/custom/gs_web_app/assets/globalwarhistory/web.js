@@ -576,7 +576,12 @@
     if(window.GSMobileView&&GSMobileView.phone())GSMobileView.set(false);
     syncBackToCards();
     const sec=$("layer-cards-section")||$("layer-cards");
-    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+    if(sec){
+      const jump=()=>sec.scrollIntoView({behavior:"auto",block:"start"});
+      jump();
+      /* Lazy pictures and the map resize can move the cards after the first jump. */
+      setTimeout(jump,350);
+    }
   }
 
   /* ---------------- Cards and filters ---------------- */
