@@ -47,7 +47,7 @@ main{width:100%;max-width:1600px;margin:0 auto;padding:28px 26px 50px;min-height
 .map-panel{border:1px solid #3a4d74;border-radius:14px;background:var(--panel);margin:0 0 22px;position:relative;scroll-margin-top:calc(var(--header-h) + 12px)}
 .map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#12203a,#0f1a2e);border-radius:14px 14px 0 0}
 .map-toolbar h2{font:700 14px/1.4 system-ui,sans-serif;color:#f1dfa8;margin:0}.map-toolbar h2 span{font-weight:400}
-.map-stage{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;line-height:0}.map-stage svg{display:block;width:100%;height:auto}
+.map-stage{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;line-height:0}.map-stage svg:not(.leaflet-pane > svg){display:block;width:100%;height:auto}
 .gridline{stroke:#8ba3c7;stroke-opacity:.12;stroke-width:1}.gridtext{fill:#7185a3;font:10px system-ui,sans-serif}.region-label{fill:#7185a3;font:600 12px Georgia,serif;letter-spacing:2px;opacity:.7;pointer-events:none}
 .map-pin{cursor:pointer;outline:none}.pin-dot{fill:#e2b857;stroke:#fff0c2;stroke-width:1.5}.pin-number{fill:#171207;font-weight:800;pointer-events:none;font-family:system-ui,sans-serif}
 .pin-label{fill:#f1f5fb;font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:#08101f;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
@@ -415,3 +415,17 @@ html.map-fullscreen-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-fullscreen-lo
 #map-stage.map-tiled.gs-map-locked .leaflet-container {
   touch-action: pan-y;
 }
+
+/* Leaflet sizes its own SVG overlay inline; the generic map-stage SVG rule
+   must not collapse it and hide the pins. */
+#map-stage .leaflet-overlay-pane > svg {
+  display: block;
+  max-width: none;
+  max-height: none;
+}
+
+/* Study controls and the single interactive map. */
+.gsp-live.gsp-hasmap .gsp-main,.jie-live-single,.lom-live-single,.gbv-pgrid.gbv-single-map{grid-template-columns:minmax(0,1fr)}
+.jie-host .jie-layout,.lom-host .lom-layout{grid-template-columns:minmax(0,1fr)}
+.gsp-live .gsp-aside:not(:has(>*:not(:empty))){display:none}
+.gs-study-steps-panel .gsp-legend:empty{display:none}

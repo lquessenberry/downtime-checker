@@ -114,7 +114,7 @@
     return '<article class="card" data-card="' + s.id + '">' +
       '<button type="button" class="card-image" data-start="' + s.id + '" aria-label="Run ' + esc(s.title) + ' in 2D"><img src="' + img(s) + '" alt="' + esc(s.alt) + '" width="960" height="600" loading="lazy"></button>' +
       '<div class="card-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>' +
-      '<div class="card-actions"><button type="button" class="btn primary" data-start="' + s.id + '">Run in 2D</button>' +
+      '<div class="card-actions"><button type="button" class="btn primary" data-start="' + s.id + '">Play in 2D</button>' +
       '<a class="btn" href="/app/globe/?sim=' + s.id + '&sidebar=collapsed">Open in 3D</a>' + (window.GSLaunchPresentation ? window.GSLaunchPresentation.html(simPresentation(s)) : "") + '</div></article>';
   }
   function renderCatalog() {
@@ -150,6 +150,7 @@
   function sync() {
     chips();
     var a = active();
+    if (M.setSimulatorLocation) M.setSimulatorLocation(a ? { lon: a.loc[0], lat: a.loc[1], name: a.loc[2] } : null);
     var state = a ? a.id : "";
     (list ? list.querySelectorAll("[data-layer]") : []).forEach(function (b) {
       var on = isOn(b.dataset.layer);
@@ -258,6 +259,7 @@
     $("panel-slot").appendChild(w);
   }
   function enhance(w, opts) {
+    if (w && w.classList.contains("gs-card-study")) return w;
     if (!w || w.classList.contains("sw-window")) return w;
     opts = opts || {};
     w.classList.add("sw-window");

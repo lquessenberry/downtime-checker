@@ -221,6 +221,8 @@
 
   function updateURL(){
     const q=new URLSearchParams();
+    const preview=new URLSearchParams(location.search).get("brand_preview");
+    if(preview)q.set("brand_preview",preview);
     if(state.country)q.set("country",state.country);
     if(state.category!=="all")q.set("category",state.category);
     if(state.query)q.set("q",state.query);
@@ -344,9 +346,7 @@
     return "/app/globe/?"+q.toString();
   }
   function card(e){
-    const special=e.cats.includes("disarmament")||e.cats.includes("khazar");
-    const first=special?
-      '<button type="button" class="btn" data-read="'+esc(e.id)+'">Read study</button>':
+    const first='<button type="button" class="btn" data-read="'+esc(e.id)+'">Read study</button>'+
       '<button type="button" class="btn" data-play="'+esc(e.id)+'">Play in 2D</button>';
     return '<article class="card" data-id="'+esc(e.id)+'">'+
       '<button type="button" class="card-image" data-read="'+esc(e.id)+'" aria-label="Read '+esc(e.title)+'"><img src="'+esc(url(e.image))+'" alt="'+esc(e.title)+'" loading="lazy" decoding="async" width="800" height="500"></button>'+

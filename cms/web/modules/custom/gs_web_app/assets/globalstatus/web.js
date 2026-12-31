@@ -299,7 +299,77 @@
           ctx.fillStyle="#fff";ctx.fillText(it.label,p[0]+10,p[1]);
         }
       }
-      s.rendered=count+lineCount;rendered+=s.rendered;
+      s.pointCount=count;s.rendered=count+lineCount;rendered+=s.rendered;
+    }
+    // A raster, line-only or currently unavailable layer still needs a map location.
+    for(const s of active.values()){
+      const all=[...(s.detailItems||[]),...((s.data&&s.data.items)||[])];
+      const validPoint=it=>it&&it.lat!=null&&it.lon!=null&&Number.isFinite(Number(it.lat))&&Number.isFinite(Number(it.lon))&&!it.unmapped;
+      const hasPoint=all.some(it=>validPoint(it)&&!it.lineOnly&&!it.rings&&!(it.lines&&s.L.id!=="iss"));
+      if(hasPoint){
+        if(s.pointCount||s.loading)continue;
+        // The layer has points, but none are in the current view.
+        const candidate=all.find(it=>validPoint(it)&&!it.lineOnly&&!it.rings&&!(it.lines&&s.L.id!=="iss"));
+        if(candidate&&!s.dataFocused&&selected===s.L.id&&W>0&&H>0){
+          s.dataFocused=true;
+          setTimeout(()=>{if(active.get(s.L.id)===s)map.setView([Number(candidate.lat),Number(candidate.lon)],Math.min(map.getZoom(),4),{animate:false});},0);
+        }
+        continue;
+      }
+      let lat=null,lon=null,name="";
+      const first=all.find(validPoint);
+      if(first){lat=Number(first.lat);lon=Number(first.lon);name=String(first.name||first.title||"");}
+      if(lat===null){
+        const geo={
+          "natural-disasters":[35.36,138.73,"Mount Fuji"],weather:[35.0,-97.5,"Oklahoma City"],
+          "floods-water":[30.0,-90.07,"New Orleans"],space:[28.57,-80.65,"Cape Canaveral"],
+          "earth-oceans":[21.3,-157.8,"Honolulu"],"environment-energy":[-3.1,-60.0,"Manaus"],
+          health:[46.23,6.14,"Geneva"],transportation:[51.47,-0.45,"London"],
+          "power-comms":[36.02,-114.74,"Hoover Dam"],emergency:[41.88,-87.63,"Chicago"],
+          livecams:[37.75,-122.45,"San Francisco"],surveillance:[51.51,-0.13,"London"],
+          crime:[40.71,-74.0,"New York"],firearms:[39.74,-104.99,"Denver"],
+          "government-infrastructure":[38.89,-77.04,"Washington, D.C."],
+          "global-population":[35.68,139.69,"Tokyo"],news:[48.86,2.35,"Paris"]
+        }[s.L.group]||[38.89,-77.04,"Washington, D.C."];
+        [lat,lon,name]=geo;
+      }
+      let p=screen(lat,lon);
+      if(p[0]<0||p[1]<0||p[0]>W||p[1]>H){
+        if(!first){
+          // Show a reference in the current view without moving the map while loading.
+          const choices=[[39.0,-98.0,"Kansas"],[51.51,-0.13,"London"],[35.68,139.69,"Tokyo"],
+            [-1.29,36.82,"Nairobi"],[-33.87,151.21,"Sydney"],[-23.55,-46.63,"São Paulo"],
+            [19.43,-99.13,"Mexico City"],[28.61,77.21,"New Delhi"],[0,0,"Gulf of Guinea"]];
+          const c=map.getCenter();
+          choices.sort((a,b)=>map.distance(c,[a[0],a[1]])-map.distance(c,[b[0],b[1]]));
+          const choice=choices.find(a=>{const q=screen(a[0],a[1]);return q[0]>=10&&q[1]>=10&&q[0]<=W-10&&q[1]<=H-10;});
+          if(!choice){
+            if(!s.referenceFocused&&W>0&&H>0){
+              s.referenceFocused=true;
+              const target=[lat,lon];
+              setTimeout(()=>{if(active.get(s.L.id)===s)map.setView(target,Math.min(map.getZoom(),3),{animate:false});},0);
+            }
+            continue;
+          }
+          [lat,lon,name]=choice;
+          p=screen(lat,lon);
+        }else{
+          if(!s.referenceFocused&&active.size===1&&W>0&&H>0){
+            s.referenceFocused=true;
+            setTimeout(()=>{
+              if(active.get(s.L.id)!==s)return;
+              if(!first&&s.data&&s.data.items&&s.data.items.some(it=>validPoint(it)))return;
+              map.setView([lat,lon],Math.min(map.getZoom(),4),{animate:false});
+            },0);
+          }
+          continue;
+        }
+      }
+      ctx.globalAlpha=1;ctx.beginPath();ctx.arc(p[0],p[1],7,0,Math.PI*2);
+      ctx.fillStyle="#fbbf24";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#101827";ctx.stroke();
+      const text=(first?"":"Reference location: ")+(name||s.L.name);
+      ctx.font="600 12px system-ui,sans-serif";ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.lineWidth=3;ctx.strokeText(text,p[0]+11,p[1]);ctx.fillStyle="#fff";ctx.fillText(text,p[0]+11,p[1]);
     }
     ctx.globalAlpha=1;
     if(highlight){
@@ -465,7 +535,7 @@
     const s={L:Lyr,on:true,token:1,data:null,loading:true,error:"",opacity:null,query:"",page:0,raster:[]};
     if(Lyr.reg&&["wmts","wms","arcgis","arcgis-image","goes-loop"].includes(Lyr.reg.kind)||id==="radar"||id==="worldpop")s.opacity=.75;
     else s.opacity=1;
-    active.set(id,s);selected=id;sync();
+    active.set(id,s);selected=id;sync();requestDraw();
     if(id.startsWith("mly-")&&map.getZoom()<13&&opts.focus!==false){
       map.setView([40.758,-73.9855],15,{animate:false});
     }
@@ -509,6 +579,15 @@
       s.errorDetail=String(e&&e.message||e);
     }
     sync();requestDraw();
+    if(!refresh&&selected===s.L.id&&active.size===1){
+      setTimeout(()=>{
+        if(active.get(s.L.id)!==s||selected!==s.L.id)return;
+        const pts=visibleItems(s).filter(it=>it&&!it.unmapped&&it.lat!=null&&it.lon!=null&&Number.isFinite(Number(it.lat))&&Number.isFinite(Number(it.lon)));
+        if(!pts.length||W<=0||H<=0)return;
+        const any=pts.some(it=>{const p=screen(Number(it.lat),Number(it.lon));return p[0]>=0&&p[1]>=0&&p[0]<=W&&p[1]<=H;});
+        if(!any)map.setView([Number(pts[0].lat),Number(pts[0].lon)],Math.min(map.getZoom(),4),{animate:false});
+      },0);
+    }
   }
   function disable(id){
     const s=active.get(id);if(!s)return;

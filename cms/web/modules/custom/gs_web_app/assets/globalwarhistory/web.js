@@ -199,6 +199,12 @@
       off:id=>setLayer(id,false),
       clear:()=>{for(const id of Array.from(active))setLayer(id,false);}});
   }
+  function conflictFallback(l){
+    if(!l||l.id!=="conflicts")return [];
+    return entries.filter(e=>e.layer!=="History"&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)).slice(0,20)
+      .map(e=>[e.lat,e.lon,"Historical reference: "+clean(e.title),clean(e.location),clean(e.date),
+        "The current conflict feed is unavailable or empty. This is a historical location. "+clean(e.excerpt||"")]);
+  }
   async function setLayer(id,on) {
     const l=layers.find(x=>x.id===id);
     if(!l)return;
@@ -214,9 +220,16 @@
           const b=await r.json();
           data=(b.conflicts||[]).filter(c=>c.lat!=null&&c.lon!=null).map(c=>[Number(c.lat),Number(c.lon),clean(c.name),clean(c.region),clean(c.status),clean(c.description)]);
         }
+        if(id==="conflicts"&&(!data||!data.length)){
+          data=conflictFallback(l);
+          if(data.length)toast("Current conflict data is unavailable. Showing historical reference locations.");
+        }
         extraData.set(id,data||[]);
       } catch(err) {
-        active.delete(id);toast("This layer could not be loaded. Please try again.");
+        const data=conflictFallback(l);
+        if(data.length&&active.has(id)){
+          extraData.set(id,data);toast("Current conflict data is unavailable. Showing historical reference locations.");
+        }else{active.delete(id);toast("This layer could not be loaded. Please try again.");}
       }
     }
     renderLayers();renderPins();renderExtra();

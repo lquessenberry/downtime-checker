@@ -677,6 +677,32 @@
         ctx.fillStyle = css(L.fillColor, "#fff"); ctx.fillText(text, tx, ty);
       }
     });
+    // Reference locations for tools and overview layers that otherwise draw no pins.
+    screenTransform();
+    var referencePins = {
+      'fe-ruler': [[40.64,-73.78,'New York'],[51.47,-0.45,'London']],
+      'seasons': [[23.44,0,'Tropic of Cancer'],[-23.44,0,'Tropic of Capricorn']],
+      'fe-airmap': [[40.7,-74,'New York'],[64.1,-21.9,'Reykjavik'],[55.7,37.6,'Moscow']],
+      'fe-gleason': [[40,-40,'Atlantic reference point']],
+      'fe-rim': [[-72,0,'Antarctic coast'],[-78.5,166.7,'Ross Ice Shelf']],
+      'flight-paths': [[33.94,-118.41,'Los Angeles'],[-33.94,151.18,'Sydney']]
+    };
+    if (window.GsaMap && typeof window.GsaMap.isOn === 'function') {
+      Object.keys(referencePins).forEach(function (k) {
+        if (!window.GsaMap.isOn(k)) return;
+        referencePins[k].forEach(function (ref) {
+          var p = toScreen(project(ref[1], ref[0]));
+          if (!p || p.x < 0 || p.y < 0 || p.x > W || p.y > H) return;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2);
+          ctx.fillStyle='#ffd166';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#07101e';ctx.stroke();
+          ctx.font='600 12px system-ui, sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+          var text='Layer: '+ref[2];
+          ctx.lineWidth=3.5;ctx.strokeText(text,p.x+10,p.y);ctx.fillStyle='#fff';ctx.fillText(text,p.x+10,p.y);
+          ctx.restore();
+        });
+      });
+    }
   }
 
   function reset() { view.cx = 0; view.cy = 0; view.half = RIM * 1.04; orient(); request(); }

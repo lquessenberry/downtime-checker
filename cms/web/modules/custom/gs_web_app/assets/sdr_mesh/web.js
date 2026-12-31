@@ -347,7 +347,20 @@ function chips(active){
   off:id=>{const l=C.byId.get(id);if(l)setLayer(l,false);},
   clear:async()=>{for(const l of C.layers)if(isOn(l))await setLayer(l,false);sync(true);}});
 }
+let sdrReferenceTool=null;
+function sdrReference(){
+ if(sdrReferenceTool)return {lat:51.51,lon:-0.13,name:"Reference location: London — "+sdrReferenceTool};
+ const on=activeLayers();
+ if(!on.length)return null;
+ const l=on.find(x=>x.id===selected)||on[on.length-1];
+ const st=data.get(l.id);
+ const item=st&&st.items&&st.items.find(x=>x&&x.lat!=null&&x.lon!=null&&Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lon)));
+ if(item)return {lat:Number(item.lat),lon:Number(item.lon),name:String(item.name||item.title||l.title)};
+ return {lat:35.84,lon:-90.02,name:"Reference location: Memphis — "+l.title};
+}
+M.setReferenceProvider(sdrReference);
 function sync(force){
+ M.request();
  const active=activeLayers();
  for(const l of C.layers){
    const card=document.querySelector('[data-card="'+l.id+'"]');
@@ -578,6 +591,7 @@ window.gsShowLive=t=>{if(t)showNative(t);};
 /* ---------- Tools ---------- */
 async function openTool(id){
  const t=C.tools.find(x=>x.id===id);
+ sdrReferenceTool=t?(t.title||t.name||id):id;M.request();
  await engine();
  const tab=t?t.tab:id;
  window.GsaSdr.openWorkbench(tab);
@@ -640,6 +654,7 @@ $("category-filter").onchange=e=>{category=e.target.value;renderDirectory();};
 function scrollToMap(){$("workspace").scrollIntoView({behavior:"smooth",block:"start"});}
 async function play(l){
  if(!l)return;
+ sdrReferenceTool=null;
  if(window.GSMapControls&&window.GSMapControls.reopenForPlay)window.GSMapControls.reopenForPlay();
  await setLayer(l,true);
  selected=l.id;sync(true);scrollToMap();
@@ -827,6 +842,7 @@ setInterval(()=>{if(ready)sync();},1000);
         if (l) setLayer(l, on);
       },
       clearAll: function () {
+        sdrReferenceTool = null;
         (C.layers || []).forEach(function (l) {
           if (isOn(l)) setLayer(l, false);
         });

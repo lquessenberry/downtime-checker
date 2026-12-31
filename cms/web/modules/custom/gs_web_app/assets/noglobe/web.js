@@ -379,8 +379,7 @@
       var actions = el("div", "card-actions");
       var play = button("Play in 2D", "btn primary", function () { activate(L.key, true, true); });
       play.dataset.play = L.key;
-      var gl = el("a", "btn", "Open in 3D"); gl.href = globeUrl(L.key);
-      actions.appendChild(play); actions.appendChild(gl);
+      actions.appendChild(play);
       if (window.GSLaunchPresentation) actions.appendChild(window.GSLaunchPresentation.create(noglobePresentation(L.key)));
       card.appendChild(actions);
       grid.appendChild(card);
@@ -581,6 +580,7 @@
   }
 
   function enhance(p, opts) {
+    if (p && p.classList.contains("gs-card-study")) return;
     if (!p || p._ngEnhanced) return;
     p._ngEnhanced = true;
     p.classList.add("ng-window");

@@ -642,6 +642,31 @@
       if (!body || !body.isConnected) return;
       var target = body.closest('#workspace, #map-section, #map-panel') || body;
       pendingPlayScroll = false;
+      var phone = isPhone() || (window.GSMobileView && typeof window.GSMobileView.phone === 'function' && window.GSMobileView.phone());
+      if (phone) {
+        // Phone toolbars can take up most of the screen. Bring the map itself
+        // into view when scrolling to the section would leave it below the fold.
+        var surfaces = body.querySelectorAll('.leaflet-container, #disc, #sims-map, #map-tiles, #leaflet-map, canvas');
+        var surface = null;
+        for (var i = 0; i < surfaces.length; i++) {
+          var rect = surfaces[i].getBoundingClientRect();
+          if (rect.width > 100 && rect.height > 100) { surface = surfaces[i]; break; }
+        }
+        if (!surface) surface = body;
+        var margin = parseFloat(window.getComputedStyle(target).scrollMarginTop);
+        if (!isFinite(margin)) margin = 110;
+        var offset = surface.getBoundingClientRect().top - target.getBoundingClientRect().top;
+        if (margin + offset > window.innerHeight * 0.5) {
+          var previous = target.style.getPropertyValue('scroll-margin-top');
+          var priority = target.style.getPropertyPriority('scroll-margin-top');
+          // Keep a small part of the controls above the map visible.
+          target.style.setProperty('scroll-margin-top', (Math.max(80, margin) + 48 - offset) + 'px');
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (previous) target.style.setProperty('scroll-margin-top', previous, priority);
+          else target.style.removeProperty('scroll-margin-top');
+          return;
+        }
+      }
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -1075,6 +1100,197 @@
         }
       });
       mo.observe(document.body, { childList: true, subtree: true });
+    }
+
+
+    // Consistent actions on every study and layer card outside the Bible reader.
+    var cardStudyDialog = null, cardStudyReturn = null, cardStudySource = null;
+    var CARD_SELECTOR = 'article.card, article.layer-card';
+
+    function cardActionLabel(el) {
+      return (el.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    function cardPlayback(actions) {
+      return Array.from(actions.querySelectorAll('button,a')).find(function (b) {
+        return /^(Play in 2D|Run in 2D|Hide from 2D map|View in 2D)$/i.test(cardActionLabel(b));
+      }) || null;
+    }
+    function normalizeCardActions() {
+      if (siteKey === 'globalbiblehistory') return;
+      document.querySelectorAll(CARD_SELECTOR).forEach(function (card) {
+        var actions = card.querySelector('.card-actions, .card-footer');
+        if (!actions) return;
+        var play = cardPlayback(actions);
+        var three = Array.from(actions.querySelectorAll('a')).find(function (a) {
+          return /^Open in 3D/i.test(cardActionLabel(a));
+        }) || null;
+        if (siteKey === 'quietearth' && card.getAttribute('data-card') === 'tools' && !play) {
+          var groups = getGroupsData(), available = [];
+          groups.forEach(function (g) { (g.layers || []).forEach(function (l) { available.push(l); }); });
+          var chosen = available.find(function (l) { return String(l.id) === 'quakes'; }) || available[0];
+          if (chosen) {
+            play = document.createElement('button');
+            play.type = 'button';
+            play.className = 'btn primary';
+            play.setAttribute('data-card-toggle', String(chosen.id));
+            play.textContent = 'Play in 2D';
+            actions.prepend(play);
+            three = document.createElement('a');
+            three.className = 'btn';
+            three.href = '/app/globe/?' + new URLSearchParams({ on: String(chosen.id), splash: '0', welcome: '0', sidebar: 'collapsed' }).toString();
+            three.textContent = 'Open in 3D';
+            play.after(three);
+          }
+        }
+        if (!play && !three) return;
+        if (play && cardActionLabel(play) === 'Run in 2D') play.textContent = 'Play in 2D';
+        if (!allowGlobe) {
+          Array.from(actions.querySelectorAll('a')).forEach(function (a) {
+            if (/^Open in 3D/i.test(cardActionLabel(a)) || /\/app\/globe\//.test(a.getAttribute('href') || '')) a.remove();
+          });
+        }
+        var existing = Array.from(actions.querySelectorAll('button,a')).find(function (b) {
+          return /^Read study/i.test(cardActionLabel(b));
+        });
+        if (!existing) {
+          existing = document.createElement('button');
+          existing.type = 'button';
+          existing.className = 'btn gs-card-read';
+          existing.setAttribute('data-gs-card-read', '');
+          existing.textContent = 'Read study';
+          actions.prepend(existing);
+        }
+      });
+    }
+
+    function closeCardStudy() {
+      if (!cardStudyDialog) return;
+      cardStudyDialog.hidden = true;
+      if (cardStudyReturn && cardStudyReturn.isConnected) cardStudyReturn.focus({ preventScroll: true });
+    }
+    function openCardStudy(card, trigger) {
+      var native = card.querySelector('[data-ha-open], [data-layer-read], [data-read], [data-open], [data-history]');
+      if (native) {
+        if (siteKey === 'globalhistory' || siteKey === 'globalwarhistory' || siteKey === 'sdr_mesh') {
+          native.click();
+          return;
+        }
+      }
+      if (!cardStudyDialog) {
+        cardStudyDialog = cloneTpl('card-study');
+        if (!cardStudyDialog) return;
+        document.body.appendChild(cardStudyDialog);
+        cardStudyDialog.addEventListener('click', function (ev) {
+          var c = ev.target.closest('[data-gs-study]');
+          if (!c) return;
+          var action = c.getAttribute('data-gs-study');
+          var body = cardStudyDialog.querySelector('.gs-card-study-body');
+          if (action === 'close') closeCardStudy();
+          else if (action === 'fullscreen') {
+            cardStudyDialog.classList.remove('is-minimized');
+            body.hidden = false;
+            var full = cardStudyDialog.classList.toggle('is-fullscreen');
+            c.setAttribute('aria-pressed', String(full));
+          } else if (action === 'minimize') {
+            var mini = cardStudyDialog.classList.toggle('is-minimized');
+            if (mini) cardStudyDialog.classList.remove('is-fullscreen');
+            body.hidden = mini;
+            c.setAttribute('aria-expanded', String(!mini));
+            c.setAttribute('aria-label', mini ? 'Restore study' : 'Minimize');
+          } else if (action === 'play' || action === 'globe') {
+            var source = cardStudySource;
+            closeCardStudy();
+            if (!source) return;
+            var box = source.querySelector('.card-actions, .card-footer');
+            if (!box) return;
+            var target = action === 'play' ? cardPlayback(box) : Array.from(box.querySelectorAll('a')).find(function (a) { return /^Open in 3D/i.test(cardActionLabel(a)); });
+            if (target) {
+              if (action === 'play' && /^Hide from 2D map$/i.test(cardActionLabel(target))) {
+                reopenForPlay();
+                var wrap = findMapWrap(getProvider());
+                if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else target.click();
+            }
+          }
+        });
+        cardStudyDialog.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') { ev.stopPropagation(); closeCardStudy(); }
+        });
+      }
+      cardStudySource = card;
+      cardStudyReturn = trigger;
+      var heading = card.querySelector('h1,h2,h3,h4');
+      cardStudyDialog.querySelector('#gs-card-study-title').textContent = heading ? heading.textContent.trim() : 'Study';
+      var body = cardStudyDialog.querySelector('.gs-card-study-body');
+      body.replaceChildren();
+      var image = card.querySelector('img');
+      if (image && image.getAttribute('src')) {
+        var img = document.createElement('img');
+        img.addEventListener('error', function () { img.hidden = true; });
+      img.src = image.currentSrc || image.src;
+        img.alt = image.alt || '';
+        body.appendChild(img);
+      }
+      card.querySelectorAll('.card-body p, .card-body > div:not(.card-actions):not(.card-heading)').forEach(function (p) {
+        if (!p.textContent.trim()) return;
+        var copy = document.createElement('p');
+        copy.textContent = p.textContent.replace(/\s+/g, ' ').trim();
+        body.appendChild(copy);
+      });
+      var category = card.querySelector('[data-category]');
+      if (category) {
+        var cid = category.getAttribute('data-category');
+        var group = getGroupsData().find(function (g) { return String(g.id) === cid; });
+        if (group && group.layers && group.layers.length) {
+          var list = document.createElement('ul');
+          group.layers.forEach(function (l) {
+            var li = document.createElement('li');
+            li.textContent = l.name || String(l.id);
+            list.appendChild(li);
+          });
+          body.appendChild(list);
+        }
+      }
+      var globeButton = cardStudyDialog.querySelector('[data-gs-study="globe"]');
+      globeButton.hidden = !allowGlobe;
+      cardStudyDialog.classList.remove('is-fullscreen', 'is-minimized');
+      body.hidden = false;
+      cardStudyDialog.querySelector('[data-gs-study="fullscreen"]').setAttribute('aria-pressed', 'false');
+      cardStudyDialog.querySelector('[data-gs-study="minimize"]').setAttribute('aria-expanded', 'true');
+      cardStudyDialog.querySelector('[data-gs-study="minimize"]').setAttribute('aria-label', 'Minimize');
+      var container = document.fullscreenElement || document.body;
+      if (container === document.documentElement) container = document.body;
+      if (cardStudyDialog.parentNode !== container) container.appendChild(cardStudyDialog);
+      cardStudyDialog.hidden = false;
+      cardStudyDialog.querySelector('[data-gs-study="close"]').focus({ preventScroll: true });
+    }
+
+    if (siteKey !== 'globalbiblehistory') {
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-gs-card-read]');
+        if (!b) return;
+        var card = b.closest(CARD_SELECTOR);
+        if (!card) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        openCardStudy(card, b);
+      }, true);
+      var cardFrame = 0;
+      var cardObserver = new MutationObserver(function (records) {
+        if (cardFrame) return;
+        var relevant = records.some(function (r) {
+          return r.addedNodes && Array.from(r.addedNodes).some(function (n) {
+            return n.nodeType === 1 && (n.matches(CARD_SELECTOR + ', .card-actions, .card-footer') || n.querySelector(CARD_SELECTOR));
+          });
+        });
+        if (!relevant) return;
+        cardFrame = requestAnimationFrame(function () {
+          cardFrame = 0;
+          normalizeCardActions();
+        });
+      });
+      cardObserver.observe(document.body, { childList: true, subtree: true });
+      normalizeCardActions();
     }
 
     window.GSMapControls = {

@@ -666,6 +666,17 @@ async function play(k){
  $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
  try{await ensure([k]);}catch(e){}
  update();
+ // Bring the chosen collection into view when all of its points are off screen.
+ const pts=(filteredByLayer.get(k)||[]).filter(p=>p&&p.lat!=null&&p.lon!=null&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon)));
+ if(pts.length&&active.has(k)){
+  map.invalidateSize({pan:false});
+  const size=map.getSize();
+  const shown=pts.some(p=>{const q=map.latLngToContainerPoint([Number(p.lat),Number(p.lon)]);return q.x>=0&&q.y>=0&&q.x<=size.x&&q.y<=size.y;});
+  if(!shown){
+   const bounds=L.latLngBounds(pts.map(p=>[Number(p.lat),Number(p.lon)]));
+   map.fitBounds(bounds.pad(.2),{maxZoom:6,animate:false});
+  }
+ }
 }
 function resetFilterValues(){
  $("search").value="";regionSel.value="";$("place-filter").value="";$("category").value="";

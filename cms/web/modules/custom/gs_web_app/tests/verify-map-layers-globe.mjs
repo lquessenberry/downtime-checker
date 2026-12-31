@@ -11,6 +11,7 @@
  */
 import { chromium } from 'playwright-core';
 import { execSync } from 'node:child_process';
+import { verifyCardActionsAndMaps } from './verify-card-actions-maps.mjs';
 
 const BASE = process.env.GS_DDEV_URL || 'http://127.0.0.1:22144';
 const CHROME = process.env.GS_CHROME || '/usr/bin/google-chrome';
@@ -267,6 +268,253 @@ try {
   }
 
 
+
+  // 3a. Marker rendering on a fresh visit to every site, at desktop and phone widths.
+  // Five sites intentionally start with no layers enabled. Preserve that choice,
+  // then open a layer through the UI and verify that its markers actually render.
+  {
+    const defaultSites = {
+      globalbiblehistory: ['bf-jesus'],
+      globalwarhistory: ['war-web-conflicts', 'war-web-history'],
+      globalbigfootsightings: ['bigfoot'],
+      globalhistory: [], // Base overview of historical locations.
+    };
+    const selectedLayers = {
+      globalstatus: 'aircraft',
+      quietearth: 'quakes',
+      noglobe: 'fe-sightline',
+      sdr_mesh: 'core-mesh',
+      globalsims: 'earthquake',
+    };
+    const jobs = [];
+    for (const width of [1920, 412]) for (const d of DOMAINS) jobs.push({ width, d });
+
+    async function runMarkerCase({ width, d }) {
+      const startsEmpty = Object.prototype.hasOwnProperty.call(selectedLayers, d.key);
+      const label = width + ' ' + d.domain + (startsEmpty ? ' starts with no layers and renders markers for a selected layer' : ' default layer renders visible markers');
+      const phone = width === 412;
+      const ctx = await browser.newContext({
+        viewport: { width, height: phone ? 915 : 1080 },
+        colorScheme: 'dark', hasTouch: phone, isMobile: phone,
+      });
+      const errs = [];
+      try {
+        await ctx.addInitScript(() => {
+          const proto = window.CanvasRenderingContext2D && window.CanvasRenderingContext2D.prototype;
+          if (!proto) return;
+          const frames = new WeakMap();
+          window.__gsMarkerFrames = frames;
+          const state = c => {
+            if (!frames.has(c)) frames.set(c, { circles: 0, labels: [] });
+            return frames.get(c);
+          };
+          const arc = proto.arc, clear = proto.clearRect, fillRect = proto.fillRect, fillText = proto.fillText;
+          function resetIfFull(c, x, y, w, h) {
+            const m = c.getTransform();
+            if (Math.abs(w * m.a) >= c.canvas.width * 0.8 && Math.abs(h * m.d) >= c.canvas.height * 0.8) {
+              frames.set(c.canvas, { circles: 0, labels: [] });
+            }
+          }
+          proto.clearRect = function (x, y, w, h) {
+            resetIfFull(this, x, y, w, h);
+            return clear.apply(this, arguments);
+          };
+          proto.fillRect = function (x, y, w, h) {
+            if (this.canvas.id === 'disc') resetIfFull(this, x, y, w, h);
+            return fillRect.apply(this, arguments);
+          };
+          proto.arc = function (x, y, r, a, b) {
+            if (r > 0 && Math.abs(b - a) >= Math.PI * 1.9) {
+              const m = this.getTransform();
+              const px = m.a * x + m.c * y + m.e, py = m.b * x + m.d * y + m.f;
+              if (px >= 0 && py >= 0 && px <= this.canvas.width && py <= this.canvas.height) state(this.canvas).circles++;
+            }
+            return arc.apply(this, arguments);
+          };
+          proto.fillText = function (text, x, y) {
+            if (this.canvas.id === 'disc' || this.canvas.id === 'sims-map') {
+              const m = this.getTransform();
+              const px = m.a * x + m.c * y + m.e, py = m.b * x + m.d * y + m.f;
+              const s = state(this.canvas);
+              if (px >= 0 && py >= 0 && px <= this.canvas.width && py <= this.canvas.height && s.labels.length < 300) s.labels.push(String(text));
+            }
+            return fillText.apply(this, arguments);
+          };
+        });
+        const page = await ctx.newPage();
+        page.setDefaultTimeout(10000);
+        page.on('pageerror', e => errs.push(e.message));
+        const url = BASE + '/app/?brand_preview=' + d.domain;
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.evaluate(() => localStorage.clear());
+        await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.waitForFunction(key => {
+          try { return !!window.GSMapLayersProviders?.[key]?.(); } catch (e) { return false; }
+        }, d.key, { timeout: 30000 });
+
+        const sample = () => page.evaluate(key => {
+          const p = window.GSMapLayersProviders?.[key]?.();
+          const body = document.querySelector('[data-gs-map-collapsed]');
+          const active = p ? p.getGroups().flatMap(g => g.layers || []).filter(l => l.active).map(l => l.id) : [];
+          const shown = e => {
+            if (!e || !e.isConnected) return false;
+            const r = e.getBoundingClientRect();
+            if (r.width <= 0 || r.height <= 0) return false;
+            for (let n = e; n && n.nodeType === 1; n = n.parentElement) {
+              const cs = getComputedStyle(n);
+              if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
+            }
+            return true;
+          };
+          if (!body || !shown(body)) return { active, markers: 0, map: false, tiles: 0 };
+          body.scrollIntoView({ block: 'center', behavior: 'instant' });
+
+          // Leaflet SVG and HTML point markers. The bounding boxes include any
+          // clipping caused by a collapsed SVG overlay.
+          let markers = 0;
+          const dom = [...body.querySelectorAll('.leaflet-marker-icon, .leaflet-overlay-pane path, .leaflet-overlay-pane circle')];
+          for (const e of dom) {
+            if (!e.matches('.leaflet-marker-icon')) {
+              const tag = e.tagName.toLowerCase();
+              const path = e.getAttribute('d') || '';
+              if (tag !== 'circle' && !/^M[^A]*a\s*[\d.]+,[\d.]+\s+0\s+1,0/.test(path)) continue;
+              if (e.getAttribute('fill') === 'none') continue;
+            }
+            if (!shown(e)) continue;
+            const map = e.closest('.leaflet-container');
+            const svg = e.closest('svg');
+            const r = e.getBoundingClientRect();
+            const m = (map || body).getBoundingClientRect();
+            let left = Math.max(m.left, 0), right = Math.min(m.right, innerWidth);
+            let top = Math.max(m.top, 0), bottom = Math.min(m.bottom, innerHeight);
+            if (svg && getComputedStyle(svg).overflow !== 'visible') {
+              const s = svg.getBoundingClientRect();
+              left = Math.max(left, s.left); right = Math.min(right, s.right);
+              top = Math.max(top, s.top); bottom = Math.min(bottom, s.bottom);
+            }
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            if (cx >= left && cx <= right && cy >= top && cy <= bottom) markers++;
+          }
+
+          const canvases = [];
+          for (const c of body.querySelectorAll('canvas')) {
+            if (!shown(c) || c.classList.contains('gs-mlg-globe-canvas')) continue;
+            const r = c.getBoundingClientRect();
+            if (r.width < 100 || r.height < 100) continue;
+            if (key === 'noglobe' && c.id !== 'disc') continue;
+            if (key === 'globalsims' && c.id !== 'sims-map') continue;
+            const f = window.__gsMarkerFrames?.get(c) || { circles: 0, labels: [] };
+            let pixels = 0;
+            try {
+              const g = c.getContext('2d');
+              if (g && c.width && c.height) {
+                const data = g.getImageData(0, 0, c.width, c.height).data;
+                for (let i = 3; i < data.length; i += 16) {
+                  if (data[i]) { pixels++; if (pixels >= 10) break; }
+                }
+              }
+            } catch (e) {}
+            let count = pixels > 0 ? f.circles : 0;
+            if (key === 'noglobe') {
+              // The disc has baseline location dots; count only the selected
+              // Chicago sightline's named endpoints.
+              count = pixels > 0 ? new Set(f.labels.filter(t => /^(LIGHT \/ EYE|TARGET)( |$)/i.test(t))).size : 0;
+            }
+            canvases.push({ id: c.id, circles: f.circles, count, labels: f.labels.slice(0, 20) });
+            markers += count;
+          }
+          const tiles = [...body.querySelectorAll('img.leaflet-tile')].filter(t => t.complete && t.naturalWidth > 0).length;
+          return { active, markers, map: true, tiles, canvases };
+        }, d.key);
+
+        const hasDefault = !startsEmpty;
+        if (phone && hasDefault) {
+          await page.evaluate(() => window.GSMobileView?.show?.());
+        }
+        await page.waitForTimeout(1200);
+        let result = await sample();
+        let initial = result;
+        const expected = defaultSites[d.key] || [];
+        if (startsEmpty) {
+          // Give deferred initialization a chance to expose unwanted defaults.
+          await page.waitForTimeout(500);
+          initial = await sample();
+          if (d.key === 'globalsims') {
+            if (phone) await page.evaluate(() => window.GSMobileView?.show?.());
+            await page.evaluate(async () => {
+              await window.GSMapLayersProviders.globalsims().setLayer('earthquake', true);
+            });
+            await page.waitForTimeout(1000);
+            await page.evaluate(() => {
+              const m = window.GSMapLayersProviders.globalsims().getMap();
+              const c = m.getCenter();
+              m.fire('click', { latlng: c, layerPoint: m.latLngToContainerPoint(c), containerPoint: m.latLngToContainerPoint(c), originalEvent: new MouseEvent('click') });
+            });
+          } else if (d.key === 'globalstatus' || d.key === 'quietearth') {
+            const play = page.locator('button').filter({ hasText: /^\s*(Play in 2D|Run in 2D)\s*$/ }).filter({ visible: true }).first();
+            await play.evaluate(e => e.click());
+          } else {
+            if (phone) await page.evaluate(() => window.GSMobileView?.show?.());
+            await page.evaluate(async ({ key, id }) => {
+              await window.GSMapLayersProviders[key]().setLayer(id, true);
+            }, { key: d.key, id: selectedLayers[d.key] });
+          }
+        }
+
+        const deadline = Date.now() + 12000;
+        do {
+          await page.waitForTimeout(350);
+          result = await sample();
+        } while (Date.now() < deadline && (!(result.markers > 0) || (d.key !== 'noglobe' && result.tiles === 0)));
+
+        const layersOk = startsEmpty
+          ? initial.active.length === 0 && result.active.includes(selectedLayers[d.key])
+          : JSON.stringify([...result.active].sort()) === JSON.stringify([...expected].sort());
+        check(label, layersOk && result.map && result.markers > 0 && (d.key === 'noglobe' || result.tiles > 0) && errs.length === 0,
+          JSON.stringify({ initial: startsEmpty ? initial.active : undefined, ...result, errs }));
+
+        if (d.key === 'globalbiblehistory' && result.map) {
+          const switches = [];
+          for (const [name, pattern] of [['Aerial / Satellite', 'World_Imagery'], ['Street / Map', 'street']]) {
+            const button = page.locator('#map-panel').getByRole('button', { name, exact: true });
+            if (!(await button.count())) {
+              const alternate = page.locator('#map-panel [data-basemap], #map-panel button').filter({ hasText: name.startsWith('Aerial') ? /Aerial/ : /Street/ }).first();
+              await alternate.evaluate(e => e.click());
+            } else {
+              await button.evaluate(e => e.click());
+            }
+            await page.waitForTimeout(1200);
+            let tiles;
+            const end = Date.now() + 6000;
+            do {
+              tiles = await page.evaluate(() => {
+                const imgs = [...document.querySelectorAll('#map-stage img.leaflet-tile')];
+                return { loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length, src: imgs[0]?.src || '' };
+              });
+              if (tiles.loaded > 0) break;
+              await page.waitForTimeout(300);
+            } while (Date.now() < end);
+            const after = await sample();
+            switches.push({ name, ...tiles, markers: after.markers });
+          }
+          check(width + ' ' + d.domain + ' Bible basemap switching keeps pins and loads tiles',
+            switches.every(s => s.loaded > 0 && s.markers > 0) &&
+            switches[0].src.includes('World_Imagery') &&
+            switches[1].src !== switches[0].src && !switches[1].src.includes('World_Dark_Gray'),
+            JSON.stringify(switches));
+        }
+      } catch (e) {
+        check(label, false, String(e.message || e).split('\n')[0] + (errs.length ? ' ' + JSON.stringify(errs) : ''));
+      } finally {
+        await ctx.close();
+      }
+    }
+
+    for (let i = 0; i < jobs.length; i += 4) {
+      await Promise.all(jobs.slice(i, i + 4).map(runMarkerCase));
+    }
+  }
+
   // 3b. Play in 2D reopens a hidden main map, scrolls to it and saves the choice.
   for (const mode of [
     { name: '1920', width: 1920, height: 1080, phone: false },
@@ -314,6 +562,12 @@ try {
           const cs = body ? getComputedStyle(body) : null;
           return {
             sectionTop: (() => { const s = body && body.closest('#workspace, #map-section, #map-panel'); return s ? Math.round(s.getBoundingClientRect().top) : null; })(),
+            surfaceTop: (() => {
+              if (!body) return null;
+              const surface = [...body.querySelectorAll('.leaflet-container, #disc, #sims-map, #map-tiles, #leaflet-map, canvas')]
+                .map(e => e.getBoundingClientRect()).find(b => b.width > 100 && b.height > 100);
+              return surface ? Math.round(surface.top) : null;
+            })(),
             hidden: !window.GSMapControls || window.GSMapControls.isMapHidden(),
             stored: localStorage.getItem('gs-map-hidden:' + key),
             visible: !!r && r.width > 100 && r.height > 100 && cs.display !== 'none' && cs.visibility !== 'hidden',
@@ -370,6 +624,10 @@ try {
           await page.waitForTimeout(500);
         }
         let play;
+        if (c.key === 'globalhistory' && (c.kind === 'layer' || c.kind === 'detail')) {
+          // Layer cards are requested asynchronously after the history entries load.
+          await page.locator('[data-layer-toggle-card]').first().waitFor({ state: 'attached', timeout: 30000 });
+        }
         if (c.kind === 'detail') {
           const historySection = page.locator('#layer-cards-section, #layer-cards').first();
           if (c.key === 'globalhistory' && await historySection.count()) {
@@ -386,7 +644,7 @@ try {
         } else {
           play = page.locator(selector).filter({ hasText: /^\s*(Play in 2D|Run in 2D)\s*$/ }).filter({ visible: true }).first();
         }
-        await play.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await play.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }), undefined, { timeout: 30000 });
         await page.waitForTimeout(300);
         await page.evaluate(() => {
           window.__gsReopenScrolls = [];
@@ -425,14 +683,22 @@ try {
 
         check(label,
           initial.hidden && !initial.visible && initial.stored === '1' &&
-          !result.hidden && result.visible && result.inView && result.sectionTop !== null && result.sectionTop >= -20 && result.sectionTop <= 220 && result.stored === '0' &&
+          !result.hidden && result.visible && result.inView && result.sectionTop !== null && ((result.sectionTop >= -20 && result.sectionTop <= 220) ||
+              (mode.phone && result.sectionTop < -20 && result.surfaceTop !== null && result.surfaceTop >= 0 && result.surfaceTop <= 220)) && result.stored === '0' &&
           result.button === 'Hide map' && result.smooth > 0 &&
           (!mode.phone || result.locked) &&
           !persisted.hidden && persisted.visible && persisted.stored === '0' &&
           presentationOk && errs.length === 0,
           JSON.stringify({ initial, result, persisted: { hidden: persisted.hidden, visible: persisted.visible, stored: persisted.stored }, presentationOk, errs }));
       } catch (e) {
-        check(label, false, String(e.message || e).split('\n')[0]);
+        const detail = await page.evaluate(() => ({
+          ready: document.body.dataset.ready || null,
+          cards: document.querySelectorAll('article.card').length,
+          layerCards: document.querySelectorAll('[data-layer-toggle-card]').length,
+          events: document.querySelectorAll('[data-play]').length,
+          historyError: document.body.innerText.includes('History could not be loaded.'),
+        })).catch(() => null);
+        check(label, false, String(e.message || e).split('\n')[0] + ' ' + JSON.stringify({ detail, errs }));
       } finally {
         await ctx.close();
       }
@@ -442,6 +708,9 @@ try {
       await Promise.all(cases.slice(i, i + 4).map(runReopenCase));
     }
   }
+
+  // 3c. Card actions, Play in 2D markers and a single map per study/layer page.
+  await verifyCardActionsAndMaps({ browser, BASE, DOMAINS, check });
 
   // 4. Drupal admin config test: show_map_on_first_open=false hides map on first open, localStorage overrides
   if (!process.env.GS_SKIP_DRUSH_CONFIG_TEST) {
