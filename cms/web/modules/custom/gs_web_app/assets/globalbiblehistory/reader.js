@@ -26,7 +26,9 @@ function versioned(p){
  if(!p||typeof p!=='string')return '';
  if(/^(https?:)?\/\//i.test(p)||p.startsWith('data:'))return '';
  if(!p.startsWith('/'))p='/'+p;
- const base=p.split('?')[0].split('#')[0];
+ let base=p.split('?')[0].split('#')[0];
+ // CMS deployments do not publish the legacy picture host; serve the corrected statue locally.
+ if(base==='/bible-pictures/img/nebuchadnezzar-statue-dream.jpg')base='/modules/custom/gs_web_app/assets/globalbiblehistory/img/nebuchadnezzar-statue-crossed-arms.jpg';
  return base+'?v='+encodeURIComponent(V);
 }
 function imagePath(p,kind){
@@ -75,7 +77,7 @@ function layerHash(id,cat){
 }
 function globe(id,p){
  const q=new URLSearchParams();
- if(id)q.set('layer',id);
+ if(id&&!(R.catalog&&R.catalog.layers[id]&&R.catalog.layers[id].cmsStudy))q.set('layer',id);
  if(p&&valid(p.lat,p.lon)){q.set('lat',String(p.lat));q.set('lon',String(p.lon));q.set('name',clean(p.title||p.name||''));}
  const s=q.toString();
  return '/app/globe/'+(s?'?'+s:'');
@@ -311,37 +313,20 @@ function switcher(options,current,action='view'){
 const GROUPS=[
  {id:'time',name:'Time Periods',cats:['bible-timeline','bible-era-0','bible-era-1','bible-era-2','bible-era-3','bible-era-4','bible-era-5','biblical-footsteps','bible-era-6','bible-era-7']},
  {id:'prophecy',name:'Prophecy',cats:['bible-prophecy']},
+ {id:'parables',name:'Parables',cats:['bible-parables']},
  {id:'people',name:'People & Events',cats:['bible-events','bible-migrations']},
  {id:'atlas',name:'Atlas & Archaeology',cats:['bible-geography','bible-archaeology']},
  {id:'tools',name:'Study Tools',cats:['bible-study-tools']}
 ];
 function cat(id){return R.catalog.categories.find(c=>c.id===id);}
-function closeMenus(){
- $$('.dropdown').forEach(d=>d.hidden=true);
- $$('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));
-}
 function renderNav(){
- const activeCat=R.state.cat;
- const known=new Set(GROUPS.flatMap(g=>g.cats));
- const extra=R.catalog.categories.filter(c=>!known.has(c.id)).map(c=>c.id);
- const groups=extra.length?GROUPS.map(g=>g.id==='tools'?{...g,cats:[...g.cats,...extra]}:g):GROUPS;
- $('#nav').innerHTML='<a class="nav-link '+(!activeCat&&R.state.route==='home'?'active':'')+'" href="#home">⌂ Home</a>'+groups.map(g=>{
-   const cs=g.cats.map(cat).filter(Boolean);
-   const count=cs.reduce((n,c)=>n+c.layers.length,0);
-   return '<div class="menu"><button type="button" class="nav-link '+(g.cats.includes(activeCat)?'active':'')+'" data-menu="'+g.id+'" aria-expanded="false" aria-controls="menu-'+g.id+'">'+esc(g.name)+' <span class="count">'+count+'</span> <span aria-hidden="true">▾</span></button>'+
-   '<div class="dropdown '+(cs.length>1?'wide':'')+'" id="menu-'+g.id+'" hidden>'+cs.map(c=>'<section><a class="drop-heading" href="#cat='+encodeURIComponent(c.id)+'">'+esc(c.label)+'</a>'+c.layers.map(id=>'<a class="drop-link '+(R.state.id===id?'active':'')+'" href="'+layerHash(id,c.id)+'">'+esc(R.catalog.layers[id].name)+'</a>').join('')+'</section>').join('')+'</div></div>';
- }).join('')+'<span class="nav-total">'+R.catalog.categories.length+' categories · '+Object.keys(R.catalog.layers).length+' layers</span>';
- const c=cat(activeCat),strip=$('#substrip');
- strip.hidden=!c;
- if(c){
-   strip.innerHTML='<a class="strip-label" href="#cat='+encodeURIComponent(c.id)+'">'+esc(c.label)+'</a><div class="strip-links">'+c.layers.map(id=>'<a class="chip '+(R.state.id===id?'active':'')+'" '+(R.state.id===id?'aria-current="page"':'')+' href="'+layerHash(id,c.id)+'">'+esc(R.catalog.layers[id].name)+'</a>').join('')+'</div>';
- }
  const gl=R.state.id?globe(R.state.id):'/app/globe/';
  $('#open-globe').setAttribute('href',gl);
+ if(window.GsSalvation)window.GsSalvation.header();
  document.documentElement.style.setProperty('--header-h',$('#top').offsetHeight+'px');
 }
 const PROPHECY_THUMBNAILS={
- 'bp-nebuchadnezzar-kingdoms':{src:'/bible-pictures/img/nebuchadnezzar-statue-dream.jpg',alt:'Nebuchadnezzar’s dream of the great statue and the stone'},
+ 'bp-nebuchadnezzar-kingdoms':{src:'/modules/custom/gs_web_app/assets/globalbiblehistory/img/nebuchadnezzar-statue-crossed-arms.jpg',alt:'Crowned statue of Daniel 2 with its arms crossed, as a glowing stone strikes its feet',fit:'contain'},
  'bp-daniel-70-weeks':{src:'/bible-reader/daniel-70-weeks-timeline.svg',alt:"Daniel's 70 Weeks Cross Timeline: 457 BC Decree, 408 BC Jerusalem Rebuilt, AD 27 Messiah Baptized, AD 31 Cross in the midst of the 70th week, AD 34 Gospel to the Gentiles",fit:'contain'},
  'bp-daniel-11-north-south':{src:'/bible-pictures/img/empire-battle-of-issus-alexander-mosaic.jpg',alt:'Alexander the Great in the Battle of Issus mosaic'},
  'bp-1260-prophecy':{src:'/bible-pictures/img/waldensians-alpine-valley-preachers.jpg',alt:'Waldensian believers in an Alpine valley'},
@@ -510,13 +495,14 @@ const CATEGORY_THUMBNAILS={
 function layerThumbnail(id){
  const l=R.catalog.layers[id];
  if(PROPHECY_THUMBNAILS[id])return PROPHECY_THUMBNAILS[id];
+ if(l&&l.thumb)return {src:l.thumb,alt:l.name,fit:'cover'};
  const src=LAYER_THUMBNAILS[id]||(R.catalog.panelImages||{})[id]?.[0]?.src||CATEGORY_THUMBNAILS[l.category];
  // Portraits and narrow artwork are shown whole on a dark background.
  const fit=src&&(src.startsWith('/bible-release5/img/')||src.endsWith('.svg'))?'contain':'cover';
  return src?{src,alt:l.name,fit}:null;
 }
 function categoryThumbnail(id){
- const src=CATEGORY_THUMBNAILS[id];
+ const src=CATEGORY_THUMBNAILS[id]||(cat(id)&&cat(id).thumb);
  return src?img(src,cat(id).label,'feature-img card-thumb'):'';
 }
 function feature(id,image){
@@ -529,15 +515,16 @@ function home(){
  const c=R.catalog;
  const prophecy=cat('bible-prophecy').layers;
  const eras=GROUPS[0].cats.filter(id=>id!=='bible-timeline');
- main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+
- '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
+ main().innerHTML='<section class="home-hero"><div><div class="eyebrow">SCRIPTURE · HISTORY · GEOGRAPHY</div><h1>Explore the history of the Bible</h1><p>From Creation and the patriarchs to the life of Jesus and the history of the church. Read every study, explore its places on a 2D map, or launch the 3D globe when you want a closer look.</p><div class="actions"><a class="btn globe" href="/app/globe/">🌐 Open 3D Globe</a></div></div><div class="hero-stats"><div><b>'+c.categories.length+'</b><span>Categories</span></div><div><b>'+Object.keys(c.layers).length+'</b><span>Studies & layers</span></div><div><b>365</b><span>Messianic prophecies</span></div></div></section>'+(window.GsSalvation?window.GsSalvation.bandHtml():'')+
+ '<section class="home-section"><div class="section-head"><h2>Featured Prophecy Studies</h2><a href="#cat=bible-prophecy">All prophecy →</a></div><div class="features '+(window.GsBibleStudies&&window.GsBibleStudies.prophecyGrid?window.GsBibleStudies.prophecyGrid(prophecy.length):'')+'">'+prophecy.map(id=>feature(id)).join('')+'</div></section>'+
  '<section class="home-section"><div class="section-head"><h2>Time Periods</h2><a href="#layer=bt-timeline">Full Bible Timeline →</a></div><div class="timeline-grid">'+eras.map((id,i)=>{const x=cat(id);const parts=x.label.split(' · ');return '<a class="era pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<span class="era-num">'+String(i+1).padStart(2,'0')+'</span><span class="date">'+esc(parts[0])+'</span><h3>'+esc(parts.slice(1).join(' · ')||x.label)+'</h3><span class="muted">'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
- '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+'</div></section>'+
+ '<section class="home-section"><div class="section-head"><h2>People, Atlas & Archaeology</h2></div><div class="category-grid">'+['bible-events','bible-migrations','bible-geography','bible-archaeology'].map(id=>{const x=cat(id);return '<a class="category-card pictured-card" href="#cat='+id+'">'+categoryThumbnail(id)+'<h3>'+esc(x.label)+'</h3><p>'+esc(x.layers.slice(0,3).map(k=>c.layers[k].name).join(' · '))+'</p><span>'+x.layers.length+' layers →</span></a>';}).join('')+(window.GsBibleStudies&&window.GsBibleStudies.atlasCardsHtml?window.GsBibleStudies.atlasCardsHtml():'')+(window.GsBattleOfBiblesCategory?window.GsBattleOfBiblesCategory.homeHtml(c):'')+(window.GsSecretRapture&&window.GsSecretRapture.homeCardHtml?window.GsSecretRapture.homeCardHtml():'')+(window.GsStateOfDead&&window.GsStateOfDead.homeCardHtml?window.GsStateOfDead.homeCardHtml():'')+'</div></section>'+(window.GsBibleStudies&&window.GsBibleStudies.homeHtml?window.GsBibleStudies.homeHtml():'')+
  '<section class="home-section"><div class="section-head"><h2>Bible Study Tools</h2><a href="#cat=bible-study-tools">All study tools →</a></div><div class="tool-grid">'+cat('bible-study-tools').layers.map(id=>'<a class="tool-link pictured-card" href="'+layerHash(id)+'">'+img(layerThumbnail(id).src,c.layers[id].name,'feature-img card-thumb')+'<span>'+esc(c.layers[id].name)+'</span></a>').join('')+'</div></section>';
 }
 function categoryPage(id){
  const c=cat(id);
- main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › Category</div><h1>'+esc(c.label)+'</h1><p class="lede">'+c.layers.length+' studies in this category.</p></div></div><div class="features'+(id==='bible-study-tools'?' study-tools-features':'')+'">'+c.layers.map(k=>feature(k)).join('')+'</div>';
+ const own=window.GsBibleStudies&&window.GsBibleStudies.categoryHtml&&window.GsBibleStudies.categoryHtml(c);if(own){main().innerHTML=own;return;}
+ main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › Category</div><h1>'+esc(c.label)+'</h1><p class="lede">'+c.layers.length+' studies in this category.</p></div></div><div class="features'+(id==='bible-study-tools'?' study-tools-features':id==='bible-prophecy'&&window.GsBibleStudies&&window.GsBibleStudies.prophecyGrid?' '+window.GsBibleStudies.prophecyGrid(c.layers.length):'')+'">'+c.layers.map(k=>feature(k)).join('')+'</div>';
 }
 
 /* ---------- Generic data adapters ---------- */
@@ -1612,11 +1599,13 @@ function parseHash(){
 }
 let sequence=0;
 async function route(){
- closeMenus();$('#search-results').hidden=true;
+ $('#search-results').hidden=true;
  const p=parseHash(),token=++sequence;
  disposeTiledMap();
  if(p.route!=='layer'||p.id!=='bp-daniel-70-weeks'){crossStop();R.crossStep=-1;}
  R.state={...p,token,view:null,chapter:'all',selected:null,limit:60,filter:''};
+ const detailHeader=window.GSDetailHeader;
+ if(detailHeader)detailHeader.bible((p.route==='layer'&&!!R.catalog.layers[p.id])||(p.route==='cat'&&!!cat(p.cat)));
  if(p.route==='layer'&&R.catalog.layers[p.id]){
    const l=R.catalog.layers[p.id];
    if(!p.cat||!cat(p.cat)?.layers.includes(p.id))R.state.cat=l.category;
@@ -1656,9 +1645,9 @@ function renderLayer(preserve=false){
  const toolIllustrationHtml=toolIllustration?'<section class="panel tool-illustration">'+gallery([{src:toolIllustration.src,title:'',caption:''}]).replace('alt="Bible history illustration"','alt="'+esc(l.name)+'"')+'</section>':'';
  const panels=R.catalog.panelImages[st.id]||[];
  main().innerHTML='<div class="page-head"><div><div class="crumb"><a href="#home">Home</a> › <a href="#cat='+encodeURIComponent(st.cat)+'">'+esc(cat(st.cat).label)+'</a></div><h1>'+esc(l.name)+'</h1><p class="lede">'+esc(l.desc)+'</p></div>'+(m.controls||'')+'</div>'+
- mapHtml(m)+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
+ (m.top||'')+(m.mapAfter?'':mapHtml(m))+(m.intro?'<div class="intro">'+m.intro+'</div>':'')+(m.before||'')+
  (panels.length&&!m.custom?'<section class="panel"><h2>Illustrations</h2>'+gallery(panels)+'</section>':'')+
- (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+
+ (st.id!=='btl-jesus-genealogy'?toolIllustrationHtml:'')+(m.custom!=null?m.custom:entriesHtml(m))+(m.mapAfter?mapHtml(m):'')+(m.after||'')+(st.id==='btl-jesus-genealogy'?toolIllustrationHtml:'')+(window.GsSalvation?window.GsSalvation.endHtml(l):'')+
  (m.credit?'<p class="source-credit">'+esc(m.credit)+'</p>':'');
  if(m.custom==null)renderEntries();
  drawMap(!preserve||!st.bounds);
@@ -1670,7 +1659,7 @@ function renderLayer(preserve=false){
  if(preserve)window.scrollTo(0,y);
 }
 function addBibleLayerPresentation(id,l){
- const LP=window.GSLaunchPresentation;if(!LP)return;
+ const LP=window.GSLaunchPresentation;if(!LP||l.kind==='guided-study')return;
  const spec={id:id,title:l.name,bible:{id:id}};
  const toolbar=main().querySelector('#cross-timeline > .map-toolbar > .actions, #map-panel > .map-toolbar > .actions');
  const globeLink=toolbar&&Array.from(toolbar.querySelectorAll('a[href*="/app/globe/"]')).pop();
@@ -1706,25 +1695,6 @@ function bind(){
  }).observe(main(),{childList:true,subtree:true});
  document.addEventListener('click',ev=>{
    const t=ev.target;
-   const menu=t.closest('[data-menu]');
-   if(menu){
-     const d=$('#menu-'+menu.dataset.menu),open=d.hidden;
-     closeMenus();d.hidden=!open;menu.setAttribute('aria-expanded',String(open));
-     if(open&&window.innerWidth<=700){
-       d.style.position='fixed';d.style.left='8px';d.style.right='8px';
-       d.style.top=($('#top').getBoundingClientRect().bottom+4)+'px';
-     }
-     if(open&&window.innerWidth>700){
-       d.style.left='0';d.style.right='auto';
-       const r=d.getBoundingClientRect();
-       if(r.right>window.innerWidth-12){d.style.left='auto';d.style.right='0';}
-       const r2=d.getBoundingClientRect();
-       if(r2.left<12){d.style.position='fixed';d.style.left='12px';d.style.right='auto';d.style.top=($('#nav').getBoundingClientRect().bottom)+'px';}
-     }
-     return;
-   }
-   if(!t.closest('.dropdown'))closeMenus();
-   if(t.closest('.dropdown a'))closeMenus();
    if(t.closest('.search-result,.search-all'))$('#search-results').hidden=true;
    if(!t.closest('.search-wrap'))$('#search-results').hidden=true;
    const skip=t.closest('.skip');if(skip){ev.preventDefault();main().focus();main().scrollIntoView();return;}
@@ -1784,7 +1754,7 @@ function bind(){
    }
  });
  document.addEventListener('keydown',ev=>{
-   if(ev.key==='Escape'){closeMenus();$('#search-results').hidden=true;if($('#pin-popover')){$('#pin-popover').hidden=true;R.state.selected=null;}}
+   if(ev.key==='Escape'){$('#search-results').hidden=true;if($('#pin-popover')){$('#pin-popover').hidden=true;R.state.selected=null;}}
    if(ev.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ev.preventDefault();$('#search').focus();}
    if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-pin]')){ev.preventDefault();selectPin(Number(ev.target.dataset.pin));}
  });
@@ -1820,6 +1790,10 @@ async function init(){
  try{
    R.catalog=await get('/bible-reader/data/catalog.json');
    if(window.GsScriptureConnections)window.GsScriptureConnections.addTo(R.catalog);
+   if(window.GsBibleStudies){await window.GsBibleStudies.load();window.GsBibleStudies.addTo(R.catalog);}
+    if(window.GsBattleOfBibles)window.GsBattleOfBibles.addTo(R.catalog);
+   if(window.GsSecretRapture){await window.GsSecretRapture.load();window.GsSecretRapture.addTo(R.catalog);}
+   if(window.GsStateOfDead){await window.GsStateOfDead.load();window.GsStateOfDead.addTo(R.catalog);}
    if(R.studyPresentation&&R.studyPresentation.embedded){R.studyPresentation.openEmbedded();return;}
    // Preserve links from the unchanged landing page without opening the globe.
    const q=new URLSearchParams(location.search);
@@ -1833,4 +1807,9 @@ async function init(){
 }
 Object.assign(R,{clean,esc,label,num,valid,year,short,versioned,imagePath,img,pic,gallery,get,layerHash,globe,globeButton,titleOf,dateOf,coords,imagesOf,valueHtml,details,newModel,addEntry,addPin,points,line,polygon,midpoint,card,table,switcher,connect,addGeometryEntries,generic,gazetteer,addGaz,renderLayer,refreshSpecial,drawMap,mapHtml,jump,selectPin,main,feature,layerThumbnail,resizeMap:()=>resizeTiledMap()});
 document.addEventListener('DOMContentLoaded',init);
+window.GSCategoryNavProviders=window.GSCategoryNavProviders||{};
+window.GSCategoryNavProviders.globalbiblehistory=function(){
+ if(!R.catalog||!R.state||!R.state.route||!window.GSCategoryNav)return null;
+ return window.GSCategoryNav.bible(R.catalog);
+};
 })();

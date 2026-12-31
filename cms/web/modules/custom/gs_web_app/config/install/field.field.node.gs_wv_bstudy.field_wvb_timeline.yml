@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvb_timeline
+  - node.type.gs_wv_bstudy
+id: node.gs_wv_bstudy.field_wvb_timeline
+field_name: field_wvb_timeline
+entity_type: node
+bundle: gs_wv_bstudy
+label: 'Timeline'
+description: 'Start each stop with ## Date | Title | Place | Latitude | Longitude, then lines beginning ref:, verse:, scripture:, history: and source:.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

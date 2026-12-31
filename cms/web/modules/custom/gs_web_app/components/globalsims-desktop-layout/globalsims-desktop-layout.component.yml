@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Global Sims desktop layout'
+status: stable
+description: 'Gives the globalsims.app map the full width on desktop and laptop when no simulator panel is open.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}
+libraryOverrides:
+  # Assets load only through the explicit library below.
+  css: []
+  dependencies:
+    - gs_web_app/globalsims_desktop_layout

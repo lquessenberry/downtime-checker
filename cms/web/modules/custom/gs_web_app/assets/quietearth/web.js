@@ -45,7 +45,8 @@
 
   // ---------------- Leaflet map ----------------
   const wrap=$("map-wrap"),canvas=$("map"),ctx=canvas.getContext("2d");
-  const map=L.map("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  const map=GSMobileView.createMap("leaflet-map",{zoomControl:false,attributionControl:false,worldCopyJump:true,minZoom:0,maxZoom:19,zoomSnap:.5,zoomDelta:1,preferCanvas:true});
+  let mobileCityMap=false;
   map.createPane("qeRaster");map.getPane("qeRaster").style.zIndex=350;map.getPane("qeRaster").style.pointerEvents="none";
   const esri=name=>"https://server.arcgisonline.com/ArcGIS/rest/services/"+name+"/MapServer/tile/{z}/{y}/{x}";
   const BASES={
@@ -194,6 +195,7 @@
 
   let rendered=0;
   function draw(){
+    if(!GSMobileView.visible())return;
     transform();
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const sh=shifts();
@@ -466,6 +468,7 @@
     if(Lyr.reg&&["wmts","wms","arcgis","arcgis-image","goes-loop"].includes(Lyr.reg.kind)||id==="radar"||id==="worldpop")s.opacity=.75;
     else s.opacity=1;
     active.set(id,s);selected=id;sync();
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(Lyr.name);
     if(id.startsWith("mly-")&&map.getZoom()<13&&opts.focus!==false){
       map.setView([40.758,-73.9855],15,{animate:false});
     }
@@ -513,10 +516,11 @@
     const s=active.get(id);if(!s)return;
     s.token++;stopTimers(s);clearRaster(s);active.delete(id);
     if(selected===id){const keys=Array.from(active.keys());selected=keys.length?keys[keys.length-1]:null;}
+    window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(selected && byId.get(selected) ? byId.get(selected).name : null);
     highlight=null;sync();requestDraw();
   }
   function toggle(id,opts){if(active.has(id))disable(id);else enable(id,opts);}
-  function select(id){selected=id;renderPanel();}
+  function select(id){selected=id;renderPanel();window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(byId.get(id) ? byId.get(id).name : null);}
   async function updateForView(s){
     if(!s.data||active.get(s.L.id)!==s)return;
     if(s.data.detail){
@@ -740,11 +744,12 @@
   function scrollToMap(){$("workspace").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
 
   // ---------------- Rendering UI ----------------
+  const LAYER_PIC="/modules/custom/gs_web_app/seed/globalstatus/img/layers/";
   function layerButton(l){
-    const c=CATS[l.group]||["","●"];
+    const c=CATS[l.group]||["","\u25cf"];
+    const on=isOn(l.id);
     const sub=l.sub||c[0];
-    const showSub=sub&&sub.toLowerCase()!==l.name.toLowerCase();
-    return '<button type="button" class="layer-row" data-layer="'+esc(l.id)+'" aria-pressed="'+(isOn(l.id)?"true":"false")+'"><span class="layer-icon" aria-hidden="true">'+c[1]+'</span><span class="layer-text"><span class="layer-name">'+esc(l.name)+'</span>'+(showSub?'<span class="layer-sub">'+esc(sub)+'</span>':'')+'</span><span class="switch" aria-hidden="true"></span></button>';
+    return '<article class="card layer-card'+(on?' is-on':'')+'" data-layer-card="'+esc(l.id)+'"><button type="button" class="card-image" data-card-toggle="'+esc(l.id)+'" aria-label="Show '+esc(l.name)+' on the 2D map"><img src="'+LAYER_PIC+encodeURIComponent(l.id)+'.webp?v='+encodeURIComponent(V)+'" alt="" width="560" height="350" loading="lazy" decoding="async"></button><div class="card-body"><div class="card-meta"><span class="card-kicker">'+esc(sub)+'</span></div><h3>'+esc(l.name)+'</h3><p title="'+esc(l.desc||'')+'">'+esc(l.desc||'')+'</p></div><div class="card-actions"><button type="button" class="btn'+(on?'':' primary')+'" data-card-toggle="'+esc(l.id)+'" aria-pressed="'+on+'">'+(on?'Hide from 2D map':'Play in 2D')+'</button><a class="btn" href="'+esc(globeUrl([l.id]))+'">Open in 3D</a>'+presentLayer(l)+'</div></article>';
   }
   const LP=window.GSLaunchPresentation;
   function presentLayer(l){
@@ -780,7 +785,7 @@
     category=CATS[g]?g:"";limit=60;
     $("category-filter").value=category;
     fillSubs();renderDirectory();
-    document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.nav===category));
+    if(category){window.GSDetailHeaderSelect && window.GSDetailHeaderSelect(CATS[category][0]);}
     if(scroll)$("layers").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function fillSubs(){
@@ -793,16 +798,26 @@
       const g=c.dataset.card;
       c.classList.toggle("is-on",Array.from(active.values()).some(s=>s.L.group===g));
     });
-    document.querySelectorAll("[data-card-toggle]").forEach(b=>{
+    document.querySelectorAll("button.btn[data-card-toggle]").forEach(b=>{
       const on=isOn(b.dataset.cardToggle);b.setAttribute("aria-pressed",on?"true":"false");
       b.textContent=on?"Hide from 2D map":"Play in 2D";
       b.classList.toggle("primary",!on);
     });
     document.querySelectorAll("[data-quick]").forEach(b=>b.setAttribute("aria-pressed",isOn(b.dataset.quick)?"true":"false"));
     renderPanel();updateLinks();
+    chips();
+  }
+  function chips(){
+    if(!window.GSActiveChips)return;
+    window.GSActiveChips.update({anchor:"#workspace .workspace-body",
+      items:Array.from(active.values()).map(s=>({id:s.L.id,name:s.L.name})),
+      off:id=>disable(id),
+      clear:()=>{for(const id of Array.from(active.keys()))disable(id);}});
   }
   function renderPanel(){
     const has=active.size>0;
+    if(has)mobileCityMap=false;
+    GSMobileView.set(has||mobileCityMap);
     $("panel-active").hidden=!has;
     if(!has)return;
     $("active-list").innerHTML=Array.from(active.values()).map(s=>'<div class="active-chip '+(s.L.id===selected?"selected":"")+'"><button type="button" class="select-layer" data-select="'+esc(s.L.id)+'"><span style="color:#22c55e" aria-hidden="true">●</span> '+esc(s.L.name)+'</button><button type="button" class="remove-layer" data-remove="'+esc(s.L.id)+'" aria-label="Turn off '+esc(s.L.name)+'">×</button></div>').join("");
@@ -995,6 +1010,7 @@
       renderDirectory();enable(id,{scroll:true});return;
     }
     if(t.dataset.cityLat){
+      mobileCityMap=true;GSMobileView.show();
       map.setView([Number(t.dataset.cityLat),Number(t.dataset.cityLon)],11);
       $("search-results").hidden=true;$("search").value="";renderDirectory();scrollToMap();return;
     }
@@ -1079,8 +1095,6 @@
       byId=new Map(layers.map(l=>[l.id,l]));
       $("catalog-count").textContent=layers.length+" layers in "+Object.keys(CATS).filter(g=>layers.some(l=>l.group===g)).length+" categories";
       $("category-filter").innerHTML='<option value="">All categories</option>'+Object.entries(CATS).map(([g,c])=>'<option value="'+g+'">'+esc(c[0])+'</option>').join("");
-      $("nav").innerHTML='<button type="button" class="nav-link active" data-nav="">All layers</button>'+Object.entries(CATS).map(([g,c])=>'<button type="button" class="nav-link" data-nav="'+g+'">'+esc(c[0])+'</button>').join("");
-      $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){$("search").value="";setCategory(b.dataset.nav,true);}});
       renderCards();fillSubs();renderDirectory();
       const q=new URLSearchParams(location.search);
       if(q.get("base"))setBase(q.get("base"));
@@ -1102,4 +1116,20 @@
   }
   window.QuietEarth={map,enable,disable,toggle,active,get layers(){return layers;},showItem,fitLayer,setBase,openWindow,closeWindow,draw:requestDraw};
   init();
+  window.GSCategoryNavProviders = window.GSCategoryNavProviders || {};
+  window.GSCategoryNavProviders.quietearth = function () {
+   if (!layers.length || !window.GSCategoryNav) return null;
+   return window.GSCategoryNav.group(
+    Object.entries(CATS).map(function ([id,c]) {
+     return {id:id,label:c[0],open:function () { $("search").value=""; setCategory(id,true); }};
+    }),
+    layers.map(function (l) {
+     return {id:l.id,label:l.name,group:l.group,open:function () {
+      enable(l.id,{scroll:false});
+      select(l.id);
+      scrollToMap();
+     }};
+    })
+   );
+  };
 })();

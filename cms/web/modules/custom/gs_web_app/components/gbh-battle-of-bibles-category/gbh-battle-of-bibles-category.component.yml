@@ -1,0 +1,31 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'The Battle of the Bibles category box'
+status: stable
+description: 'Front-page category picture box for The Battle of the Bibles on globalbiblehistory.app.'
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: 'Title'
+    description:
+      type: string
+      title: 'Description'
+    picture:
+      type: string
+      title: 'Picture URL'
+    url:
+      type: string
+      title: 'Category URL'
+    count:
+      type: integer
+      title: 'Number of layers'
+libraryOverrides:
+  css:
+    component:
+      gbh-battle-of-bibles-category.css: {}
+  js:
+    gbh-battle-of-bibles-category.js: {}
+  dependencies:
+    - core/drupalSettings
+    - gs_web_app/gbh_battle_of_bibles

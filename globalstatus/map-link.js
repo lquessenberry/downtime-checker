@@ -241,10 +241,10 @@
   function applyDeepFeatures(spec) {
     var q = params();
     var wantSim = String(q.get("sim") || "").trim().toLowerCase();
-    if (!ALLOWED_SIMS[wantSim]) wantSim = "";
+    if (!Object.prototype.hasOwnProperty.call(ALLOWED_SIMS, wantSim)) wantSim = "";
     var wantSdr = String(q.get("sdr") || "").split(",").map(function (s) {
       return s.trim().toLowerCase();
-    }).filter(function (s) { return Boolean(ALLOWED_SDR_RF[s]); });
+    }).filter(function (s) { return Object.prototype.hasOwnProperty.call(ALLOWED_SDR_RF, s); });
     var wantPin = String(q.get("pin") || "").trim();
     var pendingExtra = spec && spec.extra ? spec.extra.slice() : [];
     if (!wantSim && !wantSdr.length && !wantPin && !pendingExtra.length) return;

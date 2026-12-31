@@ -123,7 +123,7 @@ $assert(str_contains($schemaYml, "featured_cards:"), 'gs_web_app.site_catalogs.s
 $assert(str_contains($schemaYml, "hidden_layers:"), 'gs_web_app.site_catalogs.schema.yml missing hidden_layers mapping');
 
 $libYml = (string) file_get_contents($webAppDir . '/gs_web_app.libraries.yml');
-preg_match_all('/^\s{4,8}((?:assets|js|css)\/[^:]+\.(?:js|css)):/m', $libYml, $matches);
+preg_match_all('/^\s{4,8}((?:assets|js|css|components)\/[^:]+\.(?:js|css)):/m', $libYml, $matches);
 $assert(count($matches[1]) >= 80, 'Expected >= 80 library asset entries, got ' . count($matches[1]));
 foreach ($matches[1] as $relAsset) {
   $assert(is_file($webAppDir . '/' . $relAsset), "Library asset missing on disk: {$relAsset}");
@@ -230,6 +230,20 @@ $assert(str_contains($homeLinkHooks, 'isHomePage($route, $path)'), 'HomeLinkHook
 $assert(is_file($webAppDir . '/tests/verify-home-copy.php'), 'home vs non-home copy test missing');
 $homeCopyTest = (string) file_get_contents($webAppDir . '/tests/verify-home-copy.php');
 $assert(str_contains($homeCopyTest, 'HomeLinkHooks::afterPreprocess'), 'home copy test must call the production afterPreprocess callback');
+
+
+// View-only Viewer role (#960): config, update hook and access checks.
+$vrDir = $webAppDir;
+$vrRole = (string) @file_get_contents($vrDir . '/config/install/user.role.viewer.yml');
+$assert($vrRole !== '' && preg_match('/^id: viewer$/m', $vrRole) && str_contains($vrRole, 'permissions: {  }'), 'viewer role config must exist with id viewer and no permissions');
+$vrCfg = (string) @file_get_contents($vrDir . '/config/install/gs_web_app.viewer.yml');
+$assert(str_contains($vrCfg, 'role: viewer') && str_contains($vrCfg, 'gs_support.request'), 'gs_web_app.viewer config must name the viewer role and block gs_support.request');
+$assert(str_contains((string) file_get_contents($vrDir . '/config/schema/gs_web_app.schema.yml'), 'gs_web_app.viewer:'), 'gs_web_app.viewer schema missing');
+$assert(str_contains((string) file_get_contents($vrDir . '/gs_web_app.install'), 'gs_web_app_update_11004'), 'viewer role update hook 11003 missing');
+$assert(!preg_match('/role:add|addRole/', (string) file_get_contents($vrDir . '/gs_web_app.install')), 'update hooks must not assign the viewer role to any account');
+$vrServices = (string) file_get_contents($vrDir . '/gs_web_app.services.yml');
+$assert(str_contains($vrServices, 'applies_to: _gs_viewer_blocked'), 'viewer route access check not registered');
+$assert(str_contains((string) @file_get_contents($vrDir . '/src/Hook/ViewerAccessHooks.php'), "#[Hook('user_access')]"), 'viewer user_access hook missing');
 
 if ($failures) {
   fwrite(STDERR, "PHP contract test FAILED (" . count($failures) . " failures):\n - " . implode("\n - ", $failures) . "\n");

@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {  }
+id: viewer
+label: 'Viewer (view only)'
+weight: 2
+is_admin: false
+permissions: {  }

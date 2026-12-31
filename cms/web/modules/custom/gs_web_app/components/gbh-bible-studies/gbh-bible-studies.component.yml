@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Bible study cards'
+status: stable
+description: 'Loads the Bible study cards kept in Drupal content (gs_wv_bstudy) into the globalbiblehistory.app Website View and opens each study page. Behaviour only; it renders no markup of its own.'
+group: 'Global Status'
+props:
+  type: object
+  additionalProperties: false
+  properties: {}

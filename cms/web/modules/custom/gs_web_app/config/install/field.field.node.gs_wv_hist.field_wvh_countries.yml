@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - gs_web_app
+  config:
+  - field.storage.node.field_wvh_countries
+  - node.type.gs_wv_hist
+id: node.gs_wv_hist.field_wvh_countries
+field_name: field_wvh_countries
+entity_type: node
+bundle: gs_wv_hist
+label: 'Countries and regions'
+description: 'Countries, empires or regions separated by commas, such as United States, Europe, World or Oceans. The card shows only under these.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long
