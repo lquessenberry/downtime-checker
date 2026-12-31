@@ -237,7 +237,8 @@ async function buildSlides(id){
            R.state=temp;
            result=prepare(html,images);
          }finally{R.state=saved;}
-         return {title:clean(e.title||l.name),meta:[e.date,e.section].map(clean).filter((v,j,a)=>v&&a.indexOf(v)===j).join(' · '),...result};
+         const related=R.timelineLinksHtml?R.timelineLinksHtml(e):'';
+         return {title:clean(e.title||l.name),meta:[e.date,e.section].map(clean).filter((v,j,a)=>v&&a.indexOf(v)===j).join(' · '),...result,body:result.body+(related?'<div class="sp-moses-links">'+related+'</div>':'')};
        },{title:clean(e.title||l.name),date:clean(e.date),section:clean(e.section)}));
      });
    }else{
@@ -1180,6 +1181,10 @@ function renderSlide(){
    (p?'<figure class="sp-picture"><img src="'+esc(p.src)+'" alt="'+esc(p.caption||data.title)+'"><figcaption>'+esc(p.caption&&p.caption!==data.title?p.caption:'')+'</figcaption></figure>':'')+
    '<div class="sp-text">'+(data.meta?'<div class="sp-meta">'+esc(data.meta)+'</div>':'')+'<h2>'+esc(data.title)+'</h2><div class="sp-content">'+data.body+'</div></div></article>';
  }
+ if(S.mosesReturn&&S.mosesReturn.destination===S.segments){
+   const text=$('.sp-text',area);
+   if(text)text.insertAdjacentHTML('afterbegin','<button type="button" class="sp-moses-return" data-sp-moses-return>← Back to the Bible Timeline</button>');
+ }
  area.scrollTop=0;
  $$('.sp-text',area).forEach(el=>el.scrollTop=0);
  const im=$('.sp-picture img',area);
@@ -1369,7 +1374,39 @@ function selectedFrom(el){
  const scope=el.closest('#study-presentation,[data-sp-setup]')||document;
  return $('[data-sp-picker]',scope)?.value||S.selected;
 }
+function openTimelineRelated(a){
+ const id=a.getAttribute('data-timeline-layer');
+ if(!layer(id))return;
+ const raw=a.getAttribute('data-timeline-entry');
+ const index=raw!==null&&/^\d+$/.test(raw)?Number(raw):0;
+ const previous=S.mosesReturn&&S.mosesReturn.destination===S.segments?
+   S.mosesReturn:{segments:S.segments,index:S.index,playlistMode:S.playlistMode};
+ play([id]);
+ S.playlistMode=false;
+ S.mosesReturn={...previous,destination:S.segments};
+ const d=S.dialog,generation=S.generation;
+ loadingChain.then(()=>{
+   if(S.dialog!==d||S.generation!==generation)return;
+   if(index>0&&index<flat().length)S.index=index;
+   renderSlide();
+ });
+}
 function handleClick(e){
+ const related=e.target.closest('.moses-timeline-links a[data-timeline-layer]');
+ if(related&&S.dialog&&S.dialog.contains(related)){
+   e.preventDefault();openTimelineRelated(related);return;
+ }
+ const back=e.target.closest('[data-sp-moses-return]');
+ if(back&&S.mosesReturn){
+   e.preventDefault();
+   const saved=S.mosesReturn;S.mosesReturn=null;
+   stopAuto();++S.generation;S.loading=false;
+   disposeVisual($('.sp-timeline',S.dialog));
+   $('.sp-stage',S.dialog).innerHTML='';
+   S.segments=saved.segments;S.index=saved.index;S.playlistMode=saved.playlistMode;
+   if(S.segments.some(seg=>!seg.slides))loadingChain=loadSegments(S.segments,S.generation);
+   renderSlide();focusPlayer();return;
+ }
  const scroll=e.target.closest('[data-sp-scroll]');
  if(scroll){
    const row=scroll.closest('.sp-row'),track=$('.sp-track',row),dir=Number(scroll.dataset.spScroll);

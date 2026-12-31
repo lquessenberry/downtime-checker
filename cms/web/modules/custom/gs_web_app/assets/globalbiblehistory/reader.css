@@ -374,3 +374,9 @@ html.map-fullscreen-lock:not(#gs-p):not(#gs-p):not(#gs-p),html.map-fullscreen-lo
  #map-panel.map-fullscreen .map-toolbar h2 span{display:none}
  #map-panel.map-fullscreen .map-legend{padding:5px 8px;gap:4px 10px}
 }
+
+/* Internal links from the Life of Moses timeline entries. */
+.moses-timeline-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 0;font-size:14.5px;line-height:1.4}
+.moses-timeline-links>b{flex-basis:100%;color:#b9c6da;font-weight:600}
+.moses-timeline-links a,.sp-moses-return{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;padding:4px 0}
+.sp-moses-return{display:inline-block;margin-bottom:10px;background:none;border:0;cursor:pointer;font:inherit;text-align:left}
