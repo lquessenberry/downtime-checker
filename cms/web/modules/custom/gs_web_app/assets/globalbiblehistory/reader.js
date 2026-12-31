@@ -241,12 +241,18 @@ function addBiblePresentationButtons(root){
    actions.insertAdjacentHTML('beforeend',LP.html({id:id,title:title,bible:bible}));
  });
 }
+function timelineLinksHtml(e){
+ if(!e||!e.timelineLinks||!e.timelineLinks.length)return '';
+ return '<div class="moses-timeline-links"><b>Related on this site</b>'+e.timelineLinks.map(l=>
+   '<a href="'+esc(layerHash(l.layer)+(Number.isInteger(l.entry)?'&entry='+l.entry:''))+'" data-timeline-layer="'+esc(l.layer)+'"'+(Number.isInteger(l.entry)?' data-timeline-entry="'+l.entry+'"':'')+'>'+esc(l.label)+' →</a>').join('')+'</div>';
+}
+R.timelineLinksHtml=timelineLinksHtml;
 function card(e,i){
  let images=e.images;
  if(['bm-play-tribe-migrations','bt-play-tribe-migrations'].includes(R.state.id)&&e.raw&&e.raw.id==='vouille'){
    images=[...e.images,{src:'/bible-migrations/img/tribe-reuben.png',caption:'Tribe of Reuben — Flowering mandrake on a red field'}];
  }
- const body=e.html!=null?e.html:details(e.raw)+gallery(images);
+ const body=(e.html!=null?e.html:details(e.raw)+gallery(images))+timelineLinksHtml(e);
  return '<article class="card" id="entry-'+i+'" data-entry="'+i+'" tabindex="-1"><div class="card-head"><div><div class="card-meta"><span class="number">'+(i+1)+'</span>'+(e.date?'<span class="date">'+esc(e.date)+'</span>':'')+(e.section?'<span class="section-tag">'+esc(e.section)+'</span>':'')+'</div><h3>'+esc(e.title)+'</h3></div></div><div class="card-body">'+body+'</div>'+
  (valid(e.lat,e.lon)?'<div class="card-actions">'+globeButton(e)+'<button type="button" class="btn small ghost" data-show-entry="'+i+'">'+(R.state.id==='bp-daniel-70-weeks'?'✝ Show on Cross Timeline':'Show on 2D map')+'</button></div>':'')+'</article>';
 }
@@ -736,11 +742,42 @@ async function generic(id){
    for(const c of cats)for(const k of cat(c)?.layers||[]){
      if((k.startsWith('be-')||k==='cp-exodus-route-traditional-sites'||k==='bf-jesus')&&R.catalog.layers[k].kind.match(/bible-eras|biblical-footsteps/))ids.push(k);
    }
-   const sets=await Promise.all(ids.map(async k=>({k,data:await get('/bible-reader/data/'+k+'.json')})));
+   const moses=await get('/bible-reader/data/moses-timeline.json');
+  const sets=await Promise.all(ids.map(async k=>({k,data:await get('/bible-reader/data/'+k+'.json')})));
    const all=[];
-   for(const s of sets)for(const e of s.data.entries)all.push({e,k:s.k});
-   all.sort((a,b)=>(Number(a.e.yearStart)||0)-(Number(b.e.yearStart)||0));
-   for(const x of all)addEntry(m,x.e,{section:R.catalog.layers[x.k].name});
+   for(const s of sets)for(const e of s.data.entries){
+     const match=(moses.matched||[]).find(x=>x.layer===s.k&&x.name===e.name);
+     all.push({e,k:s.k,meta:match||null});
+   }
+   if(cats.includes('bible-era-1')||cats.includes('bible-era-2')){
+     const same=(a,b)=>clean(a).toLowerCase()===clean(b).toLowerCase();
+     for(const n of moses.entries||[]){
+       if(target&&!n.eras.includes(target.targetGroup))continue;
+       if(all.some(x=>x.e.id===n.entry.id||same(titleOf(x.e),n.entry.name)))continue;
+       all.push({e:n.entry,k:null,meta:n,added:true});
+     }
+   }
+   const rank=x=>x.meta&&Number(x.e.yearStart)===Number(x.added?x.e.yearStart:x.meta.year)?x.meta.order:1000;
+   all.sort((a,b)=>((Number(a.e.yearStart)||0)-(Number(b.e.yearStart)||0))||(rank(a)-rank(b)));
+   for(const x of all){
+     const i=addEntry(m,x.e,{section:x.added?'Life of Moses':R.catalog.layers[x.k].name});
+     if(i<0||!x.meta)continue;
+     const entry=m.entries[i];
+     if(x.meta.title)entry.title=x.meta.title;
+     const links=[];
+     if(Number.isInteger(x.meta.studyStep)){
+       const study=moses.study;
+       if(study&&R.catalog.layers[study.layer])links.push({layer:study.layer,entry:x.meta.studyStep,label:study.label});
+     }else if(x.added&&R.catalog.layers[moses.study?.layer]){
+       links.push({layer:moses.study.layer,entry:0,label:moses.study.label});
+     }
+     for(const l of x.meta.links||[]){
+       const L=R.catalog.layers[l.layer];
+       if(L)links.push({layer:l.layer,entry:l.entry,label:L.name});
+     }
+     if(links.length)entry.timelineLinks=links;
+     for(const pin of m.pins)if(pin.entry===i)pin.title=entry.title;
+   }
    m.timeline=true;
  }
  else {

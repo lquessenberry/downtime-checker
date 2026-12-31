@@ -1,0 +1,316 @@
+{
+  "credit": "Based on the King James Version. Dates are approximate and follow the traditional chronology used on this site, with the Exodus in c. 1446 BC (1 Kings 6:1).",
+  "study": {
+    "layer": "life-of-moses-plagues-to-nebo",
+    "label": "Read the Life of Moses study"
+  },
+  "entries": [
+    {
+      "entry": {
+        "id": "moses-birth",
+        "name": "The Birth of Moses in Egypt",
+        "lat": 30.8,
+        "lon": 31.83,
+        "region": "Land of Goshen and the Nile, Egypt",
+        "events": [
+          {
+            "yearStart": -1526,
+            "yearEnd": -1526,
+            "dateLabel": "c. 1526 BC",
+            "event": "Moses is born to a Levite family in Egypt while Israel is in slavery. His mother hides him for three months, then places him in a basket of bulrushes among the reeds of the Nile. Pharaoh’s daughter finds him, and Moses grows up in Pharaoh’s household.",
+            "scripture": "Exodus 2:1–10; Exodus 7:7; Acts 7:20–22"
+          }
+        ],
+        "yearStart": -1526,
+        "yearEnd": -1526,
+        "dateLabel": "c. 1526 BC",
+        "sceneImages": [
+          {
+            "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/moses-timeline-birth.webp",
+            "title": "The Infant Moses on the Nile",
+            "ref": "Exodus 2:1–10",
+            "caption": "The infant Moses lies in a basket among the reeds.",
+            "credit": "Gustave Doré, The Child Moses on the Nile, 1866 (public domain)"
+          }
+        ]
+      },
+      "eras": [
+        "bible-era-1",
+        "bible-era-2"
+      ],
+      "order": 0,
+      "links": [
+        {
+          "layer": "bej-slavery-exodus",
+          "entry": 4
+        }
+      ]
+    },
+    {
+      "entry": {
+        "id": "moses-midian",
+        "name": "Moses Flees to Midian",
+        "lat": 28.55,
+        "lon": 35.35,
+        "region": "Midian",
+        "events": [
+          {
+            "yearStart": -1486,
+            "yearEnd": -1486,
+            "dateLabel": "c. 1486 BC",
+            "event": "At forty years old, Moses kills an Egyptian who was striking a Hebrew. When Pharaoh hears of it and seeks to kill him, Moses flees to Midian. There he helps the daughters of the priest of Midian at a well, marries Zipporah, and lives as a shepherd for forty years.",
+            "scripture": "Exodus 2:11–22; Acts 7:23–30"
+          }
+        ],
+        "yearStart": -1486,
+        "yearEnd": -1486,
+        "dateLabel": "c. 1486 BC",
+        "sceneImages": [
+          {
+            "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/moses-timeline-midian.webp",
+            "title": "Moses at the Well in Midian",
+            "ref": "Exodus 2:15–21",
+            "caption": "In Midian, Moses helps the daughters of the priest of Midian at a well.",
+            "credit": "Sébastien Bourdon, Moses Defending the Daughters of Jethro, 17th century (public domain)"
+          }
+        ]
+      },
+      "eras": [
+        "bible-era-2"
+      ],
+      "order": 0,
+      "links": [
+        {
+          "layer": "bej-slavery-exodus",
+          "entry": 5
+        }
+      ]
+    },
+    {
+      "entry": {
+        "id": "moses-bush",
+        "name": "The Burning Bush at Horeb",
+        "lat": 28.5392,
+        "lon": 33.975,
+        "region": "Mount Horeb (Sinai, traditional site)",
+        "events": [
+          {
+            "yearStart": -1446,
+            "yearEnd": -1446,
+            "dateLabel": "c. 1446 BC",
+            "event": "While keeping the flock of Jethro, Moses comes to Horeb and sees a bush burning with fire that is not consumed. The LORD makes His name known to Moses and sends him to Pharaoh to bring Israel out of Egypt. This pin marks the traditional site; Jebel al-Lawz in Midian is another proposed site.",
+            "scripture": "Exodus 3:1–15; Exodus 4:1–20; Acts 7:30–35"
+          }
+        ],
+        "yearStart": -1446,
+        "yearEnd": -1446,
+        "dateLabel": "c. 1446 BC",
+        "sceneImages": [
+          {
+            "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/moses-timeline-burning-bush.webp",
+            "title": "Moses and the Burning Bush",
+            "ref": "Exodus 3:1–10",
+            "caption": "At Horeb, Moses kneels before the burning bush.",
+            "credit": "Sébastien Bourdon, Moses and the Burning Bush, 17th century (public domain)"
+          }
+        ]
+      },
+      "eras": [
+        "bible-era-2"
+      ],
+      "order": 10,
+      "links": [
+        {
+          "layer": "ba-ev-visions",
+          "entry": 6
+        },
+        {
+          "layer": "bp-exodus-routes"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "id": "moses-plagues",
+        "name": "The Ten Plagues of Egypt",
+        "lat": 30.8031,
+        "lon": 31.8378,
+        "region": "Goshen and Rameses, Egypt",
+        "events": [
+          {
+            "yearStart": -1446,
+            "yearEnd": -1446,
+            "dateLabel": "c. 1446 BC",
+            "event": "When Pharaoh refuses to let Israel go, the LORD sends ten plagues upon Egypt, from the Nile turning to blood to the death of the firstborn. On the night of the Passover, Israel is protected by the blood of the lamb on the doorposts.",
+            "scripture": "Exodus 7:14–12:36; 1 Kings 6:1"
+          }
+        ],
+        "yearStart": -1446,
+        "yearEnd": -1446,
+        "dateLabel": "c. 1446 BC",
+        "sceneImages": [
+          {
+            "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/moses-timeline-plagues.webp",
+            "title": "The Plague of Hail upon Egypt",
+            "ref": "Exodus 9:13–35",
+            "caption": "Hail and fire fall upon Egypt during the seventh plague.",
+            "credit": "John Martin, The Seventh Plague, 1823 (public domain)"
+          }
+        ]
+      },
+      "eras": [
+        "bible-era-2"
+      ],
+      "order": 20,
+      "links": [
+        {
+          "layer": "bex-ten-plagues"
+        }
+      ],
+      "studyStep": 0
+    }
+  ],
+  "matched": [
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Pi-Ramesses (Raamses)",
+      "year": -1446,
+      "order": 30,
+      "title": "The Passover and the Exodus — Pi-Ramesses (Raamses)",
+      "links": [
+        {
+          "layer": "cp-exodus-route-traditional-sites",
+          "entry": 0
+        },
+        {
+          "layer": "bex-ten-plagues",
+          "entry": 9
+        }
+      ],
+      "studyStep": 1
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Pithom / Succoth",
+      "year": -1446,
+      "order": 40
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Red Sea Crossing",
+      "year": -1446,
+      "order": 50,
+      "links": [
+        {
+          "layer": "cp-exodus-route-traditional-sites",
+          "entry": 2
+        }
+      ],
+      "studyStep": 2
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Marah (Springs of Moses)",
+      "year": -1446,
+      "order": 60
+    },
+    {
+      "layer": "be-shur-havilah",
+      "name": "Marah",
+      "year": -1446,
+      "order": 61
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Elim",
+      "year": -1446,
+      "order": 70
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Wilderness of Sin",
+      "year": -1446,
+      "order": 80
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Rephidim",
+      "year": -1446,
+      "order": 90
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Mount Sinai (Jabal Musa)",
+      "year": -1446,
+      "order": 100,
+      "title": "The Ten Commandments — Mount Sinai (Jabal Musa)",
+      "links": [
+        {
+          "layer": "cp-exodus-route-traditional-sites",
+          "entry": 7
+        }
+      ],
+      "studyStep": 4
+    },
+    {
+      "layer": "be-highways-geo",
+      "name": "Mount Sinai (Horeb)",
+      "year": -1446,
+      "order": 101
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Kadesh-barnea",
+      "year": -1445,
+      "order": 110,
+      "title": "The Wilderness Years — Kadesh-barnea",
+      "links": [
+        {
+          "layer": "cp-exodus-route-traditional-sites",
+          "entry": 8
+        }
+      ],
+      "studyStep": 7
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Plains of Moab",
+      "year": -1406,
+      "order": 120,
+      "title": "Moses on the Plains of Moab",
+      "links": [
+        {
+          "layer": "cp-exodus-route-traditional-sites",
+          "entry": 10
+        }
+      ],
+      "studyStep": 8
+    },
+    {
+      "layer": "cp-exodus-route-traditional-sites",
+      "name": "Mount Nebo",
+      "year": -1406,
+      "order": 130,
+      "title": "The Death of Moses — Mount Nebo",
+      "links": [
+        {
+          "layer": "cp-exodus-route-traditional-sites",
+          "entry": 11
+        }
+      ],
+      "studyStep": 9
+    },
+    {
+      "layer": "be-highways-geo",
+      "name": "Mount Nebo",
+      "year": -1406,
+      "order": 131
+    },
+    {
+      "layer": "be-burial-sites",
+      "name": "Mount Nebo (Moses's Burial)",
+      "year": -1406,
+      "order": 132
+    }
+  ]
+}
