@@ -34,8 +34,6 @@ map_touch:
 
 bridge:
   version: '1.0.1'
-  dependencies:
-    - gs_web_app/image_fit
   css:
     theme:
       css/gs-brand-bridge.css: { weight: 100 }
@@ -45,6 +43,7 @@ bridge:
     assets/shared/launch-presentation.js: { attributes: { defer: true } }
   dependencies:
     - core/drupalSettings
+    - gs_web_app/image_fit
 
 app_globalbiblehistory:
   version: '1.0.0'
