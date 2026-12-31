@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Mobile Bible study layout'
+status: stable
+description: 'Phone layout (800px and below) for the globalbiblehistory home, category, study, reader, family tree, scripture connections and presentation setup pages. Card grids become horizontal swipe rows, long lists become swipe rows, and controls are at least 44px. Above 800px the pages are unchanged.'
+group: 'Global Status mobile'
+props:
+  type: object
+  properties: {}
+libraryOverrides:
+  dependencies:
+    - gs_web_app/mobile_bible_study

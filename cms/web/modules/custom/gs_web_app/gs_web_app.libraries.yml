@@ -79,6 +79,8 @@ app_globalbiblehistory:
     - gs_web_app/bridge
     - gs_web_app/map_touch
     - gs_web_app/leaflet
+    - gs_web_app/mobile_tokens
+    - gs_web_app/mobile_bible_study
 
 app_noglobe:
   version: '1.0.0'
@@ -397,3 +399,14 @@ mobile_harness:
     - gs_web_app/mobile_presentation_deck
     - gs_web_app/mobile_kv_cards
     - gs_web_app/mobile_fit_viewport
+
+mobile_bible_study:
+  version: '1.0.0'
+  css:
+    component:
+      components/mobile-bible-study/mobile-bible-study.css: {}
+  js:
+    components/mobile-bible-study/mobile-bible-study.js: {}
+  dependencies:
+    - core/drupal
+    - gs_web_app/mobile_tokens
