@@ -589,7 +589,7 @@
     syncBackToCards();
     const sec=$("layer-cards-section")||$("layer-cards");
     if(sec){
-      const jump=()=>sec.scrollIntoView({behavior:"auto",block:"start"});
+      const jump=()=>sec.scrollIntoView({behavior:"instant",block:"start"});
       jump();
       /* Lazy pictures and the map resize can move the cards after the first jump. */
       [350,900,1600].forEach(ms=>setTimeout(jump,ms));
