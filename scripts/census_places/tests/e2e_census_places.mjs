@@ -20,6 +20,22 @@ for (const [vp, size, mobile] of vps) {
   await page.waitForFunction(() => window.GsaExtraLayers && window.GsaExtraLayers.registry.layers.length && document.querySelector('canvas'), null, { timeout: 90000 });
   await page.waitForTimeout(3000);
   await page.evaluate(() => { document.getElementById('boot-splash')?.remove(); document.documentElement.classList.remove('welcome-pending'); });
+  // Test-only: dismiss the third-party licences gate in this throwaway browser session.
+  // The app is unchanged. Accepting the current set_version keeps apply() from reopening it.
+  await page.waitForFunction(() => {
+    const ack = window.GsCms && typeof window.GsCms.acknowledgement === 'function' && window.GsCms.acknowledgement();
+    const el = document.getElementById('licence-ack');
+    return !!(ack && ack.set_version) || !!(el && !el.hidden);
+  }, null, { timeout: 20000 }).catch(() => {});
+  await page.evaluate(() => {
+    const ack = window.GsCms && typeof window.GsCms.acknowledgement === 'function' ? window.GsCms.acknowledgement() : null;
+    if (ack && ack.set_version && window.GsLicenceAck && window.GsLicenceAck.accept) {
+      window.GsLicenceAck.accept(ack.set_version);
+      window.GsLicenceAck.apply();
+    }
+    const el = document.getElementById('licence-ack');
+    if (el) { el.hidden = true; el.setAttribute('aria-hidden', 'true'); }
+  });
   await step('layer is in the registry and the population group', async () => {
     const r = await page.evaluate(() => { const L = window.GsaExtraLayers.registry.layers.find((l) => l.key === 'census-places'); const b = document.querySelector('[data-xl-toggle="census-places"]'); return { L: !!L, inGroup: !!(b && b.closest('#group-global-population')), count: window.GsaExtraLayers.registry.layers.length }; });
     assert.ok(r.L && r.inGroup, JSON.stringify(r));
