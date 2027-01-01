@@ -681,7 +681,7 @@
       if (card.dataset.iiEnhanced) return;
       card.dataset.iiEnhanced = '1';
       card.classList.add('ii-card-feature');
-      card.querySelectorAll('.read-more').forEach(function (rm) { rm.remove(); });
+      card.querySelectorAll('.read-more, a, span').forEach(function (rm) { if (/^\s*Read study/i.test(rm.textContent || '')) rm.remove(); });
       if (card.tagName !== 'A') {
         card.addEventListener('click', function (e) {
           if (e.target.closest('button, a')) return;
