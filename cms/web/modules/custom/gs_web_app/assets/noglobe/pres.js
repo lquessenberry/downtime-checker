@@ -68,7 +68,7 @@
             category: g.id,
             categoryLabel: g.title,
             color: g.color,
-            image: "/web-view/img/" + it[0] + ".webp?v=" + encodeURIComponent(V),
+            image: window.NGCardImage(it[0], encodeURIComponent(V)),
             lat: c.lat,
             lon: c.lon,
             zoom: c.zoom,
