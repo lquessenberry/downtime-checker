@@ -254,7 +254,7 @@
             var im = new Image();
             im.onload = function () { resolve(im); request(); };
             im.onerror = function () { delete overlays[name]; reject(new Error("Map image could not load")); };
-            im.src = "/web-view/" + name + "-disc.webp?v=" + V;
+            im.src = window.NGCardImage.asset(name + "-disc.webp", V);
           });
         }
         return overlays[name].then(function (im) { return { name: name, image: im, rectangle: opts && opts.rectangle }; });
@@ -348,10 +348,10 @@
     isDestroyed: function () { return false; }
   };
 
-  var base = loadImage("/assets/flat-earth/blue-marble-2048.webp?v=" + V);
+  var base = loadImage(window.NGCardImage.asset("flat-earth/blue-marble-2048.webp", V));
   var countries = null;
   var countryPath = null;
-  fetch("/geo/countries.geojson?v=" + V).then(function (r) { return r.json(); }).then(function (d) {
+  fetch(window.NGCardImage.shared("geo/countries.geojson", V)).then(function (r) { return r.json(); }).then(function (d) {
     countries = d.features || [];
     countryPath = new Path2D();
     countries.forEach(function (f) {
