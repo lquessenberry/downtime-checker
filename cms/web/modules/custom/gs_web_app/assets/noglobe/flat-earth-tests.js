@@ -107,7 +107,7 @@
     var link = document.createElement("link");
     link.id = "gsa-fe-tests-css";
     link.rel = "stylesheet";
-    link.href = "/flat-earth-tests.css?v=" + V;
+    link.href = window.NGCardImage.asset("flat-earth-tests.css", V);
     document.head.appendChild(link);
   }
   function el(tag, cls, text) {
@@ -794,7 +794,7 @@
   var citiesPromise = null;
   function loadCities() {
     if (!citiesPromise) {
-      citiesPromise = fetch("/geo/world-cities.json").then(function (r) { return r.json(); }).then(function (j) {
+      citiesPromise = fetch(window.NGCardImage.shared("geo/world-cities.json", document.body.dataset.version || "")).then(function (r) { return r.json(); }).then(function (j) {
         return (j.rows || []).map(function (r) { return { lat: r[0], lon: r[1], name: r[2], cc: r[3], admin: r[4] || "" }; });
       });
       citiesPromise.catch(function () { citiesPromise = null; });

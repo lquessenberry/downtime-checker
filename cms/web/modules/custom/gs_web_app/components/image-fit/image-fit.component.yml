@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Image fit
+description: 'Shows portraits, heraldry, coats of arms and emblems whole when a fixed-ratio frame would crop their top and bottom. Landscape scenes keep their cover crop.'
+props:
+  type: object
+  properties: {}
+libraryOverrides:
+  dependencies:
+    - gs_web_app/image_fit
