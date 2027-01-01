@@ -1,3 +1,13 @@
+image_fit:
+  version: '1.0.0'
+  css:
+    component:
+      components/image-fit/image-fit.css: { weight: 200 }
+  js:
+    components/image-fit/image-fit.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+
 leaflet:
   version: '1.9.4'
   css:
@@ -45,6 +55,7 @@ bridge:
     assets/shared/active-chips.js: { attributes: { defer: true } }
   dependencies:
     - core/drupalSettings
+    - gs_web_app/image_fit
 
 # Words of Christ in red. Attached on the globalbiblehistory.app Website View
 # only, as a dependency of app_globalbiblehistory so it loads before the
