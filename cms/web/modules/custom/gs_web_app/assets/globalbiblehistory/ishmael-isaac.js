@@ -20,7 +20,7 @@
   }
 
   function redLetters(v) {
-    return esc(v).replace(/{{([sS]+?)}}/g, '<span class="ii-red words-of-christ">$1</span>');
+    return esc(v).replace(/\{\{([^}]+)\}\}/g, '<span class="ii-red words-of-christ">$1</span>');
   }
 
   function tagHtml(ev, disputed) {
@@ -177,7 +177,7 @@
     return '<button type="button" class="ii-photo-btn" data-ii-photo="' + esc(src) +
       '" data-ii-title="' + esc(title) + '" data-ii-ref="' + esc(ref || '') +
       '" data-ii-cap="' + esc(caption || '') + '" data-ii-credit="' + esc(credit || '') + '">' +
-      '<img src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" decoding="async"></button>' +
+      '<img src="' + esc(src) + '" alt="' + esc(title) + '" decoding="async"></button>' +
       (caption ? '<div class="ii-photo-cap">' + esc(caption) + '</div>' : '');
   }
 
@@ -401,10 +401,13 @@
   }
 
   function addDarkTiles(L, map) {
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 18
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri',
+      maxZoom: 16
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      opacity: 0.9
     }).addTo(map);
   }
 
@@ -669,14 +672,45 @@
    * - Action buttons: Play in 2D, Open in 3D, Launch Presentation */
   function enhanceCards(root) {
     if (!root) return;
-    root.querySelectorAll('a.feature[href*="' + STUDY_ID + '"]').forEach(function (card) {
+    var cards = [];
+    root.querySelectorAll('a.feature[href*="' + STUDY_ID + '"]').forEach(function (el) { cards.push(el); });
+    root.querySelectorAll('.feature').forEach(function (el) {
+      if (el.tagName !== 'A' && el.querySelector('a[href*="' + STUDY_ID + '"]')) cards.push(el);
+    });
+    cards.forEach(function (card) {
       if (card.dataset.iiEnhanced) return;
       card.dataset.iiEnhanced = '1';
       card.classList.add('ii-card-feature');
-      var rm = card.querySelector('.read-more');
-      if (rm) rm.remove();
-      var body = card.querySelector('div');
-      if (!body) return;
+      card.querySelectorAll('.read-more').forEach(function (rm) { rm.remove(); });
+      if (card.tagName !== 'A') {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('button, a')) return;
+          location.hash = '#layer=' + encodeURIComponent(STUDY_ID);
+        });
+      }
+      var hasPres = /Launch Presentation/i.test(card.textContent || '');
+      var existingRow = card.querySelector('.feature-actions, .card-actions, .ii-card-actions');
+      if (existingRow) {
+        if (!hasPres) {
+          var pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.className = 'ii-btn';
+          pBtn.setAttribute('data-ii-card', 'present');
+          pBtn.textContent = '📺 Launch Presentation';
+          pBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.open === 'function') {
+              window.GSLaunchPresentation.open({ id: STUDY_ID, title: 'Ishmael & Isaac', bible: { id: STUDY_ID } });
+            } else {
+              location.hash = '#layer=' + encodeURIComponent(STUDY_ID);
+            }
+          });
+          existingRow.appendChild(pBtn);
+        }
+        return;
+      }
+      var body = card.querySelector('div') || card;
       var row = document.createElement('div');
       row.className = 'ii-card-actions';
       row.innerHTML =
