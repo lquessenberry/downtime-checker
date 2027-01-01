@@ -35,7 +35,7 @@
     if (!dataCache) {
       var v = document.body && document.body.dataset ? document.body.dataset.version : '';
       var url = DATA_URL + (v ? '?v=' + encodeURIComponent(v) : '');
-      dataCache = fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      dataCache = fetch(url, { credentials: 'same-origin', cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error('Could not load Ishmael & Isaac study (' + r.status + ')');
         return r.json();
       }).catch(function (e) {
@@ -739,7 +739,28 @@
     });
   }
 
+  // Register independently of cached reader.js and studies.js versions.
+  function registerWithReader() {
+    var R = window.BibleReader;
+    if (!R || R.__ishmaelIsaacRegistered) return;
+    R.__ishmaelIsaacRegistered = true;
+    var catalog = R.catalog;
+    if (catalog) addTo(catalog);
+    Object.defineProperty(R, 'catalog', {
+      configurable: true,
+      enumerable: true,
+      get: function () { return catalog; },
+      set: function (value) { catalog = addTo(value); }
+    });
+    var special = R.loadSpecial;
+    R.loadSpecial = function (id) {
+      if (owns(id)) return model();
+      return special ? special.apply(this, arguments) : Promise.resolve(null);
+    };
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    registerWithReader();
     var mainEl = document.getElementById('main');
     if (!mainEl) return;
     enhanceCards(mainEl);
