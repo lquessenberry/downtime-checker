@@ -51,11 +51,13 @@ app_globalbiblehistory:
     component:
       assets/globalbiblehistory/reader.css: {}
       assets/globalbiblehistory/scripture-connections.css: {}
+      assets/globalbiblehistory/ishmael-isaac.css: {}
       assets/globalbiblehistory/family-trees.css: {}
       assets/globalbiblehistory/genealogy-people.css: {}
       assets/globalbiblehistory/presentation.css: {}
   js:
     assets/globalbiblehistory/scripture-connections.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/ishmael-isaac.js: { attributes: { defer: true } }
     assets/globalbiblehistory/reader.js: { attributes: { defer: true } }
     assets/globalbiblehistory/genealogy-people.js: { attributes: { defer: true } }
     assets/globalbiblehistory/family-trees.js: { attributes: { defer: true } }

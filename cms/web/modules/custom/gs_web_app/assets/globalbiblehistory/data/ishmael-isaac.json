@@ -1,0 +1,855 @@
+{
+  "id": "bp-ishmael-isaac",
+  "title": "Ishmael & Isaac: Two Lines, Migration & God of the Bible vs. Allah",
+  "shortTitle": "Ishmael & Isaac",
+  "category": "bible-prophecy",
+  "sub": "Genesis 16–25 · Galatians 4 · Arabia & Today",
+  "desc": "Follow the biblical separation of Ishmael and Isaac, map the migration of Ishmael's twelve sons and where their lands are today, explore Isaac's tribal standards and documented heritage, and compare the God of the Bible (KJV) with Allah of the Quran (Pickthall 1930).",
+  "picture": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/arabian-desert-tents.webp",
+  "heroCredit": "Library of Congress Prints and Photographs Division (Public Domain, No known restrictions on publication).",
+  "twoLines": [
+    {
+      "key": "isaac",
+      "title": "Isaac — Son of Promise",
+      "eyebrow": "Covenant Line · Genesis 17:19; 21:1–5",
+      "evidence": "Scripture",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mount-moriah-jerusalem.webp",
+      "imageAlt": "Jerusalem Temple area and Mount Moriah, 1934",
+      "summary": "Born to Abraham and Sarah as God had promised. God established His everlasting covenant with Isaac, continuing through Jacob (Israel) and the twelve tribes to Jesus Christ.",
+      "verse": "And God said, Sarah thy wife shall bear thee a son indeed; and thou shalt call his name Isaac: and I will establish my covenant with him for an everlasting covenant, and with his seed after him.",
+      "cite": "Genesis 17:19 (KJV)",
+      "today": "Jacob's descendants are Israel; Esau (Edom) settled in Mount Seir (southern Jordan/Israel) and later Idumaea. Tribal emblems (Numbers 2; Genesis 49) and priestly Y-chromosome studies (Kohanim) are detailed below."
+    },
+    {
+      "key": "ishmael",
+      "title": "Ishmael — Father of Twelve Princes",
+      "eyebrow": "Great Nation · Genesis 17:20; 25:12–18",
+      "evidence": "Scripture",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/beersheba-well.webp",
+      "imageAlt": "Historic stone well at Beersheba, c. 1898",
+      "summary": "Abraham's firstborn by Hagar the Egyptian. Outside the covenant of promise, yet blessed by God to become a great nation through twelve princes dwelling from Havilah unto Shur.",
+      "verse": "And as for Ishmael, I have heard thee: Behold, I have blessed him, and will make him fruitful, and will multiply him exceedingly; twelve princes shall he beget, and I will make him a great nation.",
+      "cite": "Genesis 17:20 (KJV)",
+      "today": "Several ancient place names survive in Jordan and Saudi Arabia (Petra, Tayma, Dumat al-Jandal). Later Arab genealogical tradition links northern Adnanite tribes to Ishmael through Kedar (Tradition only)."
+    }
+  ],
+  "biblicalAccount": [
+    {
+      "heading": "Birth of Ishmael (Genesis 16)",
+      "evidence": "Scripture",
+      "ref": "Genesis 16:11–12, 16 (KJV)",
+      "quote": "And the angel of the LORD said unto her, Behold, thou art with child, and shalt bear a son, and shalt call his name Ishmael; because the LORD hath heard thy affliction. And he will be a wild man; his hand will be against every man, and every man's hand against him; and he shall dwell in the presence of all his brethren.",
+      "text": "When Abraham and Sarah remained childless, Sarah gave her Egyptian handmaid Hagar to Abraham. Hagar fled toward Shur, where the angel of the LORD met her. Ishmael was born when Abraham was eighty-six years old.",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/hebron-mamre.webp",
+      "caption": "Abraham's Oak at Hebron (Mamre), c. 1898 — Library of Congress Matson Collection (Public Domain)."
+    },
+    {
+      "heading": "Covenant Established with Isaac (Genesis 17 & 21)",
+      "evidence": "Scripture",
+      "ref": "Genesis 21:12–13 (KJV)",
+      "quote": "And God said unto Abraham, Let it not be grievous in thy sight because of the lad, and because of thy bondwoman; in all that Sarah hath said unto thee, hearken unto her voice; for in Isaac shall thy seed be called. And also of the son of the bondwoman will I make a nation, because he is thy seed.",
+      "text": "Isaac was born when Abraham was one hundred years old (Genesis 21:5). After Isaac was weaned, Sarah saw Ishmael mocking and asked Abraham to send Hagar and Ishmael away. Abraham gave them bread and water; they wandered in the wilderness of Beersheba, where God preserved the lad. Ishmael grew up in the wilderness of Paran and married a woman from Egypt (Genesis 21:14–21). Later both sons stood together to bury Abraham at Hebron (Genesis 25:9).",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/wilderness-shur-paran.webp",
+      "caption": "Desert wilderness of Shur on the route toward Sinai and Paran, c. 1900 — Library of Congress Matson Collection (Public Domain)."
+    },
+    {
+      "heading": "Offering on Mount Moriah & New Testament Allegory",
+      "evidence": "Scripture",
+      "ref": "Genesis 22:8; Galatians 4:22–31 (KJV)",
+      "quote": "My son, God will provide himself a lamb for a burnt offering.",
+      "text": "On Mount Moriah, God tested Abraham with Isaac, the son of promise, and provided a ram in his place (Genesis 22:1–14). In Galatians 4:22–31, the Apostle Paul presents Hagar and Sarah as an allegory of two covenants: Hagar/Ishmael representing the covenant of law and bondage (Mount Sinai), and Sarah/Isaac representing the covenant of promise and freedom in Christ. Believers in Christ are 'children of promise' and 'children of the free.'",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mount-moriah-jerusalem.webp",
+      "caption": "Jerusalem Temple area (Mount Moriah), 1934 — Library of Congress Matson Collection (Public Domain)."
+    }
+  ],
+  "migrationOrigins": [
+    {
+      "name": "Hebron (Mamre)",
+      "lat": 31.524,
+      "lon": 35.11,
+      "role": "Abraham's camp; both sons buried Abraham here (Gen 25:9)",
+      "evidence": "Scripture"
+    },
+    {
+      "name": "Beersheba",
+      "lat": 31.252,
+      "lon": 34.791,
+      "role": "Hagar and Ishmael sent away into the wilderness of Beersheba (Gen 21:14)",
+      "evidence": "Scripture"
+    },
+    {
+      "name": "Wilderness of Paran",
+      "lat": 30.15,
+      "lon": 34.15,
+      "role": "Ishmael grew up and became an archer in Paran (Gen 21:20–21)",
+      "evidence": "Scripture"
+    }
+  ],
+  "sons": [
+    {
+      "n": 1,
+      "name": "Nebajoth",
+      "nation": "Nabaiati; later linked with Nabataeans (disputed)",
+      "evidence": "Documented",
+      "disputed": true,
+      "detail": "Isaiah 60:7 pairs the rams of Nebaioth with the flocks of Kedar. Assyrian annals record the Nabaiati east of the Jordan and Dead Sea. Josephus and Jerome identified Nebajoth with the Nabataeans of Petra, though many modern historians dispute that further link.",
+      "modern": "Jordan, northwestern Saudi Arabia, southern Syria, southern Israel, and Sinai (Egypt)",
+      "today": "Petra stands in southern Jordan; Rome annexed the Nabataean kingdom in AD 106. One minority Arab tradition (Ibn Ishaq) traces Adnan through Nebajoth.",
+      "todayEvidence": "Tradition only",
+      "lat": 30.3285,
+      "lon": 35.4444,
+      "radiusKm": 130,
+      "countries": [
+        "Jordan",
+        "Saudi Arabia",
+        "Syria",
+        "Egypt"
+      ],
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/petra-khazneh.webp"
+    },
+    {
+      "n": 2,
+      "name": "Kedar",
+      "nation": "Kedarites (Qedarites)",
+      "evidence": "Documented",
+      "disputed": false,
+      "detail": "A pastoral desert people known for flocks, camels, and black tents (Isaiah 60:7; Jeremiah 49:28–29; Song of Solomon 1:5). Assyrian inscriptions under Assurbanipal record Kedarite kings and conflicts across the Syrian Desert and northern Arabia.",
+      "modern": "Syria, Jordan, northern Saudi Arabia, western Iraq, and later the Negev and Sinai",
+      "today": "Mainstream Arab genealogical tradition traces Adnan — and through him the northern Arabs and Muhammad — to Kedar. No continuous historical genealogy from Adnan back to Ishmael exists.",
+      "todayEvidence": "Tradition only",
+      "lat": 31.35,
+      "lon": 38,
+      "radiusKm": 230,
+      "countries": [
+        "Syria",
+        "Jordan",
+        "Saudi Arabia",
+        "Iraq",
+        "Israel",
+        "Egypt"
+      ],
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/arabian-desert-tents.webp"
+    },
+    {
+      "n": 3,
+      "name": "Adbeel",
+      "nation": "Adbeel (Idibi'il in Assyrian records)",
+      "evidence": "Documented",
+      "disputed": false,
+      "detail": "Assyrian annals of Tiglath-Pileser III (733 BC) record a north Arabian tribe Idibi'il positioned along the desert frontier southwest of the Dead Sea toward Egypt.",
+      "modern": "Negev (southern Israel) toward the eastern Sinai frontier",
+      "today": "No distinct modern nation or tribe can be traced to Adbeel from documented records.",
+      "todayEvidence": "Unknown",
+      "lat": 30.65,
+      "lon": 34.78,
+      "radiusKm": 75,
+      "countries": [
+        "Israel",
+        "Egypt"
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Mibsam",
+      "nation": "Mibsam (one of the twelve princely houses)",
+      "evidence": "Scripture",
+      "disputed": false,
+      "detail": "Named among Ishmael's sons in Genesis 25:13 and 1 Chronicles 1:29. A separate Mibsam appears in Simeon's genealogy (1 Chronicles 4:25); sharing a name does not prove a tribal connection. Unpinned — no separate homeland is recorded.",
+      "modern": "No separate location recorded",
+      "today": "No distinct modern people or territory identified.",
+      "todayEvidence": "Unknown",
+      "lat": null,
+      "lon": null,
+      "radiusKm": 0,
+      "countries": []
+    },
+    {
+      "n": 5,
+      "name": "Mishma",
+      "nation": "Mishma (one of the twelve princely houses)",
+      "evidence": "Scripture",
+      "disputed": false,
+      "detail": "Named in Genesis 25:14 and 1 Chronicles 1:30. A separate Mishma appears in Simeon's genealogy (1 Chronicles 4:25). Unpinned — no separate homeland is recorded.",
+      "modern": "No separate location recorded",
+      "today": "No distinct modern people or territory identified.",
+      "todayEvidence": "Unknown",
+      "lat": null,
+      "lon": null,
+      "radiusKm": 0,
+      "countries": []
+    },
+    {
+      "n": 6,
+      "name": "Dumah",
+      "nation": "Dumah (associated with Dumat al-Jandal)",
+      "evidence": "Tradition only",
+      "disputed": false,
+      "detail": "Arabic geographical tradition credits Dumah with founding Dumat al-Jandal. Assyrian texts record the oasis fortress as Adummatu, and classical sources mention Domata.",
+      "modern": "Dumat al-Jandal, Al-Jawf Province, northern Saudi Arabia",
+      "today": "Dumat al-Jandal remains an inhabited city in northern Saudi Arabia. The survival of the place name is documented; direct ancestry of its modern residents is not.",
+      "todayEvidence": "Documented",
+      "lat": 29.8117,
+      "lon": 39.8667,
+      "radiusKm": 100,
+      "countries": [
+        "Saudi Arabia"
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Massa",
+      "nation": "Massa (possibly Ptolemy's Masani)",
+      "evidence": "Unknown",
+      "disputed": true,
+      "detail": "Named in Genesis 25:14. Older reference works tentatively compare Massa with Ptolemy's Masani of northeastern Arabia toward Babylonia, while others place Massa farther south near Tema.",
+      "modern": "Uncertain — possibly northeastern Saudi Arabia toward southern Iraq",
+      "today": "No distinct modern nation or people identified.",
+      "todayEvidence": "Unknown",
+      "lat": 29.3,
+      "lon": 44.2,
+      "radiusKm": 135,
+      "countries": [
+        "Saudi Arabia",
+        "Iraq"
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Hadar",
+      "nation": "Hadar (Hadad in 1 Chronicles 1:30)",
+      "evidence": "Scripture",
+      "disputed": false,
+      "detail": "Genesis 25:15 (KJV) reads Hadar; the parallel list in 1 Chronicles 1:30 reads Hadad. Neither passage assigns him a separate territory. Unpinned.",
+      "modern": "No separate location recorded",
+      "today": "No distinct modern people or territory identified.",
+      "todayEvidence": "Unknown",
+      "lat": null,
+      "lon": null,
+      "radiusKm": 0,
+      "countries": []
+    },
+    {
+      "n": 9,
+      "name": "Tema",
+      "nation": "Tema (oasis & caravan people)",
+      "evidence": "Documented",
+      "disputed": false,
+      "detail": "Scripture mentions the caravans and inhabitants of Tema bringing water to the thirsty (Job 6:19; Isaiah 21:14). Cuneiform inscriptions (including Nabonidus's 6th-century BC stay) and Aramaic steles attest the oasis of Tayma.",
+      "modern": "Tayma, Tabuk Province, northwestern Saudi Arabia",
+      "today": "Tayma remains a living oasis town in Saudi Arabia. The site's continuity is documented; an unbroken family line from Tema to present residents is not.",
+      "todayEvidence": "Documented",
+      "lat": 27.6297,
+      "lon": 38.5439,
+      "radiusKm": 100,
+      "countries": [
+        "Saudi Arabia"
+      ]
+    },
+    {
+      "n": 10,
+      "name": "Jetur",
+      "nation": "Jetur; later linked with Ituraeans (disputed)",
+      "evidence": "Documented",
+      "disputed": true,
+      "detail": "Reuben, Gad, and half of Manasseh fought Jetur and Nephish east of the Jordan (1 Chronicles 5:18–20). Older scholars linked Jetur with the Ituraeans near Mount Hermon (Luke 3:1), though several modern historians reject that identification.",
+      "modern": "Northern Jordan (earlier Jetur); Lebanon and southwestern Syria (later Ituraea)",
+      "today": "No distinct modern nation is identified as Jetur's descendants.",
+      "todayEvidence": "Unknown",
+      "lat": 33.55,
+      "lon": 36.05,
+      "radiusKm": 95,
+      "countries": [
+        "Lebanon",
+        "Syria",
+        "Jordan"
+      ]
+    },
+    {
+      "n": 11,
+      "name": "Naphish",
+      "nation": "Naphish (named with the Hagarites)",
+      "evidence": "Scripture",
+      "disputed": false,
+      "detail": "Named alongside Jetur and the Hagarites in the trans-Jordan conflict of 1 Chronicles 5:18–22. The 'children of Nephusim' later appear among returning temple servants (Ezra 2:50).",
+      "modern": "East of Gilead, in present-day northern Jordan and southern Syria",
+      "today": "No distinct modern nation or people identified.",
+      "todayEvidence": "Unknown",
+      "lat": 32.35,
+      "lon": 36.65,
+      "radiusKm": 80,
+      "countries": [
+        "Jordan",
+        "Syria"
+      ]
+    },
+    {
+      "n": 12,
+      "name": "Kedemah",
+      "nation": "Kedemah (head of a clan)",
+      "evidence": "Scripture",
+      "disputed": false,
+      "detail": "The twelfth son in Genesis 25:15–16 and 1 Chronicles 1:31. The name means 'eastward,' but no specific ancient settlement is recorded. Unpinned.",
+      "modern": "No separate location recorded",
+      "today": "No distinct modern people or territory identified.",
+      "todayEvidence": "Unknown",
+      "lat": null,
+      "lon": null,
+      "radiusKm": 0,
+      "countries": []
+    }
+  ],
+  "migrationNote": "Genesis 25:18 places Ishmael's descendants 'from Havilah unto Shur, that is before Egypt, as thou goest toward Assyria.' Shur lies on the eastern frontier of Egypt; the exact location of Havilah is uncertain. Four sons (Mibsam, Mishma, Hadar, and Kedemah) have no known separate homeland and are intentionally left unpinned.",
+  "todayCountries": [
+    {
+      "country": "Saudi Arabia",
+      "lat": 26.8,
+      "lon": 41.5,
+      "evidence": "Documented",
+      "ancientLinks": "Tema (Tayma), Dumah (Dumat al-Jandal), Kedar, Nebajoth, Massa (uncertain)",
+      "detail": "Holds the documented ancient oasis sites of Tayma and Dumat al-Jandal in the north, plus Mecca and Medina in the Hejaz. Traditional northern Arab (Adnanite) tribes such as Otaibah and Mutayr trace ancestry to Ishmael via Kedar (Tradition only)."
+    },
+    {
+      "country": "Jordan",
+      "lat": 31.1,
+      "lon": 36.5,
+      "evidence": "Documented",
+      "ancientLinks": "Nebajoth (Nabaiati / Petra — disputed), Kedar, Jetur, Naphish",
+      "detail": "Includes Petra (capital of the Nabataean kingdom, annexed by Rome in AD 106) and the trans-Jordan pasturelands where Kedar, Jetur, and Naphish are recorded."
+    },
+    {
+      "country": "Syria",
+      "lat": 34.4,
+      "lon": 38.2,
+      "evidence": "Documented",
+      "ancientLinks": "Kedar, Nebajoth, Jetur (Ituraea — disputed), Naphish",
+      "detail": "The Syrian Desert was a primary range of the Qedarite confederation attested in Assyrian annals; southwestern Syria borders the Mount Hermon / Ituraean region."
+    },
+    {
+      "country": "Israel & Sinai (Egypt)",
+      "lat": 30.6,
+      "lon": 34.4,
+      "evidence": "Documented",
+      "ancientLinks": "Wilderness of Paran, Shur, Adbeel, Kedar, Nabataean Negev trade cities",
+      "detail": "Includes Beersheba, the Wilderness of Paran, the Shur frontier toward Egypt, and the Negev desert where Adbeel and later Qedarite/Nabataean trade routes operated."
+    },
+    {
+      "country": "Iraq & Kuwait",
+      "lat": 30.4,
+      "lon": 46.5,
+      "evidence": "Tradition only",
+      "ancientLinks": "Kedar (eastern desert), Massa (uncertain); modern Mutayr tribe",
+      "detail": "Borderlands toward ancient Assyria and Babylonia ('as thou goest toward Assyria,' Gen 25:18). Modern Adnanite-tradition tribes such as Mutayr span from Saudi Arabia into Kuwait and Iraq (Tradition only)."
+    },
+    {
+      "country": "Lebanon",
+      "lat": 33.85,
+      "lon": 35.85,
+      "evidence": "Unknown",
+      "ancientLinks": "Ituraea (linked to Jetur in older scholarship; disputed)",
+      "detail": "Southern Lebanon and the Beqaa/Mount Hermon slopes formed part of ancient Ituraea (Luke 3:1). No modern population is documented as direct descendants of Jetur."
+    }
+  ],
+  "islamExpansion": [
+    {
+      "name": "Mecca (AD 610–630)",
+      "lat": 21.4225,
+      "lon": 39.8262,
+      "detail": "Birthplace of Muhammad (c. AD 570); Islamic tradition identifies Abraham and Ishmael as builders of the Kaaba."
+    },
+    {
+      "name": "Medina (AD 622)",
+      "lat": 24.4672,
+      "lon": 39.6111,
+      "detail": "The Hijra (AD 622) established the first Muslim community and polity."
+    },
+    {
+      "name": "Damascus & Levant (AD 634–638)",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "detail": "Rapid expansion under the Rashidun Caliphate after Muhammad's death in AD 632."
+    },
+    {
+      "name": "Cairo / Egypt (AD 640–642)",
+      "lat": 30.0444,
+      "lon": 31.2357,
+      "detail": "Spread across Egypt and North Africa."
+    },
+    {
+      "name": "Baghdad / Mesopotamia & Persia (AD 637–762)",
+      "lat": 33.3152,
+      "lon": 44.3661,
+      "detail": "Conquest of Sasanian Persia and later Abbasid capital."
+    },
+    {
+      "name": "Córdoba / Iberia (AD 711)",
+      "lat": 37.8882,
+      "lon": -4.7794,
+      "detail": "Western reach across North Africa into Spain under the Umayyad Caliphate."
+    },
+    {
+      "name": "South & Southeast Asia (8th–16th c.)",
+      "lat": 24.86,
+      "lon": 67.01,
+      "detail": "Islam spread via trade and conquest far beyond ethnic Arabs into Pakistan, India, Bangladesh, and Indonesia."
+    }
+  ],
+  "pewPopulation": {
+    "global": "1.9–2.1 billion (roughly 24–25% of world population)",
+    "arabShare": "Only about 20% of the world's Muslims live in the Arab-speaking world; the largest populations are in South and Southeast Asia and sub-Saharan Africa.",
+    "source": "Pew Research Center demographic estimates (c. 2020–2025, rounded).",
+    "countries": [
+      {
+        "rank": 1,
+        "country": "Indonesia",
+        "pop": "~239 million",
+        "region": "Southeast Asia"
+      },
+      {
+        "rank": 2,
+        "country": "Pakistan",
+        "pop": "~227 million",
+        "region": "South Asia"
+      },
+      {
+        "rank": 3,
+        "country": "India",
+        "pop": "~213 million",
+        "region": "South Asia"
+      },
+      {
+        "rank": 4,
+        "country": "Bangladesh",
+        "pop": "~151 million",
+        "region": "South Asia"
+      },
+      {
+        "rank": 5,
+        "country": "Nigeria",
+        "pop": "~120 million",
+        "region": "Sub-Saharan Africa"
+      },
+      {
+        "rank": 6,
+        "country": "Egypt",
+        "pop": "~104 million",
+        "region": "North Africa (Arab world)"
+      },
+      {
+        "rank": 7,
+        "country": "Iran",
+        "pop": "~87 million",
+        "region": "Middle East (Persian)"
+      },
+      {
+        "rank": 8,
+        "country": "Turkey",
+        "pop": "~84 million",
+        "region": "Anatolia / Middle East"
+      }
+    ]
+  },
+  "isaacHeritage": {
+    "intro": "Through Isaac came twin sons Jacob (renamed Israel, Genesis 35:10) and Esau (Edom, Genesis 36:1). Scripture records tribal standards and poetic emblems for Israel's twelve tribes, several of which remain visible in civic heraldry today, alongside peer-reviewed genetic research on the patrilineal Jewish priesthood (Kohanim).",
+    "tribes": [
+      {
+        "tribe": "Judah",
+        "emblem": "Lion's whelp & sceptre",
+        "ref": "Genesis 49:9–10; Revelation 5:5",
+        "evidence": "Scripture",
+        "modern": "Adopted as the official emblem of the City of Jerusalem (1950); also used in Ethiopian Solomonic royal heraldry (Tradition only)."
+      },
+      {
+        "tribe": "Benjamin",
+        "emblem": "Ravening wolf",
+        "ref": "Genesis 49:27",
+        "evidence": "Scripture",
+        "modern": "Historically depicted in synagogue mosaics and stained glass (e.g. Chagall Windows, Jerusalem)."
+      },
+      {
+        "tribe": "Dan",
+        "emblem": "Serpent / scales of judgment",
+        "ref": "Genesis 49:16–17",
+        "evidence": "Scripture",
+        "modern": "Used in traditional Jewish liturgical art representing justice."
+      },
+      {
+        "tribe": "Naphtali",
+        "emblem": "Hind let loose (deer)",
+        "ref": "Genesis 49:21",
+        "evidence": "Scripture",
+        "modern": "Depicted in traditional tribal heraldry and Israeli municipal/postal art."
+      },
+      {
+        "tribe": "Issachar",
+        "emblem": "Strong ass crouching between burdens",
+        "ref": "Genesis 49:14",
+        "evidence": "Scripture",
+        "modern": "Traditional emblem in Jewish tribal art (sometimes paired with sun and moon from 1 Chr 12:32, Tradition only)."
+      },
+      {
+        "tribe": "Zebulun",
+        "emblem": "Haven of ships",
+        "ref": "Genesis 49:13",
+        "evidence": "Scripture",
+        "modern": "Traditional maritime emblem in Israeli coastal art and synagogue iconography."
+      },
+      {
+        "tribe": "Joseph (Ephraim & Manasseh)",
+        "emblem": "Fruitful bough & horns of the ox",
+        "ref": "Genesis 49:22; Deuteronomy 33:17",
+        "evidence": "Scripture",
+        "modern": "Represented by sheaves, vine, or ox in traditional Jewish heraldic art."
+      },
+      {
+        "tribe": "Levi (Priestly Line)",
+        "emblem": "Urim, Thummim & Breastplate of twelve stones",
+        "ref": "Exodus 28:15–30; Numbers 2:17",
+        "evidence": "Scripture",
+        "modern": "The Kohanim (priestly descendants of Aaron, of Levi) still perform the Priestly Blessing (Numbers 6:24–26) in synagogues worldwide (Documented)."
+      }
+    ],
+    "modernSymbols": [
+      {
+        "title": "Numbers 2 Tribal Standards (Camp of Israel)",
+        "evidence": "Scripture",
+        "detail": "Numbers 2:2 commands: 'Every man of the children of Israel shall pitch by his own standard, with the ensign of their father's house.' The four camp divisions marched under the standards of Judah, Reuben, Ephraim, and Dan (Numbers 2:3–31). Scripture does not specify the colors of those banners; later Midrash (Numbers Rabbah 2:7) assigned stone colors and emblems (Tradition only)."
+      },
+      {
+        "title": "Seven-Branched Menorah & Emblem of Israel",
+        "evidence": "Documented",
+        "detail": "Commanded in Exodus 25:31–40 for the Tabernacle and carried in the Temple of Jerusalem. Its appearance was carved in relief on the Arch of Titus in Rome (c. AD 81), and that exact design was adopted in 1949 as the official state emblem of the State of Israel."
+      },
+      {
+        "title": "Lion of Judah & City of Jerusalem Emblem",
+        "evidence": "Documented",
+        "detail": "Rooted in Genesis 49:9 ('Judah is a lion's whelp') and Revelation 5:5 ('the Lion of the tribe of Juda'). Adopted in 1950 as the official civic emblem of the City of Jerusalem, flanked by olive branches."
+      },
+      {
+        "title": "Star of David (Magen David)",
+        "evidence": "Tradition only",
+        "detail": "The six-pointed hexagram is not described in Scripture as David's shield. It became a widespread Jewish communal symbol in medieval Prague (14th–17th centuries) and was adopted on the flag of Israel in 1948."
+      },
+      {
+        "title": "Esau / Edom (Mount Seir & Idumaea)",
+        "evidence": "Documented",
+        "detail": "Esau, twin brother of Jacob, settled in Mount Seir (Genesis 36:1, 8), across southern Jordan and southern Israel. After the Babylonian era, Edomites moved westward into southern Judea (Idumaea). Around 125 BC, John Hyrcanus absorbed Idumaea into Judea (Josephus, Antiquities 13.257–258); Herod the Great was of Idumaean descent. No separate modern Edomite nation exists today."
+      }
+    ],
+    "genetics": {
+      "heading": "Documented Genetic Findings: The Kohanim (Priestly Line of Aaron)",
+      "evidence": "Documented",
+      "caveat": "Genetic studies measure statistical Y-chromosome patterns across populations, not individual biblical genealogies. These peer-reviewed findings are reported strictly as the authors published them, with no ethnic stereotypes and no overclaiming.",
+      "studies": [
+        {
+          "citation": "Skorecki, K., Selig, S., Blazer, S. et al. (1997). 'Y chromosomes of Jewish priests.' Nature 385, 32.",
+          "finding": "Reported a statistically significant difference in Y-chromosome haplotype frequencies between self-identified Jewish priests (Kohanim — traditionally patrilineal descendants of Aaron, great-grandson of Levi, son of Jacob, son of Isaac) and lay Jewish men, consistent across both Ashkenazi and Sephardi communities."
+        },
+        {
+          "citation": "Thomas, M. G., Skorecki, K., Ben-Ami, H. et al. (1998). 'Origins of Old Testament priests.' Nature 394, 138–140.",
+          "finding": "Defined a 6-marker Y-STR signature termed the 'Cohen Modal Haplotype' (CMH), observed at markedly higher frequency among both Ashkenazi and Sephardi Kohanim than among non-priest Jewish populations."
+        },
+        {
+          "citation": "Hammer, M. F., Behar, D. M., Karafet, T. M. et al. (2009). 'Extended Y chromosome haplotypes resolve multiple and unique lineages of the Jewish priesthood.' Human Genetics 126, 707–717.",
+          "finding": "Analyzed 215 Kohanim from diverse Jewish communities at higher Y-SNP/STR resolution. Found that 46.1% of sampled Kohanim share a single extended lineage within haplogroup J1a2b (J-P58, the 'extended Cohen Modal Haplotype'), with an estimated time to most recent common ancestor of roughly 3,200 ± 1,100 years ago — while also showing that Kohanim descend from multiple distinct patrilineal founders rather than one universal ancestor."
+        }
+      ]
+    }
+  },
+  "islamicView": {
+    "intro": "Islam honors both Ishmael (Ismail) and Isaac (Ishaq) as prophets and presents itself as the restoration of Abraham's (Ibrahim's) pure monotheism. Historically, Islam arose in 7th-century Arabia under Muhammad (c. AD 570–632) in Mecca and Medina. All Quran quotations below use the public-domain 1930 translation by Marmaduke Pickthall.",
+    "evidence": "Tradition only",
+    "quoteRef": "Quran 2:125–127 (Pickthall, 1930 — Public Domain)",
+    "quote": "And when We made the House (at Makka) a resort for mankind and sanctuary, (saying): Take as your place of worship the place where Abraham stood (to pray). And We imposed a duty upon Abraham and Ishmael, (saying): Purify My house for those who go around and those who meditate therein and those who bow down and prostrate themselves (in worship). ... And when Abraham and Ishmael were raising the foundations of the House, (Abraham prayed): Our Lord! Accept from us (this duty). Lo! Thou, only Thou, art the Hearer, the Knower.",
+    "note": "In Genesis 22 (KJV), the son offered on Mount Moriah is explicitly named as Isaac ('Take now thy son, thine only son Isaac,' Gen 22:2). In Islamic tradition (tafsir on Surah 37:100–113), the unnamed son is generally identified as Ishmael.",
+    "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mecca-kaaba-1910.webp",
+    "caption": "Mecca and the Kaaba, c. 1910 — Library of Congress Matson Collection (Public Domain)."
+  },
+  "comparison": [
+    {
+      "topic": "A. Nature of God / Unity",
+      "bibleTitle": "Bible (KJV) — Triune God",
+      "biblePoints": [
+        "One God existing eternally as Father, Son, and Holy Spirit.",
+        "Deuteronomy 6:4: \"Hear, O Israel: The LORD our God is one LORD.\"",
+        "Matthew 28:19: \"{{Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost:}}\"",
+        "John 1:1, 14: \"In the beginning was the Word, and the Word was with God, and the Word was God. ... And the Word was made flesh, and dwelt among us.\"",
+        "1 John 5:7 (KJV): \"For there are three that bear record in heaven, the Father, the Word, and the Holy Ghost: and these three are one.\""
+      ],
+      "quranTitle": "Quran (Pickthall 1930) — Absolute Unitarian Oneness (Tawhid)",
+      "quranPoints": [
+        "Indivisible unitarian oneness; rejects any plurality, partners, or begetting.",
+        "Surah 112:1–4: \"Say: He is Allah, the One! Allah, the eternally Besought of all! He begetteth not nor was begotten. And there is none comparable unto Him.\"",
+        "Surah 5:73: \"They surely disbelieve who say: Lo! Allah is the third of three; when there is no Allah save the One Allah.\""
+      ]
+    },
+    {
+      "topic": "B. Jesus Christ",
+      "bibleTitle": "Bible (KJV) — Eternal Son of God & Savior",
+      "biblePoints": [
+        "Fully God and fully man, the Word incarnate, who died for sins and rose again (1 Corinthians 15:3–4).",
+        "John 3:16: \"{{For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.}}\"",
+        "John 20:28: Thomas answered and said unto him, \"My Lord and my God.\"",
+        "Colossians 2:9: \"For in him dwelleth all the fulness of the Godhead bodily.\""
+      ],
+      "quranTitle": "Quran (Pickthall 1930) — Messenger Only, Not Divine",
+      "quranPoints": [
+        "Honors Jesus (Isa) as a virgin-born prophet and messenger, but explicitly denies his deity and sonship.",
+        "Surah 5:72: \"They surely disbelieve who say: Lo! Allah is the Messiah, son of Mary. ... Lo! whoso ascribeth partners unto Allah, for him Allah hath forbidden paradise.\"",
+        "Surah 5:75: \"The Messiah, son of Mary, was no other than a messenger, messengers (the like of whom) had passed away before him.\"",
+        "Surah 19:88, 92: \"And they say: The Beneficent hath taken unto Himself a son. ... When it is not meet for (the Majesty of) the Beneficent that He should choose a son.\""
+      ]
+    },
+    {
+      "topic": "C. Relationship with Humanity & Salvation",
+      "bibleTitle": "Bible (KJV) — Grace Through Faith in Christ",
+      "biblePoints": [
+        "God is personal, relational, and love (1 John 4:8, 16); He entered human history to redeem sinners (Romans 5:8).",
+        "John 17:3: \"{{And this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent.}}\"",
+        "Ephesians 2:8–9: \"For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.\""
+      ],
+      "quranTitle": "Quran (Pickthall 1930) — Submission, Faith & Deeds",
+      "quranPoints": [
+        "Allah is utterly transcendent and does not become incarnate or enter a Father-Son relationship.",
+        "Salvation centers on submission (Islam), faith in Allah and His messengers, righteous works, and avoiding shirk (associating partners with Allah).",
+        "Rejects an atoning death of a divine Son."
+      ]
+    }
+  ],
+  "conclusion": [
+    "Scripture separates the covenant line of promise (Isaac → Jacob/Israel → Christ) from the line of Ishmael (blessed to become a great nation through twelve princes, yet outside the covenant of promise).",
+    "Ancient records document several Ishmaelite-linked peoples and oases across northern Arabia, Jordan, and Syria (Kedar, Tema/Tayma, Dumah/Dumat al-Jandal, Adbeel, Nabaiati), while later Arab tradition links the northern Adnanites to Ishmael through Kedar.",
+    "Islam arose historically in 7th-century Arabia and expanded globally far beyond ethnic Arabs; today roughly 80% of the world's ~2 billion Muslims live outside the Arab-speaking world.",
+    "Comparing the primary texts directly (KJV and Pickthall 1930), the triune God of the Bible who revealed Himself in Jesus Christ and the unitarian Allah of the Quran who denies Christ's deity and sonship are irreconcilable descriptions. According to the texts themselves, they are not the same."
+  ],
+  "timeline": [
+    {
+      "date": "c. 2080 BC",
+      "title": "Birth of Ishmael",
+      "place": "Hebron (Mamre)",
+      "lat": 31.524,
+      "lon": 35.11,
+      "evidence": "Scripture",
+      "ref": "Genesis 16:11–16",
+      "text": "Hagar bears Ishmael when Abraham is 86 years old."
+    },
+    {
+      "date": "c. 2066 BC",
+      "title": "Birth of Isaac & Covenant Confirmed",
+      "place": "Beersheba / Gerar",
+      "lat": 31.252,
+      "lon": 34.791,
+      "evidence": "Scripture",
+      "ref": "Genesis 17:19–21; 21:1–5",
+      "text": "Sarah bears Isaac when Abraham is 100; God establishes His everlasting covenant with Isaac and promises Ishmael twelve princes."
+    },
+    {
+      "date": "c. 2063 BC",
+      "title": "Hagar & Ishmael Sent to Beersheba & Paran",
+      "place": "Wilderness of Paran",
+      "lat": 30.15,
+      "lon": 34.15,
+      "evidence": "Scripture",
+      "ref": "Genesis 21:14–21",
+      "text": "God preserves Ishmael in the desert; he grows up in Paran and marries an Egyptian woman."
+    },
+    {
+      "date": "c. 2050 BC",
+      "title": "Offering on Mount Moriah",
+      "place": "Mount Moriah (Jerusalem)",
+      "lat": 31.778,
+      "lon": 35.235,
+      "evidence": "Scripture",
+      "ref": "Genesis 22:1–14",
+      "text": "God tests Abraham with Isaac and provides a ram in his place."
+    },
+    {
+      "date": "c. 1991 BC",
+      "title": "Burial of Abraham & Twelve Princes",
+      "place": "Hebron / Northern Arabia",
+      "lat": 31.524,
+      "lon": 35.11,
+      "evidence": "Scripture",
+      "ref": "Genesis 25:9–18",
+      "text": "Isaac and Ishmael bury Abraham together. Ishmael's twelve sons dwell from Havilah unto Shur."
+    },
+    {
+      "date": "c. 1950 BC",
+      "title": "Jacob (Israel) & Esau (Edom)",
+      "place": "Mount Seir (Edom)",
+      "lat": 30.328,
+      "lon": 35.444,
+      "evidence": "Scripture",
+      "ref": "Genesis 35–36",
+      "text": "Jacob fathers the twelve tribes of Israel; Esau settles in Mount Seir (southern Jordan/Israel)."
+    },
+    {
+      "date": "8th–6th c. BC",
+      "title": "Assyrian & Babylonian Records of Kedar, Adbeel, Dumah & Tema",
+      "place": "Tayma & Syrian Desert",
+      "lat": 27.63,
+      "lon": 38.54,
+      "evidence": "Documented",
+      "ref": "Isaiah 21:14; 60:7; Assyrian Annals",
+      "text": "Tiglath-Pileser III, Assurbanipal, and Nabonidus record Qedar, Idibi'il, Adummatu (Dumat al-Jandal), and Tayma."
+    },
+    {
+      "date": "4th c. BC–AD 106",
+      "title": "Nabataean Kingdom at Petra",
+      "place": "Petra, Jordan",
+      "lat": 30.3285,
+      "lon": 35.4444,
+      "evidence": "Documented",
+      "ref": "Josephus, Antiquities 1.221 (link to Nebajoth disputed)",
+      "text": "The Nabataeans carve Petra and dominate incense trade routes until Rome annexes the kingdom in AD 106."
+    },
+    {
+      "date": "c. AD 50",
+      "title": "Paul's Allegory of the Two Covenants",
+      "place": "Galatia / Jerusalem",
+      "lat": 31.778,
+      "lon": 35.235,
+      "evidence": "Scripture",
+      "ref": "Galatians 4:22–31",
+      "text": "Paul contrasts Hagar/Ishmael (bondage under law) with Sarah/Isaac (promise and freedom in Christ)."
+    },
+    {
+      "date": "AD 570–632",
+      "title": "Rise of Islam in Arabia",
+      "place": "Mecca & Medina",
+      "lat": 21.4225,
+      "lon": 39.8262,
+      "evidence": "Documented",
+      "ref": "Quran 2:125–127 (Pickthall 1930)",
+      "text": "Muhammad preaches Islam in Mecca and Medina; Islamic tradition links northern Arabs and the Kaaba to Abraham and Ishmael."
+    },
+    {
+      "date": "AD 632–750+",
+      "title": "Expansion of Islam Beyond Arabia",
+      "place": "Damascus, Cairo, Baghdad, Córdoba",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "evidence": "Documented",
+      "ref": "Historical chronicles",
+      "text": "Islam expands across the Levant, Egypt, Persia, North Africa, Iberia, and later South and Southeast Asia."
+    },
+    {
+      "date": "Today (2020s)",
+      "title": "Modern Nations & Documented Heritage",
+      "place": "Middle East & Global",
+      "lat": 28.5,
+      "lon": 39.5,
+      "evidence": "Documented",
+      "ref": "Pew Research Center; Hammer et al. 2009",
+      "text": "Ancient oases (Petra, Tayma, Dumat al-Jandal) remain in Jordan and Saudi Arabia; Jerusalem and Israel bear Judah's Lion and the Menorah; ~2B Muslims live globally (~20% in Arab nations)."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/hebron-mamre.webp",
+      "title": "Abraham's Oak at Hebron (Mamre)",
+      "ref": "Genesis 18:1; 25:9",
+      "caption": "Historic photograph of the traditional Oak of Mamre near Hebron, c. 1898.",
+      "credit": "Library of Congress Matson Collection (item 2019697623, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/beersheba-well.webp",
+      "title": "Ancient Well at Beersheba",
+      "ref": "Genesis 21:14, 31",
+      "caption": "Shepherds drawing water at an old stone well in Beersheba, c. 1898.",
+      "credit": "Library of Congress Matson Collection (item 2019698248, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/wilderness-shur-paran.webp",
+      "title": "Wilderness of Shur Toward Paran",
+      "ref": "Genesis 16:7; 21:21; 25:18",
+      "caption": "Desert landscape on the way to Sinai along the ancient Shur frontier, c. 1900.",
+      "credit": "Library of Congress Matson Collection (item 2019695634, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mount-moriah-jerusalem.webp",
+      "title": "Jerusalem Temple Area (Mount Moriah)",
+      "ref": "Genesis 22:2; 2 Chronicles 3:1",
+      "caption": "View across the Temple area in Jerusalem, 1934.",
+      "credit": "Library of Congress Matson Collection (item 2019694535, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/petra-khazneh.webp",
+      "title": "Petra — Temple of el-Khazneh",
+      "ref": "Isaiah 60:7 (Nebajoth link disputed)",
+      "caption": "Rock-cut facade at Petra in southern Jordan, capital of the ancient Nabataeans, c. 1898.",
+      "credit": "Library of Congress Matson Collection (item 2019698254, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/petra-siq-edom.webp",
+      "title": "The Siq Gorge in Mount Seir (Edom)",
+      "ref": "Genesis 36:8",
+      "caption": "Sandstone canyon leading into Petra in the mountains of ancient Edom, c. 1898.",
+      "credit": "Library of Congress Matson Collection (item 2019698251, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/arabian-desert-tents.webp",
+      "title": "Pastoral Desert Tents & Camels",
+      "ref": "Isaiah 60:7; Jeremiah 49:28–29",
+      "caption": "Bedouin riders on camels beside desert tents in Jordan, 1934.",
+      "credit": "Library of Congress Prints & Photographs (item 2007682814, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/desert-caravan-camel.webp",
+      "title": "Sinai Desert Camel Caravan",
+      "ref": "Job 6:19; Isaiah 21:14",
+      "caption": "Camel and traveler in the rocky desert toward Sinai, c. 1900.",
+      "credit": "Library of Congress Matson Collection (item 2019695797, Public Domain)"
+    },
+    {
+      "src": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mecca-kaaba-1910.webp",
+      "title": "Mecca & the Kaaba (c. 1910)",
+      "ref": "Quran 2:125–127 (Pickthall 1930)",
+      "caption": "Historic photograph of the Kaaba in Mecca, c. 1910.",
+      "credit": "Library of Congress Matson Collection (item 2019694960, Public Domain)"
+    }
+  ],
+  "sources": [
+    {
+      "name": "King James Version (KJV, 1769)",
+      "rights": "Public Domain",
+      "url": "https://www.gutenberg.org/ebooks/10",
+      "note": "Primary Scripture text for Genesis 16–36, Exodus 25–28, Numbers 2 & 6, Deuteronomy 6 & 33, Isaiah 21 & 60, Jeremiah 49, Matthew 28, John 1, 3, 17, 20, Galatians 4, Ephesians 2, Colossians 2, 1 John 4–5, Revelation 5."
+    },
+    {
+      "name": "Marmaduke Pickthall, The Meaning of the Glorious Koran (1930)",
+      "rights": "Public Domain",
+      "url": "https://www.gutenberg.org/ebooks/67652",
+      "note": "Sole English Quran translation used for comparison (Surah 2:125–127, 5:72–75, 19:88–92, 112:1–4)."
+    },
+    {
+      "name": "Flavius Josephus, Antiquities of the Jews (Whiston 1737)",
+      "rights": "Public Domain",
+      "url": "https://www.gutenberg.org/ebooks/2848",
+      "note": "Antiquities 1.214–221 (Ishmael's sons) and 13.257–258 (Idumaea)."
+    },
+    {
+      "name": "International Standard Bible Encyclopedia (ISBE, 1915) & Encyclopaedia Britannica (1911)",
+      "rights": "Public Domain",
+      "url": "https://archive.org/",
+      "note": "Historical reference for Ishmael's twelve sons and Assyrian records."
+    },
+    {
+      "name": "Pew Research Center — Global Religious Landscape & Muslim Population Estimates",
+      "rights": "Cited demographic data",
+      "url": "https://www.pewresearch.org/",
+      "note": "Global Muslim population (~1.9–2.1B, top 8 countries, ~20% Arab-world share)."
+    },
+    {
+      "name": "Skorecki et al. (1997) Nature 385:32; Thomas et al. (1998) Nature 394:138–140; Hammer et al. (2009) Human Genetics 126:707–717",
+      "rights": "Peer-reviewed published studies (cited)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19669163/",
+      "note": "Y-chromosome haplotype studies of the Kohanim (Jewish priestly line)."
+    },
+    {
+      "name": "Library of Congress — G. Eric and Edith Matson Photograph Collection & Prints and Photographs Division",
+      "rights": "Public Domain (No known restrictions on publication)",
+      "url": "https://www.loc.gov/collections/matson-photographs/",
+      "note": "9 historic photographs: LOC items 2019697623 (Hebron), 2019698248 (Beersheba), 2019695634 (Shur), 2019694535 (Jerusalem/Moriah), 2019698254 (Petra Khazneh), 2019698251 (Petra Siq/Edom), 2007682814 (Bedouin tents/camels), 2019695797 (Sinai camel), 2019694960 (Mecca/Kaaba c. 1910)."
+    }
+  ]
+}
