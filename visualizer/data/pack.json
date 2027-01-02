@@ -1,12 +1,9 @@
 {
   "name": "downtime-data",
   "version": 1,
-  "built": "2026-11-21T22:13:03.385Z",
+  "built": "2027-01-02T08:50:32.443Z",
   "datasets": [
-    "websdr",
-    "gpsjam",
-    "conflicts",
-    "catalog"
+    "streams"
   ],
   "offline": true
 }
