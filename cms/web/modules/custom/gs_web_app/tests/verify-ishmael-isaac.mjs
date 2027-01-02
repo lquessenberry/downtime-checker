@@ -86,7 +86,7 @@ async function run() {
         await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 25000 });
       }
       async function verifyCards(container, where) {
-        await container.waitFor({ timeout: 20000 });
+        await container.waitFor({ state: 'attached', timeout: 20000 });
         await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 20000 });
         const info = await container.evaluate(el => {
           const prev = el.previousElementSibling;
