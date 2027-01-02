@@ -6,7 +6,7 @@
   'use strict';
 
   var STUDY_ID = 'bp-ishmael-isaac'; // Legacy shared dataset and bookmark.
-  var ASSET_VERSION = '1.0.3';
+  var ASSET_VERSION = '1.0.4';
   var DATA_URL = '/modules/custom/gs_web_app/assets/globalbiblehistory/data/ishmael-isaac.json';
   var IMG_BASE = '/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/';
   var dataCache = null;
@@ -685,15 +685,35 @@
   }
   }
 
+  function mapOptions() {
+    return { scrollWheelZoom: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false };
+  }
+
+  function refreshMap(map, delay) {
+    setTimeout(function () {
+      if (!map._mapPane || !document.documentElement.contains(map.getContainer())) return;
+      map.invalidateSize({ animate: false });
+    }, delay);
+  }
+
+  function disposeStudyMaps() {
+    if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    Object.keys(maps).forEach(function (key) {
+      var map = maps[key];
+      maps[key] = null;
+      if (map) {
+        try { map.stop(); } catch (e) {}
+        try { map.remove(); } catch (e) {}
+      }
+    });
+  }
+
   function mountStudy(d) {
     var root = document.getElementById('ii-study-root');
     if (!root) return;
 
     // Clean up prior maps/timers if re-rendered
-    if (playTimer) { clearInterval(playTimer); playTimer = null; }
-    if (maps.migration) { try { maps.migration.remove(); } catch (e) {} maps.migration = null; }
-    if (maps.today) { try { maps.today.remove(); } catch (e) {} maps.today = null; }
-    if (maps.isaac) { try { maps.isaac.remove(); } catch (e) {} maps.isaac = null; }
+    disposeStudyMaps();
     var oldPopup = document.getElementById('ii-popup-backdrop');
     if (oldPopup) oldPopup.remove();
     playIndex = 0;
@@ -738,7 +758,7 @@
       }
       var activeMap = maps.migration || maps.isaac || maps.today;
       if (activeMap && step.lat != null && step.lon != null) {
-        activeMap.flyTo([step.lat, step.lon], 5, { duration: 0.6 });
+        activeMap.setView([step.lat, step.lon], 5, { animate: false });
       }
     }
     root.querySelectorAll('[data-ii-step]').forEach(function (btn) {
@@ -772,7 +792,7 @@
 
     var isaacEl = document.getElementById('ii-isaac-map');
     if (isaacEl) {
-      maps.isaac = L.map(isaacEl, { scrollWheelZoom: false });
+      maps.isaac = L.map(isaacEl, mapOptions());
       addDarkTiles(L, maps.isaac);
       var isaacPoints = [];
       d.timeline.forEach(function (step) {
@@ -782,13 +802,13 @@
           .addTo(maps.isaac);
       });
       maps.isaac.fitBounds(isaacPoints, { padding: [30, 30], maxZoom: 8 });
-      setTimeout(function () { if (maps.isaac) maps.isaac.invalidateSize(); }, 150);
+      refreshMap(maps.isaac, 150);
     }
 
     // Map 1: Migration Map of Ishmael's 12 Sons
     var migEl = document.getElementById('ii-migration-map');
     if (migEl) {
-      var m1 = L.map(migEl, { scrollWheelZoom: false }).setView([30.4, 38.0], 6);
+      var m1 = L.map(migEl, mapOptions()).setView([30.4, 38.0], 6);
       maps.migration = m1;
       addDarkTiles(L, m1);
 
@@ -841,18 +861,18 @@
             if (Number(k) === num) sonLayers[k].grp.addTo(m1);
             else m1.removeLayer(sonLayers[k].grp);
           });
-          m1.flyTo([son.lat, son.lon], 7, { duration: 0.5 });
+          m1.setView([son.lat, son.lon], 7, { animate: false });
           sonLayers[num].mk.openPopup();
         });
       });
 
-      setTimeout(function () { m1.invalidateSize(); }, 150);
+      refreshMap(m1, 150);
     }
 
     // Map 2: Where Ishmael's Descendants Are Today + Post-632 AD Spread of Islam
     var todayEl = document.getElementById('ii-today-map');
     if (todayEl) {
-      var m2 = L.map(todayEl, { scrollWheelZoom: false }).setView([29.5, 39.5], 5);
+      var m2 = L.map(todayEl, mapOptions()).setView([29.5, 39.5], 5);
       maps.today = m2;
       addDarkTiles(L, m2);
 
@@ -902,7 +922,7 @@
         });
       });
 
-      setTimeout(function () { m2.invalidateSize(); }, 180);
+      refreshMap(m2, 180);
     }
 
     // Auto-start Play in 2D if opened with &play=1
@@ -1090,7 +1110,12 @@
     var mainEl = document.getElementById('main');
     if (!mainEl) return;
     enhanceCards(mainEl);
-    new MutationObserver(function () { enhanceCards(mainEl); })
+    new MutationObserver(function () {
+      if (!document.getElementById('ii-study-root') && (maps.migration || maps.today || maps.isaac || playTimer)) {
+        disposeStudyMaps();
+      }
+      enhanceCards(mainEl);
+    })
       .observe(mainEl, { childList: true, subtree: true });
   });
 
