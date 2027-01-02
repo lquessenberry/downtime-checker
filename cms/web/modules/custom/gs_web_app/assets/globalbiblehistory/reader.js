@@ -1603,6 +1603,11 @@ async function searchPage(q,token){
 /* ---------- Routing and rendering ---------- */
 function parseHash(){
  const h=location.hash.slice(1);
+ if(new URLSearchParams(h).get('layer')==='bp-ishmael-isaac'){
+  const legacy=new URLSearchParams(h);legacy.set('layer','bp-isaac-son-of-promise');
+  history.replaceState(history.state,'',location.pathname+location.search+'#'+legacy.toString());
+  return parseHash();
+ }
  if(!h||h==='home')return {route:'home'};
  const q=new URLSearchParams(h);
  if(q.has('layer'))return {route:'layer',id:q.get('layer'),cat:q.get('cat'),entry:q.get('entry')};

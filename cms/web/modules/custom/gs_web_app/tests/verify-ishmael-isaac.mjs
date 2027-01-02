@@ -8,129 +8,281 @@ const BASE = process.env.GS_TEST_URL || 'http://127.0.0.1';
 const SHOTS = process.env.GS_SHOTS_DIR || '';
 const USER = process.env.GS_TEST_USER || '';
 const PASS = process.env.GS_TEST_PASS || '';
-
+const OVERRIDE = process.env.GS_OVERRIDE_DIR || '';
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
-async function loginIfNeeded(page) {
-  if (!USER || !PASS) return;
-  await page.goto(BASE + '/user/login', { waitUntil: 'domcontentloaded', timeout: 45000 });
-  if (await page.locator('#edit-name').count()) {
-    await page.fill('#edit-name', USER);
-    await page.fill('#edit-pass', PASS);
-    await Promise.all([
-      page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {}),
-      page.click('#edit-submit'),
-    ]);
+const studies = [
+  {
+    id: 'bp-isaac-son-of-promise', name: 'Isaac — Son of Promise', slug: 'isaac',
+    required: ['Birth of Isaac', 'Genesis 22', 'Jacob and Esau', 'Twelve Tribes', 'Idumaea', 'Numbers 2', 'Lion of Judah', 'Cohen Modal Haplotype'],
+    sections: ['ii-sec-biblical', 'ii-sec-isaac-heritage', 'ii-sec-timeline', 'ii-sec-gallery'],
+    maps: ['ii-isaac-map'],
+  },
+  {
+    id: 'bp-ishmael-twelve-princes', name: 'Ishmael — Father of Twelve Princes', slug: 'ishmael',
+    required: ['Migration Map', 'Twelve Sons', 'Where Ishmael’s Descendants Are Today', 'Wilderness of Paran', 'Havilah', 'Shur'],
+    sections: ['ii-sec-biblical', 'ii-sec-migration', 'ii-sec-places', 'ii-sec-today', 'ii-sec-timeline', 'ii-sec-gallery'],
+    maps: ['ii-migration-map', 'ii-today-map'],
+  },
+  {
+    id: 'bp-god-bible-vs-allah', name: 'God of the Bible vs. Allah', slug: 'comparison',
+    required: ['Islam', 'Pickthall', 'Post-632 AD Spread of Islam', 'Pew Research Center'],
+    sections: ['ii-sec-islam', 'ii-sec-compare', 'ii-sec-islam-map', 'ii-sec-pew', 'ii-sec-timeline', 'ii-sec-gallery'],
+    maps: ['ii-today-map'],
+  },
+];
+
+const browser = await chromium.launch({ headless: true, executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const failures = [];
+const check = (ok, message) => { if (!ok) failures.push(message); };
+let cookies = null;
+
+async function run() {
+  const phone = process.env.GS_VIEWPORTS || 'desktop,phone';
+  const all = {
+    desktop: { viewport: { width: 1920, height: 1080 } },
+    laptop: { viewport: { width: 1366, height: 768 } },
+    phone: { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
+  };
+  for (const mode of phone.split(',')) {
+    const ctx = await browser.newContext(all[mode]);
+    const page = await ctx.newPage();
+    const label = mode + ': ';
+    try {
+      if (OVERRIDE) {
+        await page.route('**/modules/custom/gs_web_app/assets/globalbiblehistory/**', async route => {
+          const u = new URL(route.request().url());
+          const rel = u.pathname.split('/modules/custom/gs_web_app/')[1];
+          const candidates = [path.join(OVERRIDE, rel), process.env.GS_OVERRIDE_FALLBACK ? path.join(process.env.GS_OVERRIDE_FALLBACK, rel) : ''].filter(Boolean);
+          const file = candidates.find(f => fs.existsSync(f) && fs.statSync(f).isFile());
+          if (!file) return route.continue();
+          const type = { '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp' }[path.extname(file)] || 'application/octet-stream';
+          return route.fulfill({ status: 200, contentType: type, body: fs.readFileSync(file) });
+        });
+      }
+      page.on('pageerror', e => failures.push(label + 'page error: ' + e.message));
+      let appUrl = BASE + '/app/?brand_preview=globalbiblehistory.app';
+      if (cookies) await ctx.addCookies(cookies);
+      else if (USER && PASS) {
+        await page.goto(BASE + '/user/login', { waitUntil: 'domcontentloaded', timeout: 45000 });
+        if (await page.locator('#edit-name').count()) {
+          await page.fill('#edit-name', USER);
+          await page.fill('#edit-pass', PASS);
+          await Promise.all([
+            page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {}),
+            page.click('#edit-submit'),
+          ]);
+        }
+      }
+      if (process.env.GS_SITE_SWITCH === '1') {
+        await page.goto(BASE + '/_dev/site/globalbiblehistory.app', { waitUntil: 'domcontentloaded' });
+        appUrl = BASE + '/app/';
+      }
+      cookies = await ctx.cookies();
+
+      const featured = () => page.locator('#main section.home-section').filter({ has: page.locator('h2', { hasText: 'Featured Prophecy Studies' }) }).locator('.features');
+      async function home() {
+        await page.goto(appUrl + '#home', { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 25000 });
+      }
+      async function verifyCards(container, where) {
+        await container.waitFor({ timeout: 20000 });
+        await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 20000 });
+        const info = await container.evaluate(el => {
+          const prev = el.previousElementSibling;
+          const grouped = prev && prev.classList.contains('ii-mobile-group') ? Array.from(prev.children) : [];
+          return {
+            legacy: !!(el.querySelector('[href*="#layer=bp-ishmael-isaac"]') || (grouped.length && prev.querySelector('[href*="#layer=bp-ishmael-isaac"]'))),
+            cards: grouped.concat(Array.from(el.querySelectorAll(':scope > .feature'))).slice(0, 3).map(c => ({
+              id: c.dataset.iiCardId,
+              title: c.querySelector('h3')?.textContent.trim(),
+              text: c.innerText,
+              image: c.querySelector('img')?.getAttribute('src'),
+            })),
+          };
+        });
+        check(!info.legacy, label + where + ' still has the combined card');
+        check(JSON.stringify(info.cards.map(c => c.id)) === JSON.stringify(studies.map(s => s.id)), label + where + ' order: ' + JSON.stringify(info.cards.map(c => c.title)));
+        studies.forEach((s, i) => {
+          const c = info.cards[i] || {};
+          check(c.title === s.name, label + where + ' wrong title for ' + s.id);
+          check(!/Read study/i.test(c.text || ''), label + where + ' Read study remains on ' + s.id);
+          for (const action of ['Play in 2D', 'Open in 3D', 'Launch Presentation']) {
+            check((c.text || '').includes(action), label + where + ' ' + s.id + ' missing ' + action);
+          }
+        });
+        const images = info.cards.map(c => c.image);
+        check(images.every(Boolean) && new Set(images).size === 3, label + where + ' card images are not unique');
+      }
+
+      await home();
+      await verifyCards(featured(), 'Featured Prophecy Studies');
+      if (SHOTS && mode === 'phone') {
+        const group = page.locator('#main .ii-mobile-group');
+        check(await group.locator('.feature').count() === 3, label + 'phone group missing cards');
+        await group.locator('img').evaluateAll(imgs => Promise.all(imgs.map(i => {
+          i.loading = 'eager';
+          return i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; });
+        })));
+        await group.scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => {
+          const imgs = Array.from(document.querySelectorAll('#main .ii-mobile-group img'));
+          return imgs.length === 3 && imgs.every(i => i.complete && i.naturalWidth > 0);
+        }, null, { timeout: 15000 });
+        await page.waitForTimeout(800);
+        const box = await group.evaluate(el => {
+          const section = el.closest('section');
+          const h = section.querySelector('h2').getBoundingClientRect();
+          const g = el.getBoundingClientRect();
+          return { x: 0, y: Math.max(0, h.top + scrollY - 10), width: window.innerWidth, height: g.bottom - h.top + 22 };
+        });
+        await page.screenshot({ path: path.join(SHOTS, 'featured-three-cards-phone-412.png'), clip: box, fullPage: true });
+        check(!(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 4)), label + 'home horizontal overflow');
+      }
+      if (SHOTS && mode === 'desktop') {
+        await featured().scrollIntoViewIfNeeded();
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: path.join(SHOTS, '01-frontpage-card-1920.png') });
+      }
+
+      for (const s of studies) {
+        await page.goto('about:blank');
+        await home();
+        await page.locator('#main section.home-section .feature[data-ii-card-id="' + s.id + '"] h3').click();
+        await page.waitForSelector('#ii-study-root[data-ii-study="' + s.id + '"]', { timeout: 20000 });
+        await page.waitForTimeout(700);
+        check((await page.title()).startsWith(s.name), label + s.id + ' wrong page title: ' + await page.title());
+        check(await page.locator('#ii-popup-backdrop').count() === 0, label + s.id + ' opened as a popup');
+
+        const result = await page.evaluate(async () => {
+          const root = document.getElementById('ii-study-root');
+          const imgs = Array.from(root.querySelectorAll('img'));
+          imgs.forEach(i => { i.loading = 'eager'; });
+          await Promise.race([
+            Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; }))),
+            new Promise(r => setTimeout(r, 10000)),
+          ]);
+          return {
+            text: root.innerText,
+            sections: Array.from(root.querySelectorAll(':scope > section')).map(e => e.id),
+            links: Array.from(root.querySelectorAll('.ii-related')).slice(0, 1).flatMap(n => Array.from(n.querySelectorAll('a')).map(a => a.getAttribute('href'))),
+            images: imgs.length,
+            broken: imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 4,
+            globe: Array.from(root.querySelectorAll('#ii-study-root a, a')).filter(a => (a.getAttribute('href') || '').startsWith('/app/globe/')).map(a => a.getAttribute('href')),
+          };
+        });
+        check(JSON.stringify(result.sections) === JSON.stringify(s.sections), label + s.id + ' sections: ' + result.sections.join(','));
+        for (const text of s.required) check(result.text.toLowerCase().includes(text.toLowerCase()), label + s.id + ' missing text: ' + text);
+        const others = studies.filter(o => o.id !== s.id).map(o => '#layer=' + o.id);
+        check(JSON.stringify([...result.links].sort()) === JSON.stringify([...others].sort()), label + s.id + ' related links incorrect');
+        check(result.images >= 3 && result.broken.length === 0, label + s.id + ' broken or missing images: ' + JSON.stringify(result.broken) + ' total ' + result.images);
+        check(!result.overflow, label + s.id + ' horizontal overflow');
+        check(result.globe.some(h => new URL(h, BASE).searchParams.get('layer') === s.id), label + s.id + ' 3D link incorrect');
+        if (s.slug !== 'comparison') check(!result.text.includes('Muslim Population Today — Pew'), label + s.id + ' contains Pew section');
+        if (s.slug === 'comparison') {
+          const red = await page.locator('#ii-study-root .ii-red').count();
+          check(red >= 3, label + 'Expected >= 3 red-letter Christ passages, got ' + red);
+        } else {
+          check(await page.locator('#ii-family-tree').count() === 1, label + s.id + ' missing family tree');
+        }
+        for (const id of s.maps) {
+          await page.locator('#' + id).scrollIntoViewIfNeeded();
+          await page.waitForSelector('#' + id + ' .leaflet-pane', { state: 'attached', timeout: 10000 });
+        }
+        check(await page.locator('#ii-study-root [data-today-mode]').count() === 0, label + s.id + ' still combines today and Islam maps');
+
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(500);
+        if (SHOTS && mode === 'desktop') await page.screenshot({ path: path.join(SHOTS, s.slug + '-page-top-1920.png') });
+
+        await page.click('#ii-next-step');
+        check(/Step \d+\//.test(await page.locator('#ii-play-status').innerText()), label + s.id + ' timeline step failed');
+        await page.click('#ii-play-2d');
+        check(/Pause/.test(await page.locator('#ii-play-2d').innerText()), label + s.id + ' Play in 2D failed');
+        await page.click('#ii-play-2d');
+
+        await page.locator('#ii-study-root [data-ii-photo]').first().click();
+        await page.waitForSelector('#ii-popup-backdrop .ii-popup', { timeout: 5000 });
+        check(await page.locator('#ii-popup-backdrop .ii-popup-resize').count() === 1, label + s.id + ' popup resize missing');
+        await page.click('#ii-popup-backdrop [data-ii-ctl="full"]');
+        check(await page.locator('#ii-popup-backdrop .ii-popup.is-fullscreen').count() === 1, label + s.id + ' popup fullscreen failed');
+        await page.click('#ii-popup-backdrop [data-ii-ctl="min"]');
+        check(await page.locator('#ii-popup-backdrop .ii-popup.is-minimized').count() === 1, label + s.id + ' popup minimize failed');
+        await page.click('#ii-popup-backdrop [data-ii-ctl="close"]');
+
+        await page.click('#ii-launch-pres');
+        await page.waitForTimeout(1000);
+        const pres = await page.evaluate(() => {
+          const custom = document.querySelector('#ii-popup-backdrop .ii-popup.is-fullscreen');
+          const dialog = document.querySelector('#study-presentation');
+          const el = custom || dialog;
+          return el ? { visible: !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length), text: el.innerText.slice(0, 500) } : { visible: false, text: '' };
+        });
+        check(pres.visible, label + s.id + ' presentation did not open');
+        console.log(label + s.slug + ' presentation:', JSON.stringify(pres.text.replace(/\s+/g, ' ').slice(0, 250)));
+        if (SHOTS && mode === 'desktop' && s.slug === 'isaac') await page.screenshot({ path: path.join(SHOTS, '07-presentation-mode-1920.png') });
+
+        // Related links navigate between the three full pages.
+        await page.goto('about:blank');
+        await page.goto(appUrl + '#layer=' + s.id, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('#ii-study-root[data-ii-study="' + s.id + '"]');
+        const next = studies[(studies.indexOf(s) + 1) % studies.length];
+        await page.locator('#ii-study-root .ii-related a[href="#layer=' + next.id + '"]').first().click();
+        await page.waitForSelector('#ii-study-root[data-ii-study="' + next.id + '"]', { timeout: 15000 });
+      }
+
+      await page.goto(appUrl + '#cat=bible-prophecy', { waitUntil: 'domcontentloaded' });
+      await verifyCards(page.locator('#main .features').first(), 'Prophecy category');
+      const headings = await page.locator('#main h1').allInnerTexts();
+      check(headings.length === 1 && headings[0].trim() === 'Prophecy' || (headings.length === 1 && /prophecy/i.test(headings[0]) && !/Website View/i.test(headings[0])), label + 'category heading: ' + headings.join('|'));
+
+      // Direct load and in-app navigation from the old bookmark.
+      await page.goto('about:blank');
+      await page.goto(appUrl + '#layer=bp-ishmael-isaac', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#ii-study-root[data-ii-study="bp-isaac-son-of-promise"]', { timeout: 20000 });
+      check(page.url().endsWith('#layer=bp-isaac-son-of-promise'), label + 'legacy direct URL: ' + page.url());
+      await page.evaluate(() => { location.hash = '#layer=bp-god-bible-vs-allah'; });
+      await page.waitForSelector('#ii-study-root[data-ii-study="bp-god-bible-vs-allah"]');
+      await page.evaluate(() => { location.hash = '#layer=bp-ishmael-isaac'; });
+      await page.waitForSelector('#ii-study-root[data-ii-study="bp-isaac-son-of-promise"]', { timeout: 20000 });
+      check(page.url().endsWith('#layer=bp-isaac-son-of-promise'), label + 'legacy in-app URL: ' + page.url());
+
+      // Every card's presentation button opens that card's own study.
+      for (const s of studies) {
+        await page.goto('about:blank');
+        await home();
+        const c = page.locator('#main section.home-section .feature[data-ii-card-id="' + s.id + '"]');
+        const links = await c.locator('a[href^="/app/globe/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+        if (links.length) check(links.every(l => l.includes('layer=' + s.id)), label + s.id + ' card 3D link: ' + links.join(','));
+        await c.getByRole('button', { name: /Launch Presentation/ }).click();
+        await page.waitForTimeout(1000);
+        const shown = await page.evaluate(() => {
+          const el = document.querySelector('#ii-popup-backdrop .ii-popup.is-fullscreen') || document.querySelector('#study-presentation');
+          return el && (el.offsetWidth || el.offsetHeight) ? (el.getAttribute('data-sp-layer') || '') + ' ' + el.innerText.slice(0, 400) : '';
+        });
+        check(!!shown, label + s.id + ' card presentation did not open');
+        if (shown) {
+          const other = studies.filter(o => o.id !== s.id).find(o => shown.startsWith(o.id + ' '));
+          check(!other, label + s.id + ' card presentation opened another study');
+          if (/^bp-/.test(shown)) check(shown.startsWith(s.id + ' '), label + s.id + ' card presentation mismatch: ' + shown.split(' ')[0]);
+        }
+      }
+    } catch (e) {
+      failures.push(label + e.message);
+    } finally {
+      await ctx.close();
+    }
   }
 }
 
-const browser = await chromium.launch({ headless: true, executablePath: CHROME });
-const failures = [];
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
-  const page = await ctx.newPage();
-  await loginIfNeeded(page);
-
-  const appUrl = BASE + '/app/?brand_preview=globalbiblehistory.app';
-  await page.goto(appUrl, { waitUntil: 'networkidle', timeout: 60000 });
-  await page.waitForSelector('a.feature[href*="bp-ishmael-isaac"]', { timeout: 20000 });
-
-  // Verify card on front page: NO "Read study" text, HAS Play in 2D / Open in 3D / Launch Presentation
-  const card = page.locator('a.feature[href*="bp-ishmael-isaac"]').first();
-  const cardText = await card.innerText();
-  if (/Read study/i.test(cardText)) failures.push('Card still shows Read study text');
-  if (!/Play in 2D/i.test(cardText)) failures.push('Card missing Play in 2D button');
-  if (!/Open in 3D/i.test(cardText)) failures.push('Card missing Open in 3D button');
-  if (!/Launch Presentation/i.test(cardText)) failures.push('Card missing Launch Presentation button');
-  await card.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(400);
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '01-frontpage-card-1920.png') });
-
-  // Click card itself -> opens as its OWN FULL PAGE (not a popup)
-  await card.locator('h3').click();
-  await page.waitForSelector('#ii-study-root', { timeout: 20000 });
-  await page.waitForTimeout(1200);
-  if (!page.url().includes('#layer=bp-ishmael-isaac')) failures.push('Clicking card did not navigate to #layer=bp-ishmael-isaac');
-
-  // Verify all images loaded (zero broken images)
-  const imgCheck = await page.evaluate(() => {
-    const imgs = Array.from(document.querySelectorAll('#ii-study-root img'));
-    return { total: imgs.length, broken: imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src) };
-  });
-  console.log('Images:', imgCheck);
-  if (imgCheck.total < 9 || imgCheck.broken.length > 0) failures.push('Broken or missing images: ' + JSON.stringify(imgCheck));
-
-  // Verify red-letter words of Christ rendered
-  const redCount = await page.locator('#ii-study-root .ii-red').count();
-  if (redCount < 3) failures.push('Expected >= 3 red-letter Christ passages, got ' + redCount);
-
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '02-study-top-1920.png') });
-
-  // Check Migration Map (Leaflet rendered)
-  const migSec = page.locator('#ii-sec-migration');
-  await migSec.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1200);
-  const migTiles = await page.locator('#ii-migration-map .leaflet-pane').count();
-  if (migTiles < 1) failures.push('Migration Leaflet map did not initialize');
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '03-migration-map-1920.png') });
-
-  // Check Today Map (Leaflet rendered + toggle works)
-  const todaySec = page.locator('#ii-sec-today');
-  await todaySec.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1200);
-  const todayTiles = await page.locator('#ii-today-map .leaflet-pane').count();
-  if (todayTiles < 1) failures.push('Today Leaflet map did not initialize');
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '04-today-map-1920.png') });
-
-  // Check Isaac Heraldry & Genetic Traits section
-  const isaacSec = page.locator('#ii-sec-isaac-heritage');
-  await isaacSec.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(500);
-  const isaacText = await isaacSec.innerText();
-  if (!/Cohen Modal Haplotype/i.test(isaacText) || !/Lion of Judah/i.test(isaacText)) {
-    failures.push('Isaac heritage section missing expected Lion of Judah / Cohen Modal Haplotype');
-  }
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '05-isaac-heraldry-traits-1920.png') });
-
-  // Check draggable/resizable/fullscreen/minimize/close popup
-  await page.locator('#ii-study-root [data-ii-photo]').first().click();
-  await page.waitForSelector('#ii-popup-backdrop .ii-popup', { timeout: 5000 });
-  await page.click('#ii-popup-backdrop [data-ii-ctl="full"]');
-  const isFull = await page.locator('#ii-popup-backdrop .ii-popup.is-fullscreen').count();
-  if (!isFull) failures.push('Popup fullscreen toggle failed');
-  await page.click('#ii-popup-backdrop [data-ii-ctl="min"]');
-  const isMin = await page.locator('#ii-popup-backdrop .ii-popup.is-minimized').count();
-  if (!isMin) failures.push('Popup minimize toggle failed');
-  await page.click('#ii-popup-backdrop [data-ii-ctl="close"]');
-
-  // Laptop width (1366x768)
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(500);
-  const overflow1366 = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 4);
-  if (overflow1366) failures.push('Horizontal overflow at 1366px');
-
-  // Phone width (412x915)
-  await page.setViewportSize({ width: 412, height: 915 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(700);
-  const overflow412 = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 4);
-  if (overflow412) failures.push('Horizontal overflow at 412px');
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '06-study-phone-412.png') });
-
-  // Presentation Mode check
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.click('#ii-launch-pres');
-  await page.waitForTimeout(700);
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '07-presentation-mode-1920.png') });
-
-  await ctx.close();
+  await run();
 } finally {
   await browser.close();
 }
-
 if (failures.length) {
   console.error('FAILURES:', failures);
   process.exit(1);
 }
-console.log('ALL ISHMAEL & ISAAC PLAYWRIGHT CHECKS PASSED');
+console.log('ALL THREE STUDY PLAYWRIGHT CHECKS PASSED');

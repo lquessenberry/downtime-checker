@@ -429,3 +429,134 @@
     height: 185px;
   }
 }
+
+/* Separate Abraham studies */
+.ii-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+.ii-related a,
+.ii-related-note a {
+  color: #e2b857;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ii-related-note {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+.ii-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+}
+.ii-intro > .ii-photo-btn { grid-column: 1; grid-row: 1; }
+.ii-intro > .ii-photo-cap { grid-column: 1; grid-row: 2; }
+.ii-intro > .ii-card-body { grid-column: 2; grid-row: 1 / span 2; }
+.ii-intro .ii-photo-btn img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+@media (max-width: 960px) {
+  .ii-intro {
+    grid-template-columns: 1fr;
+  }
+  .ii-intro > .ii-card-body { grid-column: 1; grid-row: 3; }
+  .ii-intro .ii-photo-btn img {
+    height: 185px;
+  }
+}
+
+.ii-mobile-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 800px) {
+  .gs-web-app-shell--globalbiblehistory #main#main .ii-mobile-group.ii-mobile-group > .feature,
+  #main#main .ii-mobile-group.ii-mobile-group > a.feature {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > .feature > .feature-link,
+  #main#main .ii-mobile-group.ii-mobile-group > a.feature > .feature-img {
+    display: block;
+    width: 112px;
+    height: 100%;
+    min-height: 140px;
+    object-fit: cover;
+    overflow: hidden;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > .feature .feature-link > .feature-img.feature-img {
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > .feature > div,
+  #main#main .ii-mobile-group.ii-mobile-group > a.feature > img + div {
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group h3 {
+    margin: 2px 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group p {
+    margin: 4px 0 8px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group .feature-actions,
+  #main#main .ii-mobile-group.ii-mobile-group .ii-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group .feature-actions > *,
+  #main#main .ii-mobile-group.ii-mobile-group .ii-card-actions > * {
+    padding: 5px 7px;
+    font-size: 0.76rem;
+    white-space: normal;
+  }
+  /* Full-width action rows keep all three buttons easy to tap. */
+  #main#main .ii-mobile-group.ii-mobile-group > article.feature {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  #main#main .ii-mobile-group.ii-mobile-group > article.feature > .feature-link.feature-link {
+    position: relative;
+    height: auto;
+    min-height: 180px;
+    align-self: stretch;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > article.feature > .feature-link > img.feature-img.feature-img.feature-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    object-fit: cover;
+  }
+}

@@ -46,7 +46,7 @@ bridge:
     - gs_web_app/image_fit
 
 app_globalbiblehistory:
-  version: '1.0.2'
+  version: '1.0.3'
   css:
     component:
       assets/globalbiblehistory/reader.css: {}

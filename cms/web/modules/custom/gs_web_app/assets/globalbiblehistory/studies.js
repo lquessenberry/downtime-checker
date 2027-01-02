@@ -679,7 +679,7 @@ function presentation(pics){
 R.loadSpecial=async function(id){
  R.atlasPictureLayer=null;
  if(window.GsScriptureConnections&&window.GsScriptureConnections.owns(id))return window.GsScriptureConnections.model();
- if(window.GsIshmaelIsaac&&window.GsIshmaelIsaac.owns(id))return window.GsIshmaelIsaac.model();
+ if(window.GsIshmaelIsaac&&window.GsIshmaelIsaac.owns(id))return window.GsIshmaelIsaac.model(id);
  if(id==='bp-rev-seven-eras'||id==='btl-seven-churches-compare')return churches(id);
  if(id==='bp-nebuchadnezzar-kingdoms')return kingdoms();
  if(['bp-daniel-70-weeks','bp-daniel-11-north-south','bp-1260-prophecy'].includes(id))return daniel(id);

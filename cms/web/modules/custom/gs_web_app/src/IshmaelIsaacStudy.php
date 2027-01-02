@@ -10,6 +10,11 @@ namespace Drupal\gs_web_app;
 final class IshmaelIsaacStudy {
 
   public const STUDY_ID = 'bp-ishmael-isaac';
+  public const STUDY_IDS = [
+    'bp-isaac-son-of-promise',
+    'bp-ishmael-twelve-princes',
+    'bp-god-bible-vs-allah',
+  ];
   public const DATA_REL = '/assets/globalbiblehistory/data/ishmael-isaac.json';
   public const IMG_PREFIX = '/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/';
 
@@ -62,6 +67,16 @@ final class IshmaelIsaacStudy {
       $add($item['src'] ?? NULL);
     }
     return array_keys($paths);
+  }
+
+  /**
+   * Returns the legacy combined-study bookmark's destination.
+   *
+   * @return string
+   *   Study ID of the Isaac page.
+   */
+  public static function legacyDestination(): string {
+    return self::STUDY_IDS[0];
   }
 
 }

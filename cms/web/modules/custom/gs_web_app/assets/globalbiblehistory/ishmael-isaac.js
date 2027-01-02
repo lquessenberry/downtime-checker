@@ -5,11 +5,12 @@
 (function () {
   'use strict';
 
-  var STUDY_ID = 'bp-ishmael-isaac';
+  var STUDY_ID = 'bp-ishmael-isaac'; // Legacy shared dataset and bookmark.
+  var ASSET_VERSION = '1.0.3';
   var DATA_URL = '/modules/custom/gs_web_app/assets/globalbiblehistory/data/ishmael-isaac.json';
   var IMG_BASE = '/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/';
   var dataCache = null;
-  var maps = { migration: null, today: null };
+  var maps = { migration: null, today: null, isaac: null };
   var playTimer = null;
   var playIndex = 0;
 
@@ -34,7 +35,7 @@
   function loadData() {
     if (!dataCache) {
       var v = document.body && document.body.dataset ? document.body.dataset.version : '';
-      var url = DATA_URL + (v ? '?v=' + encodeURIComponent(v) : '');
+      var url = DATA_URL + '?v=' + ASSET_VERSION + (v ? '-' + encodeURIComponent(v) : '');
       dataCache = fetch(url, { credentials: 'same-origin', cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error('Could not load Ishmael & Isaac study (' + r.status + ')');
         return r.json();
@@ -46,39 +47,95 @@
     return dataCache;
   }
 
+  var PAGES = [
+    {
+      "id": "bp-isaac-son-of-promise",
+      "key": "isaac",
+      "name": "Isaac — Son of Promise",
+      "sub": "Genesis 21–36 · Numbers 2 · Genesis 49",
+      "desc": "Isaac’s birth, Mount Moriah, Jacob and Esau, the twelve tribes, Edom, tribal banners, and documented heritage today.",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mount-moriah-jerusalem.webp",
+      "ref": "Genesis 17:19; 21:1–5",
+      "caption": "View across the Temple area in Jerusalem, 1934. (Library of Congress, Public Domain)."
+    },
+    {
+      "id": "bp-ishmael-twelve-princes",
+      "key": "ishmael",
+      "name": "Ishmael — Father of Twelve Princes",
+      "sub": "Genesis 16–25 · Arabia & Today",
+      "desc": "Ishmael and his twelve sons: their migration, the nations associated with them, Paran, Havilah and Shur, and the modern countries connected with these places.",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/arabian-desert-tents.webp",
+      "ref": "Genesis 17:20; 25:12–18",
+      "caption": "Bedouin riders on camels beside desert tents in Jordan, 1934. (Library of Congress, Public Domain)."
+    },
+    {
+      "id": "bp-god-bible-vs-allah",
+      "key": "comparison",
+      "name": "God of the Bible vs. Allah",
+      "sub": "KJV · Pickthall 1930 · History after AD 632",
+      "desc": "The branching into Islam, a comparison of the King James Version with Pickthall’s 1930 translation, the spread of Islam after AD 632, and Pew population data.",
+      "image": "/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/mecca-kaaba-upper.webp",
+      "ref": "John 3:16; 17:3",
+      "caption": "Upper portion of the Kaaba in Mecca, c. 1910 (Library of Congress, Public Domain)."
+    }
+  ];
+  var IDS = PAGES.map(function (p) { return p.id; });
+
+  function resolveId(id) {
+    if (id === STUDY_ID) return IDS[0];
+    return IDS.indexOf(id) >= 0 ? id : null;
+  }
+
+  function pageMeta(id) {
+    var resolved = resolveId(id) || IDS[0];
+    return PAGES[IDS.indexOf(resolved)];
+  }
+
   function addTo(cat) {
     if (!cat || !cat.layers || !Array.isArray(cat.categories)) return cat;
     var prop = cat.categories.filter(function (c) { return c.id === 'bible-prophecy'; })[0] || cat.categories[0];
     if (!prop) return cat;
-    cat.layers[STUDY_ID] = {
-      id: STUDY_ID,
-      name: 'Ishmael & Isaac: Two Lines, Migration & God of the Bible vs. Allah',
-      category: prop.id,
-      sub: 'Genesis 16–25 · Galatians 4 · Arabia & Today',
-      desc: 'Follow the biblical separation of Ishmael and Isaac, map the migration of Ishmael\'s twelve sons and where they are today, explore Isaac\'s tribal standards and documented heritage, and compare the God of the Bible (KJV) with Allah of the Quran.',
-      color: '#e2b857',
-      credit: 'KJV (1769), Pickthall (1930), Library of Congress Matson Collection (Public Domain)',
-      kind: 'bible-prophecy',
-      webOnly: false
-    };
-    cat.categories.forEach(function (c) {
-      var idx = c.layers ? c.layers.indexOf(STUDY_ID) : -1;
-      if (idx >= 0) c.layers.splice(idx, 1);
-    });
-    prop.layers.unshift(STUDY_ID);
     cat.panelImages = cat.panelImages || {};
-    cat.panelImages[STUDY_ID] = [{
-      src: IMG_BASE + 'arabian-desert-tents.webp',
-      title: 'Ishmael & Isaac: Two Lines and Migration',
-      ref: 'Genesis 17:19–21; 25:12–18',
-      caption: 'Pastoral desert tents and camels in Jordan, 1934 (Library of Congress, Public Domain).'
-    }];
+    delete cat.layers[STUDY_ID];
+    delete cat.panelImages[STUDY_ID];
+    PAGES.forEach(function (p) {
+      cat.layers[p.id] = {
+        id: p.id,
+        name: p.name,
+        category: prop.id,
+        sub: p.sub,
+        desc: p.desc,
+        color: '#e2b857',
+        credit: 'KJV (1769), Pickthall (1930), Library of Congress Matson Collection (Public Domain)',
+        kind: 'bible-prophecy',
+        webOnly: false
+      };
+      cat.panelImages[p.id] = [{ src: p.image, title: p.name, ref: p.ref, caption: p.caption }];
+    });
+    cat.categories.forEach(function (c) {
+      if (Array.isArray(c.layers)) {
+        for (var i = c.layers.length - 1; i >= 0; i--) {
+          if (c.layers[i] === STUDY_ID || IDS.indexOf(c.layers[i]) >= 0) c.layers.splice(i, 1);
+        }
+      }
+    });
+    prop.layers = IDS.concat(prop.layers || []);
     return cat;
   }
 
   function owns(id) {
-    return id === STUDY_ID;
+    return id === STUDY_ID || IDS.indexOf(id) >= 0;
   }
+
+  // Old bookmarks open Isaac; replaceState keeps the old address out of history.
+  function redirectLegacy() {
+    var q = new URLSearchParams(location.hash.slice(1));
+    if (q.get('layer') !== STUDY_ID) return;
+    q.set('layer', IDS[0]);
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + q.toString());
+  }
+  redirectLegacy();
+  window.addEventListener('hashchange', redirectLegacy, true);
 
   /* ---------- Draggable, resizable, fullscreen/minimize/close popup ---------- */
   function openPopup(opts) {
@@ -181,7 +238,7 @@
       (caption ? '<div class="ii-photo-cap">' + esc(caption) + '</div>' : '');
   }
 
-  function buildHtml(d) {
+  function buildCombinedHtml(d) {
     var h = '<div class="ii-study" id="ii-study-root">';
 
     // Action toolbar
@@ -400,6 +457,187 @@
     return h;
   }
 
+  function viewData(original, id) {
+    var resolved = resolveId(id) || IDS[0];
+    var pg = original.pages.filter(function (p) { return p.id === resolved; })[0];
+    var d = Object.assign({}, original);
+    d.id = pg.id;
+    d.title = pg.name;
+    d.page = pg;
+    d.timeline = pg.timeline.map(function (i) {
+      var step = Object.assign({}, original.timeline[i]);
+      if (i === 4 && pg.key === 'isaac') {
+        step.title = 'Burial of Abraham';
+        step.place = 'Hebron (Mamre)';
+        step.ref = 'Genesis 25:9–11';
+        step.text = 'Isaac and Ishmael bury Abraham together, and God blesses Isaac.';
+        step.lat = 31.524; step.lon = 35.11;
+      }
+      if (i === 11) {
+        if (pg.key === 'isaac') {
+          step.title = 'Heritage of Isaac Today';
+          step.place = 'Jerusalem'; step.lat = 31.778; step.lon = 35.235;
+          step.ref = 'Hammer et al. 2009';
+          step.text = 'Jerusalem and Israel bear Judah’s Lion and the Menorah; genetic studies report population-level findings about the Kohanim.';
+        } else if (pg.key === 'ishmael') {
+          step.title = 'Ishmaelite Sites in Modern Countries';
+          step.ref = 'Historical and documentary records';
+          step.text = 'Ancient sites (Petra, Tayma, Dumat al-Jandal) remain in Jordan and Saudi Arabia; descent from Ishmael is recorded as genealogical tradition.';
+        } else {
+          step.title = 'Muslim Population Today';
+          step.ref = 'Pew Research Center';
+          step.text = 'Pew estimates give the global Muslim population, most of whom live outside Arab-speaking countries.';
+        }
+      }
+      return step;
+    });
+    d.gallery = pg.gallery.map(function (src) {
+      return original.gallery.filter(function (g) { return g.src === src; })[0];
+    }).filter(Boolean);
+    d.sources = pg.sources.map(function (i) { return original.sources[i]; });
+    return d;
+  }
+
+  function cardsHtml(items, d) {
+    return '<div class="ii-grid-3">' + items.map(function (b) {
+      return '<article class="ii-card">' +
+        photoHtml(b.image, b.heading, b.ref, b.caption, d.heroCredit) +
+        '<div class="ii-card-body"><div>' + tagHtml(b.evidence, false) + '</div>' +
+        '<h3>' + esc(b.heading) + '</h3>' +
+        '<blockquote class="ii-quote">“' + redLetters(b.quote) + '”<cite>' + esc(b.ref) + '</cite></blockquote>' +
+        '<p>' + esc(b.text) + '</p></div></article>';
+    }).join('') + '</div>';
+  }
+
+  function relatedHtml(id) {
+    return '<nav class="ii-related" aria-label="Related studies"><span>Related studies:</span>' +
+      PAGES.filter(function (p) { return p.id !== id; }).map(function (p) {
+        return '<a href="#layer=' + encodeURIComponent(p.id) + '">' + esc(p.name) + ' →</a>';
+      }).join('') + '</nav>';
+  }
+
+  function element(html) {
+    var t = document.createElement('template');
+    t.innerHTML = html.trim();
+    return t.content.firstElementChild;
+  }
+
+  function buildHtml(d) {
+    var doc = new DOMParser().parseFromString(buildCombinedHtml(d), 'text/html');
+    var get = function (id) { return doc.getElementById(id); };
+    var key = d.page.key;
+    var root = element('<div class="ii-study" id="ii-study-root" data-ii-study="' + esc(d.id) + '"></div>');
+    var top = element('<div class="ii-panel"><div class="ii-action-bar">' +
+      '<button type="button" class="ii-btn ii-btn-primary" id="ii-play-2d">▶ Play in 2D</button>' +
+      '<button type="button" class="ii-btn" id="ii-prev-step">← Prev</button>' +
+      '<button type="button" class="ii-btn" id="ii-next-step">Next →</button>' +
+      '<a class="ii-btn" href="/app/globe/?layer=' + encodeURIComponent(d.id) + '">🌐 Open in 3D</a>' +
+      '<button type="button" class="ii-btn" id="ii-launch-pres">📺 Launch Presentation</button>' +
+      '<span class="ii-play-status" id="ii-play-status"></span></div>' +
+      relatedHtml(d.id) + '</div>');
+
+    var intro = '';
+    if (key === 'isaac' || key === 'ishmael') {
+      var line = d.twoLines.filter(function (l) { return l.key === key; })[0];
+      intro = '<article class="ii-card ii-intro">' +
+        photoHtml(d.page.image, d.page.name, line.cite, d.page.caption, d.heroCredit) +
+        '<div class="ii-card-body"><div class="ii-eyebrow">' + esc(line.eyebrow) + ' ' + tagHtml(line.evidence, false) + '</div>' +
+        '<h3>' + esc(line.title) + '</h3><p>' + esc(line.summary) + '</p>' +
+        '<blockquote class="ii-quote">“' + redLetters(line.verse) + '”<cite>' + esc(line.cite) + '</cite></blockquote>' +
+        '<p><strong>Today:</strong> ' + esc(line.today) + '</p></div></article>';
+    } else {
+      intro = '<article class="ii-card ii-intro">' +
+        photoHtml(d.page.image, d.page.name, 'John 17:3 (KJV)', d.page.caption, d.heroCredit) +
+        '<div class="ii-card-body"><div class="ii-eyebrow">King James Version ' + tagHtml('Scripture', false) + '</div>' +
+        '<h3>The God of Abraham, Revealed in Jesus Christ</h3>' +
+        '<blockquote class="ii-quote">“' + redLetters(d.comparison[2].biblePoints[1]) + '”<cite>John 17:3 (KJV)</cite></blockquote>' +
+        '<p>The King James Version is the primary account of this study. Quran quotations use only Marmaduke Pickthall’s 1930 translation. Christ’s words are shown in red.</p>' +
+        '</div></article>';
+      // The comparison bullet already contains its citation.
+      intro = intro.replace('<cite>John 17:3 (KJV)</cite>', '<cite>KJV</cite>');
+    }
+    top.insertAdjacentHTML('beforeend', intro);
+    root.appendChild(top);
+
+    var today = get('ii-sec-today');
+    var timeline = get('ii-sec-timeline');
+    var tree = timeline.querySelector('.ii-tree-root').parentElement;
+
+    function setHeading(sec, title, lede) {
+      sec.querySelector('h2').textContent = title;
+      if (lede != null) {
+        var l = sec.querySelector(':scope > .ii-lede');
+        if (l) l.textContent = lede;
+      }
+    }
+    function section(id, title, body) {
+      return element('<section class="ii-panel" id="' + id + '"><h2>' + esc(title) + '</h2>' + body + '</section>');
+    }
+
+    if (key === 'isaac') {
+      root.appendChild(section('ii-sec-biblical', 'Biblical Account of Isaac (KJV)',
+        '<p class="ii-lede">Scripture (King James Version) is the primary account. Each item is labeled as Scripture, documented history, or tradition.</p>' +
+        '<div class="ii-map-box" id="ii-isaac-map" style="margin-bottom:18px" aria-label="Map of Isaac and his descendants"></div>' +
+        cardsHtml(d.isaacAccount, d)));
+      var heritage = get('ii-sec-isaac-heritage');
+      setHeading(heritage, 'Isaac’s Line: Tribal Banners, Genesis 49 Emblems & Heritage Today');
+      root.appendChild(heritage);
+    } else if (key === 'ishmael') {
+      var ish = section('ii-sec-biblical', 'Birth of Ishmael (KJV)', cardsHtml([d.biblicalAccount[0]], d));
+      root.appendChild(ish);
+      root.appendChild(get('ii-sec-migration'));
+      root.appendChild(section('ii-sec-places', 'Paran, Havilah and Shur', cardsHtml(d.ishmaelPlaces, d)));
+      setHeading(today, 'Where Ishmael’s Descendants Are Today',
+        'Modern countries containing ancient sites associated with Ishmael’s sons. Place continuity (Petra, Tayma, Dumat al-Jandal) is documented; northern Arab (Adnanite) descent from Ishmael is genealogical tradition.');
+      today.querySelector('.ii-action-bar').remove();
+      today.querySelector('.ii-callout').remove();
+      today.querySelector('.ii-table-wrap').remove();
+      today.querySelector('#ii-today-map').setAttribute('aria-label', 'Modern countries associated with Ishmael’s descendants');
+      root.appendChild(today);
+    } else {
+      var islam = get('ii-sec-islam');
+      setHeading(islam, 'From the Biblical Account to Islam');
+      islam.querySelector('h2').insertAdjacentHTML('afterend',
+        '<p class="ii-lede">Scripture traces Isaac’s line through Jacob and Judah to Jesus Christ (Matthew 1:1–16; Galatians 3:16). Ishmael’s line is recorded in Genesis 25:12–18. ' +
+        tagHtml('Tradition only', false) + ' Later Arab tradition traces northern Adnanite Arabs to Ishmael through Kedar. ' +
+        tagHtml('Documented', false) + ' Islam arose in 7th-century Arabia. These are distinct claims: following Islam does not establish descent from Ishmael.</p>' +
+        '<div class="ii-tree" style="margin-bottom:18px">' + tree.querySelector('.ii-tree').innerHTML + '</div>');
+      root.appendChild(islam);
+      root.appendChild(get('ii-sec-compare'));
+
+      var expansion = section('ii-sec-islam-map', 'Post-632 AD Spread of Islam',
+        '<p class="ii-lede">' + tagHtml('Documented', false) + ' Mecca and Medina mark the beginnings of Islam. The dashed lines show the approximate directions of its spread after Muhammad’s death in AD 632, not exact routes.</p>');
+      expansion.appendChild(get('ii-today-map'));
+      expansion.querySelector('#ii-today-map').setAttribute('aria-label', 'Map of the spread of Islam after AD 632');
+      expansion.insertAdjacentHTML('beforeend', '<div class="ii-grid-3" style="margin-top:16px">' + d.islamExpansion.map(function (pt) {
+        return '<article class="ii-card"><div class="ii-card-body"><div>' + tagHtml('Documented', false) + '</div><h3>' + esc(pt.name) + '</h3><p>' + esc(pt.detail) + '</p></div></article>';
+      }).join('') + '</div>');
+      root.appendChild(expansion);
+
+      var pew = section('ii-sec-pew', 'Muslim Population Today — Pew Research Center', '');
+      pew.appendChild(today.querySelector('.ii-callout'));
+      pew.appendChild(today.querySelector('.ii-table-wrap'));
+      root.appendChild(pew);
+    }
+
+    tree.id = 'ii-family-tree';
+    if (key === 'comparison') {
+      tree.remove();
+      setHeading(timeline, 'Timeline');
+    } else {
+      setHeading(timeline, 'Chronological Timeline & Family Tree');
+      tree.insertAdjacentHTML('beforeend', '<p class="ii-related-note">See <a href="#layer=' + IDS[key === 'isaac' ? 1 : 0] + '">' +
+        esc(PAGES[key === 'isaac' ? 1 : 0].name) + '</a> for the other branch of Abraham’s family.</p>');
+    }
+    root.appendChild(timeline);
+    root.appendChild(get('ii-sec-gallery'));
+    root.querySelectorAll('section.ii-panel > h2').forEach(function (h, i) {
+      h.textContent = (i + 1) + '. ' + h.textContent.replace(/^\d+\.\s*/, '');
+    });
+    root.appendChild(element(relatedHtml(d.id)));
+    return root.outerHTML;
+  }
+
   function addDarkTiles(L, map) {
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: '&copy; Esri',
@@ -411,6 +649,42 @@
     }).addTo(map);
   }
 
+  function presentStudy(d, trigger) {
+    if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.launch === 'function' &&
+        window.BibleReader && window.BibleReader.studyPresentation &&
+        typeof window.BibleReader.studyPresentation.launchLayer === 'function') {
+      return window.GSLaunchPresentation.launch({ id: d.id, title: d.title, bible: { id: d.id } }, trigger);
+      }
+    if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.open === 'function') {
+    window.GSLaunchPresentation.open({ id: d.id, title: d.title, bible: { id: d.id } });
+  } else {
+    // Fallback full-screen presentation popup using our draggable/resizable/fullscreen window
+    var idx = 0;
+    var slides = d.gallery;
+    function renderSlide() {
+      var s = slides[idx];
+      var body = document.querySelector('#ii-popup-backdrop .ii-popup-body');
+      var ttl = document.querySelector('#ii-popup-backdrop .ii-popup-title');
+      if (ttl) ttl.textContent = 'Presentation (' + (idx + 1) + '/' + slides.length + ') — ' + s.title;
+      if (body) {
+        body.innerHTML = '<img src="' + esc(s.src) + '" alt="' + esc(s.title) + '">' +
+          '<p style="color:#e2b857;font-weight:700">' + esc(s.ref) + '</p>' +
+          '<p>' + esc(s.caption) + '</p>' +
+          '<div class="ii-action-bar">' +
+            '<button type="button" class="ii-btn" id="ii-pres-prev">← Previous</button>' +
+            '<button type="button" class="ii-btn ii-btn-primary" id="ii-pres-next">Next →</button>' +
+          '</div>';
+        document.getElementById('ii-pres-prev').onclick = function () { idx = (idx - 1 + slides.length) % slides.length; renderSlide(); };
+        document.getElementById('ii-pres-next').onclick = function () { idx = (idx + 1) % slides.length; renderSlide(); };
+      }
+    }
+    openPopup({ title: 'Presentation — ' + d.title, html: '' });
+    var win = document.querySelector('#ii-popup-backdrop .ii-popup');
+    if (win) win.classList.add('is-fullscreen');
+    renderSlide();
+  }
+  }
+
   function mountStudy(d) {
     var root = document.getElementById('ii-study-root');
     if (!root) return;
@@ -419,6 +693,10 @@
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
     if (maps.migration) { try { maps.migration.remove(); } catch (e) {} maps.migration = null; }
     if (maps.today) { try { maps.today.remove(); } catch (e) {} maps.today = null; }
+    if (maps.isaac) { try { maps.isaac.remove(); } catch (e) {} maps.isaac = null; }
+    var oldPopup = document.getElementById('ii-popup-backdrop');
+    if (oldPopup) oldPopup.remove();
+    playIndex = 0;
 
     // Wire photo popups (draggable, resizable, fullscreen/min/close)
     root.querySelectorAll('[data-ii-photo]').forEach(function (btn) {
@@ -441,36 +719,7 @@
     // Launch Presentation button
     var presBtn = document.getElementById('ii-launch-pres');
     if (presBtn) {
-      presBtn.addEventListener('click', function () {
-        if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.open === 'function') {
-          window.GSLaunchPresentation.open({ id: STUDY_ID, title: d.title, bible: { id: STUDY_ID } });
-        } else {
-          // Fallback full-screen presentation popup using our draggable/resizable/fullscreen window
-          var idx = 0;
-          var slides = d.gallery;
-          function renderSlide() {
-            var s = slides[idx];
-            var body = document.querySelector('#ii-popup-backdrop .ii-popup-body');
-            var ttl = document.querySelector('#ii-popup-backdrop .ii-popup-title');
-            if (ttl) ttl.textContent = 'Presentation (' + (idx + 1) + '/' + slides.length + ') — ' + s.title;
-            if (body) {
-              body.innerHTML = '<img src="' + esc(s.src) + '" alt="' + esc(s.title) + '">' +
-                '<p style="color:#e2b857;font-weight:700">' + esc(s.ref) + '</p>' +
-                '<p>' + esc(s.caption) + '</p>' +
-                '<div class="ii-action-bar">' +
-                  '<button type="button" class="ii-btn" id="ii-pres-prev">← Previous</button>' +
-                  '<button type="button" class="ii-btn ii-btn-primary" id="ii-pres-next">Next →</button>' +
-                '</div>';
-              document.getElementById('ii-pres-prev').onclick = function () { idx = (idx - 1 + slides.length) % slides.length; renderSlide(); };
-              document.getElementById('ii-pres-next').onclick = function () { idx = (idx + 1) % slides.length; renderSlide(); };
-            }
-          }
-          openPopup({ title: 'Presentation — ' + d.title, html: '' });
-          var win = document.querySelector('#ii-popup-backdrop .ii-popup');
-          if (win) win.classList.add('is-fullscreen');
-          renderSlide();
-        }
-      });
+      presBtn.addEventListener('click', function () { presentStudy(d, presBtn); });
     }
 
     // Play in 2D / Timeline step controls
@@ -483,12 +732,13 @@
         el.classList.toggle('is-active', k === playIndex);
       });
       if (statusEl) statusEl.textContent = 'Step ' + (playIndex + 1) + '/' + d.timeline.length + ': ' + step.date + ' — ' + step.title + ' (' + step.place + ')';
-      if (window.BibleReader && typeof window.BibleReader.selectPin === 'function' && window.BibleReader.state && window.BibleReader.state.model) {
-        var pins = window.BibleReader.state.model.pins || [];
-        if (pins[playIndex]) window.BibleReader.selectPin(playIndex);
+      if (window.BibleReader && typeof window.BibleReader.studyMap === 'function' && window.BibleReader.state &&
+          window.BibleReader.state.route === 'layer' && window.BibleReader.state.id === d.id) {
+        window.BibleReader.studyMap({ lat: step.lat, lon: step.lon, title: step.title, move: false, focusOnly: true });
       }
-      if (maps.migration && step.lat && step.lon) {
-        maps.migration.flyTo([step.lat, step.lon], 6, { duration: 0.6 });
+      var activeMap = maps.migration || maps.isaac || maps.today;
+      if (activeMap && step.lat != null && step.lon != null) {
+        activeMap.flyTo([step.lat, step.lon], 5, { duration: 0.6 });
       }
     }
     root.querySelectorAll('[data-ii-step]').forEach(function (btn) {
@@ -519,6 +769,21 @@
     // Build the two dedicated Leaflet maps (Migration Map + Today Map)
     if (typeof window.L === 'undefined') return;
     var L = window.L;
+
+    var isaacEl = document.getElementById('ii-isaac-map');
+    if (isaacEl) {
+      maps.isaac = L.map(isaacEl, { scrollWheelZoom: false });
+      addDarkTiles(L, maps.isaac);
+      var isaacPoints = [];
+      d.timeline.forEach(function (step) {
+        isaacPoints.push([step.lat, step.lon]);
+        L.circleMarker([step.lat, step.lon], { radius: 8, color: '#0b1120', fillColor: '#e2b857', fillOpacity: 0.95, weight: 2 })
+          .bindPopup('<strong>' + esc(step.title) + '</strong><br>' + esc(step.place) + ' · ' + esc(step.ref) + '<br>' + esc(step.text))
+          .addTo(maps.isaac);
+      });
+      maps.isaac.fitBounds(isaacPoints, { padding: [30, 30], maxZoom: 8 });
+      setTimeout(function () { if (maps.isaac) maps.isaac.invalidateSize(); }, 150);
+    }
 
     // Map 1: Migration Map of Ishmael's 12 Sons
     var migEl = document.getElementById('ii-migration-map');
@@ -591,8 +856,17 @@
       maps.today = m2;
       addDarkTiles(L, m2);
 
-      var countriesGrp = L.layerGroup().addTo(m2);
+      var countriesGrp = L.layerGroup();
       var islamGrp = L.layerGroup();
+      if (d.page.key === 'comparison') {
+        islamGrp.addTo(m2);
+        m2.fitBounds(d.islamExpansion.map(function (pt) { return [pt.lat, pt.lon]; }), { padding: [25, 25] });
+      } else {
+        countriesGrp.addTo(m2);
+        if (d.todayCountries.length) {
+          m2.fitBounds(d.todayCountries.map(function (c) { return [c.lat, c.lon]; }), { padding: [25, 25], maxZoom: 6 });
+        }
+      }
 
       d.todayCountries.forEach(function (c) {
         var col = c.evidence === 'Documented' ? '#7dd3fc' : c.evidence === 'Tradition only' ? '#f3d58a' : '#cbd5e1';
@@ -637,14 +911,14 @@
     }
   }
 
-  async function model() {
+  async function model(id) {
     var R = window.BibleReader;
-    var d = await loadData();
+    var resolved = resolveId(id) || resolveId(new URLSearchParams(location.hash.slice(1)).get('layer')) || IDS[0];
+    var d = viewData(await loadData(), resolved);
     var m = R.newModel();
     m.intro = '';
-    m.credit = 'Sources: King James Version (1769, Public Domain); Marmaduke Pickthall Koran (1930, Public Domain); Library of Congress Matson Collection (Public Domain); Pew Research Center; Skorecki et al. (1997), Thomas et al. (1998), Hammer et al. (2009).';
+    m.credit = 'Sources: ' + d.sources.map(function (src) { return src.name; }).join('; ') + '.';
 
-    // Populate top BibleReader map pins & lines from the chronological timeline
     var pts = [];
     d.timeline.forEach(function (step) {
       R.addEntry(m, {
@@ -655,57 +929,74 @@
         desc: step.place + ' — ' + step.text,
         scripture: step.ref
       });
-      if (step.lat && step.lon) pts.push([step.lat, step.lon]);
+      if (step.lat != null && step.lon != null) pts.push([step.lat, step.lon]);
     });
     if (pts.length > 1) {
-      R.line(m, pts, 'latlon', '#e2b857', 'Ishmael & Isaac Timeline');
+      R.line(m, pts, 'latlon', '#e2b857', d.title + ' Timeline');
     }
 
+    m.top = relatedHtml(d.id);
     m.custom = buildHtml(d);
     m.mount = function () { mountStudy(d); };
     return m;
   }
 
-  /* Enhance the bp-ishmael-isaac card on home/category views:
-   * - Card itself is clickable to open the full page (#layer=bp-ishmael-isaac)
-   * - NO "Read study" button
-   * - Action buttons: Play in 2D, Open in 3D, Launch Presentation */
+  function cardId(card) {
+    var explicit = card.getAttribute('data-gbh-card');
+    if (owns(explicit)) return explicit;
+    var links = card.tagName === 'A' ? [card] : Array.from(card.querySelectorAll('a[href*="#layer="]'));
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      var at = href.indexOf('#');
+      if (at < 0) continue;
+      var id = new URLSearchParams(href.slice(at + 1)).get('layer');
+      if (owns(id)) return id;
+    }
+    return null;
+  }
+
+  /* Each card opens its own full page. No "Read study" button. */
   function enhanceCards(root) {
     if (!root) return;
-    var cards = [];
-    root.querySelectorAll('a.feature[href*="' + STUDY_ID + '"]').forEach(function (el) { cards.push(el); });
-    root.querySelectorAll('.feature').forEach(function (el) {
-      if (el.tagName !== 'A' && el.querySelector('a[href*="' + STUDY_ID + '"]')) cards.push(el);
-    });
-    cards.forEach(function (card) {
-      if (card.dataset.iiEnhanced) return;
-      card.dataset.iiEnhanced = '1';
+    var groups = [];
+    root.querySelectorAll('.feature').forEach(function (card) {
+      var id = cardId(card);
+      if (!id) return;
+      if (id === STUDY_ID) { card.remove(); return; }
+      var parent = card.parentElement;
+      if (parent && groups.indexOf(parent) < 0) groups.push(parent);
+      if (card.dataset.iiEnhanced === id) return;
+      card.dataset.iiEnhanced = id;
+      card.dataset.iiCardId = id;
       card.classList.add('ii-card-feature');
-      card.querySelectorAll('.read-more, a, span').forEach(function (rm) { if (/^\s*Read study/i.test(rm.textContent || '')) rm.remove(); });
-      if (card.tagName !== 'A') {
-        card.addEventListener('click', function (e) {
-          if (e.target.closest('button, a')) return;
-          location.hash = '#layer=' + encodeURIComponent(STUDY_ID);
-        });
+      card.querySelectorAll('.read-more, a, span, button').forEach(function (rm) {
+        if (/^\s*Read study/i.test(rm.textContent || '')) rm.remove();
+      });
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button, a')) return;
+        location.hash = '#layer=' + encodeURIComponent(id);
+      });
+      function present(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var trigger = e.currentTarget;
+        var R = window.BibleReader;
+        if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.launch === 'function' &&
+            R && R.studyPresentation && typeof R.studyPresentation.launchLayer === 'function') {
+          window.GSLaunchPresentation.launch({ id: id, title: pageMeta(id).name, bible: { id: id } }, trigger);
+          return;
+        }
+        loadData().then(function (d) { presentStudy(viewData(d, id), trigger); });
       }
-      var hasPres = /Launch Presentation/i.test(card.textContent || '');
       var existingRow = card.querySelector('.feature-actions, .card-actions, .ii-card-actions');
       if (existingRow) {
-        if (!hasPres) {
+        if (!/Launch Presentation/i.test(card.textContent || '')) {
           var pBtn = document.createElement('button');
           pBtn.type = 'button';
           pBtn.className = 'ii-btn';
           pBtn.setAttribute('data-ii-card', 'present');
           pBtn.textContent = '📺 Launch Presentation';
-          pBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.open === 'function') {
-              window.GSLaunchPresentation.open({ id: STUDY_ID, title: 'Ishmael & Isaac', bible: { id: STUDY_ID } });
-            } else {
-              location.hash = '#layer=' + encodeURIComponent(STUDY_ID);
-            }
-          });
+          pBtn.addEventListener('click', present);
           existingRow.appendChild(pBtn);
         }
         return;
@@ -723,20 +1014,55 @@
         e.preventDefault();
         e.stopPropagation();
         var act = btn.getAttribute('data-ii-card');
-        if (act === '2d') {
-          location.hash = '#layer=' + encodeURIComponent(STUDY_ID) + '&play=1';
-        } else if (act === '3d') {
-          location.href = '/app/globe/?layer=' + encodeURIComponent(STUDY_ID);
-        } else if (act === 'present') {
-          if (window.GSLaunchPresentation && typeof window.GSLaunchPresentation.open === 'function') {
-            window.GSLaunchPresentation.open({ id: STUDY_ID, title: 'Ishmael & Isaac', bible: { id: STUDY_ID } });
-          } else {
-            location.hash = '#layer=' + encodeURIComponent(STUDY_ID);
-          }
-        }
+        if (act === '2d') location.hash = '#layer=' + encodeURIComponent(id) + '&play=1';
+        else if (act === '3d') location.href = '/app/globe/?layer=' + encodeURIComponent(id);
+        else if (act === 'present') present(e);
       });
       body.appendChild(row);
     });
+
+    // Restore mobile-only groups when the viewport becomes wider.
+    var mobile = window.matchMedia && window.matchMedia('(max-width: 800px)').matches;
+    if (!mobile) {
+      root.querySelectorAll('.ii-mobile-group').forEach(function (wrapper) {
+        var original = wrapper.nextElementSibling;
+        if (original && original.classList.contains('features')) {
+          var first = original.firstElementChild;
+          Array.from(wrapper.children).forEach(function (c) { original.insertBefore(c, first); });
+          if (groups.indexOf(original) < 0) groups.push(original);
+        }
+        wrapper.remove();
+      });
+    }
+
+    // Keep the three cards first and adjacent even if other studies reorder the catalog.
+    groups.forEach(function (group) {
+      if (!group.classList.contains('features')) return;
+      var own = IDS.map(function (id) {
+        return Array.from(group.children).filter(function (c) { return c.dataset.iiCardId === id; })[0];
+      }).filter(Boolean);
+      if (own.length !== IDS.length) return;
+      own.forEach(function (c, i) {
+        if (group.children[i] !== c) group.insertBefore(c, group.children[i] || null);
+      });
+      own.forEach(function (c) {
+        c.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+      });
+      if (mobile && group.parentElement) {
+        // Show all three related cards on phones; other studies keep their swipe row.
+        var wrapper = document.createElement('div');
+        wrapper.className = 'ii-mobile-group';
+        group.parentElement.insertBefore(wrapper, group);
+        own.forEach(function (c) { wrapper.appendChild(c); });
+      }
+    });
+  }
+
+  if (window.matchMedia) {
+    var mobileQuery = window.matchMedia('(max-width: 800px)');
+    var onMobileChange = function () { enhanceCards(document.getElementById('main')); };
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMobileChange);
+    else if (mobileQuery.addListener) mobileQuery.addListener(onMobileChange);
   }
 
   // Register independently of cached reader.js and studies.js versions.
@@ -754,7 +1080,7 @@
     });
     var special = R.loadSpecial;
     R.loadSpecial = function (id) {
-      if (owns(id)) return model();
+      if (owns(id)) return model(id);
       return special ? special.apply(this, arguments) : Promise.resolve(null);
     };
   }
@@ -770,6 +1096,8 @@
 
   window.GsIshmaelIsaac = {
     id: STUDY_ID,
+    ids: IDS.slice(),
+    redirectLegacy: redirectLegacy,
     addTo: addTo,
     owns: owns,
     model: model,
