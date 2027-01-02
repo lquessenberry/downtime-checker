@@ -80,7 +80,7 @@ async function run() {
       }
       cookies = await ctx.cookies();
 
-      const featured = () => page.locator('#main section.home-section').filter({ has: page.locator('h2', { hasText: 'Featured Prophecy Studies' }) }).locator('.features');
+      const featured = () => page.locator('#main #ii-home-people');
       async function home() {
         await page.goto(appUrl + '#home', { waitUntil: 'domcontentloaded', timeout: 60000 });
         await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 25000 });
@@ -116,7 +116,29 @@ async function run() {
       }
 
       await home();
-      await verifyCards(featured(), 'Featured Prophecy Studies');
+      await verifyCards(featured(), 'Front-page People section');
+      const placement = await page.evaluate(ids => {
+        const groups = window.GSCategoryNav.bible(window.BibleReader.catalog);
+        const result = {};
+        ids.forEach(id => {
+          result[id] = groups.filter(g => g.sections.some(sec => sec.items.some(it => it.id === id))).map(g => g.label);
+        });
+        const prophecy = Array.from(document.querySelectorAll('#main section.home-section')).find(sec => sec.querySelector('h2')?.textContent.trim() === 'Featured Prophecy Studies');
+        return {
+          result,
+          featured: prophecy ? ids.filter(id => prophecy.querySelector('[href*="' + id + '"]')) : ids,
+          home: document.getElementById('ii-home-people')?.closest('section')?.querySelector('h2')?.textContent.trim(),
+          categories: window.BibleReader.catalog.categories.filter(c => c.layers.some(id => ids.includes(id))).map(c => ({ id: c.id, label: c.label })),
+        };
+      }, studies.map(s => s.id));
+      console.log(label + 'placement:', JSON.stringify(placement));
+      check(placement.featured.length === 0, label + 'cards remain in Featured Prophecy Studies');
+      check(placement.home === 'People, Atlas & Archaeology', label + 'unexpected front-page section: ' + placement.home);
+      studies.forEach(s => {
+        const expected = s.slug === 'ishmael' ? ['Journeys', 'People & Events'] : ['People & Events'];
+        check(JSON.stringify([...placement.result[s.id]].sort()) === JSON.stringify(expected), label + s.id + ' navigation placement: ' + placement.result[s.id].join(','));
+      });
+      check(placement.categories.length === 1 && placement.categories[0].id === 'bible-events', label + 'unexpected catalog categories');
       if (SHOTS && mode === 'phone') {
         const group = page.locator('#main .ii-mobile-group');
         check(await group.locator('.feature').count() === 3, label + 'phone group missing cards');
@@ -131,12 +153,24 @@ async function run() {
         }, null, { timeout: 15000 });
         await page.waitForTimeout(800);
         const box = await group.evaluate(el => {
+          window.scrollTo({ top: window.scrollY + el.closest('section').querySelector('h2').getBoundingClientRect().top - 150, behavior: 'instant' });
           const section = el.closest('section');
           const h = section.querySelector('h2').getBoundingClientRect();
           const g = el.getBoundingClientRect();
-          return { x: 0, y: Math.max(0, h.top + scrollY - 10), width: window.innerWidth, height: g.bottom - h.top + 22 };
+          return { x: 0, y: Math.max(0, h.top - 10), width: window.innerWidth, height: g.bottom - h.top + 22 };
         });
-        await page.screenshot({ path: path.join(SHOTS, 'featured-three-cards-phone-412.png'), clip: box, fullPage: true });
+        // Temporary taller capture keeps the fixed header above the section.
+        await page.screenshot({ path: path.join(SHOTS, 'featured-three-cards-phone-412.png'), fullPage: false,
+          clip: await (async () => {
+            await page.setViewportSize({ width: 412, height: 1600 });
+            return await group.evaluate(el => {
+              const h = el.closest('section').querySelector('h2');
+              window.scrollTo({ top: window.scrollY + h.getBoundingClientRect().top - 150, behavior: 'instant' });
+              const a = h.getBoundingClientRect(), b = el.getBoundingClientRect();
+              return { x: 0, y: Math.max(0, a.top - 10), width: 412, height: b.bottom - a.top + 22 };
+            });
+          })() });
+        await page.setViewportSize({ width: 412, height: 915 });
         check(!(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 4)), label + 'home horizontal overflow');
       }
       if (SHOTS && mode === 'desktop') {
@@ -232,10 +266,16 @@ async function run() {
         await page.waitForSelector('#ii-study-root[data-ii-study="' + next.id + '"]', { timeout: 15000 });
       }
 
-      await page.goto(appUrl + '#cat=bible-prophecy', { waitUntil: 'domcontentloaded' });
-      await verifyCards(page.locator('#main .features').first(), 'Prophecy category');
+      await page.goto(appUrl + '#cat=bible-events', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => document.querySelector('#main h1')?.textContent.trim() === 'Biblical Events by Type');
+      await verifyCards(page.locator('#main .features').first(), 'Biblical Events by Type');
       const headings = await page.locator('#main h1').allInnerTexts();
-      check(headings.length === 1 && headings[0].trim() === 'Prophecy' || (headings.length === 1 && /prophecy/i.test(headings[0]) && !/Website View/i.test(headings[0])), label + 'category heading: ' + headings.join('|'));
+      check(headings.length === 1 && headings[0].trim() === 'Biblical Events by Type', label + 'category heading: ' + headings.join('|'));
+
+      await page.goto(appUrl + '#cat=bible-prophecy', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => document.querySelector('#main h1')?.textContent.trim() === 'Prophecy');
+      const prophecyCards = await page.evaluate(ids => ids.filter(id => document.querySelector('#main [href*="' + id + '"]')), studies.map(s => s.id));
+      check(prophecyCards.length === 0, label + 'cards remain in Prophecy category: ' + prophecyCards.join(','));
 
       // Direct load and in-app navigation from the old bookmark.
       await page.goto('about:blank');

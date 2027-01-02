@@ -6,7 +6,7 @@
   'use strict';
 
   var STUDY_ID = 'bp-ishmael-isaac'; // Legacy shared dataset and bookmark.
-  var ASSET_VERSION = '1.0.4';
+  var ASSET_VERSION = '1.0.5';
   var DATA_URL = '/modules/custom/gs_web_app/assets/globalbiblehistory/data/ishmael-isaac.json';
   var IMG_BASE = '/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/';
   var dataCache = null;
@@ -93,7 +93,7 @@
 
   function addTo(cat) {
     if (!cat || !cat.layers || !Array.isArray(cat.categories)) return cat;
-    var prop = cat.categories.filter(function (c) { return c.id === 'bible-prophecy'; })[0] || cat.categories[0];
+    var prop = cat.categories.filter(function (c) { return c.id === 'bible-events'; })[0];
     if (!prop) return cat;
     cat.panelImages = cat.panelImages || {};
     delete cat.layers[STUDY_ID];
@@ -107,7 +107,7 @@
         desc: p.desc,
         color: '#e2b857',
         credit: 'KJV (1769), Pickthall (1930), Library of Congress Matson Collection (Public Domain)',
-        kind: 'bible-prophecy',
+        kind: 'bible-events',
         webOnly: false
       };
       cat.panelImages[p.id] = [{ src: p.image, title: p.name, ref: p.ref, caption: p.caption }];
@@ -975,9 +975,86 @@
     return null;
   }
 
+  // Keep the top-bar classification correct even if an older navigation script is cached.
+  function placeInNavigation(groups, catalog) {
+    if (!Array.isArray(groups)) return groups;
+    var found = {};
+    groups.forEach(function (g) {
+      (g.sections || []).forEach(function (sec) {
+        sec.items = (sec.items || []).filter(function (it) {
+          if (IDS.indexOf(it.id) < 0) return true;
+          if (!found[it.id]) found[it.id] = { id: it.id, label: it.label, href: '#layer=' + encodeURIComponent(it.id) };
+          return false;
+        });
+      });
+    });
+    function put(groupId, label, ids) {
+      var g = groups.filter(function (x) { return x.id === groupId; })[0];
+      if (!g) {
+        g = { id: groupId, label: label, sections: [] };
+        groups.push(g);
+      }
+      var sec = g.sections[0];
+      if (!sec) {
+        sec = { label: label, href: null, hideLabel: true, items: [] };
+        g.sections.push(sec);
+      }
+      var items = ids.map(function (id) {
+        return found[id] || (catalog && catalog.layers && catalog.layers[id] ?
+          { id: id, label: catalog.layers[id].name, href: '#layer=' + encodeURIComponent(id) } : null);
+      }).filter(Boolean);
+      sec.items = items.concat(sec.items || []);
+    }
+    put('people', 'People & Events', IDS);
+    put('journeys', 'Journeys', [IDS[1]]);
+    return groups.filter(function (g) {
+      return (g.sections || []).some(function (sec) { return (sec.items || []).length; });
+    });
+  }
+
+  function registerNavigation() {
+    var nav = window.GSCategoryNav;
+    if (!nav || typeof nav.bible !== 'function' || nav.__iiPlacement) return;
+    nav.__iiPlacement = true;
+    var original = nav.bible;
+    nav.bible = function (catalog) {
+      var groups = original.apply(this, arguments);
+      if (!groups || !catalog || !catalog.layers || !IDS.some(function (id) { return !!catalog.layers[id]; })) return groups;
+      return placeInNavigation(groups, catalog);
+    };
+  }
+
+  function placeHomeCards(root) {
+    var R = window.BibleReader;
+    if (!R || typeof R.feature !== 'function' || !R.catalog || !R.catalog.layers) return;
+    var sections = Array.from(root.querySelectorAll('section.home-section'));
+    function title(sec) {
+      var h = sec.querySelector(':scope > .section-head > h2');
+      return h ? h.textContent.trim() : '';
+    }
+    sections.forEach(function (sec) {
+      if (title(sec) !== 'Featured Prophecy Studies') return;
+      sec.querySelectorAll('.feature').forEach(function (c) { if (cardId(c)) c.remove(); });
+      sec.querySelectorAll('.ii-mobile-group').forEach(function (g) { if (!g.children.length) g.remove(); });
+    });
+    if (!R.state || R.state.route !== 'home') return;
+    var target = sections.filter(function (sec) { return title(sec) === 'People & Events'; })[0] ||
+      sections.filter(function (sec) { return title(sec) === 'People, Atlas & Archaeology'; })[0];
+    if (!target || target.querySelector('#ii-home-people')) return;
+    if (!IDS.every(function (id) { return !!R.catalog.layers[id]; })) return;
+    var grid = document.createElement('div');
+    grid.id = 'ii-home-people';
+    grid.className = 'features ii-home-people';
+    grid.innerHTML = IDS.map(function (id) { return R.feature(id); }).join('');
+    var head = target.querySelector(':scope > .section-head');
+    if (head) head.insertAdjacentElement('afterend', grid);
+    else target.appendChild(grid);
+  }
+
   /* Each card opens its own full page. No "Read study" button. */
   function enhanceCards(root) {
     if (!root) return;
+    placeHomeCards(root);
     var groups = [];
     root.querySelectorAll('.feature').forEach(function (card) {
       var id = cardId(card);
@@ -1107,6 +1184,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     registerWithReader();
+    registerNavigation();
     var mainEl = document.getElementById('main');
     if (!mainEl) return;
     enhanceCards(mainEl);
