@@ -1,0 +1,575 @@
+/* Ishmael & Isaac full study page — Global Bible History */
+.ii-study {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #f3f1eb;
+}
+.ii-red,
+.ii-study .words-of-christ {
+  color: #f87171;
+  font-weight: 500;
+}
+.ii-panel {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+.ii-panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: #f8f6f2;
+}
+.ii-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  color: #f8f6f2;
+}
+.ii-lede {
+  color: #cbd5e1;
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+.ii-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.ii-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.ii-btn:hover {
+  border-color: #e2b857;
+  background: rgba(51, 65, 85, 0.95);
+}
+.ii-btn-primary {
+  background: #c28e5c;
+  border-color: #c28e5c;
+  color: #090d16;
+}
+.ii-btn-primary:hover {
+  background: #d7a36e;
+  border-color: #d7a36e;
+  color: #090d16;
+}
+.ii-btn.is-active {
+  background: #e2b857;
+  border-color: #e2b857;
+  color: #090d16;
+}
+.ii-tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.ii-tag-scripture { color: #6ee7b7; }
+.ii-tag-documented { color: #7dd3fc; }
+.ii-tag-tradition { color: #f3d58a; }
+.ii-tag-unknown { color: #cbd5e1; }
+.ii-tag-disputed { color: #fca5a5; margin-left: 6px; }
+
+.ii-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ii-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ii-card {
+  background: rgba(20, 29, 47, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ii-card-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.ii-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e2b857;
+  font-weight: 700;
+}
+.ii-quote {
+  margin: 4px 0;
+  padding: 10px 14px;
+  border-left: 3px solid #e2b857;
+  background: rgba(226, 184, 87, 0.08);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: #f8f6f2;
+  line-height: 1.5;
+}
+.ii-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 0.84rem;
+  color: #e2b857;
+  font-weight: 600;
+}
+.ii-photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #0b1120;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.ii-photo-btn img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+.ii-photo-btn:hover img {
+  transform: scale(1.02);
+}
+.ii-photo-cap {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Interactive Leaflet maps inside the study */
+.ii-map-box {
+  width: 100%;
+  height: 440px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b1120;
+  position: relative;
+  z-index: 1;
+}
+.ii-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.ii-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.ii-chip.is-active {
+  background: #e2b857;
+  border-color: #e2b857;
+  color: #0b1120;
+  font-weight: 700;
+}
+.ii-chip.is-unpinned {
+  opacity: 0.72;
+  border-style: dashed;
+}
+.ii-callout {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(125, 211, 252, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  color: #dbeafe;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.ii-table-wrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.ii-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.ii-table th,
+.ii-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: top;
+}
+.ii-table th {
+  color: #e2b857;
+  font-weight: 700;
+  background: rgba(30, 41, 59, 0.6);
+}
+.ii-timeline-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ii-step {
+  text-align: left;
+  width: 100%;
+  background: rgba(20, 29, 47, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: #f8fafc;
+  cursor: pointer;
+}
+.ii-step:hover,
+.ii-step.is-active {
+  border-color: #e2b857;
+  background: rgba(226, 184, 87, 0.12);
+}
+.ii-step-date {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e2b857;
+}
+.ii-tree {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ii-tree-branch {
+  background: rgba(20, 29, 47, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 16px;
+}
+.ii-tree-root {
+  text-align: center;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(226, 184, 87, 0.14);
+  border: 1px solid rgba(226, 184, 87, 0.45);
+  font-weight: 700;
+}
+.ii-play-status {
+  font-size: 0.88rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+/* Front page / category card action buttons (no Read study button) */
+.feature.ii-card-feature {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.ii-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ii-card-actions .ii-btn {
+  padding: 6px 11px;
+  font-size: 0.82rem;
+}
+
+/* Draggable, resizable, fullscreen/minimize/close popup */
+.ii-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+}
+.ii-popup {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, calc(100vw - 32px));
+  max-height: calc(100vh - 110px);
+  background: #0f172a;
+  border: 1px solid rgba(226, 184, 87, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  color: #f8fafc;
+}
+.ii-popup.is-dragged {
+  transform: none;
+}
+.ii-popup.is-fullscreen {
+  top: 12px;
+  left: 12px;
+  width: calc(100vw - 24px);
+  height: calc(100vh - 24px);
+  max-height: calc(100vh - 24px);
+  transform: none;
+}
+.ii-popup.is-minimized {
+  height: auto;
+  width: min(360px, calc(100vw - 24px));
+}
+.ii-popup.is-minimized .ii-popup-body,
+.ii-popup.is-minimized .ii-popup-resize {
+  display: none;
+}
+.ii-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #1e293b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: move;
+  user-select: none;
+}
+.ii-popup-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ii-popup-controls {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ii-popup-ctl {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ii-popup-ctl:hover {
+  border-color: #e2b857;
+  color: #e2b857;
+}
+.ii-popup-body {
+  padding: 16px;
+  overflow: auto;
+  flex: 1;
+}
+.ii-popup-body img {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.ii-popup-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(226, 184, 87, 0.7) 50%);
+}
+
+@media (max-width: 960px) {
+  .ii-grid-2,
+  .ii-grid-3,
+  .ii-timeline-list,
+  .ii-tree {
+    grid-template-columns: 1fr;
+  }
+  .ii-map-box {
+    height: 340px;
+  }
+}
+@media (max-width: 520px) {
+  .ii-panel {
+    padding: 15px 14px;
+  }
+  .ii-map-box {
+    height: 290px;
+  }
+  .ii-photo-btn img {
+    height: 185px;
+  }
+}
+
+/* Separate Abraham studies */
+.ii-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+.ii-related a,
+.ii-related-note a {
+  color: #e2b857;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ii-related-note {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+.ii-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+}
+.ii-intro > .ii-photo-btn { grid-column: 1; grid-row: 1; }
+.ii-intro > .ii-photo-cap { grid-column: 1; grid-row: 2; }
+.ii-intro > .ii-card-body { grid-column: 2; grid-row: 1 / span 2; }
+.ii-intro .ii-photo-btn img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+@media (max-width: 960px) {
+  .ii-intro {
+    grid-template-columns: 1fr;
+  }
+  .ii-intro > .ii-card-body { grid-column: 1; grid-row: 3; }
+  .ii-intro .ii-photo-btn img {
+    height: 185px;
+  }
+}
+
+.ii-mobile-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 800px) {
+  .gs-web-app-shell--globalbiblehistory #main#main .ii-mobile-group.ii-mobile-group > .feature,
+  #main#main .ii-mobile-group.ii-mobile-group > a.feature {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > .feature > .feature-link,
+  #main#main .ii-mobile-group.ii-mobile-group > a.feature > .feature-img {
+    display: block;
+    width: 112px;
+    height: 100%;
+    min-height: 140px;
+    object-fit: cover;
+    overflow: hidden;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > .feature .feature-link > .feature-img.feature-img {
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > .feature > div,
+  #main#main .ii-mobile-group.ii-mobile-group > a.feature > img + div {
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group h3 {
+    margin: 2px 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group p {
+    margin: 4px 0 8px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group .feature-actions,
+  #main#main .ii-mobile-group.ii-mobile-group .ii-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group .feature-actions > *,
+  #main#main .ii-mobile-group.ii-mobile-group .ii-card-actions > * {
+    padding: 5px 7px;
+    font-size: 0.76rem;
+    white-space: normal;
+  }
+  /* Full-width action rows keep all three buttons easy to tap. */
+  #main#main .ii-mobile-group.ii-mobile-group > article.feature {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  #main#main .ii-mobile-group.ii-mobile-group > article.feature > .feature-link.feature-link {
+    position: relative;
+    height: auto;
+    min-height: 180px;
+    align-self: stretch;
+  }
+  #main#main .ii-mobile-group.ii-mobile-group > article.feature > .feature-link > img.feature-img.feature-img.feature-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    object-fit: cover;
+  }
+}
+
+#main .category-grid.ii-home-people > .feature.ii-card-feature {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#main .category-grid.ii-home-people > article.feature.ii-card-feature > .feature-link {
+  display: block;
+  overflow: hidden;
+}
+#main .category-grid.ii-home-people > .feature.ii-card-feature .feature-img {
+  width: 100%;
+  display: block;
+}

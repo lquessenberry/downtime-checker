@@ -46,16 +46,18 @@ bridge:
     - gs_web_app/image_fit
 
 app_globalbiblehistory:
-  version: '1.0.0'
+  version: '1.0.6'
   css:
     component:
       assets/globalbiblehistory/reader.css: {}
       assets/globalbiblehistory/scripture-connections.css: {}
+      assets/globalbiblehistory/ishmael-isaac.css: {}
       assets/globalbiblehistory/family-trees.css: {}
       assets/globalbiblehistory/genealogy-people.css: {}
       assets/globalbiblehistory/presentation.css: {}
   js:
     assets/globalbiblehistory/scripture-connections.js: { attributes: { defer: true } }
+    assets/globalbiblehistory/ishmael-isaac.js: { attributes: { defer: true } }
     assets/globalbiblehistory/reader.js: { attributes: { defer: true } }
     assets/globalbiblehistory/genealogy-people.js: { attributes: { defer: true } }
     assets/globalbiblehistory/family-trees.js: { attributes: { defer: true } }
@@ -272,7 +274,7 @@ app_globalstatus:
     - gs_web_app/presentation
 
 category_nav:
-  version: '1.0.0'
+  version: '1.0.2'
   css:
     theme:
       components/category-nav/category-nav.css: { weight: 150 }
