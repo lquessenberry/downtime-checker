@@ -83,27 +83,36 @@ async function run() {
       const featured = () => page.locator('#main #ii-home-people');
       async function home() {
         await page.goto(appUrl + '#home', { waitUntil: 'domcontentloaded', timeout: 60000 });
-        await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 25000 });
+        await page.waitForFunction(() => document.querySelectorAll('#main #ii-home-people .feature[data-ii-enhanced]').length === 2, null, { timeout: 25000 });
       }
-      async function verifyCards(container, where) {
+      async function category(id) {
+        await page.goto('about:blank');
+        await page.goto(appUrl + '#cat=' + id, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForFunction(id => {
+          const R = window.BibleReader;
+          const c = R?.catalog?.categories.find(c => c.id === id);
+          return c && document.querySelector('#main h1')?.textContent.trim() === c.label &&
+            document.querySelector('#main .features');
+        }, id, { timeout: 25000 });
+      }
+      async function verifyCards(container, where, expectedIds = studies.slice(0, 2).map(s => s.id)) {
         await container.waitFor({ state: 'attached', timeout: 20000 });
-        await page.waitForFunction(() => document.querySelectorAll('#main .feature[data-ii-enhanced]').length >= 3, null, { timeout: 20000 });
-        const info = await container.evaluate(el => {
-          const prev = el.previousElementSibling;
-          const grouped = prev && prev.classList.contains('ii-mobile-group') ? Array.from(prev.children) : [];
-          return {
-            legacy: !!(el.querySelector('[href*="#layer=bp-ishmael-isaac"]') || (grouped.length && prev.querySelector('[href*="#layer=bp-ishmael-isaac"]'))),
-            cards: grouped.concat(Array.from(el.querySelectorAll(':scope > .feature'))).slice(0, 3).map(c => ({
-              id: c.dataset.iiCardId,
-              title: c.querySelector('h3')?.textContent.trim(),
-              text: c.innerText,
-              image: c.querySelector('img')?.getAttribute('src'),
-            })),
-          };
-        });
+        for (const id of expectedIds) {
+          await page.locator('#main [data-ii-card-id="' + id + '"]').first().waitFor({ state: 'attached', timeout: 20000 });
+        }
+        const info = await container.evaluate(el => ({
+          legacy: !!el.querySelector('[href*="#layer=bp-ishmael-isaac"]'),
+          cards: Array.from(el.querySelectorAll(':scope > .feature[data-ii-card-id]')).map(c => ({
+            id: c.dataset.iiCardId,
+            title: c.querySelector('h3')?.textContent.trim(),
+            text: c.innerText,
+            image: c.querySelector('img')?.getAttribute('src'),
+          })),
+        }));
         check(!info.legacy, label + where + ' still has the combined card');
-        check(JSON.stringify(info.cards.map(c => c.id)) === JSON.stringify(studies.map(s => s.id)), label + where + ' order: ' + JSON.stringify(info.cards.map(c => c.title)));
-        studies.forEach((s, i) => {
+        check(JSON.stringify(info.cards.map(c => c.id)) === JSON.stringify(expectedIds), label + where + ' order: ' + JSON.stringify(info.cards.map(c => c.title)));
+        expectedIds.forEach((id, i) => {
+          const s = studies.find(s => s.id === id);
           const c = info.cards[i] || {};
           check(c.title === s.name, label + where + ' wrong title for ' + s.id);
           check(!/Read study/i.test(c.text || ''), label + where + ' Read study remains on ' + s.id);
@@ -112,7 +121,7 @@ async function run() {
           }
         });
         const images = info.cards.map(c => c.image);
-        check(images.every(Boolean) && new Set(images).size === 3, label + where + ' card images are not unique');
+        check(images.every(Boolean) && new Set(images).size === expectedIds.length, label + where + ' card images are not unique');
       }
 
       await home();
@@ -135,44 +144,62 @@ async function run() {
       check(placement.featured.length === 0, label + 'cards remain in Featured Prophecy Studies');
       check(placement.home === 'People, Atlas & Archaeology', label + 'unexpected front-page section: ' + placement.home);
       studies.forEach(s => {
-        const expected = s.slug === 'ishmael' ? ['Journeys', 'People & Events'] : ['People & Events'];
+        const expected = s.slug === 'ishmael' ? ['Journeys', 'People & Events'] : s.slug === 'comparison' ? ['Time Periods'] : ['People & Events'];
         check(JSON.stringify([...placement.result[s.id]].sort()) === JSON.stringify(expected), label + s.id + ' navigation placement: ' + placement.result[s.id].join(','));
       });
-      check(placement.categories.length === 1 && placement.categories[0].id === 'bible-events', label + 'unexpected catalog categories');
-      if (SHOTS && mode === 'phone') {
-        const group = page.locator('#main .ii-mobile-group');
-        check(await group.locator('.feature').count() === 3, label + 'phone group missing cards');
-        await group.locator('img').evaluateAll(imgs => Promise.all(imgs.map(i => {
-          i.loading = 'eager';
-          return i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; });
-        })));
-        await group.scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => {
-          const imgs = Array.from(document.querySelectorAll('#main .ii-mobile-group img'));
-          return imgs.length === 3 && imgs.every(i => i.complete && i.naturalWidth > 0);
-        }, null, { timeout: 15000 });
-        await page.waitForTimeout(800);
-        const box = await group.evaluate(el => {
-          window.scrollTo({ top: window.scrollY + el.closest('section').querySelector('h2').getBoundingClientRect().top - 150, behavior: 'instant' });
-          const section = el.closest('section');
-          const h = section.querySelector('h2').getBoundingClientRect();
-          const g = el.getBoundingClientRect();
-          return { x: 0, y: Math.max(0, h.top - 10), width: window.innerWidth, height: g.bottom - h.top + 22 };
+      const comparisonPeriod = await page.evaluate(() => {
+        const time = window.GSCategoryNav.bible(window.BibleReader.catalog).find(g => g.id === 'time');
+        return time ? time.sections.filter(sec => sec.items.some(it => it.id === 'bp-god-bible-vs-allah')).map(sec => sec.href) : [];
+      });
+      check(JSON.stringify(comparisonPeriod) === JSON.stringify(['#cat=bible-era-7']), label + 'comparison time period: ' + JSON.stringify(comparisonPeriod));
+      check(JSON.stringify(placement.categories.map(c => c.id).sort()) === JSON.stringify(['bible-era-7', 'bible-events']), label + 'unexpected catalog categories');
+      const row = await page.evaluate(() => {
+        const section = document.getElementById('ii-home-people').closest('section');
+        const grid = document.getElementById('ii-home-people');
+        const cards = Array.from(grid.children);
+        return {
+          isOriginal: grid.classList.contains('category-grid'),
+          grids: section.querySelectorAll('.category-grid, .features, .ii-mobile-group').length,
+          comparison: !!document.querySelector('#main [href*="bp-god-bible-vs-allah"], #main [data-ii-card-id="bp-god-bible-vs-allah"]'),
+          originals: ['bible-events', 'bible-migrations', 'bible-geography', 'bible-archaeology'].map(id => cards.findIndex(c => c.getAttribute('href') === '#cat=' + id)),
+          titles: cards.map(c => c.querySelector('h3')?.textContent.trim()),
+          tops: cards.map(c => Math.round(c.getBoundingClientRect().top)),
+          display: getComputedStyle(grid).display,
+          visible: cards.every(c => getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0),
+        };
+      });
+      console.log(label + 'restored row:', JSON.stringify(row));
+      check(row.isOriginal && row.grids === 1, label + 'cards are not in the single original front-page row');
+      check(!row.comparison, label + 'comparison remains on front page');
+      check(JSON.stringify(row.originals) === JSON.stringify([0, 1, 2, 3]), label + 'original category cards are missing or reordered');
+      check(row.visible, label + 'a front-page card is hidden');
+      // Will's integrated preview uses horizontal swipe rows; the base branch uses a responsive grid.
+      if (mode === 'phone' && row.display === 'flex') check(new Set(row.tops).size === 1, label + 'phone cards are not one horizontal swipe row');
+      check(!(await page.locator('#main .ii-mobile-group').count()), label + 'cards were separated into a stacked mobile group');
+
+      async function captureCategoryOrRow(locator, filename) {
+        await locator.scrollIntoViewIfNeeded();
+        await locator.evaluate(async el => {
+          const imgs = Array.from(el.querySelectorAll('img'));
+          imgs.forEach(i => { i.loading = 'eager'; });
+          await Promise.race([
+            Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))),
+            new Promise(r => setTimeout(r, 10000)),
+          ]);
+          const section = el.closest('section.home-section');
+          const h = section ? section.querySelector('h2') : document.querySelector('#main h1');
+          window.scrollTo({ top: window.scrollY + h.getBoundingClientRect().top - 150, behavior: 'instant' });
         });
-        // Temporary taller capture keeps the fixed header above the section.
-        await page.screenshot({ path: path.join(SHOTS, 'featured-three-cards-phone-412.png'), fullPage: false,
-          clip: await (async () => {
-            await page.setViewportSize({ width: 412, height: 1600 });
-            return await group.evaluate(el => {
-              const h = el.closest('section').querySelector('h2');
-              window.scrollTo({ top: window.scrollY + h.getBoundingClientRect().top - 150, behavior: 'instant' });
-              const a = h.getBoundingClientRect(), b = el.getBoundingClientRect();
-              return { x: 0, y: Math.max(0, a.top - 10), width: 412, height: b.bottom - a.top + 22 };
-            });
-          })() });
-        await page.setViewportSize({ width: 412, height: 915 });
-        check(!(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 4)), label + 'home horizontal overflow');
+        await page.waitForTimeout(500);
+        const viewport = page.viewportSize();
+        if (locator === featured()) await page.setViewportSize({ width: 412, height: 1100 });
+        await page.screenshot({ path: path.join(SHOTS, filename) });
+        if (locator === featured()) await page.setViewportSize(viewport);
       }
+      if (SHOTS && mode === 'phone') {
+        await captureCategoryOrRow(featured(), 'people-atlas-archaeology-phone-412.png');
+      }
+      check(!(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 4)), label + 'home horizontal overflow');
       if (SHOTS && mode === 'desktop') {
         await featured().scrollIntoViewIfNeeded();
         await page.waitForTimeout(600);
@@ -181,8 +208,9 @@ async function run() {
 
       for (const s of studies) {
         await page.goto('about:blank');
-        await home();
-        await page.locator('#main section.home-section .feature[data-ii-card-id="' + s.id + '"] h3').click();
+        if (s.slug === 'comparison') await category('bible-era-7');
+        else await home();
+        await page.locator('#main .feature[data-ii-card-id="' + s.id + '"] h3').first().click();
         await page.waitForSelector('#ii-study-root[data-ii-study="' + s.id + '"]', { timeout: 20000 });
         await page.waitForTimeout(700);
         check((await page.title()).startsWith(s.name), label + s.id + ' wrong page title: ' + await page.title());
@@ -266,11 +294,39 @@ async function run() {
         await page.waitForSelector('#ii-study-root[data-ii-study="' + next.id + '"]', { timeout: 15000 });
       }
 
-      await page.goto(appUrl + '#cat=bible-events', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => document.querySelector('#main h1')?.textContent.trim() === 'Biblical Events by Type');
+      await category('bible-events');
       await verifyCards(page.locator('#main .features').first(), 'Biblical Events by Type');
       const headings = await page.locator('#main h1').allInnerTexts();
       check(headings.length === 1 && headings[0].trim() === 'Biblical Events by Type', label + 'category heading: ' + headings.join('|'));
+
+      for (const id of ['bible-events', 'bible-migrations', 'bible-geography', 'bible-archaeology', 'bible-era-7']) {
+        await category(id);
+        const missing = await page.evaluate(id => {
+          const c = window.BibleReader.catalog.categories.find(c => c.id === id);
+          return c.layers.filter(layer => !Array.from(document.querySelectorAll('#main a[href], #main [data-ii-card-id]')).some(el =>
+            el.getAttribute('data-ii-card-id') === layer ||
+            (el.getAttribute('href') || '').split(/[#&]/).includes('layer=' + encodeURIComponent(layer))
+          ));
+        }, id);
+        check(missing.length === 0, label + id + ' missing cards: ' + missing.join(','));
+      }
+      await category('bible-era-7');
+      await page.locator('#main [data-ii-card-id="bp-god-bible-vs-allah"]').first().waitFor({ state: 'attached' });
+      await verifyCards(page.locator('#main .features').first(), 'Time Periods: AD 100 – Present', ['bp-god-bible-vs-allah']);
+      if (SHOTS && mode === 'phone') {
+        const card = page.locator('#main [data-ii-card-id="bp-god-bible-vs-allah"]').first();
+        await card.scrollIntoViewIfNeeded();
+        await card.evaluate(async el => {
+          const img = el.querySelector('img');
+          if (img) {
+            img.loading = 'eager';
+            if (!img.complete) await Promise.race([new Promise(r => { img.onload = r; img.onerror = r; }), new Promise(r => setTimeout(r, 10000))]);
+          }
+          const h = document.querySelector('#main h1');
+          window.scrollTo({ top: window.scrollY + h.getBoundingClientRect().top - 150, behavior: 'instant' });
+        });
+        await page.screenshot({ path: path.join(SHOTS, 'bible-vs-allah-church-history-phone-412.png') });
+      }
 
       await page.goto(appUrl + '#cat=bible-prophecy', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.querySelector('#main h1')?.textContent.trim() === 'Prophecy');
@@ -291,8 +347,9 @@ async function run() {
       // Every card's presentation button opens that card's own study.
       for (const s of studies) {
         await page.goto('about:blank');
-        await home();
-        const c = page.locator('#main section.home-section .feature[data-ii-card-id="' + s.id + '"]');
+        if (s.slug === 'comparison') await category('bible-era-7');
+        else await home();
+        const c = page.locator('#main .feature[data-ii-card-id="' + s.id + '"]').first();
         const links = await c.locator('a[href^="/app/globe/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
         if (links.length) check(links.every(l => l.includes('layer=' + s.id)), label + s.id + ' card 3D link: ' + links.join(','));
         await c.getByRole('button', { name: /Launch Presentation/ }).click();

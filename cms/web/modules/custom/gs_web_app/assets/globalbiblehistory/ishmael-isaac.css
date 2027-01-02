@@ -561,17 +561,15 @@
   }
 }
 
-#main .ii-home-people {
-  margin-bottom: 18px;
+#main .category-grid.ii-home-people > .feature.ii-card-feature {
+  min-width: 0;
+  box-sizing: border-box;
 }
-@media (min-width: 1100px) {
-  #main#main .features.ii-home-people {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+#main .category-grid.ii-home-people > article.feature.ii-card-feature > .feature-link {
+  display: block;
+  overflow: hidden;
 }
-@media (max-width: 800px) {
-  .gs-web-app-shell--globalbiblehistory #main#main .features.ii-home-people:empty {
-    display: none;
-  }
+#main .category-grid.ii-home-people > .feature.ii-card-feature .feature-img {
+  width: 100%;
+  display: block;
 }

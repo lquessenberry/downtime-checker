@@ -6,7 +6,7 @@
   'use strict';
 
   var STUDY_ID = 'bp-ishmael-isaac'; // Legacy shared dataset and bookmark.
-  var ASSET_VERSION = '1.0.5';
+  var ASSET_VERSION = '1.0.6';
   var DATA_URL = '/modules/custom/gs_web_app/assets/globalbiblehistory/data/ishmael-isaac.json';
   var IMG_BASE = '/modules/custom/gs_web_app/assets/globalbiblehistory/img/ishmael-isaac/';
   var dataCache = null;
@@ -93,21 +93,23 @@
 
   function addTo(cat) {
     if (!cat || !cat.layers || !Array.isArray(cat.categories)) return cat;
-    var prop = cat.categories.filter(function (c) { return c.id === 'bible-events'; })[0];
-    if (!prop) return cat;
+    var people = cat.categories.filter(function (c) { return c.id === 'bible-events'; })[0];
+    var church = cat.categories.filter(function (c) { return c.id === 'bible-era-7'; })[0];
+    if (!people || !church) return cat;
     cat.panelImages = cat.panelImages || {};
     delete cat.layers[STUDY_ID];
     delete cat.panelImages[STUDY_ID];
     PAGES.forEach(function (p) {
+      var category = p.key === 'comparison' ? church : people;
       cat.layers[p.id] = {
         id: p.id,
         name: p.name,
-        category: prop.id,
+        category: category.id,
         sub: p.sub,
         desc: p.desc,
         color: '#e2b857',
         credit: 'KJV (1769), Pickthall (1930), Library of Congress Matson Collection (Public Domain)',
-        kind: 'bible-events',
+        kind: p.key === 'comparison' ? 'bible-eras' : 'bible-events',
         webOnly: false
       };
       cat.panelImages[p.id] = [{ src: p.image, title: p.name, ref: p.ref, caption: p.caption }];
@@ -119,7 +121,8 @@
         }
       }
     });
-    prop.layers = IDS.concat(prop.layers || []);
+    people.layers = (people.layers || []).concat(IDS.slice(0, 2));
+    church.layers = (church.layers || []).concat([IDS[2]]);
     return cat;
   }
 
@@ -988,13 +991,13 @@
         });
       });
     });
-    function put(groupId, label, ids) {
+    function put(groupId, label, ids, targetSection) {
       var g = groups.filter(function (x) { return x.id === groupId; })[0];
       if (!g) {
         g = { id: groupId, label: label, sections: [] };
         groups.push(g);
       }
-      var sec = g.sections[0];
+      var sec = targetSection || g.sections[0];
       if (!sec) {
         sec = { label: label, href: null, hideLabel: true, items: [] };
         g.sections.push(sec);
@@ -1003,10 +1006,24 @@
         return found[id] || (catalog && catalog.layers && catalog.layers[id] ?
           { id: id, label: catalog.layers[id].name, href: '#layer=' + encodeURIComponent(id) } : null);
       }).filter(Boolean);
-      sec.items = items.concat(sec.items || []);
+      sec.items = (sec.items || []).concat(items);
     }
-    put('people', 'People & Events', IDS);
+    put('people', 'People & Events', IDS.slice(0, 2));
     put('journeys', 'Journeys', [IDS[1]]);
+    // Islam began in the 7th century AD, which falls within AD 100 – Present.
+    var time = groups.filter(function (g) { return g.id === 'time'; })[0];
+    if (!time) {
+      time = { id: 'time', label: 'Time Periods', sections: [] };
+      groups.push(time);
+    }
+    var era = (catalog && catalog.categories || []).filter(function (c) { return c.id === 'bible-era-7'; })[0];
+    var eraLabel = era ? (era.label || era.name) : 'AD 100 – Present · Church History';
+    var timeSection = time.sections.filter(function (sec) { return sec.href === '#cat=bible-era-7'; })[0];
+    if (!timeSection) {
+      timeSection = { label: eraLabel, href: '#cat=bible-era-7', hideLabel: false, items: [] };
+      time.sections.push(timeSection);
+    }
+    put('time', 'Time Periods', [IDS[2]], timeSection);
     return groups.filter(function (g) {
       return (g.sections || []).some(function (sec) { return (sec.items || []).length; });
     });
@@ -1042,13 +1059,14 @@
       sections.filter(function (sec) { return title(sec) === 'People, Atlas & Archaeology'; })[0];
     if (!target || target.querySelector('#ii-home-people')) return;
     if (!IDS.every(function (id) { return !!R.catalog.layers[id]; })) return;
-    var grid = document.createElement('div');
+    // Add to the existing row so its original people, atlas and archaeology cards remain first.
+    var grid = target.querySelector(':scope > .category-grid');
+    if (!grid) return;
+    var template = document.createElement('template');
+    template.innerHTML = IDS.slice(0, 2).map(function (id) { return R.feature(id); }).join('');
+    grid.appendChild(template.content);
     grid.id = 'ii-home-people';
-    grid.className = 'features ii-home-people';
-    grid.innerHTML = IDS.map(function (id) { return R.feature(id); }).join('');
-    var head = target.querySelector(':scope > .section-head');
-    if (head) head.insertAdjacentElement('afterend', grid);
-    else target.appendChild(grid);
+    grid.classList.add('ii-home-people');
   }
 
   /* Each card opens its own full page. No "Read study" button. */
@@ -1118,48 +1136,7 @@
       body.appendChild(row);
     });
 
-    // Restore mobile-only groups when the viewport becomes wider.
-    var mobile = window.matchMedia && window.matchMedia('(max-width: 800px)').matches;
-    if (!mobile) {
-      root.querySelectorAll('.ii-mobile-group').forEach(function (wrapper) {
-        var original = wrapper.nextElementSibling;
-        if (original && original.classList.contains('features')) {
-          var first = original.firstElementChild;
-          Array.from(wrapper.children).forEach(function (c) { original.insertBefore(c, first); });
-          if (groups.indexOf(original) < 0) groups.push(original);
-        }
-        wrapper.remove();
-      });
-    }
-
-    // Keep the three cards first and adjacent even if other studies reorder the catalog.
-    groups.forEach(function (group) {
-      if (!group.classList.contains('features')) return;
-      var own = IDS.map(function (id) {
-        return Array.from(group.children).filter(function (c) { return c.dataset.iiCardId === id; })[0];
-      }).filter(Boolean);
-      if (own.length !== IDS.length) return;
-      own.forEach(function (c, i) {
-        if (group.children[i] !== c) group.insertBefore(c, group.children[i] || null);
-      });
-      own.forEach(function (c) {
-        c.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
-      });
-      if (mobile && group.parentElement) {
-        // Show all three related cards on phones; other studies keep their swipe row.
-        var wrapper = document.createElement('div');
-        wrapper.className = 'ii-mobile-group';
-        group.parentElement.insertBefore(wrapper, group);
-        own.forEach(function (c) { wrapper.appendChild(c); });
-      }
-    });
-  }
-
-  if (window.matchMedia) {
-    var mobileQuery = window.matchMedia('(max-width: 800px)');
-    var onMobileChange = function () { enhanceCards(document.getElementById('main')); };
-    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMobileChange);
-    else if (mobileQuery.addListener) mobileQuery.addListener(onMobileChange);
+    // Keep all cards in the same row, including on phones.
   }
 
   // Register independently of cached reader.js and studies.js versions.

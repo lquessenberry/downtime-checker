@@ -91,7 +91,8 @@
       return (c && c.id === 'bible-timeline') || /timeline/i.test(String(l.kind || '')) || /\btimeline\b/i.test(String(l.name || ''));
     }
     function classify(l, c) {
-      if (l.id === 'bp-isaac-son-of-promise' || l.id === 'bp-god-bible-vs-allah') return ['people'];
+      if (l.id === 'bp-isaac-son-of-promise') return ['people'];
+      if (l.id === 'bp-god-bible-vs-allah') return ['time'];
       if (l.id === 'bp-ishmael-twelve-princes') return ['people', 'journeys'];
       var name = text(l.name || l.title || l.id);
       var t = categoryTopic(c);
